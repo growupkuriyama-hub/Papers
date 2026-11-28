@@ -81,3 +81,32 @@ Concrete family occurrence rigidity and suffix replacement, finite grammar
 constraints and complete class-level statement of prop:duality remain pending.
 The main theorem labels must not be reported as fully verified until these
 bridges and axiom audits pass. No manuscript edits.
+
+## 09 phase 3 (2026-11-29)
+
+New proof sources, not yet confirmed by CI:
+
+- CFG.CostContext: one-hole contexts with exact expansion cost; plugging;
+  genuine repeated-label contexts contradict minimum cost in finite languages.
+- CFG.DerivationCut: locate the RHS symbol carrying a terminal position;
+  preserve exact sentential-form and cost decompositions, handle empty yields;
+  compare list cuts.
+- CFG.PrefixBlockBound: capture each nonterminal yield in a prefix-only block
+  of an actual rule, charge at most max(kappa,1) per symbol.
+- CFG.AncestorHistory: witnessed ancestor contexts; exclude revisiting a
+  label, using finite-language pumping and minimum cost, not a path axiom.
+- CFG.GeneralKernelLowerBound: source for the complete general bound
+  |R| <= rho * card(N) * max(kappa,1), including empty suffix and prefix.
+  Follows the first terminal of the suffix, using an unused-label budget;
+  no cover hypothesis is assumed by the final theorem.
+- Paper09.Audit: builds these modules and prints the axiom dependencies
+  of the final theorem.
+
+This is a proposed full Lean proof of thm:general-lower in the shared
+least-closed semantics. It remains UNVERIFIED until CI succeeds and the
+axiom audit is inspected. The preceding phase-2 modules also need their
+build results. No changes to the manuscript.
+
+Next: fix all CI errors before adding further proofs; prove the exact
+five-letter node-occurrence/replacement lemma and instantiate the capture
+condition for M_n, then thm:deletion (typed corollary by kernel reduction).
