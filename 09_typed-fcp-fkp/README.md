@@ -74,6 +74,8 @@
 
 **2026-11-28 追記（8）：最終修正の査読。** ChatGPT に `5cdba4f..0f10a5e`（前回の指摘への修正と書き直した Abstract）を読ませた（`research/external_review_2026-11-28_chatgpt_final/`）。判定は「局所的な修正で投稿してよい」、FALSE・OVERCLAIM なし。前回の指摘は大半が closed。新しい指摘 F01〜F12（Abstract の範囲の明示、「Hence」の因果、§5 の Algorithm 3 の段階の明示、記法など）を英日とも反映した。ChatGPT の Abstract の全面差し替え案は読みやすさのため採らず、指摘だけを取り込んだ。Abstract 246 語（ハイフン区切りで 249）。記録：`research/REVIEW_RESPONSE_2026-11-28_chatgpt_final.md`。
 
+**2026-11-29 追記：Lean 形式化の第 1 回コメント。** `fd3fe3e` を対象に、原稿の変更を要する箇所はなし（`research/lean_review_2026-11-29/`）。証明の境界を明示する補足を英日とも入れた：捕獲補題は有限性を使わない（C02）、定理 4.6 の鎖節点と断片の数え方（C03）、定理 6.8 で空でない核があること（C04）、型付きの主学習器の非終端記号の数（C05）、有限言語が弱 1-FCP の単調性の反例にならない理由（C08）。記録：`research/REVIEW_RESPONSE_2026-11-29_lean.md`。英語版 24 頁、日本語版 26 頁。
+
 ## 何の論文か
 
 #1 の固定有限半群型付け $s:\Sigma^+\to\mathsf S$（有限観測）のもとで、二つの量を調べる。
