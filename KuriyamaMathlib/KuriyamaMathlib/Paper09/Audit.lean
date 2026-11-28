@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.UnaryFrames
 import KuriyamaMathlib.Families.BracketedCFG
 import KuriyamaMathlib.Paper09.DeletionLowerBound
 import KuriyamaMathlib.CFG.GeneralKernelLowerBound
@@ -72,3 +73,8 @@ Only the following components are represented, not the entire paper. -/
 
 #check KuriyamaMathlib.BracketedDoubling.levelRules_initial_language
 #print axioms KuriyamaMathlib.BracketedDoubling.levelRules_initial_language
+
+#check KuriyamaMathlib.BracketedDoubling.fullLanguage_singleton_frame
+#check KuriyamaMathlib.BracketedDoubling.deletedLanguage_inner_frame
+#check KuriyamaMathlib.BracketedDoubling.unaryFrame_length
+#print axioms KuriyamaMathlib.BracketedDoubling.deletedLanguage_inner_frame
