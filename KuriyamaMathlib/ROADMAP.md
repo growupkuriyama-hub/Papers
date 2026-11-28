@@ -154,3 +154,24 @@ These additions are proof SOURCE, not verified theorems until the new
 build and dependency audit pass. The general node-occurrence lemma,
 upper bounds for F_n and H_n, and total-length frame and kernel results
 remain open formalization work. No manuscript changes; no merge.
+
+## 09 phase 5 (2026-11-29)
+
+CI runs 46167178399 and 46167401170: the corrected CostContext,
+Core.WordCuts, DerivationCut, PrefixBlockBound and AncestorHistory all
+compiled successfully. GeneralKernelLowerBound had precisely two reported
+elaboration errors (minimum-cost witness and Nat strict/non-strict inequality).
+BracketedEnumeration had one reported membership decomposition error.
+Corrected all three without changing theorem statements, in
+24bffe9c, c2b53fe, d3129ac. The main boundary_prefix_bound induction produced
+no reported error in those runs; the module as a whole has not yet passed.
+Run 46168092925 tests the corrected lower-bound sources.
+
+Upper-bound foundation: Families.UnaryFrames contains explicit unary
+wrapping/unwrapping, exact singleton-frame descriptions relative to L_n
+and M_n, and frame length 2k. This targets the frame part of
+prop:deletion-upper(a,b) and prop:untyped-frames. It is imported in
+Paper09.Audit, with an axiom audit. Grammar H_n and F_n themselves, their
+production counts, and the general node-occurrence lemma remain to prove.
+No manuscript edits or merge. Latest inspected manuscript blob remains
+a2c2bde0ef4f418680ee00ea026b89eab1f23fab.
