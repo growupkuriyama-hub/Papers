@@ -110,3 +110,11 @@ build results. No changes to the manuscript.
 Next: fix all CI errors before adding further proofs; prove the exact
 five-letter node-occurrence/replacement lemma and instantiate the capture
 condition for M_n, then thm:deletion (typed corollary by kernel reduction).
+
+Latest-source reconciliation: main commit 787ab300714a7e9377613669ee7dc91de021eda7,
+TeX blob a2c2bde0ef4f418680ee00ea026b89eab1f23fab (1923 lines).
+Compared lem:typed-galois, lem:reduction, lem:capture, lem:one-word,
+thm:general-lower and thm:deletion against c6ef28a. Only capture and
+general-lower proof exposition changed (finiteness, cut intervals,
+empty yields); statements are unchanged. The phase-three proof targets
+the new statement as well.
