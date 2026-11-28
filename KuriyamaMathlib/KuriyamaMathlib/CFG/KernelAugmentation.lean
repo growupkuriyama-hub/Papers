@@ -13,6 +13,15 @@ def addKernelRules (R : MixedRules N α) (K : N → Set (Word α)) :
   fun A rhs => R A rhs ∨
     ∃ w ∈ K A, rhs = w.map (Sum.inr : α → MixedSymbol N α)
 
+theorem literal_rhs_unique (X : N → Set (Word α)) (e w : Word α)
+    (hw : RhsRealizes X (e.map (Sum.inr : α → MixedSymbol N α)) w) :
+    w = e := by
+  induction e generalizing w with
+  | nil => exact hw
+  | cons a e ih =>
+    rcases hw with ⟨t, rfl, ht⟩
+    exact congrArg (List.cons a) (ih t ht)
+
 theorem addKernelRules_closed (R : MixedRules N α) (K X : N → Set (Word α))
     (hR : GrammarClosed R X) (hK : ∀ A, K A ⊆ X A) :
     GrammarClosed (addKernelRules R K) X := by
@@ -20,13 +29,7 @@ theorem addKernelRules_closed (R : MixedRules N α) (K X : N → Set (Word α))
   intro A rhs hr w hw
   rcases hr with hr | ⟨e, he, rfl⟩
   · exact hR A ⟨rhs, hr, hw⟩
-  · have eq : w = e := by
-      induction e generalizing w with
-      | nil => exact hw
-      | cons a e ih =>
-        rcases hw with ⟨t, rfl, ht⟩
-        exact congrArg (List.cons a) (ih t ht)
-    rw [eq]
+  · rw [literal_rhs_unique X e w hw]
     exact hK A he
 
 theorem kernel_subset_augmented_yields (R : MixedRules N α)
