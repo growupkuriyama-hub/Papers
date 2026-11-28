@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.DeletionLowerBound
 import KuriyamaMathlib.CFG.GeneralKernelLowerBound
 import KuriyamaMathlib.CFG.KernelCoverBound
 import KuriyamaMathlib.CFG.KernelAugmentation
@@ -58,3 +59,12 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.general_kernel_lower_bound
 #print axioms KuriyamaMathlib.minimum_cost_excludes_loop
 #print axioms KuriyamaMathlib.general_kernel_lower_bound
+
+#check KuriyamaMathlib.BracketedDoubling.mem_words_iff
+#check KuriyamaMathlib.BracketedDoubling.deletedLanguage_finite
+#check KuriyamaMathlib.BracketedDoubling.suffix_replace_language
+#check KuriyamaMathlib.BracketedDoubling.rightmost_capture
+#check KuriyamaMathlib.BracketedDoubling.deleted_kernel_lower_bound
+#check KuriyamaMathlib.BracketedDoubling.deleted_typed_kernel_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.rightmost_capture
+#print axioms KuriyamaMathlib.BracketedDoubling.deleted_typed_kernel_lower_bound
