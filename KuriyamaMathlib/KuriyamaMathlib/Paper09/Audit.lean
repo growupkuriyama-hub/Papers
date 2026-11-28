@@ -1,3 +1,4 @@
+import KuriyamaMathlib.CFG.GeneralKernelLowerBound
 import KuriyamaMathlib.CFG.KernelCoverBound
 import KuriyamaMathlib.CFG.KernelAugmentation
 import KuriyamaMathlib.CFG.ReachingContext
@@ -47,3 +48,11 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.costNodeLanguage_eq_least
 #print axioms KuriyamaMathlib.finite_reachable_loop_empty
 #print axioms KuriyamaMathlib.kernel_lower_bound_of_cover
+
+#check KuriyamaMathlib.minimum_cost_excludes_loop
+#check KuriyamaMathlib.costDerives_locate
+#check KuriyamaMathlib.rhs_prefix_block_bound
+#check KuriyamaMathlib.current_not_in_history
+#check KuriyamaMathlib.general_kernel_lower_bound
+#print axioms KuriyamaMathlib.minimum_cost_excludes_loop
+#print axioms KuriyamaMathlib.general_kernel_lower_bound
