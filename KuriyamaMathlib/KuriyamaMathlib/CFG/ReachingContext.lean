@@ -45,13 +45,13 @@ grammar's SPP and the actual occurrence split as hypotheses. -/
 theorem grammar_kernel_capture (R : MixedRules N α) (I : Set N)
     (K : N → Set (Word α)) (hK : SoundPrefixedPoint R I
       (fun A => closure (grammarLanguage R I) (K A)))
-    (prefix T T₀ p x q₀ : Word α) (B : N)
-    (hc : CaptureCondition (grammarLanguage R I) prefix T T₀)
-    (hsplit : p ++ x ++ q₀ = prefix)
+    (Rword T T₀ p x q₀ : Word α) (B : N)
+    (hc : CaptureCondition (grammarLanguage R I) Rword T T₀)
+    (hsplit : p ++ x ++ q₀ = Rword)
     (hreach : ReachingContext R I B p (q₀ ++ T))
     (hx : x ∈ LeastClosedLanguage R B) :
     x ∈ K B := by
-  apply kernel_capture (grammarLanguage R I) (K B) prefix T T₀ p x q₀ hc hsplit
+  apply kernel_capture (grammarLanguage R I) (K B) Rword T T₀ p x q₀ hc hsplit
   · exact leastClosed_subset R hK.1 B hx
   · intro e he
     have h := reaching_context_sound R I _ hK hreach e
