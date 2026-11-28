@@ -1,3 +1,4 @@
+import KuriyamaMathlib.CFG.KernelCoverBound
 import KuriyamaMathlib.CFG.KernelAugmentation
 import KuriyamaMathlib.CFG.ReachingContext
 import KuriyamaMathlib.Families.BracketedDoubling
@@ -38,3 +39,11 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.grammar_kernel_capture
 #print axioms KuriyamaMathlib.typed_kernel_to_weak
 #print axioms KuriyamaMathlib.typed_kernel_coarsen
+
+#check KuriyamaMathlib.costNodeLanguage_eq_least
+#check KuriyamaMathlib.minimum_node_cost
+#check KuriyamaMathlib.finite_reachable_loop_empty
+#check KuriyamaMathlib.kernel_lower_bound_of_cover
+#print axioms KuriyamaMathlib.costNodeLanguage_eq_least
+#print axioms KuriyamaMathlib.finite_reachable_loop_empty
+#print axioms KuriyamaMathlib.kernel_lower_bound_of_cover
