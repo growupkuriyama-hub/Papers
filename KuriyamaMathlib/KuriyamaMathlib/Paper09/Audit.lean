@@ -7,8 +7,10 @@ import KuriyamaMathlib.CFG.TypedRules
 import KuriyamaMathlib.Distribution.DeletionCapture
 import KuriyamaMathlib.Paper09
 
-/-! Declaration-level audit of the 2026-11-28 manuscript.
-TeX blob c6ef28a9a53a3459e14da2648ae860383e4936bf.
+/-! Declaration-level audit of the latest 2026-11-29 JST manuscript.
+TeX blob a2c2bde0ef4f418680ee00ea026b89eab1f23fab.
+Main commit 787ab300714a7e9377613669ee7dc91de021eda7.
+The preceding c6ef28a snapshot has identical statement of thm:general-lower.
 Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.closure_product_subset
 #check KuriyamaMathlib.rhsSet_closure_subset
