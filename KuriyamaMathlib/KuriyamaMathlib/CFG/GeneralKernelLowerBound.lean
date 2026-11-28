@@ -137,7 +137,7 @@ theorem kernel_lower_bound_nonempty_suffix [Fintype N]
   · simp
   · exact hT
   · intro j hj
-    exact Nat.zero_add k ▸ hmin j hj
+    simpa only [Nat.zero_add] using (hmin j hj)
 
 /-- Full general kernel lower bound, including epsilon prefix and suffix.
 This is the statement of thm:general-lower in the shared mixed-rule semantics.
