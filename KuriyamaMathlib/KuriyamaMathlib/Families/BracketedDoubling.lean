@@ -18,7 +18,7 @@ inductive Tree : Nat → Type where
   | binary {n : Nat} : Tree n → Tree n → Tree (n + 1)
 
 def Tree.serialize : {n : Nat} → Tree n → Word Letter
-  | _, .leaf => [leaf]
+  | _, .leaf => [Letter.leaf]
   | _, .unary t => [unaryOpen] ++ t.serialize ++ [unaryClose]
   | _, .binary l r => [binaryOpen] ++ l.serialize ++ r.serialize ++ [binaryClose]
 
