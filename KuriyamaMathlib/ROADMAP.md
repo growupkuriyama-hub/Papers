@@ -52,3 +52,32 @@ Important: the upstream v83 LevelTree family uses six letters and a different
 shortcut constructor; it is not definitionally the five-letter family of 09.
 Do not identify them. The common RHS and closure calculus is directly reusable.
 No manuscript edits in this PR.
+
+## 09 phase 2 (2026-11-29)
+
+Main manuscript unchanged: TeX blob c6ef28a9a53a3459e14da2648ae860383e4936bf.
+CI run 46161142270 compiled Distribution.Calculus, DeletionCapture,
+Algebra.FreshIdentity, CFG.SoundPrefixedPoint, CFG.KernelReduction, and
+CFG.TypedRules. The overall run failed because the leaf constructor in
+BracketedDoubling.serialize resolved to Tree.leaf rather than Letter.leaf.
+Fixed in bc7441ea6cfa9f2e7986ad1eee100a1d4ba8d54f; fresh audit pending.
+
+New proof sources (CI not yet confirmed):
+
+| Module | Claim / scope |
+|---|---|
+| CFG.LeastSemantics | least closed family is closed; restriction of SPP to typed fibres; typed weak closure SPP |
+| CFG.ReachingContext | lem:reach for a rule-path with generated sibling yields; grammar-level kernel capture |
+| CFG.KernelAugmentation | fact:ky(a) semantic augmentation, typed version for prop:duality(a), coarsening for (b) |
+| CFG.CostDerivation | single inductive cost-indexed sentential-form derivations, equivalence with old least-closed semantics, minimum cost |
+| CFG.FiniteLanguagePumping | finite-language positive-growth loop exclusion |
+| CFG.KernelCoverBound | length bound from a genuine occurrence cover (conditional, not thm:general-lower in full) |
+
+Remaining bridge for thm:general-lower: cost-indexed one-hole contexts and
+replacement, exclude zero-growth repeats in minimum-cost derivations, derive
+a prefix cover with at most rho * |N| pieces from that derivation, and handle
+empty R/T. The cover inequality is now separated from those obligations.
+Concrete family occurrence rigidity and suffix replacement, finite grammar
+constraints and complete class-level statement of prop:duality remain pending.
+The main theorem labels must not be reported as fully verified until these
+bridges and axiom audits pass. No manuscript edits.
