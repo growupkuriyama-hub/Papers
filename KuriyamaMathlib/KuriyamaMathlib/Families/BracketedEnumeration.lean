@@ -26,11 +26,12 @@ theorem mem_words_iff (n : Nat) (w : Word Letter) :
   | succ n ih =>
     constructor
     · intro hw
-      simp only [words, Finset.mem_union, Finset.mem_image, Finset.mem_product] at hw
-      rcases hw with ⟨x, hx, rfl⟩ | ⟨⟨x,y⟩, ⟨hx,hy⟩, rfl⟩
+      simp only [words, Finset.mem_union, Finset.mem_image] at hw
+      rcases hw with ⟨x, hx, rfl⟩ | ⟨⟨x,y⟩, hxy, rfl⟩
       · obtain ⟨t, rfl⟩ := (ih x).mp hx
         exact ⟨Tree.unary t, rfl⟩
-      · obtain ⟨l, rfl⟩ := (ih x).mp hx
+      · obtain ⟨hx, hy⟩ := Finset.mem_product.mp hxy
+        obtain ⟨l, rfl⟩ := (ih x).mp hx
         obtain ⟨r, rfl⟩ := (ih y).mp hy
         exact ⟨Tree.binary l r, rfl⟩
     · rintro ⟨t, rfl⟩
