@@ -1,3 +1,5 @@
+import KuriyamaMathlib.CFG.KernelAugmentation
+import KuriyamaMathlib.CFG.ReachingContext
 import KuriyamaMathlib.Families.BracketedDoubling
 import KuriyamaMathlib.CFG.TypedRules
 import KuriyamaMathlib.Distribution.DeletionCapture
@@ -26,3 +28,13 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.BracketedDoubling.unaryWord_length
 #check KuriyamaMathlib.BracketedDoubling.deleted_iff_marked
 #print axioms KuriyamaMathlib.BracketedDoubling.deleted_iff_marked
+
+#check KuriyamaMathlib.leastClosed_closed
+#check KuriyamaMathlib.typed_least_closure_spp
+#check KuriyamaMathlib.reaching_context_sound
+#check KuriyamaMathlib.grammar_kernel_capture
+#check KuriyamaMathlib.typed_kernel_to_weak
+#check KuriyamaMathlib.typed_kernel_coarsen
+#print axioms KuriyamaMathlib.grammar_kernel_capture
+#print axioms KuriyamaMathlib.typed_kernel_to_weak
+#print axioms KuriyamaMathlib.typed_kernel_coarsen
