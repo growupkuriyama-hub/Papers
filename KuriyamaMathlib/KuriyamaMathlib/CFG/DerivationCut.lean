@@ -72,4 +72,37 @@ theorem costDerives_one_nonterminal (R : MixedRules N α) (A : N)
     cases dt
     exact ⟨_, ⟨_, hr, by simpa using dh⟩, by omega⟩
 
+/-- Comparing two decompositions of a list at ordered cut positions. -/
+theorem append_prefix_compare {a b l r : Word α}
+    (h : a ++ b = l ++ r) (hle : l.length ≤ a.length) :
+    ∃ u : Word α, a = l ++ u ∧ r = u ++ b := by
+  induction l generalizing a with
+  | nil =>
+    exact ⟨a, rfl, by simpa using h.symm⟩
+  | cons z l ih =>
+    cases a with
+    | nil => simp at hle
+    | cons t a =>
+      simp only [List.cons_append, List.cons.injEq] at h
+      rcases h with ⟨he, h⟩
+      subst t
+      obtain ⟨u, hu, hv⟩ := ih h (by simpa using hle)
+      exact ⟨u, by simp only [hu, List.cons_append], hv⟩
+
+/-- The first position after a cut lies in one nonempty right-hand piece. -/
+theorem cut_append_middle {a b l x r : Word α}
+    (h : a ++ b = l ++ x ++ r)
+    (hle : l.length ≤ a.length) (hlt : a.length < l.length + x.length) :
+    ∃ u v : Word α, a = l ++ u ∧ x = u ++ v ∧ b = v ++ r ∧ v ≠ [] := by
+  have h₁ : a ++ b = l ++ (x ++ r) := by simpa only [List.append_assoc] using h
+  obtain ⟨u, hu, hv⟩ := append_prefix_compare h₁ hle
+  have hl : u.length < x.length := by
+    rw [hu, List.length_append] at hlt
+    omega
+  obtain ⟨v, hx, hb⟩ := append_prefix_compare hv hl.le
+  refine ⟨u, v, hu, hx, hb, ?_⟩
+  intro he
+  rw [hx, he, List.append_nil] at hl
+  omega
+
 end KuriyamaMathlib
