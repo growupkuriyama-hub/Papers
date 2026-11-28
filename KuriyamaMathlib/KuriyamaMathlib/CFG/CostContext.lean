@@ -46,7 +46,7 @@ theorem costContext_local (R : MixedRules N α) {A B : N}
     LocalContext R A B p q := by
   have hA : ReachingContext R ({A} : Set N) A [] [] :=
     ReachingContext.root A (by simp)
-  simpa using costContext_reach R {A} h hA
+  simpa [LocalContext] using costContext_reach R {A} h hA
 
 theorem costContext_plug (R : MixedRules N α) {A B : N}
     {p q : Word α} {c : Nat} (h : CostContext R A B p q c)
