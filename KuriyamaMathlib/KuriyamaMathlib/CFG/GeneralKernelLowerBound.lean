@@ -101,7 +101,8 @@ theorem boundary_prefix_bound [Fintype N] [DecidableEq N]
             outer hist hr' dl dr
         · exact dChild'
         · simpa only [List.append_assoc, ← ha] using hp
-        · simpa only [List.append_assoc, ← hba] using hq
+        · rw [hba] at hq
+          simpa only [List.append_assoc] using hq
         · exact hv
         · intro j hj
           have h := hmin j hj
@@ -136,5 +137,49 @@ theorem kernel_lower_bound_nonempty_suffix [Fintype N]
   · simp
   · exact hT
   · simpa using hmin
+
+/-- Full general kernel lower bound, including epsilon prefix and suffix.
+This is the statement of thm:general-lower in the shared mixed-rule semantics.
+The two size parameters are arbitrary uniform bounds, so instantiating them
+with maxima gives the manuscript's formula. -/
+theorem general_kernel_lower_bound [Fintype N]
+    (R : MixedRules N α) (I : Set N)
+    (K : N → Set (Word α)) (hK : SoundPrefixedPoint R I
+      (fun A => closure (grammarLanguage R I) (K A)))
+    (Rword T T₀ : Word α)
+    (hc : CaptureCondition (grammarLanguage R I) Rword T T₀)
+    (κ ρ : Nat) (hκ : ∀ A w, w ∈ K A → w.length ≤ κ)
+    (hρ : ∀ A rhs, R A rhs → rhs.length ≤ ρ)
+    (hf : (grammarLanguage R I).Finite) :
+    Rword.length ≤ ρ * Fintype.card N * max κ 1 := by
+  classical
+  by_cases hT : T = []
+  · subst T
+    by_cases hR : Rword = []
+    · simp [hR]
+    have hw : Rword ∈ grammarLanguage R I := by
+      simpa using ((hc Rword).mpr rfl).1
+    obtain ⟨A, hA, hgen⟩ := hw
+    have hcap := grammar_kernel_capture R I K hK Rword [] T₀ [] Rword [] A
+      hc (by simp) (by simpa using ReachingContext.root (R := R) A hA) hgen
+    have hlen := hκ A Rword hcap
+    obtain ⟨k, ⟨rhs, hr, d⟩, _⟩ := minimum_node_cost R A Rword hgen
+    have hrhs : rhs ≠ [] := by
+      intro he
+      subst rhs
+      have hz := costDerives_realizes R _ (leastClosed_closed R) d
+      exact hR hz
+    have hρpos : 1 ≤ ρ := (List.length_pos_iff.mpr hrhs).trans (hρ A rhs hr)
+    have hNpos : 1 ≤ Fintype.card N := Fintype.card_pos_iff.mpr ⟨A⟩
+    have hp : 1 ≤ ρ * Fintype.card N := by
+      calc
+        1 = 1 * 1 := rfl
+        _ ≤ ρ * Fintype.card N := Nat.mul_le_mul hρpos hNpos
+    calc
+      Rword.length ≤ κ := hlen
+      _ ≤ max κ 1 := Nat.le_max_left κ 1
+      _ = 1 * max κ 1 := by simp
+      _ ≤ ρ * Fintype.card N * max κ 1 := Nat.mul_le_mul_right _ hp
+  · exact kernel_lower_bound_nonempty_suffix R I K hK Rword T T₀ hc hT κ ρ hκ hρ hf
 
 end KuriyamaMathlib
