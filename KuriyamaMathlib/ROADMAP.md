@@ -118,3 +118,39 @@ thm:general-lower and thm:deletion against c6ef28a. Only capture and
 general-lower proof exposition changed (finiteness, cut intervals,
 empty yields); statements are unchanged. The phase-three proof targets
 the new statement as well.
+
+## 09 phase 4 (2026-11-29)
+
+Verification evidence:
+- Run 46165268013 (phase-1 leaf fix): SUCCESS.
+- Run 46165582005 (phase 2): SUCCESS, full library plus textual guard.
+  Audit printed only subsets of propext, Classical.choice, Quot.sound
+  for all 11 audited declarations, including typed_kernel_reduction_semigroup,
+  grammar_kernel_capture, typed_kernel_to_weak, costNodeLanguage_eq_least,
+  finite_reachable_loop_empty, kernel_lower_bound_of_cover. No sorryAx or
+  additional axioms in those audited dependencies.
+- Run 46166039533 (phase 3): FAILED at CostContext.costContext_local,
+  where LocalContext was not unfolded in simpa. Fixed by explicit unfolding
+  in c5fc2081085377ca427ea64be0909423f14c9d13. Downstream proof status pending.
+
+New source, pending CI:
+- Core.WordCuts: extract list cut comparison, suffix comparison and last-letter
+  equality from derivation-specific code.
+- Families.BracketedEnumeration: finite enumeration, tree-length bounds.
+- Families.RightmostReplacement: exact rightmost marked suffix replacement,
+  witness tree and prefix length; proves the concrete capture condition of
+  lem:one-word without requiring general node-occurrence rigidity.
+- Families.BracketedCFG: finite level-indexed mixed CFG, correspondence with
+  indexed-tree language (designate E_h as initial instead of redundant S₀).
+- Paper09.DeletionLowerBound: proposed complete specialization of
+  thm:general-lower to M_n and its typed counterpart via kernel reduction.
+  The final statements assume only the target-language equality, an SPP,
+  uniform RHS/kernel bounds and (typed version) homogeneous kernels and
+  rule-fibre consistency; no capture or covering hypothesis remains.
+- Audit imports the new modules and prints axiom dependencies. CI now builds
+  the 09 audit target first, then the full library.
+
+These additions are proof SOURCE, not verified theorems until the new
+build and dependency audit pass. The general node-occurrence lemma,
+upper bounds for F_n and H_n, and total-length frame and kernel results
+remain open formalization work. No manuscript changes; no merge.
