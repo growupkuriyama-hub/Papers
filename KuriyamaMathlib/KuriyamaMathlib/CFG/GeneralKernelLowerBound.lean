@@ -136,7 +136,8 @@ theorem kernel_lower_bound_nonempty_suffix [Fintype N]
   · simp
   · simp
   · exact hT
-  · simpa using hmin
+  · intro j hj
+    exact Nat.zero_add k ▸ hmin j hj
 
 /-- Full general kernel lower bound, including epsilon prefix and suffix.
 This is the statement of thm:general-lower in the shared mixed-rule semantics.
@@ -169,7 +170,10 @@ theorem general_kernel_lower_bound [Fintype N]
       subst rhs
       have hz := costDerives_realizes R _ (leastClosed_closed R) d
       exact hR hz
-    have hρpos : 1 ≤ ρ := (List.length_pos_iff.mpr hrhs).trans (hρ A rhs hr)
+    have hρpos : 1 ≤ ρ := by
+      have hp := List.length_pos_iff.mpr hrhs
+      have hb := hρ A rhs hr
+      omega
     have hNpos : 1 ≤ Fintype.card N := Fintype.card_pos_iff.mpr ⟨A⟩
     have hp : 1 ≤ ρ * Fintype.card N := by
       calc
