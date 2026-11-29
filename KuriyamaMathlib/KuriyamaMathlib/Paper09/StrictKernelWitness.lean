@@ -10,6 +10,7 @@ namespace KuriyamaMathlib.KernelWitness
 open LeanCfgProject.TCS1
 open BracketedDoubling (MarkValue)
 open scoped BigOperators
+variable {N : Type}
 
 inductive Letter where
   | a | b | y | z
@@ -95,8 +96,15 @@ theorem markedBlock_type (c : Letter) (m n : Nat)
   rw [FiniteSemigroupTyping.eval_append,FiniteSemigroupTyping.eval_append]
   have he : indicatorTyping.eval [c] = some MarkValue.marked := congrArg some hc
   rw [he]
-  cases indicatorTyping.eval (apow m) <;> cases indicatorTyping.eval (bpow n) <;>
-    simp [freshMul,MarkValue.mul] <;> rfl
+  generalize indicatorTyping.eval (apow m) = a₀
+  generalize indicatorTyping.eval (bpow n) = b₀
+  cases a₀ with
+  | none =>
+    cases b₀ with
+    | none => rfl
+    | some b₀ => cases b₀ <;> rfl
+  | some a₀ =>
+    cases a₀ <;> cases b₀ <;> rfl
 
 theorem LK_plain_subset_P :
     LK ∩ fiber indicatorTyping.eval (some MarkValue.plain) ⊆ P := by
