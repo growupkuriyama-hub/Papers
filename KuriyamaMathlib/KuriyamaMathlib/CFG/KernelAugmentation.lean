@@ -5,7 +5,7 @@ This is the common mathematical step behind Paper 09 prop:duality(a).
 Finiteness of the grammar extension is a separate presentation obligation. -/
 namespace KuriyamaMathlib
 open LeanCfgProject.TCS1
-universe u v z
+universe u v z z'
 variable {α : Type u} {N : Type v} {M : Type z}
 
 def addKernelRules (R : MixedRules N α) (K : N → Set (Word α)) :
@@ -96,7 +96,7 @@ theorem typed_kernel_to_weak (R : MixedRules N α) (I : Set N)
 
 /-- On the same grammar, forgetting a finer kernel typing is sound
 whenever the coarser typing is rule-consistent. -/
-theorem typed_kernel_coarsen {M' : Type z} (R : MixedRules N α) (I : Set N)
+theorem typed_kernel_coarsen {M' : Type z'} (R : MixedRules N α) (I : Set N)
     (fine : Word α → M') (coarse : Word α → M)
     (τ : N → M') (π : M' → M) (hπ : ∀ w, coarse w = π (fine w))
     (K : N → Set (Word α)) (hK : ∀ A, K A ⊆ fiber fine (τ A))
