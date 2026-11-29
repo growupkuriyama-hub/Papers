@@ -88,8 +88,9 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
   have hAB : LocalContext R A B s t := by
     exact reachingContext_compose R {A} hAE hEB
   have hleftA : p++l++(powWord a rem++(powWord b n++([hash]++powWord a n)))∈V := by
-    rw [← hu]
-    exact hw
+    have he' : powWord a n++(powWord b n++([hash]++powWord a n)) =
+        p++l++(powWord a rem++(powWord b n++([hash]++powWord a n))) := hu
+    exact he' ▸ hw
   have hrightA : yA++r++q∈V0 := hv ▸ hz
   have hinnerB : xB++[dollar]++yB∈LeastClosedLanguage R B := hspineB.spine.yield
   have hinnerE := localContext_plug R hEB (localContext_plug R hloopB hinnerB)
@@ -113,7 +114,7 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
       (powWord a rem++(powWord b n++([hash]++powWord a n)))++[dollar]++yA
         ∈ LeastClosedLanguage R A := by
     rw [hX,hy,hvB]
-    simpa only [List.append_assoc] using hinnerA
+    simpa only [powWord,List.append_assoc] using hinnerA
   have hrmatch := mirror_loop_matching_of_reach R I hL A p q l r
     _ yA ho hl hAword hleftA hrightA a (Or.inl rfl) hlpure
   have hreachB := reachingContext_compose R I ho
@@ -132,7 +133,7 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
     hinnerB hleftB hrightB b (Or.inr rfl) hupure
   obtain ⟨_,hq⟩ := V0_parts hrightA
   obtain ⟨_,htrq⟩ := V0_parts hrightB
-  obtain ⟨ht,_⟩ := V0_parts htrq
+  have ht : t∈V0 := (V0_parts (V0_parts htrq).1).1
   have hDy : yD++qD∈V0 := by
     rw [← hyD]
     exact (V0_parts (V0_parts hrightB).1).1
