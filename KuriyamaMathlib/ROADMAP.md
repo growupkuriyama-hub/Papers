@@ -1051,3 +1051,40 @@ Next: prioritize CI repair and independent audit of the full dual
 and primal run theorems. Then finite dual labels and finite rule
 presentation bridge, weak-FCP nonmonotonicity/KY2017/Ogden,
 Algorithm 3 extension, and final manuscript review package.
+
+## 09 phase 30 (2026-11-29)
+
+Run 46244117304 (#179), job 141287273767, passed all independent
+audits including LearningAudit (full DualConvergence) and
+PrimalCandidateAudit (finite PrimalCandidates and PrimalStageBound),
+as well as the integrated 09 audit. At last check full library build
+was in progress, so the individual axiom logs and textual guard are
+not yet confirmed. Run #181 (46244296077), containing PrimalConvergence,
+was still running. The latest completely green confirmed baseline
+remains #165 until #179 completes.
+
+New source, pending CI:
+- CFG.SupportRestriction (88d245b): restrict an arbitrary ambient
+  label type to a subtype containing all rule heads and initial
+  labels. Exact successful cost-derivation lifting, RHS realization
+  equivalence, preserved yields/language and SPP. No observer
+  assumptions; applicable beyond learning.
+- CFG.BoundedLists (df3ec04): finite enumeration of lists of length
+  at most a natural bound over a finite alphabet, exact membership;
+  finiteRulePresentation_of_rhs_bound for finite alphabets and NTs.
+- Learning.FiniteDual (4e238d4): finite support of dual candidate
+  labels. Contexts of reset data lie in a bounded finite cover;
+  allowed frame sets embed into its powerset, with finite observer
+  type. DualNT is the admissible subtype, finite by injection.
+  finiteDual_yield/language/spp connect the existing ambient
+  learner model to this finite NT type. Exact finite production
+  presentation and syntactic typing transfer remain to be connected.
+- Paper09.FiniteDualAudit (d4954e6), integrated (02fd91b) and
+  independent CI step (47bc770). Nine checks.
+- Reopened current manuscript blob 468b3fecfcbf02a1532542fc3999528f9a6bedec,
+  prop:learners at lines 607--640. No manuscript edits or merge.
+
+Next: recover #179/#181 logs and fix any PrimalConvergence errors;
+connect finite rule presentation and typing to finiteDual; complete
+weak-FCP appendix (KY2017/Ogden) and remaining Algorithm 3 extension.
+No executable learner or unconditional eventual convergence claimed.
