@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.MarkedPresentation
 import KuriyamaMathlib.Families.MarkedRuleCount
 import KuriyamaMathlib.Families.MarkSemigroup
 import KuriyamaMathlib.Paper09.MarkedUpperBound
@@ -100,3 +101,6 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.markProductions_card
 #print axioms KuriyamaMathlib.BracketedDoubling.markProductions_iff
 #print axioms KuriyamaMathlib.BracketedDoubling.markTyping_eval
+
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_frame_presentation
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_frame_presentation
