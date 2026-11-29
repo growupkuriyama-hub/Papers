@@ -586,3 +586,39 @@ Next: inspect new runs, finish frame-total and kernel witness audit,
 verify ReachablePumping and structured pump extraction, then ideal
 restriction, weak-FCP nonmonotonicity and learner results. No manuscript
 edits or merge. Target TeX blob a2c2bde0 rechecked.
+
+## 09 phase 18 (2026-11-29)
+
+Run 46231426958 (120), job 141247882164, succeeded on all independent
+audits through FrameTotalAudit and on StrictKernelGrammar. Inspected all
+seven FrameTotalAudit declarations: only propext, Classical.choice,
+Quot.sound, no sorryAx or project axioms. In particular
+frame_production_lower_bound, frame_total_length_squared and
+untyped_frame_total_length_squared are now audited. Theorem C's main
+upper/lower inequalities have all passed independent axiom audit.
+StrictKernelGrammar (including kernel_strict) and StrictContextGrammar
+(including L_fine_strong and L_fine_veryWeak) compiled; axiom audit of
+these newly compiled statements still pending. Full CI failed only
+at the last application of minimum_node_cost in ReachablePumping
+(line 152); fixed by explicit NodeCost unfolding in c0a67d2.
+
+New source, not yet CI verified:
+- Paper09.StrictContextSeparation: split_marker, c_block_counts,
+  no_d_in_L, replicate3_split, c_loop_shape. Pumping down leaves a
+  c-word (no d); comparison of a/b counts enforces b-growth = 2*a-growth.
+  If the central c is in the outer prefix/suffix, both loop pieces lie
+  on the same homogeneous side and positive growth contradicts balance.
+  Thus the bottom word contains c and the required structured pump is
+  extracted. Uses previously compiled unique-marker cancellation.
+  Integrates finite rule bound, reachable_pumping, conditional
+  obstruction, trivial s0 and untyped observations, negative membership,
+  and strong/very-weak strict language class inclusion for k>=1.
+- Paper09.StrictKernelAudit: eight independent axiom checks of
+  previously compiled kernel separation and positive context grammar.
+  Workflow uses this before checking StrictContextSeparation.
+- Audit imports the new separation and independent audit.
+
+Next: verify repaired pumping and new context proof, inspect independent
+kernel/positive context axiom logs. Remaining major work: weak-FCP
+nonmonotonicity, ideal restriction and learner results. No manuscript
+edits or merge. Target TeX blob a2c2bde0 rechecked.
