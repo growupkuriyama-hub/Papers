@@ -1,3 +1,4 @@
+import KuriyamaMathlib.CFG.LeastSemantics
 import KuriyamaMathlib.Learning.DualCandidates
 import KuriyamaMathlib.Learning.SampleFactors
 
@@ -166,13 +167,17 @@ theorem dual_stage_stable_sound [DecidableEq α]
       obtain ⟨c,hc⟩ := hn
       exact hex v ⟨c.1,c.2,hv.1 c hc⟩
     obtain ⟨t,ht,hh⟩ := rhs_realizes_eventually_on_rhs (dualCategory L obs) E hm rhs hc w hw i
-    have hrt : R t A rhs := (hstableR t ht).symm ▸ hr
+    have hrt : R t A rhs := by
+      rw [show R t=R i from hstableR t ht]
+      exact hr
     exact hrt.2 hh
   · intro A hA w hw
     obtain ⟨c,hc⟩ := hA.1.1
     obtain ⟨t,ht⟩ := hex w ⟨c.1,c.2,hw.1 c hc⟩
     let j := max t i
-    have hAj : A ∈ I j := (hstableI j (Nat.le_max_right t i)).symm ▸ hA
+    have hAj : A ∈ I j := by
+      rw [show I j=I i from hstableI j (Nat.le_max_right t i)]
+      exact hA
     exact hAj.2 ⟨hm (Nat.le_max_left t i) ht,hw⟩
 
 end KuriyamaMathlib
