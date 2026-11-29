@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.StrictKernelWitness
 import KuriyamaMathlib.Paper09.FrameTotalSquared
 import KuriyamaMathlib.Paper09.FrameTotalLowerBound
 import KuriyamaMathlib.Paper09.PresentationAudit
@@ -201,3 +202,7 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.BracketedDoubling.untyped_frame_total_length_squared
 #print axioms KuriyamaMathlib.BracketedDoubling.frame_total_length_squared
 #print axioms KuriyamaMathlib.BracketedDoubling.untyped_frame_total_length_squared
+
+#check KuriyamaMathlib.KernelWitness.no_veryWeakKernel
+#check KuriyamaMathlib.KernelWitness.LK_not_fine_veryWeak
+#print axioms KuriyamaMathlib.KernelWitness.LK_not_fine_veryWeak
