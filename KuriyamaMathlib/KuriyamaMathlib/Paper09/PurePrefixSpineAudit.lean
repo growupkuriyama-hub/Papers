@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPContextExclusion
 import KuriyamaMathlib.Families.WeakFCPImbalance
 import KuriyamaMathlib.Families.WeakFCPNestedMirror
 import KuriyamaMathlib.Families.WeakFCPDoubleSpine
@@ -33,3 +34,10 @@ import KuriyamaMathlib.CFG.PurePrefixSpine
 #print axioms KuriyamaMathlib.WeakFCPWitness.pump_count_left
 #print axioms KuriyamaMathlib.WeakFCPWitness.pump_right_length
 #print axioms KuriyamaMathlib.WeakFCPWitness.ky_imbalance_of_loops
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.hash_initial_block
+#print axioms KuriyamaMathlib.WeakFCPWitness.nonempty_V0_suffix_L123
+#print axioms KuriyamaMathlib.WeakFCPWitness.L2_initial_inequality
+#print axioms KuriyamaMathlib.WeakFCPWitness.L3_initial_inequality
+#print axioms KuriyamaMathlib.WeakFCPWitness.completion_a_heavy
+#print axioms KuriyamaMathlib.WeakFCPWitness.completion_b_heavy
