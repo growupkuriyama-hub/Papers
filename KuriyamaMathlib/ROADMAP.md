@@ -550,3 +550,39 @@ and strict-kernel closure/grammar integration; specialize reachable
 pumping to the c/d witness of prop:strict-context; weak FCP
 nonmonotonicity, ideal restriction and learner results.
 No manuscript edits or merge. TeX blob a2c2bde0 rechecked.
+
+## 09 phase 17 (2026-11-29)
+
+Run 46231010080 (112), job 141246565863: all four independent
+audits succeeded. WitnessCoreAudit inspected: path_mixing,
+crossingRule_exists, CrossingWitness.mix, markedPath_crossing_collision,
+no_veryWeakKernel and LK_not_fine_veryWeak have only the standard Lean
+axiom dependencies (propext, Classical.choice, Quot.sound).
+StrictKernelClosures compiled, including singleton_z_closure and
+singleton_y_closure. No independent axiom audit of these two identities
+yet. FrameTotalLowerBound had a single remaining word-definition
+unfolding error. StrictKernelGrammar had three replicate simplification
+errors. Fixed in b8c9e30 and 648f6eb; new CI pending.
+
+New sources, not yet verified:
+- Paper09.StrictContextGrammar: exact manuscript alphabet a,b,c,d,
+  LC={a^m c b^(2m)}, LD={a^m d b^n | n<=m<=2n}, L=LC union LD;
+  exact five-rule grammar, both initials, yields, surjective mark-c
+  typing, strong and very weak singleton frame membership. Uses
+  arithmetic completeness induction on n for the d branch.
+- CFG.ClosedContextPumping: genuine local contexts preserve arbitrary
+  GrammarClosed families; iteration pumps an enlarged SPP category.
+- Paper09.StrictContextObstruction: replicate splitting, c-context
+  shape, exact d-block membership, pump-word formula; finite-frame
+  obstruction CONDITIONAL on a structured pump with outer a/b blocks,
+  positive loop a^i / b^(2i), and bottom a^m c b^n. Uses finite maximum
+  frame length and a^3k d b^2k to violate the target after pumping.
+  Extraction of this structured pump from reachable_pumping remains
+  to be formalized, as does final language-class nonmembership and
+  strictness. No claim of completed negative strict-context proof.
+- Independent CI step for strict-context witness added.
+
+Next: inspect new runs, finish frame-total and kernel witness audit,
+verify ReachablePumping and structured pump extraction, then ideal
+restriction, weak-FCP nonmonotonicity and learner results. No manuscript
+edits or merge. Target TeX blob a2c2bde0 rechecked.
