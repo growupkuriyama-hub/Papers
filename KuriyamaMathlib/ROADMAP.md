@@ -731,3 +731,40 @@ and dual refutation, weak-FCP nonmonotonicity (external KY2017
 results/Ogden), supplementary examples. No manuscript edits or
 merge. Target TeX blob a2c2bde0 checked for lem:rec-kernel,
 cor:rec-data, cor:primal-data, prop:dual-refutation and prop:learners.
+
+## 09 phase 22 (2026-11-29)
+
+Run 46236213932 (#142), job 141262711476, passed all previous
+independent audits, then failed at SampleFactors.lean:129. All
+earlier lemmas in that file elaborated; the quadratic sample
+cardinality proof had a mismatch between unfolded goal and folded
+hypotheses in arithmetic. Fixed via explicit change in 9a3762f.
+Run 46239266762 (#143) is in progress. Downstream reconstruction
+and primal bound have not yet been compiled. Last known full green:
+efe2468 / run 46234973362.
+
+New proof sources, pending CI:
+- Learning.StableSoundness: FactorsOf and ContextsOf; nonempty
+  frame/kernel implies semantic values in the exhaustible test
+  domain; rhs_realizes_eventually for simultaneous finite RHS
+  choices; stable_reset_coverage; spp_of_target_tests; stable
+  dual/primal soundness for fixed output grammar with exhaustive
+  monotone tests and target coverage. Primal proof recovers both
+  untyped and typed SPP via the audited reduction. These are
+  semantic stable-stage theorems with explicit test and reset
+  hypotheses, not an executable learner or proof that the
+  algorithm's reset implementation meets those hypotheses.
+- Learning.DualRefutation: exact binary-word deleted membership
+  criterion, local invalid candidate witnesses (untyped and
+  mark-typed), rejection forces cleanWord n into E, finite sample
+  factor membership gives an actual datum of length >= 3*2^n-2.
+  Here n denotes child height (paper n-1). Exact candidate
+  availability at last reset and root frame identities for all
+  three cases remain; this is not yet full prop:dual-refutation.
+- LearningAudit extended with eight checks. No manuscript edits
+  or merge. TeX blob a2c2bde0 checked for prop:learners and
+  learner definition; prior dual-refutation extract remains current.
+
+Next: fix CI for all Learning modules; bridge to actual reset
+candidate sets and full start-symbol reconstruction; weak-FCP
+nonmonotonicity and external KY2017/Ogden results remain.
