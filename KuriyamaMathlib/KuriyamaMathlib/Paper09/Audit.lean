@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.MarkedKernelUpperBound
 import KuriyamaMathlib.Paper09.MarkedPresentation
 import KuriyamaMathlib.Families.MarkedRuleCount
 import KuriyamaMathlib.Families.MarkSemigroup
@@ -104,3 +105,17 @@ Only the following components are represented, not the entire paper. -/
 
 #check KuriyamaMathlib.BracketedDoubling.markedGrammar_frame_presentation
 #print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_frame_presentation
+
+#check KuriyamaMathlib.BracketedDoubling.Tree.prefix_rigid
+#check KuriyamaMathlib.BracketedDoubling.Tree.locate_slot
+#check KuriyamaMathlib.BracketedDoubling.fullLanguage_replace
+#check KuriyamaMathlib.BracketedDoubling.fullLanguage_singleton_kernel
+#check KuriyamaMathlib.BracketedDoubling.clean_singleton_deleted_closure
+#check KuriyamaMathlib.BracketedDoubling.marked_singleton_deleted_closure
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_kernel
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_untyped_kernel_spp
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_word_length
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.locate_slot
+#print axioms KuriyamaMathlib.BracketedDoubling.fullLanguage_replace
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_untyped_kernel_spp
