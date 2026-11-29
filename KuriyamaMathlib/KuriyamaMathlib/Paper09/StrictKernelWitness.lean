@@ -214,7 +214,7 @@ theorem no_veryWeakKernel [Fintype N]
     have hC := typedClosure_extensive (grammarLanguage R I) (↑(K S))
       indicatorTyping.eval (τ S) (hHom S) hE
     rw [← he S] at hC
-    have hEL := ((spp_iff R I X).mp hX).2 S hS e hC
+    have hEL := ((spp_iff R I X).mp hX).2 S hS hC
     rw [hL] at hEL
     rw [ht] at hT
     exact LK_plain_subset_P ⟨hEL,hT⟩
