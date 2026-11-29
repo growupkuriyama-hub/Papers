@@ -98,4 +98,32 @@ theorem left_mirror_weight_bound {N : Type*} [Fintype N]
   simp only [List.count_append] at h hbase
   omega
 
+/-- Symmetric bound for an occurrence strictly to the right of dollar.
+Only yields over V0 are needed, since pumping down preserves that alphabet. -/
+theorem right_mirror_weight_bound {N : Type*} [Fintype N]
+    (R : MixedRules N Letter) (I : Set N) (hL : grammarLanguage R I=Lprime)
+    (ρ : Nat) (hρ : ∀ A rhs, R A rhs → rhs.length≤ρ)
+    (A : N) (u p q w : Word Letter) (hu : u∈V) (hp : p∈V0) (hq : q∈V0)
+    (reach : ReachingContext R I A (u++[dollar]++p) q)
+    (hw : w∈LeastClosedLanguage R A) (hV : w∈V0)
+    (s : Letter) (hs : s≠hash) :
+    w.count s≤(max ρ 1)^(Fintype.card N) := by
+  have hinv : ∀ x∈LeastClosedLanguage R A, x∈V0 →
+      u.count s=(p++x++q).count s := by
+    intro x hx hv
+    have hm := reaching_context_sound R I _ (leastClosed_spp R I) reach x hx
+    rw [hL] at hm
+    exact mirror_count s hs u _ hu (V0_append _ _ (V0_append _ _ hp hv) hq)
+      (by simpa only [List.append_assoc] using hm)
+  have hbase := hinv w hw hV
+  rw [← letterWeight_count s w]
+  apply weight_bound_of_restricted_invariant R A ρ hρ (letterWeight s)
+    (letterWeight_le_one s) (fun x => x=Letter.a ∨ x=Letter.b)
+    (w.count s) _ w hw hV
+  intro x hx hVx
+  rw [letterWeight_count]
+  have h := hinv x hx hVx
+  simp only [List.count_append] at h hbase
+  omega
+
 end KuriyamaMathlib.WeakFCPWitness
