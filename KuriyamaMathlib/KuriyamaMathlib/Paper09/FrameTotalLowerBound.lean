@@ -88,7 +88,7 @@ theorem frame_production_lower_bound (R : MixedRules N Letter) (I : Set N)
     apply crossingRule_exists R I _ _ _ hmark
     rw [hL]
     have hm := markedPathWord_mem j p.val
-    simpa only [hdepth p] using hm
+    simpa only [hdepth p,markedPathWord] using hm
   let W := fun p : B => Classical.choice (hex p)
   have hsuffix : ∀ p : B, (W p).q.length ≤ ell := by
     intro p
