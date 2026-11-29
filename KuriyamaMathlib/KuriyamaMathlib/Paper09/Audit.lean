@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Families.FrameCFG
+import KuriyamaMathlib.Paper09.TotalKernelLength
 import KuriyamaMathlib.Paper09.MarkedKernelUpperBound
 import KuriyamaMathlib.Paper09.MarkedPresentation
 import KuriyamaMathlib.Families.MarkedRuleCount
@@ -119,3 +121,18 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.fullLanguage_replace
 #print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_kernel
 #print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_untyped_kernel_spp
+
+#check KuriyamaMathlib.general_kernel_production_budget
+#check KuriyamaMathlib.general_kernel_total_length
+#check KuriyamaMathlib.deleted_kernel_total_length
+#check KuriyamaMathlib.deleted_typed_kernel_total_length
+#print axioms KuriyamaMathlib.general_kernel_production_budget
+#print axioms KuriyamaMathlib.deleted_typed_kernel_total_length
+#check KuriyamaMathlib.BracketedDoubling.FirstMarkTemplate.sound
+#check KuriyamaMathlib.BracketedDoubling.Tree.firstMark_template
+#check KuriyamaMathlib.BracketedDoubling.frameRules_initial_language
+#check KuriyamaMathlib.BracketedDoubling.frameRules_singleton_frame
+#check KuriyamaMathlib.BracketedDoubling.frameNT_card
+#check KuriyamaMathlib.BracketedDoubling.frameRules_rhs_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_singleton_frame
