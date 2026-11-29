@@ -79,7 +79,7 @@ theorem c_loop_shape (p q l r y : Word Letter) (m : Nat)
       obtain ⟨_,hb⟩ := unique_marker_cut hh
         (by simp [apow,List.mem_replicate]) (by simp [bpow,List.mem_replicate])
       obtain ⟨_,hl,hr₀⟩ := replicate3_split b v l (y++r++q) (2*m)
-        (by simpa only [List.append_assoc] using hb)
+        (by simpa only [List.append_assoc,bpow] using hb)
       obtain ⟨_,hr,_⟩ := replicate3_split b y r q (y++r++q).length hr₀
       have hh : l.count a=0 ∧ r.count a=0 ∧ l.count b=l.length ∧ r.count b=r.length := by
         constructor
@@ -101,7 +101,7 @@ theorem c_loop_shape (p q l r y : Word Letter) (m : Nat)
       obtain ⟨ha,_⟩ := unique_marker_cut hh
         (by simp [apow,List.mem_replicate]) (by simp [bpow,List.mem_replicate])
       obtain ⟨_,hl,hr₀⟩ := replicate3_split a p l (y++r++u) m
-        (by simpa only [List.append_assoc] using ha)
+        (by simpa only [List.append_assoc,apow] using ha)
       obtain ⟨_,hr,_⟩ := replicate3_split a y r u (y++r++u).length hr₀
       have hh : l.count b=0 ∧ r.count b=0 ∧ l.count a=l.length ∧ r.count a=r.length := by
         constructor
