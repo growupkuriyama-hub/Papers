@@ -29,14 +29,12 @@ theorem cleanTail_length (k : Nat) : (cleanTail k).length = k + 4 := by
   | zero => rfl
   | succ k ih =>
     simp only [cleanTail, List.length_append, List.length_singleton, ih]
-    omega
 
 theorem markedTail_length (k : Nat) : (markedTail k).length = k + 3 := by
   induction k with
   | zero => rfl
   | succ k ih =>
     simp only [markedTail, List.length_append, List.length_singleton, ih]
-    omega
 
 theorem cleanWord_rightSplit (k : Nat) :
     cleanWord (k + 1) = rightPrefix k ++ cleanTail k := by
