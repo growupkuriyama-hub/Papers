@@ -1866,3 +1866,53 @@ no merge of PR #186. Next: inspect latest early audits, fix
 actual errors in CategoryCore/Imbalance and final assembly,
 inspect the unconditional theorem's axiom list and full build.
 Positive witness grammar/closure and Algorithm 3 remain.
+
+## 09 phase 48 (2026-11-30 JST)
+
+Resumed at c87132c. Current main 9e0c76125aa56f4e0d3a1485522cf9c74402c7d3
+records separate reverse-gap exploration, no manuscript change;
+English TeX blob remains 976cd9e52fedfeac0ad1934bb930a8a9c0fa79e6.
+Read current appendix (a), table tab:weak-spp and KY2017
+Lemma 8/12 directly (project reader 04, PDF pp.125–127).
+
+CI #289 and #291 still running at last check; both failed
+the independent CategoryShapeCoreAudit, #291 also failed the
+aggregate negative audit. GitHub job logs on unfinished jobs
+returned BlobNotFound (404); detailed new errors not yet accessible.
+No new negative theorem verification claimed; last fully green
+baseline #243. Last known successful SpineBoundary and DoubleSpine
+compilation #288.
+
+Started independent positive direction, exact original grammar:
+- WeakFCPPositiveGrammar (239c383): twelve nonterminals,
+  all productions of KY2017 Lemmas 8/12 with S1 -> @,
+  initial set {S1,S2,S3,S45}, intended yield sets for each
+  and exact frame sets of the current manuscript table.
+  FiniteRulePresentation, at most two frames and union of
+  intended initial yields = Lplus; actual grammar equality
+  is a separate obligation.
+- WeakFCPPositiveMirror (a4fcdd1): candidate exact S1 yield
+  L1 union L1at, soundness via closed family and completeness
+  via induction over arbitrary V prefix.
+- CFG.UniformWrapping (c269637): exact least-closed yield
+  for one nonterminal with epsilon base and single terminal
+  wrapping production in arbitrary CFG.
+- WeakFCPPositiveBlocks (f9cc474, d35bc7f): candidate exact
+  H,E,C,J yields by uniform wrapping. These plus S1 give
+  five of twelve actual yield equality proof scripts;
+  Q,F,S2,S3,T,U,S45 still outstanding.
+- WeakFCPPositiveAudit (8c2a0b3, 47677dd), eleven axiom
+  checks, integrated into Paper09.Audit (24adce6).
+- Workflow (96f4698) adds separate short focused job
+  weak-fcp-focused, checking conditional category core,
+  complete negative direction and positive witness
+  independently after cache setup. Full build job and
+  all existing guards unchanged. First run #295
+  (46298690569) in progress; later positive block commits
+  require a newer run. No local Lean executable.
+All new positive proofs pending CI, no project axioms
+or placeholder proofs authored. No change to TeX/main or
+merge of PR #186. Next: obtain focused job logs, fix
+actual negative and positive errors, check axiom lists.
+Finish all actual yield equalities, frame closure identities,
+coarse product typing, Algorithm 3.
