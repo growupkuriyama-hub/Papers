@@ -58,18 +58,6 @@ theorem pure_V0 (s : Letter) (hs : s=a ∨ s=b)
   rw [hw t ht]
   exact hs
 
-/-- The witness retains the dollar yield and two contexts whose
-first hash-delimited blocks impose opposite inequalities. -/
-def KYImbalanceWitness {N : Type*} (R : MixedRules N Letter) (I : Set N) : Prop :=
-  ∃ (D : N) (x y : Word Letter),
-    x∈V ∧ y∈V0 ∧ x++[dollar]++y∈LeastClosedLanguage R D ∧
-    (∃ (w z : Word Letter) (m : Nat),
-      w∈V0 ∧ z∈V0 ∧ z≠[] ∧ w.count b < w.count a ∧
-      ReachingContext R I D (w++[hash]++powWord a m) z) ∧
-    (∃ (w z : Word Letter) (m : Nat),
-      w∈V0 ∧ z∈V0 ∧ z≠[] ∧ w.count a < w.count b ∧
-      ReachingContext R I D (w++[hash]++powWord a m) z)
-
 theorem ky_imbalance_of_loops {N : Type*} (R : MixedRules N Letter)
     (I : Set N) (H : KYLoopWitness R I) : KYImbalanceWitness R I := by
   obtain ⟨A,B,D,p,q,l,r,s,t,u,v,g,h,x,y,ho,hl,hm,hu,hinner,
@@ -116,13 +104,12 @@ theorem ky_imbalance_of_loops {N : Type*} (R : MixedRules N Letter)
     intro i j
     simp only [W,List.count_append,pump_count_left,pure_count_self a l hlpure,
       pure_count_other b a (by decide) u hupure,pow_count_other a b (by decide) gb,
-      Nat.mul_zero,Nat.add_zero]
-    omega
+      Nat.mul_zero,Nat.add_zero] <;> omega
   have hB : ∀ i j, (W i j).count b = s.count b + j*u.length+gb := by
     intro i j
     simp only [W,List.count_append,pump_count_left,pure_count_other a b (by decide) p hp,
       pure_count_other a b (by decide) l hlpure,pure_count_self b u hupure,
-      pow_count_same b gb,Nat.mul_zero,Nat.zero_add]
+      pow_count_same b gb,Nat.mul_zero,Nat.zero_add] <;> omega
   let i := s.count b + u.length + gb + 1
   let j := p.count a + l.length + s.count a + 1
   have hi : 0<i := by dsimp [i]; omega
