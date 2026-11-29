@@ -1,0 +1,7 @@
+import KuriyamaMathlib.Families.WeakFCPMirrorInvariant
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.letterWeight_count
+#print axioms KuriyamaMathlib.WeakFCPWitness.eraseHash_count
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_count
+#print axioms KuriyamaMathlib.WeakFCPWitness.left_mirror_weight_bound
