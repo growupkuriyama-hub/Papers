@@ -88,4 +88,42 @@ theorem bounded_spine_drop_prefix (R : MixedRules N α) (m s : α)
       · rw [← hinner]
         exact inner
 
+
+/-- Extract two ordered pure-block loops from one bounded marker spine.
+The intermediate context descends through the residue of the first
+block and at most cap letters of the second block. The second pump
+is taken from the retained original inner spine. -/
+theorem two_pure_prefix_spine_pumps [Fintype N]
+    (R : MixedRules N α) (I : Set N) (m s t : α)
+    (weight : α → Nat) (hs : weight s = 1) (ht : weight t = 1)
+    (cap : Nat) (A : N) (n k : Nat) (tail v : Word α)
+    (hA : A∈I)
+    (h : BoundedMarkerSpine R m weight cap A
+      (List.replicate n s ++ (List.replicate k t ++ tail)) v)
+    (hn : (Fintype.card N+1)*cap < n)
+    (hk : (Fintype.card N+1)*cap + cap < k) :
+    ∃ E p q l r (rem : Nat) y B (lost : Nat) qB yB,
+      ReachingContext R I E p q ∧ LocalContext R E E l r ∧
+      0 < wordWeight weight l ∧ PureWord s p ∧ PureWord s l ∧
+      0 < rem ∧ lost ≤ cap ∧
+      LocalContext R E B (List.replicate rem s ++ List.replicate lost t) qB ∧
+      PurePrefixSpinePump R {B} m t weight cap
+        (List.replicate (k-lost) t ++ tail) yB tail ∧
+      List.replicate n s ++ (List.replicate k t ++ tail) =
+        p ++ l ++ (List.replicate rem s ++ (List.replicate k t ++ tail)) ∧
+      v = y ++ r ++ q ∧ y = yB ++ qB := by
+  obtain ⟨E,p,q,l,r,x,y,hreach,hloop,hpos,hp,hl,hspine,
+    ⟨rem,hrem,hx⟩,hu,hv⟩ :=
+    pure_prefix_spine_pump R I m s weight hs cap A n
+      (List.replicate k t ++ tail) v hA h hn
+  obtain ⟨B,lost,qB,yB,hlost,_,hlocal,hinner,hy⟩ :=
+    bounded_spine_drop_prefix R m t weight ht cap hspine
+      (List.replicate rem s) tail k hx (by omega)
+  have hsecond := pure_prefix_spine_pump R ({B}:Set N) m t weight ht cap B
+    (k-lost) tail yB (by simp) hinner (by omega)
+  refine ⟨E,p,q,l,r,rem,y,B,lost,qB,yB,hreach,hloop,hpos,hp,hl,
+    hrem,hlost,hlocal,hsecond,?_,hv,hy⟩
+  rw [← hx]
+  exact hu
+
 end KuriyamaMathlib
