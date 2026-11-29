@@ -87,13 +87,13 @@ theorem TreeSlot.plug {n j : Nat} {p q : Word Letter} (h : TreeSlot n j p q)
   induction h with
   | root n => exact ⟨t,by simp⟩
   | unary h ih =>
-    obtain ⟨s,hs⟩ := ih
+    obtain ⟨s,hs⟩ := ih t
     exact ⟨Tree.unary s,by simp [Tree.serialize,hs,List.append_assoc]⟩
   | left r h ih =>
-    obtain ⟨s,hs⟩ := ih
+    obtain ⟨s,hs⟩ := ih t
     exact ⟨Tree.binary s r,by simp [Tree.serialize,hs,List.append_assoc]⟩
   | right l h ih =>
-    obtain ⟨s,hs⟩ := ih
+    obtain ⟨s,hs⟩ := ih t
     exact ⟨Tree.binary l s,by simp [Tree.serialize,hs,List.append_assoc]⟩
 
 /-- If a tree word starts within another tree word (not its continuation),
@@ -126,8 +126,12 @@ theorem Tree.locate_slot {n : Nat} (t : Tree n) :
     | cons a p =>
       rw [Tree.serialize_unary_tail] at h
       simp only [List.cons_append] at h
-      obtain ⟨ha,h⟩ := List.cons.inj h
+      have hh := List.cons.inj h
+      have ha := hh.1
+      have ht := hh.2
+      clear h hh
       subst a
+      have h := ht
       by_cases hlt : p.length < t.serialize.length
       · obtain ⟨q₀,hs,hq⟩ := ih s p q (unaryClose :: tail) h hlt
         exact ⟨q₀ ++ [unaryClose],TreeSlot.unary hs,
@@ -156,8 +160,12 @@ theorem Tree.locate_slot {n : Nat} (t : Tree n) :
     | cons a p =>
       rw [Tree.serialize_binary_tail] at h
       simp only [List.cons_append] at h
-      obtain ⟨ha,h⟩ := List.cons.inj h
+      have hh := List.cons.inj h
+      have ha := hh.1
+      have ht := hh.2
+      clear h hh
       subst a
+      have h := ht
       by_cases hlt : p.length < l.serialize.length
       · obtain ⟨q₀,hs,hq⟩ := ihl s p q (r.serialize ++ binaryClose :: tail) h hlt
         exact ⟨q₀ ++ r.serialize ++ [binaryClose],TreeSlot.left r hs,
