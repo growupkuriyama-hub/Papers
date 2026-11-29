@@ -922,3 +922,47 @@ modules, then compose stable-stage soundness with typed/untyped
 dual_stage_bound and address finite label subtype. Primal concrete
 candidate/reset connection, weak-FCP appendix (KY2017/Ogden), and
 Algorithm 3 extension remain. No manuscript edits or merge.
+
+## 09 phase 27 (2026-11-29)
+
+Run 46241229066 (#165) passed all independent audits, LearningAudit
+and full 09 audit. At the earlier check the final library/guard steps
+were still in progress. Run 46241543451 (#168), job 141279244948,
+confirmed DualStageBound compiled, including both typed/untyped
+stage-local data bounds. Only DualStableStage failed: missing
+leastClosed_closed import and two casts across local aliases
+R and I. Fixed in a27e65a (explicit LeastSemantics import and
+rewrites through local alias equalities). New CI required.
+Independent DualStageAudit (5541456, workflow 75ac797) audits
+seven compiled stage-local results, separately from the new
+stability and recurrence modules.
+
+New source (pending CI):
+- Learning.DualConvergence (4989aeb): noncomputable recursive
+  reset sample, retaining the previous reset iff new data are
+  included in the previous grammar language; initial reset D 0.
+  Stage predicates use current test factors and retained reset
+  sample. Proves reset-on-failure, reset sample inclusion, and
+  stable soundness by the previously authored DualStableStage.
+  Derives reset nonemptiness for M_(n+1) from observed binary
+  tuple provenance rather than assuming it. Typed/untyped
+  dual_convergence_bound remove semantic closedness and exact
+  language equality as explicit assumptions, assuming stabilization
+  of rule and initial predicates and monotone exhaustive positive
+  data. This is a relational/noncomputable model, not executable
+  membership-query code. Ambient label representation and equality
+  of rule/initial predicates rather than whole finite grammar
+  records are intentional; finite subtype bridge remains.
+  Stage zero is normalized to an initial reset; epsilon is always
+  in the factor test set, agreeing with Sub(D) for nonempty D.
+  No eventual convergence claimed. Child height n = paper n-1.
+- LearningAudit imports DualConvergence and adds six checks
+  (861239f).
+- Reopened exact TeX blob a2c2bde0, learner definitions lines
+  390--485 and prop:dual-refutation 1033--1071. No manuscript
+  edits or merge.
+
+Next: recover CI, finish existing proof errors and axiom logs.
+Then finite candidate bridge, concrete primal candidate/reset
+model, and weak-FCP appendix (KY2017/Ogden). Algorithm 3 extension
+still unverified.
