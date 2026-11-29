@@ -126,7 +126,7 @@ theorem gen_neg_extra (q : Nat) {x : Word Letter}
     have h := derive_wrap rules .neg .neg [] [b] (x++bpow q)
       (by simp [rules,signRules]) ih
     have he : bpow q++[b]=bpow (q+1) := by
-      simpa only [bpow] using (replicate_add' b q 1).symm
+      simpa [bpow] using (replicate_add' b q 1).symm
     simpa only [List.nil_append,List.append_assoc,he] using h
 
 theorem gen_pair (A : Sign) (k : Nat) {x : Word Letter}
@@ -139,7 +139,7 @@ theorem gen_pair (A : Sign) (k : Nat) {x : Word Letter}
     have h := derive_wrap rules A A [a] [b] (apow k++x++bpow k) hr ih
     have hleft : [a]++apow k=apow (k+1) := by rfl
     have hright : bpow k++[b]=bpow (k+1) := by
-      simpa only [bpow] using (replicate_add' b k 1).symm
+      simpa [bpow] using (replicate_add' b k 1).symm
     have he : [a]++(apow k++x++bpow k)++[b] =
         apow (k+1)++x++bpow (k+1) := by
       calc
@@ -157,8 +157,9 @@ theorem family_subset_yield (A : Sign) : family A ⊆ LeastClosedLanguage rules 
     · have h := gen_pair .pos n (gen_pos_extra (m-n-1) gen_pos_a)
       have he : apow n++(apow (m-n-1)++[a])++bpow n=block m n := by
         have h₁ : apow (m-n-1)++[a]=apow (m-n) := by
-          rw [show m-n=(m-n-1)+1 by omega]
-          simpa only [apow] using (replicate_add' a (m-n-1) 1).symm
+          have he := (replicate_add' a (m-n-1) 1).symm
+          have hn : m-n-1+1=m-n := by omega
+          simpa [apow,hn] using he
         rw [h₁]
         unfold block apow
         rw [← replicate_add',show n+(m-n)=m by omega]
