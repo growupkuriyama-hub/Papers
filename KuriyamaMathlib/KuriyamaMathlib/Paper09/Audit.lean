@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.StrictContextObstruction
 import KuriyamaMathlib.CFG.ReachablePumping
 import KuriyamaMathlib.Paper09.StrictKernelGrammar
 import KuriyamaMathlib.Paper09.StrictKernelClosures
@@ -232,3 +233,10 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.ReachablePump.pumped
 #print axioms KuriyamaMathlib.reachable_pumping
 #print axioms KuriyamaMathlib.ReachablePump.pumped
+
+#check KuriyamaMathlib.ContextWitness.L_fine_strong
+#check KuriyamaMathlib.ContextWitness.L_fine_veryWeak
+#check KuriyamaMathlib.closed_context_pump
+#check KuriyamaMathlib.ContextWitness.no_frame_family_of_structured_pump
+#print axioms KuriyamaMathlib.ContextWitness.L_fine_strong
+#print axioms KuriyamaMathlib.ContextWitness.no_frame_family_of_structured_pump
