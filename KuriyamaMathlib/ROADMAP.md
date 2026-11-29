@@ -1172,3 +1172,53 @@ Lemma 13 proof and implement its language-specific obstruction,
 then the positive weak-FCP grammar/closure identities. Do not
 claim the appendix or full Ogden theorem proved merely from the
 letter-weighted code. The Algorithm 3 extension is still open.
+
+## 09 phase 33 (2026-11-29)
+
+Run #191 (46249528804, job 141304334531) fully green,
+including integrated 09 audit, full library build and textual
+guard. New known-good baseline includes finite dual/primal
+presentations and sharper primal data bound. Verified logs for
+finiteDual_yield/language/spp, finiteDual_typed, finiteDual_presentation,
+primalStage_presentation, and both sharp bounds: standard axioms
+only (propext, Classical.choice, Quot.sound or subsets).
+Run #197 (46250229765, job 141306555119) failed on the unresolved
+existential cost witness in WeightedDerivation line 121.
+Explicit composed cost supplied in 4c0d39c. WeightedHistory
+and WeightedOgden not yet compiled in that run.
+
+Reopened KY2017 primary text in Project reader 04, pp.117--128
+(author manuscript pp.1--12), especially Lemma 7 and footnote 3
+(pp.8--9) and Lemma 13 (p.11). The proof marks three distinct
+blocks of a^p b^p # a^p $ a^p b^p a^p in succession. Merely
+weighting a or b uniformly is not sufficient to reproduce the
+chosen nested decomposition. Need prove nested loop extraction,
+shape constraints from mirror language and subsequent exclusion
+of large c^i d^i e^i blocks. The finite-frame argument is separate.
+
+New proof sources pending CI:
+- CFG.PositionOgden (febd28a): terminal alphabet alpha x Bool;
+  taggedRules erase tags on RHS, same NTs and RHS budget.
+  Lift and erase cost-indexed derivations, exact yield/language
+  equivalence, erase reaching contexts. position_ogden gives
+  arbitrary Boolean-marked positions, positive marks on pumped
+  pieces, bounded marks in whole pump region, genuine projected
+  repeated category and all pumped yields. This supplies the
+  standard marked-word form, conditional on successful CI;
+  the specific triple nesting required by KY is not yet proved.
+- Distribution.FiniteFrameObstruction (652bce3): if every
+  individual frame accepts a tail of z_n, every finite frame
+  family accepts some common tail. If full closure eventually
+  excludes z_n and its observer type matches, no finite typed
+  frame characterization exists. Generic closure extension
+  agreement when old words agree and both frame sets are
+  restricted to old contexts. Hypotheses must still be proved
+  for the concrete KY witness.
+- Paper09.PositionOgdenAudit (54b290e), integration (b96cbd8),
+  separate CI step (1576361): eight axiom checks.
+- No manuscript edits or merge.
+
+Next: check weighted and position CI errors, establish the
+nested KY loops and language-specific frame obstruction, then
+positive grammar/closure identities and typed refinement.
+Algorithm 3 extension remains unverified.
