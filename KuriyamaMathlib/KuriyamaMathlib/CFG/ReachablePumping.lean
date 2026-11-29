@@ -149,7 +149,7 @@ theorem reachable_pumping [Fintype N]
   obtain ⟨k,d,hmin⟩ := minimum_node_cost R A w hw
   have h := long_derivation_pump R I ρ hρ A hA (Fintype.card N) A [] [] w 0 k ∅
     (by simp) CostContext.root (ancestorHistory_empty R A) d hlen
-    (fun j hj => by simpa using hmin j (by simpa using hj))
+    (fun j hj => by simpa using hmin j (by simpa [NodeCost] using hj))
   simpa using h
 
 end KuriyamaMathlib
