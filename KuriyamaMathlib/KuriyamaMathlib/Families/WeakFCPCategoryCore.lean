@@ -129,7 +129,7 @@ theorem protected_count (p x q : Word Letter) (s : Letter)
   calc
     (p++x++q).count s = (p++x).count s + q.count s := by rw [List.count_append]
     _ = p.count s + x.count s + q.count s := by rw [List.count_append]
-    _ = x.count s := by rw [V_count_zero hp s ha hb hh,V0_count_zero hq s ha hb]; simp
+    _ = x.count s := by rw [V_count_zero hp s ha hb hh,V0_count_zero hq s ha hb] <;> simp
 
 theorem category_shape_of_imbalance {N : Type*} (R : MixedRules N Letter)
     (I : Set N) (hL : grammarLanguage R I=Lprime) (H : KYImbalanceWitness R I) :
@@ -155,10 +155,10 @@ theorem category_shape_of_imbalance {N : Type*} (R : MixedRules N Letter)
         have hzD := dollar_free_V0 _ hz'
         have hvD : dollar∈v := by
           change dollar∈(w'++[hash]++powWord a m')++v++z' at hd
-          simp only [List.mem_append] at hd
-          rcases hd with (h | h) | h
-          · exact False.elim (hpD h)
-          · exact h
+          rcases List.mem_append.mp hd with h | h
+          · rcases List.mem_append.mp h with h | h
+            · exact False.elim (hpD h)
+            · exact h
           · exact False.elim (hzD h)
         exact False.elim (L2_no_dollar h2
           (List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inr hvD)))))
