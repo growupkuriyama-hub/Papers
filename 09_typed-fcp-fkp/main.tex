@@ -199,7 +199,9 @@ exemplar per nonterminal, of length at most $\max(3\cdot2^{n-1}-2,\,2n+1)$.
 Without the deletion there is no gap: $L_n$, the language of all such
 structures, has frame and exemplar presentations with $O(n)$ nonterminals,
 right-hand sides of length at most $4$ and witnesses of length $O(n)$
-(Proposition~\ref{prop:deletion-upper}(a)).  The
+(Proposition~\ref{prop:deletion-upper}(a)), nor with exactly one mark, where
+frames need $\rho+\ell\ge3\cdot2^{n-1}$ and exemplars $\kappa\ge3\cdot2^{n-1}$
+(Proposition~\ref{prop:culminative}).  The
 reason is \emph{capture} (Lemma~\ref{lem:capture}): in the marked word $RT$
 of Lemma~\ref{lem:one-word}, where $R$ is an unmarked prefix of $w^*_n$, the
 yield of every node lying inside $R$ must itself be an exemplar of the node's
@@ -923,6 +925,52 @@ refining $G_n$ by the length modulo $2$ gives a strong $1$-FKP grammar of
 size $O(n)$ with the kernels $u_i$ and $\Lfl u_{i-1}u_{i-1}\Rfl$.
 \end{remark}
 
+\begin{proposition}[an obligatory and culminative mark]\label{prop:culminative}
+Let $n\ge2$ and let $L^1_n$ ($P_i$) be the set of words of $L_n$ (of
+$L(G_n,E_i)$) with exactly one $\Lce$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Every exemplar presentation of $L^1_n$, untyped or typed, has
+$\kappa\ge3\cdot2^{n-1}$; every frame presentation, untyped or typed under an
+observer whose fibres $F_\mu$, $\mu\in\mathsf S$, are infinite (such as
+$s_U$), has $\rho+\ell\ge3\cdot2^{n-1}$, $\ell$ the maximal length of a context.
+\item Let $J_n$ have the nonterminals $(E_i,t)$, $t\in\{0,1\}$ the number of
+marks ($i<n$ if $t=0$, $1\le i\le n$ if $t=1$), the productions of $G_n$ between
+them that respect these numbers, and initial $(E_n,1)$.  Then
+$L(J_n)=L^1_n$, $J_n$ has $2n$ nonterminals, $4n-2$ productions and $\rho=4$,
+the strong $1$-FKP with the kernels $\{w^*_i\}$ and $\{\Lce w^*_{i-1}\Rce\}$,
+so $\kappa=3\cdot2^{n-1}$, and the strong $1$-FCP with contexts of length at
+most $3\cdot2^n-6$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) A word of $L^1_n$ is $w^*_n$ with the subtree of a node of depth $j<n$
+replaced by $\Lce w^*_{n-j-1}\Rce$, of length $3\cdot2^n-3\cdot2^{n-j-1}\ge
+3\cdot2^{n-1}$; Remark~\ref{rem:Ln-sU} gives the bound on $\kappa$.  For frames,
+take a node of a derivation tree with nonempty yield $y$ whose children have
+empty yields; so $|y|\le\rho$.  Its nonterminal $B$ has a reaching context, so
+$X_B$ is finite (Lemma~\ref{lem:reach}); as $y\in X_B=C_B\Lc\cap F_{\tau(B)}$
+($C_B\Lc$ if untyped) with $\tau(B)\ne\one$, $C_B$ contains some $(u,v)$, and
+$uyv\in L^1_n$ gives $\rho\ge|y|\ge3\cdot2^{n-1}-\ell$.
+(b) $L(J_n,(E_i,t))$ is $\{w^*_i\}$ or $P_i$.  First, if $(p,q)$ is the context
+of an $E_i$-node of a word of $L_n$ and $pyq\in L_n$, then $y\in L(G_n,E_i)$.
+Indeed, call the words of the sets $L(G_n,E_j)$ terms; a node with bracket
+$\Lfl$ ($\Lce$) contains two (one) terms.  The brackets of $p$, $q$ unmatched
+within them belong to the ancestors $\nu_1,\dots,\nu_d$ of the node, so those
+of $y$ unmatched within $y$ are $f$ closing ones and then $f$ opening ones.  If $f\ge1$, then in $pyq$ the term of
+$\nu_{d-f+1}$ inside $\nu_{d-f}$ (inside the whole word if $f=d$) is replaced by
+at least two terms, one ending and one beginning inside $y$, too many for
+the bracket.  So $y$ is one term with $n-i$ constructors above it.
+Now let $c_i$ ($c'_i$) be the context of an $E_i$-node of $\Lce w^*_{n-1}\Rce$
+(of $w^*_n$).  By the claim and the number of marks, $\{c_i\}\Lc=\{w^*_i\}$
+and $\{c'_i\}\Lc=P_i$; with $(\eps,\eps)$ for $(E_n,1)$ this is the strong
+$1$-FCP, and $|c'_1|=3\cdot2^n-6$.  Also $\{w^*_i\}\RL\subseteq\{c_i\}\Lc$; if
+$(p,q)\in\D(\Lce w^*_{i-1}\Rce)$ and $y\in P_i$, then $pyq\in L^1_n$ by
+Lemma~\ref{lem:nodes}, as $p,q$ are unmarked, so
+$P_i\subseteq\{\Lce w^*_{i-1}\Rce\}\RL\subseteq\{c'_i\}\Lc=P_i$ for $i<n$, and
+$\{\Lce w^*_{n-1}\Rce\}\RL=L^1_n$.
+\end{proof}
+
+
 %======================================================================
 \section{Consequences for learning algorithms}\label{sec:applications}
 
@@ -1608,7 +1656,9 @@ nominative requirement illustrate the mathematical notions; we make no
 empirical claim about natural languages, and the results are worst-case
 separations, not claims about every learner.  Obligatoriness is usually
 paired with culminativity, at most one primary stress \citep{hyman2006};
-the language with exactly one mark is not treated here.  The general lower bound
+with exactly one mark the gap disappears (Proposition~\ref{prop:culminative}),
+since the short frames $(\Lce^{k},\Rce^{k})$ of $M_n$ contain several marks, as
+multiple nominatives do \citep{kuno1973}.  The general lower bound
 requires a finite language and the capture condition~(\ref{eq:capture}),
 which Lemma~\ref{lem:one-word} gives for a deleted word $RT^\circ$ when some
 $RT\in L$, $T\ne T^\circ$, has $yT\in L\Rightarrow yT^\circ\in L$ for all $y$; for
