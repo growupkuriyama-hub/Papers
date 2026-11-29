@@ -1,6 +1,11 @@
+import KuriyamaMathlib.Families.WeakFCPMirrorLoop
 import KuriyamaMathlib.CFG.PurePrefixSpine
 
 #print axioms KuriyamaMathlib.pureWord_weight
 #print axioms KuriyamaMathlib.pure_prefix_cut
 #print axioms KuriyamaMathlib.pure_prefix_spine_repeat
 #print axioms KuriyamaMathlib.pure_prefix_spine_pump
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_count
+#print axioms KuriyamaMathlib.WeakFCPWitness.pureWord_eq_replicate
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_matching
