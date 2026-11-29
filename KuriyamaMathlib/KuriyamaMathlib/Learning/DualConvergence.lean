@@ -84,7 +84,7 @@ theorem dual_run_sound (D : Nat → Finset (Word α)) (L : Set (Word α))
 
 namespace BracketedDoubling
 
-theorem dual_run_reset_nonempty (D : Nat → Finset (Word Letter))
+theorem dual_run_reset_nonempty {M : Type} (D : Nat → Finset (Word Letter))
     (r k i n : Nat) (hn : 0 < n)
     (obs : Word Letter → M) (e : M) (mul : M → M → M)
     (hD : ∀ t, (↑(D t) : Set (Word Letter)) ⊆ deletedLanguage (n+1))
