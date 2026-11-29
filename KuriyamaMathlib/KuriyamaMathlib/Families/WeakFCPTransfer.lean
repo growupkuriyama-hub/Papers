@@ -93,6 +93,7 @@ theorem indicator_plain_nonempty (w : Word Letter) :
   cases w with
   | nil => simp [indicator]
   | cons a w =>
+    change indicator (a::w)=some false ↔ atSign ∉ (a::w) ∧ a::w ≠ []
     rw [← indicator_marked_iff (a::w)]
     cases h : indicator (a::w) with
     | none => simp [indicator] at h
