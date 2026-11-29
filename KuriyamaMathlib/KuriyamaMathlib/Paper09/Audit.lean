@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.WeakFCPFrameShapeAudit
 import KuriyamaMathlib.Paper09.WeakFCPDiagonalAudit
 import KuriyamaMathlib.Paper09.WeakFCPTransferAudit
 import KuriyamaMathlib.Paper09.NestedPumpingAudit
