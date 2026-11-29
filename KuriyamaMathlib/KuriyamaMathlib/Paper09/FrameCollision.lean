@@ -84,8 +84,7 @@ theorem CrossingWitness.mix {R : MixedRules N α} {I : Set N}
   have heq : P++V++Q' = w.p++(w.l++w.v₁++(w'.v₂++w'.r))++w.q := by
     calc
       P++V++Q' = (w.p++w.l)++(w.v₁++w.v₂)++(w'.r++w'.q) :=
-        congrArg (fun x : Word α × Word α × Word α => x.1++x.2.1++x.2.2)
-          (Prod.ext w.prefixEq (Prod.ext w.middleEq w'.suffixEq))
+        congrArg₂ List.append (congrArg₂ List.append w.prefixEq w.middleEq) w'.suffixEq
       _ = _ := by simp only [List.append_assoc,hv.2,hq]
   exact heq.symm ▸ h
 
