@@ -86,7 +86,11 @@ theorem general_kernel_total_length [Fintype N] [Nonempty α]
   rw [max_eq_left hpos] at hb
   have hmul := Nat.mul_le_mul_right (kernelLength K) (production_rhs_sum_le P)
   have h := hb.trans hmul
-  nlinarith [sq_nonneg ((productionLength P : Int) - (kernelLength K : Int))]
+  have hi : (Rword.length : Int) ≤ (productionLength P : Int) * (kernelLength K : Int) := by
+    exact_mod_cast h
+  have hs : 4 * (Rword.length : Int) ≤ ((productionLength P : Int) + (kernelLength K : Int))^2 := by
+    nlinarith [sq_nonneg ((productionLength P : Int) - (kernelLength K : Int))]
+  exact_mod_cast hs
 
 theorem deleted_kernel_total_length [Fintype N]
     (R : MixedRules N BracketedDoubling.Letter) (I : Set N)
