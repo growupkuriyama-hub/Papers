@@ -768,3 +768,39 @@ New proof sources, pending CI:
 Next: fix CI for all Learning modules; bridge to actual reset
 candidate sets and full start-symbol reconstruction; weak-FCP
 nonmonotonicity and external KY2017/Ogden results remain.
+
+## 09 phase 23 (2026-11-29)
+
+Run 46239458993 (#146), job 141272737596, passed all earlier
+independent audits. Learning.SampleFactors compiled, including exact
+nonempty factor enumeration and the quadratic bound. Learning
+integration failed in three modules: StableSoundness (ambiguous
+subset proof and unsupported non-subset notation), PrimalDataBound
+(dependent rewrite of Fintype.card in Fin index), Reconstruction
+(closed decide with free variables, trailing empty append in two
+cases). Fixed in 93660db, 7acf06d, 9a8e63e respectively. Run
+46239958337 (#149) pending; no claim these fixes have passed CI.
+
+New sources, pending CI:
+- CFG.FreshStart: generic fresh initial label Option N, old
+  productions lifted with some, unit productions from none to
+  initial labels, optional epsilon production. Exact lifting of
+  RHS realization, preserved old yields, exact new start language,
+  and equality to original multi-initial grammar without epsilon rule.
+- Learning.FullReconstruction: actual B/U/L/S relational
+  reconstruction with the fresh start symbol, optional epsilon
+  production iff sample contains epsilon. Start-elimination bridge,
+  kernel SPP from full reconstruction equality, fullRec_data_lower_bound
+  and rec_characteristic_lower_bound. RecCharacteristic requires
+  the sample and every finite extension inside the target to
+  reconstruct the target. This is the manuscript's positive-data
+  reconstruction model; no executable implementation claimed.
+- LearningAudit extended with five checks for the above.
+- Exact source blob a2c2bde0 re-opened at lines 938--974
+  (lem:rec-kernel). No manuscript edits or merge.
+
+Next: collect latest learning CI errors and finish all proof repairs.
+Remaining algorithmic obligations: last-reset candidate availability,
+concrete stable test and reset construction, full dual/primal
+convergence connection; weak-FCP appendix (KY2017/Ogden), supplementary
+examples. Last fully green snapshot remains efe2468 / run 46234973362.
