@@ -76,8 +76,8 @@ theorem markedGrammar_strong_one_kernel (k : Nat) (A : MarkNT (k+1)) :
       (LeastClosedLanguage (markRules (k+1)) A) markObs (some A.2) 1 := by
   rw [markRules_initial_language]
   refine ⟨{markKernelWord A},by simp,?_,?_⟩
-  · simpa only [Finset.coe_singleton] using markKernel_hom A
-  · simpa only [Finset.coe_singleton] using (markedGrammar_typed_kernel_eq k A).symm
+  · simpa only [Finset.coe_singleton, markKernel] using markKernel_hom A
+  · simpa only [Finset.coe_singleton, markKernel] using (markedGrammar_typed_kernel_eq k A).symm
 
 theorem markedGrammar_untyped_kernel_spp (k : Nat) :
     SoundPrefixedPoint (markRules (k+1)) {markedStart k}
@@ -102,7 +102,7 @@ theorem markedGrammar_kernel_word_length (k : Nat) (A : MarkNT (k+1)) :
   | false =>
     have h := markLevel_unmarked_lt A hb
     have hpow : 2^(markLevel A) ≤ 2^k := Nat.pow_le_pow_right (by decide) (by omega)
-    simp only [markKernelWord,hb,if_false,cleanWord_length]
+    simp [markKernelWord,hb,cleanWord_length]
     exact (by omega : 3*2^(markLevel A)-2 ≤ 3*2^k-2).trans (Nat.le_max_left _ _)
 
 end KuriyamaMathlib.BracketedDoubling
