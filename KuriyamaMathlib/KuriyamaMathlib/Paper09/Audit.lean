@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.MirrorSpineAudit
 import KuriyamaMathlib.Paper09.MarkerSpineAudit
 import KuriyamaMathlib.Paper09.MirrorInvariantAudit
 import KuriyamaMathlib.Paper09.WeakFCPBoundedDiagonalAudit
