@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPCategoryShape
 import KuriyamaMathlib.Families.WeakFCPContextExclusion
 import KuriyamaMathlib.Families.WeakFCPImbalance
 import KuriyamaMathlib.Families.WeakFCPNestedMirror
@@ -41,3 +42,10 @@ import KuriyamaMathlib.CFG.PurePrefixSpine
 #print axioms KuriyamaMathlib.WeakFCPWitness.L3_initial_inequality
 #print axioms KuriyamaMathlib.WeakFCPWitness.completion_a_heavy
 #print axioms KuriyamaMathlib.WeakFCPWitness.completion_b_heavy
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.trim_protected_middle
+#print axioms KuriyamaMathlib.WeakFCPWitness.trim_mirror_completion
+#print axioms KuriyamaMathlib.WeakFCPWitness.trim_diagonal_completion
+#print axioms KuriyamaMathlib.WeakFCPWitness.category_shape_of_imbalance
+#print axioms KuriyamaMathlib.WeakFCPWitness.ky_mirror_category
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_not_typed
