@@ -1,4 +1,4 @@
-import KuriyamaMathlib.Families.WeakFCPImbalance
+import KuriyamaMathlib.Families.WeakFCPImbalanceInterface
 
 /-! The first hash fixes the initial block of L2/L3; a nonempty
 a/b suffix excludes L4/L5. These are language-specific membership
