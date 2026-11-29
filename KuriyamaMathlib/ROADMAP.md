@@ -1831,3 +1831,38 @@ in independent category core and SpineBoundary; repair both
 chains, inspect individual axiom output and full build.
 Then positive weak-FCP grammar/closure, coarse typing and
 Algorithm 3 remain.
+
+## 09 phase 47 (2026-11-30 JST)
+
+Resumed at 30364bf. CI #288 (46296036107, job 141450123197)
+completed failure, but now successfully built:
+- WeakFCPImbalanceInterface (independent interface)
+- CFG.PurePrefixSpine and WeakFCPMirrorLoop
+- CFG.SpineBoundary (including two_pure_prefix_spine_pumps)
+- WeakFCPDoubleSpine (common a/b weight cap and actual spine).
+This confirms kernel compilation of the generic same-spine
+two-block extraction and concrete common weight bound; their
+individual axiom printouts remain pending because the aggregate
+audit imports later failing modules. Full-green baseline #243.
+
+#288 reported exactly four distinct source errors:
+- WeakFCPContextExclusion line 41: positive length vs singleton
+  length lower bound; use Nat.succ_le_of_lt (8c8ccfc).
+- WeakFCPNestedMirror line 91: rw does not match folded powWord;
+  explicitly type the equality and transport membership.
+- line 116: normalize powWord in simpa with append associativity.
+- line 156: t++r in V0 is not t in V0; apply V0_parts one more
+  time. All three NestedMirror repairs in ed22358.
+No further errors yet exposed by #288; CategoryCore and Imbalance
+were blocked by the above dependencies.
+
+Run #289 (46298240695) in progress at last check. Move the full
+PurePrefixSpineAudit to immediately after the independent
+CategoryShapeCoreAudit (2f6693b); keep every prior independent
+audit, full build success gate and textual axiom guard intact.
+This shortens feedback for both remaining proof chains.
+No new axioms or placeholder proofs, no manuscript/main edit,
+no merge of PR #186. Next: inspect latest early audits, fix
+actual errors in CategoryCore/Imbalance and final assembly,
+inspect the unconditional theorem's axiom list and full build.
+Positive witness grammar/closure and Algorithm 3 remain.
