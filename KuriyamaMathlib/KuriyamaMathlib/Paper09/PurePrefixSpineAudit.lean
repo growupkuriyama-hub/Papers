@@ -1,3 +1,4 @@
+import KuriyamaMathlib.CFG.SpineBoundary
 import KuriyamaMathlib.Families.WeakFCPMirrorLoop
 import KuriyamaMathlib.CFG.PurePrefixSpine
 
@@ -9,3 +10,7 @@ import KuriyamaMathlib.CFG.PurePrefixSpine
 #print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_count
 #print axioms KuriyamaMathlib.WeakFCPWitness.pureWord_eq_replicate
 #print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_matching
+
+#print axioms KuriyamaMathlib.spine_prefix_cut_or_cross
+#print axioms KuriyamaMathlib.spine_pure_eq_replicate
+#print axioms KuriyamaMathlib.bounded_spine_drop_prefix
