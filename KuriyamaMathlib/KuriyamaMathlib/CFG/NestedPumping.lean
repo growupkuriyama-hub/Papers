@@ -18,7 +18,7 @@ theorem localContext_iterate (R : MixedRules N α) {A B : N}
   | zero => exact inner
   | succ n ih =>
     have h := reachingContext_compose R {A} loop ih
-    simpa only [pumpWord,List.append_nil,List.nil_append] using h
+    simpa only [LocalContext,pumpWord,List.append_nil,List.nil_append] using h
 
 theorem nested_loops_reach (R : MixedRules N α) (I : Set N)
     {A B D : N} {p q l r s t u v a b : Word α}
