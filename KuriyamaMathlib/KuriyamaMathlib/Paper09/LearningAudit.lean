@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.DualRootContexts
 import KuriyamaMathlib.Learning.FullReconstruction
 import KuriyamaMathlib.Learning.DualRefutation
 import KuriyamaMathlib.Learning.Reconstruction
@@ -27,3 +28,8 @@ data consequences separately from the later algorithmic convergence layer. -/
 #print axioms KuriyamaMathlib.fullRec_kernel_spp
 #print axioms KuriyamaMathlib.BracketedDoubling.fullRec_data_lower_bound
 #print axioms KuriyamaMathlib.BracketedDoubling.rec_characteristic_lower_bound
+
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.suffix_rigid
+#print axioms KuriyamaMathlib.BracketedDoubling.binary_left_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.binary_right_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.root_context_of_sample
