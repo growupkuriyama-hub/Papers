@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.DualStableStage
 import KuriyamaMathlib.Learning.DualStageBound
 import KuriyamaMathlib.Learning.DualRootContexts
 import KuriyamaMathlib.Learning.FullReconstruction
@@ -41,3 +42,9 @@ data consequences separately from the later algorithmic convergence layer. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.observed_binary_tuple
 #print axioms KuriyamaMathlib.BracketedDoubling.untyped_dual_stage_bound
 #print axioms KuriyamaMathlib.BracketedDoubling.typed_dual_stage_bound
+
+#print axioms KuriyamaMathlib.rhs_realizes_eventually_on_rhs
+#print axioms KuriyamaMathlib.reset_dual_covers
+#print axioms KuriyamaMathlib.sampleFactors_monotone
+#print axioms KuriyamaMathlib.sampleFactors_exhaust
+#print axioms KuriyamaMathlib.dual_stage_stable_sound
