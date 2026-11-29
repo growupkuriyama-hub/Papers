@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.ObservationDuality
 import KuriyamaMathlib.Paper09.ExactPresentations
 import KuriyamaMathlib.Paper09.VerifiedCoreAudit
 import KuriyamaMathlib.Families.FrameCFG
@@ -149,3 +150,18 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_total_upper
 #print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_semigroup_strong_one_kernel
 #print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_length_attained
+
+#check KuriyamaMathlib.allowed_yield
+#check KuriyamaMathlib.allowed_language
+#check KuriyamaMathlib.allowedRules_finite
+#check KuriyamaMathlib.veryWeakKernel_to_weak_finite
+#check KuriyamaMathlib.veryWeakKernel_coarsen
+#check KuriyamaMathlib.strongFrame_refine
+#check KuriyamaMathlib.veryWeakFrame_refine
+#check KuriyamaMathlib.veryWeakKernel_forget
+#print axioms KuriyamaMathlib.allowed_yield
+#print axioms KuriyamaMathlib.allowedRules_finite
+#print axioms KuriyamaMathlib.veryWeakKernel_to_weak_finite
+#print axioms KuriyamaMathlib.veryWeakKernel_coarsen
+#print axioms KuriyamaMathlib.strongFrame_refine
+#print axioms KuriyamaMathlib.veryWeakFrame_refine
