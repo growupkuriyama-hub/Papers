@@ -37,7 +37,7 @@ noncomputable instance dualNTFintype [Fintype α] [Fintype M]
   apply Subtype.ext
   apply Prod.ext
   · exact congrArg (fun p : {C // C ∈ (contextCover D).powerset} × M => p.1.val) he
-  · exact congrArg Prod.snd he
+  · exact congrArg (fun p : {C // C ∈ (contextCover D).powerset} × M => p.2) he
 
 def finiteDualRules (D : Finset (Word α)) (E L : Set (Word α)) (r k : Nat)
     (obs : Word α → M) (e : M) (mul : M → M → M) : MixedRules (DualNT D k M) α :=
