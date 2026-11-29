@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.IdealGapAudit
 import KuriyamaMathlib.CFG.IdealRestriction
 import KuriyamaMathlib.Paper09.StrictContextSeparation
 import KuriyamaMathlib.Paper09.StrictKernelAudit
@@ -266,3 +267,6 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.ideal_frame_strong
 #print axioms KuriyamaMathlib.ideal_nt_card
 #print axioms KuriyamaMathlib.ideal_rhs_bound
+
+#check KuriyamaMathlib.general_gap
+#print axioms KuriyamaMathlib.general_gap
