@@ -1501,3 +1501,59 @@ further integration. Complete spine-based mirror extraction
 or another rigorous proof of KYMirrorCategory, positive grammar
 closure identities, coarse refinement and Algorithm 3 extension.
 No changes to manuscript/main, no merge of PR #186.
+
+## 09 phase 40 (2026-11-29)
+
+Run #233 (46255352829, job 141322595770) passed the frame-shape
+audit; Run #240 (46256153147, job 141325094796) passed all
+independent audits through WeakFCPTransfer, WeakFCPDiagonal,
+WeakFCPFrameShape and MarkerSpineAudit. Inspected the individual
+axiom lists for all declarations in these four audits: only
+subsets of propext, Classical.choice, Quot.sound.
+In particular weakFCP_not_typed_of_KY is now checked, but has
+the explicit KYCategoryWitness premise. MarkerSpine and
+RestrictedWeightBound are verified reusable modules.
+Full-library baseline remains #191.
+
+Run #240 remaining errors:
+- WeakFCPBoundedDiagonal line 94: simp unfolds projection
+  before using the V/V0 lemmas. Explicit rewrites in 9bd27a9.
+- WeakFCPMirrorInvariant lines 35,37: eliminate False explicitly
+  in the L4/L5 cases of mirror_cut (77a4b3e).
+- WeakFCPShapeReduction blocked by bounded diagonal dependency.
+
+Reopened KY2017 in project reader 04, pp.124–127 (author
+manuscript pp.8–11), including actual Lemma 7 decomposition
+and Lemma 13. The two independent positive pure-letter loops
+must precede the remaining dollar-containing category on the
+same path. No claim of a flaw in the original theorem.
+
+New proof code pending CI:
+- right_mirror_weight_bound (d92f570) extends left-side bound
+  to a V0 yield strictly right of dollar; both use the
+  restricted invariant theorem.
+- CFG.BoundedMarkerSpine (3f62572): MarkerSpine augmented by
+  a cap on the weight of every left contribution including
+  the bottom rule; LeftSpineHistory retains genuine outer and
+  local contexts for labels recorded on positive-weight steps.
+  bounded_marker_spine_pump extracts a repeated label with
+  positive left weight if total left weight exceeds
+  (|N|+1)*cap. The inner bounded spine is retained, not just
+  its yield, so future extraction can use the same path.
+  Conditional on the per-edge cap; the cap still needs to be
+  established for actual mirror spines using side-subtree
+  bounds, and extraction must be localized to pure blocks
+  (boundary-crossing edges handled separately). This does
+  not yet prove KYMirrorCategory.
+- MarkerSpineAudit extended (344797c) by five checks and
+  MirrorInvariantAudit extended (a887105) by one.
+- Runs #243 (46257448781) and #246 (46257651097) in progress
+  at last check.
+
+Next: inspect actual CI logs, especially bounded diagonal and
+new path extraction. Connect left/right off-spine bounds to
+each rule contribution, localize extraction to initial a and
+following b blocks, and derive CategoryShape. Positive
+weak-FCP grammar and closure identities, coarse refinement,
+Algorithm 3 extension remain. No manuscript/main changes,
+no merge of PR #186.
