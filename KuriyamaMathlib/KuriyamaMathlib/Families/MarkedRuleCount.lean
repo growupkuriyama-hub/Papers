@@ -127,7 +127,8 @@ theorem decodeMarkRule_complete (k : Nat) (A : MarkNT (k+1))
   rcases h with ⟨hl,hb,rfl⟩ | ⟨B,hl,hb,rfl⟩ | ⟨B,C,hl,hl',hb,rfl⟩
   · have ha : A.1.val = 0 := by simpa [markLevel,hb] using hl
     refine ⟨Sum.inl A.1,?_⟩
-    simp [decodeMarkRule,cleanProduction,ha,hb,Prod.eta]
+    have hA : (A.1,false) = A := Prod.ext rfl hb.symm
+    simp [decodeMarkRule,cleanProduction,ha,hA]
   · cases hc : B.2 with
     | false =>
       have hv : A.1.val = B.1.val := by simpa [markLevel,hb,hc] using hl
@@ -149,10 +150,11 @@ theorem decodeMarkRule_complete (k : Nat) (A : MarkNT (k+1))
       have hv' : A.1.val = C.1.val+1 := by simpa [markLevel,hA,hC] using hl'
       have hn : A.1.val ≠ 0 := by omega
       have hAB : ((⟨A.1.val-1,by have ha := A.1.isLt; omega⟩ : Fin (k+1)),false) = B :=
-        Prod.ext (Fin.ext (by omega)) hB.symm
+        Prod.ext (Fin.ext (by change A.1.val-1 = B.1.val; omega)) hB.symm
       have hAC : B = C := markNT_eq_of_level (by omega) (hB.trans hC.symm)
       refine ⟨Sum.inl A.1,?_⟩
-      simp [decodeMarkRule,cleanProduction,hn,hAB,hA,← hAC,Prod.eta]
+      have he : (A.1,false) = A := Prod.ext rfl hA.symm
+      simp [decodeMarkRule,cleanProduction,hn,hAB,he,hAC]
     · have hA : A.2 = true := by simpa [hB,hC] using hb
       have hv : A.1.val = B.1.val := by
         simp [markLevel,hA,hB] at hl <;> omega
