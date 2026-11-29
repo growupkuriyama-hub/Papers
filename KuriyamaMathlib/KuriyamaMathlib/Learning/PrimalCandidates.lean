@@ -29,7 +29,11 @@ theorem primalKernel_injective (D : Finset (Word α)) (obs : Word α → M) (k :
   · exact he
   · obtain ⟨w,hw⟩ := A.property.2.1
     have ha : obs w=A.val.2 := A.property.2.2.2 hw
-    have hb : obs w=B.val.2 := B.property.2.2.2 (he ▸ hw)
+    have hbmem : w ∈ B.val.1 := by
+      change w ∈ primalKernel B
+      rw [← he]
+      exact hw
+    have hb : obs w=B.val.2 := B.property.2.2.2 hbmem
     exact ha.symm.trans hb
 
 noncomputable instance primalNTFintype (D : Finset (Word α)) (obs : Word α → M)
@@ -160,7 +164,9 @@ theorem primal_stage_stable_sound (D : Finset (Word α)) (L : Set (Word α))
     SoundPrefixedPoint (PrimalStageRules D (J i) L r k obs e mul)
       (primalStageInitial D L k obs)
       (fun A => typedClosure L (↑(primalKernel A)) obs (primalType A)) := by
-  apply stable_primal_sound _ _ L obs primalType (fun A => ↑(primalKernel A)) J i
+  apply stable_primal_sound (PrimalStageRules D (J i) L r k obs e mul)
+    (primalStageInitial D L k obs) L obs primalType
+    (fun A : PrimalNT D obs k => (↑(primalKernel A) : Set (Word α))) J i
   · intro A
     obtain ⟨w,hw⟩ := A.property.2.1
     exact ⟨w,hw⟩
