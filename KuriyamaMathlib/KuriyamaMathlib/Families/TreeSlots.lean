@@ -132,7 +132,9 @@ theorem Tree.locate_slot {n : Nat} (t : Tree n) :
       · obtain ⟨q₀,hs,hq⟩ := ih s p q (unaryClose :: tail) h hlt
         exact ⟨q₀ ++ [unaryClose],TreeSlot.unary hs,
           by simpa [List.append_assoc] using hq⟩
-      · obtain ⟨u,hu,he⟩ := append_prefix_compare h.symm (by omega)
+      · obtain ⟨u,hu,he⟩ := append_prefix_compare
+          (a := p) (b := s.serialize ++ q) (l := t.serialize) (r := unaryClose :: tail)
+          (by simpa only [List.append_assoc] using h.symm) (by omega)
         have hlen : p.length < t.serialize.length + 1 := by
           simp [Tree.serialize] at hp
           omega
@@ -160,13 +162,19 @@ theorem Tree.locate_slot {n : Nat} (t : Tree n) :
       · obtain ⟨q₀,hs,hq⟩ := ihl s p q (r.serialize ++ binaryClose :: tail) h hlt
         exact ⟨q₀ ++ r.serialize ++ [binaryClose],TreeSlot.left r hs,
           by simpa [List.append_assoc] using hq⟩
-      · obtain ⟨u,hu,he⟩ := append_prefix_compare h.symm (by omega)
+      · obtain ⟨u,hu,he⟩ := append_prefix_compare
+          (a := p) (b := s.serialize ++ q) (l := l.serialize)
+          (r := r.serialize ++ binaryClose :: tail)
+          (by simpa only [List.append_assoc] using h.symm) (by omega)
         by_cases hrt : u.length < r.serialize.length
-        · obtain ⟨q₀,hs,hq⟩ := ihr s u q (binaryClose :: tail) he hrt
+        · obtain ⟨q₀,hs,hq⟩ := ihr s u q (binaryClose :: tail)
+            (by simpa only [List.append_assoc] using he) hrt
           refine ⟨q₀ ++ [binaryClose],?_,by simpa [List.append_assoc] using hq⟩
           rw [hu]
           exact TreeSlot.right l hs
-        · obtain ⟨v,hv,he'⟩ := append_prefix_compare he.symm (by omega)
+        · obtain ⟨v,hv,he'⟩ := append_prefix_compare
+            (a := u) (b := s.serialize ++ q) (l := r.serialize) (r := binaryClose :: tail)
+            he.symm (by omega)
           have hlen : p.length < l.serialize.length + r.serialize.length + 1 := by
             simp [Tree.serialize] at hp
             omega
