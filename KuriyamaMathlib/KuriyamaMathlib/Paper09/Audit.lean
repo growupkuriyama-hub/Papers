@@ -1,3 +1,4 @@
+import KuriyamaMathlib.CFG.ReachablePumping
 import KuriyamaMathlib.Paper09.StrictKernelGrammar
 import KuriyamaMathlib.Paper09.StrictKernelClosures
 import KuriyamaMathlib.Paper09.StrictKernelWitness
@@ -225,3 +226,9 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.KernelWitness.rules_language
 #print axioms KuriyamaMathlib.KernelWitness.LK_coarse_strong
 #print axioms KuriyamaMathlib.KernelWitness.kernel_strict
+
+#check KuriyamaMathlib.costDerives_large_child
+#check KuriyamaMathlib.reachable_pumping
+#check KuriyamaMathlib.ReachablePump.pumped
+#print axioms KuriyamaMathlib.reachable_pumping
+#print axioms KuriyamaMathlib.ReachablePump.pumped
