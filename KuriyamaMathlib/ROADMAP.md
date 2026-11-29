@@ -1785,3 +1785,49 @@ library build before claiming negative direction complete.
 Positive weak-FCP grammar/closure identities, coarse typing
 refinement and Algorithm 3 remain. No changes to main or TeX,
 no merge of PR #186.
+
+## 09 phase 46 (2026-11-30 JST)
+
+Resumed at 8a580dc; main still 333413c23e951bb9eb12d5f71bd8761eb7984348.
+Run #273 (46295040306, job 141446983824) passed independent
+audits through MirrorSpineAudit, including mirror_spine_bounded
+and mirror_word_left_pump (individual axiom lists inspected:
+propext, Classical.choice, Quot.sound). PurePrefixSpine and
+WeakFCPMirrorLoop built. SpineBoundary now passed parsing but
+line 75 failed to identify LocalContext with ReachingContext
+from singleton initial set during simp. Repaired by explicit
+unfolding of LocalContext (e39b51c). No later error was exposed
+in that run. Latest full green baseline still #243.
+#279 and #280 had not completed at latest check.
+
+To avoid hiding errors in the logically independent final half
+behind the loop-extraction build, split the dependency chain:
+- WeakFCPImbalanceInterface (e4847ef): moved KYImbalanceWitness
+  and powWord_V0 into a shared module, no statement changes.
+  Rewired NestedMirror and Imbalance (0ffc030, 635e352);
+  normalized count associativity in the latter.
+- WeakFCPContextExclusion now depends on the interface, not
+  on the actual pumping construction (a7d96a9).
+- WeakFCPCategoryCore (08a3630, f79ebcb): isolated conditional
+  category_shape_of_imbalance and the language/word-cut lemmas.
+  Added protected_count to strip V/V0 contexts at the count level
+  without simplification expanding the protected prefix; use
+  explicit append-membership elimination for dollar.
+- WeakFCPCategoryShape (4699db1) is now final assembly only;
+  unchanged unconditional theorem statement and proof dependency.
+- CategoryShapeCoreAudit (1ac3706): eleven axiom checks, ten
+  re-audits plus protected_count. Workflow (31595b8) runs this
+  independently immediately after dependency setup and preserves
+  all other independent audit steps even on failure. Full build
+  is still gated on success; no relaxation of axiom guard.
+  Run #286 (46295955307) in progress when checked; it predates
+  final grouped membership cleanup f79ebcb.
+
+No new kernel result for SpineBoundary or downstream modules
+claimed. No new axioms or placeholder proof tactics authored.
+No local Lean/lake binary available. No TeX or main edits,
+no PR #186 merge. Next: collect actual #286 and newer errors
+in independent category core and SpineBoundary; repair both
+chains, inspect individual axiom output and full build.
+Then positive weak-FCP grammar/closure, coarse typing and
+Algorithm 3 remain.
