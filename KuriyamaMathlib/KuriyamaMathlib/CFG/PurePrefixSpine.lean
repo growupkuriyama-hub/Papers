@@ -104,8 +104,7 @@ theorem pure_prefix_spine_repeat [Fintype N] [DecidableEq N]
       refine ⟨A,p₀,q₀,l₀,r₀,l++x,y++r,ho,hi,hpos,hp₀,hl₀,
         BoundedMarkerSpine.step A B pre post l r x y hr hl hy hb inner,
         ⟨n,by omega,he⟩,?_,?_⟩
-      · rw [hp]
-        simp only [List.append_assoc]
+      · rw [hp] <;> simp only [List.append_assoc]
       · rw [hq]
         simp only [List.append_assoc]
     · have hcap : cap≤(fuel+1)*cap := by rw [Nat.succ_mul]; omega
