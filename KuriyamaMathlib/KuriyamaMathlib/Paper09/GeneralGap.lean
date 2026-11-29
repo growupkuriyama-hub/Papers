@@ -59,13 +59,13 @@ theorem ideal_finite_frame_presentation [Fintype N] [Fintype M]
 
 theorem deletion_gap_kernel_bounds [Nonempty α] {B : Type v'} [Fintype B]
     {H : Type z'} (L : Set (Word α)) (hf : L.Finite)
-    (prefix tail cleanTail : Word α)
-    (hw : prefix++cleanTail ∈ L) (hz : prefix++tail ∈ L)
+    (Rword tail cleanTail : Word α)
+    (hw : Rword++cleanTail ∈ L) (hz : Rword++tail ∈ L)
     (hne : tail ≠ cleanTail)
     (hreplace : ∀ y : Word α, y++tail ∈ L → y++cleanTail ∈ L)
     (Q : MixedRules B α) (starts : Set B)
     (K : B → Finset (Word α)) (obs : Word α → H) (τ : B → H)
-    (hL : grammarLanguage Q starts = L \ {prefix++cleanTail})
+    (hL : grammarLanguage Q starts = L \ {Rword++cleanTail})
     (hTyped : RuleFiberConsistent Q obs τ)
     (hHom : ∀ A, (↑(K A) : Set (Word α)) ⊆ fiber obs (τ A))
     (hK : SoundPrefixedPoint Q starts
@@ -74,18 +74,18 @@ theorem deletion_gap_kernel_bounds [Nonempty α] {B : Type v'} [Fintype B]
     (hρ : ∀ A rhs, Q A rhs → rhs.length ≤ ρ)
     (P : Finset (B × List (MixedSymbol B α)))
     (hP : ∀ A rhs, Q A rhs → (A,rhs) ∈ P) :
-    prefix.length ≤ ρ * Fintype.card B * max κ 1 ∧
-    4 * prefix.length ≤ (productionLength P + kernelLength K)^2 := by
-  have hc : CaptureCondition (grammarLanguage Q starts) prefix tail cleanTail := by
+    Rword.length ≤ ρ * Fintype.card B * max κ 1 ∧
+    4 * Rword.length ≤ (productionLength P + kernelLength K)^2 := by
+  have hc : CaptureCondition (grammarLanguage Q starts) Rword tail cleanTail := by
     rw [hL]
-    exact (one_word_deletion_capture L prefix tail cleanTail hw hz hne hreplace).2
+    exact (one_word_deletion_capture L Rword tail cleanTail hw hz hne hreplace).2
   have hfinite : (grammarLanguage Q starts).Finite := by
     rw [hL]
     exact hf.subset (fun _ hx => hx.1)
   have hU := (typed_kernel_spp_iff Q starts obs τ (fun A => ↑(K A)) hHom hTyped).mp hK
   exact ⟨general_kernel_lower_bound Q starts (fun A => ↑(K A)) hU
-      prefix tail cleanTail hc κ ρ hκ hρ hfinite,
-    general_kernel_total_length Q starts K hU prefix tail cleanTail hc P hP hfinite⟩
+      Rword tail cleanTail hc κ ρ hκ hρ hfinite,
+    general_kernel_total_length Q starts K hU Rword tail cleanTail hc P hP hfinite⟩
 
 /-- The entire upper and lower statement with a fixed source presentation.
 For an untyped rival take the constant Unit observer. -/
@@ -103,17 +103,17 @@ theorem general_gap [Nonempty α] [Fintype N] [Fintype M]
     (hell : ∀ A c, c ∈ C A → c.1.length+c.2.length ≤ ell)
     (hρ : ∀ A rhs, R A rhs → rhs.length ≤ ρ)
     (hfinite : (grammarLanguage R I).Finite)
-    (prefix tail cleanTail : Word α)
-    (hdelete : grammarLanguage R I \ {x | O.eval x ∈ J} = {prefix++cleanTail})
-    (hw : prefix++cleanTail ∈ grammarLanguage R I)
-    (hz : prefix++tail ∈ grammarLanguage R I)
+    (Rword tail cleanTail : Word α)
+    (hdelete : grammarLanguage R I \ {x | O.eval x ∈ J} = {Rword++cleanTail})
+    (hw : Rword++cleanTail ∈ grammarLanguage R I)
+    (hz : Rword++tail ∈ grammarLanguage R I)
     (hne : tail ≠ cleanTail)
     (hreplace : ∀ y : Word α, y++tail ∈ grammarLanguage R I →
       y++cleanTail ∈ grammarLanguage R I) :
     (FiniteRulePresentation (idealRules R I O J) ∧
     RuleFiberConsistent (idealRules R I O J) O.eval (fun A => A.val.2) ∧
     grammarLanguage (idealRules R I O J) (idealInitial I J) =
-      grammarLanguage R I \ {prefix++cleanTail} ∧
+      grammarLanguage R I \ {Rword++cleanTail} ∧
     VeryWeakFrame (idealRules R I O J) (idealInitial I J) O.eval (fun A => A.val.2) k ∧
     Fintype.card (IdealNT I J) ≤ Fintype.card N * Fintype.card M ∧
     (∀ A rhs, idealRules R I O J A rhs → rhs.length ≤ ρ) ∧
@@ -121,7 +121,7 @@ theorem general_gap [Nonempty α] [Fintype N] [Fintype M]
     (∀ (B : Type v') [Fintype B] (H : Type z')
       (Q : MixedRules B α) (starts : Set B)
       (K : B → Finset (Word α)) (obs : Word α → H) (τ : B → H),
-      grammarLanguage Q starts = grammarLanguage R I \ {prefix++cleanTail} →
+      grammarLanguage Q starts = grammarLanguage R I \ {Rword++cleanTail} →
       RuleFiberConsistent Q obs τ →
       (∀ A, (↑(K A) : Set (Word α)) ⊆ fiber obs (τ A)) →
       SoundPrefixedPoint Q starts
@@ -130,14 +130,14 @@ theorem general_gap [Nonempty α] [Fintype N] [Fintype M]
       (∀ A rhs, Q A rhs → rhs.length ≤ ρ') →
       ∀ (P : Finset (B × List (MixedSymbol B α))),
       (∀ A rhs, Q A rhs → (A,rhs) ∈ P) →
-      prefix.length ≤ ρ' * Fintype.card B * max κ 1 ∧
-      4 * prefix.length ≤ (productionLength P + kernelLength K)^2) := by
+      Rword.length ≤ ρ' * Fintype.card B * max κ 1 ∧
+      4 * Rword.length ≤ (productionLength P + kernelLength K)^2) := by
   constructor
   · have h := ideal_finite_frame_presentation R I O J C k ell ρ hR hJ hC hX hf hk hell hρ
     rw [ideal_eq_delete O J _ _ hdelete] at h
     exact h
   · intro B hB H Q starts K obs τ hL ht hHom hK κ ρ' hκ hρ' P hP
-    exact deletion_gap_kernel_bounds _ hfinite prefix tail cleanTail hw hz hne hreplace
+    exact deletion_gap_kernel_bounds _ hfinite Rword tail cleanTail hw hz hne hreplace
       Q starts K obs τ hL ht hHom hK κ ρ' hκ hρ' P hP
 
 end KuriyamaMathlib
