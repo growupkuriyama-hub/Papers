@@ -1088,3 +1088,45 @@ Next: recover #179/#181 logs and fix any PrimalConvergence errors;
 connect finite rule presentation and typing to finiteDual; complete
 weak-FCP appendix (KY2017/Ogden) and remaining Algorithm 3 extension.
 No executable learner or unconditional eventual convergence claimed.
+
+## 09 phase 31 (2026-11-29)
+
+Run #179 (46244117304, job 141287273767) and #181 (46244296077,
+job 141287830302) both fully green, including full library build
+and textual placeholder/project-axiom guard. Run #181 is the new
+known-good baseline at edfdf3abb1a6d0025e132f9306d96b63abfa2b6b.
+Inspected logs for dual_run_sound, both dual_convergence_bound,
+primalNT_card, primalStage_rhs_length, primal_run_sound, and
+primal_convergence_bound: only standard Lean axioms. Thus
+the recurrence-based conditional learning theorems, including
+the improved RHS budget, are now checked. No unconditional
+convergence or executable learner is asserted.
+
+Run #186 (46244720497, job 141289148784) passed all preceding
+audits, including primal convergence, but FiniteDual failed on
+a single inferred projection in its Fintype injection (line 40).
+SupportRestriction and BoundedLists compiled. Fixed explicit
+domain annotation in c49ff83; recheck pending.
+
+New proof sources pending CI:
+- Learning.FiniteCandidatePresentations (006ced5): RHS typing
+  commutes with support erasure; actual dual stage RHS bound
+  sampleSize D+r; finite dual RHS length and typed semantics;
+  exact finite production presentations for both learners via
+  generic boundedLists. Assumes finite terminal alphabet and,
+  for dual, finite observation type, as in the manuscript.
+- Learning.PrimalSharpBound (34c1e95): strengthened stage and
+  stabilization bounds, same hypotheses as checked originals,
+  replacing (2r+1)d^(2k+2) by (d+r)d^(2k+1), using the verified
+  ordered-tuple RHS bound and the existing cardinality and
+  typed kernel lower bounds. This is a proposed improvement,
+  not yet verified and not a manuscript change.
+- Independent audit extensions b6b7dc1 and 5ed6631.
+- No manuscript edits or merge.
+
+Next: inspect the new CI results, repair any remaining finite
+presentation and sharper bound errors, bridge finite grammar
+stability to the ambient dual predicates; then prioritize the
+weak-FCP nonmonotonicity appendix (KY2017/Ogden) and Algorithm 3
+extension. Keep the original verified lower bound alongside the
+strengthening until the latter is independently checked.
