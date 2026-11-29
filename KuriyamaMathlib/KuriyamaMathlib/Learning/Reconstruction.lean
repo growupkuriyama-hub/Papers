@@ -108,7 +108,7 @@ theorem rec_nt_bound (D : Finset (Word α)) :
 namespace BracketedDoubling
 
 theorem rec_data_lower_bound (D : Finset (Word Letter)) (obs : Word Letter → M)
-    (n : Nat) (hn : 2≤n)
+    (n : Nat) (hn : 2 ≤ n)
     (hD : (↑D : Set (Word Letter)) ⊆ deletedLanguage n)
     (hSub : ObservationSubstitutable obs (deletedLanguage n))
     (hL : grammarLanguage (RecRules D obs) (recInitial D)=deletedLanguage n) :
@@ -118,8 +118,8 @@ theorem rec_data_lower_bound (D : Finset (Word Letter)) (obs : Word Letter → M
     have hnn : n-1+1=n := by omega
     have hm : rightPrefix (n-1)++markedTail (n-1) ∈
         grammarLanguage (RecRules D obs) (recInitial D) := by
-      rw [hL,← hnn]
-      exact hw.1
+      rw [hL]
+      simpa only [hnn] using hw.1
     obtain ⟨A,hA,_⟩ := hm
     have h := sample_word_charge D A.val hA
     omega
