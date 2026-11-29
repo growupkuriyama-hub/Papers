@@ -1263,3 +1263,44 @@ formalize KY concrete alphabet/languages and block-shape
 constraints. Complete Lemma 13 negative obstruction, positive
 weak-FCP grammar and closure identities, and final review package.
 Algorithm 3 extension still unverified.
+
+## 09 phase 35 (2026-11-29)
+
+Run #203 (46250939795, job 141308796076): earlier independent
+audits all passed; Distribution.FiniteFrameObstruction compiled.
+WeightedDerivation failed only on the unsimplified empty-list
+sides of the composed cost context. Fixed using explicit
+List.nil_append/List.append_nil in a131a59. Run #208
+(46251417324) still in progress at last check; no new Ogden,
+position-tagging or absorbing-restriction success confirmed.
+Last fully green baseline remains #191.
+
+Reopened exact manuscript main.tex blob
+468b3fecfcbf02a1532542fc3999528f9a6bedec, prop:weak-not-preserved
+and appendix app:weak (including negative direction).
+New sources, pending CI:
+- Families.WeakFCPWitness (8b6719b): exact enlarged alphabet
+  and L1, L2, L3, L4, L5, L1at, J0, L123, Lprime, Lplus.
+  V0 and V use letter membership; HashTail uses a finite
+  list of hash-prefixed V0 blocks, i.e. (#V0)*. V_decompose,
+  J0_subset_L23 and V_subset_L23; plain-language lemmas and
+  agreement of Lplus and Lprime on words without at-sign.
+- Families.WeakFCPTransfer (899f92c): dollar-containing yield
+  forces old contexts, exact closure agreement for a plain
+  category with a dollar-containing yield; indicator on
+  Option Bool with fresh identity, absorbing true, restricted
+  grammar language equals Lprime. diagonal words c^n d^n e^n
+  have plain nonempty type for n>0. Conditional
+  dollar_obstruction_transfer connects KY2017 eventual
+  acceptance/exclusion to failure of every finite typed
+  frame characterization. The concrete KY2017 Lemma 13
+  premises remain unproved; this is not a proof of the
+  negative proposition itself.
+- Paper09.WeakFCPTransferAudit (600bda2), integration
+  (34189a1), independent CI step (b83bff5): seven checks.
+
+Next: recover new CI logs and fix errors before building
+the KY-specific nested loop and diagonal exclusion proof.
+Positive grammar/closure identities and coarse refinement
+remain. No manuscript edits or merge. Algorithm 3 extension
+still unverified.
