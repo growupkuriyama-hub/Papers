@@ -86,7 +86,9 @@ theorem indicator_marked_iff (w : Word Letter) :
     indicator w=some true ↔ atSign∈w := by
   cases w with
   | nil => simp [indicator]
-  | cons a w => simp [indicator,List.any_eq_true,eq_comm]
+  | cons a w =>
+    simp [indicator,List.any_eq_true]
+    exact or_congr (eq_comm : a=atSign ↔ atSign=a) Iff.rfl
 
 theorem indicator_plain_nonempty (w : Word Letter) :
     indicator w=some false ↔ Plain w ∧ w≠[] := by
