@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.ExactPresentations
+import KuriyamaMathlib.Paper09.VerifiedCoreAudit
 import KuriyamaMathlib.Families.FrameCFG
 import KuriyamaMathlib.Paper09.TotalKernelLength
 import KuriyamaMathlib.Paper09.MarkedKernelUpperBound
@@ -136,3 +138,14 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.BracketedDoubling.frameRules_rhs_bound
 #print axioms KuriyamaMathlib.BracketedDoubling.frameRules_initial_language
 #print axioms KuriyamaMathlib.BracketedDoubling.frameRules_singleton_frame
+
+#check KuriyamaMathlib.BracketedDoubling.templateSet_card
+#check KuriyamaMathlib.BracketedDoubling.frameProductions_iff
+#check KuriyamaMathlib.BracketedDoubling.frameGrammar_presentation
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_total_upper
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_semigroup_strong_one_kernel
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_length_attained
+#print axioms KuriyamaMathlib.BracketedDoubling.frameGrammar_presentation
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_total_upper
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_semigroup_strong_one_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_length_attained
