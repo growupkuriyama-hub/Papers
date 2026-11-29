@@ -105,24 +105,27 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
     rw [← List.replicate_add]
     congr 1
     omega
+  have hX :
+      powWord a rem++(powWord b n++([hash]++powWord a n)) =
+        (powWord a rem++powWord b lost)++(pB++u++xB) := by
+    rw [hsplit]
+    calc
+      _ = (powWord a rem++powWord b lost)++
+          (powWord b (n-lost)++([hash]++powWord a n)) := by
+        simp only [List.append_assoc]
+      _ = _ := by rw [hxE]
   have hAword :
       (powWord a rem++(powWord b n++([hash]++powWord a n)))++[dollar]++yA
         ∈ LeastClosedLanguage R A := by
-    rw [hy,hvB]
-    have hh := hinnerA
-    rw [hsplit]
-    simp only [List.append_assoc]
-    rw [hxE]
-    simpa only [List.append_assoc] using hh
+    rw [hX,hy,hvB]
+    simpa only [List.append_assoc] using hinnerA
   have hrmatch := mirror_loop_matching_of_reach R I hL A p q l r
     _ yA ho hl hAword hleftA hrightA a (Or.inl rfl) hlpure
   have hreachB := reachingContext_compose R I ho
     (reachingContext_compose R {A} hl hAB)
   have hleftB : ((p++l)++s)++u++xB∈V := by
     have hh := hleftA
-    rw [hsplit] at hh
-    simp only [List.append_assoc] at hh
-    rw [hxE] at hh
+    rw [hX] at hh
     simpa only [s,List.append_assoc] using hh
   have hrightB : yB++v++(t++r++q)∈V0 := by
     have hh := hrightA
