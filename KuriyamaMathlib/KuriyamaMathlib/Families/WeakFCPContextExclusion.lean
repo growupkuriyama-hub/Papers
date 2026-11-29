@@ -38,7 +38,7 @@ theorem V0_suffix_last (p z q : Word Letter) (m : Letter)
     have hp : 0<z.length := by
       by_contra h
       exact hne (List.length_eq_zero_iff.mp (by omega))
-    simpa using hp
+    simpa using (Nat.succ_le_of_lt hp)
   obtain ⟨u,hu,_⟩ := append_suffix_compare he.symm hlen
   exact hz m (by rw [hu]; simp)
 
