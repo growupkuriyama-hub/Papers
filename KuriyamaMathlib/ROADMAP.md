@@ -369,3 +369,39 @@ New source (not yet verified):
 Next: prioritize new CI failures, exact presentations, positive duality
 packaging, then strict witnesses and frame-total lower bound.
 No manuscript edits or merge. Exact TeX blob a2c2bde0 checked again.
+
+## 09 phase 12 (2026-11-29)
+
+Run 46224261791 (job 141225648220): lower and verified-core audits
+succeeded. Newly compiled:
+- Paper09.MarkedKernelUpperBound (strong one-kernel, untyped SPP, length).
+- Families.TemplateCount (exact 2^n-1, maximum start-template length).
+- CFG.ProductRefinement, CFG.AllowedRefinement, CFG.FinitePresentations.
+Full audit failed on FrameRuleCount (three local coercion/projection
+issues) and ObservationDuality (coarse and fine observer universe
+mismatch). Fixed these in 4efc63e and ace1a2d; new CI pending.
+
+New source, not yet CI-verified:
+- CFG.ObservationInterface: surjective multiplicative word observation,
+  surjectivity of the fresh-identity semigroup evaluation; equivalence of
+  semantic rule-fibre consistency and syntactic typing, refinement
+  factor preserving identity/product derived from surjectivity.
+- Paper09.DualityClasses: six strong/weak/very-weak grammar properties
+  and finite grammar language classes, eight positive inclusions or
+  equalities of prop:duality combined in observation_duality_classes.
+  The language-class layer uses small types (Type 0), sufficient for
+  the manuscript's finite alphabets and grammars; the common underlying
+  theory remains universe polymorphic.
+- CFG.FrameSeparation: reachable same-type replacement outside the
+  target language must be rejected by some frame of its category.
+- Paper09.MarkedNodeBound: exact single-mark word at height j+1 and
+  context/yield bounds of lem:marked-node. Uses audited arbitrary
+  substring replacement and compares lengths of restored clean words
+  directly, avoiding a separate derivation interval model.
+- Audit now imports both class duality and marked-node proof.
+
+Remaining: verify new code; complete exact presentations and audit
+the newly compiled modules; prove mixing and finite injection into
+production/position/offset/suffix-length codes (frame-total);
+strictness and weak-FCP counterexample, learner results. No manuscript
+edits or merge. Target TeX blob a2c2bde0 remains unchanged.
