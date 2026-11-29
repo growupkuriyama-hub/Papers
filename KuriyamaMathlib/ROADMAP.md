@@ -1304,3 +1304,52 @@ the KY-specific nested loop and diagonal exclusion proof.
 Positive grammar/closure identities and coarse refinement
 remain. No manuscript edits or merge. Algorithm 3 extension
 still unverified.
+
+## 09 phase 36 (2026-11-29)
+
+Run #208 (46251417324, job 141310259069): independent
+AbsorbingRestriction build succeeded, FiniteFrameObstruction
+compiled. WeightedDerivation still failed at the old
+unsimplified empty-list context witness (the run predates
+a131a59). Run #213 (46251989293, job 141312057521) still
+in progress at latest check; no new weighted/position/nested
+or concrete language verification confirmed. Full green
+baseline remains #191.
+
+Read KY2017 Lemma 7 and footnote 3, and Lemma 13 directly
+from Project reader 04, author manuscript pp.8--11.
+The proof needs a category with a dollar yield, category
+shape V ($ or c^i d^i e^i) V0, frame shape
+V x V0(epsilon or c^k % f^l), and bounded diagonal index
+for actual yields. The first two independent loops enforce
+the category shape; the diagonal bound uses context-free
+pumping. All of those witness-existence obligations remain.
+
+New sources, pending CI:
+- Families.WeakFCPDiagonal (9b18317, 358666d):
+  old-frame eventual diagonal acceptance, percent-tail
+  acceptance for distinct indices, count-based rejection
+  of c^n d^n e^n c^n % from L5 and Lprime, bounded-category
+  percent frame, and eventual exclusion from full closure.
+  category_eventual_diagonal_obstruction explicitly assumes
+  CategoryShape, OldFrameShape, and bounded actual diagonal
+  yields; it supplies the two tail conditions of the
+  previously authored dollar_obstruction_transfer.
+- Families.WeakFCPNegativeReduction (c8b496f):
+  named proposition KYCategoryWitness packages the remaining
+  existence theorem for every finite CFG for Lprime.
+  restricted_finite supplies finite production presentation
+  after deleting absorbing labels. weakFCP_not_typed_of_KY
+  derives the exact negative language-class assertion for
+  arbitrary k, conditional on KYCategoryWitness. No axiom
+  declaration or placeholder proof. Not an unconditional
+  proof of the paper's negative theorem.
+- Paper09.WeakFCPDiagonalAudit (74855fa), integration
+  (b202c94), CI (531fd1f), eight new checks.
+
+Next: inspect #213 and latest CI, repair weighted/position
+and concrete language code before expanding the witness
+proof. Prove KYCategoryWitness by extracting mirror loops,
+deriving category/frame shapes and bounding diagonal yields.
+Positive grammar and closure identities, coarse refinement,
+Algorithm 3 extension remain. No manuscript edits or merge.
