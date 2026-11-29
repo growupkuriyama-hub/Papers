@@ -91,8 +91,10 @@ theorem category_middle_ordered (K : Set (Word Letter)) (hK : CategoryShape K)
     (w : Word Letter) (hw : w∈K) :
     (middleProjection w).Pairwise (· ≤ ·) := by
   rcases hK w hw with ⟨u,hu,z,hz,rfl⟩ | ⟨u,hu,z,hz,n,rfl⟩
-  · simp [middleProjection_append,middleProjection_V u hu,
-      middleProjection_V z (V0_subset_V hz),middleProjection,middleRank]
+  · have hd : middleProjection [dollar]=[] := rfl
+    rw [middleProjection_append,middleProjection_append,middleProjection_V u hu,
+      middleProjection_V z (V0_subset_V hz),hd]
+    simp
   · rw [middleProjection_diag u z hu hz n]
     exact ordered_diagonal n
 
