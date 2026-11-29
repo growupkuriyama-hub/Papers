@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Learning.FullReconstruction
+import KuriyamaMathlib.Families.MarkObservation
 import KuriyamaMathlib.Learning.PrimalStageBound
 
 /-! Reset recurrence for the finite-label primal learner. Language
@@ -146,5 +148,50 @@ theorem primal_run_sound (D : Nat → Finset (Word α)) (L : Set (Word α))
       obtain ⟨t,_,ht⟩ := hcover w hw
       exact ⟨t,ht⟩))
     (fun t ht => hs.2 t ht (hfixed t ht)) hcomplete
+
+namespace BracketedDoubling
+open Letter
+
+theorem primal_convergence_bound {M : Type*}
+    (D : Nat → Finset (Word Letter)) (n r k i : Nat)
+    (hn : 2 ≤ n) (hk : 1 ≤ k)
+    (obs : Word Letter → M) (e : M) (mul : M → M → M)
+    (hnil : obs []=e) (happend : ∀ x y, obs (x++y)=mul (obs x) (obs y))
+    (hD : ∀ t, (↑(D t) : Set (Word Letter)) ⊆ deletedLanguage n)
+    (hm : ∀ a b, a ≤ b → D a ⊆ D b)
+    (hcover : ∀ w ∈ deletedLanguage n, ∃ t ≥ i+1, w ∈ D t)
+    (hs : PrimalStabilizes D (deletedLanguage n) r k obs e mul i) :
+    3*2^n-n-5 ≤ (2*r+1)*(sampleSize (D i))^(2*k+2) := by
+  let L := deletedLanguage n
+  let B := primalReset D L r k obs e mul i
+  let J := ContextsOf (↑(D i) : Set (Word Letter))
+  let R := PrimalStageRules B J L r k obs e mul
+  let I := primalStageInitial B L k obs
+  obtain ⟨hL,_,hSPP⟩ := primal_run_sound D L r k i hk obs e mul
+    hnil happend hD hm hcover hs
+  change grammarLanguage R I=L at hL
+  have hb : B ⊆ D i := primalReset_subsample D L r k obs e mul hm i
+  have hu : unaryWord n ∈ L := by
+    apply (deleted_iff_marked (unaryWord_mem n)).mpr
+    cases n with
+    | zero => omega
+    | succ n => simp [unaryWord_succ]
+  have hw : unaryWord n ∈ grammarLanguage R I := by rw [hL]; exact hu
+  have ha : unaryOpen ∈ unaryWord n := (deleted_iff_marked hu.1).mp hu
+  obtain ⟨A,rhs,hr,_⟩ := generated_terminal_seen R I unaryOpen (unaryWord n) hw ha
+  obtain ⟨parts,last,_,_,v,hv,_⟩ := hr.1.2
+  have hvD := hb hv
+  have hvne : v ≠ [] := by
+    intro he
+    exact deletedLanguage_no_epsilon n (he ▸ hD i hvD)
+  have hlen : 0 < v.length := by
+    cases v with
+    | nil => exact False.elim (hvne rfl)
+    | cons a v => simp
+  have hsize := sample_word_charge (D i) v hvD
+  exact primal_candidate_stage_bound B (D i) J obs e mul hnil happend
+    n r k hn (by omega) hb hL hSPP
+
+end BracketedDoubling
 
 end KuriyamaMathlib
