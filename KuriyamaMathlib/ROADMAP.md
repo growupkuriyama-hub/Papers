@@ -1009,3 +1009,45 @@ types, dual finite subtype and finite rule presentations, weak-FCP
 nonmonotonicity (KY2017/Ogden), Algorithm 3 extension. No claim of
 executable learners or eventual convergence. No main branch changes
 or merge.
+
+## 09 phase 29 (2026-11-29)
+
+Run 46242148114 (#172), job 141281137050, and run 46242584693
+(#177), job 141282507609, passed all earlier independent audits.
+All seven DualStageAudit declarations use only standard Lean
+axioms or subsets. DualStableStage compiled (including concrete
+reset coverage and stable-stage soundness). DualConvergence failed
+only on the universe of M in dual_run_reset_nonempty; fixed by
+restricting this family-specific helper to Type in 8dbf335.
+PrimalCandidates reported two errors: cast across primalKernel
+alias and elaboration of the stable_primal_sound application.
+Fixed in 6c4b974 with explicit membership and family arguments.
+Run #179 (46244117304) pending. The prior full green baseline
+remains run #165; no claim of green for the latest branch.
+
+New source, pending CI:
+- Learning.PrimalConvergence (5baa0a9, 4bd6f99): recursive reset
+  with retained finite candidate sample and current context tests,
+  failure/success equations and sample inclusion, monotone/exhaustive
+  context tests, literal-rule coverage on reset. Language stability
+  implies no subsequent reset (a reset would include a previously
+  missing datum), permitting comparison on one fixed finite label
+  type. PrimalStabilizes uses language stability and rule equality
+  whenever reset samples agree, avoiding a cast between dependent
+  label types. A bridge from equality of full grammar records to this
+  predicate is not yet formalized. primal_run_sound then derives
+  both typed and untyped SPP and exact language equality.
+  primal_convergence_bound uses these plus terminal provenance
+  to derive sample size >=2 and applies primal_candidate_stage_bound.
+  No extra assumed SPP, target equality, RHS budget, or nonempty
+  sample in the stated convergence bound. No claim of eventual
+  convergence or executable implementation.
+- PrimalCandidateAudit now checks five additional recurrence/soundness
+  declarations (edfdf3a). Run #181 (46244296077) pending.
+- Reopened current main.tex blob 468b3fecfcbf02a1532542fc3999528f9a6bedec,
+  learner definitions (459--483). No manuscript edits or merge.
+
+Next: prioritize CI repair and independent audit of the full dual
+and primal run theorems. Then finite dual labels and finite rule
+presentation bridge, weak-FCP nonmonotonicity/KY2017/Ogden,
+Algorithm 3 extension, and final manuscript review package.
