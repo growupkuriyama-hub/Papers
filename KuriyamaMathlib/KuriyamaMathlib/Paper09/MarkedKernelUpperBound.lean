@@ -102,8 +102,8 @@ theorem markedGrammar_kernel_word_length (k : Nat) (A : MarkNT (k+1)) :
   | false =>
     have h := markLevel_unmarked_lt A hb
     have hpow : 2^(markLevel A) ≤ 2^k := Nat.pow_le_pow_right (by decide) (by omega)
-    change (cleanWord (markLevel A)).length ≤ _
-    rw [cleanWord_length]
+    have he : markKernelWord A = cleanWord (markLevel A) := by simp [markKernelWord,hb]
+    rw [he,cleanWord_length]
     exact (by omega : 3*2^(markLevel A)-2 ≤ 3*2^k-2).trans (Nat.le_max_left _ _)
 
 end KuriyamaMathlib.BracketedDoubling
