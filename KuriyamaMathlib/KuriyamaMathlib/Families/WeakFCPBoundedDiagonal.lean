@@ -34,22 +34,31 @@ theorem middleProjection_pow_c (n : Nat) :
     middleProjection (powWord c n)=List.replicate n 1 := by
   induction n with
   | zero => rfl
-  | succ n ih => simp [powWord,List.replicate_succ,middleProjection,middleRank] at *
-                 exact ih
+  | succ n ih =>
+    change middleProjection (List.replicate (n+1) c)=List.replicate (n+1) 1
+    rw [List.replicate_succ,List.replicate_succ]
+    change 1 :: middleProjection (powWord c n) = 1 :: List.replicate n 1
+    rw [ih]
 
 theorem middleProjection_pow_d (n : Nat) :
     middleProjection (powWord d n)=List.replicate n 2 := by
   induction n with
   | zero => rfl
-  | succ n ih => simp [powWord,List.replicate_succ,middleProjection,middleRank] at *
-                 exact ih
+  | succ n ih =>
+    change middleProjection (List.replicate (n+1) d)=List.replicate (n+1) 2
+    rw [List.replicate_succ,List.replicate_succ]
+    change 2 :: middleProjection (powWord d n) = 2 :: List.replicate n 2
+    rw [ih]
 
 theorem middleProjection_pow_e (n : Nat) :
     middleProjection (powWord e n)=List.replicate n 3 := by
   induction n with
   | zero => rfl
-  | succ n ih => simp [powWord,List.replicate_succ,middleProjection,middleRank] at *
-                 exact ih
+  | succ n ih =>
+    change middleProjection (List.replicate (n+1) e)=List.replicate (n+1) 3
+    rw [List.replicate_succ,List.replicate_succ]
+    change 3 :: middleProjection (powWord e n) = 3 :: List.replicate n 3
+    rw [ih]
 
 theorem middleProjection_diag (u z : Word Letter) (hu : u∈V) (hz : z∈V0) (n : Nat) :
     middleProjection (u++diagWord n++z)=
@@ -206,7 +215,7 @@ theorem category_diagonal_bound {N : Type*} [Fintype N]
     rw [dWeight_count,hcount]
     omega
   obtain ⟨B,p,q,l,r,y,he,hpos,_,_,_,_,hp⟩ :=
-    (weighted_ogden R {A} dWeight (fun x => by simp [dWeight]; split <;> omega)
+    (weighted_ogden R {A} dWeight (fun x => by by_cases h : x=d <;> simp [dWeight,h])
       ρ hρ _ hmem hweight).pumped
   have hp1 := hp 1
   have hp2 := hp 2
