@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.FiniteCandidatePresentations
 import KuriyamaMathlib.Learning.FiniteDual
 
 /-! Independent audit of the finite dual grammar bridge. -/
@@ -10,3 +11,9 @@ import KuriyamaMathlib.Learning.FiniteDual
 #print axioms KuriyamaMathlib.finiteDual_yield
 #print axioms KuriyamaMathlib.finiteDual_language
 #print axioms KuriyamaMathlib.finiteDual_spp
+
+#print axioms KuriyamaMathlib.rhsType_supportErase
+#print axioms KuriyamaMathlib.finiteDual_rhs_length
+#print axioms KuriyamaMathlib.finiteDual_typed
+#print axioms KuriyamaMathlib.finiteDual_presentation
+#print axioms KuriyamaMathlib.primalStage_presentation
