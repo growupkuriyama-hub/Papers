@@ -28,7 +28,7 @@ def recInitial (D : Finset (Word α)) : Set (RecNT D) :=
 theorem recRules_rhs_bound (D : Finset (Word α)) (obs : Word α → M)
     (A : RecNT D) (rhs : List (MixedSymbol (RecNT D) α))
     (hr : RecRules D obs A rhs) : rhs.length ≤ 2 := by
-  cases hr <;> decide
+  cases hr <;> simp
 
 theorem singleton_frames_eq_distribution (L : Set (Word α)) (x : Word α) :
     frames L {x} = Distribution L x := by
@@ -55,7 +55,7 @@ theorem rec_closure_closed (D : Finset (Word α)) (obs : Word α → M)
     have hyy : y=y' := by simpa using hy
     subst y
     have hprod : w ∈ wordProduct (closure L {B.val}) (closure L {C.val}) :=
-      ⟨x,hx,y',hy',hxy⟩
+      ⟨x,hx,y',hy',by simpa only [List.append_nil] using hxy⟩
     have hh := closure_product_subset L {B.val} {C.val} hprod
     have hset : wordProduct ({B.val} : Set (Word α)) {C.val} ⊆ {A.val} := by
       rintro z ⟨u,hu,v,hv,rfl⟩
@@ -76,6 +76,7 @@ theorem rec_closure_closed (D : Finset (Word α)) (obs : Word α → M)
     have hDist := hSub A.val B.val hA hB ht ⟨p,q,hD hp,hD hq⟩
     have hf : frames L {A.val} = frames L {B.val} := by
       rw [singleton_frames_eq_distribution,singleton_frames_eq_distribution,hDist]
+    simp only [List.append_nil]
     change x ∈ exemplars L (frames L {A.val})
     rw [hf]
     exact hx
