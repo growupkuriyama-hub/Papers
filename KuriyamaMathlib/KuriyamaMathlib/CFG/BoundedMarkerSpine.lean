@@ -98,7 +98,8 @@ theorem left_spine_repeat [Fintype N] [DecidableEq N]
       refine ⟨A,p₀,q₀,l₀,r₀,l++x,y++r,ho,hi,hpos,
         BoundedMarkerSpine.step A B pre post l r x y hr hl hy hb inner,?_,?_⟩
       · rw [hp,List.append_assoc]
-      · rw [hq,List.append_assoc]
+      · rw [hq]
+        simp only [List.append_assoc]
     · have hedge : LocalContext R A B l r := by
         have he := ReachingContext.child A B [] [] l r pre post
           (ReachingContext.root A (by simp : A∈({A}:Set N))) hr hl hy
