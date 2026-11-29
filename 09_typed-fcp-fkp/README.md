@@ -78,7 +78,7 @@
 
 **2026-11-29 追記（2）：命題 6.2 のポンプの形。** Lean 形式化の記録（`KuriyamaMathlib/ROADMAP.md` の phase 17〜18）で、命題 6.2（観測は文脈を助ける）の否定側の形式化が、原稿では一言だった $E\Rightarrow^+a^iEb^{2i}$（$i>0$）の取り出しに議論を要したため、証明に補足した（C09）：節点数が最小の導出木で $uv\ne\eps$、$c$ の位置の場合分け、$t=2$ の指数の比較で $j=2i$。主張・証明の筋は変更なし。記録：`research/REVIEW_RESPONSE_2026-11-29_lean.md` の追補。英語版 24 頁。
 
-**2026-11-29 追記（3）：主学習器のデータ下界を強化。** 系 `cor:primal-data` の生成規則の端末ブロックは KY2017 Algorithm 2 の組の定義により一つのデータの語に順に重ならずに現れるので，$d=\|D_i\|$ として $\rho\le d+r$ と評価できる．従って $(d+r)d^{2k+1}\ge3\cdot2^n-n-5$，明示下界の分母は $2r+1$ から $r+1$ に改善される．英日本文・比較表を更新．Lean の `primal_convergence_sharp_bound` は CI #191 で検証済み（関係モデルの安定性を仮定；明示形への最後の代数計算は原稿で証明）．記録：[`research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md`](research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md)．改訂 TeX の全稿再ビルド・英語版24頁以内の確認は未完了で，既存PDFは基準版のまま．
+**2026-11-29 追記（3）：主学習器のデータ下界を強化。** 系 `cor:primal-data` の生成規則の端末ブロックは KY2017 Algorithm 2 の組の定義により一つのデータの語に順に重ならずに現れるので，$d=\|D_i\|$ として $\rho\le d+r$ と評価できる．従って $(d+r)d^{2k+1}\ge3\cdot2^n-n-5$，明示下界の分母は $2r+1$ から $r+1$ に改善される．英日本文・比較表を更新．Lean の `primal_convergence_sharp_bound` は CI #191 で検証済み（関係モデルの安定性を仮定；明示形への最後の代数計算は原稿で証明）．記録：[`research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md`](research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md)．PR #187 で main にマージ．英語版を再ビルドし 24 頁を確認（`main.pdf` 更新）．日本語版 PDF は未更新（CI でビルドは通るが，リポジトリの `japanese/main_JP.pdf` は旧版のまま）．
 
 ## 何の論文か
 

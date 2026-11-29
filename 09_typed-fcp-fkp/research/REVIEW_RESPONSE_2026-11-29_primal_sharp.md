@@ -1,7 +1,8 @@
 # 2026-11-29 — Primal data bound sharpened after Lean verification
 
 Base: main commit 1805d6fc9e1461b95303bb518a8edd4b5484d1cc.
-Branch: 09-primal-sharp-bound (not merged into main).
+Branch: 09-primal-sharp-bound, merged into main by PR #187 (829a369).
+English PDF rebuilt after the merge: 24 pages. Japanese PDF not yet rebuilt in the repository.
 
 ## Changes
 
