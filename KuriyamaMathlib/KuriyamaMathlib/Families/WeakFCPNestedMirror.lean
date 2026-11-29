@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPImbalanceInterface
 import KuriyamaMathlib.Families.WeakFCPDoubleSpine
 import KuriyamaMathlib.Families.WeakFCPMirrorLoop
 import KuriyamaMathlib.CFG.NestedPumping
@@ -30,12 +31,6 @@ theorem mirror_loop_matching_of_reach {N : Type*}
   exact mirror_loop_matching p l x y r q hp hl hx hy hr hq
     (by simpa only [List.append_assoc] using h0)
     (by simpa only [List.append_assoc] using h1) s hs hpure
-
-theorem powWord_V0 (s : Letter) (hs : s=a ∨ s=b) (n : Nat) :
-    powWord s n ∈ V0 := by
-  intro t ht
-  rw [List.eq_of_mem_replicate ht]
-  exact hs
 
 theorem ky_mirror_input (n : Nat) :
     ∃ u∈V, ∃ z∈V0,
