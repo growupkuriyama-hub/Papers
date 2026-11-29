@@ -106,6 +106,7 @@ theorem root_context_of_datum (n : Nat) (w : Word Letter)
     · have hd : r.serialize ∈ deletedLanguage n :=
         (deleted_iff_marked (show r.serialize ∈ fullLanguage n from ⟨r,rfl⟩)).mpr hr
       refine ⟨([binaryOpen],r.serialize++[binaryClose]),⟨l.serialize,?_⟩,binary_left_frame hd⟩
+      change [binaryOpen]++l.serialize++(r.serialize++[binaryClose])=w
       simpa only [Tree.serialize,List.append_assoc] using ht
 
 theorem root_context_of_sample (D : Finset (Word Letter)) (n : Nat)
