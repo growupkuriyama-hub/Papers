@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.WeakFCPBoundedDiagonalAudit
+import KuriyamaMathlib.Families.WeakFCPShapeReduction
 import KuriyamaMathlib.Paper09.WeakFCPFrameShapeAudit
 import KuriyamaMathlib.Paper09.WeakFCPDiagonalAudit
 import KuriyamaMathlib.Paper09.WeakFCPTransferAudit
@@ -282,3 +284,6 @@ Only the following components are represented, not the entire paper. -/
 
 #check KuriyamaMathlib.BracketedDoubling.rec_data_lower_bound
 #check KuriyamaMathlib.BracketedDoubling.primal_data_lower_bound
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.KYCategoryWitness_of_mirror
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_not_typed_of_mirror
