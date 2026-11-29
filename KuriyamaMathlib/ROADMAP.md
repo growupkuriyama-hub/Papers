@@ -966,3 +966,46 @@ Next: recover CI, finish existing proof errors and axiom logs.
 Then finite candidate bridge, concrete primal candidate/reset
 model, and weak-FCP appendix (KY2017/Ogden). Algorithm 3 extension
 still unverified.
+
+## 09 phase 28 (2026-11-29)
+
+Confirmed fully green run 46241229066 (#165), job 141278253503:
+all independent audits, full 09 audit, library build and placeholder
+guard. Inspected LearningAudit logs for root_context_of_sample and
+both dual_stage_bound statements: only propext, Classical.choice,
+Quot.sound or subsets. This is the new known-good baseline at
+1fea5df521d63e94c12d37e7d6bf3b83b19d2072. It does NOT contain
+DualStableStage or DualConvergence. Run #172 was still running;
+no new error log available at last check.
+
+Main TeX changed from blob a2c2bde0 to
+468b3fecfcbf02a1532542fc3999528f9a6bedec. Compared the entire
+two files: only change is expanded strict-context pumping proof
+(old lines 1177--1180 replaced by new lines 1177--1189). It matches
+the already audited reachable_pumping and c_loop_shape arguments.
+No learning theorem or definition changed. No manuscript edits by us.
+
+New proof sources, pending CI:
+- Learning.PrimalCandidates (09e0a22): finite subtype PrimalNT of
+  nonempty homogeneous kernels (subset of factors of reset sample,
+  card <= k), Fintype via injection into powerset, exact primal
+  candidate predicate with ordered terminal tuple, syntactic typing
+  and untyped context test, initial labels iff kernels subset L.
+  Proves tuple occurrence total terminal length bound, giving
+  rhs.length <= sampleSize(reset data) + r (stronger than the
+  manuscript's coarse (r+1)*sampleSize+r), reset_primal_covers
+  via singleton literal kernel rule, and fixed-reset stable
+  soundness under exhaustive tests and explicit target coverage.
+- Learning.PrimalStageBound (a9b1820): sampleSize monotonicity
+  and primal_candidate_stage_bound using actual finite labels and
+  actual RHS budget, with reset sample included in current sample.
+  Still assumes language equality and typed SPP at this stage.
+- Paper09.PrimalCandidateAudit (2452be9), integrated in full audit
+  (4d6ab7a), independently checked by workflow (6452d93).
+
+Remaining: CI for dual recurrence and finite primal modules; full
+primal reset recurrence/equivalence across changing finite label
+types, dual finite subtype and finite rule presentations, weak-FCP
+nonmonotonicity (KY2017/Ogden), Algorithm 3 extension. No claim of
+executable learners or eventual convergence. No main branch changes
+or merge.
