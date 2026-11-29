@@ -1396,3 +1396,56 @@ position and concrete witness builds failed.
   marked pumping, positive grammar closure identities, coarse
   refinement, and Algorithm 3 extension. No manuscript edits
   or merge of PR #186.
+
+## 09 phase 38 (2026-11-29)
+
+Run #221 (46254150507, job 141318861579) passed the independent
+WeightedOgdenAudit and PositionOgdenAudit. Individual logs for
+all eight PositionOgdenAudit declarations checked: only standard
+axioms (subsets of propext, Classical.choice, Quot.sound).
+In particular position_ogden is now verified for arbitrary
+Boolean-marked positions. Finite-frame obstruction audited.
+WeakFCPWitness and WeakFCPDiagonal compiled.
+Run #226 (46254444701, job 141319759921) repeated those successes.
+No full green yet; #191 remains the full-library baseline.
+
+CI repairs:
+- NestedPumping line 21: unfold LocalContext explicitly (c45ad43).
+- WeakFCPTransfer lines 73,89,95: Boolean associativity,
+  equality symmetry, use indicator_marked_iff for the complement
+  on nonempty words (87fc30d, e4fe39d).
+- WeakFCPFrameShape line 124: dollar-count sum normalization by
+  omega (1c25085). This was its sole reported error in #226.
+
+Read KY2017 Lemma 7, footnote 3 and Lemma 13 directly in project
+reader 04 (author manuscript pp.8–11), and current main.tex
+negative direction lines 1754–1773, blob c6d0854ffc4aa68daf511d1e73fb7f0edf06db8b.
+KY invokes context-freeness to bound the diagonal exponent after
+establishing the category shape. New proof code makes this step
+explicit, independently of the mirror extraction.
+
+- Families.WeakFCPBoundedDiagonal (7c49a28, 4c4dd95):
+  project c,d,e to ordered ranks 1,2,3, ignoring other letters.
+  Every word of a category satisfying CategoryShape has a
+  nondecreasing projection and equal counts of c,d,e. A doubled
+  pump piece can contain at most one of these three letters;
+  two pieces cannot add positive equal counts of all three.
+  Applying the verified weighted_ogden with weight 1 on d and
+  0 elsewhere yields category_diagonal_bound: n <=
+  max(rho,1)^|N| for every u c^n d^n e^n z in the category.
+  Assumes CategoryShape; does not prove that shape exists.
+- Families.WeakFCPShapeReduction (7cbe988): KYMirrorCategory is
+  the remaining existence proposition, asserting a category
+  satisfying CategoryShape with a yield u $ z (u in V,z in V0).
+  Derive the frame shape and bounded diagonal index, obtaining
+  KYCategoryWitness_of_mirror and weakFCP_not_typed_of_mirror.
+  Both are conditional and unverified, no axiom declaration.
+- Six new independent checks (636cf9a), integrated (b216f22),
+  CI (d8112c5). Runs #228 (46255092355) and #233 (46255352829)
+  in progress at last check.
+
+Next: inspect new CI results, repair any failures. Prove
+KYMirrorCategory by nested mirror pumping, then positive
+weak-FCP grammar and closure identities and coarse refinement.
+Algorithm 3 extension remains unverified. No manuscript edits
+or merge of PR #186.
