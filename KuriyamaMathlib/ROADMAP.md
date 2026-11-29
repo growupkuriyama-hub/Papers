@@ -887,3 +887,38 @@ Weak-FCP appendix and KY2017/Ogden external lemmas remain;
 Algorithm 3 extension remains unverified. Reopened exact manuscript
 blob a2c2bde0 for prop:dual-refutation lines 1033--1071.
 No manuscript edits or merge.
+
+## 09 phase 26 (2026-11-29)
+
+Confirmed fully green run 46240433458 (#154), job 141275793255,
+commit 018972d9b27b9a5a91de5b15451502c914452b5d:
+all independent audits, full 09 audit, full library build, textual
+placeholder/project-axiom guard. LearningAudit logs for the local
+dual rejection statements use only standard Lean axioms or subsets.
+This is the new known-good baseline, superseding phase 20's baseline.
+It predates DualRootContexts, DualCandidates and DualStageBound;
+those modules are not covered by the green run. Run #165 remained
+in progress at the last check.
+
+New source, pending CI:
+- Learning.DualStableStage (54c4206): simultaneous eventual RHS
+  realization with coverage required only for labels occurring on
+  the RHS, rather than for all ambient labels. Literal RHS type
+  and realization lemmas; reset_dual_covers proves the actual
+  finite-test candidate generator accepts every reset datum via
+  the singleton empty-context label and rank-zero literal rule.
+  Finite sample-factor monotonicity/exhaustion; dual_stage_stable_sound
+  proves language equality and SPP from positive presentation,
+  stable rules and initials, and the explicit reset update condition.
+  Uses the ambient DualLabel type with admissibility checked on
+  rules/initials, so empty unused labels do not obstruct coverage.
+  No proof of convergence, nor executable state machine claimed.
+- LearningAudit imports this module and audits five new statements
+  (c227346). Reopened exact manuscript blob a2c2bde0, lines
+  607--640, prop:learners and its reset argument.
+
+Next: inspect #165 and subsequent CI, repair new candidate/stability
+modules, then compose stable-stage soundness with typed/untyped
+dual_stage_bound and address finite label subtype. Primal concrete
+candidate/reset connection, weak-FCP appendix (KY2017/Ogden), and
+Algorithm 3 extension remain. No manuscript edits or merge.
