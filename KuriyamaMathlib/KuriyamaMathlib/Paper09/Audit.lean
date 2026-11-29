@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.FrameTotalLowerBound
+import KuriyamaMathlib.Paper09.PresentationAudit
 import KuriyamaMathlib.Paper09.FrameCollision
 import KuriyamaMathlib.Paper09.DualityClasses
 import KuriyamaMathlib.Paper09.MarkedNodeBound
@@ -188,3 +190,8 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.path_mixing
 #print axioms KuriyamaMathlib.crossingRule_exists
 #print axioms KuriyamaMathlib.BracketedDoubling.markedPath_crossing_collision
+
+#check KuriyamaMathlib.BracketedDoubling.binaryPaths_card
+#check KuriyamaMathlib.BracketedDoubling.frameCode_card
+#check KuriyamaMathlib.BracketedDoubling.frame_production_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.frame_production_lower_bound
