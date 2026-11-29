@@ -1605,3 +1605,55 @@ right-side loop shapes and the inner category constraints of
 KYMirrorCategory. Positive weak-FCP grammar and closure
 identities, coarse refinement, Algorithm 3 remain. No changes
 to manuscript/main or merge of PR #186.
+
+## 09 phase 42 (2026-11-29)
+
+Run #243 (46257448781, job 141329231445, commit 77a4b3e8c43b1252cfa48762112c3621f3634f9f)
+fully green: all independent audits, integrated Paper09.Audit,
+full library build and textual guard succeeded. New full green
+baseline replaces #191. Run #246 (46257651097, job 141329851371)
+confirmed individual axiom lists for all six BoundedDiagonal
+and all six MirrorInvariant declarations: only standard axioms
+(subsets of propext, Classical.choice, Quot.sound). Both left
+and right mirror weight bounds verified. #246 failed solely
+on append associativity in BoundedMarkerSpine line 101,
+fixed by simp only [List.append_assoc] after rewriting hq
+(0d69c93). The dependent actual mirror spine audit #252
+(46258314969, job 141331962514) still running at latest check;
+it predates the fix.
+
+Read exact KY2017 author manuscript pp.8–11 in project
+04_Residual_Structure_Canonical_CFGs_and_Strong_Learning_v3.pdf,
+PDF pp.124–127, using pdftotext. Lemma 7 and footnote 3
+require pure a and b loops in the same derivation of
+a^p b^p # a^p $ a^p b^p a^p; Lemma 13 uses the resulting
+category shape for Lprime. No defect asserted in original.
+
+New code pending CI:
+- CFG.PurePrefixSpine (6860290): PureWord, pureWord_weight,
+  replicate_weight, pure_prefix_cut. If a left contribution
+  has weight < n, weight(s)=1, and it is a prefix of
+  s^n ++ tail, it lies entirely in that block. Refined
+  positive-weight history induction proves
+  pure_prefix_spine_pump: for n>(|N|+1)*cap the pump
+  prefix and loop are pure s, and the retained inner spine
+  still has a positive remainder of the chosen block
+  followed by the exact original tail. No fresh derivation.
+- Families.WeakFCPMirrorLoop (fad2736): compare zero and
+  one iterations using mirror_count to show that both loop
+  pieces have equal counts for every non-hash letter.
+  If the left piece is pure a or b and right piece lies
+  in V0, mirror_loop_matching gives exact equality r=l.
+  Assumes the two displayed mirror words are in Lprime;
+  still need connect to extracted contexts. Seven checks
+  in PurePrefixSpineAudit (ce1b028, 41406f4), integration
+  (07a1c19), independent workflow step (5a59bf6).
+
+Next: inspect #252 and latest CI; repair reported errors.
+Prove a boundary-crossing descent lemma allowing at most cap
+letters of the next block to be lost, then apply pure-prefix
+extraction successively to a and b on one retained path.
+Handle hash boundary and derive the actual KYMirrorCategory
+shape using opposite imbalance contexts. Positive weak-FCP
+grammar/closure identities, coarse refinement, Algorithm 3
+remain. No manuscript/main changes or merge of PR #186.
