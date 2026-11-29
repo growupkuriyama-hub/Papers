@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.FrameCollision
 import KuriyamaMathlib.Paper09.DualityClasses
 import KuriyamaMathlib.Paper09.MarkedNodeBound
 import KuriyamaMathlib.Paper09.ObservationDuality
@@ -179,3 +180,11 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.observation_duality_classes
 #print axioms KuriyamaMathlib.reachable_frame_separates
 #print axioms KuriyamaMathlib.BracketedDoubling.marked_node_context_bound
+
+#check KuriyamaMathlib.BracketedDoubling.path_mixing
+#check KuriyamaMathlib.crossingRule_exists
+#check KuriyamaMathlib.CrossingWitness.mix
+#check KuriyamaMathlib.BracketedDoubling.markedPath_crossing_collision
+#print axioms KuriyamaMathlib.BracketedDoubling.path_mixing
+#print axioms KuriyamaMathlib.crossingRule_exists
+#print axioms KuriyamaMathlib.BracketedDoubling.markedPath_crossing_collision
