@@ -123,6 +123,7 @@ theorem sampleFactors_card (D : Finset (Word α)) :
   | empty => simp [sampleFactors,sampleSize]
   | @insert w D hw ih =>
     rw [sampleFactors,Finset.biUnion_insert,sampleSize,Finset.sum_insert hw]
+    change 2*(nonemptyFactors w ∪ sampleFactors D).card ≤ (w.length+1+sampleSize D)^2
     have h := Finset.card_union_le (nonemptyFactors w) (sampleFactors D)
     have hf := nonemptyFactors_card w
     have hp : 0 ≤ (w.length+1)*sampleSize D := Nat.zero_le _
