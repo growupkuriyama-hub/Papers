@@ -80,7 +80,7 @@
 
 **2026-11-29 追記（3）：主学習器のデータ下界を強化。** 系 `cor:primal-data` の生成規則の端末ブロックは KY2017 Algorithm 2 の組の定義により一つのデータの語に順に重ならずに現れるので，$d=\|D_i\|$ として $\rho\le d+r$ と評価できる．従って $(d+r)d^{2k+1}\ge3\cdot2^n-n-5$，明示下界の分母は $2r+1$ から $r+1$ に改善される．英日本文・比較表を更新．Lean の `primal_convergence_sharp_bound` は CI #191 で検証済み（関係モデルの安定性を仮定；明示形への最後の代数計算は原稿で証明）．記録：[`research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md`](research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md)．PR #187 で main にマージ．英語版を再ビルドし 24 頁を確認（`main.pdf` 更新）．日本語版 PDF は未更新（CI でビルドは通るが，リポジトリの `japanese/main_JP.pdf` は旧版のまま）．
 
-**2026-11-29 追記（4）：頂点性（ちょうど 1 つの印）。** ブランチ `09-culminative`（main に未マージ）。印がちょうど 1 つの言語 $L^1_n$ では隔たりが消えることを示し、命題 4.9（`prop:culminative`）として §4 末尾に追加した：見本は $\kappa\ge3\cdot2^{n-1}$（どの観測器でも）、枠は $\rho+\ell\ge3\cdot2^{n-1}$（型なし、またはファイバーが無限の観測器）。文法 $J_n$（$2n$ 非終端記号、$\rho=4$）が両方を達成し、$\kappa$ は下界に一致。主格の要求（複数可）と主強勢（ちょうど 1 つ）の対比。序論と結論に 1 文ずつ。小さな n の数値表は、証明済みの下界が小さな n では弱いため原稿には入れず記録のみ。検証：`tools/check_culminative.py`（n≤7、文脈の剛性は n≤4）、`tools/table_small_n.py`。記録：`research/CULMINATIVE_2026-11-29.md`。英語版 24 頁。
+**2026-11-29 追記（4）：頂点性（ちょうど 1 つの印）。** PR #188 で main にマージ（`012a8ba`）。印がちょうど 1 つの言語 $L^1_n$ では隔たりが消えることを示し、命題 4.9（`prop:culminative`）として §4 末尾に追加した：見本は $\kappa\ge3\cdot2^{n-1}$（どの観測器でも）、枠は $\rho+\ell\ge3\cdot2^{n-1}$（型なし、またはファイバーが無限の観測器）。文法 $J_n$（$2n$ 非終端記号、$\rho=4$）が両方を達成し、$\kappa$ は下界に一致。主格の要求（複数可）と主強勢（ちょうど 1 つ）の対比。序論と結論に 1 文ずつ。小さな n の数値表は、証明済みの下界が小さな n では弱いため原稿には入れず記録のみ。検証：`tools/check_culminative.py`（n≤7、文脈の剛性は n≤4）、`tools/table_small_n.py`。記録：`research/CULMINATIVE_2026-11-29.md`。英語版 24 頁。
 
 ## 何の論文か
 
