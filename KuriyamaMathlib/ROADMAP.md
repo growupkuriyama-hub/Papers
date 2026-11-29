@@ -296,3 +296,11 @@ and maximum RHS attainment; strong kernel typing transport and
 maximum-length attainment; H_n total-length upper bound, frame total
 lower bound for collapsed observers; remaining Theorem B and learners.
 No manuscript edits/merge; target TeX blob a2c2bde0 unchanged.
+
+Phase 9 follow-up: run 46222582923 compiled TreeSlots, SingletonKernels,
+MarkedRuleCount and MarkedPresentation, including the exact 6n-4 rule
+count and complete surjective-semigroup strong one-frame presentation.
+MarkedKernelUpperBound failed on two singleton coercions and one false
+Boolean conditional in the length inequality. Fixed those; recheck
+pending. Full audit was blocked, so new declarations' axiom lists
+are not yet independently inspected.
