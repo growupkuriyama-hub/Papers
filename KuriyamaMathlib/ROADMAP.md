@@ -1701,3 +1701,43 @@ two independent imbalance contexts. Then discharge
 KYMirrorCategory and finish positive grammar/closure
 identities, coarse refinement and Algorithm 3 extension.
 No manuscript edits, no main changes, no PR #186 merge.
+
+## 09 phase 44 (2026-11-30 JST)
+
+Resumed at eb26a0b. Current main 333413c23e951bb9eb12d5f71bd8761eb7984348,
+English TeX blob 976cd9e52fedfeac0ad1934bb930a8a9c0fa79e6.
+Reopened appendix (b), weak-FCP negative direction. No manuscript
+change in this phase.
+
+Runs #261, #263, #264, #266, #267 ended in failure. Latest #267
+(46259591452, job 141335970323) passed all independent audits up to
+the pure-prefix audit, including actual mirror-spine bound. The
+only reported error was PurePrefixSpine.lean:108:8 "No goals to be
+solved" (rw already closed the equality). Fixed in 5c964f8.
+#268 (46288013388) in progress at last check; #270 (46288252772)
+queued. Last confirmed complete green baseline remains #243.
+No new successful kernel check for Phase 43/44 yet.
+
+New source pending CI:
+- Families.WeakFCPNestedMirror (d8ac013, adf2afb, 7f0e6c6):
+  mirror_loop_matching_of_reach obtains equality of the two halves
+  of a pure a/b loop from actual grammar membership at iterations
+  zero and one. ky_mirror_input constructs the specific long mirror
+  word a^n b^n # a^n $ reverse(eraseHash(prefix)).
+  KYLoopWitness packages two nested independent positive pure loops,
+  the intermediate a*b* context, the subsequent b*#a* context,
+  matching right halves, and an actual dollar-containing inner yield.
+  ky_loop_witness derives this package using the common a/b cap,
+  two_pure_prefix_spine_pumps and a further bounded_spine_drop_prefix
+  crossing the hash. No assumed shape of the right derivation path.
+  Three new axiom checks in PurePrefixSpineAudit (3dc85a5).
+  All new statements are candidate proof scripts, not confirmed
+  kernel results. No project axioms or placeholder proofs added.
+
+Next: recover #268 and later CI errors; fix SpineBoundary,
+WeakFCPDoubleSpine and WeakFCPNestedMirror if required. Derive
+two reaching contexts with opposite initial a/b count imbalance
+from KYLoopWitness, then prove CategoryShape (including exclusion
+of percent-containing completions using nonempty right suffix).
+Discharge KYMirrorCategory, then positive grammar/closure identities,
+coarse refinement and Algorithm 3. No main changes or PR merge.
