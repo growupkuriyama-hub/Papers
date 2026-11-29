@@ -1130,3 +1130,45 @@ stability to the ambient dual predicates; then prioritize the
 weak-FCP nonmonotonicity appendix (KY2017/Ogden) and Algorithm 3
 extension. Keep the original verified lower bound alongside the
 strengthening until the latter is independently checked.
+
+## 09 phase 32 (2026-11-29)
+
+Runs #188 (46249402822, job 141303933836) and #191
+(46249528804, job 141304334531) passed the independent finite
+primal and finite dual audits, including the sharp primal bound
+and the finite candidate presentations in #191. Full library
+builds were still running at the latest check; final axiom
+logs and textual guards remain to be checked. #181 remains
+the last confirmed fully green baseline.
+
+Reopened current Paper 09 main.tex blob
+468b3fecfcbf02a1532542fc3999528f9a6bedec, appendix
+app:weak (lines 1634--1770), in particular the use of
+KY2017 Lemma 13 and Ogden's lemma in the negative direction.
+No manuscript edits or merge.
+
+New general CFG library proof code, pending CI:
+- CFG.WeightedDerivation (4e42fb6): additive natural letter
+  weight, weight <= length for weights <= 1, genuine weighted
+  large-child extraction, bounded marked region. No CNF or
+  epsilon-free assumption.
+- CFG.WeightedHistory (77b71ef): retain only ancestors whose
+  selected descent discards at least one mark; preserve positive
+  marked growth under arbitrary subsequent descent.
+- CFG.WeightedOgden (01142d4): cost-decreasing induction handles
+  zero-mark chains without consuming the label budget; positive
+  mark-loss steps consume the budget. For a word with weight
+  > max(rho,1)^|N| obtain a reachable repeated category, positive
+  loop weight, and marked region weight <= max(rho,1)^(|N|+1).
+  WeightedPump.pumped supplies every pumped yield using
+  the existing local-context theorem. This is a letter-weighted
+  version, not yet arbitrary marking of positions; tagging and
+  projection must be added if the KY proof needs that generality.
+- Paper09.WeightedOgdenAudit (d011901), integration (c9748f0),
+  independent CI step (92b347a): ten axiom checks.
+
+Next: verify new weighted proofs in CI, inspect the exact KY2017
+Lemma 13 proof and implement its language-specific obstruction,
+then the positive weak-FCP grammar/closure identities. Do not
+claim the appendix or full Ogden theorem proved merely from the
+letter-weighted code. The Algorithm 3 extension is still open.
