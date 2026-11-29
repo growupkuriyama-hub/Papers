@@ -97,4 +97,54 @@ theorem bounded_category_percent_frame (K : Set (Word Letter))
     have hh := diag_percent_context u z hu hz i n 0 (by omega)
     simpa only [List.nil_append,List.append_assoc] using hh
 
+theorem L123_no_percent {w : Word Letter} (hw : w∈L123) : percent∉w := by
+  change w ∈ (L1 ∪ L2) ∪ L3 at hw
+  rcases hw with (h | h) | h
+  · obtain ⟨v,hv,rfl⟩ := h
+    have hp := V_excludes hv percent (by decide) (by decide) (by decide)
+    have he : percent∉(eraseHash v).reverse := by
+      intro hm
+      exact hp (List.mem_filter.mp (List.mem_reverse.mp hm)).1
+    simp [List.mem_append,hp,he]
+  · obtain ⟨u,hu,y,hy,z,hz,i,j,_,rfl⟩ := h
+    have h1 := V_excludes (V0_subset_V hu) percent (by decide) (by decide) (by decide)
+    have h2 := V_excludes (hashTail_subset_V hy) percent (by decide) (by decide) (by decide)
+    have h3 := V_excludes (V0_subset_V hz) percent (by decide) (by decide) (by decide)
+    simp [List.mem_append,powWord,h1,h2,h3]
+  · obtain ⟨u,hu,y,hy,z,hz,i,j,_,rfl⟩ := h
+    have h1 := V_excludes (V0_subset_V hu) percent (by decide) (by decide) (by decide)
+    have h2 := V_excludes (hashTail_subset_V hy) percent (by decide) (by decide) (by decide)
+    have h3 := V_excludes (V0_subset_V hz) percent (by decide) (by decide) (by decide)
+    simp [List.mem_append,powWord,h1,h2,h3]
+
+theorem diag_percent_not_Lprime (n : Nat) :
+    diagWord n++percentTail n 0 ∉ Lprime := by
+  intro hw
+  change diagWord n++percentTail n 0 ∈ (L123 ∪ L4) ∪ L5 at hw
+  rcases hw with (h | h) | h
+  · exact L123_no_percent h (by simp [diagWord,percentTail])
+  · obtain ⟨v,hv,z,hz,k,l,he⟩ := h
+    have hd : dollar∈diagWord n++percentTail n 0 := by rw [he]; simp
+    simp [diagWord,percentTail,powWord,List.mem_append] at hd
+  · exact diag_percent_not_L5 n h
+
+theorem bounded_category_diagonal_excluded (K : Set (Word Letter))
+    (hshape : CategoryShape K) (B : Nat)
+    (hb : ∀ u∈V, ∀ z∈V0, ∀ i, u++diagWord i++z∈K → i≤B) :
+    ∀ n>B, diagWord n∉closure Lprime K := by
+  intro n hn h
+  have hc := bounded_category_percent_frame K hshape B hb n hn
+  apply diag_percent_not_Lprime n
+  simpa only [List.nil_append] using h ([],percentTail n 0) hc
+
+theorem category_eventual_diagonal_obstruction (K : Set (Word Letter))
+    (hshape : CategoryShape K)
+    (hframes : ∀ C∈frames Lprime K, OldFrameShape C)
+    (B : Nat)
+    (hb : ∀ u∈V, ∀ z∈V0, ∀ i, u++diagWord i++z∈K → i≤B) :
+    (∀ C∈frames Lprime K, ∃ b : Nat, ∀ n≥b, C.1++diagWord n++C.2∈Lprime) ∧
+    (∃ b : Nat, ∀ n≥b, diagWord n∉closure Lprime K) := by
+  exact ⟨fun C h => old_frame_shape_eventually C (hframes C h),
+    ⟨B+1,fun n hn => bounded_category_diagonal_excluded K hshape B hb n (by omega)⟩⟩
+
 end KuriyamaMathlib.WeakFCPWitness
