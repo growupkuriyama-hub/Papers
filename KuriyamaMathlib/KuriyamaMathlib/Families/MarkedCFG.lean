@@ -63,7 +63,7 @@ theorem markFamily_eq_fiber {n : Nat} (A : MarkNT n) :
 theorem markRules_rhs_bound (n : Nat) (A : MarkNT n)
     (rhs : List (MixedSymbol (MarkNT n) Letter)) (h : markRules n A rhs) :
     rhs.length ≤ 4 := by
-  rcases h with ⟨_,_,rfl⟩ | ⟨_,_,_,rfl⟩ | ⟨_,_,_,_,_,rfl⟩ <;> decide
+  rcases h with ⟨_,_,rfl⟩ | ⟨_,_,_,rfl⟩ | ⟨_,_,_,_,_,rfl⟩ <;> simp
 
 theorem markRules_closed (n : Nat) : GrammarClosed (markRules n) markFamily := by
   apply (closed_iff_rules _ _).mpr
@@ -167,11 +167,13 @@ theorem markRules_initial_language (k : Nat) :
     have he : A = markedStart k := hA
     subst A
     rw [markRules_yield, markFamily_eq_fiber, markedStart_level] at hw
+    change w ∈ fullLanguage (k+1) ∩ fiber markObs (some true) at hw
     rw [marked_fiber] at hw
     exact hw
   · intro hw
     refine ⟨markedStart k, by simp, ?_⟩
     rw [markRules_yield,markFamily_eq_fiber,markedStart_level]
+    change w ∈ fullLanguage (k+1) ∩ fiber markObs (some true)
     rw [marked_fiber]
     exact hw
 
