@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.MarkedUpperBound
+import KuriyamaMathlib.Paper09.LowerBoundAudit
 import KuriyamaMathlib.Families.UnaryFrames
 import KuriyamaMathlib.Families.BracketedCFG
 import KuriyamaMathlib.Paper09.DeletionLowerBound
@@ -78,3 +80,13 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.BracketedDoubling.deletedLanguage_inner_frame
 #check KuriyamaMathlib.BracketedDoubling.unaryFrame_length
 #print axioms KuriyamaMathlib.BracketedDoubling.deletedLanguage_inner_frame
+
+#check KuriyamaMathlib.BracketedDoubling.markObs_append
+#check KuriyamaMathlib.BracketedDoubling.markRules_yield
+#check KuriyamaMathlib.BracketedDoubling.markRules_initial_language
+#check KuriyamaMathlib.BracketedDoubling.markNT_card
+#check KuriyamaMathlib.BracketedDoubling.markRules_rhs_bound
+#check KuriyamaMathlib.BracketedDoubling.markRules_typed
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.markRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_frame
