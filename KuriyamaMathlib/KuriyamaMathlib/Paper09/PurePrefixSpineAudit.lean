@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPNestedMirror
 import KuriyamaMathlib.Families.WeakFCPDoubleSpine
 import KuriyamaMathlib.CFG.SpineBoundary
 import KuriyamaMathlib.Families.WeakFCPMirrorLoop
@@ -22,3 +23,7 @@ import KuriyamaMathlib.CFG.PurePrefixSpine
 #print axioms KuriyamaMathlib.WeakFCPWitness.mirror_rule_prefix_bound_ab
 #print axioms KuriyamaMathlib.WeakFCPWitness.mirror_spine_bounded_ab
 #print axioms KuriyamaMathlib.WeakFCPWitness.mirror_word_ab_spine
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_matching_of_reach
+#print axioms KuriyamaMathlib.WeakFCPWitness.ky_mirror_input
+#print axioms KuriyamaMathlib.WeakFCPWitness.ky_loop_witness
