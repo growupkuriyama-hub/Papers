@@ -655,3 +655,36 @@ New proof source, pending CI:
 Next: finish CI for context separation, ideal restriction, package
 general gap; tackle weak-FCP appendix and learner statements. No
 manuscript edits or merge. TeX blob a2c2bde0 rechecked.
+
+## 09 phase 20 (2026-11-29)
+
+Run 46233865262 (129), job 141255430153: all six earlier
+independent audits succeeded. CFG.PrunedRefinement and
+CFG.IdealRestriction compiled on first attempt (independent CI step).
+StrictContextObstruction also compiled. StrictContextSeparation
+reported only two definitional unfolding errors (apow/bpow versus
+List.replicate at lines 82 and 104). Fixed in 598c8b4; run
+46234786280 (131) is pending. No claim of full CI success yet.
+
+New source, pending CI:
+- Paper09.GeneralGap: ideal_eq_delete, finite frame presentation
+  wrapper with the original context card/length and RHS/cardinality
+  bounds; deletion_gap_kernel_bounds connects one_word_deletion_capture
+  to general_kernel_lower_bound and general_kernel_total_length via
+  typed_kernel_spp_iff. General_gap combines the upper witness and
+  universal rival grammar lower bounds, with the squared integer form
+  4*|R| <= Lambda^2; untyped rivals represented by the Unit observation.
+  Requires Nonempty alpha as in the existing finite-empty-closure
+  lemma (the paper's nonempty alphabet setting). This is the generic
+  WordObservation version of thm:general-gap, not just the bracketed
+  family. The ideal strong case remains separately established by
+  ideal_frame_strong. Renamed reserved prefix token in 9066adb.
+- Paper09.IdealGapAudit: nine independent axiom checks, including
+  the prior compiled ideal-restriction core and new general gap.
+  Audit imports it and workflow checks it independently of strict
+  context separation.
+
+Next: collect CI for strict context, general gap, and final full
+library; weak-FCP appendix (KY2017 Lemmas 8/12/13, Ogden) and learner
+consequences remain. No manuscript edits or merge. TeX blob
+a2c2bde0 rechecked for thm:general-gap.
