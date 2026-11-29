@@ -175,3 +175,34 @@ Paper09.Audit, with an axiom audit. Grammar H_n and F_n themselves, their
 production counts, and the general node-occurrence lemma remain to prove.
 No manuscript edits or merge. Latest inspected manuscript blob remains
 a2c2bde0ef4f418680ee00ea026b89eab1f23fab.
+
+## 09 phase 6 (2026-11-29)
+
+Evidence: CI runs 46168092925 and 46168179493 both compiled
+CFG.GeneralKernelLowerBound (including general_kernel_lower_bound)
+and Families.BracketedEnumeration successfully. The complete audit
+was blocked by two unnecessary omega calls in RightmostReplacement,
+one list-cons normalization in BracketedCFG, and two simplification
+issues in UnaryFrames. Corrected those in 6a59edef, 2a05d326, dfe14456;
+the new run and final axiom audit still need confirmation.
+
+New upper-bound sources (not yet build-confirmed):
+- Families.MarkObservation: exact two-bracket mark observation with a
+  fresh empty-word value (Option Bool); append law and exact fibers
+  on fullLanguage, clean singleton and deletedLanguage.
+- Families.MarkedCFG: H_n labels Fin n × Bool (false at height j,
+  true at height j+1), exact rules as in prop:deletion-upper(b),
+  least-closed yield correspondence, initial language M_n,
+  cardinality 2n and RHS bound 4.
+- Paper09.MarkedUpperBound: rule-fibre consistency and singleton
+  frame description with frame length <= 2n for each category.
+- Paper09.LowerBoundAudit: separate CI target for the general and
+  concrete lower bounds and their axiom dependencies, before the
+  broader upper-bound audit. This prevents unfinished upper-bound
+  work from blocking the earlier verification step.
+
+Remaining: verify new code, exact production count 6n-4 (requires a
+finite rule enumeration without duplicates), package markObs as the
+specific surjective finite-semigroup observer, general node-occurrence
+replacement and strong kernel claims, F_n and total-length results.
+No manuscript edits or merge. Current source blob remains a2c2bde0.
