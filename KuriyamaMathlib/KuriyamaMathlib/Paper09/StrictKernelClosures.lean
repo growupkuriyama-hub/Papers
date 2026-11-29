@@ -86,7 +86,7 @@ theorem y_context_iff (u v : Word Letter) :
     exact Or.inr (Or.inr ⟨p,q,h,rfl⟩)
 
 theorem z_markedBlock_iff (m n : Nat) :
-    markedBlock z m n ∈ LK ↔ n≤m := by
+    markedBlock z m n ∈ LK ↔ n ≤ m := by
   change apow m++[z]++bpow n ∈ LK ↔ _
   rw [z_context_iff]
   constructor
@@ -98,7 +98,7 @@ theorem z_markedBlock_iff (m n : Nat) :
     exact ⟨m,n,h,rfl,rfl⟩
 
 theorem y_markedBlock_iff (m n : Nat) :
-    markedBlock y m n ∈ LK ↔ m≤n := by
+    markedBlock y m n ∈ LK ↔ m ≤ n := by
   change apow m++[y]++bpow n ∈ LK ↔ _
   rw [y_context_iff]
   constructor
