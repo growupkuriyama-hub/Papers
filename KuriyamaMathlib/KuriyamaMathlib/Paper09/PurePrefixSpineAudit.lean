@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPDoubleSpine
 import KuriyamaMathlib.CFG.SpineBoundary
 import KuriyamaMathlib.Families.WeakFCPMirrorLoop
 import KuriyamaMathlib.CFG.PurePrefixSpine
@@ -16,3 +17,8 @@ import KuriyamaMathlib.CFG.PurePrefixSpine
 #print axioms KuriyamaMathlib.bounded_spine_drop_prefix
 
 #print axioms KuriyamaMathlib.two_pure_prefix_spine_pumps
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirrorABWeight_count
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_rule_prefix_bound_ab
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_spine_bounded_ab
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_word_ab_spine
