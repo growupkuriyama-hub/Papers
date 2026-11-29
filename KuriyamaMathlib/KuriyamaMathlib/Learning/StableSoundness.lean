@@ -46,8 +46,11 @@ theorem rhs_realizes_eventually (X : N → Set (Word α))
       obtain ⟨t,ht⟩ := hcover A x hx
       obtain ⟨j,hj,hyy⟩ := ih y hy
       let k := max t j
+      have hm : ∀ B : N, E j ∩ X B ⊆ E k ∩ X B := by
+        intro B w hw
+        exact ⟨hmono (Nat.le_max_right t j) hw.1,hw.2⟩
       have htail : RhsRealizes (fun A => E k ∩ X A) rhs y :=
-        rhsRealizes_mono (fun _ _ hz => ⟨hmono (Nat.le_max_right t j) hz.1,hz.2⟩) hyy
+        rhsRealizes_mono hm hyy
       exact ⟨k,hj.trans (Nat.le_max_right t j),x,y,he,
         ⟨hmono (Nat.le_max_left t j) ht,hx⟩,htail⟩
 
@@ -71,7 +74,7 @@ theorem stable_reset_coverage (L : Set (Word α))
     (D G : Nat → Set (Word α)) (i : Nat)
     (hcover : ∀ w ∈ L, ∃ j ≥ i+1, w ∈ D j)
     (hstable : ∀ j ≥ i, G j = G i)
-    (hreset : ∀ j, D (j+1) ⊈ G j → D (j+1) ⊆ G (j+1)) :
+    (hreset : ∀ j, ¬ (D (j+1) ⊆ G j) → D (j+1) ⊆ G (j+1)) :
     L ⊆ G i := by
   intro w hw
   obtain ⟨j,hj,hd⟩ := hcover w hw
@@ -80,7 +83,7 @@ theorem stable_reset_coverage (L : Set (Word α))
   | succ j =>
     have hi : i ≤ j := by omega
     by_contra hn
-    have hbad : D (j+1) ⊈ G j := by
+    have hbad : ¬ (D (j+1) ⊆ G j) := by
       intro hs
       apply hn
       rw [← hstable j hi]
