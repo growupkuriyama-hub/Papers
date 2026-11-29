@@ -484,3 +484,35 @@ Remaining: finish frame-total CI, strict-kernel upper grammar,
 strict-context (including pumping argument), weak-FCP counterexample
 and learner consequences. No manuscript edits or merge. Target TeX
 blob a2c2bde0 checked again.
+
+## 09 phase 15 (2026-11-29)
+
+Run 46227443222 (101) again passed all three independent earlier audits.
+Full audit failed in FrameCollision (append equality elaboration) and
+StrictKernelWitness (extra explicit word argument to the soundness
+inclusion). Fixed these in 47b0d29 and ca8f7b7, respectively. Run
+46228663104 (102) recheck pending at time of writing. No new verified
+theorem claimed from a failed build. Last full green remains 9a0a1a5
+(run 46226141588).
+
+New proof sources, pending CI:
+- CFG.TerminalWrapping: exact RHS semantics of a single nonterminal
+  with literal terminal prefix/suffix, and literal/wrapped derivation
+  constructors, reusable in other witness grammars.
+- Paper09.StrictKernelGrammar: the exact eight productions of the
+  manuscript, both start symbols initial. Soundness from arithmetic
+  preservation of imbalance; completeness via excess a/b followed
+  by paired wrapping. Exact Lplus/Lminus yields, union LK, surjective
+  one-element semigroup s0, strong singleton kernels, coarse very
+  weak membership, indicator refinement and strict inclusion for all
+  k>=1. These rely on prior StrictKernelWitness/StrictKernelClosures.
+- Paper09.FrameTotalAudit and CI separation: audit frame-total chain
+  independently, then attempt the strict-kernel module even if
+  the frame-total step fails. Full audit still required for success.
+
+Next: recover actual CI logs and fix remaining errors before adding
+more large proof modules. Strict context requires a general reachable
+pumping decomposition for infinite languages; weak-FCP counterexample
+requires the exact KY2017 grammar and Appendix context equalities;
+learner results remain. No manuscript edit or merge. TeX blob
+a2c2bde0 rechecked.
