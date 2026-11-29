@@ -1222,3 +1222,44 @@ Next: check weighted and position CI errors, establish the
 nested KY loops and language-specific frame obstruction, then
 positive grammar/closure identities and typed refinement.
 Algorithm 3 extension remains unverified.
+
+## 09 phase 34 (2026-11-29)
+
+Run #203 (46250939795, job 141308796076) still in progress
+at the latest check, no new verified weighted/position results.
+Last fully green baseline remains #191. Reopened current 09
+appendix negative direction (main.tex lines 1720--1780) and
+KY2017 Lemma 7/13 in Project reader 04 pp.117--128, including
+footnote 3. The two independent pumping loops around D and
+the restriction to nonabsorbing labels are separate obligations.
+
+New sources, pending CI:
+- CFG.AbsorbingRestriction (290a870): exact restriction to
+  downward-closed nonterminal predicates; successful derivation
+  lifting with support only on the RHS, preserved old yields,
+  exact initial-language restriction. Absorbing-child theorem
+  for two-sided absorbing element, syntactic rule typing implies
+  downward closure of nonabsorbing labels; absorbing_language
+  identifies restricted language with the nonabsorbing fiber
+  complement. This supplies the generic deletion step in
+  appendix (b); still need the concrete observer and KY language.
+- CFG.NestedPumping (9bdfebb): iterate a local self-context
+  independently of the plugged category, two independent
+  loops around an inner label (both reachable context and
+  generated word), local form of position Ogden, markBlock
+  with exact erasure and weight, block_ogden_local. Fresh
+  derivations of an inner yield may be used because extracted
+  outer contexts are genuine substitution contexts. The KY
+  specific loop shapes, existence of enough marks for each
+  successive extraction, and all language constraints remain
+  unproved; no claim of Lemma 7 or 13 completion.
+- Paper09.NestedPumpingAudit (9625512), integration (1c3d1ce),
+  CI (8e928e4): twelve new checks; independent build of absorbing
+  restriction even if position/weighted dependencies fail.
+- No manuscript edits or merge.
+
+Next: recover actual CI errors before more dependent modules;
+formalize KY concrete alphabet/languages and block-shape
+constraints. Complete Lemma 13 negative obstruction, positive
+weak-FCP grammar and closure identities, and final review package.
+Algorithm 3 extension still unverified.
