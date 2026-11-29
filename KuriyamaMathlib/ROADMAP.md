@@ -265,3 +265,34 @@ Remaining: stabilize CI, prove exact production enumeration and typed
 frame presentation, transport strong kernels to markTyping, construct F_n,
 and formalize total-length lower bound via the distinct-production budget.
 No manuscript edits or merge. Manuscript blob a2c2bde0 unchanged.
+
+## 09 phase 9 (2026-11-29)
+
+Run 46222110402: lower-bound audit succeeded again; MarkedCFG and
+MarkedUpperBound compiled, including initial-language equality, Bool
+rule-fibre consistency and strong singleton-frame presentation.
+MarkedRuleCount and TreeSlots had reported elaboration errors; fixed
+them in 8ef7526 and 380c81f respectively. Their new build is pending.
+No new axiom audit yet for the upper-bound statements.
+
+New proof sources, not yet CI-confirmed:
+- CFG.ProductionBudget: sum-of-distinct-RHS-lengths kernel bound, obtained
+  by erasing the selected production from the available finite set along
+  the minimum derivation spine. Handles empty suffix as well.
+- Paper09.TotalKernelLength: exact production and exemplar length charges
+  from def:presentation (including +1 per item); finite empty-kernel
+  closure for nonempty alphabet; squared integer form of the general
+  total-length lower bound, specialized to M_n, typed and untyped.
+- CFG.RhsSplit: inverse concatenation law for arbitrary mixed RHS.
+- Families.FirstMarkTemplates: first marked-node templates for F_n;
+  RHS length bound, lower-level labels, soundness and completeness.
+- Families.FrameCFG: finite F_n (Option (Fin n)), start language M_n,
+  exact lower-level yields, n+1 labels, singleton frame property,
+  RHS bound max(4,3n) (sharpen to 3n for n>=2; n=1 separate).
+- Audit imports new modules and prints dependencies.
+
+Remaining: verify all new modules; exact F_n production enumeration
+and maximum RHS attainment; strong kernel typing transport and
+maximum-length attainment; H_n total-length upper bound, frame total
+lower bound for collapsed observers; remaining Theorem B and learners.
+No manuscript edits/merge; target TeX blob a2c2bde0 unchanged.
