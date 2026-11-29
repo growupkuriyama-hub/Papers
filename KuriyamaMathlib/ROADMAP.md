@@ -622,3 +622,36 @@ Next: verify repaired pumping and new context proof, inspect independent
 kernel/positive context axiom logs. Remaining major work: weak-FCP
 nonmonotonicity, ideal restriction and learner results. No manuscript
 edits or merge. Target TeX blob a2c2bde0 rechecked.
+
+## 09 phase 19 (2026-11-29)
+
+Run 46232172371 (125), job 141250182033: independent StrictKernelAudit
+succeeded. Inspected eight declarations: standard propext,
+Classical.choice, Quot.sound or subsets only. In particular kernel_strict,
+both singleton closures, LK_coarse_strong, and the positive strong/vw
+context witnesses are now audited. CFG.ReachablePumping and
+CFG.ClosedContextPumping compiled. The negative context obstruction
+failed on successor multiplication and an ambiguous inequality token;
+fixed in c2427d3. Recheck 46233689861 (126) pending at time of writing.
+
+New proof source, pending CI:
+- CFG.PrunedRefinement: admissibility required only for RHS nonterminals;
+  derivation lifting and exact retained yields. Generalizes the earlier
+  product refinement, permitting deletion of some initial fibres.
+- CFG.IdealRestriction: TwoSidedIdeal, ForcesIdeal, idealLanguage,
+  idealAllowed, exact restricted yields and language, frame/fibre
+  invariance, SPP preservation, strong presentation preservation,
+  finite typed rules, cardinality and RHS bounds. Uses the original
+  context sets without changes. This implements prop:ideal in the
+  common library; the final finite-context presentation wrapper and
+  thm:general-gap packaging remain. Audit imports the module; independent
+  CI step added.
+- Re-read prop:weak-not-preserved and Appendix weak. It relies on
+  Kanazawa--Yoshinaka 2017 Lemmas 8,12,13, including Ogden's lemma for
+  the arbitrary-grammar negative part. No formalization of these
+  external results yet; do not silently assume them as Lean axioms.
+  Need exact grammar/context identities and negative Ogden argument.
+
+Next: finish CI for context separation, ideal restriction, package
+general gap; tackle weak-FCP appendix and learner statements. No
+manuscript edits or merge. TeX blob a2c2bde0 rechecked.
