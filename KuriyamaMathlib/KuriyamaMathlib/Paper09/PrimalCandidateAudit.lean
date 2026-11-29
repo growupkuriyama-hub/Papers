@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.PrimalConvergence
 import KuriyamaMathlib.Learning.PrimalStageBound
 
 #print axioms KuriyamaMathlib.primalKernel_injective
@@ -8,3 +9,9 @@ import KuriyamaMathlib.Learning.PrimalStageBound
 #print axioms KuriyamaMathlib.reset_primal_covers
 #print axioms KuriyamaMathlib.primal_stage_stable_sound
 #print axioms KuriyamaMathlib.BracketedDoubling.primal_candidate_stage_bound
+
+#print axioms KuriyamaMathlib.primalReset_subsample
+#print axioms KuriyamaMathlib.primal_run_reset_covers
+#print axioms KuriyamaMathlib.primal_no_reset_after_stability
+#print axioms KuriyamaMathlib.primal_run_sound
+#print axioms KuriyamaMathlib.BracketedDoubling.primal_convergence_bound
