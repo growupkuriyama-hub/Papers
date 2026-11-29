@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.FrameTotalSquared
 import KuriyamaMathlib.Paper09.FrameTotalLowerBound
 import KuriyamaMathlib.Paper09.PresentationAudit
 import KuriyamaMathlib.Paper09.FrameCollision
@@ -195,3 +196,8 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.BracketedDoubling.frameCode_card
 #check KuriyamaMathlib.BracketedDoubling.frame_production_lower_bound
 #print axioms KuriyamaMathlib.BracketedDoubling.frame_production_lower_bound
+
+#check KuriyamaMathlib.BracketedDoubling.frame_total_length_squared
+#check KuriyamaMathlib.BracketedDoubling.untyped_frame_total_length_squared
+#print axioms KuriyamaMathlib.BracketedDoubling.frame_total_length_squared
+#print axioms KuriyamaMathlib.BracketedDoubling.untyped_frame_total_length_squared
