@@ -1449,3 +1449,55 @@ KYMirrorCategory by nested mirror pumping, then positive
 weak-FCP grammar and closure identities and coarse refinement.
 Algorithm 3 extension remains unverified. No manuscript edits
 or merge of PR #186.
+
+## 09 phase 39 (2026-11-29)
+
+Run #228 (46255092355, job 141321807225) passed the independent
+NestedPumpingAudit, as well as both Ogden audits. WeakFCPTransfer
+failed on recursive simp with eq_comm (line 89); repaired using
+local or_congr and eq_comm in ebfa12f. FrameShape error in this
+run predates the omega repair. Run #233 (46255352829,
+job 141322595770) still running at last check; no result yet for
+bounded diagonal theorem. Last full green baseline #191.
+
+Reopened original KY2017 Lemma 7, footnote 3, and Lemma 13 in
+Project reader 04, pp.124–127 (author manuscript pp.8–11).
+The original argument uses successive markings of the SAME
+derivation tree. Three unrelated language-level Ogden applications
+do not themselves establish the required nested shape. Chosen
+alternative proof strategy: follow the distinguished dollar spine;
+side subtrees cannot vary the a/b counts without changing the
+mirror on the opposite side. Bound side contributions, then extract
+disjoint repeated labels in the successive pure a and b blocks.
+The repeated-label extraction and resulting category-shape proof
+are still outstanding; this is not a claim of a defect in KY.
+
+New source, pending CI:
+- CFG.MarkerSpine (ea18cb7): locate a specified terminal in
+  actual cost-indexed RHS derivations, extract MarkerSpine from
+  a node yield, and recover its yield and a genuine reaching
+  context to the terminal-emitting bottom node. Keeps all
+  sibling realizations; no normal form required.
+- CFG.RestrictedWeightBound (a71afc2): if weight is constant
+  on all yields of a category restricted to an allowed alphabet,
+  weighted pumping bounds that weight by max(rho,1)^|N|.
+  Pump-down retains the allowed alphabet. rhs_weight_bound
+  supplies a linear RHS bound from uniform bounds on its
+  nonterminal yields.
+- Families.WeakFCPMirrorInvariant (8c57ca8): a V $ V0
+  word in Lprime necessarily belongs to L1; unique separator
+  cut identifies its mirror. eraseHash preserves counts of
+  non-hash letters. left_mirror_weight_bound derives the
+  restricted invariant and bound for a subtree to the left
+  of dollar with a fixed right mirror. The symmetric right
+  bound, extraction of two independent loops on a single
+  spine, and resulting CategoryShape still need proof.
+- Seven general and five mirror-specific axiom checks in
+  MarkerSpineAudit (2f76692) and MirrorInvariantAudit (4e1d49c),
+  integrated (363257e), independent CI steps (c80844f).
+
+Next: recover actual #233 and newer CI errors; repair before
+further integration. Complete spine-based mirror extraction
+or another rigorous proof of KYMirrorCategory, positive grammar
+closure identities, coarse refinement and Algorithm 3 extension.
+No changes to manuscript/main, no merge of PR #186.
