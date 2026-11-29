@@ -81,7 +81,7 @@ theorem CrossingWitness.mix {R : MixedRules N α} {I : Set N}
     simpa only [List.append_assoc] using rhs_realizes_append (LeastClosedLanguage R)
       w.pre w.post (w.l++w.v₁) (w'.v₂++w'.r) w.leftYield hr
   have h := reaching_context_sound R I _ (leastClosed_spp R I) w.reach _ hy
-  rw [w.prefixEq,w.middleEq,w'.suffixEq,← hq,← hv.2]
+  rw [w.prefixEq,w.middleEq,w'.suffixEq,← hq]
   simpa only [List.append_assoc,hv.2] using h
 
 namespace BracketedDoubling
