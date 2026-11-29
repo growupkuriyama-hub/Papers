@@ -47,8 +47,8 @@ theorem levelRules_closed (h : Nat) :
       change (binaryOpen :: (l.serialize ++ (r.serialize ++ [binaryClose]))) ∈
         fullLanguage A.val
       rw [hAB]
-      exact ⟨Tree.binary l r, by simp only [Tree.serialize, List.singleton_append,
-        List.append_assoc]⟩
+      exact ⟨Tree.binary l r, by simp only [Tree.serialize, List.singleton_append, List.cons_append,
+        List.nil_append, List.append_assoc]⟩
 
 theorem tree_mem_levelRules (h : Nat) {n : Nat} (t : Tree n) :
     ∀ A : Fin (h + 1), A.val = n →
