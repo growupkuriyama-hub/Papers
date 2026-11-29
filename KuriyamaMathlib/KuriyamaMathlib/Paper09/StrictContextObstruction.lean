@@ -63,7 +63,7 @@ theorem pump_d_block (i m n t : Nat) :
   | zero => simp [pumpWord]
   | succ t ih =>
     rw [pumpWord,ih,block_wrap,Nat.succ_mul]
-    congr 1 <;> omega
+    congr 1 <;> simp only [Nat.add_mul, Nat.one_mul] <;> omega
 
 theorem no_frame_family_of_structured_pump {N M : Type}
     (R : MixedRules N Letter) (I : Set N) (obs : Word Letter → M) (τ : N → M)
@@ -102,7 +102,7 @@ theorem no_frame_family_of_structured_pump {N M : Type}
       exact (hSame _ _ (hne _ _ _) (hne _ _ _)).trans hx.2
   let t := p+3*k+1
   have ht : t ≤ t*i := by
-    simpa using Nat.mul_le_mul_left t (show 1≤i by omega)
+    simpa using Nat.mul_le_mul_left t (show 1 ≤ i by omega)
   have hpump := closed_context_pump R X hC.1 A _ _ _ hloop hz t
   have hbad := reaching_context_sound R I X hC hreach _ hpump
   rw [pump_d_block,block_wrap,hL,d_block_iff] at hbad
