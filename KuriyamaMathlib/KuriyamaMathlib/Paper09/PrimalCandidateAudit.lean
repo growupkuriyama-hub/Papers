@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.PrimalSharpBound
 import KuriyamaMathlib.Learning.PrimalConvergence
 import KuriyamaMathlib.Learning.PrimalStageBound
 
@@ -15,3 +16,6 @@ import KuriyamaMathlib.Learning.PrimalStageBound
 #print axioms KuriyamaMathlib.primal_no_reset_after_stability
 #print axioms KuriyamaMathlib.primal_run_sound
 #print axioms KuriyamaMathlib.BracketedDoubling.primal_convergence_bound
+
+#print axioms KuriyamaMathlib.BracketedDoubling.primal_candidate_stage_sharp_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.primal_convergence_sharp_bound
