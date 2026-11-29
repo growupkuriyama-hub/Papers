@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.StrictKernelClosures
 import KuriyamaMathlib.Paper09.StrictKernelWitness
 import KuriyamaMathlib.Paper09.FrameTotalSquared
 import KuriyamaMathlib.Paper09.FrameTotalLowerBound
@@ -206,3 +207,11 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.KernelWitness.no_veryWeakKernel
 #check KuriyamaMathlib.KernelWitness.LK_not_fine_veryWeak
 #print axioms KuriyamaMathlib.KernelWitness.LK_not_fine_veryWeak
+
+#check KuriyamaMathlib.unique_marker_cut
+#check KuriyamaMathlib.KernelWitness.frames_z_iff
+#check KuriyamaMathlib.KernelWitness.frames_y_iff
+#check KuriyamaMathlib.KernelWitness.singleton_z_closure
+#check KuriyamaMathlib.KernelWitness.singleton_y_closure
+#print axioms KuriyamaMathlib.KernelWitness.singleton_z_closure
+#print axioms KuriyamaMathlib.KernelWitness.singleton_y_closure
