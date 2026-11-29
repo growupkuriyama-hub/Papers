@@ -73,7 +73,7 @@ theorem tagged_cost_erase (R : MixedRules N α)
   | terminal a d ih => exact CostDerives.terminal a.1 ih
   | nonterminal A hr dh dt ihHead ihTail =>
     simpa only [List.map_cons,eraseTag,List.map_append] using
-      CostDerives.nonterminal A hr ihHead ihTail
+      CostDerives.nonterminal (R := R) A hr ihHead ihTail
 
 theorem tagged_yield_iff (R : MixedRules N α) (A : N) (z : Word (α × Bool)) :
     z ∈ LeastClosedLanguage (taggedRules R) A ↔
@@ -113,7 +113,7 @@ theorem tagged_rhs_realizes_erase (R : MixedRules N α)
       exact ⟨y.map Prod.fst,rfl,ih y hy⟩
     | inl A =>
       obtain ⟨x,y,rfl,hx,hy⟩ := h
-      exact ⟨x.map Prod.fst,y.map Prod.fst,List.map_append _ _ _,
+      exact ⟨x.map Prod.fst,y.map Prod.fst,(by simp only [List.map_append]),
         (tagged_yield_iff R A x).mp hx,ih y hy⟩
 
 theorem tagged_reach_erase (R : MixedRules N α) (I : Set N)
