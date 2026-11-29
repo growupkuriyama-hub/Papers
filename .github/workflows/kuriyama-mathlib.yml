@@ -13,6 +13,30 @@ on:
 permissions:
   contents: read
 jobs:
+  weak-fcp-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: KuriyamaMathlib
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies and fetch Mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+      - name: Audit category shape independently
+        run: lake build KuriyamaMathlib.Paper09.CategoryShapeCoreAudit
+      - name: Audit complete negative direction
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PurePrefixSpineAudit
+      - name: Audit positive witness independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeakFCPPositiveAudit
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
