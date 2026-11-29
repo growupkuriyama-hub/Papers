@@ -27,8 +27,7 @@ theorem wrapIteration_left (s : Letter) (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [wrapIteration,ih,List.append_nil]
-    rfl
+    rw [wrapIteration,ih,List.append_nil] <;> rfl
 
 theorem wrapIteration_right (s : Letter) (n : Nat) :
     wrapIteration [] [s] n=powWord s n := by
