@@ -33,7 +33,8 @@ theorem markObs_append (x y : Word Letter) :
     cases y with
     | nil => simp [markObs, markMul]
     | cons b y =>
-      simp [markObs, markMul, hasMark_append]
+      simp [markObs, markMul]
+      exact hasMark_append (a :: x) (b :: y)
 
 def Tree.marked : {n : Nat} → Tree n → Bool
   | _, .leaf => false
