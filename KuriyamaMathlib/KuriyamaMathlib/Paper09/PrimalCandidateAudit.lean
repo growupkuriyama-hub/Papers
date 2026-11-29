@@ -1,0 +1,10 @@
+import KuriyamaMathlib.Learning.PrimalStageBound
+
+#print axioms KuriyamaMathlib.primalKernel_injective
+#print axioms KuriyamaMathlib.primalNT_card
+#print axioms KuriyamaMathlib.primalStage_typed
+#print axioms KuriyamaMathlib.tupleOccurs_total_length
+#print axioms KuriyamaMathlib.primalStage_rhs_length
+#print axioms KuriyamaMathlib.reset_primal_covers
+#print axioms KuriyamaMathlib.primal_stage_stable_sound
+#print axioms KuriyamaMathlib.BracketedDoubling.primal_candidate_stage_bound
