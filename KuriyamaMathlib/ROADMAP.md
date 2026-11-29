@@ -236,3 +236,32 @@ Next: resolve upper-bound CI, prove the general node-occurrence replacement
 lemma and strong singleton kernels, construct F_n, and strengthen the general
 lower bound to a sum-of-distinct-production-lengths budget for Theorem C.
 No manuscript edits or merge. Source snapshot a2c2bde0 remains the target.
+
+## 09 phase 8 (2026-11-29)
+
+CI run 46221648582: independent lower-bound audit succeeded again;
+UnaryFrames, MarkObservation and MarkSemigroup compiled. MarkedCFG failed
+only on the RHS-length decide tactic (free variables) and rewriting the
+initial mark projection. Fixed these in bff1477; downstream rule-count
+and frame-presentation build results remain pending.
+
+New proof sources (not yet CI-verified):
+- Families.TreeSlots: prefix rigidity across heights and arbitrary
+  continuations; genuine one-hole tree contexts and plugging; extract a
+  same-height slot from a substring occurrence inside a tree serialization.
+  This proves the replacement consequence of lem:nodes; separate uniqueness
+  of the complete indexed tree has not yet been audited.
+- Families.SingletonKernels: singleton closures for L_n, and both clean
+  and marked singleton closures relative to M_n. A clean binary embedding
+  provides the context distinguishing the deleted clean word.
+- Paper09.MarkedKernelUpperBound: homogeneous singleton kernels for H_n,
+  typed closure = nonterminal yield, strong 1-FKP for the Bool observation,
+  untyped SPP via kernel reduction and uniform kernel length upper bound.
+  Transport to the exact semigroup interface and exact attainment of the
+  max length are still separate obligations.
+- Audit now includes occurrence extraction and the kernel upper bounds.
+
+Remaining: stabilize CI, prove exact production enumeration and typed
+frame presentation, transport strong kernels to markTyping, construct F_n,
+and formalize total-length lower bound via the distinct-production budget.
+No manuscript edits or merge. Manuscript blob a2c2bde0 unchanged.
