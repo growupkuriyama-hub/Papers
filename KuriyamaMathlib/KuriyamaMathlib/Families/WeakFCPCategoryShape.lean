@@ -158,19 +158,20 @@ theorem category_shape_of_imbalance {N : Type*} (R : MixedRules N Letter)
     have hcount := L3_counts hB3
     change ((w'++[hash]++powWord a m')++v++z').count d =
       ((w'++[hash]++powWord a m')++v++z').count e at hcount
-    simp only [List.count_append,
+    rw [List.count_append,List.count_append,List.count_append,List.count_append,
       V_count_zero hp' d (by decide) (by decide) (by decide),
       V_count_zero hp' e (by decide) (by decide) (by decide),
       V0_count_zero hz' d (by decide) (by decide),
-      V0_count_zero hz' e (by decide) (by decide),Nat.zero_add,Nat.add_zero] at hcount
+      V0_count_zero hz' e (by decide) (by decide)] at hcount
+    simp only [Nat.zero_add,Nat.add_zero] at hcount
     have hcountA : ((w++[hash]++powWord a m)++v++z).count d =
         ((w++[hash]++powWord a m)++v++z).count e := by
-      simp only [List.count_append,
+      rw [List.count_append,List.count_append,List.count_append,List.count_append,
         V_count_zero hp d (by decide) (by decide) (by decide),
         V_count_zero hp e (by decide) (by decide) (by decide),
         V0_count_zero hz d (by decide) (by decide),
-        V0_count_zero hz e (by decide) (by decide),Nat.zero_add,Nat.add_zero]
-      exact hcount
+        V0_count_zero hz e (by decide) (by decide)]
+      simpa only [Nat.zero_add,Nat.add_zero] using hcount
     obtain ⟨u,hu,t,ht,i,he⟩ := L2_diagonal_of_counts h2 hcountA
     exact Or.inr (trim_diagonal_completion _ v z u t i hp hz hu ht he)
 
