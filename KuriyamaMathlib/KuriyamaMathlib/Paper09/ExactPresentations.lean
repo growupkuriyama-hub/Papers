@@ -48,7 +48,7 @@ theorem markedGrammar_frame_total (k : Nat) :
       simp only [markedFrames,Finset.sum_singleton]
       have h := markedGrammar_frame_length k A
       omega
-    _ = _ := by simp [markNT_card]
+    _ = _ := by simp [Nat.mul_comm]
 
 theorem markedGrammar_total_upper (k : Nat) :
     productionLength (markProductions k) + frameLength (markedFrames k) ≤
