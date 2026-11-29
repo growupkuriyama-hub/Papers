@@ -304,3 +304,32 @@ MarkedKernelUpperBound failed on two singleton coercions and one false
 Boolean conditional in the length inequality. Fixed those; recheck
 pending. Full audit was blocked, so new declarations' axiom lists
 are not yet independently inspected.
+
+## 09 phase 10 (2026-11-29)
+
+Run 46222942360: compiled CFG.ProductionBudget, Paper09.TotalKernelLength,
+CFG.RhsSplit, Families.FirstMarkTemplates and Families.FrameCFG, along
+with previous successful modules. Thus the exact squared total kernel
+length lower bound (typed and untyped) and F_n language and singleton
+frame equalities have compiled. Whole audit failed on the previously
+reported MarkedKernelUpperBound errors, fixed after that run in 99e1053;
+new verification pending. LowerBoundAudit remains successful.
+
+New sources, pending CI:
+- Families.TemplateCount: finite recursive template enumeration with
+  disjoint left/right images and root singleton; exact 2^n-1 count and
+  maximal length 3n attained.
+- Families.FrameRuleCount: exact nonstart/start production enumeration
+  and disjointness; 2^n+2n-2 rules, RHS bound 3n including n=1, attainment.
+- Paper09.ExactPresentations: F_n combined presentation theorem;
+  H_n strong singleton kernels transported to actual semigroup observer;
+  maximum kernel length attained; explicit frame presentation cost
+  5(6n-4)+2n(2n+1), including +1 charges as in def:presentation.
+- Paper09.VerifiedCoreAudit: independent audit of 12 previously compiled
+  results, including total length and H_n presentation. CI runs this
+  before the complete audit so unfinished proofs do not block evidence.
+
+Next: inspect core axiom audit and new build errors; complete Theorem A
+packaging; Theorem B frame monotonicity/counterexamples; Theorem C frame
+total lower bound under observer collapse and learner consequences.
+No manuscript edit or merge. Target TeX blob a2c2bde0 unchanged.
