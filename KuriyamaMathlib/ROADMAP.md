@@ -516,3 +516,37 @@ pumping decomposition for infinite languages; weak-FCP counterexample
 requires the exact KY2017 grammar and Appendix context equalities;
 learner results remain. No manuscript edit or merge. TeX blob
 a2c2bde0 rechecked.
+
+## 09 phase 16 (2026-11-29)
+
+Run 46228929287 (108), job 141240139366: all three earlier independent
+audits succeeded; FrameCollision and StrictKernelWitness compiled.
+In particular markedPath_crossing_collision and LK_not_fine_veryWeak
+are now compiled, though new axiom logs are not yet inspected.
+The finite injection/counting theorem itself remains unverified.
+FrameTotalLowerBound failed on the attached-finset sum, two dependent
+rewrites, and three length goals where omega treated local let aliases
+as distinct. StrictKernelClosures failed on the token n≤m (notation
+ambiguity), preventing downstream checks of its two closure identities
+and StrictKernelGrammar. Fixed the whitespace in f70f2cb and the
+cardinality / equality / length proofs in de060f4. Run 46230820457
+(109) is pending at time of writing.
+
+New sources:
+- CFG.ReachablePumping: large child extraction from CostDerives,
+  positive productive local self-context from a repeated ancestor in
+  a minimum-cost derivation (epsilon-only loops contradict minimality),
+  reachable_pumping for words longer than (max rho 1)^|N|,
+  and all pumped words with the original reaching context. No language
+  finiteness assumption. This is new proof source pending CI, intended
+  for prop:strict-context, not yet the strict-context witness itself.
+- Paper09.WitnessCoreAudit: six independent axiom checks of the
+  already compiled mixing/crossing and negative kernel witness.
+  Workflow runs this before frame-total and positive kernel integration.
+- Paper09.Audit imports and audits the new reachable pumping lemma.
+
+Remaining: inspect run 109 and later CI; finish frame-total arithmetic
+and strict-kernel closure/grammar integration; specialize reachable
+pumping to the c/d witness of prop:strict-context; weak FCP
+nonmonotonicity, ideal restriction and learner results.
+No manuscript edits or merge. TeX blob a2c2bde0 rechecked.
