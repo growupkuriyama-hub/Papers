@@ -32,9 +32,9 @@ theorem mirror_cut (u z : Word Letter) (hu : u∈V) (hz : z∈V0)
     simp [List.mem_append,powWord,dollar_free_V0 w hw,
       dollar_free_V y (hashTail_subset_V hy),dollar_free_V0 t ht] at hDollar
   · obtain ⟨v,hv,t,ht,k,l,he⟩ := h
-    exact hPercent (by rw [he]; simp)
+    exact False.elim (hPercent (by rw [he]; simp))
   · obtain ⟨v,hv,t,ht,i,j,k,l,_,he⟩ := h
-    exact hPercent (by rw [he]; simp)
+    exact False.elim (hPercent (by rw [he]; simp))
 
 def letterWeight (s x : Letter) : Nat := if x=s then 1 else 0
 
