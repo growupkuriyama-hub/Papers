@@ -1,3 +1,4 @@
+import KuriyamaMathlib.CFG.IdealRestriction
 import KuriyamaMathlib.Paper09.StrictContextSeparation
 import KuriyamaMathlib.Paper09.StrictKernelAudit
 import KuriyamaMathlib.Paper09.StrictContextObstruction
@@ -253,3 +254,15 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.ContextWitness.no_veryWeakFrame_constant_nonempty
 #print axioms KuriyamaMathlib.ContextWitness.frame_strict_strong
 #print axioms KuriyamaMathlib.ContextWitness.frame_strict_veryWeak
+
+#check KuriyamaMathlib.allowed_yield_rhs
+#check KuriyamaMathlib.ideal_language
+#check KuriyamaMathlib.ideal_frame_spp
+#check KuriyamaMathlib.ideal_frame_strong
+#check KuriyamaMathlib.ideal_nt_card
+#check KuriyamaMathlib.ideal_rhs_bound
+#print axioms KuriyamaMathlib.ideal_language
+#print axioms KuriyamaMathlib.ideal_frame_spp
+#print axioms KuriyamaMathlib.ideal_frame_strong
+#print axioms KuriyamaMathlib.ideal_nt_card
+#print axioms KuriyamaMathlib.ideal_rhs_bound
