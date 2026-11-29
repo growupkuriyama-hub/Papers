@@ -445,3 +445,42 @@ Remaining: verify new modules and inspect final axiom lists; strict
 witnesses of Theorem B and weak-FCP counterexample; remaining learner
 results and supplementary examples. No manuscript edits or merge.
 TeX blob a2c2bde0 rechecked.
+
+## 09 phase 14 (2026-11-29)
+
+Run 46226141588 at 9a0a1a5 is now confirmed FULL SUCCESS: lower and
+core audits, complete then-current 09 audit, library build and textual
+placeholder/project-axiom guard. This is a known-good baseline before
+the new frame-total and strictness work, not the current branch head.
+
+Run 46226587851 (job 141232911935): independent PresentationAudit
+succeeded; all ten declarations have only [propext, Classical.choice,
+Quot.sound] or a subset thereof; ruleFiberConsistent_iff_syntactic
+has no axiom dependencies. Verified frameGrammar_presentation,
+markedGrammar_total_upper, markedGrammar_semigroup_strong_one_kernel,
+markedGrammar_kernel_length_attained, markedGrammar_untyped_kernel_spp,
+observation_duality_classes, allowed_yield, allowedRules_finite and
+marked_node_context_bound. CleanPaths (including path_mixing) and
+CFG.CrossingRule compiled. Full audit failed at FrameCollision.lean:84
+because rewriting V changed the dependent index of CrossingWitness.
+Replaced the rewrite by a separate equality between terminal words
+using congrArg on a triple (763c0c3). Run 46227025475 pending.
+
+New sources, not yet CI-verified:
+- Paper09.StrictKernelWitness: manuscript's exact alphabet a,b,y,z,
+  P, Lplus, Lminus, LK; surjective indicatorTyping into the existing
+  MarkValue two-element semigroup; integer a/b gap; diagonal exclusion;
+  no_veryWeakKernel and LK_not_fine_veryWeak. Uses a uniform bound
+  on the sum of lengths of all finite kernels, a word a^(bound+1),
+  and the context (epsilon,b^(bound+1)), including empty kernels.
+- Paper09.StrictKernelClosures: unique-marker cancellation reusable
+  lemma; exact distributions of z and y, singleton_z_closure and
+  singleton_y_closure. This covers the closure identities of the
+  upper half of prop:strict-kernel; the exact S+/S- grammar and s0
+  language-class membership remain to be packaged.
+- Audit imports both modules and prints dependencies.
+
+Remaining: finish frame-total CI, strict-kernel upper grammar,
+strict-context (including pumping argument), weak-FCP counterexample
+and learner consequences. No manuscript edits or merge. Target TeX
+blob a2c2bde0 checked again.
