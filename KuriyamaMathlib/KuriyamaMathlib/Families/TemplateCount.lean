@@ -26,7 +26,10 @@ theorem rightTemplate_injective (E : Nat → N) (i : Nat) :
     Function.Injective (rightTemplate E i) := by
   intro r s h
   unfold rightTemplate binaryRhs at h
-  exact List.append_cancel_left (List.append_cancel_left (List.append_cancel_right h))
+  have h' : ([Sum.inr binaryOpen,Sum.inl (E i)] : List (MixedSymbol N Letter)) ++ r =
+      [Sum.inr binaryOpen,Sum.inl (E i)] ++ s := by
+    exact List.append_cancel_right h
+  exact List.append_cancel_left h'
 
 theorem FirstMarkTemplate.starts_terminal {E : Nat → N} {n : Nat}
     {r : List (MixedSymbol N Letter)} (h : FirstMarkTemplate E n r) :
