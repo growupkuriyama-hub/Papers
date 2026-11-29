@@ -34,9 +34,8 @@ theorem small_kernel_labels_card [Fintype N] (E : Finset (Word α))
       let y : {x // x ∈ K A} := ⟨w,hw⟩
       let j := e y
       have hj : j.val < k := by
-        have h := j.isLt
-        rw [Fintype.card_coe] at h
-        exact h.trans_le (hcard A)
+        have h : Fintype.card {x // x ∈ K A} ≤ k := by simpa only [Fintype.card_coe] using hcard A
+        exact j.isLt.trans_le h
       let i : Fin k := ⟨j.val,hj⟩
       have hi : i.val < Fintype.card {x // x ∈ K A} := j.isLt
       apply Finset.mem_image.mpr
