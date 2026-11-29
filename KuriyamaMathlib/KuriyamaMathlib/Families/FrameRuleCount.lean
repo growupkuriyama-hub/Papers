@@ -30,6 +30,9 @@ theorem nonstartProduction_injective (k : Nat) :
     rfl
   · have he := congrArg Prod.fst h
     simp [nonstartProduction,frameLeafProduction,ordinaryProduction] at he
+    have hv := congrArg Fin.val he
+    change 0 = j.val+1 at hv
+    omega
   · have he := congrArg Prod.fst h
     simp [nonstartProduction,frameLeafProduction,ordinaryProduction] at he
   · have he : i.succ = j.succ := Option.some.inj (congrArg Prod.fst h)
@@ -90,14 +93,15 @@ theorem frameProductions_iff (k : Nat) (A : FrameNT k)
     rcases Finset.mem_union.mp h with h | h
     · obtain ⟨c,_,he⟩ := Finset.mem_map.mp h
       have hs := nonstartProduction_sound k c
+      change nonstartProduction k c = (A,rhs) at he
       rw [he] at hs
       exact hs
     · obtain ⟨r,hr,he⟩ := Finset.mem_map.mp h
       have hs := (mem_templateSet (levelLabel k) (k+1) r).mp hr
       have ht : frameRules k none r := hs
       change (none,r) = (A,rhs) at he
-      have ha := congrArg Prod.fst he
-      have hb := congrArg Prod.snd he
+      have ha : none = A := congrArg Prod.fst he
+      have hb : r = rhs := congrArg Prod.snd he
       subst A
       subst rhs
       exact ht
