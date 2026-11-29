@@ -333,3 +333,39 @@ Next: inspect core axiom audit and new build errors; complete Theorem A
 packaging; Theorem B frame monotonicity/counterexamples; Theorem C frame
 total lower bound under observer collapse and learner consequences.
 No manuscript edit or merge. Target TeX blob a2c2bde0 unchanged.
+
+## 09 phase 11 (2026-11-29)
+
+VerifiedCoreAudit succeeded in runs 46223640260 and 46223661337.
+Inspected job 141223746336: all 12 audited declarations have dependencies
+[propext, Classical.choice, Quot.sound] or [propext, Quot.sound].
+In particular exact markedGrammar_frame_presentation, general_kernel_production_budget,
+general_kernel_total_length, deleted_kernel_total_length,
+deleted_typed_kernel_total_length, fullLanguage_replace, the three singleton
+closure identities, frameRules_initial_language and frameRules_singleton_frame
+are audited. Independent lower-bound audit also succeeded. Full CI still
+failed on two local elaboration issues (right-template cancellation and
+Nat max simplification in kernel witness length). Corrected in aa7e3c6,
+4cd59df and 23af0b1; recheck pending.
+
+New source (not yet verified):
+- CFG.ProductRefinement: exact product yields and SPP lifting using
+  CostDerives; all pairs for the untyped version.
+- CFG.AllowedRefinement: admissible subtype construction, exactly prunes
+  incompatible coarse types; preserves all actual derivations and language.
+- CFG.FinitePresentations: finite rule witnesses for subtype product and
+  literal kernel extension; uses a finite cover followed by exact filtering.
+- Paper09.ObservationDuality: grammar-level StrongFrame, VeryWeakFrame,
+  WeakKernel, VeryWeakKernel; weak-to-vw and finite vw-to-weak construction,
+  kernel coarsening and forgetting, frame category refinement, strong
+  and very weak frame refinement on admissible products, rhsType factorization
+  and rule typing coarsening. Unit observer is the untyped endpoint, NOT
+  s_0 (which distinguishes epsilon). These are constructive grammar-level
+  statements of the positive directions of prop:duality; language-class
+  packaging, finite subtype instances and full semigroup-refinement
+  interface remain to be integrated/audited. No claim on strictness or
+  weak-FCP monotonicity. Audit imports these modules.
+
+Next: prioritize new CI failures, exact presentations, positive duality
+packaging, then strict witnesses and frame-total lower bound.
+No manuscript edits or merge. Exact TeX blob a2c2bde0 checked again.
