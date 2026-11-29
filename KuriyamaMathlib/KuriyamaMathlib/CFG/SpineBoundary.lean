@@ -72,7 +72,7 @@ theorem bounded_spine_drop_prefix (R : MixedRules N α) (m s : α)
     · obtain ⟨C,j,q,y',hj,hjk,hlocal,hinner,hy'⟩ := ih rest tail k hx hk
       refine ⟨C,j,q++r,y',hj,hjk,?_,hinner,?_⟩
       · have hc := reachingContext_compose R {A} hedge hlocal
-        simpa only [hfront, List.append_assoc] using hc
+        simpa only [LocalContext, hfront, List.append_assoc] using hc
       · rw [hy']
         simp only [List.append_assoc]
     · have hzcap : wordWeight weight z ≤ cap := by
