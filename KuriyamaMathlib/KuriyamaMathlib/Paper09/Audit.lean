@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.LearningAudit
 import KuriyamaMathlib.Paper09.IdealGapAudit
 import KuriyamaMathlib.CFG.IdealRestriction
 import KuriyamaMathlib.Paper09.StrictContextSeparation
@@ -270,3 +271,6 @@ Only the following components are represented, not the entire paper. -/
 
 #check KuriyamaMathlib.general_gap
 #print axioms KuriyamaMathlib.general_gap
+
+#check KuriyamaMathlib.BracketedDoubling.rec_data_lower_bound
+#check KuriyamaMathlib.BracketedDoubling.primal_data_lower_bound
