@@ -688,3 +688,46 @@ Next: collect CI for strict context, general gap, and final full
 library; weak-FCP appendix (KY2017 Lemmas 8/12/13, Ogden) and learner
 consequences remain. No manuscript edits or merge. TeX blob
 a2c2bde0 rechecked for thm:general-gap.
+
+## 09 phase 21 (2026-11-29)
+
+Confirmed complete green CI at 9066adb (run 46234938784, #135)
+and efe2468 (run 46234973362, #136): all independent audits,
+full 09 audit, full library build, placeholder/project-axiom guard.
+Inspected the logs of job 141258768550: general_gap,
+frame_strict_strong, frame_strict_veryWeak, reachable_pumping,
+and the nine IdealGapAudit declarations have only the standard
+Lean axioms or subsets. The entire A/C major-result chain, B
+positive inclusions and both strictness witnesses, and generic
+ideal restriction/general gap are now verified. This is a new
+known-good baseline, not yet the newly extended branch.
+
+New sources (pending CI):
+- Learning.SampleFactors: executable enumeration of nonempty
+  prefixes/factors and finite sample union, exact membership,
+  word length charges and 2*|nonemptyFactors(D)| <= ||D||^2.
+  Includes epsilon-augmented factor set for the primal bound.
+- Learning.Reconstruction: start-eliminated Rec_s rules (B/U/L),
+  observed sample factors as nonterminals, sample-word initials,
+  singleton-distribution equality, grammar-closed singleton
+  closures from observation substitutability and D subset L,
+  kernel SPP if the reconstructed language is L, cubic data
+  bound for M_n. This is the current semigroup-compatible
+  relational model, not a claim about the old executable or
+  a separate proof of start-symbol elimination.
+- Learning.PrimalDataBound: cardinality of nonempty kernels of
+  size <= k by padded tuples; homogeneous kernels determine
+  type so no extra type multiplier; integer data inequality
+  3*2^n-n-5 <= (2*r+1)*||D||^(2*k+2) for a grammar satisfying
+  the explicit candidate shape/limit SPP hypotheses. The
+  operational KY2017 learner and its convergence/soundness
+  are NOT yet formalized; RHS bound is an explicit hypothesis.
+- Paper09.LearningAudit: seven independent checks; included in
+  full audit and separate workflow step.
+
+Remaining: CI of new learning modules, link Rec_s to full
+start-symbol grammar, typed dual/primal stable-stage soundness
+and dual refutation, weak-FCP nonmonotonicity (external KY2017
+results/Ogden), supplementary examples. No manuscript edits or
+merge. Target TeX blob a2c2bde0 checked for lem:rec-kernel,
+cor:rec-data, cor:primal-data, prop:dual-refutation and prop:learners.
