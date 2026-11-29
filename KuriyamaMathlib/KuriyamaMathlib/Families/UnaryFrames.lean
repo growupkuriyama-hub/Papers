@@ -19,7 +19,7 @@ theorem unaryWrap_eq (k : Nat) (w : Word Letter) :
   induction k with
   | zero => simp [unaryWrap, unaryFrame]
   | succ k ih =>
-    simp only [unaryWrap, unaryFrame, ih, List.singleton_append, List.cons_append,
+    simp only [unaryWrap, unaryFrame, ih, List.singleton_append, List.cons_append, List.nil_append,
       List.append_assoc]
 
 theorem unaryFrame_length (k : Nat) :
@@ -27,7 +27,7 @@ theorem unaryFrame_length (k : Nat) :
   induction k with
   | zero => rfl
   | succ k ih =>
-    simp only [unaryFrame, List.length_cons, List.length_append, List.length_singleton]
+    simp only [unaryFrame, List.length_cons, List.length_append, List.length_singleton, List.length_nil]
     omega
 
 theorem unary_root_iff (i : Nat) (w : Word Letter) :
