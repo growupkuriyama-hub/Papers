@@ -1353,3 +1353,46 @@ proof. Prove KYCategoryWitness by extracting mirror loops,
 deriving category/frame shapes and bounding diagonal yields.
 Positive grammar and closure identities, coarse refinement,
 Algorithm 3 extension remain. No manuscript edits or merge.
+
+## 09 phase 37 (2026-11-29)
+
+Resumed after the separate manuscript PR #187 was merged into main
+(829a36941c4e4099cab64067db9486f8007317af). The main English
+TeX blob c6d0854ffc4aa68daf511d1e73fb7f0edf06db8b includes the
+Lean-verified sharper primal bound; no changes to main in this phase.
+
+Runs #213 (46251989293) and #219 (46252400686, job 141313377021):
+all ten WeightedOgdenAudit declarations passed, with individual
+axiom lists checked (only subsets of propext, Classical.choice,
+Quot.sound). WeightedDerivation, WeightedHistory, WeightedOgden,
+AbsorbingRestriction and FiniteFrameObstruction compiled.
+Latest complete green baseline still #191, because the arbitrary
+position and concrete witness builds failed.
+- PositionOgden errors at lines 76 and 116: specify original R
+  for erased CostDerives.nonterminal; use implicit List.map_append
+  via simp. Fixed in 0782ad3.
+- WeakFCPWitness errors at lines 158,161,166,171,175: expose
+  Plain goal before rewriting, use simp [Plain] for singleton
+  goals rather than decide on a folded predicate. Fixed in
+  635c5dd. These repairs require new CI.
+- Reopened current main appendix negative direction, and original
+  KY2017 Lemma 7/13 (project reader 04, author manuscript pp.8–11).
+  Frame shape follows solely from a dollar-containing yield of
+  shape u $ z with u in V and z in V0, independently of pumping.
+- Families.WeakFCPFrameShape (1af993b): Lprime words containing
+  dollar have form v $ tail (v in V, tail in V0 or V0 c^k % f^l);
+  unique separator split with dollar-free prefixes; removing a
+  V0 prefix preserves the tail shape. dollar_yield_frame_shape
+  establishes OldFrameShape for all frames of a category with
+  such a yield. Proof code pending CI, not yet a verified
+  discharge of KYCategoryWitness. Five new axiom checks in
+  Paper09.WeakFCPFrameShapeAudit (c51cccb), integrated (594a07a),
+  independent CI step (e1272b2).
+- Next: recover new CI, fix actual errors in PositionOgden,
+  WeakFCPWitness and dependent modules. Derive frame shape
+  in the witness existence proof from this lemma rather than
+  re-proving it. Main remaining mathematics: category shape
+  using nested mirror pumping, bounded diagonal yields using
+  marked pumping, positive grammar closure identities, coarse
+  refinement, and Algorithm 3 extension. No manuscript edits
+  or merge of PR #186.
