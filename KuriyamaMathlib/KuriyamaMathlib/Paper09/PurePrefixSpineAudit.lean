@@ -14,3 +14,5 @@ import KuriyamaMathlib.CFG.PurePrefixSpine
 #print axioms KuriyamaMathlib.spine_prefix_cut_or_cross
 #print axioms KuriyamaMathlib.spine_pure_eq_replicate
 #print axioms KuriyamaMathlib.bounded_spine_drop_prefix
+
+#print axioms KuriyamaMathlib.two_pure_prefix_spine_pumps
