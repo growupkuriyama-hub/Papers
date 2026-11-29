@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Families.MarkedRuleCount
+import KuriyamaMathlib.Families.MarkSemigroup
 import KuriyamaMathlib.Paper09.MarkedUpperBound
 import KuriyamaMathlib.Paper09.LowerBoundAudit
 import KuriyamaMathlib.Families.UnaryFrames
@@ -90,3 +92,11 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_frame
 #print axioms KuriyamaMathlib.BracketedDoubling.markRules_initial_language
 #print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_frame
+
+#check KuriyamaMathlib.BracketedDoubling.markProductions_card
+#check KuriyamaMathlib.BracketedDoubling.markProductions_iff
+#check KuriyamaMathlib.BracketedDoubling.markTyping_eval
+#check KuriyamaMathlib.BracketedDoubling.markTyping_card
+#print axioms KuriyamaMathlib.BracketedDoubling.markProductions_card
+#print axioms KuriyamaMathlib.BracketedDoubling.markProductions_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.markTyping_eval
