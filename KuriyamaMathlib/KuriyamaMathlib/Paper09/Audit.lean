@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.DualityClasses
+import KuriyamaMathlib.Paper09.MarkedNodeBound
 import KuriyamaMathlib.Paper09.ObservationDuality
 import KuriyamaMathlib.Paper09.ExactPresentations
 import KuriyamaMathlib.Paper09.VerifiedCoreAudit
@@ -165,3 +167,15 @@ Only the following components are represented, not the entire paper. -/
 #print axioms KuriyamaMathlib.veryWeakKernel_coarsen
 #print axioms KuriyamaMathlib.strongFrame_refine
 #print axioms KuriyamaMathlib.veryWeakFrame_refine
+
+#check KuriyamaMathlib.ruleFiberConsistent_iff_syntactic
+#check KuriyamaMathlib.FiniteSemigroupTyping.eval_surjective
+#check KuriyamaMathlib.ObservationRefinement.factor_mul
+#check KuriyamaMathlib.observation_duality_classes
+#check KuriyamaMathlib.reachable_frame_separates
+#check KuriyamaMathlib.BracketedDoubling.marked_node_context_bound
+#check KuriyamaMathlib.BracketedDoubling.marked_node_yield_bound
+#print axioms KuriyamaMathlib.ruleFiberConsistent_iff_syntactic
+#print axioms KuriyamaMathlib.observation_duality_classes
+#print axioms KuriyamaMathlib.reachable_frame_separates
+#print axioms KuriyamaMathlib.BracketedDoubling.marked_node_context_bound
