@@ -206,3 +206,33 @@ finite rule enumeration without duplicates), package markObs as the
 specific surjective finite-semigroup observer, general node-occurrence
 replacement and strong kernel claims, F_n and total-length results.
 No manuscript edits or merge. Current source blob remains a2c2bde0.
+
+## 09 phase 7 (2026-11-29)
+
+**VERIFIED lower bounds**: CI run 46221137468, independent LowerBoundAudit
+step succeeded. Inspected the actual job log (141215873216). Axiom dependencies
+of general_kernel_lower_bound, rightmost_capture, deleted_kernel_lower_bound,
+deleted_typed_kernel_lower_bound are exactly [propext, Classical.choice,
+Quot.sound]; levelRules_initial_language uses [propext, Quot.sound].
+No sorryAx or project axiom in those declarations. This closes the lower-bound
+side in the shared mixed-rule semantics, with uniform parameter bounds and
+the typed rule-fibre bridge. The later upper-bound step failed at
+MarkObservation.markObs_append; fixed the reported list normalization in
+b90d727. The full current library is not yet green.
+
+New proof sources, CI not yet confirmed:
+- Families.MarkedRuleCount: explicit injective encoding of H_(k+1)
+  productions by Fin(k+1) + Fin(k+1) + (Fin k × ExtraMarkRule),
+  soundness and exhaustiveness of the enumeration, cardinality 6(k+1)-4.
+- Families.MarkSemigroup: actual two-element semigroup U_1 and surjective
+  finite-semigroup typing, with fresh identity and the map to the Boolean
+  observation.
+- Paper09.MarkedPresentation: transport of fibre consistency and strong
+  singleton frames to the actual semigroup observer; one packaged theorem
+  for the exact H_n rule set, language, size, and strong 1-FCP.
+- Audit includes the above and prints their axiom dependencies.
+
+Next: resolve upper-bound CI, prove the general node-occurrence replacement
+lemma and strong singleton kernels, construct F_n, and strengthen the general
+lower bound to a sum-of-distinct-production-lengths budget for Theorem C.
+No manuscript edits or merge. Source snapshot a2c2bde0 remains the target.
