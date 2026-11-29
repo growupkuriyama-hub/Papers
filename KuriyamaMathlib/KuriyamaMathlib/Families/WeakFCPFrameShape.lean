@@ -121,7 +121,8 @@ theorem dollar_yield_frame_shape (K : Set (Word Letter))
   have h0 : v.count dollar=0 := List.count_eq_zero.mpr (dollar_free_V v hv)
   have h1 : t.count dollar=0 := List.count_eq_zero.mpr (dollar_free_DollarTail ht)
   have hcounts : (C.1++u).count dollar + 1 + (z++C.2).count dollar=1 := by
-    simpa [List.count_append,h0,h1,Nat.add_assoc] using hc
+    simp [List.count_append,h0,h1] at hc ⊢
+    omega
   have hx : dollar∉C.1++u := List.count_eq_zero.mp (by omega)
   obtain ⟨hp,hq⟩ := separator_split dollar (C.1++u) (z++C.2) v t hx
     (dollar_free_V v hv) he'
