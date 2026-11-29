@@ -96,7 +96,6 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
     rw [← hu]
     exact hw
   have hrightA : yA++r++q∈V0 := hv ▸ hz
-  have hmidA : LocalContext R A A [] [] := ReachingContext.root A (by simp)
   have hinnerB : xB++[dollar]++yB∈LeastClosedLanguage R B := hspineB.spine.yield
   have hinnerE := localContext_plug R hEB (localContext_plug R hloopB hinnerB)
   have hinnerA := localContext_plug R hAE hinnerE
@@ -111,7 +110,9 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
         ∈ LeastClosedLanguage R A := by
     rw [hy,hvB]
     have hh := hinnerA
-    rw [hsplit,hxE]
+    rw [hsplit]
+    simp only [List.append_assoc]
+    rw [hxE]
     simpa only [List.append_assoc] using hh
   have hrmatch := mirror_loop_matching_of_reach R I hL A p q l r
     _ yA ho hl hAword hleftA hrightA a (Or.inl rfl) hlpure
@@ -119,7 +120,9 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
     (reachingContext_compose R {A} hl hAB)
   have hleftB : ((p++l)++s)++u++xB∈V := by
     have hh := hleftA
-    rw [hsplit,hxE] at hh
+    rw [hsplit] at hh
+    simp only [List.append_assoc] at hh
+    rw [hxE] at hh
     simpa only [s,List.append_assoc] using hh
   have hrightB : yB++v++(t++r++q)∈V0 := by
     have hh := hrightA
@@ -143,7 +146,11 @@ theorem ky_loop_witness {N : Type*} [Fintype N]
   have hsform : ∃ i j : Nat, s=powWord a i++powWord b j := by
     refine ⟨rem,lost+pB.length,?_⟩
     have hpB' := spine_pure_eq_replicate b pB hpB
-    simp only [s,powWord,hpB',List.append_assoc,List.replicate_add]
+    calc
+      s = powWord a rem++powWord b lost++List.replicate pB.length b :=
+        congrArg (fun w => powWord a rem++powWord b lost++w) hpB'
+      _ = powWord a rem++powWord b (lost+pB.length) := by
+        simp only [powWord,List.replicate_add,List.append_assoc]
   refine ⟨A,B,D,p,q,l,r,s,t,u,v,
     (powWord b remB++[hash])++powWord a lostA,qD,
     powWord a (n-lostA)++[],yD,ho,hl,hAB,hloopB,hBD,
