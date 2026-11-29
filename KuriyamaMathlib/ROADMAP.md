@@ -804,3 +804,44 @@ Remaining algorithmic obligations: last-reset candidate availability,
 concrete stable test and reset construction, full dual/primal
 convergence connection; weak-FCP appendix (KY2017/Ogden), supplementary
 examples. Last fully green snapshot remains efe2468 / run 46234973362.
+
+## 09 phase 24 (2026-11-29)
+
+Run 46239958337 (#149), job 141274274512: all earlier independent
+audits succeeded. SampleFactors, StableSoundness, PrimalDataBound,
+and Reconstruction compiled, including the rec and primal data
+bounds and stable semantic soundness. Only DualRefutation failed:
+Tree.prefix_rigid was not in its imports. Added explicit TreeSlots
+import in 018972d; recheck 46240433458 (#154) pending.
+Run 46240079299 (#152), job 141274664108: additionally
+CFG.FreshStart and Learning.FullReconstruction compiled. Thus
+the full reconstruction and characteristic sample lower bound have
+compiled, but the new learning axiom logs are not yet available.
+This run predated the import fix, so still failed at DualRefutation.
+Last full green remains efe2468 / run 46234973362.
+
+Independent LearningCoreAudit created (475f658), workflow step
+(a19690b), extended to all 16 compiled learning/fresh-start
+declarations (f033c48). This ensures their axiom logs can be
+obtained independently of subsequent dual proof failures.
+
+Targeted new proof sources, pending CI:
+- Families.TreeMirror: reverse serialization with exchanged
+  brackets, mirror tree, involution and suffix rigidity derived
+  from previously verified prefix rigidity.
+- Learning.DualRootContexts: exact left and right binary-root
+  quotients with a marked sibling; root_context_of_datum and
+  root_context_of_sample establish existence of a context in
+  Con(D_t) whose quotient in M_(n+1) is L_n. Together with the
+  unary root lemma this implements the three root context cases
+  of prop:dual-refutation. Imported into LearningAudit, four
+  axiom checks. Still need actual last-reset candidate availability
+  (including terminal tuple in H_t), and connection from stable
+  learner rule tests to local rejection.
+- Reopened main.tex blob a2c2bde0, prop:dual-refutation in full.
+  No manuscript edits or merge. No claim of full learning
+  algorithm verification, nor Algorithm 3 extension.
+
+Next: inspect run 154 and new independent learning audit, repair
+any new CI failures. Then finish dual candidate availability and
+reset/test interface, weak-FCP appendix (KY2017/Ogden).
