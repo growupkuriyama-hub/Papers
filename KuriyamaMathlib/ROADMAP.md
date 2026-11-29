@@ -1557,3 +1557,51 @@ following b blocks, and derive CategoryShape. Positive
 weak-FCP grammar and closure identities, coarse refinement,
 Algorithm 3 extension remain. No manuscript/main changes,
 no merge of PR #186.
+
+## 09 phase 41 (2026-11-29)
+
+Run #243 (46257448781, job 141329231445, commit 77a4b3e)
+passed all independent audits including WeakFCPBoundedDiagonal,
+WeakFCPShapeReduction, MarkerSpineAudit and MirrorInvariantAudit,
+and integrated Paper09.Audit. Full library build and guard were
+not yet complete at last check. Individual final axiom log
+inspection pending; #191 remains last confirmed fully green.
+#246 (46257651097, job 141329851371) still in progress, so no
+confirmed bounded-spine or symmetric right-bound audit yet.
+
+Reopened KY2017 author manuscript pp.8–11 in project reader
+04 (PDF pp.124–127), including Lemma 7's actual derivation and
+footnote 3. The pure a and b repeated contexts and a retained
+dollar-containing inner category require more than an arbitrary
+positive-weight loop. The original proof is not asserted flawed.
+
+New source pending CI:
+- CFG.RestrictedRhsWeight (0bff28b): restricted invariant for
+  an entire mixed RHS realization implies weight <=
+  rhs.length * max(rho,1)^|N|. Induction fixes the other
+  sibling yields and applies the checked restricted invariant
+  bound to each nonterminal. Avoids reconstructing individual
+  sibling reaching contexts.
+- Families.WeakFCPMirrorSpine (37e42de, 4f14064):
+  mirror_rule_prefix_bound fixes the suffix containing dollar
+  and the right mirror, replaces only the left RHS forest,
+  and derives a constant count for its realizations over V.
+  mirror_spine_bounded inducts over an actual MarkerSpine with
+  reachable outer context over V x V0; per-rule left weight
+  <= rho*max(rho,1)^|N|, including terminal-emitting bottom.
+  mirror_word_left_pump connects a genuine mirror word of
+  sufficiently large left count to LeftSpinePump, with retained
+  inner spine. These are proof sources, not confirmed results.
+  The pump need not be confined to a chosen block; localization,
+  matching right pump and extraction of successive pure loops
+  and the final category shape remain.
+- MirrorSpineAudit (61e7a90), integration (fffc81f),
+  independent RestrictedRhsWeight and MirrorSpineAudit CI
+  steps (e600dc8).
+
+Next: recover #243 final logs and #246 errors before extending
+the proof. Establish localization to pure blocks, matched
+right-side loop shapes and the inner category constraints of
+KYMirrorCategory. Positive weak-FCP grammar and closure
+identities, coarse refinement, Algorithm 3 remain. No changes
+to manuscript/main or merge of PR #186.
