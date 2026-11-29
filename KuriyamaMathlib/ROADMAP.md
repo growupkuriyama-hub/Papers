@@ -1657,3 +1657,47 @@ Handle hash boundary and derive the actual KYMirrorCategory
 shape using opposite imbalance contexts. Positive weak-FCP
 grammar/closure identities, coarse refinement, Algorithm 3
 remain. No manuscript/main changes or merge of PR #186.
+
+## 09 phase 43 (2026-11-29)
+
+Resumed in ChatGPT against main f8c2f49a334d8806731afac7f2fe3881446b853f
+(TeX blob c6d0854ffc4aa68daf511d1e73fb7f0edf06db8b) and
+bootstrap dc4212c25db660b7e091649a556d3fe2f6143e61.
+Reopened KY2017 Lemma 7, footnote 3 and Lemma 13 in reader 04,
+PDF pp.124–127 (author manuscript pp.8–11).
+
+Run #252 (job 141331962514) completed failure at the old
+BoundedMarkerSpine line 101; the known associativity repair
+0d69c93 postdates that run. Independent restricted RHS weight
+and mirror invariant checks passed in #252. Run #261 was
+still in progress when checked. Last confirmed complete green
+baseline remains #243 (77a4b3e).
+
+New source, pending CI:
+- CFG.SpineBoundary (eb75dba, 736072b): generic list prefix
+  cut/cross dichotomy; bounded_spine_drop_prefix descends along
+  the same bounded marker spine beyond an arbitrary left prefix
+  and loses at most cap letters of the following pure block,
+  with an exact local context and retained inner spine.
+  two_pure_prefix_spine_pumps extracts the two successive
+  positive pure-letter loops using one common weight and cap.
+  Requires n>(|N|+1)*cap and k>(|N|+1)*cap+cap.
+- Families.WeakFCPDoubleSpine (941bd10): simultaneous a/b
+  weight on one actual dollar spine; per-rule bound
+  2*rho*max(rho,1)^|N| follows from the two separate prefix
+  bounds. mirror_word_ab_spine produces the bounded initial
+  spine for any mirror word of the required alphabet shape.
+- Eight new axiom checks in PurePrefixSpineAudit (fd6ef6e,
+  f478d04, b68bc41); existing CI step includes these imports.
+  All new proof scripts are unverified until CI; no placeholder
+  tactics or project axioms introduced. No local Lean binary
+  available in this ChatGPT environment.
+
+Next: inspect CI errors, repair new sources; apply two-block
+extraction to the specific mirror word, prove matching right
+loops via mirror_loop_matching, extract the inner category
+past the hash boundary, and derive CategoryShape with the
+two independent imbalance contexts. Then discharge
+KYMirrorCategory and finish positive grammar/closure
+identities, coarse refinement and Algorithm 3 extension.
+No manuscript edits, no main changes, no PR #186 merge.
