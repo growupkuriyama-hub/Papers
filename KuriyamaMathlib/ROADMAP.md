@@ -405,3 +405,43 @@ the newly compiled modules; prove mixing and finite injection into
 production/position/offset/suffix-length codes (frame-total);
 strictness and weak-FCP counterexample, learner results. No manuscript
 edits or merge. Target TeX blob a2c2bde0 remains unchanged.
+
+## 09 phase 13 (2026-11-29)
+
+Run 46224745899 (job 141227152752): newly compiled FrameRuleCount
+(exact F_n production count and RHS maximum), ObservationDuality,
+ObservationInterface, DualityClasses (positive language-class inclusions),
+FrameSeparation and MarkedNodeBound. Only remaining reported error was
+Nat multiplication commutativity in ExactPresentations, corrected in
+9a0a1a5. Run 46226141588 at that commit has now passed the entire 09
+Audit build step (including ExactPresentations, positive class duality
+and marked-node bounds); full library/guard still running and detailed
+axiom log not yet available at the time of this update.
+
+New proof sources, not yet CI-confirmed:
+- Families.CleanPaths: list-of-Bool clean paths, exact restoration,
+  prefix length injectivity at fixed depth, markedPathWord, mixing lemma.
+  Unlike the manuscript bracket matching argument, uses unique clean
+  restoration plus lengths; verified TreeSlots replacement is reused.
+- CFG.CrossingRule: cost-decreasing descent to a rule crossing a specified
+  interval of length >=2, including nullable siblings and unary rules.
+- Paper09.FrameCollision: actual crossing witnesses, same-cut lemma,
+  splicing at equal production/position/mark offset/suffix length; clean
+  restoration makes equal suffix lengths imply equal suffixes.
+- Paper09.FrameTotalLowerBound: finite binary path enumeration and
+  injection into dependent production-position codes times internal
+  offset and suffix length. Exact inequality for n=j+1+d:
+  2^d <= (sum RHS lengths)*(3*2^j-1)*(ell+1).
+- Paper09.FrameTotalSquared: frame length charge, exact squared form
+  2^(1+d) <= (productionLength P + frameLength C)^2 for collapse of
+  height-one marks, including untyped endpoint. Uses uniform bound
+  ell=frameLength C-1, rather than computing a maximum, and handles
+  empty frames with a nonempty production set.
+- Paper09.PresentationAudit: independent audit of exact presentations,
+  positive duality and marked-node lemma before new lower bound checks.
+  CI workflow updated accordingly.
+
+Remaining: verify new modules and inspect final axiom lists; strict
+witnesses of Theorem B and weak-FCP counterexample; remaining learner
+results and supplementary examples. No manuscript edits or merge.
+TeX blob a2c2bde0 rechecked.
