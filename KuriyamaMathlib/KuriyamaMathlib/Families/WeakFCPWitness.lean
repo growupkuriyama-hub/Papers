@@ -151,11 +151,12 @@ theorem eraseHash_reverse_plain {w : Word Letter} (hw : Plain w) :
 
 theorem Lprime_plain : Lprime ⊆ {w | Plain w} := by
   intro s hs
+  change Plain s
   change s ∈ (((L1 ∪ L2) ∪ L3) ∪ L4) ∪ L5 at hs
   rcases hs with ((h1 | h2) | h4) | h5
   · rcases h1 with h | h
     · obtain ⟨v,hv,rfl⟩ := h
-      exact (plain_append _ _).mpr ⟨(plain_append _ _).mpr ⟨V_plain hv,by decide⟩,
+      exact (plain_append _ _).mpr ⟨(plain_append _ _).mpr ⟨V_plain hv,by simp [Plain]⟩,
         eraseHash_reverse_plain (V_plain hv)⟩
     · obtain ⟨w,hw,y,hy,z,hz,i,j,_,rfl⟩ := h
       simp only [plain_append]
@@ -169,13 +170,13 @@ theorem Lprime_plain : Lprime ⊆ {w | Plain w} := by
       plain_pow e (by decide) j⟩,V0_plain hz⟩
   · obtain ⟨v,hv,z,hz,k,l,rfl⟩ := h4
     simp only [plain_append]
-    exact ⟨⟨⟨⟨⟨V_plain hv,by decide⟩,V0_plain hz⟩,
-      plain_pow c (by decide) k⟩,by decide⟩,plain_pow f (by decide) l⟩
+    exact ⟨⟨⟨⟨⟨V_plain hv,by simp [Plain]⟩,V0_plain hz⟩,
+      plain_pow c (by decide) k⟩,by simp [Plain]⟩,plain_pow f (by decide) l⟩
   · obtain ⟨v,hv,z,hz,i,j,k,l,_,rfl⟩ := h5
     simp only [plain_append]
     exact ⟨⟨⟨⟨⟨⟨⟨V_plain hv,plain_pow c (by decide) i⟩,
       plain_pow d (by decide) i⟩,plain_pow e (by decide) j⟩,V0_plain hz⟩,
-      plain_pow c (by decide) k⟩,by decide⟩,plain_pow f (by decide) l⟩
+      plain_pow c (by decide) k⟩,by simp [Plain]⟩,plain_pow f (by decide) l⟩
 
 theorem L1at_marked {w : Word Letter} (hw : w∈L1at) : atSign∈w := by
   obtain ⟨v,hv,rfl⟩ := hw
