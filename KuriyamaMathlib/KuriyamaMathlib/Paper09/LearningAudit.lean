@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.FullReconstruction
 import KuriyamaMathlib.Learning.DualRefutation
 import KuriyamaMathlib.Learning.Reconstruction
 import KuriyamaMathlib.Learning.PrimalDataBound
@@ -20,3 +21,9 @@ data consequences separately from the later algorithmic convergence layer. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.typed_dual_candidate_invalid
 #print axioms KuriyamaMathlib.BracketedDoubling.dual_untyped_data_of_rejection
 #print axioms KuriyamaMathlib.BracketedDoubling.dual_typed_data_of_rejection
+
+#print axioms KuriyamaMathlib.start_old_yield
+#print axioms KuriyamaMathlib.start_language
+#print axioms KuriyamaMathlib.fullRec_kernel_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.fullRec_data_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.rec_characteristic_lower_bound
