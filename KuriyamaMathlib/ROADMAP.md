@@ -1741,3 +1741,47 @@ from KYLoopWitness, then prove CategoryShape (including exclusion
 of percent-containing completions using nonempty right suffix).
 Discharge KYMirrorCategory, then positive grammar/closure identities,
 coarse refinement and Algorithm 3. No main changes or PR merge.
+
+## 09 phase 45 (2026-11-30 JST)
+
+Resumed at 56c9972; main still 333413c23e951bb9eb12d5f71bd8761eb7984348.
+Runs #268, #270, #272 completed failure. Run #272
+(46288364824, job 141426061608) built PurePrefixSpine and
+WeakFCPMirrorLoop, and failed parsing SpineBoundary lines 52
+and 105 (untyped existential binders before typed binders).
+Fixed in ef06393. No errors of later dependent proofs were
+reported because their builds were blocked. Run #273
+(46295040306) in progress at last check. Last fully green
+baseline remains #243.
+
+New proof sources, pending CI:
+- Families.WeakFCPImbalance (fd3c3e9): exact first-block counts
+  under two independent loop iterations; construct reaching
+  contexts w# a^m _ z with w in V0, z in V0 nonempty, and
+  strictly opposite count imbalances. Retain same dollar yield.
+  ky_imbalance_of_loops uses KYLoopWitness, not a new axiom.
+- Families.WeakFCPContextExclusion (75ba53a): first-hash
+  uniqueness identifies initial blocks of L2/L3; nonempty
+  a/b suffix excludes L4/L5; positive/negative imbalances
+  force completions into L1 union L2 and L1 union L3 respectively.
+- Families.WeakFCPCategoryShape (3da55a6, 384caed):
+  trim_protected_middle strips V/V0 contexts without consuming
+  a protected nonempty middle (dollar or diagonal); explicitly
+  handle the empty diagonal. Compare the two completions:
+  dollar case gives V $ V0, other case forces d/e counts equal
+  and hence a diagonal c^i d^i e^i. category_shape_of_imbalance
+  proves the required category shape from the constructed
+  contexts. ky_mirror_category and weakFCP_not_typed remove
+  the explicit KYMirrorCategory premise in the candidate
+  source (not yet a machine-verified unconditional theorem).
+- Sixteen added axiom checks in PurePrefixSpineAudit
+  (9ef254c, f17adbcd, 98caf65). Latest audit run #279
+  (46295484801) in progress. No new project axioms or
+  placeholder proofs in authored code.
+
+Next: read #273/#279 actual errors and repair in dependency
+order; verify each new declaration's axiom output and full
+library build before claiming negative direction complete.
+Positive weak-FCP grammar/closure identities, coarse typing
+refinement and Algorithm 3 remain. No changes to main or TeX,
+no merge of PR #186.
