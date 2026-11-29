@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.FullReconstruction
 import KuriyamaMathlib.Learning.Reconstruction
 import KuriyamaMathlib.Learning.PrimalDataBound
 import KuriyamaMathlib.Learning.StableSoundness
@@ -14,3 +15,9 @@ import KuriyamaMathlib.Learning.StableSoundness
 #print axioms KuriyamaMathlib.stable_reset_coverage
 #print axioms KuriyamaMathlib.stable_dual_sound
 #print axioms KuriyamaMathlib.stable_primal_sound
+
+#print axioms KuriyamaMathlib.start_old_yield
+#print axioms KuriyamaMathlib.start_language
+#print axioms KuriyamaMathlib.fullRec_kernel_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.fullRec_data_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.rec_characteristic_lower_bound
