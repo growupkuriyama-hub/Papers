@@ -89,4 +89,32 @@ theorem mirror_spine_bounded {N : Type*} [Fintype N]
     exact BoundedMarkerSpine.step A B pre post l r x y hr hl hy hb
       (ih (p++l) (r++q) (V_append _ _ hp hlV) (V0_append _ _ hrV hq) hxV hyV hreach)
 
+/-- A long left block in a genuine mirror word gives an actual
+positive-weight dollar-spine loop. This does not yet guarantee
+that the loop is contained in a chosen pure-letter block. -/
+theorem mirror_word_left_pump {N : Type*} [Fintype N]
+    (R : MixedRules N Letter) (I : Set N) (hL : grammarLanguage R I=Lprime)
+    (ρ : Nat) (hρ : ∀ A rhs, R A rhs → rhs.length≤ρ)
+    (s : Letter) (hs : s≠hash) (u z : Word Letter)
+    (hu : u∈V) (hz : z∈V0)
+    (hw : u++[dollar]++z∈Lprime)
+    (hlarge : (Fintype.card N+1)*(ρ*(max ρ 1)^(Fintype.card N))<u.count s) :
+    LeftSpinePump R I dollar (letterWeight s)
+      (ρ*(max ρ 1)^(Fintype.card N)) u z := by
+  have hw' : u++[dollar]++z∈grammarLanguage R I := hL.symm ▸ hw
+  obtain ⟨A,hA,ha⟩ := hw'
+  obtain ⟨x,y,he,spine⟩ :=
+    yield_marker_spine R A _ ha dollar (by simp)
+  have hcounts := congrArg (fun w : Word Letter => w.count dollar) he
+  have hU : u.count dollar=0 := List.count_eq_zero.mpr (dollar_free_V u hu)
+  have hZ : z.count dollar=0 := List.count_eq_zero.mpr (dollar_free_V0 z hz)
+  simp [List.count_append,hU,hZ] at hcounts
+  have hx : dollar∉x := List.count_eq_zero.mp (by omega)
+  obtain ⟨rfl,rfl⟩ := separator_split dollar u z x y (dollar_free_V u hu) hx he
+  have hb := mirror_spine_bounded R I hL ρ hρ s hs spine [] []
+    (by simp [V]) (by simp [V0]) hu hz (ReachingContext.root A hA)
+  apply bounded_marker_spine_pump R I dollar (letterWeight s) _ A u z hA hb
+  rw [letterWeight_count]
+  exact hlarge
+
 end KuriyamaMathlib.WeakFCPWitness
