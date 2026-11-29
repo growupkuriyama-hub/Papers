@@ -141,4 +141,49 @@ theorem veryWeakFrame_refine (R : MixedRules N α) (I : Set N)
   rw [allowed_language R I fine e mul _ hnil happend hOK]
   exact frame_refinement_category _ _ fine coarse π hπ _ _ A.property k (hgen A.val.1)
 
+
+/-- The untyped endpoint is represented by the constant observation on
+all words, including epsilon. It is deliberately not the paper's s_0,
+whose fresh identity separates epsilon from nonempty words. -/
+def forgetObservation (w : Word α) : Unit := ()
+
+theorem forget_fiber : fiber (forgetObservation : Word α → Unit) () = Set.univ := by
+  ext w
+  simp [fiber,forgetObservation]
+
+theorem forget_rule_typed (R : MixedRules N α) :
+    RuleFiberConsistent R (forgetObservation : Word α → Unit) (fun _ => ()) := by
+  intro X hX A rhs hr w hw
+  rfl
+
+theorem forget_frame_iff (L X : Set (Word α)) (k : Nat) :
+    TypedFrameGenerated L X forgetObservation () k ↔
+      ∃ C : Finset (Context α), C.card ≤ k ∧ X = exemplars L (↑C : Set (Context α)) := by
+  simp only [TypedFrameGenerated,forget_fiber,Set.inter_univ]
+
+theorem forget_kernel_iff (L X : Set (Word α)) (k : Nat) :
+    TypedKernelGenerated L X forgetObservation () k ↔
+      ∃ K : Finset (Word α), K.card ≤ k ∧ X = closure L (↑K : Set (Word α)) := by
+  simp [TypedKernelGenerated,typedClosure,forget_fiber]
+
+theorem veryWeakKernel_forget (R : MixedRules N α) (I : Set N)
+    (obs : Word α → M) (τ : N → M) (k : Nat)
+    (ht : RuleFiberConsistent R obs τ) (hw : VeryWeakKernel R I obs τ k) :
+    VeryWeakKernel R I forgetObservation (fun _ => ()) k :=
+  veryWeakKernel_coarsen R I obs forgetObservation τ (fun _ => ()) (fun _ => rfl)
+    k ht (forget_rule_typed R) hw
+
+theorem rule_typed_coarsen (R : MixedRules N α)
+    (fine : Word α → H) (coarse : Word α → M)
+    (τ : N → H) (π : H → M) (ef : H) (ec : M)
+    (mf : H → H → H) (mc : M → M → M)
+    (hπ : ∀ w, coarse w = π (fine w)) (he : π ef = ec)
+    (hm : ∀ a b, π (mf a b) = mc (π a) (π b))
+    (hnil : coarse [] = ec) (happend : ∀ x y, coarse (x++y) = mc (coarse x) (coarse y))
+    (ht : ∀ A rhs, R A rhs → τ A = rhsType fine τ ef mf rhs) :
+    RuleFiberConsistent R coarse (fun A => π (τ A)) := by
+  apply ruleFiberConsistent_of_types R coarse (fun A => π (τ A)) ec mc hnil happend
+  intro A rhs hr
+  rw [rhsType_factor fine coarse τ π ef ec mf mc hπ he hm,ht A rhs hr]
+
 end KuriyamaMathlib
