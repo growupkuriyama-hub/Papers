@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.StrictContextSeparation
+import KuriyamaMathlib.Paper09.StrictKernelAudit
 import KuriyamaMathlib.Paper09.StrictContextObstruction
 import KuriyamaMathlib.CFG.ReachablePumping
 import KuriyamaMathlib.Paper09.StrictKernelGrammar
@@ -240,3 +242,14 @@ Only the following components are represented, not the entire paper. -/
 #check KuriyamaMathlib.ContextWitness.no_frame_family_of_structured_pump
 #print axioms KuriyamaMathlib.ContextWitness.L_fine_strong
 #print axioms KuriyamaMathlib.ContextWitness.no_frame_family_of_structured_pump
+
+#check KuriyamaMathlib.ContextWitness.c_loop_shape
+#check KuriyamaMathlib.ContextWitness.no_veryWeakFrame_constant_nonempty
+#check KuriyamaMathlib.ContextWitness.L_not_coarse_veryWeak
+#check KuriyamaMathlib.ContextWitness.L_not_untyped_veryWeak
+#check KuriyamaMathlib.ContextWitness.frame_strict_strong
+#check KuriyamaMathlib.ContextWitness.frame_strict_veryWeak
+#print axioms KuriyamaMathlib.ContextWitness.c_loop_shape
+#print axioms KuriyamaMathlib.ContextWitness.no_veryWeakFrame_constant_nonempty
+#print axioms KuriyamaMathlib.ContextWitness.frame_strict_strong
+#print axioms KuriyamaMathlib.ContextWitness.frame_strict_veryWeak
