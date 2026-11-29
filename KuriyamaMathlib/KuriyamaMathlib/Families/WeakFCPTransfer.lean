@@ -70,7 +70,7 @@ theorem indicator_append (x y : Word Letter) :
   | cons a x =>
     cases y with
     | nil => simp [indicator,indicatorMul]
-    | cons b y => simp [indicator,indicatorMul,List.any_append]
+    | cons b y => simp [indicator,indicatorMul,List.any_append,Bool.or_assoc]
 
 def indicatorObservation : WordObservation Letter (Option Bool) :=
   ⟨indicator,none,indicatorMul,rfl,indicator_append,by
@@ -86,13 +86,17 @@ theorem indicator_marked_iff (w : Word Letter) :
     indicator w=some true ↔ atSign∈w := by
   cases w with
   | nil => simp [indicator]
-  | cons a w => simp [indicator,List.any_eq_true]
+  | cons a w => simp [indicator,List.any_eq_true,eq_comm]
 
 theorem indicator_plain_nonempty (w : Word Letter) :
     indicator w=some false ↔ Plain w ∧ w≠[] := by
   cases w with
   | nil => simp [indicator]
-  | cons a w => simp [indicator,Plain,List.any_eq_false]
+  | cons a w =>
+    rw [← indicator_marked_iff (a::w)]
+    cases h : indicator (a::w) with
+    | none => simp [indicator] at h
+    | some b => cases b <;> simp
 
 theorem indicator_absorb_left (x : Option Bool) :
     indicatorMul (some true) x=some true := by
