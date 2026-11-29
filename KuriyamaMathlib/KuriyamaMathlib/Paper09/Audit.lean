@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.MarkerSpineAudit
+import KuriyamaMathlib.Paper09.MirrorInvariantAudit
 import KuriyamaMathlib.Paper09.WeakFCPBoundedDiagonalAudit
 import KuriyamaMathlib.Families.WeakFCPShapeReduction
 import KuriyamaMathlib.Paper09.WeakFCPFrameShapeAudit
