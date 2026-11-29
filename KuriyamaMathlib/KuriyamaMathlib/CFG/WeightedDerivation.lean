@@ -118,8 +118,9 @@ theorem weighted_bounded_region (R : MixedRules N α)
           have hh := CostContext.child (ih' houter) hr'' dl' dr'
           simpa only [List.append_assoc,Nat.add_assoc] using hh
       have hc := compose hctx (CostContext.child (CostContext.root (R := R) (A := A)) hr' dl dr)
-      refine ⟨E,l++p,q++r,z,(0+a+b+1)+c,t,hc,dt,?_,hlo,hhi⟩
-      rw [hw',hz]
-      simp only [List.append_assoc]
+      refine ⟨E,l++p,q++r,z,(0+a+b+1)+c,t,?_,dt,?_,hlo,hhi⟩
+      · simpa only [List.nil_append,List.append_nil] using hc
+      · rw [hw',hz]
+        simp only [List.append_assoc]
 
 end KuriyamaMathlib
