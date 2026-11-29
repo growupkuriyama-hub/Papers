@@ -49,7 +49,7 @@ theorem bounded_spine_drop_prefix (R : MixedRules N α) (m s : α)
     ∀ (front tail : Word α) (k : Nat),
       x = front ++ (List.replicate k s ++ tail) →
       cap < k →
-      ∃ B (lost : Nat) (q y' : Word α),
+      ∃ (B : N) (lost : Nat) (q y' : Word α),
         lost ≤ cap ∧ lost < k ∧
         LocalContext R A B (front ++ List.replicate lost s) q ∧
         BoundedMarkerSpine R m weight cap B
@@ -102,7 +102,7 @@ theorem two_pure_prefix_spine_pumps [Fintype N]
       (List.replicate n s ++ (List.replicate k t ++ tail)) v)
     (hn : (Fintype.card N+1)*cap < n)
     (hk : (Fintype.card N+1)*cap + cap < k) :
-    ∃ E p q l r (rem : Nat) y B (lost : Nat) qB yB,
+    ∃ (E : N) (p q l r : Word α) (rem : Nat) (y : Word α) (B : N) (lost : Nat) (qB yB : Word α),
       ReachingContext R I E p q ∧ LocalContext R E E l r ∧
       0 < wordWeight weight l ∧ PureWord s p ∧ PureWord s l ∧
       0 < rem ∧ lost ≤ cap ∧
