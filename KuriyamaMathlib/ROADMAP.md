@@ -845,3 +845,45 @@ Targeted new proof sources, pending CI:
 Next: inspect run 154 and new independent learning audit, repair
 any new CI failures. Then finish dual candidate availability and
 reset/test interface, weak-FCP appendix (KY2017/Ogden).
+
+## 09 phase 25 (2026-11-29)
+
+Run 46240659508 (#159), job 141276476812: all earlier independent
+audits succeeded; LearningCoreAudit succeeded on all 16 declarations.
+Inspected logs including final wrapped line: only standard propext,
+Classical.choice, Quot.sound or subsets, no sorryAx or project axioms.
+This audits the characteristic sample bound, full reconstruction,
+conditional primal data bound, and conditional stable soundness.
+TreeMirror and DualRefutation compiled, including suffix rigidity
+and local rejection implies exponential datum length. DualRootContexts
+reported only one singleton membership/equality mismatch in its last
+binary case (line 109); fixed in 1fea5df. New CI pending. Run #154
+passed LearningAudit and full 09 audit; at last check full library
+step had not yet finished.
+
+New sources, not yet CI verified:
+- Learning.DualCandidates: ordered tuple occurrence (arbitrary gaps),
+  mixed RHS assembly from terminal blocks, rule terminal provenance,
+  actual unpruned dual label/candidate/rule/initial predicates with
+  size k, rank r, syntactic typing and exact finite-test selection.
+  DualLabel is the ambient label type, with allowed labels enforced
+  by candidate/initial predicates (not yet a finite subtype).
+  Semantic closedness makes any invalid candidate fail the finite test.
+- Learning.DualStageBound: tree binary bracket pair provenance,
+  root-context and terminal-tuple availability from a nonempty reset
+  sample and equality of the stage grammar language to M_(n+1);
+  singleton label availability and binary realization; typed and
+  untyped stage-local exponential data bound with the actual
+  candidate generator. Assumes semantic closedness at the stage,
+  to be discharged from stable output and exhaustive tests, and
+  nonempty reset sample. Uses child height n (paper n-1).
+  Not an executable learner or completed convergence proof.
+- Paper09.DualLocalAudit and separate CI step isolate five local
+  refutation axioms. LearningAudit extends to stage-bound results.
+
+Next: check CI and repair new module errors; connect concrete
+stage predicates to stability/reset completeness and exhaustive tests.
+Weak-FCP appendix and KY2017/Ogden external lemmas remain;
+Algorithm 3 extension remains unverified. Reopened exact manuscript
+blob a2c2bde0 for prop:dual-refutation lines 1033--1071.
+No manuscript edits or merge.
