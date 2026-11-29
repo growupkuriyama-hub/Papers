@@ -58,8 +58,9 @@ theorem frameCode_card (P : Finset (N × List (MixedSymbol N Letter))) (m ell : 
     Fintype.card (FrameCode P m ell) =
       (∑ p ∈ P, p.2.length)*m*(ell+1) := by
   classical
-  simp [FrameCode,Fintype.card_prod,Fintype.card_sigma,Finset.sum_attach,
-    Nat.mul_assoc]
+  have hs : (∑ x ∈ P.attach, x.val.2.length) = ∑ p ∈ P, p.2.length := by
+    exact Finset.sum_attach P (fun p => p.2.length)
+  simp [FrameCode,Fintype.card_prod,Fintype.card_sigma,hs,Nat.mul_assoc]
 
 theorem frame_production_lower_bound (R : MixedRules N Letter) (I : Set N)
     (obs : Word Letter → M) (τ : N → M) (C : N → Set (Context Letter))
@@ -85,17 +86,24 @@ theorem frame_production_lower_bound (R : MixedRules N Letter) (I : Set N)
     intro p
     apply CrossingRule.nonempty_witness
     apply crossingRule_exists R I _ _ _ hmark
-    rw [hL,← hdepth p]
-    exact markedPathWord_mem j p.val
+    rw [hL]
+    have hm := markedPathWord_mem j p.val
+    simpa only [hdepth p] using hm
   let W := fun p : B => Classical.choice (hex p)
   have hsuffix : ∀ p : B, (W p).q.length ≤ ell := by
     intro p
     let w := W p
     have hr := pathFrame_restore (j+1) p.val
-    rw [hdepth p,w.prefixEq,w.suffixEq] at hr
+    have heq : ((pathFrame (j+1) p.val).1 ++ cleanWord (j+1)) ++
+        (pathFrame (j+1) p.val).2 = ((w.p++w.l)++cleanWord (j+1))++(w.r++w.q) :=
+      congrArg₂ List.append (congrArg (fun x => x++cleanWord (j+1)) w.prefixEq) w.suffixEq
+    have hr' := heq.symm.trans hr
+    have hr'' : ((w.p++w.l)++cleanWord (j+1))++(w.r++w.q) = cleanWord (j+1+d) :=
+      hr'.trans (congrArg cleanWord (congrArg (fun k => j+1+k) (hdepth p)))
     have hb := marked_node_context_bound R I obs τ C (j+1+d) j ell hL hC hLen
       mul happend hType w.A w.p w.q w.l w.r w.reach w.node_yield
-      (by simpa only [List.append_assoc] using hr)
+      (by simpa only [List.append_assoc] using hr'')
+    change w.q.length ≤ ell
     omega
   have hpre : ∀ p : B, 0 < (W p).pre.length := fun p =>
     List.length_pos_iff.mpr (W p).preNe
@@ -106,16 +114,17 @@ theorem frame_production_lower_bound (R : MixedRules N Letter) (I : Set N)
     rw [singleMarkWord_length,List.length_append] at h
     have h₁ := List.length_pos_iff.mpr w.leftNe
     have h₂ := List.length_pos_iff.mpr w.rightNe
+    change w.v₁.length-1 < 3*2^j-1
     omega
   let f : B → FrameCode P (3*2^j-1) ell := fun p =>
     let w := W p
     (⟨⟨(w.A,w.pre++w.post),hP _ _ w.rule⟩,
         ⟨w.pre.length-1,by
-          have hh := hpre p
+          have hh : 0 < w.pre.length := hpre p
           change w.pre.length-1 < (w.pre++w.post).length
           simp only [List.length_append]
           omega⟩⟩,
-      ⟨w.v₁.length-1,hoff p⟩,⟨w.q.length,by have h := hsuffix p; omega⟩)
+      ⟨w.v₁.length-1,hoff p⟩,⟨w.q.length,by have h : w.q.length ≤ ell := hsuffix p; omega⟩)
   have hinj : Function.Injective f := by
     intro p q h
     have hprod := congrArg (fun c : FrameCode P (3*2^j-1) ell => c.1.1.val) h
