@@ -2172,3 +2172,36 @@ UFrame and NonemptyRefinement; H/E/C/J/Q/F strong
 identities, S1/S2/S3 weak identities including nullable
 context claim, coarse product refinement and final
 positive theorem; Algorithm 3 outstanding.
+
+## 09 phase 56 (2026-11-30 JST)
+
+Resumed at 38db775. Main ecee7cb is separate reverse-gap
+R1+ exploration, not modified here.
+CI #327 (46358691167) both jobs SUCCESS, full library
+green at 0bf807b0b3bab72a9a32f5d446d2323058aea797,
+including all twelve exact yields. Negative theorem remains
+unconditionally verified. #334 (46359938841, focused job
+141652596095) built Distribution.NonemptyRefinement, but
+UFrame failed with three nil-append normalization errors
+(lines 29,40,75). Repaired in b1415d6; #335 (46387838597)
+pending. Individual axiom prints for the generic refinement
+lemmas and U still pending aggregate success.
+
+New candidate proofs pending CI:
+- WeakFCPPositiveBlockCuts (cdb1ddd, e91b574): isolates L2/L3
+  by final c/d/e, excludes mirrors and percent branches;
+  exact first-hash and protected middle cut removes V/V0
+  around the c/d/e blocks. Specializes to a# and b#,
+  selecting the required count inequality branch.
+- WeakFCPPositiveBlockFrames (4de8c7b): four exact strong
+  frame identities H,E,C,J, using exponent restrictions
+  forced by the supplied terminal prefix and suffix.
+- Positive audit expanded by eight checks (5f352da).
+Two of twelve frame identities verified (T,S45); five
+additional candidate identities U,H,E,C,J authored.
+Remaining Q,F strong, S1,S2,S3 weak and nullable-context
+claim, coarse product refinement, Algorithm 3.
+No new project axioms or placeholder proofs authored.
+No changes to main/manuscript or merge of PR #186.
+Next: collect #335 and newer focused CI, fix diagnostics
+on BlockCuts/BlockFrames and prove Q/F frame identities.
