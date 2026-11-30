@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedRun
 import KuriyamaMathlib.Learning.ExtendedStableAtoms
 import KuriyamaMathlib.Learning.ExtendedStageRefutation
 
@@ -23,3 +24,7 @@ formalization tasks. -/
 #print axioms KuriyamaMathlib.finiteSample_factors_eventually
 #print axioms KuriyamaMathlib.finiteTarget_test_covers
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_stable_atom_data_bound
+
+#print axioms KuriyamaMathlib.extendedReset_subsample
+#print axioms KuriyamaMathlib.extendedReset_nonempty
+#print axioms KuriyamaMathlib.extendedReset_fixed_of_coverage
