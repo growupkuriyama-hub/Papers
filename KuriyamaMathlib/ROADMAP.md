@@ -2576,3 +2576,32 @@ applicability of Theorem 8 and d-dagger-prime. No claim
 of unconditional convergence or full Algorithm 3 verification.
 No manuscript/main changes, no new project axioms or placeholders,
 no PR merge.
+
+## 09 phase 68 (2026-11-30 JST)
+
+Resumed 74c2889. #392 (46430023978 focused 141886995881)
+compiled ExtendedQueryRepresentatives, ExtendedExpressions,
+ExtendedStageRefutation (including local exponential bound).
+Only reported failure in ExtendedStableAtoms line 41 Finset
+membership coercion, repaired d5f1009. #394 46434215182 pending.
+Existing full library job #392 succeeded, not the new focused audit.
+Main 2d58e04, TeX blob 2204a7609a9ad6956ffd6718b1c0a94713041612:
+Algorithm 3 paragraph unchanged in relevant claim. Reopened
+Kanazawa 2023 author PDF pp.11-13; exact pair order is lexicographic
+in the two length-lex ordered components; screenshot p13 cache miss.
+Reused verified words/mem_words_iff from BracketedEnumeration,
+removed duplicate enumeration in ExtendedRun (55d18f9,2872e4a).
+New ExtendedMarkedPresentation (51b8584) candidate: allExpr
+as complement of empty, hasUnaryExpr as all·unaryOpen·all,
+markedExpr with <=8 operation symbols (unmarked category uses
+quotient alone), guardedness, equality to verified untyped kernel
+closure, SPP by reuse of markedGrammar_untyped_kernel_spp.
+Short raw atom-cover datum unaryWord n of length 2n+1 <= (n+1)^2,
+all unaryFrame contexts occur. This is NOT yet the normalized
+atom cover under the author's pair order. Need both alphabet-order
+cases, including binary left spine and proof of globally first
+quotient representatives. Audit seven new checks d3a8070.
+All new candidates pending CI. Remaining actual run verification,
+normalization, Theorem 8 applicability and d-dagger-prime length
+consequence. No new project axioms/placeholders, main/manuscript
+edits or PR merge.
