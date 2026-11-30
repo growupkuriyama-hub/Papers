@@ -2949,3 +2949,24 @@ axiom checks 2e9193a. All new proofs pending CI; untyped frame
 corollary via constant observer and exact J_n presentation remain,
 as does prop:one-kernel. No new project axioms/placeholders,
 no manuscript/main changes or PR merge.
+
+## 09 phase 79 (2026-12-01 JST)
+
+Resumed fc2b84c. #440 (46470482602) and #441
+(46470565310) still running, no new order or culminative
+diagnostics at last check. New Families.CulminativeCFG
+(ad8277a): oneMarkRules on the existing 2n labels MarkNT,
+unary child must have zero marks, binary mark counts add
+exactly; grammar closure and converse indexed tree induction,
+exact category yields (clean singleton or oneMarkLanguage),
+initial language at height k+1. New CulminativeRuleCount
+(ac20975): injective restriction of H_n rule codes, excluding
+unaryMarked and binaryBoth; soundness, completeness,
+exact enumeration of 4n-2 productions, RHS maximum 4
+attained at height >=2. Eleven new axiom checks 166b5fd.
+Latest #443 46471368134 queued. All new proofs pending CI.
+Need strong singleton frame and kernel construction for J_n,
+context length and exact maximum kernel length, untyped
+frame lower bound, repair CI and update coverage. No
+manuscript/main edits, no PR merge, no new project axioms
+or sorry.
