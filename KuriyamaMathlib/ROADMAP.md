@@ -3077,3 +3077,34 @@ decision, not a proof completion. Next: retrieve actual
 #454/#460 or newer focused diagnostics, repair, then
 integrate only successful modules. No new project axioms,
 explicit sorry, manuscript/main changes or PR merge.
+
+## 09 phase 84 (2026-12-01 JST)
+
+Resumed 18ea15c. #454 (46472945467, focused 142039391438)
+completed with failures in remaining proposition audits.
+Actual logs confirm CulminativeMark, CulminativeCFG (all
+exact category yields and initial language), MinimumWordBounds,
+CulminativeLowerBounds compiled. Not yet successful independent
+axiom audits. Four diagnostics:
+- CulminativeRuleCount line 96 embedding application in
+  Finset.mem_map equality not syntactically decodeOneMarkRule:
+  expose via change, then rewrite (6ca8802).
+- CulminativePresentations line 114 rewrite of clean singleton
+  changed both sides of subset: use calc, rewriting target only
+  (045d036).
+- CulminativePresentations line 168 Bool false conditional:
+  already fixed 28477fd in phase 83.
+- SingletonContextCompression line 204 root minimum-cost
+  premise: explicit NodeCost with simplified word then pass
+  to minimum_node_cost (74ebd19). No error reported in preceding
+  prefix-spine induction; not yet compiled as a module.
+All reported #454 issues addressed. Reopened exact manuscript
+TeX 2204a760 both propositions; no change to mathematical
+statements or parameter bounds. #460 in earlier audit steps,
+#464 queued at last check. New repair CI pending. Coverage
+inventory updated to distinguish successful compilation from
+axiom checks. No new mathematical declarations, explicit sorry,
+project axioms, manuscript/main edits or merge.
+Next: retrieve fresh diagnostics, especially reversal and final
+short-frame equality, and integrate only independently audited
+modules.
