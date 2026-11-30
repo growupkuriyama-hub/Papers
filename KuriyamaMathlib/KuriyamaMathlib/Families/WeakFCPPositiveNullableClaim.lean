@@ -1,4 +1,5 @@
 import KuriyamaMathlib.Families.WeakFCPPositiveNullableCuts
+import KuriyamaMathlib.Families.WeakFCPPositiveMirrorFrames
 import KuriyamaMathlib.Distribution.NonemptyRefinement
 
 /-! The appendix's Claim for L2 and L3, including deletion of
