@@ -216,4 +216,20 @@ theorem atomPairOrder_spec (lt : Letter → Letter → Prop)
   ⟨atomPairOrder_wf lt hirr htrans,atomPairOrder_trans lt htrans,
     atomPairOrder_trichotomy lt htotal⟩
 
+
+/-- The two normalized-cover cases exhaust every strict letter
+order; the selected case satisfies the premise used by the SPP. -/
+theorem atomPairOrder_choose_case (lt : Letter → Letter → Prop)
+    (hirr : ∀ a, ¬ lt a a)
+    (htrans : ∀ a b c, lt a b → lt b c → lt a c) :
+    ∃ binaryFirst : Bool,
+      (if binaryFirst then ¬ lt Letter.unaryOpen Letter.binaryOpen
+       else ¬ lt Letter.binaryOpen Letter.unaryOpen) ∧
+      WellFounded (atomPairOrder lt) := by
+  by_cases hb : lt Letter.binaryOpen Letter.unaryOpen
+  · refine ⟨true,?_,atomPairOrder_wf lt hirr htrans⟩
+    intro hu
+    exact hirr _ (htrans _ _ _ hb hu)
+  · exact ⟨false,hb,atomPairOrder_wf lt hirr htrans⟩
+
 end KuriyamaMathlib.BracketedDoubling
