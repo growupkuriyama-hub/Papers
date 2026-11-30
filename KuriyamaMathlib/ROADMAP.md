@@ -2243,3 +2243,38 @@ No new project axioms or placeholder proofs authored,
 no merge of PR #186.
 Next: collect #341/newer CI, repair block/binary/QF
 proofs, then weak frame closure identities.
+
+## 09 phase 58 (2026-11-30 JST)
+
+Resumed at 421ef46. Main unchanged at 9763fce.
+#346 (46391920230, focused job 141756210607) compiled
+BlockCuts, all twelve yields, UFrame and PercentFrames.
+BlockFrames only errors: C constructor/binder collision in
+positive_C_frame_identity, fixed with explicit ctx binder
+(7d4d74d). BinaryFrames five literal suffix normalization
+errors, fixed using cons_append/nil_append (477edc2).
+#348 (46396265639) pending at last check.
+Full-green baseline remains #335 b1415d6.
+
+New candidates pending CI:
+- WeakFCPPositiveWeakFrames (97e66d8,01c52b4): exact
+  S2/S3 exemplar pair identities L2 union J0 and L3 union
+  J0, via opposite binary completion branch exclusion
+  and c/d/e count comparison. Weak closure upper inclusions
+  (e987ed1). Lower inclusions still require arbitrary
+  context shape/nullable claim.
+- WeakFCPPositiveMirrorFrames (660d703): singleton @
+  forces every S1 frame to have mirror pair shape, yielding
+  J0 subset closure S1 and union lower inclusion.
+  Shared J0_context_stable for any V/V0 context.
+- Audit additions (9f9104c,5b7a5b0,e81f5e7).
+Three of twelve frame identities verified; six strong
+candidates pending; S2/S3 exemplar identities and upper
+inclusions authored; S1 lower inclusion authored.
+No new project axioms or placeholder proofs authored,
+no manuscript/main change or PR merge.
+Next: CI repairs, S1 exemplar upper inclusion via same
+binary completion cases, S2/S3 arbitrary-context shape
+(in particular percent exclusion for all e exponents),
+then closure identities, nullable claim, coarse product
+refinement and Algorithm 3.
