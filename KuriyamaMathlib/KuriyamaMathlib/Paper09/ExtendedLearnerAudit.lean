@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedNormalizedSPP
 import KuriyamaMathlib.Learning.ExtendedNormalizedAtoms
 import KuriyamaMathlib.Learning.ExtendedMarkedPresentation
 import KuriyamaMathlib.Learning.ExtendedRun
@@ -59,3 +60,13 @@ formalization tasks. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.shortBinaryFrame_quotient
 #print axioms KuriyamaMathlib.BracketedDoubling.unaryFrame_normal_min
 #print axioms KuriyamaMathlib.BracketedDoubling.binaryFrame_normal_min
+
+#print axioms KuriyamaMathlib.BracketedDoubling.emptyFrame_min
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedFrame_quotient
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedFrame_min
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_count
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_guard
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_denote
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.normalized_atom_cover
+#print axioms KuriyamaMathlib.BracketedDoubling.normalized_expression_presentation
