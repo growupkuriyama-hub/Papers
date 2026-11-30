@@ -68,7 +68,11 @@ theorem boundedSingletonFrames_finite (L : Set (Word α)) (hf : L.Finite)
     have h := hc.2
     omega
   · rcases c with ⟨p,q⟩
-    simp [f,List.append_assoc,← List.length_append]
+    change ((p++t++q).take p.length,(p++t++q).drop (p.length+t.length))=(p,q)
+    apply Prod.ext
+    · simp [List.append_assoc]
+    · rw [← List.length_append]
+      simp
 
 theorem singleton_short_frame_spp [Fintype N]
     (R : MixedRules N α) (I : Set N) (K : N → Word α)
@@ -102,8 +106,8 @@ theorem singleton_short_typed_frame_spp [Fintype N]
       (boundedSingletonFrames (grammarLanguage R I) (K A) (2*(ρ*Fintype.card N*max κ 1))) ∩ fiber obs (τ A)) =
       (fun A => typedClosure (grammarLanguage R I) {K A} obs (τ A)) := by
     funext A
+    unfold typedClosure
     rw [singleton_short_frames_eq R I K hu κ ρ hκ hρ hf (K A)]
-    rfl
   rw [he]
   exact hK
 
