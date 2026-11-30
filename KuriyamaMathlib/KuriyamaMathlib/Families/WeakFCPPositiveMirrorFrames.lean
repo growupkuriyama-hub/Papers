@@ -76,7 +76,7 @@ theorem same_binary_mirror_cut (m s : Letter) (x : Word Letter)
       subst t
       have hr : mirrorRight s=[s] := by rcases hs with rfl | rfl <;> simp [mirrorRight]
       rw [mirrorRight_erase s,mirrorRight_erase hash,hr] at he
-      simp only [mirrorRight,if_pos rfl,List.append_nil] at he
+      simp [mirrorRight] at he
       have hcut : s::hash::(x++[s])=s::hash::((v++[m]++(eraseHash v).reverse)++[s]) := by
         simpa only [List.cons_append,List.nil_append,List.append_assoc] using he
       have hv' : v∈V := fun t ht => hv t (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ ht))
