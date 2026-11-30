@@ -2921,3 +2921,31 @@ lower bounds and J_n exact grammar/strong properties;
 one-kernel short context proof via minimal derivation and
 kernel substitution in both prefix and suffix.
 No main/manuscript changes or merge, no project axioms or sorry.
+
+## 09 phase 78 (2026-12-01 JST)
+
+Resumed 76ca1bb. CI #435 (46466876774 focused 142017850077)
+compiled ExtendedAtomOrder successfully. OrderedConclusion failed
+only on malformed existential binder at line 22; repaired 273cfa0.
+CulminativeMark failed only on cleanWord_length rewrite before
+List.length_append simplification in unary branch; repaired 8a211c6.
+Both repaired modules need new CI, order audit has not yet run to
+completion. Reopened exact manuscript 2d58e04 TeX 2204a760,
+prop:culminative(a,b).
+
+New CFG.MinimumWordBounds (8d34344), candidate reusable lemmas:
+costDerives_long_child finds a nonempty nonterminal child with
+strictly smaller cost when yield length exceeds RHS length;
+reachable_short_nonempty_node obtains a reachable nonempty node
+of yield length <=rho by strong induction. finite_language_kernel_minimum
+uses a nonempty initial kernel (finite empty closure is empty).
+finite_language_frame_minimum uses a reachable short node, the
+infinite fiber assumption for its nonempty yield, and injectivity of
+context plugging to force a nonempty frame. New
+Paper09.CulminativeLowerBounds (c81ef2d) specializes these to the
+one-mark language, with typed kernel via existing reduction and
+typed frame bound under infinite nonempty fibers. Eight additional
+axiom checks 2e9193a. All new proofs pending CI; untyped frame
+corollary via constant observer and exact J_n presentation remain,
+as does prop:one-kernel. No new project axioms/placeholders,
+no manuscript/main changes or PR merge.
