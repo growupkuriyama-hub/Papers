@@ -24,11 +24,13 @@ theorem singleton_short_separator [Fintype N]
       c.1++x++c.2∉grammarLanguage R I := by
   obtain ⟨p',hp',hbad,hplen⟩ := singleton_prefix_separator R I K hK κ ρ hκ hρ hf p q t x ht hx
   obtain ⟨q',hq',hex,hqlen⟩ := singleton_suffix_compression R I K hK κ ρ hκ hρ hf (p'++t) q hp'
-  refine ⟨(p',q'),⟨hq',by omega⟩,?_⟩
-  intro h
-  apply hbad
-  have hh := hex (p'++x) [] (by simpa using h)
-  simpa using hh
+  refine ⟨(p',q'),⟨hq',?_⟩,?_⟩
+  · change p'.length + q'.length ≤ 2 * (ρ * Fintype.card N * max κ 1)
+    omega
+  · intro h
+    apply hbad
+    have hh := hex (p'++x) [] (by simpa using h)
+    simpa using hh
 
 theorem singleton_short_frames_eq [Fintype N]
     (R : MixedRules N α) (I : Set N) (K : N → Word α)
@@ -112,16 +114,18 @@ theorem singleton_short_typed_frame_spp [Fintype N]
   exact hK
 
 theorem singleton_frame_parameter_bound (a κ ell : Nat)
-    (h : ell≤2*(a*max κ 1)) :
-    a*max ell 1≤2*(a*max κ 1)^2 := by
-  by_cases ha : a=0
+    (h : ell ≤ 2 * (a * max κ 1)) :
+    a * max ell 1 ≤ 2 * (a * max κ 1)^2 := by
+  by_cases ha : a = 0
   · simp [ha]
-  · have hm : 1≤max κ 1 := Nat.le_max_right _ _
-    have ha' : a≤a*max κ 1 := by
+  · have hm : 1 ≤ max κ 1 := Nat.le_max_right _ _
+    have ha' : a ≤ a * max κ 1 := by
       simpa using Nat.mul_le_mul_left a hm
-    have hb : max ell 1≤2*(a*max κ 1) := max_le h (by omega)
+    have hp : 0 < a := Nat.pos_of_ne_zero ha
+    have hpos : 1 ≤ 2 * (a * max κ 1) := by omega
+    have hb : max ell 1 ≤ 2 * (a * max κ 1) := max_le h hpos
     calc
-      _ ≤ (a*max κ 1)*(2*(a*max κ 1)) := Nat.mul_le_mul ha' hb
+      _ ≤ (a * max κ 1) * (2 * (a * max κ 1)) := Nat.mul_le_mul ha' hb
       _ = _ := by ring
 
 end KuriyamaMathlib
