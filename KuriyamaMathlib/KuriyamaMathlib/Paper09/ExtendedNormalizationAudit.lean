@@ -1,0 +1,9 @@
+import KuriyamaMathlib.Learning.ExtendedNormalizedSPP
+
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.prefix_length_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.binary_prefix_suffix_min
+#print axioms KuriyamaMathlib.BracketedDoubling.unaryFrame_normal_min
+#print axioms KuriyamaMathlib.BracketedDoubling.binaryFrame_normal_min
+#print axioms KuriyamaMathlib.BracketedDoubling.shortSpineWord_length
+#print axioms KuriyamaMathlib.BracketedDoubling.shortBinaryFrame_quotient
+#print axioms KuriyamaMathlib.BracketedDoubling.normalized_expression_presentation
