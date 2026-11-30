@@ -144,10 +144,10 @@ theorem T_frame_iff (x : Word Letter) :
       | zero =>
         have ht' : (x++[a])++[percent]=(z++powWord c k)++[percent] := by
           simpa [powWord,List.append_assoc] using ht
-        have hc := congrArg List.reverse ht'
-        simp only [List.reverse_append,List.reverse_singleton,List.singleton_append,List.cons.injEq] at hc
+        have hc : percent::(x++[a]).reverse=percent::(z++powWord c k).reverse := by
+          simpa only [List.reverse_append,List.reverse_singleton,List.singleton_append] using congrArg List.reverse ht'
         have hx : x++[a]=z++powWord c k := by
-          simpa using congrArg List.reverse hc.2
+          simpa only [List.reverse_reverse] using congrArg List.reverse (List.cons.inj hc).2
         cases k with
         | succ k =>
           rw [powWord_snoc c k] at hx
