@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveNullableClaim
 import KuriyamaMathlib.Families.WeakFCPPositiveMirrorFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveWeakFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveQFFrames
@@ -99,3 +100,14 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 
 #print axioms KuriyamaMathlib.WeakFCPWitness.S2_closure_upper
 #print axioms KuriyamaMathlib.WeakFCPWitness.S3_closure_upper
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.protected_hash_prefix
+#print axioms KuriyamaMathlib.WeakFCPWitness.protected_run_first_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.L23_probe_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.L5_probe_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_nonempty_frame_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_nonempty_frame_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_frames_nonempty
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_frames_nonempty
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_closure_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_closure_identity
