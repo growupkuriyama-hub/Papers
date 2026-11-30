@@ -77,10 +77,10 @@ theorem same_binary_mirror_cut (m s : Letter) (x : Word Letter)
       have hr : mirrorRight s=[s] := by rcases hs with rfl | rfl <;> simp [mirrorRight]
       rw [mirrorRight_erase s,mirrorRight_erase hash,hr] at he
       simp [mirrorRight] at he
-      have hcut : s::hash::(x++[s])=s::hash::((v++[m]++(eraseHash v).reverse)++[s]) := by
+      have hcut : x++[s]=(v++[m]++(eraseHash v).reverse)++[s] := by
         simpa only [List.cons_append,List.nil_append,List.append_assoc] using he
       have hv' : v∈V := fun t ht => hv t (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ ht))
-      exact ⟨v,hv',cancel_last_same s (List.cons.inj (List.cons.inj hcut).2).2⟩
+      exact ⟨v,hv',cancel_last_same s hcut⟩
 
 theorem same_binary_completion_branches (s : Letter) (x : Word Letter)
     (hs : s=a ∨ s=b) (h : [s,hash]++x++[s]∈Lplus) :
