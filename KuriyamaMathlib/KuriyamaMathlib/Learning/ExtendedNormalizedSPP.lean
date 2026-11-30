@@ -40,7 +40,7 @@ theorem normalizedFrame_quotient (binaryFirst : Bool) (n i : Nat)
   by_cases he : i=n
   · subst i
     cases binaryFirst <;>
-      simp [normalizedFrame,shortBinaryFrame,unaryFrame,contextQuotient,deletedLanguage_root_frame]
+      simp [normalizedFrame,shortBinaryFrame,unaryFrame,contextQuotient,empty_root_quotient]
   · let d := n-i-1
     have hd : n-i=d+1 := by dsimp [d]; omega
     have hs : i+d+1=n := by dsimp [d]; omega
