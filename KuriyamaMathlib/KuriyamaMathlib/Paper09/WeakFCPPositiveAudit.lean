@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveU
 import KuriyamaMathlib.Families.WeakFCPPositiveBlocks
 import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 
@@ -13,3 +14,8 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_E_yield
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_C_yield
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_J_yield
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_T_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_left_base
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_right_base
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_complete
