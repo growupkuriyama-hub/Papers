@@ -1956,3 +1956,43 @@ Next: obtain focused job #301/newer error logs and repair
 negative chain; finish U soundness, Q balanced decomposition,
 F, S2, S3, S45 exact yields, frame closure identities,
 coarse typing, Algorithm 3.
+
+## 09 phase 50 (2026-11-30 JST)
+
+Resumed at 42b41b2. Main 631e7e2609a73a70097c628b8a40b73b3964b634
+records separate reverse-gap status summary.
+CI #305 (46349233365, focused job 141618649885) completed.
+CategoryShapeCoreAudit passed all eleven axiom checks,
+including category_shape_of_imbalance, standard axioms
+only (propext, Classical.choice, Quot.sound or subsets).
+NestedMirror also built. Positive audit passed all fifteen
+checks, including exact T yield and U completeness, with
+standard axioms only. Six of twelve exact yield equalities
+now verified (S1,H,E,C,J,T); U completeness verified.
+Only remaining reported negative source error: Imbalance
+line 115 parser ambiguity at 0<i :=. Fixed all unspaced
+0<variable comparisons in 2a75bb1. Code after the parse
+error remains untested. #306 (46356397144) in progress
+at last check. Last complete green library baseline #243;
+unconditional negative theorem not yet confirmed.
+
+New positive candidate proofs:
+- WeakFCPPositiveU (005443a): soundness using a closed
+  family changing only U and retaining actual other
+  least-closed yields, justified by verified completeness.
+  Cases E e T, T c C and e U c. Adds positive_U_yield.
+- WeakFCPPositiveQ (8847740): balanced concatenation and
+  wrapping, soundness via closed family; generic recursive
+  binary_first_crossing lemma decomposes a strict surplus
+  word at the first selected surplus letter after a balanced
+  prefix (both orientations). Completeness recursively
+  decomposes nonempty balanced words into a Q b Q or b Q a Q.
+  Termination by word length. Adds positive_Q_yield.
+- Positive audit expanded with four checks (113348c).
+  New U soundness and Q proofs pending CI; no claim of
+  verification. No new project axioms or placeholder proofs.
+No changes to main/TeX or merge of PR #186.
+Next: inspect focused #306/newer diagnostics, fix final
+negative proof and new U/Q proof errors, then exact F,
+S2, S3 and S45 yields, closure identities, coarse product
+typing, Algorithm 3.
