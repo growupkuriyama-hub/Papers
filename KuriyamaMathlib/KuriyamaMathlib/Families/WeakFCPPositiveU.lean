@@ -60,4 +60,70 @@ theorem positive_U_complete : positiveYield U ⊆ LeastClosedLanguage positiveRu
   rintro w ⟨z,hz,j,k,hne,rfl⟩
   exact positive_U_generate j k z hz hne
 
+
+/-- Replace U by its proposed language, keeping all other actual
+least-closed yields. Completeness already gives inclusion in the
+actual yields, so non-U rules remain sound. -/
+def unequalFamily (A : PositiveNT) : Set (Word Letter) :=
+  if A=U then positiveYield U else LeastClosedLanguage positiveRules A
+
+theorem unequalFamily_subset (A : PositiveNT) :
+    unequalFamily A ⊆ LeastClosedLanguage positiveRules A := by
+  by_cases h : A=U
+  · subst A
+    simpa [unequalFamily] using positive_U_complete
+  · simp [unequalFamily,h]
+
+theorem unequalFamily_closed : GrammarClosed positiveRules unequalFamily := by
+  apply (closed_iff_rules _ _).mpr
+  intro A rhs hr w hw
+  by_cases hA : A=U
+  · subst A
+    change rhs∈positiveRhs U at hr
+    simp only [positiveRhs,Finset.mem_insert,Finset.mem_singleton] at hr
+    change w∈unequalFamily U
+    simp only [unequalFamily,if_pos rfl]
+    rcases hr with rfl | rfl | rfl
+    · obtain ⟨p,y,rfl,hp,hy⟩ := hw
+      obtain ⟨v,rfl,hv⟩ := hy
+      obtain ⟨z,t,rfl,hz,ht⟩ := hv
+      have ht' : t=[] := ht
+      subst t
+      have hp' := unequalFamily_subset E hp
+      have hz' := unequalFamily_subset T hz
+      rw [positive_E_yield] at hp'
+      rw [positive_T_yield] at hz'
+      obtain ⟨n,rfl⟩ := hp'
+      refine ⟨z,hz',n+1,0,by omega,?_⟩
+      rw [powWord_snoc e n]
+      simp only [powWord,List.replicate_zero,List.append_nil,List.singleton_append,List.append_assoc]
+    · obtain ⟨z,y,rfl,hz,hy⟩ := hw
+      obtain ⟨v,rfl,hv⟩ := hy
+      obtain ⟨p,t,rfl,hp,ht⟩ := hv
+      have ht' : t=[] := ht
+      subst t
+      have hp' := unequalFamily_subset C hp
+      have hz' := unequalFamily_subset T hz
+      rw [positive_C_yield] at hp'
+      rw [positive_T_yield] at hz'
+      obtain ⟨n,rfl⟩ := hp'
+      exact ⟨z,hz',0,n+1,by omega,by simp [powWord,List.replicate_succ]⟩
+    · obtain ⟨x,hx,rfl⟩ := (wrapRhs_realizes unequalFamily U [e] [c] w).mp hw
+      have hx' : x∈positiveYield U := by simpa [unequalFamily] using hx
+      obtain ⟨z,hz,j,k,hne,rfl⟩ := hx'
+      refine ⟨z,hz,j+1,k+1,by omega,?_⟩
+      rw [powWord_snoc c k]
+      change [e]++(powWord e j++z++powWord c k)++[c]=
+        ([e]++powWord e j)++z++(powWord c k++[c])
+      simp only [List.append_assoc]
+  · have h := leastClosed_closed positiveRules A
+      ⟨rhs,hr,rhsRealizes_mono unequalFamily_subset hw⟩
+    simpa [unequalFamily,hA] using h
+
+theorem positive_U_yield : LeastClosedLanguage positiveRules U=positiveYield U := by
+  apply Set.Subset.antisymm _ positive_U_complete
+  intro w hw
+  have h := leastClosed_subset positiveRules unequalFamily_closed U hw
+  simpa [unequalFamily] using h
+
 end KuriyamaMathlib.WeakFCPWitness
