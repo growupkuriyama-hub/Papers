@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Distribution.NonemptyRefinement
+import KuriyamaMathlib.Families.WeakFCPPositiveUFrame
 import KuriyamaMathlib.Families.WeakFCPPositivePercentFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveExact
 import KuriyamaMathlib.Families.WeakFCPPositiveS23
@@ -52,3 +54,10 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_closed
 #print axioms KuriyamaMathlib.WeakFCPWitness.T_frame_iff
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_T_frame_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.U_frame_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_frame_identity
+#print axioms KuriyamaMathlib.strong_frame_nonemptyPart
+#print axioms KuriyamaMathlib.weak_frame_nonemptyPart
+#print axioms KuriyamaMathlib.frames_nonemptyPart_of_epsilon
+#print axioms KuriyamaMathlib.nonemptyPart_eq_of_not_nullable
