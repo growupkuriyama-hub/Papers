@@ -2994,3 +2994,32 @@ All new scripts pending CI. Need check phase 79 grammar/count CI,
 fix new proof diagnostics, then bundle exact J_n presentation and
 integrate only once green. prop:one-kernel still outstanding.
 No project axioms or sorry, manuscript/main edits or PR merge.
+
+## 09 phase 81 (2026-12-01 JST)
+
+Resumed 371692a. #443 (46471368134 focused 142033776648)
+failed in CulminativeCFG line 74 parsing count_label and
+in older CulminativeLowerBounds redundant omega (already
+removed in phase 80). Corrected count_label spacing and
+separated arithmetic witness (05c1925). Compiler recovery
+reported a downstream sorry warning in tree_mem_oneMarkRules;
+no explicit sorry was inserted. Do not count as verified.
+#448 still running when first checked.
+Reopened exact manuscript 2204a760 prop:one-kernel, lines
+968--992; new CFG.SingletonContextCompression (91f724c,
+eca5fac,5d3f63a). ContextExpands L short original means
+every context accepting short accepts original. Equivalent
+to singleton closure membership; reflexive, transitive,
+append-compatible. compress_rhs_singleton replaces whole
+child yields by their kernels, with length <=rhs.length*max κ 1.
+compress_prefix_spine follows last terminal of prefix in a
+minimum-cost derivation, using AncestorHistory to bound path
+length, weak word cut for exact boundary, SPP for compressed
+category membership. Root singleton_prefix_compression and
+singleton_prefix_separator package acceptance and rejection
+preservation, length <=rho*|N|*max κ 1. Seven new independent
+audit checks ccdf19a, workflow 46b0389. All candidate proofs
+pending CI; suffix compression (symmetric or reversal),
+two-sided separator, bounded context equality for arbitrary t,
+finite frame family and typed corollary still outstanding.
+No manuscript/main edits, merge, explicit sorry or project axioms.
