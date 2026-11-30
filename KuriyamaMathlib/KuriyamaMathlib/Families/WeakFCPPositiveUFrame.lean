@@ -22,11 +22,11 @@ theorem U_frame_iff (x : Word Letter) :
       cases v with
       | nil =>
         have hh : e::(x++[c,percent])=dollar::(z++powWord c k++[percent]++powWord f l) := by
-          simpa only [List.nil_append,List.singleton_append,List.cons_append,List.append_assoc] using he
+          simpa only [List.nil_append,List.singleton_append,List.cons_append,List.append_assoc,List.nil_append] using he
         cases (List.cons.inj hh).1
       | cons s v =>
         have hh : e::(x++[c,percent])=s::(v++[dollar]++z++powWord c k++[percent]++powWord f l) := by
-          simpa only [List.singleton_append,List.cons_append,List.append_assoc] using he
+          simpa only [List.singleton_append,List.cons_append,List.append_assoc,List.nil_append] using he
         have hs := hv s (by simp)
         have h := (List.cons.inj hh).1
         subst s
@@ -37,7 +37,7 @@ theorem U_frame_iff (x : Word Letter) :
         | nil => rfl
         | cons s v =>
           have hh : e::(x++[c,percent])=s::(v++powWord c i++powWord d i++powWord e j++z++powWord c k++[percent]++powWord f l) := by
-            simpa only [List.singleton_append,List.cons_append,List.append_assoc] using he
+            simpa only [List.singleton_append,List.cons_append,List.append_assoc,List.nil_append] using he
           have hs := hv s (by simp)
           have h := (List.cons.inj hh).1
           subst s
@@ -72,7 +72,7 @@ theorem U_frame_iff (x : Word Letter) :
         simp [powWord,List.mem_append,hz'] at hm
       | succ j =>
         have he' : e::(x++[c])=e::(powWord e j++z++powWord c k) := by
-          simpa only [powWord,List.replicate_succ,List.singleton_append,List.cons_append,List.append_assoc] using hmid
+          simpa only [powWord,List.replicate_succ,List.singleton_append,List.cons_append,List.append_assoc,List.nil_append] using hmid
         have hmid' : x++[c]=powWord e j++z++powWord c k := (List.cons.inj he').2
         cases k with
         | zero =>
