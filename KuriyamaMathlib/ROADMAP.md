@@ -2446,3 +2446,47 @@ main edits or PR merge. Next: obtain #375 exact axiom lists
 for final declarations and full build; then start Algorithm
 3 extension from the cited primary source, not just a
 conditional restatement of the manuscript paragraph.
+
+## 09 phase 64 (2026-11-30 JST)
+
+CI #375 (46417780282, focused 141844777293) SUCCESS.
+Actual axiom print of weakFCP_nonmonotone_full, weakFCP_untyped,
+weakFCP_coarse_typed, weakFCP_not_typed and weakFCP_nonmonotone:
+[propext, Classical.choice, Quot.sound]. coarseRefinement
+only [propext]. All twelve yields and frame/closure identities,
+both nullable-context claims, positive and negative halves and
+explicit class noninclusion for every k>=2 now kernel-verified.
+prop:weak-not-preserved COMPLETE at 7da026a in focused audit.
+Full build #375 status reported separately, not inferred.
+No extra project axioms or sorryAx in final theorem.
+Main 0c70231, TeX blob 929d3b13b423027174d919222b6bc1c9dfb2c128:
+Algorithm 3 paragraph now explicitly names two short atom-cover
+words depending on the order of unaryOpen and binaryOpen.
+
+Started remaining Algorithm 3 extension. Primary author manuscript:
+https://makotokanazawa.ws.hosei.ac.jp/publications/wollic2023.pdf
+(WoLLIC 2023, section 3.2, author pp.11-15, Algorithm 3,
+Theorems 7-8, property d-dagger-prime). Checked text; web PDF
+screenshots unavailable (cache miss). Q uses the test domain
+Sigma<=s (E Sigma<=s)<=r, not E alone; P tests E-restricted
+child yields; bounded terminal blocks need not occur in D.
+New candidate modules, pending CI:
+- ExtendedQueryRepresentatives (4e2ce49): bounded domain,
+  quotient test and representative definition, monotonicity,
+  representative existence by well-founded descent, exact
+  quotient at stable Q with fixed J and full factor coverage.
+  Full coverage at one finite stage is appropriate for finite
+  M_n; general infinite-language convergence not proved.
+- ExtendedStageRefutation (585166a): exact bounded block
+  candidate and P rule predicate, stable-stage closedness,
+  exponential local data bound given root/child expression
+  labels and their exact denotations. Reuses cleanWord
+  refutation; no observed terminal-block premise.
+- ExtendedLearnerAudit (48f6771) 11 axiom checks; focused
+  CI step (9dfcef0).
+Remaining: full guarded-expression syntax/enumeration, actual
+J recurrence and fixedness, finite-target factor exhaustion,
+root/child atom availability via Q, complete stage/run bound,
+small normalized atom-cover word and applicability of Thm 8/
+d-dagger-prime. Not claiming Algorithm 3 verified yet.
+No main/manuscript edits or PR merge.
