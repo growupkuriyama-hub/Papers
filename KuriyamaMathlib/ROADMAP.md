@@ -3128,3 +3128,31 @@ fails; all previous checks retained. New audit not yet verified.
 No new mathematical claims, project axioms, explicit sorry,
 manuscript/main edits or merge. Do not report additional
 verified results until actual CI logs available.
+
+## 09 phase 86 (2026-12-01 JST)
+
+Resumed 39416a0. #460/#464/#467/#471 full build jobs
+SUCCESS (prior integrated baseline). #467 focused success
+for culminative lower, grammar, complete presentation,
+and singleton prefix audits. #471 (46476962207, focused
+142053596995) additionally reversal semantics audit SUCCESS.
+Parsed multiline axiom output for five independent audits
+(CulminativeLowerAudit, CulminativeGrammarAudit,
+CulminativeMarkAudit, ReversalSemanticsAudit,
+SingletonPrefixAudit): 71 printed axiom-dependency entries
+including duplicates; all standard propext, Classical.choice,
+Quot.sound only, no sorryAx. Suffix compression module
+SingletonContextReversal also compiled. Final
+SingletonShortFrames failed at line 27 (omega did not
+reduce pair projections) and line 119 (unspaced max syntax,
+unknown identifier ax). Repaired both, explicit projection
+change and spaced arithmetic/max plus positive bound
+(e35d0cb). No mathematical statement changes.
+Integrated independently verified CulminativeMarkAudit,
+ReversalSemanticsAudit, SingletonPrefixAudit into Paper09.Audit
+(071c6b7). Full integration and final short-frame audit
+pending; did NOT import unverified SingletonCompressionAudit.
+Coverage table updated, no manuscript/main edits or merge,
+no explicit sorry or project axioms. Next: check repaired
+final audit, integrate if successful, check full build and
+complete exact manuscript statement-level review.
