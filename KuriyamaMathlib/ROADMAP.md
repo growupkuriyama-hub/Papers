@@ -3023,3 +3023,32 @@ pending CI; suffix compression (symmetric or reversal),
 two-sided separator, bounded context equality for arbitrary t,
 finite frame family and typed corollary still outstanding.
 No manuscript/main edits, merge, explicit sorry or project axioms.
+
+## 09 phase 82 (2026-12-01 JST)
+
+Resumed 9b01c56. #448 (46472115558 focused 142036472526)
+compiled CulminativeMark, MinimumWordBounds and
+CulminativeLowerBounds (all phase 80 lower bound statements);
+failed only at the pre-phase-81 count_label parser error in
+CulminativeCFG (already repaired 05c1925); compiler recovery
+sorry warning was from that failed version. #454 (46472945467)
+still queued at latest check. Lower bound independent audit
+02daeb1 and workflow 59cead9 isolate those compiled statements
+including new untyped frame corollary, pending axiom logs.
+
+Reopened main 2d58e04 TeX 2204a760 prop:one-kernel. New
+CFG.SingletonContextReversal (004b5db,789f463): reversal of
+mixed rules and word sets; RHS realizations, least-closed
+language, grammar language, singleton closure and SPP commute
+with reversal; derive suffix compression from prefix compression.
+New CFG.SingletonShortFrames (1b7471c,dc1274b):
+two-sided separator, boundedSingletonFrames, exact equality
+singleton_short_frames_eq for arbitrary word t (including
+nonoccurring words), finite frame set via image of finite
+language times bounded cut positions, untyped and typed
+SPP transfer, integer parameter bound including a=0.
+Twelve additional axiom checks 6ceb6fb. All new scripts
+pending CI; no claim of formal completion until green.
+Next: actual diagnostics, repair and integrate both propositions
+when audited; final exact statement review remains.
+No explicit sorry, project axioms, main/manuscript edits or merge.
