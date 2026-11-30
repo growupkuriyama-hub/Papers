@@ -54,7 +54,6 @@ theorem oneMark_typed_frame_lower (R : MixedRules N Letter) (I : Set N)
     rw [he] at hlen
     have hp : 0<2^n := by positivity
     simp at hlen
-    omega
   · intro w hw
     rw [hL] at hw
     exact oneMarkLanguage_length_lower n w hw
