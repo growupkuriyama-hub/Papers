@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedNormalizedSPP
 import KuriyamaMathlib.Learning.ExtendedFiniteConvergence
 import KuriyamaMathlib.Families.MarkedRuleCount
 
