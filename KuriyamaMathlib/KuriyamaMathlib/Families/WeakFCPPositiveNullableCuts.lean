@@ -1,4 +1,4 @@
-import KuriyamaMathlib.Families.WeakFCPPositiveMirrorFrames
+import KuriyamaMathlib.Families.WeakFCPPositiveWeakFrames
 
 /-! Protected cuts for the appendix's nullable-context claim.
 The fixed hash is the last symbol of the V prefix; the next
