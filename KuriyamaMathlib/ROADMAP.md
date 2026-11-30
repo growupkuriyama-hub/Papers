@@ -2673,3 +2673,42 @@ and d-dagger-prime length consequence. Do not claim theorem
 of convergence proved by conditional run bound.
 No main/manuscript edits, new project axioms or placeholders,
 no PR merge.
+
+## 09 phase 71 (2026-11-30 JST)
+
+Resumed d901590. #399 (46439028790) both jobs SUCCESS,
+including full build 141918721772 and focused 141918720827.
+#407 (46441228628, focused 141926484209) compiled
+ExtendedNormalizedAtoms (including both global minimality
+lemmas), plus all previous core modules. Full existing build
+141926484737 SUCCESS; focused aggregate audit failed only
+at ExtendedNormalizedSPP line 41, root quotient equality.
+Repaired with empty_root_quotient (89bb65c); #409
+46447015771 running. No new normalization axiom audit
+claimed until fresh successful logs.
+
+Reopened Kanazawa 2023 author PDF pp.8,13-15, including
+Theorems 7 and 8 and nested quantifiers of d-dagger-prime.
+Screenshot attempts pp.14-15 cache miss. Text checked.
+New ExtendedFiniteConvergence (94aa69f): for a finite
+target the monotone exhaustive sample is eventually the
+full finite language, and after at most one further step
+reset sample is constant; hence actual run labels/rules
+stabilize. This is not correctness of the resulting grammar.
+Also extended_run_additional_long removes initial singleton
+from the necessary long datum given strict length separation.
+New ExtendedTheorem8Interface (7fa1104): explicit bounded
+blocks (r>=2,s>=1), sourceMarkedExpr with literal empty-context
+start atom, denotation and SPP preservation; package
+extended_theorem8_hypotheses including exact target,
+short normalized atom cover, operation set and bound.
+Nine new axiom checks 4ead8cb. All new code pending CI.
+Remaining: audit all new modules, strict total/well-founded
+pair-order instantiation (or explicit hypotheses),
+actual stable grammar correctness in finite case or invoke
+published Theorem 8 as a cited external theorem, numeric
+strict separation for n>=4 (height n+1) and final combined
+long additional data statement. No theorem for cardinality
+bound of d-dagger-prime asserted; its nested choices are
+external source result. No manuscript/main changes, no
+project axioms or placeholders, no PR merge.
