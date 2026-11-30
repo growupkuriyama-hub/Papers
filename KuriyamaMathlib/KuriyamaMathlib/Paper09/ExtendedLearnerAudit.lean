@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedStableAtoms
 import KuriyamaMathlib.Learning.ExtendedStageRefutation
 
 /-! Partial Algorithm 3 verification. The exact expression enumerator,
@@ -14,3 +15,11 @@ formalization tasks. -/
 #print axioms KuriyamaMathlib.extended_stable_closed
 #print axioms KuriyamaMathlib.BracketedDoubling.extendedBinary_candidate
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_stage_data_bound
+
+#print axioms KuriyamaMathlib.ExtendedExpr.atom_mem_labels_iff
+#print axioms KuriyamaMathlib.ExtendedExpr.guarded_subset_factors
+#print axioms KuriyamaMathlib.ExtendedExpr.empty_context_atom_denote
+#print axioms KuriyamaMathlib.ExtendedExpr.stable_atom_exact
+#print axioms KuriyamaMathlib.finiteSample_factors_eventually
+#print axioms KuriyamaMathlib.finiteTarget_test_covers
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_stable_atom_data_bound
