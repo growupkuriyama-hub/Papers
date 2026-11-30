@@ -2864,3 +2864,37 @@ no new source claim. No manuscript/main changes or PR merge.
 Next: actual order CI diagnostics, integrate once green;
 precise sufficient-additional-data quantifier bridge and
 current manuscript declaration-level coverage audit remain.
+
+## 09 phase 76 (2026-12-01 JST)
+
+Resumed f52384f. #428 (46463593479) and #429
+(46463655212) still running; no new order CI diagnostics
+available. #423 remains the verified integrated baseline.
+New ExtendedOrderedConclusion (30f9711) connects the
+candidate atomPairOrder_choose_case to previously verified
+extended_short_start_long_additional. Its strict-order
+wrapper quantifies over an arbitrary irreflexive, transitive,
+total letter relation, without assuming context well-foundedness
+or specifying which opening letter is earlier.
+The second theorem extended_three_block_bound specializes
+verified extended_additional_pool_bound to D' union {t}
+union D'', with explicit stable-stage and no-interspersed-data
+hypotheses. Two additional axiom checks in the independent
+ExtendedAtomOrderAudit (e99ef53). All phase 76 scripts
+pending CI, including phase 75 order proof dependency.
+
+Reopened Kanazawa (2023) author manuscript
+https://makotokanazawa.ws.hosei.ac.jp/publications/wollic2023.pdf
+pp.14-15, Theorem 8 and (d-dagger-prime). Source guarantees
+nested choices with polynomial cardinality bounds for D',
+D'', and constant correct output after all chosen data arrive.
+Our three-block theorem is only the implication from a
+stable run with its prefix confined to the chosen blocks;
+it does not establish the source's cardinality guarantee
+or the existence of such a stable prefix independently.
+Screenshot requests for pp.14-15 failed (cache miss);
+text was available. No manuscript/main changes, new axioms
+or placeholders, or PR merge.
+Next: collect actual order CI diagnostics, repair as needed,
+integrate the strict-order result only after successful audit;
+final declaration-level coverage review still pending.
