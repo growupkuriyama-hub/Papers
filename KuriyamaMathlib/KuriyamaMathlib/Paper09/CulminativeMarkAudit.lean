@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.CulminativePresentations
 import KuriyamaMathlib.Families.CulminativeRuleCount
 import KuriyamaMathlib.Paper09.CulminativeLowerBounds
 import KuriyamaMathlib.Families.CulminativeMark
@@ -29,3 +30,19 @@ import KuriyamaMathlib.Families.CulminativeMark
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkProductions_card
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkProductions_iff
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_rhs_attained
+
+#print axioms KuriyamaMathlib.BracketedDoubling.cleanWord_count_zero
+#print axioms KuriyamaMathlib.BracketedDoubling.cleanFrame_full_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.cleanFrame_count_zero
+#print axioms KuriyamaMathlib.BracketedDoubling.cleanFrame_oneMark_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.outerMarkedFrame_oneMark_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_cleanFrame_quotient
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_outerFrame_quotient
+#print axioms KuriyamaMathlib.BracketedDoubling.singleMarkWord_oneMark
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_singleton_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_clean_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_strong_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_strong_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkKernelWord_length
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkKernelWord_max_attained
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkFrame_length
