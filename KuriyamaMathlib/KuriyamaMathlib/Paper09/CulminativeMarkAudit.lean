@@ -46,3 +46,5 @@ import KuriyamaMathlib.Families.CulminativeMark
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkKernelWord_length
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkKernelWord_max_attained
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkFrame_length
+
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_untyped_frame_lower
