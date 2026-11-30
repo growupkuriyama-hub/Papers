@@ -120,4 +120,68 @@ theorem positive_S45_closed :
     exact hw
   exact hw' C hC
 
+
+theorem T_frame_iff (x : Word Letter) :
+    [dollar]++x++[a,percent]∈Lplus ↔ x∈V0 := by
+  constructor
+  · intro hw
+    have hp := Lplus_percent_branch hw (by simp)
+    rcases hp with h4 | h5
+    · obtain ⟨v,hv,z,hz,k,l,he⟩ := h4
+      have he' : []++[dollar]++(x++[a,percent]) =
+          v++[dollar]++(z++powWord c k++[percent]++powWord f l) := by
+        simpa only [List.append_assoc,List.nil_append] using he
+      have ht := (separator_split dollar [] (x++[a,percent]) v
+        (z++powWord c k++[percent]++powWord f l) (by simp)
+        (dollar_free_V v hv) he').2
+      cases l with
+      | succ l =>
+        rw [powWord_snoc f l] at ht
+        have he'' : (x++[a])++[percent] =
+            (z++powWord c k++[percent]++powWord f l)++[f] := by
+          simpa only [List.append_assoc,List.singleton_append,List.cons_append,List.nil_append] using ht
+        cases last_letter_eq he''
+      | zero =>
+        have ht' : (x++[a])++[percent]=(z++powWord c k)++[percent] := by
+          simpa [powWord,List.append_assoc] using ht
+        have hc := congrArg List.reverse ht'
+        simp only [List.reverse_append,List.reverse_singleton,List.singleton_append,List.cons.injEq] at hc
+        have hx : x++[a]=z++powWord c k := by
+          simpa using congrArg List.reverse hc.2
+        cases k with
+        | succ k =>
+          rw [powWord_snoc c k] at hx
+          have he'' : x++[a]=(z++powWord c k)++[c] := by
+            simpa only [List.append_assoc] using hx
+          cases last_letter_eq he''
+        | zero =>
+          have h : x++[a]∈V0 := by
+            rw [hx]
+            simpa [powWord] using hz
+          intro t ht
+          exact h t (List.mem_append.mpr (Or.inl ht))
+    · obtain ⟨v,hv,z,hz,i,j,k,l,_,he⟩ := h5
+      have hd : dollar∈[dollar]++x++[a,percent] := by simp
+      rw [he] at hd
+      simp [List.mem_append,powWord,dollar_free_V v hv,dollar_free_V0 z hz] at hd
+  · intro hx
+    have hz : x++[a]∈V0 := V0_append _ _ hx (by simp [V0])
+    apply Or.inl
+    apply Or.inl
+    apply Or.inr
+    exact ⟨[],by simp [V],x++[a],hz,0,0,by simp [powWord,List.append_assoc]⟩
+
+theorem positive_T_frame_identity :
+    exemplars Lplus (↑(positiveFrames T) : Set (Context Letter))=positiveYield T := by
+  ext x
+  change (∀ C∈(↑(positiveFrames T) : Set (Context Letter)),
+    C.1++x++C.2∈Lplus) ↔ x∈V0
+  constructor
+  · intro h
+    exact (T_frame_iff x).mp (h ([dollar],[a,percent]) (by simp [positiveFrames]))
+  · intro h C hC
+    have he : C=(([dollar],[a,percent]) : Context Letter) := by simpa [positiveFrames] using hC
+    subst C
+    exact (T_frame_iff x).mpr h
+
 end KuriyamaMathlib.WeakFCPWitness
