@@ -71,6 +71,7 @@ theorem reverse_leastClosed (R : MixedRules N α) (A : N) :
   apply Set.Subset.antisymm
   · exact leastClosed_subset _ (reverse_grammarClosed R _ (leastClosed_closed R)) A
   · intro w hw
+    change w.reverse ∈ LeastClosedLanguage R A at hw
     have h := leastClosed_subset R
       (show GrammarClosed R (fun B => reverseWordSet (LeastClosedLanguage (reverseMixedRules R) B)) from by
         have he := reverse_grammarClosed (reverseMixedRules R) _ (leastClosed_closed (reverseMixedRules R))
