@@ -32,6 +32,6 @@ formalization tasks. -/
 #print axioms KuriyamaMathlib.extendedReset_monotone
 #print axioms KuriyamaMathlib.extendedRun_context_mono
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_run_data_bound
-#print axioms KuriyamaMathlib.BracketedDoubling.fullWords_spec
+#print axioms KuriyamaMathlib.BracketedDoubling.mem_words_iff
 #print axioms KuriyamaMathlib.BracketedDoubling.deletedWords_finite
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_run_data_bound_finite
