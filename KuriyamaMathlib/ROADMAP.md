@@ -2788,3 +2788,47 @@ module into Paper09.Audit and library root if appropriate, check
 exact current TeX and document remaining source-level dependencies.
 No new project axioms or placeholders, no manuscript/main changes,
 no PR merge.
+
+## 09 phase 74 (2026-12-01 JST)
+
+Resumed 02b2064. CI #421 (46458608578, focused job
+141988339092) SUCCESS for all three Algorithm 3 audits and
+weak FCP audits. Actual logs include extended_theorem8_hypotheses,
+quadratic_lt_exponential_data, extended_short_start_long_additional,
+extended_additional_pool_bound and weakFCP_nonmonotone_full:
+[propext, Classical.choice, Quot.sound]. No sorryAx in these
+declarations. Aggregate ExtendedLearnerAudit prints 67
+declaration axiom lines. Full job 141988338457 still running
+at first check. The Algorithm 3 length-bound construction is now
+kernel-verified, including finite stabilization, both normalized
+atom covers and the bounded additional-pool result. Integrated
+ExtendedLearnerAudit into Paper09.Audit (cbcb9e0), already
+imported by KuriyamaMathlib.lean; fresh integration CI #423
+46460035992 pending.
+
+Current main 2d58e048d95b8d84658491e2ba285cb338d090b8,
+09 TeX blob 2204a7609a9ad6956ffd6718b1c0a94713041612,
+reopened exact Algorithm 3 paragraph. Verified crosswalk:
+- root/child quotient and rule rejection: extended_run_data_bound_finite
+  for the modeled Algorithm 3, assuming a well-founded context order
+  and exhaustive monotone positive samples.
+- short normalized SPP and explicit operation/rank/block bounds:
+  normalized_expression_presentation, extended_theorem8_hypotheses.
+- short/long separation: extended_short_start_long_additional,
+  extended_additional_pool_bound. Lean uses height n+1; paper uses N=n+1.
+  For N>=5, initial length <=(N+1)^2 and a noninitial
+  word length >=3*2^(N-1)-2 at every stable stage.
+- external dependencies: exact identification guarantee of
+  published Theorems 7/8, source (d-dagger-prime) cardinality
+  guarantee and transfer of its nested data choices to a stable
+  stage, and concrete well-foundedness/strict totality of the
+  source order are not kernel-proved by these statements.
+  The length theorem assumes WellFounded (atomPairOrder lt).
+  Do not claim full paper or full source algorithm correctness
+  verified merely from the aggregate audit.
+
+No new axioms, placeholder proofs, manuscript edits, main
+updates or PR merge. Next collect integration CI and either
+discharge the explicit order assumption and source-quantifier
+bridge or record them as external dependencies in the
+declaration-level manuscript coverage audit.
