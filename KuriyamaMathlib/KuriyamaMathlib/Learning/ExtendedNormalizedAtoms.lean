@@ -143,7 +143,7 @@ theorem exact_quotient_slot (n i : Nat) (c : Context Letter)
   have hw := hc c (by simp)
   obtain ⟨t,ht⟩ := hw.1
   have he : t.serialize++[]=c.1++(cleanTree i).serialize++c.2 := by simpa [cleanWord] using ht
-  have hp : c.1.length<t.serialize.length := by
+  have hp : c.1.length < t.serialize.length := by
     rw [ht]
     have hl := (cleanTree i).length_lower
     simp only [List.length_append,cleanWord]
@@ -235,5 +235,100 @@ theorem shortBinaryFrame_quotient (i d : Nat) (hn : 2 ≤ i+d+1) :
       simpa only [Nat.add_assoc] using hf)).mpr
     have hm := unaryWord_has_mark (i+d) (by omega)
     simp [shortBinaryFrame,List.mem_append,hm]
+
+
+/-- Lexicographic comparison, then length-first comparison of words.
+The actual letter order is a parameter. -/
+def atomLex (lt : Letter → Letter → Prop) : Word Letter → Word Letter → Prop
+  | [], [] => False
+  | [], _::_ => True
+  | _::_, [] => False
+  | a::p, b::q => lt a b ∨ (a=b ∧ atomLex lt p q)
+
+def atomShortlex (lt : Letter → Letter → Prop) (p q : Word Letter) : Prop :=
+  p.length < q.length ∨ (p.length=q.length ∧ atomLex lt p q)
+
+def atomPairOrder (lt : Letter → Letter → Prop) (c d : Context Letter) : Prop :=
+  atomShortlex lt c.1 d.1 ∨ (c.1=d.1 ∧ atomShortlex lt c.2 d.2)
+
+theorem atomLex_irrefl (lt : Letter → Letter → Prop)
+    (hi : ∀ a, ¬ lt a a) (p : Word Letter) : ¬ atomLex lt p p := by
+  induction p with
+  | nil => simp [atomLex]
+  | cons a p ih => simp [atomLex,hi a,ih]
+
+theorem atomShortlex_irrefl (lt : Letter → Letter → Prop)
+    (hi : ∀ a, ¬ lt a a) (p : Word Letter) : ¬ atomShortlex lt p p := by
+  simp [atomShortlex,atomLex_irrefl lt hi p]
+
+theorem atomLex_replicate_min (lt : Letter → Letter → Prop)
+    (a : Letter) (d : Nat) (p : Word Letter)
+    (hlen : p.length=d) (hletters : ∀ b∈p, ¬ lt b a) :
+    ¬ atomLex lt p (List.replicate d a) := by
+  induction d generalizing p with
+  | zero =>
+    have hp : p=[] := List.length_eq_zero_iff.mp hlen
+    simp [hp,atomLex]
+  | succ d ih =>
+    cases p with
+    | nil => simp at hlen
+    | cons b p =>
+      simp only [List.length_cons,Nat.succ.injEq] at hlen
+      have hb := hletters b (by simp)
+      have hp := ih p hlen (fun c hc => hletters c (List.mem_cons_of_mem _ hc))
+      simp [List.replicate_succ,atomLex,hb,hp]
+
+theorem unaryFrame_normal_min (lt : Letter → Letter → Prop)
+    (hi : ∀ a, ¬ lt a a) (horder : ¬ lt binaryOpen unaryOpen)
+    (i d : Nat) (c : Context Letter)
+    (hc : contextQuotient (deletedLanguage (i+d)) c=fullLanguage i) :
+    ¬ atomPairOrder lt c (unaryFrame d) := by
+  have hslot := exact_quotient_slot (i+d) i c hc
+  have hl := hslot.prefix_length_lower
+  have hd : i+d-i=d := by omega
+  have hp := unaryFrame_prefix d
+  have hlen : (unaryFrame d).1.length=d := by rw [hp,List.length_replicate]
+  intro h
+  rcases h with h | ⟨he,h⟩
+  · rcases h with h | ⟨he,h⟩
+    · omega
+    · have hletters := hslot.min_prefix_letters (by omega)
+      have hnot := atomLex_replicate_min lt unaryOpen d c.1 (by omega)
+        (fun b hb => by rcases hletters b hb with rfl | rfl
+                         · exact hi _
+                         · exact horder)
+      rw [hp] at h
+      exact hnot h
+  · have hq := hslot.unary_prefix_unique (by rw [hd,← hp,he])
+    rw [hd,hq] at h
+    exact atomShortlex_irrefl lt hi _ h
+
+theorem binaryFrame_normal_min (lt : Letter → Letter → Prop)
+    (hi : ∀ a, ¬ lt a a) (horder : ¬ lt unaryOpen binaryOpen)
+    (i d : Nat) (c : Context Letter)
+    (hc : contextQuotient (deletedLanguage (i+d)) c=fullLanguage i) :
+    ¬ atomPairOrder lt c (shortBinaryFrame i d) := by
+  have hslot := exact_quotient_slot (i+d) i c hc
+  have hl := hslot.prefix_length_lower
+  have hd : i+d-i=d := by omega
+  have hp := shortBinaryFrame_prefix i d
+  have hlen : (shortBinaryFrame i d).1.length=d := by rw [hp,List.length_replicate]
+  intro h
+  rcases h with h | ⟨he,h⟩
+  · rcases h with h | ⟨he,h⟩
+    · omega
+    · have hletters := hslot.min_prefix_letters (by omega)
+      have hnot := atomLex_replicate_min lt binaryOpen d c.1 (by omega)
+        (fun b hb => by rcases hletters b hb with rfl | rfl
+                         · exact horder
+                         · exact hi _)
+      rw [hp] at h
+      exact hnot h
+  · obtain ⟨hmin,huniq⟩ := hslot.binary_prefix_suffix_min (by rw [hd,← hp,he])
+    rw [hd] at hmin huniq
+    rcases h with h | ⟨he',h⟩
+    · omega
+    · rw [huniq he'] at h
+      exact atomLex_irrefl lt hi _ h
 
 end KuriyamaMathlib.BracketedDoubling
