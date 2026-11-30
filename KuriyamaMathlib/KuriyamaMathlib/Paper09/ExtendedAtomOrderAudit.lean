@@ -1,0 +1,11 @@
+import KuriyamaMathlib.Learning.ExtendedAtomOrder
+
+#print axioms KuriyamaMathlib.BracketedDoubling.atomLetterRank_strict
+#print axioms KuriyamaMathlib.BracketedDoubling.atomWordCode_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.atomWordCode_lex
+#print axioms KuriyamaMathlib.BracketedDoubling.atomShortlex_wf
+#print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_wf
+#print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_trichotomy
+#print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_trans
+#print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_spec
+#print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_choose_case
