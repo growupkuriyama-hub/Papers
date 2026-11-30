@@ -2742,3 +2742,49 @@ precise link from source's sufficient data to stable stage remain.
 All phase 72 additions pending CI; prioritize actual diagnostics,
 not new speculative modules. No new project axioms or sorry,
 no manuscript/main changes or PR merge.
+
+## 09 phase 73 (2026-12-01 JST)
+
+Resumed b469694. CI #419 (46454807208, focused
+141974750269) independent NormalizationAudit SUCCESS and
+FiniteRunAudit SUCCESS. Actual axiom logs confirm both
+unaryFrame_normal_min and binaryFrame_normal_min,
+shortSpineWord_length, shortBinaryFrame_quotient,
+normalized_expression_presentation, extended_finite_run_stabilizes,
+extended_deleted_run_stabilizes and extended_run_additional_long
+with standard Lean axioms only. Existing full build 141974751119
+SUCCESS. ExtendedTheorem8Interface also compiled (not yet
+independently axiom-audited). Aggregate failed only in
+ExtendedAdditionalData: pow_succ rewrote the quadratic term
+instead of the exponential in the numeric induction, and the
+stabilization index i was omitted twice in theorem statement.
+Repaired all three at 657f93a: rw [pow_succ 2 n], explicit i.
+Fresh CI pending.
+
+Source crosswalk checked in Kanazawa author PDF
+https://makotokanazawa.ws.hosei.ac.jp/publications/wollic2023.pdf
+pp.13-15: Thm 7 (correctness conditional on stabilization),
+Thm 8 (convergence with guarded SPP of adequate operation
+bound and bounded production rank/terminal blocks), and
+(d-dagger-prime), whose additional data are nested D', t, D''.
+For the singleton normalized initial datum d, choose a positive
+presentation with these additional examples and no interspersed
+ones up to the guaranteed stable stage, then extend to an
+exhaustive presentation. The additional-pool length lemma
+applies to D' union {t} union D''; it does not assert which
+component contains the long word, or prove the source's
+polynomial cardinality bound. Theorem 8 itself remains a
+published external theorem, not a project axiom. Screenshot
+requests for PDF pp.14-15 returned cache miss; text available.
+The explicit source pair-order well-foundedness and formal
+source data-efficiency quantifier bridge remain outside current
+verified statements. Do not confuse finite stabilization with
+correctness; Thm 7/8 provide the latter externally.
+
+Next: collect fresh aggregate CI; if green, verify axiom lists
+of extended_theorem8_hypotheses, extended_short_start_long_additional
+and extended_additional_pool_bound. Then integrate final verified
+module into Paper09.Audit and library root if appropriate, check
+exact current TeX and document remaining source-level dependencies.
+No new project axioms or placeholders, no manuscript/main changes,
+no PR merge.
