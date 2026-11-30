@@ -26,66 +26,73 @@ theorem positive_surplus_prefix (A : PositiveNT) (s t : Letter)
     (w : Word Letter) (hw : ∀ c∈w, c=s ∨ c=t)
     (hc : w.count t≤w.count s) :
     w++x∈LeastClosedLanguage positiveRules A := by
-  have hw0 : w∈V0 := by
-    intro c h
-    rcases hs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
-    · exact hw c h
-    · exact (hw c h).symm
-  by_cases heq : w.count s=w.count t
-  · have hbal : w∈Balanced := by
-      refine ⟨hw0,?_⟩
-      rcases hs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
-      · exact heq
-      · exact heq.symm
-    exact positive_prepend_nt A Q w x hrQ (positive_Q_generate w hbal) hx
-  cases w with
-  | nil => exact hx
-  | cons c w =>
-    have hcw := hw c (by simp)
-    have hw' : ∀ d∈w, d=s ∨ d=t := fun d hd => hw d (List.mem_cons_of_mem _ hd)
-    rcases hcw with hcs | hct
-    · subst c
-      have hc' : w.count t≤w.count s := by
-        simp [hne,Ne.symm hne] at hc heq
-        omega
-      have h := positive_surplus_prefix A s t hne hs hrQ hrs x hx w hw' hc'
-      have h' := derive_wrap positiveRules A A [s] [] _ hrs h
-      simpa only [List.singleton_append,List.nil_append,List.append_nil,List.cons_append] using h'
-    · subst c
-      have hc' : w.count t < w.count s := by
-        simp [hne,Ne.symm hne] at hc
-        omega
-      obtain ⟨p,q,he,hp⟩ := binary_first_crossing t s hne.symm w
-        (fun d hd => (hw' d hd).symm) hc'
-      have hq : ∀ d∈q, d=s ∨ d=t := by
-        intro d hd
-        apply hw' d
-        rw [he]
-        exact List.mem_append.mpr (Or.inr hd)
-      have hqc : q.count t≤q.count s := by
-        rw [he] at hc
-        simp [List.count_append,hne,Ne.symm hne,hp] at hc
-        omega
-      have hp0 : (t::(p++[s]))∈V0 := by
-        intro d hd
-        apply hw0 d
-        rw [he]
-        rcases List.mem_cons.mp hd with h | h
-        · exact List.mem_cons.mpr (Or.inl h)
-        · exact List.mem_cons.mpr (Or.inr (List.mem_append.mpr (Or.inl h)))
-      have hbal : (t::(p++[s]))∈Balanced := by
-        refine ⟨hp0,?_⟩
-        rcases hs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
-          simp [List.count_append,hp,Nat.add_comm]
-      have h := positive_surplus_prefix A s t hne hs hrQ hrs x hx q hq hqc
-      have h' := positive_prepend_nt A Q _ _ hrQ (positive_Q_generate _ hbal) h
-      rw [he]
-      simpa only [List.append_assoc,List.cons_append,List.nil_append] using h'
-termination_by w.length
-decreasing_by
-  all_goals simp_wf
-  all_goals simp only [List.length_cons,List.length_append,List.length_singleton] at *
-  all_goals omega
+  have aux : ∀ n : Nat, ∀ w : Word Letter, w.length=n →
+      (∀ c∈w, c=s ∨ c=t) → w.count t≤w.count s →
+      w++x∈LeastClosedLanguage positiveRules A := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro w hlen hw hc
+      have hw0 : w∈V0 := by
+        intro c h
+        rcases hs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+        · exact hw c h
+        · exact (hw c h).symm
+      by_cases heq : w.count s=w.count t
+      · have hbal : w∈Balanced := by
+          refine ⟨hw0,?_⟩
+          rcases hs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+          · exact heq
+          · exact heq.symm
+        exact positive_prepend_nt A Q w x hrQ (positive_Q_generate w hbal) hx
+      cases w with
+      | nil => exact hx
+      | cons c w =>
+        have hcw := hw c (by simp)
+        have hw' : ∀ d∈w, d=s ∨ d=t := fun d hd => hw d (List.mem_cons_of_mem _ hd)
+        rcases hcw with hcs | hct
+        · subst c
+          have hc' : w.count t≤w.count s := by
+            simp [hne,Ne.symm hne] at hc heq
+            omega
+          have h := ih w.length (by simp at hlen; omega) w rfl hw' hc'
+          have h' := derive_wrap positiveRules A A [s] [] _ hrs h
+          simpa only [List.singleton_append,List.nil_append,List.append_nil,List.cons_append] using h'
+        · subst c
+          have hc' : w.count t < w.count s := by
+            simp [hne,Ne.symm hne] at hc
+            omega
+          obtain ⟨p,q,he,hp⟩ := binary_first_crossing t s hne.symm w
+            (fun d hd => (hw' d hd).symm) hc'
+          have hq : ∀ d∈q, d=s ∨ d=t := by
+            intro d hd
+            apply hw' d
+            rw [he]
+            exact List.mem_append.mpr (Or.inr hd)
+          have hqc : q.count t≤q.count s := by
+            rw [he] at hc
+            simp [List.count_append,hne,Ne.symm hne,hp] at hc
+            omega
+          have hp0 : (t::(p++[s]))∈V0 := by
+            intro d hd
+            apply hw0 d
+            rw [he]
+            rcases List.mem_cons.mp hd with h | h
+            · exact List.mem_cons.mpr (Or.inl h)
+            · exact List.mem_cons.mpr (Or.inr (List.mem_append.mpr (Or.inl h)))
+          have hbal : (t::(p++[s]))∈Balanced := by
+            refine ⟨hp0,?_⟩
+            rcases hs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+              simp [List.count_append,hp,Nat.add_comm,Nat.add_assoc]
+          have h := ih q.length (by
+            have hh := congrArg List.length he
+            simp only [List.length_append,List.length_singleton] at hh
+            simp at hlen
+            omega) q rfl hq hqc
+          have h' := positive_prepend_nt A Q _ _ hrQ (positive_Q_generate _ hbal) h
+          rw [he]
+          simpa only [List.append_assoc,List.cons_append,List.nil_append] using h'
+  exact aux w.length w rfl hw hc
 
 theorem positive_S2_prefix (w x : Word Letter) (hw : w∈V0)
     (hc : w.count b≤w.count a) (hx : x∈LeastClosedLanguage positiveRules S2) :
