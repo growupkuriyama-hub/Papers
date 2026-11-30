@@ -1,3 +1,6 @@
+import KuriyamaMathlib.Paper09.CulminativeMarkAudit
+import KuriyamaMathlib.Paper09.ReversalSemanticsAudit
+import KuriyamaMathlib.Paper09.SingletonPrefixAudit
 import KuriyamaMathlib.Paper09.ExtendedAtomOrderAudit
 import KuriyamaMathlib.Paper09.ExtendedLearnerAudit
 import KuriyamaMathlib.Paper09.WeakFCPPositiveAudit
