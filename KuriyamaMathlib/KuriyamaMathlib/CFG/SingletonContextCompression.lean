@@ -157,8 +157,8 @@ theorem compress_prefix_spine [Fintype N] [DecidableEq N]
       | inl C =>
         obtain ⟨k',dChild,hnX⟩ := costDerives_one_nonterminal R C x nX dx
         have hChild : NodeCost R C (u++v) k' := by simpa only [hx] using dChild
-        have hcard' : (insert A visited).card+fuel=Fintype.card N := by
-          simp only [Finset.card_insert_of_notMem hnot]; omega
+        have hi : (insert A visited).card = visited.card + 1 := by simp [hnot]
+        have hcard' : (insert A visited).card+fuel=Fintype.card N := by omega
         obtain ⟨u',hcat,hex,hlen'⟩ := ih C (p++l) (r++q) u v
           (c+nL+nR+1) k' (insert A visited) hcard'
           (CostContext.child outer hr' dl dr)
