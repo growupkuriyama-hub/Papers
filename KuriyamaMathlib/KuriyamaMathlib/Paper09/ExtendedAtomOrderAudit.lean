@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedOrderedConclusion
 import KuriyamaMathlib.Learning.ExtendedAtomOrder
 
 #print axioms KuriyamaMathlib.BracketedDoubling.atomLetterRank_strict
@@ -9,3 +10,6 @@ import KuriyamaMathlib.Learning.ExtendedAtomOrder
 #print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_trans
 #print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_spec
 #print axioms KuriyamaMathlib.BracketedDoubling.atomPairOrder_choose_case
+
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional_strict_order
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_three_block_bound
