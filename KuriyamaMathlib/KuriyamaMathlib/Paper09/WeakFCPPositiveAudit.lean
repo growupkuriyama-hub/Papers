@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveQFFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveBlockFrames
 import KuriyamaMathlib.Distribution.NonemptyRefinement
 import KuriyamaMathlib.Families.WeakFCPPositiveUFrame
@@ -71,3 +72,12 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_E_frame_identity
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_C_frame_identity
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_J_frame_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.cd_suffix_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.binary_de_suffix_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.firstGE_at_hash
+#print axioms KuriyamaMathlib.WeakFCPWitness.firstLE_at_hash
+#print axioms KuriyamaMathlib.WeakFCPWitness.Q_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.F_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_Q_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_F_frame_identity
