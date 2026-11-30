@@ -81,7 +81,7 @@ theorem guarded_subset_factors (L : Set (Word α)) (x : ExtendedExpr α)
   | inter x y ihx ihy => exact fun _ hw => ihx h hw.1
   | union x y ihx ihy =>
     intro w hw
-    exact hw.elim (ihx h.1) (ihy h.2)
+    exact hw.elim (fun hx => ihx h.1 hx) (fun hy => ihy h.2 hy)
   | compl x ih => exact False.elim h
   | empty => exact False.elim h
   | eps => exact False.elim h
