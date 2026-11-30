@@ -183,4 +183,45 @@ theorem compress_prefix_spine [Fintype N] [DecidableEq N]
       simp only [Nat.add_mul,one_mul] at hle
       omega
 
+
+theorem singleton_prefix_compression [Fintype N]
+    (R : MixedRules N α) (I : Set N) (K : N → Word α)
+    (hK : SoundPrefixedPoint R I (fun A => closure (grammarLanguage R I) {K A}))
+    (κ ρ : Nat) (hκ : ∀ A, (K A).length≤κ)
+    (hρ : ∀ A rhs, R A rhs → rhs.length≤ρ)
+    (hf : (grammarLanguage R I).Finite) (a b : Word α)
+    (hw : a++b∈grammarLanguage R I) :
+    ∃ a', a'++b∈grammarLanguage R I ∧
+      ContextExpands (grammarLanguage R I) a' a ∧
+      a'.length≤ρ*Fintype.card N*max κ 1 := by
+  classical
+  obtain ⟨root,hroot,hgen⟩ := hw
+  obtain ⟨k,hd,hmin⟩ := minimum_node_cost R root (a++b) hgen
+  obtain ⟨a',ha',hex,hlen⟩ := compress_prefix_spine R I K hK κ ρ hκ hρ hf root hroot
+    (Fintype.card N) root [] [] a b 0 k ∅ (by simp) CostContext.root
+    (ancestorHistory_empty R root) hd (by
+      intro j hj
+      simpa using hmin j (by simpa using hj))
+  exact ⟨a',((spp_iff R I _).mp hK).2 root hroot ha',hex,hlen⟩
+
+/-- One-sided shortening already preserves a separating context. -/
+theorem singleton_prefix_separator [Fintype N]
+    (R : MixedRules N α) (I : Set N) (K : N → Word α)
+    (hK : SoundPrefixedPoint R I (fun A => closure (grammarLanguage R I) {K A}))
+    (κ ρ : Nat) (hκ : ∀ A, (K A).length≤κ)
+    (hρ : ∀ A rhs, R A rhs → rhs.length≤ρ)
+    (hf : (grammarLanguage R I).Finite) (p q t x : Word α)
+    (ht : p++t++q∈grammarLanguage R I)
+    (hx : p++x++q∉grammarLanguage R I) :
+    ∃ p', p'++t++q∈grammarLanguage R I ∧
+      p'++x++q∉grammarLanguage R I ∧
+      p'.length≤ρ*Fintype.card N*max κ 1 := by
+  obtain ⟨p',hp',he,hlen⟩ := singleton_prefix_compression R I K hK κ ρ hκ hρ hf
+    p (t++q) (by simpa only [List.append_assoc] using ht)
+  refine ⟨p',by simpa only [List.append_assoc] using hp',?_,hlen⟩
+  intro h
+  apply hx
+  have hh := he [] (x++q) (by simpa [List.append_assoc] using h)
+  simpa [List.append_assoc] using hh
+
 end KuriyamaMathlib
