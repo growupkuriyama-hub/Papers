@@ -23,7 +23,7 @@ theorem Tree.serialize_eq_unary_of_min {n : Nat} (t : Tree n)
     omega
 
 theorem TreeSlot.prefix_length_lower {n i : Nat} {p q : Word Letter}
-    (h : TreeSlot n i p q) : i≤n ∧ n-i≤p.length := by
+    (h : TreeSlot n i p q) : i ≤ n ∧ n-i≤p.length := by
   induction h with
   | root n => simp
   | unary h ih => simp only [List.length_cons]; omega
@@ -181,7 +181,7 @@ theorem shortSpineWord_plug (i d : Nat) :
     rw [← ih]
     simp only [List.cons_append,List.singleton_append,List.append_assoc]
 
-theorem shortSpineWord_deleted (n : Nat) (hn : 2≤n) :
+theorem shortSpineWord_deleted (n : Nat) (hn : 2 ≤ n) :
     shortSpineWord n∈deletedLanguage n := by
   apply (deleted_iff_marked (show shortSpineWord n∈fullLanguage n from ⟨shortSpine n,rfl⟩)).mpr
   cases n with
@@ -191,18 +191,49 @@ theorem shortSpineWord_deleted (n : Nat) (hn : 2≤n) :
     change unaryOpen∈[binaryOpen]++shortSpineWord n++unaryWord n++[binaryClose]
     simp [List.mem_append,hm]
 
-theorem shortBinaryFrame_occurs (i n : Nat) (hi : i≤n) :
+theorem shortBinaryFrame_occurs (i n : Nat) (hi : i ≤ n) :
     shortBinaryFrame i (n-i)∈ContextsOf ({shortSpineWord n} : Set (Word Letter)) := by
   refine ⟨shortSpineWord i,?_⟩
   change _=shortSpineWord n
   rw [shortSpineWord_plug,show i+(n-i)=n by omega]
 
-theorem binary_atom_cover (n : Nat) (hn : 2≤n) :
+theorem binary_atom_cover (n : Nat) (hn : 2 ≤ n) :
     ∃ d∈deletedLanguage n, d.length≤(n+1)^2 ∧
       ∀ A : MarkNT n, shortBinaryFrame (markLevel A) (n-markLevel A)∈
         ContextsOf ({d} : Set (Word Letter)) := by
   refine ⟨shortSpineWord n,shortSpineWord_deleted n hn,by rw [shortSpineWord_length],?_⟩
   intro A
   exact shortBinaryFrame_occurs (markLevel A) n (markLevel_le A)
+
+
+theorem shortBinaryFrame_full_iff (i d : Nat) (w : Word Letter) :
+    (shortBinaryFrame i d).1++w++(shortBinaryFrame i d).2∈fullLanguage (i+d) ↔
+      w∈fullLanguage i := by
+  induction d with
+  | zero => simp [shortBinaryFrame]
+  | succ d ih =>
+    rw [show i+(d+1)=i+d+1 by omega]
+    have he : (shortBinaryFrame i (d+1)).1++w++(shortBinaryFrame i (d+1)).2=
+        binaryWord ((shortBinaryFrame i d).1++w++(shortBinaryFrame i d).2) (unaryWord (i+d)) := by
+      simp [shortBinaryFrame,binaryWord,List.append_assoc]
+    rw [he,binary_left_root_iff (unaryWord_mem (i+d)),ih]
+
+theorem shortBinaryFrame_quotient (i d : Nat) (hn : 2 ≤ i+d+1) :
+    contextQuotient (deletedLanguage (i+d+1)) (shortBinaryFrame i (d+1))=
+      fullLanguage i := by
+  ext w
+  constructor
+  · intro hw
+    have hh := (hw _ (by simp)).1
+    exact (shortBinaryFrame_full_iff i (d+1) w).mp (by
+      simpa only [Nat.add_assoc] using hh)
+  · intro hw c hc
+    have he : c=shortBinaryFrame i (d+1) := hc
+    subst c
+    have hf := (shortBinaryFrame_full_iff i (d+1) w).mpr hw
+    apply (deleted_iff_marked (show _∈fullLanguage (i+d+1) from by
+      simpa only [Nat.add_assoc] using hf)).mpr
+    have hm := unaryWord_has_mark (i+d) (by omega)
+    simp [shortBinaryFrame,List.mem_append,hm]
 
 end KuriyamaMathlib.BracketedDoubling
