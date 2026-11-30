@@ -144,7 +144,7 @@ theorem C_frame_iff (x : Word Letter) :
 theorem positive_H_frame_identity :
     exemplars Lplus (↑(positiveFrames H) : Set (Context Letter))=positiveYield H := by
   ext x
-  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames H) : Set (Context Letter)),
+  change (∀ ctx ∈(↑(positiveFrames H) : Set (Context Letter)),
     ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield H
   constructor
   · intro h
@@ -157,7 +157,7 @@ theorem positive_H_frame_identity :
 theorem positive_E_frame_identity :
     exemplars Lplus (↑(positiveFrames E) : Set (Context Letter))=positiveYield E := by
   ext x
-  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames E) : Set (Context Letter)),
+  change (∀ ctx ∈(↑(positiveFrames E) : Set (Context Letter)),
     ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield E
   constructor
   · intro h
@@ -170,7 +170,7 @@ theorem positive_E_frame_identity :
 theorem positive_C_frame_identity :
     exemplars Lplus (↑(positiveFrames C) : Set (Context Letter))=positiveYield C := by
   ext x
-  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames C) : Set (Context Letter)),
+  change (∀ ctx ∈(↑(positiveFrames C) : Set (Context Letter)),
     ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield C
   constructor
   · intro h
@@ -183,7 +183,7 @@ theorem positive_C_frame_identity :
 theorem positive_J_frame_identity :
     exemplars Lplus (↑(positiveFrames J) : Set (Context Letter))=positiveYield J := by
   ext x
-  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames J) : Set (Context Letter)),
+  change (∀ ctx ∈(↑(positiveFrames J) : Set (Context Letter)),
     ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield J
   constructor
   · intro h
