@@ -92,6 +92,7 @@ theorem oneMarkProductions_iff (k : Nat) (A : MarkNT (k+1))
   constructor
   · intro h
     obtain ⟨c,_,hc⟩ := Finset.mem_map.mp h
+    change decodeOneMarkRule k c = (A,rhs) at hc
     have hs := decodeOneMarkRule_sound k c
     rw [hc] at hs
     exact hs
