@@ -40,9 +40,7 @@ theorem normalizedFrame_quotient (binaryFirst : Bool) (n i : Nat)
   by_cases he : i=n
   · subst i
     cases binaryFirst <;>
-      simp only [normalizedFrame,Bool.false_eq_true,if_false,if_true,Nat.sub_self,
-        shortBinaryFrame,unaryFrame] <;>
-      change exemplars (deletedLanguage n) {unaryFrame 0}=deletedLanguage n <;>
+      simp [normalizedFrame,shortBinaryFrame,unaryFrame] <;>
       exact deletedLanguage_root_frame n
   · let d := n-i-1
     have hd : n-i=d+1 := by dsimp [d]; omega
