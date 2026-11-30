@@ -26,13 +26,13 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | lem:one-word | one_word_deletion_capture; BD.rightmost_capture | Audited core |
 | thm:general-lower | general_kernel_lower_bound | Audited core |
 | thm:deletion | BD.deleted_kernel_lower_bound; BD.deleted_typed_kernel_lower_bound | Audited core |
-| prop:culminative | BD.oneMarkLanguage_iff; BD.oneMarkLanguage_length_lower; BD.oneMarkLanguage_minimum | Phase 77/78 candidates: oneMark_kernel_lower, oneMark_typed_kernel_lower, oneMark_typed_frame_lower; CI pending; phase 79 candidates oneMarkRules_yield, oneMarkRules_initial_language, oneMarkProductions_card, oneMarkRules_rhs_attained; CI pending; untyped frame corollary and strong singleton presentations remain |
+| prop:culminative | BD.oneMarkLanguage_iff; BD.oneMarkLanguage_length_lower; BD.oneMarkLanguage_minimum | Phase 77/78 candidates: oneMark_kernel_lower, oneMark_typed_kernel_lower, oneMark_typed_frame_lower; CI pending; phase 79 candidates oneMarkRules_yield, oneMarkRules_initial_language, oneMarkProductions_card, oneMarkRules_rhs_attained; phase 80 candidates oneMarkRules_strong_frame, oneMarkRules_strong_kernel, oneMarkFrame_length, oneMarkKernelWord_max_attained, oneMark_untyped_frame_lower; CI pending; core mark count and minimum-word general bounds compiled #440 |
 | prop:one-kernel | related prefix/minimal derivation tools in general kernel lower bound | NOT yet located as an audited theorem; arbitrary context shortening with both sides and separator preservation remain |
 | lem:rec-kernel | rec_kernel_spp; fullRec_kernel_spp; sampleFactors_card | Audited core; verify exact statement/count packaging |
 | cor:rec-data | BD.rec_data_lower_bound; BD.fullRec_data_lower_bound; BD.rec_characteristic_lower_bound | Audited core |
 | cor:primal-data | BD.primal_convergence_sharp_bound | Audited sharp bound; compare final root-form corollary |
 | prop:dual-refutation | BD.untyped_dual_convergence_bound; BD.typed_dual_convergence_bound | Audited run bound |
-| Algorithm 3 paragraph following prop:dual-refutation | BD.extended_short_start_long_additional; BD.extended_additional_pool_bound; BD.extended_theorem8_hypotheses | Audited in #421/#423; strict-order wrapper and three-block bridge pending; general published theorem and cardinality guarantee external |
+| Algorithm 3 paragraph following prop:dual-refutation | BD.extended_short_start_long_additional; BD.extended_additional_pool_bound; BD.extended_theorem8_hypotheses | Audited in #421/#423; strict-order wrapper and three-block implication audited #440; integration pending; general published theorem and cardinality guarantee external |
 | prop:duality | observation_duality_classes; typed_kernel_coarsen; veryWeakKernel_to_weak_finite; veryWeakFrame_refine; strongFrame_refine | Audited class-level core |
 | prop:strict-context | ContextWitness.frame_strict_strong; ContextWitness.frame_strict_veryWeak | Audited core |
 | prop:strict-kernel | KernelWitness.kernel_strict; KernelWitness.LK_not_fine_veryWeak | Audited core |
