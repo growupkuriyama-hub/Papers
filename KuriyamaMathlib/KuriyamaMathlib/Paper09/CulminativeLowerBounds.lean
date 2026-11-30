@@ -58,4 +58,27 @@ theorem oneMark_typed_frame_lower (R : MixedRules N Letter) (I : Set N)
     rw [hL] at hw
     exact oneMarkLanguage_length_lower n w hw
 
+
+theorem oneMark_untyped_frame_lower (R : MixedRules N Letter) (I : Set N)
+    (C : N → Set (Context Letter)) (n ρ ell : Nat)
+    (hL : grammarLanguage R I=oneMarkLanguage (n+1))
+    (hC : SoundPrefixedPoint R I (fun A => exemplars (grammarLanguage R I) (C A)))
+    (hρ : ∀ A rhs, R A rhs → rhs.length≤ρ)
+    (hell : ∀ A c, c∈C A → c.1.length+c.2.length≤ell) :
+    3*2^n≤ρ+ell := by
+  apply oneMark_typed_frame_lower R I C (fun _ => ()) (fun _ => ()) n ρ ell hL ?_ ?_ hρ hell
+  · have he : (fun A => exemplars (grammarLanguage R I) (C A) ∩
+          fiber (fun _ : Word Letter => ()) ()) =
+        (fun A => exemplars (grammarLanguage R I) (C A)) := by
+      funext A
+      ext w
+      simp [fiber]
+    rw [he]
+    exact hC
+  · intro A w hw hne hf
+    obtain ⟨B,hB⟩ := finite_language_length_bound _ hf
+    have hm : List.replicate (B+1) Letter.leaf ∈ fiber (fun _ : Word Letter => ()) () := rfl
+    have h := hB _ hm
+    simp at h
+
 end KuriyamaMathlib.BracketedDoubling
