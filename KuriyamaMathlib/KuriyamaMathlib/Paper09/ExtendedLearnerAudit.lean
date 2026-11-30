@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedNormalizedAtoms
 import KuriyamaMathlib.Learning.ExtendedMarkedPresentation
 import KuriyamaMathlib.Learning.ExtendedRun
 import KuriyamaMathlib.Learning.ExtendedStableAtoms
@@ -44,3 +45,17 @@ formalization tasks. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_spp
 #print axioms KuriyamaMathlib.BracketedDoubling.unaryFrame_occurs_unaryWord
 #print axioms KuriyamaMathlib.BracketedDoubling.unary_atom_cover
+
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.serialize_eq_unary_of_min
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.prefix_length_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.min_prefix_letters
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.unary_prefix_unique
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.binary_prefix_suffix_min
+#print axioms KuriyamaMathlib.BracketedDoubling.exact_quotient_slot
+#print axioms KuriyamaMathlib.BracketedDoubling.shortSpineWord_length
+#print axioms KuriyamaMathlib.BracketedDoubling.shortSpineWord_plug
+#print axioms KuriyamaMathlib.BracketedDoubling.shortSpineWord_deleted
+#print axioms KuriyamaMathlib.BracketedDoubling.binary_atom_cover
+#print axioms KuriyamaMathlib.BracketedDoubling.shortBinaryFrame_quotient
+#print axioms KuriyamaMathlib.BracketedDoubling.unaryFrame_normal_min
+#print axioms KuriyamaMathlib.BracketedDoubling.binaryFrame_normal_min
