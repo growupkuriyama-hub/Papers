@@ -94,7 +94,7 @@ theorem ky_imbalance_of_loops {N : Type*} (R : MixedRules N Letter)
   have hupos : 0<u.length := by
     by_contra hn
     exact hune (List.length_eq_zero_iff.mp (by omega))
-  have hZne : ∀ i j, 0<i → Z i j≠[] := by
+  have hZne : ∀ i j : Nat, 0 < i → Z i j≠[] := by
     intro i j hi he
     have hlen := congrArg List.length he
     simp only [Z,List.length_append,pump_right_length,List.length_nil] at hlen
