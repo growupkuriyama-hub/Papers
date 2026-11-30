@@ -1996,3 +1996,37 @@ Next: inspect focused #306/newer diagnostics, fix final
 negative proof and new U/Q proof errors, then exact F,
 S2, S3 and S45 yields, closure identities, coarse product
 typing, Algorithm 3.
+
+## 09 phase 51 (2026-11-30 JST)
+
+Resumed at df266e3; main unchanged at 631e7e2.
+**Negative weak-FCP direction verified unconditionally.**
+CI #306 (46356397144), focused job 141641377722, completed
+SUCCESS. Inspected actual job log:
+- two_pure_prefix_spine_pumps, ky_loop_witness,
+  ky_mirror_category, weakFCP_not_typed all depend only on
+  [propext, Classical.choice, Quot.sound].
+- ky_imbalance_of_loops depends only on [propext, Quot.sound].
+- PurePrefixSpineAudit built successfully.
+No remaining KYMirrorCategory premise for negative theorem.
+Full build job still running at last check; do not infer full
+library green. This verifies the negative half of the concrete
+weak-FCP nonmonotonicity witness, not the entire proposition.
+
+Positive proof candidates added (pending CI):
+- WeakFCPPositiveF (2e37051): exact F yield, completeness by
+  reverse-list induction, soundness via closed family.
+- WeakFCPPositiveS45 (51fc42c, 54e3507): exact S45 yield
+  for L4 union L5. Two base derivations, arbitrary V prefix
+  and f suffix; soundness by closed family and exact U yield.
+- WeakFCPPositiveAudit extended (ee647f3, 81a7b19).
+Six of twelve yield equalities verified, four additional
+candidate equalities U,Q,F,S45 authored; S2/S3 remain.
+CI #310 still running, negative audit in progress at last
+check; later F/S45 commits require newer runs.
+No new project axioms or placeholder proofs authored.
+No change to main/manuscript or merge of PR #186.
+Next: collect positive U/Q/F/S45 diagnostics, repair, prove
+S2/S3 exact yields (binary surplus decomposition, hash tail
+prefixing), then frame closure identities and coarse typing.
+Algorithm 3 still outstanding.
