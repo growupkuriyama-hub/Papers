@@ -88,10 +88,10 @@ theorem ky_imbalance_of_loops {N : Type*} (R : MixedRules N Letter)
     intro i j
     exact V0_append _ _ (V0_append _ _ (pump_V0 [] u h hnil hu0 hh j)
       (pump_V0 [] l t hnil hl0 ht i)) hq
-  have hlpos : 0<l.length := by
+  have hlpos : 0 < l.length := by
     by_contra hn
     exact hlne (List.length_eq_zero_iff.mp (by omega))
-  have hupos : 0<u.length := by
+  have hupos : 0 < u.length := by
     by_contra hn
     exact hune (List.length_eq_zero_iff.mp (by omega))
   have hZne : ∀ i j : Nat, 0 < i → Z i j≠[] := by
@@ -112,8 +112,8 @@ theorem ky_imbalance_of_loops {N : Type*} (R : MixedRules N Letter)
       pow_count_same b gb,Nat.mul_zero,Nat.zero_add] <;> omega
   let i := s.count b + u.length + gb + 1
   let j := p.count a + l.length + s.count a + 1
-  have hi : 0<i := by dsimp [i]; omega
-  have hj : 0<j := by dsimp [j]; omega
+  have hi : 0 < i := by dsimp [i]; omega
+  have hj : 0 < j := by dsimp [j]; omega
   have hia : (W i 1).count b < (W i 1).count a := by
     rw [hA,hB,Nat.one_mul]
     have hmul : i*1 ≤ i*l.length := Nat.mul_le_mul_left i (by omega)
