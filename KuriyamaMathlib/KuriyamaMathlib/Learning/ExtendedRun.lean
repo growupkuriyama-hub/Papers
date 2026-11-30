@@ -163,7 +163,9 @@ theorem extended_run_data_bound
     intro d h
     obtain ⟨b,hb,heq⟩ := queryRepresentative_exists L (T j) (J j) lt hWF d (hJ h)
     have hm : ExtendedExpr.atom b∈N j := ExtendedExpr.atom_mem_labels _ Γ k b hb
-    have hmem : ExtendedExpr.atom b∈N i := (hstable j hj).1 ▸ hm
+    have hmem : ExtendedExpr.atom b∈N i := by
+      rw [← show N j=N i from (hstable j hj).1]
+      exact hm
     rw [quotientTest_full_of_covers L _ hT b,quotientTest_full_of_covers L _ hT d] at heq
     exact ⟨ExtendedExpr.atom b,hmem,heq⟩
   obtain ⟨A,hA,hXA⟩ := atom_exists ([],[]) hroot
