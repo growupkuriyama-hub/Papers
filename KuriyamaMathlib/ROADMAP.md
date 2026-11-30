@@ -2316,3 +2316,40 @@ Next: collect newer focused CI, repair remaining
 BlockFrames/QF/WeakFrames/MirrorFrames/NullableCuts/Claim
 errors, assemble typed coarse product grammar, final
 nonmonotonicity theorem and Algorithm 3.
+
+## 09 phase 60 (2026-11-30 JST)
+
+Resumed at 3312fe3. Main 0863d6c is separate independent
+review prompt, not modified here.
+#355 (46396858062) compiled WeakFrames and the phase-58
+MirrorFrames lower inclusion, but had old Block/QF errors.
+#356 (46397452351, focused 141774974983, full 141774974728)
+both jobs SUCCESS. New full-green baseline b39d265.
+All nine strong frame identities (Q,F,H,E,C,J,T,U,S45)
+and S2/S3 exemplar equalities, upper inclusions, S1
+mirror context shape and lower inclusion axiom-audited.
+Standard axioms only; negative theorem and all yields
+remain verified.
+#359 (46397836224) had four NullableCuts normalization
+errors, #361 (46398035026) one MirrorFrames error.
+Repaired mirrorRight simplification (e88b9d1) and
+run-cut/length normalization (82f4216), #363
+(46403266936) pending.
+
+New candidate WeakFCPPositiveTyped (fab8345):
+coarse fresh-identity observation on Option Unit and
+factor from indicatorObservation; all twelve nonempty
+closure identities; productive allowed pair predicate
+coarseOK (excludes empty-yield pairs instead of trimming
+after construction); use existing allowedRules/yield/
+language/finite/typed results. Identity fibre uses empty
+frame set, nonempty fibre uses original <=2 frames.
+Candidate weakFCP_coarse_typed and weakFCP_nonmonotone
+assemble exact manuscript positive and negative halves.
+Five audit checks added (ac0cfb4).
+No new project axioms or placeholder proofs authored.
+No manuscript/main changes or PR merge. Final candidate
+not CI verified; remaining weak identities and nullable
+Claim pending. Next collect #363/latest focused CI,
+repair and audit final theorem, check exact statement
+against current manuscript, then Algorithm 3.
