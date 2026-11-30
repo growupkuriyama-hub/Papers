@@ -38,7 +38,7 @@ theorem balanceOnlyFamily_closed : GrammarClosed positiveRules balanceOnlyFamily
     change rhs∈positiveRhs Q at hr
     simp only [positiveRhs,Finset.mem_insert,Finset.mem_singleton] at hr
     change w∈balanceOnlyFamily Q
-    simp only [balanceOnlyFamily,if_pos rfl]
+    change w∈Balanced
     rcases hr with rfl | rfl | rfl
     · have h : w=[] := hw
       rw [h]
@@ -52,7 +52,7 @@ theorem balanceOnlyFamily_closed : GrammarClosed positiveRules balanceOnlyFamily
       have hx' : x∈Balanced := by simpa [balanceOnlyFamily] using hx
       have hu' : u∈Balanced := by simpa [balanceOnlyFamily] using hu
       have h := balanced_append (balanced_wrap hx').1 hu'
-      simpa only [List.append_nil,List.cons_append,List.append_assoc] using h
+      simpa only [List.append_nil,List.nil_append,List.cons_append,List.append_assoc] using h
     · obtain ⟨v,rfl,hv⟩ := hw
       obtain ⟨x,y,rfl,hx,hy⟩ := hv
       obtain ⟨z,rfl,hz⟩ := hy
@@ -62,7 +62,7 @@ theorem balanceOnlyFamily_closed : GrammarClosed positiveRules balanceOnlyFamily
       have hx' : x∈Balanced := by simpa [balanceOnlyFamily] using hx
       have hu' : u∈Balanced := by simpa [balanceOnlyFamily] using hu
       have h := balanced_append (balanced_wrap hx').2 hu'
-      simpa only [List.append_nil,List.cons_append,List.append_assoc] using h
+      simpa only [List.append_nil,List.nil_append,List.cons_append,List.append_assoc] using h
   · simp [balanceOnlyFamily,hA]
 
 theorem positive_Q_sound : LeastClosedLanguage positiveRules Q ⊆ Balanced := by
@@ -82,8 +82,9 @@ theorem binary_first_crossing (s t : Letter) (hne : s≠t)
     have hx := hw x (by simp)
     have hxs : ∀ y∈xs, y=s ∨ y=t :=
       fun y hy => hw y (List.mem_cons_of_mem _ hy)
-    rcases hx with rfl | rfl
-    · have hc' : xs.count s < xs.count t := by
+    rcases hx with hxs_eq | hxt_eq
+    · subst x
+      have hc' : xs.count s < xs.count t := by
         simp [hne,Ne.symm hne] at hc
         omega
       obtain ⟨p,q,he,hp⟩ := binary_first_crossing s t hne xs hxs hc'
@@ -101,10 +102,13 @@ theorem binary_first_crossing (s t : Letter) (hne : s≠t)
       · rw [he,he']
         simp only [List.append_assoc,List.cons_append]
       · simp [List.count_append,hne,Ne.symm hne,hp,hp',Nat.add_comm,Nat.add_left_comm]
-    · exact ⟨[],xs,rfl,by simp⟩
+    · subst x
+      exact ⟨[],xs,rfl,by simp⟩
 termination_by w.length
 decreasing_by
-  all_goals simp_all [List.length_append] <;> omega
+  all_goals simp_wf
+  all_goals simp only [List.length_cons,List.length_append,List.length_singleton] at *
+  all_goals omega
 
 theorem positive_Q_generate (w : Word Letter) (hw : w∈Balanced) :
     w∈LeastClosedLanguage positiveRules Q := by
@@ -137,9 +141,11 @@ theorem positive_Q_generate (w : Word Letter) (hw : w∈Balanced) :
       have dp := positive_Q_generate p ⟨hp0,hp⟩
       have dq := positive_Q_generate q ⟨hq0,hq⟩
       rw [he]
-      exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],
-        ⟨p++[b]++q,rfl,⟨p,b::q,by simp [List.append_assoc],dp,
-          ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩⟩
+      have hR : RhsRealizes (LeastClosedLanguage positiveRules)
+          [Sum.inr a,Sum.inl Q,Sum.inr b,Sum.inl Q] (a::(p++[b]++q)) := by
+        exact ⟨p++[b]++q,rfl,⟨p,b::q,by simp [List.append_assoc],dp,
+          ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩
+      exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],hR⟩
     · have hc : xs.count b < xs.count a := by
         have h := hw.2
         simp at h
@@ -164,12 +170,16 @@ theorem positive_Q_generate (w : Word Letter) (hw : w∈Balanced) :
       have dp := positive_Q_generate p ⟨hp0,hp.symm⟩
       have dq := positive_Q_generate q ⟨hq0,hq⟩
       rw [he]
-      exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],
-        ⟨p++[a]++q,rfl,⟨p,a::q,by simp [List.append_assoc],dp,
-          ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩⟩
+      have hR : RhsRealizes (LeastClosedLanguage positiveRules)
+          [Sum.inr b,Sum.inl Q,Sum.inr a,Sum.inl Q] (b::(p++[a]++q)) := by
+        exact ⟨p++[a]++q,rfl,⟨p,a::q,by simp [List.append_assoc],dp,
+          ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩
+      exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],hR⟩
 termination_by w.length
 decreasing_by
-  all_goals simp_all [List.length_append] <;> omega
+  all_goals simp_wf
+  all_goals simp only [List.length_cons,List.length_append,List.length_singleton] at *
+  all_goals omega
 
 theorem positive_Q_yield : LeastClosedLanguage positiveRules Q=positiveYield Q :=
   Set.Subset.antisymm positive_Q_sound (fun w hw => positive_Q_generate w hw)
