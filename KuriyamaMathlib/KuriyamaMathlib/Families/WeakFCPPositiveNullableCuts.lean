@@ -111,4 +111,75 @@ theorem L23_probe_cut (p q : Word Letter) (n t : Nat) (hn : 0<n)
   · obtain ⟨w,hw,y,hy,z,hz,i,j,_,he⟩ := h
     exact aux (w++y) z i j j (V_append _ _ (V0_subset_V hw) (hashTail_subset_V hy)) hz he
 
+
+theorem L5_probe_cut (p q : Word Letter) (n t : Nat) (hn : 0<n)
+    (h : p++([hash,c]++powWord d n++powWord e t++[a])++q∈L5) :
+    n=1 ∧ p∈V ∧ ∃ z∈V0, ∃ k l : Nat, t≠k ∧ q=z++percentTail k l := by
+  obtain ⟨v,hv,z,hz,i,j,k,l,hne,he⟩ := h
+  have he' : (p++[hash])++(c::(powWord d n++powWord e t++a::q))=
+      v++(powWord c i++powWord d i++powWord e j++z++percentTail k l) := by
+    simpa only [percentTail,List.append_assoc,List.cons_append,List.nil_append] using he
+  have hm : hash∉powWord c i++powWord d i++powWord e j++z++percentTail k l := by
+    simp [percentTail,List.mem_append,powWord,hash_free_V0 z hz]
+  obtain ⟨hv',hmid⟩ := protected_hash_prefix p v _ _ hv hm he'
+  have hp : p∈V := V_left_of_append (hv' ▸ hv)
+  have hi : i=1 := by
+    cases i with
+    | zero =>
+      have hd : d∈c::(powWord d n++powWord e t++a::q) := by
+        cases n with
+        | zero => omega
+        | succ n => simp [powWord,List.mem_append]
+      rw [← hmid] at hd
+      simp [powWord,percentTail,List.mem_append,V_excludes (V0_subset_V hz) d (by decide) (by decide) (by decide)] at hd
+    | succ i =>
+      cases i with
+      | zero => rfl
+      | succ i =>
+        cases n with
+        | zero => omega
+        | succ n =>
+          have hh : c::c::(powWord c i++powWord d (i+2)++powWord e j++z++percentTail k l)=
+              c::d::(powWord d n++powWord e t++a::q) := by
+            simpa only [powWord,List.replicate_succ,List.cons_append,List.append_assoc] using hmid
+          cases (List.cons.inj (List.cons.inj hh).2).1
+  subst i
+  have hd : powWord d n++powWord e t++a::q=
+      powWord d 1++(powWord e j++z++percentTail k l) := by
+    have hh : c::(powWord d 1++(powWord e j++z++percentTail k l))=
+        c::(powWord d n++powWord e t++a::q) := by
+      simpa only [powWord,List.replicate_succ,List.replicate_zero,List.cons_append,List.nil_append,List.append_assoc] using hmid
+    exact (List.cons.inj hh).2.symm
+  have hD : d∉powWord e j++z++percentTail k l := by
+    simp [percentTail,powWord,List.mem_append,V_excludes (V0_subset_V hz) d (by decide) (by decide) (by decide)]
+  have hcut : n=1 ∧ powWord e t++a::q=powWord e j++z++percentTail k l := by
+    cases t with
+    | zero =>
+      simpa only [powWord,List.replicate_zero,List.nil_append,List.append_assoc] using
+        protected_run_first_cut d a n 1 q (powWord e j++z++percentTail k l) (by decide) hD
+          (by simpa only [powWord,List.replicate_zero,List.nil_append,List.append_assoc] using hd)
+    | succ t =>
+      simpa only [List.append_assoc] using
+        protected_run_first_cut d e n 1 (powWord e t++a::q)
+          (powWord e j++z++percentTail k l) (by decide) hD
+          (by simpa only [powWord,List.replicate_succ,List.cons_append,List.append_assoc] using hd)
+  have hE : e∉z++percentTail k l := by
+    simp [percentTail,powWord,List.mem_append,V_excludes (V0_subset_V hz) e (by decide) (by decide) (by decide)]
+  obtain ⟨ht,hza⟩ := protected_run_first_cut e a t j q (z++percentTail k l) (by decide) hE
+    (by simpa only [List.append_assoc] using hcut.2)
+  subst j
+  cases z with
+  | nil =>
+    cases k with
+    | zero =>
+      have hh : a::q=percent::powWord f l := by simpa [percentTail,powWord] using hza
+      cases (List.cons.inj hh).1
+    | succ k =>
+      have hh : a::q=c::(powWord c k++[percent]++powWord f l) := by
+        simpa [percentTail,powWord,List.replicate_succ,List.append_assoc] using hza
+      cases (List.cons.inj hh).1
+  | cons s z =>
+    have hh : a::q=s::(z++percentTail k l) := hza
+    exact ⟨hcut.1,hp,z,fun u hu => hz u (List.mem_cons_of_mem _ hu),k,l,hne,(List.cons.inj hh).2⟩
+
 end KuriyamaMathlib.WeakFCPWitness
