@@ -136,4 +136,66 @@ theorem weakFCP_nonmonotone :
       ∀ k : Nat, Lplus∉LanguageClass indicatorObservation .weakFrame k :=
   ⟨weakFCP_coarse_typed,weakFCP_not_typed⟩
 
+
+/-- A strong frame presentation is already closed. -/
+theorem strong_exemplars_closed (Y : Set (Word Letter)) (C : Set (Context Letter))
+    (h : exemplars Lplus C=Y) : closure Lplus Y=exemplars Lplus C := by
+  apply Set.Subset.antisymm
+  · intro x hx ctx hc
+    apply hx ctx
+    intro w hw
+    exact (h.symm ▸ hw : w∈exemplars Lplus C) ctx hc
+  · rw [h]
+    exact subset_closure Lplus Y
+
+theorem positive_all_closure_identity (A : PositiveNT) :
+    closure Lplus (positiveYield A)=exemplars Lplus (↑(positiveFrames A) : Set (Context Letter)) := by
+  cases A with
+  | S1 => exact positive_S1_closure_identity
+  | S2 => exact positive_S2_closure_identity
+  | S3 => exact positive_S3_closure_identity
+  | Q => exact strong_exemplars_closed _ _ positive_Q_frame_identity
+  | F => exact strong_exemplars_closed _ _ positive_F_frame_identity
+  | H => exact strong_exemplars_closed _ _ positive_H_frame_identity
+  | E => exact strong_exemplars_closed _ _ positive_E_frame_identity
+  | C => exact strong_exemplars_closed _ _ positive_C_frame_identity
+  | J => exact strong_exemplars_closed _ _ positive_J_frame_identity
+  | T => exact strong_exemplars_closed _ _ positive_T_frame_identity
+  | U => exact strong_exemplars_closed _ _ positive_U_frame_identity
+  | S45 => exact strong_exemplars_closed _ _ positive_S45_frame_identity
+
+theorem weakFCP_untyped :
+    Lplus∈LanguageClass (untypedObservation Letter) .weakFrame 2 := by
+  refine ⟨PositiveNT,inferInstance,positiveRules,positiveInitial,fun _ => (),
+    positiveRules_finite,positive_grammar_language,forget_rule_typed positiveRules,?_⟩
+  intro A
+  change TypedFrameGenerated (grammarLanguage positiveRules positiveInitial)
+    (typedClosure (grammarLanguage positiveRules positiveInitial)
+      (LeastClosedLanguage positiveRules A) forgetObservation ()) forgetObservation () 2
+  rw [positive_grammar_language,positive_exact_yield]
+  refine ⟨positiveFrames A,positiveFrames_card A,?_⟩
+  simp only [typedClosure,forget_fiber,Set.inter_univ]
+  exact positive_all_closure_identity A
+
+theorem weakFCP_coarse_typed_of_ge_two (k : Nat) (hk : 2≤k) :
+    Lplus∈LanguageClass coarseObservation .weakFrame k := by
+  obtain ⟨N,hN,R,I,τ,hf,hL,ht,hp⟩ := weakFCP_coarse_typed
+  refine ⟨N,hN,R,I,τ,hf,hL,ht,?_⟩
+  intro A
+  obtain ⟨C,hcard,he⟩ := hp A
+  exact ⟨C,hcard.trans hk,he⟩
+
+/-- All claims of prop:weak-not-preserved, including the untyped
+endpoint and the explicit class noninclusion at each k >= 2. -/
+theorem weakFCP_nonmonotone_full :
+    Lplus∈LanguageClass (untypedObservation Letter) .weakFrame 2 ∧
+    Lplus∈LanguageClass coarseObservation .weakFrame 2 ∧
+    (∀ k : Nat, Lplus∉LanguageClass indicatorObservation .weakFrame k) ∧
+    (∀ k : Nat, 2≤k →
+      ¬ LanguageClass coarseObservation .weakFrame k ⊆
+        LanguageClass indicatorObservation .weakFrame k) := by
+  refine ⟨weakFCP_untyped,weakFCP_coarse_typed,weakFCP_not_typed,?_⟩
+  intro k hk hsub
+  exact weakFCP_not_typed k (hsub (weakFCP_coarse_typed_of_ge_two k hk))
+
 end KuriyamaMathlib.WeakFCPWitness
