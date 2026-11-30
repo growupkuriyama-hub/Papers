@@ -26,7 +26,7 @@ theorem cd_suffix_iff (x : Word Letter) :
   constructor
   · intro h
     have h23 := cde_final_L23 (x++[c]) d (Or.inr (Or.inl rfl))
-      (by simpa only [List.append_assoc] using h)
+      (by simpa only [List.append_assoc,List.cons_append,List.nil_append] using h)
     rcases h23 with h2 | h3
     · obtain ⟨w,hw,y,hy,z,hz,i,j,hge,he⟩ := h2
       have hz' : z=[] := by
@@ -41,7 +41,7 @@ theorem cd_suffix_iff (x : Word Letter) :
         | succ j =>
           rw [powWord_snoc e j] at he
           have hh : (x++[c])++[d]=(w++y++powWord c i++powWord d i++powWord e j)++[e] := by
-            simpa only [List.append_nil,List.append_assoc] using he
+            simpa only [List.append_nil,List.append_assoc,List.cons_append,List.nil_append] using he
           cases last_letter_eq hh
       subst j
       have hcut : (x++[c])++[d]=w++y++powWord c i++powWord d i := by
@@ -54,7 +54,7 @@ theorem cd_suffix_iff (x : Word Letter) :
       | succ i =>
         rw [powWord_snoc d i] at hcut
         have hc : x++[c]=w++y++powWord c (i+1)++powWord d i :=
-          cancel_last_same d (by simpa only [List.append_assoc] using hcut)
+          cancel_last_same d (by simpa only [List.append_assoc,List.cons_append,List.nil_append] using hcut)
         cases i with
         | zero =>
           have hh : x++[c]=(w++y)++[c] := by simpa [powWord] using hc
@@ -62,7 +62,7 @@ theorem cd_suffix_iff (x : Word Letter) :
         | succ i =>
           rw [powWord_snoc d i] at hc
           cases last_letter_eq (show x++[c]=(w++y++powWord c (i+2)++powWord d i)++[d] from
-            by simpa only [List.append_assoc] using hc)
+            by simpa only [List.append_assoc,List.cons_append,List.nil_append] using hc)
     · obtain ⟨w,hw,y,hy,z,hz,i,j,hle,he⟩ := h3
       have hz' : z=[] := by
         by_contra hn
@@ -80,7 +80,7 @@ theorem cd_suffix_iff (x : Word Letter) :
       | succ j =>
         rw [powWord_snoc e j] at he
         cases last_letter_eq (show (x++[c])++[d]=(w++y++powWord c i++powWord d (j+1)++powWord e j)++[e] from
-          by simpa only [List.append_nil,List.append_assoc] using he)
+          by simpa only [List.append_nil,List.append_assoc,List.cons_append,List.nil_append] using he)
   · rintro ⟨w,hw,y,hy,rfl,hge⟩
     have h2 : (w++y)++[c,d]∈L2 :=
       ⟨w,hw,y,hy,[],by simp [V0],1,0,hge,by simp [powWord,List.append_assoc]⟩
@@ -92,7 +92,7 @@ theorem binary_de_suffix_iff (x : Word Letter) (s : Letter)
   constructor
   · intro h
     have h23 := cde_final_L23 (x++[s,d]) e (Or.inr (Or.inr rfl))
-      (by simpa only [List.append_assoc] using h)
+      (by simpa only [List.append_assoc,List.cons_append,List.nil_append] using h)
     rcases h23 with h2 | h3
     · obtain ⟨w,hw,y,hy,z,hz,i,j,hge,he⟩ := h2
       have hz' : z=[] := by
@@ -111,12 +111,12 @@ theorem binary_de_suffix_iff (x : Word Letter) (s : Letter)
       | succ j =>
         rw [powWord_snoc e j] at he
         have hc : (x++[s])++[d]=w++y++powWord c i++powWord d i++powWord e j :=
-          cancel_last_same e (by simpa only [List.append_nil,List.append_assoc] using he)
+          cancel_last_same e (by simpa only [List.append_nil,List.append_assoc,List.cons_append,List.nil_append] using he)
         cases j with
         | succ j =>
           rw [powWord_snoc e j] at hc
           cases last_letter_eq (show (x++[s])++[d]=(w++y++powWord c i++powWord d i++powWord e j)++[e] from
-            by simpa only [List.append_assoc] using hc)
+            by simpa only [List.append_assoc,List.cons_append,List.nil_append] using hc)
         | zero =>
           have hc0 : (x++[s])++[d]=w++y++powWord c i++powWord d i := by
             simpa only [show powWord e 0=[] from rfl,List.append_nil] using hc
@@ -138,7 +138,7 @@ theorem binary_de_suffix_iff (x : Word Letter) (s : Letter)
             | succ i =>
               rw [powWord_snoc d i] at ha
               have hsd := last_letter_eq (show x++[s]=(w++y++powWord c (i+2)++powWord d i)++[d] from
-                by simpa only [List.append_assoc] using ha)
+                by simpa only [List.append_assoc,List.cons_append,List.nil_append] using ha)
               rcases hs with rfl | rfl | rfl <;> cases hsd
     · obtain ⟨w,hw,y,hy,z,hz,i,j,hle,he⟩ := h3
       have hz' : z=[] := by
@@ -157,12 +157,12 @@ theorem binary_de_suffix_iff (x : Word Letter) (s : Letter)
       | succ j =>
         rw [powWord_snoc e j] at he
         have hc : (x++[s])++[d]=w++y++powWord c i++powWord d (j+1)++powWord e j :=
-          cancel_last_same e (by simpa only [List.append_nil,List.append_assoc] using he)
+          cancel_last_same e (by simpa only [List.append_nil,List.append_assoc,List.cons_append,List.nil_append] using he)
         cases j with
         | succ j =>
           rw [powWord_snoc e j] at hc
           cases last_letter_eq (show (x++[s])++[d]=(w++y++powWord c i++powWord d (j+2)++powWord e j)++[e] from
-            by simpa only [List.append_assoc] using hc)
+            by simpa only [List.append_assoc,List.cons_append,List.nil_append] using hc)
         | zero =>
           have hh : x++[s]=w++y++powWord c i := cancel_last_same d
             (by simpa [powWord,List.append_assoc] using hc)
@@ -171,12 +171,12 @@ theorem binary_de_suffix_iff (x : Word Letter) (s : Letter)
           | succ i =>
             rw [powWord_snoc c i] at hh
             have hsc := last_letter_eq (show x++[s]=(w++y++powWord c i)++[c] from
-              by simpa only [List.append_assoc] using hh)
+              by simpa only [List.append_assoc,List.cons_append,List.nil_append] using hh)
             rcases hs with rfl | rfl | rfl <;> cases hsc
   · rintro ⟨w,hw,y,hy,he,hle⟩
     have h3 : (x++[s])++[d,e]∈L3 :=
       ⟨w,hw,y,hy,[],by simp [V0],0,1,hle,by rw [he]; simp [powWord,List.append_assoc]⟩
-    exact Or.inl (Or.inl (Or.inl (Or.inr (by simpa only [List.append_assoc] using h3))))
+    exact Or.inl (Or.inl (Or.inl (Or.inr (by simpa only [List.append_assoc,List.cons_append,List.nil_append] using h3))))
 
 
 theorem firstGE_at_hash (p v : Word Letter) (hp : p∈V0)
