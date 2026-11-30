@@ -164,7 +164,7 @@ theorem oneMarkKernelWord_length (k : Nat) (A : MarkNT (k+1)) :
   | false =>
     have hi := markLevel_unmarked_lt A hb
     have hp : 2^markLevel A≤2^k := Nat.pow_le_pow_right (by decide) (by omega)
-    simp only [oneMarkKernelWord,hb,if_false,cleanWord_length]
+    simp only [oneMarkKernelWord,hb,Bool.false_eq_true,if_false,cleanWord_length]
     omega
   | true =>
     have hi := markLevel_le A
