@@ -2832,3 +2832,35 @@ updates or PR merge. Next collect integration CI and either
 discharge the explicit order assumption and source-quantifier
 bridge or record them as external dependencies in the
 declaration-level manuscript coverage audit.
+
+## 09 phase 75 (2026-12-01 JST)
+
+Resumed 27ab518. #421 (46458608578) BOTH jobs SUCCESS.
+#423 (46460035992), after importing ExtendedLearnerAudit
+into Paper09.Audit and hence the library root, BOTH jobs
+SUCCESS (build 141993420175, focused 141993419492).
+All previously verified Algorithm 3 and weak FCP results
+are now integrated with a successful full library build.
+
+New ExtendedAtomOrder (6fb4b0c,1cf062e,98362d1) candidate:
+rank each letter by the number of its strict predecessors,
+strictly increasing under any irreflexive transitive letter
+relation; rank <6 for the five-letter alphabet. Encode words
+of equal length in radix 6, compare (length,code) by
+well-founded Prod.Lex; compare the pair of words by a second
+Prod.Lex. Prove shortlex and pair-order well-foundedness,
+transitivity, trichotomy for total letter order, and select
+the unary/binary normalization case. This would discharge
+the explicit WellFounded (atomPairOrder lt) and case
+premises in the verified final theorem. All new scripts
+pending CI; no claim of proof success yet.
+Independent nine-check ExtendedAtomOrderAudit a845171,
+workflow step 5fd0b8c (after previously verified audit,
+runs independently). First workflow edit matched wrong
+existing step shape and was not applied; corrected using
+actual workflow text. No new project axioms or sorry.
+Source-order definitions reused from ExtendedNormalizedAtoms;
+no new source claim. No manuscript/main changes or PR merge.
+Next: actual order CI diagnostics, integrate once green;
+precise sufficient-additional-data quantifier bridge and
+current manuscript declaration-level coverage audit remain.
