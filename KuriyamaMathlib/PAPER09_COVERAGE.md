@@ -1,0 +1,51 @@
+# Paper 09 — declaration coverage, phase 77
+
+Manuscript main commit `2d58e048d95b8d84658491e2ba285cb338d090b8`,
+TeX blob `2204a7609a9ad6956ffd6718b1c0a94713041612`.
+Lean baseline: #423 (46460035992), full integrated build and focused audit successful.
+This is a declaration-level inventory, not a claim of exact equivalence of every
+manuscript statement and the Lean statement. The names below were located in
+the imported audit files or newly written source; exact hypotheses still
+need a final statement-level review. All declaration names are relative to
+KuriyamaMathlib, with BD = BracketedDoubling.
+
+| Manuscript label | Lean declaration(s) / audit | Status / remaining scope |
+|---|---|---|
+| lem:clark | closure_product_subset; rhsSet_closure_subset | Audited core |
+| lem:reach | reaching_context_sound | Audited core |
+| fact:ky | addKernelRules_closure_eq; LearningAudit; strict witness audits | External cited results; not all general KY learning theorems reproduced |
+| lem:product | allowed_yield; allowed_language; allowedRules_finite | Audited core; verify exact allowed-type instantiation |
+| lem:typed-galois | typed_polar_galois; typedClosure_idempotent; typed_closed_iff_frames; typed_subset_closure_iff | Audited core |
+| lem:star | rhs_frames_insensitive | Audited core |
+| prop:learners | stable_dual_sound; stable_primal_sound; dual_run_sound; primal_run_sound; finiteDual_presentation; primalStage_presentation | Audited run/candidate semantics; compare exact hypotheses |
+| lem:reduction | typed_kernel_reduction_semigroup; typed_kernel_spp_iff | Audited core |
+| lem:nodes | BD.Tree.locate_slot; BD.Tree.prefix_rigid; BD.fullLanguage_replace | Audited core |
+| prop:deletion-upper | BD.fullLanguage_singleton_kernel; BD.fullLanguage_singleton_frame; BD.markedGrammar_frame_presentation; BD.markedGrammar_semigroup_strong_one_kernel; BD.markedGrammar_untyped_kernel_spp; BD.markedGrammar_kernel_length_attained | Audited core |
+| prop:untyped-frames | BD.frameGrammar_presentation | Audited exact presentation |
+| lem:capture | grammar_kernel_capture | Audited core |
+| lem:one-word | one_word_deletion_capture; BD.rightmost_capture | Audited core |
+| thm:general-lower | general_kernel_lower_bound | Audited core |
+| thm:deletion | BD.deleted_kernel_lower_bound; BD.deleted_typed_kernel_lower_bound | Audited core |
+| prop:culminative | BD.oneMarkLanguage_iff; BD.oneMarkLanguage_length_lower; BD.oneMarkLanguage_minimum | NEW candidate in phase 77, CI pending; general lower bounds and exact J_n construction remain |
+| prop:one-kernel | related prefix/minimal derivation tools in general kernel lower bound | NOT yet located as an audited theorem; arbitrary context shortening with both sides and separator preservation remain |
+| lem:rec-kernel | rec_kernel_spp; fullRec_kernel_spp; sampleFactors_card | Audited core; verify exact statement/count packaging |
+| cor:rec-data | BD.rec_data_lower_bound; BD.fullRec_data_lower_bound; BD.rec_characteristic_lower_bound | Audited core |
+| cor:primal-data | BD.primal_convergence_sharp_bound | Audited sharp bound; compare final root-form corollary |
+| prop:dual-refutation | BD.untyped_dual_convergence_bound; BD.typed_dual_convergence_bound | Audited run bound |
+| Algorithm 3 paragraph following prop:dual-refutation | BD.extended_short_start_long_additional; BD.extended_additional_pool_bound; BD.extended_theorem8_hypotheses | Audited in #421/#423; strict-order wrapper and three-block bridge pending; general published theorem and cardinality guarantee external |
+| prop:duality | observation_duality_classes; typed_kernel_coarsen; veryWeakKernel_to_weak_finite; veryWeakFrame_refine; strongFrame_refine | Audited class-level core |
+| prop:strict-context | ContextWitness.frame_strict_strong; ContextWitness.frame_strict_veryWeak | Audited core |
+| prop:strict-kernel | KernelWitness.kernel_strict; KernelWitness.LK_not_fine_veryWeak | Audited core |
+| prop:weak-not-preserved | WeakFCPWitness.weakFCP_nonmonotone_full | Audited full counterexample |
+| prop:ideal | ideal_language; ideal_frame_spp; ideal_frame_strong; ideal_finite_frame_presentation; ideal_nt_card; ideal_rhs_bound | Audited core |
+| prop:mark-total | BD.markedGrammar_total_upper; deleted_kernel_total_length; deleted_typed_kernel_total_length | Audited integer inequalities |
+| thm:general-gap | general_gap | Audited core |
+| lem:marked-node | BD.marked_node_context_bound; BD.marked_node_yield_bound | Audited core |
+| lem:mixing | BD.path_mixing | Audited core |
+| thm:frame-total | BD.frame_production_lower_bound; BD.frame_total_length_squared; BD.untyped_frame_total_length_squared | Audited integer inequalities |
+
+The two new propositions between thm:deletion and the learning section
+are not covered by the earlier Algorithm 3 completion. Do not report
+Paper 09 as completely formalized. Prioritize their independent proof
+and then check every theorem's hypotheses, including the source-level
+learner identification guarantees and exact presentation size convention.
