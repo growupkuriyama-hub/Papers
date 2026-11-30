@@ -186,49 +186,12 @@ theorem extended_run_data_bound
     (hXA.trans (empty_root_quotient L)) (hXB.trans he) hclosed
 
 
-/-- Explicit finite enumeration of the concrete target, independent
-of the learner and its presentation. -/
-def fullWords : Nat → Finset (Word Letter)
-  | 0 => {[Letter.leaf]}
-  | n+1 => ((fullWords n).image (fun x => [unaryOpen]++x++[unaryClose])) ∪
-      (((fullWords n).product (fullWords n)).image (fun p => binaryWord p.1 p.2))
-
-theorem fullWords_spec (n : Nat) (w : Word Letter) :
-    w∈fullWords n ↔ w∈fullLanguage n := by
-  induction n generalizing w with
-  | zero =>
-    constructor
-    · intro h
-      have he : w=[Letter.leaf] := by simpa [fullWords] using h
-      exact ⟨Tree.leaf,he.symm⟩
-    · rintro ⟨t,ht⟩
-      cases t
-      simpa [fullWords,Tree.serialize] using ht.symm
-  | succ n ih =>
-    constructor
-    · intro h
-      rcases Finset.mem_union.mp h with h | h
-      · obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp h
-        obtain ⟨t,ht⟩ := (ih x).mp hx
-        exact ⟨Tree.unary t,by simp only [Tree.serialize,ht]⟩
-      · obtain ⟨⟨x,y⟩,hxy,rfl⟩ := Finset.mem_image.mp h
-        obtain ⟨hx,hy⟩ := Finset.mem_product.mp hxy
-        exact binaryWord_full ((ih x).mp hx) ((ih y).mp hy)
-    · rintro ⟨t,ht⟩
-      cases t with
-      | unary t =>
-        exact Finset.mem_union_left _ (Finset.mem_image.mpr
-          ⟨t.serialize,(ih _).mpr ⟨t,rfl⟩,ht⟩)
-      | binary l r =>
-        exact Finset.mem_union_right _ (Finset.mem_image.mpr
-          ⟨(l.serialize,r.serialize),Finset.mem_product.mpr
-            ⟨(ih _).mpr ⟨l,rfl⟩,(ih _).mpr ⟨r,rfl⟩⟩,ht⟩)
-
+/-- Reuse the already verified finite enumeration of the target. -/
 theorem deletedWords_finite (n : Nat) :
     ∃ F : Finset (Word Letter), (↑F : Set (Word Letter))=deletedLanguage n := by
-  refine ⟨(fullWords n).erase (cleanWord n),?_⟩
+  refine ⟨(words n).erase (cleanWord n),?_⟩
   ext w
-  simp only [Finset.mem_coe,Finset.mem_erase,fullWords_spec,deletedLanguage,
+  simp only [Finset.mem_coe,Finset.mem_erase,mem_words_iff,deletedLanguage,
     Set.mem_diff,Set.mem_singleton_iff]
   exact and_comm
 
