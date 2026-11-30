@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedMarkedPresentation
 import KuriyamaMathlib.Learning.ExtendedRun
 import KuriyamaMathlib.Learning.ExtendedStableAtoms
 import KuriyamaMathlib.Learning.ExtendedStageRefutation
@@ -35,3 +36,11 @@ formalization tasks. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.mem_words_iff
 #print axioms KuriyamaMathlib.BracketedDoubling.deletedWords_finite
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_run_data_bound_finite
+
+#print axioms KuriyamaMathlib.BracketedDoubling.hasUnaryExpr_denote
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_count
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_guard
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_denote
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.unaryFrame_occurs_unaryWord
+#print axioms KuriyamaMathlib.BracketedDoubling.unary_atom_cover
