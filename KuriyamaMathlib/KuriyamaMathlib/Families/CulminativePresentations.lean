@@ -110,9 +110,11 @@ theorem oneMark_singleton_kernel (i d : Nat) :
 theorem oneMark_clean_kernel (i d : Nat) :
     closure (oneMarkLanguage (i+d+1)) {cleanWord i}={cleanWord i} := by
   apply Set.Subset.antisymm
-  · rw [← oneMark_outerFrame_quotient i d]
-    apply singleton_closure_in_frame
-    exact (outerMarkedFrame_oneMark_iff i d _).mpr rfl
+  · calc
+      closure (oneMarkLanguage (i+d+1)) {cleanWord i} ⊆
+          exemplars (oneMarkLanguage (i+d+1)) {outerMarkedFrame i d} :=
+        singleton_closure_in_frame _ _ _ ((outerMarkedFrame_oneMark_iff i d _).mpr rfl)
+      _ = {cleanWord i} := oneMark_outerFrame_quotient i d
   · exact subset_closure _ _
 
 def oneMarkFrame {n : Nat} (A : MarkNT n) : Context Letter :=
