@@ -201,7 +201,9 @@ theorem singleton_prefix_compression [Fintype N]
     (Fintype.card N) root [] [] a b 0 k ∅ (by simp) CostContext.root
     (ancestorHistory_empty R root) hd (by
       intro j hj
-      simpa using hmin j (by simpa using hj))
+      have hj' : NodeCost R root (a++b) j := by
+        simpa only [List.nil_append,List.append_nil] using hj
+      simpa only [Nat.zero_add] using hmin j hj')
   exact ⟨a',((spp_iff R I _).mp hK).2 root hroot ha',hex,hlen⟩
 
 /-- One-sided shortening already preserves a separating context. -/
