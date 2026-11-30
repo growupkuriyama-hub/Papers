@@ -100,7 +100,7 @@ theorem a_hash_cde_cut (x : Word Letter) (s t : Letter)
   have h23 := cde_final_L23 ([a,hash]++(s::x)) t ht
     (by simpa only [List.append_assoc] using h)
   have h23' : [a]++[hash]++(s::x++[t])∈L2∪L3 := by
-    simpa only [List.append_assoc] using h23
+    exact h23
   rcases h23' with h2 | h3
   · obtain ⟨w,hw,y,hy,z,hz,i,j,_,he⟩ := h2
     refine ⟨i,j,hash_protected_cut [a] x w y _ z s t (by simp [V0]) hw hy hz ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩
@@ -121,7 +121,7 @@ theorem b_hash_cde_cut (x : Word Letter) (s t : Letter)
   have h23 := cde_final_L23 ([b,hash]++(s::x)) t ht
     (by simpa only [List.append_assoc] using h)
   have h23' : [b]++[hash]++(s::x++[t])∈L2∪L3 := by
-    simpa only [List.append_assoc] using h23
+    exact h23
   rcases h23' with h2 | h3
   · have hh := L2_initial_inequality [b] (s::x++[t]) (by simp [V0]) h2
     simp at hh
