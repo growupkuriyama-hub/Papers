@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.CulminativeLowerBounds
 import KuriyamaMathlib.Families.CulminativeMark
 
 #print axioms KuriyamaMathlib.BracketedDoubling.Tree.markCount_serialize
@@ -6,3 +7,12 @@ import KuriyamaMathlib.Families.CulminativeMark
 #print axioms KuriyamaMathlib.BracketedDoubling.Tree.one_mark_length_twice
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_length_lower
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_minimum
+
+#print axioms KuriyamaMathlib.costDerives_long_child
+#print axioms KuriyamaMathlib.reachable_short_nonempty_node
+#print axioms KuriyamaMathlib.finite_language_kernel_minimum
+#print axioms KuriyamaMathlib.finite_language_frame_minimum
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_finite
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_kernel_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_typed_kernel_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_typed_frame_lower
