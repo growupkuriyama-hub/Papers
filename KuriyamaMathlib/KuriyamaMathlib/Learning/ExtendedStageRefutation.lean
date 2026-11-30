@@ -81,7 +81,7 @@ theorem extended_stage_data_bound (D : Finset (Word Letter))
       (binaryWord (cleanWord n) (cleanWord n)) :=
     (dualBinary_realizes X B B _).mpr
       ⟨cleanWord n,hXB.symm ▸ cleanWord_mem n,cleanWord n,hXB.symm ▸ cleanWord_mem n,rfl⟩
-  have hbad := (closed_iff_rules _ _).mp hclosed A _ hrule _ hreal
+  have hbad := (closed_iff_rules _ _).mp hclosed A _ hrule hreal
   rw [hXA,binaryWord_deleted_iff (cleanWord_mem n) (cleanWord_mem n)] at hbad
   simp at hbad
 
