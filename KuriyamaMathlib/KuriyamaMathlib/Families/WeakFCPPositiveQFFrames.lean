@@ -24,13 +24,15 @@ theorem Q_frames_iff (x : Word Letter) :
     (x++[hash,c,d]∈Lplus ∧ [a]++x++[b,hash,d,e]∈Lplus) ↔ x∈Balanced := by
   constructor
   · rintro ⟨h1,h2⟩
-    have hg := (cd_suffix_iff (x++[hash])).mp (by simpa only [List.append_assoc] using h1)
+    have hg := (cd_suffix_iff (x++[hash])).mp (by simpa only [List.append_assoc,List.cons_append,List.nil_append] using h1)
     have hl := (binary_de_suffix_iff ([a]++x++[b]) hash (Or.inr (Or.inr rfl))).mp
-      (by simpa only [List.append_assoc] using h2)
+      (by simpa only [List.append_assoc,List.cons_append,List.nil_append] using h2)
     have hx : x∈V := V_left_of_append (firstGE_V hg)
     obtain ⟨w,hw,y,hy,he⟩ := V_decompose x hx
     rcases hashTail_empty_or_cons y hy with hnil | ⟨v,hv,hy'⟩
     · have hx' : x=w := by simpa [hnil] using he
+      subst y
+      simp only [List.append_nil] at *
       subst x
       have hge := firstGE_at_hash w [] hw (by simpa using hg)
       have hab : [a]++w++[b]∈V0 :=
@@ -59,9 +61,9 @@ theorem Q_frames_iff (x : Word Letter) :
       omega
     constructor
     · have h := (cd_suffix_iff _).mpr hg
-      simpa only [List.append_assoc] using h
+      simpa only [List.append_assoc,List.cons_append,List.nil_append] using h
     · have h := (binary_de_suffix_iff _ hash (Or.inr (Or.inr rfl))).mpr hl
-      simpa only [List.append_assoc] using h
+      simpa only [List.append_assoc,List.cons_append,List.nil_append] using h
 
 theorem F_frames_iff (x : Word Letter) :
     (x++[c,d]∈Lplus ∧ x++[a,d,e]∈Lplus) ↔ x∈positiveYield F := by
@@ -72,6 +74,8 @@ theorem F_frames_iff (x : Word Letter) :
     obtain ⟨w,hw,y,hy,he,hge⟩ := hg
     rcases hashTail_empty_or_cons y hy with hnil | ⟨v,hv,hy'⟩
     · have hx : x=w := by simpa [hnil] using he
+      subst y
+      simp only [List.append_nil] at *
       subst x
       have hwa : w++[a]∈V0 := V0_append _ _ hw (by simp [V0])
       have hle := firstLE_binary (w++[a]) hwa hl
