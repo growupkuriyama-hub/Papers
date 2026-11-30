@@ -106,7 +106,6 @@ theorem positive_coarse_category (A : AllowedNT coarseOK) :
   | some s =>
     cases s
     refine ⟨positiveFrames A.val.1,positiveFrames_card _,?_⟩
-    rw [hs]
     change closure Lplus (positiveYield A.val.1 ∩ fiber coarseEval (some ())) ∩
       fiber coarseEval (some ()) = _
     rw [coarse_some_fiber]
