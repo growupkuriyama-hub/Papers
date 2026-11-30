@@ -2278,3 +2278,41 @@ binary completion cases, S2/S3 arbitrary-context shape
 (in particular percent exclusion for all e exponents),
 then closure identities, nullable claim, coarse product
 refinement and Algorithm 3.
+
+## 09 phase 59 (2026-11-30 JST)
+
+Resumed at d2a60b4. Main 6dff739 refreshed 09 PDFs;
+no main/manuscript change by this phase.
+#348 (46396265639 focused job 141770945097) compiled
+WeakFCPPositiveBinaryFrames, including cd/de suffix tests
+and first-block extraction. BlockFrames parse errors from
+typed bounded quantifier fixed (eda3067); QFFrames
+literal suffix normalization and empty HashTail substitution
+fixed (b39d265). #355 (46396858062) negative audits passed,
+positive audit in progress at last check.
+Full-green baseline remains #335 b1415d6. Three exact
+strong frame identities verified; remaining six pending.
+
+New candidate proofs (not CI verified):
+- WeakFCPPositiveNullableCuts (5ca0eed,9375d56):
+  protected last-hash prefix cut, run cuts, L23 and L5
+  decomposition of p # c d^n e^t a q. L5 forces n=1
+  and t != k where q=z c^k % f^l.
+- WeakFCPPositiveNullableClaim (4b8dac7): manuscript
+  Claim for nonempty L2/L3 contexts, using t=q.count c
+  for L2, n=t=2 for L3. Derive V/V0 context shape,
+  frame stability under epsilon deletion, lower closure
+  inclusions, exact weak S2/S3 closure identities.
+- WeakFCPPositiveMirrorFrames (4185217): mirror prefix
+  stripping, same-letter completion branch split, two
+  frame exemplar equality for S1 and exact closure identity.
+- Positive audit expanded (b3f4b01,bfc5380) by fourteen checks.
+All twelve frame/closure identities now have proof scripts,
+three verified and nine pending; all twelve yields already
+verified. Nullable-context Claim authored, pending CI.
+No new project axioms or placeholder proofs authored.
+No main/TeX changes or merge of PR #186.
+Next: collect newer focused CI, repair remaining
+BlockFrames/QF/WeakFrames/MirrorFrames/NullableCuts/Claim
+errors, assemble typed coarse product grammar, final
+nonmonotonicity theorem and Algorithm 3.
