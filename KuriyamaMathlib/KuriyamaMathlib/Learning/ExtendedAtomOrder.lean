@@ -43,7 +43,7 @@ noncomputable def atomWordCode (lt : Letter → Letter → Prop) : Word Letter �
 theorem atomWordCode_bound (lt : Letter → Letter → Prop) (p : Word Letter) :
     atomWordCode lt p < 6^p.length := by
   induction p with
-  | nil => decide
+  | nil => simp [atomWordCode]
   | cons a p ih =>
     have ha := atomLetterRank_lt_six lt a
     have hm := Nat.mul_le_mul_right (6^p.length) (show atomLetterRank lt a ≤ 5 by omega)
