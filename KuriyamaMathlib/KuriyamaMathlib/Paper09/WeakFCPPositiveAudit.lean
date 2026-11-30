@@ -96,3 +96,6 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.J0_context_stable
 #print axioms KuriyamaMathlib.WeakFCPWitness.S1_J0_subset_closure
 #print axioms KuriyamaMathlib.WeakFCPWitness.S1_union_subset_closure
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_closure_upper
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_closure_upper
