@@ -1,4 +1,5 @@
 import KuriyamaMathlib.Learning.ExtendedMarkedPresentation
+import KuriyamaMathlib.Learning.DualRootContexts
 
 /-! Structural part of length-lex normalization of the quotient
 atoms in the WoLLIC 2023 extension. The prefix comparison is separated
@@ -179,7 +180,7 @@ theorem shortSpineWord_plug (i d : Nat) :
       ((shortBinaryFrame i d).2++unaryWord (i+d)++[binaryClose])=
       [binaryOpen]++shortSpineWord (i+d)++unaryWord (i+d)++[binaryClose]
     rw [← ih]
-    simp only [List.cons_append,List.singleton_append,List.append_assoc]
+    simp only [List.cons_append,List.singleton_append,List.append_assoc,List.nil_append]
 
 theorem shortSpineWord_deleted (n : Nat) (hn : 2 ≤ n) :
     shortSpineWord n∈deletedLanguage n := by
@@ -224,7 +225,7 @@ theorem shortBinaryFrame_quotient (i d : Nat) (hn : 2 ≤ i+d+1) :
   ext w
   constructor
   · intro hw
-    have hh := (hw _ (by simp)).1
+    have hh := (hw (shortBinaryFrame i (d+1)) (by simp)).1
     exact (shortBinaryFrame_full_iff i (d+1) w).mp (by
       simpa only [Nat.add_assoc] using hh)
   · intro hw c hc
@@ -294,13 +295,15 @@ theorem unaryFrame_normal_min (lt : Letter → Letter → Prop)
     · omega
     · have hletters := hslot.min_prefix_letters (by omega)
       have hnot := atomLex_replicate_min lt unaryOpen d c.1 (by omega)
-        (fun b hb => by rcases hletters b hb with rfl | rfl
-                         · exact hi _
-                         · exact horder)
+        (fun b hb => by
+          rcases hletters b hb with rfl | rfl
+          · exact hi _
+          · exact horder)
       rw [hp] at h
       exact hnot h
   · have hq := hslot.unary_prefix_unique (by rw [hd,← hp,he])
-    rw [hd,hq] at h
+    rw [hd] at hq
+    rw [hq] at h
     exact atomShortlex_irrefl lt hi _ h
 
 theorem binaryFrame_normal_min (lt : Letter → Letter → Prop)
@@ -319,9 +322,10 @@ theorem binaryFrame_normal_min (lt : Letter → Letter → Prop)
     · omega
     · have hletters := hslot.min_prefix_letters (by omega)
       have hnot := atomLex_replicate_min lt binaryOpen d c.1 (by omega)
-        (fun b hb => by rcases hletters b hb with rfl | rfl
-                         · exact horder
-                         · exact hi _)
+        (fun b hb => by
+          rcases hletters b hb with rfl | rfl
+          · exact horder
+          · exact hi _)
       rw [hp] at h
       exact hnot h
   · obtain ⟨hmin,huniq⟩ := hslot.binary_prefix_suffix_min (by rw [hd,← hp,he])
