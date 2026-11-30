@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveMirrorFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveWeakFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveQFFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveBlockFrames
@@ -90,3 +91,8 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.S3_frames_iff
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_exemplars
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_exemplars
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_frame_mirror_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.J0_context_stable
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_J0_subset_closure
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_union_subset_closure
