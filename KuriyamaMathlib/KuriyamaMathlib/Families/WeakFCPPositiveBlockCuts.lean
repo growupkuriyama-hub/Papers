@@ -103,7 +103,7 @@ theorem a_hash_cde_cut (x : Word Letter) (s t : Letter)
     simpa only [List.append_assoc] using h23
   rcases h23' with h2 | h3
   · obtain ⟨w,hw,y,hy,z,hz,i,j,_,he⟩ := h2
-    refine ⟨i,j,hash_protected_cut [a] x w y _ z s t (by simp [V0]) hw hy hz ?_ ?_ ?_ ?_ ?_ ?_⟩
+    refine ⟨i,j,hash_protected_cut [a] x w y _ z s t (by simp [V0]) hw hy hz ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩
     · simp [powWord,List.mem_append]
     · rcases hs with rfl | rfl | rfl <;> decide
     · rcases hs with rfl | rfl | rfl <;> decide
@@ -126,7 +126,7 @@ theorem b_hash_cde_cut (x : Word Letter) (s t : Letter)
   · have hh := L2_initial_inequality [b] (s::x++[t]) (by simp [V0]) h2
     simp at hh
   · obtain ⟨w,hw,y,hy,z,hz,i,j,_,he⟩ := h3
-    refine ⟨i,j,hash_protected_cut [b] x w y _ z s t (by simp [V0]) hw hy hz ?_ ?_ ?_ ?_ ?_ ?_⟩
+    refine ⟨i,j,hash_protected_cut [b] x w y _ z s t (by simp [V0]) hw hy hz ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩
     · simp [powWord,List.mem_append]
     · rcases hs with rfl | rfl | rfl <;> decide
     · rcases hs with rfl | rfl | rfl <;> decide
