@@ -2030,3 +2030,43 @@ Next: collect positive U/Q/F/S45 diagnostics, repair, prove
 S2/S3 exact yields (binary surplus decomposition, hash tail
 prefixing), then frame closure identities and coarse typing.
 Algorithm 3 still outstanding.
+
+## 09 phase 52 (2026-11-30 JST)
+
+Resumed at ee283e4. Main 66badcdb3defab5c4650aa86911dd5218526ed69
+is separate reverse-gap exploration, not changed here.
+CI #310 (46356570700 focused job 141641951485) reconfirmed
+the unconditional negative theorem's standard axiom list.
+WeakFCPPositiveU compiled, so seven of twelve exact
+yield equalities now compiled (S1,H,E,C,J,T,U); individual
+U equality axiom print pending aggregate audit, blocked by Q.
+#316 (46357059208 focused job 141643498144) likewise
+confirmed U compilation and negative audit success.
+#306 full Paper09.Audit step 34 passed; full library build
+step 35 still running at last check.
+
+Repairs from real logs:
+- Q #310/#316: explicit Balanced target, normalize nil,
+  preserve s,t by subst x instead of rcases ... rfl,
+  explicit RHS realization before leastClosed_closed,
+  replace broad simp_all termination tactic with simp_wf
+  and length arithmetic (67b36d6).
+- S45 #316: two list cons/empty append normalization
+  errors at lines 24 and 53 repaired (4e63ccd).
+- F still blocked by Q; no new F error known.
+
+New candidate proofs (pending CI):
+- WeakFCPPositiveSurplus (0f80249): generic nonterminal
+  prepending, favored-letter surplus prefix generation
+  using balanced Q and first-crossing decomposition,
+  S2/S3 specializations, arbitrary HashTail prefix via F.
+- WeakFCPPositiveS23 (4a035bc): shared V0 suffix generation
+  and both completeness inclusions S2 and S3. Soundness
+  inclusions remain; not exact yield equalities yet.
+- Positive audit imports S23 and adds four axiom checks
+  (7009da3).
+No new project axioms/placeholder proof tactics authored.
+No main/TeX changes or merge. Next: collect latest focused
+logs, fix Q/F/S45/Surplus/S23, prove S2/S3 soundness;
+then full exact grammar language, frame closure identities,
+coarse typing, Algorithm 3.
