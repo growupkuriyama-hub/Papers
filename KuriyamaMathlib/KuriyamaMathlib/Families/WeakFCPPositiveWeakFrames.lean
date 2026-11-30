@@ -98,7 +98,7 @@ theorem Lplus_L23_of_opposite {x : Word Letter} (hx : x∈Lplus)
   have hplain : Plain ([s,hash]++x++[t]) := by
     apply Lprime_plain
     rcases hc with h2 | h3
-    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h2))))
+    · exact Or.inl (Or.inl (Or.inl (Or.inr h2)))
     · exact Or.inl (Or.inl (Or.inr h3))
   have hxplain : Plain x := ((plain_append _ _).mp ((plain_append _ _).mp hplain).1).2
   have hL := (Lplus_plain_iff x hxplain).mp hx
