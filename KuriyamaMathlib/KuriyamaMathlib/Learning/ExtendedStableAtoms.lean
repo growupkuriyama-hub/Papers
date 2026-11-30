@@ -38,7 +38,10 @@ theorem finiteTarget_test_covers (D : Nat → Finset (Word α))
   apply Set.Subset.trans _ (extendedTestDomain_contains _ s r hr)
   intro x hx
   obtain ⟨p,q,hpq⟩ := hx
-  have hw : p++x++q∈F := hF.symm ▸ hpq
+  have hw : p++x++q∈F := by
+    change p++x++q∈(↑F : Set (Word α))
+    rw [hF]
+    exact hpq
   by_cases he : x=[]
   · subst x
     exact Finset.mem_insert_self _ _
