@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositivePercentFrames
 import KuriyamaMathlib.Families.WeakFCPPositiveExact
 import KuriyamaMathlib.Families.WeakFCPPositiveS23
 import KuriyamaMathlib.Families.WeakFCPPositiveS45
@@ -45,3 +46,9 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_yield
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_exact_yield
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_grammar_language
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.percent_suffix_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_closed
+#print axioms KuriyamaMathlib.WeakFCPWitness.T_frame_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_T_frame_identity
