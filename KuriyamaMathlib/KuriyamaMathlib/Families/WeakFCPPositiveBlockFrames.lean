@@ -144,8 +144,8 @@ theorem C_frame_iff (x : Word Letter) :
 theorem positive_H_frame_identity :
     exemplars Lplus (↑(positiveFrames H) : Set (Context Letter))=positiveYield H := by
   ext x
-  change (∀ C∈(↑(positiveFrames H) : Set (Context Letter)),
-    C.1++x++C.2∈Lplus) ↔ x∈positiveYield H
+  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames H) : Set (Context Letter)),
+    ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield H
   constructor
   · intro h
     exact (H_frame_iff x).mp (h ([a,hash,c],[d]) (by simp [positiveFrames]))
@@ -157,8 +157,8 @@ theorem positive_H_frame_identity :
 theorem positive_E_frame_identity :
     exemplars Lplus (↑(positiveFrames E) : Set (Context Letter))=positiveYield E := by
   ext x
-  change (∀ C∈(↑(positiveFrames E) : Set (Context Letter)),
-    C.1++x++C.2∈Lplus) ↔ x∈positiveYield E
+  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames E) : Set (Context Letter)),
+    ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield E
   constructor
   · intro h
     exact (E_frame_iff x).mp (h ([a,hash,c,d],[e]) (by simp [positiveFrames]))
@@ -170,8 +170,8 @@ theorem positive_E_frame_identity :
 theorem positive_C_frame_identity :
     exemplars Lplus (↑(positiveFrames C) : Set (Context Letter))=positiveYield C := by
   ext x
-  change (∀ C∈(↑(positiveFrames C) : Set (Context Letter)),
-    C.1++x++C.2∈Lplus) ↔ x∈positiveYield C
+  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames C) : Set (Context Letter)),
+    ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield C
   constructor
   · intro h
     exact (C_frame_iff x).mp (h ([b,hash,c],[d,e]) (by simp [positiveFrames]))
@@ -183,8 +183,8 @@ theorem positive_C_frame_identity :
 theorem positive_J_frame_identity :
     exemplars Lplus (↑(positiveFrames J) : Set (Context Letter))=positiveYield J := by
   ext x
-  change (∀ C∈(↑(positiveFrames J) : Set (Context Letter)),
-    C.1++x++C.2∈Lplus) ↔ x∈positiveYield J
+  change (∀ (ctx : Context Letter) ∈(↑(positiveFrames J) : Set (Context Letter)),
+    ctx.1++x++ctx.2∈Lplus) ↔ x∈positiveYield J
   constructor
   · intro h
     exact (J_frame_iff x).mp (h ([b,hash,d],[e]) (by simp [positiveFrames]))
