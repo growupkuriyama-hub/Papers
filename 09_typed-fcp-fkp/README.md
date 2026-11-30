@@ -84,6 +84,8 @@
 
 **2026-11-30 追記：一語の核に対する短い枠（R1+、命題 4.10）。** 逆向きの隔たりの探索（`research/REVERSE_GAP_EXPLORATION_2026-11-30.md`）から、ChatGPT の独立査読（`research/external_review_2026-11-30_chatgpt_R1/`）が提案した強い形 R1+ を収録した：有限言語 $L$ の SPP $(\{k_A\}\RL)_A$（$|k_A|\le\kappa$）について、$B=2|N|\rho\max(\kappa,1)$ 以下の長さの文脈だけで $\D_B(t)\Lc=\{t\}\RL$ がすべての語 $t$ で成り立つ。したがって $C_A=\D_B(k_A)$ が同じ SPP の枠の提示を与え、$\rho|N|\ell\le2(\rho|N|\max(\kappa,1))^2$。証明は最小の導出木での接頭辞・接尾辞の圧縮（非巡回の仮定は不要）、型付きは補題 3.6 で帰着。一語の核の範囲では隔たりは枠が勝つ向きにしか起こらない。無限言語では偽（KY2017 Prop. 2）。核が 2 語以上は未解決問題 7.4（`op:reverse`）。序論と結論に 1 文ずつ。英日とも。24 頁に収めるため、序論の学習の段落（詳細は表 1 に）と一般形の段落、結論の捕獲条件の再掲、命題 6.4 の後の重複した一文、注意 5.3・5.6 の括弧書きなどを詰め、参考文献を一段小さい字にした。定理・証明の内容の変更なし。検証：`tools/check_short_frames_exact.py`。記録：`research/REVIEW_RESPONSE_2026-11-30_R1.md`。英語版 24 頁（最終頁は参考文献のみ）。日本語版 PDF は未更新。
 
+**2026-11-30 追記（2）：PDF の自動ビルド。** `.github/workflows/publish-09-pdfs.yml` を追加した。main への push で `main.tex` または `japanese/main_JP.tex` が変わると、英語版（pdfLaTeX）と日本語版（LuaLaTeX）を GitHub Actions でビルドし、`main.pdf` と `japanese/main_JP.pdf` を main にコミットする（固定 URL）。毎日 03:37 JST に古い PDF がないかも確認し、手動実行（workflow_dispatch）もできる。以後、PDF は手元でコミットしなくてよい。
+
 ## 何の論文か
 
 #1 の固定有限半群型付け $s:\Sigma^+\to\mathsf S$（有限観測）のもとで、二つの量を調べる。
