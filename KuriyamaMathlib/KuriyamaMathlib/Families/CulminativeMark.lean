@@ -45,8 +45,8 @@ theorem Tree.one_mark_length_twice {n : Nat} (t : Tree n)
   | leaf => simp [Tree.markCount] at h
   | @unary n t ih =>
     change t.markCount+1=1 at h
-    rw [Tree.serialize,t.zero_mark_serialize (by omega),cleanWord_length]
-    simp only [List.length_append,List.length_singleton,pow_succ]
+    rw [Tree.serialize,t.zero_mark_serialize (by omega)]
+    simp only [List.length_append,List.length_singleton,cleanWord_length,pow_succ]
     have hp : 1≤2^n := Nat.one_le_pow _ _ (by decide)
     omega
   | @binary n l r ihl ihr =>
