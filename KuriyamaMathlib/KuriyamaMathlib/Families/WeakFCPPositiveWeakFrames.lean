@@ -223,4 +223,27 @@ theorem positive_S3_exemplars :
     · simpa using hh.1
     · exact hh.2
 
+
+theorem S2_closure_upper : closure Lplus L2 ⊆ L2∪J0 := by
+  intro x hx
+  rw [← positive_S2_exemplars]
+  intro ctx hc
+  apply hx ctx
+  intro w hw
+  have h : w∈exemplars Lplus (↑(positiveFrames S2) : Set (Context Letter)) := by
+    rw [positive_S2_exemplars]
+    exact Or.inl hw
+  exact h ctx hc
+
+theorem S3_closure_upper : closure Lplus L3 ⊆ L3∪J0 := by
+  intro x hx
+  rw [← positive_S3_exemplars]
+  intro ctx hc
+  apply hx ctx
+  intro w hw
+  have h : w∈exemplars Lplus (↑(positiveFrames S3) : Set (Context Letter)) := by
+    rw [positive_S3_exemplars]
+    exact Or.inl hw
+  exact h ctx hc
+
 end KuriyamaMathlib.WeakFCPWitness
