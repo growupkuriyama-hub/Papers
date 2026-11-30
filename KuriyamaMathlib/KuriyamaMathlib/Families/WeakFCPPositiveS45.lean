@@ -21,7 +21,7 @@ theorem positive_S45_L4_base (z : Word Letter) (hz : z∈V0) (k : Nat) :
     exact ⟨_,rfl,⟨z,_,rfl,hT,⟨powWord c k,[percent],rfl,hC,⟨[],rfl,rfl⟩⟩⟩⟩
   have h := leastClosed_closed positiveRules S45
     ⟨_,by simp [positiveRules,positiveRhs],hr⟩
-  simpa only [List.append_assoc,List.singleton_append] using h
+  simpa only [List.append_assoc,List.singleton_append,List.cons_append,List.nil_append] using h
 
 theorem positive_S45_L5_base (z : Word Letter) (hz : z∈V0)
     (i j k : Nat) (hne : j≠k) :
@@ -50,7 +50,7 @@ theorem positive_S45_prefix (v x : Word Letter) (hv : v∈V)
     have hr : positiveRules S45 (wrapRhs S45 [s] []) := by
       rcases hs with rfl | rfl | rfl <;> simp [positiveRules,positiveRhs]
     have h := derive_wrap positiveRules S45 S45 [s] [] _ hr (ih hv')
-    simpa only [List.singleton_append,List.append_nil,List.cons_append] using h
+    simpa only [List.singleton_append,List.append_nil,List.cons_append,List.nil_append] using h
 
 theorem positive_S45_suffix (x : Word Letter)
     (hx : x∈LeastClosedLanguage positiveRules S45) (l : Nat) :
