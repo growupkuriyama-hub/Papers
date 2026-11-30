@@ -2605,3 +2605,38 @@ All new candidates pending CI. Remaining actual run verification,
 normalization, Theorem 8 applicability and d-dagger-prime length
 consequence. No new project axioms/placeholders, main/manuscript
 edits or PR merge.
+
+## 09 phase 69 (2026-11-30 JST)
+
+Resumed 3d977dd. #397 (46434622715, focused 141903163252)
+compiled ExtendedQueryRepresentatives, ExtendedExpressions,
+ExtendedStageRefutation and ExtendedStableAtoms (fixed-reset
+stable atom stage bound). Existing library build SUCCESS.
+ExtendedMarkedPresentation had wordProduct witness order,
+Bool false branch simplification and Nat.add_assoc errors;
+repaired 7737967. ExtendedRun had let-bound N membership
+cast error; repaired 3a8b5c5. #399 46439028790 pending.
+Current TeX blob 2204a7609a9ad6956ffd6718b1c0a94713041612
+Algorithm 3 paragraph rechecked; unchanged relevant claims.
+
+New ExtendedNormalizedAtoms (b7a7478,37d4381,d7c9359):
+- minimum tree word length uniquely attained by unaryWord;
+  TreeSlot prefix length lower bound n-i; equality implies
+  only opening letters. Uniform unary prefix fixes suffix;
+  uniform binary prefix forces minimum suffix from shortest
+  unary siblings, equality gives exact suffix.
+- exact_quotient_slot from cleanWord i and verified locate_slot.
+- shortSpineWord (binary left spine with unary right siblings),
+  exact length (n+1)^2, membership M_n for n>=2,
+  shortBinaryFrame occurrences for every MarkNT;
+  exact quotient fullLanguage i for i<n, n>=2.
+- explicit length-first word order and lexicographic pair order;
+  unaryFrame_normal_min and binaryFrame_normal_min for the
+  respective order of opening letters. Minimality excludes
+  any smaller context with same fullLanguage i quotient.
+  Root quotient M_n separately needs trivial empty context.
+  Need integrate normalized atom labels, prove equivalence to
+  canonical representative under strict total well-founded order,
+  allowed op/rank checks, and Theorem 8/d-dagger-prime bridge.
+New 13 axiom audit checks c69b671; all new scripts pending CI.
+No new project axioms/placeholders or main/manuscript edits.
