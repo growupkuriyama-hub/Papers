@@ -29,14 +29,14 @@ theorem hasUnaryExpr_denote (L : Set (Word Letter)) :
     (denote L allExpr) ↔ unaryOpen∈w
   rw [allExpr_denote]
   constructor
-  · rintro ⟨v,q,hv,hq,rfl⟩
-    obtain ⟨p,x,hp,hx,rfl⟩ := hv
+  · rintro ⟨v,hv,q,hq,rfl⟩
+    obtain ⟨p,hp,x,hx,rfl⟩ := hv
     have he : x=[unaryOpen] := hx
     subst x
     simp
   · intro h
     obtain ⟨p,q,he⟩ := List.append_of_mem h
-    exact ⟨p++[unaryOpen],q,⟨p,[unaryOpen],by simp,by simp,rfl⟩,by simp,
+    exact ⟨p++[unaryOpen],⟨p,by simp,[unaryOpen],by simp,rfl⟩,q,by simp,
       by simpa only [List.append_assoc,List.singleton_append] using he⟩
 
 theorem markedExpr_count {n : Nat} (A : MarkNT n) :
@@ -60,7 +60,7 @@ theorem markedExpr_denote (k : Nat) (A : MarkNT (k+1)) :
     have hd : k+1-markLevel A=d+1 := by dsimp [d]; omega
     have hf := deletedLanguage_inner_frame (markLevel A) d
     rw [he] at hf
-    simpa only [markedExpr,hb,if_false,denote,contextQuotient,hd] using hf
+    simpa only [markedExpr,hb,Bool.false_eq_true,if_false,denote,contextQuotient,hd] using hf
   | true =>
     simp only [markedExpr,hb,if_true,denote]
     change contextQuotient (deletedLanguage (k+1)) (unaryFrame (k+1-markLevel A)) ∩
@@ -98,7 +98,7 @@ theorem unaryWrap_unaryWord (i d : Nat) :
     unaryWrap d (unaryWord i)=unaryWord (i+d) := by
   induction d with
   | zero => rfl
-  | succ d ih => rw [unaryWrap,ih,unaryWord_succ]
+  | succ d ih => rw [unaryWrap,ih,show i+(d+1)=i+d+1 by omega,unaryWord_succ]
 
 theorem unaryFrame_occurs_unaryWord (i n : Nat) (hi : i≤n) :
     unaryFrame (n-i)∈ContextsOf ({unaryWord n} : Set (Word Letter)) := by
