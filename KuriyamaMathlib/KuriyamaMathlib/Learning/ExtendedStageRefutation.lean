@@ -14,8 +14,8 @@ def ExtendedCandidate (labels : Set N) (r s : Nat)
     (A : N) (rhs : List (MixedSymbol N α)) : Prop :=
   A∈labels ∧ (∀ B, Sum.inl B∈rhs → B∈labels) ∧
     ∃ parts : List (Word α × N), ∃ last : Word α,
-      parts.length≤r ∧ rhs=tupleRhs parts last ∧
-      ∀ w∈terminalBlocks parts last, w.length≤s
+      parts.length ≤ r ∧ rhs=tupleRhs parts last ∧
+      ∀ w∈terminalBlocks parts last, w.length ≤ s
 
 def ExtendedStageRules (labels : Set N) (E : Set (Word α))
     (X : N → Set (Word α)) (r s : Nat) : MixedRules N α :=
@@ -44,7 +44,7 @@ def extendedBinaryRhs (B : N) : List (MixedSymbol N Letter) :=
   [Sum.inr binaryOpen,Sum.inl B,Sum.inl B,Sum.inr binaryClose]
 
 theorem extendedBinary_candidate (labels : Set N) (r s : Nat) (A B : N)
-    (hr : 2≤r) (hs : 1≤s) (hA : A∈labels) (hB : B∈labels) :
+    (hr : 2 ≤ r) (hs : 1 ≤ s) (hA : A∈labels) (hB : B∈labels) :
     ExtendedCandidate labels r s A (extendedBinaryRhs B) := by
   refine ⟨hA,?_,⟨[([binaryOpen],B),([],B)],[binaryClose],hr,rfl,?_⟩⟩
   · intro C hC
@@ -58,12 +58,12 @@ theorem extendedBinary_candidate (labels : Set N) (r s : Nat) (A B : N)
 other available operations in the expression grammar. -/
 theorem extended_stage_data_bound (D : Finset (Word Letter))
     (labels : Set N) (X : N → Set (Word Letter)) (A B : N)
-    (n r s : Nat) (hr : 2≤r) (hs : 1≤s)
+    (n r s : Nat) (hr : 2 ≤ r) (hs : 1 ≤ s)
     (hA : A∈labels) (hB : B∈labels)
     (hXA : X A=deletedLanguage (n+1)) (hXB : X B=fullLanguage n)
     (hclosed : GrammarClosed
       (ExtendedStageRules labels (↑(allSampleFactors D)) X r s) X) :
-    ∃ w∈D, 3*2^n-2≤w.length ∧ ∃ p q, w=p++cleanWord n++q := by
+    ∃ w∈D, 3*2^n-2 ≤ w.length ∧ ∃ p q, w=p++cleanWord n++q := by
   have hc := extendedBinary_candidate labels r s A B hr hs hA hB
   apply dual_untyped_data_of_rejection D n
   by_contra hnone
