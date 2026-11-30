@@ -2105,3 +2105,37 @@ Next: collect latest focused logs, fix strong induction,
 F/S45/Surplus/S23Sound/Exact as necessary, verify all
 axiom lists, then frame closure identities, coarse typing
 and final positive weak-FCP theorem. Algorithm 3 remains.
+
+## 09 phase 54 (2026-11-30 JST)
+
+Resumed at 0bf807b. Main unchanged at 66badcd.
+CI #322 (46358063419, focused job 141646695860) confirmed
+negative audits and compiled WeakFCPPositiveS45 after the
+two normalization fixes, as well as the prior U module.
+Thus eight of twelve exact yield equality scripts have
+compiled: S1,H,E,C,J,T,U,S45. Q errors in that snapshot
+are the earlier termination errors, before phase 53
+strong induction rewrite; F/S23 blocked. Full-green
+baseline #306 remains. #327 (46358691167) is still in
+progress at last check, testing the phase 53 rewrite.
+No new actual Q error available yet.
+
+Re-read current TeX appendix, lines 1729–1825, in
+particular strong nonterminal frame identities and the
+nullable S2/S3 and typed refinement obligations.
+New candidate module WeakFCPPositivePercentFrames:
+- 81bdc12: excludes f from L123 and L1at; isolates
+  f/percent branch, proves removal of a trailing f
+  and exact singleton-frame S45 identity and closure.
+- e03e34d: exact T frame iff dollar x a percent belongs
+  to Lplus iff x in V0, by first-dollar cut and trailing
+  percent/a constraints. Explicit reverse cancellation.
+- 8844fd7: five additional axiom checks in positive audit.
+Both frame identities use exact infinite-language
+definitions, not a bounded enumeration. Pending CI.
+No new project axioms/placeholder proof tactics authored.
+No changes to main/manuscript or PR merge.
+Next: collect #327/newer diagnostics for Q, F, S23,
+Exact; repair new frame proofs if needed. Finish U,
+Q/F/H/E/C/J strong identities, S1/S2/S3 weak closure
+identities, coarse product typing and Algorithm 3.
