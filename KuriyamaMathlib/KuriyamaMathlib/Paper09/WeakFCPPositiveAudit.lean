@@ -111,3 +111,8 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.S3_frames_nonempty
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_closure_identity
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_closure_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.same_binary_mirror_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S1_exemplars
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S1_closure_identity
