@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.ExtendedLearnerAudit
 import KuriyamaMathlib.Paper09.WeakFCPPositiveAudit
 import KuriyamaMathlib.Paper09.PurePrefixSpineAudit
 import KuriyamaMathlib.Paper09.MirrorSpineAudit
@@ -292,3 +293,11 @@ Only the following components are represented, not the entire paper. -/
 
 #print axioms KuriyamaMathlib.WeakFCPWitness.KYCategoryWitness_of_mirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_not_typed_of_mirror
+
+/-! Algorithm 3 specialization: verified in focused CI #421.
+The published general Theorems 7/8 and (d-dagger-prime) cardinality
+statement remain external source results. -/
+#check KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional
+#check KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound
