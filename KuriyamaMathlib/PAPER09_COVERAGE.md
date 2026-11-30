@@ -27,7 +27,7 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | thm:general-lower | general_kernel_lower_bound | Audited core |
 | thm:deletion | BD.deleted_kernel_lower_bound; BD.deleted_typed_kernel_lower_bound | Audited core |
 | prop:culminative | BD.oneMarkLanguage_iff; BD.oneMarkLanguage_length_lower; BD.oneMarkLanguage_minimum | Phase 77/78 candidates: oneMark_kernel_lower, oneMark_typed_kernel_lower, oneMark_typed_frame_lower; CI pending; phase 79 candidates oneMarkRules_yield, oneMarkRules_initial_language, oneMarkProductions_card, oneMarkRules_rhs_attained; phase 80 candidates oneMarkRules_strong_frame, oneMarkRules_strong_kernel, oneMarkFrame_length, oneMarkKernelWord_max_attained, oneMark_untyped_frame_lower; CI pending; core mark count and minimum-word general bounds compiled #440 |
-| prop:one-kernel | related prefix/minimal derivation tools in general kernel lower bound | NOT yet located as an audited theorem; arbitrary context shortening with both sides and separator preservation remain |
+| prop:one-kernel | ContextExpands; compress_rhs_singleton; compress_prefix_spine; singleton_prefix_compression; singleton_prefix_separator | Phase 81 candidates, CI pending; suffix compression and two-sided bounded-frame theorem remain |
 | lem:rec-kernel | rec_kernel_spp; fullRec_kernel_spp; sampleFactors_card | Audited core; verify exact statement/count packaging |
 | cor:rec-data | BD.rec_data_lower_bound; BD.fullRec_data_lower_bound; BD.rec_characteristic_lower_bound | Audited core |
 | cor:primal-data | BD.primal_convergence_sharp_bound | Audited sharp bound; compare final root-form corollary |
