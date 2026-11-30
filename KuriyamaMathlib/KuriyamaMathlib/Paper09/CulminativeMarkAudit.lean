@@ -1,0 +1,8 @@
+import KuriyamaMathlib.Families.CulminativeMark
+
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.markCount_serialize
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.zero_mark_serialize
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.one_mark_length_twice
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_length_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_minimum
