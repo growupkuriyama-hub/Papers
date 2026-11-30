@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveS45
 import KuriyamaMathlib.Families.WeakFCPPositiveF
 import KuriyamaMathlib.Families.WeakFCPPositiveQ
 import KuriyamaMathlib.Families.WeakFCPPositiveU
@@ -29,3 +30,6 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_F_complete
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_F_yield
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_complete
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_yield
