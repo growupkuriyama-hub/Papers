@@ -2353,3 +2353,35 @@ not CI verified; remaining weak identities and nullable
 Claim pending. Next collect #363/latest focused CI,
 repair and audit final theorem, check exact statement
 against current manuscript, then Algorithm 3.
+
+## 09 phase 61 (2026-11-30 JST)
+
+Resumed at bb3813d; main 1a202bc, manuscript blob
+526be234995632711e202c9bfdd5114926e0b2a4 checked against
+prop:weak-not-preserved. Full-green baseline remains
+#356 b39d265 (nine strong identities, all yields,
+negative theorem and intermediate weak inclusions).
+#366 (46403540818, focused 141795883481, full
+141795883070) failed at one MirrorFrames normalization
+error: simp had already stripped the two leading letters.
+Fixed by using the resulting tail equality directly
+(a650f87). NullableCuts now imports WeakFrames rather than
+MirrorFrames (8bcb90c); NullableClaim imports both
+(55a1ee4), allowing independent checks of the cut lemmas.
+#367 46408435575 and #368 46408521731 still running at
+last observation.
+
+Current manuscript (a) includes untyped weak FCP as well
+as coarse typed membership, and the corollary asserts
+class noninclusion for each k>=2. Added candidate
+strong_exemplars_closed, positive_all_closure_identity,
+weakFCP_untyped, weakFCP_coarse_typed_of_ge_two,
+weakFCP_nonmonotone_full (4fb104c); audit added all
+five (f1db992). These are not yet CI verified.
+No claim made for k=1 class noninclusion.
+No new project axioms or placeholder proofs authored,
+no manuscript/main change or merge of PR #186.
+Next: recover CI #367/#368/newer, repair NullableCuts,
+NullableClaim, Typed as needed; final audit of both
+untyped and typed endpoints and explicit noninclusion.
+Algorithm 3 not started.
