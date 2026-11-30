@@ -1916,3 +1916,43 @@ merge of PR #186. Next: obtain focused job logs, fix
 actual negative and positive errors, check axiom lists.
 Finish all actual yield equalities, frame closure identities,
 coarse product typing, Algorithm 3.
+
+## 09 phase 49 (2026-11-30 JST)
+
+Resumed at 2f9b1ab. Main 6a935920600fcd1b0ad3e06186f880842b036117
+records separate reverse-gap exploration (Lemma S).
+CI #300 (46298868629; focused job 141458945901) completed:
+positive witness audit succeeded, all eleven axiom lists inspected,
+using only propext, Quot.sound, and (finite presentation)
+Classical.choice. Exact yields S1, H, E, C, J and generic
+uniform_wrap_yield verified, as well as finite rule presentation,
+frame cardinality and union of intended initial languages.
+This is five of twelve exact yield equalities, NOT the full
+positive witness or its closure proof.
+
+Negative #300 built WeakFCPContextExclusion and
+WeakFCPNestedMirror, including ky_loop_witness. Two distinct
+remaining source errors:
+- CategoryCore line 177, trim_diagonal_completion returns a
+  fixed i, while CategoryShape asks for existential i.
+  Repackaged witness (2540dff).
+- Imbalance line 97, parser ambiguity at 0<i →.
+  Explicit Nat binders and spaced comparison (2925d27).
+  Later lines in this proof were blocked by the parser error.
+Both fixes pending CI #301 (46349064059).
+No unconditional negative theorem axiom audit yet.
+Last fully green baseline remains #243.
+
+Positive additions pending CI:
+- WeakFCPPositiveT (13cdda9): exact T=V0 by closed family
+  and reverse-list induction.
+- WeakFCPPositiveU (9472245): completeness of U using
+  E e T and T c C bases and induction on simultaneous
+  e/c exponent, preserving inequality. Soundness still needed.
+- WeakFCPPositiveAudit (9bb4868): four additional axiom checks.
+No new project axioms or placeholder proofs authored.
+No changes to main or manuscript; no merge of PR #186.
+Next: obtain focused job #301/newer error logs and repair
+negative chain; finish U soundness, Q balanced decomposition,
+F, S2, S3, S45 exact yields, frame closure identities,
+coarse typing, Algorithm 3.
