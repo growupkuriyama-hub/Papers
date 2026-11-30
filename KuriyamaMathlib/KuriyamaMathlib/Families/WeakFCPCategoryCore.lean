@@ -174,6 +174,7 @@ theorem category_shape_of_imbalance {N : Type*} (R : MixedRules N Letter)
         protected_count _ v z e hp hz (by decide) (by decide) (by decide)]
       exact hcount
     obtain ⟨u,hu,t,ht,i,he⟩ := L2_diagonal_of_counts h2 hcountA
-    exact Or.inr (trim_diagonal_completion _ v z u t i hp hz hu ht he)
+    obtain ⟨u',hu',z',hz',he'⟩ := trim_diagonal_completion _ v z u t i hp hz hu ht he
+    exact Or.inr ⟨u',hu',z',hz',i,he'⟩
 
 end KuriyamaMathlib.WeakFCPWitness
