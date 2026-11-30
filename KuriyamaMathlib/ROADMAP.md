@@ -2545,3 +2545,34 @@ reset grammar coverage, then connect to stable atom lower bound. Need
 prove literal/segmented reset coverage for bounded terminal blocks;
 finite target instance and short normalized atom-cover datum remain.
 No manuscript/main edits or PR merge. No new axioms or placeholder proofs.
+
+## 09 phase 67 (2026-11-30 JST)
+
+Resumed a82d75d. #388 (46425931953, focused 141872747689)
+compiled ExtendedQueryRepresentatives and ExtendedExpressions;
+existing full build SUCCESS. Remaining StageRefutation error:
+implicit word argument in closed_iff_rules, fixed 1f4bea4.
+Rechecked Kanazawa 2023 pp.12-15 (PDF text, p13 screenshot
+cache miss). Important: reset coverage of all data is not
+guaranteed for arbitrary bounded-block grammar. Rather than
+assume reset coverage, use monotonicity of reset samples
+and J, hence retain a context yielding the desired quotient
+at every later stage. At full factor coverage and stable
+nonterminal set, the corresponding exact atom occurs at i.
+ExtendedRun now defines actual stage rules/labels and
+ExtendedStabilizes, reset/context monotonicity, and the
+candidate extended_run_data_bound (023fc3b). This avoids
+assuming fixed J, correctness of stable grammar, or desired
+atom existence. Restricted run alphabet to Type (universe
+zero) to match existing stage-refutation interface.
+Explicit fullWords recursion over unary/binary root choices,
+fullWords_spec, deletedWords_finite and
+extended_run_data_bound_finite (67db273): removes finiteness
+premise from the concrete run theorem. Audit six new checks
+(4449f27). All new proof scripts pending CI.
+#389 46429581205 pending. Remaining: compile/audit actual
+run theorem, short datum covering normalized atoms and
+applicability of Theorem 8 and d-dagger-prime. No claim
+of unconditional convergence or full Algorithm 3 verification.
+No manuscript/main changes, no new project axioms or placeholders,
+no PR merge.
