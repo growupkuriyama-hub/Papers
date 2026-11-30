@@ -2205,3 +2205,41 @@ No new project axioms or placeholder proofs authored.
 No changes to main/manuscript or merge of PR #186.
 Next: collect #335 and newer focused CI, fix diagnostics
 on BlockCuts/BlockFrames and prove Q/F frame identities.
+
+## 09 phase 57 (2026-11-30 JST)
+
+Resumed at f0811bf. Main 9763fce refreshed 09 PDFs;
+no main or manuscript change by this phase.
+CI #335 (46387838597, focused 141742550025, full build
+141742550455) both jobs SUCCESS. New full-green baseline
+b1415d6f3b62b19b4e55024e95967b78ae5511cd.
+U frame identity and all four NonemptyRefinement lemmas
+axiom-audited: standard axioms only (weak_frame_nonemptyPart
+axiom-free). All twelve exact yields and negative direction
+remain verified. Three of twelve frame identities verified.
+#340 (46388314708 focused 141744128594) reported only
+two BlockCuts prefix normalization errors at 103,124;
+fixed via definitional equality (29c41cd); #341
+(46391426444) pending. BlockFrames not yet tested.
+
+New candidate proofs (pending CI):
+- WeakFCPPositiveBinaryFrames (1b87f31,c0d923f): exact
+  cd suffix test for first-block GE, and sde suffix test
+  for first-block LE with s in {a,b,hash}; excludes
+  incorrect branch via protected final cuts, recovers V
+  prefix and count inequality; first-block extraction
+  at hash or binary-only prefix.
+- WeakFCPPositiveQFFrames (3176586): exact Q and F
+  two-frame identities. Q excludes interior hash by
+  opposite inequalities after extra leading a, F forces
+  interior hash by extra trailing a; both require
+  equality of counts of the first block.
+- Positive audit expanded (2ea9ae1) by eight checks.
+All nine strong identities now have proof scripts:
+T,U,S45 verified, H,E,C,J,Q,F pending CI.
+Remaining S1,S2,S3 weak identities, nullable-context
+claim, coarse product refinement, Algorithm 3.
+No new project axioms or placeholder proofs authored,
+no merge of PR #186.
+Next: collect #341/newer CI, repair block/binary/QF
+proofs, then weak frame closure identities.
