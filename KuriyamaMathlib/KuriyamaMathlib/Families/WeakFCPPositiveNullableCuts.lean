@@ -26,7 +26,7 @@ theorem protected_hash_prefix (p v rest mid : Word Letter)
     have hpos : 0<u.length := by
       by_contra hn
       exact hun (List.length_eq_zero_iff.mp (by omega))
-    obtain ⟨z,hz,_⟩ := append_suffix_compare hu (by simpa using hpos : ([hash] : Word Letter).length≤u.length)
+    obtain ⟨z,hz,_⟩ := append_suffix_compare hu (by simp only [List.length_singleton]; omega : ([hash] : Word Letter).length≤u.length)
     have hh : hash∈mid := by rw [hr,hz]; simp
     exact False.elim (hm hh)
 
@@ -57,7 +57,9 @@ theorem protected_run_first_cut (s t : Letter) (n m : Nat)
   | succ n ih =>
     cases m with
     | zero =>
-      have hh : s∈y := by rw [← he]; simp [powWord,List.replicate_succ]
+      have hh : s∈y := by
+        have he' : powWord s (n+1)++(t::x)=y := he
+        rw [← he']; simp [powWord,List.replicate_succ]
       exact False.elim (hy hh)
     | succ m =>
       have hh : s::(powWord s n++t::x)=s::(powWord s m++y) := he
@@ -81,7 +83,7 @@ theorem L23_probe_cut (p q : Word Letter) (n t : Nat) (hn : 0<n)
     have hp : p∈V := V_left_of_append (hv' ▸ hv)
     have hcore : powWord c 1++(powWord d n++powWord e t++a::q)=
         powWord c i++(powWord d j++powWord e k++z) := by
-      simpa only [List.append_assoc] using hmid.symm
+      simpa only [List.append_assoc,powWord,List.replicate_succ,List.replicate_zero,List.cons_append,List.nil_append] using hmid.symm
     obtain ⟨r,hr⟩ : ∃ r, n=r+1 := ⟨n-1,by omega⟩
     subst n
     have hc : c∉powWord d j++powWord e k++z := by
@@ -159,7 +161,7 @@ theorem L5_probe_cut (p q : Word Letter) (n t : Nat) (hn : 0<n)
         protected_run_first_cut d a n 1 q (powWord e j++z++percentTail k l) (by decide) hD
           (by simpa only [powWord,List.replicate_zero,List.nil_append,List.append_assoc] using hd)
     | succ t =>
-      simpa only [List.append_assoc] using
+      simpa only [List.append_assoc,powWord,List.replicate_succ,List.cons_append,List.nil_append] using
         protected_run_first_cut d e n 1 (powWord e t++a::q)
           (powWord e j++z++percentTail k l) (by decide) hD
           (by simpa only [powWord,List.replicate_succ,List.cons_append,List.append_assoc] using hd)
