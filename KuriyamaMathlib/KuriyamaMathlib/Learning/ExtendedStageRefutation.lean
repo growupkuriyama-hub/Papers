@@ -8,7 +8,7 @@ Expression enumeration and the reset recurrence remain separate. -/
 namespace KuriyamaMathlib
 open LeanCfgProject.TCS1
 universe u v
-variable {α : Type u} {N : Type v}
+variable {α : Type u} {N : Type}
 
 def ExtendedCandidate (labels : Set N) (r s : Nat)
     (A : N) (rhs : List (MixedSymbol N α)) : Prop :=
