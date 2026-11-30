@@ -19,7 +19,7 @@ theorem extended_short_start_long_additional_strict_order
     (hempty : ExtendedOp.empty ∈ Γ) (hconcat : ExtendedOp.concat ∈ Γ)
     (hletter : ExtendedOp.letter unaryOpen ∈ Γ)
     (b r s : Nat) (hb : 8 ≤ b) (hr : 2 ≤ r) (hs : 1 ≤ s) :
-    ∃ (binaryFirst : Bool) (d : Word Letter), d∈deletedLanguage (n+1), d.length≤(n+2)^2 ∧
+    ∃ (binaryFirst : Bool) (d : Word Letter), d∈deletedLanguage (n+1) ∧ d.length≤(n+2)^2 ∧
       (if binaryFirst then ¬ lt unaryOpen binaryOpen else ¬ lt binaryOpen unaryOpen) ∧
       SoundPrefixedPoint (markRules (n+1)) {markedStart n}
         (fun A => denote (deletedLanguage (n+1)) (sourceMarkedExpr binaryFirst n A)) ∧
