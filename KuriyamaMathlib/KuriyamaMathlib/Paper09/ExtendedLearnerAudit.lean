@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Learning.ExtendedAdditionalData
 import KuriyamaMathlib.Learning.ExtendedTheorem8Interface
 import KuriyamaMathlib.Learning.ExtendedNormalizedSPP
 import KuriyamaMathlib.Learning.ExtendedNormalizedAtoms
@@ -81,3 +82,7 @@ formalization tasks. -/
 #print axioms KuriyamaMathlib.BracketedDoubling.sourceMarkedExpr_denote
 #print axioms KuriyamaMathlib.BracketedDoubling.sourceMarkedExpr_spp
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_theorem8_hypotheses
+
+#print axioms KuriyamaMathlib.BracketedDoubling.quadratic_lt_exponential_data
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound
