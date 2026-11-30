@@ -2490,3 +2490,42 @@ root/child atom availability via Q, complete stage/run bound,
 small normalized atom-cover word and applicability of Thm 8/
 d-dagger-prime. Not claiming Algorithm 3 verified yet.
 No main/manuscript edits or PR merge.
+
+## 09 phase 65 (2026-11-30 JST)
+
+CI #375 (46417780282) both jobs SUCCESS, full job
+141844776939, focused 141844777293, commit 7da026a.
+Full library green including completed weak FCP
+nonmonotonicity theorem and textual guard.
+#379 (46419728732, focused 141851474875) compiled
+ExtendedQueryRepresentatives; ExtendedStageRefutation
+failed at parser token collision around unspaced <=s
+(Unicode). Spaced the bounded comparisons (04904df);
+fresh CI pending.
+
+Reopened author manuscript WoLLIC 2023 PDF pp.8,11-13:
+exact guard is atom; inter with guarded LEFT operand;
+union with both guarded. Operations include zero-ary
+empty, epsilon and letter constants. Atom uses zero
+operation symbols. PDF text available, screenshot
+requests failed (cache miss). New candidates:
+- ExtendedExpressions (fe1255f): full extended regular
+  expression syntax, denotation, operation-symbol count,
+  allowed operation set, guarded labels, factor containment,
+  exact stable atom availability from stable label set
+  (not requiring stability of Q separately).
+- ExtendedStableAtoms (9a0713b): finite monotone sample
+  exhaustion, finite-target factor coverage of bounded
+  test domain; fixed-reset stable expression-stage data
+  lower bound using existing root_context_of_sample,
+  stable_atom_exact, guarded factor containment and local
+  refutation. No explicit premise of availability of
+  desired root/child denotation in the statement.
+- ExtendedLearnerAudit expanded by seven checks (765c206).
+All new candidates pending CI. Remaining actual run
+recurrence and fixed J/nonempty reset proof, finite
+target instance, exact initial atom and reset coverage,
+convergence/applicability, normalized atom-cover short
+word and d-dagger-prime conclusion. No claim of full
+Algorithm 3 verification. No main/manuscript edits,
+new project axioms or placeholder proofs, no PR merge.
