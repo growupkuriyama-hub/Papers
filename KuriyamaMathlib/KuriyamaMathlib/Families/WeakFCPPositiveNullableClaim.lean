@@ -51,6 +51,7 @@ theorem S2_nonempty_frame_shape (ctx : Context Letter)
     have hk : ctx.2.count c=k := by
       rw [he]
       simp [percentTail,List.count_append,powWord,V0_count_zero hz c (by decide) (by decide)]
+      exact pow_count_other c f (by decide) l
     exact False.elim (hne hk)
 
 theorem S3_nonempty_frame_shape (ctx : Context Letter)
