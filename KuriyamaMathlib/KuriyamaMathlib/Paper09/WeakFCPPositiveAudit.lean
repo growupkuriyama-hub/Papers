@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveS23
 import KuriyamaMathlib.Families.WeakFCPPositiveS45
 import KuriyamaMathlib.Families.WeakFCPPositiveF
 import KuriyamaMathlib.Families.WeakFCPPositiveQ
@@ -33,3 +34,8 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_complete
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_yield
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_surplus_prefix
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_hash_prefix
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_complete
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_complete
