@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveQ
 import KuriyamaMathlib.Families.WeakFCPPositiveU
 import KuriyamaMathlib.Families.WeakFCPPositiveBlocks
 import KuriyamaMathlib.Families.WeakFCPPositiveMirror
@@ -19,3 +20,8 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_left_base
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_right_base
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_complete
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.binary_first_crossing
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_Q_sound
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_Q_yield
