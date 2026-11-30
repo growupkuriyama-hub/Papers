@@ -76,4 +76,91 @@ theorem positive_S45_complete : positiveYield S45 ⊆ LeastClosedLanguage positi
       (positive_S45_prefix v _ hv (positive_S45_L5_base z hz i j k hne)) l
     simpa only [List.append_assoc] using h
 
+
+def percentFamily (A : PositiveNT) : Set (Word Letter) :=
+  if A=S45 then positiveYield S45 else LeastClosedLanguage positiveRules A
+
+theorem percentFamily_subset (A : PositiveNT) :
+    percentFamily A ⊆ LeastClosedLanguage positiveRules A := by
+  by_cases h : A=S45
+  · subst A
+    simpa [percentFamily] using positive_S45_complete
+  · simp [percentFamily,h]
+
+theorem percent_prefix_mem (s : Letter) (hs : s=a ∨ s=b ∨ s=hash)
+    {x : Word Letter} (hx : x∈L4∪L5) : [s]++x∈L4∪L5 := by
+  have hs' : [s]∈V := by
+    intro t ht
+    have he : t=s := by simpa using ht
+    rwa [he]
+  rcases hx with h | h
+  · obtain ⟨v,hv,z,hz,k,l,rfl⟩ := h
+    exact Or.inl ⟨[s]++v,V_append _ _ hs' hv,z,hz,k,l,by simp only [List.append_assoc]⟩
+  · obtain ⟨v,hv,z,hz,i,j,k,l,hne,rfl⟩ := h
+    exact Or.inr ⟨[s]++v,V_append _ _ hs' hv,z,hz,i,j,k,l,hne,by simp only [List.append_assoc]⟩
+
+theorem percent_suffix_mem {x : Word Letter} (hx : x∈L4∪L5) : x++[f]∈L4∪L5 := by
+  rcases hx with h | h
+  · obtain ⟨v,hv,z,hz,k,l,rfl⟩ := h
+    exact Or.inl ⟨v,hv,z,hz,k,l+1,by rw [powWord_snoc]; simp only [List.append_assoc]⟩
+  · obtain ⟨v,hv,z,hz,i,j,k,l,hne,rfl⟩ := h
+    exact Or.inr ⟨v,hv,z,hz,i,j,k,l+1,hne,by rw [powWord_snoc]; simp only [List.append_assoc]⟩
+
+theorem percentFamily_closed : GrammarClosed positiveRules percentFamily := by
+  apply (closed_iff_rules _ _).mpr
+  intro A rhs hr w hw
+  by_cases hA : A=S45
+  · subst A
+    change rhs∈positiveRhs S45 at hr
+    simp only [positiveRhs,Finset.mem_insert,Finset.mem_singleton] at hr
+    change w∈percentFamily S45
+    simp only [percentFamily,if_pos rfl]
+    change w∈L4∪L5
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl
+    · obtain ⟨v,rfl,hv⟩ := hw
+      obtain ⟨z,y,rfl,hz,hy⟩ := hv
+      obtain ⟨p,t,rfl,hp,ht⟩ := hy
+      obtain ⟨q,rfl,hq⟩ := ht
+      have hq' : q=[] := hq
+      subst q
+      have hz' := percentFamily_subset T hz
+      have hp' := percentFamily_subset C hp
+      rw [positive_T_yield] at hz'
+      rw [positive_C_yield] at hp'
+      obtain ⟨k,rfl⟩ := hp'
+      exact Or.inl ⟨[],by simp [V],z,hz',k,0,by simp [powWord,List.append_assoc]⟩
+    · obtain ⟨p,y,rfl,hp,hy⟩ := hw
+      obtain ⟨v,t,rfl,hv,ht⟩ := hy
+      obtain ⟨q,rfl,hq⟩ := ht
+      have hq' : q=[] := hq
+      subst q
+      have hp' := percentFamily_subset H hp
+      have hv' := percentFamily_subset U hv
+      rw [positive_H_yield] at hp'
+      rw [positive_U_yield] at hv'
+      obtain ⟨i,rfl⟩ := hp'
+      obtain ⟨z,hz,j,k,hne,rfl⟩ := hv'
+      exact Or.inr ⟨[],by simp [V],z,hz,i,j,k,0,hne,by simp [powWord,List.append_assoc]⟩
+    · obtain ⟨x,hx,rfl⟩ := (wrapRhs_realizes percentFamily S45 [a] [] w).mp hw
+      have hx' : x∈L4∪L5 := by simpa [percentFamily,positiveYield] using hx
+      simpa using percent_prefix_mem a (Or.inl rfl) hx'
+    · obtain ⟨x,hx,rfl⟩ := (wrapRhs_realizes percentFamily S45 [b] [] w).mp hw
+      have hx' : x∈L4∪L5 := by simpa [percentFamily,positiveYield] using hx
+      simpa using percent_prefix_mem b (Or.inr (Or.inl rfl)) hx'
+    · obtain ⟨x,hx,rfl⟩ := (wrapRhs_realizes percentFamily S45 [hash] [] w).mp hw
+      have hx' : x∈L4∪L5 := by simpa [percentFamily,positiveYield] using hx
+      simpa using percent_prefix_mem hash (Or.inr (Or.inr rfl)) hx'
+    · obtain ⟨x,hx,rfl⟩ := (wrapRhs_realizes percentFamily S45 [] [f] w).mp hw
+      have hx' : x∈L4∪L5 := by simpa [percentFamily,positiveYield] using hx
+      simpa using percent_suffix_mem hx'
+  · have h := leastClosed_closed positiveRules A
+      ⟨rhs,hr,rhsRealizes_mono percentFamily_subset hw⟩
+    simpa [percentFamily,hA] using h
+
+theorem positive_S45_yield : LeastClosedLanguage positiveRules S45=positiveYield S45 := by
+  apply Set.Subset.antisymm _ positive_S45_complete
+  intro w hw
+  have h := leastClosed_subset positiveRules percentFamily_closed S45 hw
+  simpa [percentFamily] using h
+
 end KuriyamaMathlib.WeakFCPWitness
