@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveExact
 import KuriyamaMathlib.Families.WeakFCPPositiveS23
 import KuriyamaMathlib.Families.WeakFCPPositiveS45
 import KuriyamaMathlib.Families.WeakFCPPositiveF
@@ -39,3 +40,8 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_hash_prefix
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_complete
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_complete
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_exact_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_grammar_language
