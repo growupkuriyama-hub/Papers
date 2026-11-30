@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveBlockFrames
 import KuriyamaMathlib.Distribution.NonemptyRefinement
 import KuriyamaMathlib.Families.WeakFCPPositiveUFrame
 import KuriyamaMathlib.Families.WeakFCPPositivePercentFrames
@@ -61,3 +62,12 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.weak_frame_nonemptyPart
 #print axioms KuriyamaMathlib.frames_nonemptyPart_of_epsilon
 #print axioms KuriyamaMathlib.nonemptyPart_eq_of_not_nullable
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.cde_final_L23
+#print axioms KuriyamaMathlib.WeakFCPWitness.hash_protected_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.a_hash_cde_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.b_hash_cde_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_H_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_E_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_C_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_J_frame_identity
