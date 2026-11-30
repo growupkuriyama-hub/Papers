@@ -2640,3 +2640,36 @@ New ExtendedNormalizedAtoms (b7a7478,37d4381,d7c9359):
   allowed op/rank checks, and Theorem 8/d-dagger-prime bridge.
 New 13 axiom audit checks c69b671; all new scripts pending CI.
 No new project axioms/placeholders or main/manuscript edits.
+
+## 09 phase 70 (2026-11-30 JST)
+
+Resumed d9096f9. Focused #399 (46439028790, job
+141918720827) SUCCESS. Actual audit logs confirm
+extended_run_data_bound, extended_run_data_bound_finite,
+markedExpr_spp, markedExpr_count and unary_atom_cover
+with standard axioms only. All 31 prior extended learner
+audit declarations compiled. Full job still running at last
+check. This verifies the actual-run exponential lower bound
+conditional on stabilization, and raw eight-operation SPP.
+#403 (46439578147, job 141920679704) compiled all prior
+modules but failed in ExtendedNormalizedAtoms: missing
+DualRootContexts import, list nil append normalization,
+implicit context in singleton membership, indentation in
+lambda tactics, and rewriting hd in wrong hypothesis.
+Repairs 0e008d6. Structural length-minimum and suffix
+uniqueness proofs had no reported errors, not yet axiom-audited.
+New ExtendedNormalizedSPP (5d714b6) combines both alphabet
+orders, exact quotient of normalized frames (including root),
+global minimality, normalized expression guard and operation
+bound, SPP equality, short single positive datum and all
+expression labels using explicitly allowed operations.
+normalized_expression_presentation is candidate final
+short normalized atom-cover theorem. Added nine audit checks
+f489237. All new normalization proof scripts pending CI.
+Remaining: repair/audit new modules, ensure order is strict total
+well-founded as required by source, establish applicability
+of source Theorem 8 (including all its actual hypotheses)
+and d-dagger-prime length consequence. Do not claim theorem
+of convergence proved by conditional run bound.
+No main/manuscript edits, new project axioms or placeholders,
+no PR merge.
