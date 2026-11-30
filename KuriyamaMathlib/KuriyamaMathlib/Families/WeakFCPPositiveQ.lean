@@ -76,110 +76,135 @@ theorem binary_first_crossing (s t : Letter) (hne : s≠t)
     (w : Word Letter) (hw : ∀ x∈w, x=s ∨ x=t)
     (hc : w.count s < w.count t) :
     ∃ p q : Word Letter, w=p++[t]++q ∧ p.count s=p.count t := by
-  cases w with
-  | nil => simp at hc
-  | cons x xs =>
-    have hx := hw x (by simp)
-    have hxs : ∀ y∈xs, y=s ∨ y=t :=
-      fun y hy => hw y (List.mem_cons_of_mem _ hy)
-    rcases hx with hxs_eq | hxt_eq
-    · subst x
-      have hc' : xs.count s < xs.count t := by
-        simp [hne,Ne.symm hne] at hc
-        omega
-      obtain ⟨p,q,he,hp⟩ := binary_first_crossing s t hne xs hxs hc'
-      have hq : ∀ y∈q, y=s ∨ y=t := by
-        intro y hy
-        apply hxs y
-        rw [he]
-        exact List.mem_append.mpr (Or.inr hy)
-      have hcq : q.count s < q.count t := by
-        rw [he] at hc
-        simp [List.count_append,hne,Ne.symm hne] at hc
-        omega
-      obtain ⟨p',q',he',hp'⟩ := binary_first_crossing s t hne q hq hcq
-      refine ⟨s::(p++[t]++p'),q',?_,?_⟩
-      · rw [he,he']
-        simp only [List.append_assoc,List.cons_append]
-      · simp [List.count_append,hne,Ne.symm hne,hp,hp',Nat.add_comm,Nat.add_left_comm]
-    · subst x
-      exact ⟨[],xs,rfl,by simp⟩
-termination_by w.length
-decreasing_by
-  all_goals simp_wf
-  all_goals simp only [List.length_cons,List.length_append,List.length_singleton] at *
-  all_goals omega
+  have aux : ∀ n : Nat, ∀ w : Word Letter, w.length=n →
+      (∀ x∈w, x=s ∨ x=t) → w.count s < w.count t →
+      ∃ p q : Word Letter, w=p++[t]++q ∧ p.count s=p.count t := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro w hlen hw hc
+      cases w with
+      | nil => simp at hc
+      | cons x xs =>
+        have hx := hw x (by simp)
+        have hxs : ∀ y∈xs, y=s ∨ y=t :=
+          fun y hy => hw y (List.mem_cons_of_mem _ hy)
+        rcases hx with hxs_eq | hxt_eq
+        · subst x
+          have hc' : xs.count s < xs.count t := by
+            simp [hne,Ne.symm hne] at hc
+            omega
+          obtain ⟨p,q,he,hp⟩ := ih xs.length (by simp at hlen; omega) xs rfl hxs hc'
+          have hq : ∀ y∈q, y=s ∨ y=t := by
+            intro y hy
+            apply hxs y
+            rw [he]
+            exact List.mem_append.mpr (Or.inr hy)
+          have hcq : q.count s < q.count t := by
+            rw [he] at hc
+            simp [List.count_append,hne,Ne.symm hne] at hc
+            omega
+          obtain ⟨p',q',he',hp'⟩ := ih q.length (by
+            have hh := congrArg List.length he
+            simp only [List.length_append,List.length_singleton] at hh
+            simp at hlen
+            omega) q rfl hq hcq
+          refine ⟨s::(p++[t]++p'),q',?_,?_⟩
+          · rw [he,he']
+            simp only [List.append_assoc,List.cons_append]
+          · simp [List.count_append,hne,Ne.symm hne,hp,hp',Nat.add_comm,Nat.add_left_comm,Nat.add_assoc]
+        · subst x
+          exact ⟨[],xs,rfl,by simp⟩
+  exact aux w.length w rfl hw hc
 
 theorem positive_Q_generate (w : Word Letter) (hw : w∈Balanced) :
     w∈LeastClosedLanguage positiveRules Q := by
-  cases w with
-  | nil => exact derive_literal positiveRules Q [] (by simp [positiveRules,positiveRhs])
-  | cons s xs =>
-    have hs := hw.1 s (by simp)
-    have hx : xs∈V0 := fun y hy => hw.1 y (List.mem_cons_of_mem _ hy)
-    rcases hs with rfl | rfl
-    · have hc : xs.count a < xs.count b := by
-        have h := hw.2
-        simp at h
-        omega
-      obtain ⟨p,q,he,hp⟩ := binary_first_crossing a b (by decide) xs hx hc
-      have hp0 : p∈V0 := by
-        intro y hy
-        apply hx y
-        rw [he]
-        exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl hy)))
-      have hq0 : q∈V0 := by
-        intro y hy
-        apply hx y
-        rw [he]
-        exact List.mem_append.mpr (Or.inr hy)
-      have hq : q.count a=q.count b := by
-        have h := hw.2
-        rw [he] at h
-        simp [List.count_append,hp] at h
-        omega
-      have dp := positive_Q_generate p ⟨hp0,hp⟩
-      have dq := positive_Q_generate q ⟨hq0,hq⟩
-      rw [he]
-      have hR : RhsRealizes (LeastClosedLanguage positiveRules)
-          [Sum.inr a,Sum.inl Q,Sum.inr b,Sum.inl Q] (a::(p++[b]++q)) := by
-        exact ⟨p++[b]++q,rfl,⟨p,b::q,by simp [List.append_assoc],dp,
-          ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩
-      exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],hR⟩
-    · have hc : xs.count b < xs.count a := by
-        have h := hw.2
-        simp at h
-        omega
-      obtain ⟨p,q,he,hp⟩ := binary_first_crossing b a (by decide) xs
-        (fun y hy => (hx y hy).symm) hc
-      have hp0 : p∈V0 := by
-        intro y hy
-        apply hx y
-        rw [he]
-        exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl hy)))
-      have hq0 : q∈V0 := by
-        intro y hy
-        apply hx y
-        rw [he]
-        exact List.mem_append.mpr (Or.inr hy)
-      have hq : q.count a=q.count b := by
-        have h := hw.2
-        rw [he] at h
-        simp [List.count_append,hp] at h
-        omega
-      have dp := positive_Q_generate p ⟨hp0,hp.symm⟩
-      have dq := positive_Q_generate q ⟨hq0,hq⟩
-      rw [he]
-      have hR : RhsRealizes (LeastClosedLanguage positiveRules)
-          [Sum.inr b,Sum.inl Q,Sum.inr a,Sum.inl Q] (b::(p++[a]++q)) := by
-        exact ⟨p++[a]++q,rfl,⟨p,a::q,by simp [List.append_assoc],dp,
-          ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩
-      exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],hR⟩
-termination_by w.length
-decreasing_by
-  all_goals simp_wf
-  all_goals simp only [List.length_cons,List.length_append,List.length_singleton] at *
-  all_goals omega
+  have aux : ∀ n : Nat, ∀ w : Word Letter, w.length=n →
+      w∈Balanced → w∈LeastClosedLanguage positiveRules Q := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro w hlen hw
+      cases w with
+      | nil => exact derive_literal positiveRules Q [] (by simp [positiveRules,positiveRhs])
+      | cons s xs =>
+        have hs := hw.1 s (by simp)
+        have hx : xs∈V0 := fun y hy => hw.1 y (List.mem_cons_of_mem _ hy)
+        rcases hs with rfl | rfl
+        · have hc : xs.count a < xs.count b := by
+            have h := hw.2
+            simp at h
+            omega
+          obtain ⟨p,q,he,hp⟩ := binary_first_crossing a b (by decide) xs hx hc
+          have hp0 : p∈V0 := by
+            intro y hy
+            apply hx y
+            rw [he]
+            exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl hy)))
+          have hq0 : q∈V0 := by
+            intro y hy
+            apply hx y
+            rw [he]
+            exact List.mem_append.mpr (Or.inr hy)
+          have hq : q.count a=q.count b := by
+            have h := hw.2
+            rw [he] at h
+            simp [List.count_append,hp] at h
+            omega
+          have dp := ih p.length (by
+            have hh := congrArg List.length he
+            simp only [List.length_append,List.length_singleton] at hh
+            simp at hlen
+            omega) p rfl ⟨hp0,hp⟩
+          have dq := ih q.length (by
+            have hh := congrArg List.length he
+            simp only [List.length_append,List.length_singleton] at hh
+            simp at hlen
+            omega) q rfl ⟨hq0,hq⟩
+          rw [he]
+          have hR : RhsRealizes (LeastClosedLanguage positiveRules)
+              [Sum.inr a,Sum.inl Q,Sum.inr b,Sum.inl Q] (a::(p++[b]++q)) := by
+            exact ⟨p++[b]++q,rfl,⟨p,b::q,by simp [List.append_assoc],dp,
+              ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩
+          exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],hR⟩
+        · have hc : xs.count b < xs.count a := by
+            have h := hw.2
+            simp at h
+            omega
+          obtain ⟨p,q,he,hp⟩ := binary_first_crossing b a (by decide) xs
+            (fun y hy => (hx y hy).symm) hc
+          have hp0 : p∈V0 := by
+            intro y hy
+            apply hx y
+            rw [he]
+            exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl hy)))
+          have hq0 : q∈V0 := by
+            intro y hy
+            apply hx y
+            rw [he]
+            exact List.mem_append.mpr (Or.inr hy)
+          have hq : q.count a=q.count b := by
+            have h := hw.2
+            rw [he] at h
+            simp [List.count_append,hp] at h
+            omega
+          have dp := ih p.length (by
+            have hh := congrArg List.length he
+            simp only [List.length_append,List.length_singleton] at hh
+            simp at hlen
+            omega) p rfl ⟨hp0,hp.symm⟩
+          have dq := ih q.length (by
+            have hh := congrArg List.length he
+            simp only [List.length_append,List.length_singleton] at hh
+            simp at hlen
+            omega) q rfl ⟨hq0,hq⟩
+          rw [he]
+          have hR : RhsRealizes (LeastClosedLanguage positiveRules)
+              [Sum.inr b,Sum.inl Q,Sum.inr a,Sum.inl Q] (b::(p++[a]++q)) := by
+            exact ⟨p++[a]++q,rfl,⟨p,a::q,by simp [List.append_assoc],dp,
+              ⟨q,rfl,⟨q,[],by simp,dq,rfl⟩⟩⟩⟩
+          exact leastClosed_closed positiveRules Q ⟨_,by simp [positiveRules,positiveRhs],hR⟩
+  exact aux w.length w rfl hw
 
 theorem positive_Q_yield : LeastClosedLanguage positiveRules Q=positiveYield Q :=
   Set.Subset.antisymm positive_Q_sound (fun w hw => positive_Q_generate w hw)
