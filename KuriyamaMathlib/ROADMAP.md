@@ -2970,3 +2970,27 @@ context length and exact maximum kernel length, untyped
 frame lower bound, repair CI and update coverage. No
 manuscript/main edits, no PR merge, no new project axioms
 or sorry.
+
+## 09 phase 80 (2026-12-01 JST)
+
+Resumed b0bc991. #440 (46470482602 focused 142030674944)
+context-order independent audit SUCCESS, including atomPairOrder_wf,
+extended_short_start_long_additional_strict_order and
+extended_three_block_bound (standard axioms only). CulminativeMark
+and MinimumWordBounds compiled; CulminativeLowerBounds failed solely
+at line 57, redundant omega after simp had closed goal. Removed
+021b3ad. Integrated verified ExtendedAtomOrderAudit into Paper09.Audit
+465e53a; full integration CI pending.
+Reopened exact manuscript TeX 2204a760 prop:culminative.
+New Families.CulminativePresentations 65ba766: clean binary
+left-spine frame full-language quotient, zero outside mark count,
+one-mark quotient P_i; outer unary wrapper gives clean singleton;
+singleton kernel equality using fullLanguage_replace and mark-count
+preservation; exact strong frame/kernel category equalities for J_n;
+maximum kernel length 3*2^k attained, frame context length <=3*2^(k+1)-6
+for height k+1>=2. Fifteen new checks 77b22db. New untyped frame
+lower bound via constant Unit observer 35a3a46 and audit e24f787.
+All new scripts pending CI. Need check phase 79 grammar/count CI,
+fix new proof diagnostics, then bundle exact J_n presentation and
+integrate only once green. prop:one-kernel still outstanding.
+No project axioms or sorry, manuscript/main edits or PR merge.
