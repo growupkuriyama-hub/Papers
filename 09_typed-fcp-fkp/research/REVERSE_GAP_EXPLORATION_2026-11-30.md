@@ -255,3 +255,69 @@ $L$ が文法 $G$ と枠 $(C_A)$ による枠の提示を持つとする。各 $
 $(C_A\Lc)$ が健全な前不動点かを調べる。
 - 2 つの種で計約 7,400 個の文法：失敗なし。そのうち約 2,800 個で上界が言語の最長の語より短い（非自明）。
 - 対照（すべての $\lambda_A=0$）：約 79% が失敗。検査は機能している。
+
+## 9. 定理 R1：核が 1 語の見本の提示では予想 R が成り立つ（2026-11-30 昼）
+
+### 主張
+
+$L$ を有限言語、$G$ をサイクルのない（$A\Rightarrow^+\alpha A\beta$ を持たない）有用な CFG、
+$(\{k_A\}\RL)_A$ を $G$ の SPP（非常に弱い 1-FKP、$|k_A|\le\kappa$）とする。このとき同じ文法 $G$ が、
+文脈の長さ
+$$\ell\ \le\ 2|N|(|N|-1)\rho^2\max(\kappa,1)$$
+の枠の SPP（非常に弱い FCP）を持つ。文脈の個数は大きくなりうる。
+したがって $\rho|N|\ell\le2|N|^3\rho^3\max(\kappa,1)$ で、1 語の核による見本の提示に対しては、
+枠は多項式的にしか悪くならない。
+
+### 証明
+
+**(a) 核への置き換え。** $w=c[x]\in L$ とし、$w$ の導出木 $T$ を、どの経路にも同じ非終端記号が
+繰り返さないものにとる（$G$ にサイクルがないので深さ $\le|N|$）。$x$ の出現の内側に完全に収まり、
+収量が空でない極大の節点を、それぞれラベル $\tau$ の核の語 $k_\tau$ に置き換えた語を $\hat x$ とする。
+- $c[\hat x]\in L$：核の語は $X_\tau$ に属するので、緩めた文法（$\tau\to z$、$z\in X_\tau$ を加えたもの）の語であり、
+  SPP の前不動点性と健全性により $L$ に入る。
+- $\D(\hat x)\subseteq\D(x)$：置き換えた各部分木の収量 $z$ は $L(G,\tau)\subseteq X_\tau=\{k_\tau\}\RL$ に属するので、
+  $\D(k_\tau)\subseteq\D(z)$。$d[\hat x]\in L$ なら、$k_\tau$ を 1 つずつ $z$ に戻しても $L$ に残る。
+- $|\hat x|\le\mu^*:=2|N|\rho\max(\kappa,1)$：$\hat x$ に残る記号は、$x$ の左端または右端をまたぐ節点の子である。
+  またぐ節点は根からの 2 本の経路上にあり、$2|N|$ 個以下。それぞれの子（$\le\rho$ 個）は、終端記号か核の語。
+
+**(b) 枠。** $M=\max(\kappa,\mu^*,1)$ とする。$\lambda_S=0$（初期記号）、$\lambda_\sigma=\max_{A\to\alpha\sigma\beta}(\lambda_A+|\alpha\beta|_M)$ とおく。
+ここで $|\cdot|_M$ は終端記号を 1、非終端記号を $M$ と数える長さである。
+サイクルがないので well-defined で、$\lambda_\sigma\le(|N|-1)\rho M$。
+$C_\sigma=\{d\in\D(k_\sigma):|d|\le\lambda_\sigma\}$、$F_\sigma=C_\sigma\Lc$ とおく。
+- $X_\sigma\subseteq F_\sigma$（$C_\sigma\subseteq\D(k_\sigma)=X_\sigma\R$）。終端だけの生成規則はこれで満たされる。
+- 健全：$(\eps,\eps)\in C_S$。
+
+**(c) 前不動点。** $A\to\alpha_0\sigma_1\alpha_1\cdots\sigma_r\alpha_r$、$x_i\in F_{\sigma_i}$、$(p,q)\in C_A$ とし、$k_i=k_{\sigma_i}$ とする。
+$e_1=(p\alpha_0,\ \alpha_1k_2\cdots k_r\alpha_rq)$ から始める。$e_j$ が定まったら、次のようにする。
+- $e_j\in C_{\sigma_j}$ を確かめる。
+  - $e_j[k_j]\in L$：$j=1$ では $\alpha_0k_1\cdots\in X_A$ と $(p,q)\in X_A\R$ から、$j\ge2$ では $e_j[k_j]=e_{j-1}[\hat x_{j-1}]$ から従う。
+  - 長さ：$|e_j|\le\lambda_A+|\cdots|_M\le\lambda_{\sigma_j}$。
+- よって $e_j[x_j]\in L$。(a) をその語に適用して $\hat x_j$ を作る。$e_j[\hat x_j]\in L$、$\D(\hat x_j)\subseteq\D(x_j)$、$|\hat x_j|\le\mu^*$。
+- $e_{j+1}=(p\alpha_0\hat x_1\cdots\hat x_j\alpha_j,\ \alpha_{j+1}k_{j+2}\cdots\alpha_rq)$ とする。
+
+最後に $\hat W=e_r[\hat x_r]=p\alpha_0\hat x_1\cdots\hat x_r\alpha_rq\in L$。$\hat x_r,\hat x_{r-1},\dots$ の順に $x_i$ に戻すと、
+各段で $\D(\hat x_i)\subseteq\D(x_i)$ により $L$ に残るので、$p\alpha_0x_1\cdots x_r\alpha_rq\in L$。∎
+
+### 何が効いたか
+
+前回の構成は、外れ者 $x\in F_\sigma\setminus X_\sigma$ が 2 つの子に同時に現れると壊れた。
+外れ者を「同じ分布の短い語」に替える方針（§8）には、半径 $\mu$ が要った。今回は、外れ者を
+**それが実際に現れる語の導出木の中で核の語に置き換える**。1-FKP では $\D(k_\tau)\subseteq\D(z)$ なので、
+置き換えた語は外れ者より分布が小さくなり（$\D(\hat x)\subseteq\D(x)$）、証明はこの向きの包含だけで済む。
+長さは、境界をまたぐ 2 本の経路だけで抑えられる。
+
+### 残る場合
+
+- **核が 2 語以上（$k\ge2$）。** 置き換えに必要な $\D(k)\subseteq\D(z)$ が、1 つの核の語では成り立たない
+  （$\bigcap_i\D(k_i)\subseteq\D(z)$ しか言えない）。予想 R はこの場合に未解決。
+- **総長。** 文脈の個数は抑えていない。
+
+### 乱択検査
+
+`tools/check_one_kernel_frames.py`：ランダムな非巡回文法のうち、すべての有用な非終端記号が
+1 語の核を持つもの（各種でおよそ 1,900 個）について、次を調べた。
+- 証明の上界での前不動点性と健全性：2 つの種で失敗なし（非自明な上界のものが約 580 個ずつ）。
+- 核への置き換え（ランダムな出現に適用し、$c[\hat x]\in L$、$\D(\hat x)\subseteq\D(x)$、長さの上界）：失敗なし。
+- 証明の範囲外の、より厳しい上界（$\mu^*=\kappa$）：失敗なし（約 740 個が非自明）。
+  $\ell\le(|N|-1)\rho\max(\kappa,1)$ まで改良できる可能性を示唆する（未証明）。
+- 対照（$\lambda=0$）：約 72% が失敗。検査は機能している。
