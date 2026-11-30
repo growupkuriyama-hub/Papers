@@ -123,3 +123,9 @@ import KuriyamaMathlib.Families.WeakFCPPositiveMirror
 #print axioms KuriyamaMathlib.WeakFCPWitness.positive_coarse_category
 #print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_coarse_typed
 #print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_nonmonotone
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.strong_exemplars_closed
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_all_closure_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_untyped
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_coarse_typed_of_ge_two
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_nonmonotone_full
