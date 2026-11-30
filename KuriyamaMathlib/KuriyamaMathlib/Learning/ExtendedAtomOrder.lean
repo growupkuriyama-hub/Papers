@@ -154,4 +154,66 @@ theorem atomPairOrder_trichotomy (lt : Letter → Letter → Prop)
     · exact Or.inr (Or.inr (Or.inr ⟨rfl,h⟩))
   · exact Or.inr (Or.inr (Or.inl h))
 
+
+theorem atomLex_trans (lt : Letter → Letter → Prop)
+    (htrans : ∀ a b c, lt a b → lt b c → lt a c)
+    (p q r : Word Letter) (hpq : atomLex lt p q) (hqr : atomLex lt q r) :
+    atomLex lt p r := by
+  induction p generalizing q r with
+  | nil =>
+    cases q with
+    | nil => exact False.elim hpq
+    | cons b q =>
+      cases r with
+      | nil => exact False.elim hqr
+      | cons c r => trivial
+  | cons a p ih =>
+    cases q with
+    | nil => exact False.elim hpq
+    | cons b q =>
+      cases r with
+      | nil => exact False.elim hqr
+      | cons c r =>
+        rcases hpq with h | ⟨he,h⟩
+        · rcases hqr with h' | ⟨he',h'⟩
+          · exact Or.inl (htrans a b c h h')
+          · subst c
+            exact Or.inl h
+        · subst b
+          rcases hqr with h' | ⟨he',h'⟩
+          · exact Or.inl h'
+          · subst c
+            exact Or.inr ⟨rfl,ih q r h h'⟩
+
+theorem atomShortlex_trans (lt : Letter → Letter → Prop)
+    (htrans : ∀ a b c, lt a b → lt b c → lt a c)
+    (p q r : Word Letter) (hpq : atomShortlex lt p q) (hqr : atomShortlex lt q r) :
+    atomShortlex lt p r := by
+  rcases hpq with h | ⟨he,h⟩ <;> rcases hqr with h' | ⟨he',h'⟩
+  · exact Or.inl (by omega)
+  · exact Or.inl (by omega)
+  · exact Or.inl (by omega)
+  · exact Or.inr ⟨he.trans he',atomLex_trans lt htrans p q r h h'⟩
+
+theorem atomPairOrder_trans (lt : Letter → Letter → Prop)
+    (htrans : ∀ a b c, lt a b → lt b c → lt a c)
+    (c d e : Context Letter) (hcd : atomPairOrder lt c d) (hde : atomPairOrder lt d e) :
+    atomPairOrder lt c e := by
+  rcases hcd with h | ⟨he,h⟩ <;> rcases hde with h' | ⟨he',h'⟩
+  · exact Or.inl (atomShortlex_trans lt htrans _ _ _ h h')
+  · exact Or.inl (he' ▸ h)
+  · exact Or.inl (he.symm ▸ h')
+  · exact Or.inr ⟨he.trans he',atomShortlex_trans lt htrans _ _ _ h h'⟩
+
+/-- All order hypotheses derived from any strict total letter order. -/
+theorem atomPairOrder_spec (lt : Letter → Letter → Prop)
+    (hirr : ∀ a, ¬ lt a a)
+    (htrans : ∀ a b c, lt a b → lt b c → lt a c)
+    (htotal : ∀ a b, lt a b ∨ a=b ∨ lt b a) :
+    WellFounded (atomPairOrder lt) ∧
+    (∀ c d e, atomPairOrder lt c d → atomPairOrder lt d e → atomPairOrder lt c e) ∧
+    (∀ c d, atomPairOrder lt c d ∨ c=d ∨ atomPairOrder lt d c) :=
+  ⟨atomPairOrder_wf lt hirr htrans,atomPairOrder_trans lt htrans,
+    atomPairOrder_trichotomy lt htotal⟩
+
 end KuriyamaMathlib.BracketedDoubling
