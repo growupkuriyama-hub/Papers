@@ -2529,3 +2529,19 @@ convergence/applicability, normalized atom-cover short
 word and d-dagger-prime conclusion. No claim of full
 Algorithm 3 verification. No main/manuscript edits,
 new project axioms or placeholder proofs, no PR merge.
+
+## 09 phase 66 (2026-11-30 JST)
+
+#384 full existing library build SUCCESS; focused new Algorithm 3 audit
+failed in ExtendedExpressions (implicit subset arguments in union) and
+ExtendedStageRefutation (universe mismatch with dualBinary_realizes).
+Repairs 2e87cbe and 0dcd7f0, pending CI. QueryRepresentatives compiled.
+Reopened author PDF Algorithm 3 p13 and Theorem 7, exact J reset recurrence.
+Screenshot cache miss; text available. ExtendedRun (46cb391) implements
+first-datum-indexed reset, fixed initial atom, stage grammar and three
+reset invariants (subsample, nonempty, fixed under coverage). Audit extended.
+Candidate only: actual stable-stage coverage must still be derived from
+reset grammar coverage, then connect to stable atom lower bound. Need
+prove literal/segmented reset coverage for bounded terminal blocks;
+finite target instance and short normalized atom-cover datum remain.
+No manuscript/main edits or PR merge. No new axioms or placeholder proofs.
