@@ -17,7 +17,7 @@ theorem quadratic_lt_exponential_data (n : Nat) (hn : 4 ≤ n) :
     by_cases h : 4 ≤ n
     · have hi := ih h
       have hg : (n+1+2)^2 < 2*(n+2)^2 := by nlinarith
-      rw [pow_succ]
+      rw [pow_succ 2 n]
       omega
     · have he : n=3 := by omega
       subst n
@@ -44,8 +44,8 @@ theorem extended_short_start_long_additional
         (∀ t, (↑(D t) : Set (Word Letter)) ⊆ deletedLanguage (n+1)) →
         (∀ a b, a ≤ b → D a ⊆ D b) →
         (∀ w∈deletedLanguage (n+1), ∃ t, w∈D t) →
-        (∃ i, ExtendedStabilizes D (deletedLanguage (n+1)) r s b Γ (atomPairOrder lt)) ∧
-        ∀ i, ExtendedStabilizes D (deletedLanguage (n+1)) r s b Γ (atomPairOrder lt) →
+        (∃ i, ExtendedStabilizes D (deletedLanguage (n+1)) r s b i Γ (atomPairOrder lt)) ∧
+        ∀ i, ExtendedStabilizes D (deletedLanguage (n+1)) r s b i Γ (atomPairOrder lt) →
           ∃ w∈D i, w∉D 0 ∧ 3*2^n-2≤w.length ∧ ∃ p q, w=p++cleanWord n++q := by
   obtain ⟨d,hd,hlen,_,hspp,_,_,hlabels⟩ := extended_theorem8_hypotheses binaryFirst lt hirr horder
     n (by omega) Γ hinter hcompl hempty hconcat hletter b r s hb hr hs
