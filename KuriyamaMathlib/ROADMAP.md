@@ -2070,3 +2070,38 @@ No main/TeX changes or merge. Next: collect latest focused
 logs, fix Q/F/S45/Surplus/S23, prove S2/S3 soundness;
 then full exact grammar language, frame closure identities,
 coarse typing, Algorithm 3.
+
+## 09 phase 53 (2026-11-30 JST)
+
+Resumed at 3fd6a74; main unchanged at 66badcd.
+CI #306 (46356397144) both jobs completed SUCCESS,
+including full library build and audit/guard. New full-green
+baseline 2a75bb1dd4ca164beca6f8cd1405c3f16ee61c50.
+Unconditional negative direction remains verified.
+#317 (46357839142, focused job 141645983979) exposed
+Q residual count associativity and termination failures;
+old S45 errors were from the pre-4e63ccd snapshot.
+Q fixed via explicit strong induction on length (2a96a13),
+with congrArg List.length on decomposition equalities.
+Analogous surplus prefix proof moved to explicit strong
+induction (1721080), not yet tested.
+#322 (46358063419) at last check passed both negative
+audits, positive audit still running.
+
+New candidate proofs (not yet CI-verified):
+- WeakFCPPositiveS23Sound (c61641b): both soundness
+  inclusions and exact S2/S3 yields, using preservation
+  under Q, favored letter and arbitrary binary suffix,
+  and moving the old prefix into HashTail on F prefix.
+- WeakFCPPositiveExact (cd52085): combines all twelve
+  equalities and actual grammarLanguage = Lplus.
+- Positive audit expanded (5cbb1aa), four checks for
+  exact S2/S3, combined yields and grammar equality.
+All twelve exact yield equality scripts now authored;
+seven compiled in previous snapshots, five pending.
+No new project axioms or placeholder proof tactics.
+No main/TeX change or PR merge.
+Next: collect latest focused logs, fix strong induction,
+F/S45/Surplus/S23Sound/Exact as necessary, verify all
+axiom lists, then frame closure identities, coarse typing
+and final positive weak-FCP theorem. Algorithm 3 remains.
