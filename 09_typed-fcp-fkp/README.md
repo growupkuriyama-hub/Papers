@@ -86,6 +86,8 @@
 
 **2026-11-30 追記（2）：PDF の自動ビルド。** `.github/workflows/publish-09-pdfs.yml` を追加した。main への push で `main.tex` または `japanese/main_JP.tex` が変わると、英語版（pdfLaTeX）と日本語版（LuaLaTeX）を GitHub Actions でビルドし、`main.pdf` と `japanese/main_JP.pdf` を main にコミットする（固定 URL）。毎日 03:37 JST に古い PDF がないかも確認し、手動実行（workflow_dispatch）もできる。以後、PDF は手元でコミットしなくてよい。
 
+**2026-11-30 追記（3）：Clark–Eyraud–Habrard (2010) を引用。** JMLR 11 の論文（著者提供の PDF）を確認し、英日とも 2 か所に引用を加えた。(1) 命題 4.10 の後：置き換えられる産出に要るのは $\D(k_\tau)\subseteq\D(z)$ だけで、これは同論文 Def. 24 の有限核性が求める包含を、非終端記号ごとに核の語一つで満たすものである（Def. 24 は加えて $N\Rightarrow^*k$ と CNF・終端規則の条件を課すので「同じ」とは書いていない。同論文の Lemma 25 の証明も、部分導出を核の語に置き換える同種の議論）。(2) 序論「What is known」：最小の核が DFA の状態数について指数的になりうるという同論文 Sec. 7.2 の注意。指数的な核そのものは既知であり、本稿の新しさは同じ言語の二つの提示の比較にあることをはっきりさせた。新規性の限定（"as far as we could check"）は既に入っている。英語版 24 頁。記録：`research/REVIEW_RESPONSE_2026-11-30_R1.md`。
+
 ## 何の論文か
 
 #1 の固定有限半群型付け $s:\Sigma^+\to\mathsf S$（有限観測）のもとで、二つの量を調べる。
