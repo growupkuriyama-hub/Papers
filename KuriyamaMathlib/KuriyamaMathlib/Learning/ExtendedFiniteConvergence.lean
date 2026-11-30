@@ -1,5 +1,4 @@
 import KuriyamaMathlib.Learning.ExtendedRun
-import KuriyamaMathlib.Learning.ExtendedNormalizedSPP
 
 /-! Finite-target specialization of the stabilization argument.
 For a finite language the complete accumulated sample eventually
