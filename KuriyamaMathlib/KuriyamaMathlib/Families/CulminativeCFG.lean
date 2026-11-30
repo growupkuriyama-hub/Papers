@@ -71,10 +71,11 @@ theorem oneMarkRules_closed (n : Nat) : GrammarClosed (oneMarkRules n) oneMarkFa
 theorem markNumber_le (b : Bool) : markNumber b≤1 := by cases b <;> decide
 
 theorem Tree.count_label {i : Nat} (t : Tree i) (h : t.markCount≤1) :
-    ∃ b : Bool, t.markCount=markNumber b ∧ (b=true → 0<i) := by
+    ∃ b : Bool, t.markCount=markNumber b ∧ (b = true → 0 < i) := by
   by_cases hz : t.markCount=0
   · exact ⟨false,hz,by simp⟩
-  · refine ⟨true,by change t.markCount=1; omega,?_⟩
+  · have hone : t.markCount = 1 := by omega
+    refine ⟨true,hone,?_⟩
     intro _
     cases t with
     | leaf => exact False.elim (hz rfl)
