@@ -75,6 +75,18 @@ theorem compress_rhs_singleton (R : MixedRules N α) (I : Set N)
       simp only [List.length_append,List.length_cons,Nat.succ_mul]
       omega
 
+theorem cut_append_middle_weak {a b l x r : Word α}
+    (h : a++b=l++x++r) (hle : l.length≤a.length)
+    (hbound : a.length≤l.length+x.length) :
+    ∃ u v : Word α, a=l++u ∧ x=u++v ∧ b=v++r := by
+  obtain ⟨u,hu,hv⟩ := append_prefix_compare
+    (show a++b=l++(x++r) by simpa only [List.append_assoc] using h) hle
+  have hl : u.length≤x.length := by
+    rw [hu,List.length_append] at hbound
+    omega
+  obtain ⟨v,hx,hb⟩ := append_prefix_compare hv hl
+  exact ⟨u,v,hu,hx,hb⟩
+
 /-- An accepted prefix can be compressed while retaining its final
 terminal boundary. All ancestor bookkeeping refers to the original
 minimum derivation, not to the compressed word. -/
@@ -125,11 +137,6 @@ theorem compress_prefix_spine [Fintype N] [DecidableEq N]
       omega
     obtain ⟨l',hl',hlex,hlen⟩ := compress_rhs_singleton R I K hK κ hκ pre l
       (costDerives_realizes R _ (leastClosed_closed R) dl)
-    have hu : u≠[] := by
-      intro he
-      rw [ha,he] at hle
-      simp at hle
-      omega
     have hv : b=v++r := hbr
     have hpost := rhsRealizes_mono (leastClosed_subset R hK.1)
       (costDerives_realizes R _ (leastClosed_closed R) dr)
@@ -151,7 +158,7 @@ theorem compress_prefix_spine [Fintype N] [DecidableEq N]
         obtain ⟨k',dChild,hnX⟩ := costDerives_one_nonterminal R C x nX dx
         have hChild : NodeCost R C (u++v) k' := by simpa only [hx] using dChild
         have hcard' : (insert A visited).card+fuel=Fintype.card N := by
-          simp [hnot]; omega
+          simp only [Finset.card_insert_of_notMem hnot]; omega
         obtain ⟨u',hcat,hex,hlen'⟩ := ih C (p++l) (r++q) u v
           (c+nL+nR+1) k' (insert A visited) hcard'
           (CostContext.child outer hr' dl dr)
