@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Families.CulminativeRuleCount
 import KuriyamaMathlib.Paper09.CulminativeLowerBounds
 import KuriyamaMathlib.Families.CulminativeMark
 
@@ -16,3 +17,15 @@ import KuriyamaMathlib.Families.CulminativeMark
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMark_kernel_lower
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMark_typed_kernel_lower
 #print axioms KuriyamaMathlib.BracketedDoubling.oneMark_typed_frame_lower
+
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_yield
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_clean_yield
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_marked_yield
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_rhs_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkCodeEmbedding_injective
+#print axioms KuriyamaMathlib.BracketedDoubling.decodeOneMarkRule_sound
+#print axioms KuriyamaMathlib.BracketedDoubling.decodeOneMarkRule_complete
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkProductions_card
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkProductions_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_rhs_attained
