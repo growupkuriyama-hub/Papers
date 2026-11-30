@@ -3108,3 +3108,23 @@ project axioms, manuscript/main edits or merge.
 Next: retrieve fresh diagnostics, especially reversal and final
 short-frame equality, and integrate only independently audited
 modules.
+
+## 09 phase 85 (2026-12-01 JST)
+
+Resumed 8d55049. #460 (46473879454) remains in earlier
+audits; #464 (46474753810 focused 142045796274) reached
+independent culminative lower-bound audit, still running;
+#467 (46476211651) queued at last check. No fresh completed
+diagnostic or axiom result for the remaining two propositions.
+Reviewed exact reversal source and shared closure/SPP definitions.
+Separated eight reversal semantics declarations into
+CFG.ReversalSemantics (483dd9d), depending only on LeastSemantics;
+SingletonContextReversal now imports it and the prefix module
+(2e2c2b8). Added explicit reverseWordSet membership in start
+soundness proof; unchanged mathematical statements.
+Independent ReversalSemanticsAudit (ea94606) and workflow
+4d915bc allow CI to check reversal even if prefix compression
+fails; all previous checks retained. New audit not yet verified.
+No new mathematical claims, project axioms, explicit sorry,
+manuscript/main edits or merge. Do not report additional
+verified results until actual CI logs available.
