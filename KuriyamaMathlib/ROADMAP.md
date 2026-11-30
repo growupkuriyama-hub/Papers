@@ -2139,3 +2139,36 @@ Next: collect #327/newer diagnostics for Q, F, S23,
 Exact; repair new frame proofs if needed. Finish U,
 Q/F/H/E/C/J strong identities, S1/S2/S3 weak closure
 identities, coarse product typing and Algorithm 3.
+
+## 09 phase 55 (2026-11-30 JST)
+
+Resumed at e5968f2; main unchanged at 66badcd.
+CI #327 (46358691167; focused job 141648660756)
+completed SUCCESS, all twelve exact yields and aggregate
+positive_exact_yield, positive_grammar_language audited.
+Only standard axioms [propext, Classical.choice, Quot.sound]
+or subsets. Q and Surplus strong induction fixes succeeded;
+F, S23, S23Sound, Exact all built.
+CI #331 (46359142633; focused job 141650075068)
+completed SUCCESS, both positive_S45_frame_identity and
+positive_T_frame_identity verified and axiom-audited,
+also reconfirmed complete negative theorem and all yields.
+Full build job of #331 still running at last check.
+New candidates pending CI:
+- WeakFCPPositiveUFrame (f78ef78): U singleton frame
+  equality via first-e, last-percent cuts in L5 and
+  synchronized exponent decrement, no finite testing.
+- Distribution.NonemptyRefinement (83b15f1): generic
+  strong frame preservation on deleting epsilon and
+  intersecting with nonempty words; weak counterpart
+  under frame stability; criterion for stability and
+  nonnullable case.
+- Positive audit (450ce3a): six new axiom checks.
+Two of twelve frame/closure identities verified, third
+(U) candidate authored. All twelve yields verified.
+No new project axioms/placeholder proofs authored.
+No main/TeX change or PR merge. Next: CI diagnostics for
+UFrame and NonemptyRefinement; H/E/C/J/Q/F strong
+identities, S1/S2/S3 weak identities including nullable
+context claim, coarse product refinement and final
+positive theorem; Algorithm 3 outstanding.
