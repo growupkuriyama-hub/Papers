@@ -2385,3 +2385,34 @@ Next: recover CI #367/#368/newer, repair NullableCuts,
 NullableClaim, Typed as needed; final audit of both
 untyped and typed endpoints and explicit noninclusion.
 Algorithm 3 not started.
+
+## 09 phase 62 (2026-11-30 JST)
+
+Resumed at ad4478c. CI #367 (46408435575; focused
+141812728961) and #368 (46408521731; focused
+141813025275) both compiled WeakFCPPositiveMirrorFrames
+(including S1 exact weak closure) and NullableCuts.
+Only reported error in each focused positive job:
+NullableClaim count c (replicate l f)=0, at line 50/51.
+Repaired explicitly with existing pow_count_other c f
+(by decide) l (0e45eb1). #372 (46409332538) in progress
+at last check. All remaining typed assembly checks
+blocked by that one prior error; not yet verified.
+Full-green baseline #356 b39d265, nine strong frame
+identities axiom-audited; S1 weak closure now compiled
+but not independently axiom-audited. S2/S3 candidate
+closure identities and nullable-context Claim pending.
+
+New Paper09.WeakFCPPositiveClosureAudit (4d10803):
+18 declaration-level axiom checks including nine strong,
+three weak, both nullable shapes, both frame stability
+equalities, all yields and grammar equality. Focused CI
+now runs this independently before aggregate typed
+audit (9014b1d). This isolates the closure results from
+any later typed-assembly errors.
+
+No new project axioms or placeholder proofs authored,
+no manuscript/main changes or merge of PR #186.
+Next: collect #372 and newer focused CI, verify Claim
+and all 12 closures, address actual Typed diagnostics,
+audit weakFCP_nonmonotone_full; then Algorithm 3.
