@@ -2416,3 +2416,33 @@ no manuscript/main changes or merge of PR #186.
 Next: collect #372 and newer focused CI, verify Claim
 and all 12 closures, address actual Typed diagnostics,
 audit weakFCP_nonmonotone_full; then Algorithm 3.
+
+## 09 phase 63 (2026-11-30 JST)
+
+Resumed at d4da80d. Main 5055586 is separate full review;
+09 TeX blob 526be234995632711e202c9bfdd5114926e0b2a4 unchanged.
+CI #373 (46409502332, focused 141816401504):
+independent closure audit SUCCESS, all 18 declarations
+axiom-audited, standard [propext, Classical.choice, Quot.sound].
+All twelve exact yield equalities and all twelve frame/
+closure identities now verified. In particular S1/S2/S3
+weak closure identities, both nonempty-context shape
+theorems and both frame-stability equalities verified.
+Negative audit also passed. Aggregate positive audit failed
+only at WeakFCPPositiveTyped.lean:109 redundant rw [hs]:
+cases already substituted the second component. Removed
+that rewrite (7da026a), CI #375 (46417780282) running.
+No other Typed error reported in #373; do not infer final
+success until actual fresh audit logs. Full-green baseline
+remains #356 b39d265 pending #375.
+
+Reopened current main.tex; prop:weak-not-preserved matches
+candidate weakFCP_nonmonotone_full, including untyped,
+coarse membership, universal negative and class
+noninclusion for k>=2. Algorithm 3 passage at lines
+1142-1156 remains unformalized; no claim for k=1.
+No new proof assumptions, placeholder tactics, manuscript/
+main edits or PR merge. Next: obtain #375 exact axiom lists
+for final declarations and full build; then start Algorithm
+3 extension from the cited primary source, not just a
+conditional restatement of the manuscript paragraph.
