@@ -2898,3 +2898,26 @@ or placeholders, or PR merge.
 Next: collect actual order CI diagnostics, repair as needed,
 integrate the strict-order result only after successful audit;
 final declaration-level coverage review still pending.
+
+## 09 phase 77 (2026-12-01 JST)
+
+Resumed 5f2fca7. #428/#431 focused failed only at
+ExtendedAtomOrder.lean line 46, decide on a proposition
+with free letter-order variable. Fixed by simp [atomWordCode]
+(f588051). All previously integrated audits remain green;
+new order theorem and wrapper still need fresh CI.
+Reopened exact main commit 2d58e04, TeX 2204a760 and
+inspected every labeled lemma/proposition/theorem/corollary
+and fact, plus the Algorithm 3 paragraph. Coverage inventory
+PAPER09_COVERAGE.md identifies two remaining proposition-level
+gaps: prop:culminative and prop:one-kernel. The previous
+completion of Algorithm 3 does NOT establish full paper coverage.
+New Families.CulminativeMark (bc8d3b9): count unary nodes,
+equivalence to literal unaryOpen count, zero-mark clean word,
+minimum one-mark word length 3*2^n at height n+1 and witness.
+Six-check audit 3250c2c, independent workflow de68913.
+New proofs pending CI. Need remaining general exemplar/frame
+lower bounds and J_n exact grammar/strong properties;
+one-kernel short context proof via minimal derivation and
+kernel substitution in both prefix and suffix.
+No main/manuscript changes or merge, no project axioms or sorry.
