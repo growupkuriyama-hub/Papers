@@ -3210,3 +3210,28 @@ manuscript-wide coverage or verification of external KY/Algorithm
 no new project axioms or explicit sorry.
 Next: real-root diagnostics, integrate when green, then review
 all manuscript hypotheses and external theorem interfaces.
+
+## 09 phase 89 (2026-12-01 JST)
+
+Resumed 7dcc226. #485 focused (46567672255 job 142370630791)
+SUCCESS, all three PrimalRealRootAudit dependency outputs standard
+propext/Classical.choice/Quot.sound only, no sorryAx. Root import
+78df3a0; integration CI pending. Full build #485 still running at
+last check. Actually reopened author PDF text for KY2017 and
+WoLLIC2023; attempted five screenshots, all cache miss.
+Documented source interfaces in PAPER09_SOURCE_INTERFACES.md.
+In particular distinguish Theorems 3–4 from 5–6, and 7 from 8;
+property (d dagger prime) three blocks and cardinality (not length)
+bounds. No external axioms introduced.
+
+New CFG.GrammarHomomorphism f8bc706 and
+Learning.ExtendedFiniteSoundness b65a00e / 5cb2bff:
+least-language transport via mapped nonterminals, stable closure
+and sound inclusion, finite-target correctness conditional on
+full-data reset coverage, and stage coverage from a selected
+bounded guarded SPP. Nine independent axiom checks ef13c5c,
+workflow 1bc3302. CI pending. Need prove full-data reset coverage
+for H_n using exact quotient tests and normalized atoms; general
+Theorem 8 and cardinality property remain external. Coverage
+updated. No manuscript/main edits or PR merge, no explicit sorry
+or project axioms.
