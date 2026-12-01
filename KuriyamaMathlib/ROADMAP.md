@@ -3235,3 +3235,32 @@ for H_n using exact quotient tests and normalized atoms; general
 Theorem 8 and cardinality property remain external. Coverage
 updated. No manuscript/main edits or PR merge, no explicit sorry
 or project axioms.
+
+## 09 phase 90 (2026-12-01 JST)
+
+Resumed 4d9eb00. #490 focused 142374906920 reached
+ExtendedFiniteSoundnessAudit, still in progress at last check;
+#493 queued/starting. No new successful proof audit claimed.
+New Learning.ExtendedDeletedIdentification (55e0a62):
+full_sample_factor_coverage, queryRepresentative_of_global_min,
+uses_mono, extended_deleted_full_reset_coverage (global
+minimal normalized atoms selected when full finite target
+sample has arrived), extended_deleted_stable_identifies,
+extended_deleted_identifies. Combines finite stabilization
+with actual language equality and SPP, rather than asserting
+correctness from stabilization alone. Six axiom checks
+80a4be9, workflow 8910d4d. All pending CI.
+Directly reopened both author PDFs this phase:
+swvwfckp.pdf page 7–8 (Theorems 3–6);
+wollic2023.pdf pp. 12–15 (Algorithm 3, Theorems 7–8,
+parameter k discussion and nested (d dagger prime)).
+Screenshot attempts p6, p12, p14 (zero-indexed as appropriate)
+returned cache miss. Source review is textual. Updated source
+interface record to grounded phase 90 confirmation.
+General infinite-target convergence and cardinality guarantee
+remain external. No manuscript/main edits, PR merge,
+new project axioms or explicit sorry.
+Next: actual #490 and new audit diagnostics; repair; integrate
+only independently verified modules. Review source/Lean model
+differences (e.g. epsilon in sample factors and initialization)
+and remaining manuscript statement equivalences.
