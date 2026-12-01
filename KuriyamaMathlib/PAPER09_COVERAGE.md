@@ -1,4 +1,4 @@
-# Paper 09 — declaration coverage, phase 89
+# Paper 09 — declaration coverage, phase 90
 
 Manuscript main commit `2d58e048d95b8d84658491e2ba285cb338d090b8`,
 TeX blob `2204a7609a9ad6956ffd6718b1c0a94713041612`.
@@ -32,7 +32,7 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | cor:rec-data | BD.rec_data_lower_bound; BD.fullRec_data_lower_bound; BD.rec_characteristic_lower_bound | Audited core |
 | cor:primal-data | BD.primal_convergence_bound; BD.primal_convergence_sharp_bound; BD.primal_sharp_polynomial_bound | Exact sharp integer bound and polynomial comparison SUCCESS #480 (standard axioms only). Real-root audit SUCCESS #485 (standard axioms only); root import phase 89, integration pending. |
 | prop:dual-refutation | BD.untyped_dual_convergence_bound; BD.typed_dual_convergence_bound | Audited run bound |
-| Algorithm 3 paragraph following prop:dual-refutation | BD.extended_short_start_long_additional; BD.extended_additional_pool_bound; BD.extended_theorem8_hypotheses | Audited in #421/#423; strict-order wrapper and three-block implication audited #440; integration pending; general published theorem and cardinality guarantee external |
+| Algorithm 3 paragraph following prop:dual-refutation | BD.extended_short_start_long_additional; BD.extended_additional_pool_bound; BD.extended_theorem8_hypotheses | Audited in #421/#423; strict-order wrapper and three-block implication audited #440; integration pending; phase 90 candidate BD.extended_deleted_identifies proves concrete finite-family identification; general published theorem and cardinality guarantee external |
 | prop:duality | observation_duality_classes; typed_kernel_coarsen; veryWeakKernel_to_weak_finite; veryWeakFrame_refine; strongFrame_refine | Audited class-level core |
 | prop:strict-context | ContextWitness.frame_strict_strong; ContextWitness.frame_strict_veryWeak | Audited core |
 | prop:strict-kernel | KernelWitness.kernel_strict; KernelWitness.LK_not_fine_veryWeak | Audited core |
@@ -44,4 +44,4 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | lem:mixing | BD.path_mixing | Audited core |
 | thm:frame-total | BD.frame_production_lower_bound; BD.frame_total_length_squared; BD.untyped_frame_total_length_squared | Audited integer inequalities |
 
-Both propositions between thm:deletion and the learning section now have successful independent audits. The singleton-compression root integration and exact primal integer bound are verified. The real-root independent audit also succeeded #485; root integration pending. Manuscript-wide hypothesis review and external identification theorem interfaces remain. The external cited results and source-level cardinality guarantee are not claimed as fully formalized. Author-copy PDF text checked in phase 89; screenshot cache misses. See PAPER09_SOURCE_INTERFACES.md for exact scope and the new finite-target correctness bridge (CI pending). Do not report Paper 09 as completely formalized.
+Both propositions between thm:deletion and the learning section now have successful independent audits. The singleton-compression root integration and exact primal integer bound are verified. The real-root independent audit also succeeded #485; root integration pending. Manuscript-wide hypothesis review and external identification theorem interfaces remain. The external cited results and source-level cardinality guarantee are not claimed as fully formalized. Author-copy PDF text checked in phase 89; screenshot cache misses. See PAPER09_SOURCE_INTERFACES.md for exact scope and the new finite-target correctness bridge and concrete M_n identification (CI pending). Do not report Paper 09 as completely formalized.
