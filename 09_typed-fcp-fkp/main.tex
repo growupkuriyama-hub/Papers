@@ -59,7 +59,8 @@
 \newcommand{\Rce}{\rceil}
 \newcommand{\ta}{\mathtt a}
 
-\title{Frames versus Exemplars: An Exponential Gap for Syntactic Categories}
+\title{Context versus Kernel Presentations of Context-Free Languages:\\
+Succinctness Gaps and Finite Observation}
 \author{Takayuki Kuriyama\\
 Independent Researcher, Tokyo, Japan\\
 \texttt{growup.kuriyama@gmail.com}}
@@ -70,191 +71,207 @@ Independent Researcher, Tokyo, Japan\\
 \linenumbers
 
 \begin{abstract}
-Distributional approaches to syntax name a category by a few sentence
-frames in which its members occur, or by a few exemplars, the category then
-consisting of the expressions that fit every frame shared by the exemplars.
-Kanazawa and Yoshinaka (2017) showed that very weak finite context and
-kernel properties characterise success of the corresponding learners with
-membership queries.  The two kinds of presentation of one language can
-differ exponentially.  Our example is an abstract licensing condition:
-structures over one leaf symbol built by binary combination and unary
-marking, with $n$ constructors on every branch, must contain a mark.  In the
-number of nonterminals and the maximal lengths of right-hand sides and
-witnesses, a frame grammar has $n+1$ categories, each named by one frame of
-length $\le2n$, and right-hand sides of length $\le3n$, though exponentially
-many productions; for every exemplar presentation the product of the three is at least
-exponential in $n$, a bound attained up to a factor $O(n)$.  Specific
-learners also need data of exponential total length.  In total length, an
-observer recording whether an expression is marked admits a frame
-presentation of size $O(n^2)$, whereas every exemplar presentation, typed
-or untyped, has exponential size; without an observer separating the marked
-leaf from the combination of two leaves, frame presentations are exponential
-too.  The frame upper and exemplar lower bounds extend to suitable one-word
-deletions.  Refining the observer can only help frames and only hurt
-exemplars for some, but not all, of these properties.
+In distributional learning of context-free grammars, a nonterminal is
+described either by finitely many contexts or by finitely many kernel
+words; \citet{ky2017} showed that the very weak finite context and kernel
+properties characterise the success of the corresponding learners with
+membership queries.  We study the descriptional complexity of the two kinds
+of presentation, measured by the number $|N|$ of nonterminals, the maximal
+length $\rho$ of a right-hand side, the maximal length $\ell$ of a context or
+$\kappa$ of a kernel word, and by total length.  For a finite language,
+deleting one word $RT^\circ$ that is captured by another word $RT$ forces
+every kernel presentation, typed or untyped, to satisfy
+$\rho|N|\max(\kappa,1)\ge|R|$ and to have total length at least
+$2\sqrt{|R|}$.  For the language $M_n$ of binary--unary terms of uniform
+depth $n$ with at least one mark, the set of all such terms minus one word,
+this gives $\rho|N|\max(\kappa,1)\ge3\cdot2^n-n-5$, tight up to a factor
+$O(n)$, whereas a context presentation has $n+1$ nonterminals, contexts of
+length at most $2n$ and right-hand sides of length at most $3n$, though
+$2^n+2n-2$ productions.  In total length, an observer recording whether a
+term is marked yields a context presentation of total length $O(n^2)$, while
+kernel presentations stay exponential under every observer; without such an
+observer, context presentations of $M_n$ have total length at least
+$2^{n/2}$.  We also determine how refining a finite-semigroup observer acts
+on the context and kernel classes and derive data lower bounds for several
+learners.  All numbered results except one cited fact are formalised in
+Lean~4.
 \end{abstract}
 
-\noindent\textbf{Keywords:} distributional learning; syntactic concept
-lattice; finite context property; finite kernel property; finite
-semigroup; characteristic sample.
+\noindent\textbf{Keywords:} descriptional complexity; succinctness;
+context-free grammar; finite context property; finite kernel property;
+distributional learning; finite semigroup.
 
 %======================================================================
 \section{Introduction}\label{sec:intro}
 
-\paragraph{Categories from distribution.}
-In the distributional tradition of \citet{harris1954}, a syntactic
-category is a set of expressions that occur in common contexts.
-Structuralist grammars identified word classes by substitution into a few
-test frames \citep[pp.~74--75]{fries1952}, whereas exemplar-based models work
-with stored instances \citep{bod2006}, from which usage-based models let
-categories emerge \citep{bybee2006}.  The
-syntactic concept lattice of \citet{clark2009fg,clark2010icgi,clark2013}
-formalises this idea.  Fix a language $L$.  A \emph{frame} or \emph{context}
-is a pair $(u,v)$ of strings, and an expression $x$ \emph{fits} it if
-$uxv\in L$.  For a set $C$ of frames, $C\Lc$ is the set of expressions that
-fit every frame of $C$; for a set $K$ of expressions, $K\R$ is the set of
-frames that all expressions of $K$ fit.  A category can thus be named by
-finitely many \emph{frames}, as $C\Lc$, or by finitely many
-\emph{exemplars}, as $K\RL$: the expressions that fit every frame shared by
-the exemplars.  A grammar $G$ has the \emph{finite context property} (FCP)
-if $L(G,A)=C_A\Lc$ for finite sets $C_A$, and the \emph{finite kernel
-property} (FKP) if $L(G,A)=K_A\RL$ for finite sets $K_A$ (the strong
-versions of \citealp{ky2017}; cf.\ \citealp{clark2010icgi,yoshinaka2011dlt,clark-yoshinaka2016}); \citet{ky2017}
-showed that the \emph{very weak} versions (Section~\ref{sec:prelim})
-characterise the success of the frame-based (dual) and the exemplar-based
-(primal) distributional learners with membership queries.  Our exemplars are
-the kernels of these learners, not the similarity-based exemplars of the
-usage-based literature; what the two traditions share is the choice
-between naming a category by its environments and by its instances.
+\paragraph{Two descriptions of nonterminals.}
+Descriptional complexity compares the sizes of different descriptions of
+the same languages \citep{meyer-fischer1971,holzer-kutrib2011}; for
+context-free grammars generating finite languages, exponential lower bounds
+on grammar size are known \citep{filmus2011}.  We compare two descriptions
+that arise in distributional learning.  Fix a language $L$.  For a set $C$
+of contexts $(u,v)$ let $C\Lc$ be the set of words $x$ with $uxv\in L$ for
+all $(u,v)\in C$, and for a set $K$ of words let $K\R$ be the set of
+contexts $(u,v)$ with $uKv\subseteq L$.  In the syntactic concept lattice of
+\citet{clark2009fg,clark2010icgi,clark2013}, a nonterminal $A$ of a grammar
+$G$ can be described by finitely many \emph{contexts}, as $C_A\Lc$, or by
+finitely many \emph{kernel words}, as $K_A\RL$.  The grammar has the
+\emph{finite context property} (FCP) if $L(G,A)=C_A\Lc$ for finite sets
+$C_A$, and the \emph{finite kernel property} (FKP) if $L(G,A)=K_A\RL$ for
+finite sets $K_A$ (the strong versions of \citealp{ky2017}; cf.\
+\citealp{clark2010icgi,yoshinaka2011dlt,clark-yoshinaka2016}).
+\citet{ky2017} showed that the \emph{very weak} versions, in which the
+families $(C_A\Lc)_A$ and $(K_A\RL)_A$ need only form a sound pre-fixed point
+of $G$ (Section~\ref{sec:prelim}), characterise the success of the dual
+(context-based) and the primal (kernel-based) distributional learners with
+membership queries.  A \emph{context presentation} of $L$ is a grammar for
+$L$ with such finite sets $C_A$, a \emph{kernel presentation} one with such
+finite sets $K_A$ (Definition~\ref{def:presentation}).
 
-\begin{example}[a toy fragment with agreement]\label{ex:toy}
-Let $L_{\mathrm{ag}}$, over the words \emph{the, dog, dogs, John, barks,
-bark, saw}, be generated by
-\begin{gather*}
-S\to NP_{\mathrm{sg}}\ \textit{barks}\mid
-NP_{\mathrm{pl}}\ \textit{bark}\mid NP\ \textit{saw}\ NP,\\
-NP\to NP_{\mathrm{sg}}\mid NP_{\mathrm{pl}},\\
-NP_{\mathrm{sg}}\to\textit{the dog}\mid\textit{John},\qquad
-NP_{\mathrm{pl}}\to\textit{the dogs}.
-\end{gather*}
-The singular noun phrases are named by one frame and by one exemplar,
-$\{(\eps,\textit{barks})\}\Lc=\{\textit{John}\}\RL=\{\textit{the dog},\textit{John}\}$.
-All noun phrases are named by one frame, but a single exemplar keeps the
-agreement constraint, and one singular and one plural exemplar are needed:
-$\{(\textit{John saw},\eps)\}\Lc=\{\textit{the dog},\textit{the dogs}\}\RL
-=\{\textit{the dog},\textit{John},\textit{the dogs}\}$.
-\end{example}
+\paragraph{Measures.}
+We measure a presentation by the number $|N|$ of nonterminals, the maximal
+length $\rho$ of a right-hand side, and the maximal length $\ell=|u|+|v|$ of
+a context or $\kappa$ of a kernel word.  The \emph{product size}
+$\rho|N|\max(\ell,1)$ or $\rho|N|\max(\kappa,1)$ does not count productions;
+it is the quantity that bounds the data of the primal learners
+(Section~\ref{sec:applications}).  The \emph{total length} counts every
+production, context and kernel word.  The two measures can disagree, and we
+state for each result which one it concerns.
 
-\paragraph{The question and the answer.}
-How large must a finite presentation of a context-free language be when
-categories are named by frames and when they are named by exemplars?  We
-measure a presentation by the number $|N|$ of nonterminals, the maximal
-length $\rho$ of a right-hand side and the maximal length $\kappa$ of an
-exemplar or $\ell=|u|+|v|$ of a frame (with $\kappa$ these bound the data
-of the primal learners in Section~\ref{sec:applications}), and
-separately by its total length (Definition~\ref{def:presentation}).
+\paragraph{A general kernel lower bound.}
+The basic phenomenon is \emph{capture} (Lemma~\ref{lem:capture}): if a word
+$z=RT$ of $L'$ is the only witness that $R$ followed by $T^\circ$ is
+excluded, then in every kernel presentation of $L'$ the yield of every node
+of a derivation of $z$ that lies inside $R$ must itself be a kernel word of
+the node's label.  A context, in contrast, may contain $T$ and so avoid the
+constraint.
 
-Consider a \emph{global licensing condition}, which admits a structure as
-soon as one constituent anywhere in it carries a mark.  Write $\Lfl xy\Rfl$
-for binary combination and $\Lce x\Rce$ for a marked constituent, and let
-$M_n$ consist of the structures in which every root-to-leaf path passes
-through exactly $n$ constructors and that contain \emph{at least one
-mark}.  Conditions of this existential form are familiar.  In word prosody,
-\emph{obligatoriness} requires every lexical word to have at least one
-syllable with primary stress and is definitional of stress-accent systems
-\citep{hyman2006}, and the strict layer hypothesis builds each prosodic
-level from constituents of the next level down
-(\citealp[p.~26]{selkirk1984}; \citealp[p.~7]{nespor-vogel1986}), so that all paths between two fixed
-levels cross the same number of layers.  In Standard Japanese a clause is generally required to contain at
-least one nominative argument, with exceptions such as oblique-subject
-constructions \citep{kishimoto2010}, and multiple
-nominatives are allowed \citep[Ch.~3]{kuno1973}.
-Over a single leaf symbol and with uniform depth exactly one structure lacks
-a mark, so $M_n$ is the language $L_n$ of all such structures with one word
-removed: the deletion is the licensing condition itself, not an arbitrary
-exception.  We isolate the logical form of such conditions; a mark here is a
-unary constructor, not a prominence label, and we model neither stress nor
-case.  A marked constituent suffices for membership, but an unmarked one
-occurs both in admitted structures and in the single excluded one.  Frames
-handle this easily: a grammar can place the mark in its root productions,
-one for each position of a highest mark, and leave every other category
-unrestricted.  Exemplars can name the same categories, but only with words
-as long as the unmarked structure of depth $n-1$.
+\begin{mainthm}[kernel lower bound; Lemma~\ref{lem:one-word},
+Theorems~\ref{thm:general-lower} and~\ref{thm:general-gap}]
+Let $L$ be a finite language, $w=RT^\circ\in L$, and $T\ne T^\circ$ a word with
+$RT\in L$ such that $yT\in L$ implies $yT^\circ\in L$ for every word $y$.
+Then every kernel presentation of $L\setminus\{w\}$, untyped or typed under
+any observer, satisfies $\rho|N|\max(\kappa,1)\ge|R|$ and has total length
+at least $2\sqrt{|R|}$.
+\end{mainthm}
 
-\begin{mainthm}[frames versus exemplars; Propositions~\ref{prop:deletion-upper}, \ref{prop:untyped-frames} and Theorem~\ref{thm:deletion}]
+\paragraph{The deletion family.}
+Write $\Lfl xy\Rfl$ for binary combination and $\Lce x\Rce$ for a marked
+constituent, let $L_n$ consist of the terms over one leaf symbol in which
+every root-to-leaf path passes through exactly $n$ constructors, and let
+$M_n$ consist of those with \emph{at least one mark}.  Exactly one term of
+$L_n$ is unmarked, so $M_n=L_n\setminus\{w^*_n\}$ is a one-word deletion,
+and Theorem~A applies with $|R|=3\cdot2^n-n-5$.  Such existential licensing
+conditions resemble obligatoriness in word prosody \citep{hyman2006}; we use
+them only as an abstract example.
+
+\begin{mainthm}[product size; Propositions~\ref{prop:deletion-upper}, \ref{prop:untyped-frames} and Theorem~\ref{thm:deletion}]
 Let $n\ge2$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item There is a grammar $F_n$ for $M_n$ with $n+1$ nonterminals,
 right-hand sides of length at most $3n$ and $2^n+2n-2$ productions in which
-every category is named by one frame of length at most $2n$.
+every nonterminal is described by one context of length at most $2n$.
 \item Every CFG $G$ for $M_n$ with the very weak FKP satisfies
 $\rho_G\,|N_G|\,\max(\kappa_G,1)\ge3\cdot2^n-n-5$.
 \item There is a grammar $H_n$ for $M_n$ with $2n$ nonterminals and
 right-hand sides of length at most $4$ that has the very weak FKP with one
-exemplar per nonterminal, of length at most $\max(3\cdot2^{n-1}-2,\,2n+1)$.
+kernel word per nonterminal, of length at most $\max(3\cdot2^{n-1}-2,\,2n+1)$.
 \end{enumerate}
 \end{mainthm}
 
-Without the deletion there is no untyped gap: $L_n$, the language of all such
-structures, has frame and exemplar presentations with $O(n)$ nonterminals,
-right-hand sides of length at most $4$ and witnesses of length $O(n)$
-(Proposition~\ref{prop:deletion-upper}(a)), nor with exactly one mark, where
-untyped frames need $\rho+\ell\ge3\cdot2^{n-1}$ and exemplars $\kappa\ge3\cdot2^{n-1}$
-(Proposition~\ref{prop:culminative}).  For finite languages and one-word
-kernels the gap cannot be reversed in size (Proposition~\ref{prop:one-kernel}).  The
-reason is \emph{capture} (Lemma~\ref{lem:capture}): in the marked word $RT$
-of Lemma~\ref{lem:one-word}, where $R$ is an unmarked prefix of $w^*_n$, the
-yield of every node lying inside $R$ must itself be an exemplar of the node's
-category, whereas a frame can itself contain the mark.  The gap in Theorem~A does not count productions; the gap in total length
-is Theorem~C.
+Without the deletion there is no gap: $L_n$ has context and kernel
+presentations with $O(n)$ nonterminals, right-hand sides of length at most
+$4$ and witnesses of length $O(n)$ (Proposition~\ref{prop:deletion-upper}(a)).
+Nor is there a gap with exactly one mark, where untyped contexts need
+$\rho+\ell\ge3\cdot2^{n-1}$ and kernels $\kappa\ge3\cdot2^{n-1}$
+(Proposition~\ref{prop:culminative}).  In the other direction, for finite
+languages and one-word kernels the gap cannot be reversed: contexts cost at
+most twice the square of the kernel product size
+(Proposition~\ref{prop:one-kernel}).
 
 \paragraph{Finite observation.}
-We also use finite information about an expression itself, modelled by a
-surjective morphism $s:\Sigma^+\to\mathsf S$ onto a finite semigroup, a
-\emph{typing} or \emph{observer}; $s(w)$ is the \emph{type} of $w$, and the
-type of a compound is determined by the types of its parts.  Following
-\citet[Def.~2.1]{kuriyama-tcs1},\footnote{Numbers of results of
+Since $F_n$ has exponentially many productions, Theorem~B does not separate
+the two kinds of presentation in total length.  We therefore also use finite
+information about a word itself, modelled by a surjective morphism
+$s:\Sigma^+\to\mathsf S$ onto a finite semigroup, a \emph{typing} or
+\emph{observer}, as in the fixed-typing framework of
+\citet[Def.~2.1]{kuriyama-tcs1}.\footnote{Numbers of results of
 \citet{kuriyama-tcs1} refer to its arXiv version~5 (arXiv:1409.6247v5).}
-$L$ is \emph{$\sim_s$-substitutable} if for $x,y\in\Sigma^+$, $s(x)=s(y)$ and
-$\{x\}\R\cap\{y\}\R\ne\emptyset$ imply $\{x\}\R=\{y\}\R$, and $\Ccf s$ is the
-class of context-free $\sim_s$-substitutable languages; for the trivial
-typing $s_0$ this is the substitutability of \citet{clark-eyraud2007},
-restricted to nonempty fragments.  In Example~\ref{ex:toy}, let
-$s(w)=\zeta$ if $w$ contains \emph{dogs} or \emph{bark} and $s(w)=1$
-otherwise, in $U_1=\{1,\zeta\}$ with $\zeta$ absorbing.  A typed frame can
-restrict its category to one type: $\{(\textit{John saw},\eps)\}\Lc\cap
-s^{-1}(1)$ is the set of singular noun phrases, named without an agreement
-frame.  Typed exemplars, however, must all have the type of their
-category, so \emph{the dog} and \emph{the dogs} no longer name all noun
-phrases.
+In a typed presentation every nonterminal carries a type and its component
+is restricted to that type (Section~\ref{sec:typed}).  Let $s_U$ be the
+two-element observer that records whether a word contains a mark.
+
+\begin{mainthm}[total length and observers; Section~\ref{sec:total}]
+Let $n\ge2$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Under $s_U$, every nonterminal of the grammar $H_n$ of Theorem~B is
+described by one context of length at most $2n$; $H_n$ has $6n-4$
+productions, against $2^n+2n-2$ for $F_n$.
+\item Under every observer, every typed kernel presentation of $M_n$
+satisfies the bound of Theorem~B(ii).  Under $s_U$ even $L_n$ needs a
+kernel word of length $3\cdot2^n-2$, against $2n+1$ untyped.
+\item In total length, the context presentation of (i) has $O(n^2)$, while
+every kernel presentation of $M_n$, typed under any observer or untyped,
+has at least $2\sqrt{3\cdot2^n-n-5}$.
+\item Without an observer, and under every observer that gives
+$\Lce\ta\Rce$ and $\Lfl\ta\ta\Rfl$ the same type, every context presentation
+of $M_n$ has total length at least $2^{n/2}$.
+\end{enumerate}
+\end{mainthm}
+
+Without an observer, both kinds of presentation of $M_n$ thus need total
+length at least $2^{n/2}$, and the best ones we know have total length
+$\Theta(n2^n)$ for contexts ($F_n$) and $3\cdot2^n+O(n^2)$ for kernels
+($H_n$, Remark~\ref{rem:Hn-total}); whether they differ by more than a
+polynomial factor is open (Open Problem~\ref{op:frame-exponent}).  The
+observer matters: the length-parity observer does not hurt the kernels of
+$L_n$ (Remark~\ref{rem:Ln-sU}).  The upper bound of (i) is an instance of a
+general restriction to ideals of types (Proposition~\ref{prop:ideal}), and
+the two sides combine into a general gap (Theorem~\ref{thm:general-gap}); a
+flat family is another instance (Example~\ref{ex:flat}).
+Table~\ref{tab:summary} collects the bounds.
+
+\begin{table}[t]
+\centering\small\renewcommand{\arraystretch}{1.15}
+\caption{Bounds for $L_n$ and $M_n$.  Product size is
+$\rho|N|\max(\ell,1)$ for context and $\rho|N|\max(\kappa,1)$ for kernel
+presentations; total length is as in Definition~\ref{def:presentation}.
+Lower bounds hold for every presentation, upper bounds for the grammar
+named.}
+\label{tab:summary}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+ & $L_n$ & $M_n=L_n\setminus\{w^*_n\}$\\
+\midrule
+contexts, no observer & $O(n^2)$ ($G_n$) & product $O(n^3)$ ($F_n$, Prop.~\ref{prop:untyped-frames}); total length $\ge2^{n/2}$ (Thm.~\ref{thm:frame-total}), $\Theta(n2^n)$ for $F_n$\\
+contexts, $s_U$ & $O(n^2)$ (Rem.~\ref{rem:Ln-sU}) & total length $O(n^2)$ ($H_n$, Prop.~\ref{prop:mark-total})\\
+kernels, no observer & $O(n^2)$ ($G_n$) & product $\ge3\cdot2^n-n-5$ (Thm.~\ref{thm:deletion}), $\le8n\max(3\cdot2^{n-1}-2,2n+1)$ for $H_n$; total length $\ge2\sqrt{3\cdot2^n-n-5}$ (Prop.~\ref{prop:mark-total}), $3\cdot2^n+O(n^2)$ for $H_n$ (Rem.~\ref{rem:Hn-total})\\
+kernels, any observer & $\kappa\ge3\cdot2^n-2$ under $s_U$ (Rem.~\ref{rem:Ln-sU}) & the same lower bounds\\
+$\mathsf{Rec}_s$, positive data & polynomial for $s_0$, exponential for $s_U$ \citep{kuriyama-tcs1} & $\|K\|^3\ge3\cdot2^n-n-5$ for every $s$ with $M_n\in\Ccf s$ (Cor.~\ref{cor:rec-data})\\
+$\mathrm{Primal}_{r,k}$, at convergence & --- & $\|D_i\|\ge((3\cdot2^n-n-5)/(r+1))^{1/(2k+2)}$ (Cor.~\ref{cor:primal-data})\\
+dual learners ($r\ge2$; untyped or $s_U$), at convergence & --- & a datum of length $\ge3\cdot2^{n-1}-2$ (Prop.~\ref{prop:dual-refutation})\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Learning.}
-The learning model of \citet{kuriyama-tcs1} uses positive data only.  A
-membership query requests a grammaticality judgement and can supply negative
-evidence, long regarded as scarce in child language acquisition
-\citep{marcus1993}.  Each class $\Ccf s$ is identifiable in the limit from positive
-data, but their union contains every regular language
-\citep[Prop.~3.1]{kuriyama-tcs1} and so is not \citep{gold1967}; with
-membership queries one untyped primal learner identifies the whole union
-(Remark~\ref{rem:uniform-known}).  By Theorem~A, the
-reconstruction $\mathsf{Rec}_s$ of \citet{kuriyama-tcs1} under every typing $s$
-with $M_n\in\Ccf s$ and the primal learner of \citet{ky2017} with fixed
-parameters need data of size $2^{\Omega(n)}$ on $M_n$, and by a separate
+By Theorem~B, the positive-data reconstruction $\mathsf{Rec}_s$ of
+\citet{kuriyama-tcs1} under every typing $s$ for which $M_n$ is
+$\sim_s$-substitutable, and the primal learner of \citet{ky2017} with fixed
+parameters, need data of size $2^{\Omega(n)}$ on $M_n$; by a separate
 argument so do the dual learners at convergence ($r\ge2$, untyped or $s_U$;
-Table~\ref{tab:summary}).
+Section~\ref{sec:applications}).
 
 \paragraph{Refining the observer.}
 A typing $h$ \emph{refines} $s$, written $s\preceq h$, if $h(x)=h(y)$ implies
 $s(x)=s(y)$.  The coarsest typing is $s_0$; a \emph{two-element indicator
-typing} records only whether an expression contains a letter of a given
-set, as the plural observer above does.  We write $\FCP{k}{vw}$ and
-$\FKP{k}{vw}$ for the classes of languages with a CFG with the very weak
-$k$-FCP or $k$-FKP, $\mathrm{st}$ and $\mathrm{w}$ for the strong and weak
-versions, and add $[s]$ for the typed versions, in which every category
-carries a type and is restricted to it (Sections~\ref{sec:prelim}
-and~\ref{sec:typed}).
+typing} records only whether a word contains a letter of a given set, as
+$s_U$ does.  We write $\FCP{k}{vw}$ and $\FKP{k}{vw}$ for the classes of
+languages with a CFG with the very weak $k$-FCP or $k$-FKP, $\mathrm{st}$ and
+$\mathrm{w}$ for the strong and weak versions, and add $[s]$ for the typed
+versions.
 
-\begin{mainthm}[context--kernel duality; Propositions~\ref{prop:duality}
+\begin{mainthm}[refining the observer; Propositions~\ref{prop:duality}
 and~\ref{prop:strict-context}--\ref{prop:weak-not-preserved}]
 Let $s\preceq h$ and $k\ge1$.  Then
 \[
@@ -269,96 +286,55 @@ the weak $2$-FCP untyped and for the trivial typing, but no typed weak FCP
 for a two-element indicator typing.
 \end{mainthm}
 
-\paragraph{What the mark observer adds.}
-Let $s_U$ be the two-element observer that records whether an expression
-contains a mark.
-
-\begin{mainthm}[the mark observer; Section~\ref{sec:duality}]
-Let $n\ge2$.
-\begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item Under $s_U$, every category of the grammar $H_n$ of Theorem~A is
-named by one frame of length at most $2n$; $H_n$ has $6n-4$ productions,
-against $2^n+2n-2$ for $F_n$.
-\item Under every observer, every typed exemplar presentation of $M_n$
-satisfies the bound of Theorem~A(ii).  Under $s_U$ even $L_n$ needs an
-exemplar of length $3\cdot2^n-2$, against $2n+1$ untyped.
-\item In total length, the frame presentation of (i) has $O(n^2)$, while
-every exemplar presentation of $M_n$, typed under any observer or untyped,
-has at least $2\sqrt{3\cdot2^n-n-5}$.
-\item Without an observer, and under every observer that gives
-$\Lce\ta\Rce$ and $\Lfl\ta\ta\Rfl$ the same type, every frame presentation
-of $M_n$ has total length at least $2^{n/2}$.
-\end{enumerate}
-\end{mainthm}
-
-By (iii) and (iv), the mark observer yields a gap in total length, and an
-observer is needed for frames of polynomial total length; its choice matters: the length-parity observer does not hurt the
-exemplars of $L_n$ (Remark~\ref{rem:Ln-sU}).  Table~\ref{tab:summary}
-collects the bounds.
-
-\begin{table}[t]
-\centering\small\renewcommand{\arraystretch}{1.15}
-\caption{Bounds for $L_n$ and $M_n$.  The size of a frame presentation is
-$\rho|N|\max(\ell,1)$, that of an exemplar presentation $\rho|N|\max(\kappa,1)$;
-total length is as in Definition~\ref{def:presentation}.  Lower bounds hold
-for every presentation, upper bounds for the grammar named.}
-\label{tab:summary}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
-\toprule
- & $L_n$ & $M_n=L_n\setminus\{w^*_n\}$\\
-\midrule
-frames, no observer & $O(n^2)$ ($G_n$) & $O(n^3)$ ($F_n$, Prop.~\ref{prop:untyped-frames}); total length $\ge2^{n/2}$ (Thm.~\ref{thm:frame-total}), $\Theta(n2^n)$ for $F_n$\\
-frames, $s_U$ & $O(n^2)$ (Rem.~\ref{rem:Ln-sU}) & total length $O(n^2)$ ($H_n$, Prop.~\ref{prop:mark-total})\\
-exemplars, no observer & $O(n^2)$ ($G_n$) & $\ge3\cdot2^n-n-5$ (Thm.~\ref{thm:deletion}), $\le8n\max(3\cdot2^{n-1}-2,2n+1)$ for $H_n$; total length $\ge2\sqrt{3\cdot2^n-n-5}$ (Prop.~\ref{prop:mark-total})\\
-exemplars, any observer & $\kappa\ge3\cdot2^n-2$ under $s_U$ (Rem.~\ref{rem:Ln-sU}) & the same lower bounds\\
-$\mathsf{Rec}_s$, positive data & polynomial for $s_0$, exponential for $s_U$ \citep{kuriyama-tcs1} & $\|K\|^3\ge3\cdot2^n-n-5$ for every $s$ with $M_n\in\Ccf s$ (Cor.~\ref{cor:rec-data})\\
-$\mathrm{Primal}_{r,k}$, at convergence & --- & $\|D_i\|\ge((3\cdot2^n-n-5)/(r+1))^{1/(2k+2)}$ (Cor.~\ref{cor:primal-data})\\
-dual learners ($r\ge2$; untyped or $s_U$), at convergence & --- & a datum of length $\ge3\cdot2^{n-1}-2$ (Prop.~\ref{prop:dual-refutation})\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The frame upper bound and the exemplar lower bound hold in general: frames
-carry over to intersections with suitable ideals of types
-(Proposition~\ref{prop:ideal}), and deleting $RT^\circ\in L$ from a finite
-$L$ forces $\rho|N|\max(\kappa,1)\ge|R|$ if some $RT\in L$, $T\ne
-T^\circ$, has $yT\in L\Rightarrow yT^\circ\in L$ for all $y$
-(Lemma~\ref{lem:one-word}, Theorem~\ref{thm:general-lower}).  Theorem~\ref{thm:general-gap} combines
-the two; a flat family is another instance (Example~\ref{ex:flat}).
-
-\paragraph{What is known and what is new.}
+\paragraph{Related work.}
 The typed learners are instances of the sorted framework of
 \citet{yoshinaka2015}; we prove only the soundness we use
 (Proposition~\ref{prop:learners}).  A typed context set lies in the
 extended regular closure of \citet{ky2023}, and
 \citet[Sec.~8]{yoshinaka2015} already compares learnable classes for
-different signatures; the inclusions of Theorem~B are short consequences
+different signatures; the inclusions of Theorem~D are short consequences
 of the closure calculus (Lemmas~\ref{lem:star} and~\ref{lem:reduction}), and
-what we add is the opposite behaviour of frames and exemplars, strictness
+what we add is the opposite behaviour of contexts and kernels, strictness
 witnesses for every $k$, and the failure of monotonicity for the weak FCP.
-The family $L_n$, its grammar and the exemplars $u_i$ come from
+The family $L_n$, its grammar and the kernel words $u_i$ come from
 \citet[Sec.~6]{kuriyama-tcs1}, where $M_n$ is written $L_n^-$ and appears
 only as the second member of a distinguishing pair; the bound for $L_n$
 under the mark observer (Remark~\ref{rem:Ln-sU}) is that of
 \citet[Eq.~($\spadesuit$), Cor.~6.6]{kuriyama-tcs1}, transferred from
-yields to kernels.  The gap, the grammar $F_n$, the capture and mixing lemmas and the
-resulting lower bounds are new as far as we could check; \citet{ky2023}
-treat only the frame side.  Earlier comparisons of the two ways of naming
-concern expressivity or numbers of witnesses \citep{yoshinaka2011dlt,yoshinaka2012lata,ky2021}
-or their prevalence in random grammars \citep{clark2016icgi}; none bounds
-the lengths of two presentations of one language.  Exponential characteristic data are not new in
-themselves \citep[Example~2]{clark-eyraud2007}, and a smallest kernel of a CBFG can
-be exponential in the number of states of a DFA \citep[Sec.~7.2]{ceh2010};
-see also \citet{coste-nicolas2019}.  Here, however, long words alone do not force
-the bound, since $L_n$ contains the same long words.
+yields to kernels.  The gap, the grammar $F_n$, the capture and mixing
+lemmas and the resulting lower bounds are new as far as we could check;
+\citet{ky2023} treat only the context side.  Earlier comparisons of the two
+descriptions concern expressivity or numbers of witnesses
+\citep{yoshinaka2011dlt,yoshinaka2012lata,ky2021} or their prevalence in
+random grammars \citep{clark2016icgi}; none bounds the sizes of two
+presentations of one language.  Exponential characteristic data are not new
+in themselves \citep[Example~2]{clark-eyraud2007}, and a smallest kernel of a
+CBFG can be exponential in the number of states of a DFA
+\citep[Sec.~7.2]{ceh2010}; see also \citet{coste-nicolas2019}.  Here,
+however, long words alone do not force the bound, since $L_n$ contains the
+same long words.  Unlike the lower bounds of \citet{filmus2011}, ours bound
+not the grammar but the witnesses attached to it, and they hold for
+grammars of every size.
 
 \paragraph{Formal verification.}
 All numbered results except the cited Fact~\ref{fact:ky} have been
-formalised and checked in Lean~4 (see Data and code availability).  The
-learners of Section~\ref{sec:applications} are formalised as runs whose
-hypotheses stabilise, and the remark on Kanazawa's Algorithm~3 takes his
-identification theorem as given.
+formalised and checked in Lean~4 (see Data and code availability); the
+formalisation refers to them by their labels.  The learners of
+Section~\ref{sec:applications} are formalised as runs whose hypotheses
+stabilise, and the remark on Kanazawa's Algorithm~3 takes his
+identification theorem as given.  Remark~\ref{rem:Hn-total}, added in this
+version, is an arithmetic count and is not part of the formalisation.
 
+\paragraph{Organisation.}
+Section~\ref{sec:prelim} recalls the closure operators, sound pre-fixed
+points and typings and introduces the family $L_n$; Section~\ref{sec:typed}
+defines typed presentations and their size.  Section~\ref{sec:lower} proves
+the kernel lower bound (Theorems~A and~B(ii)), Section~\ref{sec:upper} the
+upper bounds and contrasts for $M_n$, and Section~\ref{sec:total} the
+results on total length and observers (Theorem~C).
+Section~\ref{sec:applications} derives the consequences for learners,
+Section~\ref{sec:duality} proves Theorem~D, and Section~\ref{sec:open}
+lists open problems.
 
 %======================================================================
 \section{Preliminaries}\label{sec:prelim}
@@ -445,7 +421,8 @@ the second inclusion is an equality for kernels and, for $k\ge2$, strict for con
 (a) (Prop.~10) $\FKP{k}{vw}=\FKP{k}{w}$; more precisely, if $(K_A\RL)_A$ is
 an SPP of $G$, then adding the productions $A\to w$ $(w\in K_A)$ yields
 $G'$ with $L(G')=L(G)$ and $L(G',A)\RL=K_A\RL$.
-(b) (Theorems~3--6) The dual (primal) learner with parameters $r,k$, given a
+(b) (Theorems~3--6) The dual (primal) learner with parameters $r,k$
+(Section~\ref{sec:applications}), given a
 positive presentation of $L_*$ and a membership oracle, converges to a
 grammar for $L_*$ whenever $L_*$ has a CFG with at most $r$ nonterminals per
 right-hand side and the very weak $k$-FCP ($k$-FKP); and every grammar to
@@ -454,30 +431,6 @@ $(C\Lc)_C$ (resp.\ $(K\RL)_K$) indexed by its own nonterminals.
 (c) (Prop.~2, Thm.~14) There are languages in $\FKP1{st}\setminus\FCP{}{vw}$, in
 $\FCP1{st}\setminus\FKP{}{vw}$, and in $\FCP2{vw}\setminus\FCP{}{w}$.
 \end{fact}
-
-\paragraph{The learners.}
-We recall Algorithms~1 and~2 of \citet{ky2017}, the \emph{dual learner}
-$\mathrm{Dual}_{r,k}$ and the \emph{primal learner} $\mathrm{Primal}_{r,k}$
-($r,k\ge1$).  Both read a positive presentation $t_1,t_2,\dots$ of the target
-$L_*$, ask membership queries ($\Lc$ and $\R$ are relative to $L_*$), and
-output a grammar $G_i$ at each stage $i$, built from $D_i=\{t_1,\dots,t_i\}$,
-the set $\Sub(D)$ of substrings of words of $D$, the set
-$\Con(D)=\{(u,v):uwv\in D\text{ for some }w\}$, and the set $\Sub^{\le m}(D)$
-of tuples $(w_1,\dots,w_l)$, $1\le l\le m$, with $u_0w_1u_1\cdots w_lu_l\in D$
-for some $u_i$.  Stage $i$ is a \emph{reset} if $D_i\not\subseteq L(G_{i-1})$;
-at resets $\mathcal E_i=\Sub(D_i)$, $J_i=\Con(D_i)$ and
-$H_i=\Sub^{\le r+1}(D_i)$ are recomputed, and otherwise kept, except that the
-dual learner recomputes $\mathcal E_i$ and the primal learner $J_i$ at every
-stage.  Productions have the form $A_0\to w_0A_1w_1\cdots A_nw_n$ with
-$(w_0,\dots,w_n)\in H_i$.  The dual learner has the nonterminals
-$C\subseteq J_i$, $1\le|C|\le k$, the productions \emph{valid on $\mathcal
-E_i$}, i.e.\ $C_0\Lc\supseteq w_0(\mathcal E_i\cap C_1\Lc)w_1\cdots(\mathcal
-E_i\cap C_n\Lc)w_n$, and the initial nonterminals $C$ with $\mathcal E_i\cap
-C\Lc\subseteq L_*$.  The primal learner has the nonterminals
-$K\subseteq\mathcal E_i$, $1\le|K|\le k$, the productions with $J_i\cap
-K_0\R\subseteq(w_0K_1w_1\cdots K_nw_n)\R$, and the initial nonterminals
-$K\subseteq L_*$.  A learner \emph{converges at stage $i$} if $G_j=G_i$ for
-all $j\ge i$.  (We write $\mathcal E_i$ for the set $E_i$ of \citet{ky2017}.)
 
 \subsection*{Fixed finite-semigroup typings}
 A \emph{typing}, or \emph{observer}, is a surjective semigroup morphism
@@ -522,6 +475,39 @@ Type consistency holds by construction.  The inclusion $\subseteq$ is
 induction on derivations in $G^h$; for $\supseteq$, induct on derivations in
 $G$, giving each child with yield $x_i$ the type $\nu_i=\widehat h(x_i)$ (in
 the typed case $\pi(\nu_i)=\widehat s(x_i)=\sigma(A_i)$).
+\end{proof}
+
+\subsection*{The running family}
+We use the bracketed doubling family of \citet[Sec.~6]{kuriyama-tcs1}.
+Let $\Gamma=\{\ta,\Lfl,\Rfl,\Lce,\Rce\}$ and $G_n$:
+$S_0\to E_n$, $E_0\to\ta$, $E_i\to\Lfl E_{i-1}E_{i-1}\Rfl\mid\Lce E_{i-1}\Rce$
+$(1\le i\le n)$, $L_n=L(G_n)$.  Put $w^*_0=\ta$,
+$w^*_i=\Lfl w^*_{i-1}w^*_{i-1}\Rfl$ (so $|w^*_i|=3\cdot2^i-2$),
+$u_i=\Lce^i\ta\Rce^i$, and
+\[
+M_n=L_n\setminus\{w^*_n\}.
+\]
+Let $s_U:\Gamma^+\to U_1$ be the indicator of $\{\Lce,\Rce\}$.  Then
+$w^*_i$ is the unique word of type $1$ in $L(G_n,E_i)$: without unary
+nodes the derivation is the complete binary tree of height $i$.  The lower
+bounds use only these definitions; the facts about $M_n$ from
+\citet{kuriyama-tcs1} are used only in Section~\ref{sec:applications}.
+
+\begin{lemma}[node structure]\label{lem:nodes}
+Let $m\in L_n$ and let $y\in L(G_n,E_j)$ occur in $m$.  Then the
+occurrence is the yield of an $E_j$-node of the (unique) derivation tree of
+$m$, and replacing it by any $y'\in L(G_n,E_j)$ gives a word of $L_n$.
+\end{lemma}
+\begin{proof}
+Words of $L_n$ are well-bracketed with two bracket kinds, every matched
+pair is the pair of an $E_i$-node, and the derivation tree is determined by
+the bracketing.  All root-to-leaf paths of an $E_i$-node contain exactly $i$
+bracket pairs, so the yield of an $E_i$-node has nesting depth $i$.  If
+$j=0$, $y=\ta$ is a leaf.  If $j\ge1$, $y$ is balanced and its first bracket
+is matched by its last one inside $y$ (every proper nonempty prefix of $y$
+has positive depth), hence also inside $m$; so the occurrence is the yield of
+a node whose nesting depth is $j$, i.e.\ of an $E_j$-node.  Replacing the
+subtree gives a derivation tree of $G_n$.
 \end{proof}
 
 %======================================================================
@@ -580,10 +566,10 @@ and $\tFKP{k}{\cdot}{s}$.
 \end{definition}
 
 \begin{definition}[presentations and their size]\label{def:presentation}
-A \emph{$k$-context presentation} (\emph{frame presentation}) of $L$ is a CFG
+A \emph{$k$-context presentation} of $L$ is a CFG
 $G$ with $L(G)=L$ together with finite sets $C_A$, $|C_A|\le k$, such that
 $(C_A\Lc)_A$ is an SPP of $G$; a \emph{$k$-kernel presentation}
-(\emph{exemplar presentation}) is the same with finite sets $K_A$,
+is the same with finite sets $K_A$,
 $|K_A|\le k$, and the SPP $(K_A\RL)_A$.  A \emph{typed} presentation uses an
 $s$-typed $(G,\tau)$ and the SPP $(C_A\Lc\cap F_{\tau(A)})_A$, resp.\
 $(\cl_{\tau(A)}(K_A))_A$ with $K_A\subseteq F_{\tau(A)}$.  A presentation is
@@ -604,43 +590,6 @@ Restricting an SPP to the fibres keeps it an SPP, so typed SPPs lose
 nothing.  An $s_0$-typed grammar is not quite untyped, since it separates
 $\eps$ from nonempty yields; comparisons with the untyped classes are stated
 explicitly.
-
-\begin{proposition}[typed learners: soundness]\label{prop:learners}
-Define the \emph{typed dual learner} $\mathrm{Dual}^s_{r,k}$ as the dual
-learner of Section~\ref{sec:prelim} with nonterminals $(C,\mu)$,
-$C\subseteq J_i$, $1\le|C|\le k$, $\mu\in\mathsf S^\sharp$, only
-type-consistent productions, the validity test
-$C_0\Lc\cap F_{\mu_0}\supseteq w_0(\mathcal E_i\cap C_1\Lc\cap F_{\mu_1})w_1
-\cdots(\mathcal E_i\cap C_n\Lc\cap F_{\mu_n})w_n$, and initial nonterminals the
-$(C,\mu)$ with $\mathcal E_i\cap C\Lc\cap F_\mu\subseteq L_*$.  Define the
-\emph{typed primal learner} $\mathrm{Primal}^s_{r,k}$ as the primal learner
-with nonterminals $(K,\mu)$, $K\subseteq\mathcal E_i\cap F_\mu$,
-$1\le|K|\le k$, only type-consistent productions, and the untyped validity
-test.  If one of these learners converges to $G$ on a positive presentation
-of $L_*$, then $L(G)=L_*$, and $(C\Lc\cap F_\mu)_{(C,\mu)}$, resp.\
-$(\cl_\mu(K))_{(K,\mu)}$, is an SPP of $G$; for the primal learner
-$(K\RL)_{(K,\mu)}$ is an SPP of $G$ as well.
-\end{proposition}
-\begin{proof}
-As in \citet[proofs of Theorems~3 and~4]{ky2017}.  Let the output be $G$ from
-stage $i$ on.  If $d\in L_*\setminus L(G)$, take a stage $j>i$ with $d\in D_j$; as
-$D_j\not\subseteq L(G)=L(G_{j-1})$, stage $j$ is a reset, and $G_j$ has the initial nonterminal
-$(\{(\eps,\eps)\},\widehat s(d))$ with the production
-$(\{(\eps,\eps)\},\widehat s(d))\to d$ (dual), resp.\ $(\{d\},\widehat s(d))$
-with $(\{d\},\widehat s(d))\to d$ (primal), contradicting $G_j=G$; so
-$L_*\subseteq L(G)$.  For the dual learner, every $C$ is a nonempty subset of
-$\Con(L_*)$, so $C\Lc\subseteq\Sub(L_*)=\bigcup_j\mathcal E_j$, as $\mathcal E_j$
-is recomputed at every stage; for the primal learner, every $K$ is nonempty,
-so likewise $K\R\subseteq\Con(L_*)=\bigcup_jJ_j$.  Hence the tests at all stages $j\ge i$
-make the family a pre-fixed point (for the primal learner by
-Lemma~\ref{lem:star} and the Galois connection) whose initial components lie
-in $L_*$, so $L(G)\subseteq\bigcup_{S\in I}X_S\subseteq L_*\subseteq L(G)$.  For
-the primal learner, Lemma~\ref{lem:reduction} turns $(K\RL)$ into the typed
-SPP $(\cl_\mu(K))$.
-\end{proof}
-The converse, the typed analogue of \citet[Thms.~5--6]{ky2017}, is not
-claimed.
-
 
 The next lemma, used for the gap and for the duality, says that a typed
 kernel presentation is an untyped one with type-homogeneous kernels.
@@ -667,149 +616,18 @@ $\cl(K_S)\subseteq K_S\RL\subseteq L$; conversely $K_S\subseteq\cl(K_S)$ and
 $K_S\subseteq K_S\RL$.  So each soundness condition is equivalent to
 $K_S\subseteq L$ for all $S\in I$.
 \end{proof}
-Consequently every lower bound below for exemplar presentations holds for
+Consequently every lower bound below for kernel presentations holds for
 typed ones under every typing: pass to the untyped SPP of the same grammar
 with the same kernels.
 
 %======================================================================
-\section{The kernel--context gap}\label{sec:deletion}
+\section{A general lower bound for kernel presentations}\label{sec:lower}
 
-This section proves Theorem~A; the lower bound is proved under a general
-capture condition (Theorem~\ref{thm:general-lower}).  The languages are finite, so every
-statement is about the size of presentations, not about generative
-capacity.
-
-We use the bracketed doubling family of \citet[Sec.~6]{kuriyama-tcs1}.
-Let $\Gamma=\{\ta,\Lfl,\Rfl,\Lce,\Rce\}$ and $G_n$:
-$S_0\to E_n$, $E_0\to\ta$, $E_i\to\Lfl E_{i-1}E_{i-1}\Rfl\mid\Lce E_{i-1}\Rce$
-$(1\le i\le n)$, $L_n=L(G_n)$.  Put $w^*_0=\ta$,
-$w^*_i=\Lfl w^*_{i-1}w^*_{i-1}\Rfl$ (so $|w^*_i|=3\cdot2^i-2$),
-$u_i=\Lce^i\ta\Rce^i$, and
-\[
-M_n=L_n\setminus\{w^*_n\}.
-\]
-Let $s_U:\Gamma^+\to U_1$ be the indicator of $\{\Lce,\Rce\}$.  Then
-$w^*_i$ is the unique word of type $1$ in $L(G_n,E_i)$: without unary
-nodes the derivation is the complete binary tree of height $i$.  Theorem~A
-and its proof use only these definitions; the facts about $M_n$ from
-\citet{kuriyama-tcs1} are used only in Section~\ref{sec:applications}.
-
-\begin{lemma}[node structure]\label{lem:nodes}
-Let $m\in L_n$ and let $y\in L(G_n,E_j)$ occur in $m$.  Then the
-occurrence is the yield of an $E_j$-node of the (unique) derivation tree of
-$m$, and replacing it by any $y'\in L(G_n,E_j)$ gives a word of $L_n$.
-\end{lemma}
-\begin{proof}
-Words of $L_n$ are well-bracketed with two bracket kinds, every matched
-pair is the pair of an $E_i$-node, and the derivation tree is determined by
-the bracketing.  All root-to-leaf paths of an $E_i$-node contain exactly $i$
-bracket pairs, so the yield of an $E_i$-node has nesting depth $i$.  If
-$j=0$, $y=\ta$ is a leaf.  If $j\ge1$, $y$ is balanced and its first bracket
-is matched by its last one inside $y$ (every proper nonempty prefix of $y$
-has positive depth), hence also inside $m$; so the occurrence is the yield of
-a node whose nesting depth is $j$, i.e.\ of an $E_j$-node.  Replacing the
-subtree gives a derivation tree of $G_n$.
-\end{proof}
-
-\begin{proposition}[upper bounds]\label{prop:deletion-upper}
-\begin{enumerate}[label=\textup{(\alph*)},nosep]
-\item Relative to $L_n$, $L(G_n,E_i)=\{u_i\}\RL=\{(\Lce^{n-i},\Rce^{n-i})\}\Lc$;
-hence $G_n$ has the strong $1$-FKP and strong $1$-FCP with kernels and
-contexts of length $\le2n+1$.
-\item Relative to $M_n$, the $s_U$-typed grammar $H_n$ with nonterminals
-$(E_i,1)$ $(0\le i\le n-1)$, $(E_i,\zeta)$ $(1\le i\le n)$, productions
-$(E_0,1)\to\ta$, $(E_i,1)\to\Lfl(E_{i-1},1)(E_{i-1},1)\Rfl$ $(1\le i<n)$,
-$(E_i,\zeta)\to\Lfl(E_{i-1},\alpha)(E_{i-1},\beta)\Rfl$ for
-$(\alpha,\beta)\ne(1,1)$, $(E_i,\zeta)\to\Lce(E_{i-1},\alpha)\Rce$, and initial
-$(E_n,\zeta)$, where the $\zeta$-rules have $1\le i\le n$ and only
-instances whose children belong to the displayed nonterminal set are
-included, generates $M_n$ and has the typed strong $1$-FCP with contexts
-$(\Lce^{n-i},\Rce^{n-i})$ $(i<n)$ and $(\eps,\eps)$.  It has $2n$
-nonterminals, $6n-4$ productions and $\rho\le4$.
-\item Relative to $M_n$, $H_n$ also has the typed strong $1$-FKP, with
-kernels $\{w^*_i\}$ for $(E_i,1)$ and $\{u_i\}$ for $(E_i,\zeta)$; hence
-$(\{w^*_i\}\RL)$, $(\{u_i\}\RL)$ is an untyped SPP of $H_n$, and $H_n$ has
-the very weak $1$-FKP with $\kappa=\max(|w^*_{n-1}|,|u_n|)
-=\max(3\cdot2^{n-1}-2,\,2n+1)$.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-(a) $\Lce^{n-i}x\Rce^{n-i}\in L_n$ iff $x\in L(G_n,E_i)$: the leading $\Lce$
-forces $E_n\to\Lce E_{n-1}\Rce$, and so on.  For the kernel: if
-$(u,v)\in\D(u_i)$, Lemma~\ref{lem:nodes} shows $uyv\in L_n$ for every
-$y\in L(G_n,E_i)$, so $\D(y)\supseteq\D(u_i)$ and
-$L(G_n,E_i)\subseteq\{u_i\}\RL\subseteq\{(\Lce^{n-i},\Rce^{n-i})\}\Lc=L(G_n,E_i)$.
-
-(b) By induction $L(H_n,(E_i,1))=\{w^*_i\}$ and
-$L(H_n,(E_i,\zeta))=L(G_n,E_i)\setminus\{w^*_i\}$, so $L(H_n)=M_n$.  For $i<n$,
-$\Lce^{n-i}x\Rce^{n-i}$ contains $\Lce$, so it lies in $M_n$ iff it lies in
-$L_n$, i.e.\ iff $x\in L(G_n,E_i)$; intersecting with $F_1$ and $F_\zeta$ gives
-the two components.  For $i=n$, $\{(\eps,\eps)\}\Lc\cap F_\zeta=M_n$.  There
-are $n$ productions with left-hand side of type $1$; each $(E_i,\zeta)$ with
-$i\ge2$ has three binary and two unary productions, and $(E_1,\zeta)$ only
-$\Lce(E_0,1)\Rce$, as $(E_0,\zeta)$ does not exist and the pair $(1,1)$ is
-excluded; so there are $n+5(n-1)+1=6n-4$ productions.
-
-(c) Closures are relative to $M_n$.  Write $c_i=(\Lce^{n-i},\Rce^{n-i})$
-for $i<n$ and $c_n=(\eps,\eps)$; by (b), $\{c_i\}\Lc=L(G_n,E_i)$ for $i<n$ and
-$\{c_n\}\Lc=M_n=L(G_n,E_n)\setminus\{w^*_n\}$.  Let $(p_i,q_i)$ be the context
-of an $E_i$-node of $w^*_n$, so that $p_iw^*_iq_i=w^*_n$ and $p_i,q_i$ carry no
-mark.
-
-For $0\le i<n$ we show $\{w^*_i\}\RL=L(G_n,E_i)$.  The context $c_i$ accepts
-$w^*_i$, so $\{w^*_i\}\RL\subseteq\{c_i\}\Lc=L(G_n,E_i)$.  Conversely let
-$(p,q)\in\D(w^*_i)$ and $y\in L(G_n,E_i)$.  By Lemma~\ref{lem:nodes},
-$pyq\in L_n$; since $pw^*_iq\in M_n$ is marked and $w^*_i$ is not, $p$ or $q$
-carries a mark, so $pyq\ne w^*_n$ and $pyq\in M_n$.
-
-For $1\le i\le n$ we show $\{u_i\}\RL=L(G_n,E_i)\setminus\{w^*_i\}$.  If
-$(p,q)\in\D(u_i)$ and $y\in L(G_n,E_i)$ is marked, then $pyq\in L_n$ by
-Lemma~\ref{lem:nodes} and $pyq$ is marked, so $pyq\in M_n$; this gives
-$\supseteq$.  Conversely, $c_i$ and $(p_i,q_i)$ accept $u_i$, since
-$\Lce^{n-i}u_i\Rce^{n-i}=u_n$ and $p_iu_iq_i$ are marked words of $L_n$.  So
-$\{u_i\}\RL\subseteq\{c_i\}\Lc\subseteq L(G_n,E_i)$, and no
-$x\in\{u_i\}\RL$ equals $w^*_i$, as $p_iw^*_iq_i=w^*_n\notin M_n$.
-
-Since $w^*_i$ is the only word of type $1$ in $L(G_n,E_i)$, intersecting with
-$F_1$ and $F_\zeta$ gives $\cl_1(\{w^*_i\})=\{w^*_i\}=L(H_n,(E_i,1))$ and
-$\cl_\zeta(\{u_i\})=L(G_n,E_i)\setminus\{w^*_i\}=L(H_n,(E_i,\zeta))$, by the
-proof of (b).  The kernels are type-homogeneous, so
-Lemma~\ref{lem:reduction} turns this typed SPP into the untyped SPP
-$(\{w^*_i\}\RL)$, $(\{u_i\}\RL)$ of the same grammar.
-\end{proof}
-
-\begin{proposition}[frames without an observer]\label{prop:untyped-frames}
-Let $n\ge1$.  For $0\le d\le n-1$ and $\pi=\pi_1\cdots\pi_d\in\{l,r\}^d$ define
-strings $T_d,\dots,T_0$ over $\Gamma\cup\{E_0,\dots,E_{n-1}\}$ by
-$T_d=\Lce E_{n-d-1}\Rce$ and, for $1\le j\le d$,
-\[
-T_{j-1}=\Lfl T_jE_{n-j}\Rfl\ \text{ if }\pi_j=l,\qquad
-T_{j-1}=\Lfl E_{n-j}T_j\Rfl\ \text{ if }\pi_j=r,
-\]
-and write $T_\pi=T_0$.  Let $F_n$ consist of the nonterminals
-$E_0,\dots,E_{n-1}$ with their productions in $G_n$, a new initial
-nonterminal $S$, and the productions $S\to T_\pi$ for all such $\pi$.  Then
-$L(F_n)=M_n$, and relative to $M_n$ the grammar $F_n$ has the strong
-$1$-FCP with the context $(\Lce^{n-k},\Rce^{n-k})$ for $E_k$ and
-$(\eps,\eps)$ for $S$.  It has $n+1$ nonterminals, $2^n+2n-2$ productions and
-$\rho=3n$.
-\end{proposition}
-\begin{proof}
-The nonterminals $E_k$ generate $L(G_n,E_k)$.  By induction on $d-j$, every
-terminal word derived from $T_j$ lies in $L(G_n,E_{n-j})$ and contains
-$\Lce$; so $L(F_n)\subseteq M_n$.  Conversely, let $m\in M_n$.  Its
-derivation tree in $G_n$ has a node with a production
-$E_i\to\Lce E_{i-1}\Rce$; let $\nu$ be such a node of least depth $d$.  Then
-$d\le n-1$, and every proper ancestor of $\nu$ uses a binary production.
-Recording at the ancestors of $\nu$ whether the path to $\nu$ turns left or
-right gives $\pi\in\{l,r\}^d$, and $m$ is derived from $T_\pi$, the subtrees
-off the path and the subtree below $\nu$ being derived from the $E_k$.  For
-$k<n$, the proof of Proposition~\ref{prop:deletion-upper}(b) gives
-$\{(\Lce^{n-k},\Rce^{n-k})\}\Lc=L(G_n,E_k)=L(F_n,E_k)$ relative to $M_n$, and
-$\{(\eps,\eps)\}\Lc=M_n=L(F_n,S)$.  There are $\sum_{d<n}2^d=2^n-1$ productions
-for $S$, one for $E_0$ and two for each $E_k$ with $1\le k<n$, and
-$|T_\pi|=3d+3\le3n$.
-\end{proof}
+This section proves Theorem~A and the lower bound of Theorem~B.  The capture
+lemma holds for every language; finiteness enters only in
+Theorem~\ref{thm:general-lower}.  The languages to which the bound is
+applied are finite, so every statement is about the size of presentations,
+not about generative capacity.
 
 \begin{lemma}[kernel capture]\label{lem:capture}
 Let $L'$ be a language, $z=RT\in L'$, and $T^\circ$ a word such that
@@ -892,6 +710,141 @@ kernels, or with the typed very weak FKP under some typing, satisfies
 Lemma~\ref{lem:one-word} and Theorem~\ref{thm:general-lower}.
 \end{proof}
 
+\subsection*{The reverse direction}
+
+\begin{proposition}[short contexts for one-word kernels]\label{prop:one-kernel}
+Let $G$ generate a finite language $L$, let $(\{k_A\}\RL)_A$ be an SPP of $G$
+with $|k_A|\le\kappa$, and let $\D_B(t)$ consist of the $(p,q)\in\D(t)$ with
+$|p|+|q|\le B=2|N|\rho\max(\kappa,1)$.  Then $\D_B(t)\Lc=\{t\}\RL$ for every
+word $t$, so $C_A=\D_B(k_A)$ gives a context presentation with the same SPP,
+$\ell\le B$ and $\rho|N|\max(\ell,1)\le2(\rho|N|\max(\kappa,1))^2$; likewise typed.
+\end{proposition}
+\begin{proof}
+A derivation tree with the fewest nodes repeats no label on a path (a
+repetition $A\Rightarrow^+uAv$ pumps if $uv\ne\eps$ and can be cut out if
+$uv=\eps$).  For $ptq\in L$, take such a tree and replace every maximal
+subtree with nonempty yield inside $p$ and root label $A$ by $k_A$.  The
+result $p'$ has $p'tq\in L$ (adding the rules $A\to k_A$ keeps $L$),
+$\D(p')\subseteq\D(p)$ (each replaced yield $z\in\{k_A\}\RL$ has
+$\D(k_A)\subseteq\D(z)$), and $|p'|\le|N|\rho\max(\kappa,1)$, as it has
+at most $|N|\rho$ pieces of length $\le\max(\kappa,1)$, one per child of a node on
+the path to the last letter of $p$ (or $p'=k_S$ if $p$ is the whole word).  Treating $q$ alike in a least
+tree for $p'tq$ gives $(p',q')\in\D_B(t)$ with $p'xq'\in L\Rightarrow
+pxq\in L$, so a context of $t$ rejecting $x$ yields a short one.  Typed
+presentations reduce to untyped ones by Lemma~\ref{lem:reduction}.
+\end{proof}
+The replacement uses the context inclusion of \citet[Def.~24]{ceh2010}, with
+one kernel word per nonterminal.  The conclusion can fail for infinite
+languages \citep[Prop.~2(i)]{ky2017}; for larger kernels see Open
+Problem~\ref{op:reverse}.
+
+%======================================================================
+\section{Upper bounds and contrasts for the deletion family}\label{sec:upper}
+
+This section gives the upper bounds of Theorem~B, shows that the lower
+bound is tight up to a factor $O(n)$, and contrasts $M_n$ with $L_n$ and
+with the terms that have exactly one mark.
+
+\begin{proposition}[upper bounds]\label{prop:deletion-upper}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Relative to $L_n$, $L(G_n,E_i)=\{u_i\}\RL=\{(\Lce^{n-i},\Rce^{n-i})\}\Lc$;
+hence $G_n$ has the strong $1$-FKP and strong $1$-FCP with kernels and
+contexts of length $\le2n+1$.
+\item Relative to $M_n$, the $s_U$-typed grammar $H_n$ with nonterminals
+$(E_i,1)$ $(0\le i\le n-1)$, $(E_i,\zeta)$ $(1\le i\le n)$, productions
+$(E_0,1)\to\ta$, $(E_i,1)\to\Lfl(E_{i-1},1)(E_{i-1},1)\Rfl$ $(1\le i<n)$,
+$(E_i,\zeta)\to\Lfl(E_{i-1},\alpha)(E_{i-1},\beta)\Rfl$ for
+$(\alpha,\beta)\ne(1,1)$, $(E_i,\zeta)\to\Lce(E_{i-1},\alpha)\Rce$, and initial
+$(E_n,\zeta)$, where the $\zeta$-rules have $1\le i\le n$ and only
+instances whose children belong to the displayed nonterminal set are
+included, generates $M_n$ and has the typed strong $1$-FCP with contexts
+$(\Lce^{n-i},\Rce^{n-i})$ $(i<n)$ and $(\eps,\eps)$.  It has $2n$
+nonterminals, $6n-4$ productions and $\rho\le4$.
+\item Relative to $M_n$, $H_n$ also has the typed strong $1$-FKP, with
+kernels $\{w^*_i\}$ for $(E_i,1)$ and $\{u_i\}$ for $(E_i,\zeta)$; hence
+$(\{w^*_i\}\RL)$, $(\{u_i\}\RL)$ is an untyped SPP of $H_n$, and $H_n$ has
+the very weak $1$-FKP with $\kappa=\max(|w^*_{n-1}|,|u_n|)
+=\max(3\cdot2^{n-1}-2,\,2n+1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $\Lce^{n-i}x\Rce^{n-i}\in L_n$ iff $x\in L(G_n,E_i)$: the leading $\Lce$
+forces $E_n\to\Lce E_{n-1}\Rce$, and so on.  For the kernel: if
+$(u,v)\in\D(u_i)$, Lemma~\ref{lem:nodes} shows $uyv\in L_n$ for every
+$y\in L(G_n,E_i)$, so $\D(y)\supseteq\D(u_i)$ and
+$L(G_n,E_i)\subseteq\{u_i\}\RL\subseteq\{(\Lce^{n-i},\Rce^{n-i})\}\Lc=L(G_n,E_i)$.
+
+(b) By induction $L(H_n,(E_i,1))=\{w^*_i\}$ and
+$L(H_n,(E_i,\zeta))=L(G_n,E_i)\setminus\{w^*_i\}$, so $L(H_n)=M_n$.  For $i<n$,
+$\Lce^{n-i}x\Rce^{n-i}$ contains $\Lce$, so it lies in $M_n$ iff it lies in
+$L_n$, i.e.\ iff $x\in L(G_n,E_i)$; intersecting with $F_1$ and $F_\zeta$ gives
+the two components.  For $i=n$, $\{(\eps,\eps)\}\Lc\cap F_\zeta=M_n$.  There
+are $n$ productions with left-hand side of type $1$; each $(E_i,\zeta)$ with
+$i\ge2$ has three binary and two unary productions, and $(E_1,\zeta)$ only
+$\Lce(E_0,1)\Rce$, as $(E_0,\zeta)$ does not exist and the pair $(1,1)$ is
+excluded; so there are $n+5(n-1)+1=6n-4$ productions.
+
+(c) Closures are relative to $M_n$.  Write $c_i=(\Lce^{n-i},\Rce^{n-i})$
+for $i<n$ and $c_n=(\eps,\eps)$; by (b), $\{c_i\}\Lc=L(G_n,E_i)$ for $i<n$ and
+$\{c_n\}\Lc=M_n=L(G_n,E_n)\setminus\{w^*_n\}$.  Let $(p_i,q_i)$ be the context
+of an $E_i$-node of $w^*_n$, so that $p_iw^*_iq_i=w^*_n$ and $p_i,q_i$ carry no
+mark.
+
+For $0\le i<n$ we show $\{w^*_i\}\RL=L(G_n,E_i)$.  The context $c_i$ accepts
+$w^*_i$, so $\{w^*_i\}\RL\subseteq\{c_i\}\Lc=L(G_n,E_i)$.  Conversely let
+$(p,q)\in\D(w^*_i)$ and $y\in L(G_n,E_i)$.  By Lemma~\ref{lem:nodes},
+$pyq\in L_n$; since $pw^*_iq\in M_n$ is marked and $w^*_i$ is not, $p$ or $q$
+carries a mark, so $pyq\ne w^*_n$ and $pyq\in M_n$.
+
+For $1\le i\le n$ we show $\{u_i\}\RL=L(G_n,E_i)\setminus\{w^*_i\}$.  If
+$(p,q)\in\D(u_i)$ and $y\in L(G_n,E_i)$ is marked, then $pyq\in L_n$ by
+Lemma~\ref{lem:nodes} and $pyq$ is marked, so $pyq\in M_n$; this gives
+$\supseteq$.  Conversely, $c_i$ and $(p_i,q_i)$ accept $u_i$, since
+$\Lce^{n-i}u_i\Rce^{n-i}=u_n$ and $p_iu_iq_i$ are marked words of $L_n$.  So
+$\{u_i\}\RL\subseteq\{c_i\}\Lc\subseteq L(G_n,E_i)$, and no
+$x\in\{u_i\}\RL$ equals $w^*_i$, as $p_iw^*_iq_i=w^*_n\notin M_n$.
+
+Since $w^*_i$ is the only word of type $1$ in $L(G_n,E_i)$, intersecting with
+$F_1$ and $F_\zeta$ gives $\cl_1(\{w^*_i\})=\{w^*_i\}=L(H_n,(E_i,1))$ and
+$\cl_\zeta(\{u_i\})=L(G_n,E_i)\setminus\{w^*_i\}=L(H_n,(E_i,\zeta))$, by the
+proof of (b).  The kernels are type-homogeneous, so
+Lemma~\ref{lem:reduction} turns this typed SPP into the untyped SPP
+$(\{w^*_i\}\RL)$, $(\{u_i\}\RL)$ of the same grammar.
+\end{proof}
+
+\begin{proposition}[contexts without an observer]\label{prop:untyped-frames}
+Let $n\ge1$.  For $0\le d\le n-1$ and $\pi=\pi_1\cdots\pi_d\in\{l,r\}^d$ define
+strings $T_d,\dots,T_0$ over $\Gamma\cup\{E_0,\dots,E_{n-1}\}$ by
+$T_d=\Lce E_{n-d-1}\Rce$ and, for $1\le j\le d$,
+\[
+T_{j-1}=\Lfl T_jE_{n-j}\Rfl\ \text{ if }\pi_j=l,\qquad
+T_{j-1}=\Lfl E_{n-j}T_j\Rfl\ \text{ if }\pi_j=r,
+\]
+and write $T_\pi=T_0$.  Let $F_n$ consist of the nonterminals
+$E_0,\dots,E_{n-1}$ with their productions in $G_n$, a new initial
+nonterminal $S$, and the productions $S\to T_\pi$ for all such $\pi$.  Then
+$L(F_n)=M_n$, and relative to $M_n$ the grammar $F_n$ has the strong
+$1$-FCP with the context $(\Lce^{n-k},\Rce^{n-k})$ for $E_k$ and
+$(\eps,\eps)$ for $S$.  It has $n+1$ nonterminals, $2^n+2n-2$ productions and
+$\rho=3n$.
+\end{proposition}
+\begin{proof}
+The nonterminals $E_k$ generate $L(G_n,E_k)$.  By induction on $d-j$, every
+terminal word derived from $T_j$ lies in $L(G_n,E_{n-j})$ and contains
+$\Lce$; so $L(F_n)\subseteq M_n$.  Conversely, let $m\in M_n$.  Its
+derivation tree in $G_n$ has a node with a production
+$E_i\to\Lce E_{i-1}\Rce$; let $\nu$ be such a node of least depth $d$.  Then
+$d\le n-1$, and every proper ancestor of $\nu$ uses a binary production.
+Recording at the ancestors of $\nu$ whether the path to $\nu$ turns left or
+right gives $\pi\in\{l,r\}^d$, and $m$ is derived from $T_\pi$, the subtrees
+off the path and the subtree below $\nu$ being derived from the $E_k$.  For
+$k<n$, the proof of Proposition~\ref{prop:deletion-upper}(b) gives
+$\{(\Lce^{n-k},\Rce^{n-k})\}\Lc=L(G_n,E_k)=L(F_n,E_k)$ relative to $M_n$, and
+$\{(\eps,\eps)\}\Lc=M_n=L(F_n,S)$.  There are $\sum_{d<n}2^d=2^n-1$ productions
+for $S$, one for $E_0$ and two for each $E_k$ with $1\le k<n$, and
+$|T_\pi|=3d+3\le3n$.
+\end{proof}
+
 The bound is a trade-off between the parameters, and it is tight up to a
 factor $O(n)$ in two opposite ways.  The presentation of
 Proposition~\ref{prop:deletion-upper}(c) has small $\rho$ and $|N|$ and
@@ -905,8 +858,23 @@ theorem excludes is a presentation small in every parameter: if
 $\rho|N|\le p(n)$, then $\kappa\ge(3\cdot2^n-n-5)/p(n)$.
 
 
-\begin{remark}[the mark observer and the exemplars of $L_n$]\label{rem:Ln-sU}
-Typed kernels are type-homogeneous, so the observer can hurt the exemplar
+\begin{remark}[total length of $H_n$ as a kernel presentation]\label{rem:Hn-total}
+The untyped kernel presentation of $H_n$ in
+Proposition~\ref{prop:deletion-upper}(c) has total length
+$3\cdot2^n+O(n^2)$: its $6n-4$ productions have right-hand sides of length
+at most $4$, and its $2n$ kernel words contribute
+$\sum_{i=0}^{n-1}(|w^*_i|+1)+\sum_{i=1}^{n}(|u_i|+1)=3\cdot2^n+n^2+2n-3$.
+By Proposition~\ref{prop:mark-total}, every kernel presentation of $M_n$ has
+total length at least $2\sqrt{3\cdot2^n-n-5}$, so the least total length of
+a kernel presentation of $M_n$ lies between $2^{n/2}$ and $2^n$ up to
+constant factors.  Without an observer, the least total length of a context
+presentation has the same lower bound (Theorem~\ref{thm:frame-total}) and
+the upper bound $\Theta(n2^n)$ of $F_n$; which side is smaller is open
+(Open Problem~\ref{op:frame-exponent}).
+\end{remark}
+
+\begin{remark}[the mark observer and the kernels of $L_n$]\label{rem:Ln-sU}
+Typed kernels are type-homogeneous, so the observer can hurt the kernel
 side of $L_n$.  Let $L$ be finite and $(G,\tau)$ an $s$-typed CFG for $L$ with
 a typed SPP $(\cl_{\tau(A)}(K_A))_A$.  For $\mu\in\widehat s(L)$, some
 initial $S$ of type $\mu$ has $\cl_\mu(K_S)\ne\emptyset$, so
@@ -915,7 +883,7 @@ $K_S\subseteq L\cap F_\mu$ by soundness.  Hence
 $\kappa\ge\max_{\mu\in\widehat s(L)}\min\{|w|:w\in L\cap F_\mu\}$, the
 quantity by which \citet[Eq.~($\spadesuit$), Cor.~6.6]{kuriyama-tcs1} bounds
 the yields of typed grammars.  For $L_n$ under $s_U$ we have
-$L_n\cap F_1=\{w^*_n\}$, so every $s_U$-typed exemplar presentation of $L_n$
+$L_n\cap F_1=\{w^*_n\}$, so every $s_U$-typed kernel presentation of $L_n$
 lists $w^*_n$ and has $\kappa\ge3\cdot2^n-2$, whereas refining $G_n$ by
 Lemma~\ref{lem:product} and Proposition~\ref{prop:duality}(c) gives an
 $s_U$-typed strong $1$-FCP grammar for $L_n$ of size $O(n)$ with contexts of
@@ -929,8 +897,8 @@ size $O(n)$ with the kernels $u_i$ and $\Lfl u_{i-1}u_{i-1}\Rfl$.
 Let $n\ge2$ and let $L^1_n$ ($P_i$) be the set of words of $L_n$ (of
 $L(G_n,E_i)$) with exactly one $\Lce$.
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
-\item Every exemplar presentation of $L^1_n$, untyped or typed, has
-$\kappa\ge3\cdot2^{n-1}$; every frame presentation, untyped or typed under an
+\item Every kernel presentation of $L^1_n$, untyped or typed, has
+$\kappa\ge3\cdot2^{n-1}$; every context presentation, untyped or typed under an
 observer whose fibres $F_\mu$, $\mu\in\mathsf S$, are infinite (such as
 $s_U$), has $\rho+\ell\ge3\cdot2^{n-1}$, $\ell$ the maximal length of a context.
 \item Let $J_n$ have the nonterminals $(E_i,t)$, $t\in\{0,1\}$ the number of
@@ -945,7 +913,7 @@ most $3\cdot2^n-6$.
 \begin{proof}
 (a) A word of $L^1_n$ is $w^*_n$ with the subtree of a node of depth $j<n$
 replaced by $\Lce w^*_{n-j-1}\Rce$, of length $3\cdot2^n-3\cdot2^{n-j-1}\ge
-3\cdot2^{n-1}$; Remark~\ref{rem:Ln-sU} gives the bound on $\kappa$.  For frames,
+3\cdot2^{n-1}$; Remark~\ref{rem:Ln-sU} gives the bound on $\kappa$.  For contexts,
 take a deepest nonterminal node of a derivation tree with nonempty yield $y$;
 so $|y|\le\rho$.  Its nonterminal $B$ has a reaching context, so
 $X_B$ is finite (Lemma~\ref{lem:reach}); as $y\in X_B=C_B\Lc\cap F_{\tau(B)}$
@@ -972,43 +940,356 @@ $\{\Lce w^*_{n-1}\Rce\}\RL=L^1_n$.
 \end{proof}
 
 
-\begin{proposition}[short frames for one-word kernels]\label{prop:one-kernel}
-Let $G$ generate a finite language $L$, let $(\{k_A\}\RL)_A$ be an SPP of $G$
-with $|k_A|\le\kappa$, and let $\D_B(t)$ consist of the $(p,q)\in\D(t)$ with
-$|p|+|q|\le B=2|N|\rho\max(\kappa,1)$.  Then $\D_B(t)\Lc=\{t\}\RL$ for every
-word $t$, so $C_A=\D_B(k_A)$ gives a frame presentation with the same SPP,
-$\ell\le B$ and $\rho|N|\max(\ell,1)\le2(\rho|N|\max(\kappa,1))^2$; likewise typed.
+%======================================================================
+\section{Total length and the role of the observer}\label{sec:total}
+
+This section proves Theorem~C.  Observers can make context presentations
+short (Proposition~\ref{prop:ideal}), and in total length some observer is
+necessary (Theorem~\ref{thm:frame-total}).
+
+\subsection*{Observers that help contexts}
+
+A \emph{two-sided ideal} of $\mathsf S^\sharp$ is a set $\mathsf I$ with
+$\mathsf S^\sharp\mathsf I\mathsf S^\sharp\subseteq\mathsf I$.  A context $(u,v)$
+\emph{forces} $\mathsf I$ if $\widehat s(u)\,\mathsf S^\sharp\,\widehat s(v)
+\subseteq\mathsf I$: whatever fills it, the result has a type in $\mathsf I$.
+
+\begin{proposition}[ideal restriction]\label{prop:ideal}
+Let $s$ be a typing, $\mathsf I$ a two-sided ideal of $\mathsf S^\sharp$, and
+$(G,(C_A)_A)$ an untyped $k$-context presentation of $L$ in which no initial
+nonterminal occurs on a right-hand side and every context of every
+non-initial nonterminal forces $\mathsf I$.  Let $G'$ be obtained from the
+refinement $G^s$ of Lemma~\ref{lem:product} by deleting the nonterminals
+$(S,\mu)$ with $S$ initial in $G$ and $\mu\notin\mathsf I$, together with their
+productions, and by taking as initial the $(S,\mu)$ with $S$ initial and
+$\mu\in\mathsf I$.  Then $L(G')=L'=L\cap\widehat s^{-1}(\mathsf I)$,
+and relative to $L'$ the family $(C_A\Lc\cap F_\mu)_{(A,\mu)}$ is an SPP of
+$G'$; if the given presentation is strong, so is this one.  Thus $L'$ has an
+$s$-typed $k$-context presentation with the same contexts, at most
+$|N||\mathsf S^\sharp|$ nonterminals and right-hand sides of length at most
+$\rho$.
 \end{proposition}
 \begin{proof}
-A derivation tree with the fewest nodes repeats no label on a path (a
-repetition $A\Rightarrow^+uAv$ pumps if $uv\ne\eps$ and can be cut out if
-$uv=\eps$).  For $ptq\in L$, take such a tree and replace every maximal
-subtree with nonempty yield inside $p$ and root label $A$ by $k_A$.  The
-result $p'$ has $p'tq\in L$ (adding the rules $A\to k_A$ keeps $L$),
-$\D(p')\subseteq\D(p)$ (each replaced yield $z\in\{k_A\}\RL$ has
-$\D(k_A)\subseteq\D(z)$), and $|p'|\le|N|\rho\max(\kappa,1)$, as it has
-at most $|N|\rho$ pieces of length $\le\max(\kappa,1)$, one per child of a node on
-the path to the last letter of $p$ (or $p'=k_S$ if $p$ is the whole word).  Treating $q$ alike in a least
-tree for $p'tq$ gives $(p',q')\in\D_B(t)$ with $p'xq'\in L\Rightarrow
-pxq\in L$, so a context of $t$ rejecting $x$ yields a short one.  Typed
-presentations reduce to untyped ones by Lemma~\ref{lem:reduction}.
+Write $C\Lc$ and $C^{\lhd'}$ for the operators relative to $L$ and $L'$.
+Since no initial nonterminal occurs on a right-hand side, the deletion
+affects no other production, and $L(G')=L'$ by Lemma~\ref{lem:product}.  Every
+nonterminal of $G'$ is $(A,\mu)$ with $A$ non-initial in $G$, or $(S,\mu)$
+with $S$ initial and $\mu\in\mathsf I$.  (i) If $(u,v)$ forces $\mathsf I$,
+then $uxv\in L$ implies $uxv\in L'$; so $C_B^{\lhd'}=C_B\Lc$ for every
+non-initial $B$.  (ii) If $\mu\in\mathsf I$ and $x\in F_\mu$, then
+$\widehat s(uxv)\in\mathsf S^\sharp\mu\mathsf S^\sharp\subseteq\mathsf I$ for every
+$(u,v)$; so $C_S^{\lhd'}\cap F_\mu=C_S\Lc\cap F_\mu$ for initial $S$.  For a
+production $(A,\mu)\to w_0(A_1,\mu_1)w_1\cdots(A_m,\mu_m)w_m$ of $G'$, the
+product of the right-hand components lies in
+$w_0C_{A_1}\Lc w_1\cdots C_{A_m}\Lc w_m\cap F_\mu\subseteq C_A\Lc\cap F_\mu$ by
+(i), the given pre-fixed point and type consistency, and
+$C_A\Lc\cap F_\mu=C_A^{\lhd'}\cap F_\mu$ by (i) or (ii).  The initial
+components $C_S\Lc\cap F_\mu$, $\mu\in\mathsf I$, lie in
+$L\cap\widehat s^{-1}(\mathsf I)=L'$ by soundness of the given presentation, so
+the family is an SPP.  In the strong case (i) and (ii) give
+$C_A^{\lhd'}\cap F_\mu=L(G,A)\cap F_\mu=L(G',(A,\mu))$.
 \end{proof}
-The replacement uses the context inclusion of \citet[Def.~24]{ceh2010}, with
-one kernel word per nonterminal.  The conclusion can fail for infinite
-languages \citep[Prop.~2(i)]{ky2017}; for larger kernels see Open
-Problem~\ref{op:reverse}.
+
+\begin{remark}[two instances]\label{rem:ideal-examples}
+Proposition~\ref{prop:deletion-upper}(b) is, after removing useless
+nonterminals, the case $L=L_n$, $G=G_n$ with
+$S_0$ and its production removed and $E_n$ initial, $s=s_U$ and $\mathsf I=\{\zeta\}$: the context
+$(\Lce^{n-i},\Rce^{n-i})$ of each $E_i$, $i<n$, contains a mark and so forces
+$\{\zeta\}$.  For a second observer, let $t(w)=\min(\#_{\Lce}(w),2)$ in
+$\{0,1,2\}$ with saturating addition and $\mathsf I=\{2\}$.  With the
+contexts $(\Lce^{n-i},\Rce^{n-i})$ for $i\le n-2$ and $(\Lfl,u_{n-1}\Rfl)$ for
+$E_{n-1}$ ($n\ge3$), which contain at least two marks and give the strong
+$1$-FCP of $G_n$, the structures with at least two marks receive a
+$t$-typed strong $1$-FCP presentation with contexts of length at most
+$2n+1$.
+\end{remark}
+
+\subsection*{The mark observer on the deletion family}
+
+\begin{proposition}[total length under the mark observer]\label{prop:mark-total}
+Let $n\ge2$.  The $s_U$-typed context presentation of $H_n$
+(Proposition~\ref{prop:deletion-upper}(b)) has total length $O(n^2)$, whereas
+every kernel presentation of $M_n$, typed or not, has total length at least
+$2\sqrt{3\cdot2^n-n-5}$.
+\end{proposition}
+\begin{proof}
+The presentation of $H_n$ has $6n-4$ productions with right-hand sides of
+length at most $4$ and $2n$ contexts of length at most $2n$.  For the second
+claim let $r_n=3\cdot2^n-n-5=|R|$.  In the derivation tree of $z$ used in the
+proof of Theorem~\ref{thm:general-lower} (with $R$, $T$, $T^\circ$ of
+Lemma~\ref{lem:one-word}), the chain nodes carry distinct nonterminals and
+hence use distinct productions; let $q$ be the sum of the lengths of their
+right-hand sides.  The covering argument of that proof charges each piece of
+$R$ to a symbol of one of these right-hand sides, so $r_n\le q\max(\kappa,1)$.
+The total length $\Lambda$ counts these productions, at least $q$, and
+separately a kernel word of maximal length, at least $\max(\kappa,1)$; some
+kernel is nonempty, since $\emptyset\RL=\emptyset$ for the finite language
+$M_n$.  Hence $\Lambda\ge q+\max(\kappa,1)\ge2\sqrt{q\max(\kappa,1)}\ge2\sqrt{r_n}$.
+\end{proof}
+
+Theorem~C collects these results: (i) is
+Proposition~\ref{prop:deletion-upper}(b) with Proposition~\ref{prop:untyped-frames},
+(ii) is Theorem~\ref{thm:deletion} and Remark~\ref{rem:Ln-sU}, (iii) is
+Proposition~\ref{prop:mark-total}, and (iv) is Theorem~\ref{thm:frame-total}
+below.
+
+\begin{theorem}[a general gap]\label{thm:general-gap}
+Let $L$ be a finite language, $s$ a typing and $\mathsf I$ a two-sided ideal
+of $\mathsf S^\sharp$.  Suppose that $L$ has an untyped $k$-context
+presentation as in Proposition~\ref{prop:ideal}, with contexts of length at
+most $\ell$; that $L\setminus\widehat s^{-1}(\mathsf I)=\{w\}$; and that $w$, $R$,
+$T$, $T^\circ$ are as in Lemma~\ref{lem:one-word}.  Then $L\setminus\{w\}$ has an
+$s$-typed $k$-context presentation with contexts of length at most $\ell$,
+right-hand sides of length at most $\rho$ and at most $|N||\mathsf S^\sharp|$
+nonterminals, whereas every
+kernel presentation of $L\setminus\{w\}$, typed or not, satisfies $\rho|N|\max(\kappa,1)\ge|R|$ and has total length at
+least $2\sqrt{|R|}$.
+\end{theorem}
+\begin{proof}
+$L\cap\widehat s^{-1}(\mathsf I)=L\setminus\{w\}$, so the first claim is
+Proposition~\ref{prop:ideal}.  The second is Lemma~\ref{lem:one-word} with
+Theorem~\ref{thm:general-lower}, and the proof of
+Proposition~\ref{prop:mark-total}, where some kernel is nonempty since
+$L\setminus\{w\}$ is finite and contains $z$; if $T=\eps$,
+the proof of Theorem~\ref{thm:general-lower} gives $\kappa\ge|R|$, so the
+total length is at least $|R|+1\ge2\sqrt{|R|}$.
+\end{proof}
+The lower bounds of Theorem~\ref{thm:deletion} and
+Proposition~\ref{prop:mark-total} are the case $L=L_n$, $s=s_U$,
+$\mathsf I=\{\zeta\}$, $w=w^*_n$, $\ell=2n$, $|R|=3\cdot2^n-n-5$.
+
+\subsection*{Observers that contexts need}
+In total length the observer is not only helpful but necessary.  For
+$1\le j<n$ put $v_j=\Lce w^*_{j-1}\Rce$, so that $v_j\in L(G_n,E_j)$ and
+$|w^*_j|-|v_j|=|w^*_{j-1}|$.  The $E_j$-nodes of $w^*_n$ are indexed by their
+paths $\pi\in\{l,r\}^{n-j}$ from the root; write $w^*_n=P_\pi w^*_jQ_\pi$ for
+the node $\pi$ and $z_\pi=P_\pi v_jQ_\pi$, a word of $M_n$ with a single mark.
+
+\begin{lemma}[marked nodes]\label{lem:marked-node}
+Let $1\le j<n$, $\pi\in\{l,r\}^{n-j}$, and let $G$ be a CFG for $M_n$ with an
+SPP $(C_A\Lc)_A$, or an $s$-typed CFG for $M_n$ with an SPP
+$(C_A\Lc\cap F_{\tau(A)})_A$ where $\widehat s(v_j)=\widehat s(w^*_j)$, the
+contexts having length at most $\ell$.  Then every node of every derivation
+tree of $z_\pi$ whose yield $x$ contains the occurrence of $v_j$ satisfies
+$|x|\ge|w^*_n|-\ell-|w^*_{j-1}|$; equivalently, its terminal context $(p,q)$
+satisfies $|p|+|q|\le\ell$.
+\end{lemma}
+\begin{proof}
+Let the node be labelled $A$, and let $x'$ be $x$ with the occurrence of
+$v_j$ replaced by $w^*_j$; then $px'q=w^*_n$, and in the typed case
+$\widehat s(x')=\widehat s(x)$.  If $x'$ lay in the component of $A$,
+Lemma~\ref{lem:reach} would give $w^*_n\in M_n$.  As $x$ lies in it and $x'$
+has the same type, some $c\in C_A$ accepts $x$ but rejects $x'$.  Now
+$c[x]\in M_n\subseteq L_n$, the occurrence of $v_j$ in $c[x]$ is an
+$E_j$-node (Lemma~\ref{lem:nodes}), and so $c[x']\in L_n\setminus M_n$, i.e.\
+$c[x']=w^*_n$.  Since $|x'|=|x|+|w^*_{j-1}|$, we get
+$|x|=|w^*_n|-|c|-|w^*_{j-1}|\ge|w^*_n|-\ell-|w^*_{j-1}|$, and
+$|z_\pi|=|w^*_n|-|w^*_{j-1}|$ gives the second form.
+\end{proof}
+
+\begin{lemma}[mixing]\label{lem:mixing}
+Let $1\le j<n$ and $\pi,\pi'\in\{l,r\}^{n-j}$.  Then
+$P_\pi v_jQ_{\pi'}\in L_n$ if and only if $\pi=\pi'$.
+\end{lemma}
+\begin{proof}
+If $\pi=\pi'$ the word is $z_\pi$.  The unmatched brackets of $P_\pi$ are the
+$n-j$ opening brackets $\Lfl$ of the ancestors of the node $\pi$; between the
+one of depth $k-1$ and the next unmatched bracket (or $v_j$) lies the left
+sibling of the path, a word of some $L(G_n,E_i)$, if $\pi_k=r$, and nothing
+if $\pi_k=l$.  Symmetrically, in $Q_{\pi'}$ the right sibling lies before
+the $k$th unmatched $\Rfl$ from the right if $\pi'_k=l$.  If
+$P_\pi v_jQ_{\pi'}\in L_n$, these unmatched brackets match each other in
+nested order, and each matched pair is a node of the derivation tree; the
+node of depth $k-1$ has the inner node (or $v_j$) as a child together with
+the left sibling of $P_\pi$ and the right sibling of $Q_{\pi'}$ that are
+present.  A node with $\Lfl$ has exactly two children, so exactly one of
+$\pi_k=r$ and $\pi'_k=l$ holds, i.e.\ $\pi_k=\pi'_k$.
+\end{proof}
+
+\begin{theorem}[contexts need the observer in total length]\label{thm:frame-total}
+Let $n\ge2$ and $1\le j<n$, and let $s$ be a typing with
+$\widehat s(v_j)=\widehat s(w^*_j)$, or no typing.  Every ($s$-typed) context
+presentation of $M_n$, with $\ell$ the maximal length $|u|+|v|$ of its
+contexts ($\ell=0$ if there are none), satisfies
+\[
+(3\cdot2^{j-1}-1)\,(\ell+1)\sum_{A\to\alpha}|\alpha|\ \ge\ 2^{n-j}.
+\]
+In particular, every untyped context presentation of $M_n$, and every typed one
+under an observer with $\widehat s(\Lce\ta\Rce)=\widehat s(\Lfl\ta\ta\Rfl)$,
+satisfies $(\ell+1)\sum_{A\to\alpha}|\alpha|\ge2^{n-2}$ and has total length at
+least $2^{n/2}$.
+\end{theorem}
+\begin{proof}
+For each $\pi\in\{l,r\}^{n-j}$ fix a derivation tree of $z_\pi$, and let
+$\nu_\pi$ be the lowest node whose yield contains the whole occurrence of
+$v_j$; it is unique, since the yields of the children of a node are disjoint
+intervals, so at most one of them contains this occurrence; let
+$A\to\sigma_1\cdots\sigma_r$ be its production and $(p_\pi,q_\pi)$ its
+terminal context.  By Lemma~\ref{lem:marked-node}, $|q_\pi|\le\ell$, and as
+$q_\pi$ follows $v_j$ in $z_\pi$, it is the suffix of $w^*_n$ of that
+length, so $|q_\pi|=|q_{\pi'}|$ implies $q_\pi=q_{\pi'}$.  Let $\sigma_e$ be the
+symbol whose yield contains the first symbol $\Lce$ of $v_j$.  If $\sigma_e$
+is a terminal, its yield is that symbol; otherwise its yield does not
+contain all of $v_j$, by the choice of $\nu_\pi$.  So the yield of
+$\sigma_1\cdots\sigma_e$ ends after the first $d$ symbols of $v_j$ for some
+$1\le d\le|v_j|-1=3\cdot2^{j-1}-1$.
+
+Suppose that $\pi$ and $\pi'$ give the same production, $e$, $d$ and $|q|$.
+In the tree of $z_\pi$, replace the subtrees of $\sigma_{e+1},\dots,\sigma_r$
+below $\nu_\pi$ by those below $\nu_{\pi'}$.  This is a derivation tree of
+$G$ (in the typed case, of $(G,\tau)$, as the labels do not change), and its
+yield is $P_\pi v_jQ_{\pi'}$, since both trees split $v_j$ after $d$ symbols
+and $q_\pi=q_{\pi'}$.  So $P_\pi v_jQ_{\pi'}\in M_n\subseteq L_n$, and
+$\pi=\pi'$ by Lemma~\ref{lem:mixing}.  The pairs of a production and a
+position $e$ number $\sum|\alpha|$, so
+$2^{n-j}\le\sum|\alpha|\cdot(3\cdot2^{j-1}-1)\cdot(\ell+1)$.
+
+For $j=1$ this is $(\ell+1)\sum|\alpha|\ge2^{n-2}$.  The total length
+$\Lambda$ is at least $\sum|\alpha|+\ell+1$: if some $C_A$ is nonempty, a
+longest context contributes $\ell+1$, and otherwise $\ell=0$ and the
+productions contribute at least $\sum|\alpha|+1$.  Hence
+$\Lambda\ge2\sqrt{(\ell+1)\sum|\alpha|}\ge2^{n/2}$.
+\end{proof}
+
+Only Lemma~\ref{lem:marked-node} uses the contexts: with kernels, or with
+contexts under $s_U$, the node $\nu_\pi$ may lie deep in the tree, as in
+$H_n$, and $|q_\pi|$ is not bounded.  So for contexts of polynomial total
+length an observer must separate $v_j$ from $w^*_j$ for every fixed $j$ as
+$n$ grows; this is necessary, not sufficient.  The length-parity observer separates $\Lce\ta\Rce$ from $\Lfl\ta\ta\Rfl$ but not
+$\Lce w^*_1\Rce$ from $w^*_2$ (lengths $6$ and $10$), so for $n\ge3$, by the
+case $j=2$, its context presentations of $M_n$ still have total length at
+least $2^{n/2}/\sqrt5$.  Among presentations covered by the case $j=1$, with
+contexts of length at most $2n$, $\sum|\alpha|\ge2^{n-2}/(2n+1)$, so in this
+class $F_n$
+($\sum|\alpha|=\Theta(n2^n)$) is optimal up to a factor $O(n^2)$.
+
+The factor $\ell+1$ cannot be dropped: with $c_i$, $(p_i,q_i)$ as in the
+proof of Proposition~\ref{prop:deletion-upper}(c), the untyped $H_n$ with
+contexts $\{c_i\}$ for $(E_i,1)$, $\{c_i,(p_i,q_i)\}$ for $(E_i,\zeta)$
+$(i<n)$ and $\{(\eps,\eps)\}$ for $(E_n,\zeta)$ is a $2$-context presentation
+of $M_n$ (by Lemma~\ref{lem:nodes}, $p_ixq_i\in M_n$ iff $x$ is marked, for $x\in L(G_n,E_i)$, and a
+$\zeta$-production adds a mark or has a $\zeta$-child), with
+$\ell=3\cdot2^n-6$ but $\sum|\alpha|\le4(6n-4)<2^{n-2}$ for $n\ge10$.
+The proof of Lemma~\ref{lem:marked-node} uses the contexts only through a
+context separating $x$ from $x'$, so Theorem~\ref{thm:frame-total} holds
+verbatim when the components are Boolean combinations of sets $\{c\}\Lc$ with
+$|c|\le\ell$ (by Lemma~\ref{lem:nodes} a separating $c$ accepts $x$), but not
+for the extended regular operations, under which $H_n$ needs only short
+atoms (Section~\ref{sec:applications}).
+
+\begin{example}[a flat instance]\label{ex:flat}
+Neither the general statements nor the method of
+Theorem~\ref{thm:frame-total} need trees.  Let $\Sigma=\{a,b,\#\}$,
+$B_i=\{a,b\}^{2^i}$, $t_i=\#a^i\#$, $W_n=a^{2^n}$,
+$L^\flat_n=B_n\cup\bigcup_{i=0}^nt_iB_i$ and $M^\flat_n=L^\flat_n\setminus\{W_n\}$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item The grammar $A_0\to a\mid b$, $A_i\to A_{i-1}A_{i-1}$, $S\to A_n\mid
+t_iA_i$ $(0\le i\le n)$ for $L^\flat_n$ has the strong $1$-FCP with the context
+$(t_i,\eps)$ for $A_i$ and $(\eps,\eps)$ for $S$, since the $t_i$ are
+prefix-free (the tags play the role of the suffixes $\#d^i$ of
+\citealp[Thm.~5]{ky2021}).  Let $s^\flat$ record whether $b$ or $\#$ occurs.  Each $t_i$
+contains $\#$, so its context forces $\{\zeta\}$, and $W_n$ is the only word
+of $L^\flat_n$ of type $1$.  By Proposition~\ref{prop:ideal}, $M^\flat_n$ has an
+$s^\flat$-typed strong $1$-FCP presentation of total length $O(n^2)$.
+\item With $R=a^{2^n-1}$, $T=b$ and $T^\circ=a$, Lemma~\ref{lem:one-word}
+applies: if $yb\in L^\flat_n$, the last $b$ lies in a payload word, and
+replacing it by $a$ gives $ya\in L^\flat_n$.  So every kernel presentation
+of $M^\flat_n$, untyped or under any observer, satisfies
+$\rho|N|\max(\kappa,1)\ge2^n-1$ and has total length at least
+$2\sqrt{2^n-1}$ (Theorem~\ref{thm:general-gap}).
+\item Without an observer, or under one with $\widehat s(a)=\widehat s(b)$,
+every context presentation of $M^\flat_n$ satisfies $(\ell+1)\sum|\alpha|\ge2^n$
+and has total length at least $2^{n/2+1}$.  Take $z_i=a^iba^{2^n-1-i}$,
+$0\le i<2^n$.  As in Lemma~\ref{lem:marked-node}, a node whose yield $x$
+contains this $b$ has a context $c$ accepting $x$ and rejecting $x'$ ($b$
+replaced by $a$); the $b$ of $c[x]$ lies in a payload, so $c[x']=W_n$, and at
+most $\ell$ symbols lie outside the yield.  At the lowest such node $b$ is a
+terminal; if $z_i$ and $z_{i'}$ share the production, the position of $b$ and
+the length of the right outer context, exchanging the subtrees to the right
+of $b$ derives $a^iba^{2^n-1-i'}$, in $M^\flat_n$ only if $i=i'$.
+\end{enumerate}
+\end{example}
 
 %======================================================================
 \section{Consequences for learning algorithms}\label{sec:applications}
 
 This section turns the lower bound of Theorem~\ref{thm:deletion} into lower
 bounds for the author's positive-data reconstruction and for the primal
-learner of \citet{ky2017}; for the dual learner, whose frames are short, a
+learner of \citet{ky2017}; for the dual learner, whose contexts are short, a
 separate refutation argument is needed (Proposition~\ref{prop:dual-refutation}).
-The learners are Algorithms~1 and~2 of \citet{ky2017}; for Clark's original
-rule test and its correction see \citet{leiss2014}.
+For Clark's original rule test and its correction see \citet{leiss2014}.
+
+\paragraph{The learners.}
+We recall Algorithms~1 and~2 of \citet{ky2017}, the \emph{dual learner}
+$\mathrm{Dual}_{r,k}$ and the \emph{primal learner} $\mathrm{Primal}_{r,k}$
+($r,k\ge1$).  Both read a positive presentation $t_1,t_2,\dots$ of the target
+$L_*$, ask membership queries ($\Lc$ and $\R$ are relative to $L_*$), and
+output a grammar $G_i$ at each stage $i$, built from $D_i=\{t_1,\dots,t_i\}$,
+the set $\Sub(D)$ of substrings of words of $D$, the set
+$\Con(D)=\{(u,v):uwv\in D\text{ for some }w\}$, and the set $\Sub^{\le m}(D)$
+of tuples $(w_1,\dots,w_l)$, $1\le l\le m$, with $u_0w_1u_1\cdots w_lu_l\in D$
+for some $u_i$.  Stage $i$ is a \emph{reset} if $D_i\not\subseteq L(G_{i-1})$;
+at resets $\mathcal E_i=\Sub(D_i)$, $J_i=\Con(D_i)$ and
+$H_i=\Sub^{\le r+1}(D_i)$ are recomputed, and otherwise kept, except that the
+dual learner recomputes $\mathcal E_i$ and the primal learner $J_i$ at every
+stage.  Productions have the form $A_0\to w_0A_1w_1\cdots A_nw_n$ with
+$(w_0,\dots,w_n)\in H_i$.  The dual learner has the nonterminals
+$C\subseteq J_i$, $1\le|C|\le k$, the productions \emph{valid on $\mathcal
+E_i$}, i.e.\ $C_0\Lc\supseteq w_0(\mathcal E_i\cap C_1\Lc)w_1\cdots(\mathcal
+E_i\cap C_n\Lc)w_n$, and the initial nonterminals $C$ with $\mathcal E_i\cap
+C\Lc\subseteq L_*$.  The primal learner has the nonterminals
+$K\subseteq\mathcal E_i$, $1\le|K|\le k$, the productions with $J_i\cap
+K_0\R\subseteq(w_0K_1w_1\cdots K_nw_n)\R$, and the initial nonterminals
+$K\subseteq L_*$.  A learner \emph{converges at stage $i$} if $G_j=G_i$ for
+all $j\ge i$.  (We write $\mathcal E_i$ for the set $E_i$ of \citet{ky2017}.)
+
+\begin{proposition}[typed learners: soundness]\label{prop:learners}
+Define the \emph{typed dual learner} $\mathrm{Dual}^s_{r,k}$ as the dual
+learner above with nonterminals $(C,\mu)$,
+$C\subseteq J_i$, $1\le|C|\le k$, $\mu\in\mathsf S^\sharp$, only
+type-consistent productions, the validity test
+$C_0\Lc\cap F_{\mu_0}\supseteq w_0(\mathcal E_i\cap C_1\Lc\cap F_{\mu_1})w_1
+\cdots(\mathcal E_i\cap C_n\Lc\cap F_{\mu_n})w_n$, and initial nonterminals the
+$(C,\mu)$ with $\mathcal E_i\cap C\Lc\cap F_\mu\subseteq L_*$.  Define the
+\emph{typed primal learner} $\mathrm{Primal}^s_{r,k}$ as the primal learner
+with nonterminals $(K,\mu)$, $K\subseteq\mathcal E_i\cap F_\mu$,
+$1\le|K|\le k$, only type-consistent productions, and the untyped validity
+test.  If one of these learners converges to $G$ on a positive presentation
+of $L_*$, then $L(G)=L_*$, and $(C\Lc\cap F_\mu)_{(C,\mu)}$, resp.\
+$(\cl_\mu(K))_{(K,\mu)}$, is an SPP of $G$; for the primal learner
+$(K\RL)_{(K,\mu)}$ is an SPP of $G$ as well.
+\end{proposition}
+\begin{proof}
+As in \citet[proofs of Theorems~3 and~4]{ky2017}.  Let the output be $G$ from
+stage $i$ on.  If $d\in L_*\setminus L(G)$, take a stage $j>i$ with $d\in D_j$; as
+$D_j\not\subseteq L(G)=L(G_{j-1})$, stage $j$ is a reset, and $G_j$ has the initial nonterminal
+$(\{(\eps,\eps)\},\widehat s(d))$ with the production
+$(\{(\eps,\eps)\},\widehat s(d))\to d$ (dual), resp.\ $(\{d\},\widehat s(d))$
+with $(\{d\},\widehat s(d))\to d$ (primal), contradicting $G_j=G$; so
+$L_*\subseteq L(G)$.  For the dual learner, every $C$ is a nonempty subset of
+$\Con(L_*)$, so $C\Lc\subseteq\Sub(L_*)=\bigcup_j\mathcal E_j$, as $\mathcal E_j$
+is recomputed at every stage; for the primal learner, every $K$ is nonempty,
+so likewise $K\R\subseteq\Con(L_*)=\bigcup_jJ_j$.  Hence the tests at all stages $j\ge i$
+make the family a pre-fixed point (for the primal learner by
+Lemma~\ref{lem:star} and the Galois connection) whose initial components lie
+in $L_*$, so $L(G)\subseteq\bigcup_{S\in I}X_S\subseteq L_*\subseteq L(G)$.  For
+the primal learner, Lemma~\ref{lem:reduction} turns $(K\RL)$ into the typed
+SPP $(\cl_\mu(K))$.
+\end{proof}
+The converse, the typed analogue of \citet[Thms.~5--6]{ky2017}, is not
+claimed.
+
 
 \subsection*{Learning from positive data}
+
+Following \citet[Def.~2.1]{kuriyama-tcs1}, $L$ is
+\emph{$\sim_s$-substitutable} if for $x,y\in\Sigma^+$, $s(x)=s(y)$ and
+$\{x\}\R\cap\{y\}\R\ne\emptyset$ imply $\{x\}\R=\{y\}\R$, and $\Ccf s$ is the
+class of context-free $\sim_s$-substitutable languages; for the trivial
+typing $s_0$ this is the substitutability of \citet{clark-eyraud2007},
+restricted to nonempty fragments.  Each class $\Ccf s$ is identifiable in
+the limit from positive data, but their union contains every regular
+language \citep[Prop.~3.1]{kuriyama-tcs1} and so is not \citep{gold1967}.
 
 Recall from \citet[Sec.~4.1]{kuriyama-tcs1}
 that $\mathsf{Rec}_s(K)$ has a nonterminal $[\![x]\!]$ for every nonempty
@@ -1173,14 +1454,14 @@ relative to $L$, for $L\setminus\{\eps\}$ if nonempty, with an initial $A\to\eps
 and kernel $\{\eps\}$ if $\eps\in L$).  So the untyped learner $\mathrm{Primal}_{2,1}$ identifies every language of
 this union with membership queries (Fact~\ref{fact:ky}(b),
 \citealp[Thm.~6]{ky2017}), although the union is not identifiable from
-positive data alone (Section~\ref{sec:intro}).
+positive data alone.
 \end{remark}
 
-
 %======================================================================
-\section{The role of the observer}
+\section{Refining the observer}
 \label{sec:duality}
 
+This section proves Theorem~D.
 The following observation follows from the untyped rule-validity
 equivalence in \citet[Sec.~4]{ky2017} and the restricted Galois connection.
 \begin{proposition}[context--kernel duality]\label{prop:duality}
@@ -1359,275 +1640,25 @@ against the new letter $@$; it is given in Appendix~\ref{app:weak}.
 
 The case $k=1$ remains open (Open Problem~\ref{op:weak-fcp}).
 
-In contrast, the context-side failure of
-Proposition~\ref{prop:strict-context} is repaired by one bit of
-observation.
-
-\subsection*{Observers that help frames}
-
-A \emph{two-sided ideal} of $\mathsf S^\sharp$ is a set $\mathsf I$ with
-$\mathsf S^\sharp\mathsf I\mathsf S^\sharp\subseteq\mathsf I$.  A context $(u,v)$
-\emph{forces} $\mathsf I$ if $\widehat s(u)\,\mathsf S^\sharp\,\widehat s(v)
-\subseteq\mathsf I$: whatever fills it, the result has a type in $\mathsf I$.
-
-\begin{proposition}[ideal restriction]\label{prop:ideal}
-Let $s$ be a typing, $\mathsf I$ a two-sided ideal of $\mathsf S^\sharp$, and
-$(G,(C_A)_A)$ an untyped $k$-context presentation of $L$ in which no initial
-nonterminal occurs on a right-hand side and every context of every
-non-initial nonterminal forces $\mathsf I$.  Let $G'$ be obtained from the
-refinement $G^s$ of Lemma~\ref{lem:product} by deleting the nonterminals
-$(S,\mu)$ with $S$ initial in $G$ and $\mu\notin\mathsf I$, together with their
-productions, and by taking as initial the $(S,\mu)$ with $S$ initial and
-$\mu\in\mathsf I$.  Then $L(G')=L'=L\cap\widehat s^{-1}(\mathsf I)$,
-and relative to $L'$ the family $(C_A\Lc\cap F_\mu)_{(A,\mu)}$ is an SPP of
-$G'$; if the given presentation is strong, so is this one.  Thus $L'$ has an
-$s$-typed $k$-context presentation with the same contexts, at most
-$|N||\mathsf S^\sharp|$ nonterminals and right-hand sides of length at most
-$\rho$.
-\end{proposition}
-\begin{proof}
-Write $C\Lc$ and $C^{\lhd'}$ for the operators relative to $L$ and $L'$.
-Since no initial nonterminal occurs on a right-hand side, the deletion
-affects no other production, and $L(G')=L'$ by Lemma~\ref{lem:product}.  Every
-nonterminal of $G'$ is $(A,\mu)$ with $A$ non-initial in $G$, or $(S,\mu)$
-with $S$ initial and $\mu\in\mathsf I$.  (i) If $(u,v)$ forces $\mathsf I$,
-then $uxv\in L$ implies $uxv\in L'$; so $C_B^{\lhd'}=C_B\Lc$ for every
-non-initial $B$.  (ii) If $\mu\in\mathsf I$ and $x\in F_\mu$, then
-$\widehat s(uxv)\in\mathsf S^\sharp\mu\mathsf S^\sharp\subseteq\mathsf I$ for every
-$(u,v)$; so $C_S^{\lhd'}\cap F_\mu=C_S\Lc\cap F_\mu$ for initial $S$.  For a
-production $(A,\mu)\to w_0(A_1,\mu_1)w_1\cdots(A_m,\mu_m)w_m$ of $G'$, the
-product of the right-hand components lies in
-$w_0C_{A_1}\Lc w_1\cdots C_{A_m}\Lc w_m\cap F_\mu\subseteq C_A\Lc\cap F_\mu$ by
-(i), the given pre-fixed point and type consistency, and
-$C_A\Lc\cap F_\mu=C_A^{\lhd'}\cap F_\mu$ by (i) or (ii).  The initial
-components $C_S\Lc\cap F_\mu$, $\mu\in\mathsf I$, lie in
-$L\cap\widehat s^{-1}(\mathsf I)=L'$ by soundness of the given presentation, so
-the family is an SPP.  In the strong case (i) and (ii) give
-$C_A^{\lhd'}\cap F_\mu=L(G,A)\cap F_\mu=L(G',(A,\mu))$.
-\end{proof}
-
-\begin{remark}[two instances]\label{rem:ideal-examples}
-Proposition~\ref{prop:deletion-upper}(b) is, after removing useless
-nonterminals, the case $L=L_n$, $G=G_n$ with
-$S_0$ and its production removed and $E_n$ initial, $s=s_U$ and $\mathsf I=\{\zeta\}$: the context
-$(\Lce^{n-i},\Rce^{n-i})$ of each $E_i$, $i<n$, contains a mark and so forces
-$\{\zeta\}$.  For a second observer, let $t(w)=\min(\#_{\Lce}(w),2)$ in
-$\{0,1,2\}$ with saturating addition and $\mathsf I=\{2\}$.  With the
-contexts $(\Lce^{n-i},\Rce^{n-i})$ for $i\le n-2$ and $(\Lfl,u_{n-1}\Rfl)$ for
-$E_{n-1}$ ($n\ge3$), which contain at least two marks and give the strong
-$1$-FCP of $G_n$, the structures with at least two marks receive a
-$t$-typed strong $1$-FCP presentation with contexts of length at most
-$2n+1$.
-\end{remark}
-
-\subsection*{The mark observer on the deletion family}
-
-\begin{proposition}[total length under the mark observer]\label{prop:mark-total}
-Let $n\ge2$.  The $s_U$-typed frame presentation of $H_n$
-(Proposition~\ref{prop:deletion-upper}(b)) has total length $O(n^2)$, whereas
-every exemplar presentation of $M_n$, typed or not, has total length at least
-$2\sqrt{3\cdot2^n-n-5}$.
-\end{proposition}
-\begin{proof}
-The presentation of $H_n$ has $6n-4$ productions with right-hand sides of
-length at most $4$ and $2n$ contexts of length at most $2n$.  For the second
-claim let $r_n=3\cdot2^n-n-5=|R|$.  In the derivation tree of $z$ used in the
-proof of Theorem~\ref{thm:general-lower} (with $R$, $T$, $T^\circ$ of
-Lemma~\ref{lem:one-word}), the chain nodes carry distinct nonterminals and
-hence use distinct productions; let $q$ be the sum of the lengths of their
-right-hand sides.  The covering argument of that proof charges each piece of
-$R$ to a symbol of one of these right-hand sides, so $r_n\le q\max(\kappa,1)$.
-The total length $\Lambda$ counts these productions, at least $q$, and
-separately a kernel word of maximal length, at least $\max(\kappa,1)$; some
-kernel is nonempty, since $\emptyset\RL=\emptyset$ for the finite language
-$M_n$.  Hence $\Lambda\ge q+\max(\kappa,1)\ge2\sqrt{q\max(\kappa,1)}\ge2\sqrt{r_n}$.
-\end{proof}
-
-Theorem~C collects these results: (i) is
-Proposition~\ref{prop:deletion-upper}(b) with Proposition~\ref{prop:untyped-frames},
-(ii) is Theorem~\ref{thm:deletion} and Remark~\ref{rem:Ln-sU}, (iii) is
-Proposition~\ref{prop:mark-total}, and (iv) is Theorem~\ref{thm:frame-total}
-below.
-
-\begin{theorem}[a general gap]\label{thm:general-gap}
-Let $L$ be a finite language, $s$ a typing and $\mathsf I$ a two-sided ideal
-of $\mathsf S^\sharp$.  Suppose that $L$ has an untyped $k$-context
-presentation as in Proposition~\ref{prop:ideal}, with contexts of length at
-most $\ell$; that $L\setminus\widehat s^{-1}(\mathsf I)=\{w\}$; and that $w$, $R$,
-$T$, $T^\circ$ are as in Lemma~\ref{lem:one-word}.  Then $L\setminus\{w\}$ has an
-$s$-typed $k$-context presentation with contexts of length at most $\ell$,
-right-hand sides of length at most $\rho$ and at most $|N||\mathsf S^\sharp|$
-nonterminals, whereas every
-exemplar presentation of $L\setminus\{w\}$, typed or not, satisfies $\rho|N|\max(\kappa,1)\ge|R|$ and has total length at
-least $2\sqrt{|R|}$.
-\end{theorem}
-\begin{proof}
-$L\cap\widehat s^{-1}(\mathsf I)=L\setminus\{w\}$, so the first claim is
-Proposition~\ref{prop:ideal}.  The second is Lemma~\ref{lem:one-word} with
-Theorem~\ref{thm:general-lower}, and the proof of
-Proposition~\ref{prop:mark-total}, where some kernel is nonempty since
-$L\setminus\{w\}$ is finite and contains $z$; if $T=\eps$,
-the proof of Theorem~\ref{thm:general-lower} gives $\kappa\ge|R|$, so the
-total length is at least $|R|+1\ge2\sqrt{|R|}$.
-\end{proof}
-The lower bounds of Theorem~\ref{thm:deletion} and
-Proposition~\ref{prop:mark-total} are the case $L=L_n$, $s=s_U$,
-$\mathsf I=\{\zeta\}$, $w=w^*_n$, $\ell=2n$, $|R|=3\cdot2^n-n-5$.
-
-\subsection*{Observers that frames need}
-In total length the observer is not only helpful but necessary.  For
-$1\le j<n$ put $v_j=\Lce w^*_{j-1}\Rce$, so that $v_j\in L(G_n,E_j)$ and
-$|w^*_j|-|v_j|=|w^*_{j-1}|$.  The $E_j$-nodes of $w^*_n$ are indexed by their
-paths $\pi\in\{l,r\}^{n-j}$ from the root; write $w^*_n=P_\pi w^*_jQ_\pi$ for
-the node $\pi$ and $z_\pi=P_\pi v_jQ_\pi$, a word of $M_n$ with a single mark.
-
-\begin{lemma}[marked nodes]\label{lem:marked-node}
-Let $1\le j<n$, $\pi\in\{l,r\}^{n-j}$, and let $G$ be a CFG for $M_n$ with an
-SPP $(C_A\Lc)_A$, or an $s$-typed CFG for $M_n$ with an SPP
-$(C_A\Lc\cap F_{\tau(A)})_A$ where $\widehat s(v_j)=\widehat s(w^*_j)$, the
-contexts having length at most $\ell$.  Then every node of every derivation
-tree of $z_\pi$ whose yield $x$ contains the occurrence of $v_j$ satisfies
-$|x|\ge|w^*_n|-\ell-|w^*_{j-1}|$; equivalently, its terminal context $(p,q)$
-satisfies $|p|+|q|\le\ell$.
-\end{lemma}
-\begin{proof}
-Let the node be labelled $A$, and let $x'$ be $x$ with the occurrence of
-$v_j$ replaced by $w^*_j$; then $px'q=w^*_n$, and in the typed case
-$\widehat s(x')=\widehat s(x)$.  If $x'$ lay in the component of $A$,
-Lemma~\ref{lem:reach} would give $w^*_n\in M_n$.  As $x$ lies in it and $x'$
-has the same type, some $c\in C_A$ accepts $x$ but rejects $x'$.  Now
-$c[x]\in M_n\subseteq L_n$, the occurrence of $v_j$ in $c[x]$ is an
-$E_j$-node (Lemma~\ref{lem:nodes}), and so $c[x']\in L_n\setminus M_n$, i.e.\
-$c[x']=w^*_n$.  Since $|x'|=|x|+|w^*_{j-1}|$, we get
-$|x|=|w^*_n|-|c|-|w^*_{j-1}|\ge|w^*_n|-\ell-|w^*_{j-1}|$, and
-$|z_\pi|=|w^*_n|-|w^*_{j-1}|$ gives the second form.
-\end{proof}
-
-\begin{lemma}[mixing]\label{lem:mixing}
-Let $1\le j<n$ and $\pi,\pi'\in\{l,r\}^{n-j}$.  Then
-$P_\pi v_jQ_{\pi'}\in L_n$ if and only if $\pi=\pi'$.
-\end{lemma}
-\begin{proof}
-If $\pi=\pi'$ the word is $z_\pi$.  The unmatched brackets of $P_\pi$ are the
-$n-j$ opening brackets $\Lfl$ of the ancestors of the node $\pi$; between the
-one of depth $k-1$ and the next unmatched bracket (or $v_j$) lies the left
-sibling of the path, a word of some $L(G_n,E_i)$, if $\pi_k=r$, and nothing
-if $\pi_k=l$.  Symmetrically, in $Q_{\pi'}$ the right sibling lies before
-the $k$th unmatched $\Rfl$ from the right if $\pi'_k=l$.  If
-$P_\pi v_jQ_{\pi'}\in L_n$, these unmatched brackets match each other in
-nested order, and each matched pair is a node of the derivation tree; the
-node of depth $k-1$ has the inner node (or $v_j$) as a child together with
-the left sibling of $P_\pi$ and the right sibling of $Q_{\pi'}$ that are
-present.  A node with $\Lfl$ has exactly two children, so exactly one of
-$\pi_k=r$ and $\pi'_k=l$ holds, i.e.\ $\pi_k=\pi'_k$.
-\end{proof}
-
-\begin{theorem}[frames need the observer in total length]\label{thm:frame-total}
-Let $n\ge2$ and $1\le j<n$, and let $s$ be a typing with
-$\widehat s(v_j)=\widehat s(w^*_j)$, or no typing.  Every ($s$-typed) frame
-presentation of $M_n$, with $\ell$ the maximal length $|u|+|v|$ of its
-contexts ($\ell=0$ if there are none), satisfies
-\[
-(3\cdot2^{j-1}-1)\,(\ell+1)\sum_{A\to\alpha}|\alpha|\ \ge\ 2^{n-j}.
-\]
-In particular, every untyped frame presentation of $M_n$, and every typed one
-under an observer with $\widehat s(\Lce\ta\Rce)=\widehat s(\Lfl\ta\ta\Rfl)$,
-satisfies $(\ell+1)\sum_{A\to\alpha}|\alpha|\ge2^{n-2}$ and has total length at
-least $2^{n/2}$.
-\end{theorem}
-\begin{proof}
-For each $\pi\in\{l,r\}^{n-j}$ fix a derivation tree of $z_\pi$, and let
-$\nu_\pi$ be the lowest node whose yield contains the whole occurrence of
-$v_j$; it is unique, since the yields of the children of a node are disjoint
-intervals, so at most one of them contains this occurrence; let
-$A\to\sigma_1\cdots\sigma_r$ be its production and $(p_\pi,q_\pi)$ its
-terminal context.  By Lemma~\ref{lem:marked-node}, $|q_\pi|\le\ell$, and as
-$q_\pi$ follows $v_j$ in $z_\pi$, it is the suffix of $w^*_n$ of that
-length, so $|q_\pi|=|q_{\pi'}|$ implies $q_\pi=q_{\pi'}$.  Let $\sigma_e$ be the
-symbol whose yield contains the first symbol $\Lce$ of $v_j$.  If $\sigma_e$
-is a terminal, its yield is that symbol; otherwise its yield does not
-contain all of $v_j$, by the choice of $\nu_\pi$.  So the yield of
-$\sigma_1\cdots\sigma_e$ ends after the first $d$ symbols of $v_j$ for some
-$1\le d\le|v_j|-1=3\cdot2^{j-1}-1$.
-
-Suppose that $\pi$ and $\pi'$ give the same production, $e$, $d$ and $|q|$.
-In the tree of $z_\pi$, replace the subtrees of $\sigma_{e+1},\dots,\sigma_r$
-below $\nu_\pi$ by those below $\nu_{\pi'}$.  This is a derivation tree of
-$G$ (in the typed case, of $(G,\tau)$, as the labels do not change), and its
-yield is $P_\pi v_jQ_{\pi'}$, since both trees split $v_j$ after $d$ symbols
-and $q_\pi=q_{\pi'}$.  So $P_\pi v_jQ_{\pi'}\in M_n\subseteq L_n$, and
-$\pi=\pi'$ by Lemma~\ref{lem:mixing}.  The pairs of a production and a
-position $e$ number $\sum|\alpha|$, so
-$2^{n-j}\le\sum|\alpha|\cdot(3\cdot2^{j-1}-1)\cdot(\ell+1)$.
-
-For $j=1$ this is $(\ell+1)\sum|\alpha|\ge2^{n-2}$.  The total length
-$\Lambda$ is at least $\sum|\alpha|+\ell+1$: if some $C_A$ is nonempty, a
-longest context contributes $\ell+1$, and otherwise $\ell=0$ and the
-productions contribute at least $\sum|\alpha|+1$.  Hence
-$\Lambda\ge2\sqrt{(\ell+1)\sum|\alpha|}\ge2^{n/2}$.
-\end{proof}
-
-Only Lemma~\ref{lem:marked-node} uses the frames: with exemplars, or with
-frames under $s_U$, the node $\nu_\pi$ may lie deep in the tree, as in
-$H_n$, and $|q_\pi|$ is not bounded.  So for frames of polynomial total
-length an observer must separate $v_j$ from $w^*_j$ for every fixed $j$ as
-$n$ grows; this is necessary, not sufficient.  The length-parity observer separates $\Lce\ta\Rce$ from $\Lfl\ta\ta\Rfl$ but not
-$\Lce w^*_1\Rce$ from $w^*_2$ (lengths $6$ and $10$), so for $n\ge3$, by the
-case $j=2$, its frame presentations of $M_n$ still have total length at
-least $2^{n/2}/\sqrt5$.  Among presentations covered by the case $j=1$, with
-frames of length at most $2n$, $\sum|\alpha|\ge2^{n-2}/(2n+1)$, so in this
-class $F_n$
-($\sum|\alpha|=\Theta(n2^n)$) is optimal up to a factor $O(n^2)$.
-
-The factor $\ell+1$ cannot be dropped: with $c_i$, $(p_i,q_i)$ as in the
-proof of Proposition~\ref{prop:deletion-upper}(c), the untyped $H_n$ with
-contexts $\{c_i\}$ for $(E_i,1)$, $\{c_i,(p_i,q_i)\}$ for $(E_i,\zeta)$
-$(i<n)$ and $\{(\eps,\eps)\}$ for $(E_n,\zeta)$ is a $2$-context presentation
-of $M_n$ (by Lemma~\ref{lem:nodes}, $p_ixq_i\in M_n$ iff $x$ is marked, for $x\in L(G_n,E_i)$, and a
-$\zeta$-production adds a mark or has a $\zeta$-child), with
-$\ell=3\cdot2^n-6$ but $\sum|\alpha|\le4(6n-4)<2^{n-2}$ for $n\ge10$.
-The proof of Lemma~\ref{lem:marked-node} uses the frames only through a
-context separating $x$ from $x'$, so Theorem~\ref{thm:frame-total} holds
-verbatim when the components are Boolean combinations of sets $\{c\}\Lc$ with
-$|c|\le\ell$ (by Lemma~\ref{lem:nodes} a separating $c$ accepts $x$), but not
-for the extended regular operations, under which $H_n$ needs only short
-atoms (Section~\ref{sec:applications}).
-
-\begin{example}[a flat instance]\label{ex:flat}
-Neither the general statements nor the method of
-Theorem~\ref{thm:frame-total} need trees.  Let $\Sigma=\{a,b,\#\}$,
-$B_i=\{a,b\}^{2^i}$, $t_i=\#a^i\#$, $W_n=a^{2^n}$,
-$L^\flat_n=B_n\cup\bigcup_{i=0}^nt_iB_i$ and $M^\flat_n=L^\flat_n\setminus\{W_n\}$.
-\begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item The grammar $A_0\to a\mid b$, $A_i\to A_{i-1}A_{i-1}$, $S\to A_n\mid
-t_iA_i$ $(0\le i\le n)$ for $L^\flat_n$ has the strong $1$-FCP with the context
-$(t_i,\eps)$ for $A_i$ and $(\eps,\eps)$ for $S$, since the $t_i$ are
-prefix-free (the tags play the role of the suffixes $\#d^i$ of
-\citealp[Thm.~5]{ky2021}).  Let $s^\flat$ record whether $b$ or $\#$ occurs.  Each $t_i$
-contains $\#$, so its context forces $\{\zeta\}$, and $W_n$ is the only word
-of $L^\flat_n$ of type $1$.  By Proposition~\ref{prop:ideal}, $M^\flat_n$ has an
-$s^\flat$-typed strong $1$-FCP presentation of total length $O(n^2)$.
-\item With $R=a^{2^n-1}$, $T=b$ and $T^\circ=a$, Lemma~\ref{lem:one-word}
-applies: if $yb\in L^\flat_n$, the last $b$ lies in a payload word, and
-replacing it by $a$ gives $ya\in L^\flat_n$.  So every exemplar presentation
-of $M^\flat_n$, untyped or under any observer, satisfies
-$\rho|N|\max(\kappa,1)\ge2^n-1$ and has total length at least
-$2\sqrt{2^n-1}$ (Theorem~\ref{thm:general-gap}).
-\item Without an observer, or under one with $\widehat s(a)=\widehat s(b)$,
-every frame presentation of $M^\flat_n$ satisfies $(\ell+1)\sum|\alpha|\ge2^n$
-and has total length at least $2^{n/2+1}$.  Take $z_i=a^iba^{2^n-1-i}$,
-$0\le i<2^n$.  As in Lemma~\ref{lem:marked-node}, a node whose yield $x$
-contains this $b$ has a context $c$ accepting $x$ and rejecting $x'$ ($b$
-replaced by $a$); the $b$ of $c[x]$ lies in a payload, so $c[x']=W_n$, and at
-most $\ell$ symbols lie outside the yield.  At the lowest such node $b$ is a
-terminal; if $z_i$ and $z_{i'}$ share the production, the position of $b$ and
-the length of the right outer context, exchanging the subtrees to the right
-of $b$ derives $a^iba^{2^n-1-i'}$, in $M^\flat_n$ only if $i=i'$.
-\end{enumerate}
-\end{example}
-
 %======================================================================
 \section{Open problems}\label{sec:open}
+
+\begin{openproblem}[the exponent for contexts without an observer]\label{op:frame-exponent}
+Let $f(n)$ be the least total length of an untyped context presentation of
+$M_n$.  By Theorem~\ref{thm:frame-total} and
+Proposition~\ref{prop:untyped-frames}, $2^{n/2}\le f(n)=O(n2^n)$.  Does
+$\lim_n\log_2f(n)/n$ exist, and what are $\liminf_n\log_2f(n)/n$ and
+$\limsup_n\log_2f(n)/n$?  In particular, do untyped context and kernel
+presentations of $M_n$ differ in total length by more than a polynomial
+factor?  A form for general one-word deletions would need a substitute for
+Lemma~\ref{lem:mixing} (Example~\ref{ex:flat}(iii) uses lengths instead).
+\end{openproblem}
+
+\begin{openproblem}[reversing the gap]\label{op:reverse}
+For finite languages, is the least $\rho|N|\max(\ell,1)$ of a context
+presentation polynomial in the least $\rho|N|\max(\kappa,1)$ of a kernel
+presentation?  Restricted to one-word kernels, yes (Proposition~\ref{prop:one-kernel}).
+\end{openproblem}
 
 \begin{openproblem}[monotonicity of the weak $1$-FCP]\label{op:weak-fcp}
 Is $\tFCP1{w}{s}\subseteq\tFCP1{w}{h}$ for $s\preceq h$?
@@ -1645,23 +1676,6 @@ $c^id^ie^i$ used in the proof of \citet[Lemma~13]{ky2017}, so that proof no
 longer applies; we do not know whether $L'$ then has the typed weak FCP.
 \end{openproblem}
 
-\begin{openproblem}[the exponent for frames without an observer]\label{op:frame-exponent}
-Let $f(n)$ be the least total length of an untyped frame presentation of
-$M_n$.  By Theorem~\ref{thm:frame-total} and
-Proposition~\ref{prop:untyped-frames}, $2^{n/2}\le f(n)=O(n2^n)$.  Does
-$\lim_n\log_2f(n)/n$ exist, and what are $\liminf_n\log_2f(n)/n$ and
-$\limsup_n\log_2f(n)/n$?  In particular, do untyped frame and exemplar
-presentations of $M_n$ differ in total length by more than a polynomial
-factor?  A form for general one-word deletions would need a substitute for
-Lemma~\ref{lem:mixing} (Example~\ref{ex:flat}(iii) uses lengths instead).
-\end{openproblem}
-
-\begin{openproblem}[reversing the gap]\label{op:reverse}
-For finite languages, is the least $\rho|N|\max(\ell,1)$ of a frame
-presentation polynomial in the least $\rho|N|\max(\kappa,1)$ of an exemplar
-presentation?  Restricted to one-word kernels, yes (Proposition~\ref{prop:one-kernel}).
-\end{openproblem}
-
 \begin{openproblem}[the strong FKP]\label{op:further}
 Is the typed strong FKP anti-monotone under refinement, as the very weak
 and the weak FKP are (Proposition~\ref{prop:duality})?
@@ -1669,35 +1683,28 @@ and the weak FKP are (Proposition~\ref{prop:duality})?
 
 %======================================================================
 \section{Conclusion}\label{sec:conclusion}
-Frames and exemplars can differ exponentially in naming the same syntactic
-categories.  For a global licensing condition, short frames name every
-category of a grammar with few nonterminals and short right-hand sides,
-while every exemplar presentation has an exponential product
-$\rho|N|\max(\kappa,1)$, which bounds the data of $\mathsf{Rec}_s$ and of the
-primal learner; a separate argument bounds the dual learners.  In total
-length, frames become short under the mark observer but not if $\Lce\ta\Rce$
-and $\Lfl\ta\ta\Rfl$ get one type; exemplars stay exponential, typed under
-every observer or untyped.  How refining the observer acts depends on the
-property (Theorem~B).
+Context and kernel presentations of the same finite language can differ
+exponentially.  After a one-word deletion with a capturing witness, every
+kernel presentation is exponential in product size and in total length,
+typed under every observer or untyped, whereas a context presentation needs
+only an observer under which the deleted word falls outside an ideal of
+types.  For $M_n$ the context side is small in product size without an
+observer, small in total length under the mark observer, and exponential in
+total length if $\Lce\ta\Rce$ and $\Lfl\ta\ta\Rfl$ get one type.  The product
+size bounds the data of $\mathsf{Rec}_s$ and of the primal learner; a
+separate argument bounds the dual learners.  How refining the observer acts
+depends on the property (Theorem~D).
 
-Example~\ref{ex:toy} and the analogies with obligatoriness and the
-nominative requirement illustrate the mathematical notions; we make no
-empirical claim about natural languages, and the results are worst-case
-separations, not claims about every learner.  Obligatoriness is usually
-paired with culminativity, at most one primary stress \citep{hyman2006}.
-With exactly one mark, even the shortest word is exponentially long and the
-untyped gap disappears (Proposition~\ref{prop:culminative}); the short frames
-$(\Lce^{k},\Rce^{k})$, $k\ge2$, of $M_n$ rely on several marks, as multiple
-nominatives do \citep{kuno1973}.  In the other direction, frames for a finite
-language cost at most twice the square of one-word exemplars
-(Proposition~\ref{prop:one-kernel}).  The general lower bound
-requires a finite language and the capture condition~(\ref{eq:capture}); for
-several deleted words, such as all structures with fewer than two marks, the
-frame side carries over (Remark~\ref{rem:ideal-examples}), but we have no
-exemplar lower bound.  We do not treat discontinuous constituents (multiple
-context-free grammars), cross-serial dependencies, or the classical
-categorial grammars of \citet{kanazawa1998}, which are weakly context-free but
-name categories by types.
+The lower bounds require a finite language and the capture
+condition~(\ref{eq:capture}).  For several deleted words, such as all terms
+with fewer than two marks, the context side carries over
+(Remark~\ref{rem:ideal-examples}), but we have no kernel lower bound; with
+exactly one mark, the analogue of culminativity in word prosody
+\citep{hyman2006}, the untyped gap disappears
+(Proposition~\ref{prop:culminative}).  The main open questions are the
+exponent of untyped total length (Open Problem~\ref{op:frame-exponent}) and
+whether the gap can be reversed for larger kernels (Open
+Problem~\ref{op:reverse}).  We do not treat multiple context-free grammars.
 
 \section*{Statements and Declarations}
 
@@ -1859,15 +1866,6 @@ $\tFCP2{w}{s_0}\subseteq\tFCP{k}{w}{s_0}$ for $k\ge2$.
 
 \begin{thebibliography}{99}
 
-\bibitem[Bod(2006)]{bod2006}
-R.~Bod.
-Exemplar-based syntax: How to get productivity from examples.
-\textit{The Linguistic Review} 23(3):291--320, 2006.
-
-\bibitem[Bybee(2006)]{bybee2006}
-J.~Bybee.
-From usage to grammar: The mind's response to repetition.
-\textit{Language} 82(4):711--733, 2006.
 
 \bibitem[Clark(2010)]{clark2010icgi}
 A.~Clark.
@@ -1916,31 +1914,17 @@ Learning local substitutable context-free languages from positive examples
 in polynomial time and data by reduction.
 In \textit{ICGI 2018}, PMLR 93, pp.~155--168, 2019.
 
-\bibitem[Fries(1952)]{fries1952}
-C.~C.~Fries.
-\textit{The Structure of English: An Introduction to the Construction of
-English Sentences}.
-Harcourt, Brace, New York, 1952.
 
 \bibitem[Gold(1967)]{gold1967}
 E.~M. Gold.
 Language identification in the limit.
 \textit{Information and Control}, 10(5):447--474, 1967.
 
-\bibitem[Harris(1954)]{harris1954}
-Z.~S.~Harris.
-Distributional structure.
-\textit{Word} 10(2--3):146--162, 1954.
-
 \bibitem[Hyman(2006)]{hyman2006}
 L.~M.~Hyman.
 Word-prosodic typology.
 \textit{Phonology} 23(2):225--257, 2006.
 
-\bibitem[Kanazawa(1998)]{kanazawa1998}
-M.~Kanazawa.
-\textit{Learnable Classes of Categorial Grammars}.
-CSLI Publications, Stanford, 1998.
 
 \bibitem[Kanazawa(2023)]{kanazawa2023wollic}
 M.~Kanazawa.
@@ -1964,15 +1948,6 @@ Extending distributional learning from positive data and membership
 queries.
 In \textit{ICGI 2023}, PMLR 217, pp.~8--22, 2023.
 
-\bibitem[Kishimoto(2010)]{kishimoto2010}
-H.~Kishimoto.
-Subjects and constituent structure in Japanese.
-\textit{Linguistics} 48(3):629--670, 2010.
-
-\bibitem[Kuno(1973)]{kuno1973}
-S.~Kuno.
-\textit{The Structure of the Japanese Language}.
-MIT Press, Cambridge, MA, 1973.
 
 \bibitem[Kuriyama(2026)]{kuriyama-tcs1}
 T.~Kuriyama.
@@ -1987,25 +1962,12 @@ Learning context free grammars with the finite context property: a
 correction of A.~Clark's algorithm.
 In \textit{Formal Grammar 2014}, LNCS 8612, pp.~121--137, Springer, 2014.
 
-\bibitem[Marcus(1993)]{marcus1993}
-G.~F. Marcus.
-Negative evidence in language acquisition.
-\textit{Cognition}, 46(1):53--85, 1993.
-
-\bibitem[Nespor and Vogel(1986)]{nespor-vogel1986}
-M.~Nespor and I.~Vogel.
-\textit{Prosodic Phonology}.
-Foris, Dordrecht, 1986.
 
 \bibitem[Ogden(1968)]{ogden1968}
 W.~Ogden.
 A helpful result for proving inherent ambiguity.
 \textit{Mathematical Systems Theory} 2(3):191--194, 1968.
 
-\bibitem[Selkirk(1984)]{selkirk1984}
-E.~O.~Selkirk.
-\textit{Phonology and Syntax: The Relation between Sound and Structure}.
-MIT Press, 1984.
 
 \bibitem[Yoshinaka(2011)]{yoshinaka2011dlt}
 R.~Yoshinaka.
@@ -2023,6 +1985,22 @@ In \textit{LATA 2012}, LNCS 7183, pp.~538--550, Springer, 2012.
 R.~Yoshinaka.
 General perspective on distributionally learnable classes.
 In \textit{MoL 2015}, pp.~87--98, ACL, 2015.
+
+\bibitem[Filmus(2011)]{filmus2011}
+Y.~Filmus.
+Lower bounds for context-free grammars.
+\textit{Information Processing Letters} 111(18):895--898, 2011.
+
+\bibitem[Holzer and Kutrib(2011)]{holzer-kutrib2011}
+M.~Holzer and M.~Kutrib.
+Descriptional and computational complexity of finite automata---a survey.
+\textit{Information and Computation} 209(3):456--470, 2011.
+
+\bibitem[Meyer and Fischer(1971)]{meyer-fischer1971}
+A.~R.~Meyer and M.~J.~Fischer.
+Economy of description by automata, grammars, and formal systems.
+In \textit{12th Annual Symposium on Switching and Automata Theory (SWAT
+1971)}, pp.~188--191, IEEE, 1971.
 
 \end{thebibliography}
 \end{document}
