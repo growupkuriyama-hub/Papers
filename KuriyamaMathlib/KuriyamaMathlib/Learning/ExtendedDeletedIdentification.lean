@@ -91,7 +91,8 @@ theorem extended_deleted_full_reset_coverage
       have hv' : (normalizedFrame binaryFirst (n+1) (markLevel A)).1 ++ v ++
           (normalizedFrame binaryFirst (n+1) (markLevel A)).2 = d := hv
       refine ⟨v,?_⟩
-      change _ ∈ (↑F : Set (Word Letter))
+      change (normalizedFrame binaryFirst (n+1) (markLevel A)).1 ++ v ++
+          (normalizedFrame binaryFirst (n+1) (markLevel A)).2 ∈ (↑F : Set (Word Letter))
       rw [hF,hv']
       exact hd
     · exact normalizedFrame_min binaryFirst lt hirr horder _ _ (by omega) (markLevel_le A)
