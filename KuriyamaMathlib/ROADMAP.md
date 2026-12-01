@@ -3291,3 +3291,8 @@ infinite-target Theorem 8, or source-model equivalence.
 No new source lookup in phase 91. No manuscript/main edits,
 merge, explicit sorry or project axioms. Next check real
 #496/#498 and joint audit logs; repair before integration.
+
+## 09 phase 92 (2026-12-01 JST)
+
+Checked actual GitHub Actions #505 (46570594928, 5637099): both jobs SUCCESS, including the deleted-language Algorithm 3 identification audit, joint identification and exponential data-length audit, full library build and textual guard. Real-root audit already imported and verified in that baseline. Updated coverage/interface records to distinguish those successes from pending work.
+Added explicit named frame witnesses to Families.FrameCFG (Prop 4.3): unaryFrame (k+1-A.val) and the empty root frame, using the already verified deletedLanguage_inner_frame/root_frame and exact grammar semantics. Added root axiom checks and imported the two verified focused identification audits into Paper09.Audit. All phase 92 source changes require their own CI; no main/manuscript changes. General external KY/WoLLIC results, cardinality guarantees, and source-model equivalence remain separate tasks. No explicit sorry or new axioms.

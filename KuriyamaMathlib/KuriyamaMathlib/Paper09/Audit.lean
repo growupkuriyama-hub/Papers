@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.ExtendedDeletedIdentificationAudit
+import KuriyamaMathlib.Paper09.ExtendedIdentificationLowerBoundAudit
 import KuriyamaMathlib.Paper09.ExtendedFiniteSoundnessAudit
 import KuriyamaMathlib.Paper09.PrimalRealRootAudit
 import KuriyamaMathlib.Paper09.PrimalSharpAudit
@@ -309,3 +311,9 @@ statement remain external source results. -/
 #check KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional
 #print axioms KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound
+
+/-! Explicit manuscript frame witnesses (phase 92 candidate). -/
+#check KuriyamaMathlib.BracketedDoubling.frameRules_named_lower_frame
+#check KuriyamaMathlib.BracketedDoubling.frameRules_named_start_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_named_lower_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_named_start_frame

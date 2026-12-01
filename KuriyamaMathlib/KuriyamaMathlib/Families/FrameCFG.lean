@@ -183,4 +183,26 @@ theorem frameRules_singleton_frame (k : Nat) (A : FrameNT k) :
       dsimp [d]
       omega
 
+/-! Explicit witnesses for manuscript Proposition 4.3. The earlier
+existential theorem already proves the semantic result; these declarations
+expose the actual contexts in the statement. -/
+theorem frameRules_named_lower_frame (k : Nat) (A : Fin (k+1)) :
+    LeastClosedLanguage (frameRules k) (some A) =
+      exemplars (grammarLanguage (frameRules k) {none})
+        {unaryFrame (k+1-A.val)} := by
+  have hA := A.isLt
+  let d := k - A.val
+  have hdepth : d+1 = k+1-A.val := by dsimp [d]; omega
+  have hsum : A.val+(d+1)=k+1 := by dsimp [d]; omega
+  have hf := deletedLanguage_inner_frame A.val d
+  rw [hsum, hdepth] at hf
+  rw [frameRules_lower_yield, frameRules_initial_language]
+  exact hf.symm
+
+theorem frameRules_named_start_frame (k : Nat) :
+    LeastClosedLanguage (frameRules k) none =
+      exemplars (grammarLanguage (frameRules k) {none}) {([], [])} := by
+  rw [frameRules_start_yield, frameRules_initial_language]
+  simpa only [unaryFrame] using (deletedLanguage_root_frame (k+1)).symm
+
 end KuriyamaMathlib.BracketedDoubling
