@@ -46,7 +46,7 @@ theorem primal_candidate_stage_sharp_bound {M : Type*}
     3*2^n-n-5 ≤ (d+r)*Fintype.card (PrimalNT Dt obs k)*d := hb
     _ ≤ (d+r)*d^(2*k)*d :=
       Nat.mul_le_mul_right d (Nat.mul_le_mul_left _ hN)
-    _ = (d+r)*d^(2*k+1) := by rw [pow_succ]
+    _ = (d+r)*d^(2*k+1) := by rw [pow_succ]; ring
 
 open Letter
 
