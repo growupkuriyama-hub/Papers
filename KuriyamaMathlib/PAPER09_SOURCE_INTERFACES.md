@@ -2,9 +2,11 @@
 
 Fixed manuscript: main commit 2d58e048d95b8d84658491e2ba285cb338d090b8,
 TeX blob 2204a7609a9ad6956ffd6718b1c0a94713041612.
-The sources below were actually reopened via web PDF text in phase 89.
-Page screenshots were attempted for both PDFs but returned cache miss;
-this review is text-based, not visual confirmation.
+The author PDFs were directly reopened and checked in phase 90:
+KY2017 PDF page 7 (Theorems 3–6), WoLLIC2023 PDF pages 12–15
+(Algorithm 3, Theorems 7–8 and property (d dagger prime)).
+Page screenshot requests for zero-indexed pages 6 (KY) and 12,14
+(WoLLIC) returned cache miss. This is text-based source confirmation.
 
 ## Kanazawa and Yoshinaka (LATA 2017)
 Author copy: https://makotokanazawa.ws.hosei.ac.jp/publications/swvwfckp.pdf
@@ -40,8 +42,11 @@ PDF pp. 11–15 (one-based), section 3.2, Algorithm 3, Theorems 7–8:
   extended_run_stable_sound, extended_finite_stable_correct (requires
   coverage at a full-data reset), and extended_stage_covers_presentation
   (requires all mapped expressions selected). These are CI candidates.
-  Next prove the full-data coverage premise for H_n via global minimality
-  and exact quotient tests. General infinite-target Theorem 8 remains external.
+  Phase 90 adds extended_deleted_full_reset_coverage via global minimality
+  and exact quotient tests, and extended_deleted_identifies for the finite
+  family M_n. These new scripts are pending CI. General infinite-target
+  Theorem 8 remains external. The parameter k is explained immediately
+  before Theorem 8 (PDF page 13), rather than explicitly in its statement.
 - PDF p. 15, property (d dagger prime): an initial D of polynomial cardinality,
   then a bounded-cardinality D', a single t, and a bounded-cardinality D''
   in nested quantifiers; the bounds on additional sets depend on the
