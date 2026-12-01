@@ -1,8 +1,9 @@
 import KuriyamaMathlib.Paper09.TotalKernelLength
 import KuriyamaMathlib.CFG.BoundedLists
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! Flat deletion example, manuscript ex:flat(ii). Tags are explicit
-prefix words, and the deleted word is the untagged all-a payload. -/
+flatPrefix words, and the deleted word is the untagged all-a payload. -/
 namespace KuriyamaMathlib.FlatDeletion
 open LeanCfgProject.TCS1
 universe v
@@ -21,8 +22,8 @@ def tagWord (i : Nat) : Word Letter :=
 def language (n : Nat) : Set (Word Letter) :=
   {w | w ∈ payload n ∨ ∃ i ≤ n, ∃ v ∈ payload i, w = tagWord i ++ v}
 
-def prefix (n : Nat) : Word Letter := List.replicate (2^n-1) Letter.a
-def removed (n : Nat) : Word Letter := prefix n ++ [Letter.a]
+def flatPrefix (n : Nat) : Word Letter := List.replicate (2^n-1) Letter.a
+def removed (n : Nat) : Word Letter := flatPrefix n ++ [Letter.a]
 def deleted (n : Nat) : Set (Word Letter) := language n \ {removed n}
 
 theorem payload_replace_last (i : Nat) (y : Word Letter)
@@ -42,7 +43,7 @@ private theorem split_last (p w y : Word Letter)
     | nil =>
       have hl := congrArg List.length h
       have hw : 0 < w.length := List.length_pos_iff.mpr hne
-      simp only [List.length_cons,List.length_append,List.nil_append,List.length_singleton] at hl
+      simp only [List.length_cons,List.length_append,List.nil_append,List.length_nil] at hl
       omega
     | cons c y =>
       have he : a = c ∧ p ++ w = y ++ [Letter.b] := List.cons.inj h
@@ -66,21 +67,21 @@ theorem language_replace_last (n : Nat) (y : Word Letter)
     · simp [hy,List.append_assoc]
 
 theorem prefix_payload (n : Nat) (c : Letter) (hc : c ≠ Letter.tag) :
-    prefix n ++ [c] ∈ payload n := by
+    flatPrefix n ++ [c] ∈ payload n := by
   have hp : 0 < (2:Nat)^n := pow_pos (by decide) _
-  change (prefix n ++ [c]).length = 2^n ∧ Letter.tag ∉ prefix n ++ [c]
+  change (flatPrefix n ++ [c]).length = 2^n ∧ Letter.tag ∉ flatPrefix n ++ [c]
   constructor
-  · simp only [prefix,List.length_append,List.length_replicate,List.length_singleton]
+  · simp only [flatPrefix,List.length_append,List.length_replicate,List.length_singleton]
     omega
-  · simp [prefix, hc, Ne.symm hc]
+  · simp [flatPrefix, hc, Ne.symm hc]
 
 theorem deletion_capture (n : Nat) :
-    CaptureCondition (deleted n) (prefix n) [Letter.b] [Letter.a] := by
-  have ha : prefix n ++ [Letter.a] ∈ language n :=
+    CaptureCondition (deleted n) (flatPrefix n) [Letter.b] [Letter.a] := by
+  have ha : flatPrefix n ++ [Letter.a] ∈ language n :=
     Or.inl (prefix_payload n Letter.a (by decide))
-  have hb : prefix n ++ [Letter.b] ∈ language n :=
+  have hb : flatPrefix n ++ [Letter.b] ∈ language n :=
     Or.inl (prefix_payload n Letter.b (by decide))
-  exact (one_word_deletion_capture (language n) (prefix n) [Letter.b] [Letter.a]
+  exact (one_word_deletion_capture (language n) (flatPrefix n) [Letter.b] [Letter.a]
     ha hb (by decide) (language_replace_last n)).2
 
 private theorem pow_two_mono (i n : Nat) (hi : i ≤ n) : (2:Nat)^i ≤ 2^n := by
@@ -119,11 +120,11 @@ theorem flat_kernel_lower [Fintype N]
     (hκ : ∀ A w, w ∈ K A → w.length ≤ κ)
     (hρ : ∀ A rhs, R A rhs → rhs.length ≤ ρ) :
     2^n-1 ≤ ρ * Fintype.card N * max κ 1 := by
-  have hc : CaptureCondition (grammarLanguage R I) (prefix n) [Letter.b] [Letter.a] := by
+  have hc : CaptureCondition (grammarLanguage R I) (flatPrefix n) [Letter.b] [Letter.a] := by
     rw [hL]
     exact deletion_capture n
   have hf : (grammarLanguage R I).Finite := by rw [hL]; exact deleted_finite n
-  simpa only [prefix,List.length_replicate] using
+  simpa only [flatPrefix,List.length_replicate] using
     general_kernel_lower_bound R I K hK _ _ _ hc κ ρ hκ hρ hf
 
 theorem flat_kernel_total_lower [Fintype N]
@@ -134,11 +135,85 @@ theorem flat_kernel_total_lower [Fintype N]
     (hP : ∀ A rhs, R A rhs → (A,rhs) ∈ P) :
     4*(2^n-1) ≤ (productionLength P + kernelLength K)^2 := by
   letI : Nonempty Letter := ⟨Letter.a⟩
-  have hc : CaptureCondition (grammarLanguage R I) (prefix n) [Letter.b] [Letter.a] := by
+  have hc : CaptureCondition (grammarLanguage R I) (flatPrefix n) [Letter.b] [Letter.a] := by
     rw [hL]
     exact deletion_capture n
   have hf : (grammarLanguage R I).Finite := by rw [hL]; exact deleted_finite n
-  simpa only [prefix,List.length_replicate] using
+  simpa only [flatPrefix,List.length_replicate] using
     general_kernel_total_length R I K hK _ _ _ hc P hP hf
+
+universe z
+variable {M : Type z}
+
+theorem flat_typed_kernel_lower [Fintype N]
+    (R : MixedRules N Letter) (I : Set N) (K : N → Set (Word Letter))
+    (obs : Word Letter → M) (τ : N → M)
+    (hTyped : RuleFiberConsistent R obs τ)
+    (hHom : ∀ A, K A ⊆ fiber obs (τ A))
+    (n κ ρ : Nat) (hL : grammarLanguage R I = deleted n)
+    (hK : SoundPrefixedPoint R I
+      (fun A => typedClosure (grammarLanguage R I) (K A) obs (τ A)))
+    (hκ : ∀ A w, w ∈ K A → w.length ≤ κ)
+    (hρ : ∀ A rhs, R A rhs → rhs.length ≤ ρ) :
+    2^n-1 ≤ ρ * Fintype.card N * max κ 1 :=
+  flat_kernel_lower R I K n κ ρ hL
+    ((typed_kernel_spp_iff R I obs τ K hHom hTyped).mp hK) hκ hρ
+
+theorem flat_typed_kernel_total_lower [Fintype N]
+    (R : MixedRules N Letter) (I : Set N) (K : N → Finset (Word Letter))
+    (obs : Word Letter → M) (τ : N → M)
+    (hTyped : RuleFiberConsistent R obs τ)
+    (hHom : ∀ A, (↑(K A) : Set (Word Letter)) ⊆ fiber obs (τ A))
+    (n : Nat) (hL : grammarLanguage R I = deleted n)
+    (hK : SoundPrefixedPoint R I
+      (fun A => typedClosure (grammarLanguage R I) (↑(K A)) obs (τ A)))
+    (P : Finset (N × List (MixedSymbol N Letter)))
+    (hP : ∀ A rhs, R A rhs → (A,rhs) ∈ P) :
+    4*(2^n-1) ≤ (productionLength P + kernelLength K)^2 :=
+  flat_kernel_total_lower R I K n hL
+    ((typed_kernel_spp_iff R I obs τ (fun A => ↑(K A)) hHom hTyped).mp hK) P hP
+
+theorem flat_real_root_of_squared (n total : Nat)
+    (h : 4*(2^n-1) ≤ total^2) :
+    2 * Real.sqrt ((2:ℝ)^n-1) ≤ (total:ℝ) := by
+  have hp : 1 ≤ (2:Nat)^n := by
+    have hpos : 0 < (2:Nat)^n := pow_pos (by decide) _
+    omega
+  have hreal : 4 * ((2:ℝ)^n-1) ≤ (total:ℝ)^2 := by
+    have hc := (Nat.cast_le (α := ℝ)).mpr h
+    push_cast [Nat.cast_sub hp] at hc
+    exact hc
+  have hpow : (1:ℝ) ≤ (2:ℝ)^n := by exact_mod_cast hp
+  have hnon : 0 ≤ (2:ℝ)^n-1 := sub_nonneg.mpr hpow
+  have hs : 0 ≤ Real.sqrt ((2:ℝ)^n-1) := Real.sqrt_nonneg _
+  have hsq := Real.sq_sqrt hnon
+  have ht : (0:ℝ) ≤ (total:ℝ) := by positivity
+  by_contra! hb
+  have hpos : 0 < 2*Real.sqrt ((2:ℝ)^n-1) + (total:ℝ) := by linarith
+  have hm := mul_pos (sub_pos.mpr hb) hpos
+  nlinarith
+
+theorem flat_kernel_total_real [Fintype N]
+    (R : MixedRules N Letter) (I : Set N) (K : N → Finset (Word Letter))
+    (n : Nat) (hL : grammarLanguage R I = deleted n)
+    (hK : SoundPrefixedPoint R I (fun A => closure (grammarLanguage R I) (↑(K A))))
+    (P : Finset (N × List (MixedSymbol N Letter)))
+    (hP : ∀ A rhs, R A rhs → (A,rhs) ∈ P) :
+    2*Real.sqrt ((2:ℝ)^n-1) ≤ (↑(productionLength P + kernelLength K):ℝ) :=
+  flat_real_root_of_squared n _ (flat_kernel_total_lower R I K n hL hK P hP)
+
+theorem flat_typed_kernel_total_real [Fintype N]
+    (R : MixedRules N Letter) (I : Set N) (K : N → Finset (Word Letter))
+    (obs : Word Letter → M) (τ : N → M)
+    (hTyped : RuleFiberConsistent R obs τ)
+    (hHom : ∀ A, (↑(K A) : Set (Word Letter)) ⊆ fiber obs (τ A))
+    (n : Nat) (hL : grammarLanguage R I = deleted n)
+    (hK : SoundPrefixedPoint R I
+      (fun A => typedClosure (grammarLanguage R I) (↑(K A)) obs (τ A)))
+    (P : Finset (N × List (MixedSymbol N Letter)))
+    (hP : ∀ A rhs, R A rhs → (A,rhs) ∈ P) :
+    2*Real.sqrt ((2:ℝ)^n-1) ≤ (↑(productionLength P + kernelLength K):ℝ) :=
+  flat_real_root_of_squared n _
+    (flat_typed_kernel_total_lower R I K obs τ hTyped hHom n hL hK P hP)
 
 end KuriyamaMathlib.FlatDeletion

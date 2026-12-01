@@ -327,3 +327,10 @@ statement remain external source results. -/
 #print axioms KuriyamaMathlib.FlatDeletion.deletion_capture
 #print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_lower
 #print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_total_lower
+
+/-! Phase 94 candidate typed and real lower bounds. -/
+#print axioms KuriyamaMathlib.FlatDeletion.flat_typed_kernel_lower
+#print axioms KuriyamaMathlib.FlatDeletion.flat_typed_kernel_total_lower
+#print axioms KuriyamaMathlib.FlatDeletion.flat_real_root_of_squared
+#print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_total_real
+#print axioms KuriyamaMathlib.FlatDeletion.flat_typed_kernel_total_real

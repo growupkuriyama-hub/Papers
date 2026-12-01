@@ -3300,3 +3300,7 @@ Added explicit named frame witnesses to Families.FrameCFG (Prop 4.3): unaryFrame
 ## 09 phase 93 (2026-12-01 JST)
 
 CI #506 focused job SUCCESS; build job passed Build 09 audit first and was running Build library at last observation. Added candidate supplementary proofs: TypedKernelFiberMinimum (rem:Ln-sU, generic per-fibre witness and concrete clean-word lower bound); FlatDeletion (ex:flat(ii), explicit language, replacement, capture, finiteness and untyped lower bounds). Imported into root audit with axiom checks. New statements require CI; no claim of successful elaboration yet. No manuscript/main edits or explicit sorry/new axioms. General external learning theorems and remaining flat-example upper/frame lower bounds are not proved here.
+
+## 09 phase 94 (2026-12-01 JST)
+
+Read actual #506/#507 results and #507 build log. Phase 92 all jobs SUCCESS. Phase 93 TypedKernelFiberMinimum compiled; FlatDeletion failed on reserved word prefix and split_last nil length simplification. Renamed flatPrefix and explicitly simplified List.length_nil. Added typed kernel and squared/real total lower wrappers and their root axiom audit entries. No changes to main/manuscript or explicit sorry/project axioms. New proofs pending CI. Flat upper/frame lower and external learning guarantees remain.

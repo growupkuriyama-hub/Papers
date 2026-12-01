@@ -49,3 +49,7 @@ Both propositions between thm:deletion and the learning section now have success
 ## Phase 93 supplementary claims (candidate, CI pending)
 - rem:Ln-sU: generic typed initial kernel witness and per-fibre minimum; concrete clean-word necessity and length lower bound (finite-language assumption explicit). The other small presentations in the remark remain to be checked.
 - ex:flat(ii): explicit flat language, last-letter replacement, capture, finiteness, untyped kernel bound and integer squared total-length bound. Typed reduction/real root packaging and ex:flat(i),(iii) remain.
+
+## Phase 94 (CI candidate)
+- Phase 92 full CI #506 SUCCESS; Phase 93 #507 focused SUCCESS, build failed in FlatDeletion (reserved identifier and length simplification), but TypedKernelFiberMinimum module compiled successfully. No claim of root audit for that module yet.
+- Renamed flatPrefix, repaired length simplification, added typed reduction and exact real square-root wrappers for ex:flat(ii). All new code pending CI. ex:flat(i),(iii) remain.
