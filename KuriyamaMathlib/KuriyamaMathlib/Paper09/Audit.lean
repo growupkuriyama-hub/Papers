@@ -1,3 +1,5 @@
+import KuriyamaMathlib.Paper09.TypedKernelFiberMinimum
+import KuriyamaMathlib.Paper09.FlatDeletion
 import KuriyamaMathlib.Paper09.ExtendedDeletedIdentificationAudit
 import KuriyamaMathlib.Paper09.ExtendedIdentificationLowerBoundAudit
 import KuriyamaMathlib.Paper09.ExtendedFiniteSoundnessAudit
@@ -317,3 +319,11 @@ statement remain external source results. -/
 #check KuriyamaMathlib.BracketedDoubling.frameRules_named_start_frame
 #print axioms KuriyamaMathlib.BracketedDoubling.frameRules_named_lower_frame
 #print axioms KuriyamaMathlib.BracketedDoubling.frameRules_named_start_frame
+
+/-! Phase 93 candidate supplementary results. -/
+#print axioms KuriyamaMathlib.typed_initial_kernel_witness
+#print axioms KuriyamaMathlib.typed_initial_kernel_length
+#print axioms KuriyamaMathlib.BracketedDoubling.full_mark_kernel_length
+#print axioms KuriyamaMathlib.FlatDeletion.deletion_capture
+#print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_lower
+#print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_total_lower

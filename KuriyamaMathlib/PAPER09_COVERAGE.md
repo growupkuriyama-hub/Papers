@@ -45,3 +45,7 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | thm:frame-total | BD.frame_production_lower_bound; BD.frame_total_length_squared; BD.untyped_frame_total_length_squared | Audited integer inequalities |
 
 Both propositions between thm:deletion and the learning section now have successful independent audits. The singleton-compression root integration and exact primal integer bound are verified. The real-root independent audit succeeded #485 and root integration succeeded #505. Manuscript-wide hypothesis review and external identification theorem interfaces remain. The external cited results and source-level cardinality guarantee are not claimed as fully formalized. Author-copy PDF text checked in phase 89; screenshot cache misses. See PAPER09_SOURCE_INTERFACES.md for exact scope and the verified finite-target correctness bridge (#490) and concrete M_n identification and joint lower bound (focused CI #505 SUCCESS). Do not report Paper 09 as completely formalized.
+
+## Phase 93 supplementary claims (candidate, CI pending)
+- rem:Ln-sU: generic typed initial kernel witness and per-fibre minimum; concrete clean-word necessity and length lower bound (finite-language assumption explicit). The other small presentations in the remark remain to be checked.
+- ex:flat(ii): explicit flat language, last-letter replacement, capture, finiteness, untyped kernel bound and integer squared total-length bound. Typed reduction/real root packaging and ex:flat(i),(iii) remain.
