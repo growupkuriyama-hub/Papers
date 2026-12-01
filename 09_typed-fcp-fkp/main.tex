@@ -71,30 +71,24 @@ Independent Researcher, Tokyo, Japan\\
 \linenumbers
 
 \begin{abstract}
-In distributional learning of context-free grammars, a nonterminal is
-described either by finitely many contexts or by finitely many kernel
-words; \citet{ky2017} showed that the very weak finite context and kernel
-properties characterise the success of the corresponding learners with
-membership queries.  We study the descriptional complexity of the two kinds
-of presentation, measured by the number $|N|$ of nonterminals, the maximal
-length $\rho$ of a right-hand side, the maximal length $\ell$ of a context or
-$\kappa$ of a kernel word, and by total length.  For a finite language,
-deleting one word $RT^\circ$ that is captured by another word $RT$ forces
-every kernel presentation, typed or untyped, to satisfy
-$\rho|N|\max(\kappa,1)\ge|R|$ and to have total length at least
-$2\sqrt{|R|}$.  For the language $M_n$ of binary--unary terms of uniform
-depth $n$ with at least one mark, the set of all such terms minus one word,
-this gives $\rho|N|\max(\kappa,1)\ge3\cdot2^n-n-5$, tight up to a factor
-$O(n)$, whereas a context presentation has $n+1$ nonterminals, contexts of
-length at most $2n$ and right-hand sides of length at most $3n$, though
-$2^n+2n-2$ productions.  In total length, an observer recording whether a
-term is marked yields a context presentation of total length $O(n^2)$, while
-kernel presentations stay exponential under every observer; without such an
-observer, context presentations of $M_n$ have total length at least
-$2^{n/2}$.  We also determine how refining a finite-semigroup observer acts
-on the context and kernel classes and derive data lower bounds for several
-learners.  All numbered results except one cited fact are formalised in
-Lean~4.
+In distributional learning, the nonterminals of a context-free grammar can
+be described by finite sets of contexts or of kernel words.  We compare the
+two kinds of presentation by a product measure, the number of nonterminals
+times the maximal right-hand side length times the maximal witness length,
+and by total symbol count.  A capture condition for one-word deletions from
+a finite language gives lower bounds on the product size and on the total
+length of every kernel presentation, untyped or typed under any
+finite-semigroup observer.  For uniformly deep binary-unary terms with at
+least one mark, untyped context presentations have polynomial product size,
+whereas every kernel presentation has exponential product size.  Under a
+fixed two-element observer recording marks, context presentations also have
+polynomial total length, whereas kernel presentations remain exponential.
+Without an observer, both kinds have exponential lower bounds on total
+length, and whether their optimal total lengths differ by more than a
+polynomial factor is open.  We also show how refining the observer acts on
+the context and kernel classes and derive data lower bounds for specific
+distributional learners.  All numbered results except one cited fact and
+two newly added statements are formalized in Lean~4.
 \end{abstract}
 
 \noindent\textbf{Keywords:} descriptional complexity; succinctness;
@@ -107,8 +101,11 @@ distributional learning; finite semigroup.
 \paragraph{Two descriptions of nonterminals.}
 Descriptional complexity compares the sizes of different descriptions of
 the same languages \citep{meyer-fischer1971,holzer-kutrib2011}; for
-context-free grammars generating finite languages, exponential lower bounds
-on grammar size are known \citep{filmus2011}.  We compare two descriptions
+context-free grammars generating finite languages, the number of productions
+was studied by \citet{bucher1981} and \citet{hetzl-wolfsteiner2019}, and
+exponential lower bounds on grammar size are known \citep{filmus2011}; the
+smallest grammar problem \citep{charikar2005} concerns grammars for a single
+word.  We compare two descriptions
 that arise in distributional learning.  Fix a language $L$.  For a set $C$
 of contexts $(u,v)$ let $C\Lc$ be the set of words $x$ with $uxv\in L$ for
 all $(u,v)\in C$, and for a set $K$ of words let $K\R$ be the set of
@@ -122,7 +119,7 @@ finite sets $K_A$ (the strong versions of \citealp{ky2017}; cf.\
 \citealp{clark2010icgi,yoshinaka2011dlt,clark-yoshinaka2016}).
 \citet{ky2017} showed that the \emph{very weak} versions, in which the
 families $(C_A\Lc)_A$ and $(K_A\RL)_A$ need only form a sound pre-fixed point
-of $G$ (Section~\ref{sec:prelim}), characterise the success of the dual
+of $G$ (Section~\ref{sec:prelim}), characterize the success of the dual
 (context-based) and the primal (kernel-based) distributional learners with
 membership queries.  A \emph{context presentation} of $L$ is a grammar for
 $L$ with such finite sets $C_A$, a \emph{kernel presentation} one with such
@@ -132,22 +129,30 @@ finite sets $K_A$ (Definition~\ref{def:presentation}).
 We measure a presentation by the number $|N|$ of nonterminals, the maximal
 length $\rho$ of a right-hand side, and the maximal length $\ell=|u|+|v|$ of
 a context or $\kappa$ of a kernel word.  The \emph{product size}
-$\rho|N|\max(\ell,1)$ or $\rho|N|\max(\kappa,1)$ does not count productions;
-it is the quantity that bounds the data of the primal learners
-(Section~\ref{sec:applications}).  The \emph{total length} counts every
-production, context and kernel word.  The two measures can disagree, and we
-state for each result which one it concerns.
+$\rho|N|\max(\ell,1)$ or $\rho|N|\max(\kappa,1)$ does not count productions.
+It is motivated by learning: the positive-data reconstruction and the primal
+learner with fixed parameters output kernel presentations whose product size is polynomial in the
+length of their data, so a lower bound on the least product size gives data
+lower bounds for these specific learners (Section~\ref{sec:applications}).
+The \emph{total length} is the number of symbols in all productions,
+contexts and kernel words (Definition~\ref{def:presentation}); it is a
+symbol count over a fixed alphabet, not a bit length, and the observer and
+the types are not counted, so every comparison under an observer is for one
+fixed observer.  Writing nonterminal names in binary would add at most a
+logarithmic factor, which does not affect the separations between
+polynomial and exponential bounds below.  The two measures can disagree, and
+we state for each result which one it concerns.
 
 \paragraph{A general kernel lower bound.}
-The basic phenomenon is \emph{capture} (Lemma~\ref{lem:capture}): if a word
-$z=RT$ of $L'$ is the only witness that $R$ followed by $T^\circ$ is
-excluded, then in every kernel presentation of $L'$ the yield of every node
-of a derivation of $z$ that lies inside $R$ must itself be a kernel word of
+The basic phenomenon is \emph{capture} (Lemma~\ref{lem:capture}): if $R$ is
+the unique word $y$ such that $yT$ belongs to $L'$ but $yT^\circ$ does not,
+then in every kernel presentation of $L'$ the yield of every node
+of a derivation of $z=RT$ that lies inside $R$ must itself be a kernel word of
 the node's label.  A context, in contrast, may contain $T$ and so avoid the
 constraint.
 
 \begin{mainthm}[kernel lower bound; Lemma~\ref{lem:one-word},
-Theorems~\ref{thm:general-lower} and~\ref{thm:general-gap}]
+Theorem~\ref{thm:general-lower} and Corollary~\ref{cor:capture-total}]
 Let $L$ be a finite language, $w=RT^\circ\in L$, and $T\ne T^\circ$ a word with
 $RT\in L$ such that $yT\in L$ implies $yT^\circ\in L$ for every word $y$.
 Then every kernel presentation of $L\setminus\{w\}$, untyped or typed under
@@ -229,27 +234,41 @@ $L_n$ (Remark~\ref{rem:Ln-sU}).  The upper bound of (i) is an instance of a
 general restriction to ideals of types (Proposition~\ref{prop:ideal}), and
 the two sides combine into a general gap (Theorem~\ref{thm:general-gap}); a
 flat family is another instance (Example~\ref{ex:flat}).
-Table~\ref{tab:summary} collects the bounds.
+Tables~\ref{tab:summary} and~\ref{tab:learners} collect the bounds.
 
 \begin{table}[t]
 \centering\small\renewcommand{\arraystretch}{1.15}
-\caption{Bounds for $L_n$ and $M_n$.  Product size is
+\caption{Bounds for presentations of $L_n$ and $M_n$.  Product size is
 $\rho|N|\max(\ell,1)$ for context and $\rho|N|\max(\kappa,1)$ for kernel
 presentations; total length is as in Definition~\ref{def:presentation}.
 Lower bounds hold for every presentation, upper bounds for the grammar
-named.}
+named.  For $L_n$ the bound $O(n^2)$ holds in both measures.}
 \label{tab:summary}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
 \toprule
  & $L_n$ & $M_n=L_n\setminus\{w^*_n\}$\\
 \midrule
 contexts, no observer & $O(n^2)$ ($G_n$) & product $O(n^3)$ ($F_n$, Prop.~\ref{prop:untyped-frames}); total length $\ge2^{n/2}$ (Thm.~\ref{thm:frame-total}), $\Theta(n2^n)$ for $F_n$\\
 contexts, $s_U$ & $O(n^2)$ (Rem.~\ref{rem:Ln-sU}) & total length $O(n^2)$ ($H_n$, Prop.~\ref{prop:mark-total})\\
-kernels, no observer & $O(n^2)$ ($G_n$) & product $\ge3\cdot2^n-n-5$ (Thm.~\ref{thm:deletion}), $\le8n\max(3\cdot2^{n-1}-2,2n+1)$ for $H_n$; total length $\ge2\sqrt{3\cdot2^n-n-5}$ (Prop.~\ref{prop:mark-total}), $3\cdot2^n+O(n^2)$ for $H_n$ (Rem.~\ref{rem:Hn-total})\\
-kernels, any observer & $\kappa\ge3\cdot2^n-2$ under $s_U$ (Rem.~\ref{rem:Ln-sU}) & the same lower bounds\\
-$\mathsf{Rec}_s$, positive data & polynomial for $s_0$, exponential for $s_U$ \citep{kuriyama-tcs1} & $\|K\|^3\ge3\cdot2^n-n-5$ for every $s$ with $M_n\in\Ccf s$ (Cor.~\ref{cor:rec-data})\\
-$\mathrm{Primal}_{r,k}$, at convergence & --- & $\|D_i\|\ge((3\cdot2^n-n-5)/(r+1))^{1/(2k+2)}$ (Cor.~\ref{cor:primal-data})\\
-dual learners ($r\ge2$; untyped or $s_U$), at convergence & --- & a datum of length $\ge3\cdot2^{n-1}-2$ (Prop.~\ref{prop:dual-refutation})\\
+kernels, no observer & $O(n^2)$ ($G_n$) & product $\ge3\cdot2^n-n-5$ (Thm.~\ref{thm:deletion}), $\le8n\max(3\cdot2^{n-1}-2,2n+1)$ for $H_n$; total length $\ge2\sqrt{3\cdot2^n-n-5}$ (Cor.~\ref{cor:capture-total}), $3\cdot2^n+n^2+30n-25$ for $H_n$ (Rem.~\ref{rem:Hn-total})\\
+kernels, any observer & under $s_U$: $\kappa\ge3\cdot2^n-2$ (Rem.~\ref{rem:Ln-sU}) & the same lower bounds on product size and total length\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small\renewcommand{\arraystretch}{1.15}
+\caption{Data lower bounds for specific learners on $M_n$
+(Section~\ref{sec:applications}).  They concern these learners only, not
+every learner that identifies $M_n$.}
+\label{tab:learners}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
+\toprule
+learner & bound on the data\\
+\midrule
+$\mathsf{Rec}_s$, characteristic data from positive data, every $s$ with $M_n\in\Ccf s$ & $\|K\|^3\ge3\cdot2^n-n-5$ (Cor.~\ref{cor:rec-data}); for $L_n$: polynomial for $s_0$, exponential for $s_U$ \citep{kuriyama-tcs1}\\
+$\mathrm{Primal}_{r,k}$, at convergence & $\|D_i\|\ge((3\cdot2^n-n-5)/(r+1))^{1/(2k+2)}$ (Cor.~\ref{cor:primal-data})\\
+$\mathrm{Dual}_{r,k}$ and $\mathrm{Dual}^{s_U}_{r,k}$, $r\ge2$, at convergence & a datum of length $\ge3\cdot2^{n-1}-2$ (Prop.~\ref{prop:dual-refutation})\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -257,7 +276,8 @@ dual learners ($r\ge2$; untyped or $s_U$), at convergence & --- & a datum of len
 \paragraph{Learning.}
 By Theorem~B, the positive-data reconstruction $\mathsf{Rec}_s$ of
 \citet{kuriyama-tcs1} under every typing $s$ for which $M_n$ is
-$\sim_s$-substitutable, and the primal learner of \citet{ky2017} with fixed
+$\sim_s$-substitutable (equally typed nonempty factors that share a context
+have the same contexts; Section~\ref{sec:applications}), and the primal learner of \citet{ky2017} with fixed
 parameters, need data of size $2^{\Omega(n)}$ on $M_n$; by a separate
 argument so do the dual learners at convergence ($r\ge2$, untyped or $s_U$;
 Section~\ref{sec:applications}).
@@ -279,11 +299,13 @@ Let $s\preceq h$ and $k\ge1$.  Then
 \FCP{k}{vw}\subseteq\tFCP{k}{vw}{s}\subseteq\tFCP{k}{vw}{h},
 \]
 the same inclusions hold for the strong FCP, and the typed very weak and
-weak FKP coincide.  For every $k\ge1$ the typed
-inclusions between the trivial typing and a two-element indicator typing
-are strict on both sides.  The weak FCP is not monotone: some language has
-the weak $2$-FCP untyped and for the trivial typing, but no typed weak FCP
-for a two-element indicator typing.
+weak FKP coincide.  For every $k\ge1$ there are two-element indicator
+typings $h$ for which the typed inclusion between the trivial typing and
+$h$ is strict, on the context side and on the kernel side, with different
+witnesses.  The weak FCP is not monotone: some language has the weak
+$2$-FCP untyped and for the trivial typing, but no typed weak FCP for a
+two-element indicator typing; whether this can happen with the weak
+$1$-FCP is open.
 \end{mainthm}
 
 \paragraph{Related work.}
@@ -294,7 +316,7 @@ extended regular closure of \citet{ky2023}, and
 \citet[Sec.~8]{yoshinaka2015} already compares learnable classes for
 different signatures; the inclusions of Theorem~D are short consequences
 of the closure calculus (Lemmas~\ref{lem:star} and~\ref{lem:reduction}), and
-what we add is the opposite behaviour of contexts and kernels, strictness
+what we add is the opposite behavior of contexts and kernels, strictness
 witnesses for every $k$, and the failure of monotonicity for the weak FCP.
 The family $L_n$, its grammar and the kernel words $u_i$ come from
 \citet[Sec.~6]{kuriyama-tcs1}, where $M_n$ is written $L_n^-$ and appears
@@ -306,26 +328,33 @@ lemmas and the resulting lower bounds are new as far as we could check;
 \citet{ky2023} treat only the context side.  Earlier comparisons of the two
 descriptions concern expressivity or numbers of witnesses
 \citep{yoshinaka2011dlt,yoshinaka2012lata,ky2021} or their prevalence in
-random grammars \citep{clark2016icgi}; none bounds the sizes of two
-presentations of one language.  Exponential characteristic data are not new
+random grammars \citep{clark2016icgi}; none of these bounds the sizes of
+two presentations of one language.  Exponential characteristic data are not new
 in themselves \citep[Example~2]{clark-eyraud2007}, and a smallest kernel of a
-CBFG can be exponential in the number of states of a DFA
-\citep[Sec.~7.2]{ceh2010}; see also \citet{coste-nicolas2019}.  Here,
+CBFG, a different formalism, can be exponential in the number of states of
+a DFA \citep[Sec.~7.2]{ceh2010}; see also \citet{coste-nicolas2019}.  Here,
 however, long words alone do not force the bound, since $L_n$ contains the
-same long words.  Unlike the lower bounds of \citet{filmus2011}, ours bound
-not the grammar but the witnesses attached to it, and they hold for
-grammars of every size.
+same long words.  Unlike lower bounds on the size of a CFG itself, our bounds concern the
+joint cost of a CFG and its explicit witnesses.  Indeed $M_n$ has a CFG with
+$O(n)$ productions of length at most $4$, and a listing grammar has kernel
+words of length $2n+1$ (Section~\ref{sec:upper}); no single parameter is
+forced to be large, but the product size and the total length are.
 
 \paragraph{Formal verification.}
-All numbered results except the cited Fact~\ref{fact:ky} have been
-formalised and checked in Lean~4 (see Data and code availability); the
-formalisation refers to them by their labels.  The learners of
-Section~\ref{sec:applications} are formalised as runs whose hypotheses
-stabilise, and the remark on Kanazawa's Algorithm~3 takes his
-identification theorem as given.  Remark~\ref{rem:Hn-total}, added in this
-version, is an arithmetic count and is not part of the formalisation.
+All numbered results except the cited Fact~\ref{fact:ky},
+Corollary~\ref{cor:capture-total} and Remark~\ref{rem:Hn-total} have been
+formalized and checked in Lean~4 (see Data and code availability).  The
+correspondence table in the repository uses the numbering of the previous
+version; a translation of the numbers is provided with it.  The learners of
+Section~\ref{sec:applications} are formalized as runs whose hypotheses
+stabilize, and the remark on Kanazawa's Algorithm~3 takes his
+identification theorem as given.  Corollary~\ref{cor:capture-total}, added
+in this version, separates an argument that the formalized proofs of
+Proposition~\ref{prop:mark-total} and Theorem~\ref{thm:general-gap} already
+contain, and Remark~\ref{rem:Hn-total} is an arithmetic count; neither is
+yet formalized as a separate statement.
 
-\paragraph{Organisation.}
+\paragraph{Organization.}
 Section~\ref{sec:prelim} recalls the closure operators, sound pre-fixed
 points and typings and introduces the family $L_n$; Section~\ref{sec:typed}
 defines typed presentations and their size.  Section~\ref{sec:lower} proves
@@ -340,7 +369,7 @@ lists open problems.
 \section{Preliminaries}\label{sec:prelim}
 
 \subsection*{Contexts, closures and sound pre-fixed points}
-Let $\Sigma$ be a finite alphabet, $\eps$ the empty word and
+Let $\Sigma$ be a finite nonempty alphabet, $\eps$ the empty word and
 $\Sigma^+=\Sigma^*\setminus\{\eps\}$.  Fix $L\subseteq\Sigma^*$.
 For $C\subseteq\Sigma^*\times\Sigma^*$ and $K\subseteq\Sigma^*$ put
 \[
@@ -679,7 +708,8 @@ Then $\rho\,|N|\,\max(\kappa,1)\ge|R|$.
 \begin{proof}
 If $R=\eps$ there is nothing to prove.  If $T=\eps$ and $R\ne\eps$, the root of
 a derivation tree of $z$ has the yield $z=R$, which lies inside $R$, so
-$z\in K_S$ for its label $S$ by Lemma~\ref{lem:capture}, and $\kappa\ge|R|$.
+$z\in K_S$ for its label $S$ by Lemma~\ref{lem:capture}, and $\kappa\ge|R|$,
+while $\rho,|N|\ge1$ since $G$ derives the nonempty word $z$.
 Let now $R,T\ne\eps$, and choose a derivation tree $\mathcal T$ of $z$ with the
 least number of nodes.
 No nonterminal repeats on a path of $\mathcal T$: if $A$ labels a node and a proper
@@ -698,6 +728,32 @@ nothing), each a single terminal or the yield of a node lying inside $R$, and by
 a yield belongs to a kernel, so has length at most $\kappa$.  Therefore
 $|R|\le\rho|N|\max(\kappa,1)$.
 \end{proof}
+
+\begin{corollary}[total length under capture]\label{cor:capture-total}
+Under the hypotheses of Theorem~\ref{thm:general-lower}, every kernel
+presentation of $L'$, untyped or typed under any typing, has total length at
+least $2\sqrt{|R|}$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:reduction}, a typed kernel presentation gives an untyped
+one with the same grammar and the same kernels, hence the same total
+length; so let the presentation be untyped.  If $R=\eps$ there is nothing to
+prove.  If $T=\eps$, the proof of Theorem~\ref{thm:general-lower} gives
+$R\in K_S$ for some $S$, and this kernel word contributes
+$|R|+1\ge2\sqrt{|R|}$.  Let now $R,T\ne\eps$, take the tree $\mathcal T$ of
+that proof, and let $q$ be the sum of the lengths of the right-hand sides of
+the productions used at its chain nodes.  These nodes carry distinct
+nonterminals, so the productions are distinct and contribute at least $q$ to
+the total length.  The covering argument charges each piece of $R$ to a
+symbol of one of these right-hand sides, so $|R|\le q\max(\kappa,1)$.  At
+least one kernel set is nonempty: otherwise every component of the SPP is
+$\emptyset\RL$, which is empty since $L'$ is finite and $\Sigma$ is nonempty,
+whereas the initial components cover $L'\ni z$.  So a longest kernel word
+contributes at least $\max(\kappa,1)$, and the total length is at least
+$q+\max(\kappa,1)\ge2\sqrt{q\max(\kappa,1)}\ge2\sqrt{|R|}$.
+\end{proof}
+The total-length bounds of Proposition~\ref{prop:mark-total} and
+Theorem~\ref{thm:general-gap} are instances of this corollary.
 
 \begin{theorem}[kernel lower bound for $M_n$]\label{thm:deletion}
 Let $n\ge2$.  Every CFG for $M_n$ with an SPP $(K_A\RL)_A$ with finite
@@ -773,6 +829,8 @@ forces $E_n\to\Lce E_{n-1}\Rce$, and so on.  For the kernel: if
 $(u,v)\in\D(u_i)$, Lemma~\ref{lem:nodes} shows $uyv\in L_n$ for every
 $y\in L(G_n,E_i)$, so $\D(y)\supseteq\D(u_i)$ and
 $L(G_n,E_i)\subseteq\{u_i\}\RL\subseteq\{(\Lce^{n-i},\Rce^{n-i})\}\Lc=L(G_n,E_i)$.
+The start symbol $S_0$ has $L(G_n,S_0)=L(G_n,E_n)$ and receives the kernel
+$\{u_n\}$ and the context $(\eps,\eps)$ of $E_n$.
 
 (b) By induction $L(H_n,(E_i,1))=\{w^*_i\}$ and
 $L(H_n,(E_i,\zeta))=L(G_n,E_i)\setminus\{w^*_i\}$, so $L(H_n)=M_n$.  For $i<n$,
@@ -860,17 +918,20 @@ $\rho|N|\le p(n)$, then $\kappa\ge(3\cdot2^n-n-5)/p(n)$.
 
 \begin{remark}[total length of $H_n$ as a kernel presentation]\label{rem:Hn-total}
 The untyped kernel presentation of $H_n$ in
-Proposition~\ref{prop:deletion-upper}(c) has total length
-$3\cdot2^n+O(n^2)$: its $6n-4$ productions have right-hand sides of length
-at most $4$, and its $2n$ kernel words contribute
+Proposition~\ref{prop:deletion-upper}(c) has total length exactly
+$3\cdot2^n+n^2+30n-25$.  Its productions contribute $28n-22$: the two
+productions of $(E_0,1)$ and $(E_1,\zeta)$ contribute $2$ and $4$, each
+$(E_i,1)$ with $1\le i<n$ contributes $5$, and each $(E_i,\zeta)$ with
+$i\ge2$, with three binary and two unary productions, contributes $23$.  Its
+$2n$ kernel words contribute
 $\sum_{i=0}^{n-1}(|w^*_i|+1)+\sum_{i=1}^{n}(|u_i|+1)=3\cdot2^n+n^2+2n-3$.
-By Proposition~\ref{prop:mark-total}, every kernel presentation of $M_n$ has
+This is the cost of one construction, not an optimum.  By
+Corollary~\ref{cor:capture-total}, every kernel presentation of $M_n$ has
 total length at least $2\sqrt{3\cdot2^n-n-5}$, so the least total length of
-a kernel presentation of $M_n$ lies between $2^{n/2}$ and $2^n$ up to
-constant factors.  Without an observer, the least total length of a context
-presentation has the same lower bound (Theorem~\ref{thm:frame-total}) and
-the upper bound $\Theta(n2^n)$ of $F_n$; which side is smaller is open
-(Open Problem~\ref{op:frame-exponent}).
+a kernel presentation of $M_n$ is $\Omega(2^{n/2})$ and $O(2^n)$.  Without an
+observer, the least total length of a context presentation is also
+$\Omega(2^{n/2})$ (Theorem~\ref{thm:frame-total}) and is $O(n2^n)$ by $F_n$;
+which side is smaller is open (Open Problem~\ref{op:frame-exponent}).
 \end{remark}
 
 \begin{remark}[the mark observer and the kernels of $L_n$]\label{rem:Ln-sU}
@@ -944,8 +1005,9 @@ $\{\Lce w^*_{n-1}\Rce\}\RL=L^1_n$.
 \section{Total length and the role of the observer}\label{sec:total}
 
 This section proves Theorem~C.  Observers can make context presentations
-short (Proposition~\ref{prop:ideal}), and in total length some observer is
-necessary (Theorem~\ref{thm:frame-total}).
+short (Proposition~\ref{prop:ideal}), and context presentations of $M_n$ of
+polynomial total length need an observer that separates certain marked and
+unmarked terms (Theorem~\ref{thm:frame-total}).
 
 \subsection*{Observers that help contexts}
 
@@ -1430,7 +1492,7 @@ candidate productions; $\mathrm{Dual}^{s_U}_{r,k}$ needs the long datum
 although $H_n$ has total length $O(n^2)$ (Proposition~\ref{prop:mark-total}).
 The argument carries over to Algorithm~3 of \citet{kanazawa2023wollic}
 (with $\cap$ among its operations; $r\ge2$, $s\ge1$ in its notation): after
-it stabilises at stage $i$, $J$ is fixed, and once $E$ exhausts $\Sub(M_n)$,
+it stabilizes at stage $i$, $J$ is fixed, and once $E$ exhausts $\Sub(M_n)$,
 $Q^{r,s}$ keeps a representative of each quotient of a context in $J$; as
 the nonterminals no longer change, an atom with quotient $L(G_n,E_{n-1})$ is
 a nonterminal $e$ of $G_i$, and the production from the initial atom to
@@ -1438,7 +1500,7 @@ $\Lfl e\,e\Rfl$ must fail the test on $E_i$, so $w^*_{n-1}\in E_i$.  With the
 extended regular operations, $H_n$ has an SPP given by the quotients
 $\{c_i\}\Lc$ and $\{c_i\}\Lc\cap\Gamma^*\Lce\Gamma^*$ ($\Gamma$ our
 alphabet, $c_i$ as in the
-proof of Proposition~\ref{prop:deletion-upper}(c)), whose atoms, after Kanazawa's normalisation,
+proof of Proposition~\ref{prop:deletion-upper}(c)), whose atoms, after Kanazawa's normalization,
 occur in one word of length at most $(n+1)^2$ ($u_n$ if $\Lce$ precedes
 $\Lfl$ in his letter order, else a binary left spine with right siblings $u_{h-1}$), and for $k\ge8$
 Algorithm~3 identifies $M_n$ \citep[Thm.~8]{kanazawa2023wollic}.  So, for $n\ge5$ and the initial data $D=\{d\}$ with $d$ such a word, the
@@ -1684,11 +1746,15 @@ and the weak FKP are (Proposition~\ref{prop:duality})?
 %======================================================================
 \section{Conclusion}\label{sec:conclusion}
 Context and kernel presentations of the same finite language can differ
-exponentially.  After a one-word deletion with a capturing witness, every
-kernel presentation is exponential in product size and in total length,
-typed under every observer or untyped, whereas a context presentation needs
-only an observer under which the deleted word falls outside an ideal of
-types.  For $M_n$ the context side is small in product size without an
+exponentially.  After a one-word deletion with a capturing witness $RT$,
+every kernel presentation, typed under every observer or untyped, has
+product size at least $|R|$ and total length at least $2\sqrt{|R|}$; for
+families in which $|R|$ grows exponentially, as for $M_n$, both are
+exponential.  If the original language has a small context presentation
+and an observer isolates the deleted word by an ideal of types, as in
+Theorem~\ref{thm:general-gap}, the deletion has a typed context
+presentation at most $|\mathsf S^\sharp|$ times larger in the number of
+nonterminals and with the same contexts.  For $M_n$ the context side is small in product size without an
 observer, small in total length under the mark observer, and exponential in
 total length if $\Lce\ta\Rce$ and $\Lfl\ta\ta\Rfl$ get one type.  The product
 size bounds the data of $\mathsf{Rec}_s$ and of the primal learner; a
@@ -1715,18 +1781,27 @@ No funding was received for conducting this study.
 The author declares no competing interests.
 
 \paragraph{Data and code availability.}
-No empirical data were used.  The Lean~4 formalisation is available at
-\url{https://github.com/growupkuriyama-hub/Papers/tree/3b9d5c099903a885484ecd53181c1789714ebfe1/KuriyamaMathlib}, and the scripts for the small computational checks at
+No empirical data were used.  The Lean~4 formalization (toolchain
+\texttt{leanprover/lean4:v4.31.0-rc1}, built with \texttt{lake build}) is
+available at
+\url{https://github.com/growupkuriyama-hub/Papers/tree/3b9d5c099903a885484ecd53181c1789714ebfe1/KuriyamaMathlib};
+its file \texttt{PAPER09\_COVERAGE.md} lists the Lean declarations for the
+numbered results under the numbering of the previous version of this
+article, and the file \texttt{research/NUMBERING\_2026-12-01.md} in the folder
+\texttt{09\_typed-fcp-fkp} of the same repository translates those numbers
+into the present ones.  The scripts for the small computational checks are
+at
 \url{https://github.com/growupkuriyama-hub/Papers/tree/f6d86529f93664b7e5a97ac8f7bc14ce8b700fde/09_typed-fcp-fkp/tools}.
 
 \paragraph{Use of generative AI and AI-assisted technologies.}
 Generative AI was used substantially in this research.  Anthropic's Claude
 drafted many of the proofs and much of the text and wrote the scripts for the
-computational checks; OpenAI's ChatGPT and other AI systems reviewed the
-arguments independently; and the Lean~4 formalisation was produced with AI
-assistance.  The author directed the research, checked the results through
-these independent reviews and the formal verification, and takes full
-responsibility for the content of this article.
+computational checks; OpenAI's ChatGPT and other AI systems were used to
+review the arguments; and the Lean~4 formalization was produced with AI
+assistance.  These AI reviews are not a substitute for peer review.  The
+author directed the research, checked the results through these reviews and
+the formal verification, and takes full responsibility for the content of
+this article.
 
 \appendix
 \section{Proof of Proposition~\ref{prop:weak-not-preserved}}\label{app:weak}
@@ -1752,7 +1827,7 @@ for all words of length at most $5$).
 Proposition~\ref{prop:weak-not-preserved}.}\label{tab:weak-spp}
 \begin{tabular}{@{}llll@{}}
 \toprule
-$A$ & $C_A$ & $C_A\Lc$ & characterisation\\
+$A$ & $C_A$ & $C_A\Lc$ & characterization\\
 \midrule
 $Q$ & $(\eps,\#cd)$, $(a,b\#de)$ & $\mathcal B$ & strong\\
 $F$ & $(\eps,cd)$, $(\eps,ade)$ & $\mathcal B\#V$ & strong\\
@@ -1796,7 +1871,7 @@ context listed for $Q,F,H,E,C,J$ contains $c$, $d$ or $e$ and has right
 component ending in $d$ or $e$, so its completions in $L^+$ lie in $L_{123}$; each
 context listed for $T$, $U$, $S_{4,5}$ contains $\%$ or ends in $f$, so its
 completions in $L^+$ lie in $L_4\cup L_5$.  Hence $L(G^+,A)=C_A\Lc$ relative
-to $L^+$: these nonterminals are strongly characterised.
+to $L^+$: these nonterminals are strongly characterized.
 
 \emph{$S_2$ and $S_3$.}  Let $C_2=\{(\eps,\eps),(a\#,b)\}$.  A completion
 $a\#xb\in L^+$ ends in $b$ and has first block $a$, so it lies neither in
@@ -1829,14 +1904,14 @@ $L^+\in\FCP2{w}$.
 \emph{The $s_0$-typed grammar.}  Refine $G^+$ by Lemma~\ref{lem:product}
 for $s_0$ and keep the useful nonterminals.  A nonterminal $(A,\one)$
 generates $\{\eps\}=\emptyset\Lc\cap F_{\one}$.  A nonterminal $(A,0)$ generates
-$Y_A\setminus\{\eps\}$, $Y_A=L(G^+,A)$.  If $A$ is strongly characterised,
+$Y_A\setminus\{\eps\}$, $Y_A=L(G^+,A)$.  If $A$ is strongly characterized,
 $C_A\subseteq Y_A\R\subseteq(Y_A\setminus\{\eps\})\R$ and
 $Y_A\setminus\{\eps\}=C_A\Lc\cap\Sigma^+$ give
 $\cl_0(Y_A\setminus\{\eps\})=C_A\Lc\cap\Sigma^+$.  The nonterminal $S_1$ is not
 nullable, so $\cl_0(Y_{S_1})=L(G^+,S_1)\RL\cap\Sigma^+$.  For $S_2,S_3$ the
 Claim gives $(Y_A\setminus\{\eps\})\RL=Y_A\RL=C_A\Lc$, so
 $\cl_0(Y_A\setminus\{\eps\})=C_A\Lc\cap\Sigma^+$.  So every nonterminal of the
-refinement is characterised by at most two contexts, and
+refinement is characterized by at most two contexts, and
 $L^+\in\tFCP2{w}{s_0}$.
 
 (b) Suppose an $h$-typed $(G,\tau)$ generates $L^+$ and has the typed weak
@@ -1855,7 +1930,7 @@ $L(G_0,B)\RL\cap\Sigma_0^+=W\Lc\cap\Sigma_0^+$.  Relative to
 $L^+$, every context of $L(G,B)$ accepts a word containing $\$$, hence
 contains no $@$; on words without $@$ the two languages agree.  So
 $\cl_1(L(G,B))$ relative to $L^+$ is $L(G_0,B)\RL\cap\Sigma_0^+$ relative to
-$L'$.  A typed weak characterisation $\cl_1(L(G,B))=C\Lc\cap F_1$ with $C$
+$L'$.  A typed weak characterization $\cl_1(L(G,B))=C\Lc\cap F_1$ with $C$
 finite gives $L(G,B)\subseteq C\Lc$, i.e.\ $C\subseteq L(G,B)\R$ relative to
 $L^+$; so $C$ contains no $@$, $C\subseteq L(G_0,B)\R$ relative to $L'$, and
 $W=C$ contradicts the choice of $B$.
@@ -1866,6 +1941,16 @@ $\tFCP2{w}{s_0}\subseteq\tFCP{k}{w}{s_0}$ for $k\ge2$.
 
 \begin{thebibliography}{99}
 
+\bibitem[Bucher et~al.(1981)Bucher, Maurer, Culik~II, and Wotschke]{bucher1981}
+W.~Bucher, H.~A.~Maurer, K.~Culik~II, and D.~Wotschke.
+Concise description of finite languages.
+\textit{Theoretical Computer Science} 14(3):227--246, 1981.
+
+\bibitem[Charikar et~al.(2005)]{charikar2005}
+M.~Charikar, E.~Lehman, D.~Liu, R.~Panigrahy, M.~Prabhakaran, A.~Sahai, and
+A.~Shelat.
+The smallest grammar problem.
+\textit{IEEE Transactions on Information Theory} 51(7):2554--2576, 2005.
 
 \bibitem[Clark(2010)]{clark2010icgi}
 A.~Clark.
@@ -1896,17 +1981,17 @@ Polynomial identification in the limit of substitutable context-free
 languages.
 \textit{Journal of Machine Learning Research} 8:1725--1745, 2007.
 
-\bibitem[Clark et~al.(2010)Clark, Eyraud, and Habrard]{ceh2010}
-A.~Clark, R.~Eyraud, and A.~Habrard.
-Using contextual representations to efficiently learn context-free
-languages.
-\textit{Journal of Machine Learning Research} 11:2707--2744, 2010.
-
 \bibitem[Clark and Yoshinaka(2016)]{clark-yoshinaka2016}
 A.~Clark and R.~Yoshinaka.
 Distributional learning of context-free and multiple context-free
 grammars.
 In \textit{Topics in Grammatical Inference}, pp.~143--172, Springer, 2016.
+
+\bibitem[Clark et~al.(2010)Clark, Eyraud, and Habrard]{ceh2010}
+A.~Clark, R.~Eyraud, and A.~Habrard.
+Using contextual representations to efficiently learn context-free
+languages.
+\textit{Journal of Machine Learning Research} 11:2707--2744, 2010.
 
 \bibitem[Coste and Nicolas(2019)]{coste-nicolas2019}
 F.~Coste and J.~Nicolas.
@@ -1914,17 +1999,30 @@ Learning local substitutable context-free languages from positive examples
 in polynomial time and data by reduction.
 In \textit{ICGI 2018}, PMLR 93, pp.~155--168, 2019.
 
+\bibitem[Filmus(2011)]{filmus2011}
+Y.~Filmus.
+Lower bounds for context-free grammars.
+\textit{Information Processing Letters} 111(18):895--898, 2011.
 
 \bibitem[Gold(1967)]{gold1967}
 E.~M. Gold.
 Language identification in the limit.
 \textit{Information and Control}, 10(5):447--474, 1967.
 
+\bibitem[Hetzl and Wolfsteiner(2019)]{hetzl-wolfsteiner2019}
+S.~Hetzl and S.~Wolfsteiner.
+On the cover complexity of finite languages.
+\textit{Theoretical Computer Science} 798:109--125, 2019.
+
+\bibitem[Holzer and Kutrib(2011)]{holzer-kutrib2011}
+M.~Holzer and M.~Kutrib.
+Descriptional and computational complexity of finite automata---a survey.
+\textit{Information and Computation} 209(3):456--470, 2011.
+
 \bibitem[Hyman(2006)]{hyman2006}
 L.~M.~Hyman.
 Word-prosodic typology.
 \textit{Phonology} 23(2):225--257, 2006.
-
 
 \bibitem[Kanazawa(2023)]{kanazawa2023wollic}
 M.~Kanazawa.
@@ -1948,7 +2046,6 @@ Extending distributional learning from positive data and membership
 queries.
 In \textit{ICGI 2023}, PMLR 217, pp.~8--22, 2023.
 
-
 \bibitem[Kuriyama(2026)]{kuriyama-tcs1}
 T.~Kuriyama.
 Distributional learning of context-free languages under fixed
@@ -1962,12 +2059,16 @@ Learning context free grammars with the finite context property: a
 correction of A.~Clark's algorithm.
 In \textit{Formal Grammar 2014}, LNCS 8612, pp.~121--137, Springer, 2014.
 
+\bibitem[Meyer and Fischer(1971)]{meyer-fischer1971}
+A.~R.~Meyer and M.~J.~Fischer.
+Economy of description by automata, grammars, and formal systems.
+In \textit{12th Annual Symposium on Switching and Automata Theory (SWAT
+1971)}, pp.~188--191, IEEE, 1971.
 
 \bibitem[Ogden(1968)]{ogden1968}
 W.~Ogden.
 A helpful result for proving inherent ambiguity.
 \textit{Mathematical Systems Theory} 2(3):191--194, 1968.
-
 
 \bibitem[Yoshinaka(2011)]{yoshinaka2011dlt}
 R.~Yoshinaka.
@@ -1985,22 +2086,6 @@ In \textit{LATA 2012}, LNCS 7183, pp.~538--550, Springer, 2012.
 R.~Yoshinaka.
 General perspective on distributionally learnable classes.
 In \textit{MoL 2015}, pp.~87--98, ACL, 2015.
-
-\bibitem[Filmus(2011)]{filmus2011}
-Y.~Filmus.
-Lower bounds for context-free grammars.
-\textit{Information Processing Letters} 111(18):895--898, 2011.
-
-\bibitem[Holzer and Kutrib(2011)]{holzer-kutrib2011}
-M.~Holzer and M.~Kutrib.
-Descriptional and computational complexity of finite automata---a survey.
-\textit{Information and Computation} 209(3):456--470, 2011.
-
-\bibitem[Meyer and Fischer(1971)]{meyer-fischer1971}
-A.~R.~Meyer and M.~J.~Fischer.
-Economy of description by automata, grammars, and formal systems.
-In \textit{12th Annual Symposium on Switching and Automata Theory (SWAT
-1971)}, pp.~188--191, IEEE, 1971.
 
 \end{thebibliography}
 \end{document}

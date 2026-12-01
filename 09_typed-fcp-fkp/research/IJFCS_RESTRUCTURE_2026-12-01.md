@@ -46,6 +46,7 @@
 
 - 旧版の定理・補題・命題・系・定義・例・注意・未解決問題・証明の環境 76 個のうち、71 個は語の置き換え（frame→context 等）を除いて完全一致。
 - 違いのある 5 個はすべて意図したもの：ex:toy（削除）、Fact ky（学習器の節への参照を追加）、Def presentation（frame/exemplar の別名を削除）、prop:learners（「Section 2 の」→「above」）、op:reverse（語の置き換えのみ）。
+- **訂正（Astra 査読 I17、2026-12-01）**：上の照合のあとで rem:uniform-known（Remark 7.7）も変更した（末尾の「(Section~\ref{sec:intro})」を削除）。数学の内容は変わらない。したがって既存の環境で違うのは 6 個。
 - 証明本文の変更は 0。ラベルは ex:toy と sec:deletion を除いてすべて残る（新規：sec:lower、sec:upper、sec:total、rem:Hn-total）。Lean の形式化はラベルで対応するので、番号の変化は影響しない。
 
 ## 新しく加えた主張（Lean 未検証）
