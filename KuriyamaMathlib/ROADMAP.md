@@ -3156,3 +3156,36 @@ Coverage table updated, no manuscript/main edits or merge,
 no explicit sorry or project axioms. Next: check repaired
 final audit, integrate if successful, check full build and
 complete exact manuscript statement-level review.
+
+## 09 phase 87 (2026-12-01 JST)
+
+Resumed 3b9d5c0. #473 (46482458915) and #474
+(46482546241) BOTH jobs SUCCESS. #474 focused job
+142073431971: SingletonCompressionAudit all 19 printed
+dependency entries standard propext, Classical.choice,
+Quot.sound only, no sorryAx. Full build includes phase 86
+culminative, reversal and prefix imports. Final verified
+SingletonCompressionAudit imported into Paper09.Audit
+(fe3aa4c); new root integration CI pending.
+Reopened exact main TeX blob 2204a760, checked the two
+propositions, fact:ky, prop:learners and cor:primal-data.
+Important correction to coverage: current bootstrap
+PrimalConvergence.lean has old integrated coefficient
+(2*r+1), not the exact sharp inequality claimed in
+coverage. Attempt to fetch refs/pull/187/head returned 404;
+no claim of verification of that separate branch in this
+phase. Reused verified primalStage_rhs_length (d+r), kernel
+label cardinality, typed deletion lower bound and soundness
+in new Learning.PrimalSharpConvergence (f239fe7,617edbe):
+sharp candidate stage and full-run inequality
+(d+r)*d^(2*k+1) >= 3*2^n-n-5, plus polynomial comparison
+to (r+1)*d^(2*k+2). Three new axiom checks
+PrimalSharpAudit (1d364ed), independent workflow 05989a1.
+All sharp scripts pending CI; real root form remains.
+Coverage corrected. Exact source external identification
+theorems and source-level Algorithm 3 cardinality guarantee
+not formalized; prior external PDF claims not reverified.
+No manuscript/main changes, merge, new project axioms
+or explicit sorry. Next: check final root integration and
+sharp audit, package real-root corollary and review remaining
+manuscript hypotheses.
