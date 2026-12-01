@@ -3264,3 +3264,30 @@ Next: actual #490 and new audit diagnostics; repair; integrate
 only independently verified modules. Review source/Lean model
 differences (e.g. epsilon in sample factors and initialization)
 and remaining manuscript statement equivalences.
+
+## 09 phase 91 (2026-12-01 JST)
+
+Resumed 4970157. #485 both jobs SUCCESS; #490 focused
+142374906920 SUCCESS, build still running at last check.
+Read focused logs: six ExtendedFiniteSoundnessAudit
+axiom-dependency entries (other three declarations print
+no axioms or are not counted by the dependency-entry filter);
+all reported standard propext/Classical.choice/Quot.sound,
+no sorryAx in log. Integrated verified audit into Paper09.Audit
+(1a711c6); integration CI pending. #496/#498 still in
+earlier audit steps; no actual diagnostics yet for
+ExtendedDeletedIdentification. Made normalized-frame context
+membership explicit (50f02a0), a preventive elaboration edit,
+not a response to a compiler error.
+New Learning.ExtendedIdentificationLowerBound (86dab71):
+extended_short_start_identifies_long_additional combines
+the existing audited strict-order quadratic initial datum
+and additional-word exponential obstruction with the new
+finite-family correctness theorem, asserts eventual stable
+correct grammar and long additional datum at EVERY stable
+stage. Audit 62dbffe, workflow b4d0b2c; pending CI.
+No claim of external cardinality guarantee, general
+infinite-target Theorem 8, or source-model equivalence.
+No new source lookup in phase 91. No manuscript/main edits,
+merge, explicit sorry or project axioms. Next check real
+#496/#498 and joint audit logs; repair before integration.
