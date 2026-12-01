@@ -1,4 +1,4 @@
-# Paper 09 external theorem interfaces — phase 89 (2026-12-01 JST)
+# Paper 09 external theorem interfaces — phase 91 (2026-12-01 JST)
 
 Fixed manuscript: main commit 2d58e048d95b8d84658491e2ba285cb338d090b8,
 TeX blob 2204a7609a9ad6956ffd6718b1c0a94713041612.
@@ -41,10 +41,10 @@ PDF pp. 11–15 (one-based), section 3.2, Algorithm 3, Theorems 7–8:
   does not certify the correct language. Phase 89 introduces
   extended_run_stable_sound, extended_finite_stable_correct (requires
   coverage at a full-data reset), and extended_stage_covers_presentation
-  (requires all mapped expressions selected). These are CI candidates.
+  (requires all mapped expressions selected). These passed independent CI #490, with standard axioms only, and were imported into the root audit in phase 91.
   Phase 90 adds extended_deleted_full_reset_coverage via global minimality
   and exact quotient tests, and extended_deleted_identifies for the finite
-  family M_n. These new scripts are pending CI. General infinite-target
+  family M_n. These new scripts are pending CI. Phase 91 additionally packages both successful finite-family identification and the necessary exponential additional datum in extended_short_start_identifies_long_additional (CI pending). General infinite-target
   Theorem 8 remains external. The parameter k is explained immediately
   before Theorem 8 (PDF page 13), rather than explicitly in its statement.
 - PDF p. 15, property (d dagger prime): an initial D of polynomial cardinality,
