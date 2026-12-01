@@ -1,8 +1,8 @@
-# Paper 09 — declaration coverage, phase 77
+# Paper 09 — declaration coverage, phase 87
 
 Manuscript main commit `2d58e048d95b8d84658491e2ba285cb338d090b8`,
 TeX blob `2204a7609a9ad6956ffd6718b1c0a94713041612`.
-Lean baseline: #423 (46460035992), full integrated build and focused audit successful.
+Lean baseline: #474 (46482546241), full build and focused audit successful; final singleton compression audit imported into the root in phase 87, integration CI pending.
 This is a declaration-level inventory, not a claim of exact equivalence of every
 manuscript statement and the Lean statement. The names below were located in
 the imported audit files or newly written source; exact hypotheses still
@@ -26,11 +26,11 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | lem:one-word | one_word_deletion_capture; BD.rightmost_capture | Audited core |
 | thm:general-lower | general_kernel_lower_bound | Audited core |
 | thm:deletion | BD.deleted_kernel_lower_bound; BD.deleted_typed_kernel_lower_bound | Audited core |
-| prop:culminative | BD.oneMarkLanguage_minimum; BD.oneMark_kernel_lower; BD.oneMark_typed_kernel_lower; BD.oneMark_untyped_frame_lower; BD.oneMark_typed_frame_lower; BD.oneMarkRules_initial_language; BD.oneMarkProductions_card; BD.oneMarkRules_rhs_bound; BD.oneMarkRules_rhs_attained; BD.oneMarkRules_strong_frame; BD.oneMarkRules_strong_kernel; BD.oneMarkKernelWord_max_attained; BD.oneMarkFrame_length; BD.markNT_card | Independent audits SUCCESS #471, standard axioms only. Integrated phase 86; full integration CI pending. |
-| prop:one-kernel | singleton_prefix_compression; singleton_prefix_separator; reverse_grammarLanguage; reverse_singleton_spp; singleton_suffix_compression; singleton_short_frames_eq; boundedSingletonFrames_finite; singleton_short_frame_spp; singleton_short_typed_frame_spp; singleton_frame_parameter_bound | Prefix and reversal audits SUCCESS #471, suffix module compiled. Final module two local diagnostics repaired phase 86; final audit pending. |
+| prop:culminative | BD.oneMarkLanguage_minimum; BD.oneMark_kernel_lower; BD.oneMark_typed_kernel_lower; BD.oneMark_untyped_frame_lower; BD.oneMark_typed_frame_lower; BD.oneMarkRules_initial_language; BD.oneMarkProductions_card; BD.oneMarkRules_rhs_bound; BD.oneMarkRules_rhs_attained; BD.oneMarkRules_strong_frame; BD.oneMarkRules_strong_kernel; BD.oneMarkKernelWord_max_attained; BD.oneMarkFrame_length; BD.markNT_card | Independent audits SUCCESS #471, standard axioms only. Integrated phase 86; full integration SUCCESS #474. |
+| prop:one-kernel | singleton_prefix_compression; singleton_prefix_separator; reverse_grammarLanguage; reverse_singleton_spp; singleton_suffix_compression; singleton_short_frames_eq; boundedSingletonFrames_finite; singleton_short_frame_spp; singleton_short_typed_frame_spp; singleton_frame_parameter_bound | All 19 axiom-dependency entries SUCCESS #474; only standard axioms, no sorryAx. Final root import phase 87; integration CI pending. |
 | lem:rec-kernel | rec_kernel_spp; fullRec_kernel_spp; sampleFactors_card | Audited core; verify exact statement/count packaging |
 | cor:rec-data | BD.rec_data_lower_bound; BD.fullRec_data_lower_bound; BD.rec_characteristic_lower_bound | Audited core |
-| cor:primal-data | BD.primal_convergence_sharp_bound | Audited sharp bound; compare final root-form corollary |
+| cor:primal-data | BD.primal_convergence_bound; BD.primal_convergence_sharp_bound; BD.primal_sharp_polynomial_bound | Old integrated bound uses 2r+1; exact manuscript sharp candidate reimplemented in phase 87, CI pending. Real root-form consequence not yet packaged. |
 | prop:dual-refutation | BD.untyped_dual_convergence_bound; BD.typed_dual_convergence_bound | Audited run bound |
 | Algorithm 3 paragraph following prop:dual-refutation | BD.extended_short_start_long_additional; BD.extended_additional_pool_bound; BD.extended_theorem8_hypotheses | Audited in #421/#423; strict-order wrapper and three-block implication audited #440; integration pending; general published theorem and cardinality guarantee external |
 | prop:duality | observation_duality_classes; typed_kernel_coarsen; veryWeakKernel_to_weak_finite; veryWeakFrame_refine; strongFrame_refine | Audited class-level core |
@@ -44,8 +44,4 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | lem:mixing | BD.path_mixing | Audited core |
 | thm:frame-total | BD.frame_production_lower_bound; BD.frame_total_length_squared; BD.untyped_frame_total_length_squared | Audited integer inequalities |
 
-The two new propositions between thm:deletion and the learning section
-are not covered by the earlier Algorithm 3 completion. Do not report
-Paper 09 as completely formalized. Prioritize their independent proof
-and then check every theorem's hypotheses, including the source-level
-learner identification guarantees and exact presentation size convention.
+Both propositions between thm:deletion and the learning section now have successful independent audits. The final root integration, exact primal bound, manuscript-wide hypothesis review, and external identification theorem interfaces remain. The external cited results and source-level cardinality guarantee are not claimed as fully formalized. Earlier claims of author-PDF source checking are not independently confirmed in this phase; source fidelity remains a separate obligation. Do not report Paper 09 as completely formalized.
