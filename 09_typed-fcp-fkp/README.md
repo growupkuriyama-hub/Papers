@@ -3,6 +3,7 @@
 *Context versus Kernel Presentations of Context-Free Languages: Succinctness Gaps and Finite Observation*（IJFCS 向け、2026-12-01 に組み替え。旧題 *Frames versus Exemplars*、JoLLI 版は db41d9d）
 
 - **2026-12-01 の組み替え**：[`research/IJFCS_RESTRUCTURE_2026-12-01.md`](research/IJFCS_RESTRUCTURE_2026-12-01.md)。日本語版はまだ JoLLI 版のまま（未追随）
+- **本文に載せない内容**：[`archive/README.md`](archive/README.md)（2026-12-01 の圧縮で削った §8 の大半・付録、JoLLI 版の言語学的な枠組み、それ以前に外したもの、載せていない発見の一覧）
 
 - 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、JoLLI 向け、2026-11-28 の差分の ChatGPT 査読の修正まで反映、24 頁、2026-11-28）
 - 日本語版（査読用の全訳、英語版と同じ版、26 頁）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一

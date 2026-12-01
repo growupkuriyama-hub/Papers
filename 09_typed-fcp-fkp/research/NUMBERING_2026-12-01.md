@@ -1,8 +1,8 @@
-# 番号の対応：JoLLI 版（db41d9d）→ IJFCS 版（2026-12-01）
+# 番号の対応：JoLLI 版（db41d9d）→ IJFCS 版（現行）
 
-Lean 側の対応表 `KuriyamaMathlib/PAPER09_COVERAGE.md`（3b9d5c0）と `LEAN_STATEMENT_AUDIT_2026-12-01.md` は JoLLI 版の番号を使っている。下の表で新しい番号に読み替える。両版を pdfLaTeX でビルドし、`.aux` のラベルから機械的に作った。
+Lean 側の対応表 `KuriyamaMathlib/PAPER09_COVERAGE.md`（3b9d5c0）と `LEAN_STATEMENT_AUDIT_2026-12-01.md` は JoLLI 版の番号を使っている。下の表で現行の番号に読み替える。両版を pdfLaTeX でビルドし、`.aux` のラベルから機械的に作った（2026-12-01、圧縮後の版で更新）。
 
-| JoLLI 版 | IJFCS 版 | ラベル | 備考 |
+| JoLLI 版 | 現行 | ラベル | 備考 |
 |---|---|---|---|
 | 2.1 | 2.1 | `lem:clark` |  |
 | 2.2 | 2.2 | `lem:reach` |  |
@@ -40,16 +40,16 @@ Lean 側の対応表 `KuriyamaMathlib/PAPER09_COVERAGE.md`（3b9d5c0）と `LEAN
 | 5.3 | 7.4 | `rem:rec-data` |  |
 | 5.4 | 7.5 | `cor:primal-data` |  |
 | 5.5 | 7.6 | `prop:dual-refutation` |  |
-| 5.6 | 7.7 | `rem:uniform-known` |  |
 | 6.1 | 8.1 | `prop:duality` |  |
-| 6.2 | 8.2 | `prop:strict-context` |  |
-| 6.3 | 8.3 | `prop:strict-kernel` |  |
-| 6.4 | 8.4 | `prop:weak-not-preserved` |  |
 | 7.3 | 9.1 | `op:frame-exponent` |  |
 | 7.4 | 9.2 | `op:reverse` |  |
-| 7.1 | 9.3 | `op:weak-fcp` |  |
-| 7.2 | 9.4 | `op:robust` |  |
-| 7.5 | 9.5 | `op:further` |  |
-| 1.1 | (削除) | `ex:toy` | 削除 |
+| 7.5 | 9.3 | `op:further` |  |
+| 1.1 | — | `ex:toy` | 組み替えで削除（archive/2026-12-01_jolli_framing） |
+| 5.6 | — | `rem:uniform-known` | 圧縮で削除（archive/2026-12-01_ijfcs_cut） |
+| 6.2 | — | `prop:strict-context` | 圧縮で削除（同上） |
+| 6.3 | — | `prop:strict-kernel` | 圧縮で削除（同上） |
+| 6.4 | — | `prop:weak-not-preserved` | 圧縮で削除（同上、付録の証明も） |
+| 7.1 | — | `op:weak-fcp` | 圧縮で削除（同上） |
+| 7.2 | — | `op:robust` | 圧縮で削除（同上） |
 
-導入の主定理：JoLLI 版 Theorem A → IJFCS 版 Theorem B、B → D、C → C。IJFCS 版 Theorem A は新しい一般形（Lemma 4.2・Theorem 4.3・Corollary 4.4）。
+導入の主定理：JoLLI 版 Theorem A → 現行 Theorem B、C → C。JoLLI 版 Theorem B（観測子の細分化）は主定理から外し、包含関係だけを Proposition 8.1 として残した。現行 Theorem A は新しい一般形（Lemma 4.2・Theorem 4.3・Corollary 4.4）。
