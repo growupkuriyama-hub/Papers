@@ -1,4 +1,4 @@
-# Paper 09 — declaration coverage, phase 88
+# Paper 09 — declaration coverage, phase 89
 
 Manuscript main commit `2d58e048d95b8d84658491e2ba285cb338d090b8`,
 TeX blob `2204a7609a9ad6956ffd6718b1c0a94713041612`.
@@ -30,7 +30,7 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | prop:one-kernel | singleton_prefix_compression; singleton_prefix_separator; reverse_grammarLanguage; reverse_singleton_spp; singleton_suffix_compression; singleton_short_frames_eq; boundedSingletonFrames_finite; singleton_short_frame_spp; singleton_short_typed_frame_spp; singleton_frame_parameter_bound | All 19 axiom-dependency entries SUCCESS #474; only standard axioms, no sorryAx. Final root integration SUCCESS #475/#480. |
 | lem:rec-kernel | rec_kernel_spp; fullRec_kernel_spp; sampleFactors_card | Audited core; verify exact statement/count packaging |
 | cor:rec-data | BD.rec_data_lower_bound; BD.fullRec_data_lower_bound; BD.rec_characteristic_lower_bound | Audited core |
-| cor:primal-data | BD.primal_convergence_bound; BD.primal_convergence_sharp_bound; BD.primal_sharp_polynomial_bound | Exact sharp integer bound and polynomial comparison SUCCESS #480 (standard axioms only). Root import in phase 88; real-root candidate BD.primal_convergence_real_root and BD.primal_real_root_of_sharp added, independent CI pending. |
+| cor:primal-data | BD.primal_convergence_bound; BD.primal_convergence_sharp_bound; BD.primal_sharp_polynomial_bound | Exact sharp integer bound and polynomial comparison SUCCESS #480 (standard axioms only). Real-root audit SUCCESS #485 (standard axioms only); root import phase 89, integration pending. |
 | prop:dual-refutation | BD.untyped_dual_convergence_bound; BD.typed_dual_convergence_bound | Audited run bound |
 | Algorithm 3 paragraph following prop:dual-refutation | BD.extended_short_start_long_additional; BD.extended_additional_pool_bound; BD.extended_theorem8_hypotheses | Audited in #421/#423; strict-order wrapper and three-block implication audited #440; integration pending; general published theorem and cardinality guarantee external |
 | prop:duality | observation_duality_classes; typed_kernel_coarsen; veryWeakKernel_to_weak_finite; veryWeakFrame_refine; strongFrame_refine | Audited class-level core |
@@ -44,4 +44,4 @@ KuriyamaMathlib, with BD = BracketedDoubling.
 | lem:mixing | BD.path_mixing | Audited core |
 | thm:frame-total | BD.frame_production_lower_bound; BD.frame_total_length_squared; BD.untyped_frame_total_length_squared | Audited integer inequalities |
 
-Both propositions between thm:deletion and the learning section now have successful independent audits. The singleton-compression root integration and exact primal integer bound are verified. The primal integer root import, real-root consequence CI, manuscript-wide hypothesis review, and external identification theorem interfaces remain. The external cited results and source-level cardinality guarantee are not claimed as fully formalized. Earlier claims of author-PDF source checking are not independently confirmed in this phase; source fidelity remains a separate obligation. Do not report Paper 09 as completely formalized.
+Both propositions between thm:deletion and the learning section now have successful independent audits. The singleton-compression root integration and exact primal integer bound are verified. The real-root independent audit also succeeded #485; root integration pending. Manuscript-wide hypothesis review and external identification theorem interfaces remain. The external cited results and source-level cardinality guarantee are not claimed as fully formalized. Author-copy PDF text checked in phase 89; screenshot cache misses. See PAPER09_SOURCE_INTERFACES.md for exact scope and the new finite-target correctness bridge (CI pending). Do not report Paper 09 as completely formalized.
