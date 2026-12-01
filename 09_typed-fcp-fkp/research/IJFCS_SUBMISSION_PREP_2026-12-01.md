@@ -52,3 +52,15 @@
 3. 文献を `ws-ijfcs.bst` の書式に合わせる（いまは手書きの `thebibliography`）
 4. 表と長い数式の幅を版面で確認し、頁数を測る
 5. ORCID を入れる（著者の実際の ORCID が必要）
+
+## 5. ws-ijfcs への移行（2026-12-01 夜、著者が `ijfcs-2e.zip` を添付）
+
+- `ws-ijfcs.cls`（v1.5g、2025-01-14）を論文のフォルダに置き、`\documentclass{ws-ijfcs}` に切り替えた。見本 `ws-ijfcs.tex` に合わせて `\markboth`・`\catchline`・`\title`・`\author`・`\address`（`\email`）・`history`・`\keywords` の形にした。
+- 定理環境はクラスの定義を使い、`fact`・`openproblem`・主定理 `mainthm` だけを追加。番号は `\numberwithin{theorem}{section}` で節ごとのまま（Lean の対応表 `NUMBERING_2026-12-01.md` がそのまま使える）。クラスの既定は通し番号なので、編集部の指示があれば切り替える。
+- `geometry`・`lmodern`・`amsthm` を外した。`enumitem` は `enumerate`（見本と同じ）に変更。
+- 表 2 つをクラスの `\tbl{見出し}{表}` の形に（`\caption` のままだと表の直後の本文が重なって印刷された）。
+- 文献を WSPC の書式（著者, 題, {\it 誌名} {\bf 巻}(号) (年) 頁.）に変換。順序はアルファベット順の番号式のまま。
+- **クラスの不具合への対処**：クラスは草稿の日付行を出力ルーチンの中で段落として組むため、定理がちょうど頁の変わり目で始まると、その定理の見出しが頁上端の日付行に吸い出されていた（Lemma 4.2、Theorem 6.7 で発生）。前文で `\trimmarks` の中だけ `\everypar` を空にして解消。
+- 結果：IJFCS の版面で 28 頁、未定義参照なし、はみ出し（Overfull）0。定理・証明などの環境 71 個（主定理を含む）は移行前と同じ（列挙の番号の書式を除く）。
+
+残り：ORCID（著者の実際の番号が必要。任意）。

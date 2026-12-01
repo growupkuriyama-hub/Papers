@@ -1,40 +1,32 @@
-\documentclass[11pt]{article}
+\documentclass{ws-ijfcs}
 
 % 09_typed-fcp-fkp  (typed finite context / kernel properties)
-% English source of truth.  Research ledger: research/LEDGER.md.
-% Detailed Japanese research report: research/REPORT_2026-11-25.md.
-% Status of every statement and the record of computational checks: research/LEDGER.md.
+% English source of truth, typeset with the IJFCS class ws-ijfcs.cls
+% (World Scientific, v1.5g, 2025-01-14).  Research ledger: research/LEDGER.md.
 
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathtools}
 \numberwithin{equation}{section}
-\usepackage{enumitem}
-\usepackage{geometry}
-\geometry{margin=1in}
+\numberwithin{theorem}{section}
+\usepackage{enumerate}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage[numbers,sort&compress,square]{natbib}
-\usepackage{hyperref}
+\usepackage[hypertexnames=false]{hyperref}
 \usepackage{xurl}
 \usepackage[switch]{lineno}
 \hypersetup{hidelinks}
 \setlength{\emergencystretch}{3em}
 
-\theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
+% The class prints its draft slug line as a paragraph inside the output
+% routine; when a page broke just as a theorem began, that paragraph picked
+% up the pending theorem head from \everypar.  Empty \everypar there.
+\makeatletter
+\let\ws@trimmarks\trimmarks
+\def\trimmarks{{\everypar{}\ws@trimmarks}}
+\makeatother
+
 \newtheorem{fact}[theorem]{Fact}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 \newtheorem{openproblem}[theorem]{Open Problem}
-\theoremstyle{plain}
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
 
@@ -59,16 +51,31 @@
 \newcommand{\Rce}{\rceil}
 \newcommand{\ta}{\mathtt a}
 
+\begin{document}
+
+\markboth{T. Kuriyama}{Context and Kernel Presentations}
+
+%%%%%%%%%%%%%%%%%%%%% Publisher's Area please ignore %%%%%%%%%%%%%%%
+\catchline{}{}{}{}{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \title{Context versus Kernel Presentations of Context-Free Languages:\\
 Succinctness Gaps and Finite Observation}
-\author{Takayuki Kuriyama\\
-Independent Researcher, Tokyo, Japan\\
-\texttt{growup.kuriyama@gmail.com}}
-\date{}
 
-\begin{document}
+\author{Takayuki Kuriyama}
+
+\address{Independent Researcher, Tokyo, Japan\\
+\email{growup.kuriyama@gmail.com}}
+
 \maketitle
-\pagestyle{myheadings}\markboth{T.~Kuriyama}{Context and Kernel Presentations}
+
+\begin{history}
+\received{(Day Month Year)}
+\revised{(Day Month Year)}
+\accepted{(Day Month Year)}
+\published{(Day Month Year)}
+\comby{(Handling Editor)}
+\end{history}
 \linenumbers
 
 \begin{abstract}
@@ -91,9 +98,7 @@ we also derive data lower bounds for specific learners.  All numbered results ex
 two newly added statements are formalized in Lean~4.
 \end{abstract}
 
-\noindent\textbf{Keywords:} descriptional complexity; succinctness;
-context-free grammar; finite context property; finite kernel property;
-distributional learning; finite semigroup.
+\keywords{Descriptional complexity; succinctness; context-free grammar; finite context property; finite kernel property; distributional learning; finite semigroup.}
 
 %======================================================================
 \section{Introduction}\label{sec:intro}
@@ -172,7 +177,7 @@ them only as an abstract example.
 
 \begin{mainthm}[product size; Propositions~\ref{prop:deletion-upper}, \ref{prop:untyped-frames} and Theorem~\ref{thm:deletion}]
 Let $n\ge2$.
-\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\begin{enumerate}[\upshape (i)]
 \item There is a grammar $F_n$ for $M_n$ with $n+1$ nonterminals,
 right-hand sides of length at most $3n$ and $2^n+2n-2$ productions in which
 every nonterminal is described by one context of length at most $2n$.
@@ -208,7 +213,7 @@ two-element observer that records whether a word contains a mark.
 
 \begin{mainthm}[total length and observers; Section~\ref{sec:total}]
 Let $n\ge2$.
-\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\begin{enumerate}[\upshape (i)]
 \item Under $s_U$, every nonterminal of the grammar $H_n$ of Theorem~B is
 described by one context of length at most $2n$; $H_n$ has $6n-4$
 productions, against $2^n+2n-2$ for $F_n$.
@@ -237,14 +242,12 @@ flat family is another instance (Example~\ref{ex:flat}).
 Tables~\ref{tab:summary} and~\ref{tab:learners} collect the bounds.
 
 \begin{table}[t]
-\centering\small\renewcommand{\arraystretch}{1.15}
-\caption{Bounds for presentations of $L_n$ and $M_n$.  Product size is
+\tbl{Bounds for presentations of $L_n$ and $M_n$.  Product size is
 $\rho|N|\max(\ell,1)$ for context and $\rho|N|\max(\kappa,1)$ for kernel
 presentations; total length is as in Definition~\ref{def:presentation}.
 Lower bounds hold for every presentation, upper bounds for the grammar
-named.  For $L_n$ the bound $O(n^2)$ holds in both measures.}
-\label{tab:summary}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+named.  For $L_n$ the bound $O(n^2)$ holds in both measures.\label{tab:summary}}
+{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
 \toprule
  & $L_n$ & $M_n=L_n\setminus\{w^*_n\}$\\
 \midrule
@@ -253,16 +256,14 @@ contexts, $s_U$ & $O(n^2)$ (Rem.~\ref{rem:Ln-sU}) & total length $O(n^2)$ ($H_n$
 kernels, no observer & $O(n^2)$ ($G_n$) & product $\ge3\cdot2^n-n-5$ (Thm.~\ref{thm:deletion}), $\le8n\max(3\cdot2^{n-1}-2,2n+1)$ for $H_n$; total length $\ge2\sqrt{3\cdot2^n-n-5}$ (Cor.~\ref{cor:capture-total}), $3\cdot2^n+n^2+30n-25$ for $H_n$ (Rem.~\ref{rem:Hn-total})\\
 kernels, any observer & under $s_U$: $\kappa\ge3\cdot2^n-2$ (Rem.~\ref{rem:Ln-sU}) & the same lower bounds on product size and total length\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[t]
-\centering\small\renewcommand{\arraystretch}{1.15}
-\caption{Data lower bounds for specific learners on $M_n$
+\tbl{Data lower bounds for specific learners on $M_n$
 (Section~\ref{sec:applications}).  They concern these learners only, not
-every learner that identifies $M_n$.}
-\label{tab:learners}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
+every learner that identifies $M_n$.\label{tab:learners}}
+{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
 \toprule
 learner & bound on the data\\
 \midrule
@@ -270,7 +271,7 @@ $\mathsf{Rec}_s$, characteristic data from positive data, every $s$ with $M_n\in
 $\mathrm{Primal}_{r,k}$, at convergence & $\|D_i\|\ge((3\cdot2^n-n-5)/(r+1))^{1/(2k+2)}$ (Cor.~\ref{cor:primal-data})\\
 $\mathrm{Dual}_{r,k}$ and $\mathrm{Dual}^{s_U}_{r,k}$, $r\ge2$, at convergence & a datum of length $\ge3\cdot2^{n-1}-2$ (Prop.~\ref{prop:dual-refutation})\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{Learning.}
@@ -794,7 +795,7 @@ bound is tight up to a factor $O(n)$, and contrasts $M_n$ with $L_n$ and
 with the terms that have exactly one mark.
 
 \begin{proposition}[upper bounds]\label{prop:deletion-upper}
-\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\begin{enumerate}[\upshape (a)]
 \item Relative to $L_n$, $L(G_n,E_i)=\{u_i\}\RL=\{(\Lce^{n-i},\Rce^{n-i})\}\Lc$;
 hence $G_n$ has the strong $1$-FKP and strong $1$-FCP with kernels and
 contexts of length $\le2n+1$.
@@ -949,7 +950,7 @@ size $O(n)$ with the kernels $u_i$ and $\Lfl u_{i-1}u_{i-1}\Rfl$.
 \begin{proposition}[an obligatory and culminative mark]\label{prop:culminative}
 Let $n\ge2$ and let $L^1_n$ ($P_i$) be the set of words of $L_n$ (of
 $L(G_n,E_i)$) with exactly one $\Lce$.
-\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\begin{enumerate}[\upshape (a)]
 \item Every kernel presentation of $L^1_n$, untyped or typed, has
 $\kappa\ge3\cdot2^{n-1}$; every context presentation, untyped or typed under an
 observer whose fibres $F_\mu$, $\mu\in\mathsf S$, are infinite (such as
@@ -1236,7 +1237,7 @@ Neither the general statements nor the method of
 Theorem~\ref{thm:frame-total} need trees.  Let $\Sigma=\{a,b,\#\}$,
 $B_i=\{a,b\}^{2^i}$, $t_i=\#a^i\#$, $W_n=a^{2^n}$,
 $L^\flat_n=B_n\cup\bigcup_{i=0}^nt_iB_i$ and $M^\flat_n=L^\flat_n\setminus\{W_n\}$.
-\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\begin{enumerate}[\upshape (i)]
 \item The grammar $A_0\to a\mid b$, $A_i\to A_{i-1}A_{i-1}$, $S\to A_n\mid
 t_iA_i$ $(0\le i\le n)$ for $L^\flat_n$ has the strong $1$-FCP with the context
 $(t_i,\eps)$ for $A_i$ and $(\eps,\eps)$ for $S$, since the $t_i$ are
@@ -1510,7 +1511,7 @@ The following observation follows from the untyped rule-validity
 equivalence in \citet[Sec.~4]{ky2017} and the restricted Galois connection.
 \begin{proposition}[context--kernel duality]\label{prop:duality}
 Let $s\preceq h$ be typings of $\Sigma^+$ and $k\ge1$.
-\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\begin{enumerate}[\upshape (a)]
 \item $\tFKP{k}{vw}{s}=\tFKP{k}{w}{s}$.
 \item $\tFKP{k}{vw}{h}\subseteq\tFKP{k}{vw}{s}\subseteq\FKP{k}{vw}=\FKP{k}{w}$.
 \item $\FCP{k}{vw}\subseteq\tFCP{k}{vw}{s}\subseteq\tFCP{k}{vw}{h}$ and
@@ -1649,145 +1650,79 @@ article.
 \begin{thebibliography}{99}
 
 \bibitem[Bucher et~al.(1981)Bucher, Maurer, Culik~II, and Wotschke]{bucher1981}
-W.~Bucher, H.~A.~Maurer, K.~Culik~II, and D.~Wotschke.
-Concise description of finite languages.
-\textit{Theoretical Computer Science} 14(3):227--246, 1981.
+W.~Bucher, H.~A.~Maurer, K.~Culik~II, and D.~Wotschke, Concise description of finite languages, {\it Theoretical Computer Science} {\bf 14}(3) (1981) 227--246.
 
 \bibitem[Charikar et~al.(2005)]{charikar2005}
-M.~Charikar, E.~Lehman, D.~Liu, R.~Panigrahy, M.~Prabhakaran, A.~Sahai, and
-A.~Shelat.
-The smallest grammar problem.
-\textit{IEEE Transactions on Information Theory} 51(7):2554--2576, 2005.
+M.~Charikar, E.~Lehman, D.~Liu, R.~Panigrahy, M.~Prabhakaran, A.~Sahai, and A.~Shelat, The smallest grammar problem, {\it IEEE Transactions on Information Theory} {\bf 51}(7) (2005) 2554--2576.
 
 \bibitem[Clark(2010)]{clark2010icgi}
-A.~Clark.
-Learning context free grammars with the syntactic concept lattice.
-In \textit{ICGI 2010}, LNAI 6339, pp.~38--51, Springer, 2010.
+A.~Clark, Learning context free grammars with the syntactic concept lattice, in {\it ICGI 2010}, LNAI 6339, pp.~38--51, Springer, 2010.
 
 \bibitem[Clark(2011)]{clark2009fg}
-A.~Clark.
-A learnable representation for syntax using residuated lattices.
-In \textit{Formal Grammar (FG 2009)}, LNAI 5591, pp.~183--198, Springer,
-2011.
+A.~Clark, A learnable representation for syntax using residuated lattices, in {\it Formal Grammar (FG 2009)}, LNAI 5591, pp.~183--198, Springer, 2011.
 
 \bibitem[Clark(2015)]{clark2013}
-A.~Clark.
-The syntactic concept lattice: another algebraic theory of the
-context-free languages?
-\textit{Journal of Logic and Computation} 25(5):1203--1229, 2015
-(online 2013).
+A.~Clark, The syntactic concept lattice: another algebraic theory of the context-free languages?, {\it Journal of Logic and Computation} {\bf 25}(5) (2015) 1203--1229 (online 2013).
 
 \bibitem[Clark(2016)]{clark2016icgi}
-A.~Clark.
-Testing distributional properties of context-free grammars.
-In \textit{ICGI 2016}, PMLR 57, pp.~42--53, 2016.
+A.~Clark, Testing distributional properties of context-free grammars, in {\it ICGI 2016}, PMLR 57, pp.~42--53, 2016.
 
 \bibitem[Clark and Eyraud(2007)]{clark-eyraud2007}
-A.~Clark and R.~Eyraud.
-Polynomial identification in the limit of substitutable context-free
-languages.
-\textit{Journal of Machine Learning Research} 8:1725--1745, 2007.
+A.~Clark and R.~Eyraud, Polynomial identification in the limit of substitutable context-free languages, {\it Journal of Machine Learning Research} {\bf 8} (2007) 1725--1745.
 
 \bibitem[Clark and Yoshinaka(2016)]{clark-yoshinaka2016}
-A.~Clark and R.~Yoshinaka.
-Distributional learning of context-free and multiple context-free
-grammars.
-In \textit{Topics in Grammatical Inference}, pp.~143--172, Springer, 2016.
+A.~Clark and R.~Yoshinaka, Distributional learning of context-free and multiple context-free grammars, in {\it Topics in Grammatical Inference}, pp.~143--172, Springer, 2016.
 
 \bibitem[Clark et~al.(2010)Clark, Eyraud, and Habrard]{ceh2010}
-A.~Clark, R.~Eyraud, and A.~Habrard.
-Using contextual representations to efficiently learn context-free
-languages.
-\textit{Journal of Machine Learning Research} 11:2707--2744, 2010.
+A.~Clark, R.~Eyraud, and A.~Habrard, Using contextual representations to efficiently learn context-free languages, {\it Journal of Machine Learning Research} {\bf 11} (2010) 2707--2744.
 
 \bibitem[Coste and Nicolas(2019)]{coste-nicolas2019}
-F.~Coste and J.~Nicolas.
-Learning local substitutable context-free languages from positive examples
-in polynomial time and data by reduction.
-In \textit{ICGI 2018}, PMLR 93, pp.~155--168, 2019.
+F.~Coste and J.~Nicolas, Learning local substitutable context-free languages from positive examples in polynomial time and data by reduction, in {\it ICGI 2018}, PMLR 93, pp.~155--168, 2019.
 
 \bibitem[Filmus(2011)]{filmus2011}
-Y.~Filmus.
-Lower bounds for context-free grammars.
-\textit{Information Processing Letters} 111(18):895--898, 2011.
+Y.~Filmus, Lower bounds for context-free grammars, {\it Information Processing Letters} {\bf 111}(18) (2011) 895--898.
 
 \bibitem[Gold(1967)]{gold1967}
-E.~M. Gold.
-Language identification in the limit.
-\textit{Information and Control}, 10(5):447--474, 1967.
+E.~M. Gold, Language identification in the limit, {\it Information and Control} {\bf 10}(5) (1967) 447--474.
 
 \bibitem[Hetzl and Wolfsteiner(2019)]{hetzl-wolfsteiner2019}
-S.~Hetzl and S.~Wolfsteiner.
-On the cover complexity of finite languages.
-\textit{Theoretical Computer Science} 798:109--125, 2019.
+S.~Hetzl and S.~Wolfsteiner, On the cover complexity of finite languages, {\it Theoretical Computer Science} {\bf 798} (2019) 109--125.
 
 \bibitem[Holzer and Kutrib(2011)]{holzer-kutrib2011}
-M.~Holzer and M.~Kutrib.
-Descriptional and computational complexity of finite automata---a survey.
-\textit{Information and Computation} 209(3):456--470, 2011.
+M.~Holzer and M.~Kutrib, Descriptional and computational complexity of finite automata---a survey, {\it Information and Computation} {\bf 209}(3) (2011) 456--470.
 
 \bibitem[Hyman(2006)]{hyman2006}
-L.~M.~Hyman.
-Word-prosodic typology.
-\textit{Phonology} 23(2):225--257, 2006.
+L.~M.~Hyman, Word-prosodic typology, {\it Phonology} {\bf 23}(2) (2006) 225--257.
 
 \bibitem[Kanazawa(2023)]{kanazawa2023wollic}
-M.~Kanazawa.
-Learning context-free grammars from positive data and membership queries.
-In \textit{WoLLIC 2023}, LNCS 13923, pp.~3--18, Springer, 2023.
+M.~Kanazawa, Learning context-free grammars from positive data and membership queries, in {\it WoLLIC 2023}, LNCS 13923, pp.~3--18, Springer, 2023.
 
 \bibitem[Kanazawa and Yoshinaka(2017)]{ky2017}
-M.~Kanazawa and R.~Yoshinaka.
-The strong, weak, and very weak finite context and kernel properties.
-In \textit{LATA 2017}, LNCS 10168, pp.~77--88, Springer, 2017.
+M.~Kanazawa and R.~Yoshinaka, The strong, weak, and very weak finite context and kernel properties, in {\it LATA 2017}, LNCS 10168, pp.~77--88, Springer, 2017.
 
 \bibitem[Kanazawa and Yoshinaka(2021)]{ky2021}
-M.~Kanazawa and R.~Yoshinaka.
-A hierarchy of context-free languages learnable from positive data and
-membership queries.
-In \textit{ICGI 2021}, PMLR 153, pp.~18--31, 2021.
+M.~Kanazawa and R.~Yoshinaka, A hierarchy of context-free languages learnable from positive data and membership queries, in {\it ICGI 2021}, PMLR 153, pp.~18--31, 2021.
 
 \bibitem[Kanazawa and Yoshinaka(2023)]{ky2023}
-M.~Kanazawa and R.~Yoshinaka.
-Extending distributional learning from positive data and membership
-queries.
-In \textit{ICGI 2023}, PMLR 217, pp.~8--22, 2023.
+M.~Kanazawa and R.~Yoshinaka, Extending distributional learning from positive data and membership queries, in {\it ICGI 2023}, PMLR 217, pp.~8--22, 2023.
 
 \bibitem[Kuriyama(2026)]{kuriyama-tcs1}
-T.~Kuriyama.
-Distributional learning of context-free languages under fixed
-finite-semigroup typing.
-Manuscript under review for \textit{Theoretical Computer Science}, 2026;
-arXiv:1409.6247v5.
+T.~Kuriyama, Distributional learning of context-free languages under fixed finite-semigroup typing, Manuscript under review for {\it Theoretical Computer Science}, 2026; arXiv:1409.6247v5.
 
 \bibitem[Lei{\ss}(2014)]{leiss2014}
-H.~Lei{\ss}.
-Learning context free grammars with the finite context property: a
-correction of A.~Clark's algorithm.
-In \textit{Formal Grammar 2014}, LNCS 8612, pp.~121--137, Springer, 2014.
+H.~Lei{\ss}, Learning context free grammars with the finite context property: a correction of A.~Clark's algorithm, in {\it Formal Grammar 2014}, LNCS 8612, pp.~121--137, Springer, 2014.
 
 \bibitem[Meyer and Fischer(1971)]{meyer-fischer1971}
-A.~R.~Meyer and M.~J.~Fischer.
-Economy of description by automata, grammars, and formal systems.
-In \textit{12th Annual Symposium on Switching and Automata Theory (SWAT
-1971)}, pp.~188--191, IEEE, 1971.
+A.~R.~Meyer and M.~J.~Fischer, Economy of description by automata, grammars, and formal systems, in {\it 12th Annual Symposium on Switching and Automata Theory (SWAT 1971)}, pp.~188--191, IEEE, 1971.
 
 \bibitem[Yoshinaka(2011)]{yoshinaka2011dlt}
-R.~Yoshinaka.
-Towards dual approaches for learning context-free grammars based on
-syntactic concept lattices.
-In \textit{DLT 2011}, LNCS 6795, pp.~429--440, Springer, 2011.
+R.~Yoshinaka, Towards dual approaches for learning context-free grammars based on syntactic concept lattices, in {\it DLT 2011}, LNCS 6795, pp.~429--440, Springer, 2011.
 
 \bibitem[Yoshinaka(2012)]{yoshinaka2012lata}
-R.~Yoshinaka.
-Integration of the dual approaches in the distributional learning of
-context-free grammars.
-In \textit{LATA 2012}, LNCS 7183, pp.~538--550, Springer, 2012.
+R.~Yoshinaka, Integration of the dual approaches in the distributional learning of context-free grammars, in {\it LATA 2012}, LNCS 7183, pp.~538--550, Springer, 2012.
 
 \bibitem[Yoshinaka(2015)]{yoshinaka2015}
-R.~Yoshinaka.
-General perspective on distributionally learnable classes.
-In \textit{MoL 2015}, pp.~87--98, ACL, 2015.
+R.~Yoshinaka, General perspective on distributionally learnable classes, in {\it MoL 2015}, pp.~87--98, ACL, 2015.
 
 \end{thebibliography}
 \end{document}
