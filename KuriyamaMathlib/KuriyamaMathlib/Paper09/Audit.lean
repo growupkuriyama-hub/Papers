@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.FlatFramePresentation
 import KuriyamaMathlib.Paper09.TypedKernelFiberMinimum
 import KuriyamaMathlib.Paper09.FlatDeletion
 import KuriyamaMathlib.Paper09.ExtendedDeletedIdentificationAudit
@@ -334,3 +335,13 @@ statement remain external source results. -/
 #print axioms KuriyamaMathlib.FlatDeletion.flat_real_root_of_squared
 #print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_total_real
 #print axioms KuriyamaMathlib.FlatDeletion.flat_typed_kernel_total_real
+
+/-! Phase 95 candidate exact flat presentation. -/
+#print axioms KuriyamaMathlib.FlatDeletion.tag_append_injective
+#print axioms KuriyamaMathlib.FlatDeletion.tag_frame_exact
+#print axioms KuriyamaMathlib.FlatDeletion.payload_split
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_language
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_exact_frames
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_frame_length
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_rhs_bound
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_start_absent

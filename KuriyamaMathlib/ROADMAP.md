@@ -3304,3 +3304,7 @@ CI #506 focused job SUCCESS; build job passed Build 09 audit first and was runni
 ## 09 phase 94 (2026-12-01 JST)
 
 Read actual #506/#507 results and #507 build log. Phase 92 all jobs SUCCESS. Phase 93 TypedKernelFiberMinimum compiled; FlatDeletion failed on reserved word prefix and split_last nil length simplification. Renamed flatPrefix and explicitly simplified List.length_nil. Added typed kernel and squared/real total lower wrappers and their root axiom audit entries. No changes to main/manuscript or explicit sorry/project axioms. New proofs pending CI. Flat upper/frame lower and external learning guarantees remain.
+
+## 09 phase 95 (2026-12-01 JST)
+
+CI #508 still running when checked. Added FlatFramePresentation candidate for ex:flat(i), including exact grammar and tag-frame equality rather than only an abstract presentation. Added axiom checks to root audit. Observer ideal instantiation, production total length, and ex:flat(iii) remain. No main/manuscript changes, no explicit sorry/project axioms. New code not yet compiled.

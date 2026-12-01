@@ -53,3 +53,6 @@ Both propositions between thm:deletion and the learning section now have success
 ## Phase 94 (CI candidate)
 - Phase 92 full CI #506 SUCCESS; Phase 93 #507 focused SUCCESS, build failed in FlatDeletion (reserved identifier and length simplification), but TypedKernelFiberMinimum module compiled successfully. No claim of root audit for that module yet.
 - Renamed flatPrefix, repaired length simplification, added typed reduction and exact real square-root wrappers for ex:flat(ii). All new code pending CI. ex:flat(i),(iii) remain.
+
+## Phase 95 (CI candidate)
+- ex:flat(i): exact source grammar with separate initial symbol; tag cancellation, payload splitting, language equality, named singleton frames, context/RHS bounds and start-absence. Observer ideal instance, explicit production length and ex:flat(iii) still outstanding. Phase 94 CI was still running when this candidate was authored.
