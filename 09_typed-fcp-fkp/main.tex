@@ -80,22 +80,22 @@ Succinctness Gaps and Finite Observation}
 
 \begin{abstract}
 In distributional learning, the nonterminals of a context-free grammar can
-be described by finite sets of contexts or of kernel words.  We compare the
-two kinds of presentation by a product measure, the number of nonterminals
-times the maximal right-hand side length times the maximal witness length,
-and by total symbol count.  A capture condition for one-word deletions from
-a finite language gives lower bounds on the product size and the total
-length of every kernel presentation, untyped or typed under any
-finite-semigroup observer.  For uniformly deep binary-unary terms with at
-least one mark, untyped context presentations have polynomial product size,
-whereas every kernel presentation has exponential product size.  Under a
-fixed two-element observer recording marks, context presentations also have
-polynomial total length, whereas kernel presentations remain exponential.
-Without an observer, both kinds need exponential total length, and whether their optimal total lengths differ by more than a
-polynomial factor is open.  Refining the observer enlarges the typed very weak
-and strong context classes and shrinks the typed very weak kernel classes;
-we also derive data lower bounds for specific learners.  All numbered results except one cited fact and
-two newly added statements are formalized in Lean~4.
+be described by finite sets of contexts or of kernel words.  We compare such
+presentations by a product measure, combining the number of nonterminals,
+the maximal right-hand side length and the maximal witness length, and by
+total symbol count.  A capture condition for one-word deletions from a
+finite language gives lower bounds in both measures for every kernel
+presentation, untyped or typed under any finite-semigroup observer.  For
+marked binary-unary terms of depth $n$, untyped context presentations have
+product size polynomial in $n$, whereas every kernel presentation has
+product size exponential in $n$.  Under a fixed two-element observer
+recording marks, context presentations also have total length polynomial in
+$n$, whereas kernel presentations remain exponential.  Without an observer,
+both kinds need total length exponential in $n$, and whether their optimal
+total lengths differ by more than a polynomial factor is open.  We also give
+inclusions between typed classes under refinement of the observer and
+derive data lower bounds for specific learners.  All numbered results
+except one cited fact and two new statements are formalized in Lean~4.
 \end{abstract}
 
 \keywords{Descriptional complexity; succinctness; context-free grammar; finite context property; finite kernel property; distributional learning; finite semigroup.}
@@ -156,8 +156,9 @@ of a derivation of $z=RT$ that lies inside $R$ must itself be a kernel word of
 the node's label.  A context, in contrast, may contain $T$ and so avoid the
 constraint.
 
-\begin{mainthm}[kernel lower bound; Lemma~\ref{lem:one-word},
-Theorem~\ref{thm:general-lower} and Corollary~\ref{cor:capture-total}]
+\begin{mainthm}[kernel lower bound; Lemmas~\ref{lem:reduction}
+and~\ref{lem:one-word}, Theorem~\ref{thm:general-lower} and
+Corollary~\ref{cor:capture-total}]
 Let $L$ be a finite language, $w=RT^\circ\in L$, and $T\ne T^\circ$ a word with
 $RT\in L$ such that $yT\in L$ implies $yT^\circ\in L$ for every word $y$.
 Then every kernel presentation of $L\setminus\{w\}$, untyped or typed under
@@ -171,9 +172,7 @@ constituent, let $L_n$ consist of the terms over one leaf symbol in which
 every root-to-leaf path passes through exactly $n$ constructors, and let
 $M_n$ consist of those with \emph{at least one mark}.  Exactly one term of
 $L_n$ is unmarked, so $M_n=L_n\setminus\{w^*_n\}$ is a one-word deletion,
-and Theorem~A applies with $|R|=3\cdot2^n-n-5$.  Such existential licensing
-conditions resemble obligatoriness in word prosody \citep{hyman2006}; we use
-them only as an abstract example.
+and Theorem~A applies with $|R|=3\cdot2^n-n-5$.
 
 \begin{mainthm}[product size; Propositions~\ref{prop:deletion-upper}, \ref{prop:untyped-frames} and Theorem~\ref{thm:deletion}]
 Let $n\ge2$.
@@ -239,15 +238,17 @@ $L_n$ (Remark~\ref{rem:Ln-sU}).  The upper bound of (i) is an instance of a
 general restriction to ideals of types (Proposition~\ref{prop:ideal}), and
 the two sides combine into a general gap (Theorem~\ref{thm:general-gap}); a
 flat family is another instance (Example~\ref{ex:flat}).
-Tables~\ref{tab:summary} and~\ref{tab:learners} collect the bounds.
+Table~\ref{tab:summary} collects the bounds for presentations and Table~\ref{tab:learners} (Section~\ref{sec:applications}) those for learners.
 
 \begin{table}[t]
 \tbl{Bounds for presentations of $L_n$ and $M_n$.  Product size is
 $\rho|N|\max(\ell,1)$ for context and $\rho|N|\max(\kappa,1)$ for kernel
 presentations; total length is as in Definition~\ref{def:presentation}.
 Lower bounds hold for every presentation, upper bounds for the grammar
-named.  For $L_n$ the bound $O(n^2)$ holds in both measures.\label{tab:summary}}
-{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+named.  For the untyped context and kernel presentations of $L_n$, and for
+its $s_U$-typed context presentation, the constructions named have size
+$O(n^2)$ in both measures.\label{tab:summary}}
+{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
 \toprule
  & $L_n$ & $M_n=L_n\setminus\{w^*_n\}$\\
 \midrule
@@ -255,21 +256,6 @@ contexts, no observer & $O(n^2)$ ($G_n$) & product $O(n^3)$ ($F_n$, Prop.~\ref{p
 contexts, $s_U$ & $O(n^2)$ (Rem.~\ref{rem:Ln-sU}) & total length $O(n^2)$ ($H_n$, Prop.~\ref{prop:mark-total})\\
 kernels, no observer & $O(n^2)$ ($G_n$) & product $\ge3\cdot2^n-n-5$ (Thm.~\ref{thm:deletion}), $\le8n\max(3\cdot2^{n-1}-2,2n+1)$ for $H_n$; total length $\ge2\sqrt{3\cdot2^n-n-5}$ (Cor.~\ref{cor:capture-total}), $3\cdot2^n+n^2+30n-25$ for $H_n$ (Rem.~\ref{rem:Hn-total})\\
 kernels, any observer & under $s_U$: $\kappa\ge3\cdot2^n-2$ (Rem.~\ref{rem:Ln-sU}) & the same lower bounds on product size and total length\\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[t]
-\tbl{Data lower bounds for specific learners on $M_n$
-(Section~\ref{sec:applications}).  They concern these learners only, not
-every learner that identifies $M_n$.\label{tab:learners}}
-{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
-\toprule
-learner & bound on the data\\
-\midrule
-$\mathsf{Rec}_s$, characteristic data from positive data, every $s$ with $M_n\in\Ccf s$ & $\|K\|^3\ge3\cdot2^n-n-5$ (Cor.~\ref{cor:rec-data}); for $L_n$: polynomial for $s_0$, exponential for $s_U$ \citep{kuriyama-tcs1}\\
-$\mathrm{Primal}_{r,k}$, at convergence & $\|D_i\|\ge((3\cdot2^n-n-5)/(r+1))^{1/(2k+2)}$ (Cor.~\ref{cor:primal-data})\\
-$\mathrm{Dual}_{r,k}$ and $\mathrm{Dual}^{s_U}_{r,k}$, $r\ge2$, at convergence & a datum of length $\ge3\cdot2^{n-1}-2$ (Prop.~\ref{prop:dual-refutation})\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -292,15 +278,17 @@ languages with a CFG with the very weak $k$-FCP or $k$-FKP, $\mathrm{st}$ and
 $\mathrm{w}$ for the strong and weak versions, and add $[s]$ for the typed
 versions.
 
-Refining the observer enlarges the typed very weak and strong context
-classes and shrinks the typed very weak kernel classes: for $s\preceq h$ and $k\ge1$,
+Under refinement of the observer, with respect to inclusion, the typed very
+weak and strong context classes can only grow and the typed very weak kernel
+classes can only shrink: for $s\preceq h$ and $k\ge1$,
 \[
 \tFKP{k}{vw}{h}\subseteq\tFKP{k}{vw}{s}\subseteq\FKP{k}{vw},\qquad
 \FCP{k}{vw}\subseteq\tFCP{k}{vw}{s}\subseteq\tFCP{k}{vw}{h},
 \]
 the same inclusions hold for the strong FCP, and the typed very weak and
-weak FKP coincide (Proposition~\ref{prop:duality}).  Theorem~C and
-Remark~\ref{rem:Ln-sU} show the same asymmetry in size.
+weak FKP coincide (Proposition~\ref{prop:duality}).  We make no
+monotonicity claim for the weak FCP.  Theorem~C and Remark~\ref{rem:Ln-sU}
+show the same asymmetry in size.
 
 \paragraph{Related work.}
 The typed learners are instances of the sorted framework of
@@ -746,7 +734,7 @@ contributes at least $\max(\kappa,1)$, and the total length is at least
 $q+\max(\kappa,1)\ge2\sqrt{q\max(\kappa,1)}\ge2\sqrt{|R|}$.
 \end{proof}
 The total-length bounds of Proposition~\ref{prop:mark-total} and
-Theorem~\ref{thm:general-gap} are instances of this corollary.
+Theorem~\ref{thm:general-gap} are derived from this corollary.
 
 \begin{theorem}[kernel lower bound for $M_n$]\label{thm:deletion}
 Let $n\ge2$.  Every CFG for $M_n$ with an SPP $(K_A\RL)_A$ with finite
@@ -947,6 +935,10 @@ refining $G_n$ by the length modulo $2$ gives a strong $1$-FKP grammar of
 size $O(n)$ with the kernels $u_i$ and $\Lfl u_{i-1}u_{i-1}\Rfl$.
 \end{remark}
 
+The existence of the deleted word matters: with exactly one mark instead of
+at least one, the analogue of culminativity in word prosody
+\citep{hyman2006}, the untyped gap disappears.
+
 \begin{proposition}[an obligatory and culminative mark]\label{prop:culminative}
 Let $n\ge2$ and let $L^1_n$ ($P_i$) be the set of words of $L_n$ (of
 $L(G_n,E_i)$) with exactly one $\Lce$.
@@ -1069,17 +1061,9 @@ $2\sqrt{3\cdot2^n-n-5}$.
 \end{proposition}
 \begin{proof}
 The presentation of $H_n$ has $6n-4$ productions with right-hand sides of
-length at most $4$ and $2n$ contexts of length at most $2n$.  For the second
-claim let $r_n=3\cdot2^n-n-5=|R|$.  In the derivation tree of $z$ used in the
-proof of Theorem~\ref{thm:general-lower} (with $R$, $T$, $T^\circ$ of
-Lemma~\ref{lem:one-word}), the chain nodes carry distinct nonterminals and
-hence use distinct productions; let $q$ be the sum of the lengths of their
-right-hand sides.  The covering argument of that proof charges each piece of
-$R$ to a symbol of one of these right-hand sides, so $r_n\le q\max(\kappa,1)$.
-The total length $\Lambda$ counts these productions, at least $q$, and
-separately a kernel word of maximal length, at least $\max(\kappa,1)$; some
-kernel is nonempty, since $\emptyset\RL=\emptyset$ for the finite language
-$M_n$.  Hence $\Lambda\ge q+\max(\kappa,1)\ge2\sqrt{q\max(\kappa,1)}\ge2\sqrt{r_n}$.
+length at most $4$ and $2n$ contexts of length at most $2n$.  The lower bound
+follows from Lemma~\ref{lem:one-word} and Corollary~\ref{cor:capture-total},
+with $|R|=3\cdot2^n-n-5$.
 \end{proof}
 
 Theorem~C collects these results: (i) is
@@ -1102,12 +1086,10 @@ least $2\sqrt{|R|}$.
 \end{theorem}
 \begin{proof}
 $L\cap\widehat s^{-1}(\mathsf I)=L\setminus\{w\}$, so the first claim is
-Proposition~\ref{prop:ideal}.  The second is Lemma~\ref{lem:one-word} with
-Theorem~\ref{thm:general-lower}, and the proof of
-Proposition~\ref{prop:mark-total}, where some kernel is nonempty since
-$L\setminus\{w\}$ is finite and contains $z$; if $T=\eps$,
-the proof of Theorem~\ref{thm:general-lower} gives $\kappa\ge|R|$, so the
-total length is at least $|R|+1\ge2\sqrt{|R|}$.
+Proposition~\ref{prop:ideal}.  The lower bounds follow from
+Lemma~\ref{lem:one-word}, Theorem~\ref{thm:general-lower} and
+Corollary~\ref{cor:capture-total}, using Lemma~\ref{lem:reduction} for typed
+kernel presentations.
 \end{proof}
 The lower bounds of Theorem~\ref{thm:deletion} and
 Proposition~\ref{prop:mark-total} are the case $L=L_n$, $s=s_U$,
@@ -1273,6 +1255,21 @@ bounds for the author's positive-data reconstruction and for the primal
 learner of \citet{ky2017}; for the dual learner, whose contexts are short, a
 separate refutation argument is needed (Proposition~\ref{prop:dual-refutation}).
 For Clark's original rule test and its correction see \citet{leiss2014}.
+
+\begin{table}[t]
+\tbl{Data lower bounds for specific learners on $M_n$, with a comparison for
+$L_n$ (Section~\ref{sec:applications}).  They concern these learners only,
+not every learner that identifies $M_n$.\label{tab:learners}}
+{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{7.8cm}@{}}
+\toprule
+learner & bound on the data\\
+\midrule
+$\mathsf{Rec}_s$, characteristic data from positive data, every $s$ with $M_n\in\Ccf s$ & $\|K\|^3\ge3\cdot2^n-n-5$ (Cor.~\ref{cor:rec-data}); for $L_n$: polynomial for $s_0$, exponential for $s_U$ \citep{kuriyama-tcs1}\\
+$\mathrm{Primal}_{r,k}$, untyped or typed under any fixed observer, at convergence & $\|D_i\|\ge((3\cdot2^n-n-5)/(r+1))^{1/(2k+2)}$ (Cor.~\ref{cor:primal-data})\\
+$\mathrm{Dual}_{r,k}$ and $\mathrm{Dual}^{s_U}_{r,k}$, $r\ge2$, at convergence & a datum of length $\ge3\cdot2^{n-1}-2$ (Prop.~\ref{prop:dual-refutation})\\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \paragraph{The learners.}
 We recall Algorithms~1 and~2 of \citet{ky2017}, the \emph{dual learner}
@@ -1591,28 +1588,32 @@ and the weak FKP are (Proposition~\ref{prop:duality})?
 %======================================================================
 \section{Conclusion}\label{sec:conclusion}
 Context and kernel presentations of the same finite language can differ
-exponentially.  After a one-word deletion with a capturing witness $RT$,
-every kernel presentation, typed under every observer or untyped, has
+exponentially in product size without an observer and in total length under
+a fixed mark observer.  After a one-word deletion with a capturing witness
+$RT$, every kernel presentation, typed under every observer or untyped, has
 product size at least $|R|$ and total length at least $2\sqrt{|R|}$; for
-families in which $|R|$ grows exponentially, as for $M_n$, both are
-exponential.  If the original language has a small context presentation
-and an observer isolates the deleted word by an ideal of types, as in
-Theorem~\ref{thm:general-gap}, the deletion has a typed context
+families in which $|R|$ grows exponentially in the parameter, as for $M_n$,
+both bounds are exponential.  If the original language has a small context
+presentation and an observer isolates the deleted word by an ideal of types,
+as in Theorem~\ref{thm:general-gap}, the deletion has a typed context
 presentation at most $|\mathsf S^\sharp|$ times larger in the number of
-nonterminals and with the same contexts.  For $M_n$ the context side is small in product size without an
-observer, small in total length under the mark observer, and exponential in
-total length if $\Lce\ta\Rce$ and $\Lfl\ta\ta\Rfl$ get one type.  The product
-size bounds the data of $\mathsf{Rec}_s$ and of the primal learner; a
-separate argument bounds the dual learners.  Refining the observer
-enlarges the typed very weak and strong context classes and shrinks the
-typed very weak kernel classes (Proposition~\ref{prop:duality}).
+nonterminals and with the same contexts.  For $M_n$ the context side is
+small in product size without an observer, small in total length under the
+mark observer, and exponential in total length if $\Lce\ta\Rce$ and
+$\Lfl\ta\ta\Rfl$ get one type.  Whether the optimal untyped total lengths of
+the two kinds of presentation of $M_n$ differ by more than a polynomial
+factor remains open.  The lower bound on kernel product size yields data
+lower bounds for $\mathsf{Rec}_s$ and for the primal learner with fixed
+parameters; a separate argument gives one for the dual learners.  Under
+refinement of the observer, the typed very weak and strong context classes
+can only grow and the typed very weak kernel classes can only shrink
+(Proposition~\ref{prop:duality}).
 
 The lower bounds require a finite language and the capture
 condition~(\ref{eq:capture}).  For several deleted words, such as all terms
 with fewer than two marks, the context side carries over
 (Remark~\ref{rem:ideal-examples}), but we have no kernel lower bound; with
-exactly one mark, the analogue of culminativity in word prosody
-\citep{hyman2006}, the untyped gap disappears
+exactly one mark the untyped gap disappears
 (Proposition~\ref{prop:culminative}).  The main open questions are the
 exponent of untyped total length (Open Problem~\ref{op:frame-exponent}) and
 whether the gap can be reversed for larger kernels (Open
@@ -1640,12 +1641,13 @@ at
 \url{https://github.com/growupkuriyama-hub/Papers/tree/f6d86529f93664b7e5a97ac8f7bc14ce8b700fde/09_typed-fcp-fkp/tools}.
 
 \paragraph{Use of AI tools.}
-Generative AI tools (Anthropic's Claude and OpenAI's ChatGPT, among others)
-were used in drafting and revising proofs and text, in writing the scripts
-for the computational checks and the Lean~4 formalization, and in checking
-the arguments.  The author reviewed and verified all content, including
-through the Lean formalization, and takes full responsibility for this
-article.
+Generative AI tools, including Anthropic's Claude and OpenAI's ChatGPT, were
+used to assist in developing and revising proofs, drafting text, writing the
+scripts for the computational checks, developing the Lean~4 formalization,
+and checking the arguments.  The author reviewed their outputs and takes full
+responsibility for the accuracy, originality and integrity of this article.
+The scope of the formal verification and its exceptions are stated in
+Section~\ref{sec:intro}.
 
 \begin{thebibliography}{99}
 
