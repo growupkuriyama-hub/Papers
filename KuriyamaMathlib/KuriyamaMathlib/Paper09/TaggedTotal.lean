@@ -168,7 +168,6 @@ theorem tProductions_length (k : Nat) :
     intro A _
     simp [tagProd, tagSyms, tagWord] <;> omega
   simp only [Function.Embedding.coeFn_mk, h₀, h₁, h₂, sum_markLevel_add]
-  ring
 
 def tFrames (k : Nat) (B : Option (MarkNT (k + 1))) : Finset (Context TLetter) := {tctx k B}
 
@@ -184,7 +183,6 @@ theorem tFrames_length (k : Nat) :
     simp [tctx, tagWord] <;> omega
   have h0 : (tctx k none).1.length + (tctx k none).2.length + 1 = 1 := rfl
   rw [h0, h, sum_markLevel_add]
-  ring
 
 /-- Theorem 6.10(a), total length: `2n² + 42n - 19` for `n = k+1`
 (stated without subtraction). -/
