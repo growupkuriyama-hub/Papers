@@ -113,6 +113,8 @@
 
 **2026-12-02 追記（5）：新しい結果の独立査読（段階 4）。** ChatGPT に定理 4.7・命題 4.8・補題 6.9・定理 6.10・主定理 D の数学的検証を依頼し（`4407a92` に固定、依頼文・原本は `research/external_review_2026-12-02_chatgpt_new_results/`）、総合判定は **局所修正のみで投稿可**（命題文の変更を要する結果・反例なし）。命題 4.8 の証明で最上位の閉包を $\{p_n\}^{\triangleright\triangleleft}=\mathcal P_n$ と誤記していた（正しくは $\mathcal P_n\cup\{a_1,a_2\}$ など、命題自体は成立）のを訂正し、非主性の直接の論証、補題 6.9 の $\nu_i$ の鎖の文言、結論の捕獲条件の記述を英日とも修正。`tools/check_split_family.py` に正確な閉包の検査 (K') を追加。対応表は [`research/REVIEW_RESPONSE_2026-12-02.md`](research/REVIEW_RESPONSE_2026-12-02.md)。
 
+**2026-12-02 追記（6）：新しい結果の Lean 形式化（段階 5）。** ブランチ `kuriyama-mathlib/bootstrap`（PR #186）の phase 96〜101。CI #515（`4136c84`）で両ジョブ成功、ライブラリ全体のビルドと根の監査（`Paper09.Audit`）に統合済み、公理は標準の三つ（propext, Classical.choice, Quot.sound）だけで sorry なし。形式化したもの：定理 4.7（多語の核でも可、`CFG/KernelContextCompression`）、命題 4.8(a)（$G^V_n$ の言語と核の SPP、`Paper09/NonPrincipalGrammar`）と (b)（$S\to AC$、$A\to a_1\mid a_2$、$C\to k_1\mid k_2$ を持つすべての文法に強めた形、`Paper09/NonPrincipalFamily`）、補題 6.9（積と全長の両方、`CFG/LeftCaptureLowerBound`・`CFG/LeftCaptureBudget`）、定理 6.10(b)（積と全長、型付きも、`Paper09/TaggedFamily`・`Paper09/LeftCaptureTotal`）。未形式化：明示的な構成である命題 4.8(c) と定理 6.10(a)（計算機で $n\le3$、$n\le4$ を確認済み）。あわせて前回の phase 95 で壊れていた `FlatFramePresentation` を修復。本文の「Formal verification」段落とデータ入手可能性（Lean の URL を `4136c84`、tools の URL を `19b83ed` に）を英日とも更新。対応表は `KuriyamaMathlib/PAPER09_COVERAGE.md` の「Phases 96–100」。
+
 ## 何の論文か
 
 #1 の固定有限半群型付け $s:\Sigma^+\to\mathsf S$（有限観測）のもとで、二つの量を調べる。
