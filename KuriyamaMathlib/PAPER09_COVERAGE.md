@@ -57,7 +57,7 @@ Both propositions between thm:deletion and the learning section now have success
 ## Phase 95 (CI candidate)
 - ex:flat(i): exact source grammar with separate initial symbol; tag cancellation, payload splitting, language equality, named singleton frames, context/RHS bounds and start-absence. Observer ideal instance, explicit production length and ex:flat(iii) still outstanding. Phase 94 CI was still running when this candidate was authored.
 
-## Phases 96–100 (2026-12-02): results new in the IJFCS version
+## Phases 96–104 (2026-12-02): results new in the IJFCS version
 
 Labels below are those of the IJFCS manuscript (main `4407a92` and later); they have no JoLLI-era counterpart.
 
@@ -66,9 +66,10 @@ Labels below are those of the IJFCS manuscript (main `4407a92` and later); they 
 | thm:principal (Thm 4.7) | kernel_prefix_separator; kernel_suffix_separator; kernel_short_separator; kernel_short_frames_eq; principal_short_frame_spp; closure_principal_iff; kernel_principal_short_frame_spp; typed_kernel_principal_short_frame_spp; principal_frame_parameter_bound (CFG/KernelContextCompression, Paper09/PrincipalContextAudit) | Focused CI #510 SUCCESS, standard axioms only (propext, Classical.choice, Quot.sound). Kernels may have several words; only their lengths are bounded. |
 | prop:nonprincipal (a) (Prop 4.8(a)) | NonPrincipal.VRules_language; NonPrincipal.nonprincipal_kernel_spp; NonPrincipal.nonprincipal_parameters (Paper09/NonPrincipalGrammar, NonPrincipalGrammarAudit) | Focused CI #514 SUCCESS. `|N| = 4n+7` is by inspection of `VNT n` (no card lemma). |
 | prop:nonprincipal (b) (Prop 4.8(b)) | NonPrincipal.nonprincipal_context_lower_bound; NonPrincipal.nonprincipal_same_grammar_frames (Paper09/NonPrincipalFamily, NonPrincipalAudit) | Focused CI #513 SUCCESS, standard axioms only. Strengthened: every grammar for V_n with S → A C, A → a₁ | a₂, C → k₁ | k₂ (S initial). |
-| prop:nonprincipal (c) (Prop 4.8(c)) | — | Not formalized (explicit context presentation; computer-checked for n ≤ 3, `tools/check_split_family.py`). |
+| prop:nonprincipal (c) (Prop 4.8(c)) | NonPrincipal.ptr_parse; NonPrincipal.ctxF_easy; NonPrincipal.ctxF_parse; NonPrincipal.WRules_language; NonPrincipal.W_context_closed; NonPrincipal.nonprincipal_inlined_presentation (Paper09/NonPrincipalInlined, NonPrincipalInlinedAudit) | Focused CI #516 SUCCESS (phase 102). `|N| = 4n+6` is by inspection of `WNT n`. |
 | lem:capture-left (Lemma 6.9) | LeftCaptureCondition; kernel_capture_left; left_edge_bound; boundary_prefix_bound_left; left_capture_kernel_bound; left_capture_typed_kernel_bound; left_edge_budget; boundary_prefix_budget_left; left_capture_production_budget; left_capture_total_length (CFG/LeftCaptureLowerBound, CFG/LeftCaptureBudget, Paper09/LeftCaptureTotal) | Focused CI #512/#513 SUCCESS, standard axioms only. Product size `|R| ≤ 2ρ|N|max(κ,1)` and total length `2|R| ≤ total²`. |
 | thm:tagged (b) (Thm 6.10(b)) | TaggedDoubling.taggedLanguage; tagged_left_capture; taggedLanguage_left_capture; tagged_kernel_lower_bound; tagged_typed_kernel_lower_bound; tagged_kernel_total_length; tagged_typed_kernel_total_length (Paper09/TaggedFamily, Paper09/LeftCaptureTotal) | Focused CI #512/#513 SUCCESS, standard axioms only. `L^ζ_i` is `deletedLanguage i`. |
-| thm:tagged (a) (Thm 6.10(a)) | — | Not formalized (explicit strong 1-context presentation; computer-checked for n ≤ 4, `tools/check_tagged_family.py`). |
+| thm:tagged (a) (Thm 6.10(a)) | TaggedDoubling.TRules_language; tagged_strong_one_context; tagged_context_spp; tagged_parameters (Paper09/TaggedPresentation); tProductions_iff; tagged_total_length (Paper09/TaggedTotal) | Focused CI #517 and #519 SUCCESS (phases 103–104b). Exact total length, stated as `total + 19 = 2n² + 42n`. |
+| rem:Hn-total (production part) | TaggedDoubling.markProductions_length; markProductions_length_paper | Focused CI #519 SUCCESS. `28n-22`; the kernel part `3·2^n+…` of the remark is not formalized. |
 
 Phase 96 also repaired the two elaboration errors of `Paper09/FlatFramePresentation` from CI #509 (build job of #511 SUCCESS).

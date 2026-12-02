@@ -1,3 +1,6 @@
+import KuriyamaMathlib.Paper09.NonPrincipalInlinedAudit
+import KuriyamaMathlib.Paper09.TaggedPresentationAudit
+import KuriyamaMathlib.Paper09.TaggedTotalAudit
 import KuriyamaMathlib.Paper09.PrincipalContextAudit
 import KuriyamaMathlib.Paper09.LeftCaptureAudit
 import KuriyamaMathlib.Paper09.LeftCaptureTotalAudit
