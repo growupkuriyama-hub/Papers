@@ -45,10 +45,10 @@
 \newcommand{\FKP}[2]{\mathrm{FKP}^{#1}_{\mathrm{#2}}}
 \newcommand{\tFCP}[3]{\mathrm{FCP}^{#1}_{\mathrm{#2}}[#3]}
 \newcommand{\tFKP}[3]{\mathrm{FKP}^{#1}_{\mathrm{#2}}[#3]}
-\newcommand{\Lfl}{\lfloor}
-\newcommand{\Rfl}{\rfloor}
-\newcommand{\Lce}{\lceil}
-\newcommand{\Rce}{\rceil}
+\newcommand{\Lfl}{\text{\texttt{[}}}
+\newcommand{\Rfl}{\text{\texttt{]}}}
+\newcommand{\Lce}{\langle}
+\newcommand{\Rce}{\rangle}
 \newcommand{\ta}{\mathtt a}
 
 \begin{document}
@@ -293,25 +293,11 @@ argument so do the dual learners at convergence ($r\ge2$, untyped or $s_U$;
 Section~\ref{sec:applications}).
 
 \paragraph{Refining the observer.}
-A typing $h$ \emph{refines} $s$, written $s\preceq h$, if $h(x)=h(y)$ implies
-$s(x)=s(y)$.  The coarsest typing is $s_0$; a \emph{two-element indicator
-typing} records only whether a word contains a letter of a given set, as
-$s_U$ does.  We write $\FCP{k}{vw}$ and $\FKP{k}{vw}$ for the classes of
-languages with a CFG with the very weak $k$-FCP or $k$-FKP, $\mathrm{st}$ and
-$\mathrm{w}$ for the strong and weak versions, and add $[s]$ for the typed
-versions.
-
-Under refinement of the observer, with respect to inclusion, the typed very
-weak and strong context classes can only grow and the typed very weak kernel
-classes can only shrink: for $s\preceq h$ and $k\ge1$,
-\[
-\tFKP{k}{vw}{h}\subseteq\tFKP{k}{vw}{s}\subseteq\FKP{k}{vw},\qquad
-\FCP{k}{vw}\subseteq\tFCP{k}{vw}{s}\subseteq\tFCP{k}{vw}{h},
-\]
-the same inclusions hold for the strong FCP, and the typed very weak and
-weak FKP coincide (Proposition~\ref{prop:duality}).  We make no
-monotonicity claim for the weak FCP.  Theorem~C and Remark~\ref{rem:Ln-sU}
-show the same asymmetry in size.
+When the observer is refined, the typed very weak and strong context
+classes can only grow and the typed very weak kernel classes can only
+shrink, and the typed very weak and weak FKP coincide
+(Proposition~\ref{prop:duality}); we make no monotonicity claim for the weak
+FCP.  Theorem~C and Remark~\ref{rem:Ln-sU} show the same asymmetry in size.
 
 \paragraph{Related work.}
 The typed learners are instances of the sorted framework of
@@ -328,7 +314,9 @@ only as the second member of a distinguishing pair; the bound for $L_n$
 under the mark observer (Remark~\ref{rem:Ln-sU}) is that of
 \citet[Eq.~($\spadesuit$), Cor.~6.6]{kuriyama-tcs1}, transferred from
 yields to kernels.  The gap, the grammar $F_n$, the capture and mixing
-lemmas and the resulting lower bounds are new as far as we could check;
+lemmas, the resulting lower bounds, the tagged family and the bounds in the
+reverse direction (Theorem~\ref{thm:principal} and
+Proposition~\ref{prop:nonprincipal}) are new as far as we could check;
 \citet{ky2023} treat only the context side.  Earlier comparisons of the two
 descriptions concern expressivity or numbers of witnesses
 \citep{yoshinaka2011dlt,yoshinaka2012lata,ky2021} or their prevalence in
@@ -345,25 +333,19 @@ words of length $2n+1$ (Section~\ref{sec:upper}); no single parameter is
 forced to be large, but the product size and the total length are.
 
 \paragraph{Formal verification.}
-All numbered results except the cited Fact~\ref{fact:ky},
-Corollary~\ref{cor:capture-total}, Remark~\ref{rem:Hn-total},
-Theorem~\ref{thm:principal}, Proposition~\ref{prop:nonprincipal},
-Lemma~\ref{lem:capture-left} and Theorem~\ref{thm:tagged} have been
-formalized and checked in Lean~4 (see Data and code availability).  The
+All numbered results have been formalized and checked in Lean~4 (see Data
+and code availability) except the cited Fact~\ref{fact:ky}; the arithmetic
+Remark~\ref{rem:Hn-total} and Corollary~\ref{cor:capture-total}, whose
+argument the formalized proofs of Proposition~\ref{prop:mark-total} and
+Theorem~\ref{thm:general-gap} contain; and the four results new in this
+version, Theorem~\ref{thm:principal}, Proposition~\ref{prop:nonprincipal},
+Lemma~\ref{lem:capture-left} and Theorem~\ref{thm:tagged}, whose finite
+instances were checked by computer for $n\le3$ and $n\le4$.  The
 correspondence table in the repository uses the numbering of the previous
-version; a translation of the numbers is provided with it.  The learners of
+version, with a translation of the numbers.  The learners of
 Section~\ref{sec:applications} are formalized as runs whose hypotheses
 stabilize, and the remark on Kanazawa's Algorithm~3 takes his
-identification theorem as given.  Corollary~\ref{cor:capture-total}, added
-in this version, separates an argument that the formalized proofs of
-Proposition~\ref{prop:mark-total} and Theorem~\ref{thm:general-gap} already
-contain, and Remark~\ref{rem:Hn-total} is an arithmetic count; neither is
-yet formalized as a separate statement.  Theorem~\ref{thm:principal}, which
-extends the formalized Proposition~\ref{prop:one-kernel},
-Proposition~\ref{prop:nonprincipal}, Lemma~\ref{lem:capture-left} and
-Theorem~\ref{thm:tagged} are new in this version and not yet formalized;
-the facts about $J_n$ used in Proposition~\ref{prop:nonprincipal} were
-checked by computer for $n\le3$, and Theorem~\ref{thm:tagged} for $n\le4$.
+identification theorem as given.
 
 \paragraph{Organization.}
 Section~\ref{sec:prelim} recalls the closure operators, sound pre-fixed
@@ -481,8 +463,8 @@ extension, $\widehat s(\eps)=\one$ \citep[Lemma~2.2]{kuriyama-tcs1}.  The
 thus $F_{\one}=\{\eps\}$ and $\{F_\mu\}$ partitions $\Sigma^*$ into regular
 sets.  The trivial typing is $s_0:\Sigma^+\to\{0\}$.
 
-If $h$ refines $s$, $s\preceq h$ (Section~\ref{sec:intro}), there is a
-unique monoid morphism
+A typing $h$ \emph{refines} $s$, written $s\preceq h$, if $h(x)=h(y)$
+implies $s(x)=s(y)$; then there is a unique monoid morphism
 $\pi:\mathsf H^\sharp\to\mathsf S^\sharp$ with $\widehat s=\pi\circ\widehat h$
 ($\pi(h(w))=s(w)$, $\pi(\one)=\one$), and
 $F^h_\nu\subseteq F^s_{\pi(\nu)}$.
@@ -1704,22 +1686,16 @@ This concerns Algorithm~1 of \citet{ky2017} without additional pruning of
 candidate productions; $\mathrm{Dual}^{s_U}_{r,k}$ needs the long datum
 although $H_n$ has total length $O(n^2)$ (Proposition~\ref{prop:mark-total}).
 The argument carries over to Algorithm~3 of \citet{kanazawa2023wollic}
-(with $\cap$ among its operations; $r\ge2$, $s\ge1$ in its notation): after
-it stabilizes at stage $i$, $J$ is fixed, and once $E$ exhausts $\Sub(M_n)$,
-$Q^{r,s}$ keeps a representative of each quotient of a context in $J$; as
-the nonterminals no longer change, an atom with quotient $L(G_n,E_{n-1})$ is
-a nonterminal $e$ of $G_i$, and the production from the initial atom to
-$\Lfl e\,e\Rfl$ must fail the test on $E_i$, so $w^*_{n-1}\in E_i$.  With the
-extended regular operations, $H_n$ has an SPP given by the quotients
-$\{c_i\}\Lc$ and $\{c_i\}\Lc\cap\Gamma^*\Lce\Gamma^*$ ($\Gamma$ our
-alphabet, $c_i$ as in the
-proof of Proposition~\ref{prop:deletion-upper}(c)), whose atoms, after Kanazawa's normalization,
-occur in one word of length at most $(n+1)^2$ ($u_n$ if $\Lce$ precedes
-$\Lfl$ in his letter order, else a binary left spine with right siblings $u_{h-1}$), and for $k\ge8$
-Algorithm~3 identifies $M_n$ \citep[Thm.~8]{kanazawa2023wollic}.  So, for $n\ge5$ and the initial data $D=\{d\}$ with $d$ such a word, the
-additional examples in its property (d$^{\dagger\prime}$), which bounds their
-number, include a word of length at least $3\cdot2^{n-1}-2$, not polynomial in
-the size of the target grammar.
+($r\ge2$, $s\ge1$ in its notation, with $\cap$ among its operations).  After
+it stabilizes, an atom with quotient $L(G_n,E_{n-1})$ is a nonterminal $e$,
+and the production from the initial atom to $\Lfl e\,e\Rfl$ must fail the
+test, so $w^*_{n-1}$ is among the examples.  As $H_n$ has an SPP by the
+quotients $\{c_i\}\Lc$ and $\{c_i\}\Lc\cap\Gamma^*\Lce\Gamma^*$ ($c_i$ as in
+the proof of Proposition~\ref{prop:deletion-upper}(c)), whose normalized
+atoms occur in one word of length at most $(n+1)^2$, Algorithm~3 identifies
+$M_n$ for $k\ge8$ \citep[Thm.~8]{kanazawa2023wollic}; for $n\ge5$ and such a
+word as initial datum, the additional examples of its property
+(d$^{\dagger\prime}$) include a word of length at least $3\cdot2^{n-1}-2$.
 
 
 %======================================================================
