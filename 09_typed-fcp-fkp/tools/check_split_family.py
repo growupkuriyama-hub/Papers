@@ -130,6 +130,15 @@ def check(n):
     kappa = max(len(e) for B in K for e in K[B])
     N, rho = len(G), max(len(r) for B in G for r in G[B])
     ok &= k_lang and k_spp
+    # exact closures as stated in the proof of Prop. 4.8(a) (corrected 2026-12-02):
+    # below the top level the closure is the yield; at the top level it gains
+    # the two short siblings (a1,a2 for P,Q; k1,k2 for R,R').
+    exact = Y['A'] == {('a1',), ('a2',)} and Y['C'] == {('k1',), ('k2',)} and Y['S'] == J
+    for nm, lv, extra in (('P', P, {('a1',), ('a2',)}), ('Q', Q, {('a1',), ('a2',)}),
+                          ('R', R, {('k1',), ('k2',)}), ('T', T, {('k1',), ('k2',)})):
+        for i in range(n + 1):
+            exact &= Y[nm + str(i)] == (lv[i] | extra if i == n else lv[i])
+    ok &= exact
 
     # (L) same-grammar lower bound facts
     DA = ctxs(J, ('a1',)) & ctxs(J, ('a2',))
@@ -180,6 +189,7 @@ def check(n):
     ell3 = max(len(p) + len(q) for B in Cx3 for (p, q) in Cx3[B])
     ok &= i_lang and i_spp and i_comp
 
+    print(f"      (K') exact closures as in the proof: {exact}")
     print(f"n={n}: |J_n|={len(J)}  (K) L(G)=J {k_lang}, SPP {k_spp}: |N|={N} rho={rho} "
           f"kappa={kappa} product={rho*N*max(kappa,1)}")
     print(f"      (L) {l1} {l2} {l3} {l4} {l5}: same-grammar contexts need length >= {2**n}")
