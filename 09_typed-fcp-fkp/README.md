@@ -6,7 +6,7 @@
 - **本文に載せない内容**：[`archive/README.md`](archive/README.md)（2026-12-01 の圧縮で削った §8 の大半・付録、JoLLI 版の言語学的な枠組み、それ以前に外したもの、載せていない発見の一覧）
 
 - 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、JoLLI 向け、2026-11-28 の差分の ChatGPT 査読の修正まで反映、24 頁、2026-11-28）
-- 日本語版（査読用の全訳、IJFCS 英語版と同じ版、2026-12-02）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
+- 日本語版（査読用の全訳、IJFCS 英語版と同じ版、27 頁、2026-12-02）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
 - 研究報告（日本語、現行）：[`research/REPORT_2026-11-25.md`](research/REPORT_2026-11-25.md)。12 頁初稿時点の報告 [`research/REPORT_2026-11-24.md`](research/REPORT_2026-11-24.md) は履歴として残す
 - 研究台帳（状態の分類・否定された案）：[`research/LEDGER.md`](research/LEDGER.md)
 - 外部査読（ChatGPT、2026-11-24、major revision・反例なし）と対応：[`research/REVIEW_RESPONSE_2026-11-24.md`](research/REVIEW_RESPONSE_2026-11-24.md)、原本は [`research/external_review_2026-11-24/`](research/external_review_2026-11-24/)
@@ -109,7 +109,7 @@
 
 **2026-12-02 追記（3）：読みやすさの修正（段階 3、英語版）。** (1) 項の記号を変更：二項の結合 $\lfloor xy\rfloor$ → タイプライタ体の $[xy]$、印 $\lceil x\rceil$ → $\langle x\rangle$（床・天井関数と読まれるのを避け、文脈の対 $(u,v)$ の丸括弧とも区別）。マクロ \\Lfl 等の定義だけの変更。(2) 序論の「Refining the observer」を 6 行に（細分の定義は §3 の型付けの導入へ移動、クラスの記法の重複を削除）。(3) 「Formal verification」を整理（未形式化は引用の事実、算術の注意・系、今回の新しい 4 件と明記）。(4) 関連研究の新規性の文に札付き族と逆向きの結果を追加。(5) Kanazawa の Algorithm 3 の段落を約半分に（主張は同じ）。英語版 31 頁。
 
-**2026-12-02 追記（4）：記号の衝突の解消と日本語版の追随（段階 3 の続き）。** 英語版：命題 4.8 の族の記号を $J_n$ から $V_n$ に（文法 $G^V_n$、集合 $\mathcal P,\mathcal Q,\mathcal R,\mathcal R'$、文字 $r'_i$。主学習器の $J_i$、札 $t_i$、$G_n$ との衝突を避けるため）。データ入手可能性の tools の URL を `517aaff` に更新。日本語版 `japanese/main_JP.tex` を IJFCS 英語版の全訳で置き換えた（題「文脈自由文法の文脈による提示と核による提示：簡潔さの隔たりと有限の観測」、用語は 文脈／核、定理 A–D、§4 の定理 4.7・命題 4.8、§6 の札付きの小節、新しい未解決問題 9.2 まで）。ラベルの集合と定理環境の並びは英語版と一致することを機械的に確認、参照の未定義なし（この環境には luatexja がないため article で代用して検査、PDF は CI の LuaLaTeX で生成）。定理・証明の内容に変更なし。
+**2026-12-02 追記（4）：記号の衝突の解消と日本語版の追随（段階 3 の続き）。** 英語版：命題 4.8 の族の記号を $J_n$ から $V_n$ に（文法 $G^V_n$、集合 $\mathcal P,\mathcal Q,\mathcal R,\mathcal R'$、文字 $r'_i$。主学習器の $J_i$、札 $t_i$、$G_n$ との衝突を避けるため）。データ入手可能性の tools の URL を `517aaff` に更新。日本語版 `japanese/main_JP.tex` を IJFCS 英語版の全訳で置き換えた（題「文脈自由文法の文脈による提示と核による提示：簡潔さの隔たりと有限の観測」、用語は 文脈／核、定理 A–D、§4 の定理 4.7・命題 4.8、§6 の札付きの小節、新しい未解決問題 9.2 まで）。ラベルの集合と定理環境の並びは英語版と一致することを機械的に確認、参照の未定義なし（この環境には luatexja がないため article で代用して検査、PDF は CI の LuaLaTeX で生成、27 頁、未定義参照なし）。定理・証明の内容に変更なし。
 
 ## 何の論文か
 
