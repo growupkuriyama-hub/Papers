@@ -57,7 +57,7 @@ Both propositions between thm:deletion and the learning section now have success
 ## Phase 95 (CI candidate)
 - ex:flat(i): exact source grammar with separate initial symbol; tag cancellation, payload splitting, language equality, named singleton frames, context/RHS bounds and start-absence. Observer ideal instance, explicit production length and ex:flat(iii) still outstanding. Phase 94 CI was still running when this candidate was authored.
 
-## Phases 96–104 (2026-12-02): results new in the IJFCS version
+## Phases 96–107 (2026-12-02): results new in the IJFCS version
 
 Labels below are those of the IJFCS manuscript (main `4407a92` and later); they have no JoLLI-era counterpart.
 
@@ -70,6 +70,9 @@ Labels below are those of the IJFCS manuscript (main `4407a92` and later); they 
 | lem:capture-left (Lemma 6.9) | LeftCaptureCondition; kernel_capture_left; left_edge_bound; boundary_prefix_bound_left; left_capture_kernel_bound; left_capture_typed_kernel_bound; left_edge_budget; boundary_prefix_budget_left; left_capture_production_budget; left_capture_total_length (CFG/LeftCaptureLowerBound, CFG/LeftCaptureBudget, Paper09/LeftCaptureTotal) | Focused CI #512/#513 SUCCESS, standard axioms only. Product size `|R| ≤ 2ρ|N|max(κ,1)` and total length `2|R| ≤ total²`. |
 | thm:tagged (b) (Thm 6.10(b)) | TaggedDoubling.taggedLanguage; tagged_left_capture; taggedLanguage_left_capture; tagged_kernel_lower_bound; tagged_typed_kernel_lower_bound; tagged_kernel_total_length; tagged_typed_kernel_total_length (Paper09/TaggedFamily, Paper09/LeftCaptureTotal) | Focused CI #512/#513 SUCCESS, standard axioms only. `L^ζ_i` is `deletedLanguage i`. |
 | thm:tagged (a) (Thm 6.10(a)) | TaggedDoubling.TRules_language; tagged_strong_one_context; tagged_context_spp; tagged_parameters (Paper09/TaggedPresentation); tProductions_iff; tagged_total_length (Paper09/TaggedTotal) | Focused CI #517 and #519 SUCCESS (phases 103–104b). Exact total length, stated as `total + 19 = 2n² + 42n`. |
-| rem:Hn-total (production part) | TaggedDoubling.markProductions_length; markProductions_length_paper | Focused CI #519 SUCCESS. `28n-22`; the kernel part `3·2^n+…` of the remark is not formalized. |
+| rem:Hn-total | TaggedDoubling.markProductions_length; markProductions_length_paper; markKernel_length; markedGrammar_kernel_total_length; markKernel_finset_eq (Paper09/TaggedTotal, Paper09/HnTotal) | Focused CI #519 and #522 SUCCESS. Productions `28n-22`, kernel words `3·2^n+n²+2n-3`, total `3·2^n+n²+30n-25` (stated without subtraction). |
+| cor:capture-total | general_kernel_total_length (untyped); general_typed_kernel_total_length (typed, Paper09/HnTotal) | Focused CI #522 SUCCESS. Integer form `4|R| ≤ total²`. |
 
 Phase 96 also repaired the two elaboration errors of `Paper09/FlatFramePresentation` from CI #509 (build job of #511 SUCCESS).
+
+With phases 96–107, every numbered result of the IJFCS manuscript other than the cited fact:ky has a Lean declaration listed above or in the main table (earlier results under their JoLLI labels, see `09_typed-fcp-fkp/research/NUMBERING_2026-12-01.md`). Statement-level hypotheses were compared by hand for the IJFCS-new results; the learners and Kanazawa's Algorithm 3 keep the scope described in PAPER09_SOURCE_INTERFACES.md.

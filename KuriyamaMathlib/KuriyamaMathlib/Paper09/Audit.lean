@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.HnTotalAudit
 import KuriyamaMathlib.Paper09.NonPrincipalInlinedAudit
 import KuriyamaMathlib.Paper09.TaggedPresentationAudit
 import KuriyamaMathlib.Paper09.TaggedTotalAudit

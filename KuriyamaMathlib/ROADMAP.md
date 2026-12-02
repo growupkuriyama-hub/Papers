@@ -3316,3 +3316,7 @@ New results of the IJFCS version (main 4407a92). Phase 96: thm:principal (Theore
 ## 09 phases 102–105 (2026-12-02 JST)
 
 Phase 102: prop:nonprincipal(c) (Paper09/NonPrincipalInlined): pointer parsing, reversal, the inlined grammar and its context presentation (ℓ ≤ n+1, attained); focused #516 SUCCESS. Phase 103: thm:tagged(a) semantics and parameters (Paper09/TaggedPresentation); focused #517 SUCCESS. Phase 104/104b: exact production length 28n−22 of H_n and total length 2n²+42n−19 of the tagged presentation (Paper09/TaggedTotal); #518 failed on two redundant `ring` calls, #519 SUCCESS. Phase 105: integrated the three audits into Paper09.Audit (root CI pending at authoring). All results new in the IJFCS version are now formalized. No explicit sorry or project axioms.
+
+## 09 phases 106–107 (2026-12-02 JST)
+
+Phase 106/106b: rem:Hn-total exactly (kernel words 3·2^n+n²+2n−3, total 3·2^n+n²+30n−25) and the typed wrapper of cor:capture-total (Paper09/HnTotal); focused #522 SUCCESS. Phase 107: HnTotalAudit integrated into Paper09.Audit; coverage notes that every numbered result except the cited fact:ky now has a Lean declaration.
