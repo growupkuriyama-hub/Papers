@@ -2,11 +2,11 @@
 
 *Context versus Kernel Presentations of Context-Free Languages: Succinctness Gaps and Finite Observation*（IJFCS 向け、2026-12-01 に組み替え。旧題 *Frames versus Exemplars*、JoLLI 版は db41d9d）
 
-- **2026-12-01 の組み替え**：[`research/IJFCS_RESTRUCTURE_2026-12-01.md`](research/IJFCS_RESTRUCTURE_2026-12-01.md)。日本語版はまだ JoLLI 版のまま（未追随）
+- **2026-12-01 の組み替え**：[`research/IJFCS_RESTRUCTURE_2026-12-01.md`](research/IJFCS_RESTRUCTURE_2026-12-01.md)。日本語版は 2026-12-02 に IJFCS 版へ追随
 - **本文に載せない内容**：[`archive/README.md`](archive/README.md)（2026-12-01 の圧縮で削った §8 の大半・付録、JoLLI 版の言語学的な枠組み、それ以前に外したもの、載せていない発見の一覧）
 
 - 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、JoLLI 向け、2026-11-28 の差分の ChatGPT 査読の修正まで反映、24 頁、2026-11-28）
-- 日本語版（査読用の全訳、英語版と同じ版、26 頁）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
+- 日本語版（査読用の全訳、IJFCS 英語版と同じ版、2026-12-02）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
 - 研究報告（日本語、現行）：[`research/REPORT_2026-11-25.md`](research/REPORT_2026-11-25.md)。12 頁初稿時点の報告 [`research/REPORT_2026-11-24.md`](research/REPORT_2026-11-24.md) は履歴として残す
 - 研究台帳（状態の分類・否定された案）：[`research/LEDGER.md`](research/LEDGER.md)
 - 外部査読（ChatGPT、2026-11-24、major revision・反例なし）と対応：[`research/REVIEW_RESPONSE_2026-11-24.md`](research/REVIEW_RESPONSE_2026-11-24.md)、原本は [`research/external_review_2026-11-24/`](research/external_review_2026-11-24/)
@@ -103,11 +103,13 @@
 
 **2026-12-01 追記（9）：Lean 検証と AI 利用を原稿に反映。** (1) 序論の最後に段落「Formal verification」：事実 2.3 を除く番号付きの結果がすべて Lean 4 で検査済みであること、§5 の学習器は仮説が安定する実行として形式化したこと、Kanazawa の Algorithm 3 の注意は彼の同定の定理を前提とすること。(2) 申告の「Data availability」を「Data and code availability」にし、Lean の形式化（`kuriyama-mathlib/bootstrap` の `3b9d5c0`）と検算スクリプト（main の `f6d8652` の `tools/`）へのコミット固定のリンクを掲載（`xurl` で URL を改行可能に）。(3) 生成 AI の申告を実態に合わせて変更（著者の指示）：Claude が多くの証明と本文を起草し検算スクリプトを書いたこと、ChatGPT ほかが独立に査読したこと、Lean の形式化が AI の補助で作られたこと、著者が研究を主導し査読と形式検証を通じて結果を確かめ全責任を負うこと。(4) 系 5.4 に「Let $n\ge2$」。(5) Algorithm 3 の段落の結論を Lean の主張どおり「$n\ge5$ で、追加の例に長さ $3\cdot2^{n-1}-2$ 以上の語が含まれる」に。英日とも。英語版 25 頁。
 
-**2026-12-02 追記：新規性を上げる探索と §4 の組み直し（段階 1）。** IJFCS 版の新規性を上げるため、片側性（核表示から多項式の文脈表示）と札付き族を探索した（Claude、記録は `research/ONE_SIDEDNESS_2026-12-02*.md` の 5 本と `research/TAGGED_GAP_2026-12-02.md`）。§4 の末尾に二つを追加：定理 4.7（主な閉包：核の閉包が 1 語の閉包なら、$k$ によらず、文法も SPP も保ったまま長さ $\le2\rho|N|\max(\kappa,1)$ の文脈で足りる。形式化済みの命題 4.6 の一般化）と命題 4.8（2 語の核で積 $O(n)$ の族 $J_n$：同じ文法ではどの文脈表示も $\ell\ge2^n$、兄弟を生成規則に埋め込んだ別の文法では $\ell=n+1$）。未解決問題 9.2 を、主な成分を持つ SPP への組み替えへの帰着つきに書き換え、序論の逆向きの文も対応。新しい二つは未形式化なので、Abstract と「Formal verification」の段落の記述を事実に合わせた。既存の番号は変わらない。英語版 30 頁（PDF は CI で更新）。日本語版は未追随。検証：`check_split_family.py 3`、`check_principal.py 1000 1`、ほかに探索用の `check_sibling_replacement.py`、`check_fixed_point_gs.py`、`check_sweep.py`、`check_tagged_family.py 4`。
+**2026-12-02 追記：新規性を上げる探索と §4 の組み直し（段階 1）。** IJFCS 版の新規性を上げるため、片側性（核表示から多項式の文脈表示）と札付き族を探索した（Claude、記録は `research/ONE_SIDEDNESS_2026-12-02*.md` の 5 本と `research/TAGGED_GAP_2026-12-02.md`）。§4 の末尾に二つを追加：定理 4.7（主な閉包：核の閉包が 1 語の閉包なら、$k$ によらず、文法も SPP も保ったまま長さ $\le2\rho|N|\max(\kappa,1)$ の文脈で足りる。形式化済みの命題 4.6 の一般化）と命題 4.8（2 語の核で積 $O(n)$ の族 $V_n$（追記 (4) で $J_n$ から改名）：同じ文法ではどの文脈表示も $\ell\ge2^n$、兄弟を生成規則に埋め込んだ別の文法では $\ell=n+1$）。未解決問題 9.2 を、主な成分を持つ SPP への組み替えへの帰着つきに書き換え、序論の逆向きの文も対応。新しい二つは未形式化なので、Abstract と「Formal verification」の段落の記述を事実に合わせた。既存の番号は変わらない。英語版 30 頁（PDF は CI で更新）。日本語版は未追随。検証：`check_split_family.py 3`、`check_principal.py 1000 1`、ほかに探索用の `check_sibling_replacement.py`、`check_fixed_point_gs.py`、`check_sweep.py`、`check_tagged_family.py 4`。
 
 **2026-12-02 追記（2）：札付き族と序論の組み替え（段階 2）。** §6 の末尾に小節「Tags in place of the observer」を追加：補題 6.9（左端を除く捕獲：捕獲の条件を破る語がすべて別の文字で始まるなら、核の積 $\ge|R|/2$、全長 $\ge\sqrt{2|R|}$）と定理 6.10（$M^\sharp_n=M_n\cup\bigcup t_iL^\zeta_i\cup\{t'_iw^*_i\}$：型なしの強 1-文脈の提示で全長 $2n^2+42n-19$、積 $O(n^3)$、どの核の提示も積 $\ge(3\cdot2^n-n-5)/2$、全長 $\ge\sqrt{2(3\cdot2^n-n-5)}$）。序論に定理 D（観測器なしで両方の尺度の隔たり）を追加し、Abstract を書き直した（193 語。札付き族と主な閉包の結果を入れ、形式化は「Most numbered results」に。未形式化の 6 件は序論の「Formal verification」に列挙）。構成・§6 冒頭・結論の第一段落を対応。既存の番号は変わらない。英語版 31 頁。検証：`check_tagged_family.py 4`。日本語版は未追随。
 
 **2026-12-02 追記（3）：読みやすさの修正（段階 3、英語版）。** (1) 項の記号を変更：二項の結合 $\lfloor xy\rfloor$ → タイプライタ体の $[xy]$、印 $\lceil x\rceil$ → $\langle x\rangle$（床・天井関数と読まれるのを避け、文脈の対 $(u,v)$ の丸括弧とも区別）。マクロ \\Lfl 等の定義だけの変更。(2) 序論の「Refining the observer」を 6 行に（細分の定義は §3 の型付けの導入へ移動、クラスの記法の重複を削除）。(3) 「Formal verification」を整理（未形式化は引用の事実、算術の注意・系、今回の新しい 4 件と明記）。(4) 関連研究の新規性の文に札付き族と逆向きの結果を追加。(5) Kanazawa の Algorithm 3 の段落を約半分に（主張は同じ）。英語版 31 頁。
+
+**2026-12-02 追記（4）：記号の衝突の解消と日本語版の追随（段階 3 の続き）。** 英語版：命題 4.8 の族の記号を $J_n$ から $V_n$ に（文法 $G^V_n$、集合 $\mathcal P,\mathcal Q,\mathcal R,\mathcal R'$、文字 $r'_i$。主学習器の $J_i$、札 $t_i$、$G_n$ との衝突を避けるため）。データ入手可能性の tools の URL を `517aaff` に更新。日本語版 `japanese/main_JP.tex` を IJFCS 英語版の全訳で置き換えた（題「文脈自由文法の文脈による提示と核による提示：簡潔さの隔たりと有限の観測」、用語は 文脈／核、定理 A–D、§4 の定理 4.7・命題 4.8、§6 の札付きの小節、新しい未解決問題 9.2 まで）。ラベルの集合と定理環境の並びは英語版と一致することを機械的に確認、参照の未定義なし（この環境には luatexja がないため article で代用して検査、PDF は CI の LuaLaTeX で生成）。定理・証明の内容に変更なし。
 
 ## 何の論文か
 
