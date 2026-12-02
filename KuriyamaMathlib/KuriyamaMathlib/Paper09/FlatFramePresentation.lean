@@ -161,9 +161,11 @@ theorem payload_derives (n : Nat) (i : Nat) :
     | nil => simp at hlen
     | cons c t =>
       have ht : t=[] := by
-        apply List.length_eq_zero_iff.mp
-        simp at hlen
-        omega
+        cases t with
+        | nil => rfl
+        | cons d t' =>
+          simp only [List.length_cons] at hlen
+          omega
       subst t
       have hc : c≠Letter.tag := by
         intro he
@@ -234,7 +236,7 @@ theorem flatRules_exact_frames (n : Nat) (A : FlatNT n) :
     · intro hw c hc
       have he : c=([],[]) := hc
       subst c
-      simpa using hw
+      simpa [flatFrame] using hw
     · intro hw
       simpa using hw ([],[]) (by simp [flatFrame])
   | some A =>
