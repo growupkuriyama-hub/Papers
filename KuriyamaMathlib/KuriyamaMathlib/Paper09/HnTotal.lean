@@ -29,8 +29,7 @@ theorem markKernel_term (k : Nat) (j : Fin (k + 1)) :
   rw [Fintype.sum_bool]
   have h₁ := cleanWord_length_add_two (j : Nat)
   have h₂ := unaryWord_length ((j : Nat) + 1)
-  simp only [markKernelWord, markLevel, if_true, Bool.false_eq_true, if_false, ite_true,
-    ite_false] at *
+  simp [markKernelWord, markLevel]
   omega
 
 /-- rem:Hn-total, kernel part: `3·2^n + n² + 2n - 3`. -/
