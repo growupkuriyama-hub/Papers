@@ -40,7 +40,7 @@ def TagHeaded : Set (Word TLetter) := {w | ∃ t rest, w = Sum.inr t :: rest}
 
 theorem lift_injective : Function.Injective lift := by
   intro x y h
-  exact List.map_injective_iff.mpr Sum.inl_injective h
+  exact (List.map_inj_right (fun _ _ h => Sum.inl_injective h)).mp h
 
 theorem lift_append (x y : Word BracketedDoubling.Letter) :
     lift (x ++ y) = lift x ++ lift y := by

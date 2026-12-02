@@ -292,7 +292,7 @@ theorem pre_block_edge_bound
   have hreach : ReachingContext R I A [] q := by
     simpa using costContext_reach R I outer (ReachingContext.root root hroot)
   have hrA : R A ((pre₀ ++ [s₀]) ++ post₀ ++ after) := by
-    simpa only [List.append_assoc, List.singleton_append, List.cons_append] using hr
+    simpa only [List.append_assoc, List.singleton_append, List.cons_append, List.nil_append] using hr
   have hu₀ : RhsRealizes (LeastClosedLanguage R) (pre₀ ++ [s₀]) ([] ++ x₀) :=
     rhs_realizes_append _ pre₀ [s₀] [] x₀
       (costDerives_realizes R _ (leastClosed_closed R) dl₀)
