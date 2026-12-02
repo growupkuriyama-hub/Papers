@@ -115,6 +115,8 @@
 
 **2026-12-02 追記（6）：新しい結果の Lean 形式化（段階 5）。** ブランチ `kuriyama-mathlib/bootstrap`（PR #186）の phase 96〜101。CI #515（`4136c84`）で両ジョブ成功、ライブラリ全体のビルドと根の監査（`Paper09.Audit`）に統合済み、公理は標準の三つ（propext, Classical.choice, Quot.sound）だけで sorry なし。形式化したもの：定理 4.7（多語の核でも可、`CFG/KernelContextCompression`）、命題 4.8(a)（$G^V_n$ の言語と核の SPP、`Paper09/NonPrincipalGrammar`）と (b)（$S\to AC$、$A\to a_1\mid a_2$、$C\to k_1\mid k_2$ を持つすべての文法に強めた形、`Paper09/NonPrincipalFamily`）、補題 6.9（積と全長の両方、`CFG/LeftCaptureLowerBound`・`CFG/LeftCaptureBudget`）、定理 6.10(b)（積と全長、型付きも、`Paper09/TaggedFamily`・`Paper09/LeftCaptureTotal`）。未形式化：明示的な構成である命題 4.8(c) と定理 6.10(a)（計算機で $n\le3$、$n\le4$ を確認済み）。あわせて前回の phase 95 で壊れていた `FlatFramePresentation` を修復。本文の「Formal verification」段落とデータ入手可能性（Lean の URL を `4136c84`、tools の URL を `19b83ed` に）を英日とも更新。対応表は `KuriyamaMathlib/PAPER09_COVERAGE.md` の「Phases 96–100」。
 
+**2026-12-02 追記（7）：残りの形式化（段階 5 の完了）。** ブランチ `kuriyama-mathlib/bootstrap` の phase 102〜107、CI #523（`7b1a3a3`）で両ジョブ成功。新しく形式化：命題 4.8(c)（ポインタ語の構文解析と反転、$A$ を埋め込んだ文法の文脈表示、$\ell\le n+1$ で $n+1$ に到達、`Paper09/NonPrincipalInlined`）、定理 6.10(a)（$M^\sharp_n$ の文法・強 1-文脈表示・$|N|=2n+1$・$\rho\le n+3$・$\ell\le n+2$、全長はちょうど $2n^2+42n-19$、`Paper09/TaggedPresentation`・`Paper09/TaggedTotal`）、注意 5.3（$H_n$ の生成規則 $28n-22$、核の語 $3\cdot2^n+n^2+2n-3$、全長 $3\cdot2^n+n^2+30n-25$）と系 4.4 の型付きの形（`Paper09/HnTotal`）。新しい監査 61 件の公理はすべて標準の三つ以内、sorry なし。これで定理・補題・命題・系は引用した事実 2.3 を除いてすべて形式化済み。注意と例は一部（注意 5.4 と例 6.8(iii) は未完、対応表に記録）なので、「Formal verification」段落と Abstract の主張をその範囲に合わせて英日とも修正（Abstract は 199 語）。Lean の URL を `7b1a3a3` に更新。
+
 ## 何の論文か
 
 #1 の固定有限半群型付け $s:\Sigma^+\to\mathsf S$（有限観測）のもとで、二つの量を調べる。
