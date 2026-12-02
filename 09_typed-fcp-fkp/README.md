@@ -103,6 +103,8 @@
 
 **2026-12-01 追記（9）：Lean 検証と AI 利用を原稿に反映。** (1) 序論の最後に段落「Formal verification」：事実 2.3 を除く番号付きの結果がすべて Lean 4 で検査済みであること、§5 の学習器は仮説が安定する実行として形式化したこと、Kanazawa の Algorithm 3 の注意は彼の同定の定理を前提とすること。(2) 申告の「Data availability」を「Data and code availability」にし、Lean の形式化（`kuriyama-mathlib/bootstrap` の `3b9d5c0`）と検算スクリプト（main の `f6d8652` の `tools/`）へのコミット固定のリンクを掲載（`xurl` で URL を改行可能に）。(3) 生成 AI の申告を実態に合わせて変更（著者の指示）：Claude が多くの証明と本文を起草し検算スクリプトを書いたこと、ChatGPT ほかが独立に査読したこと、Lean の形式化が AI の補助で作られたこと、著者が研究を主導し査読と形式検証を通じて結果を確かめ全責任を負うこと。(4) 系 5.4 に「Let $n\ge2$」。(5) Algorithm 3 の段落の結論を Lean の主張どおり「$n\ge5$ で、追加の例に長さ $3\cdot2^{n-1}-2$ 以上の語が含まれる」に。英日とも。英語版 25 頁。
 
+**2026-12-02 追記：新規性を上げる探索と §4 の組み直し（段階 1）。** IJFCS 版の新規性を上げるため、片側性（核表示から多項式の文脈表示）と札付き族を探索した（Claude、記録は `research/ONE_SIDEDNESS_2026-12-02*.md` の 5 本と `research/TAGGED_GAP_2026-12-02.md`）。§4 の末尾に二つを追加：定理 4.7（主な閉包：核の閉包が 1 語の閉包なら、$k$ によらず、文法も SPP も保ったまま長さ $\le2\rho|N|\max(\kappa,1)$ の文脈で足りる。形式化済みの命題 4.6 の一般化）と命題 4.8（2 語の核で積 $O(n)$ の族 $J_n$：同じ文法ではどの文脈表示も $\ell\ge2^n$、兄弟を生成規則に埋め込んだ別の文法では $\ell=n+1$）。未解決問題 7.2 を、主な成分を持つ SPP への組み替えへの帰着つきに書き換え、序論の逆向きの文も対応。新しい二つは未形式化なので、Abstract と「Formal verification」の段落の記述を事実に合わせた。既存の番号は変わらない。英語版 30 頁（PDF は CI で更新）。日本語版は未追随。検証：`check_split_family.py 3`、`check_principal.py 1000 1`、ほかに探索用の `check_sibling_replacement.py`、`check_fixed_point_gs.py`、`check_sweep.py`、`check_tagged_family.py 4`。
+
 ## 何の論文か
 
 #1 の固定有限半群型付け $s:\Sigma^+\to\mathsf S$（有限観測）のもとで、二つの量を調べる。

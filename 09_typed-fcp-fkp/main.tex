@@ -95,7 +95,8 @@ both kinds need total length exponential in $n$, and whether their optimal
 total lengths differ by more than a polynomial factor is open.  We also give
 inclusions between typed classes under refinement of the observer and
 derive data lower bounds for specific learners.  All numbered results
-except one cited fact and two new statements are formalized in Lean~4.
+except one cited fact and four statements added in this version are
+formalized in Lean~4.
 \end{abstract}
 
 \keywords{Descriptional complexity; succinctness; context-free grammar; finite context property; finite kernel property; distributional learning; finite semigroup.}
@@ -194,9 +195,14 @@ $4$ and witnesses of length $O(n)$ (Proposition~\ref{prop:deletion-upper}(a)).
 Nor is there a gap with exactly one mark, where untyped contexts need
 $\rho+\ell\ge3\cdot2^{n-1}$ and kernels $\kappa\ge3\cdot2^{n-1}$
 (Proposition~\ref{prop:culminative}).  In the other direction, for finite
-languages and one-word kernels the gap cannot be reversed: contexts cost at
-most twice the square of the kernel product size
-(Proposition~\ref{prop:one-kernel}).
+languages the gap cannot be reversed when every kernel closure is the
+closure of a single word, of any length, for instance for one-word kernels:
+contexts with the same grammar then cost at most twice the square of the
+kernel product size (Theorem~\ref{thm:principal}).  Without this hypothesis
+the grammar may have to change: there are two-word kernels of product size
+$O(n)$ for which every context presentation with the same grammar needs
+contexts of length $2^n$, while another grammar needs only length $n+1$
+(Proposition~\ref{prop:nonprincipal}).
 
 \paragraph{Finite observation.}
 Since $F_n$ has exponentially many productions, Theorem~B does not separate
@@ -323,7 +329,8 @@ forced to be large, but the product size and the total length are.
 
 \paragraph{Formal verification.}
 All numbered results except the cited Fact~\ref{fact:ky},
-Corollary~\ref{cor:capture-total} and Remark~\ref{rem:Hn-total} have been
+Corollary~\ref{cor:capture-total}, Remark~\ref{rem:Hn-total},
+Theorem~\ref{thm:principal} and Proposition~\ref{prop:nonprincipal} have been
 formalized and checked in Lean~4 (see Data and code availability).  The
 correspondence table in the repository uses the numbering of the previous
 version; a translation of the numbers is provided with it.  The learners of
@@ -333,7 +340,11 @@ identification theorem as given.  Corollary~\ref{cor:capture-total}, added
 in this version, separates an argument that the formalized proofs of
 Proposition~\ref{prop:mark-total} and Theorem~\ref{thm:general-gap} already
 contain, and Remark~\ref{rem:Hn-total} is an arithmetic count; neither is
-yet formalized as a separate statement.
+yet formalized as a separate statement.  Theorem~\ref{thm:principal}, which
+extends the formalized Proposition~\ref{prop:one-kernel}, and
+Proposition~\ref{prop:nonprincipal} are new in this version and not yet
+formalized; part~(c) of the latter and the facts used in its proof were
+checked by computer for $n\le3$.
 
 \paragraph{Organization.}
 Section~\ref{sec:prelim} recalls the closure operators, sound pre-fixed
@@ -772,7 +783,116 @@ presentations reduce to untyped ones by Lemma~\ref{lem:reduction}.
 \end{proof}
 The replacement uses the context inclusion of \citet[Def.~24]{ceh2010}, with
 one kernel word per nonterminal.  The conclusion can fail for infinite
-languages \citep[Prop.~2(i)]{ky2017}; for larger kernels see Open
+languages \citep[Prop.~2(i)]{ky2017}.  For larger kernels the replacement
+can be made to keep the rejection of $x$ instead of an inclusion of context
+sets, and then only one word $t$ has to stay accepted.
+
+\begin{theorem}[short contexts for principal closures]\label{thm:principal}
+Let $G$ generate a finite language $L$ and have an SPP $(K_A\RL)_A$ with
+finite kernels, let $\kappa$ be the maximal length of a kernel word, and let
+$\D_B(t)$ and $B$ be as in Proposition~\ref{prop:one-kernel}.  Then
+$\D_B(t)\Lc=\{t\}\RL$ for every word $t$.  Consequently, if $(X_A)_A$ is an
+SPP of $G$ whose components are \emph{principal}, $X_A=\{g_A\}\RL$ for some
+words $g_A$ of any length, then $C_A=\D_B(g_A)$ gives a context presentation
+of $G$ with the SPP $(X_A)_A$, $\ell\le B$ and
+$\rho|N|\max(\ell,1)\le2(\rho|N|\max(\kappa,1))^2$.  This applies in
+particular to $X_A=K_A\RL$ whenever $K_A\R=\D(g_A)$ for some word $g_A$, and
+by Lemma~\ref{lem:reduction} to the SPP of a typed kernel presentation.
+\end{theorem}
+\begin{proof}
+Since $\D_B(t)\subseteq\D(t)$, we have $\D_B(t)\Lc\supseteq\{t\}\RL$.  Let
+$x\notin\{t\}\RL$, so that some $(p,q)\in\D(t)$ has $pxq\notin L$.  If
+$p\ne\eps$, take a derivation tree of $ptq$ with the fewest nodes; it repeats
+no label on a path.  The nodes whose yields contain the last position of $p$
+and the next one form a path (if $tq=\eps$, take the root alone), so, as in the proof of
+Theorem~\ref{thm:general-lower}, $p$ is covered by at most $\rho|N|$
+pieces, each a terminal or the yield of a node lying inside $p$.  Replace
+these yields one at a time.  Let $z$ be the current yield of such a node,
+labelled $A$, in the current words $p_0tq\in L$ and $p_0xq\notin L$.  The
+context of this occurrence of $z$ in $p_0xq$ rejects $z$; as $z\in
+L(G,A)\subseteq K_A\RL$, it is not in $K_A\R$, so it rejects some $e\in K_A$.
+Replace $z$ by $e$.  The new $p_0$ still has $p_0xq\notin L$, and still has
+$p_0tq\in L$, because the modified tree is a derivation tree of the grammar
+obtained by adding the productions $A\to e$ $(e\in K_A)$, which generates $L$
+(Fact~\ref{fact:ky}(a)).  At the end $|p_0|\le\rho|N|\max(\kappa,1)$.
+Treating $q$ alike, in a least tree for $p_0tq$ and the cut before $q$,
+gives $(p',q')\in\D(t)$ with $|p'|+|q'|\le B$ and $p'xq'\notin L$.  For the
+consequence, $\D_B(g_A)\Lc=\{g_A\}\RL=X_A$, and the size bound is that of
+Proposition~\ref{prop:one-kernel}.  A principal $K_A\RL=\{g_A\}\RL$ means
+exactly $K_A\R=\D(g_A)$.
+\end{proof}
+
+For one-word kernels $g_A=k_A$, so Theorem~\ref{thm:principal} contains the
+statement about the presentation in Proposition~\ref{prop:one-kernel}.  A
+kernel with several words has a principal closure when some word, not
+necessarily short, has exactly the contexts common to the kernel words; the
+next proposition shows that the hypothesis cannot be dropped as long as the
+grammar is kept.
+
+\begin{proposition}[non-principal closures]\label{prop:nonprincipal}
+Let $n\ge1$.  With new letters $p_i$, let $P_0=\{\ta,p_0\}$ and
+$P_i=P_{i-1}P_{i-1}\cup\{p_i\}$ for $1\le i\le n$; define $Q_i$ likewise
+with letters $q_i$, and $R_i$ and $T_i$ likewise over a letter $\mathtt b$
+with letters $r_i$ and $t_i$.  With new letters $a_1,a_2,k_1,k_2$, let
+\[
+J_n=\{a_1,a_2\}\{k_1,k_2\}\cup P_nk_1\cup Q_nk_2\cup a_1R_n\cup a_2T_n .
+\]
+\begin{enumerate}[(a)]
+\item The grammar $G_n$ with productions $S\to AC\mid P_nk_1\mid Q_nk_2\mid
+a_1R_n\mid a_2T_n$, $A\to a_1\mid a_2$, $C\to k_1\mid k_2$,
+$P_i\to P_{i-1}P_{i-1}\mid p_i$ $(1\le i\le n)$, $P_0\to\ta\mid p_0$, and
+likewise for $Q,R,T$ (a nonterminal is named after the language it
+generates), has an SPP with the kernels $K_S=\{a_1k_1\}$,
+$K_A=\{a_1,a_2\}$, $K_C=\{k_1,k_2\}$, $K_{P_i}=\{p_i\}$, $K_{Q_i}=\{q_i\}$,
+$K_{R_i}=\{r_i\}$ and $K_{T_i}=\{t_i\}$; here $\rho=2$, $|N|=4n+7$ and
+$\kappa=2$.
+\item Every context presentation of $J_n$ with the grammar $G_n$ has
+$\ell\ge2^n$.
+\item The grammar obtained from $G_n$ by deleting $A$ and replacing
+$S\to AC$ by $S\to a_1C\mid a_2C$ has a context presentation with $\rho=2$,
+$|N|=4n+6$ and $\ell=n+1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Put $x=\ta^{2^n}$ and $z=\mathtt b^{2^n}$.  A word of $P_i$ ends with the
+letter $p_i$ only if it is $p_i$, so $yp_ip_{i+1}\cdots p_{n-1}k_1\in J_n$
+iff $y\in P_i$; an occurrence of $p_i$ in $J_n$ is a block of level $i$ of a
+word of $P_n$ and may be replaced by any word of $P_i$; and $x$ is the only
+word of $P_n\cap Q_n$.  The same holds for $Q,R,T$, with $z$ the only word
+of $R_n\cap T_n$.
+
+(a) By these facts $\{p_i\}\RL=P_i$, and likewise for $q_i,r_i,t_i$.  The
+contexts common to $a_1$ and $a_2$ are $(\eps,k_1)$, $(\eps,k_2)$ and
+$(\eps,z)$, and those common to $k_1$ and $k_2$ are $(a_1,\eps)$,
+$(a_2,\eps)$ and $(x,\eps)$.  As $xz\notin J_n$, $\{a_1,a_2\}\RL=\{a_1,a_2\}$
+and $\{k_1,k_2\}\RL=\{k_1,k_2\}$.  Finally $\D(a_1k_1)=\{(\eps,\eps)\}$, so
+$\{a_1k_1\}\RL=J_n$.  These components satisfy every production, and the
+initial one is $J_n$.
+
+(b) Let $(X_B)_B$ be the SPP of such a presentation.  Then $X_A\supseteq
+\{a_1,a_2\}$, $X_C\supseteq\{k_1,k_2\}$ and $X_AX_C\subseteq J_n$, so
+$X_A\subseteq\{w:wk_1,wk_2\in J_n\}=\{a_1,a_2,x\}$ and
+$X_C\subseteq\{u:a_1u,a_2u\in J_n\}=\{k_1,k_2,z\}$, and not both $x\in X_A$ and
+$z\in X_C$.  If $x\notin X_A$, a context of $A$ accepts $a_1$ and $a_2$ and
+rejects $x$; among the three common contexts of $a_1$ and $a_2$ only
+$(\eps,z)$ does so, and it has length $2^n$.  If $z\notin X_C$, the context
+$(x,\eps)$ of length $2^n$ is likewise the only one available to $C$.
+
+(c) Take the contexts $(\eps,\eps)$ for $S$; $(a_1,\eps)$ and $(a_2,\eps)$
+for $C$, whose component is $\{k_1,k_2,z\}$; $(\eps,k_1)$ for $P_n$,
+with component $P_n\cup\{a_1,a_2\}$; $(\eps,p_ip_{i+1}\cdots p_{n-1}k_1)$ for
+$P_i$ with $i<n$, with component $P_i$; $(a_1,\eps)$ for $R_n$, with component
+$R_n\cup\{k_1,k_2\}$; $(a_1r_{n-1}r_{n-2}\cdots r_i,\eps)$ for $R_i$ with $i<n$,
+with component $R_i$; and likewise for $Q$ and $T$ with $k_2$ and $a_2$.
+These components satisfy every production, since $a_1z\in a_1R_n$ and
+$a_2z\in a_2T_n$, and the initial one is $J_n$.
+\end{proof}
+By (b) and Theorem~\ref{thm:principal}, the kernel SPP in (a) has
+non-principal components; those of $A$ and $C$ are non-principal, as
+$\D(a_1)$ and $\D(a_2)$, and $\D(k_1)$ and $\D(k_2)$, are incomparable and no
+word has exactly their common contexts.  In (c) the short word sibling $A$ is
+built into the productions of $S$; the number of productions does not enter
+the product size.  For general finite languages see Open
 Problem~\ref{op:reverse}.
 
 %======================================================================
@@ -1577,7 +1697,12 @@ Lemma~\ref{lem:mixing} (Example~\ref{ex:flat}(iii) uses lengths instead).
 \begin{openproblem}[reversing the gap]\label{op:reverse}
 For finite languages, is the least $\rho|N|\max(\ell,1)$ of a context
 presentation polynomial in the least $\rho|N|\max(\kappa,1)$ of a kernel
-presentation?  Restricted to one-word kernels, yes (Proposition~\ref{prop:one-kernel}).
+presentation?  If the closures of a kernel presentation are principal, yes,
+with the same grammar (Theorem~\ref{thm:principal}); otherwise the grammar may
+have to change (Proposition~\ref{prop:nonprincipal}).  By
+Theorem~\ref{thm:principal} it suffices that every kernel presentation can be
+turned, at polynomial cost in $\rho$ and $|N|$, into a grammar that has both
+an SPP with short kernels and an SPP with principal components.
 \end{openproblem}
 
 \begin{openproblem}[the strong FKP]\label{op:further}
