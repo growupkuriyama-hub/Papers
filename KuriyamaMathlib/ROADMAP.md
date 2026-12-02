@@ -3308,3 +3308,7 @@ Read actual #506/#507 results and #507 build log. Phase 92 all jobs SUCCESS. Pha
 ## 09 phase 95 (2026-12-01 JST)
 
 CI #508 still running when checked. Added FlatFramePresentation candidate for ex:flat(i), including exact grammar and tag-frame equality rather than only an abstract presentation. Added axiom checks to root audit. Observer ideal instantiation, production total length, and ex:flat(iii) remain. No main/manuscript changes, no explicit sorry/project axioms. New code not yet compiled.
+
+## 09 phases 96–100 (2026-12-02 JST)
+
+New results of the IJFCS version (main 4407a92). Phase 96: thm:principal (Theorem 4.7) via rejection-preserving prefix/suffix compression for kernels with several words (CFG/KernelContextCompression); repaired FlatFramePresentation (#509 errors). Focused #510 SUCCESS, standard axioms. Phase 97–98: lem:capture-left (Lemma 6.9) with the second left-edge chain, and thm:tagged(b) (Theorem 6.10(b)) for the tagged family over Letter ⊕ Tag; one elaboration repair; focused #512 SUCCESS. Phase 98–99: prop:nonprincipal(b) (strengthened to any grammar with S → AC, A → a₁|a₂, C → k₁|k₂) and total-length halves via production budgets; focused #513 SUCCESS after repairs. Phase 100: prop:nonprincipal(a), the grammar G^V_n, its language and kernel SPP; focused #514 SUCCESS. Integrated the five audit modules into Paper09.Audit (this commit; root CI pending). Not formalized: prop:nonprincipal(c) and thm:tagged(a) (explicit upper-bound constructions, computer-checked). No explicit sorry or project axioms.

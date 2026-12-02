@@ -1,3 +1,8 @@
+import KuriyamaMathlib.Paper09.PrincipalContextAudit
+import KuriyamaMathlib.Paper09.LeftCaptureAudit
+import KuriyamaMathlib.Paper09.LeftCaptureTotalAudit
+import KuriyamaMathlib.Paper09.NonPrincipalAudit
+import KuriyamaMathlib.Paper09.NonPrincipalGrammarAudit
 import KuriyamaMathlib.Paper09.FlatFramePresentation
 import KuriyamaMathlib.Paper09.TypedKernelFiberMinimum
 import KuriyamaMathlib.Paper09.FlatDeletion
