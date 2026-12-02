@@ -297,10 +297,14 @@ theorem xz_not_mem (n : Nat) :
   rintro ((((⟨x, y, hx, hy, he⟩ | ⟨u, hu, he⟩) | ⟨u, hu, he⟩) | ⟨u, hu, he⟩) | ⟨u, hu, he⟩)
   · have : b ∈ [x, y] := he ▸ hb
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> simp at this
-  · have hl := congrArg List.getLast? he
-    simp [List.replicate_succ'] at hl
-  · have hl := congrArg List.getLast? he
-    simp [List.replicate_succ'] at hl
+  · have hk : k₁ ∈ List.replicate (m + 1) a ++ List.replicate (m + 1) b := by
+      rw [he]
+      simp
+    simp at hk
+  · have hk : k₂ ∈ List.replicate (m + 1) a ++ List.replicate (m + 1) b := by
+      rw [he]
+      simp
+    simp at hk
   · have hh := congrArg List.head? he
     simp [List.replicate_succ] at hh
   · have hh := congrArg List.head? he
@@ -347,11 +351,11 @@ theorem nonprincipal_context_lower_bound (R : MixedRules N VLetter) (I : Set N)
     refine ⟨C, Or.inr rfl, c, hc, ?_⟩
     rw [hL, hpost] at hrej
     rcases hpre₁ with he | he | hP
-    · exact hrej (by rw [he]; simpa using zb_mem_r n)
-    · exact hrej (by rw [he]; simpa using zb_mem_r' n)
+    · exact (hrej (by rw [he]; simpa using zb_mem_r n)).elim
+    · exact (hrej (by rw [he]; simpa using zb_mem_r' n)).elim
     · rcases hpre₂ with he | he | hQ
-      · exact hrej (by rw [he]; simpa using zb_mem_r n)
-      · exact hrej (by rw [he]; simpa using zb_mem_r' n)
+      · exact (hrej (by rw [he]; simpa using zb_mem_r n)).elim
+      · exact (hrej (by rw [he]; simpa using zb_mem_r' n)).elim
       · have he := ptr_inter a p q (fun j => by simp) (fun j j' => by simp) n c.1 hP hQ
         rw [he]
         simp only [List.length_replicate]
@@ -367,11 +371,11 @@ theorem nonprincipal_context_lower_bound (R : MixedRules N VLetter) (I : Set N)
     refine ⟨A, Or.inl rfl, c, hc, ?_⟩
     rw [hL, hpre] at hrej
     rcases hpost₁ with he | he | hR
-    · exact hrej (by rw [he]; simpa using xa_mem_p n)
-    · exact hrej (by rw [he]; simpa using xa_mem_q n)
+    · exact (hrej (by rw [he]; simpa using xa_mem_p n)).elim
+    · exact (hrej (by rw [he]; simpa using xa_mem_q n)).elim
     · rcases hpost₂ with he | he | hR'
-      · exact hrej (by rw [he]; simpa using xa_mem_p n)
-      · exact hrej (by rw [he]; simpa using xa_mem_q n)
+      · exact (hrej (by rw [he]; simpa using xa_mem_p n)).elim
+      · exact (hrej (by rw [he]; simpa using xa_mem_q n)).elim
       · have he := ptr_inter b r r' (fun j => by simp) (fun j j' => by simp) n c.2 hR hR'
         rw [he]
         simp only [List.length_replicate]
