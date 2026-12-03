@@ -1,6 +1,7 @@
 import KuriyamaMathlib.Paper09.FlatFramePresentation
 import KuriyamaMathlib.Paper09.ExactPresentations
 import KuriyamaMathlib.CFG.FinitePresentations
+import KuriyamaMathlib.Paper09.GeneralGap
 
 /-! Manuscript ex:flat(i), observer part.  The observer `flatObs` records
 whether `b` or the tag occurs; `true` is the absorbing type ζ.  Prop ideal
@@ -114,14 +115,15 @@ theorem typedLiftSet_card [Fintype M] (ok : N → M → Prop) [Fintype (AllowedN
           Nat.mul_le_mul_right _ (label_filter_card ok A)
       _ = Fintype.card M ^ (ntCount r + 1) := by ring
 
-theorem productionLength_union_le {β : Type _} [DecidableEq β]
+theorem productionLength_union_le {β : Type _} [DecidableEq (β × List (MixedSymbol β α))]
     (P Q : Finset (β × List (MixedSymbol β α))) :
     productionLength (P ∪ Q) ≤ productionLength P + productionLength Q := by
   unfold productionLength
   have h := Finset.sum_union_inter (s₁ := P) (s₂ := Q) (f := fun p => p.2.length + 1)
   omega
 
-theorem productionLength_biUnion_le {β γ : Type _} [DecidableEq β] [DecidableEq γ]
+theorem productionLength_biUnion_le {β γ : Type _}
+    [DecidableEq (β × List (MixedSymbol β α))] [DecidableEq γ]
     (P : Finset γ) (f : γ → Finset (β × List (MixedSymbol β α))) :
     productionLength (P.biUnion f) ≤ ∑ p ∈ P, productionLength (f p) := by
   induction P using Finset.induction_on with
@@ -316,8 +318,14 @@ theorem flatIdeal_typed (n : Nat) :
   ideal_rules_typed _ _ _ _
 
 theorem flatIdeal_nt_card (n : Nat) : Fintype.card (FlatIdealNT n) ≤ 2 * (n+2) := by
-  have h := ideal_nt_card (N := FlatNT n) (M := Bool) {none} {true}
-  simp only [Fintype.card_option, Fintype.card_fin, Fintype.card_bool] at h
+  classical
+  have h := Fintype.card_subtype_le
+    (fun A : FlatNT n × Bool => idealAllowed ({none} : Set (FlatNT n)) ({true} : Set Bool) A.1 A.2)
+  simp only [Fintype.card_prod, Fintype.card_option, Fintype.card_fin,
+    Fintype.card_bool] at h
+  have he : Fintype.card (FlatIdealNT n) = Fintype.card
+      {A : FlatNT n × Bool // idealAllowed ({none} : Set (FlatNT n)) ({true} : Set Bool) A.1 A.2} :=
+    Fintype.card_congr (Equiv.refl _)
   omega
 
 /-- Explicit cover of the base productions of ex:flat(i). -/
@@ -370,28 +378,14 @@ theorem flatBase_sound (n : Nat) (p : FlatNT n × List (MixedSymbol (FlatNT n) L
 
 theorem flatBase_card (n : Nat) : (flatBaseProductions n).card ≤ 2*n+4 := by
   unfold flatBaseProductions
-  have h1 := Finset.card_union_le
-    ({(none,[Sum.inl (some (Fin.last n))])} ∪
-      (Finset.univ.image (fun B : Fin (n+1) => ((none : FlatNT n),taggedRhs n B))) ∪
-      {((some 0 : FlatNT n),[Sum.inr Letter.a]),(some 0,[Sum.inr Letter.b])})
-    (Finset.univ.image (fun B : Fin n =>
-      ((some B.succ : FlatNT n),[Sum.inl (some B.castSucc),Sum.inl (some B.castSucc)])))
-  have h2 := Finset.card_union_le
-    ({((none : FlatNT n),[Sum.inl (some (Fin.last n))])} ∪
-      (Finset.univ.image (fun B : Fin (n+1) => ((none : FlatNT n),taggedRhs n B))))
-    {((some 0 : FlatNT n),[Sum.inr Letter.a]),(some 0,[Sum.inr Letter.b])}
-  have h3 := Finset.card_union_le
-    {((none : FlatNT n),[Sum.inl (some (Fin.last n))])}
-    (Finset.univ.image (fun B : Fin (n+1) => ((none : FlatNT n),taggedRhs n B)))
-  have h4 := Finset.card_image_le (s := (Finset.univ : Finset (Fin (n+1))))
-    (f := fun B : Fin (n+1) => ((none : FlatNT n),taggedRhs n B))
-  have h5 := Finset.card_image_le (s := (Finset.univ : Finset (Fin n)))
-    (f := fun B : Fin n =>
-      ((some B.succ : FlatNT n),[Sum.inl (some B.castSucc),Sum.inl (some B.castSucc)]))
-  have h6 := Finset.card_insert_le ((some 0 : FlatNT n),[Sum.inr Letter.a])
-    {((some 0 : FlatNT n),[Sum.inr Letter.b])}
-  simp only [Finset.card_univ, Fintype.card_fin, Finset.card_singleton] at h4 h5 h6 h3
-  omega
+  refine le_trans (b := ((1 + (n+1)) + 2) + n) ?_ (by omega)
+  exact (Finset.card_union_le _ _).trans (Nat.add_le_add
+    ((Finset.card_union_le _ _).trans (Nat.add_le_add
+      ((Finset.card_union_le _ _).trans (Nat.add_le_add
+        (le_of_eq (Finset.card_singleton _))
+        (Finset.card_image_le.trans (le_of_eq (Finset.card_fin _)))))
+      Finset.card_le_two))
+    (Finset.card_image_le.trans (le_of_eq (Finset.card_fin _))))
 
 theorem flatBase_length (n : Nat) :
     productionLength (flatBaseProductions n) ≤ (2*n+4) * (n+4) := by

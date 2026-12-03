@@ -79,24 +79,12 @@ theorem levelBase_sound (h : Nat) (p : Fin (h+1) × List (MixedSymbol (Fin (h+1)
 
 theorem levelBase_card (h : Nat) : (levelBaseProductions h).card ≤ 2*h+1 := by
   unfold levelBaseProductions
-  refine (Finset.card_union_le _ _).trans ?_
-  have h1 := Finset.card_union_le
-    ({((0 : Fin (h+1)),[Sum.inr Letter.leaf])} :
-      Finset (Fin (h+1) × List (MixedSymbol (Fin (h+1)) Letter)))
-    (Finset.univ.image (fun B : Fin h =>
-      (B.succ,[Sum.inr unaryOpen,Sum.inl B.castSucc,Sum.inr unaryClose])))
-  have h2 := Finset.card_image_le (s := (Finset.univ : Finset (Fin h)))
-    (f := fun B : Fin h =>
-      ((B.succ : Fin (h+1)),
-        ([Sum.inr unaryOpen,Sum.inl B.castSucc,Sum.inr unaryClose] :
-          List (MixedSymbol (Fin (h+1)) Letter))))
-  have h3 := Finset.card_image_le (s := (Finset.univ : Finset (Fin h)))
-    (f := fun B : Fin h =>
-      ((B.succ : Fin (h+1)),
-        ([Sum.inr binaryOpen,Sum.inl B.castSucc,Sum.inl B.castSucc,Sum.inr binaryClose] :
-          List (MixedSymbol (Fin (h+1)) Letter))))
-  simp only [Finset.card_univ, Fintype.card_fin, Finset.card_singleton] at h1 h2 h3
-  omega
+  refine le_trans (b := (1 + h) + h) ?_ (by omega)
+  exact (Finset.card_union_le _ _).trans (Nat.add_le_add
+    ((Finset.card_union_le _ _).trans (Nat.add_le_add
+      (le_of_eq (Finset.card_singleton _))
+      (Finset.card_image_le.trans (le_of_eq (Finset.card_fin _)))))
+    (Finset.card_image_le.trans (le_of_eq (Finset.card_fin _))))
 
 theorem levelBase_length (h : Nat) :
     productionLength (levelBaseProductions h) ≤ (2*h+1) * 5 :=

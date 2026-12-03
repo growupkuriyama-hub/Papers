@@ -75,7 +75,7 @@ theorem terminalRule_of_cost (R : MixedRules N α) (I : Set N) (P Q : Word α) (
     | inr letter =>
       obtain ⟨he, _⟩ := costDerives_one_terminal R letter x nX dx
       have hl := congrArg List.length (hx.symm.trans he)
-      simp only [List.length_append, List.length_cons, List.length_singleton] at hl
+      simp only [List.length_append, List.length_cons, List.length_nil] at hl
       have ha0 : a = [] := List.length_eq_zero_iff.mp (by omega)
       have hb0 : b' = [] := List.length_eq_zero_iff.mp (by omega)
       subst ha0
@@ -136,11 +136,10 @@ theorem TerminalWitness.mix {R : MixedRules N α} {I : Set N} {P Q P' Q' : Word 
       w.l (c :: w'.r) w.leftYield ⟨w'.r, rfl, hr⟩
     simpa only [List.append_assoc, List.singleton_append] using h
   have h := reaching_context_sound R I _ (leastClosed_spp R I) w.reach _ hy
-  have heq : P ++ [c] ++ Q' = w.p ++ (w.l ++ [c] ++ w'.r) ++ w.q := by
-    rw [w.prefixEq, w'.suffixEq, hq]
-    simp only [List.append_assoc]
-  rw [heq]
-  exact h
+  have h1 : P ++ [c] ++ Q' = (w.p ++ w.l) ++ [c] ++ (w'.r ++ w'.q) := by
+    rw [← w.prefixEq, ← w'.suffixEq]
+  rw [h1, ← hq]
+  simpa only [List.append_assoc] using h
 
 namespace FlatDeletion
 
