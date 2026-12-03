@@ -24,3 +24,11 @@ Fact 2.3 以外の全結果を機械検証したという断言は固定版の�
 一般の観測子上界の仮定を『ideal が削除語を分離する』まで縮めている。6.4は元表示について初期記号が右辺に現れないこと、および全ての非初期文脈が ideal を強制することを明示的に要する。単に L から一語をフィルターできるという条件だけでは同じ文脈を使う証明は働かない。
 
 修正案　Write ‘Under the forcing-context and start-symbol hypotheses of Theorem 6.4, if the ideal filter deletes exactly w, …’.
+
+**複数削除に対する具体的な帰結。** B(x,y)=[xy], U(x)=⟨x⟩ と書く。L′ を深さ n のうち標識が2個以上の項全体とする。完全非標識項 w*_n の最右の高さ2部分木 B(B(a,a),B(a,a)) の直前の語を R、これに続く祖先の閉じ括弧列を s=]^{n−2} とする。T=B(U(a),U(a))s、T°=B(U(a),B(a,a))s。任意の yT∈L′ で末尾の高さ2部分木は 2.6 によりノードであり、残りの閉じ括弧からその n−2 個の祖先は全て二分で、すべて右の子を経由する。T→T° で同じ高さの合法項のまま標識が2個から1個に減る。従って yT°∉L′ ⇔ y が無標識。各左兄弟は所定の高さの唯一の無標識項なので、そのような y は R に限る。逆に RT∈L′, RT°∉L′。これで (4.1) が成り立つ。|R|=(3·2^n−2)−10−(n−2)=3·2^n−n−10。n≥3 で4.3/4.4から、型付き・非型付きとも積≥3·2^n−n−10、全長≥2√(3·2^n−n−10)。6.2の二標識観測と組み合う。独立スクリプトで n=2,3,4 の例外数が全て1、|R|=0,11,34 と確認した。これは査読での短い推論で、既存 Lean 成果物の範囲に含めない。
+
+### Q14 · OVERCLAIM · main.tex L1826–1832
+
+複数削除の例『標識2個以上』に対する核下界を見落としている。上記の T と T° で本文の capture 条件がそのまま成立する。一般の複数削除に対する一律の判定条件がないことと、この指定例に下界がないことを分けるべき。別件として6.7の文脈下界は mixing であり、全下界が capture を要求するわけではない。
+
+修正案　Replace the opening by ‘Our capture-based kernel bounds assume finiteness.’ Give the height-two suffix argument for the two-mark example. Reserve the limitation for arbitrary sets of deletions. The exactly-one-mark comparison of Prop. 5.5 is unaffected.
