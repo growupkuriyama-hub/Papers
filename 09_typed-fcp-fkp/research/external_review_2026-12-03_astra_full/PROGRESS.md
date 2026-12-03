@@ -15,8 +15,8 @@
 | S8 | 未着手 |
 | S9 | 未着手 |
 
-最終検討　Theorem 4.7, L788–821
+最終検討　Proposition 4.8, L830–902
 
-次　Proposition 4.8
+次　Open Problem 9.2 と独立検算
 
 最後の指摘　Q04
