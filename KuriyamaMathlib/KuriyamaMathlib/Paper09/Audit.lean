@@ -1,3 +1,4 @@
+import KuriyamaMathlib.Paper09.IdealExamplesAudit
 import KuriyamaMathlib.Paper09.LnRefinementsAudit
 import KuriyamaMathlib.Paper09.FlatIdealAudit
 import KuriyamaMathlib.Paper09.FlatFrameAudit
