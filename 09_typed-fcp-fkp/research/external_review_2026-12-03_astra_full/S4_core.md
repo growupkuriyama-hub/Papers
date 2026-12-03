@@ -13,3 +13,11 @@
 修正案　Say ‘In the forward argument finiteness rules out productive pumping in a smallest tree (4.3). The reverse bounds (4.6–4.8) occupy the second part of the section.’
 
 4.4。鎖の各左辺は一度だけ現れるため RHS 長の合計 q は規則寄与の下限。κ=0 でも空語を含む核は費用1で、全核が空は不可能（非空有限言語と非空端末字母）。したがって K=max(κ,1) として |R|≤qK、Λ≥q+K≥2√|R|。T=ε では根の核語の |R|+1 で済む。6.9 は二つの鎖から q=max(q₁,q₂) を得るので定数が 2 から √2 になる。
+
+4.5 は 4.2 と 4.3 の合成で、型付きへの拡張に3.5も暗に使う（L638–640で包括宣言済み）。L176 の R の式は n=0,1 では適用できず、Theorem B の後置の n≥2 または4.2を照会する必要がある。
+
+### Q07 · GAP · main.tex L170–179
+
+Theorem A の族への特殊化に n≥2 が抜けている。直前に n の制限がなく、n=1 では式は 0、R=ε の自明な例に過ぎず、n=0 では −2 となり語長ではあり得ない。本文4.2が保証する範囲は n≥2。
+
+修正案　Insert ‘For n≥2, Theorem A applies with …’ in the paragraph preceding Theorem B.
