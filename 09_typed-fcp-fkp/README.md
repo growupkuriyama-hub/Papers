@@ -5,7 +5,7 @@
 - **2026-12-01 の組み替え**：[`research/IJFCS_RESTRUCTURE_2026-12-01.md`](research/IJFCS_RESTRUCTURE_2026-12-01.md)。日本語版は 2026-12-02 に IJFCS 版へ追随
 - **本文に載せない内容**：[`archive/README.md`](archive/README.md)（2026-12-01 の圧縮で削った §8 の大半・付録、JoLLI 版の言語学的な枠組み、それ以前に外したもの、載せていない発見の一覧）
 
-- 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、JoLLI 向け、2026-11-28 の差分の ChatGPT 査読の修正まで反映、24 頁、2026-11-28）
+- 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、IJFCS 版、ws-ijfcs クラス、31 頁、2026-12-03 の全体査読の修正まで反映）
 - 日本語版（査読用の全訳、IJFCS 英語版と同じ版、27 頁、2026-12-02）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
 - 研究報告（日本語、現行）：[`research/REPORT_2026-11-25.md`](research/REPORT_2026-11-25.md)。12 頁初稿時点の報告 [`research/REPORT_2026-11-24.md`](research/REPORT_2026-11-24.md) は履歴として残す
 - 研究台帳（状態の分類・否定された案）：[`research/LEDGER.md`](research/LEDGER.md)
@@ -120,6 +120,24 @@
 **2026-12-03 追記（1）：注意と例の形式化（段階 5 の補完）。** ブランチ `kuriyama-mathlib/bootstrap` の phase 108〜113、CI #529 で集中監査が成功、`aa58e5a` で根の監査（`Paper09.Audit`）に統合。新しく形式化：例 6.8(iii)（$z_i$ の $b$ を含む最も低い節点の終端の証拠、文脈長の上界、生成規則・位置・右の外側の長さによる単射で $2^n\le(\ell+1)\sum|\alpha|$、全長 $4\cdot2^n\le\text{total}^2$、`Paper09/FlatFrameLowerBound`）、例 6.8(i) の観測者の部分（$s^\flat$ による命題 6.1 の具体例、$M^\flat_n$ の $s^\flat$ 型付き強 1-文脈表示、全長 $\le18(n+4)^2$、許容細分の生成規則の長さの一般的な上界つき、`Paper09/FlatIdealPresentation`）、注意 5.4 の二つの小さな表示（$s_U$ による細分で文脈長 $\le2n$ の強 1-FCP、長さの偶奇による細分で核 $u_i$ と $\Lfl u_{i-1}u_{i-1}\Rfl$ の強 1-FKP、どちらも大きさ $O(n)$、`Paper09/LnRefinements`）、注意 6.2 の二つの例（$s_U$ と $\mathsf I=\{\zeta\}$、$t=\min(\#_{\Lce},2)$ と $\mathsf I=\{2\}$、`Paper09/IdealExamples`）。公理は標準の三つ以内、sorry なし。注意 7.4 は引用結果との比較と未解決問題で、新しい主張はない。これで番号付きの結果は注意と例の主張も含め引用した事実 2.3 を除いてすべて形式化済みとなり、「Formal verification」段落と Abstract を英日とも更新、Lean の URL を `aa58e5a` に更新。
 
 **2026-12-03 追記（2）：Astra の全体査読の依頼文。** 新しい結果（定理 4.7、命題 4.8、補題 6.9、定理 6.10、Theorem D）を入れた後の版（`265762a`）を、全体として査読させる依頼文 [`research/PROMPT_review_astra_2026-12-03.md`](research/PROMPT_review_astra_2026-12-03.md)。Astra はブランチ `09/astra-review-2026-12-03` の `research/external_review_2026-12-03_astra_full/` に、節ごと・指摘 3 件ごとに push し、`PROGRESS.md` で再開位置を記録する。
+
+**2026-12-03 追記（3）：全体査読（Astra S0–S7、ChatGPT S8–S9）への対応。** 判定は ChatGPT が Major Revision・76/100。新しい結果への反例はなく、偽だったのは Algorithm 3 の段落の演算の仮定（Q08）だけ。
+
+- まとめ：[`research/REVIEW_SUMMARY_2026-12-03.md`](research/REVIEW_SUMMARY_2026-12-03.md)
+- 対応：[`research/REVIEW_RESPONSE_2026-12-03.md`](research/REVIEW_RESPONSE_2026-12-03.md)
+
+著者の判断で、次の三つを行った。
+
+- **Lean の申告を論文から削除した**（Abstract、序論の Formal verification 段落、データ入手可能性、AI 申告）。
+- **新しい命題 6.3（印が二つ以上の項を残す削除でも、核の下界 $3\cdot2^n-n-10$ が残る）を加えた**。検算は `tools/check_two_marks.py`（$n\le5$）。
+- 必ず直す 10 件と圧縮を行った。主なものは次のとおり。
+  - Algorithm 3 の段落の分割
+  - 旧命題 4.6 を定理 4.6 の系に
+  - 未解決問題 9.2 の定式化
+  - 表 1 の作り直し（$M^\sharp_n$ を追加）
+  - 序論と結論の圧縮
+
+番号は、旧 4.6/4.7 が系 4.7/定理 4.6 に、旧 6.3〜6.10 が 6.4〜6.11 に変わった。英日とも 31 頁前後（英語 31 頁）。
 
 ## 何の論文か
 

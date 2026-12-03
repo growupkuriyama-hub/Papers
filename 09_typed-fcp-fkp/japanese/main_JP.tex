@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{ltjsarticle}
 
 % 09_typed-fcp-fkp 日本語版（査読用の全訳）
-% 正本は英語版 ../main.tex（IJFCS 版、2026-12-02）。
+% 正本は英語版 ../main.tex（IJFCS 版、2026-12-03）。
 % 定理・補題・命題などの番号、ラベル、数式は英語版と一対一に対応させてある。
 
 \usepackage{lmodern}
@@ -70,11 +70,10 @@
 分布学習では，文脈自由文法の非終端記号を，文脈の有限集合によっても，核の語の有限集合によっても記述できる．
 本論文はこの二種類の提示を，非終端記号の数・右辺の最大長・証人の最大長を掛け合わせた積の尺度と，記号の総数（全長）とで比べる．
 有限言語からの一語の削除についての捕獲の条件から，型なしでも，任意の有限半群の観測器で型付けしても，あらゆる核の提示について両方の尺度の下界が得られる．
-深さ $n$ の印つきの二項・一項の項については，型なしの文脈の提示の積は $n$ の多項式で済むのに対し，どの核の提示の積も $n$ について指数的である．
-項の短い札付きの写しを加えるか，印の有無を記録する二元の観測器を使えば，文脈の提示の全長も多項式になるが，核の提示の全長は指数的なままである．
-逆向きには，有限言語について，すべての核の閉包が一語で生成されるなら，同じ文法の上の文脈は積の尺度で核の高々二乗の大きさで済む．この仮定を外すと，文法を変える必要が生じうる．
+深さ $n$ の印つきの二項・一項の項は，積の大きさが $n$ の多項式である型なしの文脈の提示を持つのに対し，どの核の提示の積も $n$ について指数的である．
+短い札を前に付けた項の写しを加えるか，印の有無を記録する二元の観測器を使えば，文脈の提示の全長も多項式になるが，核の提示の全長は指数的なままである．
+逆向きには，有限言語について，すべての核の閉包が一語で生成されるなら，同じ文法の上の文脈は積の尺度で核の高々二乗の大きさで済む．この仮定を外すと，多項式の評価を得るには文法を変える必要が生じうる．
 さらに，観測器の細分のもとでの型付きのクラスの関係と，特定の学習器のデータの下界を与える．
-引用した事実を除き，すべての結果は Lean~4 で形式化されている．
 \end{abstract}
 
 \noindent\textbf{キーワード：}記述の複雑さ；簡潔さ；文脈自由文法；有限文脈性；有限核性；分布学習；有限半群．
@@ -84,21 +83,18 @@
 
 \paragraph{非終端記号の二つの記述．}
 記述の複雑さは，同じ言語の異なる記述の大きさを比べる \citep{meyer-fischer1971,holzer-kutrib2011}．
-有限言語を生成する文脈自由文法については，生成規則の数が \citet{bucher1981} と \citet{hetzl-wolfsteiner2019} で調べられ，文法の大きさの指数的な下界も知られている \citep{filmus2011}．最小文法問題 \citep{charikar2005} は一つの語の文法を扱う．
+有限言語についての文脈自由文法の大きさは \citet{bucher1981}，\citet{filmus2011}，\citet{hetzl-wolfsteiner2019} が，一つの語についての文法は \citet{charikar2005} が調べている．
 本論文は分布学習に現れる二つの記述を比べる．
 言語 $L$ を固定する．文脈 $(u,v)$ の集合 $C$ に対し，すべての $(u,v)\in C$ について $uxv\in L$ となる語 $x$ の集合を $C\Lc$ とし，語の集合 $K$ に対し，$uKv\subseteq L$ となる文脈 $(u,v)$ の集合を $K\R$ とする．
 \citet{clark2009fg,clark2010icgi,clark2013} の統語概念束では，文法 $G$ の非終端記号 $A$ は，有限個の\emph{文脈}によって $C_A\Lc$ として，あるいは有限個の\emph{核の語}によって $K_A\RL$ として記述できる．
-有限集合 $C_A$ によって $L(G,A)=C_A\Lc$ となるとき文法は\emph{有限文脈性}（FCP）を持ち，有限集合 $K_A$ によって $L(G,A)=K_A\RL$ となるとき\emph{有限核性}（FKP）を持つ（\citep{ky2017} の強い版．\citep{clark2010icgi,yoshinaka2011dlt,clark-yoshinaka2016} も参照）．
-\citet{ky2017} は，族 $(C_A\Lc)_A$ と $(K_A\RL)_A$ が $G$ の健全な前不動点（第~\ref{sec:prelim}~節）をなすことだけを求める\emph{極弱}の版が，所属質問を用いる双対（文脈に基づく）と主（核に基づく）の分布学習器の成功を特徴づけることを示した．
-$L$ の\emph{文脈の提示}とは，そのような有限集合 $C_A$ を伴う $L$ の文法のことであり，\emph{核の提示}とは，そのような有限集合 $K_A$ を伴うものである（定義~\ref{def:presentation}）．
+本論文は \citet{ky2017} の\emph{極弱}の有限文脈性・有限核性を用いる．これは族 $(C_A\Lc)_A$ と $(K_A\RL)_A$ が $G$ の健全な前不動点（第~\ref{sec:prelim}~節）をなすことだけを求めるもので，右辺の非終端記号の数の上限 $r$ と証人の個数の上限 $k$ のもとで，パラメータ $r,k$ を持ち所属質問を用いる双対（文脈に基づく）と主（核に基づく）の学習器の成功を特徴づける（事実~\ref{fact:ky}(b)）．
+$L$ の\emph{文脈の提示}とは，そのような有限集合 $C_A$ を伴う $L$ の文法のことであり，\emph{核の提示}とは，そのような有限集合 $K_A$ を伴うものである（定義~\ref{def:presentation}）．成分がちょうど $L(G,A)$ のとき\emph{強}という \citep{clark2010icgi,yoshinaka2011dlt,clark-yoshinaka2016}．
 
 \paragraph{尺度．}
-提示を，非終端記号の数 $|N|$，右辺の最大長 $\rho$，文脈の最大長 $\ell=|u|+|v|$ または核の語の最大長 $\kappa$ で測る．
-\emph{積の大きさ} $\rho|N|\max(\ell,1)$ あるいは $\rho|N|\max(\kappa,1)$ は生成規則を数えない．
-これは学習に動機づけられている．正例からの再構成と，パラメータを固定した主学習器は，積の大きさがデータの長さの多項式である核の提示を出力するので，最小の積の大きさの下界はこれらの特定の学習器のデータの下界を与える（第~\ref{sec:applications}~節）．
-\emph{全長}は，すべての生成規則，文脈，核の語の記号の数である（定義~\ref{def:presentation}）．これは固定したアルファベット上の記号数であってビット長ではなく，観測器と型は数えないので，観測器のもとでの比較はどれも一つの固定した観測器についてのものである．
-非終端記号の名前を二進で書いても高々対数倍が加わるだけで，以下の多項式と指数の分離には影響しない．
-二つの尺度は食い違いうるので，各結果がどちらに関するものかを明記する．
+提示は，非終端記号が $|N|$ 個，右辺の長さが $\rho$ 以下で，文脈 $(u,v)$ は $|u|+|v|\le\ell$，核の語は長さ $\kappa$ 以下とする．
+\emph{積の大きさ} $\rho|N|\max(\ell,1)$ あるいは $\rho|N|\max(\kappa,1)$ は生成規則の数を数えない．正例からの再構成と，パラメータを固定した主学習器は，積の大きさがデータの多項式である核の提示を出力するので，その下界はデータの下界を与える（第~\ref{sec:applications}~節）．
+\emph{全長}は，すべての生成規則・文脈・核の語の記号を単位の費用で数え，それぞれに $1$ を加えたものである（定義~\ref{def:presentation}）．観測器と型は数えないので，観測器のもとでの比較は一つの固定した観測器についてのものである．
+以下の族 $L_n$，$M_n$，$M^\sharp_n$ のアルファベットは固定されているが，$V_n$（命題~\ref{prop:nonprincipal}）のアルファベットは $n$ とともに増える．名前を二進で書いても高々対数倍が加わるだけである．
 
 \paragraph{核の一般的な下界．}
 基本となる現象は\emph{捕獲}（補題~\ref{lem:capture}）である．$yT$ は $L'$ に属するが $yT^\circ$ は属さない語 $y$ が $R$ ただ一つなら，$L'$ のどの核の提示でも，$z=RT$ の導出の節点のうち yield が $R$ の中にあるものは，その yield 自体がその節点のラベルの核の語でなければならない．
@@ -112,7 +108,7 @@ $L$ を有限言語，$w=RT^\circ\in L$ とし，$T\ne T^\circ$ は $RT\in L$ �
 \paragraph{削除の族．}
 二項の結合を $\Lfl xy\Rfl$，印のついた構成素を $\Lce x\Rce$ と書く．
 $L_n$ を，葉の記号が一つで，根から葉へのどの道もちょうど $n$ 個の構成子を通る項の全体とし，$M_n$ をそのうち\emph{少なくとも一つ印を持つ}ものの全体とする．
-$L_n$ の項のうち印を持たないものはちょうど一つなので，$M_n=L_n\setminus\{w^*_n\}$ は一語の削除であり，定理~A が $|R|=3\cdot2^n-n-5$ で適用できる．
+$L_n$ の項のうち印を持たないものは $w^*_n$ ただ一つなので，$M_n=L_n\setminus\{w^*_n\}$ は一語の削除であり，$n\ge2$ のとき定理~A が $|R|=3\cdot2^n-n-5$ で適用できる．
 
 \begin{mainthm}[積の大きさ；命題~\ref{prop:deletion-upper}，\ref{prop:untyped-frames}，定理~\ref{thm:deletion}]
 $n\ge2$ とする．
@@ -123,10 +119,28 @@ $n\ge2$ とする．
 \end{enumerate}
 \end{mainthm}
 
-削除がなければ隔たりはない．$L_n$ は，非終端記号 $O(n)$ 個，右辺の長さ $4$ 以下，証人の長さ $O(n)$ の文脈の提示と核の提示を持つ（命題~\ref{prop:deletion-upper}(a)）．
-印がちょうど一つの場合にも隔たりはなく，型なしの文脈は $\rho+\ell\ge3\cdot2^{n-1}$，核は $\kappa\ge3\cdot2^{n-1}$ を要する（命題~\ref{prop:culminative}）．
-逆向きには，有限言語について，すべての核の閉包が（長さを問わない）一語の閉包であるとき，たとえば核が一語のとき，隔たりは逆転しない．このとき同じ文法の上の文脈の積の大きさは，核の積の大きさの二乗の高々二倍である（定理~\ref{thm:principal}）．
-この仮定がなければ文法を変える必要が生じうる．積の大きさ $O(n)$ の二語の核で，同じ文法の上のどの文脈の提示も長さ $2^n$ の文脈を要し，別の文法なら長さ $n+1$ で足りるものがある（命題~\ref{prop:nonprincipal}）．
+$L_n$ は，二種類の提示のどちらについても，非終端記号 $O(n)$ 個，右辺の長さ $4$ 以下，証人の長さ $O(n)$ の構成を持つ（命題~\ref{prop:deletion-upper}(a)）．
+どの項を残すかが効く．印がちょうど一つなら型なしの隔たりは消える（命題~\ref{prop:culminative}）が，印が二つ以上なら核の下界は残る（命題~\ref{prop:two-marks}）．
+
+\begin{table}[t]
+\centering
+\tbl{$L_n$，$M_n=L_n\setminus\{w^*_n\}$，札付きの族 $M^\sharp_n$ の提示についての評価（$n\ge2$）．下界（$\ge$）は挙げた種類のすべての提示について成り立ち，核については型なしでも任意の観測器で型付けしても成り立つ．上界は挙げた構成についてのものである．積の大きさは $\rho|N|\max(\ell,1)$ または $\rho|N|\max(\kappa,1)$，全長は定義~\ref{def:presentation} のとおり．\label{tab:summary}}
+{\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+提示 & 積の大きさ & 全長\\
+\midrule
+$L_n$，文脈または核 & $O(n^2)$（$G_n$，命題~\ref{prop:deletion-upper}(a)） & $O(n^2)$（$G_n$）\\
+$L_n$，$s_U$ のもとでの核 & $\kappa\ge3\cdot2^n-2$（注意~\ref{rem:Ln-sU}） & \\
+\midrule
+$M_n$，文脈 & $O(n^3)$（$F_n$，命題~\ref{prop:untyped-frames}） & $\ge2^{n/2}$（定理~\ref{thm:frame-total}）；$F_n$ で $\Theta(n2^n)$\\
+$M_n$，$s_U$ のもとでの文脈 & $O(n^2)$（$H_n$） & $O(n^2)$（$H_n$，命題~\ref{prop:mark-total}）\\
+$M_n$，核 & $\ge3\cdot2^n-n-5$（定理~\ref{thm:deletion}）；$H_n$ で $\le8n\max(3\cdot2^{n-1}-2,2n+1)$ & $\ge2\sqrt{3\cdot2^n-n-5}$（系~\ref{cor:capture-total}）；$H_n$ で $3\cdot2^n+n^2+30n-25$（注意~\ref{rem:Hn-total}）\\
+\midrule
+$M^\sharp_n$，文脈 & $\le(2n+1)(n+3)(n+2)$（定理~\ref{thm:tagged}） & $2n^2+42n-19$（定理~\ref{thm:tagged}）\\
+$M^\sharp_n$，核 & $\ge(3\cdot2^n-n-5)/2$（定理~\ref{thm:tagged}） & $\ge\sqrt{2(3\cdot2^n-n-5)}$（定理~\ref{thm:tagged}）\\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \paragraph{有限の観測．}
 $F_n$ は指数個の生成規則を持つので，定理~B は全長では二種類の提示を分けない．
@@ -138,15 +152,14 @@ $F_n$ は指数個の生成規則を持つので，定理~B は全長では二�
 $n\ge2$ とする．
 \begin{enumerate}[\upshape (i)]
 \item $s_U$ のもとで，定理~B の文法 $H_n$ の各非終端記号は長さ $2n$ 以下の一つの文脈で記述される．$H_n$ の生成規則は $6n-4$ 個で，$F_n$ の $2^n+2n-2$ 個と対照的である．
-\item 任意の観測器のもとで，$M_n$ のどの型付きの核の提示も定理~B(ii) の下界を満たす．$s_U$ のもとでは $L_n$ でさえ長さ $3\cdot2^n-2$ の核の語を要し，型なしの $2n+1$ と対照的である．
+\item 任意の観測器のもとで，$M_n$ のどの型付きの核の提示も定理~B(ii) の下界を満たす．
 \item 全長では，(i) の文脈の提示は $O(n^2)$ であるのに対し，$M_n$ のどの核の提示も，任意の観測器で型付けしても型なしでも，$2\sqrt{3\cdot2^n-n-5}$ 以上である．
 \item 観測器がないとき，また $\Lce\ta\Rce$ と $\Lfl\ta\ta\Rfl$ に同じ型を与えるどの観測器のもとでも，$M_n$ のどの文脈の提示も全長 $2^{n/2}$ 以上である．
 \end{enumerate}
 \end{mainthm}
 
-したがって観測器がなければ，$M_n$ の二種類の提示はどちらも全長 $2^{n/2}$ 以上を要し，知られている最良のものは文脈で $\Theta(n2^n)$（$F_n$），核で $3\cdot2^n+O(n^2)$（$H_n$，注意~\ref{rem:Hn-total}）である．両者が多項式倍より大きく異なるかは未解決である（未解決問題~\ref{op:frame-exponent}）．
-観測器の選び方は効く．長さの偶奇の観測器は $L_n$ の核を損なわない（注意~\ref{rem:Ln-sU}）．
-(i) の上界は型のイデアルへの一般的な制限（命題~\ref{prop:ideal}）の例であり，両側を合わせると一般の隔たり（定理~\ref{thm:general-gap}）が得られる．平らな族も別の例である（例~\ref{ex:flat}）．
+したがって観測器がなければ，$M_n$ の二種類の提示はどちらも全長 $2^{n/2}$ 以上を要する．知られている最良のものは文脈で $\Theta(n2^n)$（$F_n$），核で $3\cdot2^n+O(n^2)$（$H_n$，注意~\ref{rem:Hn-total}）であり，両者が多項式倍より大きく異なるかは未解決である（未解決問題~\ref{op:frame-exponent}）．
+(i) の上界は型のイデアルへの制限（命題~\ref{prop:ideal}）の例であり，定理~A と合わせると一般の隔たり（定理~\ref{thm:general-gap}）が得られる．
 
 \paragraph{観測器の代わりの札．}
 言語自身が情報を担えば，全長の隔たりに観測器は要らない．
@@ -157,51 +170,31 @@ $n\ge2$ とし，$M^\sharp_n=M_n\cup\bigcup_{i=1}^nt_iL^\zeta_i\cup\{t'_iw^*_i:0
 このとき $M^\sharp_n$ は積の大きさ $O(n^3)$，全長 $2n^2+42n-19$ の型なしの強 $1$-文脈の提示を持つが，$M^\sharp_n$ のどの核の提示も，型なしでも任意の観測器で型付けしても，積の大きさ $(3\cdot2^n-n-5)/2$ 以上，全長 $\sqrt{2(3\cdot2^n-n-5)}$ 以上である．
 \end{mainthm}
 
-札が捕獲の条件を破るのは札で始まる語を通してだけであり，捕獲の変種はそれを許す（補題~\ref{lem:capture-left}）．
+$R$ のほかに捕獲の条件を破る接頭辞は札で始まるものだけであり，捕獲の変種はそれを許す（補題~\ref{lem:capture-left}）．
+
+\paragraph{逆向き．}
+有限言語について，すべての核の閉包が（長さを問わない）一語の閉包であるとき，隔たりは逆転しない．このとき同じ文法の上の文脈の積の大きさは，核の積の大きさの二乗の高々二倍である（定理~\ref{thm:principal}）．
+この仮定がなければ文法を変える必要が生じうる．積の大きさ $O(n)$ の二語の核で，同じ文法の上のどの文脈の提示も長さ $2^n$ の文脈を要し，別の文法なら長さ $n+1$ で足りるものがある（命題~\ref{prop:nonprincipal}）．
+一般に隔たりが逆転しうるかは未解決である（未解決問題~\ref{op:reverse}）．
 提示についての評価を表~\ref{tab:summary} に，学習器についての評価を表~\ref{tab:learners}（第~\ref{sec:applications}~節）にまとめる．
 
-\begin{table}[t]
-\centering
-\tbl{$L_n$ と $M_n$ の提示についての評価．積の大きさは文脈の提示で $\rho|N|\max(\ell,1)$，核の提示で $\rho|N|\max(\kappa,1)$．全長は定義~\ref{def:presentation} のとおり．下界はすべての提示について，上界は挙げた文法について成り立つ．$L_n$ の型なしの文脈・核の提示と $s_U$ で型付けした文脈の提示では，挙げた構成はどちらの尺度でも大きさ $O(n^2)$ である．\label{tab:summary}}
-{\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{8.4cm}@{}}
-\toprule
- & $L_n$ & $M_n=L_n\setminus\{w^*_n\}$\\
-\midrule
-文脈，観測器なし & $O(n^2)$（$G_n$） & 積 $O(n^3)$（$F_n$，命題~\ref{prop:untyped-frames}）；全長 $\ge2^{n/2}$（定理~\ref{thm:frame-total}），$F_n$ で $\Theta(n2^n)$\\
-文脈，$s_U$ & $O(n^2)$（注意~\ref{rem:Ln-sU}） & 全長 $O(n^2)$（$H_n$，命題~\ref{prop:mark-total}）\\
-核，観測器なし & $O(n^2)$（$G_n$） & 積 $\ge3\cdot2^n-n-5$（定理~\ref{thm:deletion}），$H_n$ で $\le8n\max(3\cdot2^{n-1}-2,2n+1)$；全長 $\ge2\sqrt{3\cdot2^n-n-5}$（系~\ref{cor:capture-total}），$H_n$ で $3\cdot2^n+n^2+30n-25$（注意~\ref{rem:Hn-total}）\\
-核，任意の観測器 & $s_U$ のもとで $\kappa\ge3\cdot2^n-2$（注意~\ref{rem:Ln-sU}） & 積の大きさと全長について同じ下界\\
-\bottomrule
-\end{tabular}}
-\end{table}
 
-\paragraph{学習．}
-定理~B により，$M_n$ が $\sim_s$-代入可能（同じ型の空でない因子が文脈を一つ共有すれば文脈をすべて共有する；第~\ref{sec:applications}~節）であるようなすべての型付け $s$ のもとでの \citet{kuriyama-tcs1} の正例からの再構成 $\mathsf{Rec}_s$ と，パラメータを固定した \citet{ky2017} の主学習器は，$M_n$ について大きさ $2^{\Omega(n)}$ のデータを要する．別の論法により，双対学習器も収束時に同様である（$r\ge2$，型なしまたは $s_U$；第~\ref{sec:applications}~節）．
-
-\paragraph{観測器の細分．}
-観測器を細分すると，型付きの極弱・強の文脈のクラスは大きくなることしかなく，型付きの極弱の核のクラスは小さくなることしかなく，型付きの極弱 FKP と弱 FKP は一致する（命題~\ref{prop:duality}）．弱 FCP については単調性を主張しない．
-定理~C と注意~\ref{rem:Ln-sU} は，大きさについても同じ非対称を示す．
+\paragraph{学習と細分．}
+定理~B により，\citet{kuriyama-tcs1} の正例からの再構成と，パラメータを固定した \citet{ky2017} の主学習器は $M_n$ について大きさ $2^{\Omega(n)}$ のデータを要し，別の論法により双対学習器も同様である（表~\ref{tab:learners}）．
+観測器を細分すると，型付きの極弱・強の文脈のクラスは大きくなることしかなく，型付きの極弱の核のクラスは小さくなることしかない（命題~\ref{prop:duality}）．
 
 \paragraph{関連研究．}
-型付きの学習器は \citet{yoshinaka2015} のソート付きの枠組みの例であり，本論文では用いる健全性だけを示す（命題~\ref{prop:learners}）．
-型付きの文脈集合は \citet{ky2023} の拡張正則閉包に入り，\citet[Sec.~8]{yoshinaka2015} はすでに異なるシグネチャの学習可能なクラスを比べている．命題~\ref{prop:duality} の包含は閉包の計算（補題~\ref{lem:star}，\ref{lem:reduction}）から短く導かれる．
-族 $L_n$，その文法と核の語 $u_i$ は \citet[Sec.~6]{kuriyama-tcs1} による．そこでは $M_n$ は $L_n^-$ と書かれ，区別する対の第二の成員としてだけ現れる．印の観測器のもとでの $L_n$ の下界（注意~\ref{rem:Ln-sU}）は \citet[Eq.~($\spadesuit$), Cor.~6.6]{kuriyama-tcs1} のものを yield から核に移したものである．
-隔たり，文法 $F_n$，捕獲と混合の補題，そこから得られる下界，札付きの族，逆向きの評価（定理~\ref{thm:principal}，命題~\ref{prop:nonprincipal}）は，調べた限りでは新しい．\citet{ky2023} は文脈の側だけを扱う．
-二つの記述のこれまでの比較は，表現力や証人の個数 \citep{yoshinaka2011dlt,yoshinaka2012lata,ky2021}，あるいは乱択の文法での出現の頻度 \citep{clark2016icgi} に関するもので，一つの言語の二つの提示の大きさを評価したものはない．
-指数的な特性データはそれ自体新しくなく \citep[Example~2]{clark-eyraud2007}，別の形式である CBFG の最小の核は DFA の状態数について指数的になりうる \citep[Sec.~7.2]{ceh2010}．\citet{coste-nicolas2019} も参照．
-しかしここでは，$L_n$ も同じ長い語を含むので，長い語だけでは下界は生じない．
-CFG そのものの大きさの下界とは異なり，本論文の下界は CFG とその明示的な証人を合わせた費用に関するものである．
-実際 $M_n$ は長さ $4$ 以下の生成規則 $O(n)$ 個の CFG を持ち，列挙の文法は長さ $2n+1$ の核の語を持つ（第~\ref{sec:upper}~節）．どの一つのパラメータも大きくなることを強いられないが，積の大きさと全長は強いられる．
-
-\paragraph{形式検証．}
-番号付きの結果は，注意と例の中の主張も含め，引用した事実~\ref{fact:ky} を除いてすべて Lean~4 で形式化され検査されている（データとコードの入手可能性を参照）．
-命題~\ref{prop:nonprincipal}(b) は，生成規則 $S\to AC$，$A\to a_1\mid a_2$，$C\to k_1\mid k_2$ を持つすべての文法について形式化した．
-リポジトリの対応表は，以前からの結果については前の版の番号を用いており，番号の対応表を添えてある．
-第~\ref{sec:applications}~節の学習器は仮説が安定する実行として形式化した．Kanazawa の Algorithm~3 についての注意は，彼の同定の定理を前提とする．
+族 $L_n$，その文法と核の語 $u_i$ は \citet[Sec.~6]{kuriyama-tcs1} による．そこでは $M_n$（$L_n^-$ と書かれる）は区別する対の中にだけ現れる．注意~\ref{rem:Ln-sU} はその下界 \citep[Cor.~6.6]{kuriyama-tcs1} を yield から核に移したものである．
+型付きの学習器は \citet{yoshinaka2015} のソート付きの枠組みの例であり，同論文は異なるシグネチャのクラスも比べている．型付きの文脈集合は \citet{ky2023} の拡張正則閉包に入り，同論文は文脈の側だけを扱う．
+成分を商として取り出す札は \citet[Thm.~5]{ky2021} にある．定理~D で新しいのは，札付きの言語について核の下界が残ることである．
+調べた限りでは，隔たり，文法 $F_n$，捕獲と混合の補題（後者は \citet{ogden-ross-winklmann1985} の交換補題と同じ精神のもの），下界，札付きの族，逆向きの評価は新しい．
+二つの記述のこれまでの比較は，表現力，証人の個数 \citep{yoshinaka2011dlt,yoshinaka2012lata,ky2021}，乱択の文法での出現の頻度 \citep{clark2016icgi} に関するもので，一つの言語の二つの提示の大きさではない．
+指数的な特性データ \citep[Example~2]{clark-eyraud2007} や，DFA の大きさについて指数的な CBFG の最小の核 \citep[Sec.~7.2]{ceh2010} は知られている（\citet{coste-nicolas2019} も参照）．しかしここでは，$L_n$ も同じ語を含むので，長い語だけでは下界は生じない．
+CFG そのものの大きさの下界とは異なり，本論文の下界は CFG とその明示的な証人を合わせたものに関する．$M_n$ は長さ $4$ 以下の生成規則 $O(n)$ 個の CFG を持ち，列挙の文法は長さ $2n+1$ の核の語を持つ（第~\ref{sec:upper}~節）．大きくなることを強いられるのは積の大きさと全長だけである．
 
 \paragraph{構成．}
 第~\ref{sec:prelim}~節で閉包作用素，健全な前不動点，型付けを復習し，族 $L_n$ を導入する．第~\ref{sec:typed}~節で型付きの提示とその大きさを定義する．
-第~\ref{sec:lower}~節で核の下界（定理~A と~B(ii)）を，第~\ref{sec:upper}~節で $M_n$ の上界と対比を，第~\ref{sec:total}~節で全長と観測器についての結果（定理~C と~D）を示す．
+第~\ref{sec:lower}~節で核の下界（定理~A と~B(ii)）と逆向きの評価を，第~\ref{sec:upper}~節で $M_n$ の上界と対比を，第~\ref{sec:total}~節で全長と観測器についての結果（定理~C と~D）を示す．
 第~\ref{sec:applications}~節で学習器への帰結を導き，第~\ref{sec:duality}~節で細分のもとでの包含を示し，第~\ref{sec:open}~節で未解決問題を挙げる．
 
 %======================================================================
@@ -380,8 +373,8 @@ $S\in I$ について，$K_S\subseteq L$ なら $(\eps,\eps)\in K_S\R$ で $\cl(
 %======================================================================
 \section{核の提示の一般的な下界}\label{sec:lower}
 
-この節では定理~A と定理~B の下界を示す．捕獲の補題はどの言語についても成り立ち，有限性が効くのは定理~\ref{thm:general-lower} だけである．
-下界を適用する言語は有限なので，どの主張も生成能力ではなく提示の大きさについてのものである．
+この節では定理~A と定理~B の下界を示し，続いて逆向きの評価を与える．捕獲の補題はどの言語についても成り立つ．定理~\ref{thm:general-lower} では有限性が節点数最小の導出木での反復を排除し，逆向きの評価も同じように有限性を用いる．
+評価を適用する言語はすべて有限なので，どの主張も生成能力ではなく提示の大きさについてのものである．
 
 \begin{lemma}[核の捕獲]\label{lem:capture}
 $L'$ を言語，$z=RT\in L'$ とし，$T^\circ$ は
@@ -397,7 +390,7 @@ $z=pxq$ と書く．$(p,q)\in\mathcal C(G,B)$ なので，補題~\ref{lem:reach}
 $x$ は $R$ の中にあるので，ある $q_0$ について $q=q_0T$．$q'=q_0T^\circ$ とおくと，\eqref{eq:capture} により $pxq'=RT^\circ\notin L'$．
 $x\in L(G,B)\subseteq K_B\RL$ なので $K_B\R\subseteq\D(x)\not\ni(p,q')$ であり，ある $e\in K_B$ は $peq'\notin L'$ を満たす．
 $peq=(peq_0)T\in L'$ なので，\eqref{eq:capture} から $peq_0=R$，すなわち $e=x$．
-この証明は $L'$ の有限性を使わない．有限性が効くのは定理~\ref{thm:general-lower} だけで，節点数最小の導出木を通してである．
+この証明は $L'$ の有限性を使わない．
 \end{proof}
 
 \begin{lemma}[一語の削除]\label{lem:one-word}
@@ -454,42 +447,40 @@ $n\ge2$ とする．有限の核の SPP $(K_A\RL)_A$ を持つ，あるいはあ
 
 \subsection*{逆向き}
 
-\begin{proposition}[一語の核に対する短い文脈]\label{prop:one-kernel}
-$G$ が有限言語 $L$ を生成し，$(\{k_A\}\RL)_A$ を $|k_A|\le\kappa$ となる $G$ の SPP とし，$\D_B(t)$ を $|p|+|q|\le B=2|N|\rho\max(\kappa,1)$ となる $(p,q)\in\D(t)$ の全体とする．
-このとき任意の語 $t$ について $\D_B(t)\Lc=\{t\}\RL$ であり，したがって $C_A=\D_B(k_A)$ は同じ SPP を持つ文脈の提示を与え，$\ell\le B$，$\rho|N|\max(\ell,1)\le2(\rho|N|\max(\kappa,1))^2$ である．型付きでも同様である．
-\end{proposition}
-\begin{proof}
-節点数最小の導出木はどの道でもラベルを繰り返さない（繰り返し $A\Rightarrow^+uAv$ は $uv\ne\eps$ なら反復でき，$uv=\eps$ なら切り取れる）．
-$ptq\in L$ について，そのような木をとり，yield が空でなく $p$ の中にあり根のラベルが $A$ の極大な部分木をそれぞれ $k_A$ で置き換える．
-結果の $p'$ は，$p'tq\in L$（規則 $A\to k_A$ を加えても $L$ は変わらない），$\D(p')\subseteq\D(p)$（置き換えた各 yield $z\in\{k_A\}\RL$ は $\D(k_A)\subseteq\D(z)$ を満たす），$|p'|\le|N|\rho\max(\kappa,1)$ を満たす．$p'$ は $p$ の最後の文字への道の上の節点の子ごとに一つずつ，長さ $\max(\kappa,1)$ 以下の断片を高々 $|N|\rho$ 個持つからである（$p$ が語全体なら $p'=k_S$）．
-$p'tq$ の最小の木で $q$ を同様に扱うと，$p'xq'\in L\Rightarrow pxq\in L$ となる $(p',q')\in\D_B(t)$ が得られるので，$x$ を拒む $t$ の文脈から短いものが得られる．
-型付きの提示は補題~\ref{lem:reduction} により型なしのものに帰着する．
-\end{proof}
-この置き換えは，非終端記号ごとに核の語一つで \citet[Def.~24]{ceh2010} の文脈の包含を用いるものである．
-無限言語については結論が成り立たないことがある \citep[Prop.~2(i)]{ky2017}．
-より大きな核については，置き換えを，文脈集合の包含の代わりに $x$ の拒否を保つように行うことができ，そうすると受け入れ続けるべき語は $t$ 一つだけになる．
+語 $t$ と $B\ge0$ について，$|p|+|q|\le B$ となる $(p,q)\in\D(t)$ の全体を $\D_B(t)$ とする．
 
 \begin{theorem}[主な閉包に対する短い文脈]\label{thm:principal}
-$G$ が有限言語 $L$ を生成し，有限の核の SPP $(K_A\RL)_A$ を持つとし，$\kappa$ を核の語の最大長，$\D_B(t)$ と $B$ を命題~\ref{prop:one-kernel} のとおりとする．
+$G$ が有限言語 $L$ を生成し，有限の核の SPP $(K_A\RL)_A$ を持つとし，$\kappa$ を核の語の最大長とし，$B=2|N|\rho\max(\kappa,1)$ とする．
 このとき任意の語 $t$ について $\D_B(t)\Lc=\{t\}\RL$．
 したがって，$(X_A)_A$ が $G$ の SPP で，その成分が\emph{主}である，すなわち長さを問わないある語 $g_A$ について $X_A=\{g_A\}\RL$ であれば，$C_A=\D_B(g_A)$ は SPP $(X_A)_A$ を持つ $G$ の文脈の提示を与え，$\ell\le B$，$\rho|N|\max(\ell,1)\le2(\rho|N|\max(\kappa,1))^2$ である．
-これは特に，ある語 $g_A$ について $K_A\R=\D(g_A)$ となるときの $X_A=K_A\RL$ に当てはまり，補題~\ref{lem:reduction} により型付きの核の提示の SPP にも当てはまる．
+これは特に，ある語 $g_A$ について $K_A\R=\D(g_A)$ となるときの $X_A=K_A\RL$ に当てはまる．
+$(G,\tau)$ が型付きの SPP $(\cl_{\tau(A)}(K_A))_A$ を持つ $s$-型付きの文法で，$g_A\in F_{\tau(A)}$ について $\cl_{\tau(A)}(K_A)=\cl_{\tau(A)}(\{g_A\})$ なら，$C_A=\D_B(g_A)$ は SPP $(\cl_{\tau(A)}(K_A))_A$ を持つ $s$-型付きの文脈の提示を同じ評価で与える．
 \end{theorem}
 \begin{proof}
 $\D_B(t)\subseteq\D(t)$ なので $\D_B(t)\Lc\supseteq\{t\}\RL$．
 $x\notin\{t\}\RL$ とすると，ある $(p,q)\in\D(t)$ は $pxq\notin L$ を満たす．
-$p\ne\eps$ なら，$ptq$ の節点数最小の導出木をとる．どの道でもラベルは繰り返さない．
+$p\ne\eps$ なら，$ptq$ の節点数最小の導出木をとる．どの道でもラベルは繰り返さない（繰り返し $A\Rightarrow^+uAv$ は $uv\ne\eps$ なら反復でき，$uv=\eps$ なら切り取れる）．
 yield が $p$ の最後の位置とその次の位置を含む節点は一本の道をなす（$tq=\eps$ なら根だけをとる）ので，定理~\ref{thm:general-lower} の証明と同様に，$p$ は高々 $\rho|N|$ 個の断片で覆われ，各断片は終端記号か $p$ の中にある節点の yield である．
-これらの yield を一つずつ置き換える．$z$ を，現在の語 $p_0tq\in L$ と $p_0xq\notin L$ の中での，ラベル $A$ のそのような節点の現在の yield とする．
-$p_0xq$ の中でのこの $z$ の出現の文脈は $z$ を拒む．$z\in L(G,A)\subseteq K_A\RL$ なので，この文脈は $K_A\R$ に入らず，ある $e\in K_A$ を拒む．$z$ を $e$ に置き換える．
+これらの節点は前もって固定し，その yield は互いに素である．
+これらの yield を一つずつ置き換える．$z$ を，現在の語 $p_0tq\in L$ と $p_0xq\notin L$ の中での，ラベル $A$ のそのような節点の現在の yield とする．それまでの置き換えはこの部分木の外にあるので，$z\in L(G,A)\subseteq K_A\RL$．
+$p_0xq$ の中でのこの $z$ の出現の文脈は $z$ を拒むので $K_A\R$ に入らず，ある $e\in K_A$ を拒む．$z$ を $e$ に置き換える．
 新しい $p_0$ についても $p_0xq\notin L$ のままであり，$p_0tq\in L$ も保たれる．変更した木は，生成規則 $A\to e$ $(e\in K_A)$ を加えた文法の導出木であり，その文法は $L$ を生成するからである（事実~\ref{fact:ky}(a)）．
 最後に $|p_0|\le\rho|N|\max(\kappa,1)$．
-$q$ についても，$p_0tq$ の最小の木と $q$ の前の切れ目について同様に行うと，$|p'|+|q'|\le B$ かつ $p'xq'\notin L$ となる $(p',q')\in\D(t)$ が得られる．
-帰結については，$\D_B(g_A)\Lc=\{g_A\}\RL=X_A$ であり，大きさの評価は命題~\ref{prop:one-kernel} と同じである．
+$q$ についても，$G$ での $p_0tq$ の節点数最小の導出木と $q$ の前の切れ目について同様に行うと，$|p'|+|q'|\le B$ かつ $p'xq'\notin L$ となる $(p',q')\in\D(t)$ が得られる．
+
+帰結については，$\D_B(g_A)\Lc=\{g_A\}\RL=X_A$ かつ $\ell\le B$ である．
 主な $K_A\RL=\{g_A\}\RL$ とは，ちょうど $K_A\R=\D(g_A)$ ということである．
+型付きの場合，$K_A\subseteq\cl_{\tau(A)}(\{g_A\})\subseteq\{g_A\}\RL$ と $g_A\in\cl_{\tau(A)}(K_A)\subseteq K_A\RL$ から $K_A\R=\D(g_A)$．補題~\ref{lem:reduction} により $(K_A\RL)_A$ は $G$ の SPP なので型なしの主張が当てはまり，成分をファイバーと交わらせると型付きの SPP $(\D_B(g_A)\Lc\cap F_{\tau(A)})_A=(\cl_{\tau(A)}(K_A))_A$ が得られる．
 \end{proof}
 
-核が一語なら $g_A=k_A$ なので，定理~\ref{thm:principal} は命題~\ref{prop:one-kernel} の提示についての主張を含む．
+\begin{corollary}[一語の核に対する短い文脈]\label{cor:one-kernel}
+$G$ が有限言語を生成し，$|k_A|\le\kappa$ となる SPP $(\{k_A\}\RL)_A$ を持つなら，$C_A=\D_B(k_A)$ は同じ SPP を持つ文脈の提示を与え，$\ell\le B$，$\rho|N|\max(\ell,1)\le2(\rho|N|\max(\kappa,1))^2$ である．型付きでも同様である．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:principal} で $g_A=k_A$ とすればよい．
+\end{proof}
+核が一語なら，短縮を拒まれる語 $x$ によらずに選ぶこともできる．$p$ の中にあり根のラベルが $A$ で yield が空でない極大な部分木をそれぞれ $k_A$ で置き換えると，置き換えた各 yield $z$ は $\D(k_A)\subseteq\D(z)$ を満たすので，$\D(p')\subseteq\D(p)$ となる $p'$ が得られる．これは \citet[Def.~24]{ceh2010} の文脈の包含である．
+無限言語については結論が成り立たないことがある \citep[Prop.~2(i)]{ky2017}．
 複数の語からなる核の閉包が主になるのは，ある語（短いとは限らない）がちょうど核の語に共通の文脈を持つときである．
 次の命題は，文法を保つ限りこの仮定を外せないことを示す．
 
@@ -596,9 +587,7 @@ $S$ の生成規則は $\sum_{d<n}2^d=2^n-1$ 個，$E_0$ の規則は一つ，$1
 命題~\ref{prop:deletion-upper}(c) の $H_n$ の型なしの核の提示の全長はちょうど $3\cdot2^n+n^2+30n-25$ である．
 生成規則の寄与は $28n-22$ である．$(E_0,1)$ と $(E_1,\zeta)$ の二つの生成規則が $2$ と $4$，$1\le i<n$ の各 $(E_i,1)$ が $5$，二項の規則三つと一項の規則二つを持つ $i\ge2$ の各 $(E_i,\zeta)$ が $23$ を寄与する．
 $2n$ 個の核の語の寄与は $\sum_{i=0}^{n-1}(|w^*_i|+1)+\sum_{i=1}^{n}(|u_i|+1)=3\cdot2^n+n^2+2n-3$ である．
-これは一つの構成の費用であって最適値ではない．
-系~\ref{cor:capture-total} により $M_n$ のどの核の提示も全長 $2\sqrt{3\cdot2^n-n-5}$ 以上なので，$M_n$ の核の提示の最小の全長は $\Omega(2^{n/2})$ かつ $O(2^n)$ である．
-観測器がなければ，文脈の提示の最小の全長も $\Omega(2^{n/2})$（定理~\ref{thm:frame-total}）で，$F_n$ により $O(n2^n)$ である．どちらが小さいかは未解決である（未解決問題~\ref{op:frame-exponent}）．
+これは一つの構成の費用であって最適値ではない．系~\ref{cor:capture-total} と合わせると，$M_n$ の核の提示の最小の全長は $\Omega(2^{n/2})$ かつ $O(2^n)$ である（未解決問題~\ref{op:frame-exponent} を参照）．
 \end{remark}
 
 \begin{remark}[印の観測器と $L_n$ の核]\label{rem:Ln-sU}
@@ -610,7 +599,7 @@ $s_U$ のもとの $L_n$ では $L_n\cap F_1=\{w^*_n\}$ なので，$L_n$ のど
 この不利は観測器による．$L(G_n,E_i)$ の語はどれも $L_n$ で同じ文脈を持つ（補題~\ref{lem:nodes}）ので，$G_n$ を長さの $2$ を法とする値で細分すると，核 $u_i$ と $\Lfl u_{i-1}u_{i-1}\Rfl$ を持つ大きさ $O(n)$ の強 $1$-FKP 文法が得られる．
 \end{remark}
 
-削除される語の存在が効いている．少なくとも一つではなくちょうど一つの印にすると（語の韻律における頂点性 \citep{hyman2006} の類例），型なしの隔たりは消える．
+どの項を残すかが効く．少なくとも一つではなくちょうど一つの印にすると（語の韻律における頂点性 \citep{hyman2006} の類例），型なしの隔たりは消えるが，印を二つ以上にすると核の下界は残る（命題~\ref{prop:two-marks}）．
 
 \begin{proposition}[義務的かつ頂点的な印]\label{prop:culminative}
 $n\ge2$ とし，$L^1_n$（$P_i$）を，$\Lce$ をちょうど一つ持つ $L_n$（$L(G_n,E_i)$）の語の全体とする．
@@ -667,6 +656,24 @@ $G'$ の生成規則 $(A,\mu)\to w_0(A_1,\mu_1)w_1\cdots(A_m,\mu_m)w_m$ につ�
 第二の観測器として，$\{0,1,2\}$ に飽和する加法を入れ，$t(w)=\min(\#_{\Lce}(w),2)$，$\mathsf I=\{2\}$ とする．
 $i\le n-2$ に文脈 $(\Lce^{n-i},\Rce^{n-i})$，$E_{n-1}$ に $(\Lfl,u_{n-1}\Rfl)$（$n\ge3$）をとると，これらは印を二つ以上含み $G_n$ の強 $1$-FCP を与えるので，印を二つ以上持つ構造は長さ $2n+1$ 以下の文脈の $t$-型付きの強 $1$-FCP の提示を持つ．
 \end{remark}
+
+この大きな削除にも捕獲が当てはまるので，第二の例の核の側は指数的なままである．
+
+\begin{proposition}[印が二つ以上]\label{prop:two-marks}
+$n\ge3$ とし，$L^{\ge2}_n$ を，$\Lce$ を二つ以上含む $L_n$ の語の全体とする．
+$L^{\ge2}_n$ のどの核の提示も，型なしでも任意の観測器で型付けしても，$\rho|N|\max(\kappa,1)\ge3\cdot2^n-n-10$ を満たし，全長は $2\sqrt{3\cdot2^n-n-10}$ 以上である．一方，注意~\ref{rem:ideal-examples} の $t$-型付きの文脈の提示の全長は $O(n^2)$ である．
+\end{proposition}
+\begin{proof}
+$x=\Lfl\Lce\ta\Rce\Lce\ta\Rce\Rfl$，$x^\circ=\Lfl\Lce\ta\Rce\Lfl\ta\ta\Rfl\Rfl$ とする．どちらも $L(G_n,E_2)$ に属する．$T=x\Rfl^{n-2}$，$T^\circ=x^\circ\Rfl^{n-2}$ とおく．
+語 $w^*_n$ は $E_2$-節点 $w^*_2$ と，それに続くその $n-2$ 個の祖先の閉じ括弧で終わる．この節点の前の語を $R$ とすると，$|R|=(3\cdot2^n-2)-10-(n-2)=3\cdot2^n-n-10$ で，$R$ は印を持たない．
+補題~\ref{lem:nodes} により $RT$ と $RT^\circ$ は $L_n$ に属し，印はそれぞれ二つと一つなので，$RT\in L^{\ge2}_n$，$RT^\circ\notin L^{\ge2}_n$．
+逆に $yT\in L^{\ge2}_n$ とする．補題~\ref{lem:nodes} により $x$ の出現は $E_2$-節点 $\nu$ であり，$\nu$ は $n-2$ 個の祖先を持つ．その後の $n-2$ 個の閉じ括弧はその祖先のものなので，祖先はすべて二項であり，$\nu$ と根以外の祖先は右の子である．
+したがって $y$ は祖先の開き括弧 $\Lfl$ と，その左の子からなり，左の子の yield は $L(G_n,E_j)$（$2\le j<n$）の語である．
+$\nu$ を $x^\circ$ に置き換えると印が一つ少ない $yT^\circ\in L_n$ が得られるので，$yT^\circ\notin L^{\ge2}_n$ となるのは $y$ が印を持たないときに限る．このとき各左の子はその段の唯一の印のない語 $w^*_j$ であり，$y=R$．
+よって $z=RT$ と $T^\circ$ は $L'=L^{\ge2}_n$ について~\eqref{eq:capture} を満たし，定理~\ref{thm:general-lower}，系~\ref{cor:capture-total}，補題~\ref{lem:reduction} から下界が従う．
+上界については，観測器 $t$ では $|\mathsf S^\sharp|=4$ であり，$G_n$ の各生成規則の非終端記号は二つ以下，注意~\ref{rem:ideal-examples} の文脈の長さは $2n+1$ 以下なので，命題~\ref{prop:ideal} の提示は，非終端記号 $O(n)$ 個，長さ $4$ 以下の生成規則 $O(n)$ 個，長さ $O(n)$ の文脈 $O(n)$ 個を持つ．
+\end{proof}
+$n=2$ では同じ $R$ は空である．主張は $n\le5$ について計算機で確かめた．
 
 \subsection*{削除の族の上の印の観測器}
 
@@ -820,7 +827,7 @@ $R'=t_iy$ なら $yT\in L^\zeta_i$ である．$T$ の文字 $\ta$ は $n$ 対�
 %======================================================================
 \section{学習アルゴリズムへの帰結}\label{sec:applications}
 
-この節では定理~\ref{thm:deletion} の下界を，著者の正例からの再構成と \citet{ky2017} の主学習器についての下界に変える．文脈が短い双対学習器については，別の反駁の論法が要る（命題~\ref{prop:dual-refutation}）．
+この節では定理~\ref{thm:deletion} の下界を，\citet{kuriyama-tcs1} の正例からの再構成と \citet{ky2017} の主学習器についての下界に変える．文脈が短い双対学習器については，別の反駁の論法が要る（命題~\ref{prop:dual-refutation}）．
 Clark のもとの規則の検査とその修正については \citet{leiss2014} を参照．
 
 \begin{table}[t]
@@ -949,9 +956,13 @@ $M_n$ のどの語も，$y,y'$ の少なくとも一方が型 $\zeta$ の $\Lce 
 \end{proof}
 
 これは，候補の生成規則を追加で刈り込まない \citet{ky2017} の Algorithm~1 についてのものである．$H_n$ の全長は $O(n^2)$ なのに（命題~\ref{prop:mark-total}），$\mathrm{Dual}^{s_U}_{r,k}$ は長いデータを要する．
-この論法は \citet{kanazawa2023wollic} の Algorithm~3（その記法で $r\ge2$，$s\ge1$，演算に $\cap$ を含む）にも移る．
-それが安定したあと，商 $L(G_n,E_{n-1})$ を持つ原子は非終端記号 $e$ であり，初期の原子から $\Lfl e\,e\Rfl$ への生成規則は検査で落ちなければならないので，$w^*_{n-1}$ は例に含まれる．
-$H_n$ は商 $\{c_i\}\Lc$ と $\{c_i\}\Lc\cap\Gamma^*\Lce\Gamma^*$（$c_i$ は命題~\ref{prop:deletion-upper}(c) の証明のとおり）による SPP を持ち，その正規化された原子は長さ $(n+1)^2$ 以下の一つの語に現れるので，$k\ge8$ で Algorithm~3 は $M_n$ を同定する \citep[Thm.~8]{kanazawa2023wollic}．$n\ge5$ でそのような語を初期データとすると，その性質 (d$^{\dagger\prime}$) の追加の例は長さ $3\cdot2^{n-1}-2$ 以上の語を含む．
+最初の論法は \citet{kanazawa2023wollic} の Algorithm~3 にも移る（$r\ge2$，終端記号の塊の長さは $1$ 以上，演算の集合 $\Omega$ は $\cap$ を含めば何でもよい）．それが安定するなら，安定した段階で，商 $L(G_n,E_{n-1})$ を持つ原子は非終端記号 $e$ であり，初期の原子から $\Lfl e\,e\Rfl$ への生成規則は検査で落ちなければならないので，$w^*_{n-1}$ はあるデータの因子である．
+
+$\Omega$ が交わり，補集合，空言語，連接，文字 $\Lce$ を含むなら，長いデータは長い最初のデータだけからは強いられない．
+$U$ を $\emptyset$ の補集合とすると，$H_n$ は商 $\{c_i\}\Lc$ と $\{c_i\}\Lc\cap U\Lce U$（$c_i$ は命題~\ref{prop:deletion-upper}(c) の証明のとおり）による SPP を持ち，これらは演算が八個以下の式である．
+\citet{kanazawa2023wollic} の商の代表の順序（長さ辞書式で，左の文脈が先）のもとで，これらの商の最小の代表は長さ $(n+1)^2$ 以下の一つの語 $d$ の文脈である．$\Lce$ が $\Lfl$ より前なら $d=u_n$，そうでなければ $b_0=\ta$，$b_{j+1}=\Lfl b_ju_j\Rfl$ として $d=b_n$ であり，$|b_n|=(n+1)^2$．
+$d$ を最初のデータとすると，$k\ge8$ の Algorithm~3 は $M_n$ を同定し \citep[Thm.~8]{kanazawa2023wollic}，$n\ge5$ では，その性質 (d$^{\dagger\prime}$) が与える語 $D'\cup\{t\}\cup D''$ のどれかは長さ $3\cdot2^{n-1}-2>(n+1)^2$ 以上である．
+このためには拡張された演算が要る．$\Omega$ がブール演算だけなら，成分は長さ $(n+1)^2$ 以下の文脈による商のブール結合であり，$(\ell+1)\sum|\alpha|\le((n+1)^2+1)\cdot4(6n-4)<2^{n-2}$ なので，定理~\ref{thm:frame-total} の後の注意により，$n\ge20$ では $H_n$ のそのような SPP はない．
 
 %======================================================================
 \section{観測器の細分}
@@ -988,7 +999,7 @@ $\bigcup_\nu X_S\cap F^h_\nu=X_S$ なので健全である．
 $X_A=L(G,A)$ と補題~\ref{lem:product} で同じ計算をすると強い場合が得られる．
 \end{proof}
 
-したがって観測器は主学習器のクラスを決して広げない．$\mathrm{Primal}^s_{r,k}$ が $L_*$ のある正の提示の上で $L_*$ の文法に収束するなら，その文法は階数が $r$ 以下で極弱 $k$-FKP を持つ（命題~\ref{prop:learners}）ので，$\mathrm{Primal}_{r,k}$ は $L_*$ のどの正の提示の上でも収束する（事実~\ref{fact:ky}(b)）．
+したがって，$r$ と $k$ を固定すると，型付けは主学習器が同定するクラスを広げない．$\mathrm{Primal}^s_{r,k}$ が $L_*$ のある正の提示の上で $L_*$ の文法に収束するなら，その文法は階数が $r$ 以下で極弱 $k$-FKP を持つ（命題~\ref{prop:learners}）ので，$\mathrm{Primal}_{r,k}$ は $L_*$ のどの正の提示の上でも収束する（事実~\ref{fact:ky}(b)）．
 
 命題~\ref{prop:duality}(b) により，核の失敗はどの観測器のもとでも残る．
 言語 $\{a^mb^n:m\ne n\}$ は強 $1$-FCP を持つが極弱 FKP を持つ CFG を持たず \citep[Prop.~2(ii)]{ky2017}，したがってどの型付け $s$ についても型付きの極弱 FKP を持つ $s$-型付きの CFG を持たない．
@@ -1005,9 +1016,10 @@ $\lim_n\log_2f(n)/n$ は存在するか．$\liminf_n\log_2f(n)/n$ と $\limsup_n
 \end{openproblem}
 
 \begin{openproblem}[隔たりの逆転]\label{op:reverse}
-有限言語について，文脈による提示の $\rho|N|\max(\ell,1)$ の最小値は，核による提示の $\rho|N|\max(\kappa,1)$ の最小値の多項式で抑えられるか．
-核による提示の閉包が主閉包なら，同じ文法でそうなる（定理~\ref{thm:principal}）．そうでなければ文法を変える必要がありうる（命題~\ref{prop:nonprincipal}）．
-定理~\ref{thm:principal} により，どの核による提示も，$\rho$ と $|N|$ について多項式の費用で，短い核を持つ SPP と主閉包を成分とする SPP の両方を持つ文法に変えられれば十分である．
+有限言語 $L$ について，核の提示と文脈の提示の積の大きさの最小値を $P_K(L)$ と $P_C(L)$ とする．
+$P_C(L)$ は $P_K(L)$ の多項式で抑えられるか．
+積の大きさ $P_K(L)$ のある核の提示の閉包が主なら $P_C(L)\le2P_K(L)^2$ である（定理~\ref{thm:principal}）．そのような提示の文法を固定すると，主でない閉包は長い文脈を強いうる（命題~\ref{prop:nonprincipal}）．
+定理~\ref{thm:principal} により，ある多項式 $p$ があって，どの有限の $L$ も，積の大きさ $p(P_K(L))$ 以下の有限の核の SPP と，それとは異なりうる主な成分の SPP の両方を持つ文法を持てば十分であり，そのとき $P_C(L)\le2p(P_K(L))^2$．
 \end{openproblem}
 
 \begin{openproblem}[強 FKP]\label{op:further}
@@ -1016,18 +1028,12 @@ $\lim_n\log_2f(n)/n$ は存在するか．$\liminf_n\log_2f(n)/n$ と $\limsup_n
 
 %======================================================================
 \section{結論}\label{sec:conclusion}
-同じ有限言語の文脈による提示と核による提示は，観測器なしでは積の大きさで，固定した印の観測器のもとでは全長で，また観測器なしでも項のタグ付きの複製を加えれば全長で（定理~\ref{thm:tagged}），指数的に異なりうる．
-逆向きには，核の閉包が主閉包なら，同じ文法の上の文脈は核より高々二乗だけ高くつく（定理~\ref{thm:principal}）．
-捕獲する証拠 $RT$ を持つ一語削除の後では，どの核による提示も，どの観測器のもとで型付きでも型なしでも，積の大きさが $|R|$ 以上で全長が $2\sqrt{|R|}$ 以上である．$M_n$ のように $|R|$ がパラメータについて指数的に増える族では，どちらの下界も指数的である．
-もとの言語が小さな文脈による提示を持ち，定理~\ref{thm:general-gap} のように観測器が削除された語を型のイデアルで切り離すなら，削除後の言語は，非終端記号の数で高々 $|\mathsf S^\sharp|$ 倍で，同じ文脈を持つ型付きの文脈による提示を持つ．
-$M_n$ では，文脈の側は観測器なしで積の大きさが小さく，印の観測器のもとで全長が小さく，$\Lce\ta\Rce$ と $\Lfl\ta\ta\Rfl$ が一つの型を持つなら全長が指数的である．
-$M_n$ の二種類の提示の最適な型なしの全長が多項式より大きい因子だけ異なるかは未解決である．
-核の積の大きさの下界は，$\mathsf{Rec}_s$ とパラメータを固定した主学習器についてのデータの下界を与え，別の論法で双対学習器についての下界も得られる．
-観測器の細分のもとで，型付きの極弱および強い文脈のクラスは大きくなるだけであり，型付きの極弱の核のクラスは小さくなるだけである（命題~\ref{prop:duality}）．
-
-下界には有限言語と捕獲条件~(\ref{eq:capture})，またはその補題~\ref{lem:capture-left} の変形が要る．
-印が二つ未満のすべての項のように削除する語が複数ある場合，文脈の側は持ち越せる（注意~\ref{rem:ideal-examples}）が，核の下界は得られていない．印がちょうど一つなら型なしの隔たりは消える（命題~\ref{prop:culminative}）．
-主な未解決問題は，型なしの全長の指数（未解決問題~\ref{op:frame-exponent}）と，より大きな核について隔たりを逆転できるか（未解決問題~\ref{op:reverse}）である．
+同じ有限言語の文脈による提示と核による提示は指数的に異なりうる．観測器なしでは積の大きさで，固定した印の観測器のもとでは全長で，また観測器なしでも短い札を前に付けた項の写しを加えれば全長で異なる．
+核の下界は有限性と捕獲条件~(\ref{eq:capture})，またはその補題~\ref{lem:capture-left} の変形に基づく．一語の削除のほか，印が二つ未満の項の削除のような大きな削除にも当てはまる（命題~\ref{prop:two-marks}）が，削除する語の任意の集合についての判定条件はなく，印がちょうど一つなら型なしの隔たりは消える（命題~\ref{prop:culminative}）．
+提示の文脈が型のイデアルを強い，初期の非終端記号が右辺に現れないなら，イデアルへの制限は文脈を保つ（命題~\ref{prop:ideal}）．これが観測器のもとでの上界の源である．
+逆向きには，核の閉包が主なら，同じ文法の上の文脈は核より高々二乗だけ高くつく（定理~\ref{thm:principal}）．
+核の下界は特定の学習器のデータの下界を与える．
+主な未解決問題は，$M_n$ の型なしの全長の指数（未解決問題~\ref{op:frame-exponent}）と，一般に隔たりを逆転できるか（未解決問題~\ref{op:reverse}）である．
 多重文脈自由文法は扱わない．
 
 \section*{声明}
@@ -1040,19 +1046,13 @@ $M_n$ の二種類の提示の最適な型なしの全長が多項式より大�
 
 \paragraph{データとコードの入手可能性．}
 実験データは用いていない．
-Lean~4 による形式化（ツールチェーン \texttt{leanprover/lean4:v4.31.0-rc1}，\texttt{lake build} でビルド）は
-\url{https://github.com/growupkuriyama-hub/Papers/tree/aa58e5a98cb684a835981ef263466bdac6029c0d/KuriyamaMathlib}
-で入手できる．
-そのファイル \texttt{PAPER09\_COVERAGE.md} は，番号付きの結果についての Lean の宣言を列挙している．この版で新しい結果は現在の番号で，それ以外は本論文の前の版の番号で示している．
-同じリポジトリのフォルダ \texttt{09\_typed-fcp-fkp} にあるファイル \texttt{research/NUMBERING\_2026-12-01.md} が，その番号を現在の番号に対応させる．
 小さな計算機による検査のスクリプトは
-\url{https://github.com/growupkuriyama-hub/Papers/tree/19b83ed13f9f81f68702f909f20db92d33f37dff/09_typed-fcp-fkp/tools}
+\url{https://github.com/growupkuriyama-hub/Papers/tree/54c7556f5d1b1d18b02af46a3687af898f3dc3dd/09_typed-fcp-fkp/tools}
 にある．
 
 \paragraph{AI ツールの使用．}
-Anthropic の Claude と OpenAI の ChatGPT を含む生成 AI ツールを，証明の展開と修正，文章の下書き，計算機による検査のスクリプトの作成，Lean~4 による形式化の開発，および論証の検査の補助に用いた．
+Anthropic の Claude と OpenAI の ChatGPT を含む生成 AI ツールを，証明の展開と修正，文章の下書き，計算機による検査のスクリプトの作成，および論証の検査の補助に用いた．
 著者はそれらの出力を検討し，本論文の正確さ，独自性，誠実さについて全責任を負う．
-形式的検証の範囲とその例外は第~\ref{sec:intro}~節に述べた．
 
 \begin{thebibliography}{99}
 
@@ -1121,6 +1121,9 @@ H.~Lei{\ss}, Learning context free grammars with the finite context property: a 
 
 \bibitem[Meyer and Fischer(1971)]{meyer-fischer1971}
 A.~R.~Meyer and M.~J.~Fischer, Economy of description by automata, grammars, and formal systems, in {\it 12th Annual Symposium on Switching and Automata Theory (SWAT 1971)}, pp.~188--191, IEEE, 1971.
+
+\bibitem[Ogden et~al.(1985)Ogden, Ross, and Winklmann]{ogden-ross-winklmann1985}
+W.~Ogden, R.~J.~Ross, and K.~Winklmann, An ``interchange lemma'' for context-free languages, {\it SIAM Journal on Computing} {\bf 14}(2) (1985) 410--415.
 
 \bibitem[Yoshinaka(2011)]{yoshinaka2011dlt}
 R.~Yoshinaka, Towards dual approaches for learning context-free grammars based on syntactic concept lattices, in {\it DLT 2011}, LNCS 6795, pp.~429--440, Springer, 2011.
