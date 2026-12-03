@@ -32,3 +32,5 @@ Fact 2.3 以外の全結果を機械検証したという断言は固定版の�
 複数削除の例『標識2個以上』に対する核下界を見落としている。上記の T と T° で本文の capture 条件がそのまま成立する。一般の複数削除に対する一律の判定条件がないことと、この指定例に下界がないことを分けるべき。別件として6.7の文脈下界は mixing であり、全下界が capture を要求するわけではない。
 
 修正案　Replace the opening by ‘Our capture-based kernel bounds assume finiteness.’ Give the height-two suffix argument for the two-mark example. Reserve the limitation for arbitrary sets of deletions. The exactly-one-mark comparison of Prop. 5.5 is unaffected.
+
+Funding と利益相反は単著の否定申告として具体的。データなしは empirical data に限定され、計算検算のコードリンクもある。L1857の SHA でタグ検算スクリプトへのアクセスを確認した。Use of AI tools は Claude と ChatGPT、証明・文章・検算・Lean の各用途、正確性と独創性について責任を負う人を特定している。専用の申告段落として十分に読める。World Scientific の AI position statement の原リンクは今回の取得経路で直接開けなかったため、方針本文を収録した資料と公開要約も照合した。ツールと使途の明示、人間の責任が焦点で、モデル版の明記や別紙提出が IJFCS の必須要件とは認定しない。https://www.worldscientific.com/authors/position-statements/ai-tools ・ https://www.enago.cn/responsible-ai-movement/publisher-ai-guidelines/wsp-ai-guidelines 。同誌固有の公開組版資料 https://worldscientific.com/sda/1037/ws-ijfcs.pdf に特定の declarations 見出しの義務は見当たらない。
