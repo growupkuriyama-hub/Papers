@@ -15,8 +15,8 @@
 | S8 | 未着手 |
 | S9 | 未着手 |
 
-最終検討　Theorem 4.3, L691–720
+最終検討　Corollary 4.4, L722–746
 
-次　Corollary 4.4
+次　Theorem 4.5
 
 最後の指摘　Q06

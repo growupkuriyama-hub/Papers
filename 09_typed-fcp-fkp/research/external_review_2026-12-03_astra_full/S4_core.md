@@ -11,3 +11,5 @@
 §4冒頭の適用範囲が逆方向の小節追加を反映していない。4.6–4.7も言語の有限性に本質的に依存する。4.3で有限性を使う理由も最小木の存在そのものではなく、正長のポンプを排除するため。
 
 修正案　Say ‘In the forward argument finiteness rules out productive pumping in a smallest tree (4.3). The reverse bounds (4.6–4.8) occupy the second part of the section.’
+
+4.4。鎖の各左辺は一度だけ現れるため RHS 長の合計 q は規則寄与の下限。κ=0 でも空語を含む核は費用1で、全核が空は不可能（非空有限言語と非空端末字母）。したがって K=max(κ,1) として |R|≤qK、Λ≥q+K≥2√|R|。T=ε では根の核語の |R|+1 で済む。6.9 は二つの鎖から q=max(q₁,q₂) を得るので定数が 2 から √2 になる。
