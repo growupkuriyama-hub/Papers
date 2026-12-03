@@ -1,0 +1,88 @@
+import KuriyamaMathlib.Learning.ExtendedAdditionalData
+import KuriyamaMathlib.Learning.ExtendedTheorem8Interface
+import KuriyamaMathlib.Learning.ExtendedNormalizedSPP
+import KuriyamaMathlib.Learning.ExtendedNormalizedAtoms
+import KuriyamaMathlib.Learning.ExtendedMarkedPresentation
+import KuriyamaMathlib.Learning.ExtendedRun
+import KuriyamaMathlib.Learning.ExtendedStableAtoms
+import KuriyamaMathlib.Learning.ExtendedStageRefutation
+
+/-! Partial Algorithm 3 verification. The exact expression enumerator,
+run recurrence, convergence and small normalized-atom datum remain open
+formalization tasks. -/
+#print axioms KuriyamaMathlib.extendedTestDomain_mono
+#print axioms KuriyamaMathlib.extendedTestDomain_contains
+#print axioms KuriyamaMathlib.quotientTest_restrict
+#print axioms KuriyamaMathlib.queryRepresentatives_mono
+#print axioms KuriyamaMathlib.queryRepresentative_exists
+#print axioms KuriyamaMathlib.contextQuotient_subset_factors
+#print axioms KuriyamaMathlib.quotientTest_full_of_covers
+#print axioms KuriyamaMathlib.stable_queryRepresentative_exact
+#print axioms KuriyamaMathlib.extended_stable_closed
+#print axioms KuriyamaMathlib.BracketedDoubling.extendedBinary_candidate
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_stage_data_bound
+
+#print axioms KuriyamaMathlib.ExtendedExpr.atom_mem_labels_iff
+#print axioms KuriyamaMathlib.ExtendedExpr.guarded_subset_factors
+#print axioms KuriyamaMathlib.ExtendedExpr.empty_context_atom_denote
+#print axioms KuriyamaMathlib.ExtendedExpr.stable_atom_exact
+#print axioms KuriyamaMathlib.finiteSample_factors_eventually
+#print axioms KuriyamaMathlib.finiteTarget_test_covers
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_stable_atom_data_bound
+
+#print axioms KuriyamaMathlib.extendedReset_subsample
+#print axioms KuriyamaMathlib.extendedReset_nonempty
+#print axioms KuriyamaMathlib.extendedReset_fixed_of_coverage
+
+#print axioms KuriyamaMathlib.extendedReset_monotone
+#print axioms KuriyamaMathlib.extendedRun_context_mono
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_run_data_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.mem_words_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.deletedWords_finite
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_run_data_bound_finite
+
+#print axioms KuriyamaMathlib.BracketedDoubling.hasUnaryExpr_denote
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_count
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_guard
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_denote
+#print axioms KuriyamaMathlib.BracketedDoubling.markedExpr_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.unaryFrame_occurs_unaryWord
+#print axioms KuriyamaMathlib.BracketedDoubling.unary_atom_cover
+
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.serialize_eq_unary_of_min
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.prefix_length_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.min_prefix_letters
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.unary_prefix_unique
+#print axioms KuriyamaMathlib.BracketedDoubling.TreeSlot.binary_prefix_suffix_min
+#print axioms KuriyamaMathlib.BracketedDoubling.exact_quotient_slot
+#print axioms KuriyamaMathlib.BracketedDoubling.shortSpineWord_length
+#print axioms KuriyamaMathlib.BracketedDoubling.shortSpineWord_plug
+#print axioms KuriyamaMathlib.BracketedDoubling.shortSpineWord_deleted
+#print axioms KuriyamaMathlib.BracketedDoubling.binary_atom_cover
+#print axioms KuriyamaMathlib.BracketedDoubling.shortBinaryFrame_quotient
+#print axioms KuriyamaMathlib.BracketedDoubling.unaryFrame_normal_min
+#print axioms KuriyamaMathlib.BracketedDoubling.binaryFrame_normal_min
+
+#print axioms KuriyamaMathlib.BracketedDoubling.emptyFrame_min
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedFrame_quotient
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedFrame_min
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_count
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_guard
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_denote
+#print axioms KuriyamaMathlib.BracketedDoubling.normalizedMarkedExpr_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.normalized_atom_cover
+#print axioms KuriyamaMathlib.BracketedDoubling.normalized_expression_presentation
+
+#print axioms KuriyamaMathlib.finiteSample_eventually_constant
+#print axioms KuriyamaMathlib.extended_finite_run_stabilizes
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_deleted_run_stabilizes
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_run_additional_long
+#print axioms KuriyamaMathlib.BracketedDoubling.markedRules_bounded_blocks
+#print axioms KuriyamaMathlib.BracketedDoubling.sourceMarkedExpr_start
+#print axioms KuriyamaMathlib.BracketedDoubling.sourceMarkedExpr_denote
+#print axioms KuriyamaMathlib.BracketedDoubling.sourceMarkedExpr_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_theorem8_hypotheses
+
+#print axioms KuriyamaMathlib.BracketedDoubling.quadratic_lt_exponential_data
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound

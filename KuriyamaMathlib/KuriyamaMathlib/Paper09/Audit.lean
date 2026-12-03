@@ -1,0 +1,360 @@
+import KuriyamaMathlib.Paper09.IdealExamplesAudit
+import KuriyamaMathlib.Paper09.LnRefinementsAudit
+import KuriyamaMathlib.Paper09.FlatIdealAudit
+import KuriyamaMathlib.Paper09.FlatFrameAudit
+import KuriyamaMathlib.Paper09.HnTotalAudit
+import KuriyamaMathlib.Paper09.NonPrincipalInlinedAudit
+import KuriyamaMathlib.Paper09.TaggedPresentationAudit
+import KuriyamaMathlib.Paper09.TaggedTotalAudit
+import KuriyamaMathlib.Paper09.PrincipalContextAudit
+import KuriyamaMathlib.Paper09.LeftCaptureAudit
+import KuriyamaMathlib.Paper09.LeftCaptureTotalAudit
+import KuriyamaMathlib.Paper09.NonPrincipalAudit
+import KuriyamaMathlib.Paper09.NonPrincipalGrammarAudit
+import KuriyamaMathlib.Paper09.FlatFramePresentation
+import KuriyamaMathlib.Paper09.TypedKernelFiberMinimum
+import KuriyamaMathlib.Paper09.FlatDeletion
+import KuriyamaMathlib.Paper09.ExtendedDeletedIdentificationAudit
+import KuriyamaMathlib.Paper09.ExtendedIdentificationLowerBoundAudit
+import KuriyamaMathlib.Paper09.ExtendedFiniteSoundnessAudit
+import KuriyamaMathlib.Paper09.PrimalRealRootAudit
+import KuriyamaMathlib.Paper09.PrimalSharpAudit
+import KuriyamaMathlib.Paper09.SingletonCompressionAudit
+import KuriyamaMathlib.Paper09.CulminativeMarkAudit
+import KuriyamaMathlib.Paper09.ReversalSemanticsAudit
+import KuriyamaMathlib.Paper09.SingletonPrefixAudit
+import KuriyamaMathlib.Paper09.ExtendedAtomOrderAudit
+import KuriyamaMathlib.Paper09.ExtendedLearnerAudit
+import KuriyamaMathlib.Paper09.WeakFCPPositiveAudit
+import KuriyamaMathlib.Paper09.PurePrefixSpineAudit
+import KuriyamaMathlib.Paper09.MirrorSpineAudit
+import KuriyamaMathlib.Paper09.MarkerSpineAudit
+import KuriyamaMathlib.Paper09.MirrorInvariantAudit
+import KuriyamaMathlib.Paper09.WeakFCPBoundedDiagonalAudit
+import KuriyamaMathlib.Families.WeakFCPShapeReduction
+import KuriyamaMathlib.Paper09.WeakFCPFrameShapeAudit
+import KuriyamaMathlib.Paper09.WeakFCPDiagonalAudit
+import KuriyamaMathlib.Paper09.WeakFCPTransferAudit
+import KuriyamaMathlib.Paper09.NestedPumpingAudit
+import KuriyamaMathlib.Paper09.PositionOgdenAudit
+import KuriyamaMathlib.Paper09.WeightedOgdenAudit
+import KuriyamaMathlib.Paper09.FiniteDualAudit
+import KuriyamaMathlib.Paper09.PrimalCandidateAudit
+import KuriyamaMathlib.Paper09.LearningAudit
+import KuriyamaMathlib.Paper09.IdealGapAudit
+import KuriyamaMathlib.CFG.IdealRestriction
+import KuriyamaMathlib.Paper09.StrictContextSeparation
+import KuriyamaMathlib.Paper09.StrictKernelAudit
+import KuriyamaMathlib.Paper09.StrictContextObstruction
+import KuriyamaMathlib.CFG.ReachablePumping
+import KuriyamaMathlib.Paper09.StrictKernelGrammar
+import KuriyamaMathlib.Paper09.StrictKernelClosures
+import KuriyamaMathlib.Paper09.StrictKernelWitness
+import KuriyamaMathlib.Paper09.FrameTotalSquared
+import KuriyamaMathlib.Paper09.FrameTotalLowerBound
+import KuriyamaMathlib.Paper09.PresentationAudit
+import KuriyamaMathlib.Paper09.FrameCollision
+import KuriyamaMathlib.Paper09.DualityClasses
+import KuriyamaMathlib.Paper09.MarkedNodeBound
+import KuriyamaMathlib.Paper09.ObservationDuality
+import KuriyamaMathlib.Paper09.ExactPresentations
+import KuriyamaMathlib.Paper09.VerifiedCoreAudit
+import KuriyamaMathlib.Families.FrameCFG
+import KuriyamaMathlib.Paper09.TotalKernelLength
+import KuriyamaMathlib.Paper09.MarkedKernelUpperBound
+import KuriyamaMathlib.Paper09.MarkedPresentation
+import KuriyamaMathlib.Families.MarkedRuleCount
+import KuriyamaMathlib.Families.MarkSemigroup
+import KuriyamaMathlib.Paper09.MarkedUpperBound
+import KuriyamaMathlib.Paper09.LowerBoundAudit
+import KuriyamaMathlib.Families.UnaryFrames
+import KuriyamaMathlib.Families.BracketedCFG
+import KuriyamaMathlib.Paper09.DeletionLowerBound
+import KuriyamaMathlib.CFG.GeneralKernelLowerBound
+import KuriyamaMathlib.CFG.KernelCoverBound
+import KuriyamaMathlib.CFG.KernelAugmentation
+import KuriyamaMathlib.CFG.ReachingContext
+import KuriyamaMathlib.Families.BracketedDoubling
+import KuriyamaMathlib.CFG.TypedRules
+import KuriyamaMathlib.Distribution.DeletionCapture
+import KuriyamaMathlib.Paper09
+
+/-! Declaration-level audit of the latest 2026-11-29 JST manuscript.
+TeX blob a2c2bde0ef4f418680ee00ea026b89eab1f23fab.
+Main commit 787ab300714a7e9377613669ee7dc91de021eda7.
+The preceding c6ef28a snapshot has identical statement of thm:general-lower.
+Only the following components are represented, not the entire paper. -/
+#check KuriyamaMathlib.closure_product_subset
+#check KuriyamaMathlib.rhsSet_closure_subset
+#check KuriyamaMathlib.rhs_frames_insensitive
+#check KuriyamaMathlib.typed_polar_galois
+#check KuriyamaMathlib.typedClosure_idempotent
+#check KuriyamaMathlib.typed_closed_iff_frames
+#check KuriyamaMathlib.typed_subset_closure_iff
+#check KuriyamaMathlib.typed_kernel_reduction_semigroup
+#check KuriyamaMathlib.one_word_deletion_capture
+#check KuriyamaMathlib.kernel_capture
+
+#print axioms KuriyamaMathlib.rhs_frames_insensitive
+#print axioms KuriyamaMathlib.typed_kernel_reduction_semigroup
+#print axioms KuriyamaMathlib.one_word_deletion_capture
+#print axioms KuriyamaMathlib.kernel_capture
+
+#check KuriyamaMathlib.BracketedDoubling.cleanWord_length
+#check KuriyamaMathlib.BracketedDoubling.unaryWord_length
+#check KuriyamaMathlib.BracketedDoubling.deleted_iff_marked
+#print axioms KuriyamaMathlib.BracketedDoubling.deleted_iff_marked
+
+#check KuriyamaMathlib.leastClosed_closed
+#check KuriyamaMathlib.typed_least_closure_spp
+#check KuriyamaMathlib.reaching_context_sound
+#check KuriyamaMathlib.grammar_kernel_capture
+#check KuriyamaMathlib.typed_kernel_to_weak
+#check KuriyamaMathlib.typed_kernel_coarsen
+#print axioms KuriyamaMathlib.grammar_kernel_capture
+#print axioms KuriyamaMathlib.typed_kernel_to_weak
+#print axioms KuriyamaMathlib.typed_kernel_coarsen
+
+#check KuriyamaMathlib.costNodeLanguage_eq_least
+#check KuriyamaMathlib.minimum_node_cost
+#check KuriyamaMathlib.finite_reachable_loop_empty
+#check KuriyamaMathlib.kernel_lower_bound_of_cover
+#print axioms KuriyamaMathlib.costNodeLanguage_eq_least
+#print axioms KuriyamaMathlib.finite_reachable_loop_empty
+#print axioms KuriyamaMathlib.kernel_lower_bound_of_cover
+
+#check KuriyamaMathlib.minimum_cost_excludes_loop
+#check KuriyamaMathlib.costDerives_locate
+#check KuriyamaMathlib.rhs_prefix_block_bound
+#check KuriyamaMathlib.current_not_in_history
+#check KuriyamaMathlib.general_kernel_lower_bound
+#print axioms KuriyamaMathlib.minimum_cost_excludes_loop
+#print axioms KuriyamaMathlib.general_kernel_lower_bound
+
+#check KuriyamaMathlib.BracketedDoubling.mem_words_iff
+#check KuriyamaMathlib.BracketedDoubling.deletedLanguage_finite
+#check KuriyamaMathlib.BracketedDoubling.suffix_replace_language
+#check KuriyamaMathlib.BracketedDoubling.rightmost_capture
+#check KuriyamaMathlib.BracketedDoubling.deleted_kernel_lower_bound
+#check KuriyamaMathlib.BracketedDoubling.deleted_typed_kernel_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.rightmost_capture
+#print axioms KuriyamaMathlib.BracketedDoubling.deleted_typed_kernel_lower_bound
+
+#check KuriyamaMathlib.BracketedDoubling.levelRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.levelRules_initial_language
+
+#check KuriyamaMathlib.BracketedDoubling.fullLanguage_singleton_frame
+#check KuriyamaMathlib.BracketedDoubling.deletedLanguage_inner_frame
+#check KuriyamaMathlib.BracketedDoubling.unaryFrame_length
+#print axioms KuriyamaMathlib.BracketedDoubling.deletedLanguage_inner_frame
+
+#check KuriyamaMathlib.BracketedDoubling.markObs_append
+#check KuriyamaMathlib.BracketedDoubling.markRules_yield
+#check KuriyamaMathlib.BracketedDoubling.markRules_initial_language
+#check KuriyamaMathlib.BracketedDoubling.markNT_card
+#check KuriyamaMathlib.BracketedDoubling.markRules_rhs_bound
+#check KuriyamaMathlib.BracketedDoubling.markRules_typed
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.markRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_frame
+
+#check KuriyamaMathlib.BracketedDoubling.markProductions_card
+#check KuriyamaMathlib.BracketedDoubling.markProductions_iff
+#check KuriyamaMathlib.BracketedDoubling.markTyping_eval
+#check KuriyamaMathlib.BracketedDoubling.markTyping_card
+#print axioms KuriyamaMathlib.BracketedDoubling.markProductions_card
+#print axioms KuriyamaMathlib.BracketedDoubling.markProductions_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.markTyping_eval
+
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_frame_presentation
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_frame_presentation
+
+#check KuriyamaMathlib.BracketedDoubling.Tree.prefix_rigid
+#check KuriyamaMathlib.BracketedDoubling.Tree.locate_slot
+#check KuriyamaMathlib.BracketedDoubling.fullLanguage_replace
+#check KuriyamaMathlib.BracketedDoubling.fullLanguage_singleton_kernel
+#check KuriyamaMathlib.BracketedDoubling.clean_singleton_deleted_closure
+#check KuriyamaMathlib.BracketedDoubling.marked_singleton_deleted_closure
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_kernel
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_untyped_kernel_spp
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_word_length
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.locate_slot
+#print axioms KuriyamaMathlib.BracketedDoubling.fullLanguage_replace
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_strong_one_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_untyped_kernel_spp
+
+#check KuriyamaMathlib.general_kernel_production_budget
+#check KuriyamaMathlib.general_kernel_total_length
+#check KuriyamaMathlib.deleted_kernel_total_length
+#check KuriyamaMathlib.deleted_typed_kernel_total_length
+#print axioms KuriyamaMathlib.general_kernel_production_budget
+#print axioms KuriyamaMathlib.deleted_typed_kernel_total_length
+#check KuriyamaMathlib.BracketedDoubling.FirstMarkTemplate.sound
+#check KuriyamaMathlib.BracketedDoubling.Tree.firstMark_template
+#check KuriyamaMathlib.BracketedDoubling.frameRules_initial_language
+#check KuriyamaMathlib.BracketedDoubling.frameRules_singleton_frame
+#check KuriyamaMathlib.BracketedDoubling.frameNT_card
+#check KuriyamaMathlib.BracketedDoubling.frameRules_rhs_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_singleton_frame
+
+#check KuriyamaMathlib.BracketedDoubling.templateSet_card
+#check KuriyamaMathlib.BracketedDoubling.frameProductions_iff
+#check KuriyamaMathlib.BracketedDoubling.frameGrammar_presentation
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_total_upper
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_semigroup_strong_one_kernel
+#check KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_length_attained
+#print axioms KuriyamaMathlib.BracketedDoubling.frameGrammar_presentation
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_total_upper
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_semigroup_strong_one_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_length_attained
+
+#check KuriyamaMathlib.allowed_yield
+#check KuriyamaMathlib.allowed_language
+#check KuriyamaMathlib.allowedRules_finite
+#check KuriyamaMathlib.veryWeakKernel_to_weak_finite
+#check KuriyamaMathlib.veryWeakKernel_coarsen
+#check KuriyamaMathlib.strongFrame_refine
+#check KuriyamaMathlib.veryWeakFrame_refine
+#check KuriyamaMathlib.veryWeakKernel_forget
+#print axioms KuriyamaMathlib.allowed_yield
+#print axioms KuriyamaMathlib.allowedRules_finite
+#print axioms KuriyamaMathlib.veryWeakKernel_to_weak_finite
+#print axioms KuriyamaMathlib.veryWeakKernel_coarsen
+#print axioms KuriyamaMathlib.strongFrame_refine
+#print axioms KuriyamaMathlib.veryWeakFrame_refine
+
+#check KuriyamaMathlib.ruleFiberConsistent_iff_syntactic
+#check KuriyamaMathlib.FiniteSemigroupTyping.eval_surjective
+#check KuriyamaMathlib.ObservationRefinement.factor_mul
+#check KuriyamaMathlib.observation_duality_classes
+#check KuriyamaMathlib.reachable_frame_separates
+#check KuriyamaMathlib.BracketedDoubling.marked_node_context_bound
+#check KuriyamaMathlib.BracketedDoubling.marked_node_yield_bound
+#print axioms KuriyamaMathlib.ruleFiberConsistent_iff_syntactic
+#print axioms KuriyamaMathlib.observation_duality_classes
+#print axioms KuriyamaMathlib.reachable_frame_separates
+#print axioms KuriyamaMathlib.BracketedDoubling.marked_node_context_bound
+
+#check KuriyamaMathlib.BracketedDoubling.path_mixing
+#check KuriyamaMathlib.crossingRule_exists
+#check KuriyamaMathlib.CrossingWitness.mix
+#check KuriyamaMathlib.BracketedDoubling.markedPath_crossing_collision
+#print axioms KuriyamaMathlib.BracketedDoubling.path_mixing
+#print axioms KuriyamaMathlib.crossingRule_exists
+#print axioms KuriyamaMathlib.BracketedDoubling.markedPath_crossing_collision
+
+#check KuriyamaMathlib.BracketedDoubling.binaryPaths_card
+#check KuriyamaMathlib.BracketedDoubling.frameCode_card
+#check KuriyamaMathlib.BracketedDoubling.frame_production_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.frame_production_lower_bound
+
+#check KuriyamaMathlib.BracketedDoubling.frame_total_length_squared
+#check KuriyamaMathlib.BracketedDoubling.untyped_frame_total_length_squared
+#print axioms KuriyamaMathlib.BracketedDoubling.frame_total_length_squared
+#print axioms KuriyamaMathlib.BracketedDoubling.untyped_frame_total_length_squared
+
+#check KuriyamaMathlib.KernelWitness.no_veryWeakKernel
+#check KuriyamaMathlib.KernelWitness.LK_not_fine_veryWeak
+#print axioms KuriyamaMathlib.KernelWitness.LK_not_fine_veryWeak
+
+#check KuriyamaMathlib.unique_marker_cut
+#check KuriyamaMathlib.KernelWitness.frames_z_iff
+#check KuriyamaMathlib.KernelWitness.frames_y_iff
+#check KuriyamaMathlib.KernelWitness.singleton_z_closure
+#check KuriyamaMathlib.KernelWitness.singleton_y_closure
+#print axioms KuriyamaMathlib.KernelWitness.singleton_z_closure
+#print axioms KuriyamaMathlib.KernelWitness.singleton_y_closure
+
+#check KuriyamaMathlib.wrapRhs_realizes
+#check KuriyamaMathlib.KernelWitness.rules_language
+#check KuriyamaMathlib.KernelWitness.LK_coarse_strong
+#check KuriyamaMathlib.KernelWitness.kernel_strict
+#print axioms KuriyamaMathlib.wrapRhs_realizes
+#print axioms KuriyamaMathlib.KernelWitness.rules_language
+#print axioms KuriyamaMathlib.KernelWitness.LK_coarse_strong
+#print axioms KuriyamaMathlib.KernelWitness.kernel_strict
+
+#check KuriyamaMathlib.costDerives_large_child
+#check KuriyamaMathlib.reachable_pumping
+#check KuriyamaMathlib.ReachablePump.pumped
+#print axioms KuriyamaMathlib.reachable_pumping
+#print axioms KuriyamaMathlib.ReachablePump.pumped
+
+#check KuriyamaMathlib.ContextWitness.L_fine_strong
+#check KuriyamaMathlib.ContextWitness.L_fine_veryWeak
+#check KuriyamaMathlib.closed_context_pump
+#check KuriyamaMathlib.ContextWitness.no_frame_family_of_structured_pump
+#print axioms KuriyamaMathlib.ContextWitness.L_fine_strong
+#print axioms KuriyamaMathlib.ContextWitness.no_frame_family_of_structured_pump
+
+#check KuriyamaMathlib.ContextWitness.c_loop_shape
+#check KuriyamaMathlib.ContextWitness.no_veryWeakFrame_constant_nonempty
+#check KuriyamaMathlib.ContextWitness.L_not_coarse_veryWeak
+#check KuriyamaMathlib.ContextWitness.L_not_untyped_veryWeak
+#check KuriyamaMathlib.ContextWitness.frame_strict_strong
+#check KuriyamaMathlib.ContextWitness.frame_strict_veryWeak
+#print axioms KuriyamaMathlib.ContextWitness.c_loop_shape
+#print axioms KuriyamaMathlib.ContextWitness.no_veryWeakFrame_constant_nonempty
+#print axioms KuriyamaMathlib.ContextWitness.frame_strict_strong
+#print axioms KuriyamaMathlib.ContextWitness.frame_strict_veryWeak
+
+#check KuriyamaMathlib.allowed_yield_rhs
+#check KuriyamaMathlib.ideal_language
+#check KuriyamaMathlib.ideal_frame_spp
+#check KuriyamaMathlib.ideal_frame_strong
+#check KuriyamaMathlib.ideal_nt_card
+#check KuriyamaMathlib.ideal_rhs_bound
+#print axioms KuriyamaMathlib.ideal_language
+#print axioms KuriyamaMathlib.ideal_frame_spp
+#print axioms KuriyamaMathlib.ideal_frame_strong
+#print axioms KuriyamaMathlib.ideal_nt_card
+#print axioms KuriyamaMathlib.ideal_rhs_bound
+
+#check KuriyamaMathlib.general_gap
+#print axioms KuriyamaMathlib.general_gap
+
+#check KuriyamaMathlib.BracketedDoubling.rec_data_lower_bound
+#check KuriyamaMathlib.BracketedDoubling.primal_data_lower_bound
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.KYCategoryWitness_of_mirror
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_not_typed_of_mirror
+
+/-! Algorithm 3 specialization: verified in focused CI #421.
+The published general Theorems 7/8 and (d-dagger-prime) cardinality
+statement remain external source results. -/
+#check KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional
+#check KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_short_start_long_additional
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_additional_pool_bound
+
+/-! Explicit manuscript frame witnesses (phase 92 candidate). -/
+#check KuriyamaMathlib.BracketedDoubling.frameRules_named_lower_frame
+#check KuriyamaMathlib.BracketedDoubling.frameRules_named_start_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_named_lower_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_named_start_frame
+
+/-! Phase 93 candidate supplementary results. -/
+#print axioms KuriyamaMathlib.typed_initial_kernel_witness
+#print axioms KuriyamaMathlib.typed_initial_kernel_length
+#print axioms KuriyamaMathlib.BracketedDoubling.full_mark_kernel_length
+#print axioms KuriyamaMathlib.FlatDeletion.deletion_capture
+#print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_lower
+#print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_total_lower
+
+/-! Phase 94 candidate typed and real lower bounds. -/
+#print axioms KuriyamaMathlib.FlatDeletion.flat_typed_kernel_lower
+#print axioms KuriyamaMathlib.FlatDeletion.flat_typed_kernel_total_lower
+#print axioms KuriyamaMathlib.FlatDeletion.flat_real_root_of_squared
+#print axioms KuriyamaMathlib.FlatDeletion.flat_kernel_total_real
+#print axioms KuriyamaMathlib.FlatDeletion.flat_typed_kernel_total_real
+
+/-! Phase 95 candidate exact flat presentation. -/
+#print axioms KuriyamaMathlib.FlatDeletion.tag_append_injective
+#print axioms KuriyamaMathlib.FlatDeletion.tag_frame_exact
+#print axioms KuriyamaMathlib.FlatDeletion.payload_split
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_language
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_exact_frames
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_frame_length
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_rhs_bound
+#print axioms KuriyamaMathlib.FlatDeletion.flatRules_start_absent

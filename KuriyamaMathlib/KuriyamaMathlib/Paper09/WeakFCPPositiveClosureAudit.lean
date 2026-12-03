@@ -1,0 +1,25 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveNullableClaim
+import KuriyamaMathlib.Families.WeakFCPPositiveQFFrames
+import KuriyamaMathlib.Families.WeakFCPPositiveBlockFrames
+import KuriyamaMathlib.Families.WeakFCPPositiveExact
+
+/-! Independent audit of all twelve nonterminal frame/closure identities
+and the nullable-context claim, before typed product assembly. -/
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_exact_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_grammar_language
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_Q_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_F_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_H_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_E_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_C_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_J_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_T_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S1_closure_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_closure_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_closure_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_nonempty_frame_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_nonempty_frame_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_frames_nonempty
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_frames_nonempty

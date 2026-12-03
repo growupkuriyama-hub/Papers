@@ -1,0 +1,8 @@
+import KuriyamaMathlib.Learning.DualRefutation
+
+/-! Local dual refutation independent of candidate availability. -/
+#print axioms KuriyamaMathlib.BracketedDoubling.binaryWord_deleted_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.untyped_dual_candidate_invalid
+#print axioms KuriyamaMathlib.BracketedDoubling.typed_dual_candidate_invalid
+#print axioms KuriyamaMathlib.BracketedDoubling.dual_untyped_data_of_rejection
+#print axioms KuriyamaMathlib.BracketedDoubling.dual_typed_data_of_rejection

@@ -1,0 +1,238 @@
+name: KuriyamaMathlib
+on:
+  pull_request:
+    paths:
+      - 'KuriyamaMathlib/**'
+      - '.github/workflows/kuriyama-mathlib.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'KuriyamaMathlib/**'
+      - '.github/workflows/kuriyama-mathlib.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  weak-fcp-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: KuriyamaMathlib
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies and fetch Mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+      - name: Audit ideal examples (rem:ideal-examples) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.IdealExamplesAudit
+      - name: Audit L_n refinements (rem:Ln-sU) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.LnRefinementsAudit
+      - name: Audit flat ideal presentation (ex:flat (i)) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.FlatIdealAudit
+      - name: Audit flat frame lower bound (ex:flat (iii)) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.FlatFrameAudit
+      - name: Audit principal short contexts (thm:principal) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PrincipalContextAudit
+      - name: Audit left capture and tagged family (lem:capture-left, thm:tagged) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.LeftCaptureAudit
+      - name: Audit non-principal closures (prop:nonprincipal (b)) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.NonPrincipalAudit
+      - name: Audit non-principal grammar (prop:nonprincipal (a)) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.NonPrincipalGrammarAudit
+      - name: Audit inlined context presentation (prop:nonprincipal (c)) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.NonPrincipalInlinedAudit
+      - name: Audit tagged context presentation (thm:tagged (a)) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.TaggedPresentationAudit
+      - name: Audit tagged total length (thm:tagged (a), rem:Hn-total) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.TaggedTotalAudit
+      - name: Audit H_n total length and typed capture total (rem:Hn-total, cor:capture-total) independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.HnTotalAudit
+      - name: Audit left capture total length independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.LeftCaptureTotalAudit
+      - name: Audit culminative lower bounds independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.CulminativeLowerAudit
+      - name: Audit culminative grammar independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.CulminativeGrammarAudit
+      - name: Audit culminative mark language independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.CulminativeMarkAudit
+      - name: Audit CFG reversal semantics independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ReversalSemanticsAudit
+      - name: Audit singleton prefix compression independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.SingletonPrefixAudit
+      - name: Audit singleton kernel compression independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.SingletonCompressionAudit
+      - name: Audit sharp primal data bound independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PrimalSharpAudit
+      - name: Audit real root primal bound independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PrimalRealRootAudit
+      - name: Audit finite-target Algorithm 3 correctness bridge
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ExtendedFiniteSoundnessAudit
+      - name: Audit deleted-language Algorithm 3 identification
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ExtendedDeletedIdentificationAudit
+      - name: Audit joint identification and exponential data length
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ExtendedIdentificationLowerBoundAudit
+      - name: Audit category shape independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.CategoryShapeCoreAudit
+      - name: Audit complete negative direction
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PurePrefixSpineAudit
+      - name: Audit all positive closure identities independently of typed assembly
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeakFCPPositiveClosureAudit
+      - name: Audit positive witness independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeakFCPPositiveAudit
+      - name: Audit Algorithm 3 normalized presentation independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ExtendedNormalizationAudit
+      - name: Audit Algorithm 3 finite stabilization independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ExtendedFiniteRunAudit
+      - name: Audit Algorithm 3 query and refutation core independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ExtendedLearnerAudit
+      - name: Audit Algorithm 3 context order independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.ExtendedAtomOrderAudit
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: KuriyamaMathlib
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies and fetch Mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+      - name: Audit category shape independently of loop extraction
+        run: lake build KuriyamaMathlib.Paper09.CategoryShapeCoreAudit
+      - name: Audit pure prefix spine pumping independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PurePrefixSpineAudit
+      - name: Verify 09 lower bounds independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.LowerBoundAudit
+      - name: Audit compiled 09 core independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.VerifiedCoreAudit
+      - name: Audit exact presentations and positive duality
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PresentationAudit
+      - name: Audit compiled witness cores
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WitnessCoreAudit
+      - name: Audit frame total lower bound
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.FrameTotalAudit
+      - name: Verify strict kernel witness independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.StrictKernelAudit
+      - name: Verify strict context witness independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.StrictContextSeparation
+      - name: Verify ideal restriction independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.IdealGapAudit
+      - name: Audit compiled learning core independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.LearningCoreAudit
+      - name: Audit local dual refutation independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.DualLocalAudit
+      - name: Audit compiled dual stage bounds independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.DualStageAudit
+      - name: Verify reconstruction and primal data bounds
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.LearningAudit
+      - name: Audit finite primal candidates independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PrimalCandidateAudit
+      - name: Audit finite dual support independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.FiniteDualAudit
+      - name: Audit weighted Ogden pumping independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeightedOgdenAudit
+      - name: Audit arbitrary position pumping and finite frame obstruction
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.PositionOgdenAudit
+      - name: Audit absorbing-type restriction independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.CFG.AbsorbingRestriction
+      - name: Audit nested pumping and absorbing restriction
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.NestedPumpingAudit
+      - name: Audit weak FCP witness transfer independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeakFCPTransferAudit
+      - name: Audit weak FCP diagonal obstruction independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeakFCPDiagonalAudit
+      - name: Audit KY dollar yield frame shape independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeakFCPFrameShapeAudit
+      - name: Audit bounded KY diagonal indices independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.WeakFCPBoundedDiagonalAudit
+      - name: Build KY mirror shape reduction independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Families.WeakFCPShapeReduction
+      - name: Audit marker spine and restricted weight independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.MarkerSpineAudit
+      - name: Audit mirror invariant independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.MirrorInvariantAudit
+      - name: Audit restricted RHS weight independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.CFG.RestrictedRhsWeight
+      - name: Audit actual mirror spine bound independently
+        if: success() || failure()
+        run: lake build KuriyamaMathlib.Paper09.MirrorSpineAudit
+      - name: Build 09 audit first
+        run: lake build KuriyamaMathlib.Paper09.Audit
+      - name: Build library
+        run: lake build
+      - name: Reject placeholder tactics and project axioms (textual guard)
+        run: |
+          if grep -nRE '^[[:space:]]*(sorry|admit|axiom)[[:space:]]|:=[[:space:]]*(sorry|admit)([[:space:]]|$)' --include='*.lean' KuriyamaMathlib KuriyamaMathlib.lean; then
+            exit 1
+          fi

@@ -1,0 +1,23 @@
+import KuriyamaMathlib.CFG.SingletonShortFrames
+import KuriyamaMathlib.CFG.SingletonContextCompression
+
+#print axioms KuriyamaMathlib.contextExpands_iff
+#print axioms KuriyamaMathlib.ContextExpands.append
+#print axioms KuriyamaMathlib.compress_rhs_singleton
+#print axioms KuriyamaMathlib.cut_append_middle_weak
+#print axioms KuriyamaMathlib.compress_prefix_spine
+#print axioms KuriyamaMathlib.singleton_prefix_compression
+#print axioms KuriyamaMathlib.singleton_prefix_separator
+
+#print axioms KuriyamaMathlib.rhs_realizes_reverse
+#print axioms KuriyamaMathlib.reverse_leastClosed
+#print axioms KuriyamaMathlib.reverse_grammarLanguage
+#print axioms KuriyamaMathlib.reverse_singleton_closure
+#print axioms KuriyamaMathlib.reverse_singleton_spp
+#print axioms KuriyamaMathlib.singleton_suffix_compression
+#print axioms KuriyamaMathlib.singleton_short_separator
+#print axioms KuriyamaMathlib.singleton_short_frames_eq
+#print axioms KuriyamaMathlib.boundedSingletonFrames_finite
+#print axioms KuriyamaMathlib.singleton_short_frame_spp
+#print axioms KuriyamaMathlib.singleton_short_typed_frame_spp
+#print axioms KuriyamaMathlib.singleton_frame_parameter_bound

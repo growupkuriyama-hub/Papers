@@ -1,0 +1,10 @@
+import KuriyamaMathlib.CFG.ReversalSemantics
+
+#print axioms KuriyamaMathlib.rhs_realizes_reverse
+#print axioms KuriyamaMathlib.reverseWordSet_involutive
+#print axioms KuriyamaMathlib.reverseMixedRules_involutive
+#print axioms KuriyamaMathlib.reverse_grammarClosed
+#print axioms KuriyamaMathlib.reverse_leastClosed
+#print axioms KuriyamaMathlib.reverse_grammarLanguage
+#print axioms KuriyamaMathlib.reverse_singleton_closure
+#print axioms KuriyamaMathlib.reverse_singleton_spp
