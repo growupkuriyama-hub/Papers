@@ -117,6 +117,8 @@
 
 **2026-12-02 追記（7）：残りの形式化（段階 5 の完了）。** ブランチ `kuriyama-mathlib/bootstrap` の phase 102〜107、CI #523（`7b1a3a3`）で両ジョブ成功。新しく形式化：命題 4.8(c)（ポインタ語の構文解析と反転、$A$ を埋め込んだ文法の文脈表示、$\ell\le n+1$ で $n+1$ に到達、`Paper09/NonPrincipalInlined`）、定理 6.10(a)（$M^\sharp_n$ の文法・強 1-文脈表示・$|N|=2n+1$・$\rho\le n+3$・$\ell\le n+2$、全長はちょうど $2n^2+42n-19$、`Paper09/TaggedPresentation`・`Paper09/TaggedTotal`）、注意 5.3（$H_n$ の生成規則 $28n-22$、核の語 $3\cdot2^n+n^2+2n-3$、全長 $3\cdot2^n+n^2+30n-25$）と系 4.4 の型付きの形（`Paper09/HnTotal`）。新しい監査 61 件の公理はすべて標準の三つ以内、sorry なし。これで定理・補題・命題・系は引用した事実 2.3 を除いてすべて形式化済み。注意と例は一部（注意 5.4 と例 6.8(iii) は未完、対応表に記録）なので、「Formal verification」段落と Abstract の主張をその範囲に合わせて英日とも修正（Abstract は 199 語）。Lean の URL を `7b1a3a3` に更新。
 
+**2026-12-03 追記（1）：注意と例の形式化（段階 5 の補完）。** ブランチ `kuriyama-mathlib/bootstrap` の phase 108〜113、CI #529 で集中監査が成功、`aa58e5a` で根の監査（`Paper09.Audit`）に統合。新しく形式化：例 6.8(iii)（$z_i$ の $b$ を含む最も低い節点の終端の証拠、文脈長の上界、生成規則・位置・右の外側の長さによる単射で $2^n\le(\ell+1)\sum|\alpha|$、全長 $4\cdot2^n\le\text{total}^2$、`Paper09/FlatFrameLowerBound`）、例 6.8(i) の観測者の部分（$s^\flat$ による命題 6.1 の具体例、$M^\flat_n$ の $s^\flat$ 型付き強 1-文脈表示、全長 $\le18(n+4)^2$、許容細分の生成規則の長さの一般的な上界つき、`Paper09/FlatIdealPresentation`）、注意 5.4 の二つの小さな表示（$s_U$ による細分で文脈長 $\le2n$ の強 1-FCP、長さの偶奇による細分で核 $u_i$ と $\Lfl u_{i-1}u_{i-1}\Rfl$ の強 1-FKP、どちらも大きさ $O(n)$、`Paper09/LnRefinements`）、注意 6.2 の二つの例（$s_U$ と $\mathsf I=\{\zeta\}$、$t=\min(\#_{\Lce},2)$ と $\mathsf I=\{2\}$、`Paper09/IdealExamples`）。公理は標準の三つ以内、sorry なし。注意 7.4 は引用結果との比較と未解決問題で、新しい主張はない。これで番号付きの結果は注意と例の主張も含め引用した事実 2.3 を除いてすべて形式化済みとなり、「Formal verification」段落と Abstract を英日とも更新、Lean の URL を `aa58e5a` に更新。
+
 ## 何の論文か
 
 #1 の固定有限半群型付け $s:\Sigma^+\to\mathsf S$（有限観測）のもとで、二つの量を調べる。
