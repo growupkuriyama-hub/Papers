@@ -5,7 +5,7 @@
 - **2026-12-01 の組み替え**：[`research/IJFCS_RESTRUCTURE_2026-12-01.md`](research/IJFCS_RESTRUCTURE_2026-12-01.md)。日本語版は 2026-12-02 に IJFCS 版へ追随
 - **本文に載せない内容**：[`archive/README.md`](archive/README.md)（2026-12-01 の圧縮で削った §8 の大半・付録、JoLLI 版の言語学的な枠組み、それ以前に外したもの、載せていない発見の一覧）
 
-- 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、IJFCS 版、ws-ijfcs クラス、31 頁、2026-12-03 の全体査読の修正まで反映）
+- 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、IJFCS 版、ws-ijfcs クラス、30 頁、2026-12-03 の圧縮まで反映）
 - 日本語版（査読用の全訳、IJFCS 英語版と同じ版、27 頁、2026-12-02）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
 - 研究報告（日本語、現行）：[`research/REPORT_2026-11-25.md`](research/REPORT_2026-11-25.md)。12 頁初稿時点の報告 [`research/REPORT_2026-11-24.md`](research/REPORT_2026-11-24.md) は履歴として残す
 - 研究台帳（状態の分類・否定された案）：[`research/LEDGER.md`](research/LEDGER.md)
@@ -140,6 +140,12 @@
 番号は、旧 4.6/4.7 が系 4.7/定理 4.6 に、旧 6.3〜6.10 が 6.4〜6.11 に変わった。英語版 31 頁、日本語版 27 頁。
 
 **2026-12-03 追記（4）：新しい二箇所の独立査読。** 対象は命題 6.3 と Algorithm 3 の段落で、ChatGPT の判定は「局所修正のみで投稿可」（FALSE 0、GAP 3・minor）だった。命題 6.3 は全項目 OK で、独立検査は $n\le5$ で一致した。Algorithm 3 の段落は文言を三点直した：パラメータ $s$ の意味、(d$^{\dagger\prime}$) の履歴の限定、拡張演算の必要性の範囲。英日とも反映した。対応は [`research/REVIEW_RESPONSE_2026-12-03_new_parts.md`](research/REVIEW_RESPONSE_2026-12-03_new_parts.md)。
+
+**2026-12-03 追記（5）：分量の圧縮。** IJFCS の目安（およそ 25 頁）に近づけるため、§7 の学習器の説明と証明、Algorithm 3 の段落、§8 の証明、例 6.9、命題 5.5(b) の証明、細かな注意を短くした。英語版は 31 頁から 30 頁（最終頁は約 3 分の 1）になった。
+
+- 主張は変えていない。
+- 旧注意 7.4 を一文にしたため、旧系 7.5・旧命題 7.6 はそれぞれ 7.4・7.5 に繰り上がった。
+- 削った内容と圧縮の前の原稿は [`archive/2026-12-03_length_cut/`](archive/2026-12-03_length_cut/) にある。
 
 ## 何の論文か
 
