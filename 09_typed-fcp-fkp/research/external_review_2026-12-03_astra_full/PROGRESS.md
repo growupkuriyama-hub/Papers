@@ -15,8 +15,8 @@
 | S8 | 未着手 |
 | S9 | 未着手 |
 
-最終検討　Theorem C, L219–246
+最終検討　Theorem D, L248–264
 
-次　Theorem D
+次　Abstract と表
 
 最後の指摘　なし
