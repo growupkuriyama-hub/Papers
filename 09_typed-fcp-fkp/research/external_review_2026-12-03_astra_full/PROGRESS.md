@@ -15,8 +15,8 @@
 | S8 | 未着手 |
 | S9 | 未着手 |
 
-最終検討　Corollary 7.3, L1594–1614
+最終検討　Corollary 7.5, L1630–1655
 
-次　Corollary 7.5
+次　Proposition 7.6
 
 最後の指摘　Q07
