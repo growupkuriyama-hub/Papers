@@ -15,8 +15,8 @@
 | S8 | 未着手 |
 | S9 | 未着手 |
 
-最終検討　Corollary 7.5, L1630–1655
+最終検討　Proposition 7.6, L1657–1694
 
-次　Proposition 7.6
+次　Algorithm 3 原典と H_n 構成
 
 最後の指摘　Q07
