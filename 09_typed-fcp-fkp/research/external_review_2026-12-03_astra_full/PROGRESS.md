@@ -15,8 +15,8 @@
 | S8 | 未着手 |
 | S9 | 未着手 |
 
-最終検討　Theorem A, L160–168
+最終検討　Theorem B, L178–205
 
-次　Theorem B
+次　Theorem C
 
 最後の指摘　なし
