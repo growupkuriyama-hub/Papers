@@ -1,6 +1,6 @@
 # S0_setup
 
-固定版の英語 TeX・同版クラス・PDF を取得した。pdfinfo は A4・31頁。pdfLaTeX を実行したがホスト上の pdflatex.fmt がなく、文書の読み込み前に終了した。原稿のコンパイルエラーとは判定できない。既存 PDF のテキストとソースを照合する。
+固定版の英語 TeX・同版クラス・PDF を取得した。pdfinfo は A4・31頁。初回は pdflatex.fmt 欠落で失敗。ローカルで format、既設フォントの map と必要な PK を生成し、元の main.tex とクラスを変更せず pdfLaTeX を3回完走した。最終ログに undefined references、multiply defined labels、Overfull の該当なし。生成 PDF は31頁。配布 PDF 自体も取得時に31頁を確認した。
 
 | 序論 | 本文根拠 |
 |---|---|
