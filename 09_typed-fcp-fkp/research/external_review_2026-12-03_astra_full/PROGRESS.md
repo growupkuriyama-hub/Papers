@@ -15,8 +15,8 @@
 | S8 | 未着手 |
 | S9 | 未着手 |
 
-最終検討　Proposition 4.6, L761–786
+最終検討　Theorem 4.7, L788–821
 
-次　Theorem 4.7
+次　Proposition 4.8
 
-最後の指摘　Q03
+最後の指摘　Q04
