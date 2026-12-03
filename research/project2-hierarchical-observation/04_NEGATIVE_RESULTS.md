@@ -52,7 +52,7 @@
 *証明*：`s(a)` の index と period を `ι, ρ` とし、`p := ρ`、`M ≥ ι`、`N ≥ M + p + ι` をとる。
 
 - `D_1`：`x = a^M b^N a^N`、`y = a^{M+p} b^N a^{N−p}`。Parikh ベクトルが等しいので `c(x) = c(y)`。`s(x) = s(a)^M s(b)^N s(a)^N`、`s(y) = s(a)^{M+p} s(b)^N s(a)^{N−p}` で、`s(a)^{M+p} = s(a)^M`、`s(a)^{N−p} = s(a)^N`（`M, N−p ≥ ι`、`ρ | p`）より `s(x) = s(y)`。一方 `π(x) = (N−M, N)`、`π(y) = (N−M−p, N−p)`：`d` は等しく像は異なるので、補題 0 で衝突。
-- `L_if`：`x = a^M (pc)^N a^N`、`y = a^{M+p} (pc)^N a^{N−p}`（`a` = if、`c` = then）。同じ計算で `(c×s)(x) = (c×s)(y)`。共通文脈 `(a^N, (pc)^{M+N} p)` と、`y` だけを受理する文脈 `(a^{N−M−p}, (pc)^{2N−M−2p} p)` があり衝突する（`L_if` は「`a, c` を開き・閉じとする Dyck 条件」と局所条件の積で特徴付けられる。05 命題 P2 の補題）。∎
+- `L_if`：`x = a^M (pc)^N a^N`、`y = a^{M+p} (pc)^N a^{N−p}`（`a` = if、`c` = then）。同じ計算で `(c×s)(x) = (c×s)(y)`。共通文脈 `(a^N, (pc)^{M+N} p)` と、`y` だけを受理する文脈 `(a^{N−M−p}, (pc)^{N−p} p)`（`x` は `(pc)^N` の途中で then が if を上回る） があり衝突する（`L_if` は「`a, c` を開き・閉じとする Dyck 条件」と局所条件の積で特徴付けられる。05 命題 P2 の補題）。∎
 
 機械確認：`code/check_commutative_finite.py`（`0≤M≤4`、`1≤p≤3`、3 通りの `N`、計 45 例で、両言語とも共通文脈・分離文脈・Parikh の一致を確認）。
 
