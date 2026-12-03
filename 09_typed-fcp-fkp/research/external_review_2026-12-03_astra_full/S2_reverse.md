@@ -25,3 +25,11 @@ L808–815 では選んだ元の部分木の位置を保つ。以前に変更し
 (b) P_n∩Q_n は補助文字を含まないため x=a^{2^n} のみ、R_n∩R′_n={z=b^{2^n}}。特別文字 a_j は先頭のみ、k_j は末尾のみなので本文の共通文脈リストは完全。X_A X_C⊆V_n と xz∉V_n により少なくとも一方を排除。排除できる共通文脈は各側で一意、長さ 2^n。この議論は全 SPP に及ぶ。A と C の非主性は n に無関係。例えば a₁ と a₂ を区別する右側は r_n と r′_n、k₁ と k₂ を区別する左側は p_n と q_n。生成語は拡張性のため当該二元集合内に必要。
 
 (c) A をインライン化すれば C は z を含んでよく、両 a_j z が V_n に属する。各下位段の特定文脈の最大長は i=0 の n+1、それ以外は 0 または1。非終端一つ減。異なる文法でも閉包そのものの保存まで主張していない。
+
+9.2 は言語ごとの二つの最小値の問題。4.8(b) は文法固定なので否定解ではない。(c) の積は 2(4n+6)(n+1)。十分条件の二つの SPP は同じ新文法の上で相異なってよい。検算の独立実装では V_n の全出現から context/filler の二方向索引を作り、n=1,2,3 の 24,108,2712 語で上位4閉包、下位閉包、長い文脈の一意性を確認。主閉包の境界・空文脈は127個の小有限言語の listing grammar で別途試験（このテストは長い語の短縮の実証ではない）。その後、指定の二つの著者スクリプトを実行。前者は1367閉包中1184主、二元主41、失敗0。後者は n≤3 全て成功。出力の (I) が論文の (c)、(C) は別構成。
+
+### Q05 · GAP · main.tex L1784–1791
+
+最小値についての十分条件の量化と費用が定式化されていない。一つの大きな主核表示があるだけでは、より小さい非主表示の最適値を基準にできない。short kernels が何の多項式かも必要。
+
+修正案　Write P*=min P_K. It suffices that an optimal kernel presentation admits an equivalent G′ carrying a kernel SPP with P′_K≤p(P*) and a (possibly different) principal SPP, for one uniform polynomial p. Then min P_C≤2p(P*)². For the unchanged-grammar sentence qualify ‘a product-minimizing kernel presentation’.
