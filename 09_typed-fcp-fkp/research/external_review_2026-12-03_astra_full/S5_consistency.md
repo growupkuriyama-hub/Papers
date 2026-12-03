@@ -23,3 +23,7 @@
 normalized atoms と一語の二乗上界への橋渡しがない。原典の Theorem 8 はこの特定データを構成しない。商の最小代表は左右の順序に依存する。原典では E_i=Sub(T_i) なので w*_{n−1} は一般には入力語そのものではなくその因子。
 
 修正案　Give the two order cases: use u_n if unary-open is first, otherwise b₀=a, b_{i+1}=[b_i u_i], |b_i|=(i+1)², with the left-spine atoms. Justify minimality under the source order or cite the fixed normalized_expression_presentation proof explicitly. Write ‘a factor of a datum’ and specify the union D′∪{t}∪D″.
+
+8.1(a) は同型核規則を加えて弱型閉包を実現。(b) は型を粗くしても核の同質性を保ち3.5を往復できる。(c) は refinement grammar の各成分を細 fibre に交差し、SPP と strong で閉じる。weak FCP の単調性や真包含を結論していない。L1764–1767 は引用された無型での非包含からの正当な系で、削除した『細分化の真包含』の取り残しではない。A–D の全参照を点検し D は各所でタグを指す。TeX の ref/eqref の未定義 0。旧ラベル3種・appendix は 0。
+
+組織面では L347–356 は§4末の逆方向を予告しない（Q06参照）。ℓ,κ,ρ の役割は一貫する。3.4 は文脈長を定義するが文字 ℓ は L598 に置かず序論で導入。R,T は capture の単語、T_d は grammar frame、t_i は tag と learner の入力の両方、♯ は adjoined identity とタグ族の添字。いずれも局所的には区別できる。Algorithm 3 では s が morphism と terminal-block bound、Γ が端末字母と原典の演算集合を指し得るため、演算集合を Ω、ブロック長を b、字母を Γ と明記すると Q08 の条件を正確に書ける。§§5,6,7,8 の冒頭は内容どおり。
