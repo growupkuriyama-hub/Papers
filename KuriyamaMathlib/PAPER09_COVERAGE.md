@@ -76,3 +76,14 @@ Labels below are those of the IJFCS manuscript (main `4407a92` and later); they 
 Phase 96 also repaired the two elaboration errors of `Paper09/FlatFramePresentation` from CI #509 (build job of #511 SUCCESS).
 
 With phases 96–107, every numbered result of the IJFCS manuscript other than the cited fact:ky has a Lean declaration listed above or in the main table (earlier results under their JoLLI labels, see `09_typed-fcp-fkp/research/NUMBERING_2026-12-01.md`). Statement-level hypotheses were compared by hand for the IJFCS-new results; the learners and Kanazawa's Algorithm 3 keep the scope described in PAPER09_SOURCE_INTERFACES.md.
+
+## Phases 108–110 (2026-12-03): remaining parts of rem:Ln-sU and ex:flat
+
+| Manuscript label | Lean declaration(s) / audit | Status / remaining scope |
+|---|---|---|
+| ex:flat (iii) (Example 6.8(iii)) | terminalRule_exists; TerminalWitness.node_yield; TerminalWitness.mix; FlatDeletion.language_replace_b; zword_mem; flat_node_context_bound; flat_frame_production_lower_bound (typed, `obs a = obs b`) and its untyped form; flat_frame_total_length_squared (`4·2^n ≤ total²`) and its untyped form; flat_frame_real_root (Paper09/FlatFrameLowerBound, FlatFrameAudit) | Focused CI #527 SUCCESS, standard axioms only. Code = (production, position of b, length of the right outer context); `2^n ≤ (ℓ+1)·Σ|α|`. |
+| ex:flat (i), observer part | flatObs (s♭); flatObs_ideal; flatFrame_forces; flat_untyped_part; flatIdeal_language; flatIdeal_strong; flatIdeal_production_length; flatIdeal_frame_length; flat_ideal_presentation; generic allowed_production_length_bound, typedLiftSet_card (Paper09/FlatIdealPresentation, FlatIdealAudit) | Focused CI #527 SUCCESS, standard axioms only. Via Prop ideal (`ideal_frame_strong`, `ideal_language`, `ideal_eq_delete`). Explicit bound: productions `≤ 8(2n+4)(n+4)`, contexts `≤ 2(n+2)(n+3)`, total `≤ 18(n+4)²`; one context per nonterminal, of length `≤ n+2`. |
+| rem:Ln-sU (1) | closure_singleton_level; level_frame; markLnRules (lem:product with s_U); markLn_strong; markLn_strongFrame; markLn_presentation (Paper09/LnRefinements, LnRefinementsAudit) | Focused CI #527 SUCCESS. s_U-typed strong 1-FCP for L_n with contexts `unaryFrame (n-i)` of length `≤ 2n`; `≤ 3(n+1)` nonterminals, `ρ ≤ 4`, productions of total length `≤ 135(2n+1)`. |
+| rem:Ln-sU (2) | parityObs; parLnRules; parKernel (`u_i` / `[u_{i-1}u_{i-1}]`); parLn_strong; parLn_strongKernel; parLn_presentation | Focused CI #527 SUCCESS. Strong 1-FKP (typed by length mod 2) for L_n; `≤ 2(n+1)` nonterminals, `ρ ≤ 4`, productions of total length `≤ 40(2n+1)`, kernels of length `≤ 4n+1`. |
+
+With phases 108–110 the remaining claims of rem:Ln-sU and ex:flat are formalized; every theorem, lemma, proposition, corollary, remark and example of the IJFCS manuscript except the cited fact:ky has a Lean counterpart.

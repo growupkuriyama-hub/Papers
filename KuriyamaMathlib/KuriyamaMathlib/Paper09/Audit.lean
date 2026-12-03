@@ -1,3 +1,6 @@
+import KuriyamaMathlib.Paper09.LnRefinementsAudit
+import KuriyamaMathlib.Paper09.FlatIdealAudit
+import KuriyamaMathlib.Paper09.FlatFrameAudit
 import KuriyamaMathlib.Paper09.HnTotalAudit
 import KuriyamaMathlib.Paper09.NonPrincipalInlinedAudit
 import KuriyamaMathlib.Paper09.TaggedPresentationAudit

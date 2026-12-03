@@ -3320,3 +3320,7 @@ Phase 102: prop:nonprincipal(c) (Paper09/NonPrincipalInlined): pointer parsing, 
 ## 09 phases 106–107 (2026-12-02 JST)
 
 Phase 106/106b: rem:Hn-total exactly (kernel words 3·2^n+n²+2n−3, total 3·2^n+n²+30n−25) and the typed wrapper of cor:capture-total (Paper09/HnTotal); focused #522 SUCCESS. Phase 107: HnTotalAudit integrated into Paper09.Audit; coverage notes that every numbered result except the cited fact:ky now has a Lean declaration.
+
+## 09 phases 108–110 (2026-12-03 JST)
+
+Phase 108: ex:flat(iii) (Paper09/FlatFrameLowerBound): terminal witness at the lowest node containing the b of z_i, context bound via reachable frames, injective code, `4·2^n ≤ total²`. Phase 109: ex:flat(i) observer part (Paper09/FlatIdealPresentation): s♭, Prop ideal instance for the exact flat grammar, generic production-length bound for allowed refinements, total length `≤ 18(n+4)²`. Phase 110: rem:Ln-sU (Paper09/LnRefinements): s_U refinement of G_n with the strong 1-FCP (contexts `≤ 2n`) and the parity refinement with the strong 1-FKP (kernels `u_i`, `[u_{i-1}u_{i-1}]`), both of size O(n). Phase 110b repaired #524–#526 elaboration errors; focused #527 SUCCESS, standard axioms only. Audits integrated into Paper09.Audit (root CI pending at authoring).
