@@ -63,7 +63,7 @@ def segment(s):
     raise ValueError(s)
 
 
-def make_data(cond, rng, n_ax=15, rho=None, cx_decl=60):
+def make_data(cond, rng, n_ax=15, rho=None, cx_decl=60, obj_v2=False):
     S = []
     for _ in range(1000):
         n = rng.choice('sp'); S.append(sentence('DECL', simple(n, rng, False), n, rng))
@@ -78,9 +78,17 @@ def make_data(cond, rng, n_ax=15, rho=None, cx_decl=60):
         n = rng.choice('sp')
         kind = 'src' if i < n_ax else rng.choice(['pp', 'orc'])
         S.append(sentence('DECL', complex_np(n, kind, n, rng), n, rng))
-    for _ in range(60):
-        n, m = rng.choice('sp'), rng.choice('sp')
-        S.append(sentence('OBJ', complex_np(n, rng.choice(['pp', 'orc', 'src']), m, rng), n, rng))
+    if not obj_v2:
+        for _ in range(60):
+            n, m = rng.choice('sp'), rng.choice('sp')
+            S.append(sentence('OBJ', complex_np(n, rng.choice(['pp', 'orc', 'src']), m, rng), n, rng))
+    else:
+        for _ in range(40):
+            n, m = rng.choice('sp'), rng.choice('sp')
+            S.append(sentence('OBJ', complex_np(n, rng.choice(['pp', 'orc']), m, rng), n, rng))
+        for _ in range(max(1, n_ax // 10)):
+            n = rng.choice('sp')
+            S.append(sentence('OBJ', complex_np(n, 'src', n, rng), n, rng))
     nq = 6 if rho is None else int(round(rho * (cx_decl - n_ax) * 0.5))
     for _ in range(nq):
         n = rng.choice('sp'); S.append(sentence('Q', complex_np(n, rng.choice(['pp', 'orc']), n, rng), n, rng))
@@ -216,7 +224,7 @@ def evaluate(cond, seed, mode=None, oracle_num=False):
             chis = {g: chi for g in ('DECL', 'Q', 'EXIST')}
             chi0 = chi
             margin = best[len(ties)][0] - top[0] if len(best) > len(ties) else float('nan')
-            desc = f"chi={chi} (ties {len(ties)}, margin to next {margin:.2f} nats)"
+            desc = f"chi={chi} (ties {len(ties)}: {[t[1] for t in ties]}, margin to next {margin:.2f} nats)"
         else:
             res = fit(obs, 'split')
             chis = {g: res[g][0][1] for g in ('DECL', 'Q', 'EXIST')}
@@ -246,6 +254,16 @@ def evaluate(cond, seed, mode=None, oracle_num=False):
             else:
                 aux['C'] += 1
         extra = ''
+        if md == 'uniform' and len(ties) > 1:
+            alt = Counter()
+            for t in ties:
+                _, c = t1_cost(obs, t[1], ('DECL', 'Q', 'EXIST'), len(obs))
+                r = Counter()
+                for f, n, m in DA:
+                    p = predict_agr(c, 'DECL', val(featurize(f, lam), t[1]))
+                    r['head' if p == AGR[n] else ('nearest' if p == AGR[m] else 'tie')] += 1
+                alt[max(r, key=r.get)] += 1
+            extra = f"  [tied models by majority D_A prediction: {dict(alt)}]"
         if md == 'split':
             alt = Counter()
             for chi in best_decl:
@@ -260,20 +278,26 @@ def evaluate(cond, seed, mode=None, oracle_num=False):
     return out
 
 
-def threshold(seed):
+def threshold(seed, obj_v2=False):
     rows = []
     for rho in (0.05, 0.14, 0.4):
         for n_ax in (5, 15, 40, 100, 300):
             picks = Counter()
             for r in range(5):
                 rng = random.Random(seed + 100 * r)
-                S = make_data('C2', rng, n_ax=n_ax, rho=rho, cx_decl=400 + n_ax)
+                S = make_data('C2', rng, n_ax=n_ax, rho=rho, cx_decl=400 + n_ax, obj_v2=obj_v2)
                 raw = [segment(s) for s in S]
                 lam = learn_number(raw)
                 obs = [(g, a, featurize(f, lam)) for g, a, f in raw]
                 n = len(obs)
                 best = min(SUBSETS, key=lambda chi: t2_cost(obs, chi, n)[0])
                 picks['C (ax in chi)' if 'ax' in best else 'H (ax not in chi)'] += 1
+                if obj_v2 and r == 0:
+                    base = tuple(k for k in best if k != 'ax')
+                    withax = tuple(sorted(set(base) | {'ax'}, key=FEATS.index))
+                    d_nll = None
+                    cb, _ = t2_cost(obs, base, n); ca, _ = t2_cost(obs, withax, n)
+                    picks['dcost(with ax - without), seed0'] = round(ca - cb, 1)
             lam_exp = n_ax * rho * 0.5
             rows.append((rho, n_ax, lam_exp, dict(picks)))
     return rows
@@ -289,4 +313,8 @@ if __name__ == '__main__':
     print("C7 oracle: D_A head 200/200, D_Q H 200/200 by construction")
     print("\nThreshold experiment (T2 only; lambda = expected Q-frame observations of Agr-containing subjects under the merged class)")
     for rho, n_ax, lam_exp, picks in threshold(seed):
+        print(f"  rho={rho:<5} n_ax={n_ax:<4} lambda={lam_exp:6.2f}  {picks}")
+    print("\nThreshold experiment v2 (EXPLORATORY, added after v1: OBJ counts of Agr-containing fillers scaled with n_ax")
+    print("so that only the Q-frame absence distinguishes them; dcost < 0 means the split (C) is cheaper)")
+    for rho, n_ax, lam_exp, picks in threshold(seed, obj_v2=True):
         print(f"  rho={rho:<5} n_ax={n_ax:<4} lambda={lam_exp:6.2f}  {picks}")
