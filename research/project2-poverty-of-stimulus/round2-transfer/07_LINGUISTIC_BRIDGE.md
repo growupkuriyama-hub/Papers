@@ -16,8 +16,8 @@
 ## 2. 第二の検証対象：補文と等位接続を含む極性疑問文（独立の予測）
 
 定理 A は、主語範疇を**文頭の分布だけ**から作る学習者に、次の特有の誤りを予測する。
-- **E 型（補文の枠）**：The boy can say that the girl can swim → *Can the boy can say that the girl swim?（補文の助動詞を前置し、主節の助動詞を残す）
-- **K 型（等位の枠）**：文末の分布だけで範疇を作る学習者は *Can the girl and the dog can swim swim? のような列を許す。
+- **E 型（補文の外装）**：The boy can say that the girl can swim → *Can the boy can say that the girl swim?（補文の助動詞を前置し、主節の助動詞を残す）
+- **K 型（等位の外装）**：文末の分布だけで範疇を作る学習者は *Can the girl and the dog can swim swim? のような列を許す。
 
 これらは線形規則の誤り（*Is the boy who smiling can swim?）とも、前回の制限 C（複雑主語の疑問文を作らない）とも異なる第三・第四の誤りの型である。子どもの発話にこれらが出るかは**未調査**。
 
@@ -35,7 +35,7 @@
 | 学習者の型 | 条件 I | 条件 F | 条件 IF | 条件 T |
 |---|---|---|---|---|
 | ∀ 合成（概念閉包） | H 受理、E も受理 | H 受理、K も受理 | H のみ | H のみ |
-| ∃ 合成（代入） | H、E | H、K | H、E、K（最も悪い） | H、（枠の有無による） |
+| ∃ 合成（代入） | H、E | H、K | H、E、K（最も悪い） | H、（外装の有無による） |
 | 共有なし（構文ごと） | 一般化しない | 一般化しない | 一般化しない | 一般化しない |
 | 線形バイアス | L | L | L | L |
 

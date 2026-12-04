@@ -10,9 +10,9 @@ Learners (all compute an estimate of the subject category used by the question r
   MQ_<shape>     : concept learner with membership queries. Take the observed contexts of the
                    simple NPs (all of them) restricted to the shape; accept u iff l u r is in L
                    for all those contexts (Earley oracle). Candidate pool includes held-out
-                   material: the unseen noun 'dog', deeper centre embedding, and frame strings.
+                   material: the unseen noun 'dog', deeper centre embedding, and wrapper strings.
 Metrics per learner: number of accepted complex NPs, accepted non-NPs by type (E: complement
-frame, K: coordination frame, OTHER).  Seeds 1..3; sample sizes 100..3000 sentences.
+wrapper, K: coordination wrapper, OTHER).  Seeds 1..3; sample sizes 100..3000 sentences.
 """
 import random
 import sys
@@ -151,8 +151,8 @@ HELDOUT = {
     tuple('the dog'.split()), tuple('the dog who can swim'.split()),
     tuple('the dog who the girl who the boy can see can see'.split()),
     tuple('the dog who can say that the girl can swim'.split()),
-    tuple('the boy can say that the dog'.split()),          # E frame
-    tuple('the dog and the girl can swim'.split()),         # K frame
+    tuple('the boy can say that the dog'.split()),          # E wrapper
+    tuple('the dog and the girl can swim'.split()),         # K wrapper
     tuple('the dog who'.split()),                           # linear-analysis piece
 }
 

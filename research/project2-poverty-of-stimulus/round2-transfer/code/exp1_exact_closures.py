@@ -8,8 +8,8 @@ so every membership test l u r in L is decided exactly.
 Shapes: INIT (l = empty), FIN (r = empty), INT (both nonempty); sub-shapes of INT:
  SUBJ_INT (r starts with an Aux: embedded/relative-clause subject positions),
  OBJ_INT  (l ends with a transitive verb, r nonempty).
-Reports Cl_C \ X classified as: E (complement frame "...Vc that" + NP),
-K (coordination frame "NP and S..."), OTHER; and X \ Cl_C (missing NPs).
+Reports Cl_C \ X classified as: E (complement wrapper "...Vc that" + NP),
+K (coordination wrapper "NP and S..."), OTHER; and X \ Cl_C (missing NPs).
 Also: the pooled closure Cl_{INIT u FIN}, the target-only closure (question contexts with
 only simple-subject questions observed), and the POSS / LDX variants.
 """
