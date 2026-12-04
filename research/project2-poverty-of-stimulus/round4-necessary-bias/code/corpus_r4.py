@@ -133,7 +133,9 @@ def main(silver_dir):
             role = meta.get('speaker_role', '?')
             if role == 'Target_Child':
                 try:
-                    last_age = round(float(meta.get('speaker_age')), 2)
+                    _a = float(meta.get('speaker_age'))
+                    if _a == _a:          # bug fix after first run: skip 'nan' ages
+                        last_age = round(_a, 2)
                 except (TypeError, ValueError):
                     pass
             if sid in seen:
@@ -191,6 +193,24 @@ def main(silver_dir):
                             vn = vnum(V, xp)
                             keyset.append(f'{ctype}_MM')
                             keyset.append(f'{ctype}_MM_agree_{"head" if vn == nh else ("local" if vn == nl else "unk")}')
+                    # v2 (EXPLORATORY, added after the first run showed that most v1 DECL_MM hits are
+                    # pre-head compounds/possessives, where the noun nearest the verb IS the head):
+                    # MM_POST = a mismatching noun AFTER the head (head-vs-nearest diagnostic configuration);
+                    # MM_PRE  = only pre-head mismatching nouns (refutes 'agree with the first noun').
+                    post = [u for u in locs if u['id'] > S['id']]
+                    xp = V.get('xpos', '')
+                    dist = V['form'].lower() in DIST or (V['upos'] == 'VERB' and xp in ('VBZ', 'VBP'))
+                    if dist and post:
+                        lp = max(post, key=lambda u: u['id'])
+                        if feats(lp).get('Number') != nh:
+                            vn = vnum(V, xp)
+                            keyset.append(f'{ctype}_MMPOST')
+                            keyset.append(f'{ctype}_MMPOST_agree_{"head" if vn == nh else ("local" if vn == feats(lp).get("Number") else "unk")}')
+                    pre = [u for u in sub if u['upos'] == 'NOUN' and u['id'] < S['id'] and feats(u).get('Number') not in (None, nh)]
+                    if dist and pre and not post:
+                        vn = vnum(V, xp)
+                        keyset.append(f'{ctype}_MMPRE')
+                        keyset.append(f'{ctype}_MMPRE_agree_{"head" if vn == nh else "other"}')
             if ctype == 'POLAR':
                 if a.get('pre_advcl_notag'):
                     keyset.append('POLAR_PRE_ADVCL_NOTAG')
@@ -302,12 +322,16 @@ if __name__ == '__main__':
     print("\n[A3] agreement mismatch with number-distinctive verb")
     for ct in ('DECL', 'POLAR', 'WHQ', 'EXIST'):
         print(f"  {ct:6s} MM {c[ct + '_MM']:5d}   agree head {c[ct + '_MM_agree_head']:5d}  local {c[ct + '_MM_agree_local']:4d}  unk {c[ct + '_MM_agree_unk']:4d}")
+    print("\n[A3v2, exploratory] mismatching noun after the head (MMPOST) / only before the head (MMPRE)")
+    for ct in ('DECL', 'POLAR', 'WHQ', 'EXIST'):
+        print(f"  {ct:6s} MMPOST {c[ct + '_MMPOST']:5d} (head {c[ct + '_MMPOST_agree_head']}, local {c[ct + '_MMPOST_agree_local']}, unk {c[ct + '_MMPOST_agree_unk']})"
+              f"   MMPRE {c[ct + '_MMPRE']:5d} (head {c[ct + '_MMPRE_agree_head']}, other {c[ct + '_MMPRE_agree_other']})")
     print("\n[A4] Round 3 corrections")
     print("  POLAR PRE_ADVCL_NOTAG:", c['POLAR_PRE_ADVCL_NOTAG'], " of which also comp-v7:", c['POLAR_PRE_ADVCL_AND_COMP'])
     print("  all-Q PRE_ADVCL_NOTAG:", c['Q_PRE_ADVCL_NOTAG'], " of which also comp-v7:", c['Q_PRE_ADVCL_AND_COMP'],
           " all-Q comp-v7 (simple/pron subj):", c['Q_COMP_V7'], " POLAR comp-v7 (simple/pron):", c['POLAR_COMP_V7'])
     print("\n[A5] cumulative counts by approximate child age (months, 12-month bins)")
-    keys = ['POLAR', 'DECL', 'POLAR_CX_NOAUX', 'POLAR_CX_AUX', 'DECL_CX_AUX', 'DECL_MM', 'POLAR_MM', 'WHQ_MM', 'EXIST_MM',
+    keys = ['POLAR', 'DECL', 'POLAR_CX_NOAUX', 'POLAR_CX_AUX', 'DECL_CX_AUX', 'DECL_MMPOST', 'POLAR_MMPOST', 'WHQ_MMPOST', 'EXIST_MMPOST',
             'POLAR_PRE_ADVCL_NOTAG', 'POLAR_COMP_V7']
     cum = Counter()
     bins = sorted([b for b in r['age'] if b != 'NA']) + (['NA'] if 'NA' in r['age'] else [])
@@ -317,7 +341,7 @@ if __name__ == '__main__':
         print(f"  <{b if b == 'NA' else b + 12:>4}" + " ".join(f"{cum[k]:14d}" for k in keys))
     print("\n== manual audit samples (seed 20261204)")
     rng = random.Random(20261204)
-    for k in ('POLAR_CX_NOAUX', 'POLAR_CX_AUX', 'POLAR_MM', 'WHQ_MM', 'DECL_MM', 'EXIST_MM', 'POLAR_PRE_ADVCL_NOTAG'):
+    for k in ('POLAR_CX_NOAUX', 'POLAR_CX_AUX', 'DECL_CX_AUX', 'POLAR_MMPOST', 'WHQ_MMPOST', 'DECL_MMPOST', 'EXIST_MMPOST', 'DECL_MMPRE', 'POLAR_PRE_ADVCL_NOTAG'):
         xs = r['ex'][k]
         print(f"-- {k} (n={len(xs)})")
         for i, s in enumerate(rng.sample(xs, min(40, len(xs)))):
