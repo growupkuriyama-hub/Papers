@@ -1,6 +1,6 @@
 # 09 — 実験結果（実行したものだけ）
 
-**最終再実行**（2026-12-05 JST、Python 3.13.18）: 全 9 スクリプトを再実行し、`code/out/*.json` 8 ファイルの SHA-256 が再実行前と**完全一致**（`code/out/SHA256SUMS.txt`）。stdout のみのスクリプト（r2_processors_contig, r2_production_stack は JSON も出力）は数値を目視照合。
+**最終再実行**（2026-12-05 JST、Python 3.13.18）: 全 9 スクリプトを再実行し、`code/out/*.json` 8 ファイルの SHA-256 が再実行前と**完全一致**（`code/out/SHA256SUMS.txt`）。`r2_production_stack.py` は JSON を出力しない（stdout のみ）ので、その数値は再実行の stdout を目視照合した（一致）。
 
 ## R2-A1（`r2_a1_cost.py 8 10`）
 - 全順列 n ≤ 8: 区間 DP と分解木公式の不一致 0、非分離順列は両者とも ∞/非分離で一致（n=8 で 31,762 個）。n ≤ 7 は全括弧付け総当たりとも不一致 0。
