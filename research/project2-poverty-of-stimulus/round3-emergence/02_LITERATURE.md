@@ -41,9 +41,9 @@
 
 ## 4. ニューラルモデルの比較研究（今回の二分法と同じ形の実験結果）
 
-- McCoy, Frank, Linzen (2020) "Does syntax need to grow on trees? Sources of hierarchical inductive bias in sequence-to-sequence networks", *TACL* 8:125–140, doi:10.1162/tacl_a_00304 [書誌・要旨確認]。<cite index="22-1">For both tasks, the training set is consistent with a generalization based on hierarchical structure and a generalization based on linear order.</cite> 要旨によれば、木構造のモデルだけが一貫して階層的な汎化をした。
+- McCoy, Frank, Linzen (2020) "Does syntax need to grow on trees? Sources of hierarchical inductive bias in sequence-to-sequence networks", *TACL* 8:125–140, doi:10.1162/tacl_a_00304 [書誌・要旨確認]。要旨によれば、疑問文形成と時制の再屈折の二課題で、訓練データは階層的な汎化とも線形の汎化とも整合するように作られており、調べたアーキテクチャの要因のうち一貫して階層的な汎化をもたらしたのは木構造のモデルだけだった。
   **今回との関係**：定理 D1/D2 は「訓練データが同じでも、原始操作（支配か線形か）で汎化が分かれる」ことを、小さな規則言語で**証明**したもの。McCoy らの実験結果の形式的な対応物で、さらにどの訓練データ（(a) と (b)）が分岐の前提かを特定している。
-- Yedetore, Linzen, Frank, McCoy (2023) "How poor is the stimulus? Evaluating hierarchical generalization in neural networks trained on child-directed speech", *ACL 2023* 9370–9393, doi:10.18653/v1/2023.acl-long.521 [書誌・要旨確認]。CHILDES で訓練した LSTM・Transformer は、<cite index="16-1">both model types generalize in a way more consistent with an incorrect linear rule than the correct hierarchical rule.</cite>
+- Yedetore, Linzen, Frank, McCoy (2023) "How poor is the stimulus? Evaluating hierarchical generalization in neural networks trained on child-directed speech", *ACL 2023* 9370–9393, doi:10.18653/v1/2023.acl-long.521 [書誌・要旨確認]。要旨によれば、CHILDES の子ども向け発話で訓練した LSTM と Transformer は、表層統計はよく捉えたが、極性疑問の汎化は正しい階層規則より誤った線形規則に近かった。
   **今回との関係**：定理 D2 は、構造感受的だが線形の指定しか持たない学習者が「線形型の誤り」を出すことを予測する。Yedetore らの結果はこの予測と整合する（ただしニューラルモデルの表現は DSL_seq と同じではない）。
 
 ## 5. データ資源
