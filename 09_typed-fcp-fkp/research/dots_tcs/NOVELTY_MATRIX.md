@@ -16,3 +16,5 @@ Paper 01: fixed-typing positive-data identification; its theorem and doubled-wor
 | R2-PERSIST | Original KY2021 m=1, guarded EXREG KY2023, and explicitly configured Yoshinaka 2015 rank-one string variant | A subject-specific lower transfer versus their qualitative convergence and per-stage polynomial claims; no broader priority assertion. |
 
 | R2-RANDOM | Same learner inputs; arbitrary witness separation 4 vs 2^n, random folded success with O(log(1/δ)) distinct positives, and high-probability Dual post-reset backlog 2^((1−η)n) | No use of Paper #1 or its metrics. Upper combines classical live cover with four high-mass carrier groups; lower uses independent activation and test-carrier priorities. The random-order separation is a priority-check target, not a claim that random-order grammar inference itself is new. |
+
+- R3-Y2011 CHECKED-LOCAL. Audited the supplied primary source, printed pp. 429–440. Lemma 7 already proves fixed-pool all-bad-rule refutation counting; §5 already draws the residual analogy. The binary-CNF Algorithm 2 is not KY2017's rank-one terminal-block learner. No direct implication for the matched-access or post-reset separation was found.

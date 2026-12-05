@@ -18,3 +18,5 @@
 - [ ] R3: investigate comparably nonuniform text and transfer to other label validation policies; avoid universal learner claims.
 
 - Audit Yoshinaka 2011, then rederive the Dual gate, verify folded completeness, and check the near-uniform extension.
+
+- Recheck KY2017 gate and quantifiers, then audit and strengthen near-uniform sampling.

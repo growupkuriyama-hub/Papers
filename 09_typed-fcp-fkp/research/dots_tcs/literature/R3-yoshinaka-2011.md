@@ -1,0 +1,13 @@
+# Yoshinaka 2011 primary-source novelty audit
+
+Source: Ryo Yoshinaka, *Towards Dual Approaches for Learning Context-Free Grammars Based on Syntactic Concept Lattices*, DLT 2011, LNCS 6795, pp. 429–440, [publisher record](https://link.springer.com/chapter/10.1007/978-3-642-22321-1_37). Read all 12 supplied pages; technical comparison focuses on original pp. 431 and 435–439. The attachment is not redistributed.
+
+| Item | Same or already explicit | Difference / direct implication for 09 |
+|---|---|---|
+| p. 431, presentation model | Arbitrary complete positive text, ordinary Boolean MQs, CFG outputs; uniform learner; enumeration with MQ already noted | Identification requires eventual grammar equality there. 09 measures when every later language is semantically exact, with a finite set sufficient regardless of all interleavings, not grammar syntax stabilization or finite termination. |
+| pp. 435–437, primal Alg. 1, Lemmas 1–4, Thm. 1 | Galois-polar rule tests, frozen kernel pool expanded when accumulated positives are not all parsed by previous hypothesis, growing contexts; fixed-pool one context per bad rule and kernel seed of at most k times target nonterminal count; polynomial update in accumulated data size | Counts suppressing contexts in terms of the already exposed candidate pool; no target-size order-robust witness bound follows. Not a matched-resource separation. |
+| pp. 437–438, dual Alg. 2, Lemmas 5–8, Thm. 2 | Context pool frozen until D is not a subset of previous hypothesis; substrings grow; wrong binary rule witnessed by one pair of strings; at most twice the cube of the number of labels for all-rule soundness at fixed pool; context seed gives completeness | Binary CNF recipe differs from KY2017 rank-one terminal-block tuple learner. Converting a rank-one presentation to CNF does not transfer same-algorithm lower bounds; auxiliary nonterminals need not have singleton context quotients. No reset-spacing/random bound or witness-vs-witness exponential separation follows. |
+| pp. 438–439, §4.3, §5 | Primal/dual asymmetry for maximal bicliques and explicit analogy between singleton contexts and RFSA residuals | Residual viewpoint not novel. Analogy is not a fixed reversible folding with a live-prefix cover, or a matched-access finite-word separation. |
+| Examples, pp. 433–434 | Expressive separations for kernel/context properties | Different question from two algorithms on a common class under equal observation rights. |
+
+Qualification: lemma 7 is a syntactic all-rules-correct sufficient condition, not a lower bound on semantic evidence. New structural work must go beyond one test tuple per rule. The original source does not supply our specific claims; this is not a global priority certification.

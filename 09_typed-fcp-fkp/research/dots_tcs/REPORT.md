@@ -12,3 +12,5 @@
 Tests: exact finite DFA equivalence for n=2–8, on generic live covers/supersets and four selections per n; mathematical proof, not experiments, establishes the asymptotic claims. See the [four-cover log](experiments/r2-four-cover-check.md), [fallback proof](proofs/R2-C-sparse-and-recovery.md), [matched random proof](proofs/R2-A-C-four-carrier-cover.md), and [build record](reviews/build-r2.md).
 
 - R3-RESTART. Confirmed nominated R2 HEAD and received both Round 3 attachments. Proceeding with the 2011 primary-source audit; do not redistribute the PDF.
+
+- R3-Y2011 CHECKED-LOCAL. Audited the supplied primary source, printed pp. 429–440. Lemma 7 already proves fixed-pool all-bad-rule refutation counting; §5 already draws the residual analogy. The binary-CNF Algorithm 2 is not KY2017's rank-one terminal-block learner. No direct implication for the matched-access or post-reset separation was found.

@@ -1,7 +1,7 @@
 # Progress
 
-R3-RESTART. Confirmed nominated R2 HEAD and received both Round 3 attachments. Proceeding with the 2011 primary-source audit; do not redistribute the PDF.
+R3-Y2011 CHECKED-LOCAL. Audited the supplied primary source, printed pp. 429–440. Lemma 7 already proves fixed-pool all-bad-rule refutation counting; §5 already draws the residual analogy. The binary-CNF Algorithm 2 is not KY2017's rank-one terminal-block learner. No direct implication for the matched-access or post-reset separation was found.
 
-Previous HEAD: `5a1a24866b5da3efd0d094692adbc527b6d4c99d`. English TeX/PDF unchanged.
+Previous HEAD: `4fb39264ef7040e5ef714e263a5dcd709c88b851`. English TeX/PDF unchanged.
 
-Next: Audit Yoshinaka 2011, then rederive the Dual gate, verify folded completeness, and check the near-uniform extension.
+Next: Recheck KY2017 gate and quantifiers, then audit and strengthen near-uniform sampling.
