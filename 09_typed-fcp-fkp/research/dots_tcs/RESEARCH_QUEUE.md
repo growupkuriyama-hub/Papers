@@ -8,3 +8,7 @@
 - [ ] Stage 3: concentrate on strongest mathematically justified candidate.
 - [x] Stage 4: integrate proofs and attribute the fixed-pool argument to its precursor.
 - [ ] Stage 5–6: compile latest source, continue 2011 and later source audit.
+
+- [ ] R2/A: prove folding/observation-table protocol separation and its matched-access bounds.
+- [ ] R2/C: formalize sparse activation and distinguish it from simultaneous backlog.
+- [ ] R2/B,D: characterize order-independent witnesses via finite activation/refutation certificates; verify limits introduced by old pools.

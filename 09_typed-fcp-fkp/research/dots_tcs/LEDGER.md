@@ -34,3 +34,6 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | P3-FIXED-START | NO-GO | [Unit-rule simulation](attempts/P3-fixed-start-no-go.md): restricting to one start with the same test does not solve semantic lower family. |
 
 | BUILD-2026-12-05 | VERIFIED-BUILD | [Build report](reviews/build-2026-12-05.md); final TeX matched remote blob; 33-page English PDF. |
+
+| A-FOLD | PROOF-DRAFT | [Fixed encoding + live-state tables](attempts/A-folded-observation-tables.md); protocol separation, not a novelty claim for DFA tables. |
+| C-SPARSE | PROOF-DRAFT | [Sparse activations and fixed-pool barrier](attempts/C-sparse-activations.md); distinguishes witness failures from simultaneous local workload. |
