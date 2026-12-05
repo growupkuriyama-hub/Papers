@@ -1,5 +1,5 @@
 # Progress
 
-R5-LINEAR-TRIPLES. Literal Dual_{1,1} unweighted MIN-ROBUST is NP-complete on explicitly listed linear tripartite length-three languages, via a self-contained five-edge per triple gadget from ordinary 3DM. Crucial structural identity: every output is exactly the target restricted to observed letters, even when its sample is stale. Parallel derivation checked locally and saved, not external review. Prior verified HEAD `aacc35fc570304719896d190a65fbd64a428518c`. No TeX/PDF changes yet. R5 product-weighted and role-profile results remain available.
+R5-BOUNDED-ACTIVATION. For homogeneous finite targets at width one, any-rank unsoundness is activated by at most (r+1)(2ell−1) positives. A polynomial saturated test family follows when ell and rank are fixed and W contains a forced reset marker. Prior verified HEAD `d75784fe870e745d7dc705ac5ec16d4940db32fd`. This is separate from exposure-only NP-completeness and not an exactness theorem. TeX/PDF still R4-synchronized.
 
-Next: exhaust small linear triple cases, independently test gadget cover; check refinements from R4 probability and trace audits. Integrate proof only after checking. Open: coNP-hardness of general verify, Sigma_2^P-hardness of general minimum, fixed alphabet.
+Next: save separate audits and finite checks, then include the unweighted theorem and homogeneous bounded activation in English. General coNP/Sigma_2-hardness, fixed alphabet unresolved.
