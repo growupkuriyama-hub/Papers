@@ -27,7 +27,7 @@
 | C3 | **Theorem C**：任意の set-driven（両方に特徴標本）で b_n ∈ K、任意の TxtEx learner の locking sequence に b_n | proved | Thm 5.3 | E4（例示） | 論法 K（02-v3 rare-type）、族は P | ✔ |
 | C4 | 同 carrier・同署名の分離（⊕ 多項式、∧ 指数） | proved | Cor 5.4 | — | P | ✔ |
 | O1 | 他の非 affine 2 元 observer での学習データ下界 | unattempted/open | — | — | ? | Open Problem 7.1 |
-| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | open（問題として本文に明記） | 06 | — | ? | Open 7.1(a) |
+| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | **refuted（否定的に解決）**：marker 族で指数下界 | Lem 5.7, 5.8, Thm 5.9 | exp_marker（n≤4 全列挙） | P | ✔ |
 | O2' | Σ={a,b,f} での素朴な2構成（f(x,a) パディング、b 葉深さ n）は h_∧-代入可能でない | proved（明示的証拠） | Rem 5.6 | exp_round1b、手計算 | — | ✔ |
 | O3 | 一般有限代数の P/E 分類、非線形群項 | open | — | E2d（情報のみ） | ? | Open 7.2 |
 | O4 | Σ 文法への移送 | open | 06 表 | — | ? | Open 7.3 |
@@ -38,3 +38,13 @@
 
 ## Round 1b 追記（2026-12-05 22:30 JST）
 - Prop 3.8（tightness）、Example 4.7（L_1 の作業例）、Remark 5.6（unary 記号の役割）、表1（結果のまとめ）を追加。Theorem D の番号は 3.8 → 3.9 に移動。
+
+## Round 1c 追記（2026-12-05 23:00 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| C5 | marker 族 M_n（Σ'={a,b,f}）：文法 O(n)、θ=4n−1、β_n（2^{n+2}−3）が唯一の値1 | proved | Lem 5.7 | exp_marker | — | ✔ |
+| C6 | M_n は型なしで代入可能（役割の一意性）、M_n^- ∈ 𝒞_{h∧}、M_n^- ∉ 𝒞_{h⊕}（n≥2） | proved | Lem 5.8 | exp_marker | — | ✔ |
+| C7 | **Theorem 5.9**：{a,b,f} 上の h_∧ で学習者一般の指数下界 | proved | Thm 5.9 | — | P | ✔ |
+| C8 | Prop 3.1 の AND/XOR は学習データでも分離（Cor 5.10） | proved | Cor 5.10 | — | P | ✔ |
+| O1' | 他の非 affine 2 元演算の学習データ下界（marker 補題の一般化） | open | — | — | ? | Open 7.1 |
+本文の番号：Remark 5.6（直接の代用は失敗）、Lemma 5.7, 5.8、Theorem 5.9、Corollary 5.10。Open Problem 7.1 を更新（旧 (a) は解決、(b) を一般化した形に）。

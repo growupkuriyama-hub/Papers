@@ -28,3 +28,7 @@
 - Σ'={a,b,f}、h_∧ でも学習者一般の指数下界が成立する族を発見：L_0={b}、L_k={f(f(u,v),b) : u,v∈L_{k−1}} ∪ {f(u,a) : u∈L_{k−1}}。
 - 役割（level-k / inner-k / marker a / marker b）が文脈から一意に決まるので L_n は型なしで代入可能。β_n（サイズ 2^{n+2}−3）が唯一の値1の木。θ = 4n−1。
 - 計算確認（tools/exp_marker.py）：n≤4 全列挙で代入可能性、L_n^- ∉ 𝒞_{h⊕}（n≥2）、学習器による再構成、n≤12 で θ・τ の閉形式。
+
+## 2026-12-05 23:00 JST — Round 1c 完了
+- 本文 §5.2（Remark 5.6, Lemma 5.7, 5.8, Theorem 5.9, Corollary 5.10）、表・要旨・導入・関連研究・Open Problem 7.1 を更新。14 頁、警告なし。
+- 次：一般 marker 補題（2 元 observer の学習データ二分法）。

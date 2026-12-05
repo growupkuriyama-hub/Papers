@@ -22,3 +22,8 @@
 - ユーザー指示により main へ push（5650967 → 451fb66、fast-forward）。研究ブランチも同 SHA で push。
 - 執筆：結果のまとめ表（表1）、Theorem A の μ 依存の必要性（Prop 3.8、巡回群の族で τ = μ = mq）、学習器の作業例（Example 4.7）、unary 記号 g の役割（Remark 5.6：{a,b,f} での素朴な2構成が代入可能性を壊す明示的証拠）、Open Problem 7.1 を (a) 署名依存性 (b) 一般非 affine に精密化、関連研究に Fernau / López et al. / Besombes–Marion を追加。
 - 12頁、警告なしでビルド。計算確認は research/round1/tools/exp_round1b.py。
+
+## 2026-12-05 23:00 — Round 1c
+- Open Problem（unary パディングなしの署名 {a,b,f} での h_∧ のデータ量）を否定的に解決：marker 族 M_n で学習者一般の指数下界（Thm 5.9）。M_n は型なしで代入可能（役割の一意性、Lemma 5.8）。
+- これにより Prop 3.1 の AND/XOR が同じ署名で学習データでも分離（Cor 5.10）。
+- 原稿 14 頁、警告なし。Open Problem 7.1 を「一般 marker 補題による 2 元データ二分法」に更新。

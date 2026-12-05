@@ -1,8 +1,8 @@
-# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1b 更新)
+# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1c 更新)
 
-統合版。研究ノート全文（00–09, THEOREM_LEDGER, VERIFICATION）、実験の所在、改訂原稿 main.tex の全 LaTeX ソース。
+統合版。研究ノート全文（00–09, THEOREM_LEDGER, VERIFICATION）、改訂原稿 main.tex の全 LaTeX ソース、実験出力。
 
-- main: 5650967 → 451fb66（Round 1）→ Round 1b のコミット（本ファイルを含む）
+- main 履歴: 5650967 → 451fb66（Round 1）→ 5008aa0（1b）→ Round 1c（本ファイルを含むコミット）
 - 実験コード: research/round1/tools/
 
 
@@ -34,6 +34,15 @@
 - push 権限が付与され、main を 451fb66 に fast-forward、研究ブランチも push（ls-remote で一致を確認）。
 - 原稿に Prop 3.8 / Example 4.7 / Remark 5.6 / 表1 を追加、Open Problem 7.1 を精密化。12頁、警告なし。
 - 次：Open Problem 7.1(a)（Σ={a,b,f}、h_∧ のデータ量）の研究。
+
+## 2026-12-05 22:45 JST — Open Problem 7.1(a) を否定的に解決（証明は本文へ統合中）
+- Σ'={a,b,f}、h_∧ でも学習者一般の指数下界が成立する族を発見：L_0={b}、L_k={f(f(u,v),b) : u,v∈L_{k−1}} ∪ {f(u,a) : u∈L_{k−1}}。
+- 役割（level-k / inner-k / marker a / marker b）が文脈から一意に決まるので L_n は型なしで代入可能。β_n（サイズ 2^{n+2}−3）が唯一の値1の木。θ = 4n−1。
+- 計算確認（tools/exp_marker.py）：n≤4 全列挙で代入可能性、L_n^- ∉ 𝒞_{h⊕}（n≥2）、学習器による再構成、n≤12 で θ・τ の閉形式。
+
+## 2026-12-05 23:00 JST — Round 1c 完了
+- 本文 §5.2（Remark 5.6, Lemma 5.7, 5.8, Theorem 5.9, Corollary 5.10）、表・要旨・導入・関連研究・Open Problem 7.1 を更新。14 頁、警告なし。
+- 次：一般 marker 補題（2 元 observer の学習データ二分法）。
 
 ---
 
@@ -312,6 +321,17 @@ L_n^- ∉ 𝒞_{h_⊕}（n ≥ 2）：t = b_{n−1}、u = g^{n−1}(a)、h_⊕(t
 - 他の 7 個の非 affine 二項演算について、学習データ下界（代表長でなく）を一般 signature で示すこと。ガジェットが文脈を共有して代入可能性を壊す可能性があり、本ラウンドでは未証明。
 - 学習時間の下界、標本個数の下界、DAG 入力。
 
+
+## Round 1c（2026-12-05 23:00 JST）：unary 記号なしでの下界（本文 §5.2）
+- Σ' = {a,b,f}、h_∧（a↦0, b↦1, f=∧）。M_0 = {b}、I_k = {f(u,v) : u,v ∈ M_{k−1}}、M_k = {f(x,b) : x ∈ I_k} ∪ {f(u,a) : u ∈ M_{k−1}}。β_k = f(f(β_{k−1},β_{k−1}),b)、|β_k| = 2^{k+2}−3。
+- 鍵（Lemma 5.8）：{a}, M_k, I_k が互いに素なので、妥当な文脈の穴の「役割」（lev_k / inn_k / mrk_a / mrk_b）が根からの走査で一意に決まり、c[s] ∈ M_n ⇔ s ∈ F(役割)。各木の役割集合は {lev_0, mrk_b}（b）、{mrk_a}（a）、{lev_k}、{inn_k} のどれか。共通文脈を持てば役割集合が一致 → D 一致。したがって M_n は**型なしで**代入可能。
+- 素朴なパディング（f(x,a)）が失敗した理由は「パディングとレベル木が同じ位置に入る」ことで、marker（level ノードの第2子は常に葉 a か b）がそれを分離する。
+- 文法 H_n（2n+3 非終端、3n+3 規則）、H_n^-（4n 非終端、7n−3 規則）、θ = 4n−1、n ≥ 2。
+- h_⊕ では M_k の全ての木の値が 1。M_n^- ∉ 𝒞_{h⊕}（n≥2）：β_{n−1} と f(⋯f(b,a)⋯,a) が f(□,a) を共有、f(f(□,β_{n−1}),b) で区別。
+- 帰結（Cor 5.10）：Prop 3.1 と**同じ署名・同じ 2 つの observer** が代表長だけでなく学習データでも分離する。
+- ∨ は文字 a,b の交換と値の否定で ∧ に帰着。
+- 計算：n ≤ 4 全列挙（\|M_4\| = 1806）、学習器による再構成、n ≤ 12 の θ, τ 閉形式。
+
 ---
 
 <!-- file: research/round1/06_ALGEBRAIC_BOUNDARY_AND_SIGMA.md -->
@@ -326,7 +346,7 @@ D1（固定 observer の代表短縮性の分類）の最小標的「2 元代数
 - **代表長レベルの完全分類**。学習データレベルでは AND（＋定数 unary g）のみ。
 
 ## 未解決として明確化したこと
-### D-open-1（最重要）：パディング記号への依存
+### D-open-1：パディング記号への依存 → **Round 1c で解決**（marker 族、本文 Thm 5.9。05 の追記参照）。以下は Round 1 時点の記録
 Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めている。Σ = {a,b,f}（unary なし）と h_∧ では：
 - 全葉が深さ n の言語は θ が指数になり使えない。
 - g(x) の代わりに f(x,a) でパディングする族 A₀→a|b、A_i→f(A_{i−1},a)|f(A_{i−1},A_{i−1}) は、a（パディング位置と level-0 位置の両方に入る）と f(a,a)（level-1）がパディング位置の文脈を共有し、D(a) ≠ D(f(a,a)) なので h_∧-代入可能でない（手計算；本ラウンドでは未実装）。
@@ -344,6 +364,10 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | 多穴文脈の語表示（Lemma A1） | 各穴一回 | 線形演算・各引数一回が必要 |
 | path 上の (非終端, 型) 反復除去 | 置換で導出が保たれる | Σ 文法でも同様（非終端の置換） |
 - 結論：本ラウンドでは Σ 文法全体への定理は**主張しない**。本文 Open Problem 7.3 として記録。
+
+## Round 1c 後の最重要の未解決
+- 一般 marker 補題：任意の線形 2-文脈 Γ（f(f(□₁,□₂),b) の代わり）と marker 葉について、役割が一意になる十分条件。これが得られれば非 affine 2 元演算すべてで学習データ下界 → 2 元 observer の**学習データ二分法**（本文 Open Problem 7.1）。
+- 注意：NAND 型（α=β≠γ）では S(u) = f(f(u,a),b) のような 2 段の形を使うと、内側ノード f(x,□) の第2子が「marker a」と「level 木」の両方になり得て、素朴には役割が衝突する（手計算）。形の設計が必要。
 
 ---
 
@@ -381,6 +405,8 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | E5 | Prop 3.8（巡回 Z_q 族） | 互いに素な 2≤q≤7, 1≤m≤8 の 31 組で θ=m, μ=τ=mq | ✔ |
 | E6 | Remark 5.6(i) f(x,a) パディング | n=1 は代入可能、n=2,3 で違反（a と f(a,a)）。本文の証拠文脈も個別に検証 | ✔ |
 | E7 | Remark 5.6(ii) b 葉深さ n | サイズ ≤9 の切片で違反多数（切片は D を過小評価しうるので、本文の証拠は無限言語で手計算により確認し、個別にも検証） | ✔ |
+
+| E8 | marker 族 M_n（Lem 5.7, 5.8） | n=1..4 全列挙：M_n 型なし代入可能、M_n^- h_∧-代入可能、M_n^- h_⊕-代入可能でない（n≥2）、B_h による再構成（M_n, M_n^-）、n=5..12 で θ=4n−1・τ=2^{n+2}−3 | ✔ |
 
 ---
 
@@ -443,6 +469,13 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 1. **データ二分法（2 元）**：2 元 Σ 代数 𝒜（h 全射）について、全演算 affine ⇔ 𝒞_h^reg の全目標が多項式特徴データ。非 affine 側で、署名に依存しない学習者一般の指数下界を構成できるか。
 2. **署名依存性**：Σ = {a,b,f}（unary なし）、h_∧ のクラスは多項式特徴データか（02-v3 Theorem B の木版）。Yes なら「木の境界は署名に依存する」、No なら 1 の構成に直結。
 
+
+## Round 1c 後の再評価（2026-12-05 23:00 JST）
+判定は **CONDITIONAL GO** のまま。ただし前回の「次の命題 2（署名依存性）」は否定的に解決し、AND/XOR の分離が同じ署名 {a,b,f} で学習データにも及ぶことを証明した（Thm 5.9, Cor 5.10）。
+- 実績 66（一般性・深さ 10→12、定量的貢献 9→11。他は不変）
+- 潜在 68、継続 65
+- 次の命題（一つに絞る）：**2 元 observer の学習データ二分法**（一般 marker 補題）。成立すれば「代表長と学習データの両方で、2 元 observer は affine ⇔ 多項式」という分類定理になり、論文の中心定理として十分。
+
 ---
 
 <!-- file: research/round1/THEOREM_LEDGER.md -->
@@ -475,7 +508,7 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | C3 | **Theorem C**：任意の set-driven（両方に特徴標本）で b_n ∈ K、任意の TxtEx learner の locking sequence に b_n | proved | Thm 5.3 | E4（例示） | 論法 K（02-v3 rare-type）、族は P | ✔ |
 | C4 | 同 carrier・同署名の分離（⊕ 多項式、∧ 指数） | proved | Cor 5.4 | — | P | ✔ |
 | O1 | 他の非 affine 2 元 observer での学習データ下界 | unattempted/open | — | — | ? | Open Problem 7.1 |
-| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | open（問題として本文に明記） | 06 | — | ? | Open 7.1(a) |
+| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | **refuted（否定的に解決）**：marker 族で指数下界 | Lem 5.7, 5.8, Thm 5.9 | exp_marker（n≤4 全列挙） | P | ✔ |
 | O2' | Σ={a,b,f} での素朴な2構成（f(x,a) パディング、b 葉深さ n）は h_∧-代入可能でない | proved（明示的証拠） | Rem 5.6 | exp_round1b、手計算 | — | ✔ |
 | O3 | 一般有限代数の P/E 分類、非線形群項 | open | — | E2d（情報のみ） | ? | Open 7.2 |
 | O4 | Σ 文法への移送 | open | 06 表 | — | ? | Open 7.3 |
@@ -486,6 +519,16 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 
 ## Round 1b 追記（2026-12-05 22:30 JST）
 - Prop 3.8（tightness）、Example 4.7（L_1 の作業例）、Remark 5.6（unary 記号の役割）、表1（結果のまとめ）を追加。Theorem D の番号は 3.8 → 3.9 に移動。
+
+## Round 1c 追記（2026-12-05 23:00 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| C5 | marker 族 M_n（Σ'={a,b,f}）：文法 O(n)、θ=4n−1、β_n（2^{n+2}−3）が唯一の値1 | proved | Lem 5.7 | exp_marker | — | ✔ |
+| C6 | M_n は型なしで代入可能（役割の一意性）、M_n^- ∈ 𝒞_{h∧}、M_n^- ∉ 𝒞_{h⊕}（n≥2） | proved | Lem 5.8 | exp_marker | — | ✔ |
+| C7 | **Theorem 5.9**：{a,b,f} 上の h_∧ で学習者一般の指数下界 | proved | Thm 5.9 | — | P | ✔ |
+| C8 | Prop 3.1 の AND/XOR は学習データでも分離（Cor 5.10） | proved | Cor 5.10 | — | P | ✔ |
+| O1' | 他の非 affine 2 元演算の学習データ下界（marker 補題の一般化） | open | — | — | ? | Open 7.1 |
+本文の番号：Remark 5.6（直接の代用は失敗）、Lemma 5.7, 5.8、Theorem 5.9、Corollary 5.10。Open Problem 7.1 を更新（旧 (a) は解決、(b) を一般化した形に）。
 
 ---
 
@@ -580,8 +623,10 @@ observers this is $O(\nrm G^3(\theta+1))$ at fixed signature and observer.
 with grammars of size $O(n)$ and $\theta=n+1$ for which every characteristic
 sample of every set-driven learner with characteristic samples on the
 class, and every locking sequence of every learner that identifies the
-class, contains a tree with $2^{n+1}-1$ nodes. Replacing $\land$ by
-$\oplus$ on the same carrier and signature gives polynomial data. For
+class, contains a tree with $2^{n+1}-1$ nodes; a marker construction gives
+the same phenomenon over the signature $\{a,b,f\}$ with a single binary
+symbol. Replacing $\land$ by $\oplus$ on the same carrier and signature
+gives polynomial data. For
 representatives alone we prove a full dichotomy for two-element observers:
 polynomial if all operations are affine over $\mathbb Z_2$, exponential
 otherwise.
@@ -641,7 +686,10 @@ learner identifying both) contains that tree (Theorem~\ref{thm:C}). The
 argument is the tree version of the rare-type argument of
 \cite{KuriyamaClass}; what is new is the family, which needs only one
 leaf letter of the identity type, a situation that is polynomial for
-strings \cite[Theorem~B]{KuriyamaClass}.
+strings \cite[Theorem~B]{KuriyamaClass}. A second family, in which marker
+leaves give every position a unique role, removes the unary symbol
+(Theorem~\ref{thm:C2}), so the observers $\land$ and $\oplus$ on
+$\{a,b,f\}$ separate characteristic data as well as representatives.
 \end{enumerate}
 Table~\ref{tab:summary} summarizes the results. We do not claim any result
 for nonlinear tree grammars, for general $\Sigma$-grammars, or for
@@ -665,8 +713,9 @@ polynomial (Theorem~\ref{thm:D}) &
 polynomial (Corollary~\ref{cor:linear})\\
 two elements, some operation not affine &
 exponential family (Theorem~\ref{thm:D}) &
-$\ge2^{n+1}-1$ for every learner when $f^{\A}=\land$, $g^{\A}\equiv0$
-(Theorem~\ref{thm:C}); open in general (Problem~\ref{prob:data})\\
+exponential for every learner when $f^{\A}=\land$, already over
+$\{a,b,f\}$ (Theorems~\ref{thm:C} and~\ref{thm:C2}); open in general
+(Problem~\ref{prob:data})\\
 \hline
 \end{tabular}
 \caption{Summary. Sizes are expanded node counts; $\theta$ and $\nrm G$ are
@@ -1162,6 +1211,8 @@ exponentially with $n$.
 
 \section{An exponential lower bound for every learner}\label{sec:lower}
 
+\subsection{A family with a unary symbol}\label{subsec:unary}
+
 Let $\Sigma=\{a,b,g,f\}$ with $a,b$ nullary, $g$ unary and $f$ binary. Let
 $h_\land$ and $h_\oplus$ be the observers on $\{0,1\}$ with $a\mapsto0$,
 $b\mapsto1$, $g^{\A}\equiv0$, and $f^{\A}=\land$, respectively
@@ -1282,26 +1333,151 @@ $f$-context with all other leaves $a$, whereas only $a$ occurs in the context
 $g^n(\hole)$.
 \end{remark}
 
-\begin{remark}[The role of the unary symbol]\label{rem:g}
+\subsection{Without a unary symbol}\label{subsec:marker}
+
 In $L_n$ the symbol $g$ supplies, at every level, a short tree of value $0$
-that fills a level position. Over $\Sigma'=\{a,b,f\}$ the two most direct
-substitutes fail $h_\land$-substitutability. (i) Padding by $f(x,a)$, i.e.\
+that fills a level position. We now show that it is not needed: the bound
+holds over $\Sigma'=\{a,b,f\}$, the signature of
+Proposition~\ref{prop:andxor}.
+
+\begin{remark}[Direct substitutes fail]\label{rem:g}
+Over $\Sigma'$ the two most direct substitutes for $g$ fail
+$h_\land$-substitutability. (i) Padding by $f(x,a)$, i.e.\
 $A_0\to a\mid b$, $A_i\to f(A_{i-1},P)\mid f(A_{i-1},A_{i-1})$, $P\to a$:
 for $n=2$, the trees $a$ and $f(a,a)$ have value $0$ and share the context
 $f(f(a,a),\hole)$, whereas $f(f(\hole,b),a)$ accepts $a$ but not $f(a,a)$.
 (ii) The language of trees all of whose $b$-leaves have depth $n$: for
 $n=2$, $f(a,a)$ and $f(f(a,a),f(b,b))$ have value $0$ and share $\hole$,
-whereas $f(\hole,a)$ accepts only the first. Whether some other family
-gives an exponential lower bound over $\Sigma'$ is open
-(Problem~\ref{prob:data}).
+whereas $f(\hole,a)$ accepts only the first. In both cases a padding tree
+and a level tree occupy the same position. The family below separates the
+two kinds of positions by a marker leaf.
 \end{remark}
+
+Let $h_\land$ and $h_\oplus$ now denote the observers of
+Proposition~\ref{prop:andxor} on $\Sigma'$ ($a\mapsto0$, $b\mapsto1$,
+$f^{\A}=\land$, respectively $\oplus$). Put $M_0=\{b\}$ and, for $k\ge1$,
+\[
+I_k=\{f(u,v):u,v\in M_{k-1}\},\qquad
+M_k=\{f(x,b):x\in I_k\}\cup\{f(u,a):u\in M_{k-1}\}.
+\]
+Let $\beta_0=b$, $\beta_k=f(f(\beta_{k-1},\beta_{k-1}),b)$, so
+$\size{\beta_k}=2^{k+2}-3$, and $M_n^-=M_n\setminus\{\beta_n\}$.
+
+\begin{lemma}\label{lem:marker-grammar}
+Let $n\ge2$. (1) The RTG $H_n$ with $A_0\to b$, $P_a\to a$, $P_b\to b$ and,
+for $1\le k\le n$, $C_k\to f(A_{k-1},A_{k-1})$ and
+$A_k\to f(C_k,P_b)\mid f(A_{k-1},P_a)$, start $A_n$, is reduced and
+generates $M_n$; it has $2n+3$ nonterminals and $3n+3$ rules.
+(2) The RTG $H_n^-$ with the rules of $A_0,\dots,A_{n-1}$,
+$C_1,\dots,C_{n-1}$, $P_a$, $P_b$, the rule $B_1\to f(A_0,P_a)$ and, for
+$2\le k\le n$, $D_k\to f(B_{k-1},A_{k-1})\mid f(A_{k-1},B_{k-1})$ and
+$B_k\to f(D_k,P_b)\mid f(A_{k-1},P_a)$, start $B_n$, is reduced and
+generates $M_n^-$; it has $4n$ nonterminals and $7n-3$ rules.
+(3) $\theta(H_n)=\theta(H_n^-)=4n-1$.
+(4) $\beta_n$ is the only tree of $M_n$ of $h_\land$-value $1$, so
+$M_n^-=M_n\cap h_\land^{-1}(0)$ and $\tau(H_n,h_\land)\ge2^{n+2}-3$.
+\end{lemma}
+\begin{proof}
+(1) $L(C_k)=I_k$ and $L(A_k)=M_k$ by induction. (2) By induction
+$L(B_k)=M_k\setminus\{\beta_k\}$ and $L(D_k)=I_k\setminus
+\{f(\beta_{k-1},\beta_{k-1})\}$: $f(u,a)\ne\beta_k$ always, $f(x,b)=\beta_k$
+iff $x=f(\beta_{k-1},\beta_{k-1})$, and $f(u,v)\ne f(\beta_{k-1},\beta_{k-1})$
+iff $u\ne\beta_{k-1}$ or $v\ne\beta_{k-1}$; for $k=1$, $M_1=\{f(f(b,b),b),
+f(b,a)\}$ and $\beta_1=f(f(b,b),b)$. Reachability is immediate from the
+rules. (3) The least tree of $M_k$ is $f(\cdots f(b,a)\cdots,a)$ of size
+$2k+1$, since each level adds at least two nodes; the least tree of $I_k$,
+and of $L(D_k)$ for $k\ge2$, has size $1+2(2k-1)=4k-1$. The maximum,
+$4n-1$, is attained at $C_n$, respectively $D_n$. (4) $h_\land(f(u,a))=0$ and
+$h_\land(f(f(u,v),b))=h_\land(u)\land h_\land(v)$.
+\end{proof}
+
+\begin{lemma}\label{lem:marker-subst}
+(1) For every $n\ge0$, $M_n$ is substitutable outright, hence
+$h$-substitutable for every observer $h$, and $M_n^-\in
+\C_{h_\land}^{\mathrm{reg}}$. (2) For $n\ge2$, $M_n^-\notin\C_{h_\oplus}$.
+\end{lemma}
+\begin{proof}
+(i) \emph{Disjointness.} The sets $\{a\}$, $M_k$ $(k\ge0)$ and $I_k$
+$(k\ge1)$ are pairwise disjoint. Indeed $a$ belongs to none of the others,
+$M_0=\{b\}$ contains no $f$-rooted tree, and if $t=f(x,y)\in M_j\cap I_k$
+then $y\in\{a,b\}\cap M_{k-1}$, which forces $y=b$, $k=1$ and $t=f(b,b)$;
+but $f(b,b)\notin M_j$ because $b\notin I_j$.
+Disjointness of $M_j$ and $M_k$, and of $I_j$ and $I_k$, for $j\ne k$
+follows by induction on the size of $t$, looking at the second child ($a$ or
+$b$) and then at the first.
+
+(ii) \emph{Roles.} Call a context $c$ valid if $c[t_0]\in M_n$ for some
+$t_0$. Assign roles to the nodes on the path from the root of $c$ to its hole:
+the root has role $\mathrm{lev}_n$. A node of role $\mathrm{lev}_k$
+$(k\ge1)$ has the form $f(x,y)$. If the hole lies in $x$, then $x$ has role
+$\mathrm{inn}_k$ when $y=b$ and $\mathrm{lev}_{k-1}$ when $y=a$. If the hole
+lies in $y$, then $y$ has role $\mathrm{mrk}_b$ when $x\in I_k$ and
+$\mathrm{mrk}_a$ when $x\in M_{k-1}$; by (i) exactly one of these holds, and
+validity guarantees that the alternatives listed are the only ones. Both
+children of a node of role $\mathrm{inn}_k$ have role $\mathrm{lev}_{k-1}$.
+Nodes of role $\mathrm{lev}_0$, $\mathrm{mrk}_a$, $\mathrm{mrk}_b$ are leaves.
+Let $\rho(c)$ be the role of the hole and set $F(\mathrm{lev}_k)=M_k$,
+$F(\mathrm{inn}_k)=I_k$, $F(\mathrm{mrk}_a)=\{a\}$,
+$F(\mathrm{mrk}_b)=\{b\}$.
+
+\emph{Claim:} for valid $c$ and every tree $s$, $c[s]\in M_n$ iff
+$s\in F(\rho(c))$. Proceed from the hole upwards. The off-path child of each
+ancestor is the same as in $c[t_0]$. For an ancestor of role $\mathrm{lev}_k$
+the membership in $M_k$ is equivalent, by (i), to the membership of its
+on-path child in the set prescribed by that child's role (for instance, if
+the hole is in $y$ and $x\in I_k$, then $f(x,y)\in M_k$ iff $y=b$, since
+$x\notin M_{k-1}$). For an ancestor of role $\mathrm{inn}_k$ the off-path
+child lies in $M_{k-1}$, so the membership in $I_k$ is equivalent to that of
+the on-path child in $M_{k-1}$.
+
+Hence $\D_{M_n}(s)=\{c\text{ valid}:s\in F(\rho(c))\}$. By (i), the roles
+$\rho$ with $s\in F(\rho)$ are $\{\mathrm{lev}_0,\mathrm{mrk}_b\}$ for
+$s=b$, $\{\mathrm{mrk}_a\}$ for $s=a$, $\{\mathrm{lev}_k\}$ for $s\in M_k$
+$(k\ge1)$ and $\{\mathrm{inn}_k\}$ for $s\in I_k$. If $s,s'$ share a context
+$c$, both lie in $F(\rho(c))$, so they have the same set of roles and
+$\D_{M_n}(s)=\D_{M_n}(s')$. The statement on $M_n^-$ follows from
+Lemma~\ref{lem:marker-grammar}(4) and Lemma~\ref{lem:subst}(2).
+
+(2) Under $h_\oplus$ we have $h_\oplus(f(u,a))=h_\oplus(u)$ and
+$h_\oplus(f(f(u,v),b))=h_\oplus(u)\oplus h_\oplus(v)\oplus1$, so every tree
+of every $M_k$ has value $1$. Let $t=\beta_{n-1}$ and
+$u=f(\cdots f(b,a)\cdots,a)\in M_{n-1}$, which differ since $n-1\ge1$. The
+context $f(\hole,a)$ lies in $\D_{M_n^-}(t)\cap\D_{M_n^-}(u)$, whereas
+$f(f(\hole,\beta_{n-1}),b)$ lies in $\D_{M_n^-}(u)$ but not in
+$\D_{M_n^-}(t)$.
+\end{proof}
+
+\begin{theorem}\label{thm:C2}
+Let $n\ge2$. Over $\Sigma'=\{a,b,f\}$ with $h_\land$, the conclusions of
+Theorem~\ref{thm:C} hold for the pair $(M_n,M_n^-)$ with $\beta_n$ in place
+of $b_n$: every characteristic sample of $M_n$, for every set-driven
+operator with characteristic samples for both $M_n$ and $M_n^-$, and every
+locking sequence of $M_n$, for every learner that TxtEx-identifies both,
+contains $\beta_n$, of size $2^{n+2}-3$. The grammars $H_n,H_n^-$ have
+$O(n)$ rules and thickness $4n-1$.
+\end{theorem}
+\begin{proof}
+Lemmas~\ref{lem:marker-grammar} and~\ref{lem:marker-subst} give the
+hypotheses used in the proof of Theorem~\ref{thm:C}, which applies
+verbatim.
+\end{proof}
+
+\begin{corollary}\label{cor:sep2}
+On the signature $\{a,b,f\}$ with $a\mapsto0$, $b\mapsto1$, the observer
+$f^{\A}=\oplus$ admits characteristic samples of total size
+$O(\nrm G^3(\theta+1))$ for every member of its class and every
+presentation, whereas for $f^{\A}=\land$ there are presentations of size
+$O(n)$ and thickness $4n-1$ for which every learner needs a datum of size
+$2^{n+2}-3$. Thus the two observers of Proposition~\ref{prop:andxor},
+which separate typed representatives, also separate characteristic data.
+\end{corollary}
 
 \section{Related work and limitations}
 
 \paragraph{Known ingredients.}
 The operator $\B_h$ is the typed form of the substitutable-language learner
-\cite{ClarkEyraud2007}; its soundness and the one-example-per-nonterminal-
-and-rule characteristic set are the specializations of
+\cite{ClarkEyraud2007}; its soundness and the characteristic set with one example per nonterminal
+and per rule are the specializations of
 \cite[Theorem~1, Lemma~3]{Yoshinaka2015} to regular tree grammars with a
 typing, and tree-substitutable learning appears for simple context-free tree
 grammars in \cite{KasprzikYoshinaka2011}. Distributional learning of
@@ -1316,7 +1492,7 @@ tree grammars with finite algebras; the zero-sum step is a standard use of
 the Davenport constant. We have not found prior work bounding typed
 representatives of regular tree grammars by zero-product arguments, but our
 search was limited, and we make no priority claim for
-Theorems~\ref{thm:A}, \ref{thm:D} or~\ref{thm:C}.
+Theorems~\ref{thm:A}, \ref{thm:D}, \ref{thm:C} or~\ref{thm:C2}.
 
 \paragraph{What is new here, as far as we can tell.}
 (a) The extension of the zero-sum argument to non-abelian groups with linear
@@ -1324,7 +1500,8 @@ word operations through the conjugation formula of Lemma~\ref{lem:conj}.
 (b) The dichotomy for two-element observers at the level of representatives.
 (c) A learner-independent exponential lower bound for a two-element
 semilattice observer with one identity-valued leaf, contrasted with the
-affine observer on the same carrier and signature.
+affine observer on the same carrier and signature, already over a single
+binary symbol and two constants (marker families, Lemma~\ref{lem:marker-subst}).
 
 \paragraph{Limitations.}
 Only regular tree grammars without unit rules and with one start symbol are
@@ -1337,16 +1514,16 @@ representatives only.
 \section{Open problems}
 
 \begin{problem}\label{prob:data}
-(a) Over $\Sigma'=\{a,b,f\}$ with $h_\land$ (no unary symbol), does every
-member of $\C_{h_\land}^{\mathrm{reg}}$ have characteristic samples of size
-polynomial in $\nrm G$ and $\theta(G)$? A positive answer would be a tree
-analogue of \cite[Theorem~B]{KuriyamaClass} and would show that the data
-boundary for trees depends on the signature; Remark~\ref{rem:g} shows that
-the simplest constructions of a lower bound fail.
-(b) For two-element observers with a non-affine operation, and an arbitrary
-fixed signature, when is there a learner-independent exponential lower bound
-on characteristic data? The gadgets of Theorem~\ref{thm:D} may create shared
-contexts that break $h$-substitutability.
+For a two-element observer with a non-affine operation, is there always a
+learner-independent exponential lower bound on characteristic data? For
+$\land$ on $\{a,b,f\}$ this is Theorem~\ref{thm:C2}, and for $\lor$ it
+follows by exchanging the letters $a,b$ and negating values. For the other non-affine operations the negation
+gadgets of Theorem~\ref{thm:D} change the shape of the level trees, and a
+marker scheme separating padding positions from level positions as in
+Lemma~\ref{lem:marker-subst} has to be designed so that the gadget nodes
+also receive unique roles. A general version of
+Lemma~\ref{lem:marker-subst}, stated for an arbitrary linear 2-context in
+place of $f(f(\hole_1,\hole_2),b)$, would settle the question.
 \end{problem}
 
 \begin{problem}
@@ -1382,7 +1559,11 @@ also for random supersets of $K$) and, by an exact subset construction, for
 twelve infinite languages $h^{-1}(F)$ over affine observers. (vii)
 Proposition~\ref{prop:tight} for all coprime $2\le q\le7$, $1\le m\le8$.
 (viii) The failures in Remark~\ref{rem:g} by enumeration ($n\le3$ for (i);
-for (ii) the stated witnesses were also checked by hand).
+for (ii) the stated witnesses were also checked by hand). (ix)
+Lemmas~\ref{lem:marker-grammar} and~\ref{lem:marker-subst} for $n\le4$
+by enumerating all subtrees and contexts ($\size{M_4}=1806$), the
+reconstruction of $M_n$ and $M_n^-$ by $\B_{h_\land}$, and the values of
+$\theta$ and $\tau$ for $n\le12$.
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -1503,6 +1684,17 @@ E4b {'Z_m': 2, 'F': [1], 'theta': 1, 'tau': 1, 'N': 3, 'P': 12, '#K': 10, '||K||
 2026-12-05T21:55:15+09:00
 Python 3.13.18
 Linux x86_64
+```
+
+## results/exp_marker.stdout.txt
+```
+{'n': 1, '|L_n|': 2, '|beta_n|': 5, 'L_n untyped-subst': True, 'L_n h_and-subst': True, 'L_n^- h_and-subst': True, 'theta(G)': 3, 'theta(G^-)': 3, 'tau(G,h_and)': 5, 'rules(G),rules(G^-)': (6, 4), 'nts(G),nts(G^-)': (5, 4), 'L(B(K))==L': True, 'L(B(K^-))==L^-': True, 'L_n^- h_xor-subst': True}
+{'n': 2, '|L_n|': 6, '|beta_n|': 13, 'L_n untyped-subst': True, 'L_n h_and-subst': True, 'L_n^- h_and-subst': True, 'theta(G)': 7, 'theta(G^-)': 7, 'tau(G,h_and)': 13, 'rules(G),rules(G^-)': (9, 11), 'nts(G),nts(G^-)': (7, 8), 'L(B(K))==L': True, 'L(B(K^-))==L^-': True, 'L_n^- h_xor-subst': False}
+{'n': 3, '|L_n|': 42, '|beta_n|': 29, 'L_n untyped-subst': True, 'L_n h_and-subst': True, 'L_n^- h_and-subst': True, 'theta(G)': 11, 'theta(G^-)': 11, 'tau(G,h_and)': 29, 'rules(G),rules(G^-)': (12, 18), 'nts(G),nts(G^-)': (9, 12), 'L(B(K))==L': True, 'L(B(K^-))==L^-': True, 'L_n^- h_xor-subst': False}
+{'n': 4, '|L_n|': 1806, '|beta_n|': 61, 'L_n untyped-subst': True, 'L_n h_and-subst': True, 'L_n^- h_and-subst': True, 'theta(G)': 15, 'theta(G^-)': 15, 'tau(G,h_and)': 61, 'rules(G),rules(G^-)': (15, 25), 'nts(G),nts(G^-)': (11, 16), 'L(B(K))==L': True, 'L(B(K^-))==L^-': True, 'L_n^- h_xor-subst': False}
+n=5..12: theta = 4n-1 (both grammars), tau = 2^(n+2)-3 verified
+2026-12-05T22:14:32+09:00
+Python 3.13.18
 ```
 
 ## results/exp_representatives.stdout.txt

@@ -12,13 +12,13 @@
 - [PROGRESS.md](PROGRESS.md): 逐次記録。
 
 ## 現在の状態（2026-12-05 Round 1 後）
-- `main.tex` を全面改訂（12頁、コンパイル済み）。証明付きで掲載：
+- `main.tex` を全面改訂（14頁、コンパイル済み）。証明付きで掲載：
   - Theorem 3.6：線形群 observer（アーベルなら affine）で τ ≤ θ + (κ−1)μ(1+(r−1)θ)（非可換群の線形語演算まで拡張）。
   - Theorem 3.9：2 元代数の代表長二分法（affine ⇔ 多項式、非 affine ⇒ 指数族）。
   - Theorem 4.2–4.4：型付き再構成器 B_h の健全性・単調性・更新時間、特徴標本の総ノード数上界（Yoshinaka 2015 の特殊化に近い移送補題）。
-  - Theorem 5.3：2 元 AND observer で、任意の set-driven learner の特徴標本・任意の learner の locking sequence に 2^{n+1}−1 ノードの木が必要（文法 O(n)、θ = n+1）。XOR では多項式（Cor 5.4）。
+  - Theorem 5.3 / 5.9：2 元 AND observer で、任意の set-driven learner の特徴標本・任意の learner の locking sequence に 2^{n+1}−1 ノードの木が必要（文法 O(n)、θ = n+1）。XOR では多項式（Cor 5.4）。unary 記号なしの署名 {a,b,f}（Prop 3.1 と同じ）でも marker 族で同じ下界（Thm 5.9、Cor 5.10）。
 - Round 1 の研究記録・実験・査読・判定は [research/round1/](research/round1/)。判定は CONDITIONAL GO。
-- 未解決：学習データ版の 2 元二分法、unary パディングなしの署名での下界、一般有限代数の分類、Σ 文法への移送。
+- 未解決：学習データ版の 2 元二分法（一般 marker 補題）、一般有限代数の分類、Σ 文法への移送。
 
 金沢・吉仲のEXREG等の個別未解決問題を研究対象にしない。一般分布学習の枠組みを背景として、栗山独自の有限代数的観測・代表長・特徴データ複雑性を研究する。
 
