@@ -21,3 +21,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | P2-DUAL-NOGO | PROOF-DRAFT | Corollary of the same draft: short global word bound + small bounded-width context SPP gives short favorable text. |
 
 | P1-P2-ROBUST | PROOF-DRAFT | [Short-word upper/lower separation](attempts/P1-P2-two-sides.md). Exponential robust witness vs polynomial best order for standard dual; syntactic scope only. |
+
+| P2-SEMANTIC | PROOF-DRAFT | [Semantic counterexample](attempts/P2-semantic-upgrade.md): good-rule derivability turns each surviving bad initial label into a false positive. |

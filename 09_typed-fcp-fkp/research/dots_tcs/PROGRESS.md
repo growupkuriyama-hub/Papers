@@ -1,5 +1,5 @@
 # Progress
 
-P1-P2-ROBUST. Previous verified HEAD: `0000773ed4c94c15f3765c6bb0773c1d0f2f5018`. Drafted the matching obstruction for the standard dual learner: favorable-order evidence polynomial, order-independent stabilization witness exponential, and a reset with a fixed universe can still require exponentially many distinct local tests. Languages have fixed alphabet, linear grammar, strong singleton-context presentation of quadratic total length, and linear maximum target word length. No manuscript edit. Still no P3 semantic or alternate-learner separation.
+P2-SEMANTIC. Previous verified HEAD: `f5050edf4827fe7d9f3308c2cb4384a7284e284c`. Strengthened short-word lower bound from syntactic changes to genuine false positives in standard KY2017 Algorithm 1. The upper and lower bounds now contrast favorable-order convergence and robust correctness for the same small-context, fixed-alphabet family. No alternate-learner separation; no priority claim or manuscript edit yet.
 
-Next: adversarially audit both drafts, test small n cases, and examine Clark–Yoshinaka's survey and Yoshinaka 2011/2012 for already-known quantitative variants. Then decide whether to incorporate any result into the draft.
+Next concrete task: run bounded checks and independent-style proof audit. Explore whether factor syntactic congruence bounds provide a structural robust-witness upper bound, and compare earlier primary sources before moving anything into main.tex.
