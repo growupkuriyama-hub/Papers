@@ -1,5 +1,5 @@
 # Progress
 
-R2-A0. Previous verified HEAD: `2bd978cad3b0fac9ca1f98dc6c0c7ee73ff434dc`. Read the remote source, progress, queue, ledger and previous proof/NO-GO artifacts. Found a matched-access candidate built by a fixed reversible center-fold encoding followed by a standard live-state observation-table learner, not by hardcoding the target family. Also found a sparse activation argument for the earlier robust bound and a fixed-pool barrier. These are proof drafts; no TeX change.
+R2-A1. Previous verified HEAD: `22fcb26a6cbe04ec8c629e9a00502c803ffdbac7`. Full English draft of a same-access algorithmic separation: the fixed center-folded image of F_n has an O(n)-state DFA, and a target-independent residual table with positive examples and ordinary MQs gives O(n) robust positive witnesses. Query count and queried volume are polynomial on witness batches; no cumulative polynomial budget over arbitrary histories claimed. Clarified that rank-one inverse yields genuine CFG hypotheses on a common class containing nonregular languages. No TeX change yet.
 
-Next: formalize the table lemma, query and computation bounds, inverse CFG construction and DFA size, then prove the alternative's guaranteed correctness after its characteristic positive set. Audit Angluin ID as prior art and test the encoding on small n.
+Next: adversarial checks and finite tests of the folding/DFA and table algorithm. Audit Angluin 1981/ID and direct folding precursors, and get the primary 2011 source. Refine the sparse activation corollary and activate it in main.tex only after checks.

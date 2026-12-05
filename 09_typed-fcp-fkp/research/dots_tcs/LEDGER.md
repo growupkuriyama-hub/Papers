@@ -37,3 +37,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 
 | A-FOLD | PROOF-DRAFT | [Fixed encoding + live-state tables](attempts/A-folded-observation-tables.md); protocol separation, not a novelty claim for DFA tables. |
 | C-SPARSE | PROOF-DRAFT | [Sparse activations and fixed-pool barrier](attempts/C-sparse-activations.md); distinguishes witness failures from simultaneous local workload. |
+
+| A-FOLD-FULL | PROOF-DRAFT | [Full same-access proof](proofs/R2-A-matched-folded-learner.md). DFA O(n), robust O(n) positive witnesses, query/time explicitly batch-relative. |
