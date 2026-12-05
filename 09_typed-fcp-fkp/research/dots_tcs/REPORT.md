@@ -1,3 +1,13 @@
+# Round 5 — Witness Optimization and Order Separations
+
+Strongest new result: unweighted MIN-ROBUST is NP-complete on an explicitly listed, recognizable class over a fixed six-letter alphabet for literal Dual_{1,1}. Each hypothesis is the exact induced relation on observed vertex tokens. The six-letter encoding leaves all raw cuts and candidate templates live: interval uniqueness certifies soundness, and a subtree substitution prevents generation of a missing vertex. Five-edge linearization from Karp's 3DM gives the covering reduction (and affine optimum identity). Full problem: NP-hard and in Sigma_2^P, not equated with either class. ROBUST-VERIFY remains generally coNP upper-bounded; hardness is open.
+
+Structural results: exact length-two side-role profile gives FPT in alphabet size and polynomial exact verification with a compulsory reset marker. A reachable stale-pool counterexample explains why saturated exactness cannot replace actual traces. Homogeneous bounded activation gives a polynomial soundness verifier at fixed rank and length, width one, with marker. These hold independently of the exposure-only hard class. The earlier near-exhaustion and early-reset comparisons remain in the article, with separate local adversarial reproof recorded.
+
+24-page English PDF and TeX synchronized. See [assessment](reviews/R5_FINAL_ASSESSMENT.md), [independence audit](literature/R5-related-and-independence.md), and [build](reviews/build-r5.md). Author validation and journal-specific compliance remain pending. No external action or submission.
+
+---
+
 # Round 2: matched-access robust and random-order evidence gap
 
 **REVISE — main results materially stronger; priority and independent audit open.** The current English TeX and 38-page PDF are synchronized. No submission, main-branch change, or modification to other papers.

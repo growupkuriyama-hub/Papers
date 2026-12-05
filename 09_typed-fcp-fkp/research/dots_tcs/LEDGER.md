@@ -127,3 +127,17 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 - R4-RELATED-Q. Reviewed primary positive+MQ papers Tajima et al. 2004 (TCS, Def. 3, Thms. 6,19,20) and Sakamoto 1995 publisher abstract plus author's 1998 thesis §§3.1–3.2; these already give rule-exposure representative samples and fixed-sample query upper bounds. No corresponding reset-sensitive matched lower bound found. Rossmanith 1999 and Mansouri et al. 2026 abstracts checked, not their full theorems.
 
 - R4-SYNC-CITED. Integrated the closest primary citations (Sakamoto, Tajima et al., Rossmanith) and distinguished necessary carrier groups from specific indispensable identities. Verified synchronized 19-page source/PDF and exact finite logs. Working verdict REVISE, strong merits as a TCS candidate but not ready for unreviewed submission.
+
+## R5 claim states
+| Claim | State | Scope |
+|---|---|---|
+| R5-WEIGHTED-PRODUCT | CHECKED-LOCAL, CHECKED-FINITE | Complete marked position products, true literal induced alphabet product, weighted NP-complete at length three; superseded as lead by unit weights. |
+| R5-LINEAR-EXPOSURE | CHECKED-LOCAL, CHECKED-FINITE | Rank/width one, three disjoint positional alphabets, linear hypergraph; every output induced on observed vertices. |
+| R5-FIXED-CODE | CHECKED-LOCAL; interval tests CHECKED-FINITE | Raw six-letter periodic code, length O(log corpus cardinality), sound arbitrary cuts and no unseen token. Full encoded CFG not exhaustively enumerated. |
+| R5-MIN-HARD | CHECKED-LOCAL | Unweighted restricted NP-complete, general NP-hard; all finite grace. Affine exact cover reduction. |
+| R5-ROLES | CHECKED-LOCAL, CHECKED-FINITE | Any length-two target, width/rank one; FPT in alphabet size; marked exact P with minimal predecessor-class basis. |
+| R5-TRUNCATED-ACTIVATION | CHECKED-LOCAL | Homogeneous length ell, width one, any r; (r+1)(2ell−1) carriers expose unsoundness; marked soundness P for fixed r and ell. |
+| R5-SATURATED-EXACT | REFUTED | Universal testing of saturated supersamples does not guarantee exactness in reachable stale pools, even a compulsory marker and length two. |
+| R5-EDGE-DOM | WITHDRAWN | Stale pooling invalidates the naive edge domination reduction. |
+| R5-VFY-LOWER / R5-SIGMA2-LOWER | OPEN | General exact verifier coNP-hardness and minimization Sigma_2-hardness not established. |
+| R5-MANUSCRIPT | AUTHOR-REVIEW-PENDING | Synchronized final build for author proof review, not approved or submitted. |

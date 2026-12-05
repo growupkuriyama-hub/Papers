@@ -1,3 +1,5 @@
 # Progress
 
-R5-LAYOUT. Local 24-page run confirmed all references/citations; shortened the example heading causing the only overfull line. Previous verified HEAD `5369c8a1780889030f2295af5c8de9350122a144`. Remote PDF still R4. Next: rebuild, visually inspect, verify exact matching PDF blob before delivery.
+R5-SYNCHRONIZED. Main TeX and 24-page PDF correspond. Prior verified HEAD `ad5c466d0680002bd6f24d0984aa7efc725dd7aa`; no unsynchronized source. Verified local TeX blob `d65731c4ae4f3140ae978bb56cf7b8bce6baefde`, exact PDF blob `a3e85da8c19e7010e9a426b4d57c8e83a52bbd4e`. Fixed-six-letter unweighted hardness, exact role profiles, bounded activation and stale-pool barrier now in English. Ordered same-access and random-order separations preserved. No submission or external contact.
+
+Next concrete operation: attack the width-two, length-two marker model via joint neighborhood support (or derive a structural obstruction), keeping track of tests/role equality and actual reachability. In parallel, rederive fixed-code no-unseen-token invariant directly and check published revisions/detailed prior work where accessible. See R5 final assessment: local MATH-GO/core; MANUSCRIPT-GO for author review only; AUTHOR-REVIEW-PENDING. Existing 03:00 JST overnight and 10:00 JST daily tasks were updated to start from this checkpoint and avoid duplicate/no-result reports.

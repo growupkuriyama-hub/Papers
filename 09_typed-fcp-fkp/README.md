@@ -1,9 +1,8 @@
 # 09 — Evidence Complexity of Distributional Learning
 
-**Order-Robust and Random-Order Separations**. [English source](main.tex), [19-page PDF](main.pdf). Dedicated Round 4 TCS research draft, not submitted. It supersedes the English 42-page mixed draft on this branch; its observer and deletion theory is retained in [the pinned historical draft](https://github.com/growupkuriyama-hub/Papers/blob/f63a87fe742f7d1dc552b4fabe6b93cb4884b63a/09_typed-fcp-fkp/main.tex), not discarded or separately submitted. The Japanese text is still the legacy IJFCS version and is not synchronized.
+**Witness Optimization and Order Separations**. [English source](main.tex), [24-page PDF](main.pdf). Round 5 candidate for author verification and independent review; **not submitted**. Minimum robust evidence is NP-complete on an explicit family over a fixed six-letter alphabet even with unit weights; exact verification is polynomial for marked length-two targets, and bounded homogeneity gives a finite activation basis for soundness. The previous matched-access and random-order separations remain central. [Checkpoint](research/dots_tcs/PROGRESS.md) · [Report](research/dots_tcs/REPORT.md) · [Assessment](research/dots_tcs/reviews/R5_FINAL_ASSESSMENT.md) · [Experiments](research/dots_tcs/experiments/).
 
-See [current checkpoint](research/dots_tcs/PROGRESS.md), [report](research/dots_tcs/REPORT.md) and [experiments](research/dots_tcs/experiments/).
-
+The Japanese text is the legacy IJFCS version and is **not** synchronized. Historical English material remains in the [pinned 42-page draft](https://github.com/growupkuriyama-hub/Papers/blob/f63a87fe742f7d1dc552b4fabe6b93cb4884b63a/09_typed-fcp-fkp/main.tex). The notes below describe earlier manuscript states and do not describe the current English source/PDF.
 
 ---
 
@@ -14,7 +13,7 @@ See [current checkpoint](research/dots_tcs/PROGRESS.md), [report](research/dots_
 - **2026-12-01 の組み替え**：[`research/IJFCS_RESTRUCTURE_2026-12-01.md`](research/IJFCS_RESTRUCTURE_2026-12-01.md)。日本語版は 2026-12-02 に IJFCS 版へ追随
 - **本文に載せない内容**：[`archive/README.md`](archive/README.md)（2026-12-01 の圧縮で削った §8 の大半・付録、JoLLI 版の言語学的な枠組み、それ以前に外したもの、載せていない発見の一覧）
 
-- 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、IJFCS 版、ws-ijfcs クラス、26 頁、2026-12-03 の第 2 回の圧縮まで反映）
+- 旧英語 IJFCS 版（履歴資料、現行の main.tex/PDF とは異なる）: IJFCS 版、ws-ijfcs クラス、26 頁、2026-12-03 の第 2 回の圧縮まで反映
 - 日本語版（査読用の全訳、IJFCS 英語版と同じ版、27 頁、2026-12-02）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
 - 研究報告（日本語、現行）：[`research/REPORT_2026-11-25.md`](research/REPORT_2026-11-25.md)。12 頁初稿時点の報告 [`research/REPORT_2026-11-24.md`](research/REPORT_2026-11-24.md) は履歴として残す
 - 研究台帳（状態の分類・否定された案）：[`research/LEDGER.md`](research/LEDGER.md)

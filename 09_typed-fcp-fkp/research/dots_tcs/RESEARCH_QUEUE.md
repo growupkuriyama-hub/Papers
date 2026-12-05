@@ -82,3 +82,11 @@
 - [ ] P1: literal Dual verifier/minimum-evidence hardness; variable alphabet before any fixed-alphabet claims.
 - [ ] P2: structural compression, tractable subclasses, and finite search against the trace theorem.
 - [ ] Independent local rederivation, closest original-source checks, TeX/PDF and metadata synchronization, explicit three-part verdict.
+
+### R5 current queue
+- [x] Karp primary exact matching; fixed-alphabet unit-weight hardness and exact semantic mechanism.
+- [x] Literal trace/random reproof, polynomial characterization and saturation counterexample, bounded false activation.
+- [x] Closest comparator review, synchronized clean PDF and readiness assessment.
+- [ ] First next operation: width-two construction in the fully tested length-two marker model; look for feasible joint-support hypergraphs rather than presume abstract coNP-hardness. Record all unwanted exactness failures.
+- [ ] General exact verification hardness or a broader polynomial theorem; general Sigma_2 lower bound only if literal reachability is proven.
+- [ ] Human author proof verification/IP and authentic contribution, journal-specific checklist, independent human review when author arranges it; no outreach or submission delegated.
