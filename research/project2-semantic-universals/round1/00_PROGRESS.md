@@ -8,14 +8,14 @@
   Created fresh from verified main.
 - Other project2 branches seen (read-only, not modified): claude-strategy-review, hierarchical-observation-research,
   language-tradeoff-research, possible-human-grammars-research, poverty-of-stimulus-research.
-- Write access: tested by the first push of this file (result recorded below).
+- Write access: push of the start commit succeeded; verified with `git ls-remote` (18e2866…).
 
 ## Stage log
 | Stage | Status | Notes |
 |---|---|---|
-| 0 history/permissions | in progress | branch created, this file committed |
-| 1 literature | pending | |
-| 2 definitions + pre-registered enumeration | pending | |
+| 0 history/permissions | done | branch created from verified main, push verified |
+| 1 literature | done (round-1 depth) | 02, 03; 2026 Cognition paper READ-AUTO 2×; OSF raw data UNAVAILABLE (network) |
+| 2 definitions + pre-registered enumeration | prereg committed | 01, 03, 09 committed before code |
 | 3 routes A–E | pending | |
 | 4 verification | pending | |
 | 5 adversarial review / decision / save | pending | |
