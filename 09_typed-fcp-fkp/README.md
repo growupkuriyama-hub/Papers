@@ -1,3 +1,11 @@
+# 09 — Quantitative Distributional Learning (研究改訂ブランチ)
+
+**Quantitative Distributional Learning: Evidence Size, Presentation Complexity, and Refutation Costs**
+
+2026-12-05: 量的分布学習理論への改訂。英文 [main.tex](main.tex) が改訂正本。[改訂の内容と検証状況](research/QUANTITATIVE_RESTRUCTURE_2026-12-05.md)。旧 main.pdf・日本語版・以下の履歴は旧IJFCS版を指す。新原稿は未コンパイル・未査読であり投稿用ではない。
+
+---
+
 # 09_typed-fcp-fkp — 有限観測と有限文脈・有限核性質
 
 *Context versus Kernel Presentations of Context-Free Languages: Succinctness Gaps and Finite Observation*（IJFCS 向け、2026-12-01 に組み替え。旧題 *Frames versus Exemplars*、JoLLI 版は db41d9d）
