@@ -67,3 +67,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R2-FOUR-EXP | CHECKED-FINITE | [Four-word live cover and DFA equivalence tests](experiments/r2-four-cover-check.md) n=2–8. |
 
 | R2-BUILD | VERIFIED-BUILD | [38-page source/PDF compilation and hash audit](reviews/build-r2.md). |
+
+| R3-NEAR-UNIFORM | PROOF-DRAFT | [Poissonized near-uniform extension](proofs/R3-near-uniform-draws.md); not in PDF, no claim for arbitrary marginals. |
