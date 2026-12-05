@@ -53,3 +53,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | LIT-KY23 | PRIMARY-CHECK / LOWER TRANSFER | [KY2023](literature/KY2023.md) Alg. 1 retains mandatory atom-only path with a unique failing operand in its start unit rule. |
 
 | R2-TEX | CHECKED-LOCAL | Main source thm:qdl-matched-fold / lem:qdl-live-cover and sparse activation, semantic proof checked; external priority open. |
+
+| R2-A-CHECK | CHECKED-FINITE | [Exact DFA product checks n=2–8](experiments/r2-folded-check.md); two tested batches each, all encoded strings within each product. |
