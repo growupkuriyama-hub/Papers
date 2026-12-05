@@ -60,3 +60,5 @@
 - Checkpoint experimental output, finish main-text integration and compile. Look for a rank-two all-history trace/certificate stress test and an error-distribution lower bound.
 
 - Compile the article and verify TeX/PDF blobs and labels; checkpoint dense finite tests, then test a balanced-distribution prediction error bound and submit nothing.
+
+- Integrate the fixed-error corollary, finish the PDF and document both build attempts. Save exact finite experiment limits and scope. Separate numerical sample cost from stopping guarantees.
