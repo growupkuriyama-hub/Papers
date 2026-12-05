@@ -63,3 +63,8 @@
 - 位数 4 以下の全ラベル付き半群（3614 表）で計算確認。完全単純半群（非矩形群を含む）も P。
 - 要旨・導入・表 1・What is new・Limitations・Open 7.1・付録 (xviii) を更新。27 頁、警告なし。
 
+## 2026-12-06 03:00 — Round 5（research/round5/）
+- 消約的な層の定理（Theorem 3.17）と混合列の系（Corollary 3.18）。全ての quasigroup observer は P。
+- 4 元 quasigroup の 2/3 は非可解なのに P：4 元で既に「P ⇔ 可解」は偽。Open 7.1 を合同列の形に更新。
+- quasigroup の κ_D を 4–7 次で正確に計算（付録 (xix)）。28 頁、警告なし。
+
