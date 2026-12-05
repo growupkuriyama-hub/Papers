@@ -1,0 +1,34 @@
+# THEOREM LEDGER — 論文10 Round 1（2026-12-05）
+
+既知性：K = 既知の直接特殊化／標準、P = 部分的に新しい可能性（未確定）、? = 未調査。
+本文番号は `main.tex`（コンパイル済み）のもの。
+
+| ID | 主張（要約） | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| L-N | D 一致は木の合同 | proved | 04, main Lem 2.2 | — | K | ✔ Lem 2.2 |
+| A1 | AND/XOR 分離 τ = 2^{n+1}−1 / 2n+1、θ = 1 | proved（原稿を監査） | 03, Prop 3.1 | E2a | K（初等） | ✔ |
+| A1' | G_n の言語は AND・XOR とも h-代入可能でない（n≥1） | proved | Prop 3.1 後の段落 | E3'' | — | ✔（注意） |
+| A2 | 加法的 observer 上界（原稿版、canonical derivation） | proved（監査で正しい） | 03 | — | P | 置換（Rem 3.7 で言及） |
+| A3a | 多穴文脈の語表示 | proved | Lem 3.3 | — | — | ✔ |
+| A3b | 共役移送公式 | proved | Lem 3.4 | — | — | ✔ |
+| A3c | 零積ブロック／Davenport | proved | Lem 3.5 | — | K | ✔ |
+| A3 | **Theorem A**：線形群 observer で τ ≤ θ + (κ−1)μ(1+(r−1)θ) | proved | Thm 3.6 | E2b（違反0） | P（非可換拡張は新しい可能性） | ✔ |
+| A4 | 一般有限代数で τ ≤ Σ_{i<μ} r^i | proved（標準） | Rem 3.7 | — | K | ✔（注記） |
+| D | **Theorem D**：2 元代数の代表長二分法（affine ⇔ P、非 affine ⇒ E） | proved | Thm 3.8 | E2c | P | ✔ |
+| B1 | B_h の健全性・単調性 | proved | Thm 4.2 | E4 | K | ✔ |
+| B1t | 更新時間 O(r n_S log n_S) | proved | Prop 4.3 | — | K | ✔ |
+| B2 | 特徴標本 K(G,h)、\|\|K\|\| ≤ (N+P')N(1+rτ) | proved | Thm 4.4 | E4, E4b | K（量的形は明示化） | ✔ |
+| B3 | 線形群 observer で \|\|K\|\| = O(\|\|G\|\|³(θ+1)) | proved | Cor 4.5 | — | P | ✔ |
+| B4 | 保守的版は TxtEx 同定 | proved | Rem 4.6 | — | K | ✔ |
+| C-3el | 依頼書の 3 元族（C1–C4）は正しい | proved（監査） | 05 | E3' | — | Remark 5.5 で言及のみ |
+| C1 | L_n, L_n^- の文法、θ = n+1、τ = 2^{n+1}−1 | proved | Lem 5.1 | E3 | — | ✔ |
+| C2 | L_n は型なし代入可能、フィルタ補題、L_n^- ∉ 𝒞_{h⊕}（n≥2） | proved | Lem 5.2 | E3 | フィルタ補題は 02-v3 の木版 | ✔ |
+| C3 | **Theorem C**：任意の set-driven（両方に特徴標本）で b_n ∈ K、任意の TxtEx learner の locking sequence に b_n | proved | Thm 5.3 | E4（例示） | 論法 K（02-v3 rare-type）、族は P | ✔ |
+| C4 | 同 carrier・同署名の分離（⊕ 多項式、∧ 指数） | proved | Cor 5.4 | — | P | ✔ |
+| O1 | 他の非 affine 2 元 observer での学習データ下界 | unattempted/open | — | — | ? | Open Problem 7.1 |
+| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | conjecture-level question | 06 | — | ? | Open 7.1 に含む |
+| O3 | 一般有限代数の P/E 分類、非線形群項 | open | — | E2d（情報のみ） | ? | Open 7.2 |
+| O4 | Σ 文法への移送 | open | 06 表 | — | ? | Open 7.3 |
+
+撤回した主張：なし（初稿 main.tex の「Provisional additive-observer bound」は正しかったので撤回ではなく置換）。
+訂正した記述：G_n^- の reduced 性と規則数、AND/XOR 族の非代入可能性の証拠文脈（08 #5, #13）。
