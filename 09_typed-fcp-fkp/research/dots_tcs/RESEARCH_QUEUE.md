@@ -72,3 +72,5 @@
 - Compile, visually inspect and verify source/PDF artifacts. Keep REVISE pending the independent and full nearest-work audit.
 
 - Tonight's queued follow-up: adversarial reproof of Sections 3, 5 and 6, look for nearest positive+MQ evidence/counterexample results; if material gap arises repair, otherwise refine the exact TCS submission checklist, leaving the verdict REVISE until external verification.
+
+- Add primary citations and distinguish necessary carrier groups from specific indispensable identities. Rebuild. Overnight follow-up should independently rederive the negative results and study Sakamoto/Tajima model comparisons and recent generation teaching work.

@@ -64,3 +64,5 @@ Tests: exact finite DFA equivalence for n=2–8, on generic live covers/superset
 - R4-CORE-FINAL-TEX. Integrates balanced test-distribution error, fixed-start and unit-free robustness, all cost scales and tightness of the Dual robust evidence bound on F_n. PDF synchronization pending build pass.
 
 - R4-SYNC. New stand-alone 19-page English TCS research draft built, visually spot-checked and synchronized. Includes cooperative higher-rank refutation, finite-trace verification, dense resets, fixed-error setting, and robustness to natural modifications including unit-free fixed start. Finite dense and unit-free parser checks recorded. Not submitted; independent mathematical and complete priority audit remain.
+
+- R4-RELATED-Q. Reviewed primary positive+MQ papers Tajima et al. 2004 (TCS, Def. 3, Thms. 6,19,20) and Sakamoto 1995 publisher abstract plus author's 1998 thesis §§3.1–3.2; these already give rule-exposure representative samples and fixed-sample query upper bounds. No corresponding reset-sensitive matched lower bound found. Rossmanith 1999 and Mansouri et al. 2026 abstracts checked, not their full theorems.
