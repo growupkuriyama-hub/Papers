@@ -1,5 +1,3 @@
 # Progress
 
-R2-BCD1. Previous verified HEAD: `8da28b3c9444317d3176f2e709a616c113d2a6db`. Proved the four-extra-data sparse activation for every inadequate proposed witness, a continuation upper bound from an arbitrary explicit history, and an exact fixed-pool semantic support/cut characterization. These distinguish polynomial-size counterexample prefixes from the old exponential simultaneous backlog. A-FOLD full proof already on branch; verification not yet finished. No TeX change.
-
-Next: test the folded DFA/table implementation against the family, then integrate rigorously checked A/C results. Compare Angluin/Takada primary sources and Yoshinaka 2011 before claiming novelty.
+R2-LIT-T87. Previous verified HEAD: `60e6164292e6841703201033d716b7d39059efa7`. Audited the original Takada control-set report, §§3–4. Folding and residual reconstruction are not themselves new. The A proof is a candidate quantitative comparison relative to these ingredients; no paper-level originality claim. Next: verify Yoshinaka's 2015 fixed-start variant under the string signature and perform finite cross-checks of the A lemma.

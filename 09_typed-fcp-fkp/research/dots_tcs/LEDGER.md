@@ -43,3 +43,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | C-SPARSE-FULL | CHECKED-LOCAL | [Sparse activation](proofs/R2-C-sparse-and-recovery.md): counterexample extension adds at most 4 positive words. |
 | C-RECOVERY | CHECKED-LOCAL | [Arbitrary-history recovery](proofs/R2-C-sparse-and-recovery.md): attainable correcting continuation polynomial in explicit history and seed, fixed r,k and bounded word length. |
 | BD-SUPPORT | CHECKED-LOCAL | [Minimum correction criterion](proofs/R2-C-sparse-and-recovery.md): hit false derivation supports with rejected items; no effective general construction claimed. |
+
+| LIT-T87 | PRIMARY-CHECK | [Takada precursor](literature/Takada1987.md); regular control-set reduction is known. |
