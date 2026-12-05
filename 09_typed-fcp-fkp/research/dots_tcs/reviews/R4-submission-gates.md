@@ -1,0 +1,12 @@
+# Round 4 independent-submission gate
+
+| Criterion | Current judgment |
+|---|---|
+| Mathematical independence from papers 01 and 10 | The actual arguments use a short linear grammar, exact original MQ, marked reset, and cooperative test observations, not fixed morphisms, deletion grammar lower bounds, tree automata or observer classification. Separate old proofs explicitly preserved in pinned 42-page history. |
+| Strength of result | A same-model 4 vs 2^n separation, tight order up to constants for Dual, supported by near-exhaustion, dense-reset and unit-free stress cases, plus a fixed balanced-error implication. |
+| Structural depth and limits | Cooperative certificates give necessary and sufficient conditions for reachable bad states under stated hypotheses and a short-trace verification upper bound; no hardness or general polynomial criterion established. Some parts are direct consequences of monotone filtering and finite reachability; label honestly. |
+| Verification | Symbolic proofs plus exact product equivalence and literal sampled Dual stages. No independent human peer review, no exhaustive study of all histories or proof-system checking. |
+| Prior art | Primary KY/Yoshinaka, Clark–Eyraud, Tajima et al., Sakamoto primary material and published related-note comparisons checked. Full 1996/1999 originals and some closest recent work still to check. Priority is not established by absence of a lookup hit. |
+| Relevance to formal linguistic inference | Separates two distributional biases under equal observation. Says nothing empirical about natural-language acquisition, human distributional learning, or cognitivism. |
+| Journal scope and AI disclosure | Official [TCS scope](https://shop.elsevier.com/journals/theoretical-computer-science/0304-3975) includes theoretical algorithms, automata and languages. Direct full journal guide was not accessible via current search. [Elsevier journal AI policy](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals) requires genuine author contribution, critical verification and transparent disclosure of material AI use. The current declaration is provisional. The author must independently read and justify all proofs, review references and accurately document how AI was used before signing off; journal-specific rules must still be verified. |
+| Verdict | REVISE, a candidate for author/independent review, not submission-ready. No submission or outside communication was made. |
