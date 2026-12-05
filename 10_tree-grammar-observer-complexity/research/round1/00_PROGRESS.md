@@ -23,3 +23,8 @@
 - push 権限が付与され、main を 451fb66 に fast-forward、研究ブランチも push（ls-remote で一致を確認）。
 - 原稿に Prop 3.8 / Example 4.7 / Remark 5.6 / 表1 を追加、Open Problem 7.1 を精密化。12頁、警告なし。
 - 次：Open Problem 7.1(a)（Σ={a,b,f}、h_∧ のデータ量）の研究。
+
+## 2026-12-05 22:45 JST — Open Problem 7.1(a) を否定的に解決（証明は本文へ統合中）
+- Σ'={a,b,f}、h_∧ でも学習者一般の指数下界が成立する族を発見：L_0={b}、L_k={f(f(u,v),b) : u,v∈L_{k−1}} ∪ {f(u,a) : u∈L_{k−1}}。
+- 役割（level-k / inner-k / marker a / marker b）が文脈から一意に決まるので L_n は型なしで代入可能。β_n（サイズ 2^{n+2}−3）が唯一の値1の木。θ = 4n−1。
+- 計算確認（tools/exp_marker.py）：n≤4 全列挙で代入可能性、L_n^- ∉ 𝒞_{h⊕}（n≥2）、学習器による再構成、n≤12 で θ・τ の閉形式。
