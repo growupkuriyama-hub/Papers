@@ -1,7 +1,7 @@
 # Progress
 
-R3-LIT-DFA. Audited García–López–Vázquez de Parga (TCS 2012) author manuscript, especially definitions and Theorem 3. It distinguishes data-dependent promotion/merge order in a labeled-data DFA algorithm, not arbitrary positive arrival order in an online CFG learner. Corrected the canonical mask example to assert one-stage equality only; permanence is not shown by it.
+R3-C-MULTI-RESET DRAFT. Replaced the unique trigger word by R=2^floor(alpha*n) interchangeable triggers for any fixed 0<alpha<1/2. A new dense branch independently exposes their folded residual chain, so the folded learner waits for no trigger. The first trigger appears at sublinear rank while the actual Dual gate errors still persist to within O_p(R*sqrt(2^n)) of exhaustion.
 
-Previous HEAD: `4d3225c876ccd8e51ce5220e400f2a16774801c0`. English 40-page TeX/PDF synchronized.
+Previous HEAD: `d5ed017a9d854c9e50ff554973f6e32d5e891fdb`. English 40-page TeX/PDF synchronized; this result is not in the current PDF.
 
-Next: Read the older data-dependent state-order primary source and run an adversarial check of the four-carrier cover proof; record whether the present paper remains REVISE.
+Next: Attack the enlarged target's strong contexts and residual coverage, run finite exact product checks, and integrate the multi-trigger theorem only after validation. A trigger set of constant mass remains open; first-o(poly) reset candidate count is a real barrier.
