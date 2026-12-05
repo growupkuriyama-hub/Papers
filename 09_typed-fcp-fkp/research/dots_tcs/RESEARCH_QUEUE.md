@@ -76,3 +76,9 @@
 - Add primary citations and distinguish necessary carrier groups from specific indispensable identities. Rebuild. Overnight follow-up should independently rederive the negative results and study Sakamoto/Tajima model comparisons and recent generation teaching work.
 
 - Overnight reproof: check the unit-free fixed-start and cooperative-bundle hypotheses from the primary definitions; seek an explanation of true structural verification complexity beyond the existing upper bounds. Compare to recent teaching/generation work only with explicit distinct output criteria. Human proof validation, verification of originality and direct journal checklist precede any approval to submit.
+
+## Round 5
+- [x] Intake, read attached scope, verify pinned remote head; save before research.
+- [ ] P1: literal Dual verifier/minimum-evidence hardness; variable alphabet before any fixed-alphabet claims.
+- [ ] P2: structural compression, tractable subclasses, and finite search against the trace theorem.
+- [ ] Independent local rederivation, closest original-source checks, TeX/PDF and metadata synchronization, explicit three-part verdict.
