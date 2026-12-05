@@ -3,7 +3,7 @@
 ## Git
 - Base: origin/main = ac993f8942c68b6fa0453e7b01e3bbcd0b44e1dc (unchanged; no commit to main or other branches)
 - Branch: project2/llm-research-assets-round1 (new)
-- Pushes: 7 successful pushes before this file (d0bf678, ab66a12, 97cc261 [prereg], 8c8d975, c414135, a1b694d) — each followed by `git ls-remote`, remote head = local HEAD.
+- Pushes: 6 successful pushes before this file (d0bf678, ab66a12, 97cc261 [prereg], 8c8d975, c414135, a1b694d) — each followed by `git ls-remote`, remote head = local HEAD.
 - This VERIFICATION.md is committed in one further commit after the bundle was made; its SHA is reported in the final answer and in the ZIP listing.
 
 ## Bundle
@@ -33,7 +33,7 @@
 - 86b2bcaeed7cb654bcf64bd6a7ef258348565141e622833df96a6e60b7ac96cb  pos_paircov_stdout.txt
 
 ## Experiments re-run status
-- Non-neural scripts a0–a4: re-run in this session after the final edits (outputs identical in content; JSON regenerated).
+- Non-neural scripts: a0 and a4 re-run after their last code edit (a0 JSON SHA-256 unchanged; a4 text output byte-identical); a1, a2, a3 were run once after their last edit.
 - POS experiment: run once (2160 runs). Not re-run a second time; PyTorch CPU results may differ in low-order digits across machines.
 - FUNC: pilot only (`pilot/func_pilot.jsonl`).
 
