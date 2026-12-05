@@ -14,7 +14,7 @@
 \newcommand{\Lc}{^{\lhd}}
 \newcommand{\Sub}{\operatorname{Sub}}
 \newcommand{\Con}{\operatorname{Con}}
-\title{Evidence Complexity of Distributional Learning:\\Witness Optimization and Order Separations}
+\title{Evidence Complexity of Distributional Learning:\\Witness Complexity and Order Separations}
 \author{Takayuki Kuriyama\\
 \small Independent researcher, Tokyo, Japan\\
 \small \href{mailto:growup.kuriyama@gmail.com}{growup.kuriyama@gmail.com}}
@@ -40,9 +40,10 @@ through any sublinear prefix with high probability. We relate the
 separations to exact cooperative refutation certificates for moving
 candidate pools. For explicitly listed finite targets, minimizing the
 number of robust positives is NP-complete on a restricted family over
-a fixed alphabet. We obtain a polynomial exact verifier for length-two
-targets with a reset marker, and a bounded activation basis for false
-derivations on homogeneous targets.
+a fixed alphabet. For length-two targets with a compulsory reset,
+exact verification is polynomial at context width one and
+coNP-complete at any greater fixed width. A bounded activation
+basis controls false derivations on homogeneous targets.
 \end{abstract}
 
 \noindent\textbf{Keywords:} grammatical inference; distributional learning;
@@ -87,8 +88,10 @@ guard. A bad trace has length linear in the explicitly listed
 target cardinality; the offline witness verification problem is
 in coNP for fixed rank and context bound. Minimizing robust evidence
 is NP-complete already on a restricted class of finite linear triple
-languages, even under a fixed-six-letter encoding. Exact role profiles
-and bounded activation bases give tractable verification regimes.
+languages, even under a fixed-six-letter encoding. For marked
+length-two targets, exact verification changes from polynomial to
+coNP-complete when context width increases from one to two.
+Bounded activation gives separate tractable soundness regimes.
 \item In a common random permutation, Dual can remain incorrect
 until all but \(O_{\mathbb P}(\sqrt{|F_n|})\) distinct positives
 have appeared, whereas the folded learner uses a constant number
@@ -501,8 +504,9 @@ three first-group edges cannot lose any public coverage.
 The activated gadgets therefore form a source cover, and
 any source cover gives a solution of the stated size.
 
-For the fixed-alphabet assertion, give each vertex an \(h\)-bit name
-in its part and use a distinct two-letter alphabet for each part.
+For the fixed-alphabet assertion, give each vertex an \(h\)-bit name,
+where \(h\) is the maximum of one and the ceiling of the base-two
+logarithm of the largest occupied part size. Use distinct names in each part and use a distinct two-letter alphabet for each part.
 Let \(B=2h+3\); the motif \(11(0b_1)\cdots(0b_h)0\) of a name
 has exactly one cyclic occurrence of \(11\). Distinct motifs
 therefore have disjoint rotations. Encode a vertex by six repeats
@@ -548,23 +552,24 @@ observed-vertex triple and give a strong singleton-context
 presentation. This proves the exposure law and makes robust
 evidence exactly vertex coverage. All codewords have length
 \(18(2h+3)\), and code validity, linearity and coverage can be
-checked in polynomial time. The same reduction now uses six
+checked in polynomial time. For the stated restricted class, also
+check \(h\le\max(1,\lceil\log_2|L|\rceil)\) to exclude
+irrelevant padded encodings. The same reduction now uses six
 letters with \(h\) logarithmic in the number of vertices.
 \end{proof}
 
 For comparison, disjoint two-position alphabets yield a weighted
 edge cover in a bipartite graph; this follows from the next
 proposition. The hard instances above require no false positive
-or inconsistent observation. They do not show coNP-hardness of
-general exact witness verification or \(\Sigma_2^{\rm P}\)-hardness
-of general witness minimization.
+or inconsistent observation. They do not show hardness of
+verification, which is a separate problem addressed below.
 
 \subsection{Exact role profiles for two-position targets}
 \begin{proposition}\label{prop:roles}
-For \(\mathrm{Dual}_{1,1}\) on an arbitrary nonempty language of
-length-two words, reachable exact witness verification is
-fixed-parameter tractable in the number of letters. If a
-compulsory reset marker belongs to \(W\), it is polynomial.
+For \(\mathrm{Dual}_{r,k}\) with fixed \(r,k\ge1\) on a nonempty
+language of length-two words, exact witness verification is
+fixed-parameter tractable in the number of letters. At width
+one it is polynomial if a compulsory reset marker belongs to \(W\).
 Both claims hold for any finite grace.
 \end{proposition}
 \begin{proof}
@@ -572,16 +577,38 @@ For a pool \(P\) let \(X(P)\) and \(Y(P)\) be the sets of its
 first and second letters. Put \(J=X(P)\cup Y(P)\); this is
 also the observed alphabet, since new letters force resets.
 For a letter \(a\) set \(N^+(a)=\{b:ab\in L\}\) and
-\(N^-(a)=\{b:ba\in L\}\). The side-label quotients are
-\(N^+(x)\), \(x\in X(P)\), and \(N^-(y)\), \(y\in Y(P)\).
-If \(Q\) is one of them, that label generates exactly
-\(Q\cap J\): terminal rules give all of those letters and
-every generated one-letter operand is tested. At the root
-the only length-two label is the empty context. After omitting
-its trivial self-units, a derivation either pads a side quotient
-by a letter, or uses a terminal pair. Any two terminal symbols
-in order in a two-letter carrier already constitute the whole
-carrier. Such a pair is also generated by its side label.
+\(N^-(a)=\{b:ba\in L\}\). The nonempty length-one
+quotients are intersections of at most \(k\) exposed side
+neighborhoods \(N^+(x)\) (\(x\in X(P)\)) and \(N^-(y)\)
+(\(y\in Y(P)\)). Write \(Q\) for such an intersection.
+Terminal rules generate every letter in \(Q\cap J\).
+
+In a finite derivation, inductively every child yield of length
+at most one belongs to its quotient and is tested, since all
+generated letters come from \(P\). Thus if all children have
+these short lengths the test certifies the actual application.
+If a child has length two, only the empty context can be its
+label (all context boundaries must have length zero). This
+quotient includes an observed length-two word. Testing with
+that word in place of a length-two child, and the actual tested
+short children, shows that a rule with a length-two child
+can only pass with that single positive-length child and no
+nonempty terminal. The parent is again the empty context,
+so the original application is sound too. No empty quotient
+can become productive. Only the empty context can be a
+productive initial label, because all shorter generated words
+are themselves tested and outside \(L\).
+
+At the root remove these trivial length-two steps. A literal
+terminal pair, including two blocks separated by empty
+children, is a pool word and is generated via its side
+neighborhood. A single length-one child is padded by one
+letter. With two length-one children and no terminal blocks,
+the test certifies a rectangle: if the rule generates \(ab\)
+the restricted right child quotient is contained in
+\(N^+(a)\), so a unary rule with literal left padding \(a\)
+and the same child is already admissible. Empty children
+do not change these steps.
 Thus \(ab\), \(a,b\in J\), is generated exactly when some exposed
 side quotient satisfies
 \[
@@ -604,7 +631,7 @@ reduces to the induced edge language on \(J\); its minimum
 evidence is exactly minimum edge cover (apart from the
 singleton convention), also for nonnegative edge weights.
 
-Now suppose \(d\in W\) forces a reset on its first arrival.
+Now suppose the width is one and \(d\in W\) forces a reset on its first arrival.
 Unless \(W\) covers all letters, it is not a witness, by
 repeating before full letter coverage. For each \(q\in L\)
 define \(M(q)\) as the set of pool words whose left or right
@@ -641,6 +668,91 @@ saturations containing \(W\). Every reachable output is
 sound. Thus the marker result for soundness cannot replace
 the reachable criterion for exactness.
 \end{example}
+
+\subsection{A sharp context-width boundary}
+\begin{theorem}[Exact verification]\label{thm:verify-hard}
+Fix \(r\ge1\), a context width \(k\ge2\), and any finite grace.
+Exact robust witness verification is coNP-complete for explicitly
+listed length-two targets over an indexed alphabet. This holds
+even when the witness contains a compulsory reset marker and is
+the target minus one word. For width one, the marked case is
+polynomial by Proposition~\ref{prop:roles}.
+\end{theorem}
+\begin{proof}
+Membership follows from the short trace certificates (with the
+specified number of grace updates). For hardness reduce CNF
+satisfiability \citep{karp1972} to failure of verification. Drop
+tautological clauses, disregard duplicate literals, and assume
+at least one variable and no empty clause. The trivial instances
+can equivalently be represented by a unit clause or contradictory
+unit clauses.
+
+Use a distinct symbol \(x_\lambda\) for each signed literal,
+and let \(X\) consist of all of them. For each nonempty
+consistent set \(A\) of at most \(k\) literals, use a distinct
+symbol \(p_A\); let \(Z\) be the set of all such symbols.
+A consistent set contains no opposite pair. Clause \(i\)
+has its own symbol \(c_i\). All groups are disjoint and
+distinct from \(u,v,g,b,h,t,z,j,\ell\). The target consists of:
+\[
+\begin{array}{ll}
+ uv,\ j\ell,\ bu,\ bh,\ vz; & g x_\lambda,\ x_\lambda v \quad(\lambda\text{ a literal});\\
+ p_A z,\ t p_A; & x_\lambda p_A \quad(\lambda\in A);\\
+ x_\lambda c_i \quad(\lambda\text{ occurs in clause }i).&
+\end{array}
+\]
+Let \(W=L\setminus\{uv\}\). It covers the whole alphabet,
+and \(j\ell\) is a compulsory marker. The list is polynomial
+for each fixed width \(k\).
+
+Given a satisfying assignment, put in \(P\) the baseline words
+\(j\ell,bu,bh,vz,gx_\lambda,p_Az,tp_A\), the private carrier
+\(x_\lambda p_{\{\lambda\}}\) for each true literal, and the
+clause words \(x_\lambda c_i\) for true literals in clause \(i\).
+This covers all letters. Present \(P\) with the marker last
+to reach its saturation. Neither the left role of \(u\) nor
+the right role of \(v\) is exposed. The exposed side
+neighborhoods containing \(v\) are \(N^+(x_\lambda)\) for
+true literals and \(N^-(z)=\{v\}\cup Z\).
+If at most \(k\) such neighborhoods are intersected, their
+literal index set \(A\), if nonempty, is consistent, so \(p_A\)
+lies in the intersection, even if \(N^-(z)\) participates.
+The baseline neighborhood alone also contains a poison.
+Thus no such intersection fits \(N^+(u)=\{v\}\).
+The only exposed side neighborhood containing \(u\) is
+\(N^+(b)=\{u,h\}\), which does not fit \(N^-(v)=\{u\}\cup X\).
+Neither orientation of the role formula can generate \(uv\).
+
+All other words are generated: the baseline is observed; the
+right roles \(p_A,c_i\) give all words ending in those symbols;
+and \(N^+(g)=X\) with right padding \(v\) generates
+every \(x_\lambda v\). So the output is exactly \(W\).
+Presenting the remaining words of \(W\) and padding with
+repeats preserves it, producing a failure of any finite grace.
+
+Conversely, any bad output at or after \(W\)'s exposure must
+equal \(W\), by the consistency and soundness properties of
+length-two outputs. Thus its pool contains the full alphabet.
+Since \(c_i\) occurs only as the second letter of a clause
+word, some corresponding literal has an active left role
+for every clause. Opposite literal rows intersect in exactly
+\(\{v\}\): they share no consistent-set symbol and no clause
+symbol. If both were exposed, their two-label intersection
+would generate \(uv\) by left padding with \(u\). Hence the
+active literal signs are consistent and hit every clause,
+and extend to a satisfying assignment.
+\end{proof}
+
+The lower bound is for exactness, not soundness: every output
+on every length-two target is sound. It is not a fixed-alphabet
+lower bound, unlike Theorem~\ref{thm:offline-hardness}.
+It also yields coNP-hardness of weighted minimum evidence
+at width at least two: charge \(1\) for each word of \(W\),
+more than \(|W|\) for the other word, and use budget \(|W|\).
+A witness contained in \(W\) exists iff \(W\) itself is a
+witness, by upward closure. This does not establish
+\(\Sigma_2^{\rm P}\)-hardness of minimization.
+
 
 \subsection{A bounded activation basis for unsoundness}
 \begin{theorem}\label{thm:bounded-activation}
@@ -1392,8 +1504,9 @@ themselves do not suppress an already retained false derivation;
 a procedure that changes the tests or discards such candidates
 is not covered. The restricted NP-completeness result is an offline combinatorial
 obstruction to selecting smallest witnesses, separate from any lower
-bound on learner time. The unrestricted verification complexity remains
-open, as does tightness of the general second-level upper bound.
+bound on learner time. At width two or above exact verification is already coNP-complete
+on marked length-two inputs. The tightness of the second-level
+upper bound for general minimization remains open.
 
 Random chronology is not information content. The early-reset family
 needs one correcting carrier for its exhibited gate, whereas the
@@ -1413,8 +1526,8 @@ are not prerequisites for any theorem here. In particular the
 literal learner's edge-cover criterion differs from connected
 witness covers and weighted spanning-tree exposure under
 finite-monoid typing \citep{kuriyama2026exposure}. The old proofs are
-retained in repository history. The outstanding questions include the complexity of exact verification
-beyond the structured regimes of Section~\ref{sec:offline}, and
+retained in repository history. The outstanding questions include the complexity of width-one
+exact verification beyond the structured regimes of Section~\ref{sec:offline}, and
 which modifications of the tests
 remove the separation without sacrificing the existing uniform
 identification guarantees.
