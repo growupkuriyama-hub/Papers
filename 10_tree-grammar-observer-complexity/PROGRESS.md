@@ -58,3 +58,8 @@
 - Corollary 3.15：逐次可解 ⇒ P（可解な代数、線形群 observer、その反復拡大）。A5 も範囲内。
 - Open 7.1 を「conjunctive context なし ⇒ 逐次可解か」に精密化。S3 による群語拡大 200 例で κ_ϑ ≤ 4（付録 (xvii)）。25 頁、警告なし。
 
+## 2026-12-06 02:30 — Round 4（research/round4/）
+- 半群 observer の完全分類（Theorem 5.23）：P ⇔ 逐次可解 ⇔ conjunctive context なし ⇔ 全冪等元が最小イデアル内 ⇔ local group。
+- 位数 4 以下の全ラベル付き半群（3614 表）で計算確認。完全単純半群（非矩形群を含む）も P。
+- 要旨・導入・表 1・What is new・Limitations・Open 7.1・付録 (xviii) を更新。27 頁、警告なし。
+
