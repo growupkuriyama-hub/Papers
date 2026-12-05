@@ -22,3 +22,5 @@ Tests: exact finite DFA equivalence for n=2–8, on generic live covers/superset
 - R3-C-PERSISTENCE CHECKED-LOCAL. Under the same uniform random permutation, the semantic errors from reset-exposed gates alone prevent permanent Dual correctness until at least 8*2^n minus O_p(2^(n/2)) distinct words, with an explicit mixed survival limit. Independently checked the near-uniform Poisson lower bound; it does not assume a small elapsed time at d.
 
 - R3-TEX. English main.tex integrates the one-update-lag correction and nonvacuous grace witness, rank-one soundness transversal, late persistence, and near-uniform IID/weighted permutations. The prior R2 PDF is deliberately untouched at this source checkpoint.
+
+- R3-PDF. Built and synchronized the 40-page English PDF with the R3 TeX. Source blob 1a27090922f488d6b9b4ac25bc04e86ce3822604; PDF blob 73687c83265b26513c931db1a03ee58f6daf3e11. REVISE; original-source priority review and adversarial recheck remain open.

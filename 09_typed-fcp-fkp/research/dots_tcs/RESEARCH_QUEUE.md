@@ -28,3 +28,5 @@
 - Integrate the real reset-lag caveat, the nonvacuous grace theorem, the exact rank-one soundness characterization, and both probability improvements in English TeX. Keep resources separate and build PDF.
 
 - Compile the checked-in TeX, verify artifact SHA and log, then replace English PDF. Run literal small-n Dual gate tests and audit characteristic-sample literature.
+
+- Checkpoint literal small-n Dual run, then audit original characteristic-sample work and the four-group proof. Seek controls/generalizations not requiring a singleton trigger.
