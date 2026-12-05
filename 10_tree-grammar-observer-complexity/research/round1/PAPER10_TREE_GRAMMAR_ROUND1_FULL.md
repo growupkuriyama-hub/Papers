@@ -1,8 +1,8 @@
-# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1f 更新)
+# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1g 更新)
 
 統合版。研究ノート全文（00–09, THEOREM_LEDGER, VERIFICATION）、改訂原稿 main.tex の全 LaTeX ソース、実験出力。
 
-- main 履歴: 5650967 → … → ba73198（1e）→ Round 1f（本ファイルを含むコミット）
+- main 履歴: 5650967 → … → 38afc0d（1f）→ Round 1g（本ファイルを含むコミット）
 - 実験コード: research/round1/tools/
 
 
@@ -65,6 +65,10 @@
 ## 2026-12-05 23:30 JST — Round 1f 完了
 - §5.5（Def 5.17, Thm 5.18, Cor 5.19）を本文に追加。Open 7.1 を「P を持たない ⇒ conjunctive context?」に更新。19 頁、警告なし。
 - 検査コードの列挙上限の不具合を修正し Round 1e の結果を厳密に再確認（07）。
+
+## 2026-12-05 23:50 JST — Round 1g 完了（Open 7.1 の推進）
+- 本文：§3.4（Def 3.9, Thm 3.10, Prop 3.11）、Def 5.17 の相対版と Thm 5.18 の拡張、§5.6（Prop 5.20, 5.21）、Open 7.1 更新。21 頁、警告なし。
+- 撤回した中間不変量（κ, κ*）を 03, 07 に記録。
 
 ---
 
@@ -227,6 +231,13 @@ F(x₁..x_s)=g₀Ψ₁(x_{σ(1)})g₁⋯Ψ_s(x_{σ(s)})g_s、基準値 v_i と�
 ## 探索（反証候補）
 - E2d：S3 の交換子 f(p,q)=[p,q]（非線形：変数の反復あり）、族 A_i→a|f(A_{i−1},A_{i−1}) では τ=2n+1（線形）。この族は敵対的でなく、非線形群多項式の分類は未解決。
 
+
+## Round 1g（2026-12-05 23:50 JST）：P の一般的十分条件（本文 §3.4）
+- D = 葉でない木の値の集合。switch configuration（s-文脈と (p_i,p'_i) ∈ D²）、fully sensitive、**cancellation number κ_D**（Def 3.9）。
+- **Theorem 3.10（cancellation criterion）**：κ_D < ∞ ⇒ τ ≤ T + (κ_D−1)μ(1+(r−1)T)、T = 1+rθ。証明は Thm A と同じ。置換木は「大きいノードと同じ規則＋子に最小木」（サイズ ≤ T、値 ∈ D）。線形群 observer では κ_D ≤ κ。
+- 最初の版（基底値・代替値とも全 B）は誤って強すぎた：葉にしか出ない値 2 の櫛形で κ = ∞ になるが代表は線形（記録）。基底を D に（大きいノードは葉でない）、代替も D に（同じ規則の置換）制限して正しい不変量になった。
+- **Proposition 3.11（cost ranking）**：各値に順位 ρ。各演算・各引数組で、自由な位置の集合 J の外は ρ(p) 未満、例外は高々一つで ρ(p) と同じ。⇒ τ ≤ M_K、M_k = μ(1+r max(θ, M_{k−1}))。
+
 ---
 
 <!-- file: research/round1/04_RECONSTRUCTION_AND_UPPER_TRANSFER.md -->
@@ -386,6 +397,14 @@ L_n^- ∉ 𝒞_{h_⊕}（n ≥ 2）：t = b_{n−1}、u = g^{n−1}(a)、h_⊕(t
 - テンプレートの部分項ごとに非終端（変数 A_m は共有）→ (D)。β_J はテンプレートの全基底部分項より高くする。
 - 帰結：2 元では非 affine ⇔ conjunctive（Cor 5.19(1)）。半束演算、Z_3 乗法（R={1,2}）、鎖 min など。
 
+
+## Round 1g（2026-12-05 23:50 JST）：相対 conjunctive context と 3 元分類（本文 §5.5–5.6）
+- **相対版**（Def 5.17）：S ⊆ B が Γ で閉じ、S 上で h_Γ(p,p') ∈ R ⇔ p,p' ∈ R。rooted（穴が根の異なる子）なら Thm 5.18 の構成がそのまま通る（値は S に留まる）。
+- 発見の経緯：ランダム層状文法の探索で、絶対的 conjunctive context を持たない f_1 = [[0,0,2],[0,1,2],[2,2,1]] に指数族が見つかった。f_1 は部分集合 {0,1} 上で ∧ であり、文法は定数 c0, c1 だけを使ってその部分集合に閉じ込められる → 定義を相対版に拡張。
+- **Proposition 5.20**：2 文脈の写像は u∘g(…v1(x)…v2(y)…)（u,v1,v2 は平行移動）→ conjunctive context の存在は決定可能。κ_D は (b,S) 抽象で計算可能。順位付けも決定可能。
+- **Proposition 5.21（計算機援用）**：Σ_3 = {c0,c1,c2,f} の 3^9 = 19683 演算：E 確定 18606（絶対 18582、相対のみ 24）、P 確定 849（κ_D ≤ 3: 837、順位のみ 12）、両方に該当するもの 0、残り 228（24 類）。
+- 相対のみの 24 表すべてで完全な構成を実行（(D),(R)、代入可能性 n≤2、唯一の R 値の木、倍増 n≤6）。
+
 ---
 
 <!-- file: research/round1/06_ALGEBRAIC_BOUNDARY_AND_SIGMA.md -->
@@ -469,6 +488,11 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 **検査コードの不具合と修正（記録）**：Round 1e の exp_general_sig.py は有限言語の列挙上限に「開始非終端の型付き最小サイズの最大値」を使っており、言語の最大木サイズではなかった（列挙が切り詰められうる。直後の「最大サイズ ≤ 上限」の assert は空虚）。exp_conjunctive.py の開発中にランダム例 rand44 で偽の「代入可能でない」が出て発覚。treelib.max_tree_size（非巡回文法の厳密な最大サイズ）を追加し、両スクリプトを厳密な上限で再実行。**Round 1e の結果（手選び 4 署名 n≤3、ランダム 230 代数 n≤2）は厳密列挙でもすべて成立**。{a,b,f} の族（exp_dichotomy: 上限 2^{n+3} > 最大木 2^{n+2}−3 を確認）と exp_marker / exp_learning（定義から直接列挙）は影響なし。
 同時に、Theorem 5.18 の一般構成で β_J を「テンプレートの全ての基底部分項」より高くする必要があることを確認（c-パスで κ が包まれると複合基底項が現れる）。本文の条件はそのように記述。2 元の Theorem 5.15 ではテンプレートの基底部分項は marker と固定引数だけなので記述どおりでよい。
 | E12 | Thm 5.18（conjunctive context） | 手選び 5 例（Z3 乗法 R={1,2}、鎖 min R={2}, {1,2}、根で分岐しない g(f(x,y))、定数引数つき三項）n≤2、θ/τ n≤6；ランダム 3 元代数 556 個中、8 個の小さな候補文脈で conjunctive context が見つかった 105 個すべてで n≤2：(D),(R)、唯一の R' 値の木、代入可能性（L, L^-）、θ 線形、稀値最小木の倍増 | ✔ |
+
+| E13 | 3 元分類（Prop 5.21） | exp_three_element.py（絶対 conj の厳密判定）、exp_kappa.py（κ, κ*, κ_D）、exp_ranking.py、exp_three_element_rel.py（相対 conj を含む最終分類）、exp_three_element_full.py（整合性：conj なのに κ_D 有限は 0）| E 18606 / P 849 / 残り 228（24 類）、矛盾 0 |
+| E14 | 指数族のランダム探索 | exp_search_E.py：当時の残り 27 類にランダム層状文法（各 1500 試行）。1 類で指数族（τ: 255, 511, 1023、θ: 15, 17, 19）→ 相対 conjunctive context の導入。対照（min, 3 を法とする乗法）では検出 | 発見 1 |
+| E15 | 相対版の構成 | exp_relative_check.py：相対のみの 24 表で Thm 5.18 の構成を実行 | 全て成立 |
+**途中で撤回した不変量**：κ（基底・代替とも B 全体）→ 葉でしか取れない値の櫛形で κ=∞ だが代表は線形（P）。κ*（基底のみ D）→ まだ過大。κ_D（両方 D）が正しい十分条件。
 
 ---
 
@@ -562,6 +586,13 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 - 検査コードの不具合（列挙上限）を発見・修正し、過去の結果を再確認した（07 に記録）。
 - 次の急所：(1) Open 7.1（反例候補：変数の反復を含む群多項式、例えば非冪零群の交換子）、(2) LSG04 Theorem 3.4 の原典確認。
 
+
+## Round 1g 後の再評価（2026-12-05 23:50 JST）
+- Open 7.1 を進めた：P の一般十分条件 2 つ（κ_D, cost ranking）、決定手続き、3 元・二項演算・全定数の全 19683 演算の分類（E 18606 / P 849 / 未解決 228 = 24 類、矛盾なし）。
+- 重要な発見：絶対的な conjunctive context だけでは足りない（部分集合上の AND）→ 相対版に拡張し、その 24 例すべてで構成を検証。
+- 判定 GO（外部査読前）。実績 78、潜在 76、継続 74。
+- 次：残り 24 類（例 f_2：0 が単位元、f(1,1)=f(2,2)=0, f(1,2)=f(2,1)=1）の P/E 判定。κ_D と順位付けを組み合わせた階層的な基準（値の層ごとの打ち消し）が候補。
+
 ---
 
 <!-- file: research/round1/THEOREM_LEDGER.md -->
@@ -641,6 +672,18 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | CCT | **Theorem 5.18**：任意の有限 observer で conjunctive context があれば、O(n) 規則・θ=O(n) の族で τ ≥ 2^n、学習者一般に 2^n 以上のデータ | proved | Thm 5.18 | exp_conjunctive | P | ✔ |
 | CCC | **Corollary 5.19**：(1) 2 元では conjunctive context ⇔ 非 affine、(2) 半束演算は conjunctive、(3) 線形群 observer か conjunctive context を持つ observer では代表長多項式 ⇔ データ多項式 | proved | Cor 5.19 | — | P | ✔ |
 | O7.1 | P を持たない有限代数は必ず conjunctive context を持つか | open（予想としては述べない） | — | — | ? | Open 7.1 |
+
+## Round 1g 追記（2026-12-05 23:50 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| KD | **Thm 3.10**：κ_D < ∞ ⇒ 代表長多項式 | proved | Thm 3.10 | exp_kappa | P | ✔ |
+| RK | **Prop 3.11**：cost ranking ⇒ 代表長多項式 | proved | Prop 3.11 | exp_ranking | P | ✔ |
+| RC | 相対・rooted conjunctive context でも Thm 5.18 が成立 | proved | Thm 5.18（拡張） | exp_relative_check | P | ✔ |
+| DEC | Prop 5.20：conj の存在・κ_D・順位付けは決定可能 | proved（(2) は抽象化＋ポンピングの証明） | Prop 5.20 | — | — | ✔ |
+| T3 | **Prop 5.21（計算機援用）**：3 元・二項演算・全定数で E 18606 / P 849 / 残り 228（24 類） | computed | Prop 5.21 | exp_three_element_rel 他 | — | ✔ |
+| ✗ | κ（全 B）有限 ⇔ P は誤り（κ=∞ でも P の例あり）。κ_D に修正 | refuted/corrected | 03 | exp_kappa | — | 撤回（本文に入れず） |
+| O7.1' | P を持たない有限 observer は（相対・rooted を含む）conjunctive context を持つか。残り 24 類が最初の試金石 | open | — | — | ? | Open 7.1 |
+本文番号の変化：Theorem D は 3.12。
 
 ---
 
@@ -744,7 +787,10 @@ affine over $\mathbb Z_2$; otherwise every learner needs exponentially large
 data on targets with compact grammars of linear thickness. More
 generally, every finite observer with a \emph{conjunctive context} (a
 two-hole context whose value lies in a set $R$ iff both arguments do) forces
-exponential data for every learner. The lower bounds come from
+exponential data for every learner; conversely, finite cancellation
+numbers or cost rankings give polynomial bounds. For three-element algebras
+with one binary operation and all constants these criteria decide all but
+$228$ of the $19683$ cases. The lower bounds come from
 bottom-up deterministic grammars satisfying a backward condition on rules
 (a role lemma), which makes the target languages substitutable outright.
 \end{abstract}
@@ -833,13 +879,14 @@ compressed inputs.
 Observer & Typed representatives $\tau$ & Characteristic data $\nrm K$\\
 \hline
 any finite algebra &
-$\le\sum_{i<\mu}r^i$ (Remark~\ref{rem:A}) &
+$\le\sum_{i<\mu}r^i$ (Remark~\ref{rem:A}); polynomial if $\kappa_D<\infty$ or a
+cost ranking exists (Section~\ref{subsec:criteria}) &
 $\le(N+P')N(1+r\tau)$ (Theorem~\ref{thm:charsample})\\
 linear group observer (e.g.\ affine) &
 $\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$ (Theorem~\ref{thm:A}); $\mu$ is
 needed (Proposition~\ref{prop:tight}) &
 $O(\nrm G^3(\theta+1))$ (Corollary~\ref{cor:linear})\\
-any algebra with a conjunctive context (Definition~\ref{def:conj}) &
+any algebra with a (relative, rooted) conjunctive context (Definition~\ref{def:conj}) &
 $\ge2^n$ for compact thin presentations (Theorem~\ref{thm:conj}) &
 $\ge2^n$ for every learner (Theorem~\ref{thm:conj})\\
 two elements, all operations affine &
@@ -1135,6 +1182,77 @@ $k_0=mq-1$ occurs (for $i=1$ and $p=q-1$).
 Here Theorem~\ref{thm:A} gives $\tau\le m+(q-1)mq$, since $r=1$ and
 $\mathsf D(\mathbb Z_q)=q$; the true value $mq$ shows that the bound is
 off by at most a factor $q-1$ for this family.
+
+\subsection{Two general criteria for polynomial representatives}
+\label{subsec:criteria}
+
+The proof of Theorem~\ref{thm:A} uses the group structure only through the
+cancellation of changes on large antichains. We isolate this property, and a
+second, cost-based one. Let $D=\{h(t):\size t\ge2\}$ be the set of values of
+trees that are not leaves.
+
+\begin{definition}\label{def:kappaD}
+A \emph{switch configuration} consists of an $s$-context $C$ ($s\ge1$) and
+pairs $(p_i,p'_i)\in D^2$ for $1\le i\le s$. For $U\subseteq\{1,\dots,s\}$
+let $C_U$ be the value of $C$ when hole $i$ is filled with a tree of value
+$p'_i$ for $i\in U$ and of value $p_i$ otherwise. The configuration is
+\emph{fully sensitive} if $C_U\ne C_\emptyset$ for every nonempty $U$. The
+\emph{cancellation number} $\kappa_D(h)\in\mathbb N\cup\{\infty\}$ is $1$
+plus the supremum of the numbers of holes of fully sensitive
+configurations (and $1$ if there are none).
+\end{definition}
+
+\begin{theorem}[Cancellation criterion]\label{thm:cancel}
+If $\kappa_D(h)<\infty$, then for every RTG $G$ whose nonterminals are all
+productive, with $T=1+r\theta(G)$,
+\[
+\tau(G,h)\le T+(\kappa_D(h)-1)\,\mu\,\bigl(1+(r-1)T\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Follow the proof of Theorem~\ref{thm:A} with threshold $T$ in place of
+$\theta$: call $v$ big if $\size{t_v}>T$. The path bound and the counting
+are unchanged. For an antichain $U$ of big nodes with
+$\size U\ge\kappa_D$, let $N(v)\to g(Y_1,\dots,Y_k)$ be the rule used at
+$v$ and $w_v=g(w_1,\dots,w_k)$ with $w_j$ a least tree of $L_G(Y_j)$; then
+$w_v\in L_G(N(v))$ and $\size{w_v}\le1+r\theta=T<\size{t_v}$. Both $t_v$ and
+$w_v$ are not leaves, so their values lie in $D$. If $h(w_v)=h(t_v)$ for
+some $v$, replacing $t_v$ by $w_v$ alone gives a smaller tree of the same
+value. Otherwise the context with holes at $U$, with $p_v=h(t_v)$ and
+$p'_v=h(w_v)$, is a switch configuration with $\size U\ge\kappa_D$ holes, so
+it is not fully sensitive, and some nonempty set of replacements keeps the
+root value. Either way $t$ was not minimal.
+\end{proof}
+
+For a linear group observer, Lemmas~\ref{lem:word}--\ref{lem:zero} show
+$\kappa_D\le\kappa$, so Theorem~\ref{thm:cancel} contains
+Theorem~\ref{thm:A} up to the threshold. Cancellation is not necessary for
+polynomial representatives: an operation may let one child carry a costly
+value while the others are cheap.
+
+\begin{proposition}[Cost rankings]\label{prop:ranking}
+Let $\rho:B\to\{0,\dots,K\}$ satisfy: for every $g\in\Sigma_k$ with $k\ge1$
+and every $\vec q\in B^k$ with $p=g^{\A}(\vec q)$ there is a set
+$J\subseteq\{1,\dots,k\}$ of jointly free positions ($g^{\A}(\vec q\,')=p$
+for every $\vec q\,'$ that agrees with $\vec q$ outside $J$) such that
+$\rho(q_j)<\rho(p)$ for all $j\notin J$ except at most one, for which
+$\rho(q_j)=\rho(p)$. Then $\tau(G,h)\le M_K$ for every RTG $G$ with all
+nonterminals productive, where $M_{-1}=0$ and
+$M_k=\mu(1+r\max(\theta,M_{k-1}))$.
+\end{proposition}
+\begin{proof}
+We show $d(A,p)\le M_{\rho(p)}$ for every realized pair, where $d(A,p)$ is
+the least size of a tree of $L_G(A)$ of value $p$, by induction on
+$k=\rho(p)$. Let $t$ be such a least tree, with root rule
+$A\to g(Y_1,\dots,Y_k)$ and child values $\vec q$, and take $J$ as in the
+hypothesis. Replace the children at positions in $J$ by least trees of their
+nonterminals, those at positions $j\notin J$ with $\rho(q_j)<k$ by least
+trees of value $q_j$, and keep the exceptional child $j^*$ (if any). The
+result has value $p$, so $d(A,p)\le1+(r-1)\max(\theta,M_{k-1})+
+d(Y_{j^*},q_{j^*})$, and $d(Y_{j^*},q_{j^*})<d(A,p)$ because the original
+child is a tree of that pair. Iterating gives a chain of pairs of rank $k$
+with strictly decreasing $d$, hence of length at most $\mu$.
+\end{proof}
 
 \subsection{A dichotomy for two-element observers}
 
@@ -1906,11 +2024,17 @@ map $h_\Gamma:B^2\to B$ with $h(\Gamma[u,v])=h_\Gamma(h(u),h(v))$.
 \begin{definition}\label{def:conj}
 A \emph{conjunctive context} for $h$ is a pair $(\Gamma,R)$ of a 2-context
 $\Gamma$ and a set $R$ with $\emptyset\ne R\subsetneq B$ such that, for all
-$p,p'\in B$, $h_\Gamma(p,p')\in R$ iff $p\in R$ and $p'\in R$.
+$p,p'\in B$, $h_\Gamma(p,p')\in R$ iff $p\in R$ and $p'\in R$. More
+generally, a \emph{conjunctive context relative to} a set $S\subseteq B$ is
+a pair $(\Gamma,R)$ with $\emptyset\ne R\subsetneq S$ and
+$h_\Gamma(S\times S)\subseteq S$ such that the equivalence holds for all
+$p,p'\in S$. It is \emph{rooted} if the two holes of $\Gamma$ lie in
+different children of its root.
 \end{definition}
 
 \begin{theorem}\label{thm:conj}
-If $h$ admits a conjunctive context, then there is a constant $c$ and, for
+If $h$ admits a conjunctive context, or a rooted conjunctive context
+relative to some $S\subseteq B$, then there is a constant $c$ and, for
 every $n\ge1$, an RTG $G_n$ with at most $cn+c$ rules and
 $\theta(G_n)\le c(n+1)$ such that $L(G_n)\in\C_h^{\mathrm{reg}}$,
 $\tau(G_n,h)\ge2^n$, and every characteristic sample of $L(G_n)$ for every
@@ -1933,14 +2057,17 @@ h(c[u]),h(c[v])\in R\iff h(u),h(v)\in R'.
 \]
 Moreover $R'\ne\emptyset$ (for $h(u)\in R$, $h(\Gamma[u,u])\in R$, so
 $h(\Gamma_\sigma[u,u])\in R'$) and $R'\ne B$ (likewise with
-$h(u)\notin R$). So $(\Delta,R')$ is a conjunctive context whose holes lie
-in different children of its root.
+$h(u)\notin R$). So $(\Delta,R')$ is a rooted conjunctive context. For a rooted context
+relative to $S$ we skip this step and put $\Delta=\Gamma$, $R'=R$; below,
+values are then taken in $S$ (with $S=B$ in the absolute case).
 
 \emph{Gadgets.} Fix ground terms $\rho,\kappa$ with $h(\rho)\in R'$ and
-$h(\kappa)\notin R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
+$h(\kappa)\in S\setminus R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
 $\Pi(u)=\Delta(\rho,\Delta(u,\kappa))$. Then $h(\Gamma^*(u,v))\in R'$ iff
 $h(u),h(v)\in R'$, and $h(\Pi(u))\notin R'$ because
-$h(\Delta(u,\kappa))\notin R'$. Let $\beta_0=\rho$ and
+$h(\Delta(u,\kappa))\notin R'$, provided $h(u),h(v)\in S$; since $S$ is
+closed under $\Delta$, all trees built below from $\rho$, $\kappa$ by
+$\Gamma^*$ and $\Pi$ have values in $S$. Let $\beta_0=\rho$ and
 $\beta_{m+1}=\Gamma^*(\beta_m,\beta_m)$; the height increases with $m$.
 Fix $J$ such that $\beta_J$ is taller than every ground subterm of
 $\Gamma^*(\hole,\hole)$ and $\Pi(\hole)$.
@@ -2010,6 +2137,85 @@ $f^{\A}$ is multiplication modulo $3$, then $f(x,y)$ with $R=\{1,2\}$ is a
 conjunctive context. If $f^{\A}=\min$ on the chain $0<1<2$, then both
 $R=\{2\}$ and $R=\{1,2\}$ work.
 
+\subsection{Deciding the criteria, and three-element algebras}
+\label{subsec:three}
+
+All criteria above can be checked mechanically. Let the
+\emph{translations} of $h$ be the maps $B\to B$ induced by 1-contexts; they
+form a finite monoid, generated by the maps
+$p\mapsto g^{\A}(c_1,\dots,p,\dots,c_k)$ with constants from $B$.
+
+\begin{proposition}\label{prop:decide}
+(1) Every 2-context factors as
+$c[g(\dots,c_i[x],\dots,c_j[y],\dots)]$ with 1-contexts $c,c_i,c_j$ and
+ground trees at the other positions, so its map is
+$u\circ g^{\A}(\dots,v_1(x),\dots,v_2(y),\dots)$ with translations
+$u,v_1,v_2$. Hence the existence of a conjunctive context (absolute, or
+rooted relative to some $S$) is decidable.
+(2) $\kappa_D(h)$ is computable.
+(3) The existence of a cost ranking is decidable.
+\end{proposition}
+\begin{proof}
+(1) Factor at the lowest common ancestor of the holes. (3) There are finitely
+many maps $B\to\{0,\dots,\size B-1\}$, and the condition only compares ranks.
+(2) For a configuration restricted to a subtree containing at least one hole,
+record the pair $(b,S)$ of its value when no hole is switched and the set of
+its values under nonempty switches. The pair of a node is determined by the
+operation, the constant children and the pairs of the hole-containing
+children; a configuration is fully sensitive iff $b\notin S$ at the root,
+and then also at every hole-containing node. If the number of holes of fully
+sensitive configurations is unbounded, some configuration has a root-to-hole
+path with more than $\size B2^{\size B}$ branching nodes, two of which carry
+the same pair; repeating the segment between them gives arbitrarily many
+holes. So $\kappa_D=\infty$ iff a fully sensitive configuration with more
+than $r^{\size B2^{\size B}}$ holes exists, which a fixpoint computation over
+the finitely many pairs decides.
+\end{proof}
+
+We applied these procedures to the smallest family beyond two elements:
+the signature $\Sigma_3=\{c_0,c_1,c_2,f\}$ with $h(c_i)=i$ and $f$ binary,
+that is, to all $3^9=19683$ operations $f$ on $\{0,1,2\}$.
+
+\begin{proposition}[computer-assisted]\label{prop:three}
+Among the $19683$ observers on $\Sigma_3$:
+\begin{enumerate}
+\item $18582$ admit a conjunctive context and $24$ further ones a rooted
+conjunctive context relative to a proper subset; for these $18606$
+observers typed representatives and, for every learner, characteristic data
+are exponential (Theorem~\ref{thm:conj});
+\item $837$ have $\kappa_D\le3$ and $12$ further ones a cost ranking; for these
+$849$ observers typed representatives and characteristic data for $\B_h$ are
+polynomial (Theorems~\ref{thm:cancel}, \ref{thm:charsample} and
+Proposition~\ref{prop:ranking});
+\item no observer falls under both items, and $228$ observers, forming $24$
+classes under renaming of $0,1,2$ and exchange of the arguments of $f$,
+fall under neither.
+\end{enumerate}
+\end{proposition}
+
+The computation is exact (finite monoids and finite abstract states); the
+scripts are listed in the appendix. Item~1 needed relative contexts. For
+the operation $f_1$ below there is no absolute conjunctive context, but
+$f_1$ is $\land$ on the subset $\{0,1\}$, which a grammar can enforce by
+using only the constants $c_0,c_1$; a random search over layered grammars
+had first found this family. A typical residual operation is $f_2$, with
+identity $0$, $f_2(1,1)=f_2(2,2)=0$ and $f_2(1,2)=f_2(2,1)=1$:
+\[
+\begin{array}{c|ccc}
+f_1&0&1&2\\\hline
+0&0&0&2\\
+1&0&1&2\\
+2&2&2&1
+\end{array}
+\qquad\qquad
+\begin{array}{c|ccc}
+f_2&0&1&2\\\hline
+0&0&1&2\\
+1&1&0&1\\
+2&2&1&0
+\end{array}
+\]
+
 \section{Related work and limitations}
 
 \paragraph{Known ingredients.}
@@ -2031,7 +2237,7 @@ the Davenport constant. We have not found prior work bounding typed
 representatives of regular tree grammars by zero-product arguments, but our
 search was limited, and we make no priority claim for
 Theorems~\ref{thm:A}, \ref{thm:D}, \ref{thm:C}, \ref{thm:C2}
-\ref{thm:dichotomy}, \ref{thm:general} or~\ref{thm:conj}; Lemma~\ref{lem:role} is
+\ref{thm:dichotomy}, \ref{thm:general}, \ref{thm:conj} or~\ref{thm:cancel}; Lemma~\ref{lem:role} is
 essentially known (Remark~\ref{rem:reversible}).
 
 \paragraph{What is new here, as far as we can tell.}
@@ -2060,14 +2266,16 @@ conditions (linear group observer, conjunctive context).
 \section{Open problems}
 
 \begin{problem}\label{prob:data}
-Does every finite algebra without property $\mathrm P$ admit a conjunctive
-context? A positive answer, together with Theorem~\ref{thm:conj} and the
-upper bound of Theorem~\ref{thm:charsample}, would give for every finite
-observer: typed representatives are polynomial iff characteristic data are
-polynomial iff there is no conjunctive context. For two elements this is
-Corollary~\ref{cor:conj}(1). Candidates for a counterexample are algebras
-whose polynomial operations repeat variables, such as commutators in
-non-abelian groups.
+Does every finite observer without property $\mathrm P$ admit a conjunctive
+context, absolute or rooted relative to a subset? A positive answer,
+together with Theorem~\ref{thm:conj} and the upper bound of
+Theorem~\ref{thm:charsample}, would give for every finite observer: typed
+representatives are polynomial iff characteristic data are polynomial iff
+there is no such context. For two elements this holds
+(Corollary~\ref{cor:conj}(1)). The $24$ residual classes of
+Proposition~\ref{prop:three} are the first test cases; they mix group-like
+cancellation with cost-like behaviour, and neither criterion of
+Section~\ref{subsec:criteria} applies to them.
 \end{problem}
 
 \begin{problem}
@@ -2127,7 +2335,12 @@ and a ternary operation with a constant argument) and on $105$ random
 three-element algebras for which a conjunctive context was found among eight
 small candidate contexts, for $n\le2$ (and the hand-picked ones up to
 $\theta,\tau$ for $n\le6$). All finite languages were enumerated up to their
-exact maximal tree size.
+exact maximal tree size. (xiv) Proposition~\ref{prop:three}: exact
+computation over all $3^9$ tables (translation monoids, the pair abstraction
+for $\kappa_D$, rankings); the $24$ relative cases were also run through the
+full construction of Theorem~\ref{thm:conj} for $n\le2$ (and the doubling of
+the least $R$-valued tree for $n\le6$). As a consistency check, no table was
+certified both exponential and polynomial.
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -2323,6 +2536,13 @@ n=5..12: theta = 4n-1 (both grammars), tau = 2^(n+2)-3 verified
 Python 3.13.18
 ```
 
+## results/exp_relative_check.stdout.txt
+```
+relative-only tables checked with the full construction: 24 (all passed)
+2026-12-05T23:34:37+09:00
+Python 3.13.18
+```
+
 ## results/exp_representatives.stdout.txt
 ```
 E1 solver vs brute force: 756 pairs, mismatches = 0
@@ -2375,5 +2595,21 @@ f(x,a)-padding n=3: h_and-substitutable=False, #violating pairs=2
 b-depth-n language n=1 (size<=9 slice): violations found=40, example=[(('f', ('a',), ('f', ('a',), ('a',))), ('a',), 0)]
 b-depth-n language n=2 (size<=9 slice): violations found=31, example=[(('f', ('f', ('b',), ('f', ('a',), ('f', ('a',), ('a',)))), ('a',)), ('f', ('a',), ('f', ('a',), ('a',))), 0)]
 2026-12-05T22:09:46+09:00
+Python 3.13.18
+```
+
+## results/exp_search_E.stdout.txt
+```
+EXPONENTIAL candidate: [[0, 0, 2], [0, 1, 2], [2, 2, 1]] ([(0, ('c', 2), ('l', 1)), (0, ('l', 1), ('c', 0)), (0, ('l', 0), ('l', 1)), (1, ('l', 1), ('c', 0)), (1, ('l', 1), ('l', 1))], [(15, 255), (17, 511), (19, 1023)])
+residual orbits searched: 27 ; exponential families found: 1
+control min found exponential family: True
+control x*y mod 3 found exponential family: True
+
+real	2m9.167s
+user	2m8.085s
+sys	0m0.004s
+
+[exited with code 0]
+2026-12-05T23:34:37+09:00
 Python 3.13.18
 ```

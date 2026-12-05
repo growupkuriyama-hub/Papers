@@ -74,3 +74,15 @@
 | CCT | **Theorem 5.18**：任意の有限 observer で conjunctive context があれば、O(n) 規則・θ=O(n) の族で τ ≥ 2^n、学習者一般に 2^n 以上のデータ | proved | Thm 5.18 | exp_conjunctive | P | ✔ |
 | CCC | **Corollary 5.19**：(1) 2 元では conjunctive context ⇔ 非 affine、(2) 半束演算は conjunctive、(3) 線形群 observer か conjunctive context を持つ observer では代表長多項式 ⇔ データ多項式 | proved | Cor 5.19 | — | P | ✔ |
 | O7.1 | P を持たない有限代数は必ず conjunctive context を持つか | open（予想としては述べない） | — | — | ? | Open 7.1 |
+
+## Round 1g 追記（2026-12-05 23:50 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| KD | **Thm 3.10**：κ_D < ∞ ⇒ 代表長多項式 | proved | Thm 3.10 | exp_kappa | P | ✔ |
+| RK | **Prop 3.11**：cost ranking ⇒ 代表長多項式 | proved | Prop 3.11 | exp_ranking | P | ✔ |
+| RC | 相対・rooted conjunctive context でも Thm 5.18 が成立 | proved | Thm 5.18（拡張） | exp_relative_check | P | ✔ |
+| DEC | Prop 5.20：conj の存在・κ_D・順位付けは決定可能 | proved（(2) は抽象化＋ポンピングの証明） | Prop 5.20 | — | — | ✔ |
+| T3 | **Prop 5.21（計算機援用）**：3 元・二項演算・全定数で E 18606 / P 849 / 残り 228（24 類） | computed | Prop 5.21 | exp_three_element_rel 他 | — | ✔ |
+| ✗ | κ（全 B）有限 ⇔ P は誤り（κ=∞ でも P の例あり）。κ_D に修正 | refuted/corrected | 03 | exp_kappa | — | 撤回（本文に入れず） |
+| O7.1' | P を持たない有限 observer は（相対・rooted を含む）conjunctive context を持つか。残り 24 類が最初の試金石 | open | — | — | ? | Open 7.1 |
+本文番号の変化：Theorem D は 3.12。
