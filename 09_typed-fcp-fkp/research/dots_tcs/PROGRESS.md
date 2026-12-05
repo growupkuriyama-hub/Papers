@@ -1,7 +1,7 @@
 # Progress
 
-R3-A-TRANSVERSAL CHECKED-LOCAL. Exact semantic soundness-witness characterization for the moving rank-one Dual pool in presence of a compulsory fresh-symbol trigger. It uses activation-compatible blocker hyperedges for entire false derivations; fixed-pool rule counting does not give the reverse implication. Completeness remains separate.
+R3-RESET-LAG CHECKED-LOCAL and CHECKED-FINITE. Found an exact Algorithm 1 counterexample to the per-stage consistency assertion used in the wording of KY2017 Theorem 3: L={a,aaa}, inputs a then aaa. The unchanged algorithm can lack a strict order-independent correctness witness even for finite rank-one strong singleton-context languages. Eventual identification is repaired by the next-round guard, not invalidated.
 
-Previous HEAD: `d1cefda3eb701e6fe4953db503a070c90200312a`. English TeX/PDF unchanged.
+Previous HEAD: `658a67ff2a2bf34f4b2c6424da297206ad31f90f`. English TeX/PDF unchanged.
 
-Next: Attack the reset characterization against the exact KY2017 definition, construct a rank-two cooperative blocking counterexample, and check the exact late-tail distribution under uniform presentation.
+Next: Check witness nonvacuity specifically for F_n and use a one-step-grace robust witness to guarantee finite upper bounds without touching Algorithm 1. Independently verify the counterexample and characterize robust completeness separately from soundness.
