@@ -117,3 +117,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 - R4-C-ROBUSTNESS CHECKED-LOCAL. The semantic lower bounds survive an immediate consistency repair and restricting the start to the empty context, provided empty-block unit rules survive. Under rank-two with unit bans an epsilon sibling still simulates the gate. Rank-one unit ban plus fixed start eliminates this particular proof, not proved polynomial.
 
 - R4-C-UNITFREE CHECKED-LOCAL. Stronger than the previously stated limitation: a one-letter terminal prefix t in a modified family transfers the gap to the fixed-start, rank-one, unit-free Dual (also with eager lag repair). Added a dense t branch so the prefix is exposed by d w.h.p. and the five-word folded upper remains constant under uniform order.
+
+- R4-A-EXPERIMENT CHECKED-FINITE. Eight deterministic four-word batches for each n=2..8 passed exact folded product equivalence and minimized-trie live cover. Literal rank-one parser reproduced all 4+8 dense-reset activation/retention probes at n=2,3. These are finite checks with full small candidate pools, not all-history claims.
