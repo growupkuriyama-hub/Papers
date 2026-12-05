@@ -1,5 +1,3 @@
 # Progress
 
-R5-BOUNDED-ACTIVATION. For homogeneous finite targets at width one, any-rank unsoundness is activated by at most (r+1)(2ell−1) positives. A polynomial saturated test family follows when ell and rank are fixed and W contains a forced reset marker. Prior verified HEAD `d75784fe870e745d7dc705ac5ec16d4940db32fd`. This is separate from exposure-only NP-completeness and not an exactness theorem. TeX/PDF still R4-synchronized.
-
-Next: save separate audits and finite checks, then include the unweighted theorem and homogeneous bounded activation in English. General coNP/Sigma_2-hardness, fixed alphabet unresolved.
+R5-TRACE-AUDIT. Independent local reproofs confirmed primary-model trace rules, probability arguments, and identified a direct finite-rank bound. Saved homogeneous marker soundness padding, exactness/stale-pool counterexample, and exact length-two output-based profile/maximum-pool characterization. Previous verified HEAD `12b5107a2e78f4c27eca711f61f0289a0d2304db`. Next: clean finite log then commit English section (PDF status explicit). Still no claim of general verification hardness, Sigma_2-hardness or fixed-alphabet MIN hardness. Human audit remains pending.
