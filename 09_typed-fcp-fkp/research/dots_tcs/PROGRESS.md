@@ -1,7 +1,7 @@
 # Progress
 
-R3-C-ONE-ACTIVATOR CHECKED-LOCAL. The seven-word cover proof works, including the shared first matching column and the two finite-memory states over each lagged-mirror phase. This gives exponentially many interchangeable triggers for any exponent alpha<1, with rigorous end-of-sample tail. Separate draft proof not yet in synchronized PDF.
+R3-EXPERIMENT-CLOSE. Single-activator proof passed exact folded DFA product on eight covers for each n=2..8; the literal Dual parser reproduced every sparse gate at n=2,3. Added a new DRAFT design for a constant-mass trigger: distinguish one necessary informative carrier from exponentially many randomly arriving positives while waiting for it. English 42-page PDF remains synchronized and contains results through the earlier many-trigger theorem.
 
-Previous HEAD: `bca122cd6e9d81f28e7c5625adce3f6d4a47c3f0`. English 42-page TeX/PDF unchanged and synchronized; this is a separately checkpointed result.
+Previous HEAD: `295a6987dcc21d706dbdc2f2b065a47a19fd913e`. English 42-page TeX/PDF synchronized; exact finite checks below support the newer separate single-activator proof. Overall REVISE.
 
-Next: Save the running exact DFA-product experiment, then adversarially recheck the single-activator grammar and decide integration into a shorter TCS structure. Constant-mass triggers and independent novelty confirmation remain open.
+Next: Check the constant-mass trigger proposal first, especially exact strong contexts and polynomial-mass folded covers. Then integrate the strongest validated result into a shorter TCS core and audit closest primary characteristic-sample work; do not declare GO before independent review.

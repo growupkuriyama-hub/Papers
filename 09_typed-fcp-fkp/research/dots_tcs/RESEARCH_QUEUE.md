@@ -48,3 +48,5 @@
 - Start by checking the exact folded residual cover for the one-activator candidate, including the A/P shared first column and both memory states at every count. If valid test n=2..8; otherwise save the obstruction. Then pursue independent primary priority review or shorten the 42-page TCS core.
 
 - Save the running exact DFA-product experiment, then adversarially recheck the single-activator grammar and decide integration into a shorter TCS structure. Constant-mass triggers and independent novelty confirmation remain open.
+
+- Check the constant-mass trigger proposal first, especially exact strong contexts and polynomial-mass folded covers. Then integrate the strongest validated result into a shorter TCS core and audit closest primary characteristic-sample work; do not declare GO before independent review.
