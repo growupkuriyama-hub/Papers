@@ -64,3 +64,5 @@
 - Integrate the fixed-error corollary, finish the PDF and document both build attempts. Save exact finite experiment limits and scope. Separate numerical sample cost from stopping guarantees.
 
 - Integrate this concise robustness result and the fixed-error result; compile and verify the new PDF. Document the exact tests and remaining independent evidence.
+
+- Preserve this as a robustness result rather than claiming all pruning strategies. Integrate the balanced-error and unit-free arguments, finish and verify PDF. Record any no-go for independently proven hardest variant.
