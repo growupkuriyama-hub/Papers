@@ -1,7 +1,7 @@
 # Progress
 
-R4-A-EXPERIMENT CHECKED-FINITE. Eight deterministic four-word batches for each n=2..8 passed exact folded product equivalence and minimized-trie live cover. Literal rank-one parser reproduced all 4+8 dense-reset activation/retention probes at n=2,3. These are finite checks with full small candidate pools, not all-history claims.
+R4-CORE-FINAL-TEX. Integrates balanced test-distribution error, fixed-start and unit-free robustness, all cost scales and tightness of the Dual robust evidence bound on F_n. PDF synchronization pending build pass.
 
-Previous verified HEAD `1c78a27143484568ff501ad946c2e4c5ac921581`.
+Previous verified HEAD `48e780139e5d7ab82733bd724f17b0ca018bd2d6`.
 
-Next: Integrate the remaining error/fixed-start proofs; rebuild and verify article artifacts. Follow up on the structural and novelty audit after the build.
+Next: Compile, visually inspect and verify source/PDF artifacts. Keep REVISE pending the independent and full nearest-work audit.

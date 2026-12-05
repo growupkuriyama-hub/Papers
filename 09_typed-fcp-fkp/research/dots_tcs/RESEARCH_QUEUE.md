@@ -68,3 +68,5 @@
 - Preserve this as a robustness result rather than claiming all pruning strategies. Integrate the balanced-error and unit-free arguments, finish and verify PDF. Record any no-go for independently proven hardest variant.
 
 - Integrate the remaining error/fixed-start proofs; rebuild and verify article artifacts. Follow up on the structural and novelty audit after the build.
+
+- Compile, visually inspect and verify source/PDF artifacts. Keep REVISE pending the independent and full nearest-work audit.

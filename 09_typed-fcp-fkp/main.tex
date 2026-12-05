@@ -827,6 +827,45 @@ claim about the number of duplicate arrivals.
 
 
 
+
+\subsection{A specified prediction-error comparison}
+The learning criterion above is exact equality. A finite labeled
+evaluation measure can also separate the learners without changing
+their training data. For the original \(F_n\), let the measure
+choose a uniform positive of \(F_n\) with probability \(1/2\)
+or a uniform negative of \(\{2,3\}^n\) with probability \(1/2\).
+
+\begin{proposition}[Fixed error during random training]
+\label{prop:fixederror}
+With probability at least \(1/4-o(1)\), every Dual output at
+ranks \(\lceil5M/8\rceil\) through \(\lfloor3M/4\rfloor\) has
+error at least \(1/4096\) under this measure, for \(M=|F_n|\).
+On the same interval, the folded learner is exact with
+probability \(1-o(1)\).
+\end{proposition}
+\begin{proof}
+In the independent priority construction, the reset priority
+\(\theta\) is in \([1/4,1/2]\) with probability \(1/4\).
+Conditional on such a value, take indices whose two activation
+words precede \(\theta\) and whose two carriers are after \(7/8\).
+Their number is binomial with mean
+\(2^n\theta^2/64\ge 2^n/1024\) by disjointness of the
+four words per index. A multiplicative lower-tail bound
+gives at least \(2^n/2048\) such indices with probability
+\(1-o(1)\), uniformly in \(\theta\). They remain actual
+false positives from the reset up to priority \(7/8\).
+Uniform concentration of the priority CDF places the stated
+rank interval inside these cutoffs except with probability
+\(o(1)\). Each false word contributes \(1/(2\cdot2^n)\)
+to the evaluation error. The folded assertion uses the four
+positive groups and does not assume independence of the two
+learners' successes.
+\end{proof}
+The measure does not enter the text or the oracle. This bound
+does not imply an error under positive-only evaluation, and
+does not concern arbitrary distributions.
+
+
 \subsection{Dense resets do not ensure early learning}
 \begin{theorem}[A dense early reset and exponential chronological delay]
 \label{thm:dense}
@@ -932,6 +971,85 @@ not on the number of individually indispensable correcting words.
 The distinction is substantive: the earlier simultaneous-gate
 construction also lower-bounds the latter quantity.
 
+
+
+\section{Sensitivity to the Dual protocol}
+\label{sec:robustness}
+The first natural modification repairs the lag by checking
+the \emph{new} tested grammar and resetting again if it misses
+any observed datum. The repair always succeeds because the
+saturated grammar contains all observed data explicitly.
+It cannot remove the false derivations proved here: extra
+resetting only increases the pool and does not change the
+test factors. Similarly, with only the empty-context start
+\(E\), an exposed unit production \(E\to C\) is tested by
+exactly the old initial condition for \(C\). The old
+initial-label gate is then a rule gate instead.
+
+\begin{proposition}[A fixed start without unit rules]
+\label{prop:unitfree}
+With rank one, a fixed empty-context start, and unit rules
+forbidden, a variant still has a \(2^n\) versus five robust
+evidence separation and the near-exhaustion random-order
+separation of \(F_n\). The same holds with eager consistency
+repair. Both algorithms identify the common class in the limit.
+\end{proposition}
+\begin{proof}
+Extend \(F_n\) by \(tz\) and \(t\{0,1\}^n\) for a fresh
+terminal \(t\). Use the new start alternatives \(tz\),
+\(t0D_{n-1}\), \(t1D_{n-1}\), where \(D_i\) generates
+\(\{0,1\}^i\), \(0\le i<n\), by a linear countdown. The
+context \((t0^{n-i},\eps)\) is exact for \(D_i\); it excludes
+\(tz\). The new words supply no barred tests.
+Once a \(t\)-word and the original sparse activators are
+observed by a reset, \(E\to t C\) is an exposed non-unit
+rule for \(C=\{(ax\#,\eps)\}\). Its test passes exactly when
+the test set lacks \(by\): \(tz\) is positive but \(tby\)
+is not. The original globally valid derivation from \(C\)
+uses no unit rule. For an uncovered index, put \(tz\) in the
+preamble before \(d\); the old witness proof applies with
+false word \(tby\). For random order, a \(t\)-word precedes
+the reset at \(d\) with probability \(1-O(1/2^n)\).
+Outside this vanishing exception, the same independent-gate
+and rank arguments apply. The folded witness adds one
+\(t\)-binary word to cover the new plain countdown. The
+additional transition for \(tz\) reaches the common terminal
+residual. All five live-cover groups have constant mass.
+
+For learnability on the common class, eliminate unit chains
+from a strong rank-one presentation by copying non-unit
+rules along them, keeping each nonterminal language.
+Rename the target start to \(E\), which has quotient \(L\).
+The resulting grammar has a finite exposure seed. If the
+pool contains it, all embedded target productions are
+retained under any future test, so the learner has no reason
+to reset. A fixed pool with insufficient exposure eventually
+loses all globally invalid rules; if still incomplete, a
+missing positive causes a reset that includes the seed.
+If already complete at that stage the grammar is exact.
+The last fixed pool stabilizes as in the literal learner.
+\end{proof}
+
+\paragraph{Full cost comparison.}
+For fixed alphabet size, fewer than \(2^{n/2+O(1)}\) words
+have length below \(c n\) for sufficiently small \(c>0\).
+Consequently the robust lower bound of \(2^n\) distinct
+positives also forces \(\Omega(n2^n)\) positive symbols.
+The full \(F_n\) sample has \(8\cdot2^n\) words and is a
+one-update-grace witness, so both distinct-word and
+total-symbol witness bounds on this family are tight up
+to constants. A folded four-word batch uses \(O(n)\)
+positive symbols, \(O(n^2)\) queries and \(O(n^3)\) queried
+symbols, with query length \(O(n)\). On a distinct history
+of \(m\) observed positives its corresponding query bounds
+are \(O(mn^2)\) and \(O(mn^3)\). Computing and comparing
+the table explicitly remains polynomial in the actual
+history size, and the decoded hypothesis has \(O(n)\)
+size for fixed code alphabet. The dual evidence lower bound
+alone gives no lower bound on the number of oracle calls;
+an implementation could cache queries. Reading a long
+positive text and computing with it are distinct from
+the number of informativeness-critical observations.
 
 \section{Discussion and limitations}
 \label{sec:discussion}
@@ -1080,7 +1198,7 @@ A.~Clark, R.~Eyraud, and A.~Habrard, Using contextual representations to efficie
 \bibitem[Clark and Eyraud(2007)]{clark-eyraud2007}
 A.~Clark and R.~Eyraud, Polynomial identification in the limit of substitutable context-free languages, {\it Journal of Machine Learning Research} {\bf 8} (2007) 1725--1745.
 
-\bibitem[de la Higuera(1997)]{delahiguera1997} C. de la Higuera, Characteristic sets for polynomial grammatical inference, Machine Learning 27 (1997) 125--138.
+\bibitem[de la Higuera(1997)]{delahiguera1997} C. de la Higuera, Characteristic sets for polynomial grammatical inference, Machine Learning 27 (1997) 125--138, \href{https://doi.org/10.1023/A:1007353007695}{doi:10.1023/A:1007353007695}.
 
 \bibitem[Garc\'ia et al.(2012)]{garcia2012} P. Garc\'ia, D. L\'opez, M. V\'azquez de Parga, Polynomial characteristic sets for DFA identification, Theoretical Computer Science 448 (2012) 41--46.
 

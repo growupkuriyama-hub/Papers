@@ -60,3 +60,5 @@ Tests: exact finite DFA equivalence for n=2–8, on generic live covers/superset
 - R4-C-UNITFREE CHECKED-LOCAL. Stronger than the previously stated limitation: a one-letter terminal prefix t in a modified family transfers the gap to the fixed-start, rank-one, unit-free Dual (also with eager lag repair). Added a dense t branch so the prefix is exposed by d w.h.p. and the five-word folded upper remains constant under uniform order.
 
 - R4-A-EXPERIMENT CHECKED-FINITE. Eight deterministic four-word batches for each n=2..8 passed exact folded product equivalence and minimized-trie live cover. Literal rank-one parser reproduced all 4+8 dense-reset activation/retention probes at n=2,3. These are finite checks with full small candidate pools, not all-history claims.
+
+- R4-CORE-FINAL-TEX. Integrates balanced test-distribution error, fixed-start and unit-free robustness, all cost scales and tightness of the Dual robust evidence bound on F_n. PDF synchronization pending build pass.
