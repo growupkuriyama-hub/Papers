@@ -40,3 +40,9 @@
 ## Not available / not done
 - Tang et al. (PLOS ONE) full text; Pruthi et al. code (license not confirmed, not downloaded); full PDFs of Chang/Yang beyond extraction limit; Zhang & Li and Chen full texts.
 - No model weights, external corpora, or PDFs stored.
+
+## Project storage
+- Attempted to save the FULL report to the claude.ai Project at `claude/project2-llm-research-assets/`; refused because the Project is at its maximum size. Nothing was deleted. Local and GitHub copies only.
+
+## ZIP
+- project2_llm_research_assets_round1_all.zip SHA-256 17ee5421dcf8391d81d7f494877b2b00f4021f189e55778908ed71a1317bb29e; `unzip -t`: no errors. Contents: round1/ (at commit 48f5d8f), FULL, README, VERIFICATION (as of 48f5d8f), bundle, ZIP_MANIFEST.txt.
