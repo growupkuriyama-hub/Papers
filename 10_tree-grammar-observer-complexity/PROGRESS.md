@@ -17,3 +17,8 @@
 - 計算確認（solver 対 brute force、上界の反例探索、代入可能性の全列挙、学習器の厳密な言語等価判定）：反例なし。
 - 自己査読で記述ミス 3 件修正。判定 CONDITIONAL GO（research/round1/09_FINAL_VERDICT.md）。
 - 次の作業：2 元 observer の学習データ二分法、unary なし署名（{a,b,f}）での h_∧ クラスのデータ量。
+
+## 2026-12-05 22:30 — Round 1b（main へ push 後の執筆継続）
+- ユーザー指示により main へ push（5650967 → 451fb66、fast-forward）。研究ブランチも同 SHA で push。
+- 執筆：結果のまとめ表（表1）、Theorem A の μ 依存の必要性（Prop 3.8、巡回群の族で τ = μ = mq）、学習器の作業例（Example 4.7）、unary 記号 g の役割（Remark 5.6：{a,b,f} での素朴な2構成が代入可能性を壊す明示的証拠）、Open Problem 7.1 を (a) 署名依存性 (b) 一般非 affine に精密化、関連研究に Fernau / López et al. / Besombes–Marion を追加。
+- 12頁、警告なしでビルド。計算確認は research/round1/tools/exp_round1b.py。

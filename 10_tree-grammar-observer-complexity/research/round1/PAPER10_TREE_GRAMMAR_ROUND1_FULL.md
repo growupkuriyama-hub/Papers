@@ -1,11 +1,9 @@
-# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05)
+# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1b 更新)
 
-統合版。研究ノート全文（00–09, THEOREM_LEDGER）、実験コードの所在、改訂原稿 main.tex の全 LaTeX ソース（全定理の英文完全証明を含む）を一つにまとめる。
+統合版。研究ノート全文（00–09, THEOREM_LEDGER, VERIFICATION）、実験の所在、改訂原稿 main.tex の全 LaTeX ソース。
 
-- ブランチ: 10/claude-research-round1-2026-12-05（ローカルのみ。push は権限で拒否）
-- 基点: 5650967c931528ff4e1b2e71df46ddaf807884fc
-- 実験コード: research/round1/tools/treelib.py, exp_representatives.py, exp_learning.py
-- 実験出力: research/round1/results/
+- main: 5650967 → 451fb66（Round 1）→ Round 1b のコミット（本ファイルを含む）
+- 実験コード: research/round1/tools/
 
 
 ---
@@ -31,6 +29,11 @@
 - main.tex 全面改訂、latexmk 成功（10 頁、未定義参照なし、軽微な overfull 3 件 ≤ 11pt）。
 - push：`git push` は proxy が 403（"not in this session's authorized repository set"）。再試行・迂回はしない。
 - 状態：数学的作業は完了。残り：README/PLAN/PROGRESS 更新（済）、FULL.md、bundle、ZIP、VERIFICATION。
+
+## 2026-12-05 22:30 JST — Round 1b
+- push 権限が付与され、main を 451fb66 に fast-forward、研究ブランチも push（ls-remote で一致を確認）。
+- 原稿に Prop 3.8 / Example 4.7 / Remark 5.6 / 表1 を追加、Open Problem 7.1 を精密化。12頁、警告なし。
+- 次：Open Problem 7.1(a)（Σ={a,b,f}、h_∧ のデータ量）の研究。
 
 ---
 
@@ -317,7 +320,7 @@ L_n^- ∉ 𝒞_{h_⊕}（n ≥ 2）：t = b_{n−1}、u = g^{n−1}(a)、h_⊕(t
 ## 選んだ問題と理由
 D1（固定 observer の代表短縮性の分類）の最小標的「2 元代数」を選んだ。理由：A3 の線形群 observer 上界と AND 型ガジェットで、代表長については完全な二分法まで到達できる見込みが立ったため。D2（非可換群の一般項）と D3（Σ 文法）は記録のみ。
 
-## 得られた結果（証明済み、本文 Theorem 3.8 = Theorem D）
+## 得られた結果（証明済み、本文 Theorem 3.9 = Theorem D）
 - 2 元 Σ 代数（h 全射）：全演算 affine ⇒ P（τ ≤ θ + μ(1+(r−1)θ)）、非 affine 演算あり ⇒ E（O(n) サイズ、θ = O(1)、τ ≥ 2^n）。
 - 署名は任意（固定）。非 affine の k 項演算は二階差分で二項の非 affine 制限を取り出す。
 - **代表長レベルの完全分類**。学習データレベルでは AND（＋定数 unary g）のみ。
@@ -372,6 +375,13 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 - E4b は学習器と、目標を決定的に認識する別の部分集合構成との照合。
 - それ以外の独立実装は未作成。
 
+## Round 1b 追加（tools/exp_round1b.py, results/exp_round1b.*）
+| ID | 目的 | 実測 | 判定 |
+|---|---|---|---|
+| E5 | Prop 3.8（巡回 Z_q 族） | 互いに素な 2≤q≤7, 1≤m≤8 の 31 組で θ=m, μ=τ=mq | ✔ |
+| E6 | Remark 5.6(i) f(x,a) パディング | n=1 は代入可能、n=2,3 で違反（a と f(a,a)）。本文の証拠文脈も個別に検証 | ✔ |
+| E7 | Remark 5.6(ii) b 葉深さ n | サイズ ≤9 の切片で違反多数（切片は D を過小評価しうるので、本文の証拠は無限言語で手計算により確認し、個別にも検証） | ✔ |
+
 ---
 
 <!-- file: research/round1/08_ADVERSARIAL_REVIEW.md -->
@@ -395,8 +405,8 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | 12 | 最大の独自の数学的貢献を一つで言えるか | 弱 | 中 | — | 「同じ 2 元 carrier・同じ署名で、演算が affine か否かで代表長も学習データも多項式/指数に分かれる」＋「代表長では 2 元代数の完全二分法」。数学的深さは TCS #1 より浅い。|
 | 13 | Prop 3.1 後の注意（AND/XOR 族は代入可能でない）の証拠 | **修正済** | 中 | Prop 3.1 後 | 初稿の文脈 f(□,b) は n ≥ 2 では誤り（f(a,b) ∉ L(G_n)）→ 一般の n で正しい文脈 c_n に差し替え、n=1..4 で計算確認。|
 | 14 | 3 元族の Remark の主張 | **修正済** | 低 | Rem. 5.5 | 「型なしで代入可能でない」の証拠（a と b、文脈 g^n(□)）を追記。|
-| 15 | Theorem D(2) のガジェットで unit rule が出ないか、θ = O(1) か | OK | 低 | Thm 3.8 証明 | A_i → γ_c は γ_c の最上規則の複製で書く、と明記。|
-| 16 | Theorem D(1) は「affine over Z2」で carrier の 0/1 の取り方に依存しないか | OK | — | Thm 3.8 証明 | 平行移動で affine 性は不変。|
+| 15 | Theorem D(2) のガジェットで unit rule が出ないか、θ = O(1) か | OK | 低 | Thm 3.9 証明 | A_i → γ_c は γ_c の最上規則の複製で書く、と明記。|
+| 16 | Theorem D(1) は「affine over Z2」で carrier の 0/1 の取り方に依存しないか | OK | — | Thm 3.9 証明 | 平行移動で affine 性は不変。|
 | 17 | 群 G と文法 G の記号衝突 | **修正済** | 低 | §3.2 | 群を 𝔾 に改名。|
 | 18 | Lemma 5.2(1) の「D(t) が k のみに依存」 | OK | — | | c の穴の深さ n−k と他の葉の深さ n で特徴付け。|
 | 19 | Remark 4.6（保守的 learner の TxtEx） | OK（簡潔） | 低 | | 証明は短いが標準的。|
@@ -452,7 +462,8 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | A3c | 零積ブロック／Davenport | proved | Lem 3.5 | — | K | ✔ |
 | A3 | **Theorem A**：線形群 observer で τ ≤ θ + (κ−1)μ(1+(r−1)θ) | proved | Thm 3.6 | E2b（違反0） | P（非可換拡張は新しい可能性） | ✔ |
 | A4 | 一般有限代数で τ ≤ Σ_{i<μ} r^i | proved（標準） | Rem 3.7 | — | K | ✔（注記） |
-| D | **Theorem D**：2 元代数の代表長二分法（affine ⇔ P、非 affine ⇒ E） | proved | Thm 3.8 | E2c | P | ✔ |
+| A5 | μ 依存の必要性：巡回 Z_q・unary の族で θ=m, μ=τ=mq（gcd(m,q)=1） | proved | Prop 3.8 | exp_round1b（31 組） | K（初等、CRT） | ✔ |
+| D | **Theorem D**：2 元代数の代表長二分法（affine ⇔ P、非 affine ⇒ E） | proved | Thm 3.9 | E2c | P | ✔ |
 | B1 | B_h の健全性・単調性 | proved | Thm 4.2 | E4 | K | ✔ |
 | B1t | 更新時間 O(r n_S log n_S) | proved | Prop 4.3 | — | K | ✔ |
 | B2 | 特徴標本 K(G,h)、\|\|K\|\| ≤ (N+P')N(1+rτ) | proved | Thm 4.4 | E4, E4b | K（量的形は明示化） | ✔ |
@@ -464,12 +475,44 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | C3 | **Theorem C**：任意の set-driven（両方に特徴標本）で b_n ∈ K、任意の TxtEx learner の locking sequence に b_n | proved | Thm 5.3 | E4（例示） | 論法 K（02-v3 rare-type）、族は P | ✔ |
 | C4 | 同 carrier・同署名の分離（⊕ 多項式、∧ 指数） | proved | Cor 5.4 | — | P | ✔ |
 | O1 | 他の非 affine 2 元 observer での学習データ下界 | unattempted/open | — | — | ? | Open Problem 7.1 |
-| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | conjecture-level question | 06 | — | ? | Open 7.1 に含む |
+| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | open（問題として本文に明記） | 06 | — | ? | Open 7.1(a) |
+| O2' | Σ={a,b,f} での素朴な2構成（f(x,a) パディング、b 葉深さ n）は h_∧-代入可能でない | proved（明示的証拠） | Rem 5.6 | exp_round1b、手計算 | — | ✔ |
 | O3 | 一般有限代数の P/E 分類、非線形群項 | open | — | E2d（情報のみ） | ? | Open 7.2 |
 | O4 | Σ 文法への移送 | open | 06 表 | — | ? | Open 7.3 |
 
 撤回した主張：なし（初稿 main.tex の「Provisional additive-observer bound」は正しかったので撤回ではなく置換）。
 訂正した記述：G_n^- の reduced 性と規則数、AND/XOR 族の非代入可能性の証拠文脈（08 #5, #13）。
+
+
+## Round 1b 追記（2026-12-05 22:30 JST）
+- Prop 3.8（tightness）、Example 4.7（L_1 の作業例）、Remark 5.6（unary 記号の役割）、表1（結果のまとめ）を追加。Theorem D の番号は 3.8 → 3.9 に移動。
+
+---
+
+<!-- file: research/round1/VERIFICATION.md -->
+# VERIFICATION — 論文10 Round 1（2026-12-05 実測）
+
+## Git
+- リモート：`https://github.com/growupkuriyama-hub/Papers.git`
+- 基点（`git ls-remote` 実測）：`refs/heads/main` = `5650967c931528ff4e1b2e71df46ddaf807884fc`
+- 作業ブランチ：`10/claude-research-round1-2026-12-05`（ローカル）。リモートには**存在しない**。
+- push：`git push -u origin 10/claude-research-round1-2026-12-05` → `403`（"growupkuriyama-hub/Papers is not in this session's authorized repository set"）。push 用アクセスの付与要求も環境の権限判定で拒否。再試行・迂回なし。
+- 論文10以外の変更：`git diff --name-only <base> HEAD` で論文10ディレクトリ外のファイルは **0 件**。
+
+## Bundle 往復検証（VERIFICATION.md をコミットする直前の HEAD `307a4d0` で実施）
+1. `git bundle create pre.bundle 10/claude-research-round1-2026-12-05 ^5650967…`（基点を前提とする incremental bundle）
+2. `git bundle verify` → OK（前提コミット 5650967 を表示）。
+3. 新規 clone（基点を含む）へ `git fetch pre.bundle <branch>:refs/heads/verify` → fetched HEAD = local HEAD = `307a4d0bf3b8aa095a1afda6c59592d9fb1788d8`、tree 一致。
+4. 復元 clone で `python3 -I tools/exp_representatives.py` → 保存済み出力と**完全一致**。
+5. 復元 clone で `python3 -I tools/exp_learning.py` → 全判定（True/False、サイズ、個数）一致。差分は (i) 実行時間、(ii) E3'' で最初に表示される違反ペアの選択（Python の set 反復順が hash ランダム化に依存）のみ。違反の有無は同一。
+6. 復元 clone で `latexmk -pdf` → 成功、10 頁。
+
+## 最終アーカイブ
+最終 bundle（本ファイルのコミットを含む）と ZIP のハッシュは自己参照を避けるため**アーカイブ外の最終報告**に記載する。最終 bundle についても同じ往復検証（verify、fetch、HEAD/tree 一致）を行い、結果を最終報告に記す。
+
+## LaTeX
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`：成功。10 頁。未定義参照・引用なし。Overfull hbox 3 件（11.2pt, 3.2pt, 9.9pt）。bibtex 不使用（thebibliography 埋め込み）。
+- ビルド中間ファイルは `.gitignore` 済み。`main.pdf` はリポジトリの慣例（他論文も main.pdf をコミット）に従いコミット。
 
 ---
 
@@ -479,6 +522,7 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
+\usepackage{array}
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -488,6 +532,7 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 \newtheorem{problem}[theorem]{Open Problem}
 
 \newcommand{\A}{\mathcal A}
@@ -598,8 +643,36 @@ argument is the tree version of the rare-type argument of
 leaf letter of the identity type, a situation that is polynomial for
 strings \cite[Theorem~B]{KuriyamaClass}.
 \end{enumerate}
-We do not claim any result for nonlinear tree grammars, for general
-$\Sigma$-grammars, or for compressed inputs.
+Table~\ref{tab:summary} summarizes the results. We do not claim any result
+for nonlinear tree grammars, for general $\Sigma$-grammars, or for
+compressed inputs.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
+\hline
+Observer & Typed representatives $\tau$ & Characteristic data $\nrm K$\\
+\hline
+any finite algebra &
+$\le\sum_{i<\mu}r^i$ (Remark~\ref{rem:A}) &
+$\le(N+P')N(1+r\tau)$ (Theorem~\ref{thm:charsample})\\
+linear group observer (e.g.\ affine) &
+$\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$ (Theorem~\ref{thm:A}); $\mu$ is
+needed (Proposition~\ref{prop:tight}) &
+$O(\nrm G^3(\theta+1))$ (Corollary~\ref{cor:linear})\\
+two elements, all operations affine &
+polynomial (Theorem~\ref{thm:D}) &
+polynomial (Corollary~\ref{cor:linear})\\
+two elements, some operation not affine &
+exponential family (Theorem~\ref{thm:D}) &
+$\ge2^{n+1}-1$ for every learner when $f^{\A}=\land$, $g^{\A}\equiv0$
+(Theorem~\ref{thm:C}); open in general (Problem~\ref{prob:data})\\
+\hline
+\end{tabular}
+\caption{Summary. Sizes are expanded node counts; $\theta$ and $\nrm G$ are
+those of an arbitrary presentation of the target; signature and observer are
+fixed.}\label{tab:summary}
+\end{table}
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -740,8 +813,9 @@ Always $\kappa\le q$.
 
 \begin{lemma}\label{lem:word}
 For every $s$-context $C$ over a linear group observer there exist a
-permutation $\sigma$ of $\{1,\dots,s\}$, elements $g_0,\dots,g_s$ and maps
-$\Psi_1,\dots,\Psi_s$, each an endomorphism or an anti-endomorphism, with
+permutation $\sigma$ of $\{1,\dots,s\}$, elements $g_0,\dots,g_s$, and
+maps $\Psi_1,\dots,\Psi_s$, each of them an endomorphism or an
+anti-endomorphism, such that
 \[
 h(C[t_1,\dots,t_s])=g_0\,\Psi_1(h(t_{\sigma(1)}))\,g_1\cdots
 \Psi_s(h(t_{\sigma(s)}))\,g_s\quad\text{for all } t_1,\dots,t_s\in\T .
@@ -845,7 +919,7 @@ each roots a subtree of size at most $\theta$. Therefore
 $\size t\le\size B+((r-1)\size B+1)\theta=\theta+\size B(1+(r-1)\theta)$.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{rem:A}
 The draft version of this bound for $f^{\A}(p_1,\dots,p_k)=b_f+\sum_jp_j$
 used canonical derivations with a lexicographic tie-break. That argument is
 correct, but the tie-break is unnecessary: the threshold $\size{t_v}>\theta$
@@ -854,6 +928,30 @@ be non-injective, and the operations need not preserve the order of
 arguments. Without any assumption on $\A$, the path bound alone gives
 $\tau\le\sum_{i<\mu}r^i$; this is a standard pumping estimate.
 \end{remark}
+
+The linear dependence on $\mu$ cannot be removed, even for a cyclic group
+and unary operations.
+
+\begin{proposition}\label{prop:tight}
+Let $q\ge2$ and $m\ge1$ with $\gcd(m,q)=1$, $\Sigma=\{a,g\}$ with $a$
+nullary and $g$ unary, and let $h$ map into $\mathbb Z_q$ with $a\mapsto0$
+and $g^{\A}(p)=p+1$. Let $G$ have nonterminals $A_0,\dots,A_{m-1}$ and rules
+$A_0\to a$ and $A_i\to g(A_{(i+1)\bmod m})$ $(0\le i<m)$. Then
+$\theta(G)=m$ and $\mu(G,h)=\tau(G,h)=mq$.
+\end{proposition}
+\begin{proof}
+$L_G(A_i)=\{g^k(a):k\ge0,\ k\equiv-i\pmod m\}$ and $h(g^k(a))=k\bmod q$.
+The least such $k$ is largest for $i=1$, where it is $m-1$, so $\theta=m$.
+By the Chinese remainder theorem, for every $(i,p)$ the conditions
+$k\equiv-i\pmod m$ and $k\equiv p\pmod q$ define one residue class modulo
+$mq$; hence all $mq$ pairs are realized, the least tree of type $p$ from
+$A_i$ has size $k_0+1$ for the least representative $k_0\in[0,mq-1]$, and
+$k_0=mq-1$ occurs (for $i=1$ and $p=q-1$).
+\end{proof}
+
+Here Theorem~\ref{thm:A} gives $\tau\le m+(q-1)mq$, since $r=1$ and
+$\mathsf D(\mathbb Z_q)=q$; the true value $mq$ shows that the bound is
+off by at most a factor $q-1$ for this family.
 
 \subsection{A dichotomy for two-element observers}
 
@@ -869,9 +967,9 @@ with $\mathbb Z_2$.
 \begin{enumerate}
 \item If every operation of $\A$ is affine over $\mathbb Z_2$, then
 $\tau(G,h)\le\theta+\mu(1+(r-1)\theta)$; in particular $\A$ has $\mathrm P$.
-\item Otherwise there are RTGs $G_n$ with $O(n)$ nonterminals and rules,
-$\theta(G_n)=O(1)$ and $\tau(G_n,h)\ge2^n$, the constants depending only on
-$\A$; in particular $\A$ has $\mathrm E$.
+\item Otherwise there are RTGs $G_n$ with $O(n)$ nonterminals and
+rules, with $\theta(G_n)=O(1)$ and $\tau(G_n,h)\ge2^n$, where the
+constants depend only on $\A$; in particular $\A$ has $\mathrm E$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -1040,6 +1138,28 @@ ever appears, so $L(H)=L$. The size of $K$ is a property of the target
 presentation; the operator never sees $G$.
 \end{remark}
 
+\begin{example}\label{ex:L1}
+Let $\Sigma=\{a,b,g,f\}$ and $h_\land$ be as in Section~\ref{sec:lower},
+and let $L_1$ be the set of trees with all leaves at depth $1$:
+\[
+L_1=\{g(a),\,g(b),\,f(a,a),\,f(a,b),\,f(b,a),\,f(b,b)\}.
+\] For the grammar $A_0\to a\mid b$,
+$A_1\to g(A_0)\mid f(A_0,A_0)$ the sample $K(G,h_\land)$ is all of $L_1$.
+In $\B_{h_\land}(L_1)$ the five trees of value $0$ share the context
+$\hole$ and form one class $Z$; $f(b,b)$, $a$ and $b$ form singleton
+classes. The rules are
+\begin{gather*}
+Z\to g([a])\mid g([b])\mid f([a],[a])\mid f([a],[b])\mid f([b],[a]),\\
+[f(b,b)]\to f([b],[b]),
+\end{gather*}
+together with $[a]\to a$ and $[b]\to b$, and the start classes are $Z$ and
+$[f(b,b)]$; the hypothesis generates $L_1$. Without $f(b,b)$ in the
+sample the class $[f(b,b)]$ disappears and the hypothesis is
+$L_1\setminus\{f(b,b)\}$. Section~\ref{sec:lower} shows that no learner
+can avoid seeing the corresponding tree $b_n$, whose size grows
+exponentially with $n$.
+\end{example}
+
 \section{An exponential lower bound for every learner}\label{sec:lower}
 
 Let $\Sigma=\{a,b,g,f\}$ with $a,b$ nullary, $g$ unary and $f$ binary. Let
@@ -1162,6 +1282,20 @@ $f$-context with all other leaves $a$, whereas only $a$ occurs in the context
 $g^n(\hole)$.
 \end{remark}
 
+\begin{remark}[The role of the unary symbol]\label{rem:g}
+In $L_n$ the symbol $g$ supplies, at every level, a short tree of value $0$
+that fills a level position. Over $\Sigma'=\{a,b,f\}$ the two most direct
+substitutes fail $h_\land$-substitutability. (i) Padding by $f(x,a)$, i.e.\
+$A_0\to a\mid b$, $A_i\to f(A_{i-1},P)\mid f(A_{i-1},A_{i-1})$, $P\to a$:
+for $n=2$, the trees $a$ and $f(a,a)$ have value $0$ and share the context
+$f(f(a,a),\hole)$, whereas $f(f(\hole,b),a)$ accepts $a$ but not $f(a,a)$.
+(ii) The language of trees all of whose $b$-leaves have depth $n$: for
+$n=2$, $f(a,a)$ and $f(f(a,a),f(b,b))$ have value $0$ and share $\hole$,
+whereas $f(\hole,a)$ accepts only the first. Whether some other family
+gives an exponential lower bound over $\Sigma'$ is open
+(Problem~\ref{prob:data}).
+\end{remark}
+
 \section{Related work and limitations}
 
 \paragraph{Known ingredients.}
@@ -1171,7 +1305,12 @@ and-rule characteristic set are the specializations of
 \cite[Theorem~1, Lemma~3]{Yoshinaka2015} to regular tree grammars with a
 typing, and tree-substitutable learning appears for simple context-free tree
 grammars in \cite{KasprzikYoshinaka2011}. Distributional learning of
-nonlinear tree grammars \cite{CKKY2016} is outside our scope. The path
+nonlinear tree grammars \cite{CKKY2016} is outside our scope. Other
+positive-data learners for subclasses of regular tree languages include
+reversible tree languages \cite{LopezSempereGarcia2004} and the classes of
+\cite{Fernau2007}; with membership queries the whole class is learnable
+\cite{BesombesMarion2007}. We have not compared their characteristic data
+with ours. The path
 bound in Theorem~\ref{thm:A} is the usual pumping argument for products of
 tree grammars with finite algebras; the zero-sum step is a standard use of
 the Davenport constant. We have not found prior work bounding typed
@@ -1198,11 +1337,16 @@ representatives only.
 \section{Open problems}
 
 \begin{problem}\label{prob:data}
-For two-element observers with a non-affine operation other than
-$\land$-type with $g\equiv0$, and for an arbitrary fixed signature, is there
-a learner-independent exponential lower bound on characteristic data? The
-gadgets of Theorem~\ref{thm:D} may create shared contexts that break
-$h$-substitutability.
+(a) Over $\Sigma'=\{a,b,f\}$ with $h_\land$ (no unary symbol), does every
+member of $\C_{h_\land}^{\mathrm{reg}}$ have characteristic samples of size
+polynomial in $\nrm G$ and $\theta(G)$? A positive answer would be a tree
+analogue of \cite[Theorem~B]{KuriyamaClass} and would show that the data
+boundary for trees depends on the signature; Remark~\ref{rem:g} shows that
+the simplest constructions of a lower bound fail.
+(b) For two-element observers with a non-affine operation, and an arbitrary
+fixed signature, when is there a learner-independent exponential lower bound
+on characteristic data? The gadgets of Theorem~\ref{thm:D} may create shared
+contexts that break $h$-substitutability.
 \end{problem}
 
 \begin{problem}
@@ -1223,7 +1367,7 @@ re-examined for multi-sorted and nonlinear operations.
 \appendix
 \section{Computational checks}
 The following were checked by exact integer computation (scripts and logs
-in \texttt{research/round1/tools} and \texttt{results}). They support, but
+in \nolinkurl{research/round1/tools} and \nolinkurl{research/round1/results}). They support, but
 do not replace, the proofs. (i) The typed least-size solver agrees with
 brute-force enumeration on 756 typed pairs of random grammars. (ii)
 Proposition~\ref{prop:andxor} for $0\le n\le12$. (iii) Theorem~\ref{thm:A}
@@ -1235,7 +1379,10 @@ operations, $1\le n\le10$. (v) Lemmas~\ref{lem:family}
 and~\ref{lem:subst} for $n\le3$ by enumerating all subtrees and contexts of
 the finite languages. (vi) $L(\B_h(K(G,h)))=L$ for $L_n,L_n^-$ ($n\le3$,
 also for random supersets of $K$) and, by an exact subset construction, for
-twelve infinite languages $h^{-1}(F)$ over affine observers.
+twelve infinite languages $h^{-1}(F)$ over affine observers. (vii)
+Proposition~\ref{prop:tight} for all coprime $2\le q\le7$, $1\le m\le8$.
+(viii) The failures in Remark~\ref{rem:g} by enumeration ($n\le3$ for (i);
+for (ii) the stated witnesses were also checked by hand).
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -1249,11 +1396,22 @@ A.~Clark and R.~Eyraud.
 context-free languages.
 \newblock {\em Journal of Machine Learning Research}, 8:1725--1745, 2007.
 
+\bibitem{BesombesMarion2007}
+J.~Besombes and J.-Y. Marion.
+\newblock Learning tree languages from positive examples and membership
+queries.
+\newblock {\em Theoretical Computer Science}, 382:183--197, 2007.
+
 \bibitem{CKKY2016}
 A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
 \newblock Distributional learning of some nonlinear tree grammars.
 \newblock {\em Fundamenta Informaticae}, 2016.
 \newblock doi:10.3233/FI-2016-1391.
+
+\bibitem{Fernau2007}
+H.~Fernau.
+\newblock Learning tree languages from text.
+\newblock {\em RAIRO -- Theoretical Informatics and Applications}, 2007.
 
 \bibitem{GeroldingerHalterKoch2006}
 A.~Geroldinger and F.~Halter-Koch.
@@ -1285,6 +1443,12 @@ T.~Kuriyama.
 classification for substitutable context-free languages.
 \newblock Manuscript in preparation.
 
+\bibitem{LopezSempereGarcia2004}
+D.~L\'opez, J.~M. Sempere, and P.~Garc\'ia.
+\newblock Inference of reversible tree languages.
+\newblock {\em IEEE Transactions on Systems, Man, and Cybernetics, Part B},
+34(4):1658--1665, 2004.
+
 \bibitem{Yoshinaka2015}
 R.~Yoshinaka.
 \newblock General perspective on distributionally learnable classes.
@@ -1298,25 +1462,6 @@ Language (MoL 2015)}, pages 87--98, 2015.
 ---
 
 # 付録：実験出力（stdout）
-
-## results/exp_representatives.stdout.txt
-```
-E1 solver vs brute force: 756 pairs, mismatches = 0
-E2a AND/XOR closed forms verified for n=0..12
-E2b Theorem A bound tests: [{'group': 'Z2', 'kappa': 2, 'instances': 226, 'max_tau_over_bound': 0.6667}, {'group': 'Z3', 'kappa': 3, 'instances': 222, 'max_tau_over_bound': 0.5263}, {'group': 'Z4', 'kappa': 4, 'instances': 218, 'max_tau_over_bound': 0.3077}, {'group': 'Z2x2', 'kappa': 3, 'instances': 219, 'max_tau_over_bound': 0.52}, {'group': 'Z5', 'kappa': 5, 'instances': 219, 'max_tau_over_bound': 0.2381}, {'group': 'Z2x3', 'kappa': 6, 'instances': 219, 'max_tau_over_bound': 0.1875}, {'group': 'S3', 'kappa': 6, 'instances': 205, 'max_tau_over_bound': 0.1875}] violations = 0
-E2c: every non-affine binary op: gadget family tau >= 2^n verified n=1..10
-   (0, 0, 0, 1) (10, 24, 13, 1, 2047)
-   (0, 0, 1, 0) (10, 44, 33, 5, 4093)
-   (0, 1, 0, 0) (10, 44, 33, 5, 4093)
-   (0, 1, 1, 1) (10, 24, 13, 1, 2047)
-   (1, 0, 0, 0) (10, 54, 43, 7, 6139)
-   (1, 0, 1, 1) (10, 54, 43, 7, 6139)
-   (1, 1, 0, 1) (10, 54, 43, 7, 6139)
-   (1, 1, 1, 0) (10, 44, 33, 5, 4093)
-E2d S3 commutator family (n,theta,tau): [(1, 1, 3), (2, 1, 5), (3, 1, 7), (4, 1, 9), (5, 1, 11), (6, 1, 13), (7, 1, 15), (8, 1, 17), (9, 1, 19), (10, 1, 21), (11, 1, 23)]
-2026-12-05T21:53:53+09:00
-Python 3.13.18
-```
 
 ## results/exp_learning.stdout.txt
 ```
@@ -1358,4 +1503,35 @@ E4b {'Z_m': 2, 'F': [1], 'theta': 1, 'tau': 1, 'N': 3, 'P': 12, '#K': 10, '||K||
 2026-12-05T21:55:15+09:00
 Python 3.13.18
 Linux x86_64
+```
+
+## results/exp_representatives.stdout.txt
+```
+E1 solver vs brute force: 756 pairs, mismatches = 0
+E2a AND/XOR closed forms verified for n=0..12
+E2b Theorem A bound tests: [{'group': 'Z2', 'kappa': 2, 'instances': 226, 'max_tau_over_bound': 0.6667}, {'group': 'Z3', 'kappa': 3, 'instances': 222, 'max_tau_over_bound': 0.5263}, {'group': 'Z4', 'kappa': 4, 'instances': 218, 'max_tau_over_bound': 0.3077}, {'group': 'Z2x2', 'kappa': 3, 'instances': 219, 'max_tau_over_bound': 0.52}, {'group': 'Z5', 'kappa': 5, 'instances': 219, 'max_tau_over_bound': 0.2381}, {'group': 'Z2x3', 'kappa': 6, 'instances': 219, 'max_tau_over_bound': 0.1875}, {'group': 'S3', 'kappa': 6, 'instances': 205, 'max_tau_over_bound': 0.1875}] violations = 0
+E2c: every non-affine binary op: gadget family tau >= 2^n verified n=1..10
+   (0, 0, 0, 1) (10, 24, 13, 1, 2047)
+   (0, 0, 1, 0) (10, 44, 33, 5, 4093)
+   (0, 1, 0, 0) (10, 44, 33, 5, 4093)
+   (0, 1, 1, 1) (10, 24, 13, 1, 2047)
+   (1, 0, 0, 0) (10, 54, 43, 7, 6139)
+   (1, 0, 1, 1) (10, 54, 43, 7, 6139)
+   (1, 1, 0, 1) (10, 54, 43, 7, 6139)
+   (1, 1, 1, 0) (10, 44, 33, 5, 4093)
+E2d S3 commutator family (n,theta,tau): [(1, 1, 3), (2, 1, 5), (3, 1, 7), (4, 1, 9), (5, 1, 11), (6, 1, 13), (7, 1, 15), (8, 1, 17), (9, 1, 19), (10, 1, 21), (11, 1, 23)]
+2026-12-05T21:53:53+09:00
+Python 3.13.18
+```
+
+## results/exp_round1b.stdout.txt
+```
+tightness family verified for 31 (q,m) pairs: theta=m, (q-1)m+1 <= tau <= qm, mu=mq
+f(x,a)-padding n=1: h_and-substitutable=True, #violating pairs=0
+f(x,a)-padding n=2: h_and-substitutable=False, #violating pairs=1
+f(x,a)-padding n=3: h_and-substitutable=False, #violating pairs=2
+b-depth-n language n=1 (size<=9 slice): violations found=40, example=[(('f', ('a',), ('f', ('a',), ('a',))), ('a',), 0)]
+b-depth-n language n=2 (size<=9 slice): violations found=31, example=[(('f', ('f', ('b',), ('f', ('a',), ('f', ('a',), ('a',)))), ('a',)), ('f', ('a',), ('f', ('a',), ('a',))), 0)]
+2026-12-05T22:09:46+09:00
+Python 3.13.18
 ```

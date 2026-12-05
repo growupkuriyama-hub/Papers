@@ -18,3 +18,8 @@
 - main.tex 全面改訂、latexmk 成功（10 頁、未定義参照なし、軽微な overfull 3 件 ≤ 11pt）。
 - push：`git push` は proxy が 403（"not in this session's authorized repository set"）。再試行・迂回はしない。
 - 状態：数学的作業は完了。残り：README/PLAN/PROGRESS 更新（済）、FULL.md、bundle、ZIP、VERIFICATION。
+
+## 2026-12-05 22:30 JST — Round 1b
+- push 権限が付与され、main を 451fb66 に fast-forward、研究ブランチも push（ls-remote で一致を確認）。
+- 原稿に Prop 3.8 / Example 4.7 / Remark 5.6 / 表1 を追加、Open Problem 7.1 を精密化。12頁、警告なし。
+- 次：Open Problem 7.1(a)（Σ={a,b,f}、h_∧ のデータ量）の研究。

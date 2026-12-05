@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
+\usepackage{array}
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -10,6 +11,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 \newtheorem{problem}[theorem]{Open Problem}
 
 \newcommand{\A}{\mathcal A}
@@ -120,8 +122,36 @@ argument is the tree version of the rare-type argument of
 leaf letter of the identity type, a situation that is polynomial for
 strings \cite[Theorem~B]{KuriyamaClass}.
 \end{enumerate}
-We do not claim any result for nonlinear tree grammars, for general
-$\Sigma$-grammars, or for compressed inputs.
+Table~\ref{tab:summary} summarizes the results. We do not claim any result
+for nonlinear tree grammars, for general $\Sigma$-grammars, or for
+compressed inputs.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
+\hline
+Observer & Typed representatives $\tau$ & Characteristic data $\nrm K$\\
+\hline
+any finite algebra &
+$\le\sum_{i<\mu}r^i$ (Remark~\ref{rem:A}) &
+$\le(N+P')N(1+r\tau)$ (Theorem~\ref{thm:charsample})\\
+linear group observer (e.g.\ affine) &
+$\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$ (Theorem~\ref{thm:A}); $\mu$ is
+needed (Proposition~\ref{prop:tight}) &
+$O(\nrm G^3(\theta+1))$ (Corollary~\ref{cor:linear})\\
+two elements, all operations affine &
+polynomial (Theorem~\ref{thm:D}) &
+polynomial (Corollary~\ref{cor:linear})\\
+two elements, some operation not affine &
+exponential family (Theorem~\ref{thm:D}) &
+$\ge2^{n+1}-1$ for every learner when $f^{\A}=\land$, $g^{\A}\equiv0$
+(Theorem~\ref{thm:C}); open in general (Problem~\ref{prob:data})\\
+\hline
+\end{tabular}
+\caption{Summary. Sizes are expanded node counts; $\theta$ and $\nrm G$ are
+those of an arbitrary presentation of the target; signature and observer are
+fixed.}\label{tab:summary}
+\end{table}
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -262,8 +292,9 @@ Always $\kappa\le q$.
 
 \begin{lemma}\label{lem:word}
 For every $s$-context $C$ over a linear group observer there exist a
-permutation $\sigma$ of $\{1,\dots,s\}$, elements $g_0,\dots,g_s$ and maps
-$\Psi_1,\dots,\Psi_s$, each an endomorphism or an anti-endomorphism, with
+permutation $\sigma$ of $\{1,\dots,s\}$, elements $g_0,\dots,g_s$, and
+maps $\Psi_1,\dots,\Psi_s$, each of them an endomorphism or an
+anti-endomorphism, such that
 \[
 h(C[t_1,\dots,t_s])=g_0\,\Psi_1(h(t_{\sigma(1)}))\,g_1\cdots
 \Psi_s(h(t_{\sigma(s)}))\,g_s\quad\text{for all } t_1,\dots,t_s\in\T .
@@ -367,7 +398,7 @@ each roots a subtree of size at most $\theta$. Therefore
 $\size t\le\size B+((r-1)\size B+1)\theta=\theta+\size B(1+(r-1)\theta)$.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{rem:A}
 The draft version of this bound for $f^{\A}(p_1,\dots,p_k)=b_f+\sum_jp_j$
 used canonical derivations with a lexicographic tie-break. That argument is
 correct, but the tie-break is unnecessary: the threshold $\size{t_v}>\theta$
@@ -376,6 +407,30 @@ be non-injective, and the operations need not preserve the order of
 arguments. Without any assumption on $\A$, the path bound alone gives
 $\tau\le\sum_{i<\mu}r^i$; this is a standard pumping estimate.
 \end{remark}
+
+The linear dependence on $\mu$ cannot be removed, even for a cyclic group
+and unary operations.
+
+\begin{proposition}\label{prop:tight}
+Let $q\ge2$ and $m\ge1$ with $\gcd(m,q)=1$, $\Sigma=\{a,g\}$ with $a$
+nullary and $g$ unary, and let $h$ map into $\mathbb Z_q$ with $a\mapsto0$
+and $g^{\A}(p)=p+1$. Let $G$ have nonterminals $A_0,\dots,A_{m-1}$ and rules
+$A_0\to a$ and $A_i\to g(A_{(i+1)\bmod m})$ $(0\le i<m)$. Then
+$\theta(G)=m$ and $\mu(G,h)=\tau(G,h)=mq$.
+\end{proposition}
+\begin{proof}
+$L_G(A_i)=\{g^k(a):k\ge0,\ k\equiv-i\pmod m\}$ and $h(g^k(a))=k\bmod q$.
+The least such $k$ is largest for $i=1$, where it is $m-1$, so $\theta=m$.
+By the Chinese remainder theorem, for every $(i,p)$ the conditions
+$k\equiv-i\pmod m$ and $k\equiv p\pmod q$ define one residue class modulo
+$mq$; hence all $mq$ pairs are realized, the least tree of type $p$ from
+$A_i$ has size $k_0+1$ for the least representative $k_0\in[0,mq-1]$, and
+$k_0=mq-1$ occurs (for $i=1$ and $p=q-1$).
+\end{proof}
+
+Here Theorem~\ref{thm:A} gives $\tau\le m+(q-1)mq$, since $r=1$ and
+$\mathsf D(\mathbb Z_q)=q$; the true value $mq$ shows that the bound is
+off by at most a factor $q-1$ for this family.
 
 \subsection{A dichotomy for two-element observers}
 
@@ -391,9 +446,9 @@ with $\mathbb Z_2$.
 \begin{enumerate}
 \item If every operation of $\A$ is affine over $\mathbb Z_2$, then
 $\tau(G,h)\le\theta+\mu(1+(r-1)\theta)$; in particular $\A$ has $\mathrm P$.
-\item Otherwise there are RTGs $G_n$ with $O(n)$ nonterminals and rules,
-$\theta(G_n)=O(1)$ and $\tau(G_n,h)\ge2^n$, the constants depending only on
-$\A$; in particular $\A$ has $\mathrm E$.
+\item Otherwise there are RTGs $G_n$ with $O(n)$ nonterminals and
+rules, with $\theta(G_n)=O(1)$ and $\tau(G_n,h)\ge2^n$, where the
+constants depend only on $\A$; in particular $\A$ has $\mathrm E$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -562,6 +617,28 @@ ever appears, so $L(H)=L$. The size of $K$ is a property of the target
 presentation; the operator never sees $G$.
 \end{remark}
 
+\begin{example}\label{ex:L1}
+Let $\Sigma=\{a,b,g,f\}$ and $h_\land$ be as in Section~\ref{sec:lower},
+and let $L_1$ be the set of trees with all leaves at depth $1$:
+\[
+L_1=\{g(a),\,g(b),\,f(a,a),\,f(a,b),\,f(b,a),\,f(b,b)\}.
+\] For the grammar $A_0\to a\mid b$,
+$A_1\to g(A_0)\mid f(A_0,A_0)$ the sample $K(G,h_\land)$ is all of $L_1$.
+In $\B_{h_\land}(L_1)$ the five trees of value $0$ share the context
+$\hole$ and form one class $Z$; $f(b,b)$, $a$ and $b$ form singleton
+classes. The rules are
+\begin{gather*}
+Z\to g([a])\mid g([b])\mid f([a],[a])\mid f([a],[b])\mid f([b],[a]),\\
+[f(b,b)]\to f([b],[b]),
+\end{gather*}
+together with $[a]\to a$ and $[b]\to b$, and the start classes are $Z$ and
+$[f(b,b)]$; the hypothesis generates $L_1$. Without $f(b,b)$ in the
+sample the class $[f(b,b)]$ disappears and the hypothesis is
+$L_1\setminus\{f(b,b)\}$. Section~\ref{sec:lower} shows that no learner
+can avoid seeing the corresponding tree $b_n$, whose size grows
+exponentially with $n$.
+\end{example}
+
 \section{An exponential lower bound for every learner}\label{sec:lower}
 
 Let $\Sigma=\{a,b,g,f\}$ with $a,b$ nullary, $g$ unary and $f$ binary. Let
@@ -684,6 +761,20 @@ $f$-context with all other leaves $a$, whereas only $a$ occurs in the context
 $g^n(\hole)$.
 \end{remark}
 
+\begin{remark}[The role of the unary symbol]\label{rem:g}
+In $L_n$ the symbol $g$ supplies, at every level, a short tree of value $0$
+that fills a level position. Over $\Sigma'=\{a,b,f\}$ the two most direct
+substitutes fail $h_\land$-substitutability. (i) Padding by $f(x,a)$, i.e.\
+$A_0\to a\mid b$, $A_i\to f(A_{i-1},P)\mid f(A_{i-1},A_{i-1})$, $P\to a$:
+for $n=2$, the trees $a$ and $f(a,a)$ have value $0$ and share the context
+$f(f(a,a),\hole)$, whereas $f(f(\hole,b),a)$ accepts $a$ but not $f(a,a)$.
+(ii) The language of trees all of whose $b$-leaves have depth $n$: for
+$n=2$, $f(a,a)$ and $f(f(a,a),f(b,b))$ have value $0$ and share $\hole$,
+whereas $f(\hole,a)$ accepts only the first. Whether some other family
+gives an exponential lower bound over $\Sigma'$ is open
+(Problem~\ref{prob:data}).
+\end{remark}
+
 \section{Related work and limitations}
 
 \paragraph{Known ingredients.}
@@ -693,7 +784,12 @@ and-rule characteristic set are the specializations of
 \cite[Theorem~1, Lemma~3]{Yoshinaka2015} to regular tree grammars with a
 typing, and tree-substitutable learning appears for simple context-free tree
 grammars in \cite{KasprzikYoshinaka2011}. Distributional learning of
-nonlinear tree grammars \cite{CKKY2016} is outside our scope. The path
+nonlinear tree grammars \cite{CKKY2016} is outside our scope. Other
+positive-data learners for subclasses of regular tree languages include
+reversible tree languages \cite{LopezSempereGarcia2004} and the classes of
+\cite{Fernau2007}; with membership queries the whole class is learnable
+\cite{BesombesMarion2007}. We have not compared their characteristic data
+with ours. The path
 bound in Theorem~\ref{thm:A} is the usual pumping argument for products of
 tree grammars with finite algebras; the zero-sum step is a standard use of
 the Davenport constant. We have not found prior work bounding typed
@@ -720,11 +816,16 @@ representatives only.
 \section{Open problems}
 
 \begin{problem}\label{prob:data}
-For two-element observers with a non-affine operation other than
-$\land$-type with $g\equiv0$, and for an arbitrary fixed signature, is there
-a learner-independent exponential lower bound on characteristic data? The
-gadgets of Theorem~\ref{thm:D} may create shared contexts that break
-$h$-substitutability.
+(a) Over $\Sigma'=\{a,b,f\}$ with $h_\land$ (no unary symbol), does every
+member of $\C_{h_\land}^{\mathrm{reg}}$ have characteristic samples of size
+polynomial in $\nrm G$ and $\theta(G)$? A positive answer would be a tree
+analogue of \cite[Theorem~B]{KuriyamaClass} and would show that the data
+boundary for trees depends on the signature; Remark~\ref{rem:g} shows that
+the simplest constructions of a lower bound fail.
+(b) For two-element observers with a non-affine operation, and an arbitrary
+fixed signature, when is there a learner-independent exponential lower bound
+on characteristic data? The gadgets of Theorem~\ref{thm:D} may create shared
+contexts that break $h$-substitutability.
 \end{problem}
 
 \begin{problem}
@@ -745,7 +846,7 @@ re-examined for multi-sorted and nonlinear operations.
 \appendix
 \section{Computational checks}
 The following were checked by exact integer computation (scripts and logs
-in \texttt{research/round1/tools} and \texttt{results}). They support, but
+in \nolinkurl{research/round1/tools} and \nolinkurl{research/round1/results}). They support, but
 do not replace, the proofs. (i) The typed least-size solver agrees with
 brute-force enumeration on 756 typed pairs of random grammars. (ii)
 Proposition~\ref{prop:andxor} for $0\le n\le12$. (iii) Theorem~\ref{thm:A}
@@ -757,7 +858,10 @@ operations, $1\le n\le10$. (v) Lemmas~\ref{lem:family}
 and~\ref{lem:subst} for $n\le3$ by enumerating all subtrees and contexts of
 the finite languages. (vi) $L(\B_h(K(G,h)))=L$ for $L_n,L_n^-$ ($n\le3$,
 also for random supersets of $K$) and, by an exact subset construction, for
-twelve infinite languages $h^{-1}(F)$ over affine observers.
+twelve infinite languages $h^{-1}(F)$ over affine observers. (vii)
+Proposition~\ref{prop:tight} for all coprime $2\le q\le7$, $1\le m\le8$.
+(viii) The failures in Remark~\ref{rem:g} by enumeration ($n\le3$ for (i);
+for (ii) the stated witnesses were also checked by hand).
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -771,11 +875,22 @@ A.~Clark and R.~Eyraud.
 context-free languages.
 \newblock {\em Journal of Machine Learning Research}, 8:1725--1745, 2007.
 
+\bibitem{BesombesMarion2007}
+J.~Besombes and J.-Y. Marion.
+\newblock Learning tree languages from positive examples and membership
+queries.
+\newblock {\em Theoretical Computer Science}, 382:183--197, 2007.
+
 \bibitem{CKKY2016}
 A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
 \newblock Distributional learning of some nonlinear tree grammars.
 \newblock {\em Fundamenta Informaticae}, 2016.
 \newblock doi:10.3233/FI-2016-1391.
+
+\bibitem{Fernau2007}
+H.~Fernau.
+\newblock Learning tree languages from text.
+\newblock {\em RAIRO -- Theoretical Informatics and Applications}, 2007.
 
 \bibitem{GeroldingerHalterKoch2006}
 A.~Geroldinger and F.~Halter-Koch.
@@ -806,6 +921,12 @@ T.~Kuriyama.
 \newblock Which fixed typings give polynomial characteristic data? {A}
 classification for substitutable context-free languages.
 \newblock Manuscript in preparation.
+
+\bibitem{LopezSempereGarcia2004}
+D.~L\'opez, J.~M. Sempere, and P.~Garc\'ia.
+\newblock Inference of reversible tree languages.
+\newblock {\em IEEE Transactions on Systems, Man, and Cybernetics, Part B},
+34(4):1658--1665, 2004.
 
 \bibitem{Yoshinaka2015}
 R.~Yoshinaka.

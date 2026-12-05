@@ -14,7 +14,8 @@
 | A3c | 零積ブロック／Davenport | proved | Lem 3.5 | — | K | ✔ |
 | A3 | **Theorem A**：線形群 observer で τ ≤ θ + (κ−1)μ(1+(r−1)θ) | proved | Thm 3.6 | E2b（違反0） | P（非可換拡張は新しい可能性） | ✔ |
 | A4 | 一般有限代数で τ ≤ Σ_{i<μ} r^i | proved（標準） | Rem 3.7 | — | K | ✔（注記） |
-| D | **Theorem D**：2 元代数の代表長二分法（affine ⇔ P、非 affine ⇒ E） | proved | Thm 3.8 | E2c | P | ✔ |
+| A5 | μ 依存の必要性：巡回 Z_q・unary の族で θ=m, μ=τ=mq（gcd(m,q)=1） | proved | Prop 3.8 | exp_round1b（31 組） | K（初等、CRT） | ✔ |
+| D | **Theorem D**：2 元代数の代表長二分法（affine ⇔ P、非 affine ⇒ E） | proved | Thm 3.9 | E2c | P | ✔ |
 | B1 | B_h の健全性・単調性 | proved | Thm 4.2 | E4 | K | ✔ |
 | B1t | 更新時間 O(r n_S log n_S) | proved | Prop 4.3 | — | K | ✔ |
 | B2 | 特徴標本 K(G,h)、\|\|K\|\| ≤ (N+P')N(1+rτ) | proved | Thm 4.4 | E4, E4b | K（量的形は明示化） | ✔ |
@@ -26,9 +27,14 @@
 | C3 | **Theorem C**：任意の set-driven（両方に特徴標本）で b_n ∈ K、任意の TxtEx learner の locking sequence に b_n | proved | Thm 5.3 | E4（例示） | 論法 K（02-v3 rare-type）、族は P | ✔ |
 | C4 | 同 carrier・同署名の分離（⊕ 多項式、∧ 指数） | proved | Cor 5.4 | — | P | ✔ |
 | O1 | 他の非 affine 2 元 observer での学習データ下界 | unattempted/open | — | — | ? | Open Problem 7.1 |
-| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | conjecture-level question | 06 | — | ? | Open 7.1 に含む |
+| O2 | Σ={a,b,f}、h_∧ のクラスは多項式データか | open（問題として本文に明記） | 06 | — | ? | Open 7.1(a) |
+| O2' | Σ={a,b,f} での素朴な2構成（f(x,a) パディング、b 葉深さ n）は h_∧-代入可能でない | proved（明示的証拠） | Rem 5.6 | exp_round1b、手計算 | — | ✔ |
 | O3 | 一般有限代数の P/E 分類、非線形群項 | open | — | E2d（情報のみ） | ? | Open 7.2 |
 | O4 | Σ 文法への移送 | open | 06 表 | — | ? | Open 7.3 |
 
 撤回した主張：なし（初稿 main.tex の「Provisional additive-observer bound」は正しかったので撤回ではなく置換）。
 訂正した記述：G_n^- の reduced 性と規則数、AND/XOR 族の非代入可能性の証拠文脈（08 #5, #13）。
+
+
+## Round 1b 追記（2026-12-05 22:30 JST）
+- Prop 3.8（tightness）、Example 4.7（L_1 の作業例）、Remark 5.6（unary 記号の役割）、表1（結果のまとめ）を追加。Theorem D の番号は 3.8 → 3.9 に移動。
