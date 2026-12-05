@@ -30,3 +30,15 @@ Paper 01: fixed-typing positive-data identification; its theorem and doubled-wor
 - R4-RELATED-Q. Reviewed primary positive+MQ papers Tajima et al. 2004 (TCS, Def. 3, Thms. 6,19,20) and Sakamoto 1995 publisher abstract plus author's 1998 thesis §§3.1–3.2; these already give rule-exposure representative samples and fixed-sample query upper bounds. No corresponding reset-sensitive matched lower bound found. Rossmanith 1999 and Mansouri et al. 2026 abstracts checked, not their full theorems.
 
 - R4-SYNC-CITED. Integrated the closest primary citations (Sakamoto, Tajima et al., Rossmanith) and distinguished necessary carrier groups from specific indispensable identities. Verified synchronized 19-page source/PDF and exact finite logs. Working verdict REVISE, strong merits as a TCS candidate but not ready for unreviewed submission.
+
+## R5 independence and optimization comparison
+
+| Primary source | Checked range | Difference from 09 |
+|---|---|---|
+| Karp 1972 | problem 17 p.96; reduction pp.99–100 | Source 3DM only; not grammatical inference, no candidate pools. |
+| Kirkpatrick–Simon–Zilles 2019 | author PDF pp.1–4, ordinary TD definition and no-clash introduction | Class-wide choosing samples/alternate concept consistency vs. one literal Dual target and all histories; matching complexity independently credited. |
+| TCS #1 arXiv:1409.6247v5 | §§2–3, Thm 3.4, §6 Prop 6.4 | Fixed supplied typing and prolonged/long witnesses vs. raw short-word protocol-specific matched-access separation and offline instance optimization. |
+| arXiv:2609.34560v1 | §3.4, Apps. A, D and E (selected results) | Typed connectivity/spanning-tree/connected witness cover vs. literal Dual edge cover and reachable output basis; no required observer. |
+| Paper 10 current main on GitHub | top-level theorem map and abstract/intro | Tree/algebra observer, class-wide learning and tree node counts vs. raw string protocol and offline complexity. |
+
+See [full audit](literature/R5-related-and-independence.md). No literature search proves worldwide priority. Exact submitted #1 revision and full 1996/1999 texts not verified here.
