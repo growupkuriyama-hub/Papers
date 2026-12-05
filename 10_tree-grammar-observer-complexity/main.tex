@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{problem}{Research Problem}
+\title{Polynomial and Exponential Witness Bounds for Tree Grammars under Finite-Algebra Typing}
+\author{Takayuki Kuriyama}
+\date{Research draft --- December 5, 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textbf{Initial research notes. Not a submission-ready manuscript.}
+\end{center}
+\begin{abstract}
+We initiate a quantitative study of finite-algebra observers for
+distributional learning of tree languages. The first objective is to
+separate polynomial from exponential witness size under a fixed observer
+and then transfer these bounds to characteristic data. This draft records
+an elementary separation for typed representatives and a provisional
+upper-bound argument for additive finite abelian group observers.
+Learning-theoretic transfers, general lower bounds, and novelty relative
+to the literature remain to be established.
+\end{abstract}
+
+\section{Motivation and scope}
+The general framework of distributional learning
+\cite{yoshinaka2015} provides the qualitative background.
+Our independent quantitative question concerns the total size of
+evidence needed for learning, as a function of the algebraic properties
+of a fixed finite observer. The starting point is the companion
+research on finite-semigroup typing and characteristic data for strings
+and tuples of strings. We begin with regular tree grammars, rather
+than assuming that any result transfers to arbitrary many-sorted
+grammars.
+
+\section{Typed representative size}
+Let $\Sigma$ be a finite ranked alphabet and $T_\Sigma$ its ground term
+algebra. A finite $\Sigma$-algebra $\mathcal A$ determines a homomorphism
+$h:T_\Sigma\to\mathcal A$. Consider a productive regular tree grammar
+$G$ in normalized form $A\to f(A_1,\ldots,A_k)$, including nullary
+rules. Write $L_G(A)$ for its tree language from $A$, and $|t|$ for
+the number of nodes of $t$. Set
+\[
+\theta(G)=\max_A\min_{t\in L_G(A)}|t|,
+\qquad
+\tau(G,h)=\max_{A,p:\,p\in h(L_G(A))}
+\min_{\substack{t\in L_G(A)\\h(t)=p}}|t|.
+\]
+Here $m$ is the number of nonterminals, $r$ the maximum rule arity,
+and $q=|\mathcal A|$. The observer is fixed unless otherwise stated.
+We count expanded tree nodes, not DAG-compressed encodings.
+
+\begin{proposition}[Elementary separation for representatives]
+For a fixed ranked alphabet with two constants $a,b$ and one binary
+symbol $f$, there exist two fixed two-element observers and a family
+$G_n$ of regular tree grammars of size $O(n+1)$ with $\theta(G_n)=1$
+such that one observer forces $\tau(G_n,h)=2^{n+1}-1$ and the other
+has $\tau(G_n,h)=2n+1$.
+\end{proposition}
+\begin{proof}
+Use $A_0\to a\mid b$ and
+$A_i\to a\mid f(A_{i-1},A_{i-1})$ for $1\le i\le n$,
+with start $A_n$. In both observers $h(a)=0,h(b)=1$.
+For $f^{\mathcal A}=\land$, a type-1 tree from $A_i$ must be
+the full binary tree of height $i$ with all leaves $b$.
+Its size is $2^{i+1}-1$. Type 0 has a one-node witness.
+For $f^{\mathcal A}=\oplus$, a type-1 tree from $A_i$,
+$i>0$, must have precisely one type-1 child and one type-0 child.
+A type-0 child can be $a$, so the minimum type-1 size satisfies
+$s_0=1$ and $s_i=2+s_{i-1}$. Thus $s_i=2i+1$.
+Taking the maximum over all realized pairs gives the formulas.
+\end{proof}
+
+\section{Candidate polynomial upper bound}
+\textbf{Status: preliminary proof for independent audit.}
+Assume the carrier of $\mathcal A$ is a finite abelian group $H$,
+with every operation of the form
+\[
+ f^{\mathcal A}(p_1,\ldots,p_k)
+ = b_f+\sum_{j=1}^k p_j.
+\]
+Nullary operations are included. The following proposed bound is on
+representatives, not yet on characteristic data.
+
+\begin{proposition}[Provisional additive-observer bound]
+Under the above hypotheses,
+\[
+ \tau(G,h)\le
+ \theta(G)+(1+r\theta(G))(q-1)mq.
+\]
+\end{proposition}
+\begin{proof}[Preliminary proof]
+For each nonterminal choose a canonical derivation tree of minimum
+node count, breaking ties lexicographically by the preorder sequence
+of production identifiers. Normalization ensures one production per
+output node. Fix a realized pair $(A,p)$ and a minimum-size typed
+derivation, with the same tie-breaking convention.
+
+Call a node active if its subtree derivation differs from the canonical
+derivation of its nonterminal. Canonical derivations have canonical
+subderivations: a smaller or lexicographically earlier replacement
+would contradict minimality. Hence active nodes are ancestor-closed.
+Each active subtree can be replaced by its canonical derivation,
+weakly reducing size, and strictly improving the tie-break if sizes
+are equal. Its change in type is a group element. Additivity implies
+that simultaneous replacements at incomparable nodes change the root
+type by the sum of their changes.
+
+If an antichain of active nodes had at least $q$ members, the partial
+sums of any $q$ of their changes (including the empty partial sum)
+would give a nonempty zero-sum subsequence. Replacing the corresponding
+subtrees preserves root type and improves the chosen derivation,
+a contradiction. Thus an active antichain has size at most $q-1$.
+Also, no root-to-leaf path can repeat a nonterminal/type pair:
+replacing the upper subtree by the lower one would preserve root
+type and strictly reduce node count. There are at most $mq$ nodes
+on any path. Counting active nodes by depth yields at most
+$(q-1)mq$ active nodes.
+
+If there are no active nodes, the derivation has size at most
+$\theta(G)$. Otherwise every maximal inactive subtree is canonical
+and rooted at a child of an active node, so their number is at most
+$r$ times the number of active nodes. Their sizes are each at most
+$\theta(G)$. This gives the displayed (slightly relaxed) bound.
+\end{proof}
+
+\section{Learning-theoretic objectives}
+A one-hole tree context $c$ acts on a ground tree $t$ by plugging.
+Write $D_L(t)=\{c:c[t]\in L\}$. A candidate typed substitutability
+condition requires equality of these distributions when two ground
+trees have equal observer values and share a context. The appropriate
+general definition and its relation to the sort-refinement framework
+must be checked before stating a learning theorem.
+
+\begin{problem}[Upper bound transfer]
+For a precise positive-data reconstruction model on the typed
+substitutable class, derive polynomial total characteristic-data
+size from polynomial representative size and appropriate context
+and rule witnesses. Distinguish sample cardinality from total
+expanded tree size, hypothesis update time, and convergence.
+\end{problem}
+\begin{problem}[Exponential characteristic-data lower bound]
+Find a fixed observer and a family of compact reduced tree grammars
+with polynomial untyped thickness whose characteristic data must
+have exponential total size. Establish this for a specified
+reconstructor first and, if possible, for all set-driven learners
+with characteristic samples on the target class. Verify typed
+substitutability of all targets. A long typed representative alone
+does not establish such a lower bound.
+\end{problem}
+
+\section{Further directions}
+Only after establishing and auditing the preceding results should we
+ask for an algebraic classification of observers with polynomial
+witness size or extend the problem to general $\Sigma$-grammars.
+The eventual framework must specify the carrier sorts, operations,
+size measures, context extraction costs and permitted observations.
+
+\begin{thebibliography}{9}
+\bibitem{yoshinaka2015}
+R. Yoshinaka.
+General Perspective on Distributionally Learnable Classes.
+Proceedings of the 14th Meeting on the Mathematics of Language,
+pp. 87--98, 2015.
+\url{https://aclanthology.org/W15-2308/}
+\end{thebibliography}
+\end{document}
