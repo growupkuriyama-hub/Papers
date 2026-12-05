@@ -79,3 +79,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 - R3-RESET-LAG CHECKED-LOCAL and CHECKED-FINITE. Found an exact Algorithm 1 counterexample to the per-stage consistency assertion used in the wording of KY2017 Theorem 3: L={a,aaa}, inputs a then aaa. The unchanged algorithm can lack a strict order-independent correctness witness even for finite rank-one strong singleton-context languages. Eventual identification is repaired by the next-round guard, not invalidated.
 
 - R3-C-PERSISTENCE CHECKED-LOCAL. Under the same uniform random permutation, the semantic errors from reset-exposed gates alone prevent permanent Dual correctness until at least 8*2^n minus O_p(2^(n/2)) distinct words, with an explicit mixed survival limit. Independently checked the near-uniform Poisson lower bound; it does not assume a small elapsed time at d.
+
+- R3-TEX. English main.tex integrates the one-update-lag correction and nonvacuous grace witness, rank-one soundness transversal, late persistence, and near-uniform IID/weighted permutations. The prior R2 PDF is deliberately untouched at this source checkpoint.

@@ -26,3 +26,5 @@
 - Check witness nonvacuity specifically for F_n and use a one-step-grace robust witness to guarantee finite upper bounds without touching Algorithm 1. Independently verify the counterexample and characterize robust completeness separately from soundness.
 
 - Integrate the real reset-lag caveat, the nonvacuous grace theorem, the exact rank-one soundness characterization, and both probability improvements in English TeX. Keep resources separate and build PDF.
+
+- Compile the checked-in TeX, verify artifact SHA and log, then replace English PDF. Run literal small-n Dual gate tests and audit characteristic-sample literature.

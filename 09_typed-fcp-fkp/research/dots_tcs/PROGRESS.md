@@ -1,7 +1,7 @@
 # Progress
 
-R3-C-PERSISTENCE CHECKED-LOCAL. Under the same uniform random permutation, the semantic errors from reset-exposed gates alone prevent permanent Dual correctness until at least 8*2^n minus O_p(2^(n/2)) distinct words, with an explicit mixed survival limit. Independently checked the near-uniform Poisson lower bound; it does not assume a small elapsed time at d.
+R3-TEX. English main.tex integrates the one-update-lag correction and nonvacuous grace witness, rank-one soundness transversal, late persistence, and near-uniform IID/weighted permutations. The prior R2 PDF is deliberately untouched at this source checkpoint.
 
-Previous HEAD: `3f0039ff024ec743d813f47fbcd70e39e6cd8149`. English TeX/PDF unchanged.
+Previous HEAD: `5342ada4833361b8316e3c87c087b86793a591d1`.
 
-Next: Integrate the real reset-lag caveat, the nonvacuous grace theorem, the exact rank-one soundness characterization, and both probability improvements in English TeX. Keep resources separate and build PDF.
+Next: Compile the checked-in TeX, verify artifact SHA and log, then replace English PDF. Run literal small-n Dual gate tests and audit characteristic-sample literature.

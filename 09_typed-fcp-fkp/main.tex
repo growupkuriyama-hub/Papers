@@ -60,7 +60,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \title{Quantitative Distributional Learning:\\
-Evidence Size, Presentation Complexity, and Refutation Costs}
+Order-Robust Evidence and Exponential Separations}
 
 \author{Takayuki Kuriyama}
 
@@ -80,35 +80,24 @@ ORCID: \href{https://orcid.org/0009-0006-4612-0616}{0009-0006-4612-0616}}
 \linenumbers
 
 \begin{abstract}
-We study the quantitative resources of distributional learning of
-context-free languages, with and without fixed finite observation. We distinguish
-the size of a sound context or kernel presentation, the positive data
-needed to obtain it, and the cost of refuting incorrect hypotheses.
-For the standard dual learner, bounded word length and a small context
-presentation give polynomial evidence in a favorable order. Yet on a
-fixed-alphabet family with linear-length words, every order-independent
-correctness witness for that learner requires exponentially many distinct
-positives. On the same family and with exactly the same access, a
-uniform residual learner using a fixed reversible encoding needs at
-most four positive witnesses. Under a uniform random order the folded
-learner needs only logarithmically many positive words in the inverse
-confidence parameter; the standard dual learner typically still needs
-exponentially many additional words after a forced reset.
-For a finite family of marked binary-unary terms, a fixed two-element
-observer permits context presentations of quadratic total length, but
-every kernel presentation, under any observer, requires exponential
-size. A capture argument transfers this obstruction to the positive-data
-reconstructor and to convergent primal learners with membership queries.
-Even the standard dual learner, despite the existence of short context
-presentations, requires an exponentially long positive example before
-stabilization. We give data-volume versus maximum-example-length
-tradeoffs and distinguish limit identification from terminating exact
-identification: a one-word-deletion pair forces an exponentially long
-membership query on the deleted target in the latter model.
-The separation concerns explicit evidence, not compressed encodings,
-and does not assert a general advantage of dual learning. We also retain
-observer-free presentation gaps and bounds for the reverse translation
-under principal closures.
+We compare evidence requirements in context-free distributional
+learning under identical access to positive data and ordinary membership
+queries. A fixed-alphabet finite family has linear-length words and
+polynomial-size strong context presentations. For the standard dual
+learner, polynomial evidence suffices in a favorable order, but every
+order-robust correctness witness requires exponentially many distinct
+positives, even with one update of grace. A uniform residual learner
+using a fixed reversible code has witnesses of at most four words
+on the same family. Under uniform random order, the latter reaches
+permanent correctness after a constant number of positives at fixed
+confidence, while the dual learner remains incorrect until all but
+$O_{\mathbb P}(\sqrt{|F_n|})$ positives have arrived. We also give a
+near-uniform sampling extension and an exact transversal
+characterization of robust soundness for moving rank-one candidate
+pools with a compulsory reset marker. These are algorithm-specific,
+not lower bounds on all learners. Separate results quantify
+presentation size and refutation costs with and without a finite
+observer.
 \end{abstract}
 
 \keywords{Distributional learning; characteristic data; evidence complexity; membership queries; descriptional complexity; finite observation; context-free grammar.}
@@ -136,7 +125,11 @@ derivation. The same family has a linearly sized residual model after a
 fixed reversible folding. With no extra teacher access, the resulting
 learner has four-word order-independent positive witnesses. Under the
 same uniform random permutation, it reaches permanent correctness
-with high probability exponentially earlier (Section~\ref{sec:qdl-fold}). The two sides separate requirements on
+with high probability exponentially earlier: the dual learner remains
+incorrect until near exhaustion of the distinct sample
+(Section~\ref{sec:qdl-fold}). A transversal theorem links semantic
+soundness to activation and refutation even though the candidate pool
+changes (Section~\ref{sec:qdl-transversal}). The two sides separate requirements on
 specific algorithms, not on every learner for the class.
 
 \paragraph{Two descriptions of nonterminals.}
@@ -1779,6 +1772,40 @@ witness} if, on every positive text for \(L\), every hypothesis from
 the first stage with \(W\subseteq D_i\) onward generates \(L\).
 For \(W=\emptyset\) the condition starts at stage \(1\).
 This notion does not bound how long a text may delay any example.
+A \emph{one-update-grace witness} imposes the same condition but
+starts one update later, whether that update carries a new word or
+repeats an old one. This distinction matters for the original algorithm.
+
+\begin{example}[An update-lag counterexample]\label{ex:qdl-lag}
+Let $L=\{a,aaa\}$ and $r=k=1$. Its rank-one grammar
+$X\to a\mid aYa$, $Y\to a$ is strong with contexts
+$(\eps,\eps)$ and $(a,a)$. On input $a$ the candidate labels
+are the empty context $X'$ with quotient $\{a,aaa\}$ and
+two side contexts $Y'$ with quotient $\{\eps,aa\}$.
+Testing on $\{\eps,a\}$ allows $X'\to aY'$, $Y'\to aX'$
+and $X'\to a$, so $aaa$ is generated. Thus when the next datum is
+$aaa$, the guard in Algorithm~1 of \citet{ky2017} does not reset.
+But the expanded test set removes every letter-adding rule from
+a side context: a side child admits $\eps$, while an empty-context
+child admits $aaa$. Empty-block rules between the two different
+quotients fail, and side contexts generate only $\eps$.
+The empty-context label is the only initial label and now
+generates only $a$. Consequently even the full sample is not a
+strict order-independent correctness witness here.
+\end{example}
+
+This contradicts the per-stage consistency assertion in the proof
+of Theorem~3 of \citet{ky2017}, not the conclusion about stabilization.
+At a reset the empty-context label has a terminal-only rule for
+each observed datum and is initial. At a stable grammar any
+observed omission would force a reset at the next update and thus
+contradict stability. For finite $L$, once all positives have appeared,
+all rules and initials are globally sound (all possible operands
+are already factors of positives). If the current output still
+omits a word, the next update resets and includes every target word.
+The grammar thereafter is unchanged. In particular $L$ itself is
+always a one-update-grace witness for finite $L$.
+
 
 \paragraph{Relation to the earlier analysis.}
 \citet[Lemma~5 and Section~5.2]{yoshinaka2012lata} already gives a
@@ -1852,7 +1879,7 @@ fixed alphabet, with maximum word length \(3n+3\) and rank-one strong
 singleton-context presentations with \(O(n)\) rules, and
 \(O(n^2)\) total length, such that \(\mathrm{Dual}_{1,1}\) has
 polynomial-size stabilization data in a favorable order but every
-order-independent correctness witness has at least \(2^n\) distinct
+one-update-grace witness has at least \(2^n\) distinct
 words. Moreover, some reset after which the learner never resets
 again leaves \(2^n-O(n)\) distinct positive inputs still necessary
 before the recognized language is correct.
@@ -1908,7 +1935,11 @@ factor. The \(g\)-branch separates barred blocks of lengths
 letters. None of the forced preamble contributes any full test.
 If \(|W|<2^n\), at the reset stage all of \(W\) is observed, but
 some missing test causes a false positive. This finite prefix
-extends to a complete text, disproving the proposed witness.
+extends to a complete text. To disprove even a grace witness,
+insert one repetition of an already observed word immediately after
+$d$. No missing factor is supplied, and the exposed grammar items
+survive regardless of whether there is another reset. The same
+argument refutes any fixed finite grace period by repetitions.
 
 In fact at most three additional positives suffice: choose
 an uncovered test \(by\), include \(ax\#z,gbhy\) along with
@@ -1952,6 +1983,60 @@ when empty terminal blocks and hence the identity template are
 included. Adding these candidate labels does not remove the
 unrefuted derivation. This does not assert a lower bound for
 other ways of validating or selecting rules.
+
+
+\subsection{Robust soundness as a transversal}\label{sec:qdl-transversal}
+A witness for \emph{robust soundness} requires every output from
+its first full exposure onward to generate only target words.
+This condition does not require completeness. For a finite target
+$L$, write $G^+(D)$ for the grammar obtained from all candidates
+$U(D)$ and tested on $\Sub(D)$, whether or not a reset would occur.
+
+\begin{theorem}[Moving-pool transversal]\label{thm:qdl-transversal}
+Fix rank one and context bound $k\ge1$. Let $L$ be finite and let
+$d\in L$ contain a letter absent from every other word in $L$.
+For a derivation $T$ with initial item in $U(L)$ and yield
+outside $L$, discard $T$ if it contains a failing terminal-only rule.
+Define $B(T)\subseteq L$ as the words that supply a failing test
+for an initial item or a unary rule of $T$.
+Include $B(T)$ as a hyperedge exactly when $d\notin B(T)$ and
+all items of $T$ are exposed by $U(L\setminus B(T))$.
+For $W\subseteq L$ with $d\in W$, the following are equivalent:
+\begin{enumerate}
+\item $W$ is a robust soundness witness.
+\item $G^+(D)$ is sound for every $D$ with $W\subseteq D\subseteq L$.
+\item $W$ intersects every hyperedge $B(T)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The actual pool is always contained in $U(D)$ for its current
+sample $D$, with exactly the same tests; this proves (2) implies
+(1). To prove the converse, list $D\setminus\{d\}$ and then $d$.
+No earlier terminal block can contain the fresh letter, so this
+presentation forces a reset at $d$ and outputs $G^+(D)$.
+Extend the prefix to a complete text.
+
+A failing initial or unary rule test uses exactly one operand.
+For an initial item $C$ this is a factor in $C\Lc\setminus L$;
+for $C\to uEv$ it is a factor $y\in E\Lc$ with $uyv\notin C\Lc$.
+Because $\Sub(D)$ is the union of the factor sets of its
+individual words, an exposed $T$ survives precisely when
+$D\cap B(T)=\emptyset$. If (2) fails, take a false derivation in
+$G^+(D)$: it is exposed by $U(L\setminus B(T))$ by monotonicity
+of the universe, and $W$ misses its hyperedge. Conversely, if $W$
+misses an included hyperedge, take $D=L\setminus B(T)$, which
+exposes the derivation and preserves it.
+\end{proof}
+
+Thus the minimum weighted soundness-witness problem with $d$
+mandatory is exactly a weighted transversal problem. The
+activation condition excludes derivations that no sample can
+both expose and preserve. For $F_n$ the index gates in
+Theorem~\ref{thm:qdl-short-orders} give $2^n$ disjoint two-word
+hyperedges. No bound on enumerating all hyperedges is asserted.
+For ranks at least two, a test may require factors from
+different positive words, so the union of single-word
+blockers is no longer the correct construction.
 
 \subsection{A matched-access residual learner}\label{sec:qdl-fold}
 The lower bound applies to learners that approximate their context
@@ -2173,6 +2258,79 @@ same random text; they need no assumption of independence
 between the outcomes of the learners. The lower bound measures
 the remaining workload, not just the time until the rare
 trigger word happens to appear.
+
+
+\begin{proposition}[Persistence near exhaustion]\label{prop:qdl-late}
+In the same uniform permutation, let $N=2^n$ and $M=8N$.
+With $\mathrm{Dual}_{1,1}$ the number of distinct positives not yet
+observed at the first semantically correct output is
+$O_{\mathbb P}(\sqrt N)$ or less. More precisely, there is a
+priority threshold $B_n$ whose rank is a lower bound on the first
+correct output and satisfies, for each $s\ge0$,
+\[
+ \lim_{n\to\infty}\Pr\{\sqrt N(1-B_n)\ge s\}
+    =\int_0^1\exp(-s^2u^2)\,du .
+\]
+\end{proposition}
+\begin{proof}
+Use the independent priorities and write $\theta$ for the
+priority of $d$. Call an index activated if both its activation
+words precede $\theta$. Define $B_n$ as the maximum of $\theta$
+and the first-carrier priority of each activated index.
+Before $\theta$ the grammar misses $d$; between $\theta$ and
+$B_n$ at least one activated false derivation survives.
+If $u\le q$, then conditional on $\theta=u$ the events that
+an index is activated and has both carriers after $q$ are
+independent, each of probability $u^2(1-q)^2$. Therefore
+\[
+ \Pr(B_n\le q\mid\theta=u)=
+ \mathbf{1}_{u\le q}\bigl(1-u^2(1-q)^2\bigr)^N .
+\]
+Put $q=1-s/\sqrt N$ and integrate, using bounded convergence.
+The limiting tail tends to zero as $s\to\infty$.
+For any fixed $s$, the count of priorities above $q$ is binomial
+with mean $8s\sqrt N$. On $B_n\ge q$ it bounds the count of
+priorities above $B_n$; no independence of these counts and
+$B_n$ is needed. This proves the rank bound. The limit law is
+for the obstruction threshold, not for actual learning time.
+\end{proof}
+
+\begin{proposition}[Near-uniform sampling]\label{prop:qdl-nearuniform}
+Let the draws from $F_n$ be independent, with each probability
+$p_w$ in $[a/M,b/M]$ for fixed constants $0<a\le1\le b$.
+The folded learner is permanently correct by $t$ draws except
+with probability at most $4(1-a/16)^t$. With probability
+$1-o(1)$ the first reset on $d$ leaves
+$\Omega(2^n/(n^{2b}(\log n)^2))$ distinct subsequent positives
+necessary for Dual to be correct. Both conclusions also hold
+for the weighted first-occurrence permutation, counting distinct
+arrivals in the folded bound.
+\end{proposition}
+\begin{proof}
+Each live-cover group has mass at least $a/16$. For sampling
+without replacement with probabilities proportional to the
+remaining weights, a group not yet hit keeps its original
+mass, and the denominator decreases. This gives the same
+missing-group bound in both models.
+
+For the lower bound, realize the draws as the label sequence
+of independent Poisson processes of rates $p_w$. The
+first appearances $T_w$ are independent exponentials of
+those rates. Erasing repeat labels gives the weighted
+first-occurrence permutation. The scaled time $T_d/M$ has
+rate between $a$ and $b$ and lies in $[1/\log n,\log n]$
+with probability $1-o(1)$. Conditional on this time, for
+each index the two activation factors are at least
+$a/(2\log n)$ each, and the two late-carrier factors
+are at least $n^{-b}$ each. The gate events are independent
+across indices. Their conditional mean is at least
+$(a^2/4)2^n/(n^{2b}(\log n)^2)$, and the multiplicative
+lower-tail estimate puts their count above half that mean
+with probability $1-o(1)$ uniformly on this interval.
+Each such surviving gate requires a different later
+positive. This is a bound in distinct positives, not a
+claim about the number of duplicate arrivals.
+\end{proof}
 
 \section{Open problems}\label{sec:open}
 
