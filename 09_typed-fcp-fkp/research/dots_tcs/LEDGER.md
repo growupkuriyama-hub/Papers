@@ -32,3 +32,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 
 | LIT-Y2012 | CHECKED-LOCAL | [Primary-source comparison](literature/Yoshinaka2012.md): fixed-pool finite refutation and exposure seed are prior art; reattributed. |
 | P3-FIXED-START | NO-GO | [Unit-rule simulation](attempts/P3-fixed-start-no-go.md): restricting to one start with the same test does not solve semantic lower family. |
+
+| BUILD-2026-12-05 | VERIFIED-BUILD | [Build report](reviews/build-2026-12-05.md); final TeX matched remote blob; 33-page English PDF. |
