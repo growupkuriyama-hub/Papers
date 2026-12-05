@@ -28,24 +28,28 @@ def ahalf_bigram(sample):
     pairs={ (j,(v>>j)&1,(v>>(j+1))&1) for v in sample for j in range(R-1)}
     return frozenset(v for v in range(16) if all((j,(v>>j)&1,(v>>(j+1))&1) in pairs for j in range(R-1)))
 
-rows=[]
-agree={2:0,3:0,'lin2':0}; total=0
-for ri,row in enumerate(PAPER_ROWS,1):
-    for p in PERMS:
-        s=transform_sample(row,p)
-        lam=laminar_reach(s)
-        b2=ngram_closure(s,2); b3=ngram_closure(s,3); l2=ahalf_bigram(s)
-        total+=1
-        agree[2]+= (lam==b2); agree[3]+=(lam==b3); agree['lin2']+=(lam==l2)
-        rows.append(dict(row=ri,perm=''.join(map(str,p)),sample=list(s),laminar=sorted(lam),
-            bigram=sorted(b2),trigram=sorted(b3),ahalf_bigram=sorted(l2),
-            n_lam=len(lam),n_bi=len(b2),n_tri=len(b3),n_lin2=len(l2),
-            lam_eq_bi=lam==b2,lam_sub_bi=lam<=b2,bi_sub_lam=b2<=lam))
-json.dump(rows,open('../results/a0_ngram_vs_laminar.json','w'),indent=0)
-print('total',total,'agree',agree)
-# per-row summary
-from collections import defaultdict
-summ=defaultdict(lambda: defaultdict(int))
-for r in rows:
-    summ[r['row']][(r['n_lam'],r['n_bi'],r['n_tri'],r['lam_eq_bi'],r['lam_sub_bi'],r['bi_sub_lam'])]+=1
-for k in sorted(summ): print(k, dict(summ[k]))
+def main():
+    rows=[]
+    agree={2:0,3:0,'lin2':0}; total=0
+    for ri,row in enumerate(PAPER_ROWS,1):
+        for p in PERMS:
+            s=transform_sample(row,p)
+            lam=laminar_reach(s)
+            b2=ngram_closure(s,2); b3=ngram_closure(s,3); l2=ahalf_bigram(s)
+            total+=1
+            agree[2]+= (lam==b2); agree[3]+=(lam==b3); agree['lin2']+=(lam==l2)
+            rows.append(dict(row=ri,perm=''.join(map(str,p)),sample=list(s),laminar=sorted(lam),
+                bigram=sorted(b2),trigram=sorted(b3),ahalf_bigram=sorted(l2),
+                n_lam=len(lam),n_bi=len(b2),n_tri=len(b3),n_lin2=len(l2),
+                lam_eq_bi=lam==b2,lam_sub_bi=lam<=b2,bi_sub_lam=b2<=lam))
+    json.dump(rows,open('../results/a0_ngram_vs_laminar.json','w'),indent=0)
+    print('total',total,'agree',agree)
+    # per-row summary
+    from collections import defaultdict
+    summ=defaultdict(lambda: defaultdict(int))
+    for r in rows:
+        summ[r['row']][(r['n_lam'],r['n_bi'],r['n_tri'],r['lam_eq_bi'],r['lam_sub_bi'],r['bi_sub_lam'])]+=1
+    for k in sorted(summ): print(k, dict(summ[k]))
+
+if __name__=='__main__':
+    main()
