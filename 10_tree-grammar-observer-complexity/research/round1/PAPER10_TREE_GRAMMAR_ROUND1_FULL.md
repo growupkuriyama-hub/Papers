@@ -1,8 +1,8 @@
-# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1d 更新)
+# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1e 更新)
 
 統合版。研究ノート全文（00–09, THEOREM_LEDGER, VERIFICATION）、改訂原稿 main.tex の全 LaTeX ソース、実験出力。
 
-- main 履歴: 5650967 → 451fb66（1）→ 5008aa0（1b）→ 642f6fd（1c）→ Round 1d（本ファイルを含むコミット）
+- main 履歴: 5650967 → 451fb66 → 5008aa0 → 642f6fd → 81f7368/9a1b060 → Round 1e（本ファイルを含むコミット）
 - 実験コード: research/round1/tools/
 
 
@@ -50,7 +50,17 @@
 - 帰結：Σ'={a,b,f}、h(a)≠h(b) の 2 元 observer について、学習データ多項式 ⇔ f が affine ⇔ 代表長多項式。
 
 ## 2026-12-05 23:40 JST — Round 1d 完了
-- Lem 5.11（役割補題）、Thm 5.12（データ二分法）、Cor 5.13 を本文に追加。15 頁、警告なし。判定 GO。
+- Lem 5.11（役割補題）、Thm 5.13（データ二分法）、Cor 5.14 を本文に追加。16 頁、警告なし。判定 GO。
+
+## 2026-12-05 22:45 JST — 任意署名の 2 元二分法（本文へ統合中）
+- 一般構成：非 affine 演算の二引数制限（他の引数は基底項 γ_l）、値 0/1 の基底項 κ_0, κ_1 を marker に、底のレベル木を高い稀値木 β_J（全 marker・固定引数より高い）にする。基底項の部分項ごとに単一規則の非終端 K_s を置く。非 K 非終端の木はすべて β_J より高いので (D) が保たれ、(R) は基本族と同じ。
+- 検証：手選び 4 署名（MAJ3＋NOT、葉 1 つ＋const0＋NAND、OR＋NOT、三項 x∧¬y⊕z）で n≤3、ランダムな全射・非 affine の 2 元代数 230 個で n≤2：役割条件、唯一の稀値木、代入可能性、θ 線形、τ 倍増。
+
+## 2026-12-05 22:55 JST — Round 1e 完了
+- §5.4（Theorem 5.15, Corollary 5.16）を本文に追加、要旨・導入・表・関連研究・限界・Open 7.1 を更新。17 頁、警告なし。判定 GO。
+
+## 2026-12-05 23:05 JST — 文献確認
+- 役割補題は 0-可逆木オートマトン（Sakakibara 1992; López–Sempere–García 2004）の既知の性質に当たると判断。本文 Remark 5.12 で帰属し priority claim から除外。番号が 1 つずれた（Thm 5.13/5.15, Cor 5.14/5.16）。
 
 ---
 
@@ -82,6 +92,12 @@
 - B1/B2：既知の直接特殊化（Yoshinaka 2015 Thm 1 / Lemma 3、Kasprzik–Yoshinaka 2011、02 系列の型付き再構成）。技術的移送補題として扱う。
 - Part C の論法：02-v3 Prop. rare-type の木版。族そのもの（2元 AND observer、θ = n+1）は 02 の文字列族とは別物で、文字列の「型1の文字が1つなら多項式」との対照は木特有。
 - Part A：零和/Davenport 論法を木の型付き代表に用いること自体の新規性は未確定（既存の pumping/零和の合成として既知の可能性あり）。非可換群の線形語演算への拡張は今回の作業での新しい観察だが、先行研究の未確認。
+
+## Round 1e 追記（2026-12-05 23:00 JST）：役割補題の既知性
+- D. López, J. M. Sempere, P. García, Inference of Reversible Tree Languages, IEEE TSMC-B 34(4) (2004) 1658–1665。PDF（https://personales.upv.es/jsempere/papers/LSG04.pdf）を WebFetch（要約モデル経由、記号が一部文字化け）。
+  - 0-可逆木オートマトン＝reset-free（Sakakibara の概念）かつ最終状態が高々一つ。k-可逆言語の文脈による特徴付け（Theorem 3.4）。Lemma 3.1 は Sakakibara による 0-可逆オートマトンの文脈補題。substitutable という語は使っていない。
+  - 判定：本文 Lemma 5.11（役割補題）は (D)=決定性、(R)=reset-free にあたり、**本質的に既知**。本文 Remark 5.12 で帰属を明記し、priority claim から外した。
+- Y. Sakakibara, Efficient learning of context-free grammars from positive structural examples, Information and Computation 97(1) (1992) 23–60：本文に引用（書誌は既知の標準情報、本文未取得）。
 
 ---
 
@@ -349,7 +365,14 @@ L_n^- ∉ 𝒞_{h_⊕}（n ≥ 2）：t = b_{n−1}、u = g^{n−1}(a)、h_⊕(t
   - ¬(x∧y)：C_k→f(A_{k−1},A_{k−1})、E_k→f(A_{k−1},P)、A_k→f(C_k,A_0) | f(A_0,E_k)。θ = max(4n+1, 8n−5)。
   - x∧¬y：N_k→f(A_0,A_{k−1})、A_k→f(A_{k−1},N_k) | f(P,A_{k−1})。θ = 2n+1。
   - いずれも分岐ガジェット Γ の値 = h(u)∧h(v)、パディング Π の値 = 0 → 値1の木は β_n のみ、|β_n| = 2^{n+2}−3。
-- 帰結：Corollary 5.13（4 条件の同値）。
+- 帰結：Corollary 5.14（4 条件の同値）。
+
+
+## Round 1e（2026-12-05 22:55 JST）：任意署名（本文 §5.4, Theorem 5.15, Corollary 5.16）
+- 非 affine 演算 f（arity ≥2；2 元上の unary は全て affine）の二引数制限 F、他の引数は基底項 γ_l。値 v の基底項 κ_v。
+- 向き（i,j の交換）と補数フラグ e を選び (α⊕e,β⊕e,γ⊕e) ∈ {000,001,010}。marker μ_v = κ_{v⊕e}、稀値 r = 1⊕e。e=1 では F = ¬F_0(¬x,¬y) と marker の値の反転により Γ の値は ¬(¬u∧¬v)、Π の値は 1。
+- 底を β_J（β_0 = μ_1、β_{s+1} = Γ(β_s,β_s)、全 marker・固定引数より高い）にし、基底項の部分項集合 Q の各要素に単一規則の非終端 K_s。非 K 非終端の木は β_J を真部分項に持つので Q と交わらず (D) が成立。(R) は基本族と同じ（μ_0 ≠ μ_1、β_J ≠ μ_0 は値が違うため）。
+- 帰結：任意の署名で、2 元 observer（全射）について affine ⇔ 代表長多項式 ⇔ 学習データ多項式（学習者一般）。
 
 ---
 
@@ -427,7 +450,8 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 
 | E8 | marker 族 M_n（Lem 5.7, 5.8） | n=1..4 全列挙：M_n 型なし代入可能、M_n^- h_∧-代入可能、M_n^- h_⊕-代入可能でない（n≥2）、B_h による再構成（M_n, M_n^-）、n=5..12 で θ=4n−1・τ=2^{n+2}−3 | ✔ |
 | E9 | 役割補題（Lem 5.11） | (D),(R) を満たすランダム非巡回 RTG 723 個、全て型なし代入可能 | 反例なし |
-| E10 | Thm 5.12 の 8 族 | 全 8 非 affine 演算：(D),(R)、L(G_n) と L^- の代入可能性（n≤4 全列挙、各 \|L\|=1806）、稀値木が唯一でサイズ 2^{n+2}−3、θ≤8n（n≤10） | ✔ |
+| E10 | Thm 5.13 の 8 族 | 全 8 非 affine 演算：(D),(R)、L(G_n) と L^- の代入可能性（n≤4 全列挙、各 \|L\|=1806）、稀値木が唯一でサイズ 2^{n+2}−3、θ≤8n（n≤10） | ✔ |
+| E11 | Thm 5.15 一般構成 | 手選び 4 署名（MAJ3+NOT、葉1つ+const0+NAND、OR+NOT、三項 x∧¬y⊕z）で n≤3、ランダムな全射・非 affine 2 元代数 230 個（arity ≤3）で n≤2：(D),(R)、唯一の稀値木、代入可能性（L と L^-）、θ の線形増加、τ の倍増 | ✔ |
 
 ---
 
@@ -499,10 +523,20 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 
 
 ## Round 1d 後の再評価（2026-12-05 23:40 JST）
-- 前回の「次の命題」（2 元 observer の学習データ二分法）を署名 {a,b,f} について**証明**（Thm 5.12, Cor 5.13）。役割補題（Lem 5.11）で下界族の代入可能性が統一的に示せるようになった。
+- 前回の「次の命題」（2 元 observer の学習データ二分法）を署名 {a,b,f} について**証明**（Thm 5.13, Cor 5.14）。役割補題（Lem 5.11）で下界族の代入可能性が統一的に示せるようになった。
 - 判定：**GO（独立論文として）**。中心定理パッケージは「2 元 observer で affine ⇔ 代表長多項式 ⇔ 学習データ多項式（{a,b,f}）」＋「線形群 observer の上界（非可換まで）」。TCS #1 との比較では、深さは同等以下だが、結果は分類定理の形をとり完結している。外部査読は未実施。
 - 実績 72（正しさ 26、独立性 12、一般性・深さ 15、定量的貢献 12、再現性・原稿 7）、潜在 72、継続 70。
 - 残る急所：(1) 任意署名への拡張（Open 7.1）、(2) 3 元以上で「代表長多項式 ⇔ データ多項式」が成り立つか。
+
+
+## Round 1e 後の再評価（2026-12-05 22:55 JST）
+- 2 元 observer の分類を**任意の署名**に拡張（Thm 5.15, Cor 5.16）。代表長と学習データの両方で affine ⇔ 多項式。
+- 判定：**GO**（独立論文、外部査読前）。中心定理：Corollary 5.16（2 元 observer の完全分類）＋ Theorem 3.6（線形群 observer の上界、非可換まで）＋ Lemma 5.11（役割補題）。
+- 実績 75（正しさ 26、独立性 13、一般性・深さ 16、定量的貢献 13、再現性・原稿 7）、潜在 72、継続 70。
+- 次の急所：(1) 3 元以上で「代表長多項式 ⇔ データ多項式」（Open 7.1）、(2) 役割補題と López–Sempere–García (2004) の可逆木言語の関係の文献確認（新規性の核心）。
+
+### 追記（文献確認後）
+- 役割補題は Sakakibara (1992) / López–Sempere–García (2004) の 0-可逆木オートマトンの文脈性として本質的に既知と判断し、本文で帰属（Remark 5.12）。独立性の評価を 13 → 12 に下げ、実績 74。新規性の核心は「0-可逆な、小さく薄い文法族で固定 observer の稀値を指数的に強制する構成」と 2 元の完全分類。
 
 ---
 
@@ -561,11 +595,20 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 ## Round 1d 追記（2026-12-05 23:40 JST）
 | ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
 |---|---|---|---|---|---|---|
-| RL | **役割補題**：(D) 規則の右辺が相異なる、(R) 同じ左辺・記号の二規則は2箇所以上で異なる ⇒ L(G) は代入可能 | proved | Lem 5.11 | exp_role_lemma（723 文法、反例 0） | 0-可逆木言語との関係の可能性（López et al. 2004 未精読） | ✔ |
-| DD | **Theorem 5.12（データ二分法、Σ'={a,b,f}）**：h(a)≠h(b) の 2 元 observer で、f affine ⇒ 多項式データ、非 affine ⇒ 規則 ≤4n+2・θ≤8n の族で学習者一般に 2^{n+2}−3 | proved | Thm 5.12 | exp_dichotomy（8 演算、n≤4 全列挙、n≤10 θ） | P | ✔ |
-| DDc | **Corollary 5.13**：(i) affine ⇔ (ii) 代表長多項式 ⇔ (iii) B_h が多項式特徴標本 ⇔ (iv) ある set-driven operator が多項式特徴標本 | proved | Cor 5.13 | — | P | ✔ |
+| RL | **役割補題**：(D) 規則の右辺が相異なる、(R) 同じ左辺・記号の二規則は2箇所以上で異なる ⇒ L(G) は代入可能 | proved | Lem 5.11 | exp_role_lemma（723 文法、反例 0） | **本質的に既知**：Sakakibara の 0-可逆（決定的・reset-free・最終状態1つ）木オートマトンの文脈性（López–Sempere–García 2004 Lemma 3.1, Thm 3.4、要約経由で確認）。本文 Remark 5.12 で帰属 | ✔ |
+| DD | **Theorem 5.13（データ二分法、Σ'={a,b,f}）**：h(a)≠h(b) の 2 元 observer で、f affine ⇒ 多項式データ、非 affine ⇒ 規則 ≤4n+2・θ≤8n の族で学習者一般に 2^{n+2}−3 | proved | Thm 5.13 | exp_dichotomy（8 演算、n≤4 全列挙、n≤10 θ） | P | ✔ |
+| DDc | **Corollary 5.14**：(i) affine ⇔ (ii) 代表長多項式 ⇔ (iii) B_h が多項式特徴標本 ⇔ (iv) ある set-driven operator が多項式特徴標本 | proved | Cor 5.14 | — | P | ✔ |
 | O1'' | 任意署名・3 元以上への拡張 | open | — | — | ? | Open 7.1 |
 旧 O1'（非 affine 2 元のデータ下界）は Σ'={a,b,f} について解決。
+
+## Round 1e 追記（2026-12-05 22:55 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| GD | **Theorem 5.15（任意署名の 2 元二分法）**：h 全射の 2 元 observer で、全演算 affine ⇒ 多項式データ、そうでなければ規則 ≤4n+c・θ≤c(n+1) の族で学習者一般に 2^n 以上 | proved | Thm 5.15 | exp_general_sig（手選び 4 署名 n≤3、ランダム 230 代数 n≤2） | P | ✔ |
+| GDc | **Corollary 5.16**：任意署名で (i) affine ⇔ (ii) 代表長多項式 ⇔ (iii) B_h 多項式データ ⇔ (iv) ある set-driven operator 多項式データ | proved | Cor 5.16 | — | P | ✔ |
+| O1''' | 3 元以上で P ⇔ データ多項式か | open | — | — | ? | Open 7.1 |
+
+本文番号（Round 1e 最終）：Lemma 5.11（役割補題）、Remark 5.12（0-可逆性との関係）、Theorem 5.13 / Corollary 5.14（{a,b,f}）、Theorem 5.15 / Corollary 5.16（任意署名）。
 
 ---
 
@@ -662,10 +705,11 @@ sample of every set-driven learner with characteristic samples on the
 class, and every locking sequence of every learner that identifies the
 class, contains a tree with $2^{n+1}-1$ nodes. Replacing $\land$ by
 $\oplus$ on the same carrier and signature gives polynomial data. (iv) For
-two-element observers we obtain dichotomies: typed representatives are
-polynomial iff all operations are affine over $\mathbb Z_2$, and over the
-signature $\{a,b,f\}$ with one binary symbol the same holds for
-characteristic data, for every learner. The lower bounds come from
+two-element observers on an arbitrary signature we obtain a complete
+dichotomy: typed representatives are polynomial, and characteristic data are
+polynomial for some (equivalently, for our) learner, iff all operations are
+affine over $\mathbb Z_2$; otherwise every learner needs exponentially large
+data on targets with compact grammars of linear thickness. The lower bounds come from
 bottom-up deterministic grammars satisfying a backward condition on rules
 (a role lemma), which makes the target languages substitutable outright.
 \end{abstract}
@@ -729,14 +773,19 @@ leaves give every position a unique role, removes the unary symbol
 (Theorem~\ref{thm:C2}), so the observers $\land$ and $\oplus$ on
 $\{a,b,f\}$ separate characteristic data as well as representatives.
 \item \emph{A dichotomy for characteristic data} (Section~\ref{subsec:dichotomy}).
-A role lemma (Lemma~\ref{lem:role}) shows that every bottom-up deterministic
-RTG in which two rules with the same left-hand side and symbol differ in at
-least two argument positions generates a substitutable language. With it we
+A role lemma (Lemma~\ref{lem:role}), essentially the context property of
+zero-reversible tree automata \cite{Sakakibara1992,LopezSempereGarcia2004},
+shows that every bottom-up deterministic RTG in which two rules with the
+same left-hand side and symbol differ in at least two argument positions
+generates a substitutable language. With it we
 build, for each of the eight non-affine binary operations, a family of
-compact grammars with a unique exponentially large rare tree. For the
-signature $\{a,b,f\}$ and two-element observers this yields: polynomial
-characteristic data, for some learner, iff polynomial typed
-representatives iff $f^{\A}$ is affine (Corollary~\ref{cor:dichotomy}).
+compact grammars with a unique exponentially large rare tree. For
+two-element observers this yields: polynomial characteristic data, for some
+learner, iff polynomial typed representatives iff all operations are
+affine. We prove this first for $\{a,b,f\}$ with explicit constants
+(Corollary~\ref{cor:dichotomy}) and then for every signature, starting the
+level structure from a tall rare tree so that marker ground terms cannot
+collide with level trees (Corollary~\ref{cor:general}).
 \end{enumerate}
 Table~\ref{tab:summary} summarizes the results. We do not claim any result
 for nonlinear tree grammars, for general $\Sigma$-grammars, or for
@@ -757,13 +806,12 @@ needed (Proposition~\ref{prop:tight}) &
 $O(\nrm G^3(\theta+1))$ (Corollary~\ref{cor:linear})\\
 two elements, all operations affine &
 polynomial (Theorem~\ref{thm:D}) &
-polynomial (Corollary~\ref{cor:linear})\\
+polynomial (Corollary~\ref{cor:linear}, Theorem~\ref{thm:general})\\
 two elements, some operation not affine &
 exponential family (Theorem~\ref{thm:D}) &
-exponential for every learner over $\{a,b,f\}$
-(Theorem~\ref{thm:dichotomy}) and for $\land$ with a unary symbol
-(Theorem~\ref{thm:C}); open for general signatures
-(Problem~\ref{prob:data})\\
+exponential for every learner, every signature
+(Theorem~\ref{thm:general}; explicit families in
+Theorems~\ref{thm:C}, \ref{thm:C2}, \ref{thm:dichotomy})\\
 \hline
 \end{tabular}
 \caption{Summary. Sizes are expanded node counts; $\theta$ and $\nrm G$ are
@@ -1104,9 +1152,8 @@ $A_i\to\gamma_c$ is written as a copy of the top rule of $\gamma_c$.
 \end{proof}
 
 Theorem~\ref{thm:D} concerns representatives only. Section~\ref{sec:lower}
-lifts it to characteristic data for the signature $\{a,b,f\}$
-(Theorem~\ref{thm:dichotomy}); for general signatures this is open
-(Problem~\ref{prob:data}).
+lifts it to characteristic data (Theorem~\ref{thm:general} and
+Corollary~\ref{cor:general}).
 
 \section{Distributional reconstruction and characteristic data}
 \label{sec:learn}
@@ -1563,11 +1610,24 @@ $c[t_0]\in L(G)$ for some $t_0$. If $s$ and $s'$ share a context $c$, then
 $\nu(s)=X_{S_0}(c)=\nu(s')$, and therefore $\D_{L(G)}(s)=\D_{L(G)}(s')$.
 \end{proof}
 
-Condition (D) is bottom-up determinism; together with (R) it resembles the
-reversibility conditions for tree automata of \cite{LopezSempereGarcia2004}
-(for strings, the relation between substitutable and reversible languages is
-discussed in \cite{ClarkEyraud2007}). We have not checked whether the lemma
-appears there. The grammar $G_n$ of Lemma~\ref{lem:family} satisfies (D)
+\begin{remark}\label{rem:reversible}
+Read as a bottom-up tree automaton with states $N$ and the single final state
+$S_0$, condition (D) says that the automaton is deterministic and (R) that it
+is reset-free: two transitions on the same symbol that differ in exactly one
+argument state lead to different states. Deterministic reset-free automata
+with one final state are the zero-reversible tree automata of Sakakibara
+\cite{Sakakibara1992}, studied for inference by López, Sempere and
+García \cite{LopezSempereGarcia2004}, who characterize the
+$k$-reversible tree languages by a condition on trees placed in a common
+context \cite[Theorem~3.4]{LopezSempereGarcia2004}. Lemma~\ref{lem:role} is
+therefore essentially known; we include the short proof because we use it in
+exactly this form, and because we consulted only an imperfect copy of
+\cite{LopezSempereGarcia2004}. For strings, the relation between
+substitutable and reversible languages is discussed in
+\cite{ClarkEyraud2007}. What is new below is the use of such grammars to
+build compact, thin targets with a rare value under a fixed observer.
+\end{remark}
+ The grammar $G_n$ of Lemma~\ref{lem:family} satisfies (D)
 and (R), and so does $H_n$ once $P_b$ is identified with $A_0$; this gives
 second proofs of Lemmas~\ref{lem:subst}(1) and~\ref{lem:marker-subst}(1).
 
@@ -1670,6 +1730,132 @@ Theorem~\ref{thm:dichotomy}(2), since $\nrm{G_n}\le3(4n+2)$ and
 $\theta(G_n)\le8n$, whereas $2^{n+2}-3$ grows exponentially.
 \end{proof}
 
+\subsection{Two-element observers on arbitrary signatures}
+\label{subsec:general}
+
+The families of Theorem~\ref{thm:dichotomy} use leaves of both values. For
+an arbitrary signature the values may be realized only by larger ground
+terms, and their subterms could coincide with level trees. Starting the
+levels from a sufficiently tall rare tree avoids this.
+
+\begin{theorem}[Two-element dichotomy]\label{thm:general}
+Let $\Sigma$ be a finite ranked alphabet, $\A$ a two-element
+$\Sigma$-algebra and $h:\T\to\A$ onto.
+\begin{enumerate}
+\item If every operation of $\A$ is affine over $\mathbb Z_2$, every
+$L\in\C_h^{\mathrm{reg}}$ and every RTG $G$ for $L$ with all nonterminals
+productive admit a characteristic sample for $\B_h$ of total size
+$O(\nrm G^3(\theta(G)+1))$.
+\item Otherwise there is a constant $c_{\A}$ and, for every $n\ge1$, an RTG
+$G_n$ with at most $4n+c_{\A}$ rules and $\theta(G_n)\le c_{\A}(n+1)$, such
+that $L(G_n)\in\C_h^{\mathrm{reg}}$, every characteristic sample of
+$L(G_n)$ for every set-driven operator with characteristic samples
+throughout $\C_h^{\mathrm{reg}}$, and every locking sequence of $L(G_n)$ for
+every learner that TxtEx-identifies $\C_h^{\mathrm{reg}}$, contains a tree
+with at least $2^n$ nodes.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) is Corollary~\ref{cor:linear}.
+
+(2) \emph{Binary restriction.} Unary operations on two elements are
+affine, so some $f\in\Sigma_k$ with $k\ge2$ is not. As in the proof of
+Theorem~\ref{thm:D} there are positions $i\ne j$ and ground terms
+$\gamma_l$ $(l\ne i,j)$ such that
+$F(x,y)=f^{\A}(\dots,x,\dots,y,\dots)$, with $x$ at position $i$, $y$ at
+position $j$ and $h(\gamma_l)$ elsewhere, is not affine; so
+$F(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$. Write $f[u,v]$
+for the tree $f(\dots)$ with $u$ at position $i$, $v$ at position $j$ and
+$\gamma_l$ at the other positions. Let $\kappa_0,\kappa_1$ be ground terms
+with $h(\kappa_v)=v$.
+
+\emph{Gadgets.} Exchanging the roles of $i$ and $j$ replaces
+$(\alpha,\beta,\gamma)$ by $(\beta,\alpha,\gamma)$. Choose this orientation
+and $e\in\{0,1\}$ such that
+$(\alpha\oplus e,\beta\oplus e,\gamma\oplus e)\in\{000,001,010\}$ (the orbit
+computation in the proof of Theorem~\ref{thm:dichotomy}), and put
+$\mu_v=\kappa_{v\oplus e}$ and $r=1\oplus e$. Define $\Gamma$ and $\Pi$ as in
+that proof, with $b$, $a$ replaced by $\mu_1$, $\mu_0$:
+$\Gamma(u,v)=f[f[u,v],\mu_1]$ and $\Pi(u)=f[u,\mu_0]$ in the case $000$;
+$\Gamma(u,v)=f[f[u,v],\mu_1]$ and $\Pi(u)=f[\mu_1,f[u,\mu_0]]$ in the case
+$001$; $\Gamma(u,v)=f[u,f[\mu_1,v]]$ and $\Pi(u)=f[\mu_0,u]$ in the case
+$010$. For $e=0$ the computation in the proof of
+Theorem~\ref{thm:dichotomy}, which uses only the values of the arguments,
+gives $h(\Gamma(u,v))=h(u)\land h(v)$ and $h(\Pi(u))=0$. For $e=1$ we have
+$F(x,y)=\lnot F_0(\lnot x,\lnot y)$ for the base operation $F_0$, and the
+markers have the complementary values; by induction on the gadget,
+$h(\Gamma(u,v))=\lnot(\lnot h(u)\land\lnot h(v))$ and $h(\Pi(u))=1$. In
+both cases $h(\Gamma(u,v))=r$ iff $h(u)=h(v)=r$, and $h(\Pi(u))\ne r$.
+
+\emph{A tall base.} Let $\beta_0=\mu_1$ and
+$\beta_{s+1}=\Gamma(\beta_s,\beta_s)$; all have value $r$, and the height
+grows with $s$. Fix $J$ such that $\beta_J$ is taller than
+$\kappa_0,\kappa_1$ and all $\gamma_l$, and let $Q$ be the finite set of
+subterms of these trees and of $\beta_J$.
+
+\emph{The grammar.} For each $s=g(s_1,\dots,s_m)\in Q$ let $G_n$ contain
+a nonterminal $K_s$ with the single rule $K_s\to g(K_{s_1},\dots,K_{s_m})$.
+Put $A_0=K_{\beta_J}$ and write $f[X,Y]$ for
+$f(\dots)$ with $X$ at position $i$, $Y$ at position $j$ and $K_{\gamma_l}$
+elsewhere. For $1\le m\le n$ add the rules of the base family, with $A_0$
+in its marker role replaced by $K_{\mu_1}$ and $P$ by $K_{\mu_0}$:
+\begin{center}
+\begin{tabular}{ll}
+$000$: & $C_m\to f[A_{m-1},A_{m-1}]$, \
+$A_m\to f[C_m,K_{\mu_1}]\mid f[A_{m-1},K_{\mu_0}]$;\\
+$001$: & $C_m\to f[A_{m-1},A_{m-1}]$, \ $E_m\to f[A_{m-1},K_{\mu_0}]$, \
+$A_m\to f[C_m,K_{\mu_1}]\mid f[K_{\mu_1},E_m]$;\\
+$010$: & $N_m\to f[K_{\mu_1},A_{m-1}]$, \
+$A_m\to f[A_{m-1},N_m]\mid f[K_{\mu_0},A_{m-1}]$,
+\end{tabular}
+\end{center}
+with start $A_n$. Then $L(A_0)=\{\beta_J\}$ and
+$L(A_m)=\{\Gamma(u,v),\Pi(u):u,v\in L(A_{m-1})\}$, so by induction the only
+tree of $L(A_m)$ of value $r$ is $\beta_{J+m}$, and
+$\size{\beta_{J+m}}\ge2^m$.
+
+\emph{Conditions (D) and (R).} $L(K_s)=\{s\}$. Every tree derived from a
+nonterminal other than the $K_s$ contains a tree of $L(A_0)=\{\beta_J\}$ as
+a proper subterm, so it is taller than $\beta_J$ and does not lie in $Q$.
+Hence no rule outside the $K$-rules has the right-hand side of a $K$-rule
+(such a rule would derive a tree of $Q$), the $K$-rules have pairwise
+distinct right-hand sides, and the remaining right-hand sides are pairwise
+distinct by inspection; this is (D). The $K_s$ have one rule each, and the
+two rules of $A_m$ differ at positions $i$ and $j$: $\mu_0\ne\mu_1$
+because their values differ, and for $m=1$ in the case $010$, $\beta_J\ne
+\mu_0$ for the same reason; this is (R). All nonterminals are productive.
+
+\emph{Conclusion.} By Lemma~\ref{lem:role}, $L=L(G_n)$ is substitutable,
+and $L^-=L\cap h^{-1}(1\oplus r)=L\setminus\{\beta_{J+n}\}$ is in
+$\C_h^{\mathrm{reg}}$ by Lemma~\ref{lem:subst}(2); the proof of
+Theorem~\ref{thm:C} applies to $(L,L^-)$. Finally $G_n$ has at most
+$4n+\size Q$ rules. The least tree of $L(A_m)$ is $\Pi^m(\beta_J)$, of
+size at most $\size{\beta_J}+cm$, where $c$ bounds the number of nodes added
+by a gadget; every other nonterminal of level $m$ derives a tree consisting
+of at most two such trees and at most $c$ further nodes. Hence
+$\theta(G_n)\le2(\size{\beta_J}+cn)+c$. The quantities $\size Q$,
+$\size{\beta_J}$ and $c$ depend only on $\A$ and the chosen ground terms.
+\end{proof}
+
+\begin{corollary}\label{cor:general}
+For every finite ranked alphabet $\Sigma$ and every observer $h$ onto a
+two-element $\Sigma$-algebra $\A$, the following are equivalent: (i) all
+operations of $\A$ are affine; (ii) typed representatives are polynomial
+in $\nrm G$ and $\theta(G)$; (iii) $\B_h$ has characteristic samples of
+total size polynomial in $\nrm G$ and $\theta(G)$ for every member of
+$\C_h^{\mathrm{reg}}$ and every presentation $G$; (iv) some set-driven
+operator has such characteristic samples.
+\end{corollary}
+\begin{proof}
+As for Corollary~\ref{cor:dichotomy}, with Theorem~\ref{thm:general} in
+place of Theorem~\ref{thm:dichotomy}.
+\end{proof}
+
+Theorem~\ref{thm:dichotomy} is the case $\Sigma=\{a,b,f\}$ with explicit
+constants. If $h$ is not onto, only one value is realized, typed
+representatives are untyped ones, and (ii)--(iv) hold whatever the
+operations of $\A$ are; this is why ontoness is assumed.
+
 \section{Related work and limitations}
 
 \paragraph{Known ingredients.}
@@ -1691,17 +1877,18 @@ the Davenport constant. We have not found prior work bounding typed
 representatives of regular tree grammars by zero-product arguments, but our
 search was limited, and we make no priority claim for
 Theorems~\ref{thm:A}, \ref{thm:D}, \ref{thm:C}, \ref{thm:C2}
-or~\ref{thm:dichotomy}, or for Lemma~\ref{lem:role}.
+\ref{thm:dichotomy} or~\ref{thm:general}; Lemma~\ref{lem:role} is
+essentially known (Remark~\ref{rem:reversible}).
 
 \paragraph{What is new here, as far as we can tell.}
 (a) The extension of the zero-sum argument to non-abelian groups with linear
 word operations through the conjugation formula of Lemma~\ref{lem:conj}.
-(b) The dichotomy for two-element observers at the level of
-representatives, and on $\{a,b,f\}$ at the level of characteristic data for
-every learner (Corollary~\ref{cor:dichotomy}).
+(b) The dichotomy for two-element observers, at the level of
+representatives and at the level of characteristic data for every learner
+(Corollary~\ref{cor:general}).
 (c) Learner-independent exponential lower bounds from compact grammars of
-small thickness whose languages are substitutable outright, obtained from
-the role lemma; in particular for a two-element semilattice observer with
+small thickness whose languages are substitutable outright (zero-reversible
+in the sense of Remark~\ref{rem:reversible}); in particular for a two-element semilattice observer with
 one identity-valued leaf, contrasted with the affine observer on the same
 carrier and signature.
 
@@ -1710,20 +1897,18 @@ Only regular tree grammars without unit rules and with one start symbol are
 treated. Sizes are expanded node counts. The upper bounds are polynomial for
 fixed $\Sigma$ and $h$; uniformly in $r$ and $q$ the factor $q^r$ in $P'$ is
 exponential. The lower bound concerns total data size, not sample
-cardinality or computation time. The data dichotomy is proved for the
-signature $\{a,b,f\}$ only; Theorem~\ref{thm:D} covers representatives for
-every signature.
+cardinality or computation time. The dichotomies are proved for
+two-element observers only.
 
 \section{Open problems}
 
 \begin{problem}\label{prob:data}
-Extend Theorem~\ref{thm:dichotomy} to two-element observers on arbitrary
-signatures. The new difficulties are operations of higher arity whose other
-arguments must be fixed by ground terms that are not leaves, and unary
-operations: the gadgets must still satisfy (D) and (R) of
-Lemma~\ref{lem:role}, which fails, for instance, when the subtrees of a
-fixed ground term also occur as level trees. Beyond two elements, is
-characteristic data polynomial exactly when typed representatives are?
+For finite algebras with more than two elements, is the polynomiality of
+typed representatives (property $\mathrm P$) equivalent to that of
+characteristic data for every member of $\C_h^{\mathrm{reg}}$, as
+Corollary~\ref{cor:general} shows for two elements? The lower-bound
+technique needs, for a non-$\mathrm P$ algebra, compact grammars satisfying
+(D) and (R) with a rare value that forces an exponential tree.
 \end{problem}
 
 \begin{problem}
@@ -1769,7 +1954,13 @@ substitutable. (xi) For all eight non-affine operations, the families of
 Theorem~\ref{thm:dichotomy} (built through the symmetries $\pi,\mu$):
 conditions (D) and (R), substitutability of $L(G_n)$ and of the filtered
 language for $n\le4$, uniqueness and size of the rare tree, and $\theta$
-for $n\le10$.
+for $n\le10$. (xii) The construction of Theorem~\ref{thm:general} on four
+hand-picked signatures (a ternary majority with negation; a single leaf with
+a constant unary operation and $\mathrm{NAND}$; $\lor$ with negation; a
+ternary $x\land\lnot y\oplus z$) for $n\le3$, and on 230 random onto,
+non-affine two-element algebras over random signatures (arities up to $3$)
+for $n\le2$: conditions (D) and (R), uniqueness of the rare tree,
+substitutability, linear growth of $\theta$ and doubling of $\tau$.
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -1836,6 +2027,12 @@ D.~L\'opez, J.~M. Sempere, and P.~Garc\'ia.
 \newblock {\em IEEE Transactions on Systems, Man, and Cybernetics, Part B},
 34(4):1658--1665, 2004.
 
+\bibitem{Sakakibara1992}
+Y.~Sakakibara.
+\newblock Efficient learning of context-free grammars from positive
+structural examples.
+\newblock {\em Information and Computation}, 97(1):23--60, 1992.
+
 \bibitem{Yoshinaka2015}
 R.~Yoshinaka.
 \newblock General perspective on distributionally learnable classes.
@@ -1862,6 +2059,26 @@ Language (MoL 2015)}, pages 87--98, 2015.
 (1, 1, 1)  {'n=1': (3, 5), 'n=2': (7, 13), 'n=3': (11, 29), 'n=4': (15, 61), 'n=5': (19, 125), 'n=6': (23, 253), 'n=7': (27, 509), 'n=8': (31, 1021), 'n=9': (35, 2045), 'n=10': (39, 4093)}
 all 8 non-affine ops: role conditions, substitutability (n<=3 exhaustive), unique rare tree of size 2^(n+2)-3, theta<=8n-5 (n<=10)
 2026-12-05T22:22:30+09:00
+Python 3.13.18
+```
+
+## results/exp_general_sig.stdout.txt
+```
+(0, 0, 0) AND {'n=1': (3, 5), 'n=2': (7, 13), 'n=3': (11, 29), 'n=4': (15, 61), 'n=5': (19, 125), 'n=6': (23, 253), 'n=7': (27, 509), 'n=8': (31, 1021), 'n=9': (35, 2045), 'n=10': (39, 4093)}
+(0, 0, 1) NAND {'n=1': (5, 5), 'n=2': (11, 13), 'n=3': (19, 29), 'n=4': (27, 61), 'n=5': (35, 125), 'n=6': (43, 253), 'n=7': (51, 509), 'n=8': (59, 1021), 'n=9': (67, 2045), 'n=10': (75, 4093)}
+(0, 1, 0) ANDNOT {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(0, 1, 1)  {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(1, 0, 0)  {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(1, 0, 1)  {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(1, 1, 0)  {'n=1': (5, 5), 'n=2': (11, 13), 'n=3': (19, 29), 'n=4': (27, 61), 'n=5': (35, 125), 'n=6': (43, 253), 'n=7': (51, 509), 'n=8': (59, 1021), 'n=9': (67, 2045), 'n=10': (75, 4093)}
+(1, 1, 1)  {'n=1': (3, 5), 'n=2': (7, 13), 'n=3': (11, 29), 'n=4': (15, 61), 'n=5': (19, 125), 'n=6': (23, 253), 'n=7': (27, 509), 'n=8': (31, 1021), 'n=9': (35, 2045), 'n=10': (39, 4093)}
+all 8 non-affine ops: role conditions, substitutability (n<=3 exhaustive), unique rare tree of size 2^(n+2)-3, theta<=8n-5 (n<=10)
+c/0,g=NOT,f=MAJ3 {'op': 'f', 'arity': 3, 'params': (0, 0, 0), 'base': 'AND', 'comp': 0, 'mirror': 0, '|beta_J|': 10, '|pool|': 4} {'|L|': 2, 'rare size': 26} {'|L|': 6, 'rare size': 58} theta/tau (7, 25, 58, 2042)
+c/0 (value 1),g=const0,f=NAND {'op': 'f', 'arity': 2, 'params': (0, 0, 1), 'base': 'NAND', 'comp': 0, 'mirror': 0, '|beta_J|': 5, '|pool|': 4} {'|L|': 2, 'rare size': 13} {'|L|': 6, 'rare size': 29} theta/tau (7, 32, 71, 1021)
+c/0,d/0 both 0, f=OR+g=NOT {'op': 'f', 'arity': 2, 'params': (1, 1, 1), 'base': 'AND', 'comp': 1, 'mirror': 0, '|beta_J|': 5, '|pool|': 4} {'|L|': 2, 'rare size': 13} {'|L|': 6, 'rare size': 29} theta/tau (7, 25, 47, 1021)
+c/0, f ternary x&~y xor z {'op': 'f', 'arity': 3, 'params': (0, 1, 0), 'base': 'ANDNOT', 'comp': 0, 'mirror': 0, '|beta_J|': 7, '|pool|': 4} {'|L|': 2, 'rare size': 19} {'|L|': 6, 'rare size': 43} theta/tau (7, 25, 28, 1531)
+random onto non-affine two-element algebras tested: 230 (all passed: role conditions, unique rare tree, substitutability n<=2, linear theta, doubling tau)
+2026-12-05T22:42:44+09:00
 Python 3.13.18
 ```
 

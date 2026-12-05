@@ -52,8 +52,17 @@
 ## Round 1d 追記（2026-12-05 23:40 JST）
 | ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
 |---|---|---|---|---|---|---|
-| RL | **役割補題**：(D) 規則の右辺が相異なる、(R) 同じ左辺・記号の二規則は2箇所以上で異なる ⇒ L(G) は代入可能 | proved | Lem 5.11 | exp_role_lemma（723 文法、反例 0） | 0-可逆木言語との関係の可能性（López et al. 2004 未精読） | ✔ |
-| DD | **Theorem 5.12（データ二分法、Σ'={a,b,f}）**：h(a)≠h(b) の 2 元 observer で、f affine ⇒ 多項式データ、非 affine ⇒ 規則 ≤4n+2・θ≤8n の族で学習者一般に 2^{n+2}−3 | proved | Thm 5.12 | exp_dichotomy（8 演算、n≤4 全列挙、n≤10 θ） | P | ✔ |
-| DDc | **Corollary 5.13**：(i) affine ⇔ (ii) 代表長多項式 ⇔ (iii) B_h が多項式特徴標本 ⇔ (iv) ある set-driven operator が多項式特徴標本 | proved | Cor 5.13 | — | P | ✔ |
+| RL | **役割補題**：(D) 規則の右辺が相異なる、(R) 同じ左辺・記号の二規則は2箇所以上で異なる ⇒ L(G) は代入可能 | proved | Lem 5.11 | exp_role_lemma（723 文法、反例 0） | **本質的に既知**：Sakakibara の 0-可逆（決定的・reset-free・最終状態1つ）木オートマトンの文脈性（López–Sempere–García 2004 Lemma 3.1, Thm 3.4、要約経由で確認）。本文 Remark 5.12 で帰属 | ✔ |
+| DD | **Theorem 5.13（データ二分法、Σ'={a,b,f}）**：h(a)≠h(b) の 2 元 observer で、f affine ⇒ 多項式データ、非 affine ⇒ 規則 ≤4n+2・θ≤8n の族で学習者一般に 2^{n+2}−3 | proved | Thm 5.13 | exp_dichotomy（8 演算、n≤4 全列挙、n≤10 θ） | P | ✔ |
+| DDc | **Corollary 5.14**：(i) affine ⇔ (ii) 代表長多項式 ⇔ (iii) B_h が多項式特徴標本 ⇔ (iv) ある set-driven operator が多項式特徴標本 | proved | Cor 5.14 | — | P | ✔ |
 | O1'' | 任意署名・3 元以上への拡張 | open | — | — | ? | Open 7.1 |
 旧 O1'（非 affine 2 元のデータ下界）は Σ'={a,b,f} について解決。
+
+## Round 1e 追記（2026-12-05 22:55 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| GD | **Theorem 5.15（任意署名の 2 元二分法）**：h 全射の 2 元 observer で、全演算 affine ⇒ 多項式データ、そうでなければ規則 ≤4n+c・θ≤c(n+1) の族で学習者一般に 2^n 以上 | proved | Thm 5.15 | exp_general_sig（手選び 4 署名 n≤3、ランダム 230 代数 n≤2） | P | ✔ |
+| GDc | **Corollary 5.16**：任意署名で (i) affine ⇔ (ii) 代表長多項式 ⇔ (iii) B_h 多項式データ ⇔ (iv) ある set-driven operator 多項式データ | proved | Cor 5.16 | — | P | ✔ |
+| O1''' | 3 元以上で P ⇔ データ多項式か | open | — | — | ? | Open 7.1 |
+
+本文番号（Round 1e 最終）：Lemma 5.11（役割補題）、Remark 5.12（0-可逆性との関係）、Theorem 5.13 / Corollary 5.14（{a,b,f}）、Theorem 5.15 / Corollary 5.16（任意署名）。

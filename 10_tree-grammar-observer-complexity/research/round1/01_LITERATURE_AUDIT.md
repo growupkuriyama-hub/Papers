@@ -25,3 +25,9 @@
 - B1/B2：既知の直接特殊化（Yoshinaka 2015 Thm 1 / Lemma 3、Kasprzik–Yoshinaka 2011、02 系列の型付き再構成）。技術的移送補題として扱う。
 - Part C の論法：02-v3 Prop. rare-type の木版。族そのもの（2元 AND observer、θ = n+1）は 02 の文字列族とは別物で、文字列の「型1の文字が1つなら多項式」との対照は木特有。
 - Part A：零和/Davenport 論法を木の型付き代表に用いること自体の新規性は未確定（既存の pumping/零和の合成として既知の可能性あり）。非可換群の線形語演算への拡張は今回の作業での新しい観察だが、先行研究の未確認。
+
+## Round 1e 追記（2026-12-05 23:00 JST）：役割補題の既知性
+- D. López, J. M. Sempere, P. García, Inference of Reversible Tree Languages, IEEE TSMC-B 34(4) (2004) 1658–1665。PDF（https://personales.upv.es/jsempere/papers/LSG04.pdf）を WebFetch（要約モデル経由、記号が一部文字化け）。
+  - 0-可逆木オートマトン＝reset-free（Sakakibara の概念）かつ最終状態が高々一つ。k-可逆言語の文脈による特徴付け（Theorem 3.4）。Lemma 3.1 は Sakakibara による 0-可逆オートマトンの文脈補題。substitutable という語は使っていない。
+  - 判定：本文 Lemma 5.11（役割補題）は (D)=決定性、(R)=reset-free にあたり、**本質的に既知**。本文 Remark 5.12 で帰属を明記し、priority claim から外した。
+- Y. Sakakibara, Efficient learning of context-free grammars from positive structural examples, Information and Computation 97(1) (1992) 23–60：本文に引用（書誌は既知の標準情報、本文未取得）。
