@@ -97,3 +97,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 - R3-TEX-MULTI. English main.tex now includes the many-trigger extension and the live-SCC cover-width lemma. Replaced the inaccurate label set-driven by online for the cached experiment procedure. PDF at previous source until rebuild.
 
 - R3-SYNC. English 42-page manuscript and PDF match. Includes the nonvacuity correction, moving-pool transversal, uniform and near-uniform bounds, exponential family of interchangeable triggers, and live-cover width. REVISE: TCS positioning and independent nearest-work audit still required.
+
+- R3-C-ONE-ACTIVATOR DRAFT. An inserted separator inside each mirrored suffix can make a single explicit positive expose both the relevant context and terminal template; this plausibly moves the multi-trigger threshold from R=o(sqrt(N)) to R=o(N). Grammar and finite-learner gate derived; the folded residual enumeration and concentration are marked for separate verification.
