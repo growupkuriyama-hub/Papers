@@ -1,7 +1,7 @@
 # Progress
 
-R4-D-ERROR CHECKED-LOCAL. Under a specified balanced labeled evaluation distribution on F_n and the barred negatives, standard Dual incurs a fixed error throughout a macroscopic random training interval with probability 1/4-o(1); Folded is already exact. No claim about errors under positive-only evaluation or PAC learning. Also fixed the build environment after a stale IJFCS auxiliary file contaminated the new article class.
+R4-C-ROBUSTNESS CHECKED-LOCAL. The semantic lower bounds survive an immediate consistency repair and restricting the start to the empty context, provided empty-block unit rules survive. Under rank-two with unit bans an epsilon sibling still simulates the gate. Rank-one unit ban plus fixed start eliminates this particular proof, not proved polynomial.
 
-Previous verified HEAD `2becfd09a254b1295ca9bfee9e979e5d56183c63`.
+Previous verified HEAD `675e9408262640df7de4b239f494a5185fb5c42c`.
 
-Next: Integrate the fixed-error corollary, finish the PDF and document both build attempts. Save exact finite experiment limits and scope. Separate numerical sample cost from stopping guarantees.
+Next: Integrate this concise robustness result and the fixed-error result; compile and verify the new PDF. Document the exact tests and remaining independent evidence.
