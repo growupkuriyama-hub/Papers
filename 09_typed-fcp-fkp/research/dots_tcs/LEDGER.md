@@ -12,3 +12,5 @@
 CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no independent source/theorem audit. See [S0 audit](reviews/S0-base-additions.md).
 
 | P2-REC-NOGO | KNOWN-CONSEQUENCE | [Paper 01 witness count](attempts/P2-rec-nogo.md); rules + symbols, independent of word lengths. |
+
+| LIT-CEH10 | CHECKED-LOCAL | [Original source comparison](literature/CEH2010.md): §7.2 states an exponential DFA kernel remark but gives no proof or word-length restriction there. |
