@@ -57,3 +57,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R2-A-CHECK | CHECKED-FINITE | [Exact DFA product checks n=2–8](experiments/r2-folded-check.md); two tested batches each, all encoded strings within each product. |
 
 | R2-A-TABLE | CHECKED-LOCAL | [Small experiment set](proofs/R2-A01-small-experiment-set.md); at most q additional columns across the whole stream, polynomial MQ count in actual positive volume. |
+
+| R2-C-RANDOM | PROOF-DRAFT | [Random-order remaining workload](proofs/R2-C-random-order.md): conditional binomial at the forced reset, 3-element sparse activations. |
