@@ -62,3 +62,5 @@ Tests: exact finite DFA equivalence for n=2–8, on generic live covers/superset
 - R4-A-EXPERIMENT CHECKED-FINITE. Eight deterministic four-word batches for each n=2..8 passed exact folded product equivalence and minimized-trie live cover. Literal rank-one parser reproduced all 4+8 dense-reset activation/retention probes at n=2,3. These are finite checks with full small candidate pools, not all-history claims.
 
 - R4-CORE-FINAL-TEX. Integrates balanced test-distribution error, fixed-start and unit-free robustness, all cost scales and tightness of the Dual robust evidence bound on F_n. PDF synchronization pending build pass.
+
+- R4-SYNC. New stand-alone 19-page English TCS research draft built, visually spot-checked and synchronized. Includes cooperative higher-rank refutation, finite-trace verification, dense resets, fixed-error setting, and robustness to natural modifications including unit-free fixed start. Finite dense and unit-free parser checks recorded. Not submitted; independent mathematical and complete priority audit remain.

@@ -1,7 +1,7 @@
 # Progress
 
-R4-CORE-FINAL-TEX. Integrates balanced test-distribution error, fixed-start and unit-free robustness, all cost scales and tightness of the Dual robust evidence bound on F_n. PDF synchronization pending build pass.
+R4-SYNC. New stand-alone 19-page English TCS research draft built, visually spot-checked and synchronized. Includes cooperative higher-rank refutation, finite-trace verification, dense resets, fixed-error setting, and robustness to natural modifications including unit-free fixed start. Finite dense and unit-free parser checks recorded. Not submitted; independent mathematical and complete priority audit remain.
 
-Previous verified HEAD `48e780139e5d7ab82733bd724f17b0ca018bd2d6`.
+Previous verified HEAD `ae631cfc7121a7056abeb17828da96313a23bd3d`.
 
-Next: Compile, visually inspect and verify source/PDF artifacts. Keep REVISE pending the independent and full nearest-work audit.
+Next: Tonight's queued follow-up: adversarial reproof of Sections 3, 5 and 6, look for nearest positive+MQ evidence/counterexample results; if material gap arises repair, otherwise refine the exact TCS submission checklist, leaving the verdict REVISE until external verification.

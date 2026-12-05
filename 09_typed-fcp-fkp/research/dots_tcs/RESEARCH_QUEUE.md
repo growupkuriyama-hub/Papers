@@ -70,3 +70,5 @@
 - Integrate the remaining error/fixed-start proofs; rebuild and verify article artifacts. Follow up on the structural and novelty audit after the build.
 
 - Compile, visually inspect and verify source/PDF artifacts. Keep REVISE pending the independent and full nearest-work audit.
+
+- Tonight's queued follow-up: adversarial reproof of Sections 3, 5 and 6, look for nearest positive+MQ evidence/counterexample results; if material gap arises repair, otherwise refine the exact TCS submission checklist, leaving the verdict REVISE until external verification.

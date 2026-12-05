@@ -1,8 +1,9 @@
-# 09 — Quantitative Distributional Learning（専用研究ブランチ）
+# 09 — Evidence Complexity of Distributional Learning
 
-**Quantitative Distributional Learning: Order-Robust Evidence and Exponential Separations**
+**Order-Robust and Random-Order Separations**. [English source](main.tex), [19-page PDF](main.pdf). Dedicated Round 4 TCS research draft, not submitted. It supersedes the English 42-page mixed draft on this branch; its observer and deletion theory is retained in [the pinned historical draft](https://github.com/growupkuriyama-hub/Papers/blob/f63a87fe742f7d1dc552b4fabe6b93cb4884b63a/09_typed-fcp-fkp/main.tex), not discarded or separately submitted. The Japanese text is still the legacy IJFCS version and is not synchronized.
 
-Round 3: 1更新の猶予を許しても標準Dualは少なくとも (2^n) 正例、折り畳み残余学習器は4正例。標準Dualの更新遅延の反例、動的候補集合に対する健全性の横断集合定理、一様・近一様の確率的分離、指数個のリセット誘発語を持つ変種を追加。英文 [main.tex](main.tex) と [main.pdf](main.pdf)（42頁）が同期済み。日本語版は旧稿でこの研究改訂を反映していない。[研究報告](research/dots_tcs/REPORT.md)・[再開地点](research/dots_tcs/PROGRESS.md)。TCS向けの研究版で未投稿、独立査読待ち。
+See [current checkpoint](research/dots_tcs/PROGRESS.md), [report](research/dots_tcs/REPORT.md) and [experiments](research/dots_tcs/experiments/).
+
 
 ---
 
