@@ -1,3 +1,11 @@
+# Round 5 overnight — exact verification dichotomy
+
+A real length-two clause construction closes the hardness question for every fixed context width at least two (and every fixed positive rank), with a compulsory reset marker and all but one target word in the witness. This is coNP-completeness for exact robust witness verification, with indexed growing alphabet. Width one is polynomial in the same marked length-two setting. The proof uses shared poisons on consistent literal sets, clause letters that must be acquired by observed positive edges, and a baseline role that permits literal words without letting the designated missing word through. A separate weight restriction transfers coNP-hardness to weighted minimization. Sigma_2^P-hardness of general minimization, width-one unrestricted verification hardness, and fixed-alphabet verifier hardness remain open.
+
+The fixed-six-letter unweighted minimum theorem was independently rederived locally. The new title is *Evidence Complexity of Distributional Learning: Witness Complexity and Order Separations*. The 26-page TeX and PDF are synchronized; author approval and external human review remain pending. Existing same-access, random order and bounded-activation results stay in the text.
+
+---
+
 # Round 5 — Witness Optimization and Order Separations
 
 Strongest new result: unweighted MIN-ROBUST is NP-complete on an explicitly listed, recognizable class over a fixed six-letter alphabet for literal Dual_{1,1}. Each hypothesis is the exact induced relation on observed vertex tokens. The six-letter encoding leaves all raw cuts and candidate templates live: interval uniqueness certifies soundness, and a subtree substitution prevents generation of a missing vertex. Five-edge linearization from Karp's 3DM gives the covering reduction (and affine optimum identity). Full problem: NP-hard and in Sigma_2^P, not equated with either class. ROBUST-VERIFY remains generally coNP upper-bounded; hardness is open.

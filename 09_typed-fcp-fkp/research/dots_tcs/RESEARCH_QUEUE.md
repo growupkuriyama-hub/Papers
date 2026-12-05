@@ -90,3 +90,10 @@
 - [ ] First next operation: width-two construction in the fully tested length-two marker model; look for feasible joint-support hypergraphs rather than presume abstract coNP-hardness. Record all unwanted exactness failures.
 - [ ] General exact verification hardness or a broader polynomial theorem; general Sigma_2 lower bound only if literal reachability is proven.
 - [ ] Human author proof verification/IP and authentic contribution, journal-specific checklist, independent human review when author arranges it; no outreach or submission delegated.
+
+### R5N priority update
+- [x] Realize coNP-hard verification via actual CNF clauses encoded in the full-alphabet width-two role model. General fixed width proof and literal tests saved.
+- [x] Complete independent local reproof of the six-letter minimum evidence, fix explicit logarithmic subclass recognition.
+- [ ] Next operation: test mixed-orientation or alternative quota gadget to force exactly one selected option per existential variable for weighted minimum; first verify R5N selector modification on all small pools. Do not let buying both signs make every instance a yes-instance.
+- [ ] Width-one exact verification hardness or a broader polynomial characterization without marked fixed-length assumptions; fixed-alphabet transfer for verification remains open.
+- [ ] Author validation and external peer assessment remain pending; no external action delegated.

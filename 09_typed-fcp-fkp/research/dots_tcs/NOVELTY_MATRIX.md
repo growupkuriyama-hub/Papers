@@ -41,4 +41,7 @@ Paper 01: fixed-typing positive-data identification; its theorem and doubled-wor
 | arXiv:2609.34560v1 | §3.4, Apps. A, D and E (selected results) | Typed connectivity/spanning-tree/connected witness cover vs. literal Dual edge cover and reachable output basis; no required observer. |
 | Paper 10 current main on GitHub | top-level theorem map and abstract/intro | Tree/algebra observer, class-wide learning and tree node counts vs. raw string protocol and offline complexity. |
 
-See [full audit](literature/R5-related-and-independence.md). No literature search proves worldwide priority. Exact submitted #1 revision and full 1996/1999 texts not verified here.
+See [full audit](literature/R5-related-and-independence.md). No literature search proves worldwide priority. Exact submitted #1 revision not verified here; the full 1996/1999 sources were subsequently consulted and cited.
+
+## Overnight R5N
+Karp 1972 (definition of CNF satisfiability and Theorem 2 attributed to Cook) is the primary source for the source problem, not for the literal role or failure characterization. The reduction uses no tree/typing result. Width threshold measures how many contexts a single candidate label may conjoin, while queries, rank, positive text and semantic exactness are unchanged.

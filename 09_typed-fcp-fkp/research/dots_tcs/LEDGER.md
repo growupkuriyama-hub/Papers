@@ -141,3 +141,12 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R5-EDGE-DOM | WITHDRAWN | Stale pooling invalidates the naive edge domination reduction. |
 | R5-VFY-LOWER / R5-SIGMA2-LOWER | OPEN | General exact verifier coNP-hardness and minimization Sigma_2-hardness not established. |
 | R5-MANUSCRIPT | AUTHOR-REVIEW-PENDING | Synchronized final build for author proof review, not approved or submitted. |
+
+## Overnight R5N
+| Claim | State | Scope |
+|---|---|---|
+| R5N-LENGTH2-RANK-WIDTH | CHECKED-LOCAL; small cases CHECKED-FINITE | Full role formula for all fixed positive ranks/widths; width one and marker in W yields P. |
+| R5N-VERIFY | CHECKED-LOCAL, CHECKED-FINITE examples | Exact ROBUST-VERIFY coNP-complete already on indexed-alphabet length-two targets with compulsory marker and W=L minus one word for fixed r>=1,k>=2 and finite grace. Supersedes the general verification-hardness OPEN label at these widths, not at width one. |
+| R5N-WEIGHTED-MIN | CHECKED-LOCAL | coNP-hard at k>=2 by making excluded word unaffordable and upward closure. No second-level lower bound. |
+| R5N-CODE-REPROOF | CHECKED-LOCAL | Width-one six-letter optimization rederived via parse-chain gap; explicit membership bound excludes padded code promises. |
+| R5N-SELECTORS | DRAFT, not in manuscript | Conditional option semantics feasible; one-per-existential-variable quota and fixed-alphabet verifier coding remain open. |
