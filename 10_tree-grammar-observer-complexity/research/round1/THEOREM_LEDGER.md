@@ -48,3 +48,12 @@
 | C8 | Prop 3.1 の AND/XOR は学習データでも分離（Cor 5.10） | proved | Cor 5.10 | — | P | ✔ |
 | O1' | 他の非 affine 2 元演算の学習データ下界（marker 補題の一般化） | open | — | — | ? | Open 7.1 |
 本文の番号：Remark 5.6（直接の代用は失敗）、Lemma 5.7, 5.8、Theorem 5.9、Corollary 5.10。Open Problem 7.1 を更新（旧 (a) は解決、(b) を一般化した形に）。
+
+## Round 1d 追記（2026-12-05 23:40 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| RL | **役割補題**：(D) 規則の右辺が相異なる、(R) 同じ左辺・記号の二規則は2箇所以上で異なる ⇒ L(G) は代入可能 | proved | Lem 5.11 | exp_role_lemma（723 文法、反例 0） | 0-可逆木言語との関係の可能性（López et al. 2004 未精読） | ✔ |
+| DD | **Theorem 5.12（データ二分法、Σ'={a,b,f}）**：h(a)≠h(b) の 2 元 observer で、f affine ⇒ 多項式データ、非 affine ⇒ 規則 ≤4n+2・θ≤8n の族で学習者一般に 2^{n+2}−3 | proved | Thm 5.12 | exp_dichotomy（8 演算、n≤4 全列挙、n≤10 θ） | P | ✔ |
+| DDc | **Corollary 5.13**：(i) affine ⇔ (ii) 代表長多項式 ⇔ (iii) B_h が多項式特徴標本 ⇔ (iv) ある set-driven operator が多項式特徴標本 | proved | Cor 5.13 | — | P | ✔ |
+| O1'' | 任意署名・3 元以上への拡張 | open | — | — | ? | Open 7.1 |
+旧 O1'（非 affine 2 元のデータ下界）は Σ'={a,b,f} について解決。
