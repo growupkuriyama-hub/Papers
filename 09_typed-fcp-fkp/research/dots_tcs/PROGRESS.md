@@ -1,5 +1,5 @@
 # Progress
 
-P2-CHECK. Previous verified HEAD: `01d03a72e27dabec2281bc949f9f06700ba952c8`. Ran exhaustive local checks for n=2..8: each tested block has exactly the two assigned carriers, no preamble word contains any full barred block, and all c_x and epsilon quotients match. No manuscript edit.
+P1-P2-AUDIT. Previous verified HEAD: `c47e7f7003db43127bd8e30c3c8f063568d3434b`. Internal proof audit found no hole in the favorable-order upper or semantic exponential lower. Saved a reset-independent congruence-based upper bound for soundness with at most one later completeness reset. Novelty checks still open. No main.tex edit yet.
 
-Next: finish the adversarial proof audit, make novelty boundaries explicit using the survey and primary sources, and prepare a self-contained proof suitable for integration if it passes.
+Next concrete task: integrate the internally checked separation into main.tex as a dedicated section, without claiming priority or submission readiness; then inspect Yoshinaka's precursor texts or document access failure.
