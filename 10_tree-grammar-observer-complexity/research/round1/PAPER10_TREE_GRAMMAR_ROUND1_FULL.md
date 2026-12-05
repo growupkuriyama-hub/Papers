@@ -1,8 +1,8 @@
-# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1g 更新)
+# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-06, Round 1h 更新)
 
 統合版。研究ノート全文（00–09, THEOREM_LEDGER, VERIFICATION）、改訂原稿 main.tex の全 LaTeX ソース、実験出力。
 
-- main 履歴: 5650967 → … → 38afc0d（1f）→ Round 1g（本ファイルを含むコミット）
+- main 履歴: 5650967 → … → f1021cd（1g）→ Round 1h（本ファイルを含むコミット）
 - 実験コード: research/round1/tools/
 
 
@@ -69,6 +69,9 @@
 ## 2026-12-05 23:50 JST — Round 1g 完了（Open 7.1 の推進）
 - 本文：§3.4（Def 3.9, Thm 3.10, Prop 3.11）、Def 5.17 の相対版と Thm 5.18 の拡張、§5.6（Prop 5.20, 5.21）、Open 7.1 更新。21 頁、警告なし。
 - 撤回した中間不変量（κ, κ*）を 03, 07 に記録。
+
+## 2026-12-06 00:30 JST — Round 1h 完了
+- Prop 3.12, Thm 3.13 を追加。Σ_3 の完全分類（Thm 5.21）。Open 7.1 更新。22 頁、警告なし。
 
 ---
 
@@ -238,6 +241,12 @@ F(x₁..x_s)=g₀Ψ₁(x_{σ(1)})g₁⋯Ψ_s(x_{σ(s)})g_s、基準値 v_i と�
 - 最初の版（基底値・代替値とも全 B）は誤って強すぎた：葉にしか出ない値 2 の櫛形で κ = ∞ になるが代表は線形（記録）。基底を D に（大きいノードは葉でない）、代替も D に（同じ規則の置換）制限して正しい不変量になった。
 - **Proposition 3.11（cost ranking）**：各値に順位 ρ。各演算・各引数組で、自由な位置の集合 J の外は ρ(p) 未満、例外は高々一つで ρ(p) と同じ。⇒ τ ≤ M_K、M_k = μ(1+r max(θ, M_{k−1}))。
 
+
+## Round 1h（2026-12-06 00:30 JST）：さらに二つの十分条件（本文 Prop 3.12, Thm 3.13）
+- **Prop 3.12（layered cancellation）**：admissible な順位 ρ（自由集合 J の外の子は順位 ≤ 親）と、各順位 k の制限付き打ち消し数 κ_k が有限 ⇒ P。証明：最小木では J の子は最小木（≤ θ）、順位の低い子は ≤ M_{k−1}、よって大きいノードは順位 k で J の外にある → 制限付き配置の打ち消し。単一順位なら Thm 3.10、等順位の子が高々一つなら Prop 3.11。
+- **Thm 3.13（congruence criterion）**：合同 ϑ、商 observer が P（上界 T_ϑ）、ϑ-同値な代替だけの打ち消し数 κ_ϑ が有限 ⇒ P。置換は「同じ非終端・同じ ϑ-類・サイズ ≤ T_ϑ」の木。反復可能（冪零代数的）。
+- 例 f_2（0 単位元、f(1,1)=f(2,2)=0、f(1,2)=f(2,1)=1）：κ_D = ∞（基底 0・代替 1 の櫛）だが、{0,2}|{1} が合同で商は ⊕、類 {0,2} 内の切替は対で打ち消す（κ_ϑ = 2）→ P。
+
 ---
 
 <!-- file: research/round1/04_RECONSTRUCTION_AND_UPPER_TRANSFER.md -->
@@ -405,6 +414,13 @@ L_n^- ∉ 𝒞_{h_⊕}（n ≥ 2）：t = b_{n−1}、u = g^{n−1}(a)、h_⊕(t
 - **Proposition 5.21（計算機援用）**：Σ_3 = {c0,c1,c2,f} の 3^9 = 19683 演算：E 確定 18606（絶対 18582、相対のみ 24）、P 確定 849（κ_D ≤ 3: 837、順位のみ 12）、両方に該当するもの 0、残り 228（24 類）。
 - 相対のみの 24 表すべてで完全な構成を実行（(D),(R)、代入可能性 n≤2、唯一の R 値の木、倍増 n≤6）。
 
+
+## Round 1h（2026-12-06 00:30 JST）：Σ_3 の完全分類（本文 Theorem 5.21、計算機援用）
+- 全 19683 演算：E 18606（絶対 18582、相対のみ 24）、P 1077（κ_D 837、順位 12、layered 12、congruence 216）、未認定 0。
+- 整合性：κ_D と順位は全表で E と矛盾なし（Round 1g）、layered と congruence は E 表 596 個の無作為標本で矛盾なし（全 E 表での実行は時間がかかりすぎるため標本化。E と P は数学的に排他なので、これはコードの検査）。
+- ランダム探索（exp_search_E2：最大 4 非終端/層、各類 4000 試行）は congruence で認定された 23 類に指数族を見つけなかった（整合）。
+- 帰結：Σ_3 では「代表長多項式 ⇔ データ多項式 ⇔ （相対）conjunctive context なし」。Open 7.1 の問いがこの族で肯定的に成立。
+
 ---
 
 <!-- file: research/round1/06_ALGEBRAIC_BOUNDARY_AND_SIGMA.md -->
@@ -494,6 +510,12 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | E15 | 相対版の構成 | exp_relative_check.py：相対のみの 24 表で Thm 5.18 の構成を実行 | 全て成立 |
 **途中で撤回した不変量**：κ（基底・代替とも B 全体）→ 葉でしか取れない値の櫛形で κ=∞ だが代表は線形（P）。κ*（基底のみ D）→ まだ過大。κ_D（両方 D）が正しい十分条件。
 
+| E16 | layered cancellation（exp_hier.py） | 残り 24 類中 1 類を認定 | ✔ |
+| E17 | 非 rooted 相対 conj の探索（exp_rel_general.py） | 残り 24 類に 0（→ E 側の見落としなし） | ✔ |
+| E18 | congruence criterion（exp_congruence.py） | 残り 23 類すべてを κ_ϑ = 2 で認定 | ✔ |
+| E19 | 最終分類（exp_classify_final.py） | E 18606 / P 1077 / 未認定 0；E 標本 596 で矛盾 0 | ✔ |
+| E20 | 指数族の広範探索（exp_search_E2.py） | congruence 認定 23 類で 0 件 | 整合 |
+
 ---
 
 <!-- file: research/round1/08_ADVERSARIAL_REVIEW.md -->
@@ -530,6 +552,18 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 ## 残る弱点
 - 新規性：文献監査は検索ベース（Yoshinaka 2015 は要約経由、Clark–Eyraud・Kasprzik–Yoshinaka は要旨のみ）。木の型付き代表に零和を使う先行研究が存在する可能性は残る。
 - 深さ：個々の証明は短い。論文の価値は「同一 carrier での分離」と「2 元二分法」の組み合わせに依存。
+
+
+## Round 1c–1h の追加項目（2026-12-06 00:30 JST、自己査読）
+| # | 項目 | 判定 | 対応 |
+|---|---|---|---|
+| 21 | 役割補題の新規性 | 既知（0-可逆木オートマトン） | Remark 5.12 で帰属、priority claim から除外 |
+| 22 | 任意署名の構成で β_J の高さ条件 | 修正済 | 「テンプレートの全基底部分項より高い」と明記（c-パスで複合基底項が出るため） |
+| 23 | 検査コードの列挙上限 | 修正済 | 厳密最大サイズで再実行、結果不変（07） |
+| 24 | conjunctive context の定義が狭すぎた | 修正済 | 部分集合に相対的な版を導入（Def 5.17）。発見はランダム探索による |
+| 25 | 中間不変量 κ, κ* は P の十分条件として誤り | 撤回 | κ_D（基底・代替とも D）に修正。記録は 03, 07 |
+| 26 | Thm 5.21 は計算機援用 | 注意 | 判定手続き（Prop 5.20）は証明付き。実装は独立実装による照合なし。整合性検査（E と P の排他）とランダム探索で補強 |
+| 27 | layered/congruence の整合性検査が E 表の標本のみ | 注意 | 数学的には排他。コードの検査として標本 596 個、全数ではない |
 
 ---
 
@@ -592,6 +626,13 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 - 重要な発見：絶対的な conjunctive context だけでは足りない（部分集合上の AND）→ 相対版に拡張し、その 24 例すべてで構成を検証。
 - 判定 GO（外部査読前）。実績 78、潜在 76、継続 74。
 - 次：残り 24 類（例 f_2：0 が単位元、f(1,1)=f(2,2)=0, f(1,2)=f(2,1)=1）の P/E 判定。κ_D と順位付けを組み合わせた階層的な基準（値の層ごとの打ち消し）が候補。
+
+
+## Round 1h 後の再評価（2026-12-06 00:30 JST）
+- Σ_3（3 元・二項演算・全定数）の全 19683 observer を完全分類（Thm 5.21、計算機援用）。Open 7.1 の問いはこの族で肯定的に成立。新しい上界基準（layered cancellation、congruence criterion）は冪零代数的な反復を許す。
+- 判定 GO（外部査読前）。実績 80、潜在 78、継続 75。
+- 論文の中心：(1) 2 元 observer の完全分類（任意署名、代表長＋学習データ）、(2) conjunctive context による一般下界と、cancellation/ranking/congruence による一般上界、(3) Σ_3 の完全分類。
+- 次の急所：(1) 一般の有限 observer で「P ⇔ conj なし」を証明する（congruence criterion の反復が鍵か）、または反例を探す（例えば 4 元、二項演算、群の交換子など）。(2) 原稿の整理（22 頁に増えたので、投稿先に合わせて本文と付録の切り分け）。
 
 ---
 
@@ -684,6 +725,15 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | ✗ | κ（全 B）有限 ⇔ P は誤り（κ=∞ でも P の例あり）。κ_D に修正 | refuted/corrected | 03 | exp_kappa | — | 撤回（本文に入れず） |
 | O7.1' | P を持たない有限 observer は（相対・rooted を含む）conjunctive context を持つか。残り 24 類が最初の試金石 | open | — | — | ? | Open 7.1 |
 本文番号の変化：Theorem D は 3.12。
+
+## Round 1h 追記（2026-12-06 00:30 JST）
+| ID | 主張 | status | 証明 | 実験 | 本文 |
+|---|---|---|---|---|---|
+| LC | Prop 3.12 layered cancellation | proved | Prop 3.12 | exp_hier | ✔ |
+| CG | Thm 3.13 congruence criterion | proved | Thm 3.13 | exp_congruence | ✔ |
+| T3' | **Theorem 5.21（計算機援用）**：Σ_3 の全 19683 演算を分類（E 18606 / P 1077、未認定 0）。Σ_3 では P ⇔ データ多項式 ⇔ （相対）conj なし | computed（判定手続きは proved） | Thm 5.21 | exp_classify_final 他 | ✔ |
+| O7.1'' | 一般の有限 observer で同値か | open | — | — | Open 7.1 |
+本文番号：Theorem D は 3.14。
 
 ---
 
@@ -787,10 +837,11 @@ affine over $\mathbb Z_2$; otherwise every learner needs exponentially large
 data on targets with compact grammars of linear thickness. More
 generally, every finite observer with a \emph{conjunctive context} (a
 two-hole context whose value lies in a set $R$ iff both arguments do) forces
-exponential data for every learner; conversely, finite cancellation
-numbers or cost rankings give polynomial bounds. For three-element algebras
-with one binary operation and all constants these criteria decide all but
-$228$ of the $19683$ cases. The lower bounds come from
+exponential data for every learner; conversely, cancellation numbers, cost
+rankings and congruences give polynomial bounds. For all $19683$ observers
+on three elements with one binary operation and all constants these
+criteria decide every case, so there polynomial data are equivalent to the
+absence of a conjunctive context. The lower bounds come from
 bottom-up deterministic grammars satisfying a backward condition on rules
 (a role lemma), which makes the target languages substitutable outright.
 \end{abstract}
@@ -879,8 +930,8 @@ compressed inputs.
 Observer & Typed representatives $\tau$ & Characteristic data $\nrm K$\\
 \hline
 any finite algebra &
-$\le\sum_{i<\mu}r^i$ (Remark~\ref{rem:A}); polynomial if $\kappa_D<\infty$ or a
-cost ranking exists (Section~\ref{subsec:criteria}) &
+$\le\sum_{i<\mu}r^i$ (Remark~\ref{rem:A}); polynomial under the criteria
+of Section~\ref{subsec:criteria} &
 $\le(N+P')N(1+r\tau)$ (Theorem~\ref{thm:charsample})\\
 linear group observer (e.g.\ affine) &
 $\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$ (Theorem~\ref{thm:A}); $\mu$ is
@@ -1253,6 +1304,71 @@ d(Y_{j^*},q_{j^*})$, and $d(Y_{j^*},q_{j^*})<d(A,p)$ because the original
 child is a tree of that pair. Iterating gives a chain of pairs of rank $k$
 with strictly decreasing $d$, hence of length at most $\mu$.
 \end{proof}
+
+The two criteria combine. Call $\rho:B\to\{0,\dots,K\}$ \emph{admissible} if
+for every $g\in\Sigma_k$ ($k\ge1$) and $\vec q\in B^k$ with $p=g^{\A}(\vec q)$
+there is a jointly free set $J$ (as in Proposition~\ref{prop:ranking}) with
+$\rho(q_j)\le\rho(p)$ for all $j\notin J$; call such $J$ \emph{valid} for
+$\vec q$. For a rank $k$ let $\kappa_k$ be $1$ plus the supremum of the
+numbers of holes of fully sensitive switch configurations in which every
+hole and every node containing a hole has a base value of rank $k$, and in
+which at every node the positions of the hole-containing children avoid
+some $J$ valid for the base values of the children.
+
+\begin{proposition}[Layered cancellation]\label{prop:layered}
+If $\rho$ is admissible and $\kappa_k<\infty$ for every $k$, then
+$\tau(G,h)\le M_K$ for every RTG $G$ with all nonterminals productive, where
+$M_{-1}=0$, $T_k=1+r\max(\theta,M_{k-1})$ and
+$M_k=T_k+(\kappa_k-1)\mu(1+(r-1)T_k)$.
+\end{proposition}
+\begin{proof}
+Induction on $k=\rho(p)$; let $t$ be a least tree of $L_G(A)$ of value $p$
+and fix, at every node of $t$, a set $J$ valid for its child values.
+Replacing all children in $J$ by least trees of their nonterminals keeps the
+value, so by minimality each of them already has size at most $\theta$; a
+child outside $J$ of rank below $k$ is a least tree for its pair and has
+size at most $M_{k-1}$. Hence every node of size greater than $T_k$ has
+rank $k$, lies at a position outside the chosen $J$ of its parent, and has
+only such nodes as ancestors. These big nodes are closed under ancestors,
+and an antichain of $\kappa_k$ of them, together with the replacements
+$w_v$ of the proof of Theorem~\ref{thm:cancel} (of size at most
+$1+r\theta\le T_k$), is a configuration of the kind counted by $\kappa_k$.
+The rest of the proof of Theorem~\ref{thm:cancel} applies with threshold
+$T_k$.
+\end{proof}
+
+With a single rank this is Theorem~\ref{thm:cancel}; if every node has at
+most one child of equal rank outside $J$, configurations have one hole and
+$\kappa_k\le2$, which gives Proposition~\ref{prop:ranking} with a slightly
+different bound. A further criterion passes to a quotient.
+
+\begin{theorem}[Congruence criterion]\label{thm:congruence}
+Let $\vartheta$ be an equivalence on $B$ compatible with all operations of
+$\A$, let $h_\vartheta$ be the composition of $h$ with the quotient map, and
+suppose that $\tau(G,h_\vartheta)\le T_\vartheta(G)$ for all RTGs $G$.
+Let $\kappa_\vartheta$ be $1$ plus the supremum of the numbers of holes of
+fully sensitive switch configurations with bases $p_i\in D$ and alternatives
+$p'_i\in B$ such that $p'_i\mathrel{\vartheta}p_i$. If
+$\kappa_\vartheta<\infty$, then with $T=T_\vartheta(G)$,
+\[
+\tau(G,h)\le T+(\kappa_\vartheta-1)\,\mu\,\bigl(1+(r-1)T\bigr).
+\]
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{thm:cancel}, with threshold $T$ and the following
+replacements. For a big node $v$, the pair
+$(N(v),[h(t_v)]_\vartheta)$ is realized for $h_\vartheta$, so some
+$w_v\in L_G(N(v))$ with $h(w_v)\mathrel{\vartheta}h(t_v)$ has size at most
+$T<\size{t_v}$. If $h(w_v)=h(t_v)$ for some $v$, replace it alone; otherwise
+an antichain of $\kappa_\vartheta$ big nodes gives a configuration of the
+kind counted by $\kappa_\vartheta$, which is not fully sensitive.
+\end{proof}
+
+The quotient bound $T_\vartheta$ may itself come from any of the criteria,
+so the theorem can be iterated along a chain of congruences, in the spirit
+of nilpotent algebras. The pair abstraction of
+Proposition~\ref{prop:decide}(2) computes $\kappa_k$ and $\kappa_\vartheta$ as
+well, with the obvious restrictions on leaves and on nodes.
 
 \subsection{A dichotomy for two-element observers}
 
@@ -2176,30 +2292,38 @@ We applied these procedures to the smallest family beyond two elements:
 the signature $\Sigma_3=\{c_0,c_1,c_2,f\}$ with $h(c_i)=i$ and $f$ binary,
 that is, to all $3^9=19683$ operations $f$ on $\{0,1,2\}$.
 
-\begin{proposition}[computer-assisted]\label{prop:three}
-Among the $19683$ observers on $\Sigma_3$:
+\begin{theorem}[computer-assisted]\label{prop:three}
+Every observer on $\Sigma_3$ falls under exactly one of the following.
 \begin{enumerate}
-\item $18582$ admit a conjunctive context and $24$ further ones a rooted
-conjunctive context relative to a proper subset; for these $18606$
-observers typed representatives and, for every learner, characteristic data
-are exponential (Theorem~\ref{thm:conj});
-\item $837$ have $\kappa_D\le3$ and $12$ further ones a cost ranking; for these
-$849$ observers typed representatives and characteristic data for $\B_h$ are
-polynomial (Theorems~\ref{thm:cancel}, \ref{thm:charsample} and
-Proposition~\ref{prop:ranking});
-\item no observer falls under both items, and $228$ observers, forming $24$
-classes under renaming of $0,1,2$ and exchange of the arguments of $f$,
-fall under neither.
+\item It admits a conjunctive context, absolute (18582 observers) or only
+relative to a proper subset (24 observers). Then typed representatives
+and, for every learner, characteristic data are exponential
+(Theorem~\ref{thm:conj}).
+\item It satisfies one of the criteria of Section~\ref{subsec:criteria}:
+$\kappa_D\le3$ (837 observers), a cost ranking (12 further ones), layered
+cancellation (12 further ones), or the congruence criterion with a
+two-element affine quotient and $\kappa_\vartheta=2$ (the remaining 216).
+Then typed representatives and characteristic data for $\B_h$ are
+polynomial (with Theorem~\ref{thm:charsample}).
 \end{enumerate}
-\end{proposition}
+In total 18606 observers are exponential and 1077 polynomial. In particular, on
+$\Sigma_3$ typed representatives are polynomial iff characteristic data are
+polynomial for some set-driven operator iff there is no conjunctive
+context, absolute or relative.
+\end{theorem}
 
 The computation is exact (finite monoids and finite abstract states); the
-scripts are listed in the appendix. Item~1 needed relative contexts. For
+scripts are listed in the appendix. No observer received both an exponential
+and a polynomial certificate. Item~1 needed relative contexts. For
 the operation $f_1$ below there is no absolute conjunctive context, but
 $f_1$ is $\land$ on the subset $\{0,1\}$, which a grammar can enforce by
 using only the constants $c_0,c_1$; a random search over layered grammars
-had first found this family. A typical residual operation is $f_2$, with
-identity $0$, $f_2(1,1)=f_2(2,2)=0$ and $f_2(1,2)=f_2(2,1)=1$:
+had first found this family. The operation $f_2$, with identity $0$,
+$f_2(1,1)=f_2(2,2)=0$ and $f_2(1,2)=f_2(2,1)=1$, needs the congruence
+criterion: $\kappa_D=\infty$ because of combs $f_2(x_1,f_2(x_2,\dots))$ with
+bases $0$ and alternatives $1$, but the partition $\{0,2\}\mid\{1\}$ is a
+congruence with quotient $\oplus$, and switches inside $\{0,2\}$ cancel in
+pairs:
 \[
 \begin{array}{c|ccc}
 f_1&0&1&2\\\hline
@@ -2260,8 +2384,9 @@ treated. Sizes are expanded node counts. The upper bounds are polynomial for
 fixed $\Sigma$ and $h$; uniformly in $r$ and $q$ the factor $q^r$ in $P'$ is
 exponential. The lower bound concerns total data size, not sample
 cardinality or computation time. The dichotomies are proved for
-two-element observers; for larger algebras we only have the two sufficient
-conditions (linear group observer, conjunctive context).
+two-element observers; for larger algebras we have sufficient conditions on both sides, which
+decide all three-element observers with one binary operation and all
+constants.
 
 \section{Open problems}
 
@@ -2271,11 +2396,11 @@ context, absolute or rooted relative to a subset? A positive answer,
 together with Theorem~\ref{thm:conj} and the upper bound of
 Theorem~\ref{thm:charsample}, would give for every finite observer: typed
 representatives are polynomial iff characteristic data are polynomial iff
-there is no such context. For two elements this holds
-(Corollary~\ref{cor:conj}(1)). The $24$ residual classes of
-Proposition~\ref{prop:three} are the first test cases; they mix group-like
-cancellation with cost-like behaviour, and neither criterion of
-Section~\ref{subsec:criteria} applies to them.
+there is no such context. This holds for two elements
+(Corollary~\ref{cor:conj}(1)) and for three elements with one binary
+operation and all constants (Theorem~\ref{prop:three}). A proof in general
+would need an upper-bound argument that covers all observers without a
+conjunctive context, for instance by iterating the congruence criterion.
 \end{problem}
 
 \begin{problem}
@@ -2340,7 +2465,11 @@ computation over all $3^9$ tables (translation monoids, the pair abstraction
 for $\kappa_D$, rankings); the $24$ relative cases were also run through the
 full construction of Theorem~\ref{thm:conj} for $n\le2$ (and the doubling of
 the least $R$-valued tree for $n\le6$). As a consistency check, no table was
-certified both exponential and polynomial.
+certified both exponential and polynomial. (xv) The layered and congruence
+criteria on the $228$ observers left open by the first two criteria: all of
+them are certified, and a randomized search for exponential layered
+families (up to four nonterminals per level, $4000$ tries per class) found
+none among them.
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -2427,6 +2556,42 @@ Language (MoL 2015)}, pages 87--98, 2015.
 
 # 付録：実験出力（stdout）
 
+## results/exp_classify_final.stdout.txt
+```
+{'P_kappaD': 837, 'E_abs': 18582, 'P_rank': 12, 'P_cong': 216, 'P_hier': 12, 'E_rel': 24}
+E tables fully checked for P certificates: 596 ; of these carrying a P certificate (inconsistency): 0 ; uncertified tables: 0
+2026-12-05T23:56:56+09:00
+Python 3.13.18
+```
+
+## results/exp_congruence.stdout.txt
+```
+[[0, 0, 0], [1, 1, 0], [2, 2, 2]] -> ([[2], [0, 1]], 2)
+[[0, 0, 0], [1, 1, 2], [1, 1, 2]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [1, 1, 2], [1, 2, 1]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [1, 1, 2], [2, 1, 2]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [1, 1, 2], [2, 2, 1]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [1, 2, 1], [1, 1, 2]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [1, 2, 1], [1, 2, 1]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [1, 2, 1], [2, 2, 1]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [1, 2, 2], [1, 1, 1]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [2, 1, 2], [1, 1, 2]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [2, 1, 2], [1, 2, 1]] -> ([[0], [1, 2]], 2)
+[[0, 0, 0], [2, 2, 1], [1, 2, 1]] -> ([[0], [1, 2]], 2)
+[[0, 0, 2], [1, 1, 2], [2, 2, 0]] -> ([[2], [0, 1]], 2)
+[[0, 1, 1], [1, 0, 0], [2, 0, 0]] -> ([[0], [1, 2]], 2)
+[[0, 1, 1], [2, 0, 0], [1, 0, 0]] -> ([[0], [1, 2]], 2)
+[[0, 1, 2], [1, 0, 0], [2, 0, 0]] -> ([[0], [1, 2]], 2)
+[[0, 1, 2], [1, 0, 1], [2, 1, 0]] -> ([[1], [0, 2]], 2)
+[[0, 1, 2], [1, 0, 2], [2, 2, 1]] -> ([[2], [0, 1]], 2)
+[[0, 1, 2], [2, 0, 0], [1, 0, 0]] -> ([[0], [1, 2]], 2)
+[[0, 2, 1], [2, 0, 0], [1, 0, 0]] -> ([[0], [1, 2]], 2)
+[[1, 0, 0], [0, 2, 1], [0, 2, 1]] -> ([[0], [1, 2]], 2)
+[[1, 0, 0], [1, 0, 0], [2, 0, 0]] -> ([[0], [1, 2]], 2)
+[[1, 0, 0], [2, 0, 0], [1, 0, 0]] -> ([[0], [1, 2]], 2)
+certified P by the congruence criterion: 23 of 23
+```
+
 ## results/exp_conjunctive.stdout.txt
 ```
 (0, 0, 0) AND {'n=1': (3, 5), 'n=2': (7, 13), 'n=3': (11, 29), 'n=4': (15, 61), 'n=5': (19, 125), 'n=6': (23, 253), 'n=7': (27, 509), 'n=8': (31, 1021), 'n=9': (35, 2045), 'n=10': (39, 4093)}
@@ -2483,6 +2648,35 @@ random onto non-affine two-element algebras tested: 230 (all passed: role condit
 Python 3.13.18
 ```
 
+## results/exp_hier.stdout.txt
+```
+[[0, 0, 0], [1, 1, 0], [2, 2, 2]] -> None
+[[0, 0, 0], [1, 1, 2], [1, 1, 2]] -> None
+[[0, 0, 0], [1, 1, 2], [1, 2, 1]] -> None
+[[0, 0, 0], [1, 1, 2], [2, 1, 2]] -> None
+[[0, 0, 0], [1, 1, 2], [2, 2, 1]] -> None
+[[0, 0, 0], [1, 2, 1], [1, 1, 2]] -> None
+[[0, 0, 0], [1, 2, 1], [1, 2, 1]] -> None
+[[0, 0, 0], [1, 2, 1], [2, 2, 1]] -> None
+[[0, 0, 0], [1, 2, 2], [1, 1, 1]] -> None
+[[0, 0, 0], [2, 1, 1], [1, 1, 1]] -> ((0, 1, 1), [2, 3])
+[[0, 0, 0], [2, 1, 2], [1, 1, 2]] -> None
+[[0, 0, 0], [2, 1, 2], [1, 2, 1]] -> None
+[[0, 0, 0], [2, 2, 1], [1, 2, 1]] -> None
+[[0, 0, 2], [1, 1, 2], [2, 2, 0]] -> None
+[[0, 1, 1], [1, 0, 0], [2, 0, 0]] -> None
+[[0, 1, 1], [2, 0, 0], [1, 0, 0]] -> None
+[[0, 1, 2], [1, 0, 0], [2, 0, 0]] -> None
+[[0, 1, 2], [1, 0, 1], [2, 1, 0]] -> None
+[[0, 1, 2], [1, 0, 2], [2, 2, 1]] -> None
+[[0, 1, 2], [2, 0, 0], [1, 0, 0]] -> None
+[[0, 2, 1], [2, 0, 0], [1, 0, 0]] -> None
+[[1, 0, 0], [0, 2, 1], [0, 2, 1]] -> None
+[[1, 0, 0], [1, 0, 0], [2, 0, 0]] -> None
+[[1, 0, 0], [2, 0, 0], [1, 0, 0]] -> None
+residual classes certified P by the hierarchical criterion: 1 of 24
+```
+
 ## results/exp_learning.stdout.txt
 ```
 E3 2-element family {'n': 0, '|L_n|': 2, 'L_n untyped-substitutable': True, 'L_n h_and-subst': True, 'L_n^- h_and-subst': True, 'L_n^- h_xor-subst': True, 'theta(G_L)': 1, 'tau(G_L,h_and)': 1, 'theta(G_L^-)': 1, 'rules(G_L),rules(G_L^-)': (2, 3)}
@@ -2534,6 +2728,11 @@ Linux x86_64
 n=5..12: theta = 4n-1 (both grammars), tau = 2^(n+2)-3 verified
 2026-12-05T22:14:32+09:00
 Python 3.13.18
+```
+
+## results/exp_rel_general.stdout.txt
+```
+residual classes with a general relative conjunctive context: 0 of 24
 ```
 
 ## results/exp_relative_check.stdout.txt
@@ -2611,5 +2810,35 @@ sys	0m0.004s
 
 [exited with code 0]
 2026-12-05T23:34:37+09:00
+Python 3.13.18
+```
+
+## results/exp_search_E2.stdout.txt
+```
+[[0, 0, 0], [1, 1, 0], [2, 2, 2]] - 
+[[0, 0, 0], [1, 1, 2], [1, 1, 2]] - 
+[[0, 0, 0], [1, 1, 2], [1, 2, 1]] - 
+[[0, 0, 0], [1, 1, 2], [2, 1, 2]] - 
+[[0, 0, 0], [1, 1, 2], [2, 2, 1]] - 
+[[0, 0, 0], [1, 2, 1], [1, 1, 2]] - 
+[[0, 0, 0], [1, 2, 1], [1, 2, 1]] - 
+[[0, 0, 0], [1, 2, 1], [2, 2, 1]] - 
+[[0, 0, 0], [1, 2, 2], [1, 1, 1]] - 
+[[0, 0, 0], [2, 1, 2], [1, 1, 2]] - 
+[[0, 0, 0], [2, 1, 2], [1, 2, 1]] - 
+[[0, 0, 0], [2, 2, 1], [1, 2, 1]] - 
+[[0, 0, 2], [1, 1, 2], [2, 2, 0]] - 
+[[0, 1, 1], [1, 0, 0], [2, 0, 0]] - 
+[[0, 1, 1], [2, 0, 0], [1, 0, 0]] - 
+[[0, 1, 2], [1, 0, 0], [2, 0, 0]] - 
+[[0, 1, 2], [1, 0, 1], [2, 1, 0]] - 
+[[0, 1, 2], [1, 0, 2], [2, 2, 1]] - 
+[[0, 1, 2], [2, 0, 0], [1, 0, 0]] - 
+[[0, 2, 1], [2, 0, 0], [1, 0, 0]] - 
+[[1, 0, 0], [0, 2, 1], [0, 2, 1]] - 
+[[1, 0, 0], [1, 0, 0], [2, 0, 0]] - 
+[[1, 0, 0], [2, 0, 0], [1, 0, 0]] - 
+residual classes searched: 23 exponential families found: 0
+2026-12-05T23:56:56+09:00
 Python 3.13.18
 ```

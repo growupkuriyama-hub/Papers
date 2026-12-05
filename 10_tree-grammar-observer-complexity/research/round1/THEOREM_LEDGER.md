@@ -86,3 +86,12 @@
 | ✗ | κ（全 B）有限 ⇔ P は誤り（κ=∞ でも P の例あり）。κ_D に修正 | refuted/corrected | 03 | exp_kappa | — | 撤回（本文に入れず） |
 | O7.1' | P を持たない有限 observer は（相対・rooted を含む）conjunctive context を持つか。残り 24 類が最初の試金石 | open | — | — | ? | Open 7.1 |
 本文番号の変化：Theorem D は 3.12。
+
+## Round 1h 追記（2026-12-06 00:30 JST）
+| ID | 主張 | status | 証明 | 実験 | 本文 |
+|---|---|---|---|---|---|
+| LC | Prop 3.12 layered cancellation | proved | Prop 3.12 | exp_hier | ✔ |
+| CG | Thm 3.13 congruence criterion | proved | Thm 3.13 | exp_congruence | ✔ |
+| T3' | **Theorem 5.21（計算機援用）**：Σ_3 の全 19683 演算を分類（E 18606 / P 1077、未認定 0）。Σ_3 では P ⇔ データ多項式 ⇔ （相対）conj なし | computed（判定手続きは proved） | Thm 5.21 | exp_classify_final 他 | ✔ |
+| O7.1'' | 一般の有限 observer で同値か | open | — | — | Open 7.1 |
+本文番号：Theorem D は 3.14。

@@ -46,3 +46,9 @@
 | E14 | 指数族のランダム探索 | exp_search_E.py：当時の残り 27 類にランダム層状文法（各 1500 試行）。1 類で指数族（τ: 255, 511, 1023、θ: 15, 17, 19）→ 相対 conjunctive context の導入。対照（min, 3 を法とする乗法）では検出 | 発見 1 |
 | E15 | 相対版の構成 | exp_relative_check.py：相対のみの 24 表で Thm 5.18 の構成を実行 | 全て成立 |
 **途中で撤回した不変量**：κ（基底・代替とも B 全体）→ 葉でしか取れない値の櫛形で κ=∞ だが代表は線形（P）。κ*（基底のみ D）→ まだ過大。κ_D（両方 D）が正しい十分条件。
+
+| E16 | layered cancellation（exp_hier.py） | 残り 24 類中 1 類を認定 | ✔ |
+| E17 | 非 rooted 相対 conj の探索（exp_rel_general.py） | 残り 24 類に 0（→ E 側の見落としなし） | ✔ |
+| E18 | congruence criterion（exp_congruence.py） | 残り 23 類すべてを κ_ϑ = 2 で認定 | ✔ |
+| E19 | 最終分類（exp_classify_final.py） | E 18606 / P 1077 / 未認定 0；E 標本 596 で矛盾 0 | ✔ |
+| E20 | 指数族の広範探索（exp_search_E2.py） | congruence 認定 23 類で 0 件 | 整合 |

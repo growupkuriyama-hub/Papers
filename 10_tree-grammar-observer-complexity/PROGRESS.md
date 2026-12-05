@@ -43,3 +43,6 @@
 
 ## 2026-12-05 23:50 — Round 1g（Open 7.1 の推進）
 - P の十分条件（κ_D, cost ranking）、相対 conjunctive context、判定手続き、3 元・二項演算・全定数の全 19683 演算の計算機援用分類（E 18606 / P 849 / 未解決 228）。21 頁、警告なし。
+
+## 2026-12-06 00:30 — Round 1h
+- 新しい上界基準（layered cancellation、congruence criterion）により、3 元・二項演算・全定数の全 19683 observer を完全分類（Theorem 5.21）：E ⇔（相対）conjunctive context。22 頁、警告なし。

@@ -12,7 +12,7 @@
 - [PROGRESS.md](PROGRESS.md): 逐次記録。
 
 ## 現在の状態（2026-12-05 Round 1 後）
-- `main.tex` を全面改訂（21頁、コンパイル済み）。証明付きで掲載：
+- `main.tex` を全面改訂（22頁、コンパイル済み）。証明付きで掲載：
   - Theorem 3.6：線形群 observer（アーベルなら affine）で τ ≤ θ + (κ−1)μ(1+(r−1)θ)（非可換群の線形語演算まで拡張）。
   - Theorem 3.9：2 元代数の代表長二分法（affine ⇔ 多項式、非 affine ⇒ 指数族）。
   - Theorem 4.2–4.4：型付き再構成器 B_h の健全性・単調性・更新時間、特徴標本の総ノード数上界（Yoshinaka 2015 の特殊化に近い移送補題）。
@@ -20,9 +20,9 @@
   - Lemma 5.11（役割補題）と Theorem 5.13 / Corollary 5.14：署名 {a,b,f} の 2 元 observer で、affine ⇔ 代表長多項式 ⇔ 学習データ多項式（非 affine なら学習者一般に指数下界）。
   - Theorem 5.15 / Corollary 5.16：上記を任意の署名に拡張（2 元 observer の完全分類）。
   - Definition 5.17 / Theorem 5.18 / Corollary 5.19：任意の有限 observer で conjunctive context（値が R に入る ⇔ 両引数が R に入る 2 文脈、部分集合に相対的なものも含む）があれば学習者一般に指数下界。
-  - Theorem 3.10 / Proposition 3.11：P の一般的十分条件（cancellation number κ_D、cost ranking）。Proposition 5.20 / 5.21：判定手続きと、3 元・二項演算・全定数の 19683 演算の計算機援用分類（未解決 228 = 24 類）。
+  - Theorem 3.10 / Proposition 3.11：P の一般的十分条件（cancellation number κ_D、cost ranking）。Proposition 3.12 / Theorem 3.13：layered cancellation と congruence criterion。Proposition 5.20 / Theorem 5.21：判定手続きと、3 元・二項演算・全定数の 19683 演算の完全な計算機援用分類（E 18606 / P 1077、未認定 0）。
 - Round 1 の研究記録・実験・査読・判定は [research/round1/](research/round1/)。判定は GO（独立論文として、外部査読前）。
-- 未解決：P を持たない有限代数は必ず（相対）conjunctive context を持つか（Open 7.1、残り 24 類が試金石）、Σ 文法への移送、LSG04 Theorem 3.4 の原典確認。
+- 未解決：一般の有限 observer で「P ⇔（相対）conjunctive context なし」か（Open 7.1；Σ_3 では成立）、Σ 文法への移送、LSG04 Theorem 3.4 の原典確認。
 
 金沢・吉仲のEXREG等の個別未解決問題を研究対象にしない。一般分布学習の枠組みを背景として、栗山独自の有限代数的観測・代表長・特徴データ複雑性を研究する。
 
