@@ -39,3 +39,7 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | C-SPARSE | PROOF-DRAFT | [Sparse activations and fixed-pool barrier](attempts/C-sparse-activations.md); distinguishes witness failures from simultaneous local workload. |
 
 | A-FOLD-FULL | PROOF-DRAFT | [Full same-access proof](proofs/R2-A-matched-folded-learner.md). DFA O(n), robust O(n) positive witnesses, query/time explicitly batch-relative. |
+
+| C-SPARSE-FULL | CHECKED-LOCAL | [Sparse activation](proofs/R2-C-sparse-and-recovery.md): counterexample extension adds at most 4 positive words. |
+| C-RECOVERY | CHECKED-LOCAL | [Arbitrary-history recovery](proofs/R2-C-sparse-and-recovery.md): attainable correcting continuation polynomial in explicit history and seed, fixed r,k and bounded word length. |
+| BD-SUPPORT | CHECKED-LOCAL | [Minimum correction criterion](proofs/R2-C-sparse-and-recovery.md): hit false derivation supports with rejected items; no effective general construction claimed. |
