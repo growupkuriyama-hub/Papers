@@ -52,3 +52,5 @@
 - Check the constant-mass trigger proposal first, especially exact strong contexts and polynomial-mass folded covers. Then integrate the strongest validated result into a shorter TCS core and audit closest primary characteristic-sample work; do not declare GO before independent review.
 
 - Round 4 first operation: prove or refute the constant-mass gate; test the folded residual cover by finite exact equivalence.
+
+- Run exact coded DFA equivalence and literal Dual gates on the five-branch family; prove the rank-r cooperative obstruction theorem and the compressed reachability certificate. Then refactor the TCS main text.
