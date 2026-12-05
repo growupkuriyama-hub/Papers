@@ -2,6 +2,11 @@
 
 Paper 01: fixed-typing positive-data identification; its theorem and doubled-word phenomenon are excluded as flagship novelty. Existing 09: capture and deletion bounds; restored algorithm-specific data lower bounds; three quantitative additions awaiting proof audit. Paper 02/03/06/07/08: overlap not yet verified. Paper 10: tree-grammar observer complexity; avoid replacing string evidence with tree/DAG complexity as the central result. External comparison priorities: Clark–Eyraud–Habrard 2010 §7.2; Kanazawa–Yoshinaka 2017; Yoshinaka 2011/2012/2015; Leiß 2014; all UNREAD for this run. The finite-stop two-target claim is a comparison baseline, not flagship novelty.
 
-| Result | Model and source | Independence |
+| Result | Assumptions and conclusion | Relation to #1 and prior work |
 |---|---|---|
-| P2-REC-NOGO | Paper 01 pinned repo source: WitnessSet, thm:reconstruction-fixed-s and cor:typed-thickness-data; count one sample per retained symbol or non-wrapper rule. | Direct consequence, even without a target maximum length. Not a Paper 09 novelty. |
+| QDL-REC and QDL-PRIMAL | M_n; estimates for specified reconstructors from known capture | 09 refinements; not independent flagged novelty |
+| QDL-STOP | Two-target finite terminating identification | Standard transcript argument; not a novel learning result |
+| P2-REC-NOGO | Fixed typing, polynomial CFG; polynomial witness cardinality | Direct consequence of #1's witness construction, not new |
+| P1-ONE-RESET | Exact untyped KY2017 Algorithm 1; seed and global bound B on word length; favorable polynomial stabilization | Independent of all #1 results. Quantified version of candidate freezing with an explicit two-pool argument; compare 2011/12 and survey before asserting novelty. |
+| P2-SEMANTIC | Same learner, rank 1 and single contexts, fixed alphabet, linear words; ≥2^n robust positive witness and post-reset workload | Independent construction; distinct refutable initial labels each induce genuine false positives, not #1 deletion. No claim against all learners. External priority unverified. |
+| P1-BASIS | Two-sided congruence on factors; q positive carriers suffice for all tests | Standard congruence substitution used as a structural sufficient condition, not claimed new in isolation. |

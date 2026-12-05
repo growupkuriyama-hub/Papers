@@ -1,5 +1,5 @@
 # Progress
 
-P1-P2-AUDIT. Previous verified HEAD: `c47e7f7003db43127bd8e30c3c8f063568d3434b`. Internal proof audit found no hole in the favorable-order upper or semantic exponential lower. Saved a reset-independent congruence-based upper bound for soundness with at most one later completeness reset. Novelty checks still open. No main.tex edit yet.
+S4-integration. Previous verified HEAD: `45f6e2c05d188c8f089b3de3e9f2572f0a767ae4`. Added a self-contained favorable-order transfer and semantic short-word separation to main.tex; updated abstract and PAPER.yaml. Proofs internally checked, local subclaims checked for n=2..8. No claim of external priority or TCS readiness. See [report](REPORT.md).
 
-Next concrete task: integrate the internally checked separation into main.tex as a dedicated section, without claiming priority or submission readiness; then inspect Yoshinaka's precursor texts or document access failure.
+Next concrete operation: compare the reset/candidate arguments with Yoshinaka 2011/2012 in full text, identify alternate learners under the same access, then run the LaTeX build if tools are available. Keep old PDFs and Japanese text labeled as older unless actually rebuilt.

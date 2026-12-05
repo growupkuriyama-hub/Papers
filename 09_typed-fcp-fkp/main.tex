@@ -81,9 +81,13 @@ ORCID: \href{https://orcid.org/0009-0006-4612-0616}{0009-0006-4612-0616}}
 
 \begin{abstract}
 We study the quantitative resources of distributional learning of
-context-free languages under fixed finite observation. We distinguish
+context-free languages, with and without fixed finite observation. We distinguish
 the size of a sound context or kernel presentation, the positive data
 needed to obtain it, and the cost of refuting incorrect hypotheses.
+For the standard dual learner, bounded word length and a small context
+presentation give polynomial evidence in a favorable order. Yet on a
+fixed-alphabet family with linear-length words, every order-independent
+correctness witness requires exponentially many distinct positives.
 For a finite family of marked binary-unary terms, a fixed two-element
 observer permits context presentations of quadratic total length, but
 every kernel presentation, under any observer, requires exponential
@@ -1733,6 +1737,165 @@ small presentation can be exposed and validated using small explicit
 evidence, with observation model and all costs held fixed.
 
 %======================================================================
+
+%======================================================================
+\section{Short words: favorable and order-independent evidence}
+\label{sec:qdl-orders}
+
+We now work with the untyped \(\mathrm{Dual}_{r,k}\) of
+Algorithm~1 of \citet{ky2017}, with its original positive-text and
+membership-query access. Its candidate labels and terminal-block tuples
+are frozen at the last reset, while its test factors grow with the data.
+A rule is \emph{globally valid} if it passes the rule test with the full
+context quotients as operands, and a label \(C\) is a globally valid
+initial label if \(C\Lc\subseteq L\). Global validity implies passing
+every finite test. In this section no learner is supplied with the
+target grammar or with any evidence described in the proofs.
+
+For a nonempty finite \(S\subseteq L\), let \(U(S)\) be the unfiltered
+candidate universe built as if \(S\) were the reset sample. Call \(S\)
+an \emph{exposure seed} if its globally valid candidates contain a
+grammar generating \(L\), including that grammar's initial labels.
+A finite \(W\subseteq L\) is an \emph{order-independent correctness
+witness} if, on every positive text for \(L\), every hypothesis from
+the first stage with \(W\subseteq D_i\) onward generates \(L\).
+For \(W=\emptyset\) the condition starts at stage \(1\).
+This notion does not bound how long a text may delay any example.
+
+\begin{proposition}[Favorable-order transfer]\label{prop:qdl-two-pools}
+Suppose all words of \(L\) have length at most \(B\), and \(L\) has an
+exposure seed of cardinality \(s\ge1\). For fixed \(r,k\), a positive
+prefix of length polynomial in \(s,B+1\) suffices to make
+\(\mathrm{Dual}_{r,k}\) stabilize under every continuation of that prefix
+by words in \(L\). In particular there is a positive text with
+polynomial-size stabilization data.
+\end{proposition}
+\begin{proof}
+For a reset sample of \(m\) words, put
+\[
+ A(m)=\bigl[m(B+1)(B+2)/2\bigr]^k,\qquad
+ Q(m)=A(m)+\sum_{j=1}^{r+1}(j-1)m(B+1)^{2j}A(m)^j .
+\]
+There are at most \((B+1)(B+2)/2\) possible holes in one word,
+including empty holes. Sorting and padding each nonempty context set
+bounds the number of labels by \(A(m)\). A tuple of \(j\) ordered
+terminal blocks has at most \((B+1)^{2j}\) choices of endpoints per
+word and a candidate rule using that tuple has \(j\) labels.
+For each invalid rule, take a tuple witnessing failure and choose a
+positive carrier for each of its at most \(j-1\) child strings.
+For an invalid initial label choose one such carrier. A carrier exists
+because each label contains at least one context. A false terminal-only
+rule needs no carrier. At most \(Q(m)\) positive inputs thus expose a
+full refutation list for this pool.
+
+Feed the seed first. If the last reset did not yet include the entire
+seed, feed a refutation list for the currently frozen pool, stopping at
+the next reset, if any. If there is no reset, the resulting grammar
+has only globally valid candidates and is sound. If it is complete,
+it remains unchanged; if not, append any missing positive word to
+force a reset. Such a word may already be in the accumulated sample,
+since the reset test checks all observed positives. Whenever the
+first reset containing the seed occurs, its sample \(T\) has at most
+\(s+Q(s)+1\) elements. Its globally valid seed subgrammar remains
+present under every further finite test, so the language of every
+later output contains \(L\) and there are no more resets. A second
+refutation list (now for \(U(T)\)) stabilizes this pool on its
+globally valid, complete grammar. In all cases the prefix, including
+any repetitions, uses at most
+\[
+ s+Q(s)+1+Q\bigl(s+Q(s)+1\bigr)
+\]
+positive inputs. Once the grammar is exact and its pool has no
+surviving invalid candidates, later positive words cause neither a
+reset nor any change in its tests.
+\end{proof}
+
+If a reduced CFG of rank at most \(r\) has a sound \(k\)-context
+presentation, it has a seed of size at most \(k|N|+|P|\). For each
+nonterminal, put a yield into each of its presenting contexts. For
+each rule, take one word with a successful derivation using that rule,
+which exposes its terminal-block tuple. On naming every symbol by its
+context set, each rule still passes the global test and all original
+derivations still exist, even if some symbols merge.
+
+\begin{theorem}[Short-word separation]\label{thm:qdl-short-orders}
+There is a family of finite languages \(F_n\), \(n\ge2\), over one
+fixed alphabet, with maximum word length \(3n+3\) and strong
+singleton-context presentations of linear rank, \(O(n)\) rules, and
+\(O(n^2)\) total length, such that \(\mathrm{Dual}_{1,1}\) has
+polynomial-size stabilization data in a favorable order but every
+order-independent correctness witness has at least \(2^n\) distinct
+words. Moreover, some reset after which the learner never resets
+again leaves \(2^n-O(n)\) distinct positive inputs still necessary
+before the recognized language is correct.
+\end{theorem}
+\begin{proof}
+Use pairwise distinct letters \(0,1,2,3,\#,a,z,d,u,v,h,\$,e,g,w\).
+Write \(\overline x\) for letterwise coding \(0\mapsto2,1\mapsto3\)
+and \(x^{\rm rev}\) for reversal. Set
+\[
+ A_i=\{x\#\overline{x^{\rm rev}}:x\in\{0,1\}^i\},\qquad
+ B_i=\{x\#z:x\in\{0,1\}^i\},\qquad C_i=\{2,3\}^i .
+\]
+Take the union of the singletons \(z,d,e\), of \(aA_n,aB_n\), of
+\(uh^i\$ A_i,vh^i\$ B_i\) for \(0\le i\le n\), of
+\(wh^i\$ C_i\) for \(0\le i<n\), and of
+\(g2h C_{n-1},g3h C_{n-1}\).
+The \(A_i\) use the rules \(A_0\to\#\) and
+\(A_i\to0A_{i-1}2\mid 1A_{i-1}3\). The \(B_i\) use
+\(B_0\to\#z\) and \(B_i\to0B_{i-1}\mid 1B_{i-1}\);
+the \(C_i\) use \(C_0\to\eps\) and
+\(C_i\to2C_{i-1}\mid3C_{i-1}\). The start rules implement the
+displayed union, taking \(e\) as \(eE\) with \(E\to\eps\).
+The exact quotient contexts for these nonterminals are their
+dedicated prefix tags with empty right part, \((e,\eps)\) for
+\(E\), and \((\eps,\eps)\) for the start. The tags are prefix-free
+within each family, and distinct branches with different first
+letters cannot interfere. This verifies the presentation bounds and
+allows Proposition~\ref{prop:qdl-two-pools} to be applied.
+
+Fix a proposed witness \(W\). Present all words of \(W\) except \(d\),
+together with \(e\), all words \(ax\#z\) for \(x\in\{0,1\}^n\), and
+all \(gbhy\) for \(b\in\{2,3\}\), \(y\in C_{n-1}\). Then present
+\(d\), which forces a reset because it has not occurred even as a
+letter in any earlier sample word. Its reset exposes the labels
+\(\{c_x\}\), \(c_x=(ax\#,\eps)\), and \(\{f\}\), \(f=(e,\eps)\).
+These labels, and the relevant terminal-block templates, remain in
+the candidate pool at all later stages (including further resets).
+The quotients are
+\[
+ \{c_x\}\Lc=\{z,\overline{x^{\rm rev}}\},\qquad \{f\}\Lc=\{\eps\}.
+\]
+Writing \(\overline{x^{\rm rev}}=by\) with \(|b|=1\), the rules
+\(\{c_x\}\to b\{f\}y\) and \(\{f\}\to\eps\) are globally valid.
+Their templates are exposed by \(gbhy\) and an empty block,
+respectively. Thus \(by\) is generated whenever \(\{c_x\}\) is
+initial. Since \(z\in F_n\) but \(by\notin F_n\), it is initial
+exactly while \(by\notin\Sub(D_i)\).
+
+Each positive example contains at most one all-barred factor of
+length \(n\): only \(aA_n\) and \(uh^n\$ A_n\) provide such a
+factor. The \(g\)-branch separates barred blocks of lengths
+\(1\) and \(n-1\), and the \(w\)-branch has at most \(n-1\) barred
+letters. None of the forced preamble contributes any full test.
+If \(|W|<2^n\), at the reset stage all of \(W\) is observed, but
+some missing test causes a false positive. This finite prefix
+extends to a complete text, disproving the proposed witness.
+
+For the final assertion use \(W=\emptyset\) and additionally present
+an \(O(n)\)-element exposure seed before the trigger \(d\), deferring
+\(d\) itself to the trigger if it is in the seed. From this reset
+the sound seed prevents all further resets. At most \(O(n)\) of the
+tests have appeared, and every further positive input exposes at
+most one. Correctness from this reset onward requires all of them.
+\end{proof}
+
+The obstruction concerns semantic overgeneration, not merely
+syntactic changes to unused rules. It applies to the standard
+substring-tested learner, not to all learners with membership
+queries. In particular, it separates two quantifiers on positive
+evidence without using a long deletion word or fixed typing.
+
 \section{Open problems}\label{sec:open}
 
 \begin{openproblem}[From short presentations to efficient evidence]

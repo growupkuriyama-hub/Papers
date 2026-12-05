@@ -27,3 +27,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | P2-CHECK | CHECKED-FINITE | [Exhaustive n=2..8 local predicates](experiments/p2-short-check.md), no full-learner simulation. |
 
 | P1-BASIS | CHECKED-LOCAL | [Congruence basis](proofs/P1-robust-soundness-basis.md); universal exact rule testing after q carriers, no general immediate completeness. |
+
+| DRAFT-INSERT | CHECKED-LOCAL | main.tex sec:qdl-orders contains checked favorable transfer and semantic separation; no external priority or build claim. |
