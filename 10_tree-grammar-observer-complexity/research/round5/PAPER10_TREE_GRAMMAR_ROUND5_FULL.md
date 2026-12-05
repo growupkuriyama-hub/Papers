@@ -26,8 +26,16 @@ Open 7.1 の精密化版「conjunctive context なし ⇒ 逐次可解か」を�
   上界 1 + 2^{q−2}（5, 9, 17, 33）以内。κ_D > q となる例がある（群の場合と異なる）。
 - `exp_scherk.py`：Scherk 型不等式 |XY| ≥ |X|+|Y|−1（一意表現の元があるとき）。3, 4 次は全て成立、5 次 200 個成立、
   6 次 100 個中 38 個で不成立。κ_D > q となったのは標本ではちょうど不成立の方陣（成立すれば κ_D ≤ q が証明から従う）。
-- `seqab.py`, `exp_quasi_seq.py`：非可解 4 元 quasigroup の 1_B が逐次アーベルかを 3 変数線形多項式で調べる試み。
-  3 個で全て順序が見つかったが、1 個 60 秒かかり、3 変数では判定に不十分なので結論なし（論文では「未知」と記述）。
+- `seqab.py`, `exp_quasi_seq.py`：最初の試み（3 変数線形多項式、遅い）。3 変数では |ȳ| ≥ 2 の条件が先頭変数 1 通りしかなく判定に不十分だった。
+
+## 追記（同日、Round 5b）：非可解 quasigroup は逐次可解でない
+- `seqab2.py`（核による高速判定）、`exp_quasi_seq2.py`：非可解な 4 元 quasigroup 384 個はすべて単純（非自明な合同なし）で、
+  各々に 4 変数線形多項式 g(t1(g(x,y)), t2(g(z,w)))（t_i は平行移動）があって、24 通りの全順序で順序つき項条件が破れる。
+  192 個は t1 = t2 = id（(xy)(zw)）で既に破れる。対照として可解な 192 個ではどの t1,t2 でも破れない（`exp_quasi_seq_control.py`）。
+- よって非可解 4 元 quasigroup は逐次可解でなく、P は消約的な層による。逐次アーベル層と消約的層は独立
+  （逆向きの例：2 元零半群はアーベルだが消約的な層を持たない）。
+- 論文：Example 3.19（Q4 の表、(xy)(zw) の明示的な反例値、可換性と対称性で全順序に及ぶ）、付録 (xix) に追記。
+  3 変数での試みの結果ファイル quasi_seq4.json は判定に使わないため削除。
 
 # ===== main.tex =====
 ```latex
@@ -859,8 +867,26 @@ Cancellative layers are not covered by solvability: of the $576$ quasigroup
 operations on four elements, $384$ do not give a solvable algebra (with all
 constants), but all of them have property $\mathrm P$ by
 Theorem~\ref{thm:cancellative}. So already on four elements property
-$\mathrm P$ is strictly weaker than solvability. Whether these quasigroups
-are sequentially solvable we do not know.
+$\mathrm P$ is strictly weaker than solvability. They are not even
+sequentially solvable, so the two kinds of layers in
+Corollary~\ref{cor:mixed} are independent.
+
+\begin{example}\label{ex:quasigroup}
+Let $Q_4$ be the commutative quasigroup on $\{0,1,2,3\}$ with rows
+$(0,1,3,2)$, $(1,2,0,3)$, $(3,0,2,1)$, $(2,3,1,0)$ (row $x$ lists
+$x\cdot0,\dots,x\cdot3$). Its only congruences are $0_B$ and $1_B$ (direct
+check of the $14$ nontrivial partitions). The linear polynomial
+$\pi(x,y,z,w)=(x\cdot y)\cdot(z\cdot w)$ shows that $1_B$ is not
+sequentially abelian: in any order of the variables take the split with
+$\vec x$ the first variable and $\vec y$ the other three. For the variable
+$x$, $\pi(0,0,0,0)=0=\pi(0,1,0,3)$ but $\pi(1,0,0,0)=1\ne2=\pi(1,1,0,3)$;
+since $\pi$ is invariant under $x\leftrightarrow y$ and under
+$(x,y)\leftrightarrow(z,w)$, the same holds for every first variable. Hence
+$Q_4$ is not sequentially solvable, while $1_B$ is cancellative and $Q_4$
+has property $\mathrm P$ with $\kappa_D\le5$. Conversely, the two-element
+null semigroup ($pq=0$ for all $p,q$) is abelian but has no cancellative
+layer, since its translations are constant.
+\end{example}
 
 \subsection{A dichotomy for two-element observers}
 
@@ -2168,7 +2194,12 @@ inequality $\size{XY}\ge\size X+\size Y-1$ for some $X,Y$ whose product
 has an element with a unique representation; where this inequality holds,
 the proof of Theorem~\ref{thm:cancellative} gives $\size{X_v}\ge n_v+1$ for
 $n_v$ holes below $v$, hence $\kappa_D\le q$ for a binary operation. Of the $576$ squares of order $4$, $384$ give
-non-solvable algebras.
+non-solvable algebras. All $384$ have no congruences besides $0_B$ and
+$1_B$, and for each of them a linear polynomial
+$g(t_1(g(x,y)),t_2(g(z,w)))$ with translations $t_1,t_2$ violates the
+ordered term condition in all $24$ orders of its variables ($192$ of them
+already with $t_1=t_2=\mathrm{id}$), so none is sequentially solvable; as
+a control, for the $192$ solvable squares no such polynomial violates it.
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -2272,6 +2303,14 @@ Language (MoL 2015)}, pages 87--98, 2015.
 progress 20 {'9/scherk_fail=True': 15, '7/scherk_fail=False': 5}
 progress 40 {'9/scherk_fail=True': 32, '7/scherk_fail=False': 8}
 n 7 N 40 {'9/scherk_fail=True': 32, '7/scherk_fail=False': 8} (128s)
+```
+# ===== results/quasi_seq4_control.stdout.txt =====
+```
+{'solvable=True/plain_fail=False/any_fail=False': 192, 'solvable=False/plain_fail=False/any_fail=n/a': 192, 'solvable=False/plain_fail=True/any_fail=n/a': 192} (57s)
+```
+# ===== results/quasi_seq4_v2.stdout.txt =====
+```
+non-solvable 4-element quasigroups: {'fail/congs=0': 384} (6s)
 ```
 # ===== results/quasigroups_4.stdout.txt =====
 ```

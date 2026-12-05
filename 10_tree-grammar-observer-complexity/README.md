@@ -23,7 +23,7 @@
   - Theorem 3.10 / Proposition 3.11：P の一般的十分条件（cancellation number κ_D、cost ranking）。Proposition 3.12 / Theorem 3.13：layered cancellation と congruence criterion。Proposition 5.20 / Theorem 5.21：判定手続きと、3 元・二項演算・全定数の 19683 演算の完全な計算機援用分類（E 18606 / P 1077、未認定 0）。
   - Theorem 3.14 / Lemma 3.16 / Corollary 3.15（Round 2–3）：逐次アーベル合同（順序つき項条件、線形多項式のみ）は多項式上界を保つ（κ_ϑ ≤ 類サイズ）。アーベル合同と群語拡大の層がこれに当たり、逐次可解（可解な代数、線形群 observer、その反復拡大）な observer は P。Σ_3 では P ⇔ 可解（計算）。A5 は非可解だが逐次可解。
   - Lemma 5.22 / Theorem 5.23（Round 4）：半群 observer（結合的二項演算＋全定数）の完全分類。P ⇔ 逐次可解 ⇔ conjunctive context なし ⇔ 全冪等元が最小イデアルに入る ⇔ local group。任意サイズで Open 7.1 が成立する族。
-  - Theorem 3.17 / Corollary 3.18（Round 5）：消約的な層（基本平行移動が類上で単射）は κ_ϑ ≤ 1 + r^{s−2}。全 quasigroup は P。4 元 quasigroup 576 個中 384 個は非可解だが P。逐次アーベル層と消約的層の混合列で P。
+  - Theorem 3.17 / Corollary 3.18（Round 5）：消約的な層（基本平行移動が類上で単射）は κ_ϑ ≤ 1 + r^{s−2}。全 quasigroup は P。4 元 quasigroup 576 個中 384 個は非可解だが P。逐次アーベル層と消約的層の混合列で P。非可解 4 元 quasigroup は逐次可解でもなく（Example 3.19）、二種類の層は独立。
 - Round 1 の研究記録・実験・査読・判定は [research/round1/](research/round1/)。
 - Round 2（Open 7.1：4 元の調査、可解性定理）は [research/round2/](research/round2/)、Round 3（群的層との統一）は [research/round3/](research/round3/)、Round 4（半群 observer の分類）は [research/round4/](research/round4/)、Round 5（消約的な層・quasigroup）は [research/round5/](research/round5/)。判定は GO（独立論文として、外部査読前）。
 - 未解決：一般の有限 observer で「P ⇔（相対）conjunctive context なし」か（Open 7.1；Σ_3 と 4 元の標本では成立し、そこでは可解性とも一致。一般には「conjunctive context なし ⇒ 逐次アーベル層と消約的層の合同列が存在」か）、Σ 文法への移送、LSG04 Theorem 3.4 の原典確認。
