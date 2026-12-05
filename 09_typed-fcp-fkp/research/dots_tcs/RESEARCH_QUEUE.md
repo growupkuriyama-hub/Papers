@@ -58,3 +58,5 @@
 - Finish exact small-n dense experiments, then refactor the core. Develop lower-bound complexity or structural compression rather than calling the finite state criterion itself a flagship.
 
 - Checkpoint experimental output, finish main-text integration and compile. Look for a rank-two all-history trace/certificate stress test and an error-distribution lower bound.
+
+- Compile the article and verify TeX/PDF blobs and labels; checkpoint dense finite tests, then test a balanced-distribution prediction error bound and submit nothing.

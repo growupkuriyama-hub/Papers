@@ -1,7 +1,7 @@
 # Progress
 
-R4-LIT-SGL. Rechecked Clark–Eyraud 2007 JMLR §§2,4.2 and Theorems 9, 12, 15; distinguish their batch positive-only supersample guarantee from ours. Checked an author-uploaded de la Higuera manuscript section on polynomial characterization; 1996 promotion/merge chapter metadata verified only, cannot claim its proofs inspected. Began editing the compact core from pinned R3 source.
+R4-CORE-TEX. Replaced the mixed legacy draft with a stand-alone quantitative-learning manuscript. Exact protocol and lag, cooperative/marker-free criteria, same-access short-word separation, uniform/weighted/dense-reset theorems, costs, prior work, and limitations now form the core. Legacy presentation/deletion theories remain pinned at f63a87fe742f7d1dc552b4fabe6b93cb4884b63a. PDF temporarily previous; build pending.
 
-Previous verified HEAD `8732b5d1aade3e4a4ca066aab3b0b91c8f8e6c9c`.
+Previous verified HEAD `fae1917fe4ae6bb636b8bb3c8f4ab5fa97631a63`.
 
-Next: Checkpoint experimental output, finish main-text integration and compile. Look for a rank-two all-history trace/certificate stress test and an error-distribution lower bound.
+Next: Compile the article and verify TeX/PDF blobs and labels; checkpoint dense finite tests, then test a balanced-distribution prediction error bound and submit nothing.
