@@ -45,3 +45,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | BD-SUPPORT | CHECKED-LOCAL | [Minimum correction criterion](proofs/R2-C-sparse-and-recovery.md): hit false derivation supports with rejected items; no effective general construction claimed. |
 
 | LIT-T87 | PRIMARY-CHECK | [Takada precursor](literature/Takada1987.md); regular control-set reduction is known. |
+
+| LIT-Y15 | PRIMARY-CHECK | [Original Algorithms 4/5 and Lemmas 9/10](literature/Yoshinaka2015.md); favorable strategy prior; 2015 fixed-start transfer candidate. |
