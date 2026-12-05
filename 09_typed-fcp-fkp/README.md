@@ -2,7 +2,7 @@
 
 **Quantitative Distributional Learning: Evidence Size, Presentation Complexity, and Refutation Costs**
 
-2026-12-05（専用研究ブランチ）: 語長が線形でも提示順に依存しない正例証拠が指数個必要になる標準dual学習器の結果を追加。英文 [main.tex](main.tex) と [main.pdf](main.pdf)（33頁）が現行版。[研究報告](research/dots_tcs/REPORT.md)・[再開地点](research/dots_tcs/PROGRESS.md)。日本語版と以下の履歴は旧IJFCS稿を指す。新規性の確認・外部査読前で投稿用ではない。
+2026-12-05（専用研究ブランチ）: 同一の正例列・所属質問モデルで、標準Dualの順序非依存証拠は少なくとも 2^n 個、折り畳み残余学習器は4個で十分。一様ランダム提示でも指数分離。英文 [main.tex](main.tex) と [main.pdf](main.pdf)（38頁）が現行版。[研究報告](research/dots_tcs/REPORT.md)・[再開地点](research/dots_tcs/PROGRESS.md)。日本語版は旧稿。新規性の外部監査前で投稿用ではない。
 
 ---
 

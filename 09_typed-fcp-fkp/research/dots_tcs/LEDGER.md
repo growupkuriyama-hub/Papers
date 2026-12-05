@@ -65,3 +65,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R2-RANDOM-TEX | CHECKED-LOCAL | Main thm:qdl-matched-fold and prop:qdl-random-fold; four-carrier cover and binomial backlog arguments scrutinized. |
 
 | R2-FOUR-EXP | CHECKED-FINITE | [Four-word live cover and DFA equivalence tests](experiments/r2-four-cover-check.md) n=2–8. |
+
+| R2-BUILD | VERIFIED-BUILD | [38-page source/PDF compilation and hash audit](reviews/build-r2.md). |
