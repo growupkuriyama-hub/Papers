@@ -8,3 +8,12 @@
 - 特徴データへの移送と学習者一般の指数下界は未証明。先行研究の完全監査・計算実験・LaTeXコンパイルは未実施。
 - 次の作業: RESEARCH_PLAN.md の順序で定義・証明・新規性を監査する。
 - 基点: c0464f4528dec74871435bb438bb93548c03190d。
+
+## 2026-12-05 — Round 1（Claude, ブランチ 10/claude-research-round1-2026-12-05）
+- 基点 main = 5650967c931528ff4e1b2e71df46ddaf807884fc。GitHub への push は権限で拒否（session の許可リポジトリ外）。成果は bundle/ZIP で回収。
+- main.tex を全面改訂（題目は維持：成果と一致するため）。Theorem A（線形群 observer の代表上界）、Theorem D（2 元二分法、代表長）、Theorem B（再構成と特徴データ上界）、Theorem C（AND observer の学習者一般の指数下界）を完全な証明つきで掲載。
+- 原稿の暫定上界（加法的 observer）は監査の結果正しかった。tie-break 不要の証明に置換し改良。
+- 依頼書の 3 元下界族は正しいが、より単純な 2 元族に置換。
+- 計算確認（solver 対 brute force、上界の反例探索、代入可能性の全列挙、学習器の厳密な言語等価判定）：反例なし。
+- 自己査読で記述ミス 3 件修正。判定 CONDITIONAL GO（research/round1/09_FINAL_VERDICT.md）。
+- 次の作業：2 元 observer の学習データ二分法、unary なし署名（{a,b,f}）での h_∧ クラスのデータ量。

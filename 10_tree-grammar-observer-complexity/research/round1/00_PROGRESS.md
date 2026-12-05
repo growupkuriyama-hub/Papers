@@ -12,3 +12,9 @@
 - 環境：python3, pdflatex, latexmk, bibtex あり。
 - 現在の状態：論文10の全4ファイルを読了。
 - 次の最小作業：02_DEFINITIONS.md（定義の確定）→ Part A の監査。
+
+## 2026-12-05 22:10 JST — 中間〜終盤
+- 22:00 までに：01 文献監査、02 定義、03 Part A（Theorem A, D）、04 Part B、05 Part C、06 Part D、07 実験、08 自己査読、THEOREM_LEDGER をそれぞれ commit（ローカル）。
+- main.tex 全面改訂、latexmk 成功（10 頁、未定義参照なし、軽微な overfull 3 件 ≤ 11pt）。
+- push：`git push` は proxy が 403（"not in this session's authorized repository set"）。再試行・迂回はしない。
+- 状態：数学的作業は完了。残り：README/PLAN/PROGRESS 更新（済）、FULL.md、bundle、ZIP、VERIFICATION。

@@ -7,18 +7,21 @@
 木文法で多項式上界と指数下界を証明する。02-v3/v4/v5 の有限代数的観測と特徴データの量的理論を、まず正規木文法に発展させる。最終的には Yoshinaka (2015) の一般化された Σ 文法に対する独立した量的理論を目指す。
 
 ## ファイル
-- [main.tex](main.tex): 英文論文の初期骨格。問題設定、代表木の厳密な分離例、加法的有限群の上界の暫定証明。
+- [main.tex](main.tex): 英文論文（Round 1 改訂版）。
 - [RESEARCH_PLAN.md](RESEARCH_PLAN.md): 研究の範囲、証明課題、先行研究監査、到達目標。
 - [PROGRESS.md](PROGRESS.md): 逐次記録。
 
-## 現在の状態
-- 同じ2元集合上のAND/XOR observerによる最短代表木の指数対線形分離を記録。
-- 有限アーベル群上の加法的演算について、通常の厚さから型別代表木のサイズを多項式に抑える証明案を記録。独立検証・新規性確認は未実施。
-- 代表長から特徴データの上界への移送、学習者一般の特徴データ下界は未証明。
-- Σ文法全体への拡張は将来課題。木文法での完全分類は今回の第一段階の先に置く。
+## 現在の状態（2026-12-05 Round 1 後）
+- `main.tex` を全面改訂（10頁、コンパイル済み）。証明付きで掲載：
+  - Theorem 3.6：線形群 observer（アーベルなら affine）で τ ≤ θ + (κ−1)μ(1+(r−1)θ)（非可換群の線形語演算まで拡張）。
+  - Theorem 3.8：2 元代数の代表長二分法（affine ⇔ 多項式、非 affine ⇒ 指数族）。
+  - Theorem 4.2–4.4：型付き再構成器 B_h の健全性・単調性・更新時間、特徴標本の総ノード数上界（Yoshinaka 2015 の特殊化に近い移送補題）。
+  - Theorem 5.3：2 元 AND observer で、任意の set-driven learner の特徴標本・任意の learner の locking sequence に 2^{n+1}−1 ノードの木が必要（文法 O(n)、θ = n+1）。XOR では多項式（Cor 5.4）。
+- Round 1 の研究記録・実験・査読・判定は [research/round1/](research/round1/)。判定は CONDITIONAL GO。
+- 未解決：学習データ版の 2 元二分法、unary パディングなしの署名での下界、一般有限代数の分類、Σ 文法への移送。
 
 金沢・吉仲のEXREG等の個別未解決問題を研究対象にしない。一般分布学習の枠組みを背景として、栗山独自の有限代数的観測・代表長・特徴データ複雑性を研究する。
 
 関連記録: [CY-D](../project2-clark-yoshinaka-motivation/D_COMPUTATIONAL_COMPLEXITY.md)、[02-v3](../02-v3-cfg-typing-classification/main.tex)、[02-v4](../02-v4-fixed-s-mcfg/main.tex)、[02-v5](../02-v5-mcfg-regular-skeletons/main.tex)。
 
-本ディレクトリは研究開始用であり、完成論文・投稿用原稿ではない。
+本ディレクトリの原稿は研究草稿であり、投稿用原稿ではない（新規性監査未完、AI 利用の開示は投稿先方針に合わせて後日確定）。
