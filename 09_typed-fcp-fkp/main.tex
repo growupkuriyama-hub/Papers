@@ -87,7 +87,10 @@ needed to obtain it, and the cost of refuting incorrect hypotheses.
 For the standard dual learner, bounded word length and a small context
 presentation give polynomial evidence in a favorable order. Yet on a
 fixed-alphabet family with linear-length words, every order-independent
-correctness witness requires exponentially many distinct positives.
+correctness witness for that learner requires exponentially many distinct
+positives. On the same family and with exactly the same access, a
+uniform residual learner using a fixed reversible encoding needs only
+linearly many positive witnesses.
 For a finite family of marked binary-unary terms, a fixed two-element
 observer permits context presentations of quadratic total length, but
 every kernel presentation, under any observer, requires exponential
@@ -120,6 +123,17 @@ these resources need not be polynomially related. Our aim is not to
 enlarge the classes identified by existing distributional learners,
 but to quantify the cost of their evidence and to separate costs that
 qualitative convergence theorems do not distinguish.
+
+\paragraph{A separation under identical access.}
+Our main short-word construction uses a fixed alphabet, linear
+maximum word length, and a polynomial-size strong singleton-context
+presentation. For a failed proposed order-independent witness, four
+additional positive words suffice to expose one unrefuted false
+derivation. The same family has a linearly sized residual model after a
+fixed reversible folding. With no extra teacher access, the resulting
+learner has linear-size order-independent positive witnesses
+(Section~\ref{sec:qdl-fold}). The two sides separate requirements on
+specific algorithms, not on every learner for the class.
 
 \paragraph{Two descriptions of nonterminals.}
 Descriptional complexity compares the sizes of different descriptions of
@@ -1892,6 +1906,14 @@ If \(|W|<2^n\), at the reset stage all of \(W\) is observed, but
 some missing test causes a false positive. This finite prefix
 extends to a complete text, disproving the proposed witness.
 
+In fact the counterexample to a proposed \(W\) needs at most four
+additional positive inputs: choose an uncovered test \(by\) first,
+include only \(e,ax\#z,gbhy\) along with \(W\setminus\{d\}\),
+then append \(d\). The argument uses only the chosen label and its
+valid derivation, and none of the four additions contains the
+missing test. This strengthens the witness lower bound without
+claiming an exponential simultaneous backlog after a small reset.
+
 For the final assertion use \(W=\emptyset\) and additionally present
 an \(O(n)\)-element exposure seed before the trigger \(d\), deferring
 \(d\) itself to the trigger if it is in the seed. From this reset
@@ -1905,6 +1927,161 @@ syntactic changes to unused rules. It applies to the standard
 substring-tested learner, not to all learners with membership
 queries. In particular, it separates two quantifiers on positive
 evidence without using a long deletion word or fixed typing.
+
+
+\paragraph{Persistence under larger candidate languages.}
+The same lower construction works in Algorithm~1 of \citet{ky2021}
+when \(m=1\), for any allowances \(k\ge1\) and \(l\ge0\):
+the singleton-positive, no-negative conjuncts for \(c_x\) and \(f\)
+are among its labels, with the same rule and initial tests. For
+Algorithm~1 of \citet{ky2023}, the start is instead the empty-context
+query atom and the two labels are guarded single query atoms.
+The unit rule from the start to the label for \(c_x\) is included
+exactly while \(by\) is absent from the test factors: its block
+tuple is \((\eps,\eps)\), and its only failing operand is \(by\).
+The valid descendant rules still derive \(by\). This applies for
+any fixed rank bound at least one and expression-size allowance
+admitting query atoms. The analogous argument applies to the
+rank-one string instance of Algorithm~4 of \citet{yoshinaka2015}
+when empty terminal blocks and hence the identity template are
+included. Adding these candidate labels does not remove the
+unrefuted derivation. This does not assert a lower bound for
+other ways of validating or selecting rules.
+
+\subsection{A matched-access residual learner}\label{sec:qdl-fold}
+The lower bound applies to learners that approximate their context
+quotients by observed factors, not to all learners with the same
+oracle. We give a distributional learner using right residuals in a
+fixed representation. The ingredients are classical: reconstruction
+from a live state cover \citep{angluin1981id} and reduction of linear
+inference to a regular control language \citep{takada1987control}.
+The quantitative comparison below uses a common target class and asks
+neither teacher for an encoded example or an equivalence query.
+
+Fix the symbol \(\#\) once for the entire class. Encode any word
+\(x\#y\) containing exactly one \(\#\) by a mode symbol followed by the
+columnwise pairing of \(x^{\rm rev}\) and \(y\), padding each exhausted
+coordinate by a blank. For all other words use a different mode
+followed by an ordinary tagged spelling. Denote this injection by
+\(\tau\). Its domain of canonical codes is regular: test the mode,
+forbid a resumed coordinate after a padding symbol in the pair
+mode, and exclude exactly one \(\#\) in the plain mode. No column is
+entirely blank. A query on a canonical code asks one membership
+question on its inverse word; on all other codes the answer is
+known to be negative. The lengths in either direction are linear.
+
+For completeness, a DFA on codes converts to a rank-one CFG on the
+original alphabet. First intersect with the regular set of canonical
+codes. The plain branch gives a right-linear grammar. In the paired
+branch, write \(s\) for the state after the mode symbol and \(A_q\)
+for the variable corresponding to state \(q\). For each transition
+\(p\xrightarrow{(a,b)}q\) add \(A_q\to a A_p b\), interpreting
+padding as the empty word, and add \(A_s\to\#\). Start at any
+accepting \(A_q\). The reversed path from the accepting state to
+\(s\) wraps the paired columns in the required order. This produces
+an ordinary CFG whose size is linear in the code DFA size for a fixed
+alphabet.
+
+\begin{lemma}[Positive live cover]\label{lem:qdl-live-cover}
+There is a single set-driven learner for all nonempty regular
+languages \(K\) on a fixed alphabet \(\Gamma\) with the following
+properties. If the minimal DFA of \(K\) has \(q\) reachable live
+states, some positive set of at most \(q\) words guarantees permanent
+semantic correctness in every text once the entire set is observed.
+On a batch of \(m\) positive words of maximum length \(B\), the
+number of membership queries, their total length, and the running
+time are polynomial in \(m,B+1,q\); the maximum query length is
+\(O(B+q+1)\).
+\end{lemma}
+\begin{proof}
+Let \(P\) be all prefixes of the batch, and initialize \(E\) with
+all suffixes. Assume the batch is nonempty; otherwise output the
+empty language. For \(u\in P\cup P\Gamma\), query the row
+\((\mathbf{1}_{ue\in K})_{e\in E}\). If equal rows on \(p,p'\in P\)
+have different one-letter successor rows on \(pa,p'a\), append the
+column \(ae\) for an experiment \(e\in E\) that distinguishes
+the successors. Each new column splits an existing class on \(P\)
+and cannot separate access words to the same true DFA state.
+There are at most \(q-1\) such refinements. The output states are
+the rows of \(P\), with a rejecting sink for successor rows not
+represented in \(P\). Consistency ensures each transition is
+well defined. Start at the row of the empty word and test acceptance
+in the empty-suffix column.
+
+For each reachable live true state choose an access path and an
+accepting continuation. Their concatenations form a positive
+witness set. Every batch containing this set reaches every live
+state in \(P\). Also every row in \(P\) is nonzero, since its
+completion in some batch word is a suffix experiment. The dead
+true state, if any, has the zero row. By induction over the input
+letters, the conjecture tracks the row of the true state as long
+as it is live, and enters the sink exactly when it enters a dead
+state. The acceptance columns therefore give the target language
+in every batch containing the set. These concatenations can be
+chosen with length at most \(2q-2\) in the coded alphabet, since
+both paths lie entirely in live states and can be taken simple.
+
+There are at most \(1+m(B+1)\) initial prefixes or suffixes, and
+each new column adds one letter to an existing column. This bounds
+the queried table, lengths, and elementary consistency operations
+as claimed. Re-run on new data, retaining the language on a repeated
+batch. This bounds the cost relative to data actually processed,
+not the aggregate cost before a witness finally appears in an
+arbitrarily long text.
+\end{proof}
+
+\begin{theorem}[Equal-access exponential separation]\label{thm:qdl-matched-fold}
+Consider the class of languages having a rank-one strong
+singleton-context presentation and a regular image under \(\tau\).
+There are two learners on this same class, both receiving only
+original positive texts and ordinary membership queries, and both
+producing ordinary CFGs, such that on \(F_n\) from
+Theorem~\ref{thm:qdl-short-orders} their minimum order-independent
+positive correctness witnesses differ exponentially.
+Unmodified \(\mathrm{Dual}_{1,1}\) requires at least \(2^n\) words.
+The folded residual learner has a witness of \(O(n)\) words of
+total length \(O(n^2)\), and processing that witness batch uses
+polynomially many queries of length \(O(n)\).
+\end{theorem}
+\begin{proof}
+The lower bound and presentation are given by
+Theorem~\ref{thm:qdl-short-orders}; the standard dual learner
+converges on the indicated class \citep{ky2017}.
+For the upper bound it remains to show that \(\tau(F_n)\) has
+a DFA with \(O(n)\) states. In the paired branch an \(A_i\) word
+starts with \(i\) matching columns \((0,2),(1,3)\), then gives
+the reversed tag on the left alone. Count up to \(i\), then
+either read \(a\) directly if \(i=n\), or read \(\$\), count
+down on \(h\), and read \(u\) exactly when the count is zero.
+For \(B_i\) with \(i>0\), its first pair is \((0,z)\) or
+\((1,z)\), with \(i-1\) binary left-only columns after it;
+use the same counter and tag test with \(v\) in place of \(u\).
+The \(A_0\) and \(B_0\) cases start with \((\$,{\rm blank})\)
+and \((\$,z)\), respectively, and end after the corresponding
+\(u\) or \(v\). These initial column types select disjoint
+branches. In the plain mode, use the distinct initial letters
+to read \(d,e,z\), the \(g\)-branch with a single barred symbol,
+\(h\), and \(n-1\) barred symbols, or the \(w\)-branch with at
+most \(n-1\) copies of \(h\) before \(\$\) and exactly as many
+barred symbols after it. There are constantly many phases with
+one counter in \(\{0,\ldots,n\}\), so the state bound follows.
+
+Apply Lemma~\ref{lem:qdl-live-cover} to the codes and decode
+hypotheses and queries as above. The algorithm never receives
+\(n\), a target grammar, or extra examples. It applies uniformly
+to all languages with regular coded image. The common class
+also contains nonregular languages, e.g.\ the language generated
+by \(S\to 0S2\mid\#\), with the empty context for \(S\).
+\end{proof}
+
+The flat right-residual representation of \(F_n\) itself cannot give
+the same upper bound. The \(2^n\) prefixes \(ax\#\) reach distinct live
+residuals: the coded reversal \(\overline{x^{\rm rev}}\), considered
+as an ordinary suffix, accepts precisely the residual indexed by \(x\)
+among these prefixes. Thus the input DFA has at least \(2^n\) states
+although the coded DFA has \(O(n)\). This observation explains the
+representation gap without attributing the quantitative lower bound
+to all possible residual or context learners.
 
 \section{Open problems}\label{sec:open}
 
@@ -2077,6 +2254,14 @@ R.~Yoshinaka, General perspective on distributionally learnable classes, in {\it
 \bibitem[Lei{\ss}(2014)]{leiss2014}
 H.~Lei{\ss}, Learning context free grammars with the finite context property: a correction of A.~Clark's algorithm, in {\it Formal Grammar 2014}, LNCS 8612, pp.~121--137, Springer, 2014.
 
+
+\bibitem[Angluin(1981)]{angluin1981id}
+D.~Angluin, A note on the number of queries needed to identify regular
+languages, {\it Inform. Control} 51(1) (1981) 76--87.
+
+\bibitem[Takada(1987)]{takada1987control}
+Y.~Takada, A constructive method for grammatical inference of linear
+languages based on control sets, ICOT Technical Report TR-317, 1987.
 
 \end{thebibliography}
 \end{document}

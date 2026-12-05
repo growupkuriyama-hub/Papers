@@ -51,3 +51,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | LIT-KY21 | PRIMARY-CHECK | [KY2021](literature/KY2021.md) Alg. 1 lower bound transfers for m=1 without denying its per-stage polynomial MQ estimate. |
 
 | LIT-KY23 | PRIMARY-CHECK / LOWER TRANSFER | [KY2023](literature/KY2023.md) Alg. 1 retains mandatory atom-only path with a unique failing operand in its start unit rule. |
+
+| R2-TEX | CHECKED-LOCAL | Main source thm:qdl-matched-fold / lem:qdl-live-cover and sparse activation, semantic proof checked; external priority open. |
