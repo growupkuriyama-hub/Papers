@@ -14,7 +14,7 @@
 \newcommand{\Lc}{^{\lhd}}
 \newcommand{\Sub}{\operatorname{Sub}}
 \newcommand{\Con}{\operatorname{Con}}
-\title{Evidence Complexity of Distributional Learning:\\Order-Robust and Random-Order Separations}
+\title{Evidence Complexity of Distributional Learning:\\Witness Optimization and Order Separations}
 \author{Takayuki Kuriyama\\
 \small Independent researcher, Tokyo, Japan\\
 \small \href{mailto:growup.kuriyama@gmail.com}{growup.kuriyama@gmail.com}}
@@ -38,8 +38,11 @@ first reset from the time of correctness: the reset takes a bounded
 number of arrivals in probability, but Dual is still incorrect
 through any sublinear prefix with high probability. We relate the
 separations to exact cooperative refutation certificates for moving
-candidate pools and give polynomially checkable counterexample
-traces for explicitly listed finite targets.
+candidate pools. For explicitly listed finite targets, minimizing the
+number of robust positives is NP-complete on a restricted family over
+a fixed alphabet. We obtain a polynomial exact verifier for length-two
+targets with a reset marker, and a bounded activation basis for false
+derivations on homogeneous targets.
 \end{abstract}
 
 \noindent\textbf{Keywords:} grammatical inference; distributional learning;
@@ -82,7 +85,10 @@ Without a reset marker, the reachable-transition criterion handles
 soundness and completeness, including the lag of the literal reset
 guard. A bad trace has length linear in the explicitly listed
 target cardinality; the offline witness verification problem is
-in coNP for fixed rank and context bound.
+in coNP for fixed rank and context bound. Minimizing robust evidence
+is NP-complete already on a restricted class of finite linear triple
+languages, even under a fixed-six-letter encoding. Exact role profiles
+and bounded activation bases give tractable verification regimes.
 \item In a common random permutation, Dual can remain incorrect
 until all but \(O_{\mathbb P}(\sqrt{|F_n|})\) distinct positives
 have appeared, whereas the folded learner uses a constant number
@@ -396,6 +402,268 @@ and their own observed sets; for a fixed number \(g\) of updates
 of grace use walks of length \(g\) and the observed set at the
 start. This is a verification result for explicit targets,
 not a complexity lower bound or an online learning bound.
+
+\section{Computing robust evidence}
+\label{sec:offline}
+This section concerns an offline problem. The target is an explicit
+list, and the task is to choose its positive witness, not to identify
+an unknown language from queries. The rank and context bound of the
+learner remain fixed. The hardness below comes from exposure, even
+on targets for which every intermediate hypothesis is sound.
+
+\subsection{Unweighted minimum evidence is NP-complete}
+
+Call a relation \(T\subseteq A\times B\times C\) \emph{linear} if no
+two distinct triples agree in two coordinates. The three sets of
+symbols are disjoint and contain exactly the symbols appearing
+in \(T\). View a triple as a three-letter word.
+
+\begin{lemma}[Exposure law for linear triples]\label{lem:triple-exposure}
+For \(\mathrm{Dual}_{1,1}\) on a nonempty linear triple language,
+each positive-stage output is exactly the set of target triples
+whose three symbols have occurred by that stage.
+\end{lemma}
+\begin{proof}
+Every exposed singleton context has a tested factor from its own
+carrier and all its quotient words have a fixed length and position
+signature. More precisely the quotient consists of words cut from
+the same interval of target words. The empty context is the only
+initial label. A terminal-only rule is tested exactly. A first
+occurrence of a letter forces a reset, since no prior output can
+use a terminal absent from the pool. Thus the observed letters
+and the letters of the reset pool coincide.
+
+Induct on a derivation. Any generated child yield of length zero or
+one is a factor of the sample, so the test certifies the application.
+A length-two child leaves either the first or the last position fixed.
+If the parent has length two, the rule must be a unit. Two different
+length-two quotients for the same position pair are disjoint by
+linearity, and those of different position pairs are disjoint by the
+disjoint alphabets. An admitted unit therefore preserves the
+quotient. If the parent has length three, the rule pads at the
+missing endpoint with the unique completing symbol: linearity
+guarantees uniqueness already on one tested pair. A length-three
+child can only appear in the trivial unit on the empty context.
+This proves soundness.
+
+For an observed-symbol triple \(abc\in T\), the label
+\(C_a=(a,\eps)\) is exposed. Choose a carrier \(a'b'c\) for \(c\);
+\(K_c=(a'b',\eps)\) has quotient \(\{c\}\) by linearity.
+The globally valid rules \(S\to aC_a\), \(C_a\to bK_c\),
+and \(K_c\to c\) use exposed templates. Taking these rules
+over the full target also gives a strong singleton-context
+rank-one presentation with polynomial size.
+\end{proof}
+
+\begin{theorem}[Minimum robust evidence]\label{thm:offline-hardness}
+For \(\mathrm{Dual}_{1,1}\), deciding whether a robust exact
+witness of cardinality at most \(b\) exists is NP-complete
+on explicitly listed linear triple languages. It is also
+NP-complete on a fixed-six-letter encoding of that class, with
+maximum word length logarithmic in the size of the listed target.
+Both results hold at zero grace and at every fixed finite grace.
+\end{theorem}
+\begin{proof}
+For a nonsingleton target satisfying the exposure law, a witness
+must cover every symbol. If it does not, give the proposed witness
+then repeat an observed word for the duration of grace, and only
+later complete the text. For the empty witness, repeating just one
+positive suffices for the same argument. Conversely any cover
+ensures exactness once seen, for all continuations. A singleton
+target is exact from stage one. This gives verification in
+polynomial time on the restricted class.
+
+Use balanced 3-Dimensional Matching \citep{karp1972}, with \(q\) vertices
+in each part. An isolated vertex can be handled by a fixed no-instance.
+For each source triple \((x,y,z)\), add two private vertices in each
+part, \(a_1,a_2,b_1,b_2,c_1,c_2\), and replace the triple by
+\[
+ (x,b_1,c_1),\ (a_1,y,c_2),\ (a_2,b_2,z),\
+ (a_1,b_2,c_1),\ (a_2,b_1,c_2).
+\]
+The first three edges are pairwise disjoint, as are the last two.
+An edge of one group intersects an edge of the other in exactly one
+private vertex. Across gadgets edges share at most one public vertex.
+A matching covering all six private vertices in a gadget uses
+\(s\) first-group edges and \(t\) second-group edges with
+\(2s+3t=6\). It therefore uses either all first-group edges, spending
+\(x,y,z\), or both last-group edges, spending no public vertices.
+Thus covering all three new parts with a perfect matching is
+equivalent to the original matching problem. Set the witness budget
+to the new part size \(q+2|T|\), where \(T\) is the source relation.
+A cover of that size must be a perfect matching. This is a polynomial
+reduction and gives unit-weight NP-hardness.
+
+For the fixed-alphabet assertion, give each vertex an \(h\)-bit name
+in its part and use a distinct two-letter alphabet for each part.
+Let \(B=2h+3\); the motif \(11(0b_1)\cdots(0b_h)0\) of a name
+has exactly one cyclic occurrence of \(11\). Distinct motifs
+therefore have disjoint rotations. Encode a vertex by six repeats
+of its motif; each block has length \(6B\). Every length-\(B\)
+factor within a block identifies its vertex, even off phase.
+The learner still uses raw substrings, arbitrary cuts, and its
+ordinary membership oracle. We show the same exposure law
+with \emph{vertices}, not binary letters, as the exposed symbols.
+
+A visible context fixes an interval in the three-block word. Either
+its inside contains a length-\(B\) factor in each of two roles, or
+its outside does. Indeed if at most one role has \(B\) inside
+positions, each of the other two has at least \(5B+1\) outside
+positions in at most two pieces. In the outside case, two fixed
+vertices and linearity make the quotient a singleton; it is
+already tested. In the inside case, take any tested child residue
+in an admitted unary rule. This residue crosses a role boundary.
+Because the role alphabets are disjoint, that transition fixes
+its absolute placement in the tested target word. Two decoded
+vertices then agree with its original carrier; linearity
+forces the whole triple to agree. The parent context together
+with the rule's terminal blocks is exactly the original
+outside of the child interval. Hence the same rule works for
+every residue of the child quotient. All rules of every output
+are sound, not just those with block-aligned cuts.
+
+Suppose a derivation contained a vertex absent from the pool.
+Choose a deepest node whose yield includes a length-\(B\) factor
+of that block. If a length-\(B\) factor of the block remains
+outside the node, replace its subtree by a terminal-only
+derivation of a residue from a positive exposing its label.
+The outside factor fixes the vertex, but the replacement has
+no factor identifying that vertex. The resulting word would
+be false, contradicting soundness. If neither outside piece
+is that long, the node contains at least \(6B-2(B-1)\) block
+positions. But each of its at most three pieces (one child and
+two terminal blocks) contains at most \(B-1\) such positions, by
+deepest choice and absence from the pool. This is impossible.
+Thus a first new vertex forces a reset. Conversely the three
+rules from Lemma~\ref{lem:triple-exposure}, using whole blocks
+as the terminals and in context boundaries, still derive every
+observed-vertex triple and give a strong singleton-context
+presentation. This proves the exposure law and makes robust
+evidence exactly vertex coverage. All codewords have length
+\(18(2h+3)\), and code validity, linearity and coverage can be
+checked in polynomial time. The same reduction now uses six
+letters with \(h\) logarithmic in the number of vertices.
+\end{proof}
+
+For comparison, disjoint two-position alphabets yield a weighted
+edge cover in a bipartite graph; this follows from the next
+proposition. The hard instances above require no false positive
+or inconsistent observation. They do not show coNP-hardness of
+general exact witness verification or \(\Sigma_2^{\rm P}\)-hardness
+of general witness minimization.
+
+\subsection{Exact role profiles for two-position targets}
+\begin{proposition}\label{prop:roles}
+For \(\mathrm{Dual}_{1,1}\) on an arbitrary nonempty language of
+length-two words, reachable exact witness verification is
+fixed-parameter tractable in the number of letters. If a
+compulsory reset marker belongs to \(W\), it is polynomial.
+Both claims hold for any finite grace.
+\end{proposition}
+\begin{proof}
+For a pool \(P\) let \(X(P)\) and \(Y(P)\) be the sets of its
+first and second letters. Put \(J=X(P)\cup Y(P)\); this is
+also the observed alphabet, since new letters force resets.
+For a letter \(a\) set \(N^+(a)=\{b:ab\in L\}\) and
+\(N^-(a)=\{b:ba\in L\}\). The side-label quotients are
+\(N^+(x)\), \(x\in X(P)\), and \(N^-(y)\), \(y\in Y(P)\).
+If \(Q\) is one of them, that label generates exactly
+\(Q\cap J\): terminal rules give all of those letters and
+every generated one-letter operand is tested. At the root
+the only length-two label is the empty context. After omitting
+its trivial self-units, a derivation either pads a side quotient
+by a letter, or uses a terminal pair. Any two terminal symbols
+in order in a two-letter carrier already constitute the whole
+carrier. Such a pair is also generated by its side label.
+Thus \(ab\), \(a,b\in J\), is generated exactly when some exposed
+side quotient satisfies
+\[
+   b\in Q\cap J\subseteq N^+(a)
+   \qquad\text{or}\qquad
+   a\in Q\cap J\subseteq N^-(b).
+\]
+This output is sound and unchanged when an already accepted
+word arrives: its letters cannot grow \(J\), and the old
+output contains all observations by induction (a reset always
+generates the new observations). Hence \(W\) fails exactly
+when some reachable inexact positive-stage output contains
+\(W\): once there, present \(W\), pad by accepted repeats,
+then complete the text. Four role sets \(X(P),Y(P),X(D),Y(D)\)
+suffice to simulate the guard and reset. Each role letter is
+absent, observed only, or pooled and observed. Enumerating the
+at most \(3^{2|\Sigma|}\) profiles proves the parameter bound.
+When the left and right alphabets are disjoint, the formula
+reduces to the induced edge language on \(J\); its minimum
+evidence is exactly minimum edge cover (apart from the
+singleton convention), also for nonnegative edge weights.
+
+Now suppose \(d\in W\) forces a reset on its first arrival.
+Unless \(W\) covers all letters, it is not a witness, by
+repeating before full letter coverage. For each \(q\in L\)
+define \(M(q)\) as the set of pool words whose left or right
+role alone exposes a neighborhood that witnesses \(q\) in
+the displayed formula at the full alphabet. At that alphabet,
+\(q\) is generated iff \(P\cap M(q)\ne\emptyset\).
+The largest pool omitting \(q\) is \(P_q=L\setminus M(q)\).
+If a bad output omits \(q\) and contains \(W\), its pool
+has full alphabet and contains \(d\), so \(P_q\) does as
+well and its larger output contains \(W\). Conversely,
+if \(P_q\) has full alphabet, contains \(d\), and its
+output contains \(W\), listing \(P_q\) with \(d\) last
+realizes the required inexact output. All these checks are
+polynomial. Equivalently, among \(M(q)\) for which \(P_q\)
+has full alphabet and contains \(d\), \(W\) must represent each
+inclusion-minimal set (equal sets count only once), in addition
+to containing \(d\) and covering the alphabet. Indeed \(W\)
+rules out omitting \(q\) iff \(M(w)\subseteq M(q)\) for some
+\(w\in W\), and this family is downward closed among
+predecessor sets under inclusion.
+\end{proof}
+
+\subsection{A bounded activation basis for unsoundness}
+\begin{theorem}\label{thm:bounded-activation}
+Let \(L\subseteq\Sigma^\ell\) with \(\ell\ge1\) and use context
+bound one and rank at most \(r\). If \(H(P,D)\) is unsound,
+a subset \(E\subseteq P\) of size at most
+\((r+1)(2\ell-1)\) exposes a false derivation in \(H(E,D)\).
+If \(W\) contains a compulsory reset marker, testing robust
+soundness at any finite grace therefore takes polynomial
+time for fixed \(r,\ell\).
+\end{theorem}
+\begin{proof}
+Every exposed singleton quotient has a fixed length and a
+nonempty test set, so retained rules conserve lengths exactly.
+Only the empty context may be initial. Start with a finite
+false derivation and replace zero-length subtrees with their
+terminal \(\eps\)-rules. A positive-length node with exactly
+one positive-length child and no nonempty terminal block
+implies inclusion of that child's tested quotient in its
+own (all other operands are tested on \(\eps\)). Along a
+chain of such nodes these inclusions compose. Bypass the
+chain by replacing the relevant child in the parent rule:
+the new operand set is smaller and no block template has
+changed. An omitted root chain consists of the empty-context
+label alone among positive-length labels of length \(\ell\).
+
+In the remaining tree of positive-length nodes every leaf and
+every unary node contributes a terminal symbol, while the number
+of branching nodes is at most the number of leaves minus one.
+Thus at most \(2\ell-1\) positive nodes remain. For each take
+one carrier of its template and one for each of its at most
+\(r\) child labels, including zero-length children; the root
+and empty template need no extra carrier. This gives \(E\)
+and leaves every test intact.
+
+If a state with \(W\subseteq D\) is unsound, keep only
+\(W\cup E\) and saturate: all the same items are exposed and
+shrinking the test set cannot delete them. Conversely, an
+unsound saturation at \(W\cup E\) is reachable by presenting
+the marker last, and persists under repeats of the marker.
+It is therefore necessary and sufficient to check these
+polynomially many saturations by CFG--DFA intersection emptiness.
+The argument is about soundness, not about missing target words.
+\end{proof}
+
 
 \section{Separation on short words}\label{sec:qdl-orders}
 \begin{theorem}[Short-word separation]\label{thm:qdl-short-orders}
@@ -1088,8 +1356,10 @@ sample with one update of grace rules out vacuous witness lower
 bounds on the finite targets. Larger candidate languages by
 themselves do not suppress an already retained false derivation;
 a procedure that changes the tests or discards such candidates
-is not covered. Neither this comparison nor the related reachability
-criterion establishes optimal verification complexity.
+is not covered. The restricted NP-completeness result is an offline combinatorial
+obstruction to selecting smallest witnesses, separate from any lower
+bound on learner time. The unrestricted verification complexity remains
+open, as does tightness of the general second-level upper bound.
 
 Random chronology is not information content. The early-reset family
 needs one correcting carrier for its exhibited gate, whereas the
@@ -1106,9 +1376,9 @@ All main results use uniformly short words and no fixed type
 system. The observer and long-word capture phenomena in
 \citet{kuriyama-tcs1} and in historical versions of this manuscript
 are not prerequisites for any theorem here. The old proofs are
-retained in repository history. The outstanding questions are
-whether moving-pool refutation admits a sharper structural or
-algorithmic classification and which modifications of the tests
+retained in repository history. The outstanding questions include the complexity of exact verification
+beyond the structured regimes of Section~\ref{sec:offline}, and
+which modifications of the tests
 remove the separation without sacrificing the existing uniform
 identification guarantees.
 
@@ -1214,6 +1484,10 @@ A.~Clark and R.~Eyraud, Polynomial identification in the limit of substitutable 
 \bibitem[de la Higuera(1997)]{delahiguera1997} C. de la Higuera, Characteristic sets for polynomial grammatical inference, Machine Learning 27 (1997) 125--138, \href{https://doi.org/10.1023/A:1007353007695}{doi:10.1023/A:1007353007695}.
 
 \bibitem[Garc\'ia et al.(2012)]{garcia2012} P. Garc\'ia, D. L\'opez, M. V\'azquez de Parga, Polynomial characteristic sets for DFA identification, Theoretical Computer Science 448 (2012) 41--46.
+
+\bibitem[Karp(1972)]{karp1972}
+R. M. Karp, Reducibility among combinatorial problems,
+in: Complexity of Computer Computations, Plenum, 1972, pp.~85--103.
 
 \bibitem[Gold(1967)]{gold1967}
 E.~M. Gold, Language identification in the limit, {\it Information and Control} {\bf 10}(5) (1967) 447--474.
