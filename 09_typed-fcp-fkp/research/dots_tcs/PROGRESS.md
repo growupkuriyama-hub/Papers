@@ -1,7 +1,7 @@
 # Progress
 
-R4-B-COOPERATIVE CHECKED-LOCAL. Derived an exact activation-compatible bundle theorem at every fixed rank and a marker-free exact semantic (both soundness and completeness) criterion from reachable bad transitions. At most one state-changing repeat per observation set gives polynomial counterexample traces for explicitly listed finite targets: verifier in coNP, minimum-witness decision in Sigma_2^P (upper bounds only). Corrected dense-family exact maximum length to 3n+4.
+R4-LIT-SGL. Rechecked Clark–Eyraud 2007 JMLR §§2,4.2 and Theorems 9, 12, 15; distinguish their batch positive-only supersample guarantee from ours. Checked an author-uploaded de la Higuera manuscript section on polynomial characterization; 1996 promotion/merge chapter metadata verified only, cannot claim its proofs inspected. Began editing the compact core from pinned R3 source.
 
-Previous verified HEAD `c8d143def057786620a8985f02cf26dc061c9bd4`.
+Previous verified HEAD `8732b5d1aade3e4a4ca066aab3b0b91c8f8e6c9c`.
 
-Next: Finish exact small-n dense experiments, then refactor the core. Develop lower-bound complexity or structural compression rather than calling the finite state criterion itself a flagship.
+Next: Checkpoint experimental output, finish main-text integration and compile. Look for a rank-two all-history trace/certificate stress test and an error-distribution lower bound.

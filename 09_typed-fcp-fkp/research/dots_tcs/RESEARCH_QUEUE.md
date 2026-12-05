@@ -56,3 +56,5 @@
 - Run exact coded DFA equivalence and literal Dual gates on the five-branch family; prove the rank-r cooperative obstruction theorem and the compressed reachability certificate. Then refactor the TCS main text.
 
 - Finish exact small-n dense experiments, then refactor the core. Develop lower-bound complexity or structural compression rather than calling the finite state criterion itself a flagship.
+
+- Checkpoint experimental output, finish main-text integration and compile. Look for a rank-two all-history trace/certificate stress test and an error-distribution lower bound.
