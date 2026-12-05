@@ -16,3 +16,5 @@
 - [x] R2: matched access, constant order-independent witness, random-order separation, mathematical and finite checks, PDF rebuild.
 - [ ] R3: strong novelty audit (2011 original fulltext and random/robust positive evidence), then independent adversarial review.
 - [ ] R3: investigate comparably nonuniform text and transfer to other label validation policies; avoid universal learner claims.
+
+- Audit Yoshinaka 2011, then rederive the Dual gate, verify folded completeness, and check the near-uniform extension.

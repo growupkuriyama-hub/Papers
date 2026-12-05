@@ -69,3 +69,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R2-BUILD | VERIFIED-BUILD | [38-page source/PDF compilation and hash audit](reviews/build-r2.md). |
 
 | R3-NEAR-UNIFORM | PROOF-DRAFT | [Poissonized near-uniform extension](proofs/R3-near-uniform-draws.md); not in PDF, no claim for arbitrary marginals. |
+
+- R3-RESTART. Confirmed nominated R2 HEAD and received both Round 3 attachments. Proceeding with the 2011 primary-source audit; do not redistribute the PDF.

@@ -1,5 +1,7 @@
 # Progress
 
-R3-NEAR-UNIFORM-DRAFT. Previous verified HEAD: `8bf8a81f2caaab4a312c842de9b9c9ea481b3abb`. The 38-page English PDF and TeX stay synchronized and include the four-word, sparse-activation, and uniform-permutation theorems. Saved an additional nonuniform-sampling proof draft (not in manuscript): comparable word masses under IID or weighted first-appearance order preserve exponential post-reset workload while Folded then needs O(log(1/δ)) examples. This refinement needs a fresh adversarial check and literature scan before integration.
+R3-RESTART. Confirmed nominated R2 HEAD and received both Round 3 attachments. Proceeding with the 2011 primary-source audit; do not redistribute the PDF.
 
-Next operation: compare random/robust positive evidence against original nearby literature and independently audit the common-class assumptions and lower gate. Yoshinaka 2011 Springer chapter full text remains unavailable in checked sources (preview/institutional access only; no purchase). Then decide whether to foreground the nonuniform version and move older results to appendices. Use only this work branch and this HEAD on the next research round.
+Previous HEAD: `5a1a24866b5da3efd0d094692adbc527b6d4c99d`. English TeX/PDF unchanged.
+
+Next: Audit Yoshinaka 2011, then rederive the Dual gate, verify folded completeness, and check the near-uniform extension.
