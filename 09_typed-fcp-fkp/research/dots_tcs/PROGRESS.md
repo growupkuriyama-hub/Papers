@@ -1,7 +1,7 @@
 # Progress
 
-R3-C-ONE-ACTIVATOR DRAFT. An inserted separator inside each mirrored suffix can make a single explicit positive expose both the relevant context and terminal template; this plausibly moves the multi-trigger threshold from R=o(sqrt(N)) to R=o(N). Grammar and finite-learner gate derived; the folded residual enumeration and concentration are marked for separate verification.
+R3-C-ONE-ACTIVATOR CHECKED-LOCAL. The seven-word cover proof works, including the shared first matching column and the two finite-memory states over each lagged-mirror phase. This gives exponentially many interchangeable triggers for any exponent alpha<1, with rigorous end-of-sample tail. Separate draft proof not yet in synchronized PDF.
 
-Previous HEAD: `f63a87fe742f7d1dc552b4fabe6b93cb4884b63a`. English 42-page TeX/PDF synchronized; current candidate is not integrated. Overall verdict REVISE pending independent review.
+Previous HEAD: `bca122cd6e9d81f28e7c5625adce3f6d4a47c3f0`. English 42-page TeX/PDF unchanged and synchronized; this is a separately checkpointed result.
 
-Next: Start by checking the exact folded residual cover for the one-activator candidate, including the A/P shared first column and both memory states at every count. If valid test n=2..8; otherwise save the obstruction. Then pursue independent primary priority review or shorten the 42-page TCS core.
+Next: Save the running exact DFA-product experiment, then adversarially recheck the single-activator grammar and decide integration into a shorter TCS structure. Constant-mass triggers and independent novelty confirmation remain open.

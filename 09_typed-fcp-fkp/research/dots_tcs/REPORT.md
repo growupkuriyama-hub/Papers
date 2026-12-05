@@ -40,3 +40,5 @@ Tests: exact finite DFA equivalence for n=2–8, on generic live covers/superset
 - R3-SYNC. English 42-page manuscript and PDF match. Includes the nonvacuity correction, moving-pool transversal, uniform and near-uniform bounds, exponential family of interchangeable triggers, and live-cover width. REVISE: TCS positioning and independent nearest-work audit still required.
 
 - R3-C-ONE-ACTIVATOR DRAFT. An inserted separator inside each mirrored suffix can make a single explicit positive expose both the relevant context and terminal template; this plausibly moves the multi-trigger threshold from R=o(sqrt(N)) to R=o(N). Grammar and finite-learner gate derived; the folded residual enumeration and concentration are marked for separate verification.
+
+- R3-C-ONE-ACTIVATOR CHECKED-LOCAL. The seven-word cover proof works, including the shared first matching column and the two finite-memory states over each lagged-mirror phase. This gives exponentially many interchangeable triggers for any exponent alpha<1, with rigorous end-of-sample tail. Separate draft proof not yet in synchronized PDF.

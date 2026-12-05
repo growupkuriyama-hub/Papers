@@ -46,3 +46,5 @@
 - Separate a prospective short TCS core from legacy 09; verify nearer original sources including de la Higuera–Oncina–Vidal 1996, de la Higuera 1997 and later positive+MQ work. Attack the constant-mass trigger problem or prove an impossibility under an explicit reset model.
 
 - Start by checking the exact folded residual cover for the one-activator candidate, including the A/P shared first column and both memory states at every count. If valid test n=2..8; otherwise save the obstruction. Then pursue independent primary priority review or shorten the 42-page TCS core.
+
+- Save the running exact DFA-product experiment, then adversarially recheck the single-activator grammar and decide integration into a shorter TCS structure. Constant-mass triggers and independent novelty confirmation remain open.
