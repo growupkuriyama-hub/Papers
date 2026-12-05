@@ -34,3 +34,5 @@
 - Prove the representation-dependent path-cover width theorem for the uniform residual learner; then check the primary characteristic-sample literature and audit upper/lower resources.
 
 - Audit whether rank-one transversal is genuinely distinct from prior teaching/witness work. Look at the four cover groups, and seek a frequent-reset construction that does not rely on rare markers.
+
+- Read the older data-dependent state-order primary source and run an adversarial check of the four-carrier cover proof; record whether the present paper remains REVISE.
