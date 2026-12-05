@@ -101,7 +101,7 @@ indispensable carriers after that reset.
 
 \begin{center}
 \small
-\begin{tabular}{@{}p{.27\linewidth}p{.32\linewidth}p{.30\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
 \toprule
 Criterion & Standard Dual & Folded residual learner\\
 \midrule
@@ -491,8 +491,15 @@ A matching covering all six private vertices in a gadget uses
 Thus covering all three new parts with a perfect matching is
 equivalent to the original matching problem. Set the witness budget
 to the new part size \(q+2|T|\), where \(T\) is the source relation.
-A cover of that size must be a perfect matching. This is a polynomial
-reduction and gives unit-weight NP-hardness.
+A cover of that size must be a perfect matching. This gives unit-weight NP-hardness. More generally, the minimum
+cover size after linearization is \(2|T|+\tau(T)\), with
+\(\tau(T)\) the source edge-cover number. A gadget with no
+first-group edge needs both last-group edges. A gadget with
+at least one first-group edge needs at least three edges to
+cover six private vertices. Replacing those edges by all
+three first-group edges cannot lose any public coverage.
+The activated gadgets therefore form a source cover, and
+any source cover gives a solution of the stated size.
 
 For the fixed-alphabet assertion, give each vertex an \(h\)-bit name
 in its part and use a distinct two-letter alphabet for each part.
@@ -619,6 +626,21 @@ rules out omitting \(q\) iff \(M(w)\subseteq M(q)\) for some
 \(w\in W\), and this family is downward closed among
 predecessor sets under inclusion.
 \end{proof}
+
+\begin{example}[Saturated exactness does not suffice]
+Let \(L=\{ab,xb,dc,dy,cb,ca,jk\}\) with distinct letter names,
+\(P=\{ab,xb,dc,dy,jk\}\), and \(W=P\cup\{cb\}\).
+The word \(jk\) forces a reset and listing \(P\) as written
+reaches saturation. The role formula then generates \(cb\)
+but misses \(ca\): the exposed neighborhoods containing
+\(a\) or \(c\) are respectively \(\{a,x,c\}\) and \(\{c,y\}\),
+which do not pass the required tests for \(ca\).
+Reading and repeating \(cb\) leaves this output unchanged.
+Yet \(H(W,W)\) and \(H(L,L)\) are both exact, the only
+saturations containing \(W\). Every reachable output is
+sound. Thus the marker result for soundness cannot replace
+the reachable criterion for exactness.
+\end{example}
 
 \subsection{A bounded activation basis for unsoundness}
 \begin{theorem}\label{thm:bounded-activation}
@@ -1025,7 +1047,7 @@ trigger word happens to appear.
 In the same uniform permutation, let $N=2^n$ and $M=8N$.
 With $\mathrm{Dual}_{1,1}$ the number of distinct positives not yet
 observed at the first semantically correct output is
-$O_{\mathbb P}(\sqrt N)$ or less. More precisely, there is a
+$O_{\mathbb P}(\sqrt N)$. More precisely, there is a
 priority threshold $B_n$ whose rank is a lower bound on the first
 correct output and satisfies, for each $s\ge0$,
 \[
@@ -1332,7 +1354,11 @@ with an online reset. A guarantee on arbitrary supersamples for
 a set-driven algorithm does not automatically give a guarantee
 for a reset-dependent online learner. Teaching complexity for a
 concept class likewise differs from a witness for one fixed learner
-with a membership oracle. The present separations do not exclude
+with a membership oracle. For example, positive no-clash teaching
+optimizes an assignment of samples across a class with a pairwise
+distinguishability condition \citep{kirkpatrick2019}. Our offline
+input is one target, and the bad continuations refer to the actual
+grammars of one prescribed learning algorithm. The present separations do not exclude
 substantially better use of that oracle by another learner.
 
 Earlier positive-example work with membership queries explicitly
@@ -1372,23 +1398,24 @@ bad-output certificate is checkable offline; the learner itself
 does not know that corpus. For succinct target descriptions
 no such verification complexity claim is made.
 
-All main results use uniformly short words and no fixed type
-system. The observer and long-word capture phenomena in
+The main results require neither long words nor a supplied type
+system. The observer and long-word witness phenomena in
 \citet{kuriyama-tcs1} and in historical versions of this manuscript
-are not prerequisites for any theorem here. The old proofs are
+are not prerequisites for any theorem here. In particular the
+literal learner's edge-cover criterion differs from connected
+witness covers and weighted spanning-tree exposure under
+finite-monoid typing \citep{kuriyama2026exposure}. The old proofs are
 retained in repository history. The outstanding questions include the complexity of exact verification
 beyond the structured regimes of Section~\ref{sec:offline}, and
 which modifications of the tests
 remove the separation without sacrificing the existing uniform
 identification guarantees.
 
-\section*{Declarations}
-The source and reproducible finite tests are available in the
-companion research repository. This work is mathematical and does
-not use empirical language data. Generative AI tools assisted the
-proof development, drafting, and computational checks. Final author
-validation of the manuscript and declarations is required before
-submission.
+\section*{Data and reproducibility}
+The source and finite-check scripts are available in the companion
+research repository. This work uses no empirical language data.
+The tests enumerate small abstract and raw-code cases, and do not
+replace the proofs or independently validate the research.
 
 \appendix
 \section{Supplementary trigger-count variant}
@@ -1470,6 +1497,14 @@ order $\sqrt N$ or larger, the conditional mean of gates at
 that reset is at most $N\theta^2=O_{\mathbb P}(1)$. The
 construction therefore does not supply an extension to a
 trigger set of constant relative mass.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI ChatGPT assisted with proof exploration, adversarial proof
+checking, literature comparison, experiment code and manuscript
+drafting. The finite tests are deterministic and reproducible from
+the source. Author validation of the mathematics, comparison with
+primary sources, and approval of the final text and disclosure are
+pending. This draft is not a submission.
+
 \begin{thebibliography}{99}
 \bibitem[Angluin(1981)]{angluin1981id}
 D.~Angluin, A note on the number of queries needed to identify regular
@@ -1488,6 +1523,14 @@ A.~Clark and R.~Eyraud, Polynomial identification in the limit of substitutable 
 \bibitem[Karp(1972)]{karp1972}
 R. M. Karp, Reducibility among combinatorial problems,
 in: Complexity of Computer Computations, Plenum, 1972, pp.~85--103.
+
+\bibitem[Kirkpatrick et al.(2019)]{kirkpatrick2019}
+D. Kirkpatrick, H. U. Simon, S. Zilles, Optimal collusion-free teaching,
+in: ALT 2019, PMLR 98, pp.~506--528.
+
+\bibitem[Kuriyama(2026)]{kuriyama2026exposure}
+T. Kuriyama, Observer--fragmentation--exposure tradeoffs: from rectangular
+CFG exposure to ordered MCFG scheduling, arXiv:2609.34560v1, 2026.
 
 \bibitem[Gold(1967)]{gold1967}
 E.~M. Gold, Language identification in the limit, {\it Information and Control} {\bf 10}(5) (1967) 447--474.
