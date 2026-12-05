@@ -20,3 +20,5 @@
 - Audit Yoshinaka 2011, then rederive the Dual gate, verify folded completeness, and check the near-uniform extension.
 
 - Recheck KY2017 gate and quantifiers, then audit and strengthen near-uniform sampling.
+
+- Attack the reset characterization against the exact KY2017 definition, construct a rank-two cooperative blocking counterexample, and check the exact late-tail distribution under uniform presentation.

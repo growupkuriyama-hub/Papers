@@ -1,7 +1,7 @@
 # Progress
 
-R3-Y2011 CHECKED-LOCAL. Audited the supplied primary source, printed pp. 429–440. Lemma 7 already proves fixed-pool all-bad-rule refutation counting; §5 already draws the residual analogy. The binary-CNF Algorithm 2 is not KY2017's rank-one terminal-block learner. No direct implication for the matched-access or post-reset separation was found.
+R3-A-TRANSVERSAL CHECKED-LOCAL. Exact semantic soundness-witness characterization for the moving rank-one Dual pool in presence of a compulsory fresh-symbol trigger. It uses activation-compatible blocker hyperedges for entire false derivations; fixed-pool rule counting does not give the reverse implication. Completeness remains separate.
 
-Previous HEAD: `4fb39264ef7040e5ef714e263a5dcd709c88b851`. English TeX/PDF unchanged.
+Previous HEAD: `d1cefda3eb701e6fe4953db503a070c90200312a`. English TeX/PDF unchanged.
 
-Next: Recheck KY2017 gate and quantifiers, then audit and strengthen near-uniform sampling.
+Next: Attack the reset characterization against the exact KY2017 definition, construct a rank-two cooperative blocking counterexample, and check the exact late-tail distribution under uniform presentation.
