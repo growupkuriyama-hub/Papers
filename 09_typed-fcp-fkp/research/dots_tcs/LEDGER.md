@@ -61,3 +61,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R2-C-RANDOM | PROOF-DRAFT | [Random-order remaining workload](proofs/R2-C-random-order.md): conditional binomial at the forced reset, 3-element sparse activations. |
 
 | R2-A-C-FOUR | PROOF-DRAFT | [Four carrier groups and random matched-access separation](proofs/R2-A-C-four-carrier-cover.md). No target language known to the learner; witnesses used only in proof. |
+
+| R2-RANDOM-TEX | CHECKED-LOCAL | Main thm:qdl-matched-fold and prop:qdl-random-fold; four-carrier cover and binomial backlog arguments scrutinized. |

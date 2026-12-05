@@ -89,8 +89,11 @@ presentation give polynomial evidence in a favorable order. Yet on a
 fixed-alphabet family with linear-length words, every order-independent
 correctness witness for that learner requires exponentially many distinct
 positives. On the same family and with exactly the same access, a
-uniform residual learner using a fixed reversible encoding needs only
-linearly many positive witnesses.
+uniform residual learner using a fixed reversible encoding needs at
+most four positive witnesses. Under a uniform random order the folded
+learner needs only logarithmically many positive words in the inverse
+confidence parameter; the standard dual learner typically still needs
+exponentially many additional words after a forced reset.
 For a finite family of marked binary-unary terms, a fixed two-element
 observer permits context presentations of quadratic total length, but
 every kernel presentation, under any observer, requires exponential
@@ -127,12 +130,13 @@ qualitative convergence theorems do not distinguish.
 \paragraph{A separation under identical access.}
 Our main short-word construction uses a fixed alphabet, linear
 maximum word length, and a polynomial-size strong singleton-context
-presentation. For a failed proposed order-independent witness, four
+presentation. For a failed proposed order-independent witness, three
 additional positive words suffice to expose one unrefuted false
 derivation. The same family has a linearly sized residual model after a
 fixed reversible folding. With no extra teacher access, the resulting
-learner has linear-size order-independent positive witnesses
-(Section~\ref{sec:qdl-fold}). The two sides separate requirements on
+learner has four-word order-independent positive witnesses. Under the
+same uniform random permutation, it reaches permanent correctness
+with high probability exponentially earlier (Section~\ref{sec:qdl-fold}). The two sides separate requirements on
 specific algorithms, not on every learner for the class.
 
 \paragraph{Two descriptions of nonterminals.}
@@ -1906,12 +1910,13 @@ If \(|W|<2^n\), at the reset stage all of \(W\) is observed, but
 some missing test causes a false positive. This finite prefix
 extends to a complete text, disproving the proposed witness.
 
-In fact the counterexample to a proposed \(W\) needs at most four
-additional positive inputs: choose an uncovered test \(by\) first,
-include only \(e,ax\#z,gbhy\) along with \(W\setminus\{d\}\),
-then append \(d\). The argument uses only the chosen label and its
-valid derivation, and none of the four additions contains the
-missing test. This strengthens the witness lower bound without
+In fact at most three additional positives suffice: choose
+an uncovered test \(by\), include \(ax\#z,gbhy\) along with
+\(W\setminus\{d\}\), then append \(d\). Replace the common context
+\(f\) by \(f_x=(ax\#z,\eps)\), whose quotient is \(\{\eps\}\) since
+\(ax\#z\) has no proper extension in \(F_n\). The same datum
+exposes both \(c_x\) and \(f_x\). None of the three additions contains
+the missing test. This strengthens the witness lower bound without
 claiming an exponential simultaneous backlog after a small reset.
 
 For the final assertion use \(W=\emptyset\) and additionally present
@@ -2051,9 +2056,9 @@ producing ordinary CFGs, such that on \(F_n\) from
 Theorem~\ref{thm:qdl-short-orders} their minimum order-independent
 positive correctness witnesses differ exponentially.
 Unmodified \(\mathrm{Dual}_{1,1}\) requires at least \(2^n\) words.
-The folded residual learner has a witness of \(O(n)\) words of
-total length \(O(n^2)\). On such a witness batch the learner
-uses \(O(n^3)\) queries of length \(O(n)\), hence \(O(n^4)\)
+The folded residual learner has a witness of at most four words
+of total length \(O(n)\). When only those words have arrived it
+uses \(O(n^2)\) queries of length \(O(n)\), hence \(O(n^3)\)
 queried symbols.
 \end{theorem}
 \begin{proof}
@@ -2079,7 +2084,26 @@ most \(n-1\) copies of \(h\) before \(\$\) and exactly as many
 barred symbols after it. There are constantly many phases with
 one counter in \(\{0,\ldots,n\}\), so the state bound follows.
 
-Apply Lemma~\ref{lem:qdl-live-cover} to the codes and decode
+Moreover, any one positive word from each of the four groups
+\[
+ uh^n\$ A_n,\qquad vh^n\$ B_n,\qquad
+ wh^{n-1}\$ C_{n-1},\qquad g\{2,3\}h C_{n-1}
+\]
+provides a live state cover in the minimal DFA. In each paired
+branch the long tagged word visits all its input counts and all
+its tag countdown values. The exceptional \(A_0\) and \(B_0\)
+columns lead to the same residuals as the respective countdowns
+at zero, since only the final \(u\) or \(v\) is then possible.
+The direct \(a\) endings have the same final residual as the
+tagged endings. The longest \(w\)-tagged word visits all the
+initial \(h\) counts and barred countdowns, and any \(g\)-word
+visits all the \(g\)-specific phases. The three singleton words
+go immediately from the plain-mode state to the common terminal
+residual \(\{\eps\}\). Both mode states and the initial state
+are covered. These exhaust the live residuals, even when the
+particular binary or barred letters vary within a group.
+
+Apply Lemma~\ref{lem:qdl-live-cover} to these four codes and decode
 hypotheses and queries as above. The algorithm never receives
 \(n\), a target grammar, or extra examples. It applies uniformly
 to all languages with regular coded image. The common class
@@ -2095,6 +2119,60 @@ among these prefixes. Thus the input DFA has at least \(2^n\) states
 although the coded DFA has \(O(n)\). This observation explains the
 representation gap without attributing the quantitative lower bound
 to all possible residual or context learners.
+
+
+\begin{proposition}[Random-order separation]\label{prop:qdl-random-fold}
+Present the distinct words of \(F_n\) in a uniform random
+permutation, then extend to a positive text. For the folded learner,
+after the first \(t\) words the probability that it has not already
+reached permanent semantic correctness is at most
+\(4(15/16)^t\), whenever \(t\le |F_n|\).
+For \(\mathrm{Dual}_{1,1}\), for every fixed \(0<\eta<1\),
+the reset on \(d\) leaves at least \(2^{(1-\eta)n}\) further
+distinct positives necessary for correctness, with probability
+tending to one as \(n\) grows.
+\end{proposition}
+\begin{proof}
+The disjoint branches in the definition give \(|F_n|=8\cdot 2^n\),
+and each of the four live-cover groups has relative size at least
+\(1/16\). In sampling without replacement the probability of
+missing any one group in \(t\) draws is at most \((15/16)^t\).
+The first bound follows by the union bound and the live-cover
+argument. Through such a prefix the folded learner uses
+\(O((t+1)n^2)\) queries of length \(O(n)\).
+
+For the lower bound, generate the permutation by independent
+uniform priorities in \([0,1]\). Conditional on the priority
+\(\theta\) of \(d\), each index \(x\) has probability
+\(\theta^2(1-\theta)^2\) of having both its activation words
+\(ax\#z,gbhy\) earlier and both its test carriers
+\(ax\#by,uh^n\$x\#by\) later, with \(by=\overline{x^{\rm rev}}\).
+The four words are disjoint across indices. Thus the number
+\(Z\) of these indices is binomial with \(2^n\) trials and this
+conditional probability. At the compulsory reset on \(d\),
+every such index gives a false positive by the derivation with
+\(f_x\). Each survives until its test factor has been observed,
+despite any intervening resets, and a positive word can supply
+only one test. Therefore at least \(Z\) distinct subsequent
+positives are needed.
+
+For \(\delta_n=2^{-\eta n/4}\), except with probability
+\(2\delta_n\) the priority is in
+\([\delta_n,1-\delta_n]\). On this event the conditional mean
+is at least \(2^{(1-\eta/2)n}/4\) for large \(n\); half that
+mean exceeds \(2^{(1-\eta)n}\) eventually. The binomial
+lower-tail bound \(\Pr(Z<\mathbb{E}[Z\mid\theta]/2\mid\theta)
+\le\exp(-\mathbb{E}[Z\mid\theta]/8)\) gives the claim.
+The expected value of \(Z\) is also \(2^n/30\), by integrating
+the conditional probability against the uniform priority.
+\end{proof}
+
+For instance, \(t=O(\log n)\) suffices for the folded learner
+with probability tending to one. Both statements concern the
+same random text; they need no assumption of independence
+between the outcomes of the learners. The lower bound measures
+the remaining workload, not just the time until the rare
+trigger word happens to appear.
 
 \section{Open problems}\label{sec:open}
 
