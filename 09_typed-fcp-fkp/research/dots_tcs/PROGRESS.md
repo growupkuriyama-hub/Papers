@@ -1,5 +1,5 @@
 # Progress
 
-P1-ONE-RESET. Previous verified HEAD: `bb7d65d97e71d7880c059a746663dc20d9a10901`. Complete proof draft saved, not yet adversarially checked or novelty-cleared. Candidate transfer: old candidate pool can be refuted once; the first subsequent reset carries all of the seed, after which the sound exact seed grammar permanently prevents further resets. Derived polynomial minimum favorable prefix for short-word targets with small context SPP, fixed r,k. No manuscript edit.
+P1-P2-ROBUST. Previous verified HEAD: `0000773ed4c94c15f3765c6bb0773c1d0f2f5018`. Drafted the matching obstruction for the standard dual learner: favorable-order evidence polynomial, order-independent stabilization witness exponential, and a reset with a fixed universe can still require exponentially many distinct local tests. Languages have fixed alphabet, linear grammar, strong singleton-context presentation of quadratic total length, and linear maximum target word length. No manuscript edit. Still no P3 semantic or alternate-learner separation.
 
-Next concrete task: verify the proof's edge cases and compare Yoshinaka 2011/2012's algorithm and sample-size bounds, then try a P3 contrast or an order-independent witness theorem.
+Next: adversarially audit both drafts, test small n cases, and examine Clark–Yoshinaka's survey and Yoshinaka 2011/2012 for already-known quantitative variants. Then decide whether to incorporate any result into the draft.
