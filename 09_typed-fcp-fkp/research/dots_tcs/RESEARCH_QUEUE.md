@@ -50,3 +50,5 @@
 - Save the running exact DFA-product experiment, then adversarially recheck the single-activator grammar and decide integration into a shorter TCS structure. Constant-mass triggers and independent novelty confirmation remain open.
 
 - Check the constant-mass trigger proposal first, especially exact strong contexts and polynomial-mass folded covers. Then integrate the strongest validated result into a shorter TCS core and audit closest primary characteristic-sample work; do not declare GO before independent review.
+
+- Round 4 first operation: prove or refute the constant-mass gate; test the folded residual cover by finite exact equivalence.
