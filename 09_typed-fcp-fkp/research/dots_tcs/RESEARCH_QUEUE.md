@@ -42,3 +42,5 @@
 - Integrate the multi-trigger result and path-width lemma as subsidiary results and rebuild. Clarify that cached experiment-choice history need not be set-driven before correctness.
 
 - Build and verify revised PDF and metadata; independently review the definitions and remaining prior-art risk.
+
+- Separate a prospective short TCS core from legacy 09; verify nearer original sources including de la Higuera–Oncina–Vidal 1996, de la Higuera 1997 and later positive+MQ work. Attack the constant-mass trigger problem or prove an impossibility under an explicit reset model.

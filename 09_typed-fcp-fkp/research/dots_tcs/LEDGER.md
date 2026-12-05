@@ -95,3 +95,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 - R3-MULTI-EXPERIMENT CHECKED-FINITE, theorem CHECKED-LOCAL after separate symbolic check of D_i quotients, folded phase coverage, and compact-truncation limit. At alpha=0.4, eight deterministic five-group batches at each n=2..8 passed minimal trie residual coverage and exact encoded DFA-product equivalence with no trigger example.
 
 - R3-TEX-MULTI. English main.tex now includes the many-trigger extension and the live-SCC cover-width lemma. Replaced the inaccurate label set-driven by online for the cached experiment procedure. PDF at previous source until rebuild.
+
+- R3-SYNC. English 42-page manuscript and PDF match. Includes the nonvacuity correction, moving-pool transversal, uniform and near-uniform bounds, exponential family of interchangeable triggers, and live-cover width. REVISE: TCS positioning and independent nearest-work audit still required.

@@ -1,8 +1,8 @@
-# 09 — Quantitative Distributional Learning (研究改訂ブランチ)
+# 09 — Quantitative Distributional Learning（専用研究ブランチ）
 
-**Quantitative Distributional Learning: Evidence Size, Presentation Complexity, and Refutation Costs**
+**Quantitative Distributional Learning: Order-Robust Evidence and Exponential Separations**
 
-2026-12-05（専用研究ブランチ）: 同一の正例列・所属質問モデルで、標準Dualの順序非依存証拠は少なくとも 2^n 個、折り畳み残余学習器は4個で十分。一様ランダム提示でも指数分離。英文 [main.tex](main.tex) と [main.pdf](main.pdf)（38頁）が現行版。[研究報告](research/dots_tcs/REPORT.md)・[再開地点](research/dots_tcs/PROGRESS.md)。日本語版は旧稿。新規性の外部監査前で投稿用ではない。
+Round 3: 1更新の猶予を許しても標準Dualは少なくとも (2^n) 正例、折り畳み残余学習器は4正例。標準Dualの更新遅延の反例、動的候補集合に対する健全性の横断集合定理、一様・近一様の確率的分離、指数個のリセット誘発語を持つ変種を追加。英文 [main.tex](main.tex) と [main.pdf](main.pdf)（42頁）が同期済み。日本語版は旧稿でこの研究改訂を反映していない。[研究報告](research/dots_tcs/REPORT.md)・[再開地点](research/dots_tcs/PROGRESS.md)。TCS向けの研究版で未投稿、独立査読待ち。
 
 ---
 
