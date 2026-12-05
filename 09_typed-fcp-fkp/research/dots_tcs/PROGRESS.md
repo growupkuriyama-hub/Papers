@@ -1,7 +1,7 @@
 # Progress
 
-R3-RESET-LAG CHECKED-LOCAL and CHECKED-FINITE. Found an exact Algorithm 1 counterexample to the per-stage consistency assertion used in the wording of KY2017 Theorem 3: L={a,aaa}, inputs a then aaa. The unchanged algorithm can lack a strict order-independent correctness witness even for finite rank-one strong singleton-context languages. Eventual identification is repaired by the next-round guard, not invalidated.
+R3-C-PERSISTENCE CHECKED-LOCAL. Under the same uniform random permutation, the semantic errors from reset-exposed gates alone prevent permanent Dual correctness until at least 8*2^n minus O_p(2^(n/2)) distinct words, with an explicit mixed survival limit. Independently checked the near-uniform Poisson lower bound; it does not assume a small elapsed time at d.
 
-Previous HEAD: `658a67ff2a2bf34f4b2c6424da297206ad31f90f`. English TeX/PDF unchanged.
+Previous HEAD: `3f0039ff024ec743d813f47fbcd70e39e6cd8149`. English TeX/PDF unchanged.
 
-Next: Check witness nonvacuity specifically for F_n and use a one-step-grace robust witness to guarantee finite upper bounds without touching Algorithm 1. Independently verify the counterexample and characterize robust completeness separately from soundness.
+Next: Integrate the real reset-lag caveat, the nonvacuous grace theorem, the exact rank-one soundness characterization, and both probability improvements in English TeX. Keep resources separate and build PDF.

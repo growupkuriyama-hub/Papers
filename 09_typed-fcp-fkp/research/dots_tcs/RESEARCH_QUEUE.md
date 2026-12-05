@@ -24,3 +24,5 @@
 - Attack the reset characterization against the exact KY2017 definition, construct a rank-two cooperative blocking counterexample, and check the exact late-tail distribution under uniform presentation.
 
 - Check witness nonvacuity specifically for F_n and use a one-step-grace robust witness to guarantee finite upper bounds without touching Algorithm 1. Independently verify the counterexample and characterize robust completeness separately from soundness.
+
+- Integrate the real reset-lag caveat, the nonvacuous grace theorem, the exact rank-one soundness characterization, and both probability improvements in English TeX. Keep resources separate and build PDF.
