@@ -47,3 +47,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | LIT-T87 | PRIMARY-CHECK | [Takada precursor](literature/Takada1987.md); regular control-set reduction is known. |
 
 | LIT-Y15 | PRIMARY-CHECK | [Original Algorithms 4/5 and Lemmas 9/10](literature/Yoshinaka2015.md); favorable strategy prior; 2015 fixed-start transfer candidate. |
+
+| LIT-KY21 | PRIMARY-CHECK | [KY2021](literature/KY2021.md) Alg. 1 lower bound transfers for m=1 without denying its per-stage polynomial MQ estimate. |

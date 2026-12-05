@@ -1,3 +1,3 @@
 # Progress
 
-R2-LIT-Y15. Previous verified HEAD: `deaa6ade7b4dc7015ff9922d125122cfb3dbe27f`. Original Yoshinaka 2015 §§6.2–6.5 audited. Earlier proofs already discuss polynomial favorable evidence in terms of candidate pools. The lower witness obstruction also transfers to the explicit rank-one string specialization of 2015 Algorithm 4 via the identity unit rule; draft is in the source note. Next: execute independent finite tests of the folded learner and integrate A, sparse C, and careful attributions.
+R2-LIT-KY21. Previous verified HEAD: `a48d07c8e5662ba54b442d7717d1e96e09584229`. Audited Algorithm 1, Proposition 2, Theorem 3 in the original 2021 paper. The short-word lower path also persists when negative literals are allowed with m=1; recorded precise parameter scope. Next primary check: exact fixed-start and guard syntax of the original 2023 algorithm.
