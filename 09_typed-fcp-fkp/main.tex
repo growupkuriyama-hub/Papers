@@ -1991,18 +1991,28 @@ semantic correctness in every text once the entire set is observed.
 On a batch of \(m\) positive words of maximum length \(B\), the
 number of membership queries, their total length, and the running
 time are polynomial in \(m,B+1,q\); the maximum query length is
-\(O(B+q+1)\).
+\(O(B+q+1)\). With a fixed alphabet and caching, the number of
+distinct queries through any prefix with \(m\) distinct positives
+of maximum length \(B\) is \(O(m(B+1)(q+1))\).
 \end{lemma}
 \begin{proof}
-Let \(P\) be all prefixes of the batch, and initialize \(E\) with
-all suffixes. Assume the batch is nonempty; otherwise output the
-empty language. For \(u\in P\cup P\Gamma\), query the row
-\((\mathbf{1}_{ue\in K})_{e\in E}\). If equal rows on \(p,p'\in P\)
-have different one-letter successor rows on \(pa,p'a\), append the
-column \(ae\) for an experiment \(e\in E\) that distinguishes
-the successors. Each new column splits an existing class on \(P\)
-and cannot separate access words to the same true DFA state.
-There are at most \(q-1\) such refinements. The output states are
+Maintain the set \(P\) of prefixes of observed words and an
+experiment set \(E\), initially containing only the empty word.
+Output the empty language before the first positive input. For
+\(u\in P\cup P\Gamma\), query the row
+\((\mathbf{1}_{ue\in K})_{e\in E}\). When a row of \(p\in P\)
+is all zero, choose a suffix completing \(p\) in an observed word
+and add that suffix to \(E\). When equal rows on \(p,p'\in P\)
+have different one-letter successor rows on \(pa,p'a\), append
+\(ae\) for an existing experiment \(e\) distinguishing the
+successors. Repeat both tests until neither applies.
+A new column strictly splits the partition of \(P\) augmented by
+one artificial all-zero row: the completion separates a live
+row from that row, while \(ae\) separates \(p\) from \(p'\).
+Growing \(P\) never decreases the number of classes, and actual
+equal true states are never split. There are at most \(q+1\)
+classes including the artificial zero row, so at most \(q\) new
+columns are ever introduced throughout the text. The output states are
 the rows of \(P\), with a rejecting sink for successor rows not
 represented in \(P\). Consistency ensures each transition is
 well defined. Start at the row of the empty word and test acceptance
@@ -2011,8 +2021,7 @@ in the empty-suffix column.
 For each reachable live true state choose an access path and an
 accepting continuation. Their concatenations form a positive
 witness set. Every batch containing this set reaches every live
-state in \(P\). Also every row in \(P\) is nonzero, since its
-completion in some batch word is a suffix experiment. The dead
+state in \(P\). Also every row in \(P\) is nonzero by construction. The dead
 true state, if any, has the zero row. By induction over the input
 letters, the conjecture tracks the row of the true state as long
 as it is live, and enters the sink exactly when it enters a dead
@@ -2021,13 +2030,16 @@ in every batch containing the set. These concatenations can be
 chosen with length at most \(2q-2\) in the coded alphabet, since
 both paths lie entirely in live states and can be taken simple.
 
-There are at most \(1+m(B+1)\) initial prefixes or suffixes, and
-each new column adds one letter to an existing column. This bounds
-the queried table, lengths, and elementary consistency operations
-as claimed. Re-run on new data, retaining the language on a repeated
-batch. This bounds the cost relative to data actually processed,
-not the aggregate cost before a witness finally appears in an
-arbitrarily long text.
+There are at most \(1+m(B+1)\) prefixes and at most \(q+1\)
+experiments. New completions have length at most \(B\); other
+new columns add one letter to an existing experiment, so their
+length is at most \(B+q\). Since \(P,E\) only grow, caching
+means that every query through the current prefix appears in
+its current enlarged table. Row comparisons, closure into a
+rejecting sink and hypothesis construction take polynomial
+time in the table size and word lengths. This bounds cost
+relative to data actually processed, not by witness cardinality
+alone before the witness arrives in an arbitrarily long text.
 \end{proof}
 
 \begin{theorem}[Equal-access exponential separation]\label{thm:qdl-matched-fold}
@@ -2040,8 +2052,9 @@ Theorem~\ref{thm:qdl-short-orders} their minimum order-independent
 positive correctness witnesses differ exponentially.
 Unmodified \(\mathrm{Dual}_{1,1}\) requires at least \(2^n\) words.
 The folded residual learner has a witness of \(O(n)\) words of
-total length \(O(n^2)\), and processing that witness batch uses
-polynomially many queries of length \(O(n)\).
+total length \(O(n^2)\). On such a witness batch the learner
+uses \(O(n^3)\) queries of length \(O(n)\), hence \(O(n^4)\)
+queried symbols.
 \end{theorem}
 \begin{proof}
 The lower bound and presentation are given by
