@@ -93,3 +93,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 - R3-C-MULTI-RESET DRAFT. Replaced the unique trigger word by R=2^floor(alpha*n) interchangeable triggers for any fixed 0<alpha<1/2. A new dense branch independently exposes their folded residual chain, so the folded learner waits for no trigger. The first trigger appears at sublinear rank while the actual Dual gate errors still persist to within O_p(R*sqrt(2^n)) of exhaustion.
 
 - R3-MULTI-EXPERIMENT CHECKED-FINITE, theorem CHECKED-LOCAL after separate symbolic check of D_i quotients, folded phase coverage, and compact-truncation limit. At alpha=0.4, eight deterministic five-group batches at each n=2..8 passed minimal trie residual coverage and exact encoded DFA-product equivalence with no trigger example.
+
+- R3-TEX-MULTI. English main.tex now includes the many-trigger extension and the live-SCC cover-width lemma. Replaced the inaccurate label set-driven by online for the cached experiment procedure. PDF at previous source until rebuild.

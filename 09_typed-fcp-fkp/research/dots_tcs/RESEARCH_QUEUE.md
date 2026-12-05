@@ -40,3 +40,5 @@
 - Attack the enlarged target's strong contexts and residual coverage, run finite exact product checks, and integrate the multi-trigger theorem only after validation. A trigger set of constant mass remains open; first-o(poly) reset candidate count is a real barrier.
 
 - Integrate the multi-trigger result and path-width lemma as subsidiary results and rebuild. Clarify that cached experiment-choice history need not be set-driven before correctness.
+
+- Build and verify revised PDF and metadata; independently review the definitions and remaining prior-art risk.

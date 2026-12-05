@@ -1862,7 +1862,7 @@ any repetitions, uses at most
 \]
 positive inputs. Once the grammar is exact and its pool has no
 surviving invalid candidates, later positive words cause neither a
-reset nor any change in its tests.
+reset nor any change in which items pass its tests.
 \end{proof}
 
 If a reduced CFG of rank at most \(r\) has a sound \(k\)-context
@@ -2073,7 +2073,7 @@ an ordinary CFG whose size is linear in the code DFA size for a fixed
 alphabet.
 
 \begin{lemma}[Positive live cover]\label{lem:qdl-live-cover}
-There is a single set-driven learner for all nonempty regular
+There is a single online learner for all nonempty regular
 languages \(K\) on a fixed alphabet \(\Gamma\) with the following
 properties. If the minimal DFA of \(K\) has \(q\) reachable live
 states, some positive set of at most \(q\) words guarantees permanent
@@ -2131,6 +2131,26 @@ time in the table size and word lengths. This bounds cost
 relative to data actually processed, not by witness cardinality
 alone before the witness arrives in an arbitrarily long text.
 \end{proof}
+
+
+\paragraph{Minimum live cover size.}
+In the minimal DFA of a nonempty regular code language, delete the
+dead state if present and order the live strongly connected
+components by reachability. The least number of accepting paths
+covering the live states equals the width of this poset.
+Any path meets a chain of components. Conversely, partition the
+components into a minimum number of chains by Dilworth's theorem.
+For each chain, use a path from the start to its first component,
+routes successively visiting its components, and an accepting
+continuation. Within each visited component, take detours to visit
+all its states before leaving it. This gives the desired accepted
+words. For the raw output of the table, a live cover is also
+necessary: fewer than $q$ observed live residuals give fewer than
+$q$ possible live hypothesis states. After decoding this necessity
+need not hold, because the decoder intersects the hypothesis with
+the canonical domain before translation. Width is therefore an
+upper bound on the number of positives needed for decoded
+correctness, not a general lower bound.
 
 \begin{theorem}[Equal-access exponential separation]\label{thm:qdl-matched-fold}
 Consider the class of languages having a rank-one strong
@@ -2331,6 +2351,86 @@ Each such surviving gate requires a different later
 positive. This is a bound in distinct positives, not a
 claim about the number of duplicate arrivals.
 \end{proof}
+
+
+\begin{proposition}[Many interchangeable triggers]\label{prop:qdl-many-triggers}
+Fix $0<\alpha<1/2$, let $N=2^n$ and $R=2^{\lfloor\alpha n\rfloor}$.
+There is a variant with $R$ trigger words. The folded learner
+has a five-word robust witness avoiding all triggers, and on a
+uniform random permutation has failure probability at most
+$5(19/20)^t$ by step $t$. The first trigger occurs at rank
+$O_{\mathbb P}(N/R)$; nonetheless Dual has
+$\Omega(N/(R^2(\log n)^2))$ additional distinct positives
+necessary with probability $1-o(1)$ and cannot be correct
+before all but $O_{\mathbb P}(R\sqrt N)$ target words have arrived.
+The one-update-grace lower bound remains $N$.
+\end{proposition}
+\begin{proof}
+Put $m=\lfloor\alpha n\rfloor$. Replace $d$ by $dC_m$ and add
+$J=j\{0,1\}^{n-m}C_m$, for one fresh letter $j$. Both learners
+use this same fixed alphabet and folding. A rank-one strong
+presentation uses $S\to dC_m\mid jD_{n-m}$ where
+$D_i\to0D_{i-1}\mid1D_{i-1}$ and $D_0=C_m$.
+The context $(j0^{n-m-i},\eps)$ gives precisely $D_i$;
+$C_m$ retains its former prefix context since $m<n$.
+No new word supplies a full barred test. The old activation
+words and the two test carriers for each index are unchanged,
+as are the quotients at $c_x$ and $f_x$. The first word of
+$dC_m$ obliges a reset. For the adversarial lower bound,
+present all nontrigger positives of a proposed inadequate
+witness and the two activation words for an uncovered test.
+Present a first trigger, then the remaining trigger words in
+the witness. No added trigger supplies the missing factor,
+and the active false derivation survives. One more repeated
+datum also preserves it, as required by the grace definition.
+
+For the folded upper bound, the original four groups cover all
+original residuals apart from the change to the plain-mode root,
+which they still visit. The $d$ branch now has a plain barred
+countdown of length $m$. A word from $J$ visits the new binary
+phase of the $j$ branch and then this same barred countdown.
+Any one word from each of the five groups therefore covers all
+live states, without a trigger. Total size is $9N+R-1$,
+maximum word length is $3n+3$, and each group accounts for
+at least $1/20$ of the distinct positives. The same proof as
+in Proposition~\ref{prop:qdl-random-fold} gives the upper bound.
+
+For the lower bounds let $\theta$ be the minimum among the
+$R$ trigger priorities, independent of all gate priorities.
+Then $R\theta$ converges in law to a rate-one exponential.
+A deterministic cutoff $s/R$ has $O_{\mathbb P}(N/R)$
+priorities below it for each fixed $s$, implying the rank
+bound. With probability $1-o(1)$, $\theta$ is in
+$[1/(R\log n),\log n/R]$. The conditional gate mean at
+the reset is $N\theta^2(1-\theta)^2$; the multiplicative
+lower-tail estimate thus gives the stated exponential workload.
+Before the first trigger, no generated word has the letter $d$.
+
+For late persistence use the same obstruction priority $B_n$
+as in Proposition~\ref{prop:qdl-late}, now with this $\theta$.
+At cutoff $q=1-sR/\sqrt N$ its conditional distribution is
+still $\mathbf 1_{\theta\le q}(1-\theta^2(1-q)^2)^N$.
+On bounded intervals for $v=R\theta$, its factor converges
+uniformly to $\exp(-s^2v^2)$, while the density of $v$
+converges to $\exp(-v)$. The omitted tail above any fixed $K$
+has probability at most $\exp(-K)$. Consequently
+\[
+ \lim_{n\to\infty}\Pr\{(\sqrt N/R)(1-B_n)\ge s\}
+   =\int_0^\infty \exp(-s^2 v^2-v)\,dv .
+\]
+This tail decays to zero as $s\to\infty$. Counting priorities
+above the deterministic cutoff as in
+Proposition~\ref{prop:qdl-late} bounds the rank deficit by
+$O_{\mathbb P}(R\sqrt N)$.
+\end{proof}
+
+This removes a unique trigger word and shortens the wait
+until a reset without removing the marked trigger mechanism.
+For this two-activation-word construction, if $R$ is of
+order $\sqrt N$ or larger, the conditional mean of gates at
+that reset is at most $N\theta^2=O_{\mathbb P}(1)$. The
+construction therefore does not supply an extension to a
+trigger set of constant relative mass.
 
 \section{Open problems}\label{sec:open}
 

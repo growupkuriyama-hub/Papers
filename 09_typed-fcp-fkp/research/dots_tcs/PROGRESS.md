@@ -1,7 +1,7 @@
 # Progress
 
-R3-MULTI-EXPERIMENT CHECKED-FINITE, theorem CHECKED-LOCAL after separate symbolic check of D_i quotients, folded phase coverage, and compact-truncation limit. At alpha=0.4, eight deterministic five-group batches at each n=2..8 passed minimal trie residual coverage and exact encoded DFA-product equivalence with no trigger example.
+R3-TEX-MULTI. English main.tex now includes the many-trigger extension and the live-SCC cover-width lemma. Replaced the inaccurate label set-driven by online for the cached experiment procedure. PDF at previous source until rebuild.
 
-Previous HEAD: `2cf343f4b79305ad72235f57893773aa502bca68`. English 40-page TeX/PDF synchronized; multi-trigger theorem still outside the PDF.
+Previous HEAD: `1ee8cbe1ac2c0d03142753b2bc98e2d553a27f1f`.
 
-Next: Integrate the multi-trigger result and path-width lemma as subsidiary results and rebuild. Clarify that cached experiment-choice history need not be set-driven before correctness.
+Next: Build and verify revised PDF and metadata; independently review the definitions and remaining prior-art risk.
