@@ -1,5 +1,5 @@
 # Progress
 
-S4-integration. Previous verified HEAD: `45f6e2c05d188c8f089b3de3e9f2572f0a767ae4`. Added a self-contained favorable-order transfer and semantic short-word separation to main.tex; updated abstract and PAPER.yaml. Proofs internally checked, local subclaims checked for n=2..8. No claim of external priority or TCS readiness. See [report](REPORT.md).
+S5-Y2012. Previous verified HEAD: `2e8ed62f9996590b46987d4cc63979c223d78e9f`. Original Yoshinaka 2012 already has polynomial fixed-pool refutation (Lemma 5) and small seeds (§5.2). Main.tex now gives precise attribution and limits novelty to the explicit quantifier comparison and the semantic lower construction, with priority still open. Reject single-start-only P3 fix. First compilation of pre-attribution draft succeeded (33 pages); rebuild the current source before updating main.pdf.
 
-Next concrete operation: compare the reset/candidate arguments with Yoshinaka 2011/2012 in full text, identify alternate learners under the same access, then run the LaTeX build if tools are available. Keep old PDFs and Japanese text labeled as older unless actually rebuilt.
+Next concrete operation: build this TeX, verify artifact/source hashes, and save PDF. Then directly compare Yoshinaka 2011 for any semantic cardinality lower bound and search later citations.

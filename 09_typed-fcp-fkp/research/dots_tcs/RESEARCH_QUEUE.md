@@ -1,10 +1,10 @@
 # Queue
 
 - [x] Stage 0: confirm first remote checkpoint and audit cor:qdl-rec-profile, cor:qdl-primal-profile, prop:qdl-terminating.
-- [x] CEH2010 and KY2017 Algorithm 1 primary-source comparisons.
+- [x] CEH2010, KY2017 Algorithm 1 and Yoshinaka 2012 primary comparisons.
 - [ ] Stage 1: compare #1 and nearest primary sources; checkpoint each comparison.
-- [x] Stage 2: P1/P2 transfer, basis and semantic separation, finite and internal proof checks.
-- [ ] Stage 2: P3 under matched access remains open.
+- [x] Stage 2: P1/P2 results; fixed distinguished start alone rejected for P3.
+- [ ] Stage 2: find a genuinely different matched-access P3 learner.
 - [ ] Stage 3: concentrate on strongest mathematically justified candidate.
-- [x] Stage 4: integrate internally checked section, revise abstract, mark pending checks.
-- [ ] Stage 5–6: external novelty comparison, compilation and readiness reassessment.
+- [x] Stage 4: integrate proofs and attribute the fixed-pool argument to its precursor.
+- [ ] Stage 5–6: compile latest source, continue 2011 and later source audit.
