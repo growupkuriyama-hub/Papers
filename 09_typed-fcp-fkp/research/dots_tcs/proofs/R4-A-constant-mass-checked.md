@@ -6,7 +6,7 @@ Let `n>=2`, `N=2^n`. Write `by=bar(reverse(x))`, where `x in {0,1}^n`, `b` is it
 3. d P_n h^k e (nN, 1<=k<=n);
 4. p P_n (N);
 5. {2,3} h {2,3}^{n-1} h^k e (nN).
-Then M=(2n+3)N, maximal word length 3n+5, one fixed alphabet.
+Then M=(2n+3)N, maximal word length 3n+4, one fixed alphabet.
 
 **Presentation.** Rank one: A_0->#, A_i->0A_(i-1)2 | 1A_(i-1)3; P_1->0#2h | 1#3h, P_i->0P_(i-1)2 | 1P_(i-1)3; barred C_0->epsilon and C_i->2C_(i-1) | 3C_(i-1). Start alternatives are uA_n, dA_n, pP_n, dP_n h^k e and b h C_(n-1) h^k e for b in {2,3}. With start named by empty context, exact singleton quotients for A_i and P_i have contexts (u0^(n-i),2^(n-i)) and (p0^(n-i),2^(n-i)), respectively. For C_i use (2h2^(n-1-i),h^n e): the prescribed right string forces k=n, and the prescribed left prefix consumes exactly n-1-i barred letters after 2h. These contexts exhaust their own tags without interference. O(n) productions, total length and all presenting contexts O(n^2).
 

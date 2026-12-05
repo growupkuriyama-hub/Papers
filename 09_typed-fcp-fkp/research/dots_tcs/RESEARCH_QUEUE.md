@@ -54,3 +54,5 @@
 - Round 4 first operation: prove or refute the constant-mass gate; test the folded residual cover by finite exact equivalence.
 
 - Run exact coded DFA equivalence and literal Dual gates on the five-branch family; prove the rank-r cooperative obstruction theorem and the compressed reachability certificate. Then refactor the TCS main text.
+
+- Finish exact small-n dense experiments, then refactor the core. Develop lower-bound complexity or structural compression rather than calling the finite state criterion itself a flagship.
