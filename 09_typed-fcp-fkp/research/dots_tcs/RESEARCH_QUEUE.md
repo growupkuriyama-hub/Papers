@@ -32,3 +32,5 @@
 - Checkpoint literal small-n Dual run, then audit original characteristic-sample work and the four-group proof. Seek controls/generalizations not requiring a singleton trigger.
 
 - Prove the representation-dependent path-cover width theorem for the uniform residual learner; then check the primary characteristic-sample literature and audit upper/lower resources.
+
+- Audit whether rank-one transversal is genuinely distinct from prior teaching/witness work. Look at the four cover groups, and seek a frequent-reset construction that does not rely on rare markers.

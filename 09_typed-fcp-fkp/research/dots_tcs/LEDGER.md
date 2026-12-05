@@ -85,3 +85,5 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 - R3-PDF. Built and synchronized the 40-page English PDF with the R3 TeX. Source blob 1a27090922f488d6b9b4ac25bc04e86ce3822604; PDF blob 73687c83265b26513c931db1a03ee58f6daf3e11. REVISE; original-source priority review and adversarial recheck remain open.
 
 - R3-DUAL-EXPERIMENT CHECKED-FINITE. Literal rank-one KY2017 candidate generation, finite-factor pruning, old-grammar reset guard, and exact single-word recognizer reproduce the lag example and all 4+8 sparse gates for n=2,3. A rank-two genuine candidate has a split refutation surviving either carrier alone but failing when both are observed.
+
+- R3-B-PATH-WIDTH CHECKED-LOCAL. The minimum live-state-cover size for any regular code equals width of the live-SCC reachability poset (all lengths unrestricted), giving a representation-dependent witness upper bound. It is exact for raw-table equality, not in general after decoding: a canonical-domain mask can make a fewer-state erroneous code hypothesis exactly right on decoded inputs.
