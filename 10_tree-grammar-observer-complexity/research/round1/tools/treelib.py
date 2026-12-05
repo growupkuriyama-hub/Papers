@@ -324,3 +324,19 @@ def lang_equal_with_reference(H_starts, H_rules, ref_rules, ref_start, alphabet)
         if inH != inR:
             return False, S
     return True, None
+
+
+def max_tree_size(rules, start):
+    """Exact maximum size of a tree in L(start) for a grammar whose reachable
+    productive part is acyclic (finite language); raises if cyclic."""
+    du, _ = untyped_min_sizes(rules)
+    R = [(x, f, ch) for x, f, ch in rules if x in du and all(c in du for c in ch)]
+    memo, onstack = {}, set()
+    def mx(X):
+        if X in memo: return memo[X]
+        if X in onstack: raise ValueError('cyclic: infinite language')
+        onstack.add(X)
+        best = max(1 + sum(mx(c) for c in ch) for x, f, ch in R if x == X)
+        onstack.discard(X); memo[X] = best
+        return best
+    return mx(start)

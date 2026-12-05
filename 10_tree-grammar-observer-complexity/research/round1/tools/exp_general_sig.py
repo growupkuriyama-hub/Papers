@@ -58,6 +58,10 @@ def construct(sig, alg, n):
         return node(u, node(M(1), v))
     # 4. tall level-0 tree beta_J
     H = max(height(t) for t in list(kappa.values()) + list(fixed.values()))
+    # also ground subterms of the gadget templates (here only markers and fixed args occur)
+    for tm in (Gamma(('#',), ('#',)),):
+        for t in subtrees(tm):
+            if '#' not in str(t): H = max(H, height(t))
     beta = M(1)
     while height(beta) <= H: beta = Gamma(beta, beta)
     pool = set()
@@ -93,8 +97,7 @@ def check(sig, alg, name, nmax=2, nth=7):
         # enumerate exactly: language finite; bound by size of rare tree
         du, _ = untyped_min_sizes(R)
         bound = 0
-        dt, rep = typed_min_sizes(R, alg)
-        big = max(s for (X, p), s in dt.items() if X == S)
+        big = max_tree_size(R, S)
         L = enumerate_lang(R, S, big)
         assert is_finite_lang({S}, [(x, ff, tuple(c)) for x, ff, c in R])
         assert max(size(t) for t in L) <= big

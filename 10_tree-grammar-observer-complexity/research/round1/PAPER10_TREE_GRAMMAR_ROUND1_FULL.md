@@ -1,8 +1,8 @@
-# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1e 更新)
+# PAPER10 TREE GRAMMAR — ROUND 1 FULL (2026-12-05, Round 1f 更新)
 
 統合版。研究ノート全文（00–09, THEOREM_LEDGER, VERIFICATION）、改訂原稿 main.tex の全 LaTeX ソース、実験出力。
 
-- main 履歴: 5650967 → 451fb66 → 5008aa0 → 642f6fd → 81f7368/9a1b060 → Round 1e（本ファイルを含むコミット）
+- main 履歴: 5650967 → … → ba73198（1e）→ Round 1f（本ファイルを含むコミット）
 - 実験コード: research/round1/tools/
 
 
@@ -61,6 +61,10 @@
 
 ## 2026-12-05 23:05 JST — 文献確認
 - 役割補題は 0-可逆木オートマトン（Sakakibara 1992; López–Sempere–García 2004）の既知の性質に当たると判断。本文 Remark 5.12 で帰属し priority claim から除外。番号が 1 つずれた（Thm 5.13/5.15, Cor 5.14/5.16）。
+
+## 2026-12-05 23:30 JST — Round 1f 完了
+- §5.5（Def 5.17, Thm 5.18, Cor 5.19）を本文に追加。Open 7.1 を「P を持たない ⇒ conjunctive context?」に更新。19 頁、警告なし。
+- 検査コードの列挙上限の不具合を修正し Round 1e の結果を厳密に再確認（07）。
 
 ---
 
@@ -374,6 +378,14 @@ L_n^- ∉ 𝒞_{h_⊕}（n ≥ 2）：t = b_{n−1}、u = g^{n−1}(a)、h_⊕(t
 - 底を β_J（β_0 = μ_1、β_{s+1} = Γ(β_s,β_s)、全 marker・固定引数より高い）にし、基底項の部分項集合 Q の各要素に単一規則の非終端 K_s。非 K 非終端の木は β_J を真部分項に持つので Q と交わらず (D) が成立。(R) は基本族と同じ（μ_0 ≠ μ_1、β_J ≠ μ_0 は値が違うため）。
 - 帰結：任意の署名で、2 元 observer（全射）について affine ⇔ 代表長多項式 ⇔ 学習データ多項式（学習者一般）。
 
+
+## Round 1f（2026-12-05 23:30 JST）：conjunctive context（本文 §5.5）
+- 定義：2 文脈 Γ と ∅≠R⊊B で、h_Γ(p,p') ∈ R ⇔ p ∈ R かつ p' ∈ R。
+- 根での分岐：Γ の二つの穴の最小共通祖先 σ で Γ = c[Γ_σ]。Δ(u,v) = Γ_σ[c[u],c[v]]、R' = h_c^{-1}(R)∩B。(Δ,R') も conjunctive で、穴は根の異なる子にある。
+- ガジェット：Γ* = Δ、Π(u) = Δ(ρ, Δ(u,κ))（h(ρ)∈R', h(κ)∉R'）。A_m の二規則は根記号 g が同じだが、第 i 引数（c_i[c[A]] と c_i[c[ρ]]）と第 j 引数（c_j[c[A]] と c_j[c[Δ(A,κ)]]）の 2 箇所で異なる → (R)。
+- テンプレートの部分項ごとに非終端（変数 A_m は共有）→ (D)。β_J はテンプレートの全基底部分項より高くする。
+- 帰結：2 元では非 affine ⇔ conjunctive（Cor 5.19(1)）。半束演算、Z_3 乗法（R={1,2}）、鎖 min など。
+
 ---
 
 <!-- file: research/round1/06_ALGEBRAIC_BOUNDARY_AND_SIGMA.md -->
@@ -452,6 +464,11 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | E9 | 役割補題（Lem 5.11） | (D),(R) を満たすランダム非巡回 RTG 723 個、全て型なし代入可能 | 反例なし |
 | E10 | Thm 5.13 の 8 族 | 全 8 非 affine 演算：(D),(R)、L(G_n) と L^- の代入可能性（n≤4 全列挙、各 \|L\|=1806）、稀値木が唯一でサイズ 2^{n+2}−3、θ≤8n（n≤10） | ✔ |
 | E11 | Thm 5.15 一般構成 | 手選び 4 署名（MAJ3+NOT、葉1つ+const0+NAND、OR+NOT、三項 x∧¬y⊕z）で n≤3、ランダムな全射・非 affine 2 元代数 230 個（arity ≤3）で n≤2：(D),(R)、唯一の稀値木、代入可能性（L と L^-）、θ の線形増加、τ の倍増 | ✔ |
+
+## Round 1f（2026-12-05 23:30 JST）
+**検査コードの不具合と修正（記録）**：Round 1e の exp_general_sig.py は有限言語の列挙上限に「開始非終端の型付き最小サイズの最大値」を使っており、言語の最大木サイズではなかった（列挙が切り詰められうる。直後の「最大サイズ ≤ 上限」の assert は空虚）。exp_conjunctive.py の開発中にランダム例 rand44 で偽の「代入可能でない」が出て発覚。treelib.max_tree_size（非巡回文法の厳密な最大サイズ）を追加し、両スクリプトを厳密な上限で再実行。**Round 1e の結果（手選び 4 署名 n≤3、ランダム 230 代数 n≤2）は厳密列挙でもすべて成立**。{a,b,f} の族（exp_dichotomy: 上限 2^{n+3} > 最大木 2^{n+2}−3 を確認）と exp_marker / exp_learning（定義から直接列挙）は影響なし。
+同時に、Theorem 5.18 の一般構成で β_J を「テンプレートの全ての基底部分項」より高くする必要があることを確認（c-パスで κ が包まれると複合基底項が現れる）。本文の条件はそのように記述。2 元の Theorem 5.15 ではテンプレートの基底部分項は marker と固定引数だけなので記述どおりでよい。
+| E12 | Thm 5.18（conjunctive context） | 手選び 5 例（Z3 乗法 R={1,2}、鎖 min R={2}, {1,2}、根で分岐しない g(f(x,y))、定数引数つき三項）n≤2、θ/τ n≤6；ランダム 3 元代数 556 個中、8 個の小さな候補文脈で conjunctive context が見つかった 105 個すべてで n≤2：(D),(R)、唯一の R' 値の木、代入可能性（L, L^-）、θ 線形、稀値最小木の倍増 | ✔ |
 
 ---
 
@@ -538,6 +555,13 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 ### 追記（文献確認後）
 - 役割補題は Sakakibara (1992) / López–Sempere–García (2004) の 0-可逆木オートマトンの文脈性として本質的に既知と判断し、本文で帰属（Remark 5.12）。独立性の評価を 13 → 12 に下げ、実績 74。新規性の核心は「0-可逆な、小さく薄い文法族で固定 observer の稀値を指数的に強制する構成」と 2 元の完全分類。
 
+
+## Round 1f 後の再評価（2026-12-05 23:30 JST）
+- 3 元以上への第一歩：conjunctive context（Def 5.17）があれば学習者一般の指数下界（Thm 5.18）。2 元の分類はその特殊例（Cor 5.19）。Open Problem 7.1 は「P を持たない有限代数は必ず conjunctive context を持つか」という一つの代数的な問いに集約された。
+- 判定 GO（外部査読前）。実績 76（一般性・深さ 16→17、定量的貢献 13→14、独立性 12、正しさ 26、再現性 7）。潜在 75、継続 72。
+- 検査コードの不具合（列挙上限）を発見・修正し、過去の結果を再確認した（07 に記録）。
+- 次の急所：(1) Open 7.1（反例候補：変数の反復を含む群多項式、例えば非冪零群の交換子）、(2) LSG04 Theorem 3.4 の原典確認。
+
 ---
 
 <!-- file: research/round1/THEOREM_LEDGER.md -->
@@ -609,6 +633,14 @@ Theorem C は unary 記号 g（g^𝒜 ≡ 0）でレベルを短く埋めてい�
 | O1''' | 3 元以上で P ⇔ データ多項式か | open | — | — | ? | Open 7.1 |
 
 本文番号（Round 1e 最終）：Lemma 5.11（役割補題）、Remark 5.12（0-可逆性との関係）、Theorem 5.13 / Corollary 5.14（{a,b,f}）、Theorem 5.15 / Corollary 5.16（任意署名）。
+
+## Round 1f 追記（2026-12-05 23:30 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| CC | Def 5.17 conjunctive context (Γ, R)：h_Γ(p,p') ∈ R ⇔ p,p' ∈ R | 定義 | Def 5.17 | — | — | ✔ |
+| CCT | **Theorem 5.18**：任意の有限 observer で conjunctive context があれば、O(n) 規則・θ=O(n) の族で τ ≥ 2^n、学習者一般に 2^n 以上のデータ | proved | Thm 5.18 | exp_conjunctive | P | ✔ |
+| CCC | **Corollary 5.19**：(1) 2 元では conjunctive context ⇔ 非 affine、(2) 半束演算は conjunctive、(3) 線形群 observer か conjunctive context を持つ observer では代表長多項式 ⇔ データ多項式 | proved | Cor 5.19 | — | P | ✔ |
+| O7.1 | P を持たない有限代数は必ず conjunctive context を持つか | open（予想としては述べない） | — | — | ? | Open 7.1 |
 
 ---
 
@@ -709,7 +741,10 @@ two-element observers on an arbitrary signature we obtain a complete
 dichotomy: typed representatives are polynomial, and characteristic data are
 polynomial for some (equivalently, for our) learner, iff all operations are
 affine over $\mathbb Z_2$; otherwise every learner needs exponentially large
-data on targets with compact grammars of linear thickness. The lower bounds come from
+data on targets with compact grammars of linear thickness. More
+generally, every finite observer with a \emph{conjunctive context} (a
+two-hole context whose value lies in a set $R$ iff both arguments do) forces
+exponential data for every learner. The lower bounds come from
 bottom-up deterministic grammars satisfying a backward condition on rules
 (a role lemma), which makes the target languages substitutable outright.
 \end{abstract}
@@ -804,6 +839,9 @@ linear group observer (e.g.\ affine) &
 $\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$ (Theorem~\ref{thm:A}); $\mu$ is
 needed (Proposition~\ref{prop:tight}) &
 $O(\nrm G^3(\theta+1))$ (Corollary~\ref{cor:linear})\\
+any algebra with a conjunctive context (Definition~\ref{def:conj}) &
+$\ge2^n$ for compact thin presentations (Theorem~\ref{thm:conj}) &
+$\ge2^n$ for every learner (Theorem~\ref{thm:conj})\\
 two elements, all operations affine &
 polynomial (Theorem~\ref{thm:D}) &
 polynomial (Corollary~\ref{cor:linear}, Theorem~\ref{thm:general})\\
@@ -1856,6 +1894,122 @@ constants. If $h$ is not onto, only one value is realized, typed
 representatives are untyped ones, and (ii)--(iv) hold whatever the
 operations of $\A$ are; this is why ontoness is assumed.
 
+\subsection{Beyond two elements: conjunctive contexts}\label{subsec:conj}
+
+The proof of Theorem~\ref{thm:general} uses the two-element structure only
+to produce a gadget that behaves like a conjunction. We now state the
+property directly for an arbitrary finite algebra. Let $B=h(\T)$ be the set
+of realized values. A \emph{$2$-context} is a term over
+$\Sigma\cup\{x,y\}$ in which $x$ and $y$ occur exactly once; it induces a
+map $h_\Gamma:B^2\to B$ with $h(\Gamma[u,v])=h_\Gamma(h(u),h(v))$.
+
+\begin{definition}\label{def:conj}
+A \emph{conjunctive context} for $h$ is a pair $(\Gamma,R)$ of a 2-context
+$\Gamma$ and a set $R$ with $\emptyset\ne R\subsetneq B$ such that, for all
+$p,p'\in B$, $h_\Gamma(p,p')\in R$ iff $p\in R$ and $p'\in R$.
+\end{definition}
+
+\begin{theorem}\label{thm:conj}
+If $h$ admits a conjunctive context, then there is a constant $c$ and, for
+every $n\ge1$, an RTG $G_n$ with at most $cn+c$ rules and
+$\theta(G_n)\le c(n+1)$ such that $L(G_n)\in\C_h^{\mathrm{reg}}$,
+$\tau(G_n,h)\ge2^n$, and every characteristic sample of $L(G_n)$ for every
+set-driven operator with characteristic samples throughout
+$\C_h^{\mathrm{reg}}$, and every locking sequence of $L(G_n)$ for every
+learner that TxtEx-identifies $\C_h^{\mathrm{reg}}$, contains a tree with
+at least $2^n$ nodes.
+\end{theorem}
+\begin{proof}
+\emph{Splitting at the root.} Let $\sigma$ be the lowest common ancestor of
+the two holes of $\Gamma$, let $c$ be the 1-context obtained by replacing
+the subterm $\Gamma_\sigma$ at $\sigma$ by $\hole$ (so $c=\hole$ if
+$\sigma$ is the root), and let $g$ be the root symbol of $\Gamma_\sigma$, with
+$x$ in its $i$-th and $y$ in its $j$-th child, $i\ne j$. Put
+$\Delta(u,v)=\Gamma_\sigma[c[u],c[v]]$ and $R'=\{p\in B:h_c(p)\in R\}$.
+Since $\Gamma[w,z]=c[\Gamma_\sigma[w,z]]$,
+\[
+h(\Delta(u,v))\in R'\iff h(\Gamma[c[u],c[v]])\in R\iff
+h(c[u]),h(c[v])\in R\iff h(u),h(v)\in R'.
+\]
+Moreover $R'\ne\emptyset$ (for $h(u)\in R$, $h(\Gamma[u,u])\in R$, so
+$h(\Gamma_\sigma[u,u])\in R'$) and $R'\ne B$ (likewise with
+$h(u)\notin R$). So $(\Delta,R')$ is a conjunctive context whose holes lie
+in different children of its root.
+
+\emph{Gadgets.} Fix ground terms $\rho,\kappa$ with $h(\rho)\in R'$ and
+$h(\kappa)\notin R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
+$\Pi(u)=\Delta(\rho,\Delta(u,\kappa))$. Then $h(\Gamma^*(u,v))\in R'$ iff
+$h(u),h(v)\in R'$, and $h(\Pi(u))\notin R'$ because
+$h(\Delta(u,\kappa))\notin R'$. Let $\beta_0=\rho$ and
+$\beta_{m+1}=\Gamma^*(\beta_m,\beta_m)$; the height increases with $m$.
+Fix $J$ such that $\beta_J$ is taller than every ground subterm of
+$\Gamma^*(\hole,\hole)$ and $\Pi(\hole)$.
+
+\emph{The grammar.} Treat $A_1,\dots,A_n$ as variables and put $A_0=\beta_J$.
+For $1\le m\le n$ let $T^\Gamma_m=\Gamma^*(A_{m-1},A_{m-1})$ and
+$T^\Pi_m=\Pi(A_{m-1})$, terms over $\Sigma\cup\{A_1,\dots,A_{n-1}\}$. Let
+$Q$ be the set of subterms of these $2n$ templates and of $\beta_J$, except
+the variables and the templates themselves. $G_n$ has a nonterminal $K_s$ for
+each $s\in Q$ with the single rule $K_s\to g'(\hat s_1,\dots,\hat s_l)$ for
+$s=g'(s_1,\dots,s_l)$, where $\hat t=A_m$ if $t$ is the variable $A_m$,
+$\hat t=A_0:=K_{\beta_J}$ if $t=\beta_J$, and $\hat t=K_t$ otherwise; and
+the two rules of $A_m$ obtained in the same way from the roots of
+$T^\Gamma_m$ and $T^\Pi_m$. The start symbol is $A_n$. By induction,
+$L(A_0)=\{\beta_J\}$ and
+$L(A_m)=\{\Gamma^*(u,v),\Pi(u):u,v\in L(A_{m-1})\}$; hence the only tree of
+$L(A_m)$ with value in $R'$ is $\beta_{J+m}$, of size at least $2^m$, and
+$\tau(G_n,h)\ge2^n$.
+
+\emph{Conditions (D) and (R).} The map $t\mapsto\hat t$ is injective, so
+distinct elements of $Q$ give rules with distinct right-hand sides, and a
+rule of $A_m$ has the right-hand side of some $K_s$ only if $s$ is a
+template, which is excluded. The templates are pairwise distinct: those of
+different levels contain different variables or, for $m=1$, are taller than
+all other ground terms involved, and $T^\Gamma_m\ne T^\Pi_m$. This gives
+(D). Only the $A_m$ have two rules, both with root symbol $g$. Their $i$-th
+arguments come from $c_i[c[A_{m-1}]]$ and $c_i[c[\rho]]$, where $c_i$ is
+the context of $x$ inside the $i$-th child of $\Gamma_\sigma$; these
+differ, because $A_{m-1}\ne\rho$ (for $m=1$, $\beta_J$ is taller than
+$\rho$). Their $j$-th arguments come from $c_j[c[A_{m-1}]]$ and
+$c_j[c[\Delta(A_{m-1},\kappa)]]$, which differ in size. This gives (R).
+
+\emph{Conclusion.} By Lemma~\ref{lem:role}, $L=L(G_n)$ is substitutable;
+$L^-=L\cap h^{-1}(B\setminus R')=L\setminus\{\beta_{J+n}\}$ is in
+$\C_h^{\mathrm{reg}}$ by Lemma~\ref{lem:subst}(2); and the proof of
+Theorem~\ref{thm:C} applies to $(L,L^-)$. Each level contributes at most
+$\size{T^\Gamma_m}+\size{T^\Pi_m}$ rules, a constant. The tree
+$\Pi^m(\beta_J)\in L(A_m)$ has size linear in $m$, and every nonterminal of
+level $m$ derives a tree built from at most two trees of $L(A_{m-1})$ and a
+constant number of further nodes; hence $\theta(G_n)=O(n)$.
+\end{proof}
+
+\begin{corollary}\label{cor:conj}
+(1) A two-element observer onto its carrier admits a conjunctive context iff
+some operation is not affine. (2) If a binary symbol $f$ acts on $B$ as a
+semilattice operation and $\size B\ge2$, then $(f(x,y),\{m\})$ is a
+conjunctive context for every maximal element $m$ of $B$ in the order
+$p\le p'\iff f^{\A}(p,p')=p$. (3) For every observer that either is a linear group observer or
+admits a conjunctive context, typed representatives are polynomial iff
+characteristic data are polynomial for some set-driven operator, iff they
+are polynomial for $\B_h$.
+\end{corollary}
+\begin{proof}
+(1) If some operation is not affine, the branching gadget $\Gamma$ in the
+proof of Theorem~\ref{thm:general} with $R=\{r\}$ is a conjunctive
+context. Conversely, a conjunctive context gives $\tau(G_n,h)\ge2^n$ with
+$\nrm{G_n}$ and $\theta(G_n)$ linear, contradicting Theorem~\ref{thm:D}(1)
+for affine observers. (2) If $f^{\A}(p,p')=m$ then $m\le p$ and $m\le p'$, so
+$p=p'=m$ by maximality; and $f^{\A}(m,m)=m$.
+(3) For linear group observers all three hold by Theorem~\ref{thm:A} and
+Corollary~\ref{cor:linear}; with a conjunctive context all three fail by
+Theorem~\ref{thm:conj}.
+\end{proof}
+
+For instance, let $\Sigma=\{a,b,c,f\}$ with $a,b,c\mapsto0,1,2$. If
+$f^{\A}$ is multiplication modulo $3$, then $f(x,y)$ with $R=\{1,2\}$ is a
+conjunctive context. If $f^{\A}=\min$ on the chain $0<1<2$, then both
+$R=\{2\}$ and $R=\{1,2\}$ work.
+
 \section{Related work and limitations}
 
 \paragraph{Known ingredients.}
@@ -1877,7 +2031,7 @@ the Davenport constant. We have not found prior work bounding typed
 representatives of regular tree grammars by zero-product arguments, but our
 search was limited, and we make no priority claim for
 Theorems~\ref{thm:A}, \ref{thm:D}, \ref{thm:C}, \ref{thm:C2}
-\ref{thm:dichotomy} or~\ref{thm:general}; Lemma~\ref{lem:role} is
+\ref{thm:dichotomy}, \ref{thm:general} or~\ref{thm:conj}; Lemma~\ref{lem:role} is
 essentially known (Remark~\ref{rem:reversible}).
 
 \paragraph{What is new here, as far as we can tell.}
@@ -1886,7 +2040,9 @@ word operations through the conjugation formula of Lemma~\ref{lem:conj}.
 (b) The dichotomy for two-element observers, at the level of
 representatives and at the level of characteristic data for every learner
 (Corollary~\ref{cor:general}).
-(c) Learner-independent exponential lower bounds from compact grammars of
+(c) The notion of a conjunctive context and the resulting lower bound for
+arbitrary finite observers (Theorem~\ref{thm:conj}).
+(d) Learner-independent exponential lower bounds from compact grammars of
 small thickness whose languages are substitutable outright (zero-reversible
 in the sense of Remark~\ref{rem:reversible}); in particular for a two-element semilattice observer with
 one identity-valued leaf, contrasted with the affine observer on the same
@@ -1898,17 +2054,20 @@ treated. Sizes are expanded node counts. The upper bounds are polynomial for
 fixed $\Sigma$ and $h$; uniformly in $r$ and $q$ the factor $q^r$ in $P'$ is
 exponential. The lower bound concerns total data size, not sample
 cardinality or computation time. The dichotomies are proved for
-two-element observers only.
+two-element observers; for larger algebras we only have the two sufficient
+conditions (linear group observer, conjunctive context).
 
 \section{Open problems}
 
 \begin{problem}\label{prob:data}
-For finite algebras with more than two elements, is the polynomiality of
-typed representatives (property $\mathrm P$) equivalent to that of
-characteristic data for every member of $\C_h^{\mathrm{reg}}$, as
-Corollary~\ref{cor:general} shows for two elements? The lower-bound
-technique needs, for a non-$\mathrm P$ algebra, compact grammars satisfying
-(D) and (R) with a rare value that forces an exponential tree.
+Does every finite algebra without property $\mathrm P$ admit a conjunctive
+context? A positive answer, together with Theorem~\ref{thm:conj} and the
+upper bound of Theorem~\ref{thm:charsample}, would give for every finite
+observer: typed representatives are polynomial iff characteristic data are
+polynomial iff there is no conjunctive context. For two elements this is
+Corollary~\ref{cor:conj}(1). Candidates for a counterexample are algebras
+whose polynomial operations repeat variables, such as commutators in
+non-abelian groups.
 \end{problem}
 
 \begin{problem}
@@ -1961,6 +2120,14 @@ ternary $x\land\lnot y\oplus z$) for $n\le3$, and on 230 random onto,
 non-affine two-element algebras over random signatures (arities up to $3$)
 for $n\le2$: conditions (D) and (R), uniqueness of the rare tree,
 substitutability, linear growth of $\theta$ and doubling of $\tau$.
+(xiii) The construction of Theorem~\ref{thm:conj} on five hand-picked
+three-element examples (multiplication modulo $3$, a chain with $\min$ with
+two choices of $R$, a context $g(f(x,y))$ whose holes split below the root,
+and a ternary operation with a constant argument) and on $105$ random
+three-element algebras for which a conjunctive context was found among eight
+small candidate contexts, for $n\le2$ (and the hand-picked ones up to
+$\theta,\tau$ for $n\le6$). All finite languages were enumerated up to their
+exact maximal tree size.
 
 \begin{thebibliography}{99}
 \bibitem{BlumBlum1975}
@@ -2047,6 +2214,27 @@ Language (MoL 2015)}, pages 87--98, 2015.
 
 # 付録：実験出力（stdout）
 
+## results/exp_conjunctive.stdout.txt
+```
+(0, 0, 0) AND {'n=1': (3, 5), 'n=2': (7, 13), 'n=3': (11, 29), 'n=4': (15, 61), 'n=5': (19, 125), 'n=6': (23, 253), 'n=7': (27, 509), 'n=8': (31, 1021), 'n=9': (35, 2045), 'n=10': (39, 4093)}
+(0, 0, 1) NAND {'n=1': (5, 5), 'n=2': (11, 13), 'n=3': (19, 29), 'n=4': (27, 61), 'n=5': (35, 125), 'n=6': (43, 253), 'n=7': (51, 509), 'n=8': (59, 1021), 'n=9': (67, 2045), 'n=10': (75, 4093)}
+(0, 1, 0) ANDNOT {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(0, 1, 1)  {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(1, 0, 0)  {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(1, 0, 1)  {'n=1': (3, 5), 'n=2': (5, 13), 'n=3': (7, 29), 'n=4': (9, 61), 'n=5': (11, 125), 'n=6': (13, 253), 'n=7': (15, 509), 'n=8': (17, 1021), 'n=9': (19, 2045), 'n=10': (21, 4093)}
+(1, 1, 0)  {'n=1': (5, 5), 'n=2': (11, 13), 'n=3': (19, 29), 'n=4': (27, 61), 'n=5': (35, 125), 'n=6': (43, 253), 'n=7': (51, 509), 'n=8': (59, 1021), 'n=9': (67, 2045), 'n=10': (75, 4093)}
+(1, 1, 1)  {'n=1': (3, 5), 'n=2': (7, 13), 'n=3': (11, 29), 'n=4': (15, 61), 'n=5': (19, 125), 'n=6': (23, 253), 'n=7': (27, 509), 'n=8': (31, 1021), 'n=9': (35, 2045), 'n=10': (39, 4093)}
+all 8 non-affine ops: role conditions, substitutability (n<=3 exhaustive), unique rare tree of size 2^(n+2)-3, theta<=8n-5 (n<=10)
+Z3 multiplication, R={1,2} {'|L|': 6, 'rare size': 15, 'split_depth': 0, '|beta_J|': 3} theta/tau (6, 21, 27, 255, 255)
+chain min, R={2} {'|L|': 6, 'rare size': 15, 'split_depth': 0, '|beta_J|': 3} theta/tau (6, 21, 27, 255, 255)
+chain min, R={1,2} {'|L|': 6, 'rare size': 15, 'split_depth': 0, '|beta_J|': 3} theta/tau (6, 21, 27, 255, 255)
+non-root-split g(f(x,y)) {'|L|': 6, 'rare size': 29, 'split_depth': 1, '|beta_J|': 5} theta/tau (6, 35, 53, 509, 509)
+ternary with constant arg {'|L|': 6, 'rare size': 22, 'split_depth': 0, '|beta_J|': 4} theta/tau (6, 21, 40, 382, 382)
+random 3-element algebras with full image: 556 ; with a conjunctive context among candidates: 105 ; all passed the construction checks
+2026-12-05T23:08:22+09:00
+Python 3.13.18
+```
+
 ## results/exp_dichotomy.stdout.txt
 ```
 (0, 0, 0) AND {'n=1': (3, 5), 'n=2': (7, 13), 'n=3': (11, 29), 'n=4': (15, 61), 'n=5': (19, 125), 'n=6': (23, 253), 'n=7': (27, 509), 'n=8': (31, 1021), 'n=9': (35, 2045), 'n=10': (39, 4093)}
@@ -2078,7 +2266,7 @@ c/0 (value 1),g=const0,f=NAND {'op': 'f', 'arity': 2, 'params': (0, 0, 1), 'base
 c/0,d/0 both 0, f=OR+g=NOT {'op': 'f', 'arity': 2, 'params': (1, 1, 1), 'base': 'AND', 'comp': 1, 'mirror': 0, '|beta_J|': 5, '|pool|': 4} {'|L|': 2, 'rare size': 13} {'|L|': 6, 'rare size': 29} theta/tau (7, 25, 47, 1021)
 c/0, f ternary x&~y xor z {'op': 'f', 'arity': 3, 'params': (0, 1, 0), 'base': 'ANDNOT', 'comp': 0, 'mirror': 0, '|beta_J|': 7, '|pool|': 4} {'|L|': 2, 'rare size': 19} {'|L|': 6, 'rare size': 43} theta/tau (7, 25, 28, 1531)
 random onto non-affine two-element algebras tested: 230 (all passed: role conditions, unique rare tree, substitutability n<=2, linear theta, doubling tau)
-2026-12-05T22:42:44+09:00
+2026-12-05T23:08:22+09:00
 Python 3.13.18
 ```
 

@@ -66,3 +66,11 @@
 | O1''' | 3 元以上で P ⇔ データ多項式か | open | — | — | ? | Open 7.1 |
 
 本文番号（Round 1e 最終）：Lemma 5.11（役割補題）、Remark 5.12（0-可逆性との関係）、Theorem 5.13 / Corollary 5.14（{a,b,f}）、Theorem 5.15 / Corollary 5.16（任意署名）。
+
+## Round 1f 追記（2026-12-05 23:30 JST）
+| ID | 主張 | status | 証明 | 実験 | 既知性 | 本文 |
+|---|---|---|---|---|---|---|
+| CC | Def 5.17 conjunctive context (Γ, R)：h_Γ(p,p') ∈ R ⇔ p,p' ∈ R | 定義 | Def 5.17 | — | — | ✔ |
+| CCT | **Theorem 5.18**：任意の有限 observer で conjunctive context があれば、O(n) 規則・θ=O(n) の族で τ ≥ 2^n、学習者一般に 2^n 以上のデータ | proved | Thm 5.18 | exp_conjunctive | P | ✔ |
+| CCC | **Corollary 5.19**：(1) 2 元では conjunctive context ⇔ 非 affine、(2) 半束演算は conjunctive、(3) 線形群 observer か conjunctive context を持つ observer では代表長多項式 ⇔ データ多項式 | proved | Cor 5.19 | — | P | ✔ |
+| O7.1 | P を持たない有限代数は必ず conjunctive context を持つか | open（予想としては述べない） | — | — | ? | Open 7.1 |
