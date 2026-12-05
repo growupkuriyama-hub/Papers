@@ -1,5 +1,5 @@
 # Progress
 
-R5-EDGE-DOM-NOGO. Naïve edge domination fails under literal stale pools: even ideally exposed endpoints of W need not both activate. With a marker, no strict neighborhood inclusions and bipartite minimum degree >=2, removing u,v before reset instead forces every edge uv to be present in W. Proof/limits saved. Prior verified HEAD `475816799e9594142ca0d2e73b4f6ca83d0b1e2d`. R4 TeX/PDF still synchronized; compile only after supported extensions.
+R5-LINEAR-TRIPLES. Literal Dual_{1,1} unweighted MIN-ROBUST is NP-complete on explicitly listed linear tripartite length-three languages, via a self-contained five-edge per triple gadget from ordinary 3DM. Crucial structural identity: every output is exactly the target restricted to observed letters, even when its sample is stale. Parallel derivation checked locally and saved, not external review. Prior verified HEAD `aacc35fc570304719896d190a65fbd64a428518c`. No TeX/PDF changes yet. R5 product-weighted and role-profile results remain available.
 
-Next: finish profile adversarial finite checks and draft the product/role results into TeX; parallel local audits are checking R4 and a separate unweighted route. No general coNP or Sigma_2-hardness claim.
+Next: exhaust small linear triple cases, independently test gadget cover; check refinements from R4 probability and trace audits. Integrate proof only after checking. Open: coNP-hardness of general verify, Sigma_2^P-hardness of general minimum, fixed alphabet.
