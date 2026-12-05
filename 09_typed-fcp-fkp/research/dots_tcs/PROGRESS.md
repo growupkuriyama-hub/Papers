@@ -1,5 +1,5 @@
 # Progress
 
-R5-TWO-POS. Derived exact formula and role-profile state compression for all length-two targets (literal rank/width one). On position-disjoint length-two languages, this specializes to weighted bipartite edge cover. Together with R5-P1-WEIGHTED this gives a tractable length-two class and NP-completeness for complete length-three products with indexed alphabets. Prior verified HEAD `a6b3a612d8d09e0b42b882d4b4c9e4dae711ba1e`; TeX/PDF remain synchronized at R4.
+R5-FINITE-PRODUCT. Independent rule enumerator checked every reachable state of the 2x2x2 product (2,485 states, 19,880 transitions) and every nonempty bipartite 3x2 edge language (63 targets; 1,063 states, 4,608 transitions). All semantic and alphabet profile assertions passed. Prior verified HEAD `30bc9b58bb9c2c3404bcd05bf62a1738a30593a5`; original TeX/PDF still unchanged.
 
-Next: collect independent finite semantic outputs; check whether arbitrary length-two overlapping alphabets refute alphabet-only coverage and test profile compression and guard. Then re-audit R4 affected semantics before editing.
+Next: run overlapping alphabet counterexample and validate exact role reconstruction (not just the bipartite case). Then audit literal guard and rank-one lag with the primary.
