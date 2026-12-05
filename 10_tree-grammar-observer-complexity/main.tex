@@ -2,168 +2,816 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{problem}{Research Problem}
-\title{Polynomial and Exponential Witness Bounds for Tree Grammars under Finite-Algebra Typing}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{T_\Sigma}
+\newcommand{\D}{\mathrm D}
+\newcommand{\hole}{\square}
+\newcommand{\Sub}{\mathrm{Sub}}
+\newcommand{\size}[1]{|#1|}
+\newcommand{\nrm}[1]{\|#1\|}
+
+\title{Polynomial and Exponential Witness Bounds for Tree Grammars\\
+under Finite-Algebra Typing}
 \author{Takayuki Kuriyama}
 \date{Research draft --- December 5, 2026}
+
 \begin{document}
 \maketitle
 \begin{center}
-\textbf{Initial research notes. Not a submission-ready manuscript.}
+\small Working draft (round~1). Novelty relative to the literature is not
+yet fully audited. The disclosure of AI assistance will be fixed according
+to the policy of the eventual venue.
 \end{center}
+
 \begin{abstract}
-We initiate a quantitative study of finite-algebra observers for
-distributional learning of tree languages. The first objective is to
-separate polynomial from exponential witness size under a fixed observer
-and then transfer these bounds to characteristic data. This draft records
-an elementary separation for typed representatives and a provisional
-upper-bound argument for additive finite abelian group observers.
-Learning-theoretic transfers, general lower bounds, and novelty relative
-to the literature remain to be established.
+We study positive-data distributional learning of regular tree languages
+when substitutability is required only between subtrees that have the same
+value under a fixed homomorphism $h$ into a finite $\Sigma$-algebra (a
+\emph{finite observer}). We measure the total number of nodes of a
+characteristic sample. Three results are proved. (i) If every operation of
+the observer is a \emph{linear word operation} over a finite group (each
+argument occurs once, under an endomorphism or anti-endomorphism, between
+constants; over an abelian group these are exactly the affine maps), then
+every typed representative is polynomial in the size of the grammar and its
+untyped thickness $\theta$. The proof uses ordered zero-product blocks
+(Davenport-constant arguments in the abelian case) on antichains of a
+minimal derivation. (ii) A set-driven reconstruction operator, defined from
+the observer alone, is sound and monotone on the typed-substitutable class
+and has characteristic samples of total size at most
+$(N+P')N(1+r\tau)$, where $N$ and $P'$ count the states and rules of the
+typed refinement and $\tau$ is the typed thickness; for linear group
+observers this is $O(\nrm G^3(\theta+1))$ at fixed signature and observer.
+(iii) For the two-element observer with $f^{\A}=\land$ there are targets
+with grammars of size $O(n)$ and $\theta=n+1$ for which every characteristic
+sample of every set-driven learner with characteristic samples on the
+class, and every locking sequence of every learner that identifies the
+class, contains a tree with $2^{n+1}-1$ nodes. Replacing $\land$ by
+$\oplus$ on the same carrier and signature gives polynomial data. For
+representatives alone we prove a full dichotomy for two-element observers:
+polynomial if all operations are affine over $\mathbb Z_2$, exponential
+otherwise.
 \end{abstract}
 
-\section{Motivation and scope}
-The general framework of distributional learning
-\cite{yoshinaka2015} provides the qualitative background.
-Our independent quantitative question concerns the total size of
-evidence needed for learning, as a function of the algebraic properties
-of a fixed finite observer. The starting point is the companion
-research on finite-semigroup typing and characteristic data for strings
-and tuples of strings. We begin with regular tree grammars, rather
-than assuming that any result transfers to arbitrary many-sorted
-grammars.
+\section{Introduction}
 
-\section{Typed representative size}
-Let $\Sigma$ be a finite ranked alphabet and $T_\Sigma$ its ground term
-algebra. A finite $\Sigma$-algebra $\mathcal A$ determines a homomorphism
-$h:T_\Sigma\to\mathcal A$. Consider a productive regular tree grammar
-$G$ in normalized form $A\to f(A_1,\ldots,A_k)$, including nullary
-rules. Write $L_G(A)$ for its tree language from $A$, and $|t|$ for
-the number of nodes of $t$. Set
+Distributional learning reconstructs a grammar from positive data by
+identifying substructures that occur in a common context. For substitutable
+context-free languages Clark and Eyraud gave a polynomial characteristic set
+\cite{ClarkEyraud2007}; Yoshinaka formulated the method for general
+$\Sigma$-grammars, where substitutable languages are identifiable in the
+limit from positive data \cite[Theorem~1]{Yoshinaka2015}, and Kasprzik and
+Yoshinaka adapted it to simple context-free tree grammars
+\cite{KasprzikYoshinaka2011}. These results are qualitative in our sense:
+they show that a characteristic set exists and has polynomially many
+elements, but they do not separate the \emph{size} of the data from the
+algebraic structure that controls which substructures may be compared.
+
+Companion work \cite{KuriyamaTCS1,KuriyamaClass} studies strings typed by a
+fixed finite semigroup: substitutability is required only between factors of
+equal type, and at the level of pseudovarieties, the total length of characteristic samples
+is polynomial in the size and thickness of every reduced grammar exactly for
+typings into local groups, while individual typings show a finer,
+combinatorial boundary.
+The present paper begins the corresponding theory for ranked trees and
+finite $\Sigma$-algebras. Trees introduce a feature absent from strings:
+branching. A typed representative may have to fix the values of many
+independent subtrees at once, and the observer's operations decide whether
+those values can be traded against one another.
+
+\paragraph{Contributions.}
+All results concern regular tree grammars (RTGs), expanded node counts, and
+a fixed finite observer.
+\begin{enumerate}
+\item \emph{Representatives} (Section~\ref{sec:rep}). For linear group
+observers the typed thickness satisfies
+$\tau\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$, where $\mu\le mq$ is the
+number of realized typed pairs, $r$ the maximal arity, and $\kappa$ is the
+Davenport constant of the group in the abelian case and its order in
+general (Theorem~\ref{thm:A}). For two-element observers we obtain a
+dichotomy: polynomial if every operation is affine over $\mathbb Z_2$, and
+an explicit exponential family otherwise (Theorem~\ref{thm:D}).
+\item \emph{Transfer to data} (Section~\ref{sec:learn}). A typed version of
+the substitutable-language learner is sound and monotone; characteristic
+samples built from the typed refinement of any grammar have total size
+$\le(N+P')N(1+r\tau)$ (Theorem~\ref{thm:charsample}). This part is close to
+a direct specialization of \cite{Yoshinaka2015}; we include it to make the
+quantitative transfer self-contained.
+\item \emph{A learner-independent exponential lower bound}
+(Section~\ref{sec:lower}). For the observer $(\{0,1\},\land)$ with a
+constant unary symbol, the language of trees whose leaves all lie at depth
+$n$, and the same language minus the all-$b$ complete binary tree, are both
+in the class; every characteristic sample (for every set-driven learner
+with characteristic samples for both) and every locking sequence (for every
+learner identifying both) contains that tree (Theorem~\ref{thm:C}). The
+argument is the tree version of the rare-type argument of
+\cite{KuriyamaClass}; what is new is the family, which needs only one
+leaf letter of the identity type, a situation that is polynomial for
+strings \cite[Theorem~B]{KuriyamaClass}.
+\end{enumerate}
+We do not claim any result for nonlinear tree grammars, for general
+$\Sigma$-grammars, or for compressed inputs.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Trees and contexts.}
+$\Sigma$ is a finite ranked alphabet, $\Sigma_k$ its symbols of arity $k$,
+and $\T$ the set of ground terms (trees). $\size t$ is the number of nodes
+of $t$. The depth of a node is the number of edges from the root. A
+\emph{context} is a term over $\Sigma\cup\{\hole\}$ with exactly one
+occurrence of the nullary symbol $\hole$; the identity context $\hole$ is
+allowed. $c[t]$ is the result of replacing $\hole$ by $t$, and $\size c$
+counts the nodes of $c$ other than $\hole$, so $\size{c[t]}=\size c+\size t$.
+An \emph{$s$-context} has $s$ distinct holes $\hole_1,\dots,\hole_s$, each
+occurring exactly once. Under a prefix encoding with one token per symbol the
+token length of a tree equals its node count.
+
+\paragraph{Finite observers.}
+A finite $\Sigma$-algebra $\A$ has a finite carrier $A$, $q:=\size A$, and
+operations $f^{\A}:A^k\to A$ for $f\in\Sigma_k$. The unique homomorphism
+$h:\T\to\A$ is the \emph{observer}. Each context $c$ induces a map
+$h_c:A\to A$ with $h(c[t])=h_c(h(t))$ (induction on $c$); in particular
+$h(t)=h(u)$ implies $h(c[t])=h(c[u])$. The observer is fixed and known to
+the learner.
+
+\paragraph{Regular tree grammars.}
+An RTG $G=(N,\Sigma,R,S_0)$ has rules $A\to f(A_1,\dots,A_k)$ with
+$f\in\Sigma_k$ ($k=0$ allowed) and one start symbol; there are no unit rules.
+$L_G(A)$ is the set of trees derivable from $A$ (the $k$ children of a rule
+are derived independently) and $L(G)=L_G(S_0)$. A nonterminal is
+\emph{productive} if $L_G(A)\ne\emptyset$; $G$ is \emph{reduced} if every
+nonterminal is productive and reachable from $S_0$. We write $m=\size N$,
+$P=\size R$, $r$ for the maximal arity of a rule, and
+$\nrm G=\sum_{\rho\in R}(1+\mathrm{arity}(\rho))$. When all nonterminals are
+productive,
 \[
-\theta(G)=\max_A\min_{t\in L_G(A)}|t|,
+\theta(G)=\max_{A\in N}\min_{t\in L_G(A)}\size t,
 \qquad
-\tau(G,h)=\max_{A,p:\,p\in h(L_G(A))}
-\min_{\substack{t\in L_G(A)\\h(t)=p}}|t|.
+\tau(G,h)=\max_{(A,p)\ \text{realized}}\ \min_{t\in L_G(A),\,h(t)=p}\size t,
 \]
-Here $m$ is the number of nonterminals, $r$ the maximum rule arity,
-and $q=|\mathcal A|$. The observer is fixed unless otherwise stated.
-We count expanded tree nodes, not DAG-compressed encodings.
+where $(A,p)$ is \emph{realized} if $h(t)=p$ for some $t\in L_G(A)$. Let
+$\mu(G,h)\le mq$ be the number of realized pairs. Clearly $\theta\le\tau$.
 
-\begin{proposition}[Elementary separation for representatives]
-For a fixed ranked alphabet with two constants $a,b$ and one binary
-symbol $f$, there exist two fixed two-element observers and a family
-$G_n$ of regular tree grammars of size $O(n+1)$ with $\theta(G_n)=1$
-such that one observer forces $\tau(G_n,h)=2^{n+1}-1$ and the other
-has $\tau(G_n,h)=2n+1$.
+\paragraph{Typed substitutability.}
+For $L\subseteq\T$ and $t\in\T$ let $\D_L(t)=\{c:c[t]\in L\}$.
+
+\begin{definition}
+$L$ is \emph{$h$-substitutable} if for all $t,u\in\T$,
+$h(t)=h(u)$ and $\D_L(t)\cap\D_L(u)\ne\emptyset$ imply $\D_L(t)=\D_L(u)$.
+$\C_h$ is the class of such languages and $\C_h^{\mathrm{reg}}$ its regular
+members.
+\end{definition}
+
+The condition quantifies over all ground trees, not over nonterminals of a
+particular grammar; since $\D_L(t)\ne\emptyset$ exactly when $t$ is a
+subtree of a tree of $L$, it suffices to quantify over such subtrees. With a
+one-element observer this is the substitutability of
+\cite{ClarkEyraud2007,Yoshinaka2015} for trees.
+
+\begin{lemma}\label{lem:congruence}
+If $\D_L(s_j)=\D_L(t_j)$ for $1\le j\le k$, then
+$\D_L(f(s_1,\dots,s_k))=\D_L(f(t_1,\dots,t_k))$.
+\end{lemma}
+\begin{proof}
+Replace one argument at a time. For every context $c$ and every $j$,
+\[
+c[f(t_1,\dots,t_{j-1},s_j,s_{j+1},\dots,s_k)]\in L
+\iff
+c[f(t_1,\dots,t_{j-1},t_j,s_{j+1},\dots,s_k)]\in L,
+\]
+by applying $\D_L(s_j)=\D_L(t_j)$ to the context
+$c[f(t_1,\dots,t_{j-1},\hole,s_{j+1},\dots,s_k)]$.
+\end{proof}
+
+\paragraph{Learning model.}
+A \emph{set-driven operator} $\B$ maps each finite $S\subseteq\T$ to an RTG
+$\B(S)$ (possibly with several start symbols, which can be merged by a fresh
+start symbol at most doubling the size). A finite $K\subseteq L$ is a
+\emph{characteristic sample} for $\B$ and $L$ if $L(\B(S))=L$ for every
+finite $S$ with $K\subseteq S\subseteq L$; this is the definition of the
+companion papers. Its \emph{total size} is $\nrm K=\sum_{t\in K}\size t$,
+which we distinguish from the cardinality $\#K$. Texts, TxtEx-identification
+and locking sequences are as in \cite{Gold1967,BlumBlum1975}: a
+\emph{locking sequence} of a learner $M$ for $L$ is a finite sequence
+$\sigma$ of elements of $L$ such that $M(\sigma)$ is a grammar for $L$ and
+$M(\sigma\gamma)=M(\sigma)$ for every finite sequence $\gamma$ of elements
+of $L$. No membership queries, negative data or parse information are
+given.
+
+\section{Typed representatives}\label{sec:rep}
+
+\subsection{An elementary separation}
+
+\begin{proposition}\label{prop:andxor}
+Let $\Sigma=\{a,b,f\}$ with $a,b$ nullary and $f$ binary, and
+$G_n$: $A_0\to a\mid b$, $A_i\to a\mid f(A_{i-1},A_{i-1})$ $(1\le i\le n)$.
+Then $\theta(G_n)=1$, and for the observers on $\{0,1\}$ with $a\mapsto0$,
+$b\mapsto1$: $\tau(G_n,h)=2^{n+1}-1$ if $f^{\A}=\land$, and
+$\tau(G_n,h)=2n+1$ if $f^{\A}=\oplus$.
 \end{proposition}
 \begin{proof}
-Use $A_0\to a\mid b$ and
-$A_i\to a\mid f(A_{i-1},A_{i-1})$ for $1\le i\le n$,
-with start $A_n$. In both observers $h(a)=0,h(b)=1$.
-For $f^{\mathcal A}=\land$, a type-1 tree from $A_i$ must be
-the full binary tree of height $i$ with all leaves $b$.
-Its size is $2^{i+1}-1$. Type 0 has a one-node witness.
-For $f^{\mathcal A}=\oplus$, a type-1 tree from $A_i$,
-$i>0$, must have precisely one type-1 child and one type-0 child.
-A type-0 child can be $a$, so the minimum type-1 size satisfies
-$s_0=1$ and $s_i=2+s_{i-1}$. Thus $s_i=2i+1$.
-Taking the maximum over all realized pairs gives the formulas.
+Each $A_i$ derives $a$. For $\land$, a tree of type $1$ from $A_i$ $(i\ge1)$
+cannot be $a$, so it is $f(t_1,t_2)$ with both $t_j$ of type $1$ from
+$A_{i-1}$; by induction the only one is the complete binary tree of height
+$i$ with leaves $b$, of size $2^{i+1}-1$. For $\oplus$, a type-$1$ tree
+$f(t_1,t_2)$ needs exactly one child of type $1$; the other can be $a$, so the
+least sizes satisfy $s_0=1$, $s_i=s_{i-1}+2$. Type $0$ is always realized by
+$a$. Take the maximum over realized pairs.
 \end{proof}
 
-\section{Candidate polynomial upper bound}
-\textbf{Status: preliminary proof for independent audit.}
-Assume the carrier of $\mathcal A$ is a finite abelian group $H$,
-with every operation of the form
-\[
- f^{\mathcal A}(p_1,\ldots,p_k)
- = b_f+\sum_{j=1}^k p_j.
-\]
-Nullary operations are included. The following proposed bound is on
-representatives, not yet on characteristic data.
+The languages $L(G_n)$, $n\ge1$, are not $h$-substitutable for either
+observer: $a$ and $f(a,a)$ both have value $0$ and share the context $\hole$,
+but the context $c_n=f(\cdots f(f(\hole,b),a)\cdots,a)$ with $n$ nested
+$f$'s lies in $\D_{L(G_n)}(a)$ and not in $\D_{L(G_n)}(f(a,a))$, since its
+leaf $b$ forces the hole to the level of $A_0$. The lower bound of
+Section~\ref{sec:lower} therefore uses a different family.
 
-\begin{proposition}[Provisional additive-observer bound]
-Under the above hypotheses,
+\subsection{Linear group observers}
+
+\begin{definition}\label{def:linear}
+Let $\mathbb G$ be a finite group with identity $1$. A map $f:\mathbb G^k\to \mathbb G$ is a
+\emph{linear word operation} if
 \[
- \tau(G,h)\le
- \theta(G)+(1+r\theta(G))(q-1)mq.
+f(p_1,\dots,p_k)=a_0\,\psi_1(p_{\pi(1)})\,a_1\,\psi_2(p_{\pi(2)})\cdots
+\psi_k(p_{\pi(k)})\,a_k
 \]
+for a permutation $\pi$ of $\{1,\dots,k\}$, elements $a_0,\dots,a_k\in \mathbb G$,
+and maps $\psi_j$ each of which is an endomorphism or an anti-endomorphism
+($\psi(xy)=\psi(y)\psi(x)$) of $\mathbb G$. A finite $\Sigma$-algebra on $\mathbb G$ whose
+operations are all linear word operations is a \emph{linear group observer}.
+Set $\kappa=\mathsf D(\mathbb G)$, the Davenport constant
+\cite{GeroldingerHalterKoch2006}, if $\mathbb G$ is abelian, and $\kappa=\size{\mathbb G}$
+otherwise.
+\end{definition}
+
+Over an abelian group (written additively) the linear word operations are
+exactly the affine maps $b+\sum_j\varphi_j(p_j)$ with
+$\varphi_j\in\mathrm{End}(\mathbb G)$, including constant and projection maps.
+Always $\kappa\le q$.
+
+\begin{lemma}\label{lem:word}
+For every $s$-context $C$ over a linear group observer there exist a
+permutation $\sigma$ of $\{1,\dots,s\}$, elements $g_0,\dots,g_s$ and maps
+$\Psi_1,\dots,\Psi_s$, each an endomorphism or an anti-endomorphism, with
+\[
+h(C[t_1,\dots,t_s])=g_0\,\Psi_1(h(t_{\sigma(1)}))\,g_1\cdots
+\Psi_s(h(t_{\sigma(s)}))\,g_s\quad\text{for all } t_1,\dots,t_s\in\T .
+\]
+\end{lemma}
+\begin{proof}
+Induction on $C$. For $C=\hole_1$ take $g_0=g_1=1$ and $\Psi_1=\mathrm{id}$.
+Let $C=f(C_1,\dots,C_k)$; a $C_j$ without holes is a ground tree, whose value
+is a constant. Substitute the expressions for the $C_j$ into the expression
+for $f^{\A}$. An endomorphism maps an expression of the displayed form to
+one of the same form with the same order of holes; an anti-endomorphism to
+one with the reversed order. Compositions of endomorphisms and
+anti-endomorphisms are again of one of the two kinds. Every hole occurs in
+exactly one $C_j$ and every argument of $f^{\A}$ occurs once, so each hole
+occurs exactly once in the result.
+\end{proof}
+
+\begin{lemma}\label{lem:conj}
+Let $F(x_1,\dots,x_s)=g_0\Psi_1(x_{\sigma(1)})g_1\cdots\Psi_s(x_{\sigma(s)})g_s$
+as in Lemma~\ref{lem:word}, and fix $v_i,v'_i\in \mathbb G$. For
+$U\subseteq\{1,\dots,s\}$ let $F_U$ be the value with $x_i=v'_i$ for
+$i\in U$ and $x_i=v_i$ otherwise. Put
+$P_j=g_0\Psi_1(v_{\sigma(1)})g_1\cdots\Psi_j(v_{\sigma(j)})$,
+$\delta_j=\Psi_j(v_{\sigma(j)})^{-1}\Psi_j(v'_{\sigma(j)})$ and
+$\varepsilon_j=P_j\delta_jP_j^{-1}$. Then
+\[
+F_U=\Bigl(\prod_{1\le j\le s,\ \sigma(j)\in U}\varepsilon_j\Bigr)\,F_\emptyset,
+\]
+the product taken in increasing order of $j$.
+\end{lemma}
+\begin{proof}
+Let $y_j=\Psi_j(v_{\sigma(j)})\delta_j$ if $\sigma(j)\in U$ and
+$y_j=\Psi_j(v_{\sigma(j)})$ otherwise, so $F_U=g_0y_1g_1\cdots y_sg_s$. We
+show by induction on $j$ that
+$g_0y_1g_1\cdots y_j=E_jP_j$ with
+$E_j=\prod_{i\le j,\ \sigma(i)\in U}\varepsilon_i$ (with $P_0=g_0$). The case
+$j=0$ is trivial. For the step, multiply on the right by
+$g_jy_{j+1}$. If $\sigma(j+1)\notin U$ this gives $E_jP_{j+1}$. Otherwise it
+gives $E_jP_{j+1}\delta_{j+1}=E_j(P_{j+1}\delta_{j+1}P_{j+1}^{-1})P_{j+1}=
+E_{j+1}P_{j+1}$. Finally multiply by $g_s$; with $U=\emptyset$ this gives
+$F_\emptyset=P_sg_s$.
+\end{proof}
+
+\begin{lemma}\label{lem:zero}
+Every sequence $\varepsilon_1,\dots,\varepsilon_\ell$ in a finite group $\mathbb G$
+with $\ell\ge\size{\mathbb G}$ has a block with $\varepsilon_a\cdots\varepsilon_b=1$
+for some $1\le a\le b\le\ell$. If $\mathbb G$ is abelian and $\ell\ge\mathsf D(\mathbb G)$,
+it has a nonempty subsequence with sum $0$.
+\end{lemma}
+\begin{proof}
+The $\ell+1>\size{\mathbb G}$ prefix products $\varepsilon_1\cdots\varepsilon_i$
+$(0\le i\le\ell)$ contain two equal ones, $i<i'$; then
+$\varepsilon_{i+1}\cdots\varepsilon_{i'}=1$. The abelian statement is the
+definition of $\mathsf D(\mathbb G)$.
+\end{proof}
+
+\begin{theorem}\label{thm:A}
+Let $h$ be a linear group observer and $G$ an RTG whose nonterminals are all
+productive, with $\theta=\theta(G)$, $\mu=\mu(G,h)$ and maximal arity $r$.
+Then
+\[
+\tau(G,h)\le\theta+(\kappa-1)\,\mu\,\bigl(1+(r-1)\theta\bigr)
+\le\theta+(q-1)\,mq\,(1+r\theta).
+\]
+\end{theorem}
+\begin{proof}
+Fix a realized pair $(A,p)$, a tree $t\in L_G(A)$ with $h(t)=p$ of minimum
+size, and one derivation of $t$ from $A$. For a node $v$ let $t_v$ be its
+subtree and $N(v)$ its nonterminal; $(N(v),h(t_v))$ is realized.
+
+\emph{Paths.} Let $u$ be a proper ancestor of $v$ with
+$(N(u),h(t_u))=(N(v),h(t_v))$. Replacing $t_u$ by $t_v$ (and the derivation
+below $u$ by that of $t_v$) yields a tree of $L_G(A)$ whose value is
+$h_c(h(t_v))=h_c(h(t_u))=p$ for the context $c$ of $u$, and which is
+strictly smaller. Hence every root-to-leaf path has at most $\mu$ nodes.
+
+\emph{Big nodes.} Call $v$ big if $\size{t_v}>\theta$, and let $B$ be the set
+of big nodes. Ancestors of big nodes are big.
+
+\emph{Antichains.} Let $U$ be a set of pairwise incomparable big nodes and
+suppose $\size U\ge\kappa$. For $v\in U$ choose $w_v\in L_G(N(v))$ with
+$\size{w_v}\le\theta<\size{t_v}$. Let $C$ be the $\size U$-context obtained
+by cutting out the subtrees at $U$. By Lemma~\ref{lem:word}, $h$ of
+$C[\dots]$ has the form of Lemma~\ref{lem:conj} with base values $h(t_v)$
+and new values $h(w_v)$. By Lemma~\ref{lem:zero} there is a nonempty
+$U'\subseteq U$ — a block of consecutive positions of the expression in
+general, an arbitrary zero-sum subsequence in the abelian case — whose
+product of the $\varepsilon_j$ is $1$; by Lemma~\ref{lem:conj} replacing
+$t_v$ by $w_v$ for exactly the $v\in U'$ keeps the value $p$. The result
+lies in $L_G(A)$, because each replaced subtree is derived from $N(v)$,
+and it is strictly smaller than $t$, a contradiction. Thus every antichain of
+big nodes has fewer than $\kappa$ elements.
+
+\emph{Counting.} If $B=\emptyset$ then $\size t\le\theta$. Otherwise $B$ is a
+rooted subtree containing the root; its leaves form an antichain, so there
+are at most $\kappa-1$ of them, and every node of $B$ lies on a path from the
+root to a leaf of $B$, which has at most $\mu$ nodes. Hence
+$\size B\le(\kappa-1)\mu$. The children of nodes of $B$ that are not in $B$
+number $\sum_{v\in B}\mathrm{arity}(v)-(\size B-1)\le(r-1)\size B+1$, and
+each roots a subtree of size at most $\theta$. Therefore
+$\size t\le\size B+((r-1)\size B+1)\theta=\theta+\size B(1+(r-1)\theta)$.
+\end{proof}
+
+\begin{remark}
+The draft version of this bound for $f^{\A}(p_1,\dots,p_k)=b_f+\sum_jp_j$
+used canonical derivations with a lexicographic tie-break. That argument is
+correct, but the tie-break is unnecessary: the threshold $\size{t_v}>\theta$
+makes every replacement strictly decreasing. The coefficients $\psi_j$ may
+be non-injective, and the operations need not preserve the order of
+arguments. Without any assumption on $\A$, the path bound alone gives
+$\tau\le\sum_{i<\mu}r^i$; this is a standard pumping estimate.
+\end{remark}
+
+\subsection{A dichotomy for two-element observers}
+
+We say that $\A$ has property $\mathrm P$ if there is a polynomial $p_{\A}$
+with $\tau(G,h)\le p_{\A}(\nrm G,\theta(G))$ for every RTG $G$ with all
+nonterminals productive, and property $\mathrm E$ if there are RTGs $G_n$
+with $\nrm{G_n}$ and $\theta(G_n)$ polynomial in $n$ and
+$\tau(G_n,h)\ge2^{n}$. They are mutually exclusive.
+
+\begin{theorem}\label{thm:D}
+Let $\A$ be a two-element $\Sigma$-algebra with $h(\T)=A$. Identify $A$
+with $\mathbb Z_2$.
+\begin{enumerate}
+\item If every operation of $\A$ is affine over $\mathbb Z_2$, then
+$\tau(G,h)\le\theta+\mu(1+(r-1)\theta)$; in particular $\A$ has $\mathrm P$.
+\item Otherwise there are RTGs $G_n$ with $O(n)$ nonterminals and rules,
+$\theta(G_n)=O(1)$ and $\tau(G_n,h)\ge2^n$, the constants depending only on
+$\A$; in particular $\A$ has $\mathrm E$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) is Theorem~\ref{thm:A} with $\mathsf D(\mathbb Z_2)=2$. (The notion of
+affine map does not depend on which element is called $0$.)
+
+(2) Since $h$ is onto, there are ground terms $\gamma_0,\gamma_1$ with
+$h(\gamma_c)=c$. A Boolean function is affine iff all its second
+differences $\Delta_i\Delta_jf$ vanish; if $f^{\A}$ is not affine, choose a
+point and indices $i\ne j$ where $\Delta_i\Delta_jf^{\A}\ne0$ and fix the
+other arguments to that point using the $\gamma_c$. The resulting binary
+function is not affine. The eight non-affine binary Boolean functions are
+exactly $f(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$; it takes
+the value $\lnot\gamma$ iff $x=\lnot\alpha$ and $y=\lnot\beta$.
+
+If $\alpha=\beta=\gamma$, put $A_0\to\gamma_0\mid\gamma_1$ and
+$A_i\to\gamma_\gamma\mid f(A_{i-1},A_{i-1})$ (realizing the fixed arguments and
+the ground terms by auxiliary nonterminals). A tree of value $\lnot\gamma$
+from $A_i$ must use the second alternative with both children of value
+$\lnot\gamma$, so its least size $s_i$ satisfies $s_i\ge2s_{i-1}$.
+
+Otherwise, if $\alpha\ne\gamma$ then $x\mapsto f(x,\gamma_{\lnot\beta})$ is
+$x\mapsto x\oplus1$, and if $\alpha=\gamma\ne\beta$ then
+$x\mapsto f(\gamma_{\lnot\alpha},x)$ is. Composing this negation gadget
+with $f$ at the inputs and the output as needed gives a constant-size
+2-context $\Gamma$ whose value is $1$ iff both arguments have value $1$. Put
+$A_0\to\gamma_0\mid\gamma_1$ and $A_i\to\gamma_0\mid\Gamma(A_{i-1},A_{i-1})$
+with auxiliary nonterminals for the inner nodes of $\Gamma$. Again the least
+size of a value-$1$ tree from $A_i$ at least doubles with $i$.
+
+In both cases each level adds a constant number of nonterminals and rules,
+and every nonterminal derives a tree of constant size (via $\gamma_0$ or
+$\gamma_\gamma$ at the level below). There are no unit rules: an alternative
+$A_i\to\gamma_c$ is written as a copy of the top rule of $\gamma_c$.
+\end{proof}
+
+Theorem~\ref{thm:D} concerns representatives only. Section~\ref{sec:lower}
+lifts the case $f^{\A}=\land$ to characteristic data; for the remaining
+non-affine operations this is open (Problem~\ref{prob:data}).
+
+\section{Distributional reconstruction and characteristic data}
+\label{sec:learn}
+
+\begin{definition}[The operator $\B_h$]\label{def:learner}
+For finite $S\subseteq\T$ let $\Sub(S)$ be the set of subtrees of members
+of $S$. For $t,u\in\Sub(S)$ let $t\sim u$ if $h(t)=h(u)$ and $c[t],c[u]\in S$
+for some context $c$, and let $\equiv$ be the reflexive--transitive closure
+of $\sim$ on $\Sub(S)$. $\B_h(S)$ has the $\equiv$-classes as nonterminals,
+a rule $[t]\to f([t_1],\dots,[t_k])$ for each $t=f(t_1,\dots,t_k)\in\Sub(S)$,
+and start symbols $\{[t]:t\in S\}$. ($\B_h(\emptyset)$ generates
+$\emptyset$.)
+\end{definition}
+
+$\B_h$ depends only on $S$ and on the fixed observer.
+
+\begin{theorem}[Soundness and monotonicity]\label{thm:sound}
+Let $L\in\C_h$.
+(1) If $S\subseteq L$ is finite then $L(\B_h(S))\subseteq L$.
+(2) If $S\subseteq S'$ then $L(\B_h(S))\subseteq L(\B_h(S'))$.
+\end{theorem}
+\begin{proof}
+(1) If $t\sim u$ then $c\in\D_L(t)\cap\D_L(u)$ and $h(t)=h(u)$, so
+$\D_L(t)=\D_L(u)$; hence all members of one $\equiv$-class have the same
+distribution. We show by induction on derivations that every tree $s$
+derived from a class $X$ satisfies $\D_L(s)=\D_L(t)$ for the members $t$ of
+$X$. If the last rule is $X\to f(X_1,\dots,X_k)$, it comes from some
+$t=f(t_1,\dots,t_k)\in X$ with $t_j\in X_j$; the subtrees $s_j$ derived from
+the $X_j$ satisfy $\D_L(s_j)=\D_L(t_j)$ by induction, and
+Lemma~\ref{lem:congruence} gives $\D_L(s)=\D_L(t)$. A start class contains
+some $t_0\in S\subseteq L$, so $\hole\in\D_L(t_0)=\D_L(s)$, i.e.\ $s\in L$.
+
+(2) $\Sub(S)\subseteq\Sub(S')$ and $\sim_S\subseteq\sim_{S'}$, so
+$[t]_S\mapsto[t]_{S'}$ is well defined and maps rules to rules and start
+symbols to start symbols; derivations are mapped to derivations.
+\end{proof}
+
+\begin{proposition}[Update time]\label{prop:time}
+$\B_h(S)$ can be computed in time $O(r\,n_S\log n_S)$, where
+$n_S=\sum_{t\in S}\size t$, for a fixed observer given by tables. It has at
+most $n_S$ rules.
 \end{proposition}
-\begin{proof}[Preliminary proof]
-For each nonterminal choose a canonical derivation tree of minimum
-node count, breaking ties lexicographically by the preorder sequence
-of production identifiers. Normalization ensures one production per
-output node. Fix a realized pair $(A,p)$ and a minimum-size typed
-derivation, with the same tie-breaking convention.
-
-Call a node active if its subtree derivation differs from the canonical
-derivation of its nonterminal. Canonical derivations have canonical
-subderivations: a smaller or lexicographically earlier replacement
-would contradict minimality. Hence active nodes are ancestor-closed.
-Each active subtree can be replaced by its canonical derivation,
-weakly reducing size, and strictly improving the tie-break if sizes
-are equal. Its change in type is a group element. Additivity implies
-that simultaneous replacements at incomparable nodes change the root
-type by the sum of their changes.
-
-If an antichain of active nodes had at least $q$ members, the partial
-sums of any $q$ of their changes (including the empty partial sum)
-would give a nonempty zero-sum subsequence. Replacing the corresponding
-subtrees preserves root type and improves the chosen derivation,
-a contradiction. Thus an active antichain has size at most $q-1$.
-Also, no root-to-leaf path can repeat a nonterminal/type pair:
-replacing the upper subtree by the lower one would preserve root
-type and strictly reduce node count. There are at most $mq$ nodes
-on any path. Counting active nodes by depth yields at most
-$(q-1)mq$ active nodes.
-
-If there are no active nodes, the derivation has size at most
-$\theta(G)$. Otherwise every maximal inactive subtree is canonical
-and rooted at a child of an active node, so their number is at most
-$r$ times the number of active nodes. Their sizes are each at most
-$\theta(G)$. This gives the displayed (slightly relaxed) bound.
+\begin{proof}
+Assign identifiers to distinct subtrees bottom-up, using as key the label and
+the identifiers of the children (exact comparison in a balanced search
+tree). Assign identifiers to the context of every node occurrence top-down:
+the root gets $\hole$, and the $j$-th child of a node labelled $f$ gets the
+key consisting of the identifier of the parent's context, $f$, $j$, and the
+identifiers of the other children. Two occurrences have equal contexts iff
+their identifiers are equal, by induction on the depth of the hole, because
+a context with a hole of positive depth decomposes uniquely as its parent
+context and one layer. Compute $h$ bottom-up by table lookup. For each pair
+(context identifier, value) merge the subtree identifiers occurring there
+with union--find. There are $n_S$ occurrences and keys of length $O(r)$.
 \end{proof}
 
-\section{Learning-theoretic objectives}
-A one-hole tree context $c$ acts on a ground tree $t$ by plugging.
-Write $D_L(t)=\{c:c[t]\in L\}$. A candidate typed substitutability
-condition requires equality of these distributions when two ground
-trees have equal observer values and share a context. The appropriate
-general definition and its relation to the sort-refinement framework
-must be checked before stating a learning theorem.
+Let $G$ be an RTG for $L$ with all nonterminals productive. Its \emph{typed
+refinement} $G\times h$ has nonterminals $(A,p)$, rules
+$(A,p)\to f((A_1,p_1),\dots,(A_k,p_k))$ for $A\to f(A_1,\dots,A_k)$ in $G$
+with $f^{\A}(p_1,\dots,p_k)=p$, and start symbols $(S_0,p)$. By induction
+$L_{G\times h}((A,p))=L_G(A)\cap h^{-1}(p)$. Let $G^h$ be its trim: the
+realized pairs reachable from a start symbol, with $N$ states and $P'$ rules.
+Then $N\le\mu\le mq$, $P'\le\sum_{\rho}q^{\mathrm{arity}(\rho)}\le Pq^r$,
+and $L(G^h)=L$, since annotating a derivation of $t\in L$ with the values of
+its subtrees yields a derivation of $G\times h$ all of whose states are
+realized and reachable.
 
-\begin{problem}[Upper bound transfer]
-For a precise positive-data reconstruction model on the typed
-substitutable class, derive polynomial total characteristic-data
-size from polynomial representative size and appropriate context
-and rule witnesses. Distinguish sample cardinality from total
-expanded tree size, hypothesis update time, and convergence.
+For each state $x$ fix a least tree $\rho_x\in L_{G^h}(x)$, so
+$\size{\rho_x}\le\tau(G,h)$. Fix a shortest sequence of states
+$z=x_0,x_1,\dots,x_\ell=x$ from a start state $z$, where each $x_{i+1}$ is a
+child in a rule with left-hand side $x_i$; then $\ell\le N-1$. Filling the
+siblings along this sequence with their representatives gives a context
+$c_x$ with $\size{c_x}\le\ell(1+(r-1)\tau)$ and $c_x[s]\in L$ for all
+$s\in L_{G^h}(x)$; for start states $c_x=\hole$. Define
+\[
+K(G,h)=\{c_x[\rho_x]:x\}\cup
+\{c_x[f(\rho_{x_1},\dots,\rho_{x_k})]: x\to f(x_1,\dots,x_k)\text{ a rule of }G^h\}.
+\]
+
+\begin{theorem}[Characteristic samples]\label{thm:charsample}
+Let $L\in\C_h^{\mathrm{reg}}$ and let $G$ be any RTG for $L$ with all
+nonterminals productive. Then $K=K(G,h)$ is a characteristic sample for
+$\B_h$ and $L$, with $\#K\le N+P'$ and
+\[
+\nrm K\le(N+P')\,N\,(1+r\tau)\le(mq+Pq^r)\,mq\,(1+r\tau),
+\qquad \tau=\tau(G,h).
+\]
+\end{theorem}
+\begin{proof}
+$K\subseteq L$ by construction. Let $K\subseteq S\subseteq L$. By
+Theorem~\ref{thm:sound}, $L(\B_h(S))\subseteq L$ and
+$L(\B_h(K))\subseteq L(\B_h(S))$, so it suffices to show
+$L\subseteq L(\B_h(K))$. Let $\phi(x)=[\rho_x]$, a class of $\B_h(K)$
+because $\rho_x$ is a subtree of $c_x[\rho_x]\in K$. For a rule
+$x\to f(x_1,\dots,x_k)$ of $G^h$, where $x=(A,p)$ and $x_j=(A_j,p_j)$, the
+tree $s=f(\rho_{x_1},\dots,\rho_{x_k})$ belongs to $\Sub(K)$, both $c_x[s]$
+and $c_x[\rho_x]$ belong to $K$, and $h(s)=f^{\A}(p_1,\dots,p_k)=p=h(\rho_x)$.
+Hence $s\sim\rho_x$, and $\B_h(K)$ contains the rule
+$[s]=\phi(x)\to f(\phi(x_1),\dots,\phi(x_k))$. For a start state $x$,
+$\rho_x=c_x[\rho_x]\in K$, so $\phi(x)$ is a start symbol. Thus $\phi$ maps
+derivations of $G^h$ to derivations of $\B_h(K)$, and $L=L(G^h)\subseteq
+L(\B_h(K))$. Each element of $K$ has size at most
+$(N-1)(1+(r-1)\tau)+1+r\tau\le N(1+r\tau)$.
+\end{proof}
+
+\begin{corollary}\label{cor:linear}
+If $h$ is a linear group observer, then every $L\in\C_h^{\mathrm{reg}}$ and
+every RTG $G$ for $L$ with all nonterminals productive admit a
+characteristic sample for $\B_h$ with
+$\nrm K\le(\mu+Pq^r)\,\mu\,\bigl(1+r\theta+r(\kappa-1)\mu(1+(r-1)\theta)\bigr)$.
+For fixed $\Sigma$ and $h$ this is $O(\nrm G^3(\theta(G)+1))$.
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{thm:A} and~\ref{thm:charsample}, using $N\le\mu\le mq$
+and $m,P\le\nrm G$.
+\end{proof}
+
+\begin{remark}\label{rem:limit}
+Applying $\B_h$ to the content of a text yields, from some point on, only
+grammars for $L$ (behaviourally correct identification). The conservative
+variant, which keeps its hypothesis while every new datum is generated by it,
+TxtEx-identifies $\C_h^{\mathrm{reg}}$: its hypotheses are always sound; if
+it changes infinitely often it eventually changes on a content containing
+$K$, after which the hypothesis is $L$ and never changes again; if it stops
+changing at $H$ then $L(H)\subseteq L$ and no element of $L\setminus L(H)$
+ever appears, so $L(H)=L$. The size of $K$ is a property of the target
+presentation; the operator never sees $G$.
+\end{remark}
+
+\section{An exponential lower bound for every learner}\label{sec:lower}
+
+Let $\Sigma=\{a,b,g,f\}$ with $a,b$ nullary, $g$ unary and $f$ binary. Let
+$h_\land$ and $h_\oplus$ be the observers on $\{0,1\}$ with $a\mapsto0$,
+$b\mapsto1$, $g^{\A}\equiv0$, and $f^{\A}=\land$, respectively
+$f^{\A}=\oplus$. The observer $h_\oplus$ is affine, hence a linear group
+observer.
+
+For $n\ge0$ let $L_n$ be the set of trees all of whose leaves have depth
+exactly $n$, let $b_0=b$ and $b_i=f(b_{i-1},b_{i-1})$, so that
+$\size{b_n}=2^{n+1}-1$, and let $L_n^-=L_n\setminus\{b_n\}$.
+
+\begin{lemma}\label{lem:family}
+(1) $L_0=\{a,b\}$ and $L_i=\{g(u):u\in L_{i-1}\}\cup\{f(u,v):u,v\in
+L_{i-1}\}$. (2) The RTG $G_n$: $A_0\to a\mid b$,
+$A_i\to g(A_{i-1})\mid f(A_{i-1},A_{i-1})$, start $A_n$, generates $L_n$; the
+RTG $G_n^-$ with the rules of $A_0,\dots,A_{n-1}$ together with $B_0\to a$
+and $B_i\to g(A_{i-1})\mid f(B_{i-1},A_{i-1})\mid f(A_{i-1},B_{i-1})$
+$(1\le i\le n)$, start $B_n$, generates $L_n^-$. Both are reduced, have at
+most $2n+1$ nonterminals and $5n+1$ rules ($n+1$ and $2n+2$ for $G_n$), and
+$\theta(G_n)=\theta(G_n^-)=n+1$.
+(3) $b_n$ is the only tree of $L_n$ of $h_\land$-value $1$; hence
+$L_n^-=L_n\cap h_\land^{-1}(0)$ and $\tau(G_n,h_\land)=2^{n+1}-1$.
+\end{lemma}
+\begin{proof}
+(1) is immediate from the definition of depth. (2) $L(A_i)=L_i$ by (1). By
+induction $L(B_i)=L_i\setminus\{b_i\}$: $g(u)\ne b_i$, and
+$f(u,v)\ne b_i$ iff $u\ne b_{i-1}$ or $v\ne b_{i-1}$. Every $A_i$ and $B_i$
+derives $g^i(a)$ (size $i+1$), and no tree of $L_i$ is smaller, since it has a
+leaf at depth $i$. $A_i$ $(i<n)$ is reachable through $B_{i+1}\to g(A_i)$,
+and $B_i$ through $B_{i+1}\to f(B_i,A_i)$. (3) A tree with a $g$ has value
+$0$ at that node and hence at every ancestor, since $0\land x=0$; an
+$f$-tree has value $1$ iff all leaves are $b$.
+\end{proof}
+
+\begin{lemma}\label{lem:subst}
+(1) $L_n$ is $h$-substitutable for every observer $h$ (in particular for the
+one-element observer). (2) If $L\in\C_h$ and $F$ is a set of values then
+$L\cap h^{-1}(F)\in\C_h$. Hence $L_n,L_n^-\in\C_{h_\land}^{\mathrm{reg}}$.
+(3) For $n\ge2$, $L_n^-\notin\C_{h_\oplus}$.
+\end{lemma}
+\begin{proof}
+(1) Call $t$ $k$-balanced if all its leaves have depth $k$ in $t$. If
+$c[t]\in L_n$ and the hole of $c$ has depth $d$, then $t$ is
+$(n-d)$-balanced and all other leaves of $c$ have depth $n$. Conversely, if
+$t$ is $k$-balanced and $c$ has its hole at depth $n-k$ and all other leaves
+at depth $n$, then $c[t]\in L_n$. Hence $\D_{L_n}(t)$ is empty or equals a set
+depending only on $k$, and two trees sharing a context have the same $k$.
+
+(2) $\D_{L\cap h^{-1}(F)}(t)=\{c\in\D_L(t):h_c(h(t))\in F\}$. If
+$h(t)=h(u)$ and $t,u$ share a context in $L\cap h^{-1}(F)$, they share it in
+$L$, so $\D_L(t)=\D_L(u)$, and the filters coincide because they depend on
+$t$ only through $h(t)$. Regularity of $L_n^-$ is
+Lemma~\ref{lem:family}(2).
+
+(3) Let $t=b_{n-1}$ and $u=g^{n-1}(a)$. Both have $h_\oplus$-value $0$
+($b_{n-1}$ has $2^{n-1}$ leaves $b$, an even number since $n\ge2$). The
+context $f(\hole,g^{n-1}(a))$ lies in $\D_{L_n^-}(t)\cap\D_{L_n^-}(u)$, while
+$f(\hole,b_{n-1})$ lies in $\D_{L_n^-}(u)$ but not in $\D_{L_n^-}(t)$.
+\end{proof}
+
+\begin{theorem}\label{thm:C}
+Let $n\ge0$.
+\begin{enumerate}
+\item Let $\B$ be any set-driven operator with characteristic samples for
+both $L_n$ and $L_n^-$ (for instance, any set-driven operator with
+characteristic samples for every member of $\C_{h_\land}^{\mathrm{reg}}$,
+such as $\B_{h_\land}$). Every characteristic sample $K$ of $L_n$ for $\B$
+contains $b_n$, so $\nrm K\ge2^{n+1}-1$.
+\item Let $M$ be any learner that TxtEx-identifies $L_n$ and $L_n^-$. Every
+locking sequence of $M$ for $L_n$ contains $b_n$.
+\end{enumerate}
+The grammars $G_n,G_n^-$ have size $O(n)$ and thickness $n+1$; $\Sigma$
+and $h_\land$ do not depend on $n$.
+\end{theorem}
+\begin{proof}
+(1) Suppose $K\subseteq L_n^-$ and let $K^-$ be a characteristic sample of
+$L_n^-$. The set $S=K\cup K^-$ satisfies $K\subseteq S\subseteq L_n$ and
+$K^-\subseteq S\subseteq L_n^-$, so $L(\B(S))=L_n$ and $L(\B(S))=L_n^-$, a
+contradiction. Neither soundness nor monotonicity of $\B$ is used.
+
+(2) Let $\sigma$ be a locking sequence for $L_n$ with all its elements in
+$L_n^-$, and let $T$ be a text for $L_n^-$. Then $\sigma T$ is a text for
+$L_n^-$, so $M(\sigma T[k])$ is eventually a grammar for $L_n^-$. But
+$T[k]$ consists of elements of $L_n$, so $M(\sigma T[k])=M(\sigma)$ is a
+grammar for $L_n\ne L_n^-$.
+\end{proof}
+
+The bound concerns the total number of expanded nodes. It is not a lower
+bound on the number of examples, on running time, or on DAG-compressed
+input: $b_n$ has a DAG with $n+1$ nodes.
+
+\begin{corollary}[Same carrier, same signature]\label{cor:sep}
+For $\Sigma=\{a,b,g,f\}$ and the carrier $\{0,1\}$ with the same values of
+$a,b,g$, the observer with $f^{\A}=\oplus$ admits characteristic samples of
+total size $O(\nrm G^3(\theta+1))$ for every member of its class and every
+presentation (Corollary~\ref{cor:linear}), whereas for $f^{\A}=\land$ there
+are presentations of size $O(n)$ and thickness $n+1$ for which every
+learner needs a datum of size $2^{n+1}-1$ (Theorem~\ref{thm:C}). The
+targets $L_n$ belong to both classes; $L_n^-$ belongs only to the second
+(Lemma~\ref{lem:subst}).
+\end{corollary}
+
+\begin{remark}
+The argument is the tree analogue of the rare-type argument of
+\cite[Proposition rare-type]{KuriyamaClass}, with $L^{\setminus m}$
+replaced by $L\cap h^{-1}(F)$. For strings typed onto the two-element
+semilattice, data are polynomial when exactly one letter has the identity
+type \cite[Theorem~B]{KuriyamaClass}. Here only the leaf $b$ has the
+identity value $1$, and the data are exponential, because the branching
+symbol requires all leaves to agree. The two settings differ (concatenation
+is associative, $f$ is a free symbol), so this shows that the string
+boundary does not transfer, not that it is wrong. A three-element observer
+with $f(1,1)=1$ and value $2$ otherwise, and the family where each level
+contains $g^i(a)$ and $f$-trees over the level below, gives the same bound;
+that family is $h$-substitutable (by the argument of
+Lemma~\ref{lem:subst}, since a $g$-node lies only above a pure $g$-chain)
+but, for $n\ge1$, not substitutable outright: $a$ and $b$ share an
+$f$-context with all other leaves $a$, whereas only $a$ occurs in the context
+$g^n(\hole)$.
+\end{remark}
+
+\section{Related work and limitations}
+
+\paragraph{Known ingredients.}
+The operator $\B_h$ is the typed form of the substitutable-language learner
+\cite{ClarkEyraud2007}; its soundness and the one-example-per-nonterminal-
+and-rule characteristic set are the specializations of
+\cite[Theorem~1, Lemma~3]{Yoshinaka2015} to regular tree grammars with a
+typing, and tree-substitutable learning appears for simple context-free tree
+grammars in \cite{KasprzikYoshinaka2011}. Distributional learning of
+nonlinear tree grammars \cite{CKKY2016} is outside our scope. The path
+bound in Theorem~\ref{thm:A} is the usual pumping argument for products of
+tree grammars with finite algebras; the zero-sum step is a standard use of
+the Davenport constant. We have not found prior work bounding typed
+representatives of regular tree grammars by zero-product arguments, but our
+search was limited, and we make no priority claim for
+Theorems~\ref{thm:A}, \ref{thm:D} or~\ref{thm:C}.
+
+\paragraph{What is new here, as far as we can tell.}
+(a) The extension of the zero-sum argument to non-abelian groups with linear
+word operations through the conjugation formula of Lemma~\ref{lem:conj}.
+(b) The dichotomy for two-element observers at the level of representatives.
+(c) A learner-independent exponential lower bound for a two-element
+semilattice observer with one identity-valued leaf, contrasted with the
+affine observer on the same carrier and signature.
+
+\paragraph{Limitations.}
+Only regular tree grammars without unit rules and with one start symbol are
+treated. Sizes are expanded node counts. The upper bounds are polynomial for
+fixed $\Sigma$ and $h$; uniformly in $r$ and $q$ the factor $q^r$ in $P'$ is
+exponential. The lower bound concerns total data size, not sample
+cardinality or computation time. Theorem~\ref{thm:D} is a dichotomy for
+representatives only.
+
+\section{Open problems}
+
+\begin{problem}\label{prob:data}
+For two-element observers with a non-affine operation other than
+$\land$-type with $g\equiv0$, and for an arbitrary fixed signature, is there
+a learner-independent exponential lower bound on characteristic data? The
+gadgets of Theorem~\ref{thm:D} may create shared contexts that break
+$h$-substitutability.
 \end{problem}
-\begin{problem}[Exponential characteristic-data lower bound]
-Find a fixed observer and a family of compact reduced tree grammars
-with polynomial untyped thickness whose characteristic data must
-have exponential total size. Establish this for a specified
-reconstructor first and, if possible, for all set-driven learners
-with characteristic samples on the target class. Verify typed
-substitutability of all targets. A long typed representative alone
-does not establish such a lower bound.
+
+\begin{problem}
+Classify finite algebras with property $\mathrm P$. For group carriers,
+are operations with repeated variables (e.g.\ commutators in
+non-nilpotent groups) of type $\mathrm E$? Is $\kappa-1$ the right factor in
+Theorem~\ref{thm:A}, and can $\size{\mathbb G}$ be replaced by an ordered Davenport
+constant for non-abelian $\mathbb G$?
 \end{problem}
 
-\section{Further directions}
-Only after establishing and auditing the preceding results should we
-ask for an algebraic classification of observers with polynomial
-witness size or extend the problem to general $\Sigma$-grammars.
-The eventual framework must specify the carrier sorts, operations,
-size measures, context extraction costs and permitted observations.
+\begin{problem}
+Transfer the results to Yoshinaka's $\Sigma$-grammars. The proof of
+Theorem~\ref{thm:A} uses independent children, additivity of expanded size,
+one-hole context transport and the absence of copying; each must be
+re-examined for multi-sorted and nonlinear operations.
+\end{problem}
 
-\begin{thebibliography}{9}
-\bibitem{yoshinaka2015}
-R. Yoshinaka.
-General Perspective on Distributionally Learnable Classes.
-Proceedings of the 14th Meeting on the Mathematics of Language,
-pp. 87--98, 2015.
-\url{https://aclanthology.org/W15-2308/}
+\appendix
+\section{Computational checks}
+The following were checked by exact integer computation (scripts and logs
+in \texttt{research/round1/tools} and \texttt{results}). They support, but
+do not replace, the proofs. (i) The typed least-size solver agrees with
+brute-force enumeration on 756 typed pairs of random grammars. (ii)
+Proposition~\ref{prop:andxor} for $0\le n\le12$. (iii) Theorem~\ref{thm:A}
+on about 1500 random grammars over $\mathbb Z_2$, $\mathbb Z_3$,
+$\mathbb Z_4$, $\mathbb Z_2^2$, $\mathbb Z_5$, $\mathbb Z_6$ and $S_3$ (with
+all endomorphisms and anti-endomorphisms), with no violation. (iv) The
+families of Theorem~\ref{thm:D}(2) for all eight non-affine binary
+operations, $1\le n\le10$. (v) Lemmas~\ref{lem:family}
+and~\ref{lem:subst} for $n\le3$ by enumerating all subtrees and contexts of
+the finite languages. (vi) $L(\B_h(K(G,h)))=L$ for $L_n,L_n^-$ ($n\le3$,
+also for random supersets of $K$) and, by an exact subset construction, for
+twelve infinite languages $h^{-1}(F)$ over affine observers.
+
+\begin{thebibliography}{99}
+\bibitem{BlumBlum1975}
+L.~Blum and M.~Blum.
+\newblock Toward a mathematical theory of inductive inference.
+\newblock {\em Information and Control}, 28(2):125--155, 1975.
+
+\bibitem{ClarkEyraud2007}
+A.~Clark and R.~Eyraud.
+\newblock Polynomial identification in the limit of substitutable
+context-free languages.
+\newblock {\em Journal of Machine Learning Research}, 8:1725--1745, 2007.
+
+\bibitem{CKKY2016}
+A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
+\newblock Distributional learning of some nonlinear tree grammars.
+\newblock {\em Fundamenta Informaticae}, 2016.
+\newblock doi:10.3233/FI-2016-1391.
+
+\bibitem{GeroldingerHalterKoch2006}
+A.~Geroldinger and F.~Halter-Koch.
+\newblock {\em Non-Unique Factorizations: Algebraic, Combinatorial and
+Analytic Theory}.
+\newblock Chapman \& Hall/CRC, 2006.
+
+\bibitem{Gold1967}
+E.~M. Gold.
+\newblock Language identification in the limit.
+\newblock {\em Information and Control}, 10(5):447--474, 1967.
+
+\bibitem{KasprzikYoshinaka2011}
+A.~Kasprzik and R.~Yoshinaka.
+\newblock Distributional learning of simple context-free tree grammars.
+\newblock In {\em Algorithmic Learning Theory (ALT 2011)}, LNCS 6925.
+\newblock Springer, 2011.
+\newblock doi:10.1007/978-3-642-24412-4\_31.
+
+\bibitem{KuriyamaTCS1}
+T.~Kuriyama.
+\newblock Distributional learning of context-free languages under fixed
+finite-semigroup typing.
+\newblock Manuscript under review.
+
+\bibitem{KuriyamaClass}
+T.~Kuriyama.
+\newblock Which fixed typings give polynomial characteristic data? {A}
+classification for substitutable context-free languages.
+\newblock Manuscript in preparation.
+
+\bibitem{Yoshinaka2015}
+R.~Yoshinaka.
+\newblock General perspective on distributionally learnable classes.
+\newblock In {\em Proceedings of the 14th Meeting on the Mathematics of
+Language (MoL 2015)}, pages 87--98, 2015.
+\newblock doi:10.3115/v1/W15-2308.
 \end{thebibliography}
 \end{document}
