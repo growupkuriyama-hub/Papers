@@ -24,3 +24,5 @@ Tests: exact finite DFA equivalence for n=2–8, on generic live covers/superset
 - R3-TEX. English main.tex integrates the one-update-lag correction and nonvacuous grace witness, rank-one soundness transversal, late persistence, and near-uniform IID/weighted permutations. The prior R2 PDF is deliberately untouched at this source checkpoint.
 
 - R3-PDF. Built and synchronized the 40-page English PDF with the R3 TeX. Source blob 1a27090922f488d6b9b4ac25bc04e86ce3822604; PDF blob 73687c83265b26513c931db1a03ee58f6daf3e11. REVISE; original-source priority review and adversarial recheck remain open.
+
+- R3-DUAL-EXPERIMENT CHECKED-FINITE. Literal rank-one KY2017 candidate generation, finite-factor pruning, old-grammar reset guard, and exact single-word recognizer reproduce the lag example and all 4+8 sparse gates for n=2,3. A rank-two genuine candidate has a split refutation surviving either carrier alone but failing when both are observed.

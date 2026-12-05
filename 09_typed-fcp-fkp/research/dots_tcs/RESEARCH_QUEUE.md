@@ -30,3 +30,5 @@
 - Compile the checked-in TeX, verify artifact SHA and log, then replace English PDF. Run literal small-n Dual gate tests and audit characteristic-sample literature.
 
 - Checkpoint literal small-n Dual run, then audit original characteristic-sample work and the four-group proof. Seek controls/generalizations not requiring a singleton trigger.
+
+- Prove the representation-dependent path-cover width theorem for the uniform residual learner; then check the primary characteristic-sample literature and audit upper/lower resources.
