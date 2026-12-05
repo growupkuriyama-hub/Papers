@@ -16,3 +16,6 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | LIT-CEH10 | CHECKED-LOCAL | [Original source comparison](literature/CEH2010.md): §7.2 states an exponential DFA kernel remark but gives no proof or word-length restriction there. |
 
 | LIT-KY17 | CHECKED-LOCAL | [Algorithm and theorem comparison](literature/KY2017.md); primal reset transcription needs verification. |
+
+| P1-ONE-RESET | PROOF-DRAFT | [Favorable-order transfer](attempts/P1-one-reset-transfer.md). Quantifies over one positive order; independent of typing. Needs adversarial audit and novelty comparison. |
+| P2-DUAL-NOGO | PROOF-DRAFT | Corollary of the same draft: short global word bound + small bounded-width context SPP gives short favorable text. |
