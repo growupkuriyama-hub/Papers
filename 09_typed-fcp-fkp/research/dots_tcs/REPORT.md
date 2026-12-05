@@ -32,3 +32,5 @@ Tests: exact finite DFA equivalence for n=2–8, on generic live covers/superset
 - R3-LIT-DFA. Audited García–López–Vázquez de Parga (TCS 2012) author manuscript, especially definitions and Theorem 3. It distinguishes data-dependent promotion/merge order in a labeled-data DFA algorithm, not arbitrary positive arrival order in an online CFG learner. Corrected the canonical mask example to assert one-stage equality only; permanence is not shown by it.
 
 - R3-C-MULTI-RESET DRAFT. Replaced the unique trigger word by R=2^floor(alpha*n) interchangeable triggers for any fixed 0<alpha<1/2. A new dense branch independently exposes their folded residual chain, so the folded learner waits for no trigger. The first trigger appears at sublinear rank while the actual Dual gate errors still persist to within O_p(R*sqrt(2^n)) of exhaustion.
+
+- R3-MULTI-EXPERIMENT CHECKED-FINITE, theorem CHECKED-LOCAL after separate symbolic check of D_i quotients, folded phase coverage, and compact-truncation limit. At alpha=0.4, eight deterministic five-group batches at each n=2..8 passed minimal trie residual coverage and exact encoded DFA-product equivalence with no trigger example.

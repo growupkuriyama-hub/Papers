@@ -38,3 +38,5 @@
 - Read the older data-dependent state-order primary source and run an adversarial check of the four-carrier cover proof; record whether the present paper remains REVISE.
 
 - Attack the enlarged target's strong contexts and residual coverage, run finite exact product checks, and integrate the multi-trigger theorem only after validation. A trigger set of constant mass remains open; first-o(poly) reset candidate count is a real barrier.
+
+- Integrate the multi-trigger result and path-width lemma as subsidiary results and rebuild. Clarify that cached experiment-choice history need not be set-driven before correctness.
