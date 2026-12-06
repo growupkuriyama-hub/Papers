@@ -49,3 +49,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - Previous branch checkpoint `059fb0db8744db93477a46f04072d171f32f7d3a`. Latest canonical PDF: 13 pages; 26-page baseline independently rebuilt from the preserved copy. TeX blob `e675e0a071227f0a039b94ba7a135177a699d82e`; PDF blob `454c2e5e5241e45f8f54e16e881a2423fb2c9208`.
 - Main mathematical inventory and the open submission gates are in `research/minimal/`. Companion preprints are credited but not needed in any proof. All omitted material remains in `archive/` and earlier research records remain in place.
 - Next: obtain an authorized full copy of Kasprzik–Yoshinaka (2011) if available, check the final manuscript and AI declaration with the author, then reassess submission. No submission made.
+
+## Referee-response revision (2026-12-07 JST)
+- Archived the 13-page copy (main `23608523e4d4812fc02d2c79daf0ff55780ec86a`). Current canonical TeX/PDF: 15 pages, clean compile and visual check. TeX blob `7da69c19bbe1e0b69a2c089129086a6bd89f6f46`; PDF blob `f77c70d5e4f45609418813e9d4020ed6ae3a0187`.
+- [Point-by-point response](reviews/RESPONSE_TO_CLAUDE_2026-12-07.md). LG classified quantity and rank bounds made explicit; learning statement and compression assumption repaired. KY2011 full-text comparison, author approval and final AI disclosure remain open. No submission or arXiv action.
