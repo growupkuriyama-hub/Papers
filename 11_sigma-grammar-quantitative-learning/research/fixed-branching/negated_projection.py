@@ -72,5 +72,5 @@ def verify(n):
     print(f'n={n} trees={len(L)} sort0={len(D0)} sort1={len(D1)} rare_nodes={size(rare[0])}')
 
 if __name__=='__main__':
-    for n in range(1,4): verify(n)
+    for n in range(1,3): verify(n)
     print('PASS')

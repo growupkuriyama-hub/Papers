@@ -62,6 +62,9 @@ unary terminals and one nullary terminal without changing its
 carrier or its positive translation semigroup. Thus polynomial
 evidence over all such terminal extensions has a local-group
 boundary, not a classification at fixed terminal signatures.
+We prove a fixed-signature lower bound for negated projection
+on a single binary symbol and a single leaf, despite polynomial
+regular-tree evidence for the same observer.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -95,7 +98,10 @@ bound concerns necessary positive tree size, not the number of
 examples or the time to learn. We then characterize polynomial
 evidence bounds that remain valid after every finite terminal
 extension preserving the positive translation semigroup
-(Section~\ref{sec:extension}).
+(Section~\ref{sec:extension}). We also give the affine/non-affine
+boundary for two-state RTG observers and a fixed-signature
+monadic separation for negated projection on one binary symbol
+and one leaf (Sections~\ref{sec:rankzero} and~\ref{sec:negated-projection}).
 \item Characteristic data admit polynomial-size straight-line
 descriptions. This does not imply small explicit hypotheses or
 efficient learning on compressed input (Section~\ref{sec:slp}).
@@ -1146,6 +1152,375 @@ Consequently even identical ranked alphabets, carriers and
 positive semigroups do not suffice to predict evidence
 complexity when the terminal interpretations can differ.
 
+
+\section{Rank-zero observers}\label{sec:rankzero}
+Rank zero uses ground trees as the only sort. For any template
+arity bound at least one, its outer contexts are exactly ordinary
+one-hole tree contexts. Every such context is a unary template and
+composing templates yields no additional context functions.
+A ground template grammar can be converted into a regular tree
+grammar by naming its proper subtemplates, with polynomial
+encoding overhead. Auxiliary minimum sizes are at most $C+r\theta$
+by filling the operands with their ordinary shortest witnesses.
+Unit rules from identity templates can be eliminated by closing
+under unit paths, leaving the same nonterminal languages.
+Consequently regular-tree bounds are also meaningful in the
+rank-zero setting. The lower bounds below originate in the
+author's earlier regular-tree manuscript \cite{KuriyamaTrees};
+we give the argument here rather than assuming its results.
+
+Deterministic reset-free tree automata underlie the following
+criterion (Sakakibara \cite{Sakakibara1992}; López, Sempere and
+García \cite[Lemma~3.1 and Theorem~3.4]{LopezSempereGarcia2004}).
+This criterion concerns ordinary tree operands, not context operands.
+
+\begin{lemma}[Reversibility criterion]\label{lem:role}
+Let $G$ be an RTG with start symbol $S_0$ whose nonterminals are all
+productive, such that
+\begin{itemize}
+\item[(D)] distinct rules have distinct right-hand sides: if
+$X\to f(Y_1,\dots,Y_k)$ and $X'\to f(Y_1,\dots,Y_k)$ are rules then $X=X'$;
+\item[(R)] if $X\to f(Y_1,\dots,Y_k)$ and $X\to f(Z_1,\dots,Z_k)$ are
+distinct rules, then $Y_i\ne Z_i$ for at least two indices $i$.
+\end{itemize}
+Then $L(G)$ is substitutable, hence $h$-substitutable for every observer
+$h$.
+\end{lemma}
+\begin{proof}
+By (D) and induction on $t$, every tree $t$ belongs to $L_G(X)$ for at most
+one nonterminal $X$, which we denote $\nu(t)$: if $t=f(t_1,\dots,t_k)$ is
+derived by $X\to f(Y_1,\dots,Y_k)$ then $Y_i=\nu(t_i)$, so the right-hand
+side, and by (D) the left-hand side, is determined by $t$.
+
+\emph{Claim.} For every nonterminal $Z$ and every context $c$ with
+$c[t_0]\in L_G(Z)$ for some $t_0$, there is a nonterminal $X_Z(c)$ such that
+$c[s]\in L_G(Z)$ iff $s\in L_G(X_Z(c))$, for all trees $s$. We use induction
+on the depth of the hole. For $c=\Box$ take $X_Z(c)=Z$. Otherwise
+$c=f(t_1,\dots,t_{j-1},c',t_{j+1},\dots,t_k)$, and $c[s]\in L_G(Z)$ iff some
+rule $Z\to f(Y_1,\dots,Y_k)$ satisfies $t_i\in L_G(Y_i)$ for $i\ne j$ and
+$c'[s]\in L_G(Y_j)$. The first condition forces $Y_i=\nu(t_i)$ for $i\ne j$;
+two distinct rules satisfying it would agree outside position $j$,
+contradicting (R). Hence exactly one rule satisfies it (one exists because
+of $t_0$), $c'[t_0]\in L_G(Y_j)$, and the claim follows from the induction
+hypothesis applied to $Y_j$ and $c'$.
+
+Applying the claim with $Z=S_0$, we get
+$\Dist_{L(G)}(s)=\{c:c\text{ valid},\ \nu(s)=X_{S_0}(c)\}$, where $c$ is valid if
+$c[t_0]\in L(G)$ for some $t_0$. If $s$ and $s'$ share a context $c$, then
+$\nu(s)=X_{S_0}(c)=\nu(s')$, and therefore $\Dist_{L(G)}(s)=\Dist_{L(G)}(s')$.
+\end{proof}
+
+
+A two-hole tree context has exactly one occurrence of each of its
+two parameters. Write its induced operation on observer states
+using the same symbol as the context when no confusion is possible.
+\begin{definition}\label{def:conj}
+A \emph{conjunctive context} for $h$ is a pair $(\Gamma,R)$ of a 2-context
+$\Gamma$ and a set $R$ with $\emptyset\ne R\subsetneq A$ such that, for all
+$p,p'\in A$, $h_\Gamma(p,p')\in R$ iff $p\in R$ and $p'\in R$. More
+generally, a \emph{conjunctive context relative to} a set $S\subseteq A$ is
+a pair $(\Gamma,R)$ with $\emptyset\ne R\subsetneq S$ and
+$h_\Gamma(S\times S)\subseteq S$ such that the equivalence holds for all
+$p,p'\in S$. It is \emph{rooted} if the two holes of $\Gamma$ lie in
+different children of its root.
+\end{definition}
+
+\begin{theorem}\label{thm:conj}
+If $h$ admits a conjunctive context relative to some $S\subseteq A$
+(including $S=A$), then there is a constant $c$ and, for
+every $n\ge1$, an RTG $G_n$ with at most $cn+c$ rules and
+$\theta(G_n)\le c(n+1)$ such that $L(G_n)\in\mathcal C_h(\Sigma_{\rm RTG})$,
+$\tau(G_n,h)\ge2^n$, and every characteristic sample of $L(G_n)$ for every
+set-driven operator with characteristic samples throughout
+$\mathcal C_h(\Sigma_{\rm RTG})$, and every semantic locking sequence of $L(G_n)$ for every
+learner that TxtEx-identifies $\mathcal C_h(\Sigma_{\rm RTG})$, contains a tree with
+at least $2^n$ nodes.
+\end{theorem}
+\begin{proof}
+\emph{Splitting at the root.}
+Identify a context with its induced map when evaluating values.
+At the lowest common ancestor of the holes factor $\Gamma=c\circ\mathcal A_0$,
+where $c$ is a one-hole context and $\mathcal A_0$ is rooted.
+Write $S'=\mathcal A_0(S,S)$ and $R'=S'\cap c^{-1}(R)$. Since
+$\Gamma(S,S)\subseteq S$, we have $c(S')\subseteq S$. With
+$\Delta(u,v)=\mathcal A_0[c[u],c[v]]$ it follows that
+\[
+ \Delta(S',S')\subseteq S',
+ \qquad
+ \Delta(p,p')\in R'\iff c(p),c(p')\in R\iff p,p'\in R'.
+\]
+For $r_0\in R$ and $s_0\in S\setminus R$, the values $\mathcal A_0(r_0,r_0)$
+and $\mathcal A_0(s_0,s_0)$ witness that $R'$ is nonempty and proper in $S'$.
+Thus the context is now rooted, including in the relative case.
+Let $g$ be the root of $\mathcal A_0$ and let $c_i,c_j$ be the one-hole
+contexts at its distinct hole-containing children $i,j$.
+For the remainder of the construction use $S'$ in place of $S$.
+
+\emph{Gadgets.} Fix ground terms $t_+,t_-$ with $h(t_+)\in R'$ and
+$h(t_-)\in S'\setminus R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
+$\Pi(u)=\Delta(t_+,\Delta(u,t_-))$. Then $h(\Gamma^*(u,v))\in R'$ iff
+$h(u),h(v)\in R'$, and $h(\Pi(u))\notin R'$ because
+$h(\Delta(u,t_-))\notin R'$, provided $h(u),h(v)\in S$; since $S$ is
+closed under $\Delta$, all trees built below from $t_+$, $t_-$ by
+$\Gamma^*$ and $\Pi$ have values in $S$. Let $\beta_0=t_+$ and
+$\beta_{m+1}=\Gamma^*(\beta_m,\beta_m)$; the height increases with $m$.
+Fix $J$ such that $\beta_J$ is taller than every ground subterm of
+$\Gamma^*(\Box,\Box)$ and $\Pi(\Box)$.
+
+\emph{The grammar.} Treat $A_1,\dots,A_n$ as variables and put $A_0=\beta_J$.
+For $1\le m\le n$ let $T^\Gamma_m=\Gamma^*(A_{m-1},A_{m-1})$ and
+$T^\Pi_m=\Pi(A_{m-1})$, terms over $\Sigma\cup\{A_1,\dots,A_{n-1}\}$. Let
+$Q$ be the set of subterms of these $2n$ templates and of $\beta_J$, except
+the variables and the templates themselves. $G_n$ has a nonterminal $K_s$ for
+each $s\in Q$ with the single rule $K_s\to g'(\hat s_1,\dots,\hat s_l)$ for
+$s=g'(s_1,\dots,s_l)$, where $\hat t=A_m$ if $t$ is the variable $A_m$,
+$\hat t=A_0:=K_{\beta_J}$ if $t=\beta_J$, and $\hat t=K_t$ otherwise; and
+the two rules of $A_m$ obtained in the same way from the roots of
+$T^\Gamma_m$ and $T^\Pi_m$. The start symbol is $A_n$. By induction,
+$L(A_0)=\{\beta_J\}$ and
+$L(A_m)=\{\Gamma^*(u,v),\Pi(u):u,v\in L(A_{m-1})\}$; hence the only tree of
+$L(A_m)$ with value in $R'$ is $\beta_{J+m}$, of size at least $2^m$, and
+$\tau(G_n,h)\ge2^n$.
+
+\emph{Conditions (D) and (R).}
+No root template occurs as a proper subterm of another. At the same
+level $T^\Gamma_m$ has two occurrences of the replaced argument and
+$T^\Pi_m$ has one. If the two hole depths in $\Delta$ are $d_x,d_y>0$,
+the latter occurrence has depth $d_x+d_y$, greater than either depth
+in $T^\Gamma_m$; this excludes the opposite containment.
+For $m=1$, occurrences of the argument are occurrences of $\beta_J$:
+the fixed ground subterms have smaller height, and a proper supertree
+of $\beta_J$ cannot equal it. Different positive levels with variables
+use different variables, whereas the ground templates of level one
+are taller than every fixed ground subterm in a higher template.
+Thus all proper nonvariable subterms needed in the rules are in $Q$.
+The injective map $t\mapsto\widehat t$ and the distinct root templates
+give distinct right-hand sides. This gives (D). Only the $A_m$ have two rules, both with root symbol $g$. Their $i$-th
+arguments come from $c_i[c[A_{m-1}]]$ and $c_i[c[t_+]]$, where $c_i$ is
+the context of $x$ inside the $i$-th child of $\mathcal A_0$; these
+differ, because $A_{m-1}\ne t_+$ (for $m=1$, $\beta_J$ is taller than
+$t_+$). Their $j$-th arguments come from $c_j[c[A_{m-1}]]$ and
+$c_j[c[\Delta(A_{m-1},t_-)]]$, which differ in size. This gives (R).
+
+\emph{Conclusion.} By Lemma~\ref{lem:role}, $L=L(G_n)$ is substitutable;
+$L^-=L\cap h^{-1}(A\setminus R')=L\setminus\{\beta_{J+n}\}$ is in
+$\mathcal C_h(\Sigma_{\rm RTG})$ by the output-type filtering argument of
+Theorem~\ref{thm:comb-evidence}. The single-tree exclusion
+at the start of Section~\ref{sec:comb-evidence} applies. Each level contributes at most
+$\size{T^\Gamma_m}+\size{T^\Pi_m}$ rules, a constant. The tree
+$\Pi^m(\beta_J)\in L(A_m)$ has size linear in $m$, and every nonterminal of
+level $m$ derives a tree built from at most two trees of $L(A_{m-1})$ and a
+constant number of further nodes; hence $\theta(G_n)=O(n)$.
+\end{proof}
+
+
+
+\begin{corollary}[Two-state rank-zero dichotomy]\label{cor:rtg-affine}
+For an onto two-state observer, total characteristic data for
+RTG presentations are polynomially bounded if and only if each
+terminal operation is affine over $\mathbb Z_2$. In the affine
+case there is also a learner with polynomial-size semantic
+locking sequences. Otherwise the preceding theorem gives
+exponential expanded-tree evidence for any operator or learner
+for the regular-tree target class.
+\end{corollary}
+\begin{proof}
+For affine operations every linear polynomial on types is affine.
+If two or more switches are available, either one changes the
+value by zero or two changes by one cancel. Thus
+$\kappa_+\le2$, and Theorems~\ref{thm:shorten} and~\ref{thm:charsample}
+give the bound. Proposition~\ref{prop:text-learner} gives the
+locking-sequence bound.
+
+A non-affine Boolean operation has a nonzero second difference
+on some two-coordinate face (vanishing of all such differences
+makes every first difference constant). Fix the other inputs by
+ground realisers. The resulting non-affine binary operation
+has form $((x\oplus\alpha)\wedge(y\oplus\beta))\oplus\gamma$.
+If $\alpha=\beta=\gamma$, this is conjunctive for the singleton
+$\{1-\gamma\}$. Otherwise, fixing the second input at $1-\beta$
+gives negation if $\alpha\ne\gamma$, or fixing the first at
+$1-\alpha$ gives negation if $\beta\ne\gamma$. Composing with
+these negations as needed gives an AND context. Theorem~\ref{thm:conj}
+applies in either case.
+\end{proof}
+
+These results do not classify all finite observers at rank zero.
+In particular RTG substitutability cannot simply be carried
+over to the monadic setting. For example, take conjunction,
+leaves $a,b$ of types $0,1$, and the first level of the
+doubling/shortcut grammar above with a nonleaf good base $s$.
+Its language is $\{f(s,s),f(b,f(s,a))\}$. The one-hole
+operands $f(\Box,s)$ and $f(s,\Box)$ have equal types and
+share the plug $s$ under the identity outer context. But
+the outer context $Z\mapsto f(b,Z[a])$ accepts only the
+second. Thus the rank-zero lower construction does not
+automatically establish monadic substitutability.
+
+
+\section{A native lower bound on a minimal branching signature}
+\label{sec:negated-projection}
+The following example uses a single binary symbol and a single
+leaf. In particular, different effective letters are represented
+by different sibling trees, not by additional terminal symbols.
+
+\begin{theorem}[Negated projection]\label{thm:negated-projection}
+Let the unique nullary have value $0$, and let the unique binary
+symbol be interpreted by $f(x,y)=1-x$ on $\{0,1\}$, or by its
+argument reversal. With no terminal extension, there are
+monadic canonically substitutable targets $L_n$ and
+$L_n\setminus\{t_n\}$, $n\ge1$, with $O(n)$ rules of arity at
+most two, bounded cost, and ordinary thickness $O(n)$.
+Every characteristic set and semantic locking sequence as in
+Theorem~\ref{thm:semigroup-extension} contains $t_n$, which has
+$\Omega(2^n)$ nodes even as an ordinary subtree DAG.
+\end{theorem}
+\begin{proof}
+It suffices to consider $1-x$. Let $P_j$ be the perfect binary
+tree of height $j$. Its value is $j\bmod2$. Write
+$L_j=f(\Box,P_j)$ and $R_j=f(P_j,\Box)$ for physical spine
+steps. Replace logical letters $u,b,c$ in the words of $W_n$
+by $L_0L_2,L_4L_6,R_8$, respectively, and attach each resulting
+spine to the anchor $P_{10}$. The u- and b-macros have identity
+map and the c-macro has constant value $1$. Every proper
+coded-spine ancestor of the anchor is nonperfect; its fixed
+tag child is perfect of even height at most eight, and its
+other child contains the unique anchor. All subtrees away
+from the coded spine are perfect.
+
+\emph{Physical parser.}
+Subdivide each $u$ or $b$ edge of the repeated-delimiter stack
+graph from Lemma~\ref{lem:word-factors}, with a separate
+internal vertex per edge. A physical phase has a distinct
+label; retain $c$ as a single edge. There is at most one
+successor or predecessor for each letter. Two factors with
+common endpoints still have equal partial maps: strip the
+common incident edges when an endpoint is internal to a code,
+leaving factors of whole codes between logical states.
+An alternative path wholly inside a single code could not
+leave and re-enter it by acyclicity and uniqueness of the
+incident edges. Nonempty whole-code words start only at
+logical states, since no first phase labels a later edge.
+The logical equality of partial maps then transfers, and
+the common fringes can be restored. In particular, the
+physical language is prefix-free. A one-edge factor has no
+different path sharing its endpoints: for an edge incident
+with a subdivision vertex use its unique incident edge and
+acyclicity. For a $c$ edge between logical states, a closing
+move is forced; for an opening, a divergent $b$ branch
+carries a different marker until it exposes the old tail,
+while the single $c$-edge target still carries its marker.
+Finally, at a logical state the incoming labels are either
+$u$ alone or a subset of $\{b,c\}$. A $u$-pop produces a frame
+product with smallest marker index one (or empty at level
+zero); a closing pop has smallest index at least two (or is
+empty for a positive level), and opening moves do not
+produce frame products. Thus a last phase entering any
+logical vertex is uniquely identified by its orientation:
+$b$ and $c$ use opposite final orientations.
+
+\emph{Ground cuts.}
+A common outer context $K$ fixes the hole address and the
+siblings on its path. While the address is on the spine,
+a fixed sibling of tag size means that the path continues
+on the spine, and a fixed sibling containing the anchor
+means that the path enters a tag. Entering the anchor is
+distinguished by fixed sibling $P_9$; a coded step has
+sibling of height at most eight or at least ten.
+At the last address, an anchor root and a continuing
+spine could not both fit, by prefix freeness. Thus both
+insertions have the same role. If the cut enters a tag,
+the physical prefix and suffix around that tag are fixed,
+and the no-alternative property forces the whole tag.
+The cut consequently determines one perfect subtree.
+The same is true for a cut within the anchor. Spine
+suffixes have accepting prefix distributions from the
+physical graph; they cannot occur also inside a tag
+or properly inside the anchor. This proves ground
+substitutability.
+
+\emph{Cuts with a one-hole operand.}
+A common accepting context for two operands is represented
+by the same $(K,t)$, applying each operand to $t$ and then
+plugging the result into $K$. The ground-cut argument fixes
+the outer role.
+
+If the common insertion is perfect, the completed perfect
+tree is the same for both operands. With the same plug,
+their hole depths are equal. At depth zero both are
+identities. At depth one they are identical or have opposite
+orientations, in which case their types differ (negation
+versus a constant). For depth at least two, these operand
+shapes can only occur in perfect regions. Indeed their
+successive sibling heights decrease by one, which is
+impossible with consecutive even tags on the spine.
+A path from a coded root into the anchor jumps from tag
+height at most eight to sibling height nine. A path from
+a coded root into a tag would have a fixed sibling containing
+the anchor, too large for a fixed proper subtree of a
+perfect region. In a perfect region the nearest sibling
+forces a unique perfect plug. Thus the two operands have
+equal distributions in this case.
+
+Now suppose the common insertion is nonperfect, with its
+root on the coded spine. An operand with its hole in a tag
+always contains the entire anchor, distinguishing this
+role in any accepting embedding. A strict cut inside the
+anchor has a fixed sibling $P_9$ and no intact anchor, and
+is distinguished both from a side cut and from a pure
+spine factor (which has only tag siblings). Neither shape
+can occur within a perfect region, by the preceding
+height arguments. In either case the plug is unique:
+for an interior cut of a perfect tag or anchor, the nearest
+sibling determines it. For a hole at a whole tag, the
+surviving suffix determines the target vertex of the
+missing phase by backward determinism. At an internal
+vertex the incoming phase is unique, and at a logical
+vertex its orientation (known from the position of the
+tag hole) specifies its label. Thus two such operands
+sharing an application have the same unique plug and
+produce suffixes with equal accepting prefix distributions.
+This applies also when one hole is in a tag and the other
+is within the anchor.
+
+In the remaining case the hole is on the coded spine, with
+a whole suffix as plug, of height at least ten. Such a plug
+cannot be one of the preceding rigid plugs. Both operands
+are pure spine factors with a common physical prefix and
+suffix, hence have equal physical factor distributions.
+A factor of at least two steps cannot also be accepted in a
+perfect region (consecutive even sibling heights); it
+cannot act with a hole in a tag or strictly in the anchor
+since it contains neither $P_{10}$ nor $P_9$ as a fixed
+subtree. A one-step factor is uniquely determined among
+factors with a common accepting context. The identity
+cannot share a physical factor context with a nonempty
+factor by acyclicity. This completes typed substitutability
+in the context sort.
+
+The word productions for $W_n$ become the corresponding
+compositions of the three fixed macros, with start
+applying the rank-one nonterminal at level $n$ to $P_{10}$.
+Use only the $c$ alternative above level zero for the
+ordinary thickness bound. The unique word avoiding $c$
+has length $3\cdot2^n-2$; its chain is the unique target
+with output type $0$. The output-$1$ filter remains typed
+substitutable and has the same bounds by adding copies
+recording a required $c$-production. Apply the
+target-pair exclusion argument. Distinct spine suffixes
+have distinct heights; subtree sharing cannot remove them.
+\end{proof}
+
+The corresponding two-state RTG has polynomial evidence
+(Corollary~\ref{cor:rtg-affine}), because negated projection is
+affine. The negated-projection result does not show that an
+arbitrary branching operation can be used to build neutral
+codes. For example, if the only unary operation is identity
+and a binary symbol is constant zero, a one-hole context
+has the identity map only if it is a pure unary power.
+This obstructs an argument by neutral aliases, but is not
+itself a polynomial-evidence counterexample.
+
 \section{Straight-line descriptions of positive evidence}\label{sec:slp}
 
 A \emph{signature-native straight-line program} is a finite list of
@@ -1239,7 +1614,11 @@ positive data can separately be proved under the same observer for
 a richer presentation formalism. Polynomial positive-evidence
 bounds over all semigroup-preserving terminal extensions have an
 exact local-group boundary; this is not a classification for each
-fixed signature. The distinction between
+fixed signature. The native negated-projection witness shows
+that the distinction can already occur with very few terminal
+symbols: its regular-tree side is polynomial but its monadic
+side is exponential on the original signature. The general
+fixed-branching boundary remains open. The distinction between
 expanded trees, subtree DAGs and signature-native programs leaves
 open the complexity of learning compact hypotheses directly from
 compressed input.
@@ -1313,6 +1692,18 @@ T.~Kuriyama.
 \newblock The quantitative complexity of learning type-distinguishable
 tree languages.
 \newblock Author manuscript, 2026.
+
+\bibitem{LopezSempereGarcia2004}
+D.~L\'opez, J.~M. Sempere, and P.~Garc\'ia.
+\newblock Inference of reversible tree languages.
+\newblock {\em IEEE Transactions on Systems, Man, and Cybernetics, Part B},
+34(4):1658--1665, 2004.
+
+\bibitem{Sakakibara1992}
+Y.~Sakakibara.
+\newblock Efficient learning of context-free grammars from positive
+structural examples.
+\newblock {\em Information and Computation}, 97(1):23--60, 1992.
 
 \bibitem{LohreyManethSchmidtSchauss2012}
 M.~Lohrey, S.~Maneth, and M.~Schmidt-Schau{\ss}.
