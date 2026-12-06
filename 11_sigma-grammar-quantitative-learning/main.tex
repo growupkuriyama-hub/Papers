@@ -444,6 +444,15 @@ $\tau\le C\sum_{i<\mu}r^i$, the pumping estimate.
 depends on $G$, not only on $L(G)$ (Example~\ref{ex:detour}).
 \end{remark}
 
+\begin{remark}[Restricted cancellation numbers]\label{rem:restricted}
+The proof uses only configurations whose bases and alternatives are
+types of objects of $G$ produced by rules of positive rank.  Hence
+Theorem~\ref{thm:shorten} holds with $\kappa(h)$ replaced by $\kappa(h;D)$, the
+cancellation number computed with $p_i,p'_i\in D_{o_i}$, for any family
+$D\subseteq B^+$ containing these types; the same applies to the relative
+numbers of Theorem~\ref{thm:congruence}.
+\end{remark}
+
 \subsection{Congruences and layers}
 
 A \emph{congruence} $\alpha$ of $\B$ is a family of equivalences
@@ -933,44 +942,97 @@ the rule of positive cost to least words.  The result is a nonempty
 word of $L_G(X)$ of length at most $\ell(C+(r-1)\theta)+C+r\theta\le m(C+r\theta)$.
 \end{proof}
 
-\begin{theorem}\label{thm:cfg}
-If $S\in\LG$, then for every context-free grammar $G$
+\begin{proposition}[Local groups cancel]\label{prop:lg-kappa}
+Let $S\in\LG$, let $K\cong M[\G;I,\Lambda;P]$ be its minimal ideal and
+$M_S=\size S+1$.  Consider linear polynomials of tuples, as in
+$\Sigma^f_{\mathrm{mcfg}}$: every coordinate (\emph{row}) of the value is a product
+in $S\uplus\{1\}$ of constants and of components of the variables, every
+variable has at most $f$ components, each occurring in exactly one row
+exactly once.  If all bases and alternatives have all components in $S$,
+then every fully sensitive configuration has fewer than
+$2M_Sf+(\Delta_f+1)\,(c+1)$ variables, where $\Delta_f=f(f+2)M_S$, $c=\size\G-1$ if
+$f=1$, $c=\mathsf D(\G^f)-1$ if $\G$ is abelian, and $c=M_{\G,f}-1$ in general
+(Proposition~\ref{prop:rowgroup}).
+\end{proposition}
+
+\begin{proof}
+Recall $S^{M_S}\subseteq K$ for local groups
+\cite[Section~6.3]{KuriyamaTrees}, and the formulas (\emph{loc.\ cit.})
 \[
- \tau(G,\varphi)\le(1+\size S\,\mu\,r)^{\size S+2}\bigl(m(C+r\theta)+2C\bigr),
- \qquad \mu\le m\size M .
+ s(i,g,\lambda)=(\sigma_s(i),\phi_s(i)g,\lambda),\quad
+ (i,g,\lambda)s=(i,g\psi_s(\lambda),\tau_s(\lambda)),\quad
+ (i,g,\lambda)(j,g',\nu)=(i,g\,p_{\lambda j}\,g',\nu)
 \]
-In particular $\tau$ is polynomial in $m$, $\theta$ and $C$ for fixed $S$ and
-$r$, and so is the total size of characteristic samples
-(Theorem~\ref{thm:charsample}).
+for $s\in S$.
+Let a configuration with $n$ variables be given.  In each row list the
+variable components in order.  A variable is a \emph{boundary} variable
+if one of its components is among the first $M_S$ or the last $M_S$ in its
+row; there are at most $2M_Sf$ of them.  In a row, group the components
+of one variable into \emph{clusters}: maximal sequences of its components
+in which consecutive ones have fewer than $M_S$ variable components
+strictly between them.  A variable has at most $f$ clusters, and a
+cluster spans at most $f+(f-1)(M_S-1)$ components.  Two variables
+\emph{conflict} if a cluster of one and a cluster of the other overlap
+or have fewer than $M_S$ variable components strictly between them in some
+row.  The positions within distance $M_S-1$ of a cluster number at most
+$(f+2)M_S$, so each variable conflicts with at most $\Delta_f$ others, and
+there is a set $J$ of pairwise non-conflicting, non-boundary variables
+with $\size J\ge(n-2M_Sf)/(\Delta_f+1)$.
+
+Switch only variables of $J$.  In a row that meets $J$, let
+$y_1,\dots,y_q$ be the products over the spans of the clusters of
+variables of $J$ (each depends only on whether its own variable is
+switched, since the other factors in the span are fixed), and write the
+row as $W_0y_1W_1\cdots y_qW_q$.  Each $W_t$ contains at least $M_S$ variable
+components with values in $S$, so $W_t=(i_t,w_t,\lambda_t)\in K$.  By the
+formulas above the row value is
+$(i_0,\ w_0c_1(y_1)w_1c_2(y_2)\cdots c_q(y_q)w_q,\ \lambda_q)$ with
+$c_t(y)=\psi_y(\lambda_{t-1})\,p_{\tau_y(\lambda_{t-1}),i_t}$.  So the
+$\G$-coordinates of the rows form a block-replacement family of width
+$f$ over $\G$ with owners $J$ (one block per cluster), and the other
+coordinates do not change.  If $\size J>c$, some nonempty $J'\subseteq J$
+preserves every row (Proposition~\ref{prop:rowgroup} and its proof), so
+the configuration is not fully sensitive.  Hence
+$n<2M_Sf+(\Delta_f+1)(c+1)$.
+\end{proof}
+
+The argument adapts the marked-window proof for window--group
+typings in \cite{KuriyamaMCFG}, applied to the Rees coordinates of the minimal
+ideal.  It also applies to trees under a semigroup observer, whose linear
+polynomials are words as well; there it improves the layered bound of
+\cite[Section~6.3]{KuriyamaTrees} to one linear in $\mu$.
+
+\begin{theorem}\label{thm:cfg}
+Let $S\in\LG$ and $\kappa_1=2M_S+(3M_S+1)\size\G$.  For every
+context-free grammar $G$ (empty words and unit rules allowed),
+\[
+ \tau(G,\varphi)\le T+(\kappa_1-1)\,\mu\,\bigl(C+(r-1)T\bigr),\qquad T=m(C+r\theta).
+\]
+If no nonterminal derives the empty word, the same holds with
+$T=C+r\theta$; thus $\tau=O(\mu\,r(C+r\theta))$, linear in $m\theta$ for fixed $S$,
+$r$ and $C$.
 \end{theorem}
 
 \begin{proof}
-By the proof of \cite[Section~6.3, (4)$\Rightarrow$(2)]{KuriyamaTrees}, $S$ has a
-chain of congruences
-$0\subseteq\alpha_H\subseteq\rho_K\subseteq\rho_{I_{q-1}}\subseteq\dots\subseteq\rho_{I_1}=1_S$
-with $q=\size S+1$, where $\rho_I$ is the Rees congruence of the ideal
-$I_j=K\cup S^j$ and $\alpha_H$ relates elements of $K$ with the same Rees
-coordinates $(i,\lambda)$; every factor is sequentially abelian for all
-linear polynomials of $S$ with constants in $S$.  Extend each
-congruence to $M$ by the singleton class $\{1\}$ if $1\notin S$.  The linear
-polynomials of $M$ are words whose constants lie in $S$ or are $1$;
-constants $1$ and variables in the class $\{1\}$ are absent factors, so
-each factor of the extended chain is sequentially abelian, with classes
-of size at most $\size S$.  By Proposition~\ref{prop:abelian} every relative
-cancellation number is at most $\size S$.  The top of the chain is the
-congruence with classes $S$ and $\{1\}$ (or $1_M$ if $M=S$), whose typing is
-$\eta$ (or constant), so its typed thickness is at most $m(C+r\theta)$ by
-Lemma~\ref{lem:emptiness}.  The chain has at most $\size S+2$ factors;
-iterate Theorem~\ref{thm:congruence} as in Corollary~\ref{cor:layered},
-starting from $m(C+r\theta)$ instead of $\theta$.
+If $M=S$ then $S$ is a monoid in $\LG$, hence a group, and
+Proposition~\ref{prop:lg-kappa} applies to all types.  Otherwise let
+$\alpha$ be the congruence of $M$ with classes $S$ and $\{1\}$; its typing is
+the emptiness typing $\eta$ of Lemma~\ref{lem:emptiness}, with
+$\tau(G,\eta)\le m(C+r\theta)$.  In a configuration counted by $\kappa_\alpha$ an
+alternative is $\alpha$-related to its base, so a variable with base $1$
+cannot change anything, and in a fully sensitive configuration all bases
+and alternatives lie in $S$.  By Proposition~\ref{prop:lg-kappa} with $f=1$,
+$\kappa_\alpha\le\kappa_1$; apply Theorem~\ref{thm:congruence}.  Without empty
+words all types of $G$ lie in $S$, and Remark~\ref{rem:restricted} with
+Theorem~\ref{thm:shorten} gives the second bound.
 \end{proof}
 
-The polynomial side of the local-group classification for context-free
-grammars \cite{KuriyamaClass} gives characteristic data
-$O(\|G\|^2(\theta+1))$, with a much better degree; Theorem~\ref{thm:cfg}
-recovers polynomiality by the same argument as for trees and allows
-empty strings and unit rules in $G$.  The converse direction is not a
-statement about $\kappa$ alone.
+For empty-word-free grammars this matches, up to constants, the
+representatives of length $O(\|G\|\,\theta)$ behind the bound
+$O(\|G\|^2(\theta+1))$ of \cite{KuriyamaClass}; the proof here is the
+general shortening theorem together with
+Proposition~\ref{prop:lg-kappa}.  Empty words cost a factor $m$ through the
+emptiness layer.
 
 \begin{proposition}\label{prop:cfg-kappa}
 If $S\notin\LG$, then $\kappa(\varphi)=\infty$.
@@ -1001,76 +1063,32 @@ variables (\emph{$\lambda$-free} in \cite{Yoshinaka2011}); then every
 component of every derived tuple is nonempty.
 
 \begin{theorem}\label{thm:mcfg}
-Let $S\in\LG$ have maximal subgroups isomorphic to $\G$, and let $G$ be an
-empty-component-free grammar of fan-out at most $f$ and rank at most
-$r$.  Then $\tau(G,\varphi^{(\cdot)})\le(1+\kappa\mu r)^{\size S+2}(\theta+2C)$
-with $\kappa=\max\{\size S^f,\kappa_{\G,f}\}$, where
-$\kappa_{\G,f}=\mathsf D(\G^f)$ if $\G$ is abelian and
-$\kappa_{\G,f}=M_{\G,f}$ otherwise (Proposition~\ref{prop:rowgroup}).
+Let $S\in\LG$ and let $G$ be an empty-component-free grammar of fan-out at
+most $f$ and rank at most $r$.  With $c$ as in
+Proposition~\ref{prop:lg-kappa} and $\kappa_f=2M_Sf+(\Delta_f+1)(c+1)$,
+\[
+ \tau(G,\varphi^{(\cdot)})\le T+(\kappa_f-1)\,\mu\,\bigl(C+(r-1)T\bigr),\qquad T=C+r\theta .
+\]
 \end{theorem}
 
 \begin{proof}
-Extend the chain of the proof of Theorem~\ref{thm:cfg} componentwise to
-the sorts $(S\uplus\{1\})^d$; componentwise congruences are compatible with
-templates, whose components are products.  Because $G$ is
-empty-component-free, every realized type lies in $S^d$, so the top
-typing realizes one type per nonterminal and has typed thickness
-$\theta$.  We bound the relative cancellation numbers.
-
-\emph{$\alpha_H$ is a row-group layer of width $f$ over $\G$.} By Rees's
-theorem $K\cong M[\G;I,\Lambda;P]$ with product
-$(i,g,\lambda)(j,g',\nu)=(i,g\,p_{\lambda j}\,g',\nu)$, and every $s\in S$
-acts by $s(i,g,\lambda)=(\sigma_s(i),\phi_s(i)g,\lambda)$ and
-$(i,g,\lambda)s=(i,g\psi_s(\lambda),\tau_s(\lambda))$
-\cite[Section~6.3]{KuriyamaTrees}.  For a class of tuples, take as
-coordinates the $\G$-coordinates of the components that lie in $K$; the
-other components are fixed by the class.  In a template, an output
-component is a product of constants and input components.  If it
-contains an input component in $K$, its value lies in the ideal $K$,
-and by the product rule its $\G$-coordinate is the ordered product of
-the $\G$-coordinates of its input components in $K$ and of elements of
-$\G$ determined by the classes; otherwise it is fixed by the classes.
-Each input component occurs in exactly one output component, once.
-
-\emph{$\rho_K/\alpha_H$ is abelian.} In $S/\alpha_H$ the image of $K$ is the
-rectangular band $I\times\Lambda$, and each output component of a linear
-polynomial is a product.  If it contains no factor in the collapsed
-class, it is fixed by the classes.  Otherwise its first coordinate is
-$\sigma_u(i_0)$, where $i_0$ is the first coordinate of the leftmost factor
-in the collapsed class (its position is fixed by the classes) and $u$ is
-the product of the factors before it, all in singleton classes; the
-second coordinate is determined symmetrically.  Now let
-$\pi(\vec a,\vec c,\vec e)=\pi(\vec a,\vec d,\vec e)$ with
-$\vec a,\vec b$ and $\vec c,\vec d$ in the same classes.  In each output
-component, if the leftmost collapsed factor belongs to $\vec a$ or $\vec b$,
-to $\vec e$, or is a constant, the first coordinates of
-$\pi(\vec b,\vec c,\vec e)$ and $\pi(\vec b,\vec d,\vec e)$ coincide; if it
-belongs to $\vec c$ or $\vec d$, they are equal to those of
-$\pi(\vec a,\vec c,\vec e)$ and $\pi(\vec a,\vec d,\vec e)$, which agree.
-The second coordinates are treated symmetrically, so the term condition
-holds in every order.
-
-\emph{$\rho_{I_j}/\rho_{I_{j+1}}$ is abelian.} In $S/\rho_{I_{j+1}}$ the class
-$I_{j+1}$ is a zero and $I_jS\cup SI_j\subseteq I_{j+1}$.  An output component
-of a linear polynomial that contains a factor of the collapsed class
-and another factor from $S$ is the zero; one that consists of a single
-such factor is a projection; the others are fixed.  Componentwise this
-gives the term condition in every order.
-
-Classes of tuples are products of componentwise classes and have at
-most $\size S^f$ elements.  By Propositions~\ref{prop:abelian}
-and~\ref{prop:rowgroup} the relative cancellation numbers are at most
-$\kappa$.  Iterate
-Theorem~\ref{thm:congruence} as in Corollary~\ref{cor:layered}.
+All types of objects of $G$ have components in $S$.  The linear polynomials
+of the componentwise type algebra are the row products of
+Proposition~\ref{prop:lg-kappa}, because templates are linear and
+non-deleting.  Apply Remark~\ref{rem:restricted} and
+Theorem~\ref{thm:shorten}.
 \end{proof}
 
-Theorem~\ref{thm:mcfg} recovers the polynomial side of the local-group
-theorem of \cite[Theorem~A]{KuriyamaMCFG} for every fan-out, with a far
-worse degree (that theorem gives representatives linear in
-$\|G\|\,\theta$) but without the restriction to non-permuting and
-non-merging templates.  For non-abelian $\G$ it relies on the same
-block-replacement lemma, so it is a reorganisation rather than an
-independent proof.
+Theorem~\ref{thm:mcfg} has the form of the local-group theorem of
+\cite[Theorem~A]{KuriyamaMCFG} (representatives linear in $\|G\|\,\theta$ for
+fixed $f$, $r$ and $S$), with different constants and without the
+restriction to non-permuting and non-merging templates.  For
+non-abelian $\G$ and $f\ge2$ it relies on the same block-replacement
+lemma, so it is a reorganisation of that proof rather than an
+independent one; for $f=1$ and for abelian $\G$ it is self-contained.
+Alternatively, the componentwise extension of the congruence chain of
+\cite[Section~6.3]{KuriyamaTrees} gives polynomial bounds of a higher
+degree through Corollary~\ref{cor:layered}; we do not need it.
 
 \begin{proposition}[Empty components]\label{prop:empty}
 Let $\Delta=\{a,c,e\}$ and let $\varphi$ be the trivial typing made total by

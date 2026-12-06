@@ -17,9 +17,10 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | T3 | characteristic sample total size <= (n_h+|R^h|) n_h (C+r tau_rep) (thm:charsample) | CHECKED-LOCAL | count part = Yoshinaka Lemma 3 (known); reps may be distributional |
 | E1 | detour example: tau exponential, tau_rep = 1 (ex:detour) | CHECKED-LOCAL | |
 | L3 | emptiness lemma CFG tau(G,eta) <= m(C+r theta) (lem:emptiness) | CHECKED-LOCAL | |
-| T4 | CFG, S in LG => poly tau incl. eps and unit rules (thm:cfg) | CHECKED-LOCAL | relies on paper 10 chain (thm:semigroups (4)=>(2)) |
+| P10 | LG semigroups: finite cancellation number on positive types, rows/fan-out f (prop:lg-kappa) | CHECKED-LOCAL + CHECKED-FINITE (f=1, Rees matrix semigroups over Z3, S3; lg_window_check.py) | NEW proof (sparse windows/clusters on Rees coordinates); f>=2 nonabelian uses 02-v4 block lemma; cluster fix 2026-12-07 for merging templates |
+| T4 | CFG, S in LG => tau <= T+(kappa_1-1)mu(C+(r-1)T), T=m(C+r theta) (eps allowed) / C+r theta (eps-free) (thm:cfg) | CHECKED-LOCAL | linear in m theta for eps-free: matches 02-v3 rep size up to constants |
 | P5 | S not in LG => kappa = inf (prop:cfg-kappa) | CHECKED-LOCAL | does NOT give a data lower bound (02-v3 isolated letters) |
-| T5 | eps-free f-MCFG, S in LG => poly tau (thm:mcfg) | CHECKED-LOCAL | nonabelian case depends on 02-v4 block lemma; recovery of 02-v4 Thm A polynomiality only |
+| T5 | eps-free f-MCFG, S in LG => tau linear in mu theta (thm:mcfg) | CHECKED-LOCAL | same shape as 02-v4 Thm A reps; nonabelian f>=2 depends on 02-v4 block lemma |
 | P6 | empty components: trivial fresh-identity typing, fan-out 2, tau >= 2^n (prop:empty) | CHECKED-LOCAL + CHECKED-FINITE (n<=8, E2) | |
 | P7 | lift minimality (prop:lift-minimal) | CHECKED-LOCAL | |
 | T6 | all basic translations bijective => kappa(lift) <= A_k(b_k+k+1) (thm:cftg-poly, lem:power, lem:pattern) | CHECKED-LOCAL | NEW (generalised 2026-12-07 from automorphic linear group observers); Mirsky chain/antichain; chain: conjugation identity in Sym(A)^rows; antichain: cancellative bound in power algebra A^rows |
