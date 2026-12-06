@@ -224,3 +224,9 @@ import P10
 #print axioms P10.two_pow_dominates
 #print axioms P10.MinimalTwoSidedIdeal.semigroup_dichotomy
 #print axioms P10.MinimalTwoSidedIdeal.semigroup_data_dichotomy
+#print axioms P10.BinarySwitch.switched_exact
+#print axioms P10.BinarySwitch.CappedCertificate.sound
+#print axioms P10.LinearContext.toBinary_simulates
+#print axioms P10.BinarySwitch.CappedCertificate.cancellationBound
+#print axioms P10.cyclicThree_checker_proves_cancellation
+#print axioms P10.namedBinaryObserver_nonleaf

@@ -43,3 +43,4 @@ import P10.ReesRectangle
 import P10.ReesGroupLayer
 import P10.SemigroupPolynomial
 import P10.SemigroupDataDichotomy
+import P10.SwitchCheckerExample

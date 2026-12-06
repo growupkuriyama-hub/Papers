@@ -227,6 +227,12 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.two_pow_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.MinimalTwoSidedIdeal.semigroup_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.MinimalTwoSidedIdeal.semigroup_data_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.BinarySwitch.switched_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.BinarySwitch.CappedCertificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearContext.toBinary_simulates' depends on axioms: [propext, Quot.sound]
+'P10.BinarySwitch.CappedCertificate.cancellationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.cyclicThree_checker_proves_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.namedBinaryObserver_nonleaf' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

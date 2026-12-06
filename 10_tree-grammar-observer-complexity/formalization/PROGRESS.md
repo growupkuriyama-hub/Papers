@@ -1,3 +1,7 @@
+# Checkpoint 33: sound binary certificate core
+
+A switch summary captures the exact outputs of nonempty subsets at each node. Seed and closure inequalities for capped counts imply a true cancellation bound for the actual arbitrary tree contexts, not just the coded skeleton. For named binary algebras the nonleaf range is exactly the image of the binary operation. An explicit finite certificate for addition modulo three passes kernel decision. No all-table claim: the 19,683-table export and other witness families still need to be wired to checkers. PR #210 passed and was merged. Coverage remains 21/31. 230 declarations audited.
+
 # Checkpoint 32: finite semigroup classification complete
 
 Theorem 5.12 is fully verified without assuming Rees representation: a nonempty finite semigroup has a minimal ideal, the corner at its idempotent consists of units, and explicit left/right normalizations construct the Rees coordinates with uniqueness. The five equivalent tests (polynomial typed thickness, sequential solvability, no relative conjunctive context, all idempotents in the ideal, local groups) and both polynomial characteristic-sample formulations are proved. The previously verified obstruction gives the exponential lower bounds on characteristic samples and locking sequences. PR #209 passed and was merged. Coverage: 21/31 full; the three-element certificate classification remains open. 224 declarations audited.
