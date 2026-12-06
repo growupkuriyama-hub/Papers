@@ -244,6 +244,17 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.ThreeLower.lowerCatalog_counts' depends on axioms: [propext]
 'P10.ThreeLower.lowerCatalog_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ThreeLower.lowerCatalog_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.table_injective_on_range' depends on axioms: [propext, Quot.sound]
+'P10.ThreeLower.table_enumerates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.lowerCatalog_distinct_operations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.absoluteExclusion_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.no_absolute_where_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.lowerCatalog_has_exact_support_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.capAccepts_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.capCatalog_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.capCatalog_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.capCatalog_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.capCatalog_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

@@ -1,3 +1,7 @@
+# Checkpoint 36: exact lower split and cancellation upper bucket
+
+Table decoding is injective on the enumerated interval and surjective onto all labelled ternary operations. For each of the 24 proper-support rows a checked unary-map closure rules out every absolute context. The cap-3 closure certificates for all 837 designated cancellation rows pass, and imply polynomial typed thickness and characteristic samples. PR #213 passed and merged. The coverage count remains 21/31 while other upper categories and ordinary solvability are outstanding. 252 declarations audited.
+
 # Checkpoint 35: complete lower witness corpus checked
 
 The pinned JSONL lower corpus is converted to concrete translation programs and checked by kernel reduction in 77 disjoint, ordered batches. The verifier proves 18,606 distinct table codes, each with a genuine conjunctive context, and checks the metadata totals 18,582 full-support and 24 proper-support witnesses. Absence of full-support contexts on the latter 24 remains separate; the 1,077 upper tables are not yet verified here. Coverage remains 21/31. 241 declarations audited.

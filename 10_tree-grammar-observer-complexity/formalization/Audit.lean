@@ -241,3 +241,14 @@ import P10
 #print axioms P10.ThreeLower.lowerCatalog_counts
 #print axioms P10.ThreeLower.lowerCatalog_verified
 #print axioms P10.ThreeLower.lowerCatalog_absolute
+#print axioms P10.ThreeLower.table_injective_on_range
+#print axioms P10.ThreeLower.table_enumerates
+#print axioms P10.ThreeLower.lowerCatalog_distinct_operations
+#print axioms P10.ThreeLower.absoluteExclusion_sound
+#print axioms P10.ThreeLower.no_absolute_where_proper
+#print axioms P10.ThreeLower.lowerCatalog_has_exact_support_kind
+#print axioms P10.ThreeLower.capAccepts_sound
+#print axioms P10.ThreeLower.capCatalog_counts
+#print axioms P10.ThreeLower.capCatalog_verified
+#print axioms P10.ThreeLower.capCatalog_polynomial
+#print axioms P10.ThreeLower.capCatalog_characteristic
