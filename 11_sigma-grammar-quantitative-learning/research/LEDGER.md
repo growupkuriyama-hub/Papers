@@ -34,6 +34,7 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 
 ## Round 2
 
-| A1 | Unary canonical-lift raw-evidence separation | CHECKED-LOCAL | Inherited 02-v3 parser, exact sorts and identity check. |
-| B1 | Exact decision of finite restricted cancellation, fixed full CFTG lift | CHECKED-LOCAL | Pattern tree automaton with baseline/nonempty functions and counted marks; finite ⇒ polynomial typed thickness. |
-| B2 | All basic translations constant: at most one mark with positive-size bases | CHECKED-LOCAL | Includes two-state all-nonbijective case at every parameter rank. |
+| A1 | Unary canonical-lift raw-evidence separation | CHECKED-LOCAL | Exact sorts and identity check; adapted from 02-v3. |
+| B1 | Decide finite restricted lift cancellation by pattern automata | CHECKED-LOCAL | B1_SWITCH_AUTOMATON.md |
+| B2 | LG controls simultaneous-row chains; exact unary thickness dichotomy | CHECKED-LOCAL | B2_LOCAL_GROUP_CHAINS.md; needs power-antichain control in branching. |
+| B3 | Common translation kernel gives bounded restricted cancellation | CHECKED-LOCAL | B2_LOCAL_GROUP_CHAINS.md; includes all-constant operations. |

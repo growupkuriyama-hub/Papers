@@ -31,8 +31,8 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
 
-## Round 2: Phase A and Phase B
-- Previous verified HEAD: 333fb05bbbeac693799aa00b03da60aea0fcebdc.
-- Phase A: the exact unary transfer and positive-data separation are in research/round2/A1_UNARY_TRANSFER.md.
-- Phase B: new finite-state decision procedure for bounded restricted cancellation in a fixed canonical lift; polynomial typed thickness in the all-rank-one-translation case, including every two-state observer with no bijective basic translation. See research/round2/B1_SWITCH_AUTOMATON.md. No claim of a complete P/E classification.
-- Next: adversarial check of the pump procedure and finite-algebra test; self-contained transfer proof and TeX/PDF integration. TeX/PDF unchanged here.
+## Round 2: Phase B chain resolved
+- Previous verified HEAD: d158507ba33f537e1e0cdf18022f0d1a1f1a1d16.
+- CHECKED-LOCAL: all simultaneous rows of a chain cancel when M_h^+ is in LG, allowing identity on the alternative side. Combined with the existing non-LG lower bound this settles **all unary observers** for typed thickness; branching still needs power/antichain control.
+- CHECKED-LOCAL: for arbitrary arity, a common kernel of all positive translations gives bounded restricted cancellation via the bijective quotient. See research/round2/B2_LOCAL_GROUP_CHAINS.md.
+- Next: integrate these and the Phase A learner-independent lower bound, then run an independent finite test of the statements. TeX/PDF unchanged at this checkpoint.
