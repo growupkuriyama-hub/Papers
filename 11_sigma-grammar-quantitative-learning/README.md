@@ -1,7 +1,9 @@
-# Paper 11 — Positive Evidence for Many-Sorted Grammars and a Local-Group Dichotomy for Tree Observers
+# Paper 11 — Typed Thickness of Simple Tree Grammars: A Local-Group Dichotomy and a Positive-Evidence Separation
 
 Takayuki Kuriyama. TCS-oriented author-review draft; not submitted or externally refereed.
 
-- [Current English TeX](main.tex) and [PDF](main.pdf), 13 pages. Build with `latexmk -pdf main.tex`.
+- [Current English TeX](main.tex) and [PDF](main.pdf), 15 pages. Build with `latexmk -pdf main.tex`.
 - [Progress](PROGRESS.md), [source and proof audits](research/minimal/), and [prior research](research/).
 - [Exact 26-page baseline and safe restore steps](archive/README.md); [full-text omission index](archive/OMITTED_INDEX.md).
+
+- [Claude mock-review response](reviews/RESPONSE_TO_CLAUDE_2026-12-07.md).
