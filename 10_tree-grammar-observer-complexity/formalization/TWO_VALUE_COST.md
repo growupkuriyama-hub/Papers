@@ -5,8 +5,12 @@ its implementation cost.  The declarations `P10.twoValueSearch_iff` and
 `P10.relativeTwoValueDecidable` verify the search and its translation to
 relative conjunction, for an arbitrary finite ranked signature and any
 finite carrier.  The tests check both a positive (AND) and a negative (XOR)
-example.  The argument below is a separate RAM-cost audit; the Lean source
-does not formalize a machine model or measure runtime.
+example.  The argument below is a separate RAM-cost audit.
+The later `P10.twoValueProfile_spec` verifies exact candidate recognition
+and a polynomial bound for the metered core scans. The meter charges
+one occupied-state read per round and a bounded coordinate cost per
+transformation; it does not measure the Lean set implementation's runtime
+or formally account for initialization and placement in indexed memory.
 
 Assume an explicit operation table for each symbol, index carrier elements
 by `0,...,q-1`, fix the signature, let `r` be its maximum arity, and set

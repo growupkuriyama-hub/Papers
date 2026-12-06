@@ -65,3 +65,5 @@ import P10.CappedSensitivity
 import P10.SensitivityCutoff
 import P10.OccurrenceRows
 import P10.OrdinarySolvability
+import P10.OccurrenceInterning
+import P10.TwoValueWork

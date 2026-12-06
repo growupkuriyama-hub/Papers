@@ -335,3 +335,15 @@ import P10
 #print axioms P10.OrdinarySolvable.sequentialTower
 #print axioms P10.OrdinarySolvable.typedThickness_bound
 #print axioms P10.OrdinarySolvable.polynomialTyped
+#print axioms P10.Reconstruction.subtreeKey_injective
+#print axioms P10.Reconstruction.contextSpine_injective
+#print axioms P10.Reconstruction.extend_eq_iff_id_and_frame
+#print axioms P10.Reconstruction.bucketStar_classes
+#print axioms P10.Reconstruction.bucketStarPlan_length
+#print axioms P10.Reconstruction.bucketStarPlan_classes
+#print axioms P10.twoValueBatchAccepts_iff
+#print axioms P10.twoValueCandidate_card_formula
+#print axioms P10.twoValueCandidate_card_bound
+#print axioms P10.basicContextCatalogue_card_bound
+#print axioms P10.profiledOrbit_search
+#print axioms P10.twoValueProfile_spec

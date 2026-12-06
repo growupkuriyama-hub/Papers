@@ -338,6 +338,18 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.OrdinarySolvable.sequentialTower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.OrdinarySolvable.typedThickness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.OrdinarySolvable.polynomialTyped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.subtreeKey_injective' depends on axioms: [Quot.sound]
+'P10.Reconstruction.contextSpine_injective' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.extend_eq_iff_id_and_frame' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.bucketStar_classes' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.bucketStarPlan_length' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.bucketStarPlan_classes' depends on axioms: [propext, Quot.sound]
+'P10.twoValueBatchAccepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.twoValueCandidate_card_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.twoValueCandidate_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.basicContextCatalogue_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.profiledOrbit_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.twoValueProfile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
