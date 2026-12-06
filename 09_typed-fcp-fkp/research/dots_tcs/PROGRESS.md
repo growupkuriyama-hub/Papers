@@ -5,3 +5,5 @@ R5G-SYNCHRONIZED. The 29-page English TeX/PDF include a new width-sensitive appr
 Clean latexmk, no warnings; visually inspected pp. 11, 14, 15. TeX blob d9061993a6ebd9b86a7bdc620122747bf232b655; PDF blob b536503f474bcdee3890c62e0cd81ca24864c245; PDF SHA-256 94d1bac7892b72a3fee62397238096e3a0ef4338947632eb674632f04355a944. Prior 28-page build: e9e876a69dc4736a06162c37378c614456dd0405. Human author verification and independent review pending; not submitted.
 
 Next concrete operation: determine whether a compulsory marker is needed for the width-one approximation (compare reachable inexact profile maxima to the marker-free analogue); if no general simplification follows, prepare the author verification map of role formula, compressed-padding obligations, and source gap. Unit-weight second-level completeness and fixed-alphabet verification hardness remain open; do not conflate them with this result.
+
+Marker-free follow-up started: exhaustive three-letter test found no artificial false negative from maximal pools; no theorem without the marker. Test four-letter targets next. The 29-page manuscript is still synchronized.
