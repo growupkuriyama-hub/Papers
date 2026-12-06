@@ -4,7 +4,7 @@
 
 - 英語版：[TeX](main.tex) · [PDF・19ページ](main.pdf)
 - 日本語版：[TeX](japanese/main_JP.tex) · [PDF・19ページ](japanese/main_JP.pdf)。改稿後の本文全体に対応。定理・補題等を含む47個の参照ラベルと番号を照合済み。旧稿の個別構成・探索付録までは翻訳していない。
-- [前研究稿（29ページ版のソース）](https://github.com/growupkuriyama-hub/Papers/blob/a27f131e747551950c072acec3114e67835b9824/10_tree-grammar-observer-complexity/main.tex) · [進捗と履歴](PROGRESS.md) · [研究計画](RESEARCH_PLAN.md)
+- [改稿前の保存版・削除箇所の索引・復元手順](archive/pre-tcs/README.md) · [進捗と履歴](PROGRESS.md) · [研究計画](RESEARCH_PLAN.md)
 
 ## 論文の中心
 
