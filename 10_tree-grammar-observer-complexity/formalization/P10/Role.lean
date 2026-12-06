@@ -90,4 +90,16 @@ theorem RTG.role_lemma {S : Signature} (g : RTG S Q)
     have he := g.unique_state hD t _ _ htp ((hd' t).mp hd)
     exact (hd' s).mpr (he ▸ hsp)
 
+def Substitutable {S : Signature} (L : Term S → Prop) : Prop :=
+  ∀ s t, (∃ c, Distribution L s c ∧ Distribution L t c) →
+    Distribution L s = Distribution L t
+
+theorem RTG.role_lemma_untyped {S : Signature} (g : RTG S Q)
+    (q0 : Q) (hstart : ∀ q, g.start q ↔ q = q0)
+    (hD : g.Deterministic) (hR : g.ResetFree) :
+    Substitutable g.lang := by
+  let a : Algebra S Unit := ⟨fun _ _ => ()⟩
+  intro s t h
+  exact g.role_lemma q0 hstart hD hR a s t (Subsingleton.elim _ _) h
+
 end P10

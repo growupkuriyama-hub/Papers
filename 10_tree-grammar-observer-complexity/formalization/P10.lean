@@ -6,3 +6,5 @@ import P10.Conjunction
 import P10.SingleTree
 import P10.Role
 import P10.TwoHoles
+import P10.ZeroProduct
+import P10.Conjugation

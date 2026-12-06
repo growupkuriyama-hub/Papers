@@ -31,4 +31,12 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.TwoContext.fill_split' depends on axioms: [propext]
 'P10.TwoContext.eval_split' does not depend on any axioms
 'P10.TwoContext.relative_root' depends on axioms: [propext, Quot.sound]
+'P10.prod_block_of_equal_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.noncommutative_zero_product_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.group_card_zeroProductBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.davenport_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.davenport_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.role_lemma_untyped' depends on axioms: [propext, Quot.sound]
+'P10.conjugated_switches' depends on axioms: [propext]
+'P10.ordered_word_switch' depends on axioms: [propext, Quot.sound]
 ```

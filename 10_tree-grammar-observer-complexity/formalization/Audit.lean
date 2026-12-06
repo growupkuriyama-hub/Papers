@@ -28,3 +28,11 @@ import P10
 #print axioms P10.TwoContext.fill_split
 #print axioms P10.TwoContext.eval_split
 #print axioms P10.TwoContext.relative_root
+#print axioms P10.prod_block_of_equal_prefixes
+#print axioms P10.noncommutative_zero_product_block
+#print axioms P10.group_card_zeroProductBound
+#print axioms P10.davenport_spec
+#print axioms P10.davenport_le_card
+#print axioms P10.RTG.role_lemma_untyped
+#print axioms P10.conjugated_switches
+#print axioms P10.ordered_word_switch
