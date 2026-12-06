@@ -1,11 +1,11 @@
 # PROGRESS
 
-Last verified remote SHA at time of writing: 535b15c8d2f5 (branch 11/claude-sigma-quantitative-2026-12-06).
+Last verified remote SHA before the commit adding this line: cd819daa02dd (branch 11/claude-sigma-quantitative-2026-12-06).
 Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f45ea2eebc29983867defca2a2675f7d8f18f.
 
 ## State (2026-12-07 JST)
-- main.tex (English, master) compiles with pdfLaTeX/latexmk, 21 pages, no overfull boxes, no undefined refs.
-  main.pdf is in sync with main.tex at the commit that contains this file (sha256 prefix of main.pdf: b5adf468683d150f).
+- main.tex (English, master) compiles with pdfLaTeX/latexmk, 22 pages, no overfull boxes, no undefined refs.
+  main.pdf is in sync with main.tex at the commit that contains this file (sha256 prefix of main.pdf: ce110b74613f3d61; of main.tex: c0df99b99e252fc4).
 - Proven (CHECKED-LOCAL only; no independent audit): see research/LEDGER.md (T1-T7, P1-P10, L1-L3, C1-C2, E1-E2).
 - New results (relative to papers 10, 02-v3, 02-v4, Yoshinaka 2015):
   1. thm:cftg-poly / thm:dichotomy: lift of a tree typing to simple CFTGs; polynomial iff all basic translations bijective
@@ -15,6 +15,9 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
      still uses the 02-v4 block lemma).
   3. prop:empty: empty components make the trivial fresh-identity typing exponential at fan-out 2.
   4. thm:charsample with tau_rep; ex:detour (tau exponential, tau_rep constant).
+  5. cor:nonlifting(iii): semigroup observers with a bijective translation lift polynomially iff group;
+     right-zero (rightmost-leaf) observer: polynomial for RTG/CFG, exponential for monadic simple CFTG (TAG-like).
+  6. Appendix A re-proves the lemmas borrowed from paper 10 (word form, conjugation identity, LG facts).
 - Refuted / corrected during the session: contexts must be function representations (term-contexts make CON(d) infinite);
   the first version of prop:lg-kappa ignored several close components of one variable (merging templates) -> clusters.
 - Open: q:cftg (observers without bijective translation); learning-level lower bound for CFTG non-lifting;
