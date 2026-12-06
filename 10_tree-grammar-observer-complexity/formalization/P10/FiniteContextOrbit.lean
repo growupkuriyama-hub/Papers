@@ -20,20 +20,20 @@ theorem mem_basicContextCatalogue (a : Algebra S A) (m : A → A) :
       ∃ f j v, (∀ i, v i ∈ finiteGround a) ∧ basicContextMap a f j v = m := by
   simp [basicContextCatalogue]
 
-def contextOrbitStep (a : Algebra S A) {n : Nat} (s : Finset (Fin n → A)) :
-    Finset (Fin n → A) :=
-  s ∪ (basicContextCatalogue a).biUnion fun m => s.image (tupleMove m)
+def contextOrbitStep (a : Algebra S A) {I : Type} [Fintype I] [DecidableEq I] (s : Finset (I → A)) :
+    Finset (I → A) :=
+  s ∪ (basicContextCatalogue a).biUnion fun m => s.image (fun y => m ∘ y)
 
-theorem mem_contextOrbitStep (a : Algebra S A) {n : Nat} (s : Finset (Fin n → A))
-    (x : Fin n → A) :
+theorem mem_contextOrbitStep (a : Algebra S A) {I : Type} [Fintype I] [DecidableEq I] (s : Finset (I → A))
+    (x : I → A) :
     x ∈ contextOrbitStep a s ↔
-      x ∈ s ∨ ∃ m ∈ basicContextCatalogue a, ∃ y ∈ s, tupleMove m y = x := by
+      x ∈ s ∨ ∃ m ∈ basicContextCatalogue a, ∃ y ∈ s, m ∘ y = x := by
   simp [contextOrbitStep]
 
-def finiteContextOrbit (a : Algebra S A) {n : Nat} (z : Fin n → A) : Finset (Fin n → A) :=
-  inflationStage (contextOrbitStep a) {z} (Fintype.card (Fin n → A))
+def finiteContextOrbit (a : Algebra S A) {I : Type} [Fintype I] [DecidableEq I] (z : I → A) : Finset (I → A) :=
+  inflationStage (contextOrbitStep a) {z} (Fintype.card (I → A))
 
-theorem mem_contextOrbit_stage (a : Algebra S A) {n : Nat} (z x : Fin n → A) (k : Nat)
+theorem mem_contextOrbit_stage (a : Algebra S A) {I : Type} [Fintype I] [DecidableEq I] (z x : I → A) (k : Nat)
     (hx : x ∈ inflationStage (contextOrbitStep a) {z} k) :
     ∃ c : Context S, ∀ i, c.value a (z i) = x i := by
   induction k generalizing x with
@@ -58,7 +58,7 @@ theorem mem_contextOrbit_stage (a : Algebra S A) {n : Nat} (z x : Fin n → A) (
       · rfl
       · exact ht _
 
-theorem mem_finiteContextOrbit (a : Algebra S A) {n : Nat} (z x : Fin n → A) :
+theorem mem_finiteContextOrbit (a : Algebra S A) {I : Type} [Fintype I] [DecidableEq I] (z x : I → A) :
     x ∈ finiteContextOrbit a z ↔ ∃ c : Context S, ∀ i, c.value a (z i) = x i := by
   constructor
   · exact mem_contextOrbit_stage a z x _
@@ -69,7 +69,7 @@ theorem mem_finiteContextOrbit (a : Algebra S A) {n : Nat} (z x : Fin n → A) :
     | hole =>
       change z ∈ finiteContextOrbit a z
       unfold finiteContextOrbit
-      generalize Fintype.card (Fin n → A) = k
+      generalize Fintype.card (I → A) = k
       induction k with
       | zero => exact Finset.mem_singleton_self _
       | succ k ih => exact Finset.mem_union_left _ ih
@@ -78,7 +78,7 @@ theorem mem_finiteContextOrbit (a : Algebra S A) {n : Nat} (z x : Fin n → A) :
       have hm : basicContextMap a f j v ∈ basicContextCatalogue a :=
         (mem_basicContextCatalogue _ _).mpr ⟨f,j,v,fun i => (mem_finiteGround _ _).mpr ⟨_,rfl⟩,rfl⟩
       unfold finiteContextOrbit at *
-      have hfix := inflationStage_fixed (contextOrbitStep (n := n) a) {z}
+      have hfix := inflationStage_fixed (contextOrbitStep (I := I) a) {z}
         (fun s => show s ⊆ s ∪ _ from Finset.subset_union_left)
       rw [hfix]
       apply (mem_contextOrbitStep _ _ _).mpr

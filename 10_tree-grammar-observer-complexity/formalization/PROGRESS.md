@@ -1,3 +1,11 @@
+# Checkpoint 43: executable decision for every cancellation threshold
+
+For arbitrary finite ranked signatures and every input threshold k, a finite fixed point on (base, nonempty-switch outputs, capped hole count) is proved equivalent to existence of a realizing context. This gives an executable and checked decision for CancellationBound a k. Threshold 2 fails for AND and holds for XOR in the smoke tests. The remaining step of 5.8(2) is the uniform finite-versus-infinite cutoff, with an attained-maxima proof recorded in CANCELLATION_CUTOFF.md for formalization. Coverage 27/31 strictly kernel-audited manuscript results, 310 audited declarations. No manuscript or PDF changes.
+
+# Checkpoint 42: general finite decision and exact switch summaries
+
+Proposition 5.8(1) is checked: arbitrary finite supports and acceptance sets, both absolute (on exactly the ground values) and relative, and the rooted restriction. The decision procedure enumerates executable finite witnesses and agrees with the manuscript predicate. AND/XOR smoke tests pass. For 5.8(2), non-leaf endpoint values are computed exactly, and the pair of base and nonempty-switched outputs is verified at every fork in an arbitrary ranked signature. Coverage 27/31 strictly kernel-audited manuscript results, 306 audited declarations.
+
 # Checkpoint 41: exact decision for two-value conjunctions
 
 The pair and four-result orbits are now composed at the split node for arbitrary finite ranked signatures. The executable test is proved equivalent to the existence of a relative conjunctive context on two distinct ground values. It accepts Boolean AND and rejects XOR. `TWO_VALUE_COST.md` records a separate polynomial RAM work analysis, not formalized as a machine model. Coverage 27/31 strictly kernel-audited manuscript entries; 297 audited declarations.
