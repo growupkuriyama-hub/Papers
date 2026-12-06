@@ -182,6 +182,14 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.typedThickness_cancellative_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.typedThickness_injective_translations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.typedThickness_mixedTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ObserverCongruence.SequentialAbelian.pullback' depends on axioms: [propext, Quot.sound]
+'P10.SequentialTower.excludes_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Quasigroup4.all_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Quasigroup4.not_sequential_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Quasigroup4.not_sequentially_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Quasigroup4.cancellation_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.NullSemigroup2.linearAbelian' depends on axioms: [propext, Quot.sound]
+'P10.NullSemigroup2.no_nontrivial_cancellative_congruence' depends on axioms: [propext]
 ```
 
 
