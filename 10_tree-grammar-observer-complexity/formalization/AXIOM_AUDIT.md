@@ -384,6 +384,20 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.arrayTwoValueSearch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.meteredArraySearch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Reconstruction.meteredUnionRun_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.BitTrie.find_put' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.BitTrie.findNodes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.BitTrie.putNodes_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.KeyInterner.intern_preserves' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.KeyInterner.intern_valid' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.KeyInterner.internCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.wordBits_inj' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.packWords_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.contextWords_eq_key' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.KeyInterner.batch_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.KeyInterner.batch_id_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.KeyInterner.batch_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.contextRequests_length' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.learnerTraceBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

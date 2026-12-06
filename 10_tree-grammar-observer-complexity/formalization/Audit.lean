@@ -381,3 +381,17 @@ import P10
 #print axioms P10.arrayTwoValueSearch_eq
 #print axioms P10.meteredArraySearch_spec
 #print axioms P10.Reconstruction.meteredUnionRun_exact
+#print axioms P10.Reconstruction.BitTrie.find_put
+#print axioms P10.Reconstruction.BitTrie.findNodes_le
+#print axioms P10.Reconstruction.BitTrie.putNodes_exact
+#print axioms P10.Reconstruction.KeyInterner.intern_preserves
+#print axioms P10.Reconstruction.KeyInterner.intern_valid
+#print axioms P10.Reconstruction.KeyInterner.internCost_le
+#print axioms P10.Reconstruction.wordBits_inj
+#print axioms P10.Reconstruction.packWords_inj
+#print axioms P10.Reconstruction.contextWords_eq_key
+#print axioms P10.Reconstruction.KeyInterner.batch_exact
+#print axioms P10.Reconstruction.KeyInterner.batch_id_eq_iff
+#print axioms P10.Reconstruction.KeyInterner.batch_work_le
+#print axioms P10.Reconstruction.contextRequests_length
+#print axioms P10.Reconstruction.learnerTraceBudget
