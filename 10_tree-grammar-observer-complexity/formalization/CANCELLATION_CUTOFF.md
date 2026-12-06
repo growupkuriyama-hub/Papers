@@ -1,10 +1,10 @@
-# Cancellation cutoff: remaining proof obligation
+# Cancellation cutoff: verified bounded-case argument
 
 The checker in `P10/CappedSensitivity.lean` decides any input threshold
 `k` on an arbitrary finite ranked algebra. This does not by itself decide
 whether some threshold works. The following bounded-case argument avoids
 explicit construction of a context-pumping operator. It is a mathematical
-proof plan for the remaining Lean work, not a formalization claim.
+proof now formalized in `P10/SensitivityCutoff.lean`.
 
 Use state `s=(b,X)` (base value and outputs of all nonempty switches), and
 let `r=max(1, maximum signature arity)`, `N=|A|·2^|A|`. A state is good
@@ -43,5 +43,6 @@ most `r^N` holes. The exact checker at threshold `r^N+1` distinguishes
 bounded from unbounded. In the bounded case, finite search from threshold
 1 through `r^N+1` computes the least positive cancellation bound (with
 the stated convention when there are no positive-hole sensitive cases).
-The remaining kernel work is the attained maxima, same-state replacement,
-rank compression and induction for `r^N`.
+`P10.computeCancellationNumber_none` and `P10.computeCancellationNumber_some`
+verify the two outcomes. `P10.computeCancellationNumber_eq_number` connects
+the output to the pre-existing cancellation number.

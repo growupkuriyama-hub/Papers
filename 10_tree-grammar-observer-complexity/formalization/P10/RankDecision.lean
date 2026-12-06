@@ -7,11 +7,11 @@ variable {S : Signature.{0}} {A : Type} [Fintype S.Symbol] [Fintype A] [Decidabl
 
 private def valueRanks (ρ : A → Nat) : Finset Nat := Finset.univ.image ρ
 
-private def compactRank (ρ : A → Nat) (a : A) : Nat :=
+def compactRank (ρ : A → Nat) (a : A) : Nat :=
     ((valueRanks ρ).filter (· < ρ a)).card
 
 omit [DecidableEq A] in
-private theorem compactRank_lt_card (ρ : A → Nat) (a : A) :
+theorem compactRank_lt_card (ρ : A → Nat) (a : A) :
     compactRank ρ a < Fintype.card A := by
   have hw : ρ a ∈ valueRanks ρ := Finset.mem_image.mpr ⟨a,Finset.mem_univ _,rfl⟩
   have hsub : (valueRanks ρ).filter (· < ρ a) ⊂ valueRanks ρ := by
@@ -22,7 +22,7 @@ private theorem compactRank_lt_card (ρ : A → Nat) (a : A) :
   exact (Finset.card_lt_card hsub).trans_le (by simpa [valueRanks] using (Finset.card_image_le (s := (Finset.univ : Finset A)) (f := ρ)))
 
 omit [DecidableEq A] in
-private theorem compactRank_strict (ρ : A → Nat) {a b : A} (h : ρ a < ρ b) :
+theorem compactRank_strict (ρ : A → Nat) {a b : A} (h : ρ a < ρ b) :
     compactRank ρ a < compactRank ρ b := by
   have hw : ρ a ∈ (valueRanks ρ).filter (· < ρ b) :=
     Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨a,Finset.mem_univ _,rfl⟩,h⟩
@@ -37,8 +37,15 @@ private theorem compactRank_strict (ρ : A → Nat) {a b : A} (h : ρ a < ρ b) 
   exact Finset.card_lt_card hsub
 
 omit [DecidableEq A] in
-private theorem compactRank_eq (ρ : A → Nat) {a b : A} (h : ρ a = ρ b) :
+theorem compactRank_eq (ρ : A → Nat) {a b : A} (h : ρ a = ρ b) :
     compactRank ρ a = compactRank ρ b := by simp [compactRank,h]
+
+omit [DecidableEq A] in
+theorem compactRank_weak (ρ : A → Nat) {a b : A} (h : ρ a ≤ ρ b) :
+    compactRank ρ a ≤ compactRank ρ b := by
+  rcases lt_or_eq_of_le h with h | h
+  · exact (compactRank_strict ρ h).le
+  · exact (compactRank_eq ρ h).le
 
 omit [Fintype S.Symbol] [DecidableEq A] in
 theorem exists_bounded_costRanking (a : Algebra S A) :

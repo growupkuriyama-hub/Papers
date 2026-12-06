@@ -1,3 +1,11 @@
+# Checkpoint 45: observation rows and exact learner rule bound
+
+For 4.3, a list model enumerates precisely the context/subtree occurrence pairs, with one row per input node, and bucket equality is exactly the generating relation of the reconstruction grammar. A surjection from the occurrence rows onto its rules proves the advertised rule count at most n_S. This list model is not a fast interning implementation and does not claim a runtime bound. Coverage 28/31; 326 audited declarations.
+
+# Checkpoint 44: cancellation number computable, including infinity
+
+Proposition 5.8 is now complete. The uniform cutoff uses attained maximum hole counts for each good summary, exact replacement of all children at a fork, and finite rank compression; under boundedness, every sensitive context has at most max(1,r)^(q*2^q) holes. The executable search returns none exactly when no bound exists, or the least positive bound otherwise, agreeing with `cancellationNumber`. Unary-cycle smoke test returns 2. Coverage 28/31 and 319 audited declarations. No manuscript or PDF changes.
+
 # Checkpoint 43: executable decision for every cancellation threshold
 
 For arbitrary finite ranked signatures and every input threshold k, a finite fixed point on (base, nonempty-switch outputs, capped hole count) is proved equivalent to existence of a realizing context. This gives an executable and checked decision for CancellationBound a k. Threshold 2 fails for AND and holds for XOR in the smoke tests. The remaining step of 5.8(2) is the uniform finite-versus-infinite cutoff, with an attained-maxima proof recorded in CANCELLATION_CUTOFF.md for formalization. Coverage 27/31 strictly kernel-audited manuscript results, 310 audited declarations. No manuscript or PDF changes.
