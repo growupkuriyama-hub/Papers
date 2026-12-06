@@ -14,7 +14,7 @@
 \newcommand{\Lc}{^{\lhd}}
 \newcommand{\Sub}{\operatorname{Sub}}
 \newcommand{\Con}{\operatorname{Con}}
-\title{Evidence Complexity of Distributional Learning:\\Witness Complexity and Order Separations}
+\title{Robust Evidence in Distributional Learning:\\Complexity and Order Separations}
 \author{Takayuki Kuriyama\\
 \small Independent researcher, Tokyo, Japan\\
 \small \href{mailto:growup.kuriyama@gmail.com}{growup.kuriyama@gmail.com}}
@@ -42,8 +42,10 @@ candidate pools. For explicitly listed finite targets, minimizing the
 number of robust positives is NP-complete on a restricted family over
 a fixed alphabet. For length-two targets with a compulsory reset,
 exact verification is polynomial at context width one and
-coNP-complete at any greater fixed width. A bounded activation
-basis controls false derivations on homogeneous targets.
+coNP-complete at any greater fixed width. Weighted witness
+selection at those widths is \(\Sigma_2^{\rm P}\)-complete.
+A bounded activation basis controls false derivations on
+homogeneous targets.
 \end{abstract}
 
 \noindent\textbf{Keywords:} grammatical inference; distributional learning;
@@ -91,6 +93,8 @@ is NP-complete already on a restricted class of finite linear triple
 languages, even under a fixed-six-letter encoding. For marked
 length-two targets, exact verification changes from polynomial to
 coNP-complete when context width increases from one to two.
+At width two or greater, weighted minimum evidence is
+\(\Sigma_2^{\rm P}\)-complete even for length-two targets.
 Bounded activation gives separate tractable soundness regimes.
 \item In a common random permutation, Dual can remain incorrect
 until all but \(O_{\mathbb P}(\sqrt{|F_n|})\) distinct positives
@@ -746,12 +750,139 @@ and extend to a satisfying assignment.
 The lower bound is for exactness, not soundness: every output
 on every length-two target is sound. It is not a fixed-alphabet
 lower bound, unlike Theorem~\ref{thm:offline-hardness}.
-It also yields coNP-hardness of weighted minimum evidence
-at width at least two: charge \(1\) for each word of \(W\),
-more than \(|W|\) for the other word, and use budget \(|W|\).
-A witness contained in \(W\) exists iff \(W\) itself is a
-witness, by upward closure. This does not establish
-\(\Sigma_2^{\rm P}\)-hardness of minimization.
+\subsection{Weighted minimization at the second level}
+
+We now encode the choice of \(W\), not just its verification.
+This requires preventing a witness from buying both signs for
+one variable while buying neither for another.
+
+\begin{lemma}[Selectable literals]\label{lem:selectable}
+Fix \(r\ge1\) and \(k\ge2\). From a CNF formula \(F\) with at
+least one variable, nonempty clauses and no tautological clauses,
+one can construct a length-two target containing designated words
+\(o_\lambda\) for all signed literals and a baseline \(W_0\).
+For every set \(U\) of signed literals and every finite grace,
+\[
+ W_0\cup\{o_\lambda:\lambda\in U\}\text{ is robust}
+ \quad\Longleftrightarrow\quad
+ F\wedge\bigwedge_{\lambda\in U}\lambda\text{ is unsatisfiable}.
+\]
+\end{lemma}
+\begin{proof}
+In the construction of Theorem~\ref{thm:verify-hard}, add one
+fresh letter \(y\) and the words \(gy,yu,yx_\lambda,yp_A,yc_i\)
+for all the indices shown. Write \(q=uv\), \(o_\lambda=x_\lambda v\)
+and take \(W_0\) to be all words other than the options and \(q\).
+It includes the compulsory marker and covers every letter.
+Every output that contains \(W_0\) has the full alphabet, which
+forces the left roles of \(b\) and \(g\), since these symbols
+occur only in first position.
+
+If such an output contains \(q\), it is exact. Indeed if the
+right role of \(v\) is exposed, it generates all options.
+The left role of \(u\) likewise supplies \(\{v\}\), which
+with literal padding generates every option. The left role
+of \(y\) would supply \(N^+(y)\); its intersection with
+\(N^+(g)=X\cup\{y\}\) equals \(X\), which with right padding
+\(v\) gives the options. Finally if none of these three roles
+is exposed, the only available neighborhood containing \(u\)
+is \(\{u,h\}\) from \(b\), so \(q\) can only be generated
+from a forward intersection \(\{v\}\). This too gives all
+options.
+
+Suppose instead \(q\) is missing. The left role of \(y\)
+is then absent because its intersection with \(N^+(b)\)
+is \(\{u\}\), which gives \(q\) using right padding \(v\).
+The left role of \(u\) and right role of \(v\) are absent too.
+Any remaining neighborhood containing \(x_\lambda\) contains
+\(y\): it is the row of \(g\) or a poison or clause column.
+Their intersections cannot fit \(N^-(v)=\{u\}\cup X\), so the
+options cannot use reverse padding. In forward padding, the
+neighborhoods containing \(v\) are exposed literal rows and
+possibly the column \(N^-(z)=\{v\}\cup Z\).
+A nonempty set \(A\) of at most \(k\) participating literal
+rows is consistent (opposite rows would generate \(q\)).
+Its intersection, even with this column, contains \(p_A\).
+If \(\lambda\notin A\), then \(p_A\notin N^+(x_\lambda)\);
+using only the \(z\)-column fails by the private poison of
+the opposite sign. Thus \(o_\lambda\) is generated iff
+the left role of \(x_\lambda\) is exposed, in which case
+its own row suffices. Each \(c_i\) must occur in the pool
+via a literal incidence, since the only alternative is a
+word with left role \(y\). Hence an inexact output containing
+\(W_0\) and the selected options yields a consistent set of
+literals meeting every clause and including \(U\).
+
+Conversely, for an assignment satisfying \(F\) and \(U\),
+take the satisfying pool from Theorem~\ref{thm:verify-hard}
+and add \(gy\), but no word with left letter \(y\).
+It still omits \(q\), and its saturation is reached with
+the marker last. Every added word starting in \(y\) is
+generated via its exposed right role (via \(bu\),
+\(gx_\lambda\), \(tp_A\), or an observed true clause
+incidence). Hence \(W_0\) and the selected options are all
+generated. They can be presented without changing the output,
+and arbitrary accepted repeats then realize failure for
+the required grace.
+\end{proof}
+
+\begin{theorem}[Weighted minimum evidence]\label{thm:weighted-sigma2}
+For each fixed rank \(r\ge1\), width \(k\ge2\), and finite grace,
+weighted minimum robust exact evidence is \(\Sigma_2^{\rm P}\)-complete
+on explicitly listed length-two targets over an indexed alphabet.
+Three strictly positive, polynomially bounded weight values suffice.
+\end{theorem}
+\begin{proof}
+Membership is the witness guess followed by universal trace
+verification, as in Theorem~\ref{thm:reachable}.
+For hardness, start with the question whether some \(X\)
+makes a CNF \(\Phi(X,Y)\) unsatisfiable over \(Y\).
+This is the complement-matrix form of two-alternation
+satisfiability: given a polynomial predicate under
+\(\exists X\forall Y\), compile its negation to a circuit.
+A definitional gate CNF asserting its output is satisfiable
+over \(Y\) and gate variables iff that predicate has a
+counterexample for the given \(X\).
+
+Let \(n=|X|\ge1\). Introduce two separate proxies \(a_i,b_i\)
+for each outer variable and construct a CNF \(F\) whose
+projection onto these proxies and \(Y\) is
+\[
+ \left(\bigvee_{i=1}^n(\neg a_i\wedge\neg b_i)\right)
+ \ \vee\
+ \left(\bigwedge_{i=1}^n(a_i\oplus b_i)\ \wedge\ \Phi(a,Y)\right).
+\]
+For example, introduce one flag for each gap term and one
+for the second disjunct, require at least one flag, and add
+the corresponding implications to clauses of its conjunctive
+condition. Remove tautologies. Unused dummy variables may
+be added to ensure \(n\ge1\).
+
+Apply Lemma~\ref{lem:selectable} to \(F\). Write \(M=|W_0|\),
+put \(D=M+1\), and set budget \(B=nD+M\).
+Each baseline word costs \(1\); the two \emph{positive} options
+\(o_{a_i},o_{b_i}\) cost \(D\); all other words cost \(B+1\).
+An affordable witness selects at most \(n\) options, so we can
+add all baseline words without exceeding the budget. Adding
+words preserves robustness. If some proxy pair is unselected,
+assign both proxies in that pair false and satisfy all the
+selected positive units. The gap disjunct then makes \(F\)
+satisfiable, so the candidate is not robust. This remains
+true if both proxies were selected in another pair.
+
+Therefore a robust affordable choice selects exactly one per
+pair. Now the gap disjunct is impossible. The exclusive-or
+conditions force the other proxy false, and \(F\) is satisfiable
+with the selected units precisely when \(\Phi(a,Y)\) has a
+satisfying \(Y\). Thus a robust affordable choice exists iff
+some \(X\) has no satisfying \(Y\). The construction is
+polynomial at fixed width, even with unary costs.
+\end{proof}
+
+This result uses weights and a growing indexed alphabet; it
+does not replace the unit-weight fixed-alphabet result of
+Theorem~\ref{thm:offline-hardness}. All intermediate outputs
+on these targets are sound.
 
 
 \subsection{A bounded activation basis for unsoundness}
@@ -1505,8 +1636,9 @@ a procedure that changes the tests or discards such candidates
 is not covered. The restricted NP-completeness result is an offline combinatorial
 obstruction to selecting smallest witnesses, separate from any lower
 bound on learner time. At width two or above exact verification is already coNP-complete
-on marked length-two inputs. The tightness of the second-level
-upper bound for general minimization remains open.
+on marked length-two inputs. The weighted minimization reduction
+attains the second-level upper bound there, without relying on
+long words or false-positive hypotheses.
 
 Random chronology is not information content. The early-reset family
 needs one correcting carrier for its exhibited gate, whereas the
