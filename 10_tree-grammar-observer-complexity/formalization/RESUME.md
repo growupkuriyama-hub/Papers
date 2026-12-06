@@ -1,0 +1,3 @@
+# Resume
+
+Fetch branch `10/lean-formalization` from `growupkuriyama-hub/Papers`. Read PROGRESS, ROADMAP and THEOREM_MAP before starting. Work under this directory, push meaningful steps without a force update, and compare the remote ref after each push. Preserve the baseline commit and the archived draft; do not change main. Begin by setting up the pinned compiler and implementing the minimal tree/context and positive-evidence libraries.
