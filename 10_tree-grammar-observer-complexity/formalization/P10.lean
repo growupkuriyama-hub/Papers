@@ -30,3 +30,5 @@ import P10.ReconFinite
 import P10.CharacteristicBound
 import P10.CharacteristicGroup
 import P10.Conservative
+import P10.BooleanSquares
+import P10.BooleanBridge
