@@ -89,3 +89,10 @@
 - 付録への誤参照を削除し、Python検証器・19,683表の証明書・実行ログを `research/three-element-certificates/` に収録。独立実装で18,606対1,077と各内訳を再現した。
 - 下界をクラス全体に対する集合駆動型の特徴標本と、正例テキストによる同定器のロッキング列中の木の大きさに限定。AI利用開示の草稿を参考文献直前に更新。投稿および著者確認は未実施。
 - 日英PDFは各20ページ。番号付き参照47件が一致し、未解決参照や欠落文字・はみ出しなし。
+
+
+## 2026-12-06 — Claude査読（TCS #1 の R1/R2 観点）
+- [reviews/REFEREE_REPORT_2026-12-06_R1R2-style.md](reviews/REFEREE_REPORT_2026-12-06_R1R2-style.md)。判定 Major revision。主要定理に致命的誤りなし。
+- 最重要：$\mathcal C_h^{\mathrm{reg}}$ は Fernau 2007 の δ-distinguishable 正規木言語（δ=h）と一致（Thm 4.5(3)）、Fernau2007 は文献表にあるが本文未引用。#2（KuriyamaClass）も未引用。
+- 誤り：Prop 3.8 の直前の主張（μ 依存の必要性）を例が示していない（XOR 例で示せる）。Thm 5.5 証明の $S\setminus R'$ は $S'\setminus R'$。
+- 独立検証：Σ3 検証器の再現、4元 quasigroup 576/192/384、各例の数値（reviews/scripts/）。
