@@ -1,3 +1,7 @@
+# Checkpoint 37: all 19,683 ternary tables have a checked verdict
+
+All 1,077 positive rows have kernel-checked term-matrix closures and sequential quotient towers. Matrix soundness includes repeated variables, and the verified one-/two-layer ordinary term condition is equivalent to the polynomial classification. The 18,606 negative and 1,077 positive codes are disjoint and cover the entire interval by cardinality; that interval bijects with all ternary operation tables. Thus the main exponential-versus-polynomial, solvability, and learning-data dichotomies and both exact totals are verified. The theorem entry remains partial because the priority-selected upper bounds for the other 240 rows (12 rankings, 12 layered cases, 216 quotient cases) are not yet independently verified. 261 declarations are audited.
+
 # Checkpoint 36: exact lower split and cancellation upper bucket
 
 Table decoding is injective on the enumerated interval and surjective onto all labelled ternary operations. For each of the 24 proper-support rows a checked unary-map closure rules out every absolute context. The cap-3 closure certificates for all 837 designated cancellation rows pass, and imply polynomial typed thickness and characteristic samples. PR #213 passed and merged. The coverage count remains 21/31 while other upper categories and ordinary solvability are outstanding. 252 declarations audited.

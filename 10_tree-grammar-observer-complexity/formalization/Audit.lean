@@ -252,3 +252,12 @@ import P10
 #print axioms P10.ThreeLower.capCatalog_verified
 #print axioms P10.ThreeLower.capCatalog_polynomial
 #print axioms P10.ThreeLower.capCatalog_characteristic
+#print axioms P10.CentralCertificate.polynomial_mem
+#print axioms P10.CentralCertificate.ordinaryCentral
+#print axioms P10.ThreeLower.centralCatalog_count
+#print axioms P10.ThreeLower.centralCatalog_tower
+#print axioms P10.ThreeLower.centralCatalog_distinct
+#print axioms P10.ThreeLower.catalogs_cover
+#print axioms P10.ThreeLower.three_table_dichotomy
+#print axioms P10.ThreeLower.centralCatalog_ordinary
+#print axioms P10.ThreeLower.three_ordinary_dichotomy

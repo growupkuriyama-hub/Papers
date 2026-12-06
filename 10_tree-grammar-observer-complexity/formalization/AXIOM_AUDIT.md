@@ -255,6 +255,15 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.ThreeLower.capCatalog_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ThreeLower.capCatalog_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ThreeLower.capCatalog_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.CentralCertificate.polynomial_mem' depends on axioms: [propext]
+'P10.CentralCertificate.ordinaryCentral' depends on axioms: [propext, Quot.sound]
+'P10.ThreeLower.centralCatalog_count' depends on axioms: [propext]
+'P10.ThreeLower.centralCatalog_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.centralCatalog_distinct' depends on axioms: [propext, Quot.sound]
+'P10.ThreeLower.catalogs_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.three_table_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.centralCatalog_ordinary' depends on axioms: [propext, Quot.sound]
+'P10.ThreeLower.three_ordinary_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

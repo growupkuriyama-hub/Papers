@@ -48,3 +48,4 @@ import P10.ConjunctionCertificate
 import P10.ThreeCorpus.AllLower
 import P10.CapPolynomial
 import P10.ThreeCatalogTheorems
+import P10.ThreeOrdinaryConverse
