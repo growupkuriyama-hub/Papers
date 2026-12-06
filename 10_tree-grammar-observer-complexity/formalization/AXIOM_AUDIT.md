@@ -233,6 +233,12 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.BinarySwitch.CappedCertificate.cancellationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.cyclicThree_checker_proves_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.namedBinaryObserver_nonleaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.TranslationProgram.context_value' depends on axioms: [propext]
+'P10.conjunctionProgram_sound' depends on axioms: [propext, Quot.sound]
+'P10.checked_conjunctionProgram' depends on axioms: [propext, Quot.sound]
+'P10.andThree_checker_proves_conjunctive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.namedBinary_context_has_program' depends on axioms: [propext, Quot.sound]
+'P10.context_maps_mem_closed' depends on axioms: [propext, Quot.sound]
 ```
 
 
