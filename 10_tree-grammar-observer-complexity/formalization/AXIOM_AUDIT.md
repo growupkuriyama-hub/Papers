@@ -466,6 +466,31 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Reconstruction.TermPosition.root_value' does not depend on any axioms
 'P10.Reconstruction.TermPosition.root_context' does not depend on any axioms
 'P10.Reconstruction.TermPosition.child_frames' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.RowPrefix.get' depends on axioms: [propext]
+'P10.Reconstruction.emitTerm_prefix' depends on axioms: [propext]
+'P10.Reconstruction.emitBatch_locate' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitTerm_locate' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.TermPosition.rawRow_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.TermPosition.rawRow_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.emitTerm_row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.forestNumber_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.emitForest_row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.emitForest_links_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.TermPosition.root_not_child' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.TermPosition.child_or_root' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.ForestPosition.child_or_root' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.ForestPosition.children_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.ForestPosition.child_frames' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_referenceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.compileFlatSample_eq_checked' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.compileFlatSample_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.CompiledReference.occurrence_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.CompiledReference.childOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.CompiledReference.parent_iff_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.CompiledReference.root_of_noParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.CompiledReference.typedParent_stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.CompiledReference.parentData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.updateTime_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
