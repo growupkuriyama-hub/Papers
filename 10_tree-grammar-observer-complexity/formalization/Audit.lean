@@ -147,10 +147,10 @@ import P10
 #print axioms P10.binary_nonaffine_iff_second_difference
 #print axioms P10.bool_affine_of_vanishing_squares
 #print axioms P10.bool_nonaffine_binary_restriction
-#print axioms P10.BooleanAffine.wordObserver_linear
-#print axioms P10.RTG.boolean_affine_thickness_bound
-#print axioms P10.binary_nonaffine_iff_and_with_polarity
-#print axioms P10.binary_nonaffine_iff_second_difference
-#print axioms P10.bool_affine_of_vanishing_squares
-#print axioms P10.bool_nonaffine_binary_restriction
 #print axioms P10.nonaffine_observer_has_binary_boolean_restriction
+#print axioms P10.Rooted2.value_fixRight
+#print axioms P10.Rooted2.value_fixLeft
+#print axioms P10.nonaffine_boolean_rooted
+#print axioms P10.nonaffine_boolean_conjunctive_root
+#print axioms P10.nonaffine_boolean_learning_lower
+#print axioms P10.RTG.boolean_affine_characteristic

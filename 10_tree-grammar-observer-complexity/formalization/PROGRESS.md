@@ -1,3 +1,7 @@
+# Checkpoint 21: Boolean learning dichotomy
+
+The two polarities of the normalized rooted conjunction are now realized by actual tree contexts with ground siblings. The affine direction has the explicit cubic characteristic-sample upper bound; the nonaffine direction inherits linear ordinary thickness and the exponential lower bounds for characteristic samples and locking sequences. Corollary 5.7 is verified (14/31, weighted 26/55). Theorem 3.20 still requires the stronger constant-thickness witness. Next: compile the finite lists of alternatives for each level, use the same cheap ground tree at every level and every auxiliary template, and count rules even when a syntactic template is shared.
+
 # Checkpoint 20: affine side and binary restriction for Boolean observers
 
 Baseline remains `5c366398e93ac25307341dd1a99cc71b9bf3f903` (20 pages). Local `lake build` succeeds with Lean 4.19.0. 148 declarations have kernel and axiom audit output with only standard dependencies. The sharp finite-group proof 79ce2da passed [Actions run 10](https://github.com/growupkuriyama-hub/Papers/actions/runs/47625231929). Checkpoint 11 passed Actions run 11 and was merged in PR #192. The compiler checkpoint f4a71b8 passed Actions run 12. Theorem 5.5 passed CI run 15 and merged in PR #194; this corollary has a separate CI run.
