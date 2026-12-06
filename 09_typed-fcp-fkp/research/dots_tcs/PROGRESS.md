@@ -4,4 +4,4 @@ R5D-SYNCHRONIZED. 28-page TeX/PDF now include sharp Sigma_2^P-completeness of we
 
 Next operation: review complexity framing and explicitly separate unit weights, context width and alphabet; attempt to replace expensive prohibited options by a provable budget gadget only if it controls all actual hypotheses. Fixed-alphabet verification hardness, general width-one exact verification, and unit-weight second-level hardness are open. If extending fails, preserve obstruction and focus on author checking pack.
 
-R5G draft: checkpointed near-linear approximation candidate and inspected the primary gap theorem. Next inspect the original gap reduction and reprove compressed selector obligations.
+R5G: local proof pass completed for compressed literal roles and near-linear binary-cost gap transfer. TeX/PDF still at the synchronized weighted decision build. Next: adversarial finite checks on actual neighbor intersections, then integrate and regenerate.
