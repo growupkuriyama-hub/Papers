@@ -36,3 +36,4 @@ import P10.BooleanContext
 import P10.ConstantThickness
 import P10.SequentialTower
 import P10.MixedTower
+import P10.Quasigroup4

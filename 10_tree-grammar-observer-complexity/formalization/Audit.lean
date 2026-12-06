@@ -179,3 +179,11 @@ import P10
 #print axioms P10.RTG.typedThickness_cancellative_layer
 #print axioms P10.RTG.typedThickness_injective_translations
 #print axioms P10.RTG.typedThickness_mixedTower
+#print axioms P10.ObserverCongruence.SequentialAbelian.pullback
+#print axioms P10.SequentialTower.excludes_embedding
+#print axioms P10.Quasigroup4.all_congruences
+#print axioms P10.Quasigroup4.not_sequential_total
+#print axioms P10.Quasigroup4.not_sequentially_solvable
+#print axioms P10.Quasigroup4.cancellation_le_five
+#print axioms P10.NullSemigroup2.linearAbelian
+#print axioms P10.NullSemigroup2.no_nontrivial_cancellative_congruence
