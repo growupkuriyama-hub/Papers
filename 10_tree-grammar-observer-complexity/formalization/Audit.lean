@@ -171,3 +171,11 @@ import P10
 #print axioms P10.RTG.typedThickness_sequentialTower
 #print axioms P10.towerBudget_succ_le
 #print axioms P10.RTG.typedThickness_rank_zero
+#print axioms P10.forkValues_card_child_strict
+#print axioms P10.LinearContext.fork_sensitive_child
+#print axioms P10.LinearContext.fork_output_unique_base
+#print axioms P10.LinearContext.cancellative_holes_bound
+#print axioms P10.ObserverCongruence.cancellative_cancellation
+#print axioms P10.RTG.typedThickness_cancellative_layer
+#print axioms P10.RTG.typedThickness_injective_translations
+#print axioms P10.RTG.typedThickness_mixedTower

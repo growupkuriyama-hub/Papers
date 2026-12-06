@@ -174,6 +174,14 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.typedThickness_sequentialTower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.towerBudget_succ_le' depends on axioms: [propext, Quot.sound]
 'P10.RTG.typedThickness_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.forkValues_card_child_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearContext.fork_sensitive_child' depends on axioms: [propext, Quot.sound]
+'P10.LinearContext.fork_output_unique_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearContext.cancellative_holes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ObserverCongruence.cancellative_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_cancellative_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_injective_translations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_mixedTower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
