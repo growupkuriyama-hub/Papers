@@ -25,3 +25,4 @@ import P10.RareMacro
 import P10.PreciseRareGrammar
 import P10.RareBudget
 import P10.ExponentialLower
+import P10.Semilattice
