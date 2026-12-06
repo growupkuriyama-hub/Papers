@@ -1,3 +1,11 @@
+# Checkpoint 49: two-value algorithm and end-to-end indexed work bound
+
+Proposition 5.9 is verified in the explicit fixed-table word-RAM cost model: executable mixed-radix layout; indexed ground preprocessing; exact number of move-template checks; exact candidate list and finite array orbit decisions; polynomial metered work for all candidates, including initialization, copied flags and attempted writes. The meter covers the full scan, so early exit is safe. AND/XOR executable tests pass. For 4.3, the valid weighted forest maintains exact component sizes and the full indexed edge run computes precisely the learner's state classes; logarithmic root reads and per-edge costs are verified. The remaining formal work is balanced ordered key dictionaries and their end-to-end cost. Coverage 30/31 in the stated models; 381 audited declarations. No manuscript or PDF changes.
+
+# Checkpoint 48: indexed observer implementation and logarithmic union queries
+
+The two-value search now compiles to an exact finite-vector implementation with mixed-radix tuple addresses, ground-vector saturation, and snapshot/scatter orbit passes. The verifier proves matching recognition, exact orbit memory charges, and a conservative polynomial budget including template enumeration. AND/XOR run through the actual indexed implementation. For 4.3, size-doubling links and their logarithmic-depth root lookup are verified. An end-to-end work meter and the balanced-dictionary refinement are separate. Coverage 29/31, 364 audited declarations.
+
 # Checkpoint 47: the cost statements are narrowed to concrete implementation gaps
 
 For 4.3, verified exact equality of bottom-up subtree keys and top-down context keys, and that a one-edge-per-occurrence bucket-star plan gives exactly the learner's equivalence classes. For 5.9, verified the full finite candidate space, generator and candidate counts, the metered tuple orbit scans, and the polynomial bound for their combined indexed-model work. Positive AND and negative XOR batch tests pass. Concrete dictionary/union-find and indexed memory-management costs remain outside Lean; do not count either cost proposition as fully formalized. Coverage 29/31 and 347 audited declarations.

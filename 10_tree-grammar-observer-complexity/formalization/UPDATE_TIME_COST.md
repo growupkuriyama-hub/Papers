@@ -34,3 +34,7 @@ O((r+1)n log(n+2)), with no hashing assumption.
 
 The verified key/edge theorems do not verify the memory layout,
 balanced dictionary, or union-find implementation and their costs in Lean.
+
+`P10.Reconstruction.SizeForest` now supplies a checked size-doubling link and a root query that reaches a fixed point within `Nat.log2 n`. `link_sizes_bounded_by_carrier` states the capacity bound for disjoint components. Preservation of the actual component-size/root relation across an entire edge stream is still separate.
+
+`indexedBucketEdges_compute_classes` now checks the exact final state classes under the complete edge stream, with an explicit index equivalence. The accepted links preserve exact component sizes. `meteredUnionRun_exact` charges two logarithmic root walks and constant-size accesses per edge. The remaining formal gap is the deterministic balanced dictionaries (and composing their work with this graph phase).
