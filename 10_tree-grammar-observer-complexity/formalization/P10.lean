@@ -73,3 +73,6 @@ import P10.IndexedObserverCost
 import P10.IndexedObserverMeter
 import P10.WeightedUnionCorrectness
 import P10.IndexedObserverEnumeration
+import P10.LearnerTrieTrace
+import P10.FlatTrieAssembly
+import P10.FlatTrieObserver
