@@ -56,8 +56,12 @@ whereas thin monadic simple tree grammars force a tree of exponential
 size in every characteristic sample and semantic locking sequence,
 even when the examples are represented by subtree DAGs.
 Signature-native straight-line programs instead give polynomial-size
-characteristic descriptions. We do not classify positive-evidence
-complexity for general observers.
+characteristic descriptions. Every non-local-group observer
+admits an exponential evidence lower bound after adding three
+unary terminals and one nullary terminal without changing its
+carrier or its positive translation semigroup. Thus polynomial
+evidence over all such terminal extensions has a local-group
+boundary, not a classification at fixed terminal signatures.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -88,7 +92,10 @@ about derivation values, not about data needed to learn a target.
 context-free tree presentations (Theorem~\ref{thm:comb-evidence}).
 The underlying languages in the negative case are finite. The
 bound concerns necessary positive tree size, not the number of
-examples or the time to learn.
+examples or the time to learn. We then characterize polynomial
+evidence bounds that remain valid after every finite terminal
+extension preserving the positive translation semigroup
+(Section~\ref{sec:extension}).
 \item Characteristic data admit polynomial-size straight-line
 descriptions. This does not imply small explicit hypotheses or
 efficient learning on compressed input (Section~\ref{sec:slp}).
@@ -804,12 +811,14 @@ The word component adapts the bracketed doubling construction of
 \cite[Proposition~6.4]{KuriyamaTCS1} and its three-letter variant
 \cite{KuriyamaClass}; using different opening and closing symbols
 simplifies the argument with the empty factor.
-Take $U=\{u,b,B,c,C\}$ and
-\[
- V_0=\{u\},\qquad V_i=b V_{i-1}V_{i-1}B\ \cup\ c V_{i-1} C.
-\]
+Take $U=\{u,b,B,c,C\}$ and use the two variants
+\begin{align*}
+ V_0=W_0&=\{u\},\\
+ V_i&=b V_{i-1}V_{i-1}B\ \cup\ c V_{i-1} C,\qquad
+ W_i=b W_{i-1}W_{i-1}b\ \cup\ c W_{i-1} c.
+\end{align*}
 \begin{lemma}[Word factors]\label{lem:word-factors}
-For every $n\ge0$, any two factors of $V_n$ sharing a two-sided
+For every $n\ge0$, any two factors of $V_n$ (respectively, of $W_n$) sharing a two-sided
 accepting context have equal two-sided distributions. The empty
 word is included.
 \end{lemma}
@@ -818,9 +827,10 @@ word is included.
 Use a stack with top on the left, starting at $X_n$ and accepting the
 empty stack. The letter $u$ pops $X_0$. At $X_i$ for $i>0$, $b$ replaces
 it by $X_{i-1}X_{i-1}\bar b_i$, and $c$ by $X_{i-1}\bar c_i$.
-For every index $i$, $B$ pops $\bar b_i$ and $C$ pops $\bar c_i$.
+For every index $i$, the markers $\bar b_i$ and $\bar c_i$ are
+popped by $B,C$ for $V_n$ and by $b,c$ for $W_n$.
 Induction on $i$ gives that the words popping $X_i$ from a singleton stack
-are exactly $V_i$: a run finishes each pushed symbol in order, and a
+are exactly the level-$i$ language in the respective system: a run finishes each pushed symbol in order, and a
 completed run can be replayed above any fixed tail. Every move decreases
 the integer weight with weights $4^i$ on $X_i$ and $1$ on each marker.
 
@@ -834,8 +844,11 @@ closing letter pops a marker the new stack is a product of frames, and
 the removed index is one less than the lowest remaining marker index,
 or $n$ if the stack is empty. Thus each closing letter is injective.
 The symbol $u$ pops a fixed symbol, while opening letters recover the
-old top from the newly pushed symbols. No letter is both opening and
-closing.
+old top from the newly pushed symbols. With repeated delimiters
+the opening and closing images of each letter are disjoint:
+an opening by $b$ produces two consecutive $X$ symbols; an
+opening by $c$ produces an $X$ followed by a $c$-marker.
+Neither begins a product of frames.
 
 We claim that two words $v,w$ acting from the same reachable stack
 $P$ to the same stack $Q$ have identical behavior on \emph{all}
@@ -848,11 +861,17 @@ its final stack has the respective surviving marker $\bar b_i$ or
 $\bar c_i$ immediately above $Z$; the two outputs differ.
 If just one reaches $Z$, the outputs differ in weight relative
 to $Z$. Hence both runs reach $Z$. Split the words at their
-first visit to $Z$, so their initial segments are in $V_i$.
-Any word of $V_i$ acts exactly by popping a top $X_i$ wherever
-it is defined: induction on $i$ uses the first opening letter and
-the first complete child word in $V_{i-1}$ to force the index,
-then the remaining child and the close pop the rest. Thus these
+first visit to $Z$, so their initial segments are complete
+level-$i$ words. Such a word acts exactly by popping a top $X_i$
+wherever it is defined. Induct on $i$, the base being $u$. If
+the first letter opens a task, the first complete child forces
+the index by induction; the remaining child, if any, and the
+close finish the task. If instead the first letter closes a
+marker in the repeated-delimiter system, the resulting product
+of frames can read the first child only if it starts with
+$X_{i-1}\bar b_i$. After that child the top is $\bar b_i$.
+The $c$ case cannot close it and the $b$ case cannot read its
+second child from it, by induction. Thus these
 initial segments act in the same way on every reachable stack,
 and the two suffixes act identically by induction, since both go
 from $Z$ to $Q$. This proves the claim. A common two-sided accepting
@@ -988,6 +1007,145 @@ learner with the stated locking sequences. This does not assert
 such a bound for every learner.
 \end{proof}
 
+
+\section{Evidence bounds under terminal extensions}\label{sec:extension}
+A \emph{semigroup-preserving terminal extension} of an onto
+observer adds finitely many terminal symbols interpreted on the
+same carrier, leaves all old operations unchanged, and does not
+change the positive translation semigroup.
+
+\begin{theorem}[Universal extension lower bound]\label{thm:semigroup-extension}
+Let $h$ be an onto finite tree observer whose nonempty positive
+translation semigroup $S$ is not a local group. It has a
+semigroup-preserving terminal extension by three unary symbols
+and one nullary symbol such that for every $n\ge1$ there are
+canonically substitutable monadic targets $L_n$ and $L_n\setminus\{t_n\}$.
+Each has a presentation with $O(n)$ rules of arity at most two,
+constant maximum cost and ordinary thickness $O(n)$.
+Every characteristic set of $L_n$ for an operator having such
+sets throughout the class, and every semantic locking sequence
+of $L_n$ for a TxtEx learner of the class, contains $t_n$.
+Its tree size and ordinary subtree-DAG size are both $3\cdot2^n-1$.
+\end{theorem}
+\begin{proof}
+By the minimum-image argument in Proposition~\ref{prop:pair-graph},
+$S$ has an idempotent $e$ with image size greater than the
+minimum $\rho$. Take $m\in S$ of image size $\rho$ and an
+idempotent positive power $z$ of $eme$. Then $ez=ze=z$ and
+$|z(A)|\le \rho<|e(A)|$, so $z\ne e$. Some $x\in e(A)$ satisfies
+$z(x)\ne x$; otherwise $z=ze=e$. Both $x$ and $z(x)$ are fixed
+by $e$.
+
+Add fresh unary symbols $u,b,c$ with maps $e,e,z$ and a fresh
+nullary $a$ of value $x$. The old basic translations are
+unchanged because the old ground values already exhaust the
+carrier. The unary maps are in $S$ and the nullary introduces
+no basic translation.
+
+Let $p[a]$ be the unary chain of a word $p$ ending at $a$, and
+take $L_n=\{p[a]:p\in W_n\}$. Expand an outer context leaving
+its operand occurrence marked. In any accepting application
+neither a fixed part nor the argument can contain an old
+terminal, since substitution preserves every terminal node.
+An accepting context on a ground operand consists of a word
+prefix above it. For a one-hole operand it has a word prefix
+and a word suffix whose chain ends at $a$. Indeed, the marked
+operand lies on the unary spine, and the ground leaf lies
+inside the operand in sort zero or in its fixed plug in
+sort one. All these prefix and prefix--suffix contexts are
+realizable by unary templates. Lemma~\ref{lem:word-factors}
+therefore gives untyped substitutability at both sorts,
+including for the empty one-hole context.
+
+Use sort-one nonterminals $Y_i$ with rules
+\[
+ Y_0(y)\to u(y),\qquad
+ Y_i(y)\to b(Y_{i-1}(Y_{i-1}(b(y))))\mid c(Y_{i-1}(c(y))),
+ \qquad I_0\to Y_n(a).
+\]
+The unique chain $t_n$ whose word has no $c$ has type $x$,
+whereas all others have type $z(x)$: $e,z$ are idempotent,
+and $ez=ze=z$. Therefore the smaller target is the output-type
+filter retaining $z(x)$, which preserves typed substitutability
+as in Theorem~\ref{thm:comb-evidence}. For a grammar for this
+filter, copy $Y_i$ for $i\ge1$ with the requirement that a
+$c$-production is used. Either use $c$ at once, or use $b$
+and pass the requirement to one child if $i\ge2$. Start from
+the required copy at level $n$. Both grammars have the stated
+cost and thickness bounds by using only $c$-choices above
+the base when constructing short witnesses. The smaller
+target is nonempty. The exclusion argument of
+Section~\ref{sec:comb-evidence} forces $t_n$ into both kinds of
+evidence. Its word length satisfies $a_0=1$, $a_i=2a_{i-1}+2$,
+so the tree has $3\cdot2^n-1$ nodes and as many distinct
+suffix heights.
+\end{proof}
+
+\begin{corollary}[Bounds stable under terminal extension]\label{cor:robust-evidence}
+For an onto observer with nonempty positive translation semigroup
+$S$, the following are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $S\in\LG$.
+\item In every semigroup-preserving terminal extension, for every
+fixed parameter and rule-arity bound, there is a set-driven operator
+with characteristic samples of total size polynomial in presentation
+size, ordinary thickness and maximum operation cost.
+\end{enumerate}
+Equivalently, (ii) may require a text learner identifying the class
+with semantic locking sequences of polynomial total size for each
+presentation.
+The polynomials may depend on the extension and the rank bounds.
+\end{corollary}
+\begin{proof}
+On the local-group side, the upper part of
+Theorem~\ref{thm:dichotomy} (which also works with parameter
+bound zero) and Theorem~\ref{thm:shorten} for the degenerate rule
+arities give a polynomial typed-thickness bound. At rule-arity
+bound zero, the sample can simply be the finite target itself
+and the learner memorizes it; each datum is a rule constant.
+Otherwise apply
+Theorem~\ref{thm:charsample}, since $\tau_{\rm rep}\le\tau$ and
+the signature has effective decomposition covers.
+Proposition~\ref{prop:text-learner} supplies the locking upper
+bound. Theorem~\ref{thm:semigroup-extension} disproves both
+bounds otherwise.
+\end{proof}
+
+\paragraph{Fixed signatures: comparison using the isolated-letter bound.}
+This comparison uses a result of the unpublished companion
+\cite[Corollary on polynomial data from isolated letters, case~(ii)]{KuriyamaClass};
+the extension theorem and its corollary do not use that result.
+Take three unary symbols and one nullary, which has value $1$
+in the two-state carrier. Interpret each unary symbol by $I$
+(identity) or $Z$ (reset to $0$), with both maps present. The
+semigroup is always the same non-local group $\{I,Z\}$.
+If two symbols realize $I$, the extension proof uses them
+and the reset directly, with $e=I,z=Z,x=1$.
+
+With only one identity symbol, the cited result gives a
+polynomial upper bound. Delete the final leaf or hole of a
+unary chain and read each template as concatenation, obtaining
+a context-free word grammar of polynomial size. Binary
+normalization preserves the languages of the original
+nonterminals; the shortest auxiliary yields are bounded by
+the maximum literal cost plus the rule-arity bound times the
+original ordinary thickness. Substitutability in sort one
+implies fixed-map substitutability on nonempty factors, since
+every two-sided word context is realized by a unary template.
+Ground types are also distinguished by the two maps evaluated
+at $1$. The isolated-letter bound gives short representatives
+with the same map and two-sided distribution for the
+nonempty-word fibres. Removing the empty word from the accepted
+word language does not affect nonempty-factor distributions;
+in an original fibre containing the empty word, take the empty
+word itself. The representatives transfer in both sorts (only
+the left-context distribution is needed in sort zero).
+Theorem~\ref{thm:charsample} and Proposition~\ref{prop:text-learner}
+give polynomial sample and locking bounds, respectively.
+Consequently even identical ranked alphabets, carriers and
+positive semigroups do not suffice to predict evidence
+complexity when the terminal interpretations can differ.
+
 \section{Straight-line descriptions of positive evidence}\label{sec:slp}
 
 A \emph{signature-native straight-line program} is a finite list of
@@ -1078,8 +1236,10 @@ the complexity of deciding membership from compressed input.
 The algebraic dichotomy concerns the canonical lift and internal
 typed thickness. The two-state example shows that large necessary
 positive data can separately be proved under the same observer for
-a richer presentation formalism. It is not a classification of
-actual evidence for all signatures. The distinction between
+a richer presentation formalism. Polynomial positive-evidence
+bounds over all semigroup-preserving terminal extensions have an
+exact local-group boundary; this is not a classification for each
+fixed signature. The distinction between
 expanded trees, subtree DAGs and signature-native programs leaves
 open the complexity of learning compact hypotheses directly from
 compressed input.
@@ -1087,7 +1247,10 @@ compressed input.
 \paragraph{Reproducibility.}
 The \href{https://github.com/growupkuriyama-hub/Papers/tree/7b52effcc7d7f6debda5387e45b412b0e3835d4e/11_sigma-grammar-quantitative-learning/research}{archived reproducibility files}
 contain scripts for the pair criterion on two- and three-state binary
-tables, the small comb instances, and the stack parser. The revision
+tables, the small comb instances, and the stack parser. The
+\href{https://github.com/growupkuriyama-hub/Papers/tree/b333632c3fb9446850761cb1ecef1aa2e5877c75/11_sigma-grammar-quantitative-learning/research/non-lg-evidence}{extension checks}
+test the repeated-delimiter parser and the idempotent construction.
+The revision
 records the Python version, commands, and pass status. These finite
 checks supplement, but do not replace, the proofs.
 
@@ -1143,6 +1306,7 @@ T.~Kuriyama.
 \newblock Which fixed typings give polynomial characteristic data?
 {A} classification for substitutable context-free languages.
 \newblock Author manuscript, 2026.
+\newblock \href{https://github.com/growupkuriyama-hub/Papers/blob/ff08b5672867353d547d6ce7b46d50c7e2e2208d/02-v3-cfg-typing-classification/main.tex}{Pinned author manuscript}.
 
 \bibitem{KuriyamaTrees}
 T.~Kuriyama.

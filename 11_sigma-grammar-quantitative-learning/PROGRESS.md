@@ -57,3 +57,8 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 ## Non-LG actual-evidence check (2026-12-07 JST)
 - The proposed fixed-signature universal lower bound is false: two observers on the same three-unary/one-nullary alphabet have the same non-LG translation semigroup and opposite evidence behavior, by the pinned Paper 02-v3 representative bound and a repeated-delimiter construction.
 - Every non-LG observer nevertheless admits a same-carrier, same-semigroup extension (three unary aliases and one nullary) with exponential expanded/DAG evidence at ranks (1,2). Full proof and finite tests: [research/non-lg-evidence/RESULT.md](research/non-lg-evidence/RESULT.md). Manuscript/PDF unchanged; the counterexample uses an unpublished companion result explicitly.
+
+## Terminal-extension results integrated into manuscript (2026-12-07 JST)
+- Canonical manuscript is now 17 pages. New Section 6: Theorem 6.1 proves the universal exponential lower bound after adding three unary terminals and one nullary without changing the positive translation semigroup; Corollary 6.2 characterizes polynomial evidence stable under such extensions.
+- The fixed-signature comparison explicitly uses the pinned unpublished Paper 02-v3 isolated-letter bound on the upper side; neither of the new numbered results imports that theorem. The word-factor proof covers both the repeated and distinct delimiter cases. The previous 15-page source and PDF were archived before editing.
+- TeX blob `a8f9ffa1127351df12b379540cac40451eb3ed8c`; PDF blob `111f2f7d3dc69151a5f5225b9a9c0ecb3bed8465`. Clean local latexmk build, visual check of added section, and the existing parser/idempotent regression script rerun through parser level 4 and carrier size 3. No submission made.
