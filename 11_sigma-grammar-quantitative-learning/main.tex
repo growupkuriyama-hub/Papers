@@ -297,7 +297,7 @@ $1$.  $\Sigma_\Gamma$-grammars are regular tree grammars without unit
 rules.  A typing is a finite $\Gamma$-algebra with its evaluation map,
 an \emph{observer} in the terminology of \cite{KuriyamaTrees}.
 \item \emph{Strings} \cite[Example~2]{Yoshinaka2015}.  $\Sigma_{\mathrm{cfg}}$
-has the sort $\Delta^*$ and, for every $k\ge0$ and $u_0,\dots,u_k\in\Delta^*$,
+has the sort $\Delta^*$ and, for every $k\le r_\Sigma$ and $u_0,\dots,u_k\in\Delta^*$,
 the operation $(v_1,\dots,v_k)\mapsto u_0v_1u_1\cdots v_ku_k$ of cost
 $\size{u_0\cdots u_k}$, with size the length.  These grammars are
 context-free grammars (with the empty word, written $\eps$, and unit
@@ -656,13 +656,16 @@ paper (iii) is used only in Theorem~\ref{thm:mcfg}.
 
 A \emph{ground term} is a term over $F$; its value is a \emph{generated}
 object, and $\Obj^{\mathrm{gen}}_o$ denotes the generated objects of
-sort $o$.  A \emph{context} of sort $o$ is a term over $F$ and the
+sort $o$.  A \emph{context term} of sort $o$ is a term over $F$ and the
 generated objects (as constants) with one occurrence of a hole $\Box_o$
-of sort $o$, of result sort $o_*$; $c(s)$ is its value with $s$ in the
-hole.  The hole alone is the identity context of sort $o_*$.  For a
-context let $\size c$ be the sum of the costs of its operation
-occurrences and of the sizes of its constants; additivity gives
-$\size{c(s)}=\size c+\size s$.  For $L\subseteq\Obj_{o_*}$ and
+of sort $o$ and result sort $o_*$.  Following
+\cite[Section~2]{Yoshinaka2015}, a \emph{context} is the map
+$c:\Obj_o\to\Obj_{o_*}$ induced by a context term (its function
+representation); different terms may induce the same context, and the
+hole alone induces the identity context of sort $o_*$.  By additivity,
+$\size{c(s)}-\size s$ is the same for all $s$ (the costs of the
+operations and the sizes of the constants of any inducing term); we
+call it the size $\size c$, so $\size{c(s)}=\size c+\size s$.  For $L\subseteq\Obj_{o_*}$ and
 $s\in\Obj^{\mathrm{gen}}_o$ let $\Dist_L(s)$ be the set of contexts $c$ of
 sort $o$ with $c(s)\in L$.
 
@@ -722,7 +725,11 @@ composition of contexts and objects, and the typing are computable;
 and for every $d\in\Obj_{o_*}$ there are computable finite sets
 $\mathrm{SUB}(d)\subseteq\Obj^{\mathrm{gen}}$, $\mathrm{CON}(d)$ of contexts and
 $\mathrm{FUN}(d)\subseteq F$ that contain all values of subterms, all contexts
-and all operations occurring in ground terms with value $d$.  For a
+induced by subterm positions, and all operations occurring in ground
+terms with value $d$.  (For $\Sigma_{\mathrm{cfg}}$ these are the factors of $d$,
+the pairs $(u,v)$ with $u\,\cdot\,v$ around a factor, and the operations
+of rank at most $r_\Sigma$ whose constant words are factors of $d$; costless
+operations make the set of ground terms infinite but not these sets.)  For a
 finite $D\subseteq\Obj_{o_*}$ write $\mathrm{SUB}(D)=\bigcup_{d\in D}\mathrm{SUB}(d)$, and
 similarly for $\mathrm{CON}$ and $\mathrm{FUN}$.
 
@@ -817,7 +824,7 @@ $t_j\in L_{G^h}(x_j)$), $K\subseteq L$.  Let $K\subseteq D\subseteq L$.  By
 Proposition~\ref{prop:sound}, $L(\Lop(D))\subseteq L$ and
 $L(\Lop(K))\subseteq L(\Lop(D))$, so it suffices to show
 $L\subseteq L(\Lop(K))$.  For a rule $x\leftarrow f(x_1,\dots,x_k)$ of $G^h$
-with $x=(X,p)$ and $x_j=(Y_j,p_j)$, the ground term obtained from $c_x$ and
+with $x=(X,p)$ and $x_j=(Y_j,p_j)$, the ground term obtained from a context term for $c_x$ and
 $f(\omega_{x_1},\dots,\omega_{x_k})$ has value in $K$; by the assumptions,
 $f\in\mathrm{FUN}(K)$, the objects $\omega_{x_j}$ and
 $s=f(\omega_{x_1},\dots,\omega_{x_k})$ are in $\mathrm{SUB}(K)$, and $c_x\in\mathrm{CON}(K)$; the

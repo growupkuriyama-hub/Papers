@@ -1,0 +1,18 @@
+# NOVELTY MATRIX (honest)
+
+| result | relation to known work | novelty |
+|---|---|---|
+| thm:shorten, thm:congruence, prop:abelian, prop:cancellative | many-sorted transcription of paper 10 Sec 3.3 | LOW (careful hypotheses: additivity, costs 0 via lexicographic minimality, typing on objects) |
+| prop:rowgroup | (i)(ii) easy; (iii) = 02-v4 block lemma | LOW |
+| thm:charsample | count = Yoshinaka Lemma 3; total size bound analogous to paper 10 thm:charsample; tau_rep refinement | LOW-MEDIUM |
+| ex:detour | simple observation | LOW (useful conceptually) |
+| thm:cfg (+lem:emptiness) | polynomiality known (02-v3) with better degree | LOW; new only in allowing eps/unit rules in the same argument |
+| thm:mcfg | 02-v4 Thm A with worse degree, allows permuting/merging | LOW |
+| prop:empty | new small counterexample, explains eps-free convention | MEDIUM-LOW |
+| prop:lift-minimal | easy but new framing | MEDIUM |
+| thm:cftg-poly | NEW: lift of automorphic linear group observers to simple CFTG of any parameter rank; chain/antichain argument on nested holes | MEDIUM-HIGH (main new theorem) |
+| prop:cftg-exp, cor:nonlifting | NEW: P on RTGs does not lift; translation semigroup criterion | MEDIUM |
+| prop:deletion, ex:copy | small | LOW |
+
+Assessment: without the CFTG section the paper would be a re-statement (NO-GO as an independent paper).
+With it, a modest independent contribution; still needs either Q1 or a learning-level lower bound to be strong.
