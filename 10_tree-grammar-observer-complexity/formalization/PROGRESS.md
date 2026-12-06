@@ -1,3 +1,7 @@
+# Checkpoint 39: exact unary cyclic example
+
+Proposition 3.8 now has a checked chain normal form, modular derivation/evaluation semantics, CRT witnesses for all state/type pairs and an explicit worst pair requiring at least m*q nodes. The proof covers m=1 and all q≥2 coprime to m. Hence ordinary thickness is m and both the realized-pair count and typed thickness are m*q. Total 27/31 and 282 declarations audited. No manuscript or PDF changes.
+
 # Checkpoint 38: complete the three-element classification and upper bounds
 
 The kernel checks that the four priority buckets are disjoint and cover all 1,077 polynomial rows (837 cap-3, 12 cost rankings, 12 layered-cancellation certificates, 216 two-element affine quotients). The quotient cases have congruence-cancellation bound exactly 2, with explicit failure of the bound 1. The bucket assignment does not assert that the sufficient predicates are mutually exclusive. The general ranking and layered recurrences, group-word extension lemma, and exact AND/XOR separation are independently verified. Together with checkpoint 37, this closes theorem 5.10 and raises coverage to 26/31. All 275 audited declarations use only the usual foundational axioms, or none. Neither manuscript nor PDF changed.

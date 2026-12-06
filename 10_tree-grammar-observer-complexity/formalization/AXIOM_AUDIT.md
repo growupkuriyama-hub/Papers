@@ -278,6 +278,13 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.WordObserver.total_sequentialAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.elementaryGrammar_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.elementaryGrammar_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.unaryChain_normal' depends on axioms: [propext, Quot.sound]
+'P10.unaryChain_derives' depends on axioms: [propext, Quot.sound]
+'P10.unaryCycle_realizes_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.unaryCycle_realizedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.unaryCycle_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.unaryCycle_typed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.unaryCycle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

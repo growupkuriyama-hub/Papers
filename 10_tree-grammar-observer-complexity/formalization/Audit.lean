@@ -275,3 +275,10 @@ import P10
 #print axioms P10.WordObserver.total_sequentialAbelian
 #print axioms P10.elementaryGrammar_theta
 #print axioms P10.elementaryGrammar_tau
+#print axioms P10.unaryChain_normal
+#print axioms P10.unaryChain_derives
+#print axioms P10.unaryCycle_realizes_small
+#print axioms P10.unaryCycle_realizedPairs
+#print axioms P10.unaryCycle_ordinary
+#print axioms P10.unaryCycle_typed
+#print axioms P10.unaryCycle_exact
