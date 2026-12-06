@@ -1,3 +1,7 @@
+# Checkpoint 45: observation rows and exact learner rule bound
+
+For 4.3, a list model enumerates precisely the context/subtree occurrence pairs, with one row per input node, and bucket equality is exactly the generating relation of the reconstruction grammar. A surjection from the occurrence rows onto its rules proves the advertised rule count at most n_S. This list model is not a fast interning implementation and does not claim a runtime bound. Coverage 28/31; 326 audited declarations.
+
 # Checkpoint 44: cancellation number computable, including infinity
 
 Proposition 5.8 is now complete. The uniform cutoff uses attained maximum hole counts for each good summary, exact replacement of all children at a fork, and finite rank compression; under boundedness, every sensitive context has at most max(1,r)^(q*2^q) holes. The executable search returns none exactly when no bound exists, or the least positive bound otherwise, agreeing with `cancellationNumber`. Unary-cycle smoke test returns 2. Coverage 28/31 and 319 audited declarations. No manuscript or PDF changes.

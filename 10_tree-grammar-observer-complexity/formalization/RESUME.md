@@ -85,3 +85,5 @@ Checkpoint 42: `P10/ConjunctiveDecision.lean` settles 5.8(1). `P10/GeneralSwitch
 Checkpoint 43: fixed-threshold cancellation is complete. Follow `CANCELLATION_CUTOFF.md`: maximize the attainable hole count at each good state under a boundedness assumption, compose maximizing witnesses, compress the finitely many ranks, and derive the uniform cutoff before implementing the least-bound search.
 
 Checkpoint 44: all of Proposition 5.8 is kernel-checked. Remaining numbered entries: 3.15 (ordinary-to-sequential solvability), 4.3 (update time), and 5.9 (formally costed implementation; algorithm correctness already checked). For 4.3, verify occurrence/context pair enumeration before assigning time to interning and union-find.
+
+Checkpoint 45: for 4.3, occurrence rows, the exact generating relation and rule count are verified in `P10/OccurrenceRows.lean`. Next connect compressed subtree and context keys to these rows and count data structure operations rather than the costs of constructing explicit contexts.

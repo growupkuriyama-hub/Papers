@@ -319,3 +319,10 @@ import P10
 #print axioms P10.computeCancellationNumber_none
 #print axioms P10.computeCancellationNumber_some
 #print axioms P10.computeCancellationNumber_eq_number
+#print axioms P10.Reconstruction.occurrenceRows_length
+#print axioms P10.Reconstruction.occurrenceRows_sound
+#print axioms P10.Reconstruction.occurrenceRows_complete
+#print axioms P10.Reconstruction.sampleRows_length
+#print axioms P10.Reconstruction.mem_sampleRows
+#print axioms P10.Reconstruction.step_iff_sampleRows
+#print axioms P10.Reconstruction.grammar_ruleCount_le_sampleRows
