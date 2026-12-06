@@ -30,3 +30,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 3. CFTG learning lower bound: unary alphabets, fresh-identity typing of the identity context, compare with 02-v3 U_1
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
+
+## Round 2 start (2026-12-07 JST)
+- Verified Round 1 head `548a18541d771bcfcb2a8c2f8f2604ad56937ee6`, the parent of this checkpoint. Preserve original branch and main.
+- First audit the canonical lift and supported context functions, then seek a joint-sort deletion family. Round 1 statements are hypotheses until rederived. No manuscript changes in this checkpoint.
