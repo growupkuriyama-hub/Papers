@@ -27,197 +27,71 @@
 \title{Polynomial and Exponential Witness Bounds for Tree Grammars\\
 under Finite-Algebra Typing}
 \author{Takayuki Kuriyama}
-\date{Research draft --- December 5, 2026}
+\date{December 6, 2026}
 
 \begin{document}
 \maketitle
-\begin{center}
-\small Working draft (round~1). Novelty relative to the literature is not
-yet fully audited. The disclosure of AI assistance will be fixed according
-to the policy of the eventual venue.
-\end{center}
-
 \begin{abstract}
-We study positive-data distributional learning of regular tree languages
-when substitutability is required only between subtrees that have the same
-value under a fixed homomorphism $h$ into a finite $\Sigma$-algebra (a
-\emph{finite observer}). We measure the total number of nodes of a
-characteristic sample. We prove four groups of results. (i) If every operation of
-the observer is a \emph{linear word operation} over a finite group (each
-argument occurs once, under an endomorphism or anti-endomorphism, between
-constants; over an abelian group these are exactly the affine maps), then
-every typed representative is polynomial in the size of the grammar and its
-untyped thickness $\theta$. The proof uses ordered zero-product blocks
-(Davenport-constant arguments in the abelian case) on antichains of a
-minimal derivation. (ii) A set-driven reconstruction operator, defined from
-the observer alone, is sound and monotone on the typed-substitutable class
-and has characteristic samples of total size at most
-$(N+P')N(1+r\tau)$, where $N$ and $P'$ count the states and rules of the
-typed refinement and $\tau$ is the typed thickness; for linear group
-observers this is $O(\nrm G^3(\theta+1))$ at fixed signature and observer.
-(iii) For the two-element observer with $f^{\A}=\land$ there are targets
-with grammars of size $O(n)$ and $\theta=n+1$ for which every characteristic
-sample of every set-driven learner with characteristic samples on the
-class, and every locking sequence of every learner that identifies the
-class, contains a tree with $2^{n+1}-1$ nodes. Replacing $\land$ by
-$\oplus$ on the same carrier and signature gives polynomial data. (iv) For
-two-element observers on an arbitrary signature we obtain a complete
-dichotomy: typed representatives are polynomial, and characteristic data are
-polynomial for some (equivalently, for our) learner, iff all operations are
-affine over $\mathbb Z_2$; otherwise every learner needs exponentially large
-data on targets with compact grammars of linear thickness. More
-generally, every finite observer with a \emph{conjunctive context} (a
-two-hole context whose value lies in a set $R$ iff both arguments do) forces
-exponential data for every learner; conversely, cancellation numbers, cost
-rankings and congruences give polynomial bounds, and so does every
-observer with a chain of congruences whose layers satisfy an ordered term
-condition for linear polynomials or are cancellative; this covers
-solvable algebras (in the sense of commutator theory), groups, quasigroups,
-and mixtures of these. For all $19683$ observers
-on three elements with one binary operation and all constants these
-criteria decide every case, so there polynomial data are equivalent to the
-absence of a conjunctive context, and to solvability. For semigroup
-observers of any size (an associative binary operation and all constants)
-polynomial data are equivalent to the absence of a conjunctive context and
-to $S$ being a local group. The lower bounds come from
-bottom-up deterministic grammars satisfying a backward condition on rules
-(a role lemma), which makes the target languages substitutable outright.
+We study positive evidence for learning regular tree languages under
+a fixed finite-algebra typing. We distinguish ordinary thickness, the
+size of a least tree at each state, from typed thickness, which
+requires a representative for each realized state--type pair. Ordered
+zero-product arguments give polynomial typed representatives for
+linear group observers. Polynomial bounds are preserved by both
+sequentially abelian and cancellative congruence layers. A quantitative
+reconstruction theorem transfers these bounds to characteristic
+samples. Conversely, a conjunctive two-hole context, even relative to
+a subset of realized values, yields thin, linearly sized grammars for
+which every characteristic sample or locking sequence of a learner
+for the class contains an exponentially large tree. The resulting
+boundaries are exact for onto two-element observers (affine operations)
+and for finite semigroups with all elements named (local groups).
+Exact finite enumeration classifies binary operations with all constants
+on three elements. Tree sizes count expanded nodes.
 \end{abstract}
 
+\noindent\textbf{Keywords:} regular tree grammars; grammatical inference;
+finite algebras; characteristic samples; learning in the limit.
+
 \section{Introduction}
+A regular tree grammar may have a small tree at every state and
+still require an exponentially large tree to witness one specified
+type. Here types are the values of a fixed homomorphism from ground
+terms to a finite algebra. Our question is when this difference
+carries over to positive-data learning and which operations of the
+algebra force it.
 
-Distributional learning reconstructs a grammar from positive data by
-identifying substructures that occur in a common context. For substitutable
-context-free languages Clark and Eyraud gave a polynomial characteristic set
-\cite{ClarkEyraud2007}; Yoshinaka formulated the method for general
-$\Sigma$-grammars, where substitutable languages are identifiable in the
-limit from positive data \cite[Theorem~1]{Yoshinaka2015}, and Kasprzik and
-Yoshinaka adapted it to simple context-free tree grammars
-\cite{KasprzikYoshinaka2011}. These results are qualitative in our sense:
-they show that a characteristic set exists and has polynomially many
-elements, but they do not separate the \emph{size} of the data from the
-algebraic structure that controls which substructures may be compared.
-
-Companion work \cite{KuriyamaTCS1,KuriyamaClass} studies strings typed by a
-fixed finite semigroup: substitutability is required only between factors of
-equal type, and at the level of pseudovarieties, the total length of characteristic samples
-is polynomial in the size and thickness of every reduced grammar exactly for
-typings into local groups, while individual typings show a finer,
-combinatorial boundary.
-The present paper begins the corresponding theory for ranked trees and
-finite $\Sigma$-algebras. Trees introduce a feature absent from strings:
-branching. A typed representative may have to fix the values of many
-independent subtrees at once, and the observer's operations decide whether
-those values can be traded against one another.
+We consider regular tree languages that are substitutable within
+each type: two trees of the same type that share an accepting
+one-hole context may be substituted in every accepting context.
+The learner knows the typing, not the target grammar. We measure
+expanded node count, the total nodes of a characteristic sample,
+and the largest datum in a locking sequence. No membership queries
+are used. A lower bound on typed representatives in one presentation
+does not by itself give a lower bound for learning. For that
+conclusion we construct a pair of targets in the same class.
 
 \paragraph{Contributions.}
-All results concern regular tree grammars (RTGs), expanded node counts, and
-a fixed finite observer.
 \begin{enumerate}
-\item \emph{Representatives} (Section~\ref{sec:rep}). For linear group
-observers the typed thickness satisfies
-$\tau\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$, where $\mu\le mq$ is the
-number of realized typed pairs, $r$ the maximal arity, and $\kappa$ is the
-Davenport constant of the group in the abelian case and its order in
-general (Theorem~\ref{thm:A}). For two-element observers we obtain a
-dichotomy: polynomial if every operation is affine over $\mathbb Z_2$, and
-an explicit exponential family otherwise (Theorem~\ref{thm:D}).
-\item \emph{Transfer to data} (Section~\ref{sec:learn}). A typed version of
-the substitutable-language learner is sound and monotone; characteristic
-samples built from the typed refinement of any grammar have total size
-$\le(N+P')N(1+r\tau)$ (Theorem~\ref{thm:charsample}). This part is close to
-a direct specialization of \cite{Yoshinaka2015}; we include it to make the
-quantitative transfer self-contained.
-\item \emph{A learner-independent exponential lower bound}
-(Section~\ref{sec:lower}). For the observer $(\{0,1\},\land)$ with a
-constant unary symbol, the language of trees whose leaves all lie at depth
-$n$, and the same language minus the all-$b$ complete binary tree, are both
-in the class; every characteristic sample (for every set-driven learner
-with characteristic samples for both) and every locking sequence (for every
-learner identifying both) contains that tree (Theorem~\ref{thm:C}). The
-argument is the tree version of the rare-type argument of
-\cite{KuriyamaClass}; what is new is the family, which needs only one
-leaf letter of the identity type, a situation that is polynomial for
-strings \cite[Theorem~B]{KuriyamaClass}. A second family, in which marker
-leaves give every position a unique role, removes the unary symbol
-(Theorem~\ref{thm:C2}), so the observers $\land$ and $\oplus$ on
-$\{a,b,f\}$ separate characteristic data as well as representatives.
-\item \emph{A dichotomy for characteristic data} (Section~\ref{subsec:dichotomy}).
-A role lemma (Lemma~\ref{lem:role}), essentially the context property of
-zero-reversible tree automata \cite{Sakakibara1992,LopezSempereGarcia2004},
-shows that every bottom-up deterministic RTG in which two rules with the
-same left-hand side and symbol differ in at least two argument positions
-generates a substitutable language. With it we
-build, for each of the eight non-affine binary operations, a family of
-compact grammars with a unique exponentially large rare tree. For
-two-element observers this yields: polynomial characteristic data, for some
-learner, iff polynomial typed representatives iff all operations are
-affine. We prove this first for $\{a,b,f\}$ with explicit constants
-(Corollary~\ref{cor:dichotomy}) and then for every signature, starting the
-level structure from a tall rare tree so that marker ground terms cannot
-collide with level trees (Corollary~\ref{cor:general}).
-\item \emph{Beyond two elements} (Sections~\ref{subsec:criteria}
-and~\ref{subsec:conj}). Conjunctive contexts give exponential lower bounds
-for every finite observer. On the other side, a congruence satisfying an ordered
-term condition for linear polynomials (abelian congruences in the sense of
-commutator theory, and the layers of group-word extensions) preserves
-polynomial bounds (Theorem~\ref{thm:abelian}), so every sequentially
-solvable observer, in particular every solvable one and every linear group
-observer, is polynomial (Corollary~\ref{cor:solvable}). So is every
-observer whose translations are injective, for instance every quasigroup,
-and every observer built from such layers (Theorem~\ref{thm:cancellative},
-Corollary~\ref{cor:mixed}). For three elements
-with one binary operation the two sides meet: polynomial, solvable and free
-of conjunctive contexts are the same (Theorem~\ref{prop:three}). They also
-meet for semigroup observers of every size: polynomial iff free of
-conjunctive contexts iff the semigroup is a local group, that is, all its
-idempotents lie in the minimal ideal (Theorem~\ref{thm:semigroups}).
+\item Ordered zero-product arguments on incomparable nodes yield
+polynomial representatives for linear group observers
+(Theorem~\ref{thm:A}). Sequentially abelian and cancellative
+congruence layers also preserve polynomial bounds
+(Corollary~\ref{cor:mixed}), including for quasigroup observers.
+Theorem~\ref{thm:charsample} transfers these bounds to total
+characteristic sample size.
+\item A conjunctive two-hole context gives an exponential obstruction
+for characteristic samples and locking sequences
+(Theorem~\ref{thm:conj}). An explicit pair of targets separates AND
+and XOR even without unary symbols. The general theorem and the
+Boolean affine criterion give the dichotomy for onto two-element
+observers (Corollary~\ref{cor:general}).
+\item For finite semigroups with all elements named, the polynomial
+cases are exactly the local groups (Theorem~\ref{thm:semigroups}).
+Theorem~\ref{prop:three} gives a complete computer-assisted
+classification for binary operations with all constants on three
+elements.
 \end{enumerate}
-Table~\ref{tab:summary} summarizes the results. We do not claim any result
-for nonlinear tree grammars, for general $\Sigma$-grammars, or for
-compressed inputs.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
-\hline
-Observer & Typed representatives $\tau$ & Characteristic data $\nrm K$\\
-\hline
-any finite algebra &
-$\le\sum_{i<\mu}r^i$ (Remark~\ref{rem:A}); polynomial under the criteria
-of Section~\ref{subsec:criteria} &
-$\le(N+P')N(1+r\tau)$ (Theorem~\ref{thm:charsample})\\
-injective translations (e.g.\ quasigroups) &
-$\kappa_D\le1+r^{q-2}$, polynomial (Theorem~\ref{thm:cancellative}) &
-polynomial (Theorem~\ref{thm:charsample})\\
-sequentially solvable (e.g.\ solvable) &
-$O((rmqs)^\ell(\theta+1))$ (Corollary~\ref{cor:solvable}) &
-polynomial (Theorem~\ref{thm:charsample})\\
-linear group observer (e.g.\ affine) &
-$\le\theta+(\kappa-1)\mu(1+(r-1)\theta)$ (Theorem~\ref{thm:A}); $\mu$ is
-needed (Proposition~\ref{prop:tight}) &
-$O(\nrm G^3(\theta+1))$ (Corollary~\ref{cor:linear})\\
-any algebra with a (relative, rooted) conjunctive context (Definition~\ref{def:conj}) &
-$\ge2^n$ for compact thin presentations (Theorem~\ref{thm:conj}) &
-$\ge2^n$ for every learner (Theorem~\ref{thm:conj})\\
-two elements, all operations affine &
-polynomial (Theorem~\ref{thm:D}) &
-polynomial (Corollary~\ref{cor:linear}, Theorem~\ref{thm:general})\\
-two elements, some operation not affine &
-exponential family (Theorem~\ref{thm:D}) &
-exponential for every learner, every signature
-(Theorem~\ref{thm:general}; explicit families in
-Theorems~\ref{thm:C}, \ref{thm:C2}, \ref{thm:dichotomy})\\
-semigroup $S$ with all constants &
-polynomial iff $S$ is a local group, else exponential family
-(Theorem~\ref{thm:semigroups}) &
-polynomial for $\B_h$ iff $S$ is a local group, else exponential for every learner (Theorem~\ref{thm:semigroups})\\
-\hline
-\end{tabular}
-\caption{Summary. Sizes are expanded node counts; $\theta$ and $\nrm G$ are
-those of an arbitrary presentation of the target; signature and observer are
-fixed.}\label{tab:summary}
-\end{table}
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -486,17 +360,17 @@ $\theta(G)=m$ and $\mu(G,h)=\tau(G,h)=mq$.
 \end{proposition}
 \begin{proof}
 $L_G(A_i)=\{g^k(a):k\ge0,\ k\equiv-i\pmod m\}$ and $h(g^k(a))=k\bmod q$.
-The least such $k$ is largest for $i=1$, where it is $m-1$, so $\theta=m$.
+The largest least exponent over states is $m-1$, so $\theta=m$.
 By the Chinese remainder theorem, for every $(i,p)$ the conditions
 $k\equiv-i\pmod m$ and $k\equiv p\pmod q$ define one residue class modulo
 $mq$; hence all $mq$ pairs are realized, the least tree of type $p$ from
 $A_i$ has size $k_0+1$ for the least representative $k_0\in[0,mq-1]$, and
-$k_0=mq-1$ occurs (for $i=1$ and $p=q-1$).
+$k_0=mq-1$ occurs (for $i\equiv1\pmod m$ and $p=q-1$).
 \end{proof}
 
 Here Theorem~\ref{thm:A} gives $\tau\le m+(q-1)mq$, since $r=1$ and
 $\mathsf D(\mathbb Z_q)=q$; the true value $mq$ shows that the bound is
-off by at most a factor $q-1$ for this family.
+larger than the true value by a factor $q-1+1/q$ in this family.
 
 \subsection{Two general criteria for polynomial representatives}
 \label{subsec:criteria}
@@ -701,7 +575,7 @@ Every sequentially solvable finite observer, in particular every solvable
 one, has property $\mathrm P$. With a chain of length $\ell$ whose factors
 have classes of size at most $s$, $\tau(G,h)\le T_0$, where
 $T_\ell=\theta(G)$ and $T_i=T_{i+1}+(s-1)\,mq\,(1+(r-1)T_{i+1})$; thus
-$\tau(G,h)=O\bigl((rmq\,s)^{\ell}(\theta(G)+1)\bigr)$ for fixed $\A$.
+$\tau(G,h)=O\bigl((rmq\,s)^{\ell}(\theta(G)+1)\bigr)$ for fixed $\A$ and $r\ge1$; if $r=0$ then $\tau=\theta=1$.
 \end{corollary}
 \begin{proof}
 Induction from $i=\ell$ down to $0$, applying Theorem~\ref{thm:abelian} to
@@ -780,7 +654,7 @@ word operations with automorphisms $\psi_j$).
 \begin{theorem}[Cancellative layers]\label{thm:cancellative}
 Let $\vartheta$ be a cancellative congruence whose classes have at most
 $s\ge2$ elements, and let $r\ge2$ bound the arities. Then
-$\kappa_\vartheta\le1+r^{s-2}$. In particular, if every basic translation of
+$\kappa_\vartheta\le1+r^{s-2}$. In particular, for $q\ge2$, if every basic translation of
 $\A$ is injective, then $\kappa_D\le1+r^{q-2}$ and $h$ has property
 $\mathrm P$ by Theorem~\ref{thm:cancel}.
 \end{theorem}
@@ -901,8 +775,7 @@ $A_i\to\gamma_c$ is written as a copy of the top rule of $\gamma_c$.
 \end{proof}
 
 Theorem~\ref{thm:D} concerns representatives only. Section~\ref{sec:lower}
-lifts it to characteristic data (Theorem~\ref{thm:general} and
-Corollary~\ref{cor:general}).
+lifts it to characteristic data (Corollary~\ref{cor:general}).
 
 \section{Distributional reconstruction and characteristic data}
 \label{sec:learn}
@@ -941,7 +814,7 @@ symbols to start symbols; derivations are mapped to derivations.
 \end{proof}
 
 \begin{proposition}[Update time]\label{prop:time}
-$\B_h(S)$ can be computed in time $O(r\,n_S\log n_S)$, where
+For nonempty $S$, $\B_h(S)$ can be computed in time $O((r+1)n_S\log(n_S+2))$, where
 $n_S=\sum_{t\in S}\size t$, for a fixed observer given by tables. It has at
 most $n_S$ rules.
 \end{proposition}
@@ -956,7 +829,7 @@ their identifiers are equal, by induction on the depth of the hole, because
 a context with a hole of positive depth decomposes uniquely as its parent
 context and one layer. Compute $h$ bottom-up by table lookup. For each pair
 (context identifier, value) merge the subtree identifiers occurring there
-with union--find. There are $n_S$ occurrences and keys of length $O(r)$.
+with union--find. There are $n_S$ occurrences and keys of length $O(r+1)$. The empty sample is handled in constant time.
 \end{proof}
 
 Let $G$ be an RTG for $L$ with all nonterminals productive. Its \emph{typed
@@ -1032,296 +905,27 @@ ever appears, so $L(H)=L$. The size of $K$ is a property of the target
 presentation; the operator never sees $G$.
 \end{remark}
 
-\begin{example}\label{ex:L1}
-Let $\Sigma=\{a,b,g,f\}$ and $h_\land$ be as in Section~\ref{sec:lower},
-and let $L_1$ be the set of trees with all leaves at depth $1$:
-\[
-L_1=\{g(a),\,g(b),\,f(a,a),\,f(a,b),\,f(b,a),\,f(b,b)\}.
-\] For the grammar $A_0\to a\mid b$,
-$A_1\to g(A_0)\mid f(A_0,A_0)$ the sample $K(G,h_\land)$ is all of $L_1$.
-In $\B_{h_\land}(L_1)$ the five trees of value $0$ share the context
-$\hole$ and form one class $Z$; $f(b,b)$, $a$ and $b$ form singleton
-classes. The rules are
-\begin{gather*}
-Z\to g([a])\mid g([b])\mid f([a],[a])\mid f([a],[b])\mid f([b],[a]),\\
-[f(b,b)]\to f([b],[b]),
-\end{gather*}
-together with $[a]\to a$ and $[b]\to b$, and the start classes are $Z$ and
-$[f(b,b)]$; the hypothesis generates $L_1$. Without $f(b,b)$ in the
-sample the class $[f(b,b)]$ disappears and the hypothesis is
-$L_1\setminus\{f(b,b)\}$. Section~\ref{sec:lower} shows that no learner
-can avoid seeing the corresponding tree $b_n$, whose size grows
-exponentially with $n$.
-\end{example}
+\section{Exponential evidence bounds}\label{sec:lower}
 
-\section{An exponential lower bound for every learner}\label{sec:lower}
-
-\subsection{A family with a unary symbol}\label{subsec:unary}
-
-Let $\Sigma=\{a,b,g,f\}$ with $a,b$ nullary, $g$ unary and $f$ binary. Let
-$h_\land$ and $h_\oplus$ be the observers on $\{0,1\}$ with $a\mapsto0$,
-$b\mapsto1$, $g^{\A}\equiv0$, and $f^{\A}=\land$, respectively
-$f^{\A}=\oplus$. The observer $h_\oplus$ is affine, hence a linear group
-observer.
-
-For $n\ge0$ let $L_n$ be the set of trees all of whose leaves have depth
-exactly $n$, let $b_0=b$ and $b_i=f(b_{i-1},b_{i-1})$, so that
-$\size{b_n}=2^{n+1}-1$, and let $L_n^-=L_n\setminus\{b_n\}$.
-
-\begin{lemma}\label{lem:family}
-(1) $L_0=\{a,b\}$ and $L_i=\{g(u):u\in L_{i-1}\}\cup\{f(u,v):u,v\in
-L_{i-1}\}$. (2) The RTG $G_n$: $A_0\to a\mid b$,
-$A_i\to g(A_{i-1})\mid f(A_{i-1},A_{i-1})$, start $A_n$, generates $L_n$; the
-RTG $G_n^-$ with the rules of $A_0,\dots,A_{n-1}$ together with $B_0\to a$
-and $B_i\to g(A_{i-1})\mid f(B_{i-1},A_{i-1})\mid f(A_{i-1},B_{i-1})$
-$(1\le i\le n)$, start $B_n$, generates $L_n^-$. Both are reduced, have at
-most $2n+1$ nonterminals and $5n+1$ rules ($n+1$ and $2n+2$ for $G_n$), and
-$\theta(G_n)=\theta(G_n^-)=n+1$.
-(3) $b_n$ is the only tree of $L_n$ of $h_\land$-value $1$; hence
-$L_n^-=L_n\cap h_\land^{-1}(0)$ and $\tau(G_n,h_\land)=2^{n+1}-1$.
+\begin{lemma}[Single-tree exclusion]\label{thm:C}
+Let $L$ be regular and $h$-substitutable. If $F$ is a set of types,
+then $L\cap h^{-1}(F)$ is regular and $h$-substitutable. If
+$L^-=L\setminus\{b\}$ is a nonempty member of the same class, every
+characteristic sample for $L$ of a set-driven operator having one
+for both targets contains $b$. Likewise every locking sequence for
+$L$ of a learner identifying both targets contains $b$.
 \end{lemma}
 \begin{proof}
-(1) is immediate from the definition of depth. (2) $L(A_i)=L_i$ by (1). By
-induction $L(B_i)=L_i\setminus\{b_i\}$: $g(u)\ne b_i$, and
-$f(u,v)\ne b_i$ iff $u\ne b_{i-1}$ or $v\ne b_{i-1}$. Every $A_i$ and $B_i$
-derives $g^i(a)$ (size $i+1$), and no tree of $L_i$ is smaller, since it has a
-leaf at depth $i$. $A_i$ $(i<n)$ is reachable through $B_{i+1}\to g(A_i)$,
-and $B_i$ through $B_{i+1}\to f(B_i,A_i)$. (3) A tree with a $g$ has value
-$0$ at that node and hence at every ancestor, since $0\land x=0$; an
-$f$-tree has value $1$ iff all leaves are $b$.
+Regularity of the filter follows by the product construction.
+The distribution after filtering is the intersection of the old
+distribution with the contexts $c$ such that $h_c(h(t))\in F$.
+The additional condition depends only on the type of $t$, so
+substitutability is preserved.
+If $K$ avoids $b$, its union with a characteristic sample for
+$L^-$ would require the same output to generate both targets.
+If a locking sequence for $L$ avoids $b$, extend it by a text for
+$L^-$. Its fixed output for $L$ contradicts identification of $L^-$.
 \end{proof}
-
-\begin{lemma}\label{lem:subst}
-(1) $L_n$ is $h$-substitutable for every observer $h$ (in particular for the
-one-element observer). (2) If $L\in\C_h$ and $F$ is a set of values then
-$L\cap h^{-1}(F)\in\C_h$. Hence $L_n,L_n^-\in\C_{h_\land}^{\mathrm{reg}}$.
-(3) For $n\ge2$, $L_n^-\notin\C_{h_\oplus}$.
-\end{lemma}
-\begin{proof}
-(1) Call $t$ $k$-balanced if all its leaves have depth $k$ in $t$. If
-$c[t]\in L_n$ and the hole of $c$ has depth $d$, then $t$ is
-$(n-d)$-balanced and all other leaves of $c$ have depth $n$. Conversely, if
-$t$ is $k$-balanced and $c$ has its hole at depth $n-k$ and all other leaves
-at depth $n$, then $c[t]\in L_n$. Hence $\D_{L_n}(t)$ is empty or equals a set
-depending only on $k$, and two trees sharing a context have the same $k$.
-
-(2) $\D_{L\cap h^{-1}(F)}(t)=\{c\in\D_L(t):h_c(h(t))\in F\}$. If
-$h(t)=h(u)$ and $t,u$ share a context in $L\cap h^{-1}(F)$, they share it in
-$L$, so $\D_L(t)=\D_L(u)$, and the filters coincide because they depend on
-$t$ only through $h(t)$. Regularity of $L_n^-$ is
-Lemma~\ref{lem:family}(2).
-
-(3) Let $t=b_{n-1}$ and $u=g^{n-1}(a)$. Both have $h_\oplus$-value $0$
-($b_{n-1}$ has $2^{n-1}$ leaves $b$, an even number since $n\ge2$). The
-context $f(\hole,g^{n-1}(a))$ lies in $\D_{L_n^-}(t)\cap\D_{L_n^-}(u)$, while
-$f(\hole,b_{n-1})$ lies in $\D_{L_n^-}(u)$ but not in $\D_{L_n^-}(t)$.
-\end{proof}
-
-\begin{theorem}\label{thm:C}
-Let $n\ge0$.
-\begin{enumerate}
-\item Let $\B$ be any set-driven operator with characteristic samples for
-both $L_n$ and $L_n^-$ (for instance, any set-driven operator with
-characteristic samples for every member of $\C_{h_\land}^{\mathrm{reg}}$,
-such as $\B_{h_\land}$). Every characteristic sample $K$ of $L_n$ for $\B$
-contains $b_n$, so $\nrm K\ge2^{n+1}-1$.
-\item Let $M$ be any learner that TxtEx-identifies $L_n$ and $L_n^-$. Every
-locking sequence of $M$ for $L_n$ contains $b_n$.
-\end{enumerate}
-The grammars $G_n,G_n^-$ have size $O(n)$ and thickness $n+1$; $\Sigma$
-and $h_\land$ do not depend on $n$.
-\end{theorem}
-\begin{proof}
-(1) Suppose $K\subseteq L_n^-$ and let $K^-$ be a characteristic sample of
-$L_n^-$. The set $S=K\cup K^-$ satisfies $K\subseteq S\subseteq L_n$ and
-$K^-\subseteq S\subseteq L_n^-$, so $L(\B(S))=L_n$ and $L(\B(S))=L_n^-$, a
-contradiction. Neither soundness nor monotonicity of $\B$ is used.
-
-(2) Let $\sigma$ be a locking sequence for $L_n$ with all its elements in
-$L_n^-$, and let $T$ be a text for $L_n^-$. Then $\sigma T$ is a text for
-$L_n^-$, so $M(\sigma T[k])$ is eventually a grammar for $L_n^-$. But
-$T[k]$ consists of elements of $L_n$, so $M(\sigma T[k])=M(\sigma)$ is a
-grammar for $L_n\ne L_n^-$.
-\end{proof}
-
-The bound concerns the total number of expanded nodes. It is not a lower
-bound on the number of examples, on running time, or on DAG-compressed
-input: $b_n$ has a DAG with $n+1$ nodes.
-
-\begin{corollary}[Same carrier, same signature]\label{cor:sep}
-For $\Sigma=\{a,b,g,f\}$ and the carrier $\{0,1\}$ with the same values of
-$a,b,g$, the observer with $f^{\A}=\oplus$ admits characteristic samples of
-total size $O(\nrm G^3(\theta+1))$ for every member of its class and every
-presentation (Corollary~\ref{cor:linear}), whereas for $f^{\A}=\land$ there
-are presentations of size $O(n)$ and thickness $n+1$ for which every
-learner needs a datum of size $2^{n+1}-1$ (Theorem~\ref{thm:C}). The
-targets $L_n$ belong to both classes; $L_n^-$ belongs only to the second
-(Lemma~\ref{lem:subst}).
-\end{corollary}
-
-\begin{remark}
-The argument is the tree analogue of the rare-type argument of
-\cite[Proposition rare-type]{KuriyamaClass}, with $L^{\setminus m}$
-replaced by $L\cap h^{-1}(F)$. For strings typed onto the two-element
-semilattice, data are polynomial when exactly one letter has the identity
-type \cite[Theorem~B]{KuriyamaClass}. Here only the leaf $b$ has the
-identity value $1$, and the data are exponential, because the branching
-symbol requires all leaves to agree. The two settings differ (concatenation
-is associative, $f$ is a free symbol), so this shows that the string
-boundary does not transfer, not that it is wrong. A three-element observer
-with $f(1,1)=1$ and value $2$ otherwise, and the family where each level
-contains $g^i(a)$ and $f$-trees over the level below, gives the same bound;
-that family is $h$-substitutable (by the argument of
-Lemma~\ref{lem:subst}, since a $g$-node lies only above a pure $g$-chain)
-but, for $n\ge1$, not substitutable outright: $a$ and $b$ share an
-$f$-context with all other leaves $a$, whereas only $a$ occurs in the context
-$g^n(\hole)$.
-\end{remark}
-
-\subsection{Without a unary symbol}\label{subsec:marker}
-
-In $L_n$ the symbol $g$ supplies, at every level, a short tree of value $0$
-that fills a level position. We now show that it is not needed: the bound
-holds over $\Sigma'=\{a,b,f\}$, the signature of
-Proposition~\ref{prop:andxor}.
-
-\begin{remark}[Direct substitutes fail]\label{rem:g}
-Over $\Sigma'$ the two most direct substitutes for $g$ fail
-$h_\land$-substitutability. (i) Padding by $f(x,a)$, i.e.\
-$A_0\to a\mid b$, $A_i\to f(A_{i-1},P)\mid f(A_{i-1},A_{i-1})$, $P\to a$:
-for $n=2$, the trees $a$ and $f(a,a)$ have value $0$ and share the context
-$f(f(a,a),\hole)$, whereas $f(f(\hole,b),a)$ accepts $a$ but not $f(a,a)$.
-(ii) The language of trees all of whose $b$-leaves have depth $n$: for
-$n=2$, $f(a,a)$ and $f(f(a,a),f(b,b))$ have value $0$ and share $\hole$,
-whereas $f(\hole,a)$ accepts only the first. In both cases a padding tree
-and a level tree occupy the same position. The family below separates the
-two kinds of positions by a marker leaf.
-\end{remark}
-
-Let $h_\land$ and $h_\oplus$ now denote the observers of
-Proposition~\ref{prop:andxor} on $\Sigma'$ ($a\mapsto0$, $b\mapsto1$,
-$f^{\A}=\land$, respectively $\oplus$). Put $M_0=\{b\}$ and, for $k\ge1$,
-\[
-I_k=\{f(u,v):u,v\in M_{k-1}\},\qquad
-M_k=\{f(x,b):x\in I_k\}\cup\{f(u,a):u\in M_{k-1}\}.
-\]
-Let $\beta_0=b$, $\beta_k=f(f(\beta_{k-1},\beta_{k-1}),b)$, so
-$\size{\beta_k}=2^{k+2}-3$, and $M_n^-=M_n\setminus\{\beta_n\}$.
-
-\begin{lemma}\label{lem:marker-grammar}
-Let $n\ge2$. (1) The RTG $H_n$ with $A_0\to b$, $P_a\to a$, $P_b\to b$ and,
-for $1\le k\le n$, $C_k\to f(A_{k-1},A_{k-1})$ and
-$A_k\to f(C_k,P_b)\mid f(A_{k-1},P_a)$, start $A_n$, is reduced and
-generates $M_n$; it has $2n+3$ nonterminals and $3n+3$ rules.
-(2) The RTG $H_n^-$ with the rules of $A_0,\dots,A_{n-1}$,
-$C_1,\dots,C_{n-1}$, $P_a$, $P_b$, the rule $B_1\to f(A_0,P_a)$ and, for
-$2\le k\le n$, $D_k\to f(B_{k-1},A_{k-1})\mid f(A_{k-1},B_{k-1})$ and
-$B_k\to f(D_k,P_b)\mid f(A_{k-1},P_a)$, start $B_n$, is reduced and
-generates $M_n^-$; it has $4n$ nonterminals and $7n-3$ rules.
-(3) $\theta(H_n)=\theta(H_n^-)=4n-1$.
-(4) $\beta_n$ is the only tree of $M_n$ of $h_\land$-value $1$, so
-$M_n^-=M_n\cap h_\land^{-1}(0)$ and $\tau(H_n,h_\land)\ge2^{n+2}-3$.
-\end{lemma}
-\begin{proof}
-(1) $L(C_k)=I_k$ and $L(A_k)=M_k$ by induction. (2) By induction
-$L(B_k)=M_k\setminus\{\beta_k\}$ and $L(D_k)=I_k\setminus
-\{f(\beta_{k-1},\beta_{k-1})\}$: $f(u,a)\ne\beta_k$ always, $f(x,b)=\beta_k$
-iff $x=f(\beta_{k-1},\beta_{k-1})$, and $f(u,v)\ne f(\beta_{k-1},\beta_{k-1})$
-iff $u\ne\beta_{k-1}$ or $v\ne\beta_{k-1}$; for $k=1$, $M_1=\{f(f(b,b),b),
-f(b,a)\}$ and $\beta_1=f(f(b,b),b)$. Reachability is immediate from the
-rules. (3) The least tree of $M_k$ is $f(\cdots f(b,a)\cdots,a)$ of size
-$2k+1$, since each level adds at least two nodes; the least tree of $I_k$,
-and of $L(D_k)$ for $k\ge2$, has size $1+2(2k-1)=4k-1$. The maximum,
-$4n-1$, is attained at $C_n$, respectively $D_n$. (4) $h_\land(f(u,a))=0$ and
-$h_\land(f(f(u,v),b))=h_\land(u)\land h_\land(v)$.
-\end{proof}
-
-\begin{lemma}\label{lem:marker-subst}
-(1) For every $n\ge0$, $M_n$ is substitutable outright, hence
-$h$-substitutable for every observer $h$, and $M_n^-\in
-\C_{h_\land}^{\mathrm{reg}}$. (2) For $n\ge2$, $M_n^-\notin\C_{h_\oplus}$.
-\end{lemma}
-\begin{proof}
-(i) \emph{Disjointness.} The sets $\{a\}$, $M_k$ $(k\ge0)$ and $I_k$
-$(k\ge1)$ are pairwise disjoint. Indeed $a$ belongs to none of the others,
-$M_0=\{b\}$ contains no $f$-rooted tree, and if $t=f(x,y)\in M_j\cap I_k$
-then $y\in\{a,b\}\cap M_{k-1}$, which forces $y=b$, $k=1$ and $t=f(b,b)$;
-but $f(b,b)\notin M_j$ because $b\notin I_j$.
-Disjointness of $M_j$ and $M_k$, and of $I_j$ and $I_k$, for $j\ne k$
-follows by induction on the size of $t$, looking at the second child ($a$ or
-$b$) and then at the first.
-
-(ii) \emph{Roles.} Call a context $c$ valid if $c[t_0]\in M_n$ for some
-$t_0$. Assign roles to the nodes on the path from the root of $c$ to its hole:
-the root has role $\mathrm{lev}_n$. A node of role $\mathrm{lev}_k$
-$(k\ge1)$ has the form $f(x,y)$. If the hole lies in $x$, then $x$ has role
-$\mathrm{inn}_k$ when $y=b$ and $\mathrm{lev}_{k-1}$ when $y=a$. If the hole
-lies in $y$, then $y$ has role $\mathrm{mrk}_b$ when $x\in I_k$ and
-$\mathrm{mrk}_a$ when $x\in M_{k-1}$; by (i) exactly one of these holds, and
-validity guarantees that the alternatives listed are the only ones. Both
-children of a node of role $\mathrm{inn}_k$ have role $\mathrm{lev}_{k-1}$.
-Nodes of role $\mathrm{lev}_0$, $\mathrm{mrk}_a$, $\mathrm{mrk}_b$ are leaves.
-Let $\rho(c)$ be the role of the hole and set $F(\mathrm{lev}_k)=M_k$,
-$F(\mathrm{inn}_k)=I_k$, $F(\mathrm{mrk}_a)=\{a\}$,
-$F(\mathrm{mrk}_b)=\{b\}$.
-
-\emph{Claim:} for valid $c$ and every tree $s$, $c[s]\in M_n$ iff
-$s\in F(\rho(c))$. Proceed from the hole upwards. The off-path child of each
-ancestor is the same as in $c[t_0]$. For an ancestor of role $\mathrm{lev}_k$
-the membership in $M_k$ is equivalent, by (i), to the membership of its
-on-path child in the set prescribed by that child's role (for instance, if
-the hole is in $y$ and $x\in I_k$, then $f(x,y)\in M_k$ iff $y=b$, since
-$x\notin M_{k-1}$). For an ancestor of role $\mathrm{inn}_k$ the off-path
-child lies in $M_{k-1}$, so the membership in $I_k$ is equivalent to that of
-the on-path child in $M_{k-1}$.
-
-Hence $\D_{M_n}(s)=\{c\text{ valid}:s\in F(\rho(c))\}$. By (i), the roles
-$\rho$ with $s\in F(\rho)$ are $\{\mathrm{lev}_0,\mathrm{mrk}_b\}$ for
-$s=b$, $\{\mathrm{mrk}_a\}$ for $s=a$, $\{\mathrm{lev}_k\}$ for $s\in M_k$
-$(k\ge1)$ and $\{\mathrm{inn}_k\}$ for $s\in I_k$. If $s,s'$ share a context
-$c$, both lie in $F(\rho(c))$, so they have the same set of roles and
-$\D_{M_n}(s)=\D_{M_n}(s')$. The statement on $M_n^-$ follows from
-Lemma~\ref{lem:marker-grammar}(4) and Lemma~\ref{lem:subst}(2).
-
-(2) Under $h_\oplus$ we have $h_\oplus(f(u,a))=h_\oplus(u)$ and
-$h_\oplus(f(f(u,v),b))=h_\oplus(u)\oplus h_\oplus(v)\oplus1$, so every tree
-of every $M_k$ has value $1$. Let $t=\beta_{n-1}$ and
-$u=f(\cdots f(b,a)\cdots,a)\in M_{n-1}$, which differ since $n-1\ge1$. The
-context $f(\hole,a)$ lies in $\D_{M_n^-}(t)\cap\D_{M_n^-}(u)$, whereas
-$f(f(\hole,\beta_{n-1}),b)$ lies in $\D_{M_n^-}(u)$ but not in
-$\D_{M_n^-}(t)$.
-\end{proof}
-
-\begin{theorem}\label{thm:C2}
-Let $n\ge2$. Over $\Sigma'=\{a,b,f\}$ with $h_\land$, the conclusions of
-Theorem~\ref{thm:C} hold for the pair $(M_n,M_n^-)$ with $\beta_n$ in place
-of $b_n$: every characteristic sample of $M_n$, for every set-driven
-operator with characteristic samples for both $M_n$ and $M_n^-$, and every
-locking sequence of $M_n$, for every learner that TxtEx-identifies both,
-contains $\beta_n$, of size $2^{n+2}-3$. The grammars $H_n,H_n^-$ have
-$O(n)$ rules and thickness $4n-1$.
-\end{theorem}
-\begin{proof}
-Lemmas~\ref{lem:marker-grammar} and~\ref{lem:marker-subst} give the
-hypotheses used in the proof of Theorem~\ref{thm:C}, which applies
-verbatim.
-\end{proof}
-
-\begin{corollary}\label{cor:sep2}
-On the signature $\{a,b,f\}$ with $a\mapsto0$, $b\mapsto1$, the observer
-$f^{\A}=\oplus$ admits characteristic samples of total size
-$O(\nrm G^3(\theta+1))$ for every member of its class and every
-presentation, whereas for $f^{\A}=\land$ there are presentations of size
-$O(n)$ and thickness $4n-1$ for which every learner needs a datum of size
-$2^{n+2}-3$. Thus the two observers of Proposition~\ref{prop:andxor},
-which separate typed representatives, also separate characteristic data.
-\end{corollary}
-
-\subsection{\texorpdfstring{All non-affine two-element observers on $\{a,b,f\}$}{All non-affine two-element observers on {a,b,f}}}
-\label{subsec:dichotomy}
-
-The proof of Lemma~\ref{lem:marker-subst} uses only a syntactic property of
-the grammar, which we now isolate.
 
 \begin{lemma}[Role lemma]\label{lem:role}
 Let $G$ be an RTG with start symbol $S_0$ whose nonterminals are all
@@ -1376,240 +980,11 @@ substitutable and reversible languages is discussed in
 \cite{ClarkEyraud2007}. What is new below is the use of such grammars to
 build compact, thin targets with a rare value under a fixed observer.
 \end{remark}
- The grammar $G_n$ of Lemma~\ref{lem:family} satisfies (D)
-and (R), and so does $H_n$ once $P_b$ is identified with $A_0$; this gives
-second proofs of Lemmas~\ref{lem:subst}(1) and~\ref{lem:marker-subst}(1).
-
-\begin{theorem}[Data dichotomy on $\{a,b,f\}$]\label{thm:dichotomy}
-Let $\Sigma'=\{a,b,f\}$ and let $h$ be an observer into a two-element
-algebra with $h(a)\ne h(b)$; write $h(a)=0$ and $h(b)=1$.
-\begin{enumerate}
-\item If $f^{\A}$ is affine over $\mathbb Z_2$, every
-$L\in\C_h^{\mathrm{reg}}$ and every RTG $G$ for $L$ with all nonterminals
-productive admit a characteristic sample for $\B_h$ of total size
-$O(\nrm G^3(\theta(G)+1))$.
-\item Otherwise, for every $n\ge1$ there is an RTG $G_n$ satisfying (D)
-and (R), with at most $4n+2$ rules and $\theta(G_n)\le8n$, such that
-$L(G_n)\in\C_h^{\mathrm{reg}}$ and the following hold. Every characteristic
-sample of $L(G_n)$, for every set-driven operator with characteristic
-samples throughout $\C_h^{\mathrm{reg}}$, contains a tree with $2^{n+2}-3$
-nodes. Every locking sequence of $L(G_n)$, for every learner that
-TxtEx-identifies $\C_h^{\mathrm{reg}}$, contains such a tree.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-(1) is Corollary~\ref{cor:linear}.
-
-(2) As in the proof of Theorem~\ref{thm:D},
-$f^{\A}(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$ for some
-$\alpha,\beta,\gamma\in\{0,1\}$. It suffices to find $G_n$ satisfying (D)
-and (R), with the stated size and thickness, such that some value $r$ is
-taken by exactly one tree $\beta_n$ of $L(G_n)$, of size $2^{n+2}-3$.
-Indeed, $L=L(G_n)$ is then in $\C_h^{\mathrm{reg}}$ by
-Lemma~\ref{lem:role}, $L^-=L\cap h^{-1}(1\oplus r)=L\setminus\{\beta_n\}$ is
-in $\C_h^{\mathrm{reg}}$ by Lemma~\ref{lem:subst}(2), and the proof of
-Theorem~\ref{thm:C} applies to the pair $(L,L^-)$.
-
-\emph{Symmetries.} Let $\pi$ exchange the letters $a$ and $b$ in every tree
-and put $h^\pi(t)=1\oplus h(\pi(t))$; let $\mu$ exchange the two children of
-every $f$-node and put $h^\mu(t)=h(\mu(t))$. Both are observers on
-$\Sigma'$ with $a\mapsto0$, $b\mapsto1$, and their operations have the
-parameters $(1\oplus\alpha,1\oplus\beta,1\oplus\gamma)$ and
-$(\beta,\alpha,\gamma)$, respectively. Applying $\pi$ (or $\mu$) to the
-rules of a grammar preserves its size, its thickness and conditions (D) and
-(R), and maps the unique tree of value $r$ for $h$ to the unique tree of
-value $1\oplus r$ (or $r$) for $h^\pi$ (or $h^\mu$). The orbits of
-$(\alpha,\beta,\gamma)$ under these two involutions are
-$\{000,111\}$, $\{001,110\}$ and $\{010,011,100,101\}$, so it suffices to
-treat $(0,0,0)$, $(0,0,1)$ and $(0,1,0)$, i.e.\ $x\land y$,
-$\lnot(x\land y)$ and $x\land\lnot y$.
-
-\emph{Base families.} In all three cases $G_n$ has the rules $A_0\to b$ and
-$P\to a$, start $A_n$, and for $1\le k\le n$:
-\begin{center}
-\begin{tabular}{lll}
-$x\land y$: & $C_k\to f(A_{k-1},A_{k-1})$, &
-$A_k\to f(C_k,A_0)\mid f(A_{k-1},P)$;\\
-$\lnot(x\land y)$: & $C_k\to f(A_{k-1},A_{k-1})$,\
-$E_k\to f(A_{k-1},P)$, &
-$A_k\to f(C_k,A_0)\mid f(A_0,E_k)$;\\
-$x\land\lnot y$: & $N_k\to f(A_0,A_{k-1})$, &
-$A_k\to f(A_{k-1},N_k)\mid f(P,A_{k-1})$.
-\end{tabular}
-\end{center}
-Thus each $A_k$ derives a \emph{branching gadget} $\Gamma(u,v)$ and a
-\emph{padding gadget} $\Pi(u)$ with $u,v\in L(A_{k-1})$, namely
-$\Gamma(u,v)=f(f(u,v),b)$, $f(f(u,v),b)$, $f(u,f(b,v))$ and
-$\Pi(u)=f(u,a)$, $f(b,f(u,a))$, $f(a,u)$ in the three cases. A direct
-computation gives $h(\Gamma(u,v))=h(u)\land h(v)$ and $h(\Pi(u))=0$ in each
-case; for instance, for $\lnot(x\land y)$,
-$h(f(f(u,v),b))=\lnot(\lnot(h(u)\land h(v))\land1)$ and
-$h(f(b,f(u,a)))=\lnot(1\land\lnot(h(u)\land0))=0$. By induction, the only
-tree of $L(A_k)$ of value $1$ is $\beta_k=\Gamma(\beta_{k-1},\beta_{k-1})$
-with $\beta_0=b$, and $\size{\beta_k}=2\size{\beta_{k-1}}+3=2^{k+2}-3$.
-
-Condition (D) holds by inspection, since the right-hand sides listed are
-pairwise distinct. For (R), the only nonterminals with two rules are the
-$A_k$, and their two right-hand sides differ in both argument positions
-($C_k\ne A_{k-1}$ and $A_0\ne P$; $C_k\ne A_0$ and $A_0\ne E_k$;
-$A_{k-1}\ne P$ and $N_k\ne A_{k-1}$). There are at most $4n+2$ rules.
-The least tree of $L(A_k)$ is $\Pi^k(b)$, of size $2k+1$, $4k+1$ and $2k+1$
-respectively. Hence $\theta(G_n)$ equals $4n-1$ (attained at $C_n$),
-$\max(4n+1,8n-5)$ (at $A_n$ or $C_n$) and $2n+1$ (at $A_n$ and $N_n$); in
-each case $\theta(G_n)\le8n$.
-\end{proof}
-
-\begin{corollary}\label{cor:dichotomy}
-For $\Sigma'=\{a,b,f\}$ and an observer $h$ into a two-element algebra with
-$h(a)\ne h(b)$, the following are equivalent:
-(i) $f^{\A}$ is affine;
-(ii) typed representatives are polynomial: $\tau(G,h)\le
-p(\nrm G,\theta(G))$ for a polynomial $p$ and all RTGs $G$ with all
-nonterminals productive;
-(iii) $\B_h$ has characteristic samples for every member of
-$\C_h^{\mathrm{reg}}$ whose total size is polynomial in $\nrm G$ and
-$\theta(G)$ for every presentation $G$;
-(iv) some set-driven operator has such characteristic samples.
-\end{corollary}
-\begin{proof}
-(i)$\Rightarrow$(ii) and (ii)$\Rightarrow$(i) are Theorem~\ref{thm:D};
-(i)$\Rightarrow$(iii) is Theorem~\ref{thm:dichotomy}(1);
-(iii)$\Rightarrow$(iv) is trivial; (iv)$\Rightarrow$(i) follows from
-Theorem~\ref{thm:dichotomy}(2), since $\nrm{G_n}\le3(4n+2)$ and
-$\theta(G_n)\le8n$, whereas $2^{n+2}-3$ grows exponentially.
-\end{proof}
-
-\subsection{Two-element observers on arbitrary signatures}
-\label{subsec:general}
-
-The families of Theorem~\ref{thm:dichotomy} use leaves of both values. For
-an arbitrary signature the values may be realized only by larger ground
-terms, and their subterms could coincide with level trees. Starting the
-levels from a sufficiently tall rare tree avoids this.
-
-\begin{theorem}[Two-element dichotomy]\label{thm:general}
-Let $\Sigma$ be a finite ranked alphabet, $\A$ a two-element
-$\Sigma$-algebra and $h:\T\to\A$ onto.
-\begin{enumerate}
-\item If every operation of $\A$ is affine over $\mathbb Z_2$, every
-$L\in\C_h^{\mathrm{reg}}$ and every RTG $G$ for $L$ with all nonterminals
-productive admit a characteristic sample for $\B_h$ of total size
-$O(\nrm G^3(\theta(G)+1))$.
-\item Otherwise there is a constant $c_{\A}$ and, for every $n\ge1$, an RTG
-$G_n$ with at most $4n+c_{\A}$ rules and $\theta(G_n)\le c_{\A}(n+1)$, such
-that $L(G_n)\in\C_h^{\mathrm{reg}}$, every characteristic sample of
-$L(G_n)$ for every set-driven operator with characteristic samples
-throughout $\C_h^{\mathrm{reg}}$, and every locking sequence of $L(G_n)$ for
-every learner that TxtEx-identifies $\C_h^{\mathrm{reg}}$, contains a tree
-with at least $2^n$ nodes.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-(1) is Corollary~\ref{cor:linear}.
-
-(2) \emph{Binary restriction.} Unary operations on two elements are
-affine, so some $f\in\Sigma_k$ with $k\ge2$ is not. As in the proof of
-Theorem~\ref{thm:D} there are positions $i\ne j$ and ground terms
-$\gamma_l$ $(l\ne i,j)$ such that
-$F(x,y)=f^{\A}(\dots,x,\dots,y,\dots)$, with $x$ at position $i$, $y$ at
-position $j$ and $h(\gamma_l)$ elsewhere, is not affine; so
-$F(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$. Write $f[u,v]$
-for the tree $f(\dots)$ with $u$ at position $i$, $v$ at position $j$ and
-$\gamma_l$ at the other positions. Let $\kappa_0,\kappa_1$ be ground terms
-with $h(\kappa_v)=v$.
-
-\emph{Gadgets.} Exchanging the roles of $i$ and $j$ replaces
-$(\alpha,\beta,\gamma)$ by $(\beta,\alpha,\gamma)$. Choose this orientation
-and $e\in\{0,1\}$ such that
-$(\alpha\oplus e,\beta\oplus e,\gamma\oplus e)\in\{000,001,010\}$ (the orbit
-computation in the proof of Theorem~\ref{thm:dichotomy}), and put
-$\mu_v=\kappa_{v\oplus e}$ and $r=1\oplus e$. Define $\Gamma$ and $\Pi$ as in
-that proof, with $b$, $a$ replaced by $\mu_1$, $\mu_0$:
-$\Gamma(u,v)=f[f[u,v],\mu_1]$ and $\Pi(u)=f[u,\mu_0]$ in the case $000$;
-$\Gamma(u,v)=f[f[u,v],\mu_1]$ and $\Pi(u)=f[\mu_1,f[u,\mu_0]]$ in the case
-$001$; $\Gamma(u,v)=f[u,f[\mu_1,v]]$ and $\Pi(u)=f[\mu_0,u]$ in the case
-$010$. For $e=0$ the computation in the proof of
-Theorem~\ref{thm:dichotomy}, which uses only the values of the arguments,
-gives $h(\Gamma(u,v))=h(u)\land h(v)$ and $h(\Pi(u))=0$. For $e=1$ we have
-$F(x,y)=\lnot F_0(\lnot x,\lnot y)$ for the base operation $F_0$, and the
-markers have the complementary values; by induction on the gadget,
-$h(\Gamma(u,v))=\lnot(\lnot h(u)\land\lnot h(v))$ and $h(\Pi(u))=1$. In
-both cases $h(\Gamma(u,v))=r$ iff $h(u)=h(v)=r$, and $h(\Pi(u))\ne r$.
-
-\emph{A tall base.} Let $\beta_0=\mu_1$ and
-$\beta_{s+1}=\Gamma(\beta_s,\beta_s)$; all have value $r$, and the height
-grows with $s$. Fix $J$ such that $\beta_J$ is taller than
-$\kappa_0,\kappa_1$ and all $\gamma_l$, and let $Q$ be the finite set of
-subterms of these trees and of $\beta_J$.
-
-\emph{The grammar.} For each $s=g(s_1,\dots,s_m)\in Q$ let $G_n$ contain
-a nonterminal $K_s$ with the single rule $K_s\to g(K_{s_1},\dots,K_{s_m})$.
-Put $A_0=K_{\beta_J}$ and write $f[X,Y]$ for
-$f(\dots)$ with $X$ at position $i$, $Y$ at position $j$ and $K_{\gamma_l}$
-elsewhere. For $1\le m\le n$ add the rules of the base family, with $A_0$
-in its marker role replaced by $K_{\mu_1}$ and $P$ by $K_{\mu_0}$:
-\begin{center}
-\begin{tabular}{ll}
-$000$: & $C_m\to f[A_{m-1},A_{m-1}]$, \
-$A_m\to f[C_m,K_{\mu_1}]\mid f[A_{m-1},K_{\mu_0}]$;\\
-$001$: & $C_m\to f[A_{m-1},A_{m-1}]$, \ $E_m\to f[A_{m-1},K_{\mu_0}]$, \
-$A_m\to f[C_m,K_{\mu_1}]\mid f[K_{\mu_1},E_m]$;\\
-$010$: & $N_m\to f[K_{\mu_1},A_{m-1}]$, \
-$A_m\to f[A_{m-1},N_m]\mid f[K_{\mu_0},A_{m-1}]$,
-\end{tabular}
-\end{center}
-with start $A_n$. Then $L(A_0)=\{\beta_J\}$ and
-$L(A_m)=\{\Gamma(u,v),\Pi(u):u,v\in L(A_{m-1})\}$, so by induction the only
-tree of $L(A_m)$ of value $r$ is $\beta_{J+m}$, and
-$\size{\beta_{J+m}}\ge2^m$.
-
-\emph{Conditions (D) and (R).} $L(K_s)=\{s\}$. Every tree derived from a
-nonterminal other than the $K_s$ contains a tree of $L(A_0)=\{\beta_J\}$ as
-a proper subterm, so it is taller than $\beta_J$ and does not lie in $Q$.
-Hence no rule outside the $K$-rules has the right-hand side of a $K$-rule
-(such a rule would derive a tree of $Q$), the $K$-rules have pairwise
-distinct right-hand sides, and the remaining right-hand sides are pairwise
-distinct by inspection; this is (D). The $K_s$ have one rule each, and the
-two rules of $A_m$ differ at positions $i$ and $j$: $\mu_0\ne\mu_1$
-because their values differ, and for $m=1$ in the case $010$, $\beta_J\ne
-\mu_0$ for the same reason; this is (R). All nonterminals are productive.
-
-\emph{Conclusion.} By Lemma~\ref{lem:role}, $L=L(G_n)$ is substitutable,
-and $L^-=L\cap h^{-1}(1\oplus r)=L\setminus\{\beta_{J+n}\}$ is in
-$\C_h^{\mathrm{reg}}$ by Lemma~\ref{lem:subst}(2); the proof of
-Theorem~\ref{thm:C} applies to $(L,L^-)$. Finally $G_n$ has at most
-$4n+\size Q$ rules. The least tree of $L(A_m)$ is $\Pi^m(\beta_J)$, of
-size at most $\size{\beta_J}+cm$, where $c$ bounds the number of nodes added
-by a gadget; every other nonterminal of level $m$ derives a tree consisting
-of at most two such trees and at most $c$ further nodes. Hence
-$\theta(G_n)\le2(\size{\beta_J}+cn)+c$. The quantities $\size Q$,
-$\size{\beta_J}$ and $c$ depend only on $\A$ and the chosen ground terms.
-\end{proof}
-
-\begin{corollary}\label{cor:general}
-For every finite ranked alphabet $\Sigma$ and every observer $h$ onto a
-two-element $\Sigma$-algebra $\A$, the following are equivalent: (i) all
-operations of $\A$ are affine; (ii) typed representatives are polynomial
-in $\nrm G$ and $\theta(G)$; (iii) $\B_h$ has characteristic samples of
-total size polynomial in $\nrm G$ and $\theta(G)$ for every member of
-$\C_h^{\mathrm{reg}}$ and every presentation $G$; (iv) some set-driven
-operator has such characteristic samples.
-\end{corollary}
-\begin{proof}
-As for Corollary~\ref{cor:dichotomy}, with Theorem~\ref{thm:general} in
-place of Theorem~\ref{thm:dichotomy}.
-\end{proof}
-
-Theorem~\ref{thm:dichotomy} is the case $\Sigma=\{a,b,f\}$ with explicit
-constants. If $h$ is not onto, only one value is realized, typed
-representatives are untyped ones, and (ii)--(iv) hold whatever the
-operations of $\A$ are; this is why ontoness is assumed.
-
 \subsection{Beyond two elements: conjunctive contexts}\label{subsec:conj}
 
-The proof of Theorem~\ref{thm:general} uses the two-element structure only
-to produce a gadget that behaves like a conjunction. We now state the
-property directly for an arbitrary finite algebra. Let $B=h(\T)$ be the set
+A two-hole context can propagate the presence of a type set only
+when both children have types in that set. We state the condition
+for an arbitrary finite algebra. Let $B=h(\T)$ be the set
 of realized values. A \emph{$2$-context} is a term over
 $\Sigma\cup\{x,y\}$ in which $x$ and $y$ occur exactly once; it induces a
 map $h_\Gamma:B^2\to B$ with $h(\Gamma[u,v])=h_\Gamma(h(u),h(v))$.
@@ -1626,8 +1001,8 @@ different children of its root.
 \end{definition}
 
 \begin{theorem}\label{thm:conj}
-If $h$ admits a conjunctive context, or a rooted conjunctive context
-relative to some $S\subseteq B$, then there is a constant $c$ and, for
+If $h$ admits a conjunctive context relative to some $S\subseteq B$
+(including $S=B$), then there is a constant $c$ and, for
 every $n\ge1$, an RTG $G_n$ with at most $cn+c$ rules and
 $\theta(G_n)\le c(n+1)$ such that $L(G_n)\in\C_h^{\mathrm{reg}}$,
 $\tau(G_n,h)\ge2^n$, and every characteristic sample of $L(G_n)$ for every
@@ -1637,22 +1012,24 @@ learner that TxtEx-identifies $\C_h^{\mathrm{reg}}$, contains a tree with
 at least $2^n$ nodes.
 \end{theorem}
 \begin{proof}
-\emph{Splitting at the root.} Let $\sigma$ be the lowest common ancestor of
-the two holes of $\Gamma$, let $c$ be the 1-context obtained by replacing
-the subterm $\Gamma_\sigma$ at $\sigma$ by $\hole$ (so $c=\hole$ if
-$\sigma$ is the root), and let $g$ be the root symbol of $\Gamma_\sigma$, with
-$x$ in its $i$-th and $y$ in its $j$-th child, $i\ne j$. Put
-$\Delta(u,v)=\Gamma_\sigma[c[u],c[v]]$ and $R'=\{p\in B:h_c(p)\in R\}$.
-Since $\Gamma[w,z]=c[\Gamma_\sigma[w,z]]$,
+\emph{Splitting at the root.}
+Identify a context with its induced map when evaluating values.
+At the lowest common ancestor of the holes factor $\Gamma=c\circ A$,
+where $c$ is a one-hole context and $A$ a rooted two-hole context.
+Write $S'=A(S,S)$ and $R'=S'\cap c^{-1}(R)$. Since
+$\Gamma(S,S)\subseteq S$, we have $c(S')\subseteq S$. With
+$\Delta(u,v)=A[c[u],c[v]]$ it follows that
 \[
-h(\Delta(u,v))\in R'\iff h(\Gamma[c[u],c[v]])\in R\iff
-h(c[u]),h(c[v])\in R\iff h(u),h(v)\in R'.
+ \Delta(S',S')\subseteq S',
+ \qquad
+ \Delta(p,p')\in R'\iff c(p),c(p')\in R\iff p,p'\in R'.
 \]
-Moreover $R'\ne\emptyset$ (for $h(u)\in R$, $h(\Gamma[u,u])\in R$, so
-$h(\Gamma_\sigma[u,u])\in R'$) and $R'\ne B$ (likewise with
-$h(u)\notin R$). So $(\Delta,R')$ is a rooted conjunctive context. For a rooted context
-relative to $S$ we skip this step and put $\Delta=\Gamma$, $R'=R$; below,
-values are then taken in $S$ (with $S=B$ in the absolute case).
+For $r_0\in R$ and $s_0\in S\setminus R$, the values $A(r_0,r_0)$
+and $A(s_0,s_0)$ witness that $R'$ is nonempty and proper in $S'$.
+Thus the context is now rooted, including in the relative case.
+Let $g$ be the root of $A$ and let $c_i,c_j$ be the one-hole
+contexts at its distinct hole-containing children $i,j$.
+For the remainder of the construction use $S'$ in place of $S$.
 
 \emph{Gadgets.} Fix ground terms $\rho,\kappa$ with $h(\rho)\in R'$ and
 $h(\kappa)\in S\setminus R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
@@ -1680,55 +1057,83 @@ $L(A_m)=\{\Gamma^*(u,v),\Pi(u):u,v\in L(A_{m-1})\}$; hence the only tree of
 $L(A_m)$ with value in $R'$ is $\beta_{J+m}$, of size at least $2^m$, and
 $\tau(G_n,h)\ge2^n$.
 
-\emph{Conditions (D) and (R).} The map $t\mapsto\hat t$ is injective, so
-distinct elements of $Q$ give rules with distinct right-hand sides, and a
-rule of $A_m$ has the right-hand side of some $K_s$ only if $s$ is a
-template, which is excluded. The templates are pairwise distinct: those of
-different levels contain different variables or, for $m=1$, are taller than
-all other ground terms involved, and $T^\Gamma_m\ne T^\Pi_m$. This gives
-(D). Only the $A_m$ have two rules, both with root symbol $g$. Their $i$-th
+\emph{Conditions (D) and (R).}
+No root template occurs as a proper subterm of another. At the same
+level $T^\Gamma_m$ has two occurrences of the replaced argument and
+$T^\Pi_m$ has one. If the two hole depths in $\Delta$ are $d_x,d_y>0$,
+the latter occurrence has depth $d_x+d_y$, greater than either depth
+in $T^\Gamma_m$; this excludes the opposite containment.
+For $m=1$, occurrences of the argument are occurrences of $\beta_J$:
+the fixed ground subterms have smaller height, and a proper supertree
+of $\beta_J$ cannot equal it. Different positive levels with variables
+use different variables, whereas the ground templates of level one
+are taller than every fixed ground subterm in a higher template.
+Thus all proper nonvariable subterms needed in the rules are in $Q$.
+The injective map $t\mapsto\widehat t$ and the distinct root templates
+give distinct right-hand sides. This gives (D). Only the $A_m$ have two rules, both with root symbol $g$. Their $i$-th
 arguments come from $c_i[c[A_{m-1}]]$ and $c_i[c[\rho]]$, where $c_i$ is
-the context of $x$ inside the $i$-th child of $\Gamma_\sigma$; these
+the context of $x$ inside the $i$-th child of $A$; these
 differ, because $A_{m-1}\ne\rho$ (for $m=1$, $\beta_J$ is taller than
 $\rho$). Their $j$-th arguments come from $c_j[c[A_{m-1}]]$ and
 $c_j[c[\Delta(A_{m-1},\kappa)]]$, which differ in size. This gives (R).
 
 \emph{Conclusion.} By Lemma~\ref{lem:role}, $L=L(G_n)$ is substitutable;
 $L^-=L\cap h^{-1}(B\setminus R')=L\setminus\{\beta_{J+n}\}$ is in
-$\C_h^{\mathrm{reg}}$ by Lemma~\ref{lem:subst}(2); and the proof of
-Theorem~\ref{thm:C} applies to $(L,L^-)$. Each level contributes at most
+$\C_h^{\mathrm{reg}}$ by the filtering argument of
+Lemma~\ref{thm:C}; that lemma applies to $(L,L^-)$. Each level contributes at most
 $\size{T^\Gamma_m}+\size{T^\Pi_m}$ rules, a constant. The tree
 $\Pi^m(\beta_J)\in L(A_m)$ has size linear in $m$, and every nonterminal of
 level $m$ derives a tree built from at most two trees of $L(A_{m-1})$ and a
 constant number of further nodes; hence $\theta(G_n)=O(n)$.
 \end{proof}
 
+
 \begin{corollary}\label{cor:conj}
-(1) A two-element observer onto its carrier admits a conjunctive context iff
-some operation is not affine. (2) If a binary symbol $f$ acts on $B$ as a
-semilattice operation and $\size B\ge2$, then $(f(x,y),\{m\})$ is a
-conjunctive context for every maximal element $m$ of $B$ in the order
-$p\le p'\iff f^{\A}(p,p')=p$. (3) For every observer that either is a linear group observer or
-admits a conjunctive context, typed representatives are polynomial iff
-characteristic data are polynomial for some set-driven operator, iff they
-are polynomial for $\B_h$.
+If a binary operation on the realized image is a semilattice
+operation and that image has at least two elements, it yields the
+exponential obstruction of Theorem~\ref{thm:conj}.
 \end{corollary}
 \begin{proof}
-(1) If some operation is not affine, the branching gadget $\Gamma$ in the
-proof of Theorem~\ref{thm:general} with $R=\{r\}$ is a conjunctive
-context. Conversely, a conjunctive context gives $\tau(G_n,h)\ge2^n$ with
-$\nrm{G_n}$ and $\theta(G_n)$ linear, contradicting Theorem~\ref{thm:D}(1)
-for affine observers. (2) If $f^{\A}(p,p')=m$ then $m\le p$ and $m\le p'$, so
-$p=p'=m$ by maximality; and $f^{\A}(m,m)=m$.
-(3) For linear group observers all three hold by Theorem~\ref{thm:A} and
-Corollary~\ref{cor:linear}; with a conjunctive context all three fail by
-Theorem~\ref{thm:conj}.
+For a maximal element $m$ in the semilattice order, the meet of
+$p,p'$ is $m$ exactly when $p=p'=m$. Take $R=\{m\}$.
 \end{proof}
 
-For instance, let $\Sigma=\{a,b,c,f\}$ with $a,b,c\mapsto0,1,2$. If
-$f^{\A}$ is multiplication modulo $3$, then $f(x,y)$ with $R=\{1,2\}$ is a
-conjunctive context. If $f^{\A}=\min$ on the chain $0<1<2$, then both
-$R=\{2\}$ and $R=\{1,2\}$ work.
+\begin{corollary}[Two-element dichotomy]\label{cor:general}
+For an onto two-element observer, typed representatives are
+polynomial in grammar size and ordinary thickness if and only if
+all operations are affine. Equivalently, characteristic samples
+have polynomial total size for some set-driven operator for the
+class, or for $\B_h$. In the other case there are compact,
+linearly thin targets on which the samples and locking sequences
+of learners for the class require an exponential tree.
+\end{corollary}
+\begin{proof}
+For affine operations apply Theorems~\ref{thm:D} and
+\ref{thm:charsample}. In the non-affine case fix arguments to
+realized values as in Theorem~\ref{thm:D} to obtain a non-affine
+binary restriction $((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$.
+If $\alpha=\beta=\gamma$, it is conjunctive for $R=\{1-\gamma\}$.
+Otherwise the restriction with one argument fixed gives a
+negation as in Theorem~\ref{thm:D}; composing it on inputs and
+output as needed gives a conjunctive context for $R=\{1\}$.
+Apply Theorem~\ref{thm:conj}. If the image has one element,
+typed and ordinary thickness agree regardless of the ambient
+algebra; the onto hypothesis is therefore necessary.
+\end{proof}
+
+\paragraph{A concrete pair without unary symbols.}
+On the signature of Proposition~\ref{prop:andxor}, put $M_0=\{b\}$ and
+$M_i=\{f(u,a),f(f(u,v),b):u,v\in M_{i-1}\}$. With conjunction,
+the only tree of value $1$ is $\beta_0=b$,
+$\beta_i=f(f(\beta_{i-1},\beta_{i-1}),b)$, of size $2^{i+2}-3$.
+The grammar uses one state for each level and one auxiliary
+state for $f(u,v)$ at each level. Identify the state for $b$
+with the level-zero state; then (D) and (R) hold, so the
+target is substitutable. Its thickness is at most $4i-1$ for
+$i\ge1$ (the least level-$i$ tree has $2i+1$ nodes).
+Filtering out $\beta_i$ gives the other target of
+Lemma~\ref{thm:C}. With XOR the same signature and carrier
+give polynomial evidence by Corollary~\ref{cor:general}.
 
 \subsection{Deciding the criteria, and three-element algebras}
 \label{subsec:three}
@@ -1790,8 +1195,12 @@ determined, and a suitable $u$ exists iff $(p,p',p',p')$ is reachable from
 $(a,b_1,b_2,b_3)$ in the same way, a search over at most $q^4$ tuples.
 \end{proof}
 
-On $\Sigma_3$, $18582$ of the $18606$ exponential observers have a
-conjunctive context on a two-element set; the other $24$ need $S=B$.
+On $\Sigma_3$, $18582$ of the $18606$ exponential observers have
+a conjunctive context on a two-element subset. There are also
+$18582$ with an absolute conjunctive context, but these are
+different sets: $18558$ have both, and $24$ have only each
+of the two properties. If the two-element context is required
+to be rooted, $17004$ tables qualify.
 
 We applied these procedures to the smallest family beyond two elements:
 the signature $\Sigma_3=\{c_0,c_1,c_2,f\}$ with $h(c_i)=i$ and $f$ binary,
@@ -1829,7 +1238,7 @@ using only the constants $c_0,c_1$; a random search over layered grammars
 had first found this family. The operation $f_2$, with identity $0$,
 $f_2(1,1)=f_2(2,2)=0$ and $f_2(1,2)=f_2(2,1)=1$, needs the congruence
 criterion: $\kappa_D=\infty$ because of combs $f_2(x_1,f_2(x_2,\dots))$ with
-bases $0$ and alternatives $1$, but the partition $\{0,2\}\mid\{1\}$ is a
+bases $0$, alternatives $1$, and terminal value $2$, but the partition $\{0,2\}\mid\{1\}$ is a
 congruence with quotient $\oplus$, and switches inside $\{0,2\}$ cancel in
 pairs:
 \[
@@ -1882,8 +1291,8 @@ For a finite semigroup $S$ the following are equivalent.
 \begin{enumerate}
 \item $h_S$ has property $\mathrm P$.
 \item $h_S$ is sequentially solvable.
-\item $h_S$ admits no conjunctive context, neither absolute nor rooted
-relative to a subset.
+\item $h_S$ admits no conjunctive context, neither absolute nor relative
+to a proper subset.
 \item Every idempotent of $S$ lies in its minimal ideal $K$.
 \item $eSe$ is a group for every idempotent $e$ ($S$ is a local group).
 \end{enumerate}
@@ -1963,10 +1372,7 @@ factor is constant $z$ on the classes; with no further factor it is a
 projection. Either way the term condition holds, in any order.
 \end{proof}
 
-Local groups also mark the polynomial boundary for strings in the companion
-paper \cite{KuriyamaTCS1}, there at the level of pseudovarieties; for trees
-with an associative operation the boundary holds for each individual
-semigroup. The proof of (3)$\Rightarrow$(4) shows that for semigroups the
+The proof of (3)$\Rightarrow$(4) shows that for semigroups the
 only obstruction is a two-element semilattice $\{e,e'\}$ inside $S$. Completely
 simple semigroups that are not rectangular groups, such as
 $M[\mathbb Z_2;2,2;P]$ with $p_{22}\ne1$ and the other entries $1$, are
@@ -1974,262 +1380,67 @@ polynomial although their idempotents do not form a subsemigroup. The
 layer $\vartheta_H$ is abelian when $\mathbb G$ is abelian; for non-abelian
 $\mathbb G$ it is only sequentially abelian, as for groups.
 
-\subsection{Commutative idempotent observers}\label{subsec:ci}
+\section{Related work and scope}
+The reconstruction operator is a typed specialization of
+substitutable-language learning
+\cite{ClarkEyraud2007,Yoshinaka2015}. The use of one example per
+state and per rule follows the characteristic-set argument of
+\cite[Lemma~3]{Yoshinaka2015}; our difference is the explicit
+expanded-size bound involving typed thickness. Related results on
+tree-language learning include positive-data inference of
+reversible trees \cite{Sakakibara1992,LopezSempereGarcia2004}
+and inference with membership queries \cite{BesombesMarion2007}.
+The backward restriction in our role lemma is not a new
+reversibility condition. In combining it with typed rare trees,
+we obtain an exponential obstruction that applies to learners
+identifying the entire fixed-observer class.
 
-A second family in which the two sides seem to meet consists of
-\emph{commutative idempotent} observers: one binary operation with
-$x\cdot y=y\cdot x$ and $x\cdot x=x$, and all constants. Idempotent
-commutative quasigroups (such as $x\cdot y=-x-y$ on $\mathbb Z_3$, or
-$x\cdot y=(x+y)/2$ on $\mathbb Z_q$ for odd $q$) have property $\mathrm P$
-by Theorem~\ref{thm:cancellative}.
+For semigroups, the equivalence between the local-group
+condition and having all idempotents in the minimal ideal is
+standard \cite{Howie1995,AlmeidaEtAl2009}. Our equivalence
+connects this algebraic condition to bounds for expanded
+tree representatives, characteristic samples and locking
+sequences. In contrast to the fixed-semigroup typing of
+string grammars in \cite{KuriyamaTCS1}, we work with tree
+terms and count their expanded nodes, not the length of
+a projected string or a compressed representation. We do
+not use a string-grammar classification to derive the tree
+classification.
 
-\begin{proposition}[computer-assisted]\label{prop:ci}
-A commutative idempotent observer on at most four elements has property
-$\mathrm P$ iff it is a quasigroup, and otherwise admits a conjunctive
-context. On three elements the only polynomial one is $x\cdot y=-x-y$; on
-four elements none of the $4096$ is polynomial: $4088$ have a conjunctive
-context on a two-element set, and the other $8$ have a congruence with a
-three-element class whose quotient is the two-element semilattice.
-\end{proposition}
+The upper bounds are polynomial for fixed signature and
+observer. For a varying observer and rank, the number of
+rules in the refinement includes the factor $q^r$. The lower
+bounds do not apply to example count, running time, or
+DAG-compressed input. The general algebraic boundary remains
+open: does the absence of a relative conjunctive context
+always imply polynomial representatives? A sufficient
+congruence-chain characterization for all such algebras
+would settle this question. We make no corresponding claim
+for arbitrary $\Sigma$-grammars.
 
-Random samples point the same way: all $3000$ sampled commutative
-idempotent operations on five elements and all $1000$ on six (none of them a
-quasigroup)
-admit a conjunctive context on a two-element set, as do $20$ random
-nine-element extensions of $x\cdot y=-x-y$ on $\mathbb Z_3$ by itself (with
-random fibre operations between different classes; none is a quasigroup),
-for which also $\kappa_\vartheta=\infty$ for the projection kernel. We conjecture that a finite commutative idempotent observer has
-property $\mathrm P$ iff it is a quasigroup.
+\section*{Data and reproducibility}
+The exact tests for the three-element classification and the
+supplementary examples are in
+\nolinkurl{research/round1/tools}, with the independent context
+counts in \nolinkurl{research/tcs-edit/paper10_verify_context_counts.js}.
+The earlier constructions and exploratory cases are preserved
+in the \href{https://github.com/growupkuriyama-hub/Papers/blob/a27f131e747551950c072acec3114e67835b9824/10_tree-grammar-observer-complexity/main.tex}{archived research draft}.
+The finite computations do not replace the structural proofs.
 
-\section{Related work and limitations}
-
-\paragraph{Known ingredients.}
-The operator $\B_h$ is the typed form of the substitutable-language learner
-\cite{ClarkEyraud2007}; its soundness and the characteristic set with one example per nonterminal
-and per rule are the specializations of
-\cite[Theorem~1, Lemma~3]{Yoshinaka2015} to regular tree grammars with a
-typing, and tree-substitutable learning appears for simple context-free tree
-grammars in \cite{KasprzikYoshinaka2011}. Distributional learning of
-nonlinear tree grammars \cite{CKKY2016} is outside our scope. Other
-positive-data learners for subclasses of regular tree languages include
-reversible tree languages \cite{LopezSempereGarcia2004} and the classes of
-\cite{Fernau2007}; with membership queries the whole class is learnable
-\cite{BesombesMarion2007}. We have not compared their characteristic data
-with ours. The path
-bound in Theorem~\ref{thm:A} is the usual pumping argument for products of
-tree grammars with finite algebras; the zero-sum step is a standard use of
-the Davenport constant. We have not found prior work bounding typed
-representatives of regular tree grammars by zero-product arguments, but our
-search was limited, and we make no priority claim for
-Theorems~\ref{thm:A}, \ref{thm:D}, \ref{thm:C}, \ref{thm:C2}
-\ref{thm:dichotomy}, \ref{thm:general}, \ref{thm:conj} or~\ref{thm:cancel}; Lemma~\ref{lem:role} is
-essentially known (Remark~\ref{rem:reversible}).
-
-\paragraph{What is new here, as far as we can tell.}
-(a) The extension of the zero-sum argument to non-abelian groups with linear
-word operations through the conjugation formula of Lemma~\ref{lem:conj}.
-(b) The dichotomy for two-element observers, at the level of
-representatives and at the level of characteristic data for every learner
-(Corollary~\ref{cor:general}).
-(c) The notion of a conjunctive context and the resulting lower bound for
-arbitrary finite observers (Theorem~\ref{thm:conj}).
-(d) Learner-independent exponential lower bounds from compact grammars of
-small thickness whose languages are substitutable outright (zero-reversible
-in the sense of Remark~\ref{rem:reversible}); in particular for a two-element semilattice observer with
-one identity-valued leaf, contrasted with the affine observer on the same
-carrier and signature.
-(e) Upper-bound criteria beyond groups (cancellation numbers, cost rankings,
-layered cancellation, congruences), the theorem that sequentially abelian
-congruences preserve polynomial bounds, so that solvable observers, groups
-and their iterated extensions are polynomial (Theorem~\ref{thm:abelian},
-Lemma~\ref{lem:groupword}, Corollary~\ref{cor:solvable}), the analogous
-statement for cancellative layers, which covers all quasigroups
-(Theorem~\ref{thm:cancellative}, Corollary~\ref{cor:mixed}), and a complete
-computer-assisted classification of the three-element observers with one
-binary operation and all constants (Theorem~\ref{prop:three}), where
-polynomial observers are exactly the solvable ones; and the classification
-of semigroup observers of every size by local groups
-(Theorem~\ref{thm:semigroups}).
-
-\paragraph{Limitations.}
-Only regular tree grammars without unit rules and with one start symbol are
-treated. Sizes are expanded node counts. The upper bounds are polynomial for
-fixed $\Sigma$ and $h$; uniformly in $r$ and $q$ the factor $q^r$ in $P'$ is
-exponential. The lower bound concerns total data size, not sample
-cardinality or computation time. The dichotomies are proved for
-two-element observers; for larger algebras we have sufficient conditions on both sides, which
-decide all three-element observers with one binary operation and all
-constants. Solvability is sufficient but not necessary for property
-$\mathrm P$ (the group $A_5$, and quasigroups on four elements); chains of
-sequentially abelian and cancellative layers are sufficient, and we do not
-know whether they are necessary. Beyond three elements, the
-classification is complete only for semigroup observers.
-
-\section{Open problems}
-
-\begin{problem}\label{prob:data}
-Does every finite observer without property $\mathrm P$ admit a conjunctive
-context, absolute or rooted relative to a subset? A positive answer,
-together with Theorem~\ref{thm:conj} and the upper bound of
-Theorem~\ref{thm:charsample}, would give for every finite observer: typed
-representatives are polynomial iff characteristic data are polynomial iff
-there is no such context. This holds for two elements
-(Corollary~\ref{cor:conj}(1)) and for three elements with one binary
-operation and all constants (Theorem~\ref{prop:three}). A proof in general
-would need an upper-bound argument that covers all observers without a
-conjunctive context, for instance by iterating the congruence criterion.
-On three elements, and on all four-element samples of
-Appendix~(xvi), the observers without a conjunctive context are exactly the
-solvable ones. The group $A_5$ and the non-solvable quasigroups on four
-elements show that in general they are not; both are covered by
-Corollary~\ref{cor:mixed}. Does every finite observer without a conjunctive
-context have a chain of congruences whose factors are sequentially abelian
-or cancellative? Together with Corollary~\ref{cor:mixed} and
-Theorem~\ref{thm:conj}, a positive answer would give: polynomial iff such a
-chain exists iff there is no conjunctive context.
-Theorem~\ref{thm:semigroups} gives this for all semigroup observers, and
-Theorem~\ref{thm:cancellative} for all observers with injective
-translations, which have no conjunctive context and property $\mathrm P$. A test case is the class of commutative idempotent observers
-(Section~\ref{subsec:ci}), where we conjecture that property $\mathrm P$
-holds exactly for quasigroups.
-\end{problem}
-
-\begin{problem}
-Classify finite algebras with property $\mathrm P$. For group carriers,
-are operations with repeated variables (e.g.\ commutators in
-non-nilpotent groups) of type $\mathrm E$? Is $\kappa-1$ the right factor in
-Theorem~\ref{thm:A}, and can $\size{\mathbb G}$ be replaced by an ordered Davenport
-constant for non-abelian $\mathbb G$?
-\end{problem}
-
-\begin{problem}
-Transfer the results to Yoshinaka's $\Sigma$-grammars. The proof of
-Theorem~\ref{thm:A} uses independent children, additivity of expanded size,
-one-hole context transport and the absence of copying; each must be
-re-examined for multi-sorted and nonlinear operations.
-\end{problem}
-
-\appendix
-\section{Computational checks}
-The following were checked by exact integer computation (scripts and logs
-in \nolinkurl{research/round1/tools} and \nolinkurl{research/round1/results}). They support, but
-do not replace, the proofs. (i) The typed least-size solver agrees with
-brute-force enumeration on 756 typed pairs of random grammars. (ii)
-Proposition~\ref{prop:andxor} for $0\le n\le12$. (iii) Theorem~\ref{thm:A}
-on about 1500 random grammars over $\mathbb Z_2$, $\mathbb Z_3$,
-$\mathbb Z_4$, $\mathbb Z_2^2$, $\mathbb Z_5$, $\mathbb Z_6$ and $S_3$ (with
-all endomorphisms and anti-endomorphisms), with no violation. (iv) The
-families of Theorem~\ref{thm:D}(2) for all eight non-affine binary
-operations, $1\le n\le10$. (v) Lemmas~\ref{lem:family}
-and~\ref{lem:subst} for $n\le3$ by enumerating all subtrees and contexts of
-the finite languages. (vi) $L(\B_h(K(G,h)))=L$ for $L_n,L_n^-$ ($n\le3$,
-also for random supersets of $K$) and, by an exact subset construction, for
-twelve infinite languages $h^{-1}(F)$ over affine observers. (vii)
-Proposition~\ref{prop:tight} for all coprime $2\le q\le7$, $1\le m\le8$.
-(viii) The failures in Remark~\ref{rem:g} by enumeration ($n\le3$ for (i);
-for (ii) the stated witnesses were also checked by hand). (ix)
-Lemmas~\ref{lem:marker-grammar} and~\ref{lem:marker-subst} for $n\le4$
-by enumerating all subtrees and contexts ($\size{M_4}=1806$), the
-reconstruction of $M_n$ and $M_n^-$ by $\B_{h_\land}$, and the values of
-$\theta$ and $\tau$ for $n\le12$. (x) Lemma~\ref{lem:role} on 723 random
-acyclic grammars satisfying (D) and (R), all of whose languages were
-substitutable. (xi) For all eight non-affine operations, the families of
-Theorem~\ref{thm:dichotomy} (built through the symmetries $\pi,\mu$):
-conditions (D) and (R), substitutability of $L(G_n)$ and of the filtered
-language for $n\le4$, uniqueness and size of the rare tree, and $\theta$
-for $n\le10$. (xii) The construction of Theorem~\ref{thm:general} on four
-hand-picked signatures (a ternary majority with negation; a single leaf with
-a constant unary operation and $\mathrm{NAND}$; $\lor$ with negation; a
-ternary $x\land\lnot y\oplus z$) for $n\le3$, and on 230 random onto,
-non-affine two-element algebras over random signatures (arities up to $3$)
-for $n\le2$: conditions (D) and (R), uniqueness of the rare tree,
-substitutability, linear growth of $\theta$ and doubling of $\tau$.
-(xiii) The construction of Theorem~\ref{thm:conj} on five hand-picked
-three-element examples (multiplication modulo $3$, a chain with $\min$ with
-two choices of $R$, a context $g(f(x,y))$ whose holes split below the root,
-and a ternary operation with a constant argument) and on $105$ random
-three-element algebras for which a conjunctive context was found among eight
-small candidate contexts, for $n\le2$ (and the hand-picked ones up to
-$\theta,\tau$ for $n\le6$). All finite languages were enumerated up to their
-exact maximal tree size. (xiv) Proposition~\ref{prop:three}: exact
-computation over all $3^9$ tables (translation monoids, the pair abstraction
-for $\kappa_D$, rankings); the $24$ relative cases were also run through the
-full construction of Theorem~\ref{thm:conj} for $n\le2$ (and the doubling of
-the least $R$-valued tree for $n\le6$). As a consistency check, no table was
-certified both exponential and polynomial. (xv) The layered and congruence
-criteria on the $228$ observers left open by the first two criteria: all of
-them are certified, and a randomized search for exponential layered
-families (up to four nonterminals per level, $4000$ tries per class) found
-none among them. (xvi) Solvability (scripts in
-\nolinkurl{research/round2/tools}): the term condition $C(\vartheta,\vartheta;0)$
-was computed from its definition, as the subalgebra of $\A^{2\times2}$
-generated by the matrices $\bigl(\begin{smallmatrix}a&a\\b&b\end{smallmatrix}\bigr)$
-and $\bigl(\begin{smallmatrix}c&d\\c&d\end{smallmatrix}\bigr)$ with
-$a\mathrel\vartheta b$, $c\mathrel\vartheta d$, and agreed with a second
-implementation (the congruence $\Delta_{\vartheta,\vartheta}$) on all $23508$
-congruences of three-element tables and on $3046$ congruences of
-four-element tables; for the $117$ abelian three-element algebras it was also
-confirmed directly on all ternary polynomials (one $x$- and two $y$-variables). Over $\Sigma_3$ exactly the
-$1077$ polynomial observers are solvable, and every abelian congruence has
-$\kappa_\vartheta$ at most its largest class size (2142 cases), as
-Theorem~\ref{thm:abelian} predicts. On four elements with one binary
-operation and all constants, the classifier (conjunctive contexts and the
-criteria of Section~\ref{subsec:criteria}) certified every one of $1000$
-random tables, $3600$ random tables compatible with the partition
-$\{0,1\}\mid\{2,3\}$ with affine quotient, and $2000$ random tables
-compatible with $\{0,1\}\mid\{2\}\mid\{3\}$ with solvable quotient: in all
-cases polynomial iff solvable. A random sample of $2400$ of the $32768$
-split extensions of $\mathbb Z_2$ by $\mathbb Z_2$ (affine quotient,
-coefficients depending on the quotient values) were all certified
-polynomial, and all $288$ one-entry perturbations of six polynomial
-four-element tables (affine over $\mathbb Z_4$ or $\mathbb Z_2^2$, and two
-twisted ones) admit a relative conjunctive context.
-(xvii) Theorem~\ref{thm:abelian} for group-word layers (scripts in
-\nolinkurl{research/round3/tools}): $200$ random group-word extensions of an
-affine operation on $\mathbb Z_2$ by $S_3$ (constants, argument order and
-endomorphisms or anti-endomorphisms chosen independently for each pair of
-quotient values), with the exact pair abstraction for $\kappa_\vartheta$:
-always $\kappa_\vartheta\le4\le\size{S_3}$, while the kernel was abelian
-in only $4$ of them. (xviii) Theorem~\ref{thm:semigroups} (scripts in
-\nolinkurl{research/round4/tools}): all labeled semigroups of order at most
-$4$ ($1$, $8$, $113$ and $3492$ tables, enumerated by backtracking) were
-classified by the general classifier, which found a conjunctive context or
-a polynomial certificate for each; property $\mathrm P$ held exactly when
-all idempotents lie in the minimal ideal, and exactly when every $eSe$ is a
-group ($1+6+38+556$ polynomial). The classifier also certified the
-completely simple semigroups $M[\mathbb Z_2;2,2;P]$ for both normalized
-matrices $P$, and $M[\mathbb Z_2;1,2;P]$ with $p_{21}\ne1$, as polynomial.
-(xix) Theorem~\ref{thm:cancellative} for quasigroups (scripts in
-\nolinkurl{research/round5/tools}): exact $\kappa_D$ for all $576$ Latin
-squares of order $4$ (values $3$ and $4$; bound $5$), and for random Latin
-squares from the Jacobson--Matthews chain: $40$ of order $5$ (all $5$;
-bound $9$), $60$ of order $6$ ($6$ or $7$; bound $17$) and $40$ of order $7$
-($7$ or $9$; bound $33$). So $\kappa_D$ can exceed $q$, unlike the group
-case; in these samples it did so exactly for the squares that violate the
-inequality $\size{XY}\ge\size X+\size Y-1$ for some $X,Y$ whose product
-has an element with a unique representation; where this inequality holds,
-the proof of Theorem~\ref{thm:cancellative} gives $\size{X_v}\ge n_v+1$ for
-$n_v$ holes below $v$, hence $\kappa_D\le q$ for a binary operation. Of the $576$ squares of order $4$, $384$ give
-non-solvable algebras. All $384$ have no congruences besides $0_B$ and
-$1_B$, and for each of them a linear polynomial
-$g(t_1(g(x,y)),t_2(g(z,w)))$ with translations $t_1,t_2$ violates the
-ordered term condition in all $24$ orders of its variables ($192$ of them
-already with $t_1=t_2=\mathrm{id}$), so none is sequentially solvable; as
-a control, for the $192$ solvable squares no such polynomial violates it.
-(xx) Two-element contexts and commutative idempotent observers (scripts in
-\nolinkurl{research/round6/tools}): the search of
-Proposition~\ref{prop:twoelt} never fires on a polynomial observer of
-$\Sigma_3$ or on a quasigroup of order $4$, and fires on $18582$ of the
-$18606$ exponential observers of $\Sigma_3$. For
-Proposition~\ref{prop:ci} all $27$ and $4096$ commutative idempotent tables
-of orders $3$ and $4$ were classified by the classifier, and certified a
-second time by the two-element search, applied to the algebra or to its
-quotients. The random samples of orders $5$, $6$ and $9$ were checked with
-the two-element search only, and a further $300$ random tables of order $5$
-with the full classifier (all exponential); for the nine-element extensions $\kappa_\vartheta$ was computed
-with the pair abstraction.
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI ChatGPT and Claude assisted with mathematical exploration,
+editing, checks of proofs and translation. Author verification of
+the final manuscript and the declaration is pending; this is not a
+submission.
 
 \begin{thebibliography}{99}
+\bibitem{AlmeidaEtAl2009}
+J.~Almeida, S.~Margolis, B.~Steinberg, and M.~Volkov.
+\newblock Representation theory of finite semigroups, semigroup radicals and
+formal language theory.
+\newblock {\em Transactions of the American Mathematical Society},
+361(3):1429--1461, 2009.
+
 \bibitem{BlumBlum1975}
 L.~Blum and M.~Blum.
 \newblock Toward a mathematical theory of inductive inference.

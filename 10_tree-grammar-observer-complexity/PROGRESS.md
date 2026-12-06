@@ -77,3 +77,6 @@
 - 可換冪等 observer：4 元以下で P ⇔ quasigroup（Prop 5.25、計算機援用）、5・6・9 元の標本でも整合。一般は予想として Open 7.1 に追記。
 - 29 頁、警告なし。
 
+
+## 2026-12-06 — TCS editorial pass
+- Dedicated branch: consolidated the learner-independent lower bound, corrected surjectivity scope and three-element reporting, proved the relative LCA reduction, and made the grammar template argument explicit. Previous source retained in Git history. PDF from the previous version pending synchronized build; Japanese assembly in progress.
