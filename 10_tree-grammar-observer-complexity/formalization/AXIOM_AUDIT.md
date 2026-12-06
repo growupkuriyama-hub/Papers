@@ -398,6 +398,23 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Reconstruction.KeyInterner.batch_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Reconstruction.contextRequests_length' depends on axioms: [propext, Quot.sound]
 'P10.Reconstruction.learnerTraceBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runInternPass_steps' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.runFlatLearner_ruleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFlatLearner_standard_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.representativeEdges_closure' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.flatBucketEdges_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.replayInternPass_ids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.replayInternPass_final_lookup' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.runFixedPost_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedPre_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedPost_key_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedPost_subtrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedPre_contexts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedBuckets_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.fixedLearner_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runObserverValues_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.runFixedPre_key_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.fixedLearner_observed_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
