@@ -76,3 +76,5 @@ import P10.IndexedObserverEnumeration
 import P10.LearnerTrieTrace
 import P10.FlatTrieAssembly
 import P10.FlatTrieObserver
+
+import P10.CertifiedFlatOutput
