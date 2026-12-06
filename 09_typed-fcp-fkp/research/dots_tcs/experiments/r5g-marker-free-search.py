@@ -33,16 +33,18 @@ def reach(L,k):
                 seen.add(t);todo.append(t);previous[t]=(state,w)
     return H,previous
 
-def cases(k):
-    for population in range(2,k*k+1):
-        found=0
+def cases(k, cap=None):
+    for population in range(2,(cap or k*k)+1):
+        tested=0
+        candidates=0
         for L in range(1,1<<(k*k)):
             if L.bit_count()!=population:continue
             J,_,_=profile(L,k)
             # Exclude every language with a compulsory reset marker:
             # for each word there must be an alternative positive carrier of both letters.
             if any(profile(L^(1<<(a*k+b)),k)[0]!=J for a,b in edges(L,k)):continue
-            H,pr=reach(L,k)
+            H=pr=None
+            tested+=1
             for a,b in edges(L,k):
                 q=1<<(a*k+b)
                 # At the *full* alphabet, each role alone exposes one side.
@@ -55,10 +57,14 @@ def cases(k):
                 if profile(P,k)[0]!=J:continue
                 W=hypothesis(L,P,k)
                 assert W&q==0
+                candidates+=1
+                if H is None: H,pr=reach(L,k)
                 if not any(h not in (0,L) and h&W==W for h in H.values()):
                     print('Counterexample',k,'L',edges(L,k),'q',(a,b),'Pq',edges(P,k),'W',edges(W,k),'#states',len(pr))
                     print('reachable bad outputs:',[edges(h,k) for h in sorted(set(H.values())-{0,L})])
                     return
-    print('No marker-free saturation false negative at',k)
+        print('population',population,'targets',tested,'maximal candidate pools',candidates,flush=True)
+    print('No marker-free saturation false negative at',k,'up to',cap or k*k,'words')
 if __name__=='__main__':
     cases(3)
+    cases(4,8)
