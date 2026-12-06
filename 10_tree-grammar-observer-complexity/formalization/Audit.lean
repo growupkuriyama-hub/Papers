@@ -207,3 +207,6 @@ import P10
 #print axioms P10.RectangularChart.polynomial_value
 #print axioms P10.RectangularChart.linearAbelian
 #print axioms P10.ReesIdealChart.rectangularQuotient_spec
+#print axioms P10.ReadProduct.transfer
+#print axioms P10.ReesIdealChart.groupPolynomial
+#print axioms P10.ReesIdealChart.outer_sequentialAbelian

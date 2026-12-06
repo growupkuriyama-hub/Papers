@@ -1,3 +1,7 @@
+# Checkpoint 30: group coordinates in the minimal ideal
+
+On each fixed box of the outer-coordinate congruence, a linear polynomial is constant or has fixed outer coordinates and a product of one-variable group reads in left-to-right order. Dummy reads retain the order of holes whose values are fixed. Cutting the product at the two specified positions and canceling on both sides proves sequential abelianness. PR #207 passed and was merged. Coverage is 20/31; the remaining chores for the positive semigroup direction are tower transport, finite ideal stages, and the representation theorem. 210 declarations audited.
+
 # Checkpoint 29: rectangular-band collapse
 
 For the concrete quotient by the outer-coordinate congruence, the minimal ideal becomes a rectangular band. On each fixed class box a linear polynomial is constant, or its two coordinates each read at most one input variable. This proves the linear abelian term condition, not just the weaker ordered condition. The pullback of the new congruence is the original ideal-collapse relation. PR #206 passed and was merged. Coverage remains 20/31; only the group-coordinate layer and assembling the ideal chain remain before the positive branch can be proved given Rees coordinates. 207 declarations audited.

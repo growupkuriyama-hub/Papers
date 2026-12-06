@@ -55,3 +55,5 @@ Checkpoint 27: `ReesCorners.lean` proves the local-group equivalence in supplied
 Checkpoint 28: `ReesAdjacent.lean` discharges the adjacent absorbing layers. For the rectangular-band layer show that each output coordinate is constant or depends on one variable across the fixed class box; then verify the resulting term condition.
 
 Checkpoint 29: `ReesRectangle.lean` discharges the rectangular factor. For the group-coordinate layer use a word indexed by the left-to-right hole order, with dummy leaves for holes fixed outside the ideal. Then package the finite ideal sequence into quotient towers.
+
+Checkpoint 30: all three kinds of Rees layer now satisfy the relevant term conditions. Finish assembling the quotient towers by transporting along the embedding of an iterated quotient into its direct quotient; then prove the explicit polynomial bound and delimit the external representation theorem.
