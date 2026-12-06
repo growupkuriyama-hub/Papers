@@ -103,3 +103,5 @@
 - [x] Check selector with literal small reset histories, truth tables and fixed semantic restrictions; refresh English manuscript and clean PDF.
 - [ ] Next operation: audit the complexity block as one unit, focusing on three classes not to be conflated (fixed-alphabet unit-weight NP, variable-alphabet coNP verification and weighted Sigma_2). Try unit-weight second-level selector only if it controls purchase of the designated edge, and check for conflicting independent contribution; otherwise prepare author verification package.
 - [ ] Fixed-alphabet transfer of verifier hardness and unmarked width-one lower bound remain open. Human author validation and independent human assessment follow by author decision, no outreach or submission authorized.
+
+R5G next: check marker-free width-one profile maxima; otherwise prepare a compact human author audit checklist. Weighted approximation resolved in marked length-two binary-cost regime only.
