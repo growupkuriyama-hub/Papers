@@ -415,6 +415,21 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Reconstruction.runObserverValues_exact' depends on axioms: [propext, Quot.sound]
 'P10.Reconstruction.runFixedPre_key_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Reconstruction.fixedLearner_observed_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.certifiedClassTable_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedPost_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedPre_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runFixedBuckets_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_ruleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_standard_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.certifiedClass_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_start_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_rule_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.decodeFlatClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_start_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_rule_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.FlatContexts.root_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.runCertifiedFlatLearner_output_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
