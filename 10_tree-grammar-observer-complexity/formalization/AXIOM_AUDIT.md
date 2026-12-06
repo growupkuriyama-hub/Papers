@@ -105,6 +105,22 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.rareMacro_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.rareMacro_language' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Rooted2.level_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.rareMacro_resetFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Template.varAt_branch' depends on axioms: [propext, Quot.sound]
+'P10.Template.varAt_spoiler' depends on axioms: [propext, Quot.sound]
+'P10.rareVariant_not_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.rareTemplates_unique_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.rareTemplates_no_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.preciseRareMacro_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.preciseRareMacro_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.preciseRareMacro_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.level_substitutable_tall_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.preciseRareMacro_productive_and_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.rareAllAux_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.preciseRareMacro_rule_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_unique_type_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.exists_tall_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.relative_conjunctive_exponential_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
