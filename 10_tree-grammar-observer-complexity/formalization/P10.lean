@@ -37,4 +37,4 @@ import P10.ConstantThickness
 import P10.SequentialTower
 import P10.MixedTower
 import P10.Quasigroup4
-import P10.ReesTranslations
+import P10.ReesRelations

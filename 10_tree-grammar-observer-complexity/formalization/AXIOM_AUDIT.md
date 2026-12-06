@@ -197,6 +197,12 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.semigroupObserver_external_idempotent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ReesIdealChart.left_translation' depends on axioms: [propext, Classical.choice]
 'P10.ReesIdealChart.right_translation' depends on axioms: [propext, Classical.choice]
+'P10.external_idempotent_corner_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.group_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.local_groups_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.TwoSidedIdeal.reesCongruence' depends on axioms: [propext]
+'P10.ReesIdealChart.outerCongruence' depends on axioms: [propext, Classical.choice]
+'P10.ReesIdealChart.outer_le_ideal' depends on axioms: [propext, Classical.choice]
 ```
 
 
