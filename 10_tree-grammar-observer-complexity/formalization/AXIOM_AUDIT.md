@@ -220,6 +220,13 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.ReesIdealChart.semigroup_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ReesIdealChart.typedThickness_of_grammarSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ReesIdealChart.characteristic_sample_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.exists_minimal_twoSidedIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.MinimalTwoSidedIdeal.corner_unit_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.representElem_injective' depends on axioms: [propext]
+'P10.MinimalTwoSidedIdeal.rees_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.two_pow_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.MinimalTwoSidedIdeal.semigroup_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.MinimalTwoSidedIdeal.semigroup_data_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

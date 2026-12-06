@@ -59,3 +59,5 @@ Checkpoint 29: `ReesRectangle.lean` discharges the rectangular factor. For the g
 Checkpoint 30: all three kinds of Rees layer now satisfy the relevant term conditions. Finish assembling the quotient towers by transporting along the embedding of an iterated quotient into its direct quotient; then prove the explicit polynomial bound and delimit the external representation theorem.
 
 Checkpoint 31: the semigroup upper bound is complete under supplied Rees coordinates. Construct a chart directly by picking an idempotent e in the minimal ideal; the finite corner eSe is a group, then normalize the left and right sections and verify uniqueness by multiplying by e.
+
+Checkpoint 32: the finite-semigroup theorem is complete. For 5.10 begin the three-element closure checker: represent a subtree by its base and set of outputs under nonempty switches, prove exact product/union semantics and a capped saturation certificate. Python certificate data are not Lean proofs until the validator is sound and the entries have been checked.
