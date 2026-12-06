@@ -118,3 +118,6 @@ import P10
 #print axioms P10.RTG.typedThickness_unique_type_lower
 #print axioms P10.Rooted2.exists_tall_rare
 #print axioms P10.relative_conjunctive_exponential_lower
+#print axioms P10.semilattice_relative_conjunction
+#print axioms P10.Rooted2.eval_binaryNode
+#print axioms P10.binary_semilattice_exponential_lower

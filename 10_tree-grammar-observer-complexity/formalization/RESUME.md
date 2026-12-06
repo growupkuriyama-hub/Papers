@@ -27,3 +27,5 @@ Checkpoint 13: `RareMacro` is a finite explicit RTG with the correct language, b
 Checkpoint 14: use `PreciseRareGrammar`, not the initial all-aux `RareMacro`. The precise grammar now satisfies the role conditions and gives a substitutable target. The remaining quantitative work is the linear rule/thickness budgets and the final theorem. PR #193 merged the preceding regular-language implementation.
 
 Checkpoint 15 completes Theorem 5.5, also checking precise rule/ordinary-thickness budgets and the required nonempty deletion witness. Start from ExponentialLower when proving its corollaries. No change to a mathematical statement or assumption in the manuscripts was required by this proof.
+
+Checkpoint 16: the semilattice corollary is locally verified and separated from the already merged general lower-bound checkpoint. If its CI passed but its PR is still open, merge it after checking its exact head. Next target the Boolean boundary or characteristic samples.
