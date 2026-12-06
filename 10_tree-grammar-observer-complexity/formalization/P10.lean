@@ -58,3 +58,4 @@ import P10.RankDecision
 import P10.FiniteReachability
 import P10.FiniteGround
 import P10.FiniteContextOrbit
+import P10.TwoValueDecision

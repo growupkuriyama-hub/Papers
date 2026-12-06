@@ -297,6 +297,9 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.mem_basicContextCatalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.mem_finiteContextOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.finiteContextOrbit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.twoValueSearch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.exactTwoValueContext_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.relativeTwoValueDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

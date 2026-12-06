@@ -294,3 +294,6 @@ import P10
 #print axioms P10.mem_basicContextCatalogue
 #print axioms P10.mem_finiteContextOrbit
 #print axioms P10.finiteContextOrbit_card
+#print axioms P10.twoValueSearch_iff
+#print axioms P10.exactTwoValueContext_rel
+#print axioms P10.relativeTwoValueDecidable

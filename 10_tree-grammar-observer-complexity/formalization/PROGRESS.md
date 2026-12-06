@@ -1,3 +1,7 @@
+# Checkpoint 41: exact decision for two-value conjunctions
+
+The pair and four-result orbits are now composed at the split node for arbitrary finite ranked signatures. The executable test is proved equivalent to the existence of a relative conjunctive context on two distinct ground values. It accepts Boolean AND and rejects XOR. `TWO_VALUE_COST.md` records a separate polynomial RAM work analysis, not formalized as a machine model. Coverage 27/31 strictly kernel-audited manuscript entries; 297 audited declarations.
+
 # Checkpoint 40: finite cost-rank and context search
 
 Proposition 5.8(3) is executable after compressing rank values to at most the carrier size, preserving order and equality without assuming ranks are injective. Smoke tests accept left projection and reject Boolean conjunction. For 5.8(1) and 5.9 the executable ground-value fixed point and exact synchronized context orbits are now verified. The orbit searches at most q^k distinct tuple states, which gives q² and q⁴ for the two relevant arities, without a claim yet about end-to-end running time. Proposition 5.8(2) remains open. Coverage 27/31, 294 audited declarations.
