@@ -33,3 +33,5 @@ Checkpoint 16: the semilattice corollary is locally verified and separated from 
 Checkpoint 17: `Recon`/`ReconFinite` establish Theorem 4.2 with the quotient RTG. Continue the characteristic sample using that exact operator.
 
 Checkpoint 18: `CharacteristicBound` verifies the exact total-size upper bound for the actual learner. Use it, rather than re-proving the sample map, in the finite-group corollary. The trimmed grammar uses productive derivation contexts, avoiding the unproductive-sibling ambiguity of raw reachability.
+
+Checkpoint 19: Corollary 4.5 and the conservative TxtEx argument are checked. Next, use `GroupThickness`/`Conservative` for affirmative learning claims and `ExponentialLower` for negative ones; verify the full Boolean affine/non-affine dichotomy and then the finite classification certificates.

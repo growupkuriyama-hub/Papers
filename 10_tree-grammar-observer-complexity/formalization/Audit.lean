@@ -136,3 +136,8 @@ import P10
 #print axioms P10.RTG.trim_refine_sample_plan
 #print axioms P10.RTG.refine_ruleCount_le
 #print axioms P10.RTG.characteristic_sample_bound
+#print axioms P10.RTG.states_le_ruleCount
+#print axioms P10.RTG.linear_characteristic
+#print axioms P10.RTG.linear_characteristic_cubic
+#print axioms P10.Conservative.behavioral_correct
+#print axioms P10.Conservative.conservative_identifies

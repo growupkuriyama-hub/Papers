@@ -139,6 +139,11 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.trim_refine_sample_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.refine_ruleCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.characteristic_sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.states_le_ruleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.linear_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.linear_characteristic_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Conservative.behavioral_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Conservative.conservative_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

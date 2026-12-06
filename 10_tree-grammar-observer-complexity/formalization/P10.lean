@@ -28,3 +28,5 @@ import P10.ExponentialLower
 import P10.Semilattice
 import P10.ReconFinite
 import P10.CharacteristicBound
+import P10.CharacteristicGroup
+import P10.Conservative
