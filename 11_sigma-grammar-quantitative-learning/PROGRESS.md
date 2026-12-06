@@ -31,6 +31,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
 
-## Round 2 start (2026-12-07 JST)
-- Verified Round 1 head `548a18541d771bcfcb2a8c2f8f2604ad56937ee6`, the parent of this checkpoint. Preserve original branch and main.
-- First audit the canonical lift and supported context functions, then seek a joint-sort deletion family. Round 1 statements are hypotheses until rederived. No manuscript changes in this checkpoint.
+## Round 2: first Phase A result
+- Previous verified checkpoint: aab3c212f56eeddf6c43b098b06f0a6c69121f49.
+- CHECKED-LOCAL: exact unary transfer identifies all contexts of sorts 0 and 1, including the empty 1-context. A fixed two-state observer admits polynomial RTG data and forces an exponential expanded positive tree for monadic simple CFTG presentations (same canonical lift); both targets have O(n) rules and O(n) thickness. Family adapted from 02-v3; new contribution must go beyond transfer alone. See research/round2/A1_UNARY_TRANSFER.md.
+- Next: independently rederive the parser and learning-bound bridge; probe a sharper construction / Phase B. TeX/PDF unchanged.

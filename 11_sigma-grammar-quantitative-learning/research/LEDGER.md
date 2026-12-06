@@ -31,3 +31,7 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | P9 | deletion: shortening survives on essential part (prop:deletion) | CHECKED-LOCAL | learning side not claimed |
 | Q1 | observers with NO bijective basic translation: P(h) and M_h^+ in LG => P(lift)? (q:cftg) | OPEN | necessity proved; case with a bijective translation settled by T7 |
 | Q2 | structural condition for lower-bound transfer | OPEN | |
+
+## Round 2
+
+| A1 | Unary transfer with empty context; same-observer positive evidence separation | CHECKED-LOCAL | 02-v3 family/parser; exact sort conditions and excluded-type grammar in research/round2/A1_UNARY_TRANSFER.md. |
