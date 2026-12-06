@@ -1,5 +1,9 @@
 # Update time: what the checked implementation model covers
 
+**Current status:** `P10.Reconstruction.updateTime_exact` verifies the proposition end to end for the deterministic word-RAM implementation using a bit trie. It takes ordinary trees, establishes exact grammar up to injective decoding of emitted state identifiers, and includes the linear compiler budget. The work model meters RAM operations, not native Lean runtime. Open-gap statements below describe earlier milestones only.
+
+## Historical milestones
+
 Proposition 4.3 has two logically separate claims. The rules bound is
 checked by a surjection from occurrence rows onto the reconstruction rules.
 The time argument is for an indexed implementation, not a procedure that

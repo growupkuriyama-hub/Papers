@@ -1,3 +1,9 @@
+# Checkpoint 55: Proposition 4.3 from ordinary trees to exact grammar
+
+Proposition 4.3 is complete end to end. The exact postorder layout was proved both ways: every emitted row agrees with its original tree position, and every stored parent patch comes from the exact numbered child slot. `updateTime_exact` combines total compilation, exact decoded starts and productions, the rule count, and the total word-RAM bound for a fixed coded signature and observer table. It uses the deterministic bit trie, not the manuscript proof’s literal balanced search tree, and is not a claim about native Lean runtime. Coverage is 31/31. Full build, four smoke scripts (nested, repeated and empty samples plus a deep repeated comb), and a 488-declaration axiom audit passed. Manuscripts and PDFs unchanged.
+
+## Earlier checkpoints (historical)
+
 # Checkpoint 54: total tree compiler and indexed materialization
 
 Every input forest (including empty and repeated samples) now successfully compiles to the indexed learner. Fresh-address intervals prove one parent patch per child; array patching stores exactly the raw links and preserves raw symbols and child lists. Linear compiler work is bounded in the same word-RAM model; a root-row theorem identifies immediate child addresses via prefix sums. In the reference position space, each child has the exact subtree and immediate context frame. The residual proof is pointwise identification of the executable emitted rows and links with that reference for every forest position, followed by the already established grammar theorem. Coverage remains 30/31; 463 audited declarations. Manuscripts and PDFs unchanged.

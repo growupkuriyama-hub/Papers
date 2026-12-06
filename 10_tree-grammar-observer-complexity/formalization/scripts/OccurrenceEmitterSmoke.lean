@@ -1,4 +1,4 @@
-import P10.OccurrenceEmitter
+import P10.UpdateTimeExact
 open P10 P10.Reconstruction
 
 abbrev testSignature : Signature := ⟨Fin 3, fun f => if f = 2 then 2 else 0⟩
@@ -27,3 +27,15 @@ def testEmpty := runTreeLearnerChecked (S := testSignature) Fin.val [] (fun _ _ 
 -- The checked constructor also rejects an invalid raw link stream.
 def duplicate := { testEmit with links := ⟨1,4,0⟩ :: testEmit.links }
 #guard (toCheckedFlat duplicate 7).isNone
+
+-- A very unbalanced sample, repeated as a second tree. This catches
+-- prefix-boundary, copied-parent and deep-context regressions.
+def comb : Nat → Term testSignature
+  | 0 => tip0
+  | n+1 => join tip1 (comb n)
+
+def combOut := runTreeLearnerChecked Fin.val [comb 30,comb 30] (fun f _ => f) 2 4
+#guard (combOut.map (fun o => o.rules.length)) == some 122
+#guard (combOut.map (fun o => o.starts.length)) == some 2
+#guard (combOut.map (fun o => o.starts[0]? == o.starts[1]?)) == some true
+#guard (combOut.map (fun o => o.classOfOccurrence.take 61 == o.classOfOccurrence.drop 61)) == some true
