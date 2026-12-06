@@ -13,3 +13,5 @@
 個別の AND 構成や可換冪等の場合の探索、旧稿の詳細な実験記録は旧版と研究ディレクトリに保存。3元19,683表の独立な文脈検算は [スクリプト](research/tcs-edit/paper10_verify_context_counts.js) と [ログ](research/tcs-edit/context-counts.log) を参照。
 
 ビルド：英語版はルートで `latexmk -pdf main.tex`、日本語版は `japanese/` で Noto Serif CJK JP を使い `latexmk -xelatex main_JP.tex`。
+
+投稿前の追補：[3元分類の再現手順・全演算表の証明書](research/three-element-certificates/README.md)。現行稿の関連研究・下界の適用範囲も日英両版で照合。AI利用開示は著者確認待ちの草稿です。
