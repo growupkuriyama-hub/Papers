@@ -64,3 +64,9 @@ import P10
 #print axioms P10.cancellationBound_iff_counts
 #print axioms P10.cancellationNumber_isGreatest
 #print axioms P10.RTG.typedThickness_finite_cancellation
+#print axioms P10.GroupTransform.comp
+#print axioms P10.GroupWord.value_act
+#print axioms P10.GroupWord.value_substitute
+#print axioms P10.GroupWord.count_substitute
+#print axioms P10.LinearContext.value_flatten
+#print axioms P10.LinearContext.flatten_linear

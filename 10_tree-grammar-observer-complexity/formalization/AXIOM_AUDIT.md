@@ -67,5 +67,11 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.cancellationBound_iff_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.cancellationNumber_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.typedThickness_finite_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.GroupTransform.comp' depends on axioms: [propext]
+'P10.GroupWord.value_act' depends on axioms: [propext, Quot.sound]
+'P10.GroupWord.value_substitute' depends on axioms: [propext, Quot.sound]
+'P10.GroupWord.count_substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearContext.value_flatten' depends on axioms: [propext, Quot.sound]
+'P10.LinearContext.flatten_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 

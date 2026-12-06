@@ -14,3 +14,4 @@ import P10.BigNodes
 import P10.Cuts
 import P10.Cancellation
 import P10.Thickness
+import P10.GroupWords
