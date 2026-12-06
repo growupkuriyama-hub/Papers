@@ -46,3 +46,5 @@ import P10.SemigroupDataDichotomy
 import P10.SwitchCheckerExample
 import P10.ConjunctionCertificate
 import P10.ThreeCorpus.AllLower
+import P10.CapPolynomial
+import P10.ThreeCatalogTheorems
