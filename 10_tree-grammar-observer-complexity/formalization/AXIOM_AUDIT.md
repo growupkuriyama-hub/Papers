@@ -190,6 +190,13 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Quasigroup4.cancellation_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.NullSemigroup2.linearAbelian' depends on axioms: [propext, Quot.sound]
 'P10.NullSemigroup2.no_nontrivial_cancellative_congruence' depends on axioms: [propext]
+'P10.exists_idempotent_positive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.two_idempotents_from_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.semigroup_long_products_mem_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.semigroupObserver_external_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.semigroupObserver_external_idempotent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.left_translation' depends on axioms: [propext, Classical.choice]
+'P10.ReesIdealChart.right_translation' depends on axioms: [propext, Classical.choice]
 ```
 
 
