@@ -22,7 +22,7 @@
 - `conj2.py`（二元 context 探索）、`ecert.py`（商・部分代数への再帰）、`exp_two_section3.py`（Σ_3 で P には一度も発火せず、E の 18582 に発火）。
 - `exp_ci_survey.py`：5 元 3000、6 元 1000 の無作為可換冪等表：全て二元 context（quasigroup は含まれず）。
 - `exp_ci_ext2.py` / `exp_ci_ext_sections.py`：Z3 の Steiner quasigroup の自分自身による 9 元拡大 20 個：κ_ϑ = ∞、混合列なし、
-  全て二元 context あり（E）。κ_D は 3 個で ∞ を確認（全 20 個の計算は `exp_ci_ext_kappaD.py` で実行中/結果は results）。
+  全て二元 context あり（E）。κ_D は最初の 3 個で ∞ を確認。全 20 個の計算（`exp_ci_ext_kappaD.py`）は 25 分以上かかったため中断し、論文では κ_ϑ のみ記載。
   9 元で完全分類器は平行移動モノイドが約 7 万元となりメモリ不足で停止（スクリプト削除）。
 
 ## 未解決
