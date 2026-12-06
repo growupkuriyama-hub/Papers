@@ -31,7 +31,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
 
-## Round 2: Phase A binary separation
-- Previous verified HEAD: 884a0c1e0c8de5a391ff87c5697a89906ed26f91.
-- CHECKED-LOCAL: guarded four-state observer makes spine-hole and side-hole maps disjoint. Over one fixed binary ranked alphabet, polynomial RTG evidence contrasts with one required exponential comb for thin monadic simple CFTGs. Ordinary subtree DAGs of that witness are also exponential (height); no SLP lower bound. See research/round2/A2_GUARDED_COMBS.md.
-- Next: self-contained parser proof, finite check of all context roles, manuscript integration and build. TeX/PDF unchanged here.
+## Round 2: Phase B three-state boundary
+- Previous verified HEAD: e25b0b48ffe3a75534cf8c7e2ed34228549aaf3a.
+- CHECKED-LOCAL: a rank-one minimal ideal or a common image gives bounded restricted cancellation when M_h^+ is in LG. Combined with the common-kernel case, this settles polynomial versus exponential typed thickness for **every observer with at most three states**, at all fixed parameter ranks. See research/round2/B4_SMALL_CARRIER.md.
+- Draft manuscript with prior advances built cleanly (26 pages). Next integrate the new boundary, verify finite algebra cases and push the synchronized PDF.
