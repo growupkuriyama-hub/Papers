@@ -1,3 +1,7 @@
+# Checkpoint 28: adjacent ideal layers
+
+An adjacent ideal layer is linearly abelian, hence sequentially abelian: after collapsing the lower ideal, every binary operation with an input from the distinguished class is constant, and each linear polynomial on the product of the specified classes is constant or a projection. The construction uses the actual quotient and proves that its pullback is exactly the upper ideal congruence. Coverage stays 20/31; the main semigroup theorem remains partial. 203 declarations audited.
+
 # Checkpoint 27: semigroup corners and actual Rees congruences
 
 Given Rees coordinates for K, every idempotent e in K has a group isomorphism onto the actual corner eSe, with explicit multiplicative and identity preservation. If e is outside K then eSe contains two distinct idempotents, so it is not isomorphic to a group. Thus (4)↔(5) of Theorem 5.12 is proved under the coordinate hypothesis. The ideal-collapse congruence and the same-outer-coordinate congruence have been constructed for the named semigroup observer, and the latter refines the former. Still open: construct coordinates for a finite minimal ideal (or explicitly import the representation theorem) and prove sequentiality for each factor of the chain. Coverage stays 20/31 full, with 200 audited declarations. Checkpoint 26 passed Actions run 47631370753 and merged in PR #204.
