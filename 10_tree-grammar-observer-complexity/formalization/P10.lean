@@ -19,3 +19,4 @@ import P10.WordCancellation
 import P10.GroupThickness
 import P10.RareFamily
 import P10.RareEvidence
+import P10.MacroGrammar

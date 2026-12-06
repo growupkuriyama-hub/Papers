@@ -19,3 +19,5 @@ Checkpoint 9: `GroupWords` implements compositional word flattening and exact la
 Checkpoint 10: Theorem 3.6 is complete. `GroupThickness` gives both thresholds and the precise inequality chain. Continue with `TwoHoles` and the rare-type construction, or characteristic-sample transport; do not redo the group proof.
 
 Checkpoint 11: `RareFamily` verifies semantics, unique rare tree and size recurrence. `RareEvidence` checks filtering and the evidence implication once class membership is established. Resume at explicit grammar compilation (template subtree states; disjoint root occurrences, role constraints, and size estimates), not at rarity itself.
+
+Author direction (2026-12-06): use the work branch for verified changes and merge passing batches to main by PR. Never state Lean verification in the English or Japanese article. Edit the article only for justified mathematical corrections, synchronizing both languages and PDFs. PR #192 merged checkpoint 11. `MacroGrammar` next needs the concrete rare templates and witnesses for its side conditions.

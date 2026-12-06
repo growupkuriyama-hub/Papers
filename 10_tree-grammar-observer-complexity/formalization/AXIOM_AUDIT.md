@@ -91,5 +91,12 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Rooted2.level_deleted_regular_substitutable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Rooted2.level_sample_contains_large_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Rooted2.level_lock_contains_large_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.MacroGrammar.compile_sound' depends on axioms: [propext, Quot.sound]
+'P10.MacroGrammar.compile_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.MacroGrammar.compile_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.MacroGrammar.decode_injective' depends on axioms: [propext, Quot.sound]
+'P10.MacroGrammar.compile_deterministic' depends on axioms: [propext, Quot.sound]
+'P10.MacroGrammar.compile_resetFree' depends on axioms: [propext, Quot.sound]
 ```
+
 

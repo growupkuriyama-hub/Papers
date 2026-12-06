@@ -1,6 +1,6 @@
-# Checkpoint 11: rare-tree semantics and conditional evidence bound
+# Checkpoint 12: generic compilation of finite template grammars
 
-Baseline remains `5c366398e93ac25307341dd1a99cc71b9bf3f903` (20 pages). Local `lake build` succeeds with Lean 4.19.0. 88 declarations have kernel and axiom audit output with only standard dependencies. The sharp finite-group proof 79ce2da passed [Actions run 10](https://github.com/growupkuriyama-hub/Papers/actions/runs/47625231929). This checkpoint has its own run.
+Baseline remains `5c366398e93ac25307341dd1a99cc71b9bf3f903` (20 pages). Local `lake build` succeeds with Lean 4.19.0. 94 declarations have kernel and axiom audit output with only standard dependencies. The sharp finite-group proof 79ce2da passed [Actions run 10](https://github.com/growupkuriyama-hub/Papers/actions/runs/47625231929). Checkpoint 11 passed Actions run 11 and was merged in PR #192. The new checkpoint starts its own run.
 
 - Lemma 2.2 is complete. Lemma 5.1 is complete via three declarations: the type-refinement product preserves regularity, the filter preserves typed substitutability, and a deleted-tree target must be ruled out by every qualifying sample/lock. The finite signature yields a countable term type and hence a text for every nonempty target. The witness assumption that the deleted tree was in L is explicit.
 - Lemma 5.2 is verified using a unique bottom-up state and a unique induced hole role. Its conclusion also holds without a productivity assumption (stronger); regularity is not needed for this individual lemma.
@@ -13,5 +13,7 @@ Baseline remains `5c366398e93ac25307341dd1a99cc71b9bf3f903` (20 pages). Local `l
 - Theorem 3.10 is proved with the exact bound, including the nullary case: finite κ_D implies τ ≤ T+(κ_D−1)μ(1+(r−1)T), with T=1+rθ. θ and τ are finite maxima of attained minima; μ is the actual count of realized pairs. `cancellationNumber_isGreatest` checks κ_D−1 is the maximum of the sensitive hole counts with 0 added. Hole labels are canonical disjoint indices; no weakening to one fixed choice of replacements.
 - Lemma 3.3 is verified: flattening preserves algebra evaluation for arbitrary child words, reversing factors under antihomomorphisms. When each operation uses each argument once, each indexed hole of the composed context occurs exactly once. The flattened list intersperses constants and unary transforms; consecutive constants multiply and a missing constant corresponds to the identity.
 - Theorem 3.6 is verified at the sharp threshold θ, not at the weaker 1+rθ. The noncommutative case uses |G|, the abelian case uses D(G); `linear_group_two_inequalities` also verifies the chain through the coarser bound in m and q. Equal numerical increments are handled by retaining their distinct hole labels; no values-based deduplication is used. The nullary case is explicit.
-- Next: compile the rare family into the prescribed RTG with O(n) rules and O(n) ordinary thickness, and prove the shape separation for the role lemma. The independent characteristic-sample transport can be developed from the verified typed-thickness bounds.
+- Generic macro compilation is verified: finite auxiliary template states give ordinary RTG rules without unit productions; language soundness/completeness, and transfer of determinism and reset freedom from syntactic separation, are proved. This is infrastructure, not a proof of the rare-family separation or size bounds.
+- Next: construct the specific rare-family templates and closed auxiliary set, then prove separation and linear size/thickness.
+
 

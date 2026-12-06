@@ -88,3 +88,9 @@ import P10
 #print axioms P10.Rooted2.level_deleted_regular_substitutable
 #print axioms P10.Rooted2.level_sample_contains_large_tree
 #print axioms P10.Rooted2.level_lock_contains_large_tree
+#print axioms P10.MacroGrammar.compile_sound
+#print axioms P10.MacroGrammar.compile_complete
+#print axioms P10.MacroGrammar.compile_regular
+#print axioms P10.MacroGrammar.decode_injective
+#print axioms P10.MacroGrammar.compile_deterministic
+#print axioms P10.MacroGrammar.compile_resetFree
