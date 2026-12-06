@@ -31,8 +31,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
 
-## Round 2: Phase B chain resolved
-- Previous verified HEAD: d158507ba33f537e1e0cdf18022f0d1a1f1a1d16.
-- CHECKED-LOCAL: all simultaneous rows of a chain cancel when M_h^+ is in LG, allowing identity on the alternative side. Combined with the existing non-LG lower bound this settles **all unary observers** for typed thickness; branching still needs power/antichain control.
-- CHECKED-LOCAL: for arbitrary arity, a common kernel of all positive translations gives bounded restricted cancellation via the bijective quotient. See research/round2/B2_LOCAL_GROUP_CHAINS.md.
-- Next: integrate these and the Phase A learner-independent lower bound, then run an independent finite test of the statements. TeX/PDF unchanged at this checkpoint.
+## Round 2: Phase A binary separation
+- Previous verified HEAD: 884a0c1e0c8de5a391ff87c5697a89906ed26f91.
+- CHECKED-LOCAL: guarded four-state observer makes spine-hole and side-hole maps disjoint. Over one fixed binary ranked alphabet, polynomial RTG evidence contrasts with one required exponential comb for thin monadic simple CFTGs. Ordinary subtree DAGs of that witness are also exponential (height); no SLP lower bound. See research/round2/A2_GUARDED_COMBS.md.
+- Next: self-contained parser proof, finite check of all context roles, manuscript integration and build. TeX/PDF unchanged here.
