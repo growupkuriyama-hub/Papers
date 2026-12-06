@@ -24,3 +24,7 @@ import P10
 #print axioms P10.RTG.unique_state
 #print axioms P10.RTG.hole_role
 #print axioms P10.RTG.role_lemma
+#print axioms P10.Rooted2.eval_fill
+#print axioms P10.TwoContext.fill_split
+#print axioms P10.TwoContext.eval_split
+#print axioms P10.TwoContext.relative_root

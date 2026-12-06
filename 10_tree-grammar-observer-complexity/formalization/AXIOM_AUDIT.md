@@ -27,4 +27,8 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.unique_state' depends on axioms: [Quot.sound]
 'P10.RTG.hole_role' depends on axioms: [propext, Quot.sound]
 'P10.RTG.role_lemma' depends on axioms: [propext, Quot.sound]
+'P10.Rooted2.eval_fill' depends on axioms: [propext, Quot.sound]
+'P10.TwoContext.fill_split' depends on axioms: [propext]
+'P10.TwoContext.eval_split' does not depend on any axioms
+'P10.TwoContext.relative_root' depends on axioms: [propext, Quot.sound]
 ```
