@@ -1,0 +1,1361 @@
+% !TeX program = xelatex
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=0.17}]{Noto Serif CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\newtheorem{problem}[theorem]{未解決問題}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{T_\Sigma}
+\newcommand{\D}{\mathrm D}
+\newcommand{\hole}{\square}
+\newcommand{\Sub}{\mathrm{Sub}}
+\newcommand{\size}[1]{|#1|}
+\newcommand{\nrm}[1]{\|#1\|}
+
+\title{有限代数による型付けの下での木文法\\多項式・指数の証拠量境界}
+\author{栗山 貴之}
+\date{2026年12月6日（日本語版）}
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\refname}{参考文献}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+有限代数による固定型付けのもとで、正規木言語を正例から学ぶ際に必要な証拠の大きさを調べる。各状態で最小の木の大きさを測る通常の厚さと、実現される状態・型の各対に代表木を求める型別厚さを区別する。順序付き積の単位元への消約により、線形群観測器では型別代表木を多項式で抑えられる。逐次アーベル合同の層と消約的な合同の層は、それぞれ多項式上界を保つ。この上界は、量的な再構成定理によって特徴標本に移る。一方、実現値の部分集合に相対的なものを含む二穴の連言文脈から、文法サイズと通常の厚さが線形であるにもかかわらず、クラスを学習する学習器の特徴標本またはロッキング列に指数サイズの木が必要な族を構成する。この多項式・指数の境界は、全射な2元観測器ではアフィン性、全要素を定数で名指す有限半群では局所群性によって厳密に特徴づけられる。また、全定数と一つの二項演算を持つ3元の場合を有限全列挙で分類する。木の大きさは、共有を用いず展開したノード数で数える。
+\end{abstract}
+
+\noindent\textbf{キーワード：} 正規木文法、文法推論、有限代数、特徴標本、極限同定
+
+\section{序論}
+正規木文法では、どの状態からも小さな木が得られる一方、ある特定の型をその状態で実現するには指数サイズの木が必要なことがある。ここで型とは、地の項から固定した有限代数への準同型による値である。この差が正例学習の証拠量にいつ現れ、どのような演算がその原因となるかを問う。
+
+各型の内部で代入可能な正規木言語を扱う。同じ型の二つの木がある一穴文脈で共に受理されるなら、受理されるいずれの文脈でも互いに代入できる。観測器は学習器に既知だが、目標文法は未知である。展開した木のノード数、特徴標本に含まれる総ノード数、ロッキング列中の最大の木を区別し、所属質問は用いない。ある提示における型別代表木の下界だけから学習の下界は従わない。後者には同じクラス内で区別しなければならない目標言語対を構成する。
+
+\paragraph{主結果}
+\begin{enumerate}
+\item 最小代表木の互いに祖先関係にないノードに対し、順序付き積が単位元となる置換を用いて、線形群観測器で多項式上界を得る（定理~\ref{thm:A}）。逐次アーベル合同の層と消約的な合同の層も多項式上界を保ち、準群観測器を含む（系~\ref{cor:mixed}）。定理~\ref{thm:charsample} によって特徴標本の総サイズに上界が移る。
+\item 二穴の連言文脈は、特徴標本とロッキング列に対する指数的障壁を与える（定理~\ref{thm:conj}）。単項記号を使わずに AND と XOR を分離する目標言語対も示す。一般の下界とブール演算のアフィン性から、全射な2元観測器を完全に分類できる（系~\ref{cor:general}）。
+\item 全要素を定数で名指す有限半群で多項式となるのは局所群に限る（定理~\ref{thm:semigroups}）。全定数と一つの二項演算を持つ3元の場合も計算機援用で完全に分類する（定理~\ref{prop:three}）。
+\end{enumerate}
+
+\section{準備}\label{sec:prelim}
+\paragraph{木と文脈}
+$\Sigma$ は有限階数付きアルファベット、$\Sigma_k$ は引数の数が $k$ の記号の集合、$\T$ は地の項（木）の集合とする。$\size t$ は $t$ のノード数であり、深さは根からの辺の数である。文脈とは $\Sigma\cup\{\hole\}$ 上の項で、零項記号 $\hole$ が一度だけ現れるものをいう。恒等文脈 $\hole$ も許す。$c[t]$ は穴を $t$ で置き換えた木、$\size c$ は穴を除いた文脈のノード数とし、$\size{c[t]}=\size c+\size t$ となる。$s$ 穴文脈は相異なる穴 $\hole_1,\dots,\hole_s$ をそれぞれ一つずつ持つ。各記号を一トークンとする前置符号化では、トークン数とノード数は等しい。
+
+\paragraph{有限観測器}
+有限 $\Sigma$ 代数 $\A$ の台集合を $A$、$q=\size A$ とし、$f\in\Sigma_k$ に対する演算を $f^{\A}:A^k\to A$ と書く。一意な準同型 $h:\T\to\A$ を観測器と呼ぶ。各文脈 $c$ は $h(c[t])=h_c(h(t))$ を満たす写像 $h_c:A\to A$ を誘導する。これは文脈の帰納法で従い、特に $h(t)=h(u)$ なら $h(c[t])=h(c[u])$ である。観測器は固定し、学習器に与える。
+
+\paragraph{正規木文法}
+正規木文法 $G=(N,\Sigma,R,S_0)$ の規則は $A\to f(A_1,\dots,A_k)$（$f\in\Sigma_k$、$k=0$ を許す）の形を持つ。開始記号は一つで単位規則を持たない。$L_G(A)$ は $A$ から生成される木の集合、$L(G)=L_G(S_0)$ とする。規則の子は互いに独立に導出する。$L_G(A)\ne\emptyset$ のとき $A$ を生成可能と呼び、すべての非終端記号が生成可能で開始記号から到達可能な文法を簡約済みと呼ぶ。$m=\size N$、$P=\size R$、規則の最大アリティを $r$、
+$\nrm G=\sum_{\rho\in R}(1+\mathrm{arity}(\rho))$ と書く。すべての非終端記号が生成可能なとき、
+\[
+\theta(G)=\max_{A\in N}\min_{t\in L_G(A)}\size t,\qquad
+\tau(G,h)=\max_{(A,p)\,\text{実現}}\min_{t\in L_G(A),\,h(t)=p}\size t
+\]
+と定義する。ここで $(A,p)$ が実現するとは、ある $t\in L_G(A)$ で $h(t)=p$ となることをいう。実現対の個数を $\mu(G,h)\le mq$ と書く。明らかに $\theta\le\tau$ である。
+
+\paragraph{型付き代入可能性}
+$L\subseteq\T$、$t\in\T$ に対し $\D_L(t)=\{c:c[t]\in L\}$ とおく。
+\begin{definition}
+任意の $t,u\in\T$ について、$h(t)=h(u)$ かつ
+$\D_L(t)\cap\D_L(u)\ne\emptyset$ なら $\D_L(t)=\D_L(u)$ となるとき、
+$L$ を $h$-代入可能と呼ぶ。そのクラスを $\C_h$、その正規言語部分を
+$\C_h^{\mathrm{reg}}$ とする。
+\end{definition}
+条件は特定の文法の非終端記号ではなくすべての地の木について量化する。
+$\D_L(t)$ が空でないための必要十分条件は、$t$ が $L$ のある木の部分木であることなので、それらだけ調べればよい。1元観測器では \cite{ClarkEyraud2007,Yoshinaka2015} による木の代入可能性に一致する。
+\begin{lemma}\label{lem:congruence}
+すべての $1\le j\le k$ について $\D_L(s_j)=\D_L(t_j)$ なら
+次が成り立つ。
+\[\D_L(f(s_1,\dots,s_k))=\D_L(f(t_1,\dots,t_k)).\]
+\end{lemma}
+\begin{proof}
+引数を一つずつ置き換える。任意の文脈 $c$ と位置 $j$ に対し、
+\[
+c[f(t_1,\dots,t_{j-1},s_j,s_{j+1},\dots,s_k)]\in L
+\iff
+c[f(t_1,\dots,t_{j-1},t_j,s_{j+1},\dots,s_k)]\in L.
+\]
+これは $\D_L(s_j)=\D_L(t_j)$ を文脈
+$c[f(t_1,\dots,t_{j-1},\hole,s_{j+1},\dots,s_k)]$ に適用すれば従う。
+\end{proof}
+
+\paragraph{学習モデル}
+集合駆動型の演算子 $\B$ は有限 $S\subseteq\T$ を正規木文法 $\B(S)$ に写す。複数の開始記号は許すが、規則を新しい開始記号に複写すれば高々2倍のサイズで一つにできる。有限 $K\subseteq L$ が $\B$ に対する $L$ の特徴標本であるとは、$K\subseteq S\subseteq L$ を満たすすべての有限 $S$ で $L(\B(S))=L$ となることである。総サイズ $\nrm K=\sum_{t\in K}\size t$ は、例の個数 $\#K$ と異なる。
+
+テキスト、TxtEx 同定、ロッキング列は \cite{Gold1967,BlumBlum1975} に従う。
+学習器 $M$ の $L$ に対するロッキング列とは、$M(\sigma)$ が $L$ の文法で、$L$ の要素からなる任意の有限列 $\gamma$ に対して
+$M(\sigma\gamma)=M(\sigma)$ となる有限列 $\sigma$（各要素が $L$ に属する）である。
+所属質問、負例、構文解析情報は与えない。
+
+\section{型別代表木}\label{sec:rep}
+
+\subsection{基本的な分離例}
+
+\begin{proposition}\label{prop:andxor}
+$\Sigma=\{a,b,f\}$ とし、$a,b$ は零項、$f$ は二項とする。文法 $G_n$ の規則を
+$A_0\to a\mid b$ および $A_i\to a\mid f(A_{i-1},A_{i-1})$ ($1\le i\le n$)
+とする。このとき $\theta(G_n)=1$ である。また $a\mapsto0,b\mapsto1$ とする
+$\{0,1\}$ 上の観測器について、$f^{\A}=\land$ なら $\tau(G_n,h)=2^{n+1}-1$、
+$f^{\A}=\oplus$ なら $\tau(G_n,h)=2n+1$ である。
+\end{proposition}
+\begin{proof}
+すべての $A_i$ が $a$ を導出する。$\land$ の場合、$A_i$ ($i\ge1$) から得られる
+型 $1$ の木は $a$ ではなく、$A_{i-1}$ から得た型 $1$ の木二つを子とする
+$f(t_1,t_2)$ でなければならない。帰納法により、そのような木は葉がすべて $b$ で
+高さ $i$ の完全二分木に限られ、サイズは $2^{i+1}-1$ である。
+$\oplus$ の場合、型 $1$ の木 $f(t_1,t_2)$ の子のうちちょうど一方が型 $1$ であり、
+他方には $a$ を使える。よって最小サイズは $s_0=1$、$s_i=s_{i-1}+2$ を満たす。
+型 $0$ は常に $a$ で実現できるので、実現可能な対全体で最大値を取ればよい。
+\end{proof}
+
+$n\ge1$ に対して $L(G_n)$ はいずれの観測器についても $h$-代入可能でない。
+$a$ と $f(a,a)$ はともに値 $0$ をもち文脈 $\hole$ を共有する。一方、$f$ を $n$ 回
+入れ子にした文脈 $c_n=f(\cdots f(f(\hole,b),a)\cdots,a)$ は
+$\D_{L(G_n)}(a)$ に属するが $\D_{L(G_n)}(f(a,a))$ には属さない。
+葉 $b$ によって穴が $A_0$ のレベルに強制されるからである。
+したがって第~\ref{sec:lower}節の下界では別の族を使う。
+
+\subsection{線形群観測器}
+
+\begin{definition}\label{def:linear}
+$\mathbb G$ を単位元 $1$ をもつ有限群とする。写像 $f:\mathbb G^k\to \mathbb G$ が
+\emph{線形語演算}であるとは、
+\[
+f(p_1,\dots,p_k)=a_0\,\psi_1(p_{\pi(1)})\,a_1\,\psi_2(p_{\pi(2)})\cdots
+\psi_k(p_{\pi(k)})\,a_k
+\]
+と書けることをいう。ここで $\pi$ は $\{1,\dots,k\}$ の置換、$a_0,\dots,a_k$ は
+$\mathbb G$ の元であり、各 $\psi_j$ は $\mathbb G$ の自己準同型か反自己準同型
+（$\psi(xy)=\psi(y)\psi(x)$）である。$\mathbb G$ 上の有限 $\Sigma$-代数で、
+全演算が線形語演算であるものを\emph{線形群観測器}と呼ぶ。
+$\mathbb G$ がアーベル群なら Davenport 定数 \cite{GeroldingerHalterKoch2006}
+$\kappa=\mathsf D(\mathbb G)$ とし、それ以外では $\kappa=\size{\mathbb G}$ とする。
+\end{definition}
+
+アーベル群を加法で書けば、線形語演算は $\varphi_j\in\mathrm{End}(\mathbb G)$
+によるアフィン写像 $b+\sum_j\varphi_j(p_j)$ にちょうど一致する。定数写像と射影も含む。
+常に $\kappa\le q$ である。
+
+\begin{lemma}\label{lem:word}
+線形群観測器に対する任意の $s$ 穴文脈 $C$ について、$\{1,\dots,s\}$ の置換
+$\sigma$、群の元 $g_0,\dots,g_s$、およびそれぞれ自己準同型か反自己準同型である
+写像 $\Psi_1,\dots,\Psi_s$ が存在し、すべての $t_1,\dots,t_s\in\T$ に対して
+\[
+h(C[t_1,\dots,t_s])=g_0\,\Psi_1(h(t_{\sigma(1)}))\,g_1\cdots
+\Psi_s(h(t_{\sigma(s)}))\,g_s
+\]
+が成り立つ。
+\end{lemma}
+\begin{proof}
+文脈 $C$ に関する帰納法による。$C=\hole_1$ なら $g_0=g_1=1$、
+$\Psi_1=\mathrm{id}$ とする。$C=f(C_1,\dots,C_k)$ とする。穴を含まない $C_j$ は
+基礎木なので値は定数である。各 $C_j$ に対する式を $f^{\A}$ の式に代入する。
+自己準同型は穴の順序を保ち、反自己準同型はその順序を逆にするが、どちらも表示した
+形式を保つ。これらの合成も二種類のどちらかである。各穴はただ一つの $C_j$ に現れ、
+$f^{\A}$ の各引数も一度しか現れないので、結果に各穴がちょうど一度現れる。
+\end{proof}
+
+\begin{lemma}\label{lem:conj}
+補題~\ref{lem:word} の形の
+$F(x_1,\dots,x_s)=g_0\Psi_1(x_{\sigma(1)})g_1\cdots\Psi_s(x_{\sigma(s)})g_s$
+について、$v_i,v'_i\in \mathbb G$ を固定する。$U\subseteq\{1,\dots,s\}$ に対して、
+$i\in U$ では $x_i=v'_i$、それ以外では $x_i=v_i$ とした値を $F_U$ とする。
+$P_j=g_0\Psi_1(v_{\sigma(1)})g_1\cdots\Psi_j(v_{\sigma(j)})$、
+$\delta_j=\Psi_j(v_{\sigma(j)})^{-1}\Psi_j(v'_{\sigma(j)})$、
+$\varepsilon_j=P_j\delta_jP_j^{-1}$ とおくと、
+\[
+F_U=\Bigl(\prod_{1\le j\le s,\ \sigma(j)\in U}\varepsilon_j\Bigr)\,F_\emptyset
+\]
+である。ただし積は $j$ の昇順で取る。
+\end{lemma}
+\begin{proof}
+$\sigma(j)\in U$ なら $y_j=\Psi_j(v_{\sigma(j)})\delta_j$、それ以外なら
+$y_j=\Psi_j(v_{\sigma(j)})$ とする。$F_U=g_0y_1g_1\cdots y_sg_s$ である。
+$E_j=\prod_{i\le j,\ \sigma(i)\in U}\varepsilon_i$、$P_0=g_0$ とおき、
+$g_0y_1g_1\cdots y_j=E_jP_j$ を $j$ に関する帰納法で示す。$j=0$ は自明である。
+右から $g_jy_{j+1}$ を掛ける。$\sigma(j+1)\notin U$ なら $E_jP_{j+1}$、
+そうでなければ
+$E_jP_{j+1}\delta_{j+1}=E_j(P_{j+1}\delta_{j+1}P_{j+1}^{-1})P_{j+1}
+=E_{j+1}P_{j+1}$ となる。最後に $g_s$ を掛ける。$U=\emptyset$ の場合は
+$F_\emptyset=P_sg_s$ である。
+\end{proof}
+
+\begin{lemma}\label{lem:zero}
+有限群 $\mathbb G$ 上の任意の列 $\varepsilon_1,\dots,\varepsilon_\ell$ は、
+$\ell\ge\size{\mathbb G}$ なら
+$\varepsilon_a\cdots\varepsilon_b=1$ となる連続区間 $1\le a\le b\le\ell$ をもつ。
+$\mathbb G$ がアーベル群で $\ell\ge\mathsf D(\mathbb G)$ なら、
+和が $0$ となる空でない部分列をもつ。
+\end{lemma}
+\begin{proof}
+$\ell+1>\size{\mathbb G}$ 個の接頭積 $\varepsilon_1\cdots\varepsilon_i$
+($0\le i\le\ell$) のうち二つは等しい。その添字を $i<i'$ とすれば
+$\varepsilon_{i+1}\cdots\varepsilon_{i'}=1$ である。
+アーベル群の場合の主張は $\mathsf D(\mathbb G)$ の定義である。
+\end{proof}
+
+\begin{theorem}\label{thm:A}
+$h$ を線形群観測器、$G$ を全非終端記号が生成可能な正規木文法とし、
+$\theta=\theta(G)$、$\mu=\mu(G,h)$、最大項数を $r$ とする。このとき
+\[
+\tau(G,h)\le\theta+(\kappa-1)\,\mu\,\bigl(1+(r-1)\theta\bigr)
+\le\theta+(q-1)\,mq\,(1+r\theta).
+\]
+\end{theorem}
+\begin{proof}
+実現可能な対 $(A,p)$、その型 $p$ をもつ最小サイズの木 $t\in L_G(A)$ とその導出を
+一つ固定する。節点 $v$ に対し、部分木を $t_v$、対応する非終端記号を $N(v)$ とする。
+$(N(v),h(t_v))$ は実現可能である。
+
+\emph{経路。} 真の祖先 $u$ と子孫 $v$ が
+$(N(u),h(t_u))=(N(v),h(t_v))$ を満たすとする。$u$ の文脈を $c$ とすれば、
+$t_u$ を $t_v$ に置き換え、導出も対応して置き換えることで、
+値 $h_c(h(t_v))=h_c(h(t_u))=p$ を保ちつつ $L_G(A)$ のさらに小さい木を得る。
+よって根から葉への経路は高々 $\mu$ 個の節点しかもたない。
+
+\emph{大節点。} $\size{t_v}>\theta$ を満たす $v$ を大節点と呼び、その集合を $B$ とする。
+大節点の祖先も大節点である。
+
+\emph{反鎖。} 大節点の反鎖 $U$ が $\size U\ge\kappa$ を満たすとする。各 $v\in U$
+について $\size{w_v}\le\theta<\size{t_v}$ となる $w_v\in L_G(N(v))$ を選ぶ。
+$U$ にある部分木を切り取った $\size U$ 穴文脈を $C$ とする。補題~\ref{lem:word}
+により $h$ による $C[\dots]$ の値は、基準 $h(t_v)$ と代替 $h(w_v)$ に対して
+補題~\ref{lem:conj} の形をもつ。補題~\ref{lem:zero} により、対応する
+$\varepsilon_j$ の積が $1$ となる空でない $U'\subseteq U$ が存在する。
+一般の場合は式中の連続ブロック、アーベル群の場合は和が $0$ の部分列を使う。
+補題~\ref{lem:conj} により、$v\in U'$ に限って $t_v$ を $w_v$ に置き換えても
+値 $p$ は保存される。各置換は $N(v)$ からの導出を保つので、結果は $L_G(A)$
+に属し、$t$ より真に小さい。矛盾であり、大節点の反鎖の大きさは $\kappa$ 未満である。
+
+\emph{計数。} $B=\emptyset$ なら $\size t\le\theta$ である。そうでなければ $B$ は
+根を含む根付き部分木で、その葉は反鎖なので高々 $\kappa-1$ 個である。$B$ の各節点は
+その根からいずれかの葉への経路上にあり、各経路は高々 $\mu$ 節点なので
+$\size B\le(\kappa-1)\mu$。$B$ の節点の子で $B$ に入らないものの個数は
+$\sum_{v\in B}\mathrm{arity}(v)-(\size B-1)\le(r-1)\size B+1$ であり、
+それぞれを根とする部分木のサイズは高々 $\theta$ である。したがって
+$\size t\le\size B+((r-1)\size B+1)\theta=\theta+\size B(1+(r-1)\theta)$。
+\end{proof}
+
+\begin{remark}\label{rem:A}
+加法的な $f^{\A}(p_1,\dots,p_k)=b_f+\sum_jp_j$ に関する初期版の証明では、正準導出に
+辞書式の同順位処理を用いていた。しかし閾値 $\size{t_v}>\theta$ によって置換は必ず
+サイズを真に減らすので、その処理は不要である。係数写像 $\psi_j$ は単射でなくてもよく、
+演算が引数順を保つ必要もない。なお $\A$ への仮定なしに経路長の評価だけを使うと
+標準的なポンピング評価 $\tau\le\sum_{i<\mu}r^i$ が得られる。
+\end{remark}
+
+巡回群と単項演算に限っても、$\mu$ への線形依存は取り除けない。
+
+\begin{proposition}\label{prop:tight}
+$q\ge2,m\ge1$、$\gcd(m,q)=1$ とする。$\Sigma=\{a,g\}$ で $a$ は零項、$g$ は単項とし、
+観測器 $h$ は $\mathbb Z_q$ に値を取り、$a\mapsto0$、$g^{\A}(p)=p+1$ とする。
+$G$ が非終端記号 $A_0,\dots,A_{m-1}$ と規則
+$A_0\to a$、$A_i\to g(A_{(i+1)\bmod m})$ ($0\le i<m$) をもつなら、
+$\theta(G)=m$ かつ $\mu(G,h)=\tau(G,h)=mq$ である。
+\end{proposition}
+\begin{proof}
+$L_G(A_i)=\{g^k(a):k\ge0,\ k\equiv-i\pmod m\}$ かつ $h(g^k(a))=k\bmod q$ である。
+非終端記号ごとの最小の $k$ の最大値は $m-1$（$m>1$ なら $i=1$）であるので
+$\theta=m$ を得る。中国剰余定理により、各 $(i,p)$ に対する
+$k\equiv-i\pmod m$ と $k\equiv p\pmod q$ は、法 $mq$ の剰余類を一つ定める。
+よって $mq$ 個の対はすべて実現され、$A_i$ からの型 $p$ の最小木のサイズは、
+対応する最小代表 $k_0\in[0,mq-1]$ に対して $k_0+1$ である。$k_0=mq-1$ を与える
+対も存在する。
+\end{proof}
+
+この族で $r=1$、$\mathsf D(\mathbb Z_q)=q$ なので、定理~\ref{thm:A} は
+$\tau\le m+(q-1)mq$ を与える。実際の値 $mq$ との比は高々 $q-1+1/q$ である。
+
+\subsection{型別代表長を多項式に抑える一般基準}
+\label{subsec:criteria}
+
+定理~\ref{thm:A} で群構造を使ったのは、大きな反鎖上の変更を相殺するためだけである。
+この性質と、費用の順位に基づく別の性質を取り出す。
+$D=\{h(t):\size t\ge2\}$ を、葉でない木が取る値の集合とする。
+
+\begin{definition}\label{def:kappaD}
+\emph{切替配置}とは、$s$ 穴文脈 $C$ ($s\ge1$) と対 $(p_i,p'_i)\in D^2$
+($1\le i\le s$) の組である。$U\subseteq\{1,\dots,s\}$ に対して、穴 $i$ を
+$i\in U$ なら値 $p'_i$ の木、それ以外なら値 $p_i$ の木で埋めたときの値を $C_U$ とする。
+空でないすべての $U$ について $C_U\ne C_\emptyset$ なら、その配置を\emph{完全敏感}
+という。\emph{相殺数} $\kappa_D(h)\in\mathbb N\cup\{\infty\}$ は、完全敏感な配置の
+穴数の上限に $1$ を足した値とする。そのような配置がなければ $1$ とする。
+\end{definition}
+
+\begin{theorem}[相殺基準]\label{thm:cancel}
+$\kappa_D(h)<\infty$ とする。全非終端記号が生成可能な任意の正規木文法 $G$ に対し、
+$T=1+r\theta(G)$ とおくと、
+\[
+\tau(G,h)\le T+(\kappa_D(h)-1)\,\mu\,\bigl(1+(r-1)T\bigr).
+\]
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:A} の証明で閾値 $\theta$ を $T$ に替え、$\size{t_v}>T$ なら
+$v$ を大節点とする。経路長の評価と計数はそのまま使える。大節点の反鎖 $U$ が
+$\size U\ge\kappa_D$ を満たすとする。$v$ に使われた規則を
+$N(v)\to g(Y_1,\dots,Y_k)$ とし、$w_j$ を $L_G(Y_j)$ の最小木として
+$w_v=g(w_1,\dots,w_k)$ とおく。すると $w_v\in L_G(N(v))$ かつ
+$\size{w_v}\le1+r\theta=T<\size{t_v}$ である。$t_v,w_v$ はどちらも葉ではないので
+値は $D$ に属する。ある $v$ で $h(w_v)=h(t_v)$ なら、その部分木だけの置換で
+値を保ったまま木を小さくできる。そうでなければ、$U$ に穴を開け、基準値
+$p_v=h(t_v)$ と代替値 $p'_v=h(w_v)$ を用いた配置は $\size U\ge\kappa_D$ 個の穴をもち、
+完全敏感ではない。よって空でない一組の置換で根の値を保てる。いずれも最小性に反する。
+\end{proof}
+
+線形群観測器では補題~\ref{lem:word}--\ref{lem:zero} により $\kappa_D\le\kappa$ なので、
+閾値の違いを除けば定理~\ref{thm:cancel} は定理~\ref{thm:A} を含む。
+一方、相殺は多項式上界の必要条件ではない。演算によっては、一つの子だけに
+費用の高い値を担わせ、残る子を安価な値にできる。
+
+\begin{proposition}[費用順位]\label{prop:ranking}
+$\rho:B\to\{0,\dots,K\}$ が次を満たすとする。任意の $g\in\Sigma_k$ ($k\ge1$) と
+$\vec q\in B^k$、$p=g^{\A}(\vec q)$ に対し、位置の集合 $J\subseteq\{1,\dots,k\}$ が
+\emph{同時に自由}、すなわち $J$ の外で $\vec q$ と一致する任意の $\vec q\,'$ について
+$g^{\A}(\vec q\,')=p$ であり、$j\notin J$ では $\rho(q_j)<\rho(p)$、ただし高々一か所で
+$\rho(q_j)=\rho(p)$ を許す。このとき全非終端記号が生成可能な任意の正規木文法 $G$ に対し、
+$M_{-1}=0$、$M_k=\mu(1+r\max(\theta,M_{k-1}))$ とおけば $\tau(G,h)\le M_K$ である。
+\end{proposition}
+\begin{proof}
+$d(A,p)$ を値 $p$ の $L_G(A)$ の木の最小サイズとし、実現される対すべてで
+$d(A,p)\le M_{\rho(p)}$ を $k=\rho(p)$ に関する帰納法で示す。
+最小木 $t$ の根の規則を $A\to g(Y_1,\dots,Y_l)$、各子の値を $\vec q$ とする。
+仮定に従い $J$ を取り、$J$ の位置の子を対応する非終端記号の最小木に、
+$J$ の外で $\rho(q_j)<k$ の子を値 $q_j$ の最小木に置き換える。
+同順位の例外 $j^*$ があればその子を保つ。根の値は $p$ である。
+例外があれば
+$d(A,p)\le1+(r-1)\max(\theta,M_{k-1})+d(Y_{j^*},q_{j^*})$
+となり、元の子は $t$ の真部分木なので $d(Y_{j^*},q_{j^*})<d(A,p)$ である。
+例外がないときは $d(A,p)\le1+r\max(\theta,M_{k-1})$ であり、葉の場合もこの上界を満たす。
+この操作を繰り返して得られる順位 $k$ の対の列では $d$ が真に減少し、長さは高々
+$\mu$ である。各段階の増分を $1+r\max(\theta,M_{k-1})$ で抑えれば結論を得る。
+\end{proof}
+
+二つの基準は組み合わせられる。任意の $g\in\Sigma_k$ ($k\ge1$) と $\vec q\in B^k$、
+$p=g^{\A}(\vec q)$ について、命題~\ref{prop:ranking} の意味で同時に自由な集合 $J$ があり、
+すべての $j\notin J$ で $\rho(q_j)\le\rho(p)$ となるとき、
+$\rho:B\to\{0,\dots,K\}$ を\emph{許容}といい、このような $J$ を $\vec q$ に対して
+\emph{有効}という。順位 $k$ に対し、穴と穴を含む節点の基準値がすべて順位 $k$ で、
+各節点で穴を含む子の位置が子の基準値に対し有効な $J$ の外にある、という条件を
+満たす完全敏感な切替配置を考える。その穴数の上限を $1$ 増やした数を $\kappa_k$ とする。
+
+\begin{proposition}[層別相殺]\label{prop:layered}
+$\rho$ が許容で各 $k$ について $\kappa_k<\infty$ なら、全非終端記号が生成可能な
+任意の正規木文法 $G$ について $\tau(G,h)\le M_K$ である。ただし
+$M_{-1}=0$、$T_k=1+r\max(\theta,M_{k-1})$、
+$M_k=T_k+(\kappa_k-1)\mu(1+(r-1)T_k)$ とする。
+\end{proposition}
+\begin{proof}
+$k=\rho(p)$ に関する帰納法による。値 $p$ をもつ $L_G(A)$ の最小木を $t$ とし、各節点で
+子の値に対し有効な $J$ を固定する。$J$ の子を対応する非終端記号の最小木に
+すべて替えても値は保存されるため、最小性により各子のサイズはすでに高々 $\theta$ である。
+$J$ の外で順位 $k$ 未満の子はその対の最小木で、帰納法によりサイズは高々 $M_{k-1}$
+である。したがって、サイズが $T_k$ より大きい部分木の根は順位 $k$ であり、親の
+$J$ の外に位置する。祖先にも同じ性質が成り立つ。こうした節点の $\kappa_k$ 個の反鎖と、
+定理~\ref{thm:cancel} の置換木 $w_v$（サイズは高々 $1+r\theta\le T_k$）から、
+$\kappa_k$ が数える種類の切替配置が得られる。残りは閾値 $T_k$ を使って
+定理~\ref{thm:cancel} と同様に進める。
+\end{proof}
+
+順位が一つだけなら定理~\ref{thm:cancel} に戻る。同順位で $J$ の外にある子が各節点で
+高々一つなら、配置には穴が一つしかなく $\kappa_k\le2$ である。これにより、
+やや異なる上界とともに命題~\ref{prop:ranking} が得られる。次の基準は商に関するものである。
+
+\begin{theorem}[合同基準]\label{thm:congruence}
+$\vartheta$ を $\A$ の全演算と両立する $B$ 上の同値関係とし、$h_\vartheta$ を $h$ と
+商写像の合成とする。対象となる全正規木文法 $G$ について
+$\tau(G,h_\vartheta)\le T_\vartheta(G)$ と仮定する。
+基準値 $p_i\in D$ と代替値 $p'_i\in B$ が $p'_i\mathrel{\vartheta}p_i$ を満たす
+完全敏感な切替配置について、穴数の上限を $1$ 増やした数を $\kappa_\vartheta$ とする。
+$\kappa_\vartheta<\infty$ なら $T=T_\vartheta(G)$ に対して
+\[
+\tau(G,h)\le T+(\kappa_\vartheta-1)\,\mu\,\bigl(1+(r-1)T\bigr).
+\]
+\end{theorem}
+\begin{proof}
+閾値 $T$ で定理~\ref{thm:cancel} の証明を用い、置換木だけを次のように選ぶ。
+大節点 $v$ の対 $(N(v),[h(t_v)]_\vartheta)$ は $h_\vartheta$ について実現可能なので、
+$h(w_v)\mathrel{\vartheta}h(t_v)$ かつ $\size{w_v}\le T<\size{t_v}$ を満たす
+$w_v\in L_G(N(v))$ がある。$h(w_v)=h(t_v)$ となる $v$ があれば単独で置き換える。
+なければ $\kappa_\vartheta$ 個の大節点の反鎖により $\kappa_\vartheta$ が数える種類の
+配置を得るが、これは完全敏感になれない。
+\end{proof}
+
+商に対する上界 $T_\vartheta$ は、前のいずれの基準から得てもよい。
+したがってこの定理は、冪零代数の議論と同様、合同の列に沿って反復適用できる。
+命題~\ref{prop:decide}(2) の対による抽象化では、葉と節点に制約を加えて
+$\kappa_k$ および $\kappa_\vartheta$ も計算できる。
+
+$\kappa_\vartheta$ が有限となる構造的な十分条件は交換子理論から得られる。
+$\A$ の\emph{線形多項式}とは、$\Sigma$、定数としての $B$ の元、および変数
+$x_1,\dots,x_s$ からなり、各変数がちょうど一度現れる項が定める写像 $B^s\to B$
+である。どの $s$ 穴文脈もそのような写像を誘導する。以下では、任意の線形多項式
+$\pi(\vec x,\vec y)$ と、成分ごとに $\vec a\mathrel\vartheta\vec b$、
+$\vec c\mathrel\vartheta\vec d$ を満たす組について
+\[
+\pi(\vec a,\vec c)=\pi(\vec a,\vec d)\ \Longrightarrow\
+\pi(\vec b,\vec c)=\pi(\vec b,\vec d)
+\]
+が成立する合同 $\vartheta$ を\emph{アーベル}という。これは交換子理論の項条件
+$C(\vartheta,\vartheta;0)$ \cite{FreeseMcKenzie1987,HobbyMcKenzie1988} を
+線形多項式に制限したものであり、通常の意味でアーベルな合同はこの条件を満たす。
+群には、より弱い順序付きの形が必要になる。任意の線形多項式 $\pi(x_1,\dots,x_n)$ と
+$\vartheta$ の類 $K_1,\dots,K_n$ に対して、変数をある順序（添字を付け直して
+$x_1,\dots,x_n$）に並べることができ、すべての $a\le b\le n$、
+$\vec a,\vec b\in K_1\times\dots\times K_a$、
+$\vec c,\vec d\in K_{a+1}\times\dots\times K_b$、
+$\vec e\in K_{b+1}\times\dots\times K_n$ について
+\[
+\pi(\vec a,\vec c,\vec e)=\pi(\vec a,\vec d,\vec e)\ \Longrightarrow\
+\pi(\vec b,\vec c,\vec e)=\pi(\vec b,\vec d,\vec e)
+\]
+が成立するとき、$\vartheta$ を\emph{逐次アーベル合同}という。
+アーベル合同は逐次アーベルである。$\vec e$ を固定パラメータとすれば、どの順序でもよい。
+合同の列 $0_B=\vartheta_0\subseteq\vartheta_1\subseteq\dots\subseteq\vartheta_\ell=1_B$
+が存在し、各 $i<\ell$ について $\vartheta_{i+1}/\vartheta_i$ が $\A/\vartheta_i$ の
+逐次アーベル合同であるとき、$\A$ を\emph{逐次可解}という。線形に限らずすべての
+多項式に関して各層がアーベルなら、その列は交換子理論の意味での可解性を示す
+（$\vartheta_i$ を法とする項条件は $\A/\vartheta_i$ の項条件であり、
+$[\vartheta_{i+1},\vartheta_{i+1}]\le\vartheta_i$ が導来列を抑える）。
+逆に可解代数の導来列はそのような列である。よって可解代数は逐次可解である。
+
+\begin{theorem}[アーベル層と群層]\label{thm:abelian}
+$\vartheta$ を $\A$ の逐次アーベル合同とし、各類の大きさは高々 $s$ とする。
+このとき $\kappa_\vartheta\le s$ である。したがって商観測器 $h_\vartheta$ が後述の性質
+$\mathrm P$ をもつなら $h$ も $\mathrm P$ をもち、上界は定理~\ref{thm:congruence}
+で $\kappa_\vartheta=s$ としたもので与えられる。
+\end{theorem}
+\begin{proof}
+完全敏感な切替配置 $C$ の穴を $n$ 個とし、基準値を $p_i$、代替値を
+$p'_i\mathrel\vartheta p_i$、$C$ の線形多項式を $\pi$、$p_i$ の類を $K_i$ とする。
+定義の順序で穴に番号を付け、$0\le j\le n$ について $v_j=C_{\{1,\dots,j\}}$ とおく。
+演算は $\vartheta$ と両立するので、すべての $v_j$ が $v_0$ の類に入る。
+$n\ge s$ ならある $a<b$ で $v_a=v_b$ となる。
+$\vec a=(p'_1,\dots,p'_a)$、$\vec b=(p_1,\dots,p_a)$、
+$\vec c=(p_{a+1},\dots,p_b)$、$\vec d=(p'_{a+1},\dots,p'_b)$、
+$\vec e=(p_{b+1},\dots,p_n)$ とおくと、
+$\pi(\vec a,\vec c,\vec e)=v_a=v_b=\pi(\vec a,\vec d,\vec e)$ である。
+よって $\pi(\vec b,\vec c,\vec e)=\pi(\vec b,\vec d,\vec e)$、すなわち
+$C_\emptyset=C_{\{a+1,\dots,b\}}$ となり、完全敏感性に反する。
+したがって $n\le s-1$ で $\kappa_\vartheta\le s$。後半は定理~\ref{thm:congruence}
+による。
+\end{proof}
+
+\begin{corollary}\label{cor:solvable}
+逐次可解な有限観測器、特に可解な有限観測器はすべて性質 $\mathrm P$ をもつ。
+合同列の長さが $\ell$、各層の類の大きさが高々 $s$ なら、$\tau(G,h)\le T_0$、
+ただし $T_\ell=\theta(G)$、$T_i=T_{i+1}+(s-1)\,mq\,(1+(r-1)T_{i+1})$ とする。
+よって固定した $\A$ に対し $r\ge1$ なら
+$\tau(G,h)=O\bigl((rmq\,s)^{\ell}(\theta(G)+1)\bigr)$ である。
+$r=0$ なら $\tau=\theta=1$ である。
+\end{corollary}
+\begin{proof}
+$i=\ell$ から $0$ へと帰納する。$\A/\vartheta_i$ の合同
+$\vartheta_{i+1}/\vartheta_i$ に定理~\ref{thm:abelian} を適用すると、商は
+$\A/\vartheta_{i+1}$ である。一元代数 $\A/\vartheta_\ell$ への観測器では
+$\tau=\theta$ であり、実現可能な対の数はどの段でも高々 $mq$ である。
+\end{proof}
+
+層には複数の種類がある。アーベル群上のアフィン観測器はアーベル（$1_B$ がアーベル）であり、
+系~\ref{cor:solvable} は定理~\ref{thm:A} のアーベル群の場合と同種の多項式上界を、
+Davenport 定数の代わりに $\kappa=q$ を使う別の形で与える。また後述の
+定理~\ref{thm:D} の多項式側も得られる。線形群観測器では $1_B$ は逐次アーベルだが、
+一般にはアーベルでない。より一般に、$B=Q\times\mathbb G$ で演算がすべて
+\[
+g\bigl((a_1,x_1),\dots,(a_k,x_k)\bigr)=\bigl(g^{\mathcal Q}(\vec a),\,
+W_{g,\vec a}(x_1,\dots,x_k)\bigr)
+\]
+と書けるとき、$\A$ を $Q$ 上の代数 $\mathcal Q$ の、有限群 $\mathbb G$ による
+\emph{群語拡大}と呼ぶ。各 $W_{g,\vec a}$ は $\mathbb G$ 上の線形語演算
+（定義~\ref{def:linear}）であり、定数、引数順、（反）自己準同型は $\vec a$ に依存してよい。
+$W_{g,\vec a}(\vec x)=\sum_jM_{g,j}(\vec a)x_j+c_g(\vec a)$ と書けるアーベル群による
+分裂拡大はその特別な場合である。
+
+\begin{lemma}\label{lem:groupword}
+群語拡大では $Q$ への射影の核 $\vartheta$ は逐次アーベルである。
+特に、任意の線形群観測器の $1_B$ は逐次アーベルである。
+\end{lemma}
+\begin{proof}
+線形多項式 $\pi(x_1,\dots,x_n)$ と類 $K_i=\{a_i\}\times\mathbb G$ を固定する。
+$K_1\times\dots\times K_n$ 上では $\pi$ の第一成分は定数であり、各節点で各引数の
+第一成分は固定される。そこで補題~\ref{lem:word} の帰納法を、それぞれの節点で
+固定した $\vec a$ に対応する語演算 $W_{g,\vec a}$ に適用する。第二成分は
+$g_0\Psi_1(x_{\sigma(1)})g_1\cdots\Psi_n(x_{\sigma(n)})g_n$ となる
+（$x_i$ は第 $i$ 引数の $\mathbb G$ 成分も表す）。
+置換 $\sigma$ に沿って変数を並べれば、$a\le b$ に対して値は
+$L(\vec x)\,M(\vec y)\,R(\vec z)$ と因数分解できる。ここで $\vec x$ は最初の
+$a$ 変数、$\vec y$ は次の $b-a$ 変数、$\vec z$ は残りで、$L,M,R$ は定数と
+対応する変数の $\Psi_j$ 像の積である。
+$L(\vec a)M(\vec c)R(\vec e)=L(\vec a)M(\vec d)R(\vec e)$ なら群で両側を消約し
+$M(\vec c)=M(\vec d)$ を得る。よって $\vec a$ を任意の $\vec b$ に置き換えても
+等式が成り立つ。線形群観測器は $Q$ が一元集合の場合である。
+\end{proof}
+
+したがって系~\ref{cor:solvable} はアーベル層と群語層を任意の順序で重ねた拡大に適用できる。
+例えば $\mathbb Z_2$ 上のアフィン観測器を交代群 $A_5$ で拡大し、語演算を商の値に
+依存させてもよい。$B$ 全体に群構造がある必要も、可解である必要もない。
+すでに $W(x,y)=xy$ とした直積には $A_5$ の積が商に現れるので、可解でない。
+$A_5$ 自身は逐次可解性が可解性より真に弱いことを示す。全定数をもつその積は線形群観測器だが、
+$A_5$ は単純なので合同は $0_B,1_B$ だけであり、$1_B$ はアーベルでない。実際、
+線形多項式 $\pi(x,y_1,y_2)=y_1xy_2$ に対し
+$\pi(1,1,1)=\pi(1,k,k^{-1})$ だが、可換でない $g,k$ について
+$\pi(g,1,1)\ne\pi(g,k,k^{-1})$ である。
+
+第三の層には項条件が不要である。$g\in\Sigma_k$、$c_i\in B$ として
+$p\mapsto g^{\A}(c_1,\dots,c_{j-1},p,c_{j+1},\dots,c_k)$ の形の写像を、
+$\A$ の\emph{基本平行移動}という。どの基本平行移動も各 $\vartheta$ 類上で単射であるとき、
+合同 $\vartheta$ は\emph{消約的}であるという。例えば任意の準群演算では $1_B$ が消約的である。
+より一般に $k$ 項準群や、各 $\psi_j$ が自己同型である線形語演算のように、すべての
+演算が各引数に関して単射なら同様である。
+
+\begin{theorem}[消約的な層]\label{thm:cancellative}
+$\vartheta$ を各類の大きさが高々 $s\ge2$ の消約的な合同とし、$r\ge2$ が項数の上界で
+あるとする。このとき $\kappa_\vartheta\le1+r^{s-2}$ である。
+特に、$\A$ の基本平行移動がすべて単射で $q\ge2$ なら
+$\kappa_D\le1+r^{q-2}$ であり、定理~\ref{thm:cancel} により $h$ は性質 $\mathrm P$ をもつ。
+一元の場合は $\kappa_D=1$ である。
+\end{theorem}
+\begin{proof}
+$C$ を $p'_i\mathrel\vartheta p_i$ を満たす完全敏感な切替配置とする。一つ以上の穴の
+上にある（穴自身も含む）節点 $v$ について、切替なしの値を $b_v$、$v$ 以下の穴の
+あらゆる切替で得られる値の集合を $X_v$ とする。
+$X_v\subseteq[b_v]_\vartheta$ なので $\size{X_v}\le s$ であり、穴では
+$\size{X_v}=2$ である。命題~\ref{prop:decide}(2) の証明で述べるように、根の完全敏感性に
+より、$v$ 以下の空でない切替で $v$ の値が $b_v$ になることはない。
+$v$ の子のうち一つの $w$ だけが穴を含む場合、$X_v$ は基本平行移動による $X_w$ の像で、
+消約性から $\size{X_v}=\size{X_w}$ である。$w_1,\dots,w_l$ ($l\ge2$) が穴を
+含む子とする。異なる子の切替は独立なので、残る引数を固定すれば
+$X_v=g^{\A}(X_{w_1},\dots,X_{w_l})$ である。$\size{X_v}=\size{X_{w_1}}$ と仮定し、
+$x_2\ne b_{w_2}$ となる $x_2\in X_{w_2}$ と、$t>2$ で $x_t=b_{w_t}$ を取る。
+$x\mapsto g^{\A}(x,x_2,\dots,x_l)$ は $b_{w_1}$ の類上で単射な基本平行移動なので、
+$X_{w_1}$ から $X_v\ni b_v$ への全射となる。そのため $w_2$ 以下で空でない切替を
+したにもかかわらず、適当な $x\in X_{w_1}$ を使うと $b_v$ が得られ、矛盾である。
+同じ議論から各 $t$ で $\size{X_v}>\size{X_{w_t}}$ である。
+よって根から穴への経路に沿って $\size{X_v}$ は増加せず、穴を含む子が二つ以上ある
+節点の直下では真に減少し、穴では $2$ になる。各経路にはそのような節点は高々
+$s-2$ 個で、各節点がもつ穴付きの子は高々 $r$ 個なので、穴数は高々 $r^{s-2}$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:mixed}
+合同列 $0_B=\vartheta_0\subseteq\dots\subseteq\vartheta_\ell=1_B$ が存在し、
+各 $\vartheta_{i+1}/\vartheta_i$ が $\A/\vartheta_i$ において逐次アーベルまたは
+消約的なら、$h$ は性質 $\mathrm P$ をもつ。
+\end{corollary}
+\begin{proof}
+系~\ref{cor:solvable} と同様に、層ごとに定理~\ref{thm:abelian} または
+定理~\ref{thm:cancellative} を使い、定理~\ref{thm:congruence} を適用する。
+\end{proof}
+
+消約的な層は可解性で尽くされない。4 元集合上の $576$ 個の準群演算のうち、全定数を
+加えた代数の $384$ 個は可解でないが、定理~\ref{thm:cancellative} により、すべて
+性質 $\mathrm P$ をもつ。したがってすでに4 元で $\mathrm P$ は可解性より真に弱い。
+これらの $384$ 個は逐次可解でもないため、系~\ref{cor:mixed} の二種類の層は独立である。
+
+\begin{example}\label{ex:quasigroup}
+$\{0,1,2,3\}$ 上の可換準群 $Q_4$ の各行を
+$(0,1,3,2)$、$(1,2,0,3)$、$(3,0,2,1)$、$(2,3,1,0)$ とする
+（行 $x$ は $x\cdot0,\dots,x\cdot3$ を並べたもの）。合同は $0_B,1_B$ のみである
+（非離散分割を直接検査すればよい）。線形多項式 $\pi(x,y,z,w)=(x\cdot y)\cdot(z\cdot w)$
+は $1_B$ が逐次アーベルでないことを示す。変数をどう並べても、最初の一つを $\vec x$、
+残る三つを $\vec y$ とする。$x$ を最初とすれば
+$\pi(0,0,0,0)=0=\pi(0,1,0,3)$ だが
+$\pi(1,0,0,0)=1\ne2=\pi(1,1,0,3)$ となる。$\pi$ は
+$x\leftrightarrow y$ および $(x,y)\leftrightarrow(z,w)$ に不変なので、
+どの変数を最初としても同様である。したがって $Q_4$ は逐次可解でない。
+一方 $1_B$ は消約的であり、$Q_4$ は $\kappa_D\le5$ で性質 $\mathrm P$ をもつ。
+逆向きの例として、すべての $p,q$ について $pq=0$ とする2 元零半群はアーベルだが、
+平行移動が定数なので消約的な層をもたない。
+\end{example}
+
+\subsection{2 元観測器の二分法}
+
+$\A$ が性質 $\mathrm P$ をもつとは、すべての非終端記号が生成可能な任意の
+正規木文法 $G$ について $\tau(G,h)\le p_{\A}(\nrm G,\theta(G))$ となる多項式
+$p_{\A}$ があることをいう。性質 $\mathrm E$ をもつとは、$\nrm{G_n}$ と
+$\theta(G_n)$ が $n$ の多項式で抑えられ、$\tau(G_n,h)\ge2^{n}$ となる文法 $G_n$ が
+存在することをいう。両性質は互いに排他的である。
+
+\begin{theorem}\label{thm:D}
+$\A$ を $h(\T)=A$ を満たす2 元 $\Sigma$-代数とし、$A$ と $\mathbb Z_2$ を同一視する。
+\begin{enumerate}
+\item $\A$ の演算がすべて $\mathbb Z_2$ 上でアフィンなら
+$\tau(G,h)\le\theta+\mu(1+(r-1)\theta)$ であり、特に $\A$ は $\mathrm P$ をもつ。
+\item そうでなければ、非終端記号数と規則数が $O(n)$ で
+$\theta(G_n)=O(1)$、$\tau(G_n,h)\ge2^n$ となる正規木文法 $G_n$ が存在する。
+定数は $\A$ だけに依存する。特に $\A$ は $\mathrm E$ をもつ。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) は $\mathsf D(\mathbb Z_2)=2$ として定理~\ref{thm:A} を適用する。
+アフィンかどうかはどの元を $0$ と呼ぶかには依存しない。
+
+(2) $h$ は全射なので、$h(\gamma_c)=c$ なる基礎項 $\gamma_0,\gamma_1$ がある。
+ブール関数がアフィンであることと、すべての二階差分 $\Delta_i\Delta_jf$ が零であることは
+同値である。非アフィンな $f^{\A}$ に対して $\Delta_i\Delta_jf^{\A}\ne0$ となる点と
+$i\ne j$ を選び、他の引数をその点の値に $\gamma_c$ を使って固定する。得られる2 変数
+関数は非アフィンである。8 個の非アフィンな2 変数ブール関数はちょうど
+$f(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$ であり、
+$x=\lnot\alpha$ かつ $y=\lnot\beta$ の場合に限り値 $\lnot\gamma$ を取る。
+
+$\alpha=\beta=\gamma$ の場合、$A_0\to\gamma_0\mid\gamma_1$、
+$A_i\to\gamma_\gamma\mid f(A_{i-1},A_{i-1})$ とする（固定引数と基礎項は補助非終端記号で
+実現する）。$A_i$ から値 $\lnot\gamma$ を得るには第二の選択を使い、両方の子が
+値 $\lnot\gamma$ をもつ必要がある。よって最小サイズ $s_i$ は $s_i\ge2s_{i-1}$ を満たす。
+
+それ以外の場合、$\alpha\ne\gamma$ なら $x\mapsto f(x,\gamma_{\lnot\beta})$ が、
+$\alpha=\gamma\ne\beta$ なら $x\mapsto f(\gamma_{\lnot\alpha},x)$ が $x\mapsto x\oplus1$
+となる。この否定用の仕掛けを必要に応じて $f$ の入力と出力に合成し、両引数の値が
+$1$ の場合に限り値 $1$ となる定数サイズの2 穴文脈 $\Gamma$ を得る。
+$A_0\to\gamma_0\mid\gamma_1$ および
+$A_i\to\gamma_0\mid\Gamma(A_{i-1},A_{i-1})$ とし、$\Gamma$ の内側の節点に
+補助非終端記号を使う。ここでも値 $1$ の最小木のサイズは各 $i$ で少なくとも倍になる。
+
+いずれの場合も、各レベルで追加する非終端記号と規則は定数個である。一つ下のレベルで
+$\gamma_0$ または $\gamma_\gamma$ を用いれば、各非終端記号が定数サイズの木を導出する。
+単位規則は使わない。選択肢 $A_i\to\gamma_c$ は $\gamma_c$ の根の規則を複製して書く。
+\end{proof}
+
+定理~\ref{thm:D} が扱うのは代表長である。第~\ref{sec:lower}節では、
+特徴データへの移送を示す。
+
+\section{分布に基づく再構成と特徴データ}
+\label{sec:learn}
+
+\begin{definition}[作用素 $\B_h$]\label{def:learner}
+有限集合 $S\subseteq\T$ に対し、$\Sub(S)$ を $S$ の木の部分木全体とする。
+$t,u\in\Sub(S)$ について、$h(t)=h(u)$ かつ $c[t],c[u]\in S$ となる文脈 $c$ があれば
+$t\sim u$ とし、$\Sub(S)$ 上の $\sim$ の反射推移閉包を $\equiv$ とする。
+$\B_h(S)$ の非終端記号は $\equiv$-類である。各 $t=f(t_1,\dots,t_k)\in\Sub(S)$ に
+規則 $[t]\to f([t_1],\dots,[t_k])$ を置き、開始記号を $\{[t]:t\in S\}$ とする。
+$\B_h(\emptyset)$ が生成する言語は $\emptyset$ とする。
+\end{definition}
+
+$\B_h$ は $S$ と固定された観測器だけに依存する。
+
+\begin{theorem}[健全性と単調性]\label{thm:sound}
+$L\in\C_h$ とする。
+(1) 有限な $S\subseteq L$ について $L(\B_h(S))\subseteq L$ である。
+(2) $S\subseteq S'$ なら $L(\B_h(S))\subseteq L(\B_h(S'))$ である。
+\end{theorem}
+\begin{proof}
+(1) $t\sim u$ なら共通文脈 $c\in\D_L(t)\cap\D_L(u)$ があり、$h(t)=h(u)$ なので
+$\D_L(t)=\D_L(u)$ である。よって同じ $\equiv$-類の元は分布が一致する。
+類 $X$ から導出される任意の木 $s$ と $X$ の任意の元 $t$ について
+$\D_L(s)=\D_L(t)$ となることを、導出に関する帰納法で示す。根の規則
+$X\to f(X_1,\dots,X_k)$ は、$t_j\in X_j$ とするある
+$t=f(t_1,\dots,t_k)\in X$ から得られたものである。$X_j$ から導出された
+部分木 $s_j$ について帰納法から $\D_L(s_j)=\D_L(t_j)$ であり、
+補題~\ref{lem:congruence} により $\D_L(s)=\D_L(t)$ である。
+開始類には $t_0\in S\subseteq L$ が含まれるので $\hole\in\D_L(t_0)=\D_L(s)$、
+すなわち $s\in L$ である。
+
+(2) $\Sub(S)\subseteq\Sub(S')$、$\sim_S\subseteq\sim_{S'}$ なので
+$[t]_S\mapsto[t]_{S'}$ は矛盾なく定まる。この写像は規則を規則に、開始記号を
+開始記号に移すので、導出を導出に移す。
+\end{proof}
+
+\begin{proposition}[更新時間]\label{prop:time}
+表で与えられた観測器を固定する。$n_S=\sum_{t\in S}\size t$ とすると、空でない
+標本に対し $\B_h(S)$ は時間 $O((r+1)n_S\log(n_S+2))$ で計算でき、
+規則数は高々 $n_S$ である。空標本は定数時間で処理する。
+\end{proposition}
+\begin{proof}
+相異なる部分木にボトムアップで識別子を与える。各節点のラベルと子の識別子をキーとし、
+平衡探索木で厳密に比較する。次いで各節点の出現が定める文脈に、トップダウンで
+識別子を与える。根には $\hole$ を与え、ラベル $f$ の節点の第 $j$ 子には、親の文脈の
+識別子、$f$、$j$、および他の子の識別子からなるキーを用いる。穴の深さが正の文脈は
+親の文脈と一層とに一意に分解されるので、二つの出現が同じ文脈をもつこととその文脈の
+識別子が等しいことは、穴の深さに関する帰納法で同値である。$h$ の値は表引きで
+ボトムアップに求める。各（文脈の識別子、値）の組ごとに、そこに現れる部分木の
+識別子を union--find で併合する。出現は $n_S$ 個、キーの長さは $O(r+1)$ である。
+\end{proof}
+
+$G$ を全非終端記号が生成可能な $L$ の正規木文法とする。$G$ の
+\emph{型付き細分化} $G\times h$ は非終端記号 $(A,p)$ をもち、$G$ の各規則
+$A\to f(A_1,\dots,A_k)$ に対して $f^{\A}(p_1,\dots,p_k)=p$ なら
+$(A,p)\to f((A_1,p_1),\dots,(A_k,p_k))$ を置く。開始記号は $(S_0,p)$ である。
+帰納法により $L_{G\times h}((A,p))=L_G(A)\cap h^{-1}(p)$ となる。
+開始記号から到達可能で実現可能な対だけを残した文法を $G^h$ とし、状態数を $N$、
+規則数を $P'$ とする。このとき
+$N\le\mu\le mq$、$P'\le\sum_\rho q^{\mathrm{arity}(\rho)}\le Pq^r$、
+かつ $L(G^h)=L$ である。実際、$t\in L$ の導出で各部分木にその値を注記すれば、
+実現可能かつ到達可能な状態だけを使う $G\times h$ の導出が得られる。
+
+各状態 $x$ について $L_{G^h}(x)$ の最小木 $\rho_x$ を固定する。
+$\size{\rho_x}\le\tau(G,h)$ である。ある開始状態 $z$ から $x$ への最短状態列を
+$z=x_0,x_1,\dots,x_\ell=x$ とする。各 $x_{i+1}$ は左辺 $x_i$ のある規則の子であり、
+$\ell\le N-1$ である。この列に沿って兄弟をそれぞれの代表木で埋めると、
+$\size{c_x}\le\ell(1+(r-1)\tau)$ かつすべての $s\in L_{G^h}(x)$ に対して
+$c_x[s]\in L$ を満たす文脈 $c_x$ が得られる。開始状態なら $c_x=\hole$ とする。
+\[
+K(G,h)=\{c_x[\rho_x]:x\}\cup
+\{c_x[f(\rho_{x_1},\dots,\rho_{x_k})]: x\to f(x_1,\dots,x_k)\text{ は }G^h\text{ の規則}\}
+\]
+と定める。
+
+\begin{theorem}[特徴標本]\label{thm:charsample}
+$L\in\C_h^{\mathrm{reg}}$ とし、$G$ を全非終端記号が生成可能な $L$ の任意の
+正規木文法とする。このとき $K=K(G,h)$ は $\B_h$ と $L$ に対する特徴標本であり、
+$\#K\le N+P'$、かつ
+\[
+\nrm K\le(N+P')\,N\,(1+r\tau)\le(mq+Pq^r)\,mq\,(1+r\tau),
+\qquad \tau=\tau(G,h)
+\]
+である。
+\end{theorem}
+\begin{proof}
+構成から $K\subseteq L$ である。$K\subseteq S\subseteq L$ とすると、
+定理~\ref{thm:sound} により $L(\B_h(K))\subseteq L(\B_h(S))\subseteq L$ なので、
+$L\subseteq L(\B_h(K))$ を示せば足りる。$\phi(x)=[\rho_x]$ とする。
+$\rho_x$ は $c_x[\rho_x]\in K$ の部分木なので、$\phi(x)$ は $\B_h(K)$ の類である。
+$G^h$ の規則 $x\to f(x_1,\dots,x_k)$ を取り、$x=(A,p)$、$x_j=(A_j,p_j)$ とする。
+$s=f(\rho_{x_1},\dots,\rho_{x_k})$ は $\Sub(K)$ に属し、
+$c_x[s]$ と $c_x[\rho_x]$ はともに $K$ に属する。また
+$h(s)=f^{\A}(p_1,\dots,p_k)=p=h(\rho_x)$ なので $s\sim\rho_x$ であり、
+$\B_h(K)$ は規則 $[s]=\phi(x)\to f(\phi(x_1),\dots,\phi(x_k))$ を含む。
+$x$ が開始状態なら $\rho_x=c_x[\rho_x]\in K$ のため $\phi(x)$ は開始記号である。
+よって $\phi$ は $G^h$ の導出を $\B_h(K)$ の導出に移し、
+$L=L(G^h)\subseteq L(\B_h(K))$ が得られる。$K$ の各元のサイズは高々
+$(N-1)(1+(r-1)\tau)+1+r\tau\le N(1+r\tau)$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:linear}
+$h$ が線形群観測器なら、$L\in\C_h^{\mathrm{reg}}$ と全非終端記号が生成可能な
+任意の $L$ の正規木文法 $G$ に対して、$\B_h$ の特徴標本で
+$\nrm K\le(\mu+Pq^r)\,\mu\,\bigl(1+r\theta+r(\kappa-1)\mu(1+(r-1)\theta)\bigr)$
+を満たすものがある。$\Sigma,h$ を固定するとこれは
+$O(\nrm G^3(\theta(G)+1))$ である。
+\end{corollary}
+\begin{proof}
+$N\le\mu\le mq$、$m,P\le\nrm G$ を用いて定理~\ref{thm:A} と定理~\ref{thm:charsample}
+を組み合わせる。
+\end{proof}
+
+\begin{remark}\label{rem:limit}
+正例テキストの既出データ集合に $\B_h$ を適用すると、ある段階以後は常に
+$L$ の文法が得られる（振る舞いの意味で正しい同定）。新しいデータが仮説から生成できる
+限り仮説を維持する保守的変種は $\C_h^{\mathrm{reg}}$ を TxtEx 同定する。
+仮説は常に健全である。無限回更新するなら、いずれ $K$ を含む既出データ集合上で更新し、
+仮説は $L$ を生成して以後変化しない。仮説 $H$ で更新が止まるなら
+$L(H)\subseteq L$ であり、$L\setminus L(H)$ に属する元はその後に現れない。
+止まった段階までの観測データは、その仮説を作ったときに生成されるので、
+テキストで各元が現れることから $L(H)=L$ となる。
+$K$ のサイズは目標言語の提示に関する量であり、作用素に $G$ は与えられない。
+\end{remark}
+
+
+\section{学習器の選択によらない指数下界}\label{sec:lower}
+
+\begin{lemma}[目標言語対による下界]\label{thm:C}
+\(L^-=L\setminus\{b\}\ne\emptyset\) とする。\(L,L^-\) の両方で特徴標本を
+持つ任意の集合駆動型演算子について、\(L\) の特徴標本は \(b\) を含む。
+また、\(L,L^-\) をともに TxtEx 同定する任意の学習器について、\(L\) の
+ロッキング列は \(b\) を含む。
+\end{lemma}
+\begin{proof}
+\(L\) の特徴標本 \(K\) が \(b\) を含まなければ、\(L^-\) の特徴標本 \(K^-\)
+と合わせた有限集合 \(K\cup K^-\) は両言語の部分集合である。同じ入力から
+異なる二つの言語を再構成しなければならず、矛盾する。次に、\(L\) の
+ロッキング列 \(\sigma\) が \(b\) を含まないとする。\(\sigma\) に \(L^-\)
+の任意のテキストを続ければ \(L^-\) のテキストになるので、出力は
+\(L^-\) の文法に収束するはずである。しかし \(L^-\subseteq L\) なので、
+ロッキングの定義から出力は \(L\) の文法に固定される。
+\end{proof}
+
+なお、\(L\in\C_h\) なら任意の値集合 \(F\) に対して
+\(L\cap h^{-1}(F)\in\C_h\) である。実際、フィルタ後の分布は
+\(\D_L(t)\) のうち \(h_c(h(t))\in F\) を満たす文脈 \(c\) だけを集めた
+ものであり、フィルタの判定は \(h(t)\) だけに依存する。正規性も、
+\(h^{-1}(F)\) が正規であるため保存される。
+
+\begin{lemma}[役割補題]\label{lem:role}
+すべての非終端記号が生成可能な正規木文法 \(G\) が次を満たすとする。
+\begin{itemize}
+\item[(D)] 異なる左辺を持つ規則は右辺が異なる。
+\item[(R)] 左辺と根記号が同じ二つの異なる規則は、少なくとも二つの引数位置で
+子の非終端記号が異なる。
+\end{itemize}
+このとき \(L(G)\) は観測器を用いなくても代入可能であり、したがって
+任意の \(h\) に関して \(h\)-代入可能である。
+\end{lemma}
+\begin{proof}
+木 \(t\) の構造について帰納すると、\(t\) を生成する非終端記号は
+高々一つである。実際、子を生成する非終端記号が一意なら、規則の
+右辺が決まり、(D) によって左辺も決まる。この非終端記号を
+\(\nu(t)\) と書く（存在する場合）。
+
+非終端記号 \(Z\) と文脈 \(c\) について、ある \(t_0\) が
+\(c[t_0]\in L_G(Z)\) を満たすなら、ある非終端記号 \(X_Z(c)\) が存在し、
+\(c[s]\in L_G(Z)\iff s\in L_G(X_Z(c))\) がすべての \(s\) について
+成立する。穴の深さで帰納する。\(c=\hole\) なら \(X_Z(c)=Z\) でよい。
+それ以外では根の穴側の子位置を \(j\) とする。他の子は地の木なので
+その非終端記号は \(\nu\) によって決まり、(R) によってこれらの指定に
+合う \(Z\) の根規則は高々一つである。\(t_0\) により存在も分かる。
+その規則の第 \(j\) 子に、穴の深さを一つ減らした文脈で帰納法を適用する。
+
+よって、開始記号 \(S_0\) のもとで有効な文脈 \(c\) が受理する木の
+役割は \(X_{S_0}(c)\) に限られる。同じ文脈を共有する二木は同じ役割を
+持ち、その後はすべての文脈で同じ受理判定を受ける。
+\end{proof}
+
+(D) は決定性、(R) は同じ終域状態を持つ二遷移が一つの引数だけでは
+異ならないことを意味する。これは単一の最終状態を持つ
+ゼロ可逆木オートマトンの条件であり、役割補題自体を新規性とはしない
+\cite{Sakakibara1992,LopezSempereGarcia2004}。
+
+\begin{remark}\label{rem:reversible}
+ボトムアップ木オートマトンとして読むと、(D) は決定性、(R) は一つの引数状態だけの変更が遷移先に反映されることを表す。受理状態を一つに限ったこの形は Sakakibara の零可逆木オートマトンであり、推論については \cite{LopezSempereGarcia2004} も参照されたい。ここで新しいのは可逆性条件自体ではなく、固定観測器から見て希少な値を持つ、薄くコンパクトな目標言語を構成するために用いる点である。
+\end{remark}
+
+\subsection{連言文脈による一般下界}\label{subsec:conj}
+
+\(B=h(\T)\) を実現値の集合とする。2穴文脈 \(\Gamma\) は、
+それぞれ一度だけ現れる二つの穴を持つ項であり、
+誘導写像 \(h_\Gamma:B^2\to B\) を持つ。
+
+\begin{definition}\label{def:conj}
+\(S\subseteq B\)、\(\emptyset\ne R\subsetneq S\) とする。
+\(h_\Gamma(S^2)\subseteq S\) であり、すべての \(p,q\in S\) について
+\[
+ h_\Gamma(p,q)\in R \iff p\in R\ \text{かつ}\ q\in R
+\]
+ならば、\((\Gamma,R)\) を \(S\) に相対的な\emph{連言文脈}という。
+\(S=B\) なら\emph{絶対的}と呼ぶ。二つの穴が根の異なる子の下に
+あるとき、その文脈は\emph{根付き}であるという。
+\end{definition}
+
+\begin{theorem}\label{thm:conj}
+\(h\) に相対的な連言文脈（絶対的な場合を含む）があれば、定数 \(c\)
+が存在し、各 \(n\ge1\) に対して高々 \(cn+c\) 個の規則を持つ
+正規木文法 \(G_n\) がある。これは
+\(\theta(G_n)\le c(n+1)\)、\(\tau(G_n,h)\ge 2^n\) を満たし、
+\(L(G_n)\in\C_h^{\mathrm{reg}}\) である。さらに
+\(\C_h^{\mathrm{reg}}\) 全体で特徴標本を持つ任意の集合駆動型演算子の
+\(L(G_n)\) に対する特徴標本、および同クラスを TxtEx 同定する任意の
+学習器の \(L(G_n)\) に対するロッキング列は、少なくとも \(2^n\) 個の
+ノードを持つ木を含む。
+\end{theorem}
+\begin{proof}
+\emph{根への移送。}
+穴の最小共通祖先で \(\Gamma[u,v]=c[A[u,v]]\) と分解する。\(c\) は
+1穴文脈、\(A\) は根付きの2穴文脈である。有限値集合
+\[
+ S'=h_A(S^2),\qquad R'=S'\cap h_c^{-1}(R)
+\]
+を取ると、元の閉性から \(h_c(S')\subseteq S\) である。
+\(\Delta(u,v)=A[c[u],c[v]]\) とおく。\(h(u),h(v)\in S'\) なら
+\(h(\Delta(u,v))\in S'\) であり、
+\[
+ h(\Delta(u,v))\in R'
+ \iff h_\Gamma(h_c(h(u)),h_c(h(v)))\in R
+ \iff h(u),h(v)\in R'.
+\]
+\(r\in R\)、\(s\in S\setminus R\) を取れば、\(h_A(r,r)\in R'\)、
+\(h_A(s,s)\notin R'\) なので \(R'\) は非自明である。よって以後は
+根付きの \(\Delta\) と \(S',R'\) を用いる。
+
+\emph{ガジェット。}
+\(h(\rho)\in R'\)、\(h(\kappa)\in S'\setminus R'\) となる地の木
+\(\rho,\kappa\) を固定する。\(\Pi(u)=\Delta(\rho,\Delta(u,\kappa))\)
+とおけば、\(h(u)\in S'\) に対して \(h(\Pi(u))\in S'\setminus R'\)
+である。\(\beta_0=\rho\)、\(\beta_{j+1}=\Delta(\beta_j,\beta_j)\) と
+すると、値は常に \(R'\) に入り、高さは各段階で増える。そこで
+\(\Delta\) と \(\Pi\) のすべての固定された地の部分項よりも
+\(\beta_J\) が高くなるように \(J\) を固定する。
+
+\emph{文法。}
+\(A_0=\beta_J\) とし、形式変数 \(A_1,\ldots,A_{n-1}\) を用いて
+各レベル \(m=1,\ldots,n\) に二つの根テンプレート
+\[
+ T_m^\Gamma=\Delta(A_{m-1},A_{m-1}),\qquad
+ T_m^\Pi=\Pi(A_{m-1})
+\]
+を用意する。ここで \(m=1\) の \(A_0\) は地の項として扱う。
+これらのテンプレートおよび \(\beta_J\) の部分項から、変数と根
+テンプレート自体を除いた集合を \(Q\) とする。\(s\in Q\) ごとに
+非終端記号 \(K_s\) を設け、\(s=g(s_1,\ldots,s_\ell)\) に対して
+\(K_s\to g(\widehat{s_1},\ldots,\widehat{s_\ell})\) を入れる。
+ここで \(\widehat{s_i}\) は、変数 \(A_j\) なら非終端記号 \(A_j\)、
+それ以外なら \(K_{s_i}\) である。特に \(\beta_J\) には
+\(K_{\beta_J}\) を対応させる。各 \(A_m\) には二つの根テンプレート
+の根から同様に作る二規則を入れ、\(A_n\) を開始記号とする。
+
+この定義で除外した根テンプレートが他の根テンプレートの真部分項
+に現れないことを確認する。まず同じレベルでは、\(\Delta\) の穴の
+深さを \(d_x,d_y>0\) とすると、\(T_m^\Gamma\) の \(A_{m-1}\) の
+出現は深さ \(d_x,d_y\) に2個あり、\(T_m^\Pi\) の出現は
+深さ \(d_x+d_y\) に1個だけある。前者から後者への包含は出現個数で、
+後者から前者への包含は深さで不可能である。異なる正の変数添字の
+レベルでは出現する変数が異なる。レベル1では、固定された地の
+部分項に高さの大きい \(\beta_J\) は現れず、\(\beta_J\) が自分自身の
+真部分項になることもないので、同じ個数・深さの議論が通る。
+レベル1のテンプレートは \(\beta_J\) より高いため、変数を使う他の
+レベルの固定された地の部分項にも、\(\beta_J\) の部分項にも現れない。
+以上からすべての \(\widehat{s_i}\) が定義されている。
+
+部分項から記号への対応が単射なので、異なる根項には異なる右辺が
+対応し (D) を得る。二規則を持つのは \(A_m\) だけである。
+\(\Delta\) の左穴と右穴が属する根の子をそれぞれ \(i,j\) とする。
+第 \(i\) 子の部分項は一方では \(A_{m-1}\)、他方では \(\rho\) を
+代入したものであり、これらは異なる（\(m=1\) でも \(\beta_J\) の
+高さで区別できる）。第 \(j\) 子では \(A_{m-1}\) を代入したものと
+\(\Delta(A_{m-1},\kappa)\) を代入したものが異なる。したがって (R)
+も成り立つ。各記号は、レベルの小さい記号や真部分項だけを使って
+地の木を生成できるので、すべて生成可能である。
+
+\emph{証拠量。}
+レベルごとの生成言語は
+\(L(A_m)=\{\Delta(u,v),\Pi(u):u,v\in L(A_{m-1})\}\) であり、
+基底言語は \(\{\beta_J\}\) である。帰納法により \(R'\) に入る値を
+持つ唯一のレベル \(m\) の木は \(\beta_{J+m}\) である。各
+\(\Delta\) は二つの穴を一回ずつ含むので
+\(\size{\beta_{J+n}}\ge2^n\) であり、\(\tau(G_n,h)\ge2^n\) となる。
+一方、\(\Pi^m(\beta_J)\) の大きさは \(m\) に線形で、各補助記号は
+高々二つのその種の木と定数個のノードを持つ木を生成できる。
+従って \(\theta(G_n)=O(n+1)\) であり、レベル当たりの規則数は
+固定テンプレートの大きさで有界である。役割補題から
+\(L=L(G_n)\) は代入可能であり、前述したフィルタの保存性から
+\(L^-=L\cap h^{-1}(B\setminus R')=L\setminus\{\beta_{J+n}\}\) も
+\(\C_h^{\mathrm{reg}}\) に入る。\(L^-\) は \(\Pi\) の生成木を含む。
+補題~\ref{thm:C} を適用すれば所望の下界を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:conj}
+二項記号 \(f\) が \(B\) 上の半束の演算であり \(\size B\ge2\) なら、
+順序 \(p\le q\iff f^{\A}(p,q)=p\) に関する任意の極大元 \(z\) について
+\((f(x,y),\{z\})\) は絶対的な連言文脈である。
+\end{corollary}
+\begin{proof}
+\(f^{\A}(p,q)=z\) なら \(z\le p,q\) なので極大性から
+\(p=q=z\) である。逆は冪等性による。
+\end{proof}
+
+\subsection{2元観測器の学習データ二分法}
+
+\begin{corollary}\label{cor:general}
+有限ランク付きアルファベット \(\Sigma\) と、2元代数 \(\A\) 上への
+全射観測器 \(h\) に対し、次は同値である。
+\begin{enumerate}
+\item \(\A\) のすべての演算が \(\mathbb Z_2\) 上でアフィンである。
+\item 型別代表長は \(\nrm G,\theta(G)\) の多項式で抑えられる。
+\item \(\B_h\) は \(\C_h^{\mathrm{reg}}\) のすべての言語・提示について、
+総ノード数が \(\nrm G,\theta(G)\) の多項式で有界な特徴標本を持つ。
+\item ある集合駆動型演算子がこの特徴標本の保証を持つ。
+\end{enumerate}
+これらが成立しないとき、定理~\ref{thm:conj} の特徴標本・ロッキング列の
+指数下界が成り立つ。
+\end{corollary}
+\begin{proof}
+アフィンな場合の上界は定理~\ref{thm:D} と特徴標本への移送から従う。
+非アフィンな場合、非零の二階差分で他の引数を固定すると、ある二項制限
+\(F(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma\) を得る。
+全射性により固定する値は地の木で実現できる。\(\alpha=\beta=\gamma\)
+なら \(F\) 自体が希少値 \(1\oplus\gamma\) について連言を実現する。
+\(\alpha\ne\gamma\) なら \(F(x,1\oplus\beta)\) が否定となり、
+それ以外で \(\beta\ne\gamma\) なら \(F(1\oplus\alpha,y)\) が否定となる。
+得られた否定を入力・出力に必要なだけ合成すれば連言文脈となる。
+定理~\ref{thm:conj} により (ii) と (iv) は成立せず、従って (iii) も
+成立しない。実現値が1個なら非アフィンな演算を持つ台集合であっても
+\(\tau=\theta\) なので、2個の実現値という仮定は必要である。
+\end{proof}
+
+\paragraph{単項記号を使わない具体的な言語対}
+命題~\ref{prop:andxor} と同じ署名で $M_0=\{b\}$、
+次のように定める。
+\[M_i=\{f(u,a),f(f(u,v),b):u,v\in M_{i-1}\}.\]
+連言では
+値1の木は $\beta_0=b$、
+$\beta_i=f(f(\beta_{i-1},\beta_{i-1}),b)$ のみで、そのサイズは
+$2^{i+2}-3$ である。文法に各段の状態と各 $f(u,v)$ 用の補助状態を置き、
+$b$ の状態を段0と同一視すれば (D) と (R) が成立するので、目標言語は代入可能である。
+段 $i$ の最小木が $2i+1$ ノードであることから、$i\ge1$ で厚さは高々 $4i-1$。
+$\beta_i$ を除いたフィルターが補題~\ref{thm:C} のもう一方の目標を与える。
+一方、XOR では同一署名・同一台集合でも系~\ref{cor:general} により多項式の証拠で足りる。
+
+\subsection{判定手続きと3元代数}
+\label{subsec:three}
+
+上で述べた判定基準はいずれも機械的に検査できる。
+$h$ の\emph{平行移動}とは、1穴文脈が誘導する写像 $B\to B$ のことである。
+これらは有限モノイドをなし、$B$ の元を定数とする写像
+$p\mapsto g^{\A}(c_1,\dots,p,\dots,c_k)$ で生成される。
+
+\begin{proposition}\label{prop:decide}
+(1) 任意の2穴文脈は、1穴文脈 $c,c_i,c_j$ を用いて
+次の形に分解できる。
+\[c[g(\dots,c_i[x],\dots,c_j[y],\dots)].\]
+ここで残りの位置には閉じた木が入る。したがって誘導写像は
+\[u\circ g^{\A}(\dots,v_1(x),\dots,v_2(y),\dots)\]
+の形であり、
+$u,v_1,v_2$ は平行移動である。ゆえに絶対的または相対的な連言文脈の
+存在は決定可能である。
+(2) $\kappa_D(h)$ は計算可能である。
+(3) 費用順位付けの存在は決定可能である。
+\end{proposition}
+\begin{proof}
+(1) 2穴の最小共通祖先で分解すればよい。
+(3) $B\to\{0,\dots,\size B-1\}$ の写像は有限個であり、条件は順位の比較のみからなる。
+(2) 少なくとも一つの穴を含む部分木に構成を制限し、どの穴も切り替えない
+ときの値 $b$ と、空でない穴集合を切り替えたときに得られる値の集合
+$S$ の対 $(b,S)$ を記録する。各節点の対は、その演算、穴を含まない
+各子の値、穴を含む各子の対から決まる。構成が完全に敏感であることは、
+根で $b\notin S$ であることと同値であり、この条件はそのとき穴を含む
+すべての節点でも成立する。穴数が $r^{\size B2^{\size B}}$ を超える完全に敏感な
+構成があれば、根からある穴への経路に $\size B2^{\size B}$ 個を超える分岐節点があり、
+そのうち二つで同じ対が現れる。この間の区間を反復すれば、穴を任意の
+個数まで増やせる。逆に穴数が非有界なら当然この閾値を超える。
+よって $\kappa_D=\infty$ かどうかは、有限個の対と閾値で打ち切った
+穴数に対する不動点計算で判定できる。有界の場合も同じ計算で
+最大穴数を求められる。
+\end{proof}
+
+指数的な場合の多くは、すでに2元集合に相対的な連言文脈を持ち、
+その存在は速く判定できる。商 $\A/\vartheta$ の連言文脈が
+$S$ に相対的で受理集合が $R$ ならば、$S,R$ の逆像を取ることで
+$\A$ の相対的な連言文脈が得られる。すべての元が定数で実現されるときは、
+部分代数上の連言文脈も $\A$ 上の相対的な連言文脈として使える。
+
+\begin{proposition}\label{prop:twoelt}
+$\Sigma$ を固定すれば、$h$ が2元集合に相対的な連言文脈を持つかどうかは
+$q$ の多項式時間で判定できる。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:decide}(1) より、2穴文脈の誘導写像は
+$u\circ g^{\A}(\dots,v_1(x),\dots,v_2(y),\dots)$ の形である。
+ここで $u,v_1,v_2$ は平行移動であり、残りの引数は定数である。
+$S=\{p,p'\}$、$R=\{p\}$ に対して必要な等式は
+$\Gamma(p,p)=p$ および
+$\Gamma(p,p')=\Gamma(p',p)=\Gamma(p',p')=p'$ である。
+$v_i$ について必要なのは対 $(v_i(p),v_i(p'))$ だけである。
+平行移動は基本平行移動の合成なので、これらは $(p,p')$ から
+両座標に同じ基本平行移動を作用させて到達できる対に尽きる。
+高々 $q^2$ 個の対を探索すればよい。各対と定数引数を選べば、
+$(p,p),(p,p'),(p',p),(p',p')$ における $g^{\A}(\dots)$ の四つの値
+$a,b_1,b_2,b_3$ が定まる。適切な $u$ が存在することは、
+同様に $(a,b_1,b_2,b_3)$ から $(p,p',p',p')$ に到達できることと同値であり、
+高々 $q^4$ 個の四つ組を探索すればよい。
+\end{proof}
+
+この手続きを、2元を超える最小の族、すなわち
+$\Sigma_3=\{c_0,c_1,c_2,f\}$、$h(c_i)=i$、$f$ は2項、という署名に適用する。
+対象は $\{0,1,2\}$ 上の $3^9=19{,}683$ 個の演算 $f$ である。
+
+\begin{theorem}[計算機援用]\label{prop:three}
+$\Sigma_3$ 上のすべての有限観測器は、以下のいずれか一方に属する。
+\begin{enumerate}
+\item 連言文脈を持つ。絶対的な連言文脈を持つものは $18{,}582$ 個であり、
+絶対的な連言文脈を持たず真部分集合に相対的なものだけを持つものは
+$24$ 個である。したがって型別代表長には指数下界があり、特徴標本と
+ロッキング列にも定理~\ref{thm:conj} の意味で学習器に依存しない指数下界がある。
+\item 節~\ref{subsec:criteria} のいずれかの条件を満たす。
+$\kappa_D\le3$ を満たすものは $837$ 個であり、これらに加えて
+費用順位付けを持つものが $12$ 個、層別キャンセル条件を満たすものが $12$ 個、
+残る $216$ 個が2元アフィン商と $\kappa_\vartheta=2$ による合同条件を満たす。
+この場合、型別代表長および $\B_h$ の特徴標本の総サイズは多項式で抑えられる
+（定理~\ref{thm:charsample}）。
+\end{enumerate}
+指数側は合計 $18{,}606$ 個、多項式側は $1{,}077$ 個である。
+特に $\Sigma_3$ 上では、型別代表長が多項式で抑えられること、
+ある集合駆動型作用素の特徴標本が多項式で抑えられること、
+絶対的にも相対的にも連言文脈を持たないことが同値である。
+さらに、多項式側の $1{,}077$ 個はちょうど可解な有限観測器である。
+したがって $\Sigma_3$ 上では性質 $\mathrm P$、逐次可解性、可解性が一致し、
+多項式側は系~\ref{cor:solvable} によって一様に説明できる。
+\end{theorem}
+
+有限モノイドと有限個の抽象状態を用いた厳密計算であり、再現用スクリプトは
+補足資料に記載する。両側の証明書を持つ演算表はなかった。なお、2元集合に
+相対的な連言文脈を持つものも $18{,}582$ 個だが、絶対的な連言文脈を持つ
+集合とは異なる。共通部分は $18{,}558$ 個で、絶対的なものだけを持つ場合と
+2元集合に相対的なものだけを持つ場合はそれぞれ $24$ 個である。
+
+例えば次の $f_1$ は絶対的な連言文脈を持たないが、$\{0,1\}$ 上では
+$\land$ である。文法で定数 $c_0,c_1$ のみを使えば、この部分集合に制限できる。
+一方、次の $f_2$ は単位元 $0$ を持ち、
+$f_2(1,1)=f_2(2,2)=0$、$f_2(1,2)=f_2(2,1)=1$ である。
+穴の基準値を $0$、代替値を $1$、末端値を $2$ とした右櫛状の文脈
+$f_2(x_1,f_2(x_2,\ldots,f_2(x_n,2)\ldots))$ は任意の穴数で完全に敏感であり、
+$\kappa_D=\infty$ である。それでも分割 $\{0,2\}\mid\{1\}$ は合同で、
+商は $\oplus$、また $\{0,2\}$ 内での切替えは2個ずつ相殺できるため、
+合同条件が使える。
+\[
+\begin{array}{c|ccc}
+f_1&0&1&2\\\hline
+0&0&0&2\\
+1&0&1&2\\
+2&2&2&1
+\end{array}
+\qquad\qquad
+\begin{array}{c|ccc}
+f_2&0&1&2\\\hline
+0&0&1&2\\
+1&1&0&1\\
+2&2&1&0
+\end{array}
+\]
+
+\subsection{半群観測器}\label{subsec:semigroups}
+
+もう一つ、任意の大きさで上下の条件が一致する族がある。
+有限半群 $S$ に対して、署名を $\Sigma_S=\{c_s:s\in S\}\cup\{f\}$ とし、
+$c_s$ は0項、$f$ は2項とする。$h_S(c_s)=s$ とし、$f^{\A}$ を半群の積とする
+有限観測器を $h_S$ と書く。結合律により木の値は葉のラベルを左から右に掛けた積であり、
+線形多項式は変数の順序を適切に取れば
+$(x_1,\dots,x_n)\mapsto u_0x_1u_1\cdots x_nu_n$（$u_j\in S^1$）と表せる。
+$K$ を $S$ の最小イデアルとする。ここで標準的な二つの事実を使う
+\cite{Howie1995}。$K$ は完全単純であり、Rees の定理によれば群 $\mathbb G$ と
+$\mathbb G$ 上の行列 $P=(p_{\lambda j})$ に対する Rees 行列半群
+$M[\mathbb G;I,\Lambda;P]$ と同型である。この表示で元は $(i,g,\lambda)$、
+積は $(i,g,\lambda)(j,g',\mu)=(i,g\,p_{\lambda j}\,g',\mu)$ である。
+
+\begin{lemma}\label{lem:translations}
+各 $s\in S$ に対して、写像 $\sigma_s:I\to I$、$\phi_s:I\to\mathbb G$、
+$\tau_s:\Lambda\to\Lambda$、$\psi_s:\Lambda\to\mathbb G$ が存在し、
+$s(i,g,\lambda)=(\sigma_s(i),\phi_s(i)g,\lambda)$ および
+$(i,g,\lambda)s=(i,g\psi_s(\lambda),\tau_s(\lambda))$ が成立する。
+\end{lemma}
+\begin{proof}
+$j\in I$ と $\lambda_0\in\Lambda$ を固定する。
+$(i,g,\lambda)=(i,p_{\lambda_0j}^{-1},\lambda_0)(j,g,\lambda)$ と分解できる。
+$s(i,p_{\lambda_0j}^{-1},\lambda_0)\in K$ は $s,i$ のみに依存するので
+$(i',g'',\lambda')$ と書けば、
+$s(i,g,\lambda)=(i',g''p_{\lambda'j}g,\lambda)$ を得る。
+右からの平行移動についても対称的である。
+\end{proof}
+
+\begin{theorem}[半群観測器]\label{thm:semigroups}
+有限半群 $S$ について次は同値である。
+\begin{enumerate}
+\item $h_S$ は性質 $\mathrm P$ を持つ。
+\item $h_S$ は逐次可解である。
+\item $h_S$ は、絶対的にも相対的にも連言文脈を持たない。
+\item $S$ のすべての冪等元は最小イデアル $K$ に属する。
+\item 任意の冪等元 $e$ に対し $eSe$ は群である（$S$ は局所群である）。
+\end{enumerate}
+よって半群観測器について、型別代表長が多項式で抑えられること、
+$\B_h$ の特徴標本が多項式で抑えられること、ある集合駆動型作用素の
+特徴標本が多項式で抑えられることは同値である。そうでない場合、
+コンパクトで厚さが小さい目標族において、定理~\ref{thm:conj} の意味で
+学習器に依存しない指数下界が成立する。
+\end{theorem}
+\begin{proof}
+(2)$\Rightarrow$(1) は系~\ref{cor:solvable} である。
+(1)$\Rightarrow$(3)：連言文脈があれば、$\nrm{G_n}$ と $\theta(G_n)$ が
+$n$ に関して線形であるにもかかわらず $\tau(G_n,h_S)\ge2^n$ となる
+（定理~\ref{thm:conj}）。これは性質 $\mathrm P$ に反する。
+
+(3)$\Rightarrow$(4)：冪等元 $e\notin K$ があると仮定し、$k\in K$ を取り、
+$eke$ の冪等冪を $e'$ とする。$e'\in K$ なので $e'\ne e$ であり、
+$e\,eke=eke=eke\,e$ だから $ee'=e'e=e'$ である。
+$\{e,e'\}$ は積について閉じている。この集合上で $pq=e$ となるのは
+$p=q=e$ のときに限るので、$(f(x,y),\{e\})$ はこの集合に相対的な根付き連言文脈である。
+
+(4)$\Leftrightarrow$(5)：$e\in K$ ならば $eSe\subseteq K$ であり、
+$eSe=eKe$ は $e$ を単位元とする $K$ の極大部分群である。Rees の座標では
+$e=(i,p_{\lambda i}^{-1},\lambda)$ に対し
+$\{i\}\times\mathbb G\times\{\lambda\}$ である。
+$e\notin K$ ならば、$eSe$ は上の二つの異なる冪等元 $e,e'$ を含むので群ではない。
+
+(4)$\Rightarrow$(2)：まず $m=\size S+1$ に対して $S^{m}\subseteq K$ が成り立つ。
+$S^j$ は $j$ 個の元の積の集合である。$s_1\cdots s_m\notin K$ とすると、
+$m$ 個の接頭積のうち $s_1\cdots s_a$ と $s_1\cdots s_b$（$a<b$）が等しい。
+$u=s_{a+1}\cdots s_b$ とし、その冪等冪を $u^\omega$ とすると、
+$s_1\cdots s_a=s_1\cdots s_au^\omega\in K$ が (4) から従う。
+$K$ はイデアルなので $s_1\cdots s_m\in K$ となり、矛盾する。
+$I_j=K\cup S^j$ はイデアルで、$I_1=S$、$I_m=K$ である。合同列
+\[
+0_S\subseteq\vartheta_H\subseteq\rho_{I_m}\subseteq\rho_{I_{m-1}}
+\subseteq\dots\subseteq\rho_{I_1}=1_S
+\]
+を考える。ここで $\rho_I$ はイデアル $I$ に付随する Rees 合同
+（$I$ が一つの類、残りの類はすべて単元集合）である。
+$\vartheta_H$ は、等しい元、または $K$ に属し座標 $i,\lambda$ が
+ともに等しい元同士を関係づける。補題~\ref{lem:translations} と積の公式により
+$\vartheta_H$ は合同である。各因子が逐次アーベル合同であることを示す。
+
+\emph{$\vartheta_H$ の場合。}
+線形多項式 $\pi=u_0x_1u_1\cdots x_nu_n$ を固定し、変数を左から右に番号づける。
+各変数の類を $K_1,\dots,K_n$ とし、単元類の変数は定数とみなす。
+$K$ 内の類 $K_l$ があるとき、積を左から評価する。積の公式と
+補題~\ref{lem:translations} により、途中の積は、$K$ の外の固定された元であるか、
+$K$ の元 $(i,w,\lambda)$ である。後者では $i,\lambda$ は類のみに依存し、
+$w$ は $K$ 内の変数の $\mathbb G$ 成分を変数の順序に沿って並べ、
+類のみに依存する $\mathbb G$ の元を間に挟んだ積である。したがって
+$\pi(\vec x,\vec y,\vec z)$ の両端の座標は固定され、中央の座標は
+$L(\vec x)M(\vec y)R(\vec z)$ である。補題~\ref{lem:groupword} と同様に
+$\mathbb G$ での消約により逐次アーベル条件が得られる。
+
+\emph{$\rho_K/\vartheta_H$ の場合。}
+$S/\vartheta_H$ における $K$ の像は、積
+$(i,\lambda)(j,\mu)=(i,\mu)$ を持つ矩形帯 $I\times\Lambda$ である。
+また $s(i,\lambda)=(\sigma_s(i),\lambda)$、
+$(i,\lambda)s=(i,\tau_s(\lambda))$ である。
+この合同は $I\times\Lambda$ を一つの類に潰し、他の類は単元類である。
+$\pi$ が潰される類に属する変数を含むとき、その値の第1座標は
+$\sigma_u(i_0)$ になる。ここで $i_0$ は $I\times\Lambda$ に属する最左の因子
+（この類の変数または定数であり、その位置は類により定まる）の第1座標、
+$u$ はそれより前にある単元類の因子の積である。第2座標にも対称的な記述がある。
+$\vec a,\vec b$ および $\vec c,\vec d$ が成分ごとに同じ類に属し、
+$\pi(\vec a,\vec c)=\pi(\vec a,\vec d)$ とする。
+最左の因子が $\vec x$ 側の変数または定数なら、
+$\pi(\vec b,\vec c)$ と $\pi(\vec b,\vec d)$ の第1座標は等しい。
+その因子が $\vec y$ 側の変数なら、$\vec a$ を $\vec b$ に置き換えても
+先行する積は変化しないため、仮定から第1座標の等しさが従う。
+第2座標も同様なので、どの変数順でもアーベル条件が成立する。
+
+\emph{$\rho_{I_j}/\rho_{I_{j+1}}$ の場合。}
+$S/\rho_{I_{j+1}}$ では類 $I_{j+1}$ は零元 $z$ であり、
+$I_jS\cup SI_j\subseteq I_{j+1}$ である。潰される類 $I_j$ に属する
+変数と、少なくとももう一つの因子を持つ線形多項式は、指定された類の範囲で
+定数 $z$ になる。他の因子を持たなければ射影である。どちらの場合も
+任意の変数順で項条件を満たす。
+\end{proof}
+
+最小イデアルにすべての冪等元が入ることと局所群性の同値は有限半群論の
+標準的な事実である。本稿が新たに結び付けるのは、個々の半群におけるこの条件と、
+展開木の型別代表長および学習データのサイズである。
+(3)$\Rightarrow$(4) の証明が示すように、指数側の障害は $S$ 内の2元半束
+$\{e,e'\}$ にまで絞れる。例えば $p_{22}\ne1$ で他の成分がすべて1の
+$M[\mathbb Z_2;2,2;P]$ のような、矩形群ではない完全単純半群でも、
+その冪等元全体は部分半群をなさないものの、代表長は多項式で抑えられる。
+$\mathbb G$ がアーベル群のとき層 $\vartheta_H$ はアーベルである。
+非アーベル群の場合には群の場合と同様に、逐次アーベル条件を用いる。
+
+\section{関連研究と適用範囲}
+再構成演算子は代入可能言語の学習を型付きの場合に特殊化したものである
+\cite{ClarkEyraud2007,Yoshinaka2015}。各状態・各規則に一例ずつを割り当てる特徴標本の構成は \cite[Lemma~3]{Yoshinaka2015} に基づく。本稿では型別厚さを用いて、展開木の総サイズの上界を明示した。可逆木言語の正例学習 \cite{Sakakibara1992,LopezSempereGarcia2004} や所属質問付きの木言語学習 \cite{BesombesMarion2007} が先行する。役割補題の逆向き制約自体は新しい可逆性条件ではなく、それを型の希少な木の構成と組み合わせることで、固定観測器のクラス全体を学習する学習器に共通の下界を得る。
+
+すべての冪等元が最小イデアルに属することと局所群性の同値は標準的である \cite{Howie1995,AlmeidaEtAl2009}。本稿は、この条件を展開木の代表、特徴標本、ロッキング列の上界と結びつける。文字列上の固定半群型付け \cite{KuriyamaTCS1} とは異なり、展開した木を数える。射影した文字列の長さや圧縮表現の長さではない。また、本稿の木の分類は文字列文法の分類を仮定していない。
+
+多項式上界は署名と観測器を固定したときのものである。観測器と階数を可変にすると、型付き細分化の規則数に $q^r$ が現れる。下界は例の個数、実行時間、DAG で圧縮した入力長には適用しない。「相対的な連言文脈がなければ、必ず型別代表木が多項式で抑えられるか」は未解決である。該当する代数すべてに対して、十分条件を満たす合同列を構成できれば解決する。任意の $\Sigma$ 文法への移送も主張しない。
+
+\section*{データと再現性}
+3元分類の計算と補足例は \nolinkurl{research/round1/tools}、独立な文脈の検算は \nolinkurl{research/tcs-edit} にある。
+以前の個別構成と探索は
+\href{https://github.com/growupkuriyama-hub/Papers/blob/a27f131e747551950c072acec3114e67835b9824/10_tree-grammar-observer-complexity/main.tex}{旧研究稿}
+に保存した。有限計算は構造的な証明の代わりではない。
+
+\section*{生成 AI および AI 支援技術の使用}
+OpenAI ChatGPT と Claude を数学的探索、原稿編集、証明の検討、翻訳に用いた。著者による最終確認と申告文の承認は未了であり、投稿済みの原稿ではない。
+
+\begin{thebibliography}{99}
+\bibitem{AlmeidaEtAl2009}
+J.~Almeida, S.~Margolis, B.~Steinberg, and M.~Volkov.
+\newblock Representation theory of finite semigroups, semigroup radicals and
+formal language theory.
+\newblock {\em Transactions of the American Mathematical Society},
+361(3):1429--1461, 2009.
+
+\bibitem{BlumBlum1975}
+L.~Blum and M.~Blum.
+\newblock Toward a mathematical theory of inductive inference.
+\newblock {\em Information and Control}, 28(2):125--155, 1975.
+
+\bibitem{ClarkEyraud2007}
+A.~Clark and R.~Eyraud.
+\newblock Polynomial identification in the limit of substitutable
+context-free languages.
+\newblock {\em Journal of Machine Learning Research}, 8:1725--1745, 2007.
+
+\bibitem{BesombesMarion2007}
+J.~Besombes and J.-Y. Marion.
+\newblock Learning tree languages from positive examples and membership
+queries.
+\newblock {\em Theoretical Computer Science}, 382:183--197, 2007.
+
+\bibitem{CKKY2016}
+A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
+\newblock Distributional learning of some nonlinear tree grammars.
+\newblock {\em Fundamenta Informaticae}, 2016.
+\newblock doi:10.3233/FI-2016-1391.
+
+\bibitem{Fernau2007}
+H.~Fernau.
+\newblock Learning tree languages from text.
+\newblock {\em RAIRO -- Theoretical Informatics and Applications}, 2007.
+
+\bibitem{FreeseMcKenzie1987}
+R.~Freese and R.~McKenzie.
+\newblock {\em Commutator Theory for Congruence Modular Varieties}.
+\newblock London Mathematical Society Lecture Note Series 125, Cambridge
+University Press, 1987.
+
+\bibitem{GeroldingerHalterKoch2006}
+A.~Geroldinger and F.~Halter-Koch.
+\newblock {\em Non-Unique Factorizations: Algebraic, Combinatorial and
+Analytic Theory}.
+\newblock Chapman \& Hall/CRC, 2006.
+
+\bibitem{Gold1967}
+E.~M. Gold.
+\newblock Language identification in the limit.
+\newblock {\em Information and Control}, 10(5):447--474, 1967.
+
+\bibitem{HobbyMcKenzie1988}
+D.~Hobby and R.~McKenzie.
+\newblock {\em The Structure of Finite Algebras}.
+\newblock Contemporary Mathematics 76, American Mathematical Society, 1988.
+
+\bibitem{Howie1995}
+J.~M.~Howie.
+\newblock {\em Fundamentals of Semigroup Theory}.
+\newblock London Mathematical Society Monographs (New Series) 12, Oxford
+University Press, 1995.
+
+\bibitem{KasprzikYoshinaka2011}
+A.~Kasprzik and R.~Yoshinaka.
+\newblock Distributional learning of simple context-free tree grammars.
+\newblock In {\em Algorithmic Learning Theory (ALT 2011)}, LNCS 6925.
+\newblock Springer, 2011.
+\newblock doi:10.1007/978-3-642-24412-4\_31.
+
+\bibitem{KuriyamaTCS1}
+T.~Kuriyama.
+\newblock Distributional learning of context-free languages under fixed
+finite-semigroup typing.
+\newblock Manuscript under review.
+
+\bibitem{KuriyamaClass}
+T.~Kuriyama.
+\newblock Which fixed typings give polynomial characteristic data? {A}
+classification for substitutable context-free languages.
+\newblock Manuscript in preparation.
+
+\bibitem{LopezSempereGarcia2004}
+D.~L\'opez, J.~M. Sempere, and P.~Garc\'ia.
+\newblock Inference of reversible tree languages.
+\newblock {\em IEEE Transactions on Systems, Man, and Cybernetics, Part B},
+34(4):1658--1665, 2004.
+
+\bibitem{Sakakibara1992}
+Y.~Sakakibara.
+\newblock Efficient learning of context-free grammars from positive
+structural examples.
+\newblock {\em Information and Computation}, 97(1):23--60, 1992.
+
+\bibitem{Yoshinaka2015}
+R.~Yoshinaka.
+\newblock General perspective on distributionally learnable classes.
+\newblock In {\em Proceedings of the 14th Meeting on the Mathematics of
+Language (MoL 2015)}, pages 87--98, 2015.
+\newblock doi:10.3115/v1/W15-2308.
+\end{thebibliography}
+\end{document}
