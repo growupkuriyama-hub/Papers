@@ -1,10 +1,12 @@
-# 10 — Polynomial and Exponential Witness Bounds for Tree Grammars under Finite-Algebra Typing
+# 10 — The Quantitative Complexity of Learning Type-Distinguishable Tree Languages
 
 **TCS向け改稿。著者確認前であり、未投稿。**
 
-- 英語版：[TeX](main.tex) · [PDF・19ページ](main.pdf)
-- 日本語版：[TeX](japanese/main_JP.tex) · [PDF・19ページ](japanese/main_JP.pdf)。改稿後の本文全体に対応。定理・補題等を含む47個の参照ラベルと番号を照合済み。旧稿の個別構成・探索付録までは翻訳していない。
+- 英語版：[TeX](main.tex) · [PDF・22ページ](main.pdf)
+- 日本語版：[TeX](japanese/main_JP.tex) · [PDF・22ページ](japanese/main_JP.pdf)。改稿後の本文全体に対応。日英で共通の参照ラベルを保持。旧稿の個別構成・探索付録までは翻訳していない。
 - [改稿前の保存版・削除箇所の索引・復元手順](archive/pre-tcs/README.md) · [進捗と履歴](PROGRESS.md) · [研究計画](RESEARCH_PLAN.md)
+
+[2026-12-06の査読対応表と旧版へのリンク](reviews/RESPONSE_2026-12-06_R1R2-style.md)
 
 ## 論文の中心
 
