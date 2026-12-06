@@ -1,3 +1,7 @@
+# Checkpoint 32: finite semigroup classification complete
+
+Theorem 5.12 is fully verified without assuming Rees representation: a nonempty finite semigroup has a minimal ideal, the corner at its idempotent consists of units, and explicit left/right normalizations construct the Rees coordinates with uniqueness. The five equivalent tests (polynomial typed thickness, sequential solvability, no relative conjunctive context, all idempotents in the ideal, local groups) and both polynomial characteristic-sample formulations are proved. The previously verified obstruction gives the exponential lower bounds on characteristic samples and locking sequences. PR #209 passed and was merged. Coverage: 21/31 full; the three-element certificate classification remains open. 224 declarations audited.
+
 # Checkpoint 31: positive semigroup branch in Rees coordinates
 
 The adjacent ideal stages, rectangular layer, and group-coordinate layer compose to a sequential tower of length |S|+2. The proof transports between actual iterated quotients and direct quotients. It yields explicit polynomial bounds in grammar size and ordinary thickness for typed representatives and total characteristic-sample size. PR #208 passed and was merged. Coverage remains 20/31 pending the minimal-ideal representation and complete equivalences. 217 declarations audited.

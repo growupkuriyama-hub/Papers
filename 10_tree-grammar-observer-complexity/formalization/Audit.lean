@@ -217,3 +217,10 @@ import P10
 #print axioms P10.ReesIdealChart.semigroup_tower
 #print axioms P10.ReesIdealChart.typedThickness_of_grammarSize
 #print axioms P10.ReesIdealChart.characteristic_sample_polynomial
+#print axioms P10.exists_minimal_twoSidedIdeal
+#print axioms P10.MinimalTwoSidedIdeal.corner_unit_surj
+#print axioms P10.representElem_injective
+#print axioms P10.MinimalTwoSidedIdeal.rees_representation
+#print axioms P10.two_pow_dominates
+#print axioms P10.MinimalTwoSidedIdeal.semigroup_dichotomy
+#print axioms P10.MinimalTwoSidedIdeal.semigroup_data_dichotomy
