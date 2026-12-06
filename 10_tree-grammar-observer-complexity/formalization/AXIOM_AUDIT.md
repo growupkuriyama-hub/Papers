@@ -150,13 +150,13 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.binary_nonaffine_iff_second_difference' depends on axioms: [Quot.sound]
 'P10.bool_affine_of_vanishing_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.bool_nonaffine_binary_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'P10.BooleanAffine.wordObserver_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
-'P10.RTG.boolean_affine_thickness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'P10.binary_nonaffine_iff_and_with_polarity' depends on axioms: [Quot.sound]
-'P10.binary_nonaffine_iff_second_difference' depends on axioms: [Quot.sound]
-'P10.bool_affine_of_vanishing_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
-'P10.bool_nonaffine_binary_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.nonaffine_observer_has_binary_boolean_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.value_fixRight' depends on axioms: [propext, Quot.sound]
+'P10.Rooted2.value_fixLeft' depends on axioms: [propext, Quot.sound]
+'P10.nonaffine_boolean_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.nonaffine_boolean_conjunctive_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.nonaffine_boolean_learning_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.boolean_affine_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
