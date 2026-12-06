@@ -154,3 +154,11 @@ import P10
 #print axioms P10.nonaffine_boolean_conjunctive_root
 #print axioms P10.nonaffine_boolean_learning_lower
 #print axioms P10.RTG.boolean_affine_characteristic
+#print axioms P10.finiteMacros_closed
+#print axioms P10.finiteMacros_equations
+#print axioms P10.finiteMacros_aux_budget
+#print axioms P10.finiteMacros_rule_budget
+#print axioms P10.finiteMacros_thickness
+#print axioms P10.Rooted2.cheapLevel_unique
+#print axioms P10.Rooted2.constant_thickness_exponential
+#print axioms P10.nonaffine_boolean_constant_thickness_lower

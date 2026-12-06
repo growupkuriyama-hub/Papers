@@ -1,3 +1,7 @@
+# Checkpoint 22: constant-thickness Boolean theorem
+
+Theorem 3.20 is now verified in full: a non-affine onto two-element observer admits a productive RTG with at most C(n+1) states and rules, ordinary thickness at most C independent of n, and typed thickness at least 2^n, including n=0. Compile only ground and rooted alternatives; every auxiliary template has a bounded-size witness by substituting the same cheap ground tree. Counts distinguish identical root templates owned by different states. This grammar need not satisfy the substitutability hypotheses; the distinct learning family in Corollary 5.7 retains the linear-thickness bound. Coverage: 15/31 full (31/55 weighted), 4/6 main results. Corollary 5.7 passed Actions run 47630194526 and merged in PR #199. Next: congruence and sequentially abelian layers.
+
 # Checkpoint 21: Boolean learning dichotomy
 
 The two polarities of the normalized rooted conjunction are now realized by actual tree contexts with ground siblings. The affine direction has the explicit cubic characteristic-sample upper bound; the nonaffine direction inherits linear ordinary thickness and the exponential lower bounds for characteristic samples and locking sequences. Corollary 5.7 is verified (14/31, weighted 26/55). Theorem 3.20 still requires the stronger constant-thickness witness. Next: compile the finite lists of alternatives for each level, use the same cheap ground tree at every level and every auxiliary template, and count rules even when a syntactic template is shared.

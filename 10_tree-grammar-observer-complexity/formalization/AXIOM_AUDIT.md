@@ -157,6 +157,14 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.nonaffine_boolean_conjunctive_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.nonaffine_boolean_learning_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.boolean_affine_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.finiteMacros_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.finiteMacros_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.finiteMacros_aux_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.finiteMacros_rule_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.finiteMacros_thickness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.cheapLevel_unique' depends on axioms: [propext, Quot.sound]
+'P10.Rooted2.constant_thickness_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.nonaffine_boolean_constant_thickness_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
