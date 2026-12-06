@@ -187,3 +187,10 @@ import P10
 #print axioms P10.Quasigroup4.cancellation_le_five
 #print axioms P10.NullSemigroup2.linearAbelian
 #print axioms P10.NullSemigroup2.no_nontrivial_cancellative_congruence
+#print axioms P10.exists_idempotent_positive_power
+#print axioms P10.two_idempotents_from_external
+#print axioms P10.semigroup_long_products_mem_ideal
+#print axioms P10.semigroupObserver_external_idempotent
+#print axioms P10.semigroupObserver_external_idempotent_lower
+#print axioms P10.ReesIdealChart.left_translation
+#print axioms P10.ReesIdealChart.right_translation
