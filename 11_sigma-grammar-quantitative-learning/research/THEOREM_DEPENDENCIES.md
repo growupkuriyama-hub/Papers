@@ -9,3 +9,10 @@
 - thm:cftg-poly <- lem:pattern + paper 10 Sec 3.2 (word form, conjugation identity) + Mirsky 1971 + thm:shorten
 - prop:cftg-exp <- prop:lift-minimal + standard semigroup facts (LG iff idempotents in minimal ideal)
 - No result assumes acceptance of TCS #1 or of paper 10; paper 10 results used are re-provable from its text (cited).
+
+
+## Round 2
+
+- thm:comb-evidence: direct guarded-RTG shortening, thm:charsample (RTG), self-contained factor proof, type filter, exclusion. The construction is attributed to the bracketed word precedent; no external prior result is a proof dependency.
+- thm:local-chains: pattern, Rees coordinates, finite local-group facts and conjugated differences. cor:three-state-lift additionally uses the established non-LG doubling construction and common-kernel/image criteria. Neither depends on 02-v4's block lemma.
+- prop:switch-decision: finite pattern algebra and capped weighted reachability; independent of all shortening claims except interpretation of restricted bases.

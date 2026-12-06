@@ -20,3 +20,8 @@ Not recovered:
   contexts, which Definition typing does not provide. Not attempted.
 - fan-out-two LG necessity (open problem op:fanout-two): untouched. prop:empty is about empty components with the
   trivial typing and does NOT bear on op:fanout-two (which assumes good presentations). No NO-GO of 02-v4 contradicted.
+
+
+## Round 2
+
+No new all-fan-out MCFG theorem in this checkpoint. The noncommutative case retains the block-replacement dependency. The empty-component witness remains a typed-thickness obstruction, not a data lower bound. Core RTG/CFTG separation and small-carrier theorem do not use the MCFG estimates.

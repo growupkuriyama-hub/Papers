@@ -31,7 +31,8 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
 
-## Round 2: Phase B three-state boundary
-- Previous verified HEAD: e25b0b48ffe3a75534cf8c7e2ed34228549aaf3a.
-- CHECKED-LOCAL: a rank-one minimal ideal or a common image gives bounded restricted cancellation when M_h^+ is in LG. Combined with the common-kernel case, this settles polynomial versus exponential typed thickness for **every observer with at most three states**, at all fixed parameter ranks. See research/round2/B4_SMALL_CARRIER.md.
-- Draft manuscript with prior advances built cleanly (26 pages). Next integrate the new boundary, verify finite algebra cases and push the synchronized PDF.
+## Round 2 manuscript checkpoint
+- Verified parent before commit: f5648ceefea8d5abd9dad6e9e8a41dbfd86ef8d5.
+- English title: The Size of Positive Evidence for Many-Sorted Grammars. Compiled 27-page TeX/PDF without warnings or unresolved references, 62 labels. Expected blob hashes: TeX `7e7a14ce90b6f3c7104a8ee23f4fab3444eec5dd`, PDF `f4cf720fbeff8d4972426308d83eecc826409fe2`.
+- New main results: guarded binary combs (evidence and subtree-DAG separation); arbitrary unary and ≤3-state typed-thickness dichotomies; effective restricted cancellation test. These are local proofs, not author verification.
+- Next: look for a four-state different-image/different-kernel observer with LG and polynomial RTG thickness; seek a lifted counterexample or prove an upper criterion. Separately complete source audit and MCFG independence review. No Japanese translation until core is stable.

@@ -32,9 +32,14 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | Q1 | observers with NO bijective basic translation: P(h) and M_h^+ in LG => P(lift)? (q:cftg) | OPEN | necessity proved; case with a bijective translation settled by T7 |
 | Q2 | structural condition for lower-bound transfer | OPEN | |
 
+
 ## Round 2
 
-| A1 | Unary canonical-lift raw-evidence separation | CHECKED-LOCAL | Exact sorts and identity check; adapted from 02-v3. |
-| B1 | Decide finite restricted lift cancellation by pattern automata | CHECKED-LOCAL | B1_SWITCH_AUTOMATON.md |
-| B2 | LG controls simultaneous-row chains; exact unary thickness dichotomy | CHECKED-LOCAL | B2_LOCAL_GROUP_CHAINS.md; needs power-antichain control in branching. |
-| B3 | Common translation kernel gives bounded restricted cancellation | CHECKED-LOCAL | B2_LOCAL_GROUP_CHAINS.md; includes all-constant operations. |
+| ID | New claim | Status | Boundary |
+|---|---|---|---|
+| A1 | Exact unary transfer with identity context | CHECKED-LOCAL | Prior string parser; no refinement |
+| A2 | Binary guarded-comb positive data and ordinary DAG lower bound | CHECKED-LOCAL / CHECKED-FINITE | One fixed observer; whole RTG upper, canonical monadic lower; no SLP/time/count claim |
+| B1 | Decide restricted cancellation via pattern automata | CHECKED-LOCAL | Full signature; not necessity for polynomial thickness |
+| B2 | Simultaneous LG chain cancellation, all unary thickness | CHECKED-LOCAL | Any fixed context parameter bound, unary implies only 0/1 inhabited |
+| B3 | Common-kernel, common-image, rank-one ideal criteria | CHECKED-LOCAL | All fixed parameter ranks |
+| B4 | ≤3-state thickness dichotomy | CHECKED-LOCAL / CHECKED-FINITE | Arbitrary alphabet theoretically; finite check only one binary op and all constants |

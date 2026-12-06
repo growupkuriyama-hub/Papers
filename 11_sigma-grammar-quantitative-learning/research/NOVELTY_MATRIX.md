@@ -16,3 +16,11 @@
 
 Assessment: without the CFTG section the paper would be a re-statement (NO-GO as an independent paper).
 With it, a modest independent contribution; still needs either Q1 or a learning-level lower bound to be strong.
+
+
+## Round 2
+
+- Yoshinaka 2015: cardinality and qualitative typed/substitutability framework are not new; the mass estimate uses minimal distribution representatives.
+- Paper 02-v3 / TCS #1: bracketed finite word family and factor parser motif are inherited. New: same fixed branching observer separates RTG (for its full typed class) and monadic simple CFTG by a required positive tree. Separate spine/side-hole proof is essential; unary transfer alone gives a thinner originality claim.
+- Paper 10: RTG algebraic shortening and exclusion templates are prior. New: canonical higher-sort maps, simultaneous-row LG cancellation, small-carrier lift classification, effective restricted cancellation. Finite section needs no Paper 10 classifier.
+- 02-v4: noncommutative multiple-row block replacement still an explicit dependency; do not claim a new standalone bound in that scope.
