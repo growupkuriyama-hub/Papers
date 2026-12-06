@@ -1,8 +1,14 @@
-# QUEUE (next concrete mathematical operations)
+# QUEUE
 
-1. [A1] Fix the many-sorted model: signature, sizes, strict additivity, grammar size, thicknesses.
-2. [A2] Transfer the antichain-shortening argument of paper 10 (thm:cancel) to derived objects with additive size.
-3. [B]  Quantitative characteristic sample: total size bound via typed refinement G^h (Yoshinaka 2015 Lemma 3 as known start).
-4. [C1] Recovery of paper 10's bound for RTGs. [C2] CFG. [C3] fixed fan-out MCFG (+ MCFG_RECOVERY.md).
-5. [D1] Search for free-vs-quotient separation examples (typed thickness exponential, characteristic data polynomial).
-6. [D2] Lower-bound transfer conditions.
+Decided scope (2026-12-06, after reading 10, 02-v4 Theorem A and Yoshinaka 2015):
+1. [A] thm:shorten (kappa), thm:congruence-ms, many-sorted layers (seq. abelian, cancellative,
+   multi-row group-word via 02-v4 Prop. block replacement -- cited, not new).
+2. [B] typed refinement with a forget operation into a fresh observed sort; total size bound, also with tau_rep.
+3. [C] RTG exact recovery; CFG: kappa finite iff S in LG (U_1 sub-semilattice) + emptiness layer;
+   MCFG eps-free: LG at every fan-out via componentwise chain (recovery of 02-v4 Thm A up to degree);
+   eps-component counterexample at fan-out 2 (trivial typing, exponential tau).
+4. [C4/new] simple CFTG with canonical lifted typing:
+   (+) linear group observer with (anti)automorphisms => finite kappa via Mirsky chain/antichain split;
+   (-) translation semigroup M_h^+ not in LG => exponential tau (affine observer with constant op).
+5. [D] tau vs tau_rep separation (detour example); barriers for transferring the conjunctive lower bound
+   (1-context substitutability in CFTG signature; isolated letters in strings, 02-v3).
