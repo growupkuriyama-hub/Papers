@@ -12,3 +12,10 @@
 
 Not done: Clark-Yoshinaka 2014 and recent (2024-2026) literature search on quantitative distributional learning; no priority claim is made.
 | Kepser-Rogers 2011, JoLLI 20:361-384 | non-strict TAG = monadic linear CFTG (tree languages) | web search abstracts only (2026-12-07) | known | linguistic motivation for sec:cftg |
+
+## Round 2
+
+- Yoshinaka (2015), [ACL original](https://aclanthology.org/W15-2308.pdf), §§2, 4, 6.1 and 8: checked function-representation convention, effectively enumerable SUB/CON/FUN, Algorithm 1, the two witness families in Lemma 3, and signature dependence. The new bound concerns total observed nodes with distribution-equivalent representatives, not the cardinality or qualitative algorithm.
+- Fernau (2007), [Numdam original](https://www.numdam.org/article/ITA_2007__41_4_351_0.pdf): scope is regular tree languages distinguished by functions, not a bound in the size of a monadic simple-CFTG presentation.
+- Kasprzik–Yoshinaka (2011), ALT pp. 398–412: bibliographic information and abstract checked; full proof not re-audited from a freely available copy in this pass. Do not infer their exact quantitative scope from the abstract alone.
+- Paper 02-v3, pinned 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d, prop:three-letter-family, app:three-letter: original stack exchange and individual target inclusion audited; add ε and the second-order hole roles in Round 2. Manuscript proof uses separate opening/closing symbols to give a shorter self-contained parser argument.
