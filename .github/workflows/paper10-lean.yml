@@ -31,6 +31,16 @@ jobs:
           use-mathlib-cache: 'false'
       - name: Fetch pinned Mathlib artifacts
         run: lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Set.Finite.Basic Mathlib.Data.Set.Finite.Lattice Mathlib.Data.Fintype.Prod Mathlib.Data.List.OfFn Mathlib.Logic.Equiv.List Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Fin Mathlib.Data.Finset.Dedup Mathlib.Tactic.Ring Mathlib.Data.ZMod.Basic Mathlib.Algebra.Group.TypeTags.Finite Mathlib.Data.Fintype.Sum Mathlib.Data.Fintype.Pi Mathlib.Data.Fintype.Sigma Mathlib.Data.Finite.Card Mathlib.Data.List.Count Mathlib.Data.List.Nodup Mathlib.Data.Finset.Lattice.Fold Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+      - name: Build matrix certificate banks in bounded groups
+        run: |
+          for base in 0 3 6 9 12; do
+            targets=()
+            for n in "$base" "$((base+1))" "$((base+2))"; do
+              printf -v module 'P10.ThreeCorpus.Central%02d' "$n"
+              targets+=("$module")
+            done
+            lake build "${targets[@]}"
+          done
       - name: Build and audit proof dependencies
         run: |
           if grep -REnw 'sorry|admit|sorryAx|native_decide' P10 P10.lean Audit.lean; then
