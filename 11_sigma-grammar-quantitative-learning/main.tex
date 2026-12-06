@@ -38,7 +38,7 @@
 \begin{abstract}
 We study the total size of positive evidence in Yoshinaka's many-sorted
 framework for distributional learning, when a fixed finite typing
-refines substitutability. There is a fixed four-element observer on a
+refines substitutability. There is a fixed two-element observer on a
 binary ranked alphabet for which regular tree grammars have polynomial
 characteristic data relative to grammar size and ordinary thickness.
 With the same observer and its canonical typing of contexts, linear-size,
@@ -49,12 +49,10 @@ also applies to ordinary subtree DAGs. In contrast, characteristic
 samples always have polynomial-size signature-native straight-line
 representations. For additive signatures, a finite cancellation number
 bounds typed thickness, and short distributional representatives
-bound the total size of characteristic samples. For unary terminal
-signatures we characterize polynomial typed thickness of the canonical
-lift by the local-group property of the positive translation semigroup.
-The same characterization holds over arbitrary ranked alphabets on at
-most five observer states. We also decide finiteness of a restricted
-cancellation number.
+bound the total size of characteristic samples. For every finite tree observer we characterize polynomial typed thickness
+of the canonical lift by the local-group property of the positive
+translation semigroup. A pair-graph test decides this boundary in
+polynomial time on explicit operation tables.
 We distinguish bounds on internal typed objects from bounds on actual
 positive data, and also give an empty-component obstruction for
 multiple context-free grammars.
@@ -156,23 +154,15 @@ context-free grammars with empty words and unit rules.  With empty
 components even the trivial typing, made total by a fresh identity, has
 exponential typed thickness at fan-out two
 (Proposition~\ref{prop:empty}).
-\item \emph{Tree contexts.} For simple (linear, non-deleting)
-context-free tree grammars \cite{KasprzikYoshinaka2011} every typing
-of the trees determines a coarsest typing of the parameter sorts, its
-\emph{lift} (Proposition~\ref{prop:lift-minimal}).  If every basic
-translation of the tree algebra is bijective, the lift has finite
-cancellation number and hence polynomial typed thickness
-(Theorem~\ref{thm:cftg-poly}); the proof splits nested holes into a long
-chain, handled by a zero-product argument in a symmetric group, or a
-large antichain, handled by cancellation in a power algebra.  If the
-semigroup of translations induced by nonempty contexts is not a local
-group, monadic simple grammars of linear size and constant thickness
-have exponential typed thickness under every typing that extends the
-tree typing (Proposition~\ref{prop:cftg-exp}).  For observers with at
-least one bijective translation this is a dichotomy
-(Theorem~\ref{thm:dichotomy}); for instance an affine observer with a
-constant operation is polynomial for regular tree grammars but
-exponential for simple context-free tree grammars.
+\item \emph{Tree contexts.} The tree typing determines a coarsest
+typing of the parameter sorts, its lift (Proposition~\ref{prop:lift-minimal}).
+Theorem~\ref{thm:dichotomy} gives an exact boundary for every finite
+observer: the lift has polynomial typed thickness at all fixed ranks
+if and only if the positive context translation semigroup is a local
+group. On the other side, monadic simple CFTGs of linear size and
+constant ordinary thickness force exponential typed thickness under
+every extension typing. The boundary is decidable from explicit
+operation tables in polynomial time (Proposition~\ref{prop:pair-graph}).
 \item \emph{Evidence under context composition.} Theorem~\ref{thm:comb-evidence}
 separates polynomial RTG data and exponential necessary positive data
 for the canonical monadic lift of one fixed binary observer. The proof
@@ -180,14 +170,7 @@ checks both ordinary tree contexts and second-order distributions.
 Proposition~\ref{prop:compressed-evidence} gives polynomial-size
 straight-line descriptions of characteristic samples, distinguishing
 this model from expansion and subtree DAGs.
-Theorems~\ref{thm:local-chains} and~\ref{thm:dichotomy} give two
-typed-thickness dichotomies, for unary alphabets and for observers
-having a bijective basic translation. Propositions~\ref{prop:common-kernel}
-and~\ref{prop:switch-decision} give a branching upper criterion and
-an exact decision procedure for restricted cancellation.
-Corollary~\ref{cor:five-state-lift} settles every ranked signature
-with at most five observer states by projecting images of the minimal
-ideal; no enumeration of operation tables is used in the proof.
+The two-element observer in this separation is minimal.
 \item \emph{Limits.} Copying makes an automorphic group typing
 exponential, deletion does not affect the shortening argument, and
 the general lower-bound transfer from \cite{KuriyamaTrees} depends on
@@ -1200,531 +1183,182 @@ So for simple context-free tree grammars the typing of trees determines
 the least typing of all parameter sorts, and lower bounds for the lift
 apply to every typing that extends $h$.
 
-\subsection{Observers with bijective translations}
+\subsection{The local-group boundary and its recognition}
 
-A \emph{basic translation} of $\mathcal A$ is a map
-$a\mapsto g(c_1,\dots,c_{l-1},a,c_{l+1},\dots,c_n)$ with $g\in\Gamma$ and
-$c_i\in A$; it is the map induced by the $1$-context
-$g(t_1,\dots,x_1,\dots,t_n)$ for trees $t_i$ of the values $c_i$.  Let
-$M_h^+$ be the semigroup, under composition, of the maps $A\to A$ induced
-by $1$-contexts with at least one $\Gamma$-node.  Every such map is a
-composite of basic translations (one for each node on the path to the
-parameter), so $M_h^+$ is the semigroup generated by the basic
-translations.
+A basic translation fixes all but one input of a terminal operation.
+Let $S=M_h^+$ be the transformation semigroup generated by these
+maps on $A$. Equivalently it consists of the maps of nonempty
+one-hole contexts: read the basic translations on the path to
+the parameter, and use surjectivity to realize the fixed siblings.
+If there is no positive-arity symbol, $S$ is empty and the only
+objects are constants and the identity context; thickness is bounded.
+Assume henceforth that $S$ is nonempty.
 
-For $R\ge1$ let $\beta_R(\mathcal A)$ be the least $\beta$ such that every switch
-configuration of the power algebra $\mathcal A^R$ (arbitrary bases and
-alternatives, not necessarily compound) with more than $\beta$ variables
-is not fully sensitive, or $\infty$.
-
-\begin{lemma}\label{lem:power}
-If every basic translation of $\mathcal A$ is bijective, then
-$\beta_R(\mathcal A)\le\max\{2,r_\Gamma\}^{\size A^R-2}$.  If $\mathcal A$ is an
-automorphic linear group observer over $\G$ (defined below), then
-$\beta_R(\mathcal A)\le\size\G^R-1$.
+For switch configurations of the lift, let $\kappa_+$ count only
+positive-size realizable base types while allowing arbitrary realized
+alternatives. This suffices for Theorem~\ref{thm:shorten}: the base
+comes from a node bigger than $T\ge0$. \begin{lemma}\label{lem:pattern}
+A linear polynomial in the
+lift can be represented as a tree pattern over $\Gamma$, output
+parameters, and one marked symbol for each variable, of arity
+equal to the variable's sort. Constants can be expanded by realizing
+contexts.
 \end{lemma}
-
 \begin{proof}
-The basic translations of $\mathcal A^R$ act componentwise, so they are
-bijective; the proof of Proposition~\ref{prop:cancellative} for the
-total congruence, whose single class has $\size A^R$ elements, does not
-use compound types.  For a linear group observer, $\mathcal A^R$ is a linear
-group observer over $\G^R$, and Lemma~\ref{lem:conjid} applies with $\size{\G^R}$.
+A variable is initially its marked symbol applied
+to its distinct formal parameters, and substituting under a template
+preserves one occurrence of every parameter and variable.
 \end{proof}
 
-Recall \cite[Section~3.2]{KuriyamaTrees} that a \emph{linear group observer}
-over a finite group $\G$ is a $\Gamma$-algebra on $\G$ whose operations have
-the form $f(p_1,\dots,p_n)=a_0\psi_1(p_{\pi(1)})a_1\cdots\psi_n(p_{\pi(n)})a_n$,
-with $\pi$ a permutation, $a_i\in\G$ and each $\psi_j$ an endomorphism or an
-anti-endomorphism; it is \emph{automorphic} if all $\psi_j$ are bijective,
-equivalently if all its basic translations are bijective.
+\begin{proposition}[Pair graph]\label{prop:pair-graph}
+On $A^2$ put edges $(x,y)\to(g(x),g(y))$ for the basic translations
+$g$. Call a distinct pair mergeable if it can reach the diagonal.
+Then $S\in\LG$ if and only if no mergeable distinct pair lies on
+a directed cycle of positive length. Given the basic maps explicitly,
+this takes $O(|A|^2g)$ time for $g$ maps, by reverse reachability
+and strongly connected components.
+\end{proposition}
+\begin{proof}
+Write $d$ for the minimum rank of a map in $S$. The minimal ideal
+$K$ consists of maps of that rank: its elements have the same rank
+by mutual divisibility in $S^1$, and multiplying a minimum-rank
+map into $K$ gives rank $d$. If an idempotent $e$ has rank $d$,
+then for $b\in K$ the map $ebe$ acts as a permutation on
+$\operatorname{im}(e)$ and factors through $e$. A positive power
+is $e$, so $e\in K$. If $S\notin\LG$ there is an idempotent
+outside $K$. Its image contains a mergeable distinct pair, since
+its rank exceeds $d$, and its positive word fixes the pair.
+Conversely a nonempty return word fixes the pair, as does an
+idempotent power $e$. If $S\in\LG$ then $e\in K$. Every $s\in S$
+acts injectively on $\operatorname{im}(e)$ since $se$ has rank
+$d$, a contradiction. The graph algorithm includes self-loops.
+When operations are listed by full tables, the basic maps can also
+be extracted in polynomial time in that input encoding.
+\end{proof}
 
-\begin{theorem}\label{thm:cftg-poly}
-Suppose that every basic translation of $\mathcal A$ is bijective, and let
-$k\ge1$.  Put $q=\size A$, $\mathsf A_k=(q!)^{q^k}$ and $b_k=\beta_{q^k}(\mathcal A)$.
-Then $\kappa(\hat h)\le \mathsf A_k(b_k+k+1)$.  Consequently, for every simple
-context-free tree grammar $G$ of parameter rank at most $k$,
-\[
- \tau(G,\hat h)\le T+\bigl(\mathsf A_k(b_k+k+1)-1\bigr)\mu\bigl(C+(r-1)T\bigr),
- \qquad T=C+r\theta,\quad \mu\le m\,q^{q^k}.
-\]
-\end{theorem}
+Let $\ell$ be the maximum of one and the number of distinct
+mergeable ordered pairs. If $S\in\LG$, any product of at least
+$\ell$ positive translations has rank $d$. Otherwise its image
+contains a mergeable pair, by comparison with a minimum-rank map.
+Trace two preimages through the product in application order.
+All pairs on the trace are distinct and mergeable, so a repetition
+gives a forbidden cycle. In particular images of these sufficiently
+long products contain only pairwise nonmergeable points.
 
-The proof uses a description of linear polynomials of the lifted
-algebra by patterns.
-
-\begin{lemma}\label{lem:pattern}
-Let $\pi$ be a linear polynomial of $\hat h(\Sigma^k_\Gamma)$ with variables
-$z_1,\dots,z_s$ of sorts $j_1,\dots,j_s$ and result sort $j_0$.  There is a
-tree $P$ over $\Gamma$, the parameters $x_1,\dots,x_{j_0}$, symbols $Z_i$ of
-rank $j_i$ and one symbol of rank $j$ for every occurrence of a constant
-of sort $j$ in $\pi$, in which each $Z_i$ and each $x_l$ occurs exactly once,
-such that $\pi(b_1,\dots,b_s)$ is the term function of $P$ when $Z_i$ is
-interpreted as $b_i$ and each constant symbol as its constant.
+\begin{lemma}[Simultaneous path cancellation]\label{lem:lift-path}
+Suppose $S\in\LG$, and a path in a pattern is evaluated in $R$
+parameter rows. Assume it has at least
+$H=\ell+(\ell+1)(d!)^R$ independent switch opportunities on
+the path, each changing only one translation. The baselines belong
+to $S$ in every row, alternatives belong to $S$ or are the identity,
+and the remaining translations are in $S$ or identities.
+Then a nonempty simultaneous switch set preserves the path map
+in every row.
 \end{lemma}
-
 \begin{proof}
-Induction on $\pi$: a variable $z_i$ gives $Z_i(x_1,\dots,x_{j_i})$, a constant
-of sort $j$ gives its symbol applied to $x_1,\dots,x_j$, and an operation
-given by a template is applied to the patterns of its arguments by the
-same substitution that defines the operation.
+Select $s=(d!)^R$ spaced opportunities with at least $\ell$
+unselected opportunities before, between and after them. In each
+row the path map has the form
+$W_0F_1W_1\cdots F_sW_s$, where each $W_i$ has rank $d$ and
+its image $I_i$ contains no mergeable distinct pair.
+For either choice of $F_i$, the restriction of $W_{i-1}F_i$
+to $I_i$ is a bijection onto $I_{i-1}$: it maps into that set
+and cannot merge two of its input points. Relabel each $I_i$
+by $\{1,\ldots,d\}$ once for both choices, independently by row.
+The variable part of the path product is now a word in the
+group $\Sym(d)^R$, with a fixed tail $W_s$. By
+Lemma~\ref{lem:conjid}, a repeated prefix of the conjugated
+differences guarantees a nonempty interval of switches preserving
+the product. There are $s+1$ prefixes in a group of size $s$.
 \end{proof}
 
-Every element of $B_j$ is the term function of some $j$-context, so in
-$P$ the symbols other than $\Gamma$ can be expanded into linear terms over
-$\Gamma$ and constants; in particular, as a function of any one argument
-with the others fixed, every symbol of $P$ induces a composite of basic
-translations, hence a bijection of $A$ under the hypothesis of the
-theorem.
-
-\begin{proof}[Proof of Theorem~\ref{thm:cftg-poly}]
-Let a switch configuration with $s\ge \mathsf A_k(b_k+k+1)$ variables be given;
-we show that it is not fully sensitive.  Let $P$ be its pattern.  For
-variables $i\ne i'$ write $i\lhd i'$ if the occurrence of $Z_i$ is a proper
-descendant of that of $Z_{i'}$.  This is a forest order: the elements
-above any variable form a chain.  \emph{Rows} are the assignments
-$\xi\in A^{j_0}$ to the parameters of $P$; two term functions of sort $j_0$
-are equal if they agree in every row, and there are at most $q^k$ rows.
-By Mirsky's theorem \cite{Mirsky1971}, either some chain has $\mathsf A_k+1$
-elements or some antichain has at least $b_k+k+1$ elements.
-
-\emph{Antichain.} Let $W$ be an antichain with $\size W\ge b_k+k+1$.  For
-each parameter $x_l$ the variables above it form a chain, which meets $W$
-at most once; removing these leaves $W'\subseteq W$ with $\size{W'}\ge b_k+1$
-whose subtrees in $P$ are pairwise disjoint and contain no parameter.
-Switch only variables of $W'$.  The subtree at $Z_i$, $i\in W'$, contains no
-other switched variable and no parameter, so its value is an element $u_i$
-(base) or $u'_i$ (alternative) of $A$, the same in every row.  Replace these
-subtrees by variables and expand all remaining non-$\Gamma$ symbols; with
-the parameters fixed to $\xi$ we obtain a linear polynomial $\Pi^\xi$ of
-$\mathcal A$, and $\Pi=(\Pi^\xi)_\xi$ is a linear polynomial of the power algebra
-$\mathcal A^{A^{j_0}}$ with $\size{W'}>b_k\ge\beta_{q^{j_0}}(\mathcal A)$ variables.  The
-switch configuration of $\Pi$ with the constant vectors $(u_i)_\xi$ and
-$(u'_i)_\xi$ is therefore not fully sensitive: some nonempty $U\subseteq W'$
-leaves the value unchanged in every row.
-
-\emph{Chain.} Let $i_1\rhd i_2\rhd\dots\rhd i_{\mathsf A_k+1}$.  The variables
-$i_1,\dots,i_{\mathsf A_k}$ have proper descendants, so their sorts are positive;
-let $a_t$ be the argument position of $Z_{i_t}$ that contains $Z_{i_{t+1}}$.
-Switch only $i_1,\dots,i_{\mathsf A_k}$.  Fix a row $\xi$.  Along the path of $P$
-from the root through $Z_{i_1},\dots,Z_{i_{\mathsf A_k}}$ into position $a_{\mathsf A_k}$,
-every node computes its value from the value of its child on the path,
-the other children being fixed (they contain only parameters and
-unswitched variables).  For a node that is not a switched $Z_{i_t}$ this
-is a fixed bijection of $A$; for $Z_{i_t}$ it is the bijection $f^\xi_t$
-induced by the base value or the bijection $f'^\xi_t$ induced by the
-alternative, with the same values in the other positions.  The value
-below position $a_{\mathsf A_k}$ is fixed.  Hence the root value in row $\xi$ is
-$\Phi^\xi(v^\xi)$, where
-$\Phi^\xi=\chi_0^\xi F_1^\xi \chi_1^\xi\cdots F_{\mathsf A_k}^\xi \chi_{\mathsf A_k}^\xi$ in $\Sym(A)$, with
-fixed $\chi_t^\xi$ and $F_t^\xi\in\{f^\xi_t,f'^\xi_t\}$.  In the group
-$\mathbb H=\Sym(A)^{A^{j_0}}$, of order at most $\mathsf A_k$, Lemma~\ref{lem:conjid}
-gives
-$\Phi_U=\bigl(\prod_{t\in U}\varepsilon_t\bigr)\Phi_\emptyset$ (in increasing order of
-$t$) with $\varepsilon_t=P_t(F_t^{-1}F'_t)P_t^{-1}$ for the prefix products $P_t$ at
-base values.  Among the $\mathsf A_k+1$ prefix products $\varepsilon_1\cdots\varepsilon_t$ two
-coincide, so a nonempty block of the chain can be switched without
-changing the root value in any row.
-
-Either way the configuration is not fully sensitive, so
-$\kappa(\hat h)\le \mathsf A_k(b_k+k+1)$.  The bound on $\tau$ is
-Theorem~\ref{thm:shorten}, and $\size{B_j}\le q^{q^j}$.
-\end{proof}
-
-By Lemma~\ref{lem:power} the constants are finite, though crude; for an
-automorphic linear group observer $b_k\le\size\G^{\size\G^k}-1$, and
-$\size{B_j}$ is at most the number of word forms
-$g_0\Psi_1(x_{\sigma(1)})g_1\cdots\Psi_j(x_{\sigma(j)})g_j$.  With
-Theorem~\ref{thm:charsample} this gives characteristic samples of total
-size polynomial in $m$, $\size R$, $\theta$ and $C$ for fixed $\mathcal A$, $k$
-and $r$, for the operator $\Lop$ with $h$ replaced by $\hat h$, whenever
-the computability assumptions of Section~\ref{sec:learn} hold for
-$\Sigma^k_\Gamma$ (for fixed $k$ the contexts of a tree occurring in its
-decompositions can be enumerated in polynomial time
-\cite{KasprzikYoshinaka2011}).
-
-\subsection{Non-lifting and a dichotomy}
-
-\begin{proposition}\label{prop:cftg-exp}
-If $M_h^+\notin\LG$, there are a constant $c$ and, for every $n$, a monadic
-simple context-free tree grammar $G_n$ with $2n+2$ rules, all costs and
-the thickness at most $c$, such that $\tau(G_n,h')\ge2^n$ for every typing
-$h'$ of $\Sigma^1_\Gamma$ that agrees with $h$ on trees.
-\end{proposition}
-
+\begin{theorem}[Full lift dichotomy]\label{thm:dichotomy}
+For every finite onto observer over a finite ranked alphabet, with
+nonempty $S$, the following are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $S\in\LG$.
+\item The restricted cancellation number $\kappa_+$ of the lift is
+finite for every fixed parameter rank $k$ (equivalently, for some
+$k\ge1$).
+\item For all fixed parameter and rule ranks, the typed thickness of
+simple context-free tree grammars under the lift is polynomial in
+grammar size, ordinary thickness and maximum operation cost.
+\end{enumerate}
+If these conditions fail, already monadic simple grammars with
+rule rank two, $O(n)$ rules and bounded ordinary thickness and
+cost have typed thickness at least $2^n$ under every extension of
+the tree typing.
+\end{theorem}
 \begin{proof}
-Let $K$ be the minimal ideal of $M_h^+$ and $e\notin K$ an idempotent.  For
-$k\in K$ let $e'$ be the idempotent power of $eke$; then $e'\in K$ and
-$ee'=e'e=e'$.  Choose nonempty $1$-contexts $c_e$ and $c_{e'}$ inducing $e$
-and $e'$ (products of nonempty contexts are nonempty), and a tree $t_0$.
-Let $G_n$ have the rules
+Fix $k$ and take $H$ uniformly for at most $|A|^k$ rows. A chain
+of $H+1$ marked nodes gives a path through its nested marked
+positions. Freeze all but the first $H$ marks on that chain.
+The path translation through a selected baseline is positive,
+and its alternative is positive or an identity; other inputs
+to each selected occurrence are fixed at each parameter row.
+Apply Lemma~\ref{lem:lift-path}.
+
+For a large antichain of marks, freeze all other marks and
+replace the selected disjoint marked subtrees by scalar leaves,
+each with two values for each parameter row. Expanding the
+frozen contexts is linear and non-deleting, so these leaves
+remain distinct in the ordinary $\Gamma$ pattern. Put
+$D=\max(2,r_\Gamma)$, where $r_\Gamma$ is the maximum terminal
+arity. If there are more than $D^{H-1}$ such leaves, the
+subtree spanning them has a path with at least $H$ branching
+vertices: after suppressing unary segments, a tree of branching
+depth $b$ and degree at most $D$ has at most $D^b$ leaves.
+At each chosen branching vertex select exactly one marked leaf
+in an off-path child, and freeze the rest. The selected leaves
+belong to disjoint side branches. In each row their switches
+independently alter the basic translation at their own attachment
+vertex on the path and no other path factor. This holds because
+a path translation depends only on its off-path inputs; the
+path-child input is not held fixed. The tail of the path is
+unchanged. Apply Lemma~\ref{lem:lift-path}. Thus a fully sensitive
+pattern has bounded chain and antichain sizes; Mirsky's theorem
+bounds the number of marks by $HD^{H-1}$. This gives (ii), then
+Theorem~\ref{thm:shorten} gives (iii).
+
+If $S\notin\LG$, take a nonempty return word $s$ fixing a
+distinct mergeable pair and a word $t$ merging it, from
+Proposition~\ref{prop:pair-graph}. An arbitrary composition of
+rank-one variables with baselines $s$ and alternatives $t$ is
+fully sensitive: with any switch, the rightmost $t$ merges the
+pair, since the factors to its right fix the pair. Hence (ii)
+fails already for $k=1$.
+For the thickness lower bound use realizing contexts $c_s,c_t$
+and a ground tree $a$:
 \[
- X_0(x)\to c_e[x],\quad
- X_i(x)\to X_{i-1}(X_{i-1}(x))\mid c_{e'}[x]\ \ (1\le i\le n),\quad
- S\to X_n(t_0).
+ X_0(x)\to c_s[x],\qquad
+ X_i(x)\to X_{i-1}(X_{i-1}(x))\mid c_t[x],\qquad
+ S_0\to X_n(a).
 \]
-By induction on $i$, every $1$-context $y\in L(X_i)$ induces a map in
-$\{e\}\cup K$, and it induces $e$ only if $y$ is the $2^i$-fold composition
-of $c_e$: the alternative $c_{e'}$ induces $e'\in K$, and a composition
-$y_1(y_2(x))$ induces the product of the maps of $y_1,y_2$, which lies in
-the ideal $K$ unless both are $e$.  So $(X_n,e)$ is realized for $\hat h$ by a
-unique object, of size $2^n\size{c_e}\ge2^n$, while $\theta(G_n)\le
-\max\{\size{c_e},\size{c_{e'}}\}+\size{t_0}$.  Apply
-Proposition~\ref{prop:lift-minimal}.
+Only the all-doubling derivation from $X_n$ induces a map that
+fixes both members of the pair; its size is at least $2^n$.
+The other alternative gives bounded ordinary thickness (and
+all costs are bounded). Proposition~\ref{prop:lift-minimal}
+extends this lower bound to every extension typing. This
+disproves (iii) in its uniform range of fixed ranks.
 \end{proof}
 
-\begin{theorem}[Dichotomy]\label{thm:dichotomy}
-Suppose that some basic translation of $\mathcal A$ is bijective.  The following
-are equivalent.
-\begin{enumerate}[label=(\roman*),leftmargin=*]
-\item Every basic translation of $\mathcal A$ is bijective.
-\item $M_h^+$ is a group.
-\item $M_h^+\in\LG$.
-\item $\kappa(\hat h)<\infty$ on $\Sigma^k_\Gamma$ for every $k$.
-\item For all $k$ and $r$ there is a polynomial $p$ with
-$\tau(G,\hat h)\le p(m,\theta(G),C(G))$ for every simple context-free tree
-grammar $G$ of parameter rank at most $k$ and rank at most $r$.
-\item There are no monadic simple context-free tree grammars $G_n$ with
-$O(n)$ rules, costs and thickness $O(1)$, and $\tau(G_n,\hat h)\ge2^n$.
-\end{enumerate}
-\end{theorem}
+If some basic translation is bijective, the local-group condition
+is equivalent to all basic translations being bijective: a
+bijective positive word has an identity power, which cannot
+belong to a minimum-rank ideal of smaller rank. Without a
+bijective basic translation the condition is not a test for
+reversibility of individual operations. The equivalence has no
+necessity claim for regular tree grammars alone (parameter rank
+zero).
 
-\begin{proof}
-(i)$\Rightarrow$(ii): $M_h^+$ is generated by the basic translations, and a
-finite semigroup of permutations is a group.  (ii)$\Rightarrow$(i): basic
-translations belong to $M_h^+$.  (ii)$\Rightarrow$(iii) is clear.
-(iii)$\Rightarrow$(ii): if $M_h^+$ is not a group it contains a map that is not
-injective; every element of the minimal ideal lies in the ideal
-generated by it and so is not injective, while a power of the bijective
-basic translation is the identity, an idempotent outside the minimal
-ideal.  (i)$\Rightarrow$(iv) is Theorem~\ref{thm:cftg-poly}, and
-(iv)$\Rightarrow$(v) is Theorem~\ref{thm:shorten} with
-$\mu\le m\max_{j\le k}\size{B_j}$.  (v)$\Rightarrow$(vi): for such $G_n$ the
-polynomial is $n^{O(1)}<2^n$ for large $n$.  (vi)$\Rightarrow$(iii) is
-Proposition~\ref{prop:cftg-exp}.
-\end{proof}
-
-\begin{corollary}\label{cor:nonlifting}
-\begin{enumerate}[label=(\roman*),leftmargin=*]
-\item Let $h$ be the affine observer on $\mathbb Z_2$ with a nullary $a\mapsto1$
-and unary $u(p)=p$, $\zeta(p)=0$.  Regular tree grammars have
-$\tau\le\theta+\mu(1+(r-1)\theta)$ for $h$ \cite[Section~3.2]{KuriyamaTrees},
-but monadic simple context-free tree grammars of linear size and
-constant thickness have $\tau\ge2^n$ for every typing extending $h$.
-\item A linear group observer onto $\G$ with at least one bijective $\psi_j$
-in an operation of positive rank lifts with polynomial typed thickness
-if and only if it is automorphic.  Quasigroup observers (all operations
-Latin in each argument) lift with polynomial typed thickness.
-\item Let $S$ be a finite semigroup and $h_S$ its observer on trees over
-constants for all elements and one binary symbol interpreted as the
-product.  If some element of $S$ acts bijectively on $S$ by left or right
-multiplication, the lift of $h_S$ has polynomial typed thickness if and
-only if $S$ is a group.  For instance, for a right-zero semigroup
-($st=t$), whose observer returns the rightmost leaf, typed thickness is
-polynomial for regular tree grammars and context-free grammars (it is a
-local group, Corollary~\ref{cor:lg-iff}) but exponential for monadic simple
-context-free tree grammars.
-\end{enumerate}
-\end{corollary}
-
-\begin{proof}
-(i) The translations $u$ and $\zeta$ are bijective and constant; apply
-Theorem~\ref{thm:dichotomy} and Proposition~\ref{prop:lift-minimal}.  (ii)
-The basic translations of a linear group observer are the maps
-$p\mapsto c\,\psi_j(p)\,c'$, bijective exactly when $\psi_j$ is; for
-quasigroups every basic translation is bijective by definition.  (iii)
-The basic translations of $h_S$ are the left and right multiplications;
-a finite semigroup in which all of them are bijective is a group, and
-conversely.  In a right-zero semigroup left multiplications are the
-identity and right multiplications are constant.
-\end{proof}
-
-Monadic linear context-free tree grammars generate exactly the tree
-languages of non-strict tree-adjoining grammars \cite{KepserRogers2011}, and
-the grammars of Proposition~\ref{prop:cftg-exp} are monadic and simple.  So
-Theorem~\ref{thm:dichotomy} says which finite feature systems computed
-bottom-up on derived trees stay cheap to learn once adjunction-like
-context composition is available: those whose single-argument updates are
-reversible.  Features with an absorbing update, such as ``the rightmost
-leaf'' or a value reset by a constant operation, become expensive in
-typed thickness even though they are cheap for regular tree grammars.
-
-The finite computation for Corollary~\ref{cor:nonlifting}(i) at $n\le8$ is
-part of the data statement.  Proposition~\ref{prop:cftg-exp} concerns
-typed thickness.  The single-identity-letter family is not used for the positive-data
-lower bound below. A different observer and an all-sort membership
-proof are given in Theorem~\ref{thm:comb-evidence}.
-
-Theorem~\ref{thm:dichotomy} settles every observer with at least one
-bijective basic translation; in that case condition (i) also implies
-polynomial typed thickness on regular tree grammars, by the
-cancellative criterion of \cite[Section~3.3]{KuriyamaTrees}.  It leaves
-observers all of whose basic translations are non-injective.  For those,
-polynomial typed thickness on regular tree grammars and $M_h^+\in\LG$ are
-still necessary (by the inclusion of regular tree grammars and by
-Proposition~\ref{prop:cftg-exp}).
-
-\begin{question}\label{q:cftg}
-If no basic translation of $\mathcal A$ is bijective, do polynomial typed
-thickness on regular tree grammars and $M_h^+\in\LG$ imply polynomial
-typed thickness of the lift on monadic simple context-free tree grammars?
-\end{question}
-
-\subsection{Local groups without a bijective translation}
-
-For the shortening argument one can restrict the base of each switch to a
-type realized by an object of positive size, while allowing arbitrary
-alternatives. Indeed every big node in its proof has positive size.
-Let $\kappa_+$ be one plus the maximum number of switches in a fully
-sensitive configuration with this restriction, or infinity.
-The bound of Theorem~\ref{thm:shorten} holds with $\kappa_+$ by the same proof.
-
-\begin{theorem}\label{thm:local-chains}
-Let $S=M_h^+$ be nonempty and in $\LG$. For each fixed parameter rank $k$,
-chains of marked occurrences in fully sensitive patterns for $\kappa_+$
-have bounded length. In particular, if $\Gamma$ has only nullary and unary
-symbols, polynomial typed thickness holds for the canonical lift if and
-only if $S\in\LG$.
-\end{theorem}
-\begin{proof}
-Keep the base labels everywhere off a chain. Except for the last mark,
-each mark has a child on the common path. For each parameter assignment,
-the fixed side inputs give unary maps along that path. A positive-size
-base has a nonempty path to the selected parameter, so its map belongs
-to $S$ in every row. An alternative can have the identity map from
-the size-zero context. Consequently, for $R$ rows we have a word in
-$T=S^R$ with identities allowed. A switch changes one factor of that word;
-preserving the product preserves every row's output. Here
-$R\le |A|^k$. Since taking local monoids commutes with products, $T\in\LG$.
-
-Let $\ell=|T|+1$ and let $K$ be the minimal ideal of $T$. If there are at
-least $\ell+(\ell+1)|T|$ marks before the last, choose $s=|T|$ marks with
-at least $\ell$ unchanged marks before, between and after them. The
-path product is $W_0F_1W_1\cdots F_sW_s$, with each $W_i$ in $K$
-by Lemma~\ref{lem:lgfacts}. Writing $W_i=(I_i,g_i,L_i)$ in Rees
-coordinates, the first and last coordinates of the product are fixed.
-Its group coordinate is $g_0c_1(F_1)g_1\cdots c_s(F_s)g_s$, with
-$c_i(F)=\psi_F(L_{i-1})p_{\tau_F(L_{i-1}),I_i}$, using the identity
-multipliers when $F$ is the identity. Each switch changes one group
-factor. The $s+1$ prefix products of the conjugated differences in
-Lemma~\ref{lem:conjid} contain a repetition, since the group has order
-at most $|T|$. The resulting nonempty block of switches preserves the
-product in every row. This proves the chain bound. For a unary signature
-all marks are on one path, and only sorts zero and one have objects.
-Apply shortening for sufficiency and Proposition~\ref{prop:cftg-exp}
-for necessity. With no unary symbols, thickness is bounded trivially.
-\end{proof}
-
-The same argument proves polynomial thickness for branching signatures
-if the arbitrary-base cancellation numbers of $A^R$ are finite for
-$R\le |A|^k$: the antichain argument of Theorem~\ref{thm:cftg-poly}
-uses exactly this additional hypothesis. The chain proof does not assume
-that cancellations chosen in different rows coincide.
-
-\begin{proposition}\label{prop:common-kernel}
-If all maps in the nonempty $M_h^+$ have the same kernel $\rho$, then
-$\kappa_+$ is finite at every fixed parameter rank, without requiring a
-bijective basic translation.
-\end{proposition}
-\begin{proof}
-Changing one input of a $\Gamma$ operation within its $\rho$-class leaves
-its value unchanged, by the kernel hypothesis on basic translations.
-Thus $\rho$ is a congruence, and every positive-size context function
-factors through $\rho$ in each input, with output still in $A$. On
-$A/\rho$ a basic translation induced by $b\in M_h^+$ is injective:
-if $b(x)\mathrel{\rho} b(y)$, then $cb(x)=cb(y)$ for any $c\in M_h^+$,
-and $\ker(cb)=\rho$ implies $x\mathrel{\rho}y$. It is therefore bijective.
-By Theorem~\ref{thm:cftg-poly} the lifted quotient has a finite cancellation
-number $\kappa_Q$. In a switch pattern freeze the root if it is marked.
-At a positive-arity root its fixed function factors through $\rho$ in
-each input, since it is a $\Gamma$ operation or a positive-size base.
-If a child contains at least $\kappa_Q$ marks, projecting that child
-pattern to the quotient gives a nonempty switch preserving its
-quotient function (rename its parameter leaves). This preserves
-the original root function. A nullary or parameter root has at most
-one mark. Thus at most $1+\max\{k,r_\Gamma,1\}(\kappa_Q-1)$ marks can
-be fully sensitive.
-\end{proof}
-
-\begin{proposition}\label{prop:common-image}
-Suppose $S=M_h^+$ is nonempty and in $\LG$. If its minimal ideal
-contains a constant map, or if all of $S$ has the same image $I$, then
-$\kappa_+$ is finite at every fixed parameter rank.
-\end{proposition}
-\begin{proof}
-In the first case all maps of the minimal ideal are constant: the
-constant maps of $S$ form an ideal. Expand fixed witnesses in the
-pattern. A mark of depth at least $|S|+1$ is ineffective on its own:
-with the other marks fixed at baseline, at each of its ancestors
-the partial translation in each row lies in $S$. The path product
-is constant by Lemma~\ref{lem:lgfacts}. Fully sensitive patterns
-therefore place all their marks within a bounded depth.
-
-In the common-image case every $b\in S$ acts by a permutation on $I$,
-since $bc(A)=b(I)=I$ for any $c\in S$. Every positive-arity
-$\Gamma$ operation then has outputs in $I$, and each of its sections
-with some arguments fixed to arbitrary $A$-values has bijective basic
-translations on $I$. By Theorem~\ref{thm:local-chains} and Mirsky's
-theorem it suffices to bound a fully sensitive antichain of marks.
-Remove the at most $k$ members with parameter descendants.
-Freeze all other marks and expand their bases as $\Gamma$ terms
-(linearity and nondeletion preserve the disjoint marked positions).
-Each remaining marked subtree can now be treated as a leaf labelled
-by one of two scalars. Unless it is the whole pattern it has a
-$\Gamma$ parent. Select one such leaf per distinct parent, losing
-at most a factor $r_\Gamma$; freeze the rest.
-
-If a chain of selected parents has length at least
-$|\Sym(I)^R|+1$, where $R$ is the number of rows, follow the path
-ending with the last parent and freeze that last switch. Each other
-selected leaf hangs off this path. The path child's output is in
-$I$ since it has a positive-arity $\Gamma$ root, and its parent
-acts on that child by a permutation of $I$, for either value of the
-side leaf. The same holds for the intervening fixed nodes. This is
-a product in $\Sym(I)^R$ with one factor per switch; the group
-argument of Theorem~\ref{thm:cftg-poly} gives a nonempty common
-cancellation.
-
-For an antichain of selected parents, replace their subtrees by
-variables ranging over $I^R$: both choices are in $I$ in each row
-because the parent is a positive-arity $\Gamma$ node. At a remaining
-node evaluate every child not containing a cut to its fixed value,
-separately for each row. This yields a linear polynomial over $I^R$
-in an algebra whose operations apply a tuple of sections of the
-same arity, allowing the fixed side inputs to vary by row.
-All its basic translations are bijective, so the cancellative
-argument of Proposition~\ref{prop:cancellative} gives a common
-cancellation once the antichain is large enough.
-A second application of Mirsky bounds the number of selected parents.
-\end{proof}
-
-\begin{corollary}\label{cor:three-state-lift}
-For a surjective observer on at most three states, of arbitrary finite
-ranked alphabet, the canonical lift has polynomial typed thickness
-at every fixed parameter rank and rule rank if and only if
-$M_h^+\in\LG$, apart from the vacuous nullary-only case. Otherwise
-the monadic exponential construction of Proposition~\ref{prop:cftg-exp}
-applies.
-\end{corollary}
-\begin{proof}
-For a local-group translation semigroup with a bijective basic
-translation, apply Theorem~\ref{thm:dichotomy}. Otherwise every
-element has rank at most two. If there is a rank-one map, the
-first case of Proposition~\ref{prop:common-image} applies.
-In the remaining case the carrier has three states and every map
-has rank two. If the kernels are all equal, apply
-Proposition~\ref{prop:common-kernel}. Otherwise at least two distinct
-pairs are merged by some maps. Neither pair can be the image of
-any map, since some composition would then have rank one.
-There is just one remaining two-element image, so apply the
-second case of Proposition~\ref{prop:common-image}.
-\end{proof}
-
-\begin{theorem}[Projected images of the minimal ideal]\label{thm:projected-images}
-Let $S=M_h^+$ be nonempty and in $\LG$ and let $K$ be its minimal
-ideal. Put $\rho=\bigcap_{s\in K}\ker s$, and let $\mathcal J$ be
-the distinct images of maps in $K$ projected to $A/\rho$. The
-restricted cancellation number is finite if the members of $\mathcal J$
-are pairwise disjoint, or if $\mathcal J$ consists of two sets whose
-intersection is smaller than half of either set.
-\end{theorem}
-\begin{proof}
-All maps of $K$ have the same rank $d$: the elements of one minimal
-ideal can be obtained from one another by left and right multiplication
-in $S^1$, so neither rank can be larger. A composition of two maps in
-$K$ still has rank $d$, showing that each map in $K$ is injective on
-each of the images before projection. Thus each projected image is a
-$d$-set. The relation $\rho$ is a congruence because for any basic
-translation $s$ and any $t\in K$ the composite $ts$ is in $K$.
-
-Let $\ell=|S|+1$. Consider a block of a $\Gamma$ pattern whose free
-frontier leaves are all at distance $\ell$ from its root; any short
-branches can be fixed, separately in each row if they have parameter
-leaves. Every basic section of the block is in $K$, by
-Lemma~\ref{lem:lgfacts}. The block therefore ignores changes within
-$\rho$ even as a map into $A$. Its projected sections restrict to
-bijections from any member of $\mathcal J$ onto their own projected
-images, since composing with an element of $K$ preserves rank $d$.
-
-For any fixed row, all sections of a block with free inputs have the
-same projected image. In the disjoint case, varying one input leaves
-the block output in one member of $\mathcal J$; connect any two
-tuples by such single-input changes. In the two-image case, compare
-two parallel sections in coordinate $i$ differing in one fixed
-input $j$. If their images were different, vary the $i$ input
-over a fixed member of $\mathcal J$. In each section more than half
-the inputs give an output exclusive to its image. At some shared input
-the two outputs would then lie in different exclusive parts. But
-varying the $j$ input at that $i$ value is one section, whose image
-cannot contain both exclusive parts. Thus the image for coordinate
-$i$ does not depend on the other inputs. The now-fixed images
-for distinct coordinates must agree, since otherwise all block
-outputs would lie in their proper intersection, contradicting the
-surjectivity of a section onto its image. A block with no free
-frontier is just a (row-dependent) constant.
-
-It remains to see that blocks give a bound independent of the
-pattern height. Theorem~\ref{thm:local-chains} already controls mark
-chains. For a mark antichain remove the at most $k$ members
-having parameter descendants. Expand fixed contexts and treat the
-disjoint marked subtrees as scalar leaves as in
-Proposition~\ref{prop:common-image}. Drop leaves of depth at most
-$2\ell$ (bounded in number). Retain one depth residue $r$ modulo
-$\ell$ with the most marks. Cut into blocks with frontiers at
-depths $r,r+\ell,r+2\ell,\ldots$ (the top piece may be short).
-Retain marks in one subtree rooted at depth $r+\ell$ with the
-most marks, losing at most a bounded factor. Its output feeds a
-full block at depth $r$, so preserving the projected output of
-the selected subtree preserves the exact output above that exterior
-block. The retained marks are frontier leaves of the new block
-tree, each with two choices in $A$. Retain one mark per distinct
-parent block, losing another bounded factor.
-
-Apply the parent-chain or parent-antichain argument of
-Proposition~\ref{prop:common-image} in the block tree. Here each
-active block has a fixed projected output set of size $d$ in each
-row; these sets can differ by row and by block. Fix a relabelling
-of each of them by $\{1,\ldots,d\}$. On a parent chain, the marked
-frontier leaf is off the path (freeze the last one). The path-child
-block has its fixed output set and the parent's section restricts
-to a bijection onto the parent's fixed output set for either value
-of that leaf. The relabellings are the same for both choices,
-so this is a product of permutations in the rows. On a parent
-antichain, cutting at the selected parents gives input choices in
-their fixed sets. At each block above them freeze irrelevant inputs
-at their row values and restrict each active input to the child's
-fixed set. After relabelling, all basic translations are bijective
-on the common product of row carriers. The same finite group and
-cancellative bounds therefore apply. Mirsky bounds the number of
-marks. The exterior block converts the resulting preservation
-modulo $\rho$ to equality in $A$ as required.
-\end{proof}
-
-\begin{corollary}\label{cor:five-state-lift}
-The canonical lift has polynomial typed thickness at every fixed
-parameter rank and rule rank if and only if $M_h^+\in\LG$ for
-each observer on at most five states with nonempty $M_h^+$.
-For arbitrary finite observers, the forward implication always
-holds, and the reverse holds when the minimal ideal has rank at most two.
-\end{corollary}
-\begin{proof}
-Necessity is Proposition~\ref{prop:cftg-exp}. Distinct projected
-$d$-sets of $K$ intersect in at most $d-2$: if $d-1$ points coincide,
-every map in $K$ must send both remaining endpoints to the same
-remaining value, making them $\rho$-equivalent. Thus if $d\le2$
-the projected images are disjoint. When $d=3$ on at most five
-states there can be at most two projected images: any two distinct
-ones meet in just one point and exhaust the five points, and a
-third meeting both in at most one point would have at most two
-points. Apply Theorem~\ref{thm:projected-images}. With a bijective
-translation apply Theorem~\ref{thm:dichotomy}. Otherwise, for the
-remaining case on five states all maps have rank four. Each kernel
-merges a pair. If distinct pairs occur, the single element omitted
-by every image belongs to the intersection of two distinct pairs,
-so the image is fixed. If the pairs are all equal there is a
-common kernel. Apply Proposition~\ref{prop:common-image} or
-Proposition~\ref{prop:common-kernel}, respectively.
-\end{proof}
+\begin{example}\label{cor:nonlifting}
+On two states with a nullary of type $1$, a unary identity
+and a unary reset to $0$, the regular-tree typed thickness is
+at most the number of typed nonterminals, by shortening a
+unary path. The identity fixes a mergeable pair, so the monadic
+lift has exponential typed thickness. Thus a polynomial regular
+presentation bound need not survive the change to context composition.
+\end{example}
 
 \begin{proposition}\label{prop:switch-decision}
 For a finite ranked alphabet, finite onto observer and fixed parameter
@@ -1762,9 +1396,9 @@ iteration capped at one above this bound. Reaching the cap means
 unboundedness; otherwise saturation gives the exact maximum.
 \end{proof}
 
-Question~\ref{q:cftg} remains open outside the branching cases handled
-here, necessarily on at least six states. Deciding finiteness of $\kappa_+$ is not a decision
-procedure for polynomial thickness unless necessity can also be shown.
+The pair graph answers finiteness for the natural positive-base
+restriction. The pattern automaton additionally handles arbitrary
+allowed pairs and computes the exact finite maximum.
 
 \subsection{A separation on actual positive data}\label{sec:comb-evidence}
 
@@ -1783,7 +1417,7 @@ contains $w$, since a prefix omitting it can be continued to a text for
 the smaller target. These arguments are semantic and do not count updates.
 
 \begin{theorem}\label{thm:comb-evidence}
-There are a fixed alphabet of rank two and a fixed onto four-element
+There are a fixed alphabet of rank two and a fixed onto two-element
 tree observer $h$ such that:
 \begin{enumerate}[label=(\roman*)]
 \item Every $h$-substitutable language given by a regular tree grammar
@@ -1859,32 +1493,18 @@ distributions, including when one factor is empty.
 For each $l\in U$ introduce a binary $f_l$, and introduce nullaries
 $a,d$. For $p=l_1\cdots l_j$ let $C_p[x]$ be the left-spine context
 with labels $f_{l_1},\ldots,f_{l_j}$ and right child $d$ at every
-node. Give $a$ value $1$ and $d$ value $D$, in $A=\{0,1,D,E\}$.
-Set
-\[
-  f_l(x,y)=
-  \begin{cases}
-    x & x\in\{0,1\},\, y=D,\, l\notin\{c,C\},\\
-    0 & x\in\{0,1\},\, y=D,\, l\in\{c,C\},\\
-    E & \text{otherwise}.
-  \end{cases}
-\]
-The observer is onto: $a,d,f_c(a,d),f_b(d,d)$ realize the four values.
-The valid types $0,1$ consist exactly of the trees $C_p[a]$;
-$D$ is realized only by $d$, and $E$ propagates through either input.
+node. Assign $a$ type $1$ and $d$ type $0$ in $A=\{0,1\}$.
+The operations $f_u,f_b,f_B$ are left projections and $f_c,f_C$
+are constant $0$.
 
-For (i), in an RTG of $m$ nonterminals a shortest witness of a valid
-type is a comb with at most $2m$ spine positions: a repeated pair
-(nonterminal, valid type) could be shortened by grafting its lower
-occurrence. Its size is at most $4m+1$, and type $D$ has size one.
-In a shortest witness for type $E$, follow $E$-labelled descendants
-until the first node having no $E$ child. Along this path an
-$E$-typed nonterminal cannot repeat. At each proper ancestor keep
-the $E$ child and shorten its sibling to an ordinary shortest
-witness, of size at most the ordinary thickness $\theta$.
-At the final node retain the child types and use the short bounds
-just proved. This yields $\tau=O(m(1+\theta))$, and
-Theorem~\ref{thm:charsample} now applies to the regular-tree operator.
+For (i), follow a shortest typed derivation down the left
+projection spine until a nullary or a reset. The type on this
+path is fixed; a repeated nonterminal could be shortened by
+grafting its lower occurrence. At each projection replace the
+right child by an ordinary shortest witness, and at a reset
+replace both children in the same way. This gives
+$\tau=O(m(1+\theta))$ for all regular tree grammars over this observer.
+Theorem~\ref{thm:charsample} applies to the regular-tree operator.
 
 For (ii), set $L_n=\{C_p[a]:p\in V_n\}$. We check membership in the
 class for \emph{both} sorts. Every outer function context on a
@@ -1896,22 +1516,30 @@ unexpanded. Conversely these forms are legal templates. Even if
 two such descriptions gave the same function, one description
 works for both arguments of any given common context.
 
-For a tree input with nonempty distribution, it is either $d$ or
-a suffix comb $C_q[a]$; the types separate these cases. Only the
-comb case compares distinct inputs, and there all accepting
-descriptions have $K=C_p$, with criterion $pq\in V_n$. The factor
-result above covers this prefix distribution. A context input
-with nonempty distribution is either a spine context $C_q$
-(including the identity) or a context on a side leaf.
-For a spine context the accepting descriptions have $K=C_p$
-and $t=C_r[a]$, with criterion $pqr\in V_n$. For a side-hole
-context, the plug must be $d$; writing $Z[d]=C_q[a]$, its
-accepting descriptions have $K=C_p$, with criterion $pq\in V_n$.
-The canonical maps of the two kinds cannot coincide: on either
-input value $0$ or $1$ a spine map returns a valid value, while
-a side-hole map returns $E$, due to the invalid right input.
-Thus the proven factor property gives equal distributions
-within each kind, and unsupported inputs do not share contexts.
+For sort zero a shared context $K$ fixes the address of its hole.
+If the address is on the spine, both fillers are suffix combs
+$C_q[a]$ and all their accepting contexts are $C_p$, with
+criterion $pq\in V_n$. The word-factor result implies equality
+of these prefix distributions. If the address is on a side leaf,
+both fillers must be $d$.
+
+For sort one, any nonidentity context in an accepting description
+$K[Z[t]]$ must be plugged at a spine address of $K$, since its root
+is binary. A spine-hole $Z=C_q$ requires $t=C_r[a]$, whereas a
+side-hole $Z$ requires $t=d$. Distinct roles therefore cannot
+share a function context, regardless of typing. Within the
+spine-hole case accept exactly when $pqr\in V_n$; within the
+side-hole case write $Z[d]=C_q[a]$ and accept exactly when
+$pq\in V_n$. The word-factor property gives the respective
+distribution equalities. Finally the identity can occur at a
+side address, so it must be treated separately. If it shares
+an accepting outer context with a nonidentity $Z$, the outer
+hole must be on the spine; hence the plug into the identity
+is a suffix comb, ruling out a side-hole $Z$. Sharing with a
+nonidentity spine-hole would give a common two-sided word
+context for the empty word and a nonempty factor, impossible
+by strict stack-weight decrease. Thus $L_n$ is substitutable
+on both sorts even before typing.
 
 The monadic grammar uses $X_0(x)\to C_u[x]$ and
 \[
@@ -1920,7 +1548,7 @@ The monadic grammar uses $X_0(x)\to C_u[x]$ and
 \]
 It has constant cost and rank at each rule and linear thickness
 (use only unary bracket choices in the word grammar). The single
-valid type-$1$ member $t_n$ has the all-binary word of length
+type-$1$ member $t_n$ has the all-binary word of length
 $3\cdot 2^n-2$. The smaller language is the output-type-$0$
 filter. In general filtering a substitutable language by a set of
 output types preserves substitutability: an outer context takes
@@ -1942,6 +1570,42 @@ are regular: both lower-bound targets are finite. It uses the same
 terminal observer throughout, with the canonical extension on the
 additional domain. Neither a large internal context alone nor a
 large derivation would imply Theorem~\ref{thm:comb-evidence}.
+
+\paragraph{The same translation semigroup can have short data.}
+For comparison, use one unary identity $u$, one unary reset $v$,
+and one nullary of type $1$. Its positive translation semigroup
+is again $\{1,\mathrm{reset}\}$. Exponential internal typed
+thickness follows from Theorem~\ref{thm:dichotomy}, yet the
+isolated-letter result of \cite[Corollary~\textup{Polynomial data from
+isolated letters}]{KuriyamaClass} implies polynomial characteristic
+data in this unary case. Serialize trees and one-hole contexts
+by their words above the unique leaf or hole; each monadic template
+then becomes a concatenation rule, so a reduced binary-normalized
+CFG presentation has polynomial size and ordinary thickness.
+Rank-one substitutability gives two-sided word substitutability
+for the identity/reset typing on nonempty words. The cited result
+supplies short representatives of nonempty typed fibres with the
+same two-sided distributions. Use the empty word directly when
+it belongs to the fibre. For tree sort, equal two-sided word
+distributions imply equal prefix distributions, and evaluating
+at the leaf separates the two transformation types. Applying
+Theorem~\ref{thm:charsample} proves the claim. Thus the semigroup
+alone does not decide actual evidence complexity across signatures.
+
+\paragraph{Minimality of the observer.}
+A one-state observer has $\tau=\theta$ for its canonical lift,
+so Theorem~\ref{thm:charsample} gives polynomial characteristic
+data in every fixed-rank presentation. This also rules out the
+locking lower bound for all learners. For clarity, a syntactically
+convergent learner can retain its sound conjecture until a new
+positive is not recognized, and then update from the accumulated
+set; force one additional update at the first repeated positive.
+Membership in a candidate grammar is decidable by saturation
+on the finite set of substructures of the test object. A prefix
+listing a characteristic set without repetitions and then repeating
+one element elicits the exact grammar at its final update and
+locks it. Its size is at most twice that of the characteristic set
+(the empty target is trivial).
 
 \subsection{Characteristic evidence with straight-line sharing}
 
@@ -1991,6 +1655,33 @@ templates despite its unavoidable exponential size as expanded trees
 or subtree DAGs. This is not a runtime bound for learning on
 compressed input: evaluating the program first can take exponential
 time in its encoding length.
+
+\begin{corollary}\label{cor:explicit-output}
+For characteristic samples encoded by signature-native straight-line
+programs, the explicit substructure reconstruction of
+Proposition~\ref{prop:sound} can have superpolynomial output size.
+The same is true of any learner required to output an equivalent
+regular tree grammar on these targets.
+\end{corollary}
+\begin{proof}
+Use the two-state comb targets. Their unique type-$1$ tree
+$t_n$ lies in every characteristic sample and has exponentially
+many distinct spine suffixes, all of type $1$.
+For each suffix, the context above it accepts only that suffix
+among them: inserting another preserves type $1$ and can
+only be accepted if the result is $t_n$. Thus the suffixes
+have pairwise different target distributions, and soundness
+of the merging relation leaves a distinct nonterminal for each
+in the explicit reconstruction. Proposition~\ref{prop:compressed-evidence}
+provides characteristic samples of polynomial encoding length in $n$.
+For an arbitrary equivalent RTG, a repeated nonterminal on an
+accepting derivation along that spine would permit grafting a
+lower subtree into the upper occurrence, giving a strictly shorter
+type-$1$ tree that the grammar accepts. Thus every such RTG has
+exponentially many nonterminals in $n$. This is a bound on
+explicit output, not on learned compact CFTG hypotheses or on
+the complexity of deciding membership from compressed input.
+\end{proof}
 
 \section{Copying, deletion and lower bounds}\label{sec:limits}
 
@@ -2051,7 +1742,7 @@ written as rules.  For trees, (b) and (c) come from the fact that a tree
 determines its derivation in a deterministic, reset-free grammar, so
 that distributions are controlled by states.
 
-Propositions~\ref{prop:empty} and~\ref{prop:cftg-exp} provide (a) and
+Proposition~\ref{prop:empty} and Theorem~\ref{thm:dichotomy} provide (a) and
 the presentation-level part of (b) for tuples with empty components and
 for monadic tree contexts.  They do not provide (c), and the language-level
 part of (b) can fail.  Example~\ref{ex:detour} shows that a large least
@@ -2101,7 +1792,7 @@ multiple context-free grammars \cite{KuriyamaMCFG} and regular tree
 grammars \cite{KuriyamaTrees}; the present paper places the upper bounds in
 Yoshinaka's setting and adds the lift to tree contexts. The parser in
 Theorem~\ref{thm:comb-evidence} uses the existing string doubling idea;
-the new step is the guarded observer on branching combs, for which
+the new step is the two-state observer on branching combs, for which
 the whole regular-tree class has polynomial data and the canonical
 lift preserves substitutability of the two witness targets at every
 sort. The result does not follow from regular-tree distinguishability
@@ -2120,29 +1811,33 @@ size, without which an automorphic group typing is already exponential,
 and the treatment of empty components, which at fan-out two turns the
 fresh-identity typing into a conjunction.  For simple context-free tree
 grammars the lift of a tree typing is forced, and the translation
-semigroup of the observer decides polynomiality in the cases we could
-settle.  Over a fixed binary alphabet, the guarded-comb construction shows
-that a change in grammar representation can force exponential
-positive evidence even when the regular-tree side admits polynomial
-data. Local groups decide typed thickness for unary alphabets and
-for arbitrary ranked alphabets on at most five observer states. Open are
-Question~\ref{q:cftg} for different kernels in branching signatures,
-the dependence of evidence complexity on algebra beyond the explicit
-separation, and a structural condition for transferring lower bounds.
+semigroup decides polynomial typed thickness for every finite observer.
+The two-state comb separation shows that context composition can also
+force exponentially large positive evidence even when the regular
+side admits polynomial data. Straight-line templates remove the
+description-length obstruction, but not the output explosion of
+explicit regular hypotheses or substructure reconstruction.
+An exact classification of actual learning evidence and efficient
+learning with compact hypotheses remain open.
 
 \section*{Data and reproducibility}
 The script \texttt{typed\_min\_sizes.py} in the directory
 \texttt{research/experiments} of the author's repository folder for this paper
 computes least sizes per typed nonterminal by a fixpoint iteration and
-checks Proposition~\ref{prop:empty} and Corollary~\ref{cor:nonlifting}(i)
+checks Proposition~\ref{prop:empty} and Example~\ref{cor:nonlifting}
 for $n\le8$; the log is stored next to it. The script
 \texttt{guarded\_combs\_check.py} in \texttt{research/round2} exhaustively
-checks the factor and both context-sort conditions on the guarded combs
-at $n=1,2,3$. The script \texttt{three\_state\_translation\_check.py}
+checks the original guarded combs at $n=1,2,3$.
+The Round 3 script \texttt{two\_state\_combs\_check.py} repeats the
+checks for the minimal observer and verifies the untyped
+substitutability of the larger target on both sorts. The script \texttt{three\_state\_translation\_check.py}
 checks the algebraic cases on all binary tables with explicit constants
 on at most three states. The script \texttt{block\_order\_check.py}
 checks the homogeneous order step on two and three labels with
-three owner indices. These finite checks are not part of any proof.
+three owner indices. In Round 3, \texttt{pair\_boundary\_check.py}
+compares pair reachability with direct semigroup closure on all
+two- and three-state binary operation tables with named constants.
+These finite checks are not part of any proof.
 
 \section*{Declaration on the use of AI}
 Claude (Anthropic) and ChatGPT (OpenAI) assisted with mathematical
@@ -2419,4 +2114,5 @@ Language (MoL 2015)}, pp.~87--98, 2015.
 
 \end{thebibliography}
 \end{document}
+
 

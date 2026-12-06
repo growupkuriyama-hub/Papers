@@ -48,3 +48,7 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | B7 | Six-state rank-four half-overlap obstruction to fixed section images, layered upper bound for example | CHECKED-LOCAL / CHECKED-FINITE | B7_SIX_STATE_OVERLAP.md; no general six-state conclusion |
 | C1 | Polynomial-size signature-native straight-line characteristic sample | CHECKED-LOCAL | Existence for every target; no additivity or efficient compressed evaluation needed |
 | D1 | Self-contained finite-Ramsey block replacement proof | CHECKED-LOCAL / CHECKED-FINITE | Gives an existence bound; 02-v4 sharper quantitative bound not re-claimed |
+
+## Round 3
+
+See research/round3/LEDGER.md for the full lift classification, pair graph, minimal observer, corrected identity case and compressed output obstruction.
