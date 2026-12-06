@@ -121,3 +121,9 @@ import P10
 #print axioms P10.semilattice_relative_conjunction
 #print axioms P10.Rooted2.eval_binaryNode
 #print axioms P10.binary_semilattice_exponential_lower
+#print axioms P10.Reconstruction.supported_child
+#print axioms P10.Reconstruction.classes_sound
+#print axioms P10.Reconstruction.sound
+#print axioms P10.Reconstruction.monotone
+#print axioms P10.Reconstruction.support_finite
+#print axioms P10.Reconstruction.output_regular

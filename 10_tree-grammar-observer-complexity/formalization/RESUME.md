@@ -29,3 +29,5 @@ Checkpoint 14: use `PreciseRareGrammar`, not the initial all-aux `RareMacro`. Th
 Checkpoint 15 completes Theorem 5.5, also checking precise rule/ordinary-thickness budgets and the required nonempty deletion witness. Start from ExponentialLower when proving its corollaries. No change to a mathematical statement or assumption in the manuscripts was required by this proof.
 
 Checkpoint 16: the semilattice corollary is locally verified and separated from the already merged general lower-bound checkpoint. If its CI passed but its PR is still open, merge it after checking its exact head. Next target the Boolean boundary or characteristic samples.
+
+Checkpoint 17: `Recon`/`ReconFinite` establish Theorem 4.2 with the quotient RTG. Continue the characteristic sample using that exact operator.
