@@ -37,3 +37,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - English 29-page draft compiled with no warnings or unresolved references; 64 labels. Expected blobs: TeX `45d3834a9dce7a4cbe368148ad58ac71b75a2672`, PDF `9ef87570a32057a1d33ccdb362ca8d52cf5a9896`.
 - Core: guarded-comb positive data separation, unary and at-most-five-state typed-thickness dichotomies, minimal-ideal projection criterion and restricted-cancellation decision procedure. The six-state halfway-overlap example and its layered upper bound are in B7, not claimed in the PDF.
 - Next: (1) prove or disprove polynomial lifted thickness for the general six-state rank-four half-overlap case; (2) finish comparison with the full Kasprzik–Yoshinaka paper if an authorized free copy is available; (3) independently prove or demote the MCFG block-lemma-dependent section. No author approval, external review, or submission.
+
+## Round 2: compressed evidence
+- Verified parent: c69dff8d2737e536d714683c3f2b2e22796e1c00.
+- CHECKED-LOCAL: every characteristic sample constructed from a typed refinement admits a polynomial-size signature-native straight-line program (without additivity), despite exponential expanded/subtree-DAG evidence for the guarded combs. No algorithmic update-time claim. See research/round2/C1_COMPRESSED_EVIDENCE.md. The PDF still precedes C1.
