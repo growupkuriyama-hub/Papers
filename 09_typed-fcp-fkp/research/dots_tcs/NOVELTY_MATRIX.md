@@ -45,3 +45,6 @@ See [full audit](literature/R5-related-and-independence.md). No literature searc
 
 ## Overnight R5N
 Karp 1972 (definition of CNF satisfiability and Theorem 2 attributed to Cook) is the primary source for the source problem, not for the literal role or failure characterization. The reduction uses no tree/typing result. Width threshold measures how many contexts a single candidate label may conjoin, while queries, rank, positive text and semantic exactness are unchanged.
+
+## R5D 
+Stockmeyer (1976) official publisher record checked for hierarchy background. The source complement-CNF problem follows directly by applying a gate CNF to the negated deterministic predicate, with auxiliary variables in the inner counterexample block. This classical characterization is not proposed as new. The paper's result is that the literal full-alphabet role hypothesis, reachable marker order, and weighted *choice* of positive witness instantiate both quantifier levels with exact language output. No supplied finite-typing machinery or long deletion words are used.

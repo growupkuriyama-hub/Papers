@@ -150,3 +150,11 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R5N-WEIGHTED-MIN | CHECKED-LOCAL | coNP-hard at k>=2 by making excluded word unaffordable and upward closure. No second-level lower bound. |
 | R5N-CODE-REPROOF | CHECKED-LOCAL | Width-one six-letter optimization rederived via parse-chain gap; explicit membership bound excludes padded code promises. |
 | R5N-SELECTORS | DRAFT, not in manuscript | Conditional option semantics feasible; one-per-existential-variable quota and fixed-alphabet verifier coding remain open. |
+
+## Daily R5D
+| Claim | State | Scope |
+|---|---|---|
+| R5D-SELECTABLE | CHECKED-LOCAL; small cases CHECKED-FINITE | Full-alphabet baseline and conditional literal options; actual marker-last saturation plus arbitrary accepted repeats, and all unwanted omissions controlled. |
+| R5D-WEIGHTED-MIN | CHECKED-LOCAL | Sigma_2^P-complete for fixed positive rank and fixed width >=2, all fixed finite grace, explicit length-two targets with indexed alphabets and three strictly positive polynomial weights. Supersedes R5N weighted lower alone and general weighted second-level OPEN at these widths. |
+| R5D-UNIT-WEIGHT-EXTENSION | OPEN | No Sigma_2 lower bound proved for unit costs; prohibited target words cannot merely be assigned high weight. |
+| R5D-RELEASE | AUTHOR-REVIEW-PENDING | 28-page English and PDF synchronized, independent local AI rederivations only, no submission. |

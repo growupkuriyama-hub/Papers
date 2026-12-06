@@ -97,3 +97,9 @@
 - [ ] Next operation: test mixed-orientation or alternative quota gadget to force exactly one selected option per existential variable for weighted minimum; first verify R5N selector modification on all small pools. Do not let buying both signs make every instance a yes-instance.
 - [ ] Width-one exact verification hardness or a broader polynomial characterization without marked fixed-length assumptions; fixed-alphabet transfer for verification remains open.
 - [ ] Author validation and external peer assessment remain pending; no external action delegated.
+
+### R5D priority update
+- [x] Bypass quota obstacle by guarded formula with a satisfiable branch for each missing pair; finish positive-weight second-level reduction.
+- [x] Check selector with literal small reset histories, truth tables and fixed semantic restrictions; refresh English manuscript and clean PDF.
+- [ ] Next operation: audit the complexity block as one unit, focusing on three classes not to be conflated (fixed-alphabet unit-weight NP, variable-alphabet coNP verification and weighted Sigma_2). Try unit-weight second-level selector only if it controls purchase of the designated edge, and check for conflicting independent contribution; otherwise prepare author verification package.
+- [ ] Fixed-alphabet transfer of verifier hardness and unmarked width-one lower bound remain open. Human author validation and independent human assessment follow by author decision, no outreach or submission authorized.

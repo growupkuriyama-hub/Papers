@@ -1,3 +1,11 @@
+# Round 5 daily — weighted second-level completeness
+
+The same length-two regime that exhibits the exact-verification coNP boundary also realizes weighted minimum robust evidence at the second level. The proof first makes optional literal words recognize actual left roles in a particular inexact reachable output, then conditionally opens a satisfiable branch whenever some outer-variable pair was never selected. With the budget, only one choice for each existential variable can succeed; the remaining assignment is a universal counterexample search. Three positive polynomial-size costs suffice. This result is valid for fixed positive rank and fixed context width at least two with indexed variable alphabet and fixed finite grace. It does not establish unit-weight or fixed-alphabet second-level hardness.
+
+Both directions were checked by local hostile rederivation. Literal finite traces, enumerated small role profiles and truth-table checks saved. The 28-page author-review draft remains unsubmitted. Author validation and independent human review pending.
+
+---
+
 # Round 5 overnight — exact verification dichotomy
 
 A real length-two clause construction closes the hardness question for every fixed context width at least two (and every fixed positive rank), with a compulsory reset marker and all but one target word in the witness. This is coNP-completeness for exact robust witness verification, with indexed growing alphabet. Width one is polynomial in the same marked length-two setting. The proof uses shared poisons on consistent literal sets, clause letters that must be acquired by observed positive edges, and a baseline role that permits literal words without letting the designated missing word through. A separate weight restriction transfers coNP-hardness to weighted minimization. Sigma_2^P-hardness of general minimization, width-one unrestricted verification hardness, and fixed-alphabet verifier hardness remain open.
