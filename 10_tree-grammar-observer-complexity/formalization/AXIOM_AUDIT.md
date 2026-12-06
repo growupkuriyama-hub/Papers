@@ -50,5 +50,14 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.Path.length_le_realizedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.path_of_height' depends on axioms: [propext, Quot.sound]
 'P10.RTG.height_le_realizedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Term.nodes_child_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Term.bigNodes_le_height_mul_bigLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Term.nodes_le_threshold_add_bigNodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedMinimal_nodes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.Cut.card_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.Cut.plug_derives' does not depend on any axioms
+'P10.RTG.Cut.nodes_plug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.Cut.nodes_plug_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.frontier_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 

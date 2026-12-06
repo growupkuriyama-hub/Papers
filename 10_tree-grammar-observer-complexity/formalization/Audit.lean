@@ -47,3 +47,12 @@ import P10
 #print axioms P10.RTG.Path.length_le_realizedPairs
 #print axioms P10.RTG.path_of_height
 #print axioms P10.RTG.height_le_realizedPairs
+#print axioms P10.Term.nodes_child_lt
+#print axioms P10.Term.bigNodes_le_height_mul_bigLeaves
+#print axioms P10.Term.nodes_le_threshold_add_bigNodes
+#print axioms P10.RTG.typedMinimal_nodes_bound
+#print axioms P10.RTG.Cut.card_holes
+#print axioms P10.RTG.Cut.plug_derives
+#print axioms P10.RTG.Cut.nodes_plug
+#print axioms P10.RTG.Cut.nodes_plug_lt
+#print axioms P10.RTG.frontier_cut

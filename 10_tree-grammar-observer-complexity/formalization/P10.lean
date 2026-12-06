@@ -10,3 +10,5 @@ import P10.ZeroProduct
 import P10.Conjugation
 import P10.Pumping
 import P10.Paths
+import P10.BigNodes
+import P10.Cuts
