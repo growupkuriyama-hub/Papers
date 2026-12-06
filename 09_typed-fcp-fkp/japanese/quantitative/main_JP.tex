@@ -1,0 +1,148 @@
+\documentclass[12pt]{ltjsarticle}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{mathtools,amssymb,amsthm,booktabs,array}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lc}{^{\lhd}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Con}{\operatorname{Con}}
+\title{分布学習における頑健な証拠\\計算量と提示順序による分離}
+\author{栗山 貴之\\\small 独立研究者、東京\\
+\small \href{mailto:growup.kuriyama@gmail.com}{growup.kuriyama@gmail.com}}
+\date{日本語訳作業稿（未完）}
+\begin{document}
+\maketitle
+\noindent\textbf{底本：} 英語版 \href{https://github.com/growupkuriyama-hub/Papers/commit/9789d5aae6aaa09c1c43f89125c79817846c6d13}{\texttt{9789d5a}}。
+日本語訳作業中。投稿版ではない。
+
+\begin{abstract}
+定性的な同定結果だけでは、分布学習器が目標言語を生成するまでにどれだけの正例が必要かは分からない。本稿では、同じ正例テキストと通常の所属質問オラクルを与えた二つの一様な学習器を比較する。階数1のコンパクトな文脈提示を持つ有限短語言語に対し、標準双対（Dual）学習器では、一更新の猶予を認めても、提示順によらず正しさを保証する証拠に少なくとも \(2^n\) 個の正例を必要とする。一方、固定された可逆符号を用いる残余学習器では高々4個で足りる。ある目標言語族の一様ランダムな提示順では、一定の信頼水準で、残余学習器は定数個の到着後に正確となるのに対し、双対学習器は標本がほぼ尽きるまで正確でない。別の言語族では、最初のリセットまでの到着数が確率的に有界であっても、任意の劣線形長の接頭列を通じて、高確率で双対学習器は正確でない。これらの分離を、変動する候補プールに対する協調反証の厳密な証明書と関連づける。明示的に列挙した有限目標言語については、固定アルファベット上のある制限された言語族でも頑健な正例数の最小化が NP 完全である。強制リセットを持つ語長2の目標では、完全一致を保証する証拠の検証は文脈幅1で多項式時間、幅が2以上の任意の固定値では coNP 完全となる。その幅では、重み付き証拠の選択は \(\Sigma_2^{\rm P}\) 完全であり、二進符号で与えた費用に対し、入力ビット長を \(N\) とすると \(N^{1-\varepsilon}\) 倍以内の近似も \(\Sigma_2^{\rm P}\) 困難である。また、語長が一定の目標について、誤った導出を有界な活性化基底で捉えられる。
+\end{abstract}
+
+\noindent\textbf{キーワード：} 文法推論、分布学習、特性データ、所属質問、証拠複雑性
+
+\section{序論}
+\label{sec:intro}
+分布に基づく文法帰納は、教師に導出を与えるよう求めるのではなく、文字列が文脈内でどう振る舞うかを利用する。その定性理論には、適切な代入可能言語を正例のみから同定する結果 \citep{clark-eyraud2007} や、通常の所属質問を利用する文脈ベース・核ベースのアルゴリズム \citep{ceh2010,yoshinaka2011dlt,ky2017} がある。このようなクラスにコンパクトな文法的提示が存在しても、観測語がその提示をいつ露出させるか、あるいは現時点で露出している誤った候補をいつ反証できるかは分からない。
+
+これらは提示順に依存する。ある固定された候補プール内であれば、一組の検査因子がすべての誤った生成規則を反証するのに十分かもしれない。しかし次の正例でリセットが起こり、新たな候補が露出することもある。\citet{ky2017} の標準双対学習器では、この違いがはっきり現れる。候補プールはときどき作り直される一方、検査集合は観測のたびに拡大する。本稿の目的は、同一の情報アクセスのもとで必要な証拠量を比較することであり、表現形式の表現力を比較することでも、あらゆる学習器に対する下界を示すことでもない。
+
+\paragraph{主な結果}
+\begin{enumerate}
+\item 同じ正例テキストと元の言語への所属質問オラクルを使う。固定符号による残余学習器は高々4語で済む場合に、双対学習器は一更新の猶予があっても、頑健な証拠に少なくとも \(2^n\) 語を要する。目標言語の語長は \(O(n)\) で、コンパクトな強単一文脈提示を持つ。一方、双対学習器自身も、好都合な順序なら少量のデータで安定する。
+\item 固定階数ごとに、再現可能なリセットがある場合の健全性を、協調反証に基づく横断集合で厳密に特徴づける。リセット標識がない場合は、到達可能な遷移による条件が、文字どおりのリセット判定に伴う遅れを含め、健全性と完全性の両方を扱う。反例履歴の長さは明示的に列挙された目標言語の濃度に対して線形で、階数と文脈幅が一定ならオフラインの証拠検証は coNP に属する。頑健な証拠の最小化は、制限された有限線形三つ組言語のクラスでは、固定6文字による符号化の下でも NP 完全である。強制リセット語を含む語長2の目標では、完全一致の検証は文脈幅1で多項式時間、幅2になると coNP 完全に変わる。幅2以上では、語長2でも重み付き最小証拠は \(\Sigma_2^{\rm P}\) 完全で、二進重みなら \(N^{1-\varepsilon}\) 倍以内の近似も困難である。有界な活性化は、これとは別に健全性を効率よく扱える範囲を与える。
+\item 共通の一様ランダムな順列では、双対学習器は未観測の相異なる正例が \(O_{\mathbb P}(\sqrt{|F_n|})\) 語になるまで正確でないことがある。折り畳み型の残余学習器なら、一定の信頼水準で定数個の到着で足りる。これは初めて意味的に正確となる時点の主張であり、停止規則の主張ではない。第二の言語族では、最初のリセットが \(O_{\mathbb P}(1)\) 番目であっても、誤りが指数的な長さにわたって残る。リセット後に不可欠な担い手となる正例が大量に未処理のまま残る、と主張するものではない。
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+比較項目 & 標準双対学習器 & 折り畳み型残余学習器\\
+\midrule
+\(F_n\) の頑健な証拠 & 一更新の猶予付きで \(\ge 2^n\) &
+猶予なしで \(\le4\)\\
+\(F_n\) の一様ランダム順 & 初めて正確となるのは標本がほぼ尽きる時点 &
+\(O(\log(1/\delta))\) 語の到着で十分\\
+リセットを引き起こす語が多い言語族での一様順 &
+最初のリセットは \(O_{\mathbb P}(1)\)。高確率で \(o(M)\) 語の到着まで正確でない &
+\(O(n\log(n/\delta))\) 語の到着で十分\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ここで \(M\) は当該言語族の目標言語の濃度、\(\delta\) は折り畳み型学習器の失敗確率の上界である。これらはプロトコルに依存する分離である。残余学習器は同じオラクルを使うが、質問内容まで揃える必要はない。成功までの短い履歴では、質問回数も質問の総文字数も多項式で抑えられる。正則制御と観測表は既知の道具であり、新しい学習の基本操作ではない。本稿の新しい比較は、元の言語に対する同一のモデル内で、活性化と反証を明示的に扱う点にある。
+\begin{thebibliography}{99}
+\bibitem[Angluin(1981)]{angluin1981id}
+D.~Angluin, A note on the number of queries needed to identify regular
+languages, {\it Inform. Control} 51(1) (1981) 76--87.
+
+\bibitem[Clark et~al.(2010)Clark, Eyraud, and Habrard]{ceh2010}
+A.~Clark, R.~Eyraud, and A.~Habrard, Using contextual representations to efficiently learn context-free languages, {\it Journal of Machine Learning Research} {\bf 11} (2010) 2707--2744.
+
+\bibitem[Clark and Eyraud(2007)]{clark-eyraud2007}
+A.~Clark and R.~Eyraud, Polynomial identification in the limit of substitutable context-free languages, {\it Journal of Machine Learning Research} {\bf 8} (2007) 1725--1745.
+
+\bibitem[de la Higuera(1997)]{delahiguera1997} C. de la Higuera, Characteristic sets for polynomial grammatical inference, Machine Learning 27 (1997) 125--138, \href{https://doi.org/10.1023/A:1007353007695}{doi:10.1023/A:1007353007695}.
+
+\bibitem[Garc\'ia et al.(2012)]{garcia2012} P. Garc\'ia, D. L\'opez, M. V\'azquez de Parga, Polynomial characteristic sets for DFA identification, Theoretical Computer Science 448 (2012) 41--46.
+
+\bibitem[Karp(1972)]{karp1972}
+R. M. Karp, Reducibility among combinatorial problems,
+in: Complexity of Computer Computations, Plenum, 1972, pp.~85--103.
+
+\bibitem[de la Higuera et al.(1996)]{higueraoncina1996}
+C. de la Higuera, J. Oncina, E. Vidal, Identification of DFA:
+data-dependent versus data-independent algorithms,
+in: ICGI 1996, LNCS 1147, pp.~313--325.
+
+\bibitem[Kirkpatrick et al.(2019)]{kirkpatrick2019}
+D. Kirkpatrick, H. U. Simon, S. Zilles, Optimal collusion-free teaching,
+in: ALT 2019, PMLR 98, pp.~506--528.
+
+\bibitem[Kuriyama(2026)]{kuriyama2026exposure}
+T. Kuriyama, Observer--fragmentation--exposure tradeoffs: from rectangular
+CFG exposure to ordered MCFG scheduling, arXiv:2609.34560v1, 2026.
+
+\bibitem[Gold(1967)]{gold1967}
+E.~M. Gold, Language identification in the limit, {\it Information and Control} {\bf 10}(5) (1967) 447--474.
+
+\bibitem[Kuriyama(2026)]{kuriyama-tcs1}
+T.~Kuriyama, Distributional learning of context-free languages under fixed finite-semigroup typing, Manuscript under review for {\it Theoretical Computer Science}, 2026; arXiv:1409.6247v5.
+
+\bibitem[Kanazawa and Yoshinaka(2017)]{ky2017}
+M.~Kanazawa and R.~Yoshinaka, The strong, weak, and very weak finite context and kernel properties, in {\it LATA 2017}, LNCS 10168, pp.~77--88, Springer, 2017.
+
+\bibitem[Kanazawa and Yoshinaka(2021)]{ky2021}
+M.~Kanazawa and R.~Yoshinaka, A hierarchy of context-free languages learnable from positive data and membership queries, in {\it ICGI 2021}, PMLR 153, pp.~18--31, 2021.
+
+\bibitem[Kanazawa and Yoshinaka(2023)]{ky2023}
+M.~Kanazawa and R.~Yoshinaka, Extending distributional learning from positive data and membership queries, in {\it ICGI 2023}, PMLR 217, pp.~8--22, 2023.
+
+\bibitem[Ta-Shma et~al.(2007)Ta-Shma, Umans, and Zuckerman]{tuz2007}
+A.~Ta-Shma, C.~Umans, D.~Zuckerman,
+Lossless condensers, unbalanced expanders, and extractors,
+Combinatorica 27 (2007) 213--240.
+\href{https://doi.org/10.1007/s00493-007-0053-2}{DOI}.
+
+\bibitem[Takada(1987)]{takada1987control}
+Y.~Takada, A constructive method for grammatical inference of linear
+languages based on control sets, ICOT Technical Report TR-317, 1987.
+
+\bibitem[Yoshinaka(2011)]{yoshinaka2011dlt}
+R.~Yoshinaka, Towards dual approaches for learning context-free grammars based on syntactic concept lattices, in {\it DLT 2011}, LNCS 6795, pp.~429--440, Springer, 2011.
+
+\bibitem[Yoshinaka(2012)]{yoshinaka2012lata}
+R.~Yoshinaka, Integration of the dual approaches in the distributional learning of context-free grammars, in {\it LATA 2012}, LNCS 7183, pp.~538--550, Springer, 2012.
+
+\bibitem[Yoshinaka(2015)]{yoshinaka2015}
+R.~Yoshinaka, General perspective on distributionally learnable classes, in {\it MoL 2015}, pp.~87--98, ACL, 2015.
+
+\bibitem[Sakamoto(1995)]{sakamoto1995}
+H. Sakamoto, Language learning from membership queries and
+characteristic examples, in: Algorithmic Learning Theory (ALT 1995),
+LNCS 997, Springer, 1995, pp. 55--65.
+\href{https://doi.org/10.1007/3-540-60454-5_28}{DOI}.
+
+\bibitem[Tajima et al.(2004)]{tajima2004}
+Y. Tajima, E. Tomita, M. Wakatsuki, M. Terada,
+Polynomial time learning of simple deterministic languages via
+queries and a representative sample, Theoretical Computer Science
+329 (2004) 203--221.
+\href{https://doi.org/10.1016/j.tcs.2004.08.012}{DOI}.
+
+\bibitem[Rossmanith(1999)]{rossmanith1999}
+P. Rossmanith, Learning from random text,
+in: Algorithmic Learning Theory (ALT 1999),
+LNCS 1720, Springer, 1999, pp. 132--144.
+\end{thebibliography}
+\end{document}
