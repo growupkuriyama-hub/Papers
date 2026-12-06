@@ -57,3 +57,5 @@ Checkpoint 28: `ReesAdjacent.lean` discharges the adjacent absorbing layers. For
 Checkpoint 29: `ReesRectangle.lean` discharges the rectangular factor. For the group-coordinate layer use a word indexed by the left-to-right hole order, with dummy leaves for holes fixed outside the ideal. Then package the finite ideal sequence into quotient towers.
 
 Checkpoint 30: all three kinds of Rees layer now satisfy the relevant term conditions. Finish assembling the quotient towers by transporting along the embedding of an iterated quotient into its direct quotient; then prove the explicit polynomial bound and delimit the external representation theorem.
+
+Checkpoint 31: the semigroup upper bound is complete under supplied Rees coordinates. Construct a chart directly by picking an idempotent e in the minimal ideal; the finite corner eSe is a group, then normalize the left and right sections and verify uniqueness by multiplying by e.
