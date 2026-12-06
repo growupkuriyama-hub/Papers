@@ -230,3 +230,9 @@ import P10
 #print axioms P10.BinarySwitch.CappedCertificate.cancellationBound
 #print axioms P10.cyclicThree_checker_proves_cancellation
 #print axioms P10.namedBinaryObserver_nonleaf
+#print axioms P10.TranslationProgram.context_value
+#print axioms P10.conjunctionProgram_sound
+#print axioms P10.checked_conjunctionProgram
+#print axioms P10.andThree_checker_proves_conjunctive
+#print axioms P10.namedBinary_context_has_program
+#print axioms P10.context_maps_mem_closed

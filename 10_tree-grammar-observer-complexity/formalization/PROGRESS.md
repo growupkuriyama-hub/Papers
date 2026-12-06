@@ -1,3 +1,7 @@
+# Checkpoint 34: sound conjunctive-context certificate core
+
+The lower-side validator constructs a genuine two-hole context from three translation programs and verifies relative conjunction by finite decision. Conversely every unary context of a binary named algebra has a translation program, so a verified closed set of maps covers all unary contexts. One explicit three-element conjunction example is checked. This is a checker result, not an exhaustive classification; PR #211 passed and was merged. Coverage remains 21/31. 236 declarations audited.
+
 # Checkpoint 33: sound binary certificate core
 
 A switch summary captures the exact outputs of nonempty subsets at each node. Seed and closure inequalities for capped counts imply a true cancellation bound for the actual arbitrary tree contexts, not just the coded skeleton. For named binary algebras the nonleaf range is exactly the image of the binary operation. An explicit finite certificate for addition modulo three passes kernel decision. No all-table claim: the 19,683-table export and other witness families still need to be wired to checkers. PR #210 passed and was merged. Coverage remains 21/31. 230 declarations audited.
