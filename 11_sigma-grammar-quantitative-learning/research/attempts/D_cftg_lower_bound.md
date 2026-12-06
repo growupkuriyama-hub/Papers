@@ -17,3 +17,13 @@ Observations (2026-12-07):
    (c) contexts of Sigma^1_Gamma are function representations of all templates; for unary alphabets these are
        (prefix, suffix) pairs, so (b) and the factor condition seem to be all; to be checked.
 Next: take #1 Prop 6.4 / 02-v3 lower-bound family, check (b).
+
+## Barrier for re-using paper 10's targets in Sigma^1_Gamma (2026-12-07)
+Paper 10's targets L(G_n) come from grammars with (D) distinct right-hand sides and (R) reset-freeness, so trees
+determine states nu(t) and contexts determine required states X(C). For a 1-context s let q -> nu(s[t]) (t of state q)
+be its state map; by (R) it is a partial injection. Two 1-contexts s, s' sharing one second-order context (C, t) agree
+at the state nu(t) only; 1-context substitutability needs agreement on the whole domain. So membership of these targets
+in C_{lift h} over Sigma^1_Gamma is not automatic; a lower bound needs targets whose 1-context state maps are determined
+by one point (e.g. single-state domains), which the doubling gadgets do not give.
+Filtering by sort-0 types (L cap h^{-1}(F)) DOES preserve lifted substitutability in any signature (contexts induce
+type maps), so only membership of L itself is missing.
