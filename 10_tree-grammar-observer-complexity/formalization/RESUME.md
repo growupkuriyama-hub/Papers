@@ -17,3 +17,5 @@ Checkpoint 8 proved Theorem 3.10. `Cancellation` and `Thickness` expose linear c
 Checkpoint 9: `GroupWords` implements compositional word flattening and exact label multiplicity. Continue the ordered neutral switch proof with distinct labels, then instantiate at threshold θ.
 
 Checkpoint 10: Theorem 3.6 is complete. `GroupThickness` gives both thresholds and the precise inequality chain. Continue with `TwoHoles` and the rare-type construction, or characteristic-sample transport; do not redo the group proof.
+
+Checkpoint 11: `RareFamily` verifies semantics, unique rare tree and size recurrence. `RareEvidence` checks filtering and the evidence implication once class membership is established. Resume at explicit grammar compilation (template subtree states; disjoint root occurrences, role constraints, and size estimates), not at rarity itself.

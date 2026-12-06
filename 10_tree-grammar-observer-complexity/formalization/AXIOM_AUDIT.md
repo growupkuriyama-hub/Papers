@@ -82,5 +82,14 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.typedThickness_linear_finite_abelian_group' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.realizedPairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.linear_group_two_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.nodes_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.rare_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.thin_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.rare_unique' depends on axioms: [propext, Quot.sound]
+'P10.Rooted2.level_deleted_is_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.level_deleted_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.level_deleted_regular_substitutable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.level_sample_contains_large_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.level_lock_contains_large_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 

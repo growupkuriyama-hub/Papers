@@ -79,3 +79,12 @@ import P10
 #print axioms P10.RTG.typedThickness_linear_finite_abelian_group
 #print axioms P10.RTG.realizedPairs_card_le
 #print axioms P10.RTG.linear_group_two_inequalities
+#print axioms P10.Rooted2.nodes_fill
+#print axioms P10.Rooted2.rare_nodes
+#print axioms P10.Rooted2.thin_nodes
+#print axioms P10.Rooted2.rare_unique
+#print axioms P10.Rooted2.level_deleted_is_filter
+#print axioms P10.Rooted2.level_deleted_nonempty
+#print axioms P10.Rooted2.level_deleted_regular_substitutable
+#print axioms P10.Rooted2.level_sample_contains_large_tree
+#print axioms P10.Rooted2.level_lock_contains_large_tree

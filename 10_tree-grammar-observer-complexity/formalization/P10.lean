@@ -17,3 +17,5 @@ import P10.Thickness
 import P10.GroupWords
 import P10.WordCancellation
 import P10.GroupThickness
+import P10.RareFamily
+import P10.RareEvidence
