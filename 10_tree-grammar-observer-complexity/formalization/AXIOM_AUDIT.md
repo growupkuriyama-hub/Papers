@@ -165,6 +165,15 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Rooted2.cheapLevel_unique' depends on axioms: [propext, Quot.sound]
 'P10.Rooted2.constant_thickness_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.nonaffine_boolean_constant_thickness_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ObserverCongruence.eval_toQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearContext.value_congruent' does not depend on any axioms
+'P10.RTG.typedThickness_of_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ObserverCongruence.LinearAbelian.sequential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ObserverCongruence.sequentialAbelian_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_sequentialAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_sequentialTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.towerBudget_succ_le' depends on axioms: [propext, Quot.sound]
+'P10.RTG.typedThickness_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
