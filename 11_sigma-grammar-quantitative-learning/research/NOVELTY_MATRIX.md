@@ -10,7 +10,7 @@
 | thm:mcfg | 02-v4 Thm A with worse degree, allows permuting/merging | LOW |
 | prop:empty | new small counterexample, explains eps-free convention | MEDIUM-LOW |
 | prop:lift-minimal | easy but new framing | MEDIUM |
-| thm:cftg-poly | NEW: lift of automorphic linear group observers to simple CFTG of any parameter rank; chain/antichain argument on nested holes | MEDIUM-HIGH (main new theorem) |
+| thm:cftg-poly, thm:dichotomy | NEW: lift of observers with bijective basic translations (incl. automorphic linear group observers, quasigroups) to simple CFTG of any parameter rank; chain/antichain argument on nested holes; dichotomy when some translation is bijective | MEDIUM-HIGH (main new theorems) |
 | prop:cftg-exp, cor:nonlifting | NEW: P on RTGs does not lift; translation semigroup criterion | MEDIUM |
 | prop:deletion, ex:copy | small | LOW |
 
