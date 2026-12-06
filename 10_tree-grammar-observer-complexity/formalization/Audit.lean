@@ -310,3 +310,12 @@ import P10
 #print axioms P10.mem_finiteCappedSwitches
 #print axioms P10.cancellationBound_iff_capSearch
 #print axioms P10.cancellationBoundDecidable
+#print axioms P10.exactSwitchWeight_of_fork
+#print axioms P10.switchMax_attained
+#print axioms P10.switchMax_fork_ge_sum
+#print axioms P10.LinearContext.holes_le_switchRank
+#print axioms P10.cancellationBound_uniformCutoff
+#print axioms P10.cancellationBound_at_searchLimit
+#print axioms P10.computeCancellationNumber_none
+#print axioms P10.computeCancellationNumber_some
+#print axioms P10.computeCancellationNumber_eq_number

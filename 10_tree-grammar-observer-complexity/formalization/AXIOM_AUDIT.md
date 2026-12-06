@@ -313,6 +313,15 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.mem_finiteCappedSwitches' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.cancellationBound_iff_capSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.cancellationBoundDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.exactSwitchWeight_of_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.switchMax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.switchMax_fork_ge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearContext.holes_le_switchRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.cancellationBound_uniformCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.cancellationBound_at_searchLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.computeCancellationNumber_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.computeCancellationNumber_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.computeCancellationNumber_eq_number' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
