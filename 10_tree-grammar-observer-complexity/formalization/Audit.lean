@@ -236,3 +236,8 @@ import P10
 #print axioms P10.andThree_checker_proves_conjunctive
 #print axioms P10.namedBinary_context_has_program
 #print axioms P10.context_maps_mem_closed
+#print axioms P10.ThreeLower.fastConjunction_sound
+#print axioms P10.ThreeLower.Batch.sound
+#print axioms P10.ThreeLower.lowerCatalog_counts
+#print axioms P10.ThreeLower.lowerCatalog_verified
+#print axioms P10.ThreeLower.lowerCatalog_absolute

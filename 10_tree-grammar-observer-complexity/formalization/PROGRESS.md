@@ -1,3 +1,7 @@
+# Checkpoint 35: complete lower witness corpus checked
+
+The pinned JSONL lower corpus is converted to concrete translation programs and checked by kernel reduction in 77 disjoint, ordered batches. The verifier proves 18,606 distinct table codes, each with a genuine conjunctive context, and checks the metadata totals 18,582 full-support and 24 proper-support witnesses. Absence of full-support contexts on the latter 24 remains separate; the 1,077 upper tables are not yet verified here. Coverage remains 21/31. 241 declarations audited.
+
 # Checkpoint 34: sound conjunctive-context certificate core
 
 The lower-side validator constructs a genuine two-hole context from three translation programs and verifies relative conjunction by finite decision. Conversely every unary context of a binary named algebra has a translation program, so a verified closed set of maps covers all unary contexts. One explicit three-element conjunction example is checked. This is a checker result, not an exhaustive classification; PR #211 passed and was merged. Coverage remains 21/31. 236 declarations audited.
