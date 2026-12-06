@@ -447,6 +447,25 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Reconstruction.zipIdx_ofFn' depends on axioms: [propext, Quot.sound]
 'P10.Reconstruction.FlatParentData.toContexts' depends on axioms: [propext, Quot.sound]
 'P10.Reconstruction.FlatParentData.internedContexts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.rawParents_fold_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.rawParents_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.LinkFrame.trans' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitBatch_fresh' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitTerm_frame' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_linkUnique' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_parents_exact' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_childrenBounded' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.toCheckedFlat_fields' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.compileFlatSample_total' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_childCount' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.compileFlatSample_work' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.runTreeLearnerChecked_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.emitBatch_endAddresses' depends on axioms: [propext]
+'P10.Reconstruction.endAddresses_get' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitTerm_rootRow' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.TermPosition.root_value' does not depend on any axioms
+'P10.Reconstruction.TermPosition.root_context' does not depend on any axioms
+'P10.Reconstruction.TermPosition.child_frames' depends on axioms: [propext, Quot.sound]
 ```
 
 
