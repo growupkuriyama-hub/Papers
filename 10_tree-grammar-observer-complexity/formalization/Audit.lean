@@ -112,3 +112,9 @@ import P10
 #print axioms P10.preciseRareMacro_deterministic
 #print axioms P10.preciseRareMacro_language
 #print axioms P10.Rooted2.level_substitutable_tall_seed
+#print axioms P10.preciseRareMacro_productive_and_ordinary
+#print axioms P10.rareAllAux_card_le
+#print axioms P10.preciseRareMacro_rule_count
+#print axioms P10.RTG.typedThickness_unique_type_lower
+#print axioms P10.Rooted2.exists_tall_rare
+#print axioms P10.relative_conjunctive_exponential_lower

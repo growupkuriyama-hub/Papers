@@ -23,3 +23,5 @@ import P10.MacroGrammar
 import P10.MacroContexts
 import P10.RareMacro
 import P10.PreciseRareGrammar
+import P10.RareBudget
+import P10.ExponentialLower

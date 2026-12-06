@@ -115,6 +115,12 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.preciseRareMacro_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.preciseRareMacro_language' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Rooted2.level_substitutable_tall_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.preciseRareMacro_productive_and_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.rareAllAux_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.preciseRareMacro_rule_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_unique_type_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.exists_tall_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.relative_conjunctive_exponential_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

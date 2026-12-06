@@ -25,3 +25,5 @@ Author direction (2026-12-06): use the work branch for verified changes and merg
 Checkpoint 13: `RareMacro` is a finite explicit RTG with the correct language, but includes root templates in its auxiliary set. Do not rely on determinism before excluding duplicated root roles and proving the disjointness conditions. `MacroContexts` contains the matching/context proofs.
 
 Checkpoint 14: use `PreciseRareGrammar`, not the initial all-aux `RareMacro`. The precise grammar now satisfies the role conditions and gives a substitutable target. The remaining quantitative work is the linear rule/thickness budgets and the final theorem. PR #193 merged the preceding regular-language implementation.
+
+Checkpoint 15 completes Theorem 5.5, also checking precise rule/ordinary-thickness budgets and the required nonempty deletion witness. Start from ExponentialLower when proving its corollaries. No change to a mathematical statement or assumption in the manuscripts was required by this proof.
