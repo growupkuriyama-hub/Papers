@@ -73,5 +73,14 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.GroupWord.count_substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.LinearContext.value_flatten' depends on axioms: [propext, Quot.sound]
 'P10.LinearContext.flatten_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.GroupWord.value_switch' depends on axioms: [propext, Quot.sound]
+'P10.GroupWord.exists_neutral_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearContext.neutral_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.frontier_below_word_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_linear_group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_linear_finite_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_linear_finite_abelian_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.realizedPairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.linear_group_two_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 

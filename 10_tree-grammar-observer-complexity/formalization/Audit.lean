@@ -70,3 +70,12 @@ import P10
 #print axioms P10.GroupWord.count_substitute
 #print axioms P10.LinearContext.value_flatten
 #print axioms P10.LinearContext.flatten_linear
+#print axioms P10.GroupWord.value_switch
+#print axioms P10.GroupWord.exists_neutral_switch
+#print axioms P10.LinearContext.neutral_switch
+#print axioms P10.RTG.frontier_below_word_cancel
+#print axioms P10.RTG.typedThickness_linear_group_bound
+#print axioms P10.RTG.typedThickness_linear_finite_group
+#print axioms P10.RTG.typedThickness_linear_finite_abelian_group
+#print axioms P10.RTG.realizedPairs_card_le
+#print axioms P10.RTG.linear_group_two_inequalities

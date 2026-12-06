@@ -15,3 +15,5 @@ import P10.Cuts
 import P10.Cancellation
 import P10.Thickness
 import P10.GroupWords
+import P10.WordCancellation
+import P10.GroupThickness

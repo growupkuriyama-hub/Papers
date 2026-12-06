@@ -15,3 +15,5 @@ Checkpoint 7 adds `BigNodes` and `Cuts`. Start by connecting `Cut.plug` to algeb
 Checkpoint 8 proved Theorem 3.10. `Cancellation` and `Thickness` expose linear contexts with positional hole numbers, exact cancellation number and the constructive bound. Start the stronger finite-group path from `Conjugation`, `ZeroProduct`, and the reusable frontier machinery.
 
 Checkpoint 9: `GroupWords` implements compositional word flattening and exact label multiplicity. Continue the ordered neutral switch proof with distinct labels, then instantiate at threshold θ.
+
+Checkpoint 10: Theorem 3.6 is complete. `GroupThickness` gives both thresholds and the precise inequality chain. Continue with `TwoHoles` and the rare-type construction, or characteristic-sample transport; do not redo the group proof.
