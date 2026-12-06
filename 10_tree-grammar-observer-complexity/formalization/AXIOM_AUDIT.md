@@ -210,6 +210,9 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RectangularChart.polynomial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RectangularChart.linearAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ReesIdealChart.rectangularQuotient_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReadProduct.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.groupPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.outer_sequentialAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
