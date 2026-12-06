@@ -4,7 +4,7 @@ using namespace std;
 using U=uint32_t;
 struct Model{
  int n,m; U full,seen; vector<pair<int,int>> e; vector<U> R,C,letters,A,X,Y,H;
- Model(int n_,U lang):n(n_),R(n),C(n){
+ Model(int n_,uint64_t lang):n(n_),R(n),C(n){
   for(int i=0;i<n*n;i++)if(lang>>i&1){e.push_back({i/n,i%n});R[i/n]|=1u<<(i%n);C[i%n]|=1u<<(i/n);}
   m=e.size();full=(1u<<m)-1;seen=0;
   for(auto [a,b]:e){letters.push_back(1u<<a|1u<<b);seen|=letters.back();}
@@ -43,9 +43,9 @@ struct Model{
 }; 
 int main(int argc,char**argv){
  int n=argc>1?atoi(argv[1]):5, N=argc>2?atoi(argv[2]):50000;
- mt19937 rng(91206); long nL=0,nP=0,nHard=0,nHeur=0,nEx=0;
+ mt19937 rng(91206); long nL=0,nP=0,nHard=0,nHeur=0,nEx=0,wrongSorted=0;
  for(int rep=0;rep<N;rep++){
-  U l=0;if(n==4)l=rep+1;else{int m=7+rng()%9;while(popcount(l)<m)l|=1u<<(rng()%(n*n));}
+  uint64_t l=0;if(n==4)l=rep+1;else{int m=7+rng()%9;while(popcount(l)<m)l|=1ull<<(rng()%(n*n));}
   Model M(n,l);if(!M.full||M.m>=19)continue;
   if(any_of(M.letters.begin(),M.letters.end(),[&](U x){return (x&M.seen)!=x;}))abort();
   bool marker=false;for(int i=0;i<M.m;i++)if(M.alph(M.full^(1u<<i))!=M.seen)marker=true;
@@ -60,7 +60,7 @@ int main(int argc,char**argv){
     vector<U> seq;for(U b=p;b;b&=b-1)seq.push_back(b&-b);
     if(rep2)shuffle(seq.begin(),seq.end(),rng);
     U D=0,h=0;for(U e:seq){D|=e;if(!(h&e))h=M.hyp(D);}
-    ordinary=(h==w);
+    ordinary=(h==w); if(!rep2&&!ordinary)wrongSorted++;
    }
    if(ordinary){nHeur++;continue;}
    // Exhaust all q-safe paths (p itself omits q). Each state is a real reset pool.
