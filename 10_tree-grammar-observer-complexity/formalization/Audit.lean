@@ -297,3 +297,12 @@ import P10
 #print axioms P10.twoValueSearch_iff
 #print axioms P10.exactTwoValueContext_rel
 #print axioms P10.relativeTwoValueDecidable
+#print axioms P10.finiteTwoTable_iff
+#print axioms P10.checkConjunction_complete
+#print axioms P10.finiteConjunction_iff
+#print axioms P10.restrictedConjunctionDecidable
+#print axioms P10.hasConjunctiveContextDecidable
+#print axioms P10.mem_finiteNonleaf
+#print axioms P10.LinearContext.boolSensitive_iff_summary
+#print axioms P10.LinearContext.full_iff_boolSensitive
+#print axioms P10.LinearContext.switchSummary_fork

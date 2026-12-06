@@ -59,3 +59,5 @@ import P10.FiniteReachability
 import P10.FiniteGround
 import P10.FiniteContextOrbit
 import P10.TwoValueDecision
+import P10.ConjunctiveDecision
+import P10.GeneralSwitchSummary
