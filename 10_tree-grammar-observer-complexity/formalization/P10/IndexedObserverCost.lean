@@ -5,6 +5,7 @@ namespace P10
 section
 variable {S : Signature.{0}} {A : Type} [Fintype S.Symbol] [Fintype A] [DecidableEq A]
 
+omit [DecidableEq A] in
 theorem indexedMoves_length (a : Algebra S A) (L : ObserverLayout S A)
     (r : Nat) (hr : ∀ f : S.Symbol, S.arity f ≤ r) :
     (indexedMoves a L).length ≤ Fintype.card S.Symbol *

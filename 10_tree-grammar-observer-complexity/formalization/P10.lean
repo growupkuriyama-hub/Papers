@@ -70,3 +70,6 @@ import P10.TwoValueWork
 import P10.IndexedObserverSetup
 import P10.WeightedUnionCost
 import P10.IndexedObserverCost
+import P10.IndexedObserverMeter
+import P10.WeightedUnionCorrectness
+import P10.IndexedObserverEnumeration

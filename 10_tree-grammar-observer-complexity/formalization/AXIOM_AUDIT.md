@@ -367,6 +367,23 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.indexedRAMWork_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.indexedTwoValueCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.meteredOrbitRounds_exact' depends on axioms: [propext, Quot.sound]
+'P10.meteredGroundRAM_fst' depends on axioms: [propext, Quot.sound]
+'P10.meteredGroundRAM_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.templateProbes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.meteredContextRAM_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.meteredIndexedSearch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.SizeForest.link_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.SizeForest.link_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.ValidSizeForest.join_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.initial_run_connectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.indexedBucketEdges_length' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.indexedBucketEdges_compute_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.moveProbeList_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.indexedMoves_eq_probeFilter' depends on axioms: [propext, Quot.sound]
+'P10.candidateList_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.arrayTwoValueSearch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.meteredArraySearch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.meteredUnionRun_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
