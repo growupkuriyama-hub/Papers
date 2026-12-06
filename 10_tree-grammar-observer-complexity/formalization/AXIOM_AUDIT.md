@@ -264,6 +264,20 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.ThreeLower.three_table_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ThreeLower.centralCatalog_ordinary' depends on axioms: [propext, Quot.sound]
 'P10.ThreeLower.three_ordinary_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_of_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.ranked_frontier_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_of_layered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.BinarySwitch.CappedCertificate.context_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.strictBucket_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.layeredBucket_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.quotientCatalog_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.upperBucketCodes_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.upperBucketCode_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.upperBucket_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.GroupWordExtension.sequentialAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.WordObserver.total_sequentialAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.elementaryGrammar_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.elementaryGrammar_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

@@ -49,3 +49,6 @@ import P10.ThreeCorpus.AllLower
 import P10.CapPolynomial
 import P10.ThreeCatalogTheorems
 import P10.ThreeOrdinaryConverse
+import P10.ThreeBucketPartition
+import P10.GroupWordLayers
+import P10.ElementarySeparation

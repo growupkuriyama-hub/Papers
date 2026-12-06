@@ -261,3 +261,17 @@ import P10
 #print axioms P10.ThreeLower.three_table_dichotomy
 #print axioms P10.ThreeLower.centralCatalog_ordinary
 #print axioms P10.ThreeLower.three_ordinary_dichotomy
+#print axioms P10.RTG.typedThickness_of_ranking
+#print axioms P10.RTG.ranked_frontier_cut
+#print axioms P10.RTG.typedThickness_of_layered
+#print axioms P10.BinarySwitch.CappedCertificate.context_bound
+#print axioms P10.ThreeLower.strictBucket_sound
+#print axioms P10.ThreeLower.layeredBucket_sound
+#print axioms P10.ThreeLower.quotientCatalog_sound
+#print axioms P10.ThreeLower.upperBucketCodes_partition
+#print axioms P10.ThreeLower.upperBucketCode_counts
+#print axioms P10.ThreeLower.upperBucket_witnesses
+#print axioms P10.GroupWordExtension.sequentialAbelian
+#print axioms P10.WordObserver.total_sequentialAbelian
+#print axioms P10.elementaryGrammar_theta
+#print axioms P10.elementaryGrammar_tau
