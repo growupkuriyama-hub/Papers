@@ -32,12 +32,9 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 4. Japanese translation after mathematical core is fixed.
 
 
-## Round 2 manuscript checkpoint (29 pages)
-- Verified predecessor: `58165033174cc5aeef72793c8b64250369888fe0`. Title: The Size of Positive Evidence for Many-Sorted Grammars.
-- English 29-page draft compiled with no warnings or unresolved references; 64 labels. Expected blobs: TeX `45d3834a9dce7a4cbe368148ad58ac71b75a2672`, PDF `9ef87570a32057a1d33ccdb362ca8d52cf5a9896`.
-- Core: guarded-comb positive data separation, unary and at-most-five-state typed-thickness dichotomies, minimal-ideal projection criterion and restricted-cancellation decision procedure. The six-state halfway-overlap example and its layered upper bound are in B7, not claimed in the PDF.
-- Next: (1) prove or disprove polynomial lifted thickness for the general six-state rank-four half-overlap case; (2) finish comparison with the full Kasprzik–Yoshinaka paper if an authorized free copy is available; (3) independently prove or demote the MCFG block-lemma-dependent section. No author approval, external review, or submission.
 
-## Round 2 post-draft
-- Verified parent: 60518c9413cb44e09bbfbf6549b0f9b5b53f9838.
-- CHECKED-LOCAL: signature-native compressed evidence (C1) and a self-contained Ramsey proof of noncommutative multiro w block replacement (D1). Credit the prior lemma, but no unpublished result need be assumed in the MCFG proof. Rebuild and push both changes together.
+## Round 2 verified manuscript checkpoint
+- Last verified predecessor: `dbf6be5d5e44a879270283d266bd184e195d27af`. English final-for-this-round PDF: 30 pages, 66 labels, no compiler warnings, unresolved references or overfull boxes. TeX blob `65f74c11e63345ef21f940c38bc816e877d5f11e`; PDF blob `355f2edcc4f05ec7ea47c1ac4b53c52f43635810`. Earlier checkpoints are preserved on this branch.
+- Main results: same-observer positive-data separation (also for ordinary subtree DAGs), polynomial-size signature-native straight-line characteristic descriptions, complete typed-thickness dichotomy on unary alphabets and on arbitrary ranked alphabets on ≤5 states, and an effective restricted-cancellation test. Finite checks are separate from proofs.
+- The MCFG noncommutative dependency now has a self-contained Ramsey proof in the appendix, with credit to 02-v4 for the existing block lemma and sharper bound.
+- Next concrete operations: (1) settle the general six-state rank-four half-overlap case; B7 gives an explicit methodological obstruction but also a positive layered proof for that example; (2) compare against the full Kasprzik–Yoshinaka 2011 through authorized access and deepen the novelty review; (3) trim the survey material around the focused tree and evidence theorems before author review. No posting, PR, merge or new recurring task.

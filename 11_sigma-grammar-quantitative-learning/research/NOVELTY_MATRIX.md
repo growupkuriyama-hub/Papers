@@ -26,3 +26,6 @@ With it, a modest independent contribution; still needs either Q1 or a learning-
 - 02-v4: noncommutative multiple-row block replacement still an explicit dependency; do not claim a new standalone bound in that scope.
 
 - Minimal-ideal projected-image argument: local-group conclusion for all unary observers and all ≤5-state observers of arbitrary ranked alphabets; independent of finite RTG table classifications. Numerical tests do not prove this theorem.
+
+- Signature-native straight-line programs yield polynomial characteristic descriptions; ordinary tree SLP representations themselves are established (Lohrey–Maneth–Schmidt-Schauß 2012). Contribution is the quantitative characteristic-evidence contrast, not the compression formalism.
+- The prior noncommutative block-replacement result is still credited to 02-v4; Appendix A now contains an independent existence proof using finite Ramsey and does not need the sharper unpublished bound.

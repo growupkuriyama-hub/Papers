@@ -46,3 +46,5 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | B5 | Projected minimal-ideal image criterion, full rank ≤2 case | CHECKED-LOCAL | Simultaneous rows, full blocks, exterior exact recovery |
 | B6 | ≤5-state canonical-lift thickness dichotomy | CHECKED-LOCAL | Rank three uses two-image criterion; not data complexity |
 | B7 | Six-state rank-four half-overlap obstruction to fixed section images, layered upper bound for example | CHECKED-LOCAL / CHECKED-FINITE | B7_SIX_STATE_OVERLAP.md; no general six-state conclusion |
+| C1 | Polynomial-size signature-native straight-line characteristic sample | CHECKED-LOCAL | Existence for every target; no additivity or efficient compressed evaluation needed |
+| D1 | Self-contained finite-Ramsey block replacement proof | CHECKED-LOCAL / CHECKED-FINITE | Gives an existence bound; 02-v4 sharper quantitative bound not re-claimed |

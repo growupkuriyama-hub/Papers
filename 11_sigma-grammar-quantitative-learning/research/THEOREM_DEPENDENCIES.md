@@ -18,3 +18,6 @@
 - prop:switch-decision: finite pattern algebra and capped weighted reachability; independent of all shortening claims except interpretation of restricted bases.
 
 - thm:projected-images and cor:five-state-lift: finite-semigroup minimum ideal, exact block sections, fixed-image chain/antichain bounds. Not dependent on the 2/3-state computation or the MCFG block lemma.
+
+- prop:compressed-evidence: only characteristic coverage and the productive typed derivation order by occurrence count; no additive size or time bound.
+- lem:standalone-block: common pattern, finite Ramsey, owner order regions, prefix boundary states; recovers the existence bound used for noncommutative MCFG without relying on another manuscript for the proof.

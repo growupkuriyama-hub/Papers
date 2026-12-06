@@ -21,3 +21,5 @@ Decided scope (2026-12-06, after reading 10, 02-v4 Theorem A and Yoshinaka 2015)
 3. Independently rederive the noncommutative multi-row replacement or move the dependent MCFG generalization out of the core.
 
 Superseding item 1: cases through five states are settled. First open structural case: projected minimal rank four on six states, overlapping projected images with intersection two. The explicit witness in B7 refutes per-operation fixed image there but its own lift is polynomial. Generalize that example's layering or try to realize a fully sensitive pattern and then address necessity.
+
+The noncommutative lemma task is addressed by independently supplying an appendix proof. Replace that queue item with a positioning/cut decision: retain the MCFG results only when they support the general framework rather than distract from the new tree and compressed-evidence results.

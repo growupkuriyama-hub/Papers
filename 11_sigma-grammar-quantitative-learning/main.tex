@@ -45,7 +45,8 @@ With the same observer and its canonical typing of contexts, linear-size,
 linearly thin monadic simple context-free tree grammars can force an
 exponentially large positive tree in every characteristic sample and
 every semantic locking sequence of a learner for the class. The bound
-also applies to ordinary subtree DAGs, not to all compressed
+also applies to ordinary subtree DAGs. In contrast, characteristic
+samples always have polynomial-size signature-native straight-line
 representations. For additive signatures, a finite cancellation number
 bounds typed thickness, and short distributional representatives
 bound the total size of characteristic samples. For unary terminal
@@ -176,6 +177,9 @@ exponential for simple context-free tree grammars.
 separates polynomial RTG data and exponential necessary positive data
 for the canonical monadic lift of one fixed binary observer. The proof
 checks both ordinary tree contexts and second-order distributions.
+Proposition~\ref{prop:compressed-evidence} gives polynomial-size
+straight-line descriptions of characteristic samples, distinguishing
+this model from expansion and subtree DAGs.
 Theorems~\ref{thm:local-chains} and~\ref{thm:dichotomy} give two
 typed-thickness dichotomies, for unary alphabets and for observers
 having a bijective basic translation. Propositions~\ref{prop:common-kernel}
@@ -645,7 +649,7 @@ Let $\alpha$ be a row-group layer of width $w$ over $\G$.
 \item If $\G$ is abelian, then $\kappa_\alpha(h)\le\mathsf D(\G^w)$.
 \item If $w=1$, then $\kappa_\alpha(h)\le\size\G$.
 \item In general $\kappa_\alpha(h)\le M_{\G,w}$, where $M_{\G,w}$ is the
-constant of the block-replacement lemma of \cite[Lemma~block-replacement]{KuriyamaMCFG}.
+constant of Lemma~\ref{lem:standalone-block} in the appendix.
 \end{enumerate}
 \end{proposition}
 
@@ -666,16 +670,16 @@ nonempty $U$ with $\pi_U=\pi_\emptyset$.  (ii) With one row each variable
 contributes one factor; by Lemma~\ref{lem:conjid} some nonempty block of
 consecutive factors can be switched without changing the product as
 soon as $n\ge\size\G$.  (iii) The coordinates form a block-replacement
-family in the sense of \cite[Definition~block-family]{KuriyamaMCFG}
-with lines the root coordinates, owners the variables and at most $w$
-blocks per owner, and the cited lemma gives a nonempty set of owners
+family with lines the root coordinates, owners the variables and
+at most $w$ blocks per owner. Lemma~\ref{lem:standalone-block}
+gives a nonempty set of owners
 whose simultaneous replacement preserves every line once $n\ge M_{\G,w}$.
 \end{proof}
 
-Item (iii) depends on a combinatorial lemma proved in the author's
-research compendium \cite{KuriyamaMCFG}, whose constant is doubly
-exponential in $w^2$; items (i) and (ii) are self-contained.  In this
-paper (iii) is used only in Theorem~\ref{thm:mcfg}.
+Item (iii) rederives the block replacement used in \cite{KuriyamaMCFG},
+using finite Ramsey theory in place of that work's sharper
+order-homogenization bound. It is needed here for fixed-width
+noncommutative tuple products, not for the principal tree results.
 
 \section{Characteristic samples of bounded total size}\label{sec:learn}
 
@@ -1939,6 +1943,55 @@ terminal observer throughout, with the canonical extension on the
 additional domain. Neither a large internal context alone nor a
 large derivation would imply Theorem~\ref{thm:comb-evidence}.
 
+\subsection{Characteristic evidence with straight-line sharing}
+
+A \emph{signature-native straight-line program} is a finite list of
+sorted gates, each applying a signature operation to earlier gates,
+and an output list in the observed sort. Its evidence is the set of
+output values, not the set of gate descriptions. Charge the encodings
+of the operations used and the indices in the gates and output list.
+For simple CFTGs this is sharing by linear grammar nonterminals,
+including context-valued nonterminals, as in straight-line tree
+grammars \cite{LohreyManethSchmidtSchauss2012}; it is not restricted
+to sharing identical subtrees.
+
+\begin{proposition}\label{prop:compressed-evidence}
+Under the computability hypotheses for the characteristic-sample
+operator, a productive reachable typed refinement $G^h$ has a
+characteristic sample represented by a straight-line program of at
+most $n_h+n_h(n_h+|R^h|)$ gates using only operations of $G$.
+In particular the description length is polynomial in the encoded
+grammar size for fixed typing and bounded rule rank.
+Additivity of the size function is not needed.
+\end{proposition}
+\begin{proof}
+For each typed nonterminal $x$, let $m_x$ be the least number of rule
+occurrences of a finite derivation from $x$. Select the root rule of
+one such derivation. Every child $y$ has $m_y<m_x$, since a child
+derivation has strictly fewer rule occurrences than the whole
+derivation. Thus the selected rules give an acyclic program with
+one gate computing a representative $\omega_x\in L_{G^h}(x)$
+for every $x$. As in Theorem~\ref{thm:charsample}, choose a reaching
+path of length at most $n_h-1$ for each $x$ and plug in the
+representative gates at off-path children. Each reaching
+application of a representative requires at most $n_h-1$
+further gates, and each reaching application of a typed rule uses
+at most $n_h$, including the bottom rule. These are the two
+families that prove characteristic coverage in
+Theorem~\ref{thm:charsample}. That part of the proof only uses
+type and distribution, not minimal observed size or additivity.
+The output list is of length at most $n_h+|R^h|$, and using a
+dictionary of operations and ordinary gate indices gives the
+stated bit-size bound.
+\end{proof}
+
+Consequently the evidence of Theorem~\ref{thm:comb-evidence}
+has a polynomial-size characteristic representation as straight-line
+templates despite its unavoidable exponential size as expanded trees
+or subtree DAGs. This is not a runtime bound for learning on
+compressed input: evaluating the program first can take exponential
+time in its encoding length.
+
 \section{Copying, deletion and lower bounds}\label{sec:limits}
 
 \subsection{Copying and deletion}
@@ -2087,7 +2140,9 @@ for $n\le8$; the log is stored next to it. The script
 checks the factor and both context-sort conditions on the guarded combs
 at $n=1,2,3$. The script \texttt{three\_state\_translation\_check.py}
 checks the algebraic cases on all binary tables with explicit constants
-on at most three states. These finite checks are not part of any proof.
+on at most three states. The script \texttt{block\_order\_check.py}
+checks the homogeneous order step on two and three labels with
+three owner indices. These finite checks are not part of any proof.
 
 \section*{Declaration on the use of AI}
 Claude (Anthropic) and ChatGPT (OpenAI) assisted with mathematical
@@ -2163,6 +2218,78 @@ $s(i,p_{\lambda_0j}^{-1},\lambda_0)=:(i',g'',\lambda')$ depends only on $s$ and
 $i$, so $s(i,g,\lambda)=(i',g''p_{\lambda'j}g,\lambda)$.  The right action is
 symmetric.
 \end{proof}
+
+\begin{lemma}[Simultaneous ordered block replacement]\label{lem:standalone-block}
+Fix a finite group $H$ and $f\ge1$. Consider at most $f$ ordered
+rows of group factors with constants, where each owner occurs in
+at most $f$ positions, each replaceable by a specified alternative.
+There is a constant $M_{H,f}$ such that, for at least $M_{H,f}$
+owners, switching the positions of some nonempty set of owners
+preserves every row product.
+\end{lemma}
+\begin{proof}
+An owner with no occurrence can be switched alone. Otherwise
+restrict to owners with the same list of numbers of positions
+per row, labelling their positions by the row and their order
+within that row. There are only finitely many lists. Index the
+owners arbitrarily. Colour a pair $i<j$ by all comparisons
+between a labelled position of $i$ and one of $j$ on the same
+row, including comparisons of equally labelled positions.
+The number of colours depends only on $f$. By finite Ramsey,
+if the original population is large enough, there are
+$n=\max(3,|H|^f)$ owners with homogeneous comparisons.
+Freeze all other factors and absorb them into constants.
+
+Here is the resulting order structure on a row. Each position
+label is monotone in the owner index. Two labels of the same
+direction either lie in separate intervals or interleave by
+index, so each index precedes the next one for both labels in
+the increasing case (and the reverse for decreasing).
+To see this for two increasing labels $t,u$, the predicates
+$t_i<u_j$ and $u_i<t_j$ are constant for $i<j$.
+If both hold, the labels interleave. If neither holds,
+$t_1<t_2<u_1<u_2<t_1$, impossible. If just one holds,
+one label is entirely to the left, including at equal indices:
+for instance $t_i<u_j$ and $t_j<u_i$ for $i<j$ force
+$t_i<u_i$ by monotonicity of $t$, using a larger index
+when available, and of $u$ at the last index.
+Reverse the owner order for two decreasing labels.
+If $t$ increases and $u$ decreases and both predicates hold,
+then $t_2<u_3<u_1<t_2$; if neither holds, then
+$t_2<t_3<u_2<t_1<t_2$. Thus opposite
+directions can only be separated. In the case $t_i<u_j$
+and $t_j<u_i$, equal indices are ordered as well:
+an inequality with a later $t_j$ handles every index except the
+last, where $t_n<u_{n-1}$ alone is insufficient but the fixed
+within-owner order rules out a reversed last comparison.
+Indeed a reversed within-owner order everywhere would
+contradict the two off-diagonal comparisons together with
+$t_2<t_3$ and $u_2>u_3$; one can use
+$t_2<u_3<u_2<t_2$. The other mixed case is symmetric.
+
+Interleaving is transitive: if $t,u$ and $u,v$ interleave,
+they have the same direction, and, taking it increasing,
+separation $t<v$ gives $v_1<u_2<t_3<v_1$; the opposite
+separation gives the symmetric contradiction. Hence groups of
+interleaving labels occupy disjoint contiguous regions.
+Each region is a sequence of owner chunks in increasing or
+decreasing order, with the same within-chunk order.
+
+In each region absorb fixed factors between positions into
+the adjacent chunks (the same assignment for each choice).
+Let $P_j,Q_j$ be the original and all-switched prefix products
+through chunk $j$ in physical order. Switching an interval
+of chunks $(a,b]$ preserves the region product exactly when
+$P_aQ_a^{-1}=P_bQ_b^{-1}$: the new product is
+$P_a Q_a^{-1} Q_b P_b^{-1} P_n$.
+For each cut of the owner order, store these group elements
+over every region, using the reversed cut $n-j$ for decreasing
+regions. There are at most $f$ regions across all rows (each
+contains a position label), hence at most $|H|^f$ states.
+Two equal states give a nonempty interval in owner order
+that preserves every region, hence every row.
+\end{proof}
+
 
 \begin{thebibliography}{99}
 
@@ -2254,6 +2381,11 @@ S.~Kepser and J.~Rogers.
 \newblock The equivalence of tree adjoining grammars and monadic linear
 context-free tree grammars.
 \newblock {\em Journal of Logic, Language and Information}, 20:361--384, 2011.
+
+\bibitem{LohreyManethSchmidtSchauss2012}
+M.~Lohrey, S.~Maneth, and M.~Schmidt-Schau{\ss}.
+\newblock Parameter reduction and automata evaluation for grammar-compressed trees.
+\newblock {\em Journal of Computer and System Sciences}, 78(5):1651--1669, 2012.
 
 \bibitem{Mirsky1971}
 L.~Mirsky.
