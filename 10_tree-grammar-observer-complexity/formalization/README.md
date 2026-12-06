@@ -5,9 +5,9 @@ Working branch `10/lean-formalization`; baseline `5c366398e93ac25307341dd1a99cc7
 Use the pinned Lean 4.19.0 toolchain and Mathlib revision. From this directory:
 
 ```sh
-lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Set.Finite.Basic
+lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Set.Finite.Basic Mathlib.Data.Fintype.Prod Mathlib.Data.List.OfFn Mathlib.Logic.Equiv.List
 lake build
 lake env lean Audit.lean
 ```
 
-`Trees` defines ranked terms, expanded size, height, algebra evaluation, linear one-hole contexts, RTG derivability and minimum representatives. `Distribution` checks the common-context model and type filtering. `Evidence` gives positive texts, set-driven characteristic samples, locking sequences and the rare datum argument. These are not yet the full lower bound. See [theorem map](THEOREM_MAP.md), [roadmap](ROADMAP.md), and [resumption instructions](RESUME.md).
+`Trees` defines ranked terms, expanded size, height, algebra evaluation, linear one-hole contexts, RTG derivability and minimum representatives. `Distribution` checks the common-context model and type filtering. `Evidence` gives positive texts, set-driven characteristic samples, locking sequences and the rare datum argument. `Filter` and `SingleTree` connect those arguments to regular tree languages. `Role` verifies the reversible grammar lemma, and `Conjunction` verifies the evaluation-map calculation used in rooting. These are not yet the full lower bound. See [theorem map](THEOREM_MAP.md), [roadmap](ROADMAP.md), and [resumption instructions](RESUME.md).
