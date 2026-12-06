@@ -158,3 +158,7 @@ CHECKED-LOCAL means proof of the addition checked relative to base lemmas; no in
 | R5D-WEIGHTED-MIN | CHECKED-LOCAL | Sigma_2^P-complete for fixed positive rank and fixed width >=2, all fixed finite grace, explicit length-two targets with indexed alphabets and three strictly positive polynomial weights. Supersedes R5N weighted lower alone and general weighted second-level OPEN at these widths. |
 | R5D-UNIT-WEIGHT-EXTENSION | OPEN | No Sigma_2 lower bound proved for unit costs; prohibited target words cannot merely be assigned high weight. |
 | R5D-RELEASE | AUTHOR-REVIEW-PENDING | 28-page English and PDF synchronized, independent local AI rederivations only, no submission. |
+
+## R5G: width-sensitive approximation
+
+Locally verified: binary-weight minimum evidence is Sigma_2^P-hard to approximate within N^(1-epsilon) at every fixed width >=2 and fixed rank >=1 on length-two targets over growing indexed alphabets. A bounded-strength covering array compresses poison incidences; the gap transfers from the primary Succinct Set Cover result. Width one with a compulsory supplied marker has a weighted 11/6 greedy approximation: each item covers at most two letter requirements and one minimal predecessor class. Neither result settles unit-weight second-level completeness, fixed-alphabet exact verification hardness, or marker-free width one. See `proofs/R5G-approximation.md`, `proofs/R5G-width-one-approx.md` and `experiments/r5g-array-gap-check.log` for the proof, scope, and tests.

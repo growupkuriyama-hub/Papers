@@ -48,3 +48,7 @@ Karp 1972 (definition of CNF satisfiability and Theorem 2 attributed to Cook) is
 
 ## R5D 
 Stockmeyer (1976) official publisher record checked for hierarchy background. The source complement-CNF problem follows directly by applying a gate CNF to the negated deterministic predicate, with auxiliary variables in the inner counterexample block. This classical characterization is not proposed as new. The paper's result is that the literal full-alphabet role hypothesis, reachable marker order, and weighted *choice* of positive witness instantiate both quantifier levels with exact language output. No supplied finite-typing machinery or long deletion words are used.
+
+## R5G: width-sensitive approximation
+
+Locally verified: binary-weight minimum evidence is Sigma_2^P-hard to approximate within N^(1-epsilon) at every fixed width >=2 and fixed rank >=1 on length-two targets over growing indexed alphabets. A bounded-strength covering array compresses poison incidences; the gap transfers from the primary Succinct Set Cover result. Width one with a compulsory supplied marker has a weighted 11/6 greedy approximation: each item covers at most two letter requirements and one minimal predecessor class. Neither result settles unit-weight second-level completeness, fixed-alphabet exact verification hardness, or marker-free width one. See `proofs/R5G-approximation.md`, `proofs/R5G-width-one-approx.md` and `experiments/r5g-array-gap-check.log` for the proof, scope, and tests.

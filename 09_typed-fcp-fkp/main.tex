@@ -43,7 +43,9 @@ number of robust positives is NP-complete on a restricted family over
 a fixed alphabet. For length-two targets with a compulsory reset,
 exact verification is polynomial at context width one and
 coNP-complete at any greater fixed width. Weighted witness
-selection at those widths is \(\Sigma_2^{\rm P}\)-complete.
+selection at those widths is \(\Sigma_2^{\rm P}\)-complete, and
+approximating within \(N^{1-\varepsilon}\) is \(\Sigma_2^{\rm P}\)-hard
+for binary costs, where \(N\) is the input bit length.
 A bounded activation basis controls false derivations on
 homogeneous targets.
 \end{abstract}
@@ -94,7 +96,8 @@ languages, even under a fixed-six-letter encoding. For marked
 length-two targets, exact verification changes from polynomial to
 coNP-complete when context width increases from one to two.
 At width two or greater, weighted minimum evidence is
-\(\Sigma_2^{\rm P}\)-complete even for length-two targets.
+\(\Sigma_2^{\rm P}\)-complete even for length-two targets; with binary weights we also show
+hardness of approximation within \(N^{1-\varepsilon}\).
 Bounded activation gives separate tractable soundness regimes.
 \item In a common random permutation, Dual can remain incorrect
 until all but \(O_{\mathbb P}(\sqrt{|F_n|})\) distinct positives
@@ -658,6 +661,33 @@ rules out omitting \(q\) iff \(M(w)\subseteq M(q)\) for some
 predecessor sets under inclusion.
 \end{proof}
 
+\begin{corollary}[Constant-factor approximation at marked width one]
+\label{cor:width-one-approx}
+At context width one, for length-two targets with a given
+compulsory reset marker that must belong to the witness,
+weighted minimum robust exact evidence admits a polynomial-time
+\(11/6\)-approximation for nonnegative weights.
+\end{corollary}
+\begin{proof}
+Use one requirement per letter and one per distinct
+inclusion-minimal compatible predecessor set \(M(q)\) from
+Proposition~\ref{prop:roles}. A word \(w\) covers its endpoint
+letters and the single predecessor requirement equal to \(M(w)\),
+if one exists. Therefore each word covers at most three
+requirements. Preselect the marker and delete its requirements.
+On the remaining weighted set-cover instance, repeatedly take
+a word with minimum weight per newly covered requirement.
+Charge each newly covered requirement that ratio. For any
+optimal word of cost \(c\) covering \(j\le3\) requirements,
+at the instant its \(i\)-th requirement is covered the charge
+is at most \(c/(j-i+1)\), since that word was available
+or its requirements had already been covered. If several
+are covered together, the same bound holds for each in any
+order. Summing over the optimal words bounds the residual
+cost by \(H_3=11/6\) times the residual optimum.
+Adding the marker's fixed nonnegative cost preserves the ratio.
+\end{proof}
+
 \begin{example}[Stale exactness]
 Let \(L=\{ab,xb,dc,dy,cb,ca,jk\}\) with distinct letter names,
 \(P=\{ab,xb,dc,dy,jk\}\), and \(W=P\cup\{cb\}\).
@@ -884,6 +914,91 @@ does not replace the unit-weight fixed-alphabet result of
 Theorem~\ref{thm:offline-hardness}. All intermediate outputs
 on these targets are sound.
 
+
+\subsection{A near-linear approximation gap}
+\begin{lemma}[Compressed poison rows]\label{lem:compressed-poison}
+The construction of Lemma~\ref{lem:selectable} can be realized
+with \(O_k(s\log(s+2))\) words, where \(s\) counts variables,
+clauses, and literal occurrences in \(F\).
+\end{lemma}
+\begin{proof}
+Let \(n\) be the number of variables of \(F\). Construct
+\(O_k(\log(n+2))\) Boolean assignments such that every consistent
+set of at most \(k+1\) literals is realized by at least one
+assignment. There are polynomially many such sets at fixed \(k\).
+Among those not yet realized, a uniform random assignment realizes
+in expectation at least a \(2^{-(k+1)}\) fraction. Fix its variables
+in succession, at each step retaining a value with at least the
+current conditional expectation. This is computable by summing
+the probabilities of the remaining partial assignments, and
+each iteration removes at least that fraction.
+
+Replace \(p_A\) by one \(p_R\) per row \(R\) of this array, keeping
+\(p_Rz,tp_R,yp_R\) and using \(x_\lambda p_R\) exactly when
+\(R\) satisfies \(\lambda\). Opposite literals still share
+no poison. For a consistent set \(A\) of at most \(k\)
+participating literal rows, a row realizing \(A\) supplies a
+poison in the intersection, even if the \(z\)-column participates.
+If testing a literal \(\lambda
+otin A\), realize
+\(A\cup\{\neg\lambda\}\) instead. That poison passes the
+intersection but is absent from the tested literal's row.
+This also covers the \(z\)-column alone, by taking \(A=\varnothing\).
+Thus the forward tests for \(q\) and the options are unchanged.
+Every poison column with an \(x_\lambda\) still contains \(y\),
+so the reverse tests are unchanged as well. In the satisfying
+pool each true literal uses any incident poison carrier, and
+the remaining saturation and marker arguments are identical.
+The incidences have size \(O_k(s\log(s+2))\).
+\end{proof}
+
+\begin{corollary}[Weighted inapproximability]\label{cor:weighted-gap}
+Under the restrictions of Theorem~\ref{thm:weighted-sigma2},
+approximating the minimum within \(N^{1-\varepsilon}\) is
+\(\Sigma_2^{\rm P}\)-hard under polynomial-time gap reductions
+for every fixed \(0<\varepsilon<1\), where \(N\) is the bit
+size of the explicit indexed word list with binary weights.
+\end{corollary}
+\begin{proof}
+Use the succinct set-cover gap of \citet[Theorem~7.2]{tuz2007}.
+An instance of size \(s\) lists \(m\) 3-DNFs \(\phi_i\) whose
+sets jointly cover a nonempty Boolean cube. Use a fresh selector
+\(s_i\) for each set. Form a CNF \(F\) with a clause
+\(\neg s_i\vee\neg T\) for each term \(T\) of \(\phi_i\)
+(\(\neg T\) denotes the disjunction of the negated literals).
+Drop contradictory terms and repeated literals. For any \(I\),
+\(F\) with all \(s_i\) for \(i\in I\) forced true is satisfiable
+exactly when the selected sets miss a point: the unselected
+selectors may all be false. By Lemmas~\ref{lem:selectable}
+and~\ref{lem:compressed-poison}, \(W_0\) plus the corresponding
+positive selector options is robust exactly when \(I\) covers.
+
+Put \(M=|W_0|\) and \(D=2M+1\). Give the baseline words
+weight \(1\), positive selector options weight \(D\), and
+all other words weight \(mD+M+1\). If \(t\ge1\) is the
+minimum cover size, then
+\[
+ Dt\ \le\ \operatorname{OPT}\ \le\ Dt+M.
+\]
+The upper bound uses the full baseline and a minimum cover.
+A cheaper witness cannot contain a highest-weight word.
+Adding the baseline to such a witness preserves robustness,
+so its chosen selectors cover and its cost is at least \(Dt\).
+The fresh marker letters occur nowhere else, so every robust
+witness must contain the marker. The weights have
+\(O(\log(s+2))\)-bit encodings, as do the
+letter indices, and \(N=O_k(s\log^2(s+2))\).
+
+For a source gap \(t\le a\) versus \(t>a s^{1-\delta}\)
+with \(a\ge1\), take \(B=Da+M\).
+Choose \(0<\delta<\varepsilon\). For all sufficiently large
+\(s\), \(B N^{1-\varepsilon}\le Da s^{1-\delta}\), since
+\(B/(Da)<3/2\) and the output size exceeds \(s\) by at most a
+polylogarithmic factor. The two cases thus give respectively
+\(\operatorname{OPT}\le B\) and
+\(\operatorname{OPT}>B N^{1-\varepsilon}\).
+The finitely many smaller source sizes can be handled directly.
+\end{proof}
 
 \subsection{A bounded activation basis for unsoundness}
 \begin{theorem}\label{thm:bounded-activation}
@@ -1804,6 +1919,12 @@ M.~Kanazawa and R.~Yoshinaka, A hierarchy of context-free languages learnable fr
 
 \bibitem[Kanazawa and Yoshinaka(2023)]{ky2023}
 M.~Kanazawa and R.~Yoshinaka, Extending distributional learning from positive data and membership queries, in {\it ICGI 2023}, PMLR 217, pp.~8--22, 2023.
+
+\bibitem[Ta-Shma et~al.(2007)Ta-Shma, Umans, and Zuckerman]{tuz2007}
+A.~Ta-Shma, C.~Umans, D.~Zuckerman,
+Lossless condensers, unbalanced expanders, and extractors,
+Combinatorica 27 (2007) 213--240.
+\href{https://doi.org/10.1007/s00493-007-0053-2}{DOI}.
 
 \bibitem[Takada(1987)]{takada1987control}
 Y.~Takada, A constructive method for grammatical inference of linear
