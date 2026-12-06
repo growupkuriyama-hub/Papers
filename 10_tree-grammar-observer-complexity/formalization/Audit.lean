@@ -194,3 +194,9 @@ import P10
 #print axioms P10.semigroupObserver_external_idempotent_lower
 #print axioms P10.ReesIdealChart.left_translation
 #print axioms P10.ReesIdealChart.right_translation
+#print axioms P10.external_idempotent_corner_two
+#print axioms P10.ReesIdealChart.group_corner
+#print axioms P10.ReesIdealChart.local_groups_iff
+#print axioms P10.TwoSidedIdeal.reesCongruence
+#print axioms P10.ReesIdealChart.outerCongruence
+#print axioms P10.ReesIdealChart.outer_le_ideal
