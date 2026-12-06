@@ -239,6 +239,11 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.andThree_checker_proves_conjunctive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.namedBinary_context_has_program' depends on axioms: [propext, Quot.sound]
 'P10.context_maps_mem_closed' depends on axioms: [propext, Quot.sound]
+'P10.ThreeLower.fastConjunction_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.Batch.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.lowerCatalog_counts' depends on axioms: [propext]
+'P10.ThreeLower.lowerCatalog_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ThreeLower.lowerCatalog_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
