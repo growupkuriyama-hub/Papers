@@ -282,3 +282,15 @@ import P10
 #print axioms P10.unaryCycle_ordinary
 #print axioms P10.unaryCycle_typed
 #print axioms P10.unaryCycle_exact
+#print axioms P10.exists_bounded_costRanking
+#print axioms P10.costRankingExistsDecidable
+#print axioms P10.reachStage_fixed
+#print axioms P10.mem_finiteReach
+#print axioms P10.finiteTupleReach_spec
+#print axioms P10.finiteTupleReach_card
+#print axioms P10.inflationStage_fixed
+#print axioms P10.mem_operationValues
+#print axioms P10.mem_finiteGround
+#print axioms P10.mem_basicContextCatalogue
+#print axioms P10.mem_finiteContextOrbit
+#print axioms P10.finiteContextOrbit_card

@@ -1,3 +1,7 @@
+# Checkpoint 40: finite cost-rank and context search
+
+Proposition 5.8(3) is executable after compressing rank values to at most the carrier size, preserving order and equality without assuming ranks are injective. Smoke tests accept left projection and reject Boolean conjunction. For 5.8(1) and 5.9 the executable ground-value fixed point and exact synchronized context orbits are now verified. The orbit searches at most q^k distinct tuple states, which gives q² and q⁴ for the two relevant arities, without a claim yet about end-to-end running time. Proposition 5.8(2) remains open. Coverage 27/31, 294 audited declarations.
+
 # Checkpoint 39: exact unary cyclic example
 
 Proposition 3.8 now has a checked chain normal form, modular derivation/evaluation semantics, CRT witnesses for all state/type pairs and an explicit worst pair requiring at least m*q nodes. The proof covers m=1 and all q≥2 coprime to m. Hence ordinary thickness is m and both the realized-pair count and typed thickness are m*q. Total 27/31 and 282 declarations audited. No manuscript or PDF changes.
