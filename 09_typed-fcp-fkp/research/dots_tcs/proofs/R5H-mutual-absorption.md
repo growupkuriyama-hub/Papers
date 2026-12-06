@@ -1,0 +1,5 @@
+# R5H — Actual fixed-prefix mutual absorption at width one
+
+Use target L={ab,ad,ba,bc,be,ca,cc,ce,da,dc,ec,ed}. The prefix (ba,be,ca,ce,da) gives H={ba,bc,be,ca,cc,ce,da,dc}. Neither e=ad nor f=ed is accepted. Appending e first triggers a reset; that new output accepts f and misses exactly ec. Appending f first triggers a reset; that new output accepts e and misses exactly ab. In each case both new words are subsequently observed, but neither order realizes the fully saturated output for the combined data, which is L. Repeating the received words changes nothing. These two continuations and the full saturation were checked with the literal rank-one width-one grammar implementation.
+
+This refutes the local strategy 'after any fixed full-alphabet prefix, order the remaining data to reach their saturated output' and rules out exchanging the last two triggers in a naive construction. It does not refute maximal q-omitting outputs from the empty start; the benchmark here is L and the prefix is fixed. Use this obstruction to constrain the next ordering argument. The synchronized 30-page manuscript is unchanged.

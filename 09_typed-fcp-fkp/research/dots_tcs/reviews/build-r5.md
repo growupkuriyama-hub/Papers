@@ -1,0 +1,3 @@
+# R5 synchronized build
+
+Final refreshed build incorporates explicit comparison to de la Higuera–Oncina–Vidal (1996) and Rossmanith (1999). pdfLaTeX/latexmk produced a 24-page 307,690-byte PDF with no unresolved citations/references, overfull or underfull boxes, or other warnings on the final pass. Earlier same-layout build visually inspected pp. 1, 8–9; references/discussion moved modestly after literature update. Final PDF SHA-256 `d4e872e9e6204c31da644e68da0827c973cdf366a95c5e61e63156c74aab1224`; Git blob `f46002f88e724e8b4517660aa9d0b2c3bf79500a`. Matching TeX blob `4dd4517018bb8c82a5029dd0c8cad29e62ef00aa`. Author-review candidate, not submitted.

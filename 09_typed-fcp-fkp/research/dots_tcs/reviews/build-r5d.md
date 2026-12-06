@@ -1,0 +1,3 @@
+# Daily R5D build
+
+Clean pdfLaTeX/latexmk output: 28 pages, 334643 bytes, no unresolved references/citations, over/underfull boxes or other warnings on final pass. Visual check pp. 12–14 (selector and reduction). TeX Git blob e5e52385c5ad96c15a185a726f616fc4d5df4772; PDF Git blob 575db38a8bdd092170fb947b6c504687370cb08d and SHA-256 af51151bce8320a95f3be015f96a1dbddc5e49e7afede60f1ed16e399e0145a3. Not submitted.

@@ -1,0 +1,5 @@
+# Marker-free width-one follow-up (draft)
+
+For q missing at the full alphabet, the complement Pq of its predecessor set is the maximum pool avoiding q. Without a reset marker there is no general realization argument for H(Pq). Feeding every member of Pq does produce an inexact reached hypothesis containing Pq: its reset pool is a subset of Pq and every word in Pq is observed. This does not automatically generate H(Pq)\Pq, since some witnesses of those additional positives may rely on roles from accepted but never pooled words. The missing possibility is a robust W contained inside a hypothetical H(Pq) despite no reachable bad hypothesis containing W.
+
+Search method: enumerate role profiles indirectly via all reachable (D,P), using the literal length-two role formula. If a full-alphabet H(Pq) is not contained in *any* reachable inexact hypothesis, W=H(Pq) is such a counterexample. Exclude targets with a compulsory marker, since the issue is its absence. Exhaustive test returned no such case on three letters (loops permitted); four letters not yet resolved. This is evidence, not a theorem, and the synchronized manuscript continues to require the marker.

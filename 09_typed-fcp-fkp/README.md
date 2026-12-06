@@ -1,3 +1,11 @@
+# 09 — Robust Evidence in Distributional Learning
+
+**Complexity and Order Separations**. [English source](main.tex), [30-page PDF](main.pdf). Round 5 candidate for author verification and independent review; **not submitted**. Minimum robust evidence is NP-complete on an explicit family over a fixed six-letter alphabet even with unit weights; on marked length-two targets exact verification is polynomial at width one and coNP-complete at every fixed width of at least two (indexed, growing alphabets). At the same widths and on the same length-two regime, weighted minimum evidence is Sigma_2^P-complete, even with three strictly positive weight values. The new approximation comparison is 11/6 at marked width one versus second-level hardness within N^(1−ε) at every greater fixed width with binary weights (N is input bit length). The length-two reset-role search stores at most 4^|Sigma| states; a local certificate extends the width-one approximation to some targets without a global marker. Bounded homogeneity gives a finite activation basis for soundness. The previous matched-access and random-order separations remain central. [Checkpoint](research/dots_tcs/PROGRESS.md) · [Report](research/dots_tcs/REPORT.md) · [Assessment](research/dots_tcs/reviews/R5_FINAL_ASSESSMENT.md) · [Experiments](research/dots_tcs/experiments/).
+
+The Japanese text is the legacy IJFCS version and is **not** synchronized. Historical English material remains in the [pinned 42-page draft](https://github.com/growupkuriyama-hub/Papers/blob/f63a87fe742f7d1dc552b4fabe6b93cb4884b63a/09_typed-fcp-fkp/main.tex). The notes below describe earlier manuscript states and do not describe the current English source/PDF.
+
+---
+
 # 09_typed-fcp-fkp — 有限観測と有限文脈・有限核性質
 
 *Context versus Kernel Presentations of Context-Free Languages: Succinctness Gaps and Finite Observation*（IJFCS 向け、2026-12-01 に組み替え。旧題 *Frames versus Exemplars*、JoLLI 版は db41d9d）
@@ -5,7 +13,7 @@
 - **2026-12-01 の組み替え**：[`research/IJFCS_RESTRUCTURE_2026-12-01.md`](research/IJFCS_RESTRUCTURE_2026-12-01.md)。日本語版は 2026-12-02 に IJFCS 版へ追随
 - **本文に載せない内容**：[`archive/README.md`](archive/README.md)（2026-12-01 の圧縮で削った §8 の大半・付録、JoLLI 版の言語学的な枠組み、それ以前に外したもの、載せていない発見の一覧）
 
-- 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、IJFCS 版、ws-ijfcs クラス、26 頁、2026-12-03 の第 2 回の圧縮まで反映）
+- 旧英語 IJFCS 版（履歴資料、現行の main.tex/PDF とは異なる）: IJFCS 版、ws-ijfcs クラス、26 頁、2026-12-03 の第 2 回の圧縮まで反映
 - 日本語版（査読用の全訳、IJFCS 英語版と同じ版、27 頁、2026-12-02）：[`japanese/main_JP.tex`](japanese/main_JP.tex)（[PDF](japanese/main_JP.pdf)）。定理番号・ラベル・数式は英語版と一対一
 - 研究報告（日本語、現行）：[`research/REPORT_2026-11-25.md`](research/REPORT_2026-11-25.md)。12 頁初稿時点の報告 [`research/REPORT_2026-11-24.md`](research/REPORT_2026-11-24.md) は履歴として残す
 - 研究台帳（状態の分類・否定された案）：[`research/LEDGER.md`](research/LEDGER.md)
@@ -79,7 +87,7 @@
 
 **2026-11-29 追記：Lean 形式化の第 1 回コメント。** `fd3fe3e` を対象に、原稿の変更を要する箇所はなし（`research/lean_review_2026-11-29/`）。証明の境界を明示する補足を英日とも入れた：捕獲補題は有限性を使わない（C02）、定理 4.6 の鎖節点と断片の数え方（C03）、定理 6.8 で空でない核があること（C04）、型付きの主学習器の非終端記号の数（C05）、有限言語が弱 1-FCP の単調性の反例にならない理由（C08）。記録：`research/REVIEW_RESPONSE_2026-11-29_lean.md`。英語版 24 頁、日本語版 26 頁。
 
-**2026-11-29 追記（2）：命題 6.2 のポンプの形。** Lean 形式化の記録（`KuriyamaMathlib/ROADMAP.md` の phase 17〜18）で、命題 6.2（観測は文脈を助ける）の否定側の形式化が、原稿では一言だった $E\Rightarrow^+a^iEb^{2i}$（$i>0$）の取り出しに議論を要したため、証明に補足した（C09）：節点数が最小の導出木で $uv\ne\eps$、$c$ の位置の場合分け、$t=2$ の指数の比較で $j=2i$。主張・証明の筋は変更なし。記録：`research/REVIEW_RESPONSE_2026-11-29_lean.md` の追補。英語版 24 頁。
+**2026-11-29 追記（2）：命題 6.2 のポンプの形。** Lean 形式化の記録（`KuriyamaMathlib/ROADMAP.md` の phase 17〜18）で、命題 6.2（観測は文脈を助ける）の否定側の形式化が、原稿では一言だった $E\Rightarrow^+a^iEb^{2i}$（$i >0$）の取り出しに議論を要したため、証明に補足した（C09）：節点数が最小の導出木で $uv\ne\eps$、$c$ の位置の場合分け、$t=2$ の指数の比較で $j=2i$。主張・証明の筋は変更なし。記録：`research/REVIEW_RESPONSE_2026-11-29_lean.md` の追補。英語版 24 頁。
 
 **2026-11-29 追記（3）：主学習器のデータ下界を強化。** 系 `cor:primal-data` の生成規則の端末ブロックは KY2017 Algorithm 2 の組の定義により一つのデータの語に順に重ならずに現れるので，$d=\|D_i\|$ として $\rho\le d+r$ と評価できる．従って $(d+r)d^{2k+1}\ge3\cdot2^n-n-5$，明示下界の分母は $2r+1$ から $r+1$ に改善される．英日本文・比較表を更新．Lean の `primal_convergence_sharp_bound` は CI #191 で検証済み（関係モデルの安定性を仮定；明示形への最後の代数計算は原稿で証明）．記録：[`research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md`](research/REVIEW_RESPONSE_2026-11-29_primal_sharp.md)．PR #187 で main にマージ．英語版を再ビルドし 24 頁を確認（`main.pdf` 更新）．日本語版 PDF は未更新（CI でビルドは通るが，リポジトリの `japanese/main_JP.pdf` は旧版のまま）．
 
