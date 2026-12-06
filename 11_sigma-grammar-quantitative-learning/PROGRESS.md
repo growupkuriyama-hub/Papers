@@ -37,7 +37,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - New main results: guarded binary combs (evidence and subtree-DAG separation); arbitrary unary and ≤3-state typed-thickness dichotomies; effective restricted cancellation test. These are local proofs, not author verification.
 - Next: look for a four-state different-image/different-kernel observer with LG and polynomial RTG thickness; seek a lifted counterexample or prove an upper criterion. Separately complete source audit and MCFG independence review. No Japanese translation until core is stable.
 
-## Round 2: effective four-state boundary draft
-- Verified parent: 7e2c0974c59b924dc1581c46572676bf6a0a4df8.
-- CHECKED-LOCAL: projected minimal-ideal image pairs are disjoint or equal; an equal-depth block reduction extends the common-image proof to **all minimal transformation ranks ≤2**, and consequently yields the full dichotomy on at most four observer states. See research/round2/B5_MINIMAL_IDEAL_PAIRS.md. This proof is not yet in the compiled 27-page manuscript.
-- Next: implement the algebraic projection check, integrate the block argument carefully, rebuild and verify PDF.
+## Round 2: five-state classification
+- Verified parent: eb32867cd91a9ee9e49151ba7eb349b90b3589a0.
+- CHECKED-LOCAL: the minimal-ideal block proof extends to exactly two projected images with overlap below half their size. This resolves the possible rank-three case on five states, completing the lifted typed-thickness boundary for **at most five states**, see research/round2/B5_MINIMAL_IDEAL_PAIRS.md and B6_TWO_OVERLAPPING_IMAGES.md. The 27-page PDF precedes these proofs.
+- Next: integrate and recompile, run a direct finite transformation-semigroup audit, then inspect the first uncovered cases (six states).
