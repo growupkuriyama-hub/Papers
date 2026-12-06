@@ -34,4 +34,6 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 
 ## Round 2
 
-| A1 | Unary transfer with empty context; same-observer positive evidence separation | CHECKED-LOCAL | 02-v3 family/parser; exact sort conditions and excluded-type grammar in research/round2/A1_UNARY_TRANSFER.md. |
+| A1 | Unary canonical-lift raw-evidence separation | CHECKED-LOCAL | Inherited 02-v3 parser, exact sorts and identity check. |
+| B1 | Exact decision of finite restricted cancellation, fixed full CFTG lift | CHECKED-LOCAL | Pattern tree automaton with baseline/nonempty functions and counted marks; finite ⇒ polynomial typed thickness. |
+| B2 | All basic translations constant: at most one mark with positive-size bases | CHECKED-LOCAL | Includes two-state all-nonbijective case at every parameter rank. |

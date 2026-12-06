@@ -31,7 +31,8 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
 
-## Round 2: first Phase A result
-- Previous verified checkpoint: aab3c212f56eeddf6c43b098b06f0a6c69121f49.
-- CHECKED-LOCAL: exact unary transfer identifies all contexts of sorts 0 and 1, including the empty 1-context. A fixed two-state observer admits polynomial RTG data and forces an exponential expanded positive tree for monadic simple CFTG presentations (same canonical lift); both targets have O(n) rules and O(n) thickness. Family adapted from 02-v3; new contribution must go beyond transfer alone. See research/round2/A1_UNARY_TRANSFER.md.
-- Next: independently rederive the parser and learning-bound bridge; probe a sharper construction / Phase B. TeX/PDF unchanged.
+## Round 2: Phase A and Phase B
+- Previous verified HEAD: 333fb05bbbeac693799aa00b03da60aea0fcebdc.
+- Phase A: the exact unary transfer and positive-data separation are in research/round2/A1_UNARY_TRANSFER.md.
+- Phase B: new finite-state decision procedure for bounded restricted cancellation in a fixed canonical lift; polynomial typed thickness in the all-rank-one-translation case, including every two-state observer with no bijective basic translation. See research/round2/B1_SWITCH_AUTOMATON.md. No claim of a complete P/E classification.
+- Next: adversarial check of the pump procedure and finite-algebra test; self-contained transfer proof and TeX/PDF integration. TeX/PDF unchanged here.
