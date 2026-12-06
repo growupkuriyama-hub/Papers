@@ -25,8 +25,7 @@
 \newcommand{\size}[1]{|#1|}
 \newcommand{\nrm}[1]{\|#1\|}
 
-\title{Polynomial and Exponential Witness Bounds for Tree Grammars\\
-under Finite-Algebra Typing}
+\title{The Quantitative Complexity of Learning Type-Distinguishable Tree Languages}
 \author{Takayuki Kuriyama}
 \date{December 6, 2026}
 
@@ -50,29 +49,54 @@ exponentially large tree. The resulting
 boundaries are exact for onto two-element observers (affine operations)
 and for finite semigroups with all elements named (local groups).
 Exact finite enumeration classifies binary operations with all constants
-on three elements. Tree sizes count expanded nodes.
+on three elements. Tree size counts all nodes, without sharing repeated subtrees.
 \end{abstract}
 
 \noindent\textbf{Keywords:} regular tree grammars; grammatical inference;
 finite algebras; characteristic samples; learning in the limit.
 
 \section{Introduction}
-A regular tree grammar may have a small tree at every state and
-still require an exponentially large tree to witness one specified
-type. Here types are the values of a fixed homomorphism from ground
-terms to a finite algebra. Our question is when this difference
-carries over to positive-data learning and which operations of the
-algebra force it.
+A regular tree grammar can generate a small tree at every state
+and still require a large tree to witness a specified type at a
+state. In inference from structural examples, the learner sees the
+whole tree rather than its yield \cite{Sakakibara1992}. A fixed
+bottom-up type table can, for instance, record a feature of each
+subtree supplied by a known analysis of the trees. We take this
+table as given and the target grammar as unknown.
 
-We consider regular tree languages that are substitutable within
-each type: two trees of the same type that share an accepting
-one-hole context may be substituted in every accepting context.
-The learner knows the typing, not the target grammar. We measure
-expanded node count, the total nodes of a characteristic sample,
-and the largest datum in a locking sequence. No membership queries
-are used. A lower bound on typed representatives in one presentation
-does not by itself give a lower bound for learning. For that
-conclusion we construct a pair of targets in the same class.
+Reversibility and function distinguishability already give
+positive identification and polynomial update algorithms for
+regular tree languages \cite{Fernau2003,Fernau2007}; substitutability
+within sorts also supports learning in a more general tree setting
+\cite{Yoshinaka2015}. Our fixed-type condition is the context
+condition of function distinguishability when nullary symbols are
+evaluated as ordinary algebra operations
+(Proposition~\ref{prop:fernau}; see there for the convention in
+Fernau's automata). The question here is quantitative: how large
+must the supplied evidence be, measured in nodes without sharing
+repeated subtrees? We distinguish the total nodes of a
+characteristic sample from the largest tree in a locking sequence.
+No membership queries are used.
+
+An exponential lower bound on the least tree at one typed state
+does not by itself imply an evidence lower bound. We construct two
+thin, compact targets in the same fixed-type class that differ by
+one large tree. The exclusion argument is the familiar telltale
+argument \cite{Angluin1980}; it is the construction of the two
+targets and the algebraic criterion for it that yield the lower
+bound.
+
+The fixed-semigroup typing of string factors in \cite{KuriyamaTCS1}
+gives a related upper-bound and lower-bound problem, including its
+two-element semilattice obstruction
+\cite[Proposition~6.4]{KuriyamaTCS1}. The local-group boundary has
+a related formulation for fixed typings of strings
+\cite{KuriyamaClass}. Neither string result is used here: the
+observations apply to entire ranked terms, and contexts preserve
+their branching. The ordered product argument on incomparable
+tree nodes, the tree cancellation criteria and the three-element
+classification do not rely on a string presentation. The precise
+role of the yield map is discussed in Section~\ref{sec:related}.
 
 \paragraph{Contributions.}
 \begin{enumerate}
@@ -115,8 +139,7 @@ A finite $\Sigma$-algebra $\A$ has a finite carrier $A$, $q:=\size A$, and
 operations $f^{\A}:A^k\to A$ for $f\in\Sigma_k$. The unique homomorphism
 $h:\T\to\A$ is the \emph{observer}. Each context $c$ induces a map
 $h_c:A\to A$ with $h(c[t])=h_c(h(t))$ (induction on $c$); in particular
-$h(t)=h(u)$ implies $h(c[t])=h(c[u])$. The observer is fixed and known to
-the learner.
+$h(t)=h(u)$ implies $h(c[t])=h(c[u])$. The observer is fixed and supplied to the learner by its finite operation tables.
 
 \paragraph{Regular tree grammars.}
 An RTG $G=(N,\Sigma,R,S_0)$ has rules $A\to f(A_1,\dots,A_k)$ with
@@ -126,7 +149,7 @@ are derived independently) and $L(G)=L_G(S_0)$. A nonterminal is
 \emph{productive} if $L_G(A)\ne\emptyset$; $G$ is \emph{reduced} if every
 nonterminal is productive and reachable from $S_0$. We write $m=\size N$,
 $P=\size R$, $r$ for the maximal arity of a rule, and
-$\nrm G=\sum_{\rho\in R}(1+\mathrm{arity}(\rho))$. When all nonterminals are
+$\nrm G=\sum_{e\in R}(1+\mathrm{arity}(e))$. When all nonterminals are
 productive,
 \[
 \theta(G)=\max_{A\in N}\min_{t\in L_G(A)}\size t,
@@ -149,8 +172,67 @@ members.
 The condition quantifies over all ground trees, not over nonterminals of a
 particular grammar; since $\D_L(t)\ne\emptyset$ exactly when $t$ is a
 subtree of a tree of $L$, it suffices to quantify over such subtrees. With a
-one-element observer this is the substitutability of
-\cite{ClarkEyraud2007,Yoshinaka2015} for trees.
+one-element observer this is tree substitutability in the sense of
+\cite[Section~6.1]{Yoshinaka2015}; compare
+\cite{KasprzikYoshinaka2011} for trees and \cite{ClarkEyraud2007} for
+strings. Since the identity context is allowed, any two trees of
+the same type belonging to $L$ have equal distributions.
+
+\begin{proposition}[Context distinguishability]\label{prop:fernau}
+For a regular tree language $L$, $h$-substitutability is equivalent
+to the context condition of \cite[Theorem~4.5(3)]{Fernau2007} with
+$\delta=h$: for $h(t)=h(u)$ and $c,d\in\D_L(t)$,
+$c\in\D_L(u)$ if and only if $d\in\D_L(u)$.
+Under the convention that nullary symbols are evaluated like all
+other operations, these are precisely the $h$-distinguishable
+languages.
+\end{proposition}
+\begin{proof}
+If $c$ or $d$ belongs to $\D_L(u)$, it is a common context, so
+substitutability places both in $\D_L(u)$. Conversely, given a
+common context $c$, apply the condition to each $d\in\D_L(t)$ and
+then exchange $t$ and $u$. For the automaton formulation, use
+the pairs $(\D_L(t),h(t))$ of supported trees as states. There are
+finitely many, and these pairs define deterministic transitions
+because distributions and $h$ are preserved by substitution.
+Equal-type states that can be exchanged in a transition to the
+same state share an accepting context (use a context of that
+supported state), so they are identical; equal-type accepting
+states are identical by the same argument with $\hole$. Conversely,
+in a distinguishable automaton the states of equal-type trees
+sharing an accepting context must agree: trace the common
+context from the accepting states towards its hole, using
+determinism of the type table and backward distinguishability
+at each node. They therefore have the same distribution.
+\end{proof}
+
+Fernau's literal convention keeps nullary symbols distinct
+as states (Remark~2.1 of \cite{Fernau2007}). In particular,
+his leaf types retain the leaf labels, whereas our $h$ can
+identify distinct leaves. His convention also excludes a
+single leaf as a complete accepted tree; a singleton leaf
+language is $h$-substitutable for any $h$. The automaton-class comparison
+above uses the all-operations convention; it is not an
+unqualified identification with the leaf-fixed presentation
+of $\delta$-DT.
+
+\begin{proposition}[Fixed slices and their union]\label{prop:slices}
+For every $F\subseteq A$, $h^{-1}(F)$ is regular and
+$h$-substitutable. Over a fixed ranked alphabet, the union of
+$\C_h^{\mathrm{reg}}$ over finite observers is the class of regular
+tree languages. If $\T$ is infinite, that union is not identifiable
+in the limit from positive texts.
+\end{proposition}
+\begin{proof}
+Equal values of $h$ give equal values after plugging into any
+context; recognition uses the operation table and final set $F$.
+Conversely, a total deterministic bottom-up recognizer for a
+regular tree language supplies such a finite algebra and final set.
+If $\T$ is infinite, the union contains all finite languages and
+$\T$ itself. A locking sequence for $\T$, extended to a text for
+a finite language containing its content, contradicts identification
+of that finite language \cite{Gold1967,BlumBlum1975}.
+\end{proof}
 
 \begin{lemma}\label{lem:congruence}
 If $\D_L(s_j)=\D_L(t_j)$ for $1\le j\le k$, then
@@ -169,11 +251,11 @@ $c[f(t_1,\dots,t_{j-1},\hole,s_{j+1},\dots,s_k)]$.
 
 \paragraph{Learning model.}
 A \emph{set-driven operator} $\B$ maps each finite $S\subseteq\T$ to an RTG
-$\B(S)$ (possibly with several start symbols, which can be merged by a fresh
-start symbol at most doubling the size). A finite $K\subseteq L$ is a
+$\B(S)$ (possibly with several start symbols; copy their rules to
+a fresh start symbol, at most doubling the size and introducing
+no unit rules). A finite $K\subseteq L$ is a
 \emph{characteristic sample} for $\B$ and $L$ if $L(\B(S))=L$ for every
-finite $S$ with $K\subseteq S\subseteq L$; this is the definition of the
-companion papers. Its \emph{total size} is $\nrm K=\sum_{t\in K}\size t$,
+finite $S$ with $K\subseteq S\subseteq L$. Its \emph{total size} is $\nrm K=\sum_{t\in K}\size t$,
 which we distinguish from the cardinality $\#K$. Texts, TxtEx-identification
 and locking sequences are as in \cite{Gold1967,BlumBlum1975}: a
 \emph{locking sequence} of a learner $M$ for $L$ is a finite sequence
@@ -181,6 +263,22 @@ $\sigma$ of elements of $L$ such that $M(\sigma)$ is a grammar for $L$ and
 $M(\sigma\gamma)=M(\sigma)$ for every finite sequence $\gamma$ of elements
 of $L$. No membership queries, negative data or parse information are
 given.
+
+\paragraph{Parameters for the bounds.}
+We say that $\A$ has property $\mathrm P$ if there is a polynomial $p_{\A}$
+with $\tau(G,h)\le p_{\A}(\nrm G,\theta(G))$ for every RTG $G$ with all
+nonterminals productive, and property $\mathrm E$ if there are RTGs $G_n$
+with $\nrm{G_n}$ and $\theta(G_n)$ polynomial in $n$ and
+$\tau(G_n,h)\ge2^{n}$. They are mutually exclusive.
+
+The polynomial here is relative to ordinary thickness, not to
+grammar size alone as in a representation-size bound
+\cite{delaHiguera1997,EyraudHeinzYoshinaka2016}. Already $A_0\to a$,
+$A_i\to f(A_{i-1},A_{i-1})$ gives linear grammar size but thickness
+$2^{n+1}-1$. In our evidence lower bounds both parameters are
+linear. The positive bounds are for characteristic samples of
+$\B_h$; we do not infer a polynomial bound on the size of a
+locking sequence of the conservative learner.
 
 \section{Typed representatives}\label{sec:rep}
 
@@ -304,6 +402,8 @@ Then
 \]
 \end{theorem}
 \begin{proof}
+If $r=0$, every realized pair has a one-node representative, so
+$\tau=\theta=1$. Assume $r\ge1$.
 Fix a realized pair $(A,p)$, a tree $t\in L_G(A)$ with $h(t)=p$ of minimum
 size, and one derivation of $t$ from $A$. For a node $v$ let $t_v$ be its
 subtree and $N(v)$ its nonterminal; $(N(v),h(t_v))$ is realized.
@@ -342,17 +442,15 @@ $\size t\le\size B+((r-1)\size B+1)\theta=\theta+\size B(1+(r-1)\theta)$.
 \end{proof}
 
 \begin{remark}\label{rem:A}
-The draft version of this bound for $f^{\A}(p_1,\dots,p_k)=b_f+\sum_jp_j$
-used canonical derivations with a lexicographic tie-break. That argument is
-correct, but the tie-break is unnecessary: the threshold $\size{t_v}>\theta$
-makes every replacement strictly decreasing. The coefficients $\psi_j$ may
-be non-injective, and the operations need not preserve the order of
-arguments. Without any assumption on $\A$, the path bound alone gives
-$\tau\le\sum_{i<\mu}r^i$; this is a standard pumping estimate.
+Without any assumption on $\A$, the path bound alone gives
+$\tau\le\sum_{i<\mu}r^i$, the usual pumping estimate.
 \end{remark}
 
-The linear dependence on $\mu$ cannot be removed, even for a cyclic group
-and unary operations.
+The XOR example in Proposition~\ref{prop:andxor} has fixed
+$\theta=1$ and unbounded $\tau$, so the state parameter cannot be
+replaced by thickness alone, even at a fixed observer. The
+following unary example instead illustrates the growth in the
+observer size $q$ when $\theta=m$: it attains $\tau=q\theta=\mu$.
 
 \begin{proposition}\label{prop:tight}
 Let $q\ge2$ and $m\ge1$ with $\gcd(m,q)=1$, $\Sigma=\{a,g\}$ with $a$
@@ -394,6 +492,11 @@ plus the supremum of the numbers of holes of fully sensitive
 configurations (and $1$ if there are none).
 \end{definition}
 
+If a switch configuration is fully sensitive, its restriction
+below any node above a hole is fully sensitive: switches that
+leave the value of that node unchanged cannot change the
+root value.
+
 \begin{theorem}[Cancellation criterion]\label{thm:cancel}
 If $\kappa_D(h)<\infty$, then for every RTG $G$ whose nonterminals are all
 productive, with $T=1+r\theta(G)$,
@@ -422,74 +525,16 @@ Theorem~\ref{thm:A} up to the threshold. Cancellation is not necessary for
 polynomial representatives: an operation may let one child carry a costly
 value while the others are cheap.
 
-\begin{proposition}[Cost rankings]\label{prop:ranking}
-Let $\rho:B\to\{0,\dots,K\}$ satisfy: for every $g\in\Sigma_k$ with $k\ge1$
-and every $\vec q\in B^k$ with $p=g^{\A}(\vec q)$ there is a set
-$J\subseteq\{1,\dots,k\}$ of jointly free positions ($g^{\A}(\vec q\,')=p$
-for every $\vec q\,'$ that agrees with $\vec q$ outside $J$) such that
-$\rho(q_j)<\rho(p)$ for all $j\notin J$ except at most one, for which
-$\rho(q_j)=\rho(p)$. Then $\tau(G,h)\le M_K$ for every RTG $G$ with all
-nonterminals productive, where $M_{-1}=0$ and
-$M_k=\mu(1+r\max(\theta,M_{k-1}))$.
-\end{proposition}
-\begin{proof}
-We show $d(A,p)\le M_{\rho(p)}$ for every realized pair, where $d(A,p)$ is
-the least size of a tree of $L_G(A)$ of value $p$, by induction on
-$k=\rho(p)$. Let $t$ be such a least tree, with root rule
-$A\to g(Y_1,\dots,Y_k)$ and child values $\vec q$, and take $J$ as in the
-hypothesis. Replace the children at positions in $J$ by least trees of their
-nonterminals, those at positions $j\notin J$ with $\rho(q_j)<k$ by least
-trees of value $q_j$, and keep the exceptional child $j^*$ (if any). The
-result has value $p$, so $d(A,p)\le1+(r-1)\max(\theta,M_{k-1})+
-d(Y_{j^*},q_{j^*})$, and $d(Y_{j^*},q_{j^*})<d(A,p)$ because the original
-child is a tree of that pair. Iterating gives a chain of pairs of rank $k$
-with strictly decreasing $d$, hence of length at most $\mu$.
-\end{proof}
-
-The two criteria combine. Call $\rho:B\to\{0,\dots,K\}$ \emph{admissible} if
-for every $g\in\Sigma_k$ ($k\ge1$) and $\vec q\in B^k$ with $p=g^{\A}(\vec q)$
-there is a jointly free set $J$ (as in Proposition~\ref{prop:ranking}) with
-$\rho(q_j)\le\rho(p)$ for all $j\notin J$; call such $J$ \emph{valid} for
-$\vec q$. For a rank $k$ let $\kappa_k$ be $1$ plus the supremum of the
-numbers of holes of fully sensitive switch configurations in which every
-hole and every node containing a hole has a base value of rank $k$, and in
-which at every node the positions of the hole-containing children avoid
-some $J$ valid for the base values of the children.
-
-\begin{proposition}[Layered cancellation]\label{prop:layered}
-If $\rho$ is admissible and $\kappa_k<\infty$ for every $k$, then
-$\tau(G,h)\le M_K$ for every RTG $G$ with all nonterminals productive, where
-$M_{-1}=0$, $T_k=1+r\max(\theta,M_{k-1})$ and
-$M_k=T_k+(\kappa_k-1)\mu(1+(r-1)T_k)$.
-\end{proposition}
-\begin{proof}
-Induction on $k=\rho(p)$; let $t$ be a least tree of $L_G(A)$ of value $p$
-and fix, at every node of $t$, a set $J$ valid for its child values.
-Replacing all children in $J$ by least trees of their nonterminals keeps the
-value, so by minimality each of them already has size at most $\theta$; a
-child outside $J$ of rank below $k$ is a least tree for its pair and has
-size at most $M_{k-1}$. Hence every node of size greater than $T_k$ has
-rank $k$, lies at a position outside the chosen $J$ of its parent, and has
-only such nodes as ancestors. These big nodes are closed under ancestors,
-and an antichain of $\kappa_k$ of them, together with the replacements
-$w_v$ of the proof of Theorem~\ref{thm:cancel} (of size at most
-$1+r\theta\le T_k$), is a configuration of the kind counted by $\kappa_k$.
-The rest of the proof of Theorem~\ref{thm:cancel} applies with threshold
-$T_k$.
-\end{proof}
-
-With a single rank this is Theorem~\ref{thm:cancel}; if every node has at
-most one child of equal rank outside $J$, configurations have one hole and
-$\kappa_k\le2$, which gives Proposition~\ref{prop:ranking} with a slightly
-different bound. A further criterion passes to a quotient.
+The cost-ranking and layered cancellation tests used in the finite
+enumeration are stated in Appendix~\ref{app:ranking}.
 
 \begin{theorem}[Congruence criterion]\label{thm:congruence}
-Let $\vartheta$ be an equivalence on $B$ compatible with all operations of
+Let $\vartheta$ be an equivalence on $A$ compatible with all operations of
 $\A$, let $h_\vartheta$ be the composition of $h$ with the quotient map, and
 suppose that $\tau(G,h_\vartheta)\le T_\vartheta(G)$ for all RTGs $G$.
 Let $\kappa_\vartheta$ be $1$ plus the supremum of the numbers of holes of
 fully sensitive switch configurations with bases $p_i\in D$ and alternatives
-$p'_i\in B$ such that $p'_i\mathrel{\vartheta}p_i$. If
+$p'_i\in h(\T)$ such that $p'_i\mathrel{\vartheta}p_i$. If
 $\kappa_\vartheta<\infty$, then with $T=T_\vartheta(G)$,
 \[
 \tau(G,h)\le T+(\kappa_\vartheta-1)\,\mu\,\bigl(1+(r-1)T\bigr).
@@ -512,8 +557,8 @@ Proposition~\ref{prop:decide}(2) computes $\kappa_k$ and $\kappa_\vartheta$ as
 well, with the obvious restrictions on leaves and on nodes.
 
 A structural sufficient condition for a finite $\kappa_\vartheta$ comes from
-commutator theory. A \emph{linear polynomial} of $\A$ is a map $B^s\to B$
-given by a term over $\Sigma$, the elements of $B$ (as constants) and
+commutator theory. A \emph{linear polynomial} of $\A$ is a map $A^s\to A$
+given by a term over $\Sigma$, the elements of $A$ (as constants) and
 variables $x_1,\dots,x_s$, each variable occurring exactly once; every
 $s$-context induces one. A congruence $\vartheta$ of $\A$ is \emph{abelian}
 if for every linear polynomial $\pi(\vec x,\vec y)$ and all tuples
@@ -539,8 +584,8 @@ $\vec e\in K_{b+1}\times\dots\times K_n$
 \]
 Abelian congruences are sequentially abelian (any order works; fix
 $\vec e$ as parameters). We call $\A$ \emph{sequentially solvable} if there
-is a chain $0_B=\vartheta_0\subseteq\vartheta_1\subseteq\dots\subseteq
-\vartheta_\ell=1_B$ of congruences such that $\vartheta_{i+1}/\vartheta_i$
+is a chain $0_A=\vartheta_0\subseteq\vartheta_1\subseteq\dots\subseteq
+\vartheta_\ell=1_A$ of congruences such that $\vartheta_{i+1}/\vartheta_i$
 is a sequentially abelian congruence of $\A/\vartheta_i$ for every $i<\ell$.
 If the factors are abelian for all polynomials, not only linear ones, the
 chain shows that $\A$ is solvable in the sense of commutator theory (the
@@ -552,7 +597,7 @@ algebra is such a chain. So solvable algebras are sequentially solvable.
 \begin{theorem}[Abelian and group layers]\label{thm:abelian}
 Let $\vartheta$ be a sequentially abelian congruence of $\A$ whose classes
 have at most $s$ elements. Then $\kappa_\vartheta\le s$. Hence, if the
-quotient observer $h_\vartheta$ has property $\mathrm P$ (defined below), so
+quotient observer $h_\vartheta$ has property $\mathrm P$, so
 has $h$, with the bound of Theorem~\ref{thm:congruence} for
 $\kappa_\vartheta=s$.
 \end{theorem}
@@ -589,13 +634,13 @@ at most $mq$ at every level.
 \end{proof}
 
 The layers can be of two different kinds. Affine observers over abelian
-groups are abelian ($1_B$ is abelian), so Corollary~\ref{cor:solvable}
+groups are abelian ($1_A$ is abelian), so Corollary~\ref{cor:solvable}
 gives Theorem~\ref{thm:A} in the abelian case again, with a polynomial bound
 of a different shape and $\kappa=q$ in place of the Davenport constant, and
 it gives the polynomial half of Theorem~\ref{thm:D} below. For linear group
-observers $1_B$ is sequentially abelian but in general not abelian. More
+observers $1_A$ is sequentially abelian but in general not abelian. More
 generally, call $\A$ a \emph{group-word extension} of an algebra $\mathcal Q$
-on $Q$ by a finite group $\mathbb G$ if $B=Q\times\mathbb G$ and every
+on $Q$ by a finite group $\mathbb G$ if $A=Q\times\mathbb G$ and every
 operation has the form
 \[
 g\bigl((a_1,x_1),\dots,(a_k,x_k)\bigr)=\bigl(g^{\mathcal Q}(\vec a),\,
@@ -609,7 +654,7 @@ the abelian special case.
 
 \begin{lemma}\label{lem:groupword}
 In a group-word extension the kernel $\vartheta$ of the projection to $Q$ is
-sequentially abelian. In particular $1_B$ is sequentially abelian for every
+sequentially abelian. In particular $1_A$ is sequentially abelian for every
 linear group observer.
 \end{lemma}
 \begin{proof}
@@ -635,30 +680,30 @@ So Corollary~\ref{cor:solvable} applies to iterated extensions in which
 abelian layers and group-word layers alternate in any order, for instance
 to extensions of an affine observer on $\mathbb Z_2$ by the alternating
 group $A_5$ whose word operations depend on the quotient values; no global
-group structure on $B$ and no solvability is needed (already the direct
+group structure on $A$ and no solvability is needed (already the direct
 product, with $W(x,y)=xy$, has the multiplication of $A_5$ as a quotient
 and so is not solvable). The
 group $A_5$ itself shows that sequential solvability is strictly weaker than
 solvability: with all constants its multiplication is a linear group
-observer, but $A_5$ is simple, so its only congruences are $0_B$ and $1_B$,
-and $1_B$ is not abelian, since the linear polynomial
+observer, but $A_5$ is simple, so its only congruences are $0_A$ and $1_A$,
+and $1_A$ is not abelian, since the linear polynomial
 $\pi(x,y_1,y_2)=y_1xy_2$ satisfies $\pi(1,1,1)=\pi(1,k,k^{-1})$ but
 $\pi(g,1,1)\ne\pi(g,k,k^{-1})$ for non-commuting $g,k$.
 
 A third kind of layer needs no term condition at all. A \emph{basic
 translation} of $\A$ is a map $p\mapsto g^{\A}(c_1,\dots,c_{j-1},p,c_{j+1},
-\dots,c_k)$ with $g\in\Sigma_k$ and $c_i\in B$. Call a congruence
+\dots,c_k)$ with $g\in\Sigma_k$ and $c_i\in A$. Call a congruence
 $\vartheta$ \emph{cancellative} if every basic translation is injective on
-every $\vartheta$-class. For instance $1_B$ is cancellative for every
+every $\vartheta$-class. For instance $1_A$ is cancellative for every
 quasigroup operation, more generally whenever every operation is
 injective in each argument (as for $k$-ary quasigroups, and for linear
 word operations with automorphisms $\psi_j$).
 
 \begin{theorem}[Cancellative layers]\label{thm:cancellative}
 Let $\vartheta$ be a cancellative congruence whose classes have at most
-$s\ge2$ elements, and let $r\ge2$ bound the arities. Then
-$\kappa_\vartheta\le1+r^{s-2}$. In particular, for $q\ge2$, if every basic translation of
-$\A$ is injective, then $\kappa_D\le1+r^{q-2}$ and $h$ has property
+$s\ge2$ elements, and let $r_\Sigma\ge2$ bound the arities. Then
+$\kappa_\vartheta\le1+r_\Sigma^{s-2}$. In particular, for $q\ge2$, if every basic translation of
+$\A$ is injective, then $\kappa_D\le1+r_\Sigma^{q-2}$ and $h$ has property
 $\mathrm P$ by Theorem~\ref{thm:cancel}.
 \end{theorem}
 \begin{proof}
@@ -667,9 +712,8 @@ $p'_i\mathrel\vartheta p_i$. For a node $v$ of $C$ above at least one hole
 let $b_v$ be its value without switches and $X_v$ the set of its values
 under all sets of switches of holes below $v$; then
 $X_v\subseteq[b_v]_\vartheta$, so $\size{X_v}\le s$, and $\size{X_v}=2$ at a
-hole. As noted in the proof of Proposition~\ref{prop:decide}(2), full
-sensitivity at the root implies that no nonempty set of switches below $v$
-gives the value $b_v$ at $v$. If exactly one child $w$ of $v$ lies above a
+hole. By the restriction property of full sensitivity, no nonempty
+set of switches below $v$ gives the value $b_v$ at $v$. If exactly one child $w$ of $v$ lies above a
 hole, $X_v$ is the image of $X_w$ under a basic translation, so
 $\size{X_v}=\size{X_w}$ by cancellativity. Let $w_1,\dots,w_l$ ($l\ge2$) be
 the children of $v$ above holes. Switches below different children are
@@ -683,13 +727,13 @@ contradiction. Hence $\size{X_v}>\size{X_{w_t}}$ for every $t$. Along a
 path from the root down to a hole, $\size{X_v}$ therefore never increases
 downwards, decreases strictly below every node with at least two
 hole-containing children, and ends at $2$; so such a path meets at most
-$s-2$ of these nodes, each with at most $r$ hole-containing children, and
-there are at most $r^{s-2}$ holes.
+$s-2$ of these nodes, each with at most $r_\Sigma$ hole-containing children, and
+there are at most $r_\Sigma^{s-2}$ holes.
 \end{proof}
 
 \begin{corollary}\label{cor:mixed}
 If $\A$ has a chain of congruences
-$0_B=\vartheta_0\subseteq\dots\subseteq\vartheta_\ell=1_B$ in which every
+$0_A=\vartheta_0\subseteq\dots\subseteq\vartheta_\ell=1_A$ in which every
 factor $\vartheta_{i+1}/\vartheta_i$ is sequentially abelian or
 cancellative in $\A/\vartheta_i$, then $h$ has property $\mathrm P$.
 \end{corollary}
@@ -699,87 +743,27 @@ Theorem~\ref{thm:cancellative} at each level and
 Theorem~\ref{thm:congruence}.
 \end{proof}
 
-Cancellative layers are not covered by solvability: of the $576$ quasigroup
-operations on four elements, $384$ do not give a solvable algebra (with all
-constants), but all of them have property $\mathrm P$ by
-Theorem~\ref{thm:cancellative}. So already on four elements property
-$\mathrm P$ is strictly weaker than solvability. They are not even
-sequentially solvable, so the two kinds of layers in
-Corollary~\ref{cor:mixed} are independent.
+Cancellative layers are not covered by sequential solvability:
+the following explicit four-element quasigroup has property
+$\mathrm P$ but has no sequentially abelian congruence chain.
 
 \begin{example}\label{ex:quasigroup}
 Let $Q_4$ be the commutative quasigroup on $\{0,1,2,3\}$ with rows
 $(0,1,3,2)$, $(1,2,0,3)$, $(3,0,2,1)$, $(2,3,1,0)$ (row $x$ lists
-$x\cdot0,\dots,x\cdot3$). Its only congruences are $0_B$ and $1_B$ (direct
+$x\cdot0,\dots,x\cdot3$). Its only congruences are $0_A$ and $1_A$ (direct
 check of the other $13$ partitions). The linear polynomial
-$\pi(x,y,z,w)=(x\cdot y)\cdot(z\cdot w)$ shows that $1_B$ is not
+$\pi(x,y,z,w)=(x\cdot y)\cdot(z\cdot w)$ shows that $1_A$ is not
 sequentially abelian: in any order of the variables take the split with
 $\vec x$ the first variable and $\vec y$ the other three. For the variable
 $x$, $\pi(0,0,0,0)=0=\pi(0,1,0,3)$.
 But $\pi(1,0,0,0)=1\ne2=\pi(1,1,0,3)$;
 since $\pi$ is invariant under $x\leftrightarrow y$ and under
 $(x,y)\leftrightarrow(z,w)$, the same holds for every first variable. Hence
-$Q_4$ is not sequentially solvable, while $1_B$ is cancellative and $Q_4$
+$Q_4$ is not sequentially solvable, while $1_A$ is cancellative and $Q_4$
 has property $\mathrm P$ with $\kappa_D\le5$. Conversely, the two-element
 null semigroup ($pq=0$ for all $p,q$) is abelian but has no cancellative
 layer, since its translations are constant.
 \end{example}
-
-\subsection{A dichotomy for two-element observers}
-
-We say that $\A$ has property $\mathrm P$ if there is a polynomial $p_{\A}$
-with $\tau(G,h)\le p_{\A}(\nrm G,\theta(G))$ for every RTG $G$ with all
-nonterminals productive, and property $\mathrm E$ if there are RTGs $G_n$
-with $\nrm{G_n}$ and $\theta(G_n)$ polynomial in $n$ and
-$\tau(G_n,h)\ge2^{n}$. They are mutually exclusive.
-
-\begin{theorem}\label{thm:D}
-Let $\A$ be a two-element $\Sigma$-algebra with $h(\T)=A$. Identify $A$
-with $\mathbb Z_2$.
-\begin{enumerate}
-\item If every operation of $\A$ is affine over $\mathbb Z_2$, then
-$\tau(G,h)\le\theta+\mu(1+(r-1)\theta)$; in particular $\A$ has $\mathrm P$.
-\item Otherwise there are RTGs $G_n$ with $O(n)$ nonterminals and
-rules, with $\theta(G_n)=O(1)$ and $\tau(G_n,h)\ge2^n$, where the
-constants depend only on $\A$; in particular $\A$ has $\mathrm E$.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-(1) is Theorem~\ref{thm:A} with $\mathsf D(\mathbb Z_2)=2$. (The notion of
-affine map does not depend on which element is called $0$.)
-
-(2) Since $h$ is onto, there are ground terms $\gamma_0,\gamma_1$ with
-$h(\gamma_c)=c$. A Boolean function is affine iff all its second
-differences $\Delta_i\Delta_jf$ vanish; if $f^{\A}$ is not affine, choose a
-point and indices $i\ne j$ where $\Delta_i\Delta_jf^{\A}\ne0$ and fix the
-other arguments to that point using the $\gamma_c$. The resulting binary
-function is not affine. The eight non-affine binary Boolean functions are
-exactly $f(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$; it takes
-the value $\lnot\gamma$ iff $x=\lnot\alpha$ and $y=\lnot\beta$.
-
-If $\alpha=\beta=\gamma$, put $A_0\to\gamma_0\mid\gamma_1$ and
-$A_i\to\gamma_\gamma\mid f(A_{i-1},A_{i-1})$ (realizing the fixed arguments and
-the ground terms by auxiliary nonterminals). A tree of value $\lnot\gamma$
-from $A_i$ must use the second alternative with both children of value
-$\lnot\gamma$, so its least size $s_i$ satisfies $s_i\ge2s_{i-1}$.
-
-Otherwise, if $\alpha\ne\gamma$ then $x\mapsto f(x,\gamma_{\lnot\beta})$ is
-$x\mapsto x\oplus1$, and if $\alpha=\gamma\ne\beta$ then
-$x\mapsto f(\gamma_{\lnot\alpha},x)$ is. Composing this negation gadget
-with $f$ at the inputs and the output as needed gives a constant-size
-2-context $\Gamma$ whose value is $1$ iff both arguments have value $1$. Put
-$A_0\to\gamma_0\mid\gamma_1$ and $A_i\to\gamma_0\mid\Gamma(A_{i-1},A_{i-1})$
-with auxiliary nonterminals for the inner nodes of $\Gamma$. Again the least
-size of a value-$1$ tree from $A_i$ at least doubles with $i$.
-
-In both cases each level adds a constant number of nonterminals and rules,
-and every nonterminal derives a tree of constant size (via $\gamma_0$ or
-$\gamma_\gamma$ at the level below). There are no unit rules: an alternative
-$A_i\to\gamma_c$ is written as a copy of the top rule of $\gamma_c$.
-\end{proof}
-
-Theorem~\ref{thm:D} concerns representatives only. Section~\ref{sec:lower}
-lifts it to characteristic data (Corollary~\ref{cor:general}).
 
 \section{Distributional reconstruction and characteristic data}
 \label{sec:learn}
@@ -847,16 +831,16 @@ and $L(G^h)=L$, since annotating a derivation of $t\in L$ with the values of
 its subtrees yields a derivation of $G\times h$ all of whose states are
 realized and reachable.
 
-For each state $x$ fix a least tree $\rho_x\in L_{G^h}(x)$, so
-$\size{\rho_x}\le\tau(G,h)$. Fix a shortest sequence of states
+For each state $x$ fix a least tree $\omega_x\in L_{G^h}(x)$, so
+$\size{\omega_x}\le\tau(G,h)$. Fix a shortest sequence of states
 $z=x_0,x_1,\dots,x_\ell=x$ from a start state $z$, where each $x_{i+1}$ is a
 child in a rule with left-hand side $x_i$; then $\ell\le N-1$. Filling the
 siblings along this sequence with their representatives gives a context
 $c_x$ with $\size{c_x}\le\ell(1+(r-1)\tau)$ and $c_x[s]\in L$ for all
 $s\in L_{G^h}(x)$; for start states $c_x=\hole$. Define
 \[
-K(G,h)=\{c_x[\rho_x]:x\}\cup
-\{c_x[f(\rho_{x_1},\dots,\rho_{x_k})]: x\to f(x_1,\dots,x_k)\text{ a rule of }G^h\}.
+K(G,h)=\{c_x[\omega_x]:x\}\cup
+\{c_x[f(\omega_{x_1},\dots,\omega_{x_k})]: x\to f(x_1,\dots,x_k)\text{ a rule of }G^h\}.
 \]
 
 \begin{theorem}[Characteristic samples]\label{thm:charsample}
@@ -872,14 +856,14 @@ $\B_h$ and $L$, with $\#K\le N+P'$ and
 $K\subseteq L$ by construction. Let $K\subseteq S\subseteq L$. By
 Theorem~\ref{thm:sound}, $L(\B_h(S))\subseteq L$ and
 $L(\B_h(K))\subseteq L(\B_h(S))$, so it suffices to show
-$L\subseteq L(\B_h(K))$. Let $\phi(x)=[\rho_x]$, a class of $\B_h(K)$
-because $\rho_x$ is a subtree of $c_x[\rho_x]\in K$. For a rule
+$L\subseteq L(\B_h(K))$. Let $\phi(x)=[\omega_x]$, a class of $\B_h(K)$
+because $\omega_x$ is a subtree of $c_x[\omega_x]\in K$. For a rule
 $x\to f(x_1,\dots,x_k)$ of $G^h$, where $x=(A,p)$ and $x_j=(A_j,p_j)$, the
-tree $s=f(\rho_{x_1},\dots,\rho_{x_k})$ belongs to $\Sub(K)$, both $c_x[s]$
-and $c_x[\rho_x]$ belong to $K$, and $h(s)=f^{\A}(p_1,\dots,p_k)=p=h(\rho_x)$.
-Hence $s\sim\rho_x$, and $\B_h(K)$ contains the rule
+tree $s=f(\omega_{x_1},\dots,\omega_{x_k})$ belongs to $\Sub(K)$, both $c_x[s]$
+and $c_x[\omega_x]$ belong to $K$, and $h(s)=f^{\A}(p_1,\dots,p_k)=p=h(\omega_x)$.
+Hence $s\sim\omega_x$, and $\B_h(K)$ contains the rule
 $[s]=\phi(x)\to f(\phi(x_1),\dots,\phi(x_k))$. For a start state $x$,
-$\rho_x=c_x[\rho_x]\in K$, so $\phi(x)$ is a start symbol. Thus $\phi$ maps
+$\omega_x=c_x[\omega_x]\in K$, so $\phi(x)$ is a start symbol. Thus $\phi$ maps
 derivations of $G^h$ to derivations of $\B_h(K)$, and $L=L(G^h)\subseteq
 L(\B_h(K))$. Each element of $K$ has size at most
 $(N-1)(1+(r-1)\tau)+1+r\tau\le N(1+r\tau)$.
@@ -897,17 +881,32 @@ Combine Theorems~\ref{thm:A} and~\ref{thm:charsample}, using $N\le\mu\le mq$
 and $m,P\le\nrm G$.
 \end{proof}
 
-\begin{remark}\label{rem:limit}
-Applying $\B_h$ to the content of a text yields, from some point on, only
-grammars for $L$ (behaviourally correct identification). The conservative
-variant, which keeps its hypothesis while every new datum is generated by it,
-TxtEx-identifies $\C_h^{\mathrm{reg}}$: its hypotheses are always sound; if
-it changes infinitely often it eventually changes on a content containing
-$K$, after which the hypothesis is $L$ and never changes again; if it stops
-changing at $H$ then $L(H)\subseteq L$ and no element of $L\setminus L(H)$
-ever appears, so $L(H)=L$. The size of $K$ is a property of the target
-presentation; the operator never sees $G$.
-\end{remark}
+\begin{proposition}[Identification from positive texts]\label{rem:limit}
+For the fixed observer $h$, $\B_h$ on the content of a text is
+behaviourally correct on $\C_h^{\mathrm{reg}}$. The learner that
+starts with $\B_h(\emptyset)$ and reconstructs from all data seen so
+far only when its current grammar rejects the new tree TxtEx-identifies this class.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:charsample}, after a characteristic sample
+$K$ has occurred, direct reconstruction always generates $L$.
+The conservative learner's hypotheses are sound by
+Theorem~\ref{thm:sound}. If it changes infinitely often, one
+change takes place after the content includes $K$; the new
+hypothesis generates $L$ and never changes thereafter, a
+contradiction. If it stops at $H$, then $L(H)\subseteq L$.
+Any tree in $L\setminus L(H)$ in the content used to build $H$
+would already be generated; any such tree not yet in that
+content must still appear on the text and trigger a change.
+Thus $L(H)=L$.
+\end{proof}
+For the membership test, compute possible nonterminals bottom-up
+by scanning the rules of $H$ at each node, in
+$O(\size t\,(1+\nrm H))$ time for a new tree $t$. On rejection,
+add the reconstruction cost from Proposition~\ref{prop:time}.
+Consumption of $K$ alone need not trigger the last change;
+the size of the next counterexample to an undershooting
+hypothesis is not bounded by this argument.
 
 \section{Exponential evidence bounds}\label{sec:lower}
 
@@ -920,7 +919,9 @@ for both targets contains $b$. Likewise every locking sequence for
 $L$ of a learner identifying both targets contains $b$.
 \end{lemma}
 \begin{proof}
-Regularity of the filter follows by the product construction.
+The exclusion claims use the standard positive-data telltale
+obstruction \cite{Angluin1980}. Regularity of the filter follows
+by the product construction.
 The distribution after filtering is the intersection of the old
 distribution with the contexts $c$ such that $h_c(h(t))\in F$.
 The additional condition depends only on the type of $t$, so
@@ -931,7 +932,7 @@ If a locking sequence for $L$ avoids $b$, extend it by a text for
 $L^-$. Its fixed output for $L$ contradicts identification of $L^-$.
 \end{proof}
 
-\begin{lemma}[Role lemma]\label{lem:role}
+\begin{lemma}[Reversibility criterion]\label{lem:role}
 Let $G$ be an RTG with start symbol $S_0$ whose nonterminals are all
 productive, such that
 \begin{itemize}
@@ -988,7 +989,7 @@ build compact, thin targets with a rare value under a fixed observer.
 
 A two-hole context can propagate the presence of a type set only
 when both children have types in that set. We state the condition
-for an arbitrary finite algebra. Let $B=h(\T)$ be the set
+for an arbitrary finite algebra. Here, unlike the ambient carrier $A$, $B=h(\T)$ is the set
 of realized values. A \emph{$2$-context} is a term over
 $\Sigma\cup\{x,y\}$ in which $x$ and $y$ occur exactly once; it induces a
 map $h_\Gamma:B^2\to B$ with $h(\Gamma[u,v])=h_\Gamma(h(u),h(v))$.
@@ -1035,13 +1036,13 @@ Let $g$ be the root of $A$ and let $c_i,c_j$ be the one-hole
 contexts at its distinct hole-containing children $i,j$.
 For the remainder of the construction use $S'$ in place of $S$.
 
-\emph{Gadgets.} Fix ground terms $\rho,\kappa$ with $h(\rho)\in R'$ and
-$h(\kappa)\in S\setminus R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
-$\Pi(u)=\Delta(\rho,\Delta(u,\kappa))$. Then $h(\Gamma^*(u,v))\in R'$ iff
+\emph{Gadgets.} Fix ground terms $t_+,t_-$ with $h(t_+)\in R'$ and
+$h(t_-)\in S'\setminus R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
+$\Pi(u)=\Delta(t_+,\Delta(u,t_-))$. Then $h(\Gamma^*(u,v))\in R'$ iff
 $h(u),h(v)\in R'$, and $h(\Pi(u))\notin R'$ because
-$h(\Delta(u,\kappa))\notin R'$, provided $h(u),h(v)\in S$; since $S$ is
-closed under $\Delta$, all trees built below from $\rho$, $\kappa$ by
-$\Gamma^*$ and $\Pi$ have values in $S$. Let $\beta_0=\rho$ and
+$h(\Delta(u,t_-))\notin R'$, provided $h(u),h(v)\in S$; since $S$ is
+closed under $\Delta$, all trees built below from $t_+$, $t_-$ by
+$\Gamma^*$ and $\Pi$ have values in $S$. Let $\beta_0=t_+$ and
 $\beta_{m+1}=\Gamma^*(\beta_m,\beta_m)$; the height increases with $m$.
 Fix $J$ such that $\beta_J$ is taller than every ground subterm of
 $\Gamma^*(\hole,\hole)$ and $\Pi(\hole)$.
@@ -1075,11 +1076,11 @@ are taller than every fixed ground subterm in a higher template.
 Thus all proper nonvariable subterms needed in the rules are in $Q$.
 The injective map $t\mapsto\widehat t$ and the distinct root templates
 give distinct right-hand sides. This gives (D). Only the $A_m$ have two rules, both with root symbol $g$. Their $i$-th
-arguments come from $c_i[c[A_{m-1}]]$ and $c_i[c[\rho]]$, where $c_i$ is
+arguments come from $c_i[c[A_{m-1}]]$ and $c_i[c[t_+]]$, where $c_i$ is
 the context of $x$ inside the $i$-th child of $A$; these
-differ, because $A_{m-1}\ne\rho$ (for $m=1$, $\beta_J$ is taller than
-$\rho$). Their $j$-th arguments come from $c_j[c[A_{m-1}]]$ and
-$c_j[c[\Delta(A_{m-1},\kappa)]]$, which differ in size. This gives (R).
+differ, because $A_{m-1}\ne t_+$ (for $m=1$, $\beta_J$ is taller than
+$t_+$). Their $j$-th arguments come from $c_j[c[A_{m-1}]]$ and
+$c_j[c[\Delta(A_{m-1},t_-)]]$, which differ in size. This gives (R).
 
 \emph{Conclusion.} By Lemma~\ref{lem:role}, $L=L(G_n)$ is substitutable;
 $L^-=L\cap h^{-1}(B\setminus R')=L\setminus\{\beta_{J+n}\}$ is in
@@ -1093,26 +1094,77 @@ constant number of further nodes; hence $\theta(G_n)=O(n)$.
 
 
 \begin{corollary}\label{cor:conj}
-If a binary operation on the realized image is a semilattice
+If the restriction of some basic binary operation $f^{\A}$,
+$f\in\Sigma_2$, to the realized image is a meet-semilattice
 operation and that image has at least two elements, it yields the
 exponential obstruction of Theorem~\ref{thm:conj}.
 \end{corollary}
 \begin{proof}
-For a maximal element $m$ in the semilattice order, the meet of
+For a maximal element $m$ in the meet order, the meet of
 $p,p'$ is $m$ exactly when $p=p'=m$. Take $R=\{m\}$.
 \end{proof}
 
-\subsection{The two-element data dichotomy}
+\section{Classifications}\label{sec:classification}
+\subsection{Two-element observers}
+
+\begin{theorem}\label{thm:D}
+Let $\A$ be a two-element $\Sigma$-algebra with $h(\T)=A$. Identify $A$
+with $\mathbb Z_2$.
+\begin{enumerate}
+\item If every operation of $\A$ is affine over $\mathbb Z_2$, then
+$\tau(G,h)\le\theta+\mu(1+(r-1)\theta)$; in particular $\A$ has $\mathrm P$.
+\item Otherwise there are RTGs $G_n$ with $O(n)$ nonterminals and
+rules, with $\theta(G_n)=O(1)$ and $\tau(G_n,h)\ge2^n$, where the
+constants depend only on $\A$; in particular $\A$ has $\mathrm E$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) is Theorem~\ref{thm:A} with $\mathsf D(\mathbb Z_2)=2$. (The notion of
+affine map does not depend on which element is called $0$.)
+
+(2) Since $h$ is onto, there are ground terms $\gamma_0,\gamma_1$ with
+$h(\gamma_c)=c$. A Boolean function is affine iff all its second
+differences $\Delta_i\Delta_jf$ vanish; if $f^{\A}$ is not affine, choose a
+point and indices $i\ne j$ where $\Delta_i\Delta_jf^{\A}\ne0$ and fix the
+other arguments to that point using the $\gamma_c$. The resulting binary
+function is not affine. The eight non-affine binary Boolean functions are
+exactly $f(x,y)=((x\oplus\alpha)\land(y\oplus\beta))\oplus\gamma$; it takes
+the value $\lnot\gamma$ iff $x=\lnot\alpha$ and $y=\lnot\beta$.
+
+If $\alpha=\beta=\gamma$, put $A_0\to\gamma_0\mid\gamma_1$ and
+$A_i\to\gamma_\gamma\mid f(A_{i-1},A_{i-1})$ (realizing the fixed arguments and
+the ground terms by auxiliary nonterminals). A tree of value $\lnot\gamma$
+from $A_i$ must use the second alternative with both children of value
+$\lnot\gamma$, so its least size $s_i$ satisfies $s_i\ge2s_{i-1}$.
+
+Otherwise, if $\alpha\ne\gamma$ then $x\mapsto f(x,\gamma_{\lnot\beta})$ is
+$x\mapsto x\oplus1$, and if $\alpha=\gamma\ne\beta$ then
+$x\mapsto f(\gamma_{\lnot\alpha},x)$ is. Composing this negation gadget
+with $f$ at the inputs and the output as needed gives a constant-size
+2-context $\Gamma$ whose value is $1$ iff both arguments have value $1$. Put
+$A_0\to\gamma_0\mid\gamma_1$ and $A_i\to\gamma_0\mid\Gamma(A_{i-1},A_{i-1})$
+with auxiliary nonterminals for the inner nodes of $\Gamma$. Again the least
+size of a value-$1$ tree from $A_i$ at least doubles with $i$.
+
+In both cases each level adds a constant number of nonterminals and rules,
+and every nonterminal derives a tree of constant size (via $\gamma_0$ or
+$\gamma_\gamma$ at the level below). There are no unit rules: an alternative
+$A_i\to\gamma_c$ is written as a copy of the top rule of $\gamma_c$.
+\end{proof}
+
+Theorem~\ref{thm:D} concerns representatives only. Section~\ref{sec:lower}
+lifts it to characteristic data (Corollary~\ref{cor:general}).
+
 
 \begin{corollary}[Two-element dichotomy]\label{cor:general}
-For an onto two-element observer, typed representatives are
-polynomial in grammar size and ordinary thickness if and only if
-all operations are affine. Equivalently, characteristic samples
-have polynomial total size for a set-driven operator with such
-samples throughout the class, or for $\B_h$. Otherwise the
-compact, linearly thin targets of Theorem~\ref{thm:conj} force an
-exponentially large tree in every such sample and in every locking
-sequence of any positive-text learner identifying the class.
+For an onto two-element observer the following alternatives hold.
+If all operations are affine, typed representatives and total
+characteristic-sample size for $\B_h$ are polynomial in grammar
+size and ordinary thickness. Otherwise there are linearly sized
+and linearly thin targets for which every characteristic sample of
+any set-driven operator with such samples throughout the class,
+and every locking sequence of any TxtEx learner identifying the
+class, contains an exponentially large tree.
 \end{corollary}
 \begin{proof}
 For affine operations apply Theorems~\ref{thm:D} and
@@ -1133,8 +1185,9 @@ On the signature of Proposition~\ref{prop:andxor}, put $M_0=\{b\}$ and
 $M_i=\{f(u,a),f(f(u,v),b):u,v\in M_{i-1}\}$. With conjunction,
 the only tree of value $1$ is $\beta_0=b$,
 $\beta_i=f(f(\beta_{i-1},\beta_{i-1}),b)$, of size $2^{i+2}-3$.
-The grammar uses one state for each level and one auxiliary
-state for $f(u,v)$ at each level. Identify the state for $b$
+The grammar uses one state for each level, one auxiliary
+state for $f(u,v)$ at each level, and the single leaf rule
+$X_a\to a$. Identify the state for $b$
 with the level-zero state; then (D) and (R) hold, so the
 target is substitutable. Its thickness is at most $4i-1$ for
 $i\ge1$ (the least level-$i$ tree has $2i+1$ nodes).
@@ -1177,8 +1230,7 @@ than $r^{\size B2^{\size B}}$ holes exists, which a fixpoint computation over
 the finitely many pairs decides.
 \end{proof}
 
-Most exponential observers already have a conjunctive context on a
-two-element set, and these can be found fast. A conjunctive context of a
+Conjunctive contexts on two-element sets suffice for many of the tables in the enumeration below. A conjunctive context of a
 quotient $\A/\vartheta$, relative to $S$ with $R$, is one of $\A$ relative
 to the preimages of $S$ and $R$; when every element is the value of a
 constant, one of a subalgebra is one of $\A$.
@@ -1222,7 +1274,8 @@ gives exponential typed thickness on compact, linearly thin targets
 and forces an exponentially large tree in each characteristic sample
 of any set-driven operator having such samples throughout the class,
 and in each locking sequence of any learner TxtEx-identifying the class.
-\item It satisfies one of the criteria of Section~\ref{subsec:criteria}:
+\item It satisfies one of the criteria of Section~\ref{subsec:criteria}
+or Appendix~\ref{app:ranking}:
 $\kappa_D\le3$ (837 observers), a cost ranking (12 further ones), layered
 cancellation (12 further ones), or the congruence criterion with a
 two-element affine quotient and $\kappa_\vartheta=2$ (the remaining 216).
@@ -1243,8 +1296,7 @@ available with the verifier in \hyperref[sec:reproduce]{Data and reproducibility
 needs relative contexts. For
 the operation $f_1$ below there is no absolute conjunctive context, but
 $f_1$ is $\land$ on the subset $\{0,1\}$, which a grammar can enforce by
-using only the constants $c_0,c_1$; a random search over layered grammars
-had first found this family. The operation $f_2$, with identity $0$,
+using only the constants $c_0,c_1$. The operation $f_2$, with identity $0$,
 $f_2(1,1)=f_2(2,2)=0$ and $f_2(1,2)=f_2(2,1)=1$, needs the congruence
 criterion: $\kappa_D=\infty$ because of combs $f_2(x_1,f_2(x_2,\dots))$ with
 bases $0$, alternatives $1$, and terminal value $2$, but the partition $\{0,2\}\mid\{1\}$ is a
@@ -1305,14 +1357,13 @@ to a proper subset.
 \item Every idempotent of $S$ lies in its minimal ideal $K$.
 \item $eSe$ is a group for every idempotent $e$ ($S$ is a local group).
 \end{enumerate}
-Hence polynomial typed thickness is equivalent to polynomial
-total characteristic-sample size for $\B_h$, and also to the
-existence of a set-driven operator with polynomial total
-characteristic-sample size throughout the class.
-Otherwise Theorem~\ref{thm:conj} forces an exponentially large tree on
-compact thin targets, both in characteristic samples of every such
-operator and in locking sequences of every class-identifying
-positive-text learner.
+On the local-group side, Theorem~\ref{thm:charsample} gives
+characteristic samples for $\B_h$ polynomial in grammar size and
+ordinary thickness. Otherwise Theorem~\ref{thm:conj} supplies
+linearly sized and linearly thin targets forcing an exponentially
+large tree both in every characteristic sample of a set-driven
+operator with such samples throughout the class and in every
+locking sequence of an identifying TxtEx learner.
 \end{theorem}
 \begin{proof}
 (2)$\Rightarrow$(1) is Corollary~\ref{cor:solvable}. (1)$\Rightarrow$(3):
@@ -1393,8 +1444,25 @@ polynomial although their idempotents do not form a subsemigroup. The
 layer $\vartheta_H$ is abelian when $\mathbb G$ is abelian; for non-abelian
 $\mathbb G$ it is only sequentially abelian, as for groups.
 
-\section{Related work and scope}
-\paragraph{From substitutability to a size bound.}
+\section{Related work and scope}\label{sec:related}
+\paragraph{From distinguishability to a size bound.}
+Fernau \cite[Theorem~5.1 and Sections~6--7]{Fernau2007} gives
+a telltale construction on the canonical distinguishable recognizer
+and a polynomial state-merging update algorithm. Knuutila and
+Steinby \cite{KnuutilaSteinby1994} study algebraic quotients of
+tree recognizers as a basis for inference from samples.
+Our reconstruction uses related merge information.
+The difference in the upper bound is the reference presentation
+and cost: Theorem~\ref{thm:charsample} starts with a possibly
+nondeterministic RTG, pairs its states with type values, and
+charges the total nodes of the trees required to witness the
+refined rules. No bound in the size and ordinary thickness of
+such an RTG follows just from counting states and transitions of
+the canonical deterministic recognizer. The lower bounds likewise
+concern the size of a necessary datum, not the number of erroneous
+predictions made before convergence.
+
+\paragraph{Substitutability in tree grammars.}
 Our reconstruction uses the common-context inference of
 Clark and Eyraud \cite{ClarkEyraud2007}: here the two subtrees
 must also have the same value under the fixed observer. Kasprzik
@@ -1439,7 +1507,7 @@ the size of the examples already supplied.
 Positive inference of reversible tree languages
 \cite{Sakakibara1992,LopezSempereGarcia2004} and regular-tree
 learning with membership queries \cite{BesombesMarion2007}
-are also related. The role lemma restates a known reversible
+are also related. The reversibility criterion restates a known reversible
 case, not a new reversibility test. Its use here is to put two
 compact targets, differing by just one rare tree, in the same
 fixed-observer class. This is what forces that tree in a
@@ -1447,15 +1515,44 @@ characteristic sample or in a locking sequence.
 
 For semigroups, the equivalence between the local-group
 condition and having all idempotents in the minimal ideal is
-standard \cite{Howie1995,AlmeidaEtAl2009}. Our equivalence
-connects this algebraic condition to bounds for expanded
-tree representatives, characteristic samples and locking
-sequences. In contrast to the fixed-semigroup typing of
-string grammars in \cite{KuriyamaTCS1}, we work with tree
-terms and count their expanded nodes, not the length of
-a projected string or a compressed representation. We do
-not use a string-grammar classification to derive the tree
-classification.
+standard \cite{Howie1995,AlmeidaEtAl2009}. Our theorem connects
+that boundary to evidence for typed tree languages. In the
+binary signature for a named semigroup, a tree with $k$ leaves
+does have exactly $2k-1$ nodes, and its value is the product of
+its yield. The difference with the string setting
+\cite{KuriyamaTCS1,KuriyamaClass} is not this constant factor:
+different bracketings with the same yield are still distinct
+trees. For example, the singleton containing
+$f(f(c_a,c_a),c_a)$ and the singleton containing
+$f(c_a,f(c_a,c_a))$ have the same yield language but different
+tree languages. The singleton-deletion construction is
+about tree membership, rather than deletion of a yield or of a
+substring. The tree proof neither invokes a string classification
+nor claims that a numerical local-group boundary alone separates
+the two settings.
+
+This distinction affects the classification even for
+$U_1=\{1,\zeta\}$, where $\zeta$ is absorbing.
+With the string typing $a\mapsto1$, $b\mapsto\zeta$, the
+characteristic-data bound of \cite[Theorem~B]{KuriyamaClass}
+is polynomial in the size and ordinary thickness of a reduced
+CFG presentation (with thickness increased by one). For the
+tree signature with $c_1,c_\zeta$ and binary multiplication,
+the same assignment on leaves gives the opposite conclusion:
+$f(\hole_1,\hole_2)$ is conjunctive with accepting set
+$\{1\}$. There is still only one leaf label of type $1$; the
+difference is between evidence for typed factors of words and
+evidence for typed subtrees of ranked terms.
+
+Moreover, the upper target $L(G_n)$ in Theorem~\ref{thm:conj}
+is untyped-substitutable by Lemma~\ref{lem:role}. With a one-element
+observer, $\tau=\theta$ and Theorem~\ref{thm:charsample} gives a
+polynomial characteristic sample for the same target. With
+the larger fixed observer class, the one-tree deletion competitor
+is available and the exponential obstruction applies. Thus the
+choice of class, not a change in this target, causes the evidence
+separation. This is a tree analogue of the refinement contrast
+in \cite[Proposition~6.4]{KuriyamaTCS1}.
 
 The upper bounds are polynomial for fixed signature and
 observer. For a varying observer and rank, the number of
@@ -1470,6 +1567,73 @@ always imply polynomial representatives? A sufficient
 congruence-chain characterization for all such algebras
 would settle this question. We make no corresponding claim
 for arbitrary $\Sigma$-grammars.
+
+\appendix
+\section{Cost ranking and layered cancellation}\label{app:ranking}
+\begin{proposition}[Cost rankings]\label{prop:ranking}
+Let $\mathrm{rk}:A\to\{0,\dots,K\}$ satisfy: for every $g\in\Sigma_k$ with $k\ge1$
+and every $\vec q\in A^k$ with $p=g^{\A}(\vec q)$ there is a set
+$J\subseteq\{1,\dots,k\}$ of jointly free positions ($g^{\A}(\vec q\,')=p$
+for every $\vec q\,'$ that agrees with $\vec q$ outside $J$) such that
+$\mathrm{rk}(q_j)\le\mathrm{rk}(p)$ for all $j\notin J$, with equality
+at most once. Then $\tau(G,h)\le M_K$ for every RTG $G$ with all
+nonterminals productive, where $M_{-1}=0$ and
+$M_k=\mu(1+r\max(\theta,M_{k-1}))$.
+This sequence is nondecreasing, since the recurrence is
+nondecreasing in its previous term and $M_{-1}=0$.
+\end{proposition}
+\begin{proof}
+We show $d(A,p)\le M_{\mathrm{rk}(p)}$ for every realized pair, where $d(A,p)$ is
+the least size of a tree of $L_G(A)$ of value $p$, by induction on
+$k=\mathrm{rk}(p)$. Let $t$ be such a least tree, with root rule
+$A\to g(Y_1,\dots,Y_k)$ and child values $\vec q$, and take $J$ as in the
+hypothesis. Replace the children at positions in $J$ by least trees of their
+nonterminals, those at positions $j\notin J$ with $\mathrm{rk}(q_j)<k$ by least
+trees of value $q_j$, and keep the exceptional child $j^*$ (if any). The
+result has value $p$, so $d(A,p)\le1+(r-1)\max(\theta,M_{k-1})+
+d(Y_{j^*},q_{j^*})$, and $d(Y_{j^*},q_{j^*})<d(A,p)$ because the original
+child is a tree of that pair. Iterating gives a chain of pairs of rank $k$
+with strictly decreasing $d$, hence of length at most $\mu$.
+\end{proof}
+
+The two criteria combine. Call $\mathrm{rk}:A\to\{0,\dots,K\}$ \emph{admissible} if
+for every $g\in\Sigma_k$ ($k\ge1$) and $\vec q\in A^k$ with $p=g^{\A}(\vec q)$
+there is a jointly free set $J$ (as in Proposition~\ref{prop:ranking}) with
+$\mathrm{rk}(q_j)\le\mathrm{rk}(p)$ for all $j\notin J$; call such $J$ \emph{valid} for
+$\vec q$. For a rank $k$ let $\kappa_k$ be $1$ plus the supremum of the
+numbers of holes of fully sensitive switch configurations in which every
+hole and every node containing a hole has a base value of rank $k$, and in
+which at every node the positions of the hole-containing children avoid
+some $J$ valid for the base values of the children.
+
+\begin{proposition}[Layered cancellation]\label{prop:layered}
+If $\mathrm{rk}$ is admissible and $\kappa_k<\infty$ for every $k$, then
+$\tau(G,h)\le M_K$ for every RTG $G$ with all nonterminals productive, where
+$M_{-1}=0$, $T_k=1+r\max(\theta,M_{k-1})$ and
+$M_k=\max\{M_{k-1},T_k+(\kappa_k-1)\mu(1+(r-1)T_k)\}$.
+\end{proposition}
+\begin{proof}
+Induction on $k=\mathrm{rk}(p)$; let $t$ be a least tree of $L_G(A)$ of value $p$
+and fix, at every node of $t$, a set $J$ valid for its child values.
+Replacing all children in $J$ by least trees of their nonterminals keeps the
+value, so by minimality each of them already has size at most $\theta$; a
+child outside $J$ of rank below $k$ is a least tree for its pair and has
+size at most $M_{k-1}$ by monotonicity of the bounds. Higher-rank children
+can occur only in $J$, hence are small. It follows downwards from
+the root that every node of size greater than $T_k$ has
+rank $k$, lies at a position outside the chosen $J$ of its parent, and has
+only such nodes as ancestors. These big nodes are closed under ancestors,
+and an antichain of $\kappa_k$ of them, together with the replacements
+$w_v$ of the proof of Theorem~\ref{thm:cancel} (of size at most
+$1+r\theta\le T_k$), is a configuration of the kind counted by $\kappa_k$.
+The rest of the proof of Theorem~\ref{thm:cancel} applies with threshold
+$T_k$.
+\end{proof}
+
+With a single rank this is Theorem~\ref{thm:cancel}; if every node has at
+most one child of equal rank outside $J$, configurations have one hole and
+$\kappa_k\le2$, which gives Proposition~\ref{prop:ranking} with a slightly
+different bound.
 
 \section*{Data and reproducibility}
 \phantomsection\label{sec:reproduce}
@@ -1501,6 +1665,31 @@ reproducibility scripts, and preparation of the Japanese version.
 manuscript, code, and scope of this declaration.}
 
 \begin{thebibliography}{99}
+\bibitem{Angluin1980}
+D.~Angluin.
+\newblock Inductive inference of formal languages from positive data.
+\newblock {\em Information and Control}, 45(2):117--135, 1980.
+
+\bibitem{delaHiguera1997}
+C.~de la Higuera.
+\newblock Characteristic sets for polynomial grammatical inference.
+\newblock {\em Machine Learning}, 27(2):125--138, 1997.
+
+\bibitem{EyraudHeinzYoshinaka2016}
+R.~Eyraud, J.~Heinz, and R.~Yoshinaka.
+\newblock Efficiency in the identification in the limit learning paradigm.
+\newblock In {\em Topics in Grammatical Inference}, Springer, 2016.
+
+\bibitem{Fernau2003}
+H.~Fernau.
+\newblock Identification of function distinguishable languages.
+\newblock {\em Theoretical Computer Science}, 290(3):1679--1711, 2003.
+
+\bibitem{KnuutilaSteinby1994}
+T.~Knuutila and M.~Steinby.
+\newblock The inference of tree languages from finite samples: an algebraic approach.
+\newblock {\em Theoretical Computer Science}, 129(2):337--367, 1994.
+
 \bibitem{AlmeidaEtAl2009}
 J.~Almeida, S.~Margolis, B.~Steinberg, and M.~Volkov.
 \newblock Representation theory of finite semigroups, semigroup radicals and
@@ -1534,7 +1723,8 @@ A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
 \bibitem{Fernau2007}
 H.~Fernau.
 \newblock Learning tree languages from text.
-\newblock {\em RAIRO -- Theoretical Informatics and Applications}, 2007.
+\newblock {\em RAIRO -- Theoretical Informatics and Applications},
+41(4):351--374, 2007. doi:10.1051/ita:2007030.
 
 \bibitem{FreeseMcKenzie1987}
 R.~Freese and R.~McKenzie.
@@ -1575,13 +1765,13 @@ A.~Kasprzik and R.~Yoshinaka.
 T.~Kuriyama.
 \newblock Distributional learning of context-free languages under fixed
 finite-semigroup typing.
-\newblock Manuscript under review.
+\newblock \href{https://arxiv.org/abs/1409.6247v5}{arXiv:1409.6247v5}, 2026.
 
 \bibitem{KuriyamaClass}
 T.~Kuriyama.
 \newblock Which fixed typings give polynomial characteristic data? {A}
 classification for substitutable context-free languages.
-\newblock Manuscript in preparation.
+\newblock Author manuscript, 2026.
 
 \bibitem{LopezSempereGarcia2004}
 D.~L\'opez, J.~M. Sempere, and P.~Garc\'ia.
