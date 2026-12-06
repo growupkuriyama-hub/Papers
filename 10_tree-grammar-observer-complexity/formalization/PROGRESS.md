@@ -1,3 +1,7 @@
+# Checkpoint 29: rectangular-band collapse
+
+For the concrete quotient by the outer-coordinate congruence, the minimal ideal becomes a rectangular band. On each fixed class box a linear polynomial is constant, or its two coordinates each read at most one input variable. This proves the linear abelian term condition, not just the weaker ordered condition. The pullback of the new congruence is the original ideal-collapse relation. PR #206 passed and was merged. Coverage remains 20/31; only the group-coordinate layer and assembling the ideal chain remain before the positive branch can be proved given Rees coordinates. 207 declarations audited.
+
 # Checkpoint 28: adjacent ideal layers
 
 An adjacent ideal layer is linearly abelian, hence sequentially abelian: after collapsing the lower ideal, every binary operation with an input from the distinguished class is constant, and each linear polynomial on the product of the specified classes is constant or a projection. The construction uses the actual quotient and proves that its pullback is exactly the upper ideal congruence. Coverage stays 20/31; the main semigroup theorem remains partial. 203 declarations audited.

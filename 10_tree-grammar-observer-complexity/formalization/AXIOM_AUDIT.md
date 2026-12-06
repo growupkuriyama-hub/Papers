@@ -206,6 +206,10 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.absorbingPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.absorbingCollapse_linearAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.semigroupReesAdjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.OneRead.transfer' depends on axioms: [propext, Quot.sound]
+'P10.RectangularChart.polynomial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RectangularChart.linearAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.rectangularQuotient_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
