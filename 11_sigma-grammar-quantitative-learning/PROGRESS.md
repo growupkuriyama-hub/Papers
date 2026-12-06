@@ -53,3 +53,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 ## Referee-response revision (2026-12-07 JST)
 - Archived the 13-page copy (main `23608523e4d4812fc02d2c79daf0ff55780ec86a`). Current canonical TeX/PDF: 15 pages, clean compile and visual check. TeX blob `7da69c19bbe1e0b69a2c089129086a6bd89f6f46`; PDF blob `f77c70d5e4f45609418813e9d4020ed6ae3a0187`.
 - [Point-by-point response](reviews/RESPONSE_TO_CLAUDE_2026-12-07.md). LG classified quantity and rank bounds made explicit; learning statement and compression assumption repaired. KY2011 full-text comparison, author approval and final AI disclosure remain open. No submission or arXiv action.
+
+## Non-LG actual-evidence check (2026-12-07 JST)
+- The proposed fixed-signature universal lower bound is false: two observers on the same three-unary/one-nullary alphabet have the same non-LG translation semigroup and opposite evidence behavior, by the pinned Paper 02-v3 representative bound and a repeated-delimiter construction.
+- Every non-LG observer nevertheless admits a same-carrier, same-semigroup extension (three unary aliases and one nullary) with exponential expanded/DAG evidence at ranks (1,2). Full proof and finite tests: [research/non-lg-evidence/RESULT.md](research/non-lg-evidence/RESULT.md). Manuscript/PDF unchanged; the counterexample uses an unpublished companion result explicitly.
