@@ -200,3 +200,6 @@ import P10
 #print axioms P10.TwoSidedIdeal.reesCongruence
 #print axioms P10.ReesIdealChart.outerCongruence
 #print axioms P10.ReesIdealChart.outer_le_ideal
+#print axioms P10.absorbingPolynomial
+#print axioms P10.absorbingCollapse_linearAbelian
+#print axioms P10.semigroupReesAdjacent

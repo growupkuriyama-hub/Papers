@@ -203,6 +203,9 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.TwoSidedIdeal.reesCongruence' depends on axioms: [propext]
 'P10.ReesIdealChart.outerCongruence' depends on axioms: [propext, Classical.choice]
 'P10.ReesIdealChart.outer_le_ideal' depends on axioms: [propext, Classical.choice]
+'P10.absorbingPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.absorbingCollapse_linearAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.semigroupReesAdjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 
