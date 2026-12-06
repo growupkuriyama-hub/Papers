@@ -39,4 +39,9 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.role_lemma_untyped' depends on axioms: [propext, Quot.sound]
 'P10.conjugated_switches' depends on axioms: [propext]
 'P10.ordered_word_switch' depends on axioms: [propext, Quot.sound]
+'P10.Context.nodes_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Context.nodes_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.ContextDerives.plug' depends on axioms: [propext]
+'P10.RTG.contextDerives_of_fill' depends on axioms: [propext]
+'P10.RTG.no_repeat_typed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

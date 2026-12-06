@@ -36,3 +36,8 @@ import P10
 #print axioms P10.RTG.role_lemma_untyped
 #print axioms P10.conjugated_switches
 #print axioms P10.ordered_word_switch
+#print axioms P10.Context.nodes_fill
+#print axioms P10.Context.nodes_pos
+#print axioms P10.RTG.ContextDerives.plug
+#print axioms P10.RTG.contextDerives_of_fill
+#print axioms P10.RTG.no_repeat_typed_pair
