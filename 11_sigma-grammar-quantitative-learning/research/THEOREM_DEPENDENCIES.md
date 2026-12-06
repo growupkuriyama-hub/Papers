@@ -16,3 +16,5 @@
 - thm:comb-evidence: direct guarded-RTG shortening, thm:charsample (RTG), self-contained factor proof, type filter, exclusion. The construction is attributed to the bracketed word precedent; no external prior result is a proof dependency.
 - thm:local-chains: pattern, Rees coordinates, finite local-group facts and conjugated differences. cor:three-state-lift additionally uses the established non-LG doubling construction and common-kernel/image criteria. Neither depends on 02-v4's block lemma.
 - prop:switch-decision: finite pattern algebra and capped weighted reachability; independent of all shortening claims except interpretation of restricted bases.
+
+- thm:projected-images and cor:five-state-lift: finite-semigroup minimum ideal, exact block sections, fixed-image chain/antichain bounds. Not dependent on the 2/3-state computation or the MCFG block lemma.

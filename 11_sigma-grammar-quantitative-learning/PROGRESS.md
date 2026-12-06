@@ -31,13 +31,9 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
    two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
 4. Japanese translation after mathematical core is fixed.
 
-## Round 2 manuscript checkpoint
-- Verified parent before commit: f5648ceefea8d5abd9dad6e9e8a41dbfd86ef8d5.
-- English title: The Size of Positive Evidence for Many-Sorted Grammars. Compiled 27-page TeX/PDF without warnings or unresolved references, 62 labels. Expected blob hashes: TeX `7e7a14ce90b6f3c7104a8ee23f4fab3444eec5dd`, PDF `f4cf720fbeff8d4972426308d83eecc826409fe2`.
-- New main results: guarded binary combs (evidence and subtree-DAG separation); arbitrary unary and ≤3-state typed-thickness dichotomies; effective restricted cancellation test. These are local proofs, not author verification.
-- Next: look for a four-state different-image/different-kernel observer with LG and polynomial RTG thickness; seek a lifted counterexample or prove an upper criterion. Separately complete source audit and MCFG independence review. No Japanese translation until core is stable.
 
-## Round 2: five-state classification
-- Verified parent: eb32867cd91a9ee9e49151ba7eb349b90b3589a0.
-- CHECKED-LOCAL: the minimal-ideal block proof extends to exactly two projected images with overlap below half their size. This resolves the possible rank-three case on five states, completing the lifted typed-thickness boundary for **at most five states**, see research/round2/B5_MINIMAL_IDEAL_PAIRS.md and B6_TWO_OVERLAPPING_IMAGES.md. The 27-page PDF precedes these proofs.
-- Next: integrate and recompile, run a direct finite transformation-semigroup audit, then inspect the first uncovered cases (six states).
+## Round 2 manuscript checkpoint (29 pages)
+- Verified predecessor: `58165033174cc5aeef72793c8b64250369888fe0`. Title: The Size of Positive Evidence for Many-Sorted Grammars.
+- English 29-page draft compiled with no warnings or unresolved references; 64 labels. Expected blobs: TeX `45d3834a9dce7a4cbe368148ad58ac71b75a2672`, PDF `9ef87570a32057a1d33ccdb362ca8d52cf5a9896`.
+- Core: guarded-comb positive data separation, unary and at-most-five-state typed-thickness dichotomies, minimal-ideal projection criterion and restricted-cancellation decision procedure. The six-state halfway-overlap example and its layered upper bound are in B7, not claimed in the PDF.
+- Next: (1) prove or disprove polynomial lifted thickness for the general six-state rank-four half-overlap case; (2) finish comparison with the full Kasprzik–Yoshinaka paper if an authorized free copy is available; (3) independently prove or demote the MCFG block-lemma-dependent section. No author approval, external review, or submission.

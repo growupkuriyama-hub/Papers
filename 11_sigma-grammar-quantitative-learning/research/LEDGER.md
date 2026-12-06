@@ -43,3 +43,6 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | B2 | Simultaneous LG chain cancellation, all unary thickness | CHECKED-LOCAL | Any fixed context parameter bound, unary implies only 0/1 inhabited |
 | B3 | Common-kernel, common-image, rank-one ideal criteria | CHECKED-LOCAL | All fixed parameter ranks |
 | B4 | ≤3-state thickness dichotomy | CHECKED-LOCAL / CHECKED-FINITE | Arbitrary alphabet theoretically; finite check only one binary op and all constants |
+| B5 | Projected minimal-ideal image criterion, full rank ≤2 case | CHECKED-LOCAL | Simultaneous rows, full blocks, exterior exact recovery |
+| B6 | ≤5-state canonical-lift thickness dichotomy | CHECKED-LOCAL | Rank three uses two-image criterion; not data complexity |
+| B7 | Six-state rank-four half-overlap obstruction to fixed section images, layered upper bound for example | CHECKED-LOCAL / CHECKED-FINITE | B7_SIX_STATE_OVERLAP.md; no general six-state conclusion |
