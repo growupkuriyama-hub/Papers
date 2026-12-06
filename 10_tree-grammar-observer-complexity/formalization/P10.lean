@@ -78,3 +78,13 @@ import P10.FlatTrieAssembly
 import P10.FlatTrieObserver
 
 import P10.CertifiedFlatOutput
+
+import P10.OccurrenceEmitter
+
+import P10.FlatParentCertificate
+
+import P10.EmitterMaterialization
+
+import P10.EmitterRootOffsets
+
+import P10.PositionFrames
