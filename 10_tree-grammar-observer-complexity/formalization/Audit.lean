@@ -203,3 +203,7 @@ import P10
 #print axioms P10.absorbingPolynomial
 #print axioms P10.absorbingCollapse_linearAbelian
 #print axioms P10.semigroupReesAdjacent
+#print axioms P10.OneRead.transfer
+#print axioms P10.RectangularChart.polynomial_value
+#print axioms P10.RectangularChart.linearAbelian
+#print axioms P10.ReesIdealChart.rectangularQuotient_spec
