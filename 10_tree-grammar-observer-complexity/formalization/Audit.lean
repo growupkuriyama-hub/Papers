@@ -56,3 +56,11 @@ import P10
 #print axioms P10.RTG.Cut.nodes_plug
 #print axioms P10.RTG.Cut.nodes_plug_lt
 #print axioms P10.RTG.frontier_cut
+#print axioms P10.RTG.Cut.eval_plug
+#print axioms P10.RTG.nonleaf_shortening
+#print axioms P10.RTG.frontier_below_cancellation
+#print axioms P10.RTG.cancellation_size_bound
+#print axioms P10.minimumSize_attains
+#print axioms P10.cancellationBound_iff_counts
+#print axioms P10.cancellationNumber_isGreatest
+#print axioms P10.RTG.typedThickness_finite_cancellation

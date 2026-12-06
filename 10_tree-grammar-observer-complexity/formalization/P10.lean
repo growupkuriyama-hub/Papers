@@ -12,3 +12,5 @@ import P10.Pumping
 import P10.Paths
 import P10.BigNodes
 import P10.Cuts
+import P10.Cancellation
+import P10.Thickness

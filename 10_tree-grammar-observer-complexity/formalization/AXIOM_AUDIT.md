@@ -59,5 +59,13 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.Cut.nodes_plug' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.Cut.nodes_plug_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.RTG.frontier_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.Cut.eval_plug' depends on axioms: [Quot.sound]
+'P10.RTG.nonleaf_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.frontier_below_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.cancellation_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.minimumSize_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.cancellationBound_iff_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.cancellationNumber_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.typedThickness_finite_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 

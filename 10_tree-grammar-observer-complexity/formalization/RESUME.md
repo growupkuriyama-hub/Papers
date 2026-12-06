@@ -11,3 +11,5 @@ Current frontier: connect `P10.ordered_word_switch` and `P10.noncommutative_zero
 Checkpoint 6: `P10.RTG.height_le_realizedPairs` closes the height-counting step. Next use `P10/Paths.lean` as the height input for the big-node/cut bound.
 
 Checkpoint 7 adds `BigNodes` and `Cuts`. Start by connecting `Cut.plug` to algebra evaluation over its independently indexed holes. Then prove the generic finite-cancellation size bound and connect linear groups.
+
+Checkpoint 8 proved Theorem 3.10. `Cancellation` and `Thickness` expose linear contexts with positional hole numbers, exact cancellation number and the constructive bound. Start the stronger finite-group path from `Conjugation`, `ZeroProduct`, and the reusable frontier machinery.
