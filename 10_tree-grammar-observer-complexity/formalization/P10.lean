@@ -34,3 +34,4 @@ import P10.BooleanSquares
 import P10.BooleanBridge
 import P10.BooleanContext
 import P10.ConstantThickness
+import P10.SequentialTower

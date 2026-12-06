@@ -162,3 +162,12 @@ import P10
 #print axioms P10.Rooted2.cheapLevel_unique
 #print axioms P10.Rooted2.constant_thickness_exponential
 #print axioms P10.nonaffine_boolean_constant_thickness_lower
+#print axioms P10.ObserverCongruence.eval_toQuot
+#print axioms P10.LinearContext.value_congruent
+#print axioms P10.RTG.typedThickness_of_congruence
+#print axioms P10.ObserverCongruence.LinearAbelian.sequential
+#print axioms P10.ObserverCongruence.sequentialAbelian_cancellation
+#print axioms P10.RTG.typedThickness_sequentialAbelian
+#print axioms P10.RTG.typedThickness_sequentialTower
+#print axioms P10.towerBudget_succ_le
+#print axioms P10.RTG.typedThickness_rank_zero
