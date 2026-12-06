@@ -31,3 +31,5 @@ Checkpoint 15 completes Theorem 5.5, also checking precise rule/ordinary-thickne
 Checkpoint 16: the semilattice corollary is locally verified and separated from the already merged general lower-bound checkpoint. If its CI passed but its PR is still open, merge it after checking its exact head. Next target the Boolean boundary or characteristic samples.
 
 Checkpoint 17: `Recon`/`ReconFinite` establish Theorem 4.2 with the quotient RTG. Continue the characteristic sample using that exact operator.
+
+Checkpoint 18: `CharacteristicBound` verifies the exact total-size upper bound for the actual learner. Use it, rather than re-proving the sample map, in the finite-group corollary. The trimmed grammar uses productive derivation contexts, avoiding the unproductive-sibling ambiguity of raw reachability.

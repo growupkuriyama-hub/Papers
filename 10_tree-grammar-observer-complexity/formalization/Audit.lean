@@ -127,3 +127,12 @@ import P10
 #print axioms P10.Reconstruction.monotone
 #print axioms P10.Reconstruction.support_finite
 #print axioms P10.Reconstruction.output_regular
+#print axioms P10.RTG.exists_short_reaching_context
+#print axioms P10.RTG.ContextDerives.reweight
+#print axioms P10.RTG.trim_lang
+#print axioms P10.RTG.trim_reachable
+#print axioms P10.SamplePlan.characteristic
+#print axioms P10.SamplePlan.sample_total_nodes
+#print axioms P10.RTG.trim_refine_sample_plan
+#print axioms P10.RTG.refine_ruleCount_le
+#print axioms P10.RTG.characteristic_sample_bound
