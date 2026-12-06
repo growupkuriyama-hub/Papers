@@ -1,0 +1,3 @@
+# Audit checklist
+
+Open obligations (not findings of error): empty target and absent ground terms; nullary/unary signatures and r−1; productive versus reachable states and multiple starts; realized image versus ambient algebra; exact type preservation for quotient replacement; count versus expanded size and locking versus a lucky correct prefix. Freeze claims to the pinned manuscript. Record validated errors, gaps and scope here without editing the manuscript.

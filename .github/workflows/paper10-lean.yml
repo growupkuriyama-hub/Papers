@@ -1,0 +1,46 @@
+name: Paper 10 Lean formalization
+on:
+  push:
+    branches:
+      - '10/lean-formalization'
+    paths:
+      - '10_tree-grammar-observer-complexity/formalization/**'
+      - '.github/workflows/paper10-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: 10_tree-grammar-observer-complexity/formalization
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@434f25c2f80ded67bba02502ad3a86f25db50709
+        with:
+          lake-package-directory: 10_tree-grammar-observer-complexity/formalization
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+      - name: Fetch pinned Mathlib artifacts
+        run: lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Set.Finite.Basic Mathlib.Data.Fintype.Prod Mathlib.Data.List.OfFn Mathlib.Logic.Equiv.List Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Fin Mathlib.Data.Finset.Dedup Mathlib.Data.List.Count Mathlib.Data.List.Nodup Mathlib.Data.Finset.Lattice.Fold Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+      - name: Build and audit proof dependencies
+        run: |
+          if grep -REnw 'sorry|admit|sorryAx|native_decide' P10 P10.lean Audit.lean; then
+            echo 'Unverified proof or native evaluation marker'
+            exit 1
+          fi
+          lake build
+          lake env lean Audit.lean | tee axiom-audit.txt
+          if grep -q 'sorryAx' axiom-audit.txt; then exit 1; fi
+
+
+
+

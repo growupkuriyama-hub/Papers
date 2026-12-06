@@ -1,0 +1,21 @@
+# Resume
+
+Fetch branch `10/lean-formalization` from `growupkuriyama-hub/Papers`. Read PROGRESS, ROADMAP and THEOREM_MAP before starting. Work under this directory, push meaningful steps without a force update, and compare the remote ref after each push. Preserve the baseline commit and the archived draft; do not change main. Begin by setting up the pinned compiler and implementing the minimal tree/context and positive-evidence libraries.
+
+Build the project as described in README. Run `lake env lean Audit.lean` after adding audited results; refresh PROGRESS and THEOREM_MAP. If the normal Mathlib cache cannot be accessed, report the failure separately from source validity. Use the initial verified `Distribution` and `Evidence` modules directly. For existing work, the in-repository `kuriyama-mathlib/bootstrap` branch contains CFG, learning, and Paper09 audit modules; its toolchain is v4.31.0-rc1. The TCS Phase 6 branch projects use v4.24.0. They are references, not imported dependencies: their derivation objects are string-oriented and their toolchains differ. Compare their typed-refinement patterns before generalizing them to ranked trees. The 09 strict-context-pump branch has review notes but no Lean source tree.
+
+Current frontier: connect `P10.ordered_word_switch` and `P10.noncommutative_zero_product_block`/`P10.davenport_spec` to the linear context-word representation, without weakening Theorem 3.6. Continue the rare-type grammar using `P10.TwoContext.relative_root`.
+
+`P10.Pumping` now gives factored derivations and the exact no-repeat obstruction. Next connect it to all positions in a derivation and the cardinality of realized pairs, then attack the antichain bound. The theorem statements and their status in THEOREM_MAP take precedence over informal phase descriptions.
+
+Checkpoint 6: `P10.RTG.height_le_realizedPairs` closes the height-counting step. Next use `P10/Paths.lean` as the height input for the big-node/cut bound.
+
+Checkpoint 7 adds `BigNodes` and `Cuts`. Start by connecting `Cut.plug` to algebra evaluation over its independently indexed holes. Then prove the generic finite-cancellation size bound and connect linear groups.
+
+Checkpoint 8 proved Theorem 3.10. `Cancellation` and `Thickness` expose linear contexts with positional hole numbers, exact cancellation number and the constructive bound. Start the stronger finite-group path from `Conjugation`, `ZeroProduct`, and the reusable frontier machinery.
+
+Checkpoint 9: `GroupWords` implements compositional word flattening and exact label multiplicity. Continue the ordered neutral switch proof with distinct labels, then instantiate at threshold θ.
+
+Checkpoint 10: Theorem 3.6 is complete. `GroupThickness` gives both thresholds and the precise inequality chain. Continue with `TwoHoles` and the rare-type construction, or characteristic-sample transport; do not redo the group proof.
+
+Checkpoint 11: `RareFamily` verifies semantics, unique rare tree and size recurrence. `RareEvidence` checks filtering and the evidence implication once class membership is established. Resume at explicit grammar compilation (template subtree states; disjoint root occurrences, role constraints, and size estimates), not at rarity itself.
