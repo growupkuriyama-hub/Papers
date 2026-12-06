@@ -97,6 +97,14 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.MacroGrammar.decode_injective' depends on axioms: [propext, Quot.sound]
 'P10.MacroGrammar.compile_deterministic' depends on axioms: [propext, Quot.sound]
 'P10.MacroGrammar.compile_resetFree' depends on axioms: [propext, Quot.sound]
+'P10.Template.matches_ground' depends on axioms: [Quot.sound]
+'P10.Template.matches_context' depends on axioms: [propext, Quot.sound]
+'P10.Template.matches_pair' depends on axioms: [propext, Quot.sound]
+'P10.Template.matches_spoil' depends on axioms: [propext, Quot.sound]
+'P10.rareTemplates_equations' depends on axioms: [propext, Quot.sound]
+'P10.rareMacro_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.rareMacro_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Rooted2.level_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

@@ -20,3 +20,5 @@ import P10.GroupThickness
 import P10.RareFamily
 import P10.RareEvidence
 import P10.MacroGrammar
+import P10.MacroContexts
+import P10.RareMacro
