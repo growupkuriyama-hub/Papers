@@ -326,3 +326,12 @@ import P10
 #print axioms P10.Reconstruction.mem_sampleRows
 #print axioms P10.Reconstruction.step_iff_sampleRows
 #print axioms P10.Reconstruction.grammar_ruleCount_le_sampleRows
+#print axioms P10.LinearPolynomial.value_toRanked
+#print axioms P10.RankedCentral.factor
+#print axioms P10.OrdinaryDescent.sequentialTower
+#print axioms P10.ObserverCongruence.diagonalCommutator_central
+#print axioms P10.ObserverCongruence.derived_descent
+#print axioms P10.ordinarySolvable_iff_descent
+#print axioms P10.OrdinarySolvable.sequentialTower
+#print axioms P10.OrdinarySolvable.typedThickness_bound
+#print axioms P10.OrdinarySolvable.polynomialTyped

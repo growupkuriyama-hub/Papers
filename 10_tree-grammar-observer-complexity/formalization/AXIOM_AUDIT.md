@@ -329,6 +329,15 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Reconstruction.mem_sampleRows' depends on axioms: [propext, Quot.sound]
 'P10.Reconstruction.step_iff_sampleRows' depends on axioms: [propext, Quot.sound]
 'P10.Reconstruction.grammar_ruleCount_le_sampleRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.LinearPolynomial.value_toRanked' depends on axioms: [propext, Quot.sound]
+'P10.RankedCentral.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.OrdinaryDescent.sequentialTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ObserverCongruence.diagonalCommutator_central' depends on axioms: [propext, Quot.sound]
+'P10.ObserverCongruence.derived_descent' depends on axioms: [propext, Quot.sound]
+'P10.ordinarySolvable_iff_descent' depends on axioms: [propext, Quot.sound]
+'P10.OrdinarySolvable.sequentialTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.OrdinarySolvable.typedThickness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.OrdinarySolvable.polynomialTyped' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

@@ -1,3 +1,7 @@
+# Checkpoint 46: ordinary term-condition solvability implies the sequential bound
+
+For arbitrary ranked signatures, ordinary polynomials allow repeated variables. The diagonal commutator is constructed as the meet of centralizing congruences; its derived series is equivalent to a descending central series terminating at equality. Factoring that series at its last nonzero layer gives a sequential quotient tower, preserving the length and giving the advertised recurrence and property P through the existing bounds. Positive projection and negative conjunction proof checks pass. Corollary 3.15 is complete, bringing coverage to 29/31 and 335 audited declarations. Manuscripts and PDFs unchanged.
+
 # Checkpoint 45: observation rows and exact learner rule bound
 
 For 4.3, a list model enumerates precisely the context/subtree occurrence pairs, with one row per input node, and bucket equality is exactly the generating relation of the reconstruction grammar. A surjection from the occurrence rows onto its rules proves the advertised rule count at most n_S. This list model is not a fast interning implementation and does not claim a runtime bound. Coverage 28/31; 326 audited declarations.
