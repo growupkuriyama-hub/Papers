@@ -7,3 +7,5 @@ Build the project as described in README. Run `lake env lean Audit.lean` after a
 Current frontier: connect `P10.ordered_word_switch` and `P10.noncommutative_zero_product_block`/`P10.davenport_spec` to the linear context-word representation, without weakening Theorem 3.6. Continue the rare-type grammar using `P10.TwoContext.relative_root`.
 
 `P10.Pumping` now gives factored derivations and the exact no-repeat obstruction. Next connect it to all positions in a derivation and the cardinality of realized pairs, then attack the antichain bound. The theorem statements and their status in THEOREM_MAP take precedence over informal phase descriptions.
+
+Checkpoint 6: `P10.RTG.height_le_realizedPairs` closes the height-counting step. Next use `P10/Paths.lean` as the height input for the big-node/cut bound.

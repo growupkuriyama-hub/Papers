@@ -41,3 +41,9 @@ import P10
 #print axioms P10.RTG.ContextDerives.plug
 #print axioms P10.RTG.contextDerives_of_fill
 #print axioms P10.RTG.no_repeat_typed_pair
+#print axioms P10.RTG.TypedMinimal.descend
+#print axioms P10.RTG.Path.focus
+#print axioms P10.RTG.Path.nodup_of_typedMinimal
+#print axioms P10.RTG.Path.length_le_realizedPairs
+#print axioms P10.RTG.path_of_height
+#print axioms P10.RTG.height_le_realizedPairs

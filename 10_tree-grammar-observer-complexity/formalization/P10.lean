@@ -9,3 +9,4 @@ import P10.TwoHoles
 import P10.ZeroProduct
 import P10.Conjugation
 import P10.Pumping
+import P10.Paths

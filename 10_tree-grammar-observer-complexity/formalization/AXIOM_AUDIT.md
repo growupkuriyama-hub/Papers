@@ -44,4 +44,11 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.RTG.ContextDerives.plug' depends on axioms: [propext]
 'P10.RTG.contextDerives_of_fill' depends on axioms: [propext]
 'P10.RTG.no_repeat_typed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.TypedMinimal.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.Path.focus' depends on axioms: [propext, Quot.sound]
+'P10.RTG.Path.nodup_of_typedMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.Path.length_le_realizedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.path_of_height' depends on axioms: [propext, Quot.sound]
+'P10.RTG.height_le_realizedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
