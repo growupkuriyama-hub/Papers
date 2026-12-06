@@ -1,0 +1,283 @@
+\subsection{A separation on actual positive data}\label{sec:comb-evidence}
+
+A finite sample $\mathcal K\subseteq L$ is characteristic for a set-driven
+learner if every finite $D$ with $\mathcal K\subseteq D\subseteq L$
+elicits $L$. Following the positive-data distinction in \cite{Angluin1980}, a semantic
+locking sequence for a text learner on $L$ is
+a finite positive prefix eliciting language $L$ such that every finite
+continuation by positives from $L$ still elicits $L$.
+Suppose $L$ and $L\setminus\{w\}$ both belong to a class. For an operator
+having characteristic samples throughout the class, every characteristic
+sample of $L$ contains $w$: otherwise its union with a sample for the
+smaller language would require two different outputs. Likewise any
+semantic locking sequence of $L$ for a TxtEx learner of the class
+contains $w$, since a prefix omitting it can be continued to a text for
+the smaller target. These arguments are semantic and do not count updates.
+
+\begin{theorem}\label{thm:comb-evidence}
+There are a fixed alphabet of rank two and a fixed onto two-element
+tree observer $h$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item Every $h$-substitutable language given by a regular tree grammar
+admits characteristic data of polynomial total size for the usual
+typed regular-tree operator, measured in grammar size and ordinary
+thickness.
+\item In the canonically lifted monadic simple-CFTG class there are
+targets $L_n$ and $L_n\setminus\{t_n\}$ with $O(n)$ rules of bounded cost
+and rank and ordinary thickness $O(n)$, for which every characteristic
+sample and every semantic locking sequence, for learners as above,
+contains $t_n$. The tree $t_n$ has $\Omega(2^n)$ nodes and needs
+$\Omega(2^n)$ nodes even in an ordinary subtree DAG.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The word component adapts the bracketed doubling construction of
+\cite[Proposition~6.4]{KuriyamaTCS1} and its three-letter variant
+\cite{KuriyamaClass}; using different opening and closing symbols
+simplifies the argument with the empty factor.
+Take $U=\{u,b,B,c,C\}$ and
+\[
+ V_0=\{u\},\qquad V_i=b V_{i-1}V_{i-1}B\ \cup\ c V_{i-1} C.
+\]
+We first prove that $V_n$ is untyped substitutable for \emph{all}
+factors in $U^*$, including the empty word.
+
+Use a stack with top on the left, starting at $X_n$ and accepting the
+empty stack. The letter $u$ pops $X_0$. At $X_i$ for $i>0$, $b$ replaces
+it by $X_{i-1}X_{i-1}\bar b_i$, and $c$ by $X_{i-1}\bar c_i$.
+The letters $B,C$ pop the corresponding markers $\bar b_i,\bar c_i$.
+Induction on $i$ gives that the words popping $X_i$ from a singleton stack
+are exactly $V_i$: a run finishes each pushed symbol in order, and a
+completed run can be replayed above any fixed tail. Every move decreases
+the integer weight with weights $4^i$ on $X_i$ and $1$ on each marker.
+
+Every letter acts injectively on reachable stacks. To see this,
+the reachable nonempty stacks have a leading $X_j$ or marker of index
+$j$, followed by frames at indices $j+1,\ldots,n$; frame $i$ has form
+$X_{i-1}\bar b_i$, $\bar b_i$ or $\bar c_i$. The form follows by induction
+on moves (when removing a leading symbol, read the first frame as a
+new leading symbol and, if needed, its marker). In particular, after a
+closing letter pops a marker the new stack is a product of frames, and
+the removed index is one less than the lowest remaining marker index,
+or $n$ if the stack is empty. Thus each closing letter is injective.
+The symbol $u$ pops a fixed symbol, while opening letters recover the
+old top from the newly pushed symbols. No letter is both opening and
+closing.
+
+We claim that two words $v,w$ acting from the same reachable stack
+$P$ to the same stack $Q$ have identical behavior on \emph{all}
+reachable stacks, where behavior includes being undefined.
+Induct on $|v|+|w|$, stripping a common first letter by determinism.
+If exactly one word is empty the strict weight decrease is a
+contradiction. If the first letters differ, they must be $b$ and $c$
+at a top $X_i$ above a tail $Z$. If neither run has reached $Z$,
+its final stack has the respective surviving marker $\bar b_i$ or
+$\bar c_i$ immediately above $Z$; the two outputs differ.
+If just one reaches $Z$, the outputs differ in weight relative
+to $Z$. Hence both runs reach $Z$. Split the words at their
+first visit to $Z$, so their initial segments are in $V_i$.
+Any word of $V_i$ acts exactly by popping a top $X_i$ wherever
+it is defined: induction on $i$ uses the first opening letter and
+the first complete child word in $V_{i-1}$ to force the index,
+then the remaining child and the close pop the rest. Thus these
+initial segments act in the same way on every reachable stack,
+and the two suffixes act identically by induction, since both go
+from $Z$ to $Q$. This proves the claim. A common two-sided accepting
+context fixes both the initial factor stack by determinism and the
+final one by backward injectivity. The claim gives equal factor
+distributions, including when one factor is empty.
+
+For each $l\in U$ introduce a binary $f_l$, and introduce nullaries
+$a,d$. For $p=l_1\cdots l_j$ let $C_p[x]$ be the left-spine context
+with labels $f_{l_1},\ldots,f_{l_j}$ and right child $d$ at every
+node. Assign $a$ type $1$ and $d$ type $0$ in $A=\{0,1\}$.
+The operations $f_u,f_b,f_B$ are left projections and $f_c,f_C$
+are constant $0$.
+
+For (i), follow a shortest typed derivation down the left
+projection spine until a nullary or a reset. The type on this
+path is fixed; a repeated nonterminal could be shortened by
+grafting its lower occurrence. At each projection replace the
+right child by an ordinary shortest witness, and at a reset
+replace both children in the same way. This gives
+$\tau=O(m(1+\theta))$ for all regular tree grammars over this observer.
+Theorem~\ref{thm:charsample} applies to the regular-tree operator.
+
+For (ii), set $L_n=\{C_p[a]:p\in V_n\}$. We check membership in the
+class for \emph{both} sorts. Every outer function context on a
+tree input is $s\mapsto K[s]$, and on a rank-one context input it
+is $Z\mapsto K[Z[t]]$, for a fixed ordinary one-hole context $K$
+and ground $t$. Indeed, expand every fixed operand in a template
+composition, leaving the single marked input of rank zero or one
+unexpanded. Conversely these forms are legal templates. Even if
+two such descriptions gave the same function, one description
+works for both arguments of any given common context.
+
+For sort zero a shared context $K$ fixes the address of its hole.
+If the address is on the spine, both fillers are suffix combs
+$C_q[a]$ and all their accepting contexts are $C_p$, with
+criterion $pq\in V_n$. The word-factor result implies equality
+of these prefix distributions. If the address is on a side leaf,
+both fillers must be $d$.
+
+For sort one, any nonidentity context in an accepting description
+$K[Z[t]]$ must be plugged at a spine address of $K$, since its root
+is binary. A spine-hole $Z=C_q$ requires $t=C_r[a]$, whereas a
+side-hole $Z$ requires $t=d$. Distinct roles therefore cannot
+share a function context, regardless of typing. Within the
+spine-hole case accept exactly when $pqr\in V_n$; within the
+side-hole case write $Z[d]=C_q[a]$ and accept exactly when
+$pq\in V_n$. The word-factor property gives the respective
+distribution equalities. Finally the identity can occur at a
+side address, so it must be treated separately. If it shares
+an accepting outer context with a nonidentity $Z$, the outer
+hole must be on the spine; hence the plug into the identity
+is a suffix comb, ruling out a side-hole $Z$. Sharing with a
+nonidentity spine-hole would give a common two-sided word
+context for the empty word and a nonempty factor, impossible
+by strict stack-weight decrease. Thus $L_n$ is substitutable
+on both sorts even before typing.
+
+The monadic grammar uses $X_0(x)\to C_u[x]$ and
+\[
+ X_i(x)\to C_b[X_{i-1}(X_{i-1}(C_B[x]))]
+       \ \mid\ C_c[X_{i-1}(C_C[x])],\qquad S\to X_n(a).
+\]
+It has constant cost and rank at each rule and linear thickness
+(use only unary bracket choices in the word grammar). The single
+type-$1$ member $t_n$ has the all-binary word of length
+$3\cdot 2^n-2$. The smaller language is the output-type-$0$
+filter. In general filtering a substitutable language by a set of
+output types preserves substitutability: an outer context takes
+equal types to equal types, so any common filtered distribution
+reduces to equal original distributions restricted by the same
+test. To generate the smaller language, add a copy $Y_i$ of each
+$X_i$ for $i\ge1$ that must use a $c,C$ choice: keep the
+$c,C$ production, and in the $b,B$ production require a $Y_{i-1}$
+at either child, omitting such productions for $i=1$.
+Start with $Y_n(a)$ and remove unused symbols. The sizes and
+thickness bounds remain linear. The exclusion arguments give the
+sample and locking claims. The spine suffixes of $t_n$ have
+pairwise different heights, so they require different ordinary
+DAG nodes. No claim is made for straight-line grammar compression.
+\end{proof}
+
+This is a separation in presentation size, not in which languages
+are regular: both lower-bound targets are finite. It uses the same
+terminal observer throughout, with the canonical extension on the
+additional domain. Neither a large internal context alone nor a
+large derivation would imply Theorem~\ref{thm:comb-evidence}.
+
+\paragraph{The same translation semigroup can have short data.}
+For comparison, use one unary identity $u$, one unary reset $v$,
+and one nullary of type $1$. Its positive translation semigroup
+is again $\{1,\mathrm{reset}\}$. Exponential internal typed
+thickness follows from Theorem~\ref{thm:dichotomy}, yet the
+isolated-letter result of \cite[Corollary~\textup{Polynomial data from
+isolated letters}]{KuriyamaClass} implies polynomial characteristic
+data in this unary case. Serialize trees and one-hole contexts
+by their words above the unique leaf or hole; each monadic template
+then becomes a concatenation rule, so a reduced binary-normalized
+CFG presentation has polynomial size and ordinary thickness.
+Rank-one substitutability gives two-sided word substitutability
+for the identity/reset typing on nonempty words. The cited result
+supplies short representatives of nonempty typed fibres with the
+same two-sided distributions. Use the empty word directly when
+it belongs to the fibre. For tree sort, equal two-sided word
+distributions imply equal prefix distributions, and evaluating
+at the leaf separates the two transformation types. Applying
+Theorem~\ref{thm:charsample} proves the claim. Thus the semigroup
+alone does not decide actual evidence complexity across signatures.
+
+\paragraph{Minimality of the observer.}
+A one-state observer has $\tau=\theta$ for its canonical lift,
+so Theorem~\ref{thm:charsample} gives polynomial characteristic
+data in every fixed-rank presentation. This also rules out the
+locking lower bound for all learners. For clarity, a syntactically
+convergent learner can retain its sound conjecture until a new
+positive is not recognized, and then update from the accumulated
+set; force one additional update at the first repeated positive.
+Membership in a candidate grammar is decidable by saturation
+on the finite set of substructures of the test object. A prefix
+listing a characteristic set without repetitions and then repeating
+one element elicits the exact grammar at its final update and
+locks it. Its size is at most twice that of the characteristic set
+(the empty target is trivial).
+
+\subsection{Characteristic evidence with straight-line sharing}
+
+A \emph{signature-native straight-line program} is a finite list of
+sorted gates, each applying a signature operation to earlier gates,
+and an output list in the observed sort. Its evidence is the set of
+output values, not the set of gate descriptions. Charge the encodings
+of the operations used and the indices in the gates and output list.
+For simple CFTGs this is sharing by linear grammar nonterminals,
+including context-valued nonterminals, as in straight-line tree
+grammars \cite{LohreyManethSchmidtSchauss2012}; it is not restricted
+to sharing identical subtrees.
+
+\begin{proposition}\label{prop:compressed-evidence}
+Under the computability hypotheses for the characteristic-sample
+operator, a productive reachable typed refinement $G^h$ has a
+characteristic sample represented by a straight-line program of at
+most $n_h+n_h(n_h+|R^h|)$ gates using only operations of $G$.
+In particular the description length is polynomial in the encoded
+grammar size for fixed typing and bounded rule rank.
+Additivity of the size function is not needed.
+\end{proposition}
+\begin{proof}
+For each typed nonterminal $x$, let $m_x$ be the least number of rule
+occurrences of a finite derivation from $x$. Select the root rule of
+one such derivation. Every child $y$ has $m_y<m_x$, since a child
+derivation has strictly fewer rule occurrences than the whole
+derivation. Thus the selected rules give an acyclic program with
+one gate computing a representative $\omega_x\in L_{G^h}(x)$
+for every $x$. As in Theorem~\ref{thm:charsample}, choose a reaching
+path of length at most $n_h-1$ for each $x$ and plug in the
+representative gates at off-path children. Each reaching
+application of a representative requires at most $n_h-1$
+further gates, and each reaching application of a typed rule uses
+at most $n_h$, including the bottom rule. These are the two
+families that prove characteristic coverage in
+Theorem~\ref{thm:charsample}. That part of the proof only uses
+type and distribution, not minimal observed size or additivity.
+The output list is of length at most $n_h+|R^h|$, and using a
+dictionary of operations and ordinary gate indices gives the
+stated bit-size bound.
+\end{proof}
+
+Consequently the evidence of Theorem~\ref{thm:comb-evidence}
+has a polynomial-size characteristic representation as straight-line
+templates despite its unavoidable exponential size as expanded trees
+or subtree DAGs. This is not a runtime bound for learning on
+compressed input: evaluating the program first can take exponential
+time in its encoding length.
+
+\begin{corollary}\label{cor:explicit-output}
+For characteristic samples encoded by signature-native straight-line
+programs, the explicit substructure reconstruction of
+Proposition~\ref{prop:sound} can have superpolynomial output size.
+The same is true of any learner required to output an equivalent
+regular tree grammar on these targets.
+\end{corollary}
+\begin{proof}
+Use the two-state comb targets. Their unique type-$1$ tree
+$t_n$ lies in every characteristic sample and has exponentially
+many distinct spine suffixes, all of type $1$.
+For each suffix, the context above it accepts only that suffix
+among them: inserting another preserves type $1$ and can
+only be accepted if the result is $t_n$. Thus the suffixes
+have pairwise different target distributions, and soundness
+of the merging relation leaves a distinct nonterminal for each
+in the explicit reconstruction. Proposition~\ref{prop:compressed-evidence}
+provides characteristic samples of polynomial encoding length in $n$.
+For an arbitrary equivalent RTG, a repeated nonterminal on an
+accepting derivation along that spine would permit grafting a
+lower subtree into the upper occurrence, giving a strictly shorter
+type-$1$ tree that the grammar accepts. Thus every such RTG has
+exponentially many nonterminals in $n$. This is a bound on
+explicit output, not on learned compact CFTG hypotheses or on
+the complexity of deciding membership from compressed input.
+\end{proof}
+
