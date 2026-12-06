@@ -26,7 +26,7 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | T6 | all basic translations bijective => kappa(lift) <= A_k(b_k+k+1) (thm:cftg-poly, lem:power, lem:pattern) | CHECKED-LOCAL | NEW (generalised 2026-12-07 from automorphic linear group observers); Mirsky chain/antichain; chain: conjugation identity in Sym(A)^rows; antichain: cancellative bound in power algebra A^rows |
 | T7 | dichotomy for observers with a bijective basic translation (thm:dichotomy) | CHECKED-LOCAL | NEW |
 | P8 | M_h^+ not in LG => exponential tau for monadic simple CFTG (prop:cftg-exp) | CHECKED-LOCAL + CHECKED-FINITE (n<=8, E1) | NEW; typed thickness only |
-| C2 | affine observer with constant op: poly on RTG, exp on monadic CFTG (cor:nonlifting) | CHECKED-LOCAL | NEW |
+| C2 | affine observer with constant op: poly on RTG, exp on monadic CFTG; semigroup observers with a bijective translation lift polynomially iff group; right-zero example (cor:nonlifting) | CHECKED-LOCAL | NEW |
 | E2 | copying breaks shortening with automorphic Z3 typing (ex:copy) | CHECKED-LOCAL | |
 | P9 | deletion: shortening survives on essential part (prop:deletion) | CHECKED-LOCAL | learning side not claimed |
 | Q1 | observers with NO bijective basic translation: P(h) and M_h^+ in LG => P(lift)? (q:cftg) | OPEN | necessity proved; case with a bijective translation settled by T7 |

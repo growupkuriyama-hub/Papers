@@ -11,3 +11,4 @@
 | Fernau 2003, 2007; Kasprzik-Yoshinaka 2011; CKKY 2016; Clark-Eyraud 2007; Yoshinaka 2008, 2011; de la Higuera 1997; EHY 2016; Angluin 1980; Mirsky 1971 | bibliographic data copied from papers 10 / 02-v4 bibliographies | originals NOT re-read in this session | | cited only for standard facts |
 
 Not done: Clark-Yoshinaka 2014 and recent (2024-2026) literature search on quantitative distributional learning; no priority claim is made.
+| Kepser-Rogers 2011, JoLLI 20:361-384 | non-strict TAG = monadic linear CFTG (tree languages) | web search abstracts only (2026-12-07) | known | linguistic motivation for sec:cftg |
