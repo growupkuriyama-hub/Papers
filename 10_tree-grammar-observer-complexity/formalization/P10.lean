@@ -78,3 +78,7 @@ import P10.FlatTrieAssembly
 import P10.FlatTrieObserver
 
 import P10.CertifiedFlatOutput
+
+import P10.OccurrenceEmitter
+
+import P10.FlatParentCertificate

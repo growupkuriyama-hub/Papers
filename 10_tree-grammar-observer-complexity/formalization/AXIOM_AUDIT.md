@@ -430,6 +430,23 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.Reconstruction.runCertifiedFlatLearner_rule_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Reconstruction.FlatContexts.root_exact' depends on axioms: [propext, Quot.sound]
 'P10.Reconstruction.runCertifiedFlatLearner_output_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.TermPosition.fill_value' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.TermPosition.covers' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.TermPosition.number_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.TermPosition.number_child_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.TermPosition.number_child_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.forestOccurrence_surjective' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitBatch_meter' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitTerm_meter' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_meter' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_ordered' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.pushTreeRow_linkCount' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitTerm_linkCount' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.emitForest_linkCount' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.extendInternedCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.zipIdx_ofFn' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.FlatParentData.toContexts' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.FlatParentData.internedContexts' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

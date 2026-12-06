@@ -1,3 +1,7 @@
+# Checkpoint 53: raw-tree occurrence emission and context certificate
+
+An executable traversal emits reverse node rows and parent-slot patches from arbitrary ranked samples. Lean verifies the exact node count and the parent-patch count n−|D|, increasing child-to-parent indices, and an O(n) emission meter. The reference postorder position space has exactly n slots and maps onto occurrence rows, including for repeated trees. A separate bridge derives the exact context-key certificate from typed parents and computed subtree IDs. The checked tree-to-learner executable passed tests on nested branching, repeated roots and empty input; duplicate parent patches are rejected. Still open: prove the checked compiler never rejects genuine emitted input and matches the reference semantics at every index; cost the final array materialization as well. Coverage remains 30/31; 444 audited declarations.
+
 # Checkpoint 52: emitted grammar and shared register execution
 
 The executable fixed-register variant now uses the same arrays as the semantic proof. Its metered work has the same fixed-signature word-RAM bound. For certified occurrences, the actual emitted starts and rules are exactly the reconstruction grammar after decoding class identifiers; decoding is injective on emitted classes. No change to the manuscripts. Still open: derive and cost certified flat occurrences from arbitrary input trees, including context-key metadata. Coverage remains 30/31; 427 audited declarations.
