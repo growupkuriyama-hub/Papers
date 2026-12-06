@@ -87,3 +87,7 @@ Checkpoint 43: fixed-threshold cancellation is complete. Follow `CANCELLATION_CU
 Checkpoint 44: all of Proposition 5.8 is kernel-checked. Remaining numbered entries: 3.15 (ordinary-to-sequential solvability), 4.3 (update time), and 5.9 (formally costed implementation; algorithm correctness already checked). For 4.3, verify occurrence/context pair enumeration before assigning time to interning and union-find.
 
 Checkpoint 45: for 4.3, occurrence rows, the exact generating relation and rule count are verified in `P10/OccurrenceRows.lean`. Next connect compressed subtree and context keys to these rows and count data structure operations rather than the costs of constructing explicit contexts.
+
+Checkpoint 46 closes 3.15 in `P10/OrdinarySolvability.lean`. The ordinary term condition is quantified over ranked polynomials with repeated variables; no ternary-catalogue assumption. Only 4.3 and 5.9 have outstanding formal cost models.
+
+Checkpoint 47: the two remaining entries are purely implementation-cost gaps. `P10/OccurrenceInterning.lean` and `UPDATE_TIME_COST.md` cover the key and representative-edge model; next refine the plan to an explicit memory/dictionary and union implementation. `P10/TwoValueWork.lean` ties exact acceptance to a polynomial core scan meter; next account for indexed preprocessing/storage in the same cost model. Do not equate the Lean Finset runtime with that model.

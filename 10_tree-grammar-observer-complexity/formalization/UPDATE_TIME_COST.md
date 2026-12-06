@@ -1,0 +1,36 @@
+# Update time: what the checked implementation model covers
+
+Proposition 4.3 has two logically separate claims. The rules bound is
+checked by a surjection from occurrence rows onto the reconstruction rules.
+The time argument is for an indexed implementation, not a procedure that
+materializes every context as a separate tree.
+
+`P10.Reconstruction.subtreeKey_injective` proves the exact bottom-up key
+comparison, conditional on equality of already-interned child identifiers.
+`extend_eq_iff_id_and_frame` proves the exact top-down comparison: two
+nonroot contexts are equal precisely when their parent-context identifiers,
+root symbols, hole positions and other-child identifiers agree. The empty
+context receives a distinguished separate identifier. The latter is
+essential to distinguish a root occurrence from a key with a nonempty frame.
+`bucketStarPlan_classes` proves that one edge per occurrence to a chosen
+representative of its (context, type) bucket has exactly the same equivalence
+closure as the original pairwise relation. `bucketStarPlan_length` proves
+that this is exactly the total occurrence count, including redundant loops
+or repeated edges; they need not be removed for the stated bound.
+
+For a constructive implementation, traverse in postorder to intern
+subtrees and compute types, then in preorder to intern contexts. A
+balanced comparison dictionary for each of subtree keys, context keys, and
+bucket keys receives at most one request per occurrence per dictionary.
+Subtree keys have at most r+1 cells, nonroot context keys at most r+2 cells,
+and bucket keys are pairs. A dictionary comparison is therefore O(r+1)
+word operations; a balanced search takes O(log(n+2)) comparisons.
+Evaluation, key creation, and copying representatives into rules have
+O((r+1)n) work for the fixed table observer. A union-find with union by
+rank has O(log(n+2)) worst-case work per operation even without path
+compression; membership and final class labels take O(n) such operations.
+The length-0 case is separate. The resulting bound is
+O((r+1)n log(n+2)), with no hashing assumption.
+
+The verified key/edge theorems do not verify the memory layout,
+balanced dictionary, or union-find implementation and their costs in Lean.
