@@ -124,6 +124,23 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.semilattice_relative_conjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.Rooted2.eval_binaryNode' depends on axioms: [propext, Quot.sound]
 'P10.binary_semilattice_exponential_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.supported_child' depends on axioms: [propext, Quot.sound]
+'P10.Reconstruction.classes_sound' depends on axioms: [propext]
+'P10.Reconstruction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.Reconstruction.output_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.exists_short_reaching_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.ContextDerives.reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.trim_lang' depends on axioms: [propext, Quot.sound]
+'P10.RTG.trim_reachable' depends on axioms: [propext]
+'P10.SamplePlan.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.SamplePlan.sample_total_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.trim_refine_sample_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.refine_ruleCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.RTG.characteristic_sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+
 
 

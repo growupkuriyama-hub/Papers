@@ -26,3 +26,5 @@ import P10.PreciseRareGrammar
 import P10.RareBudget
 import P10.ExponentialLower
 import P10.Semilattice
+import P10.ReconFinite
+import P10.CharacteristicBound
