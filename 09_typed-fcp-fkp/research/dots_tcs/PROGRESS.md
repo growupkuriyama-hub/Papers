@@ -4,4 +4,4 @@ R5D-SYNCHRONIZED. 28-page TeX/PDF now include sharp Sigma_2^P-completeness of we
 
 Next operation: review complexity framing and explicitly separate unit weights, context width and alphabet; attempt to replace expensive prohibited options by a provable budget gadget only if it controls all actual hypotheses. Fixed-alphabet verification hardness, general width-one exact verification, and unit-weight second-level hardness are open. If extending fails, preserve obstruction and focus on author checking pack.
 
-R5G SOURCE CHECKPOINT: main.tex now contains the weighted approximation results; main.pdf still belongs to revision e9e876a. Regenerate, inspect, synchronize and verify hashes next. Both complexity scopes and open restrictions remain separate.
+R5G: approximation TeX proof checkpoint saved; declared the newly used corollary environment after the first clean build caught it missing. PDF remains the prior version pending rebuild and verification.
