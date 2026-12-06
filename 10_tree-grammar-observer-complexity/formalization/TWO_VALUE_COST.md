@@ -44,3 +44,5 @@ This coarse bound is for a direct indexed implementation of the exact
 search, not a claim about optimized complexity or the execution of Lean's
 set library. The indices use `O_sig(log Q)` bits, so the corresponding
 bit complexity remains polynomial.
+
+Checkpoint 48 adds `indexedTwoValueCertified` for the actual indexed decision, with contiguous Boolean vectors, radix tuple addresses, finite recipe scans, and a bound including their preprocessing. In `meteredOrbitRounds_exact` the memory charge is derived from the number of attempted writes. Word operations (including index arithmetic, table reads and comparisons) are assumed unit cost at fixed signature, not costs measured on Lean's immutable vectors.
