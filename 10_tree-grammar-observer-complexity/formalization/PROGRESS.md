@@ -1,3 +1,7 @@
+# Checkpoint 31: positive semigroup branch in Rees coordinates
+
+The adjacent ideal stages, rectangular layer, and group-coordinate layer compose to a sequential tower of length |S|+2. The proof transports between actual iterated quotients and direct quotients. It yields explicit polynomial bounds in grammar size and ordinary thickness for typed representatives and total characteristic-sample size. PR #208 passed and was merged. Coverage remains 20/31 pending the minimal-ideal representation and complete equivalences. 217 declarations audited.
+
 # Checkpoint 30: group coordinates in the minimal ideal
 
 On each fixed box of the outer-coordinate congruence, a linear polynomial is constant or has fixed outer coordinates and a product of one-variable group reads in left-to-right order. Dummy reads retain the order of holes whose values are fixed. Cutting the product at the two specified positions and canceling on both sides proves sequential abelianness. PR #207 passed and was merged. Coverage is 20/31; the remaining chores for the positive semigroup direction are tower transport, finite ideal stages, and the representation theorem. 210 declarations audited.

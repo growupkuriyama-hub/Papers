@@ -213,6 +213,13 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.ReadProduct.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ReesIdealChart.groupPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.ReesIdealChart.outer_sequentialAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.SequentialTower.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.quotientFactorEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.SequentialTower.factor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.semigroupIdealStage_sequentialTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.semigroup_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.typedThickness_of_grammarSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.ReesIdealChart.characteristic_sample_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

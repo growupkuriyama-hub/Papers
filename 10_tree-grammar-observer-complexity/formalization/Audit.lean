@@ -210,3 +210,10 @@ import P10
 #print axioms P10.ReadProduct.transfer
 #print axioms P10.ReesIdealChart.groupPolynomial
 #print axioms P10.ReesIdealChart.outer_sequentialAbelian
+#print axioms P10.SequentialTower.pullback
+#print axioms P10.quotientFactorEmbedding
+#print axioms P10.SequentialTower.factor_step
+#print axioms P10.semigroupIdealStage_sequentialTower
+#print axioms P10.ReesIdealChart.semigroup_tower
+#print axioms P10.ReesIdealChart.typedThickness_of_grammarSize
+#print axioms P10.ReesIdealChart.characteristic_sample_polynomial
