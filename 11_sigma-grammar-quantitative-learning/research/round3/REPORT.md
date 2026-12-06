@@ -1,0 +1,5 @@
+# Round 3 report
+
+Resolved the full typed-thickness classification, not merely the six-state half-overlap case. The proof selects independent off-spine switches along a branching path and uses simultaneous minimum-rank image permutations across all parameter rows. Existing history for the five-state boundary remains in Git. Pair reachability recognizes the full criterion without enumerating the semigroup. Note the difference between fixed-observer polynomial thickness and an algorithm uniform in the observer for constructing minimum representatives.
+
+The positive-data lower bound uses only two states, and one state supplies polynomial evidence. In Round 2 prose the empty identity context could accept at a side-leaf occurrence; the Round 3 proof corrects that case, and the other roles are separated by the admissible plug rather than by four observable state values. An additional proof note attains logarithmic ordinary thickness. The compressed explicit-output obstruction is distinct from the general unresolved compact-learning problem.
