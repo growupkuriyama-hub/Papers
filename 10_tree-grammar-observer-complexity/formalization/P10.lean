@@ -61,3 +61,4 @@ import P10.FiniteContextOrbit
 import P10.TwoValueDecision
 import P10.ConjunctiveDecision
 import P10.GeneralSwitchSummary
+import P10.CappedSensitivity

@@ -309,6 +309,10 @@ Lean v4.19.0. Reproduce with `lake env lean Audit.lean`. No custom axiom or nati
 'P10.LinearContext.boolSensitive_iff_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P10.LinearContext.full_iff_boolSensitive' depends on axioms: [propext, Quot.sound]
 'P10.LinearContext.switchSummary_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.capHoles_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.mem_finiteCappedSwitches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.cancellationBound_iff_capSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P10.cancellationBoundDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 

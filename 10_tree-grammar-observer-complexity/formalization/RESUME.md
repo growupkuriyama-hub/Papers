@@ -81,3 +81,5 @@ Checkpoint 40: `P10/RankDecision.lean`, `P10/FiniteGround.lean`, and `P10/Finite
 Checkpoint 41: `P10/TwoValueDecision.lean` proves the correctness of the general two-value decision algorithm; `TWO_VALUE_COST.md` gives an unaided by runtime model work bound for its indexed implementation. Next extend the context orbit to the full finite input grid for arbitrary supporting and accepting sets; for 5.8(2), prove the hole-count pumping/fixed-point bound separately.
 
 Checkpoint 42: `P10/ConjunctiveDecision.lean` settles 5.8(1). `P10/GeneralSwitchSummary.lean` is the exact compositional semantics for 5.8(2). Next use capped hole counts on finite switch states to decide each cancellation threshold and prove the unbounded pumping cutoff.
+
+Checkpoint 43: fixed-threshold cancellation is complete. Follow `CANCELLATION_CUTOFF.md`: maximize the attainable hole count at each good state under a boundedness assumption, compose maximizing witnesses, compress the finitely many ranks, and derive the uniform cutoff before implementing the least-bound search.

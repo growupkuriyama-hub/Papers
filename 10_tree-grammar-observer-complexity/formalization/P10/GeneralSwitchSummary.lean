@@ -28,6 +28,7 @@ theorem LinearContext.mem_switchSummary {H : Type} (c : LinearContext S H)
   classical
   simp [LinearContext.switchSummary]
 
+omit [DecidableEq A] in
 theorem LinearContext.boolSensitive_iff_summary {H : Type} (c : LinearContext S H)
     (a : Algebra S A) (p p' : H → A) :
     c.BoolSensitive a p p' ↔ (c.switchSummary a p p').1 ∉ (c.switchSummary a p p').2 := by
@@ -57,6 +58,7 @@ theorem LinearContext.full_iff_boolSensitive {H : Type} [Fintype H] [DecidableEq
     have h0 := congrFun (h u he) i
     simp [u,hi] at h0
 
+omit [DecidableEq A] in
 theorem LinearContext.switchSummary_ground (a : Algebra S A) (t : Term S)
     (p p' : PEmpty → A) :
     (LinearContext.ground t).switchSummary a p p' = (t.eval a,∅) := by
@@ -67,6 +69,7 @@ theorem LinearContext.switchSummary_ground (a : Algebra S A) (t : Term S)
     rintro ⟨u,⟨i,hi⟩,_⟩
     exact PEmpty.elim i
 
+omit [DecidableEq A] in
 theorem LinearContext.switchSummary_hole (a : Algebra S A) (p p' : PUnit → A) :
     LinearContext.hole.switchSummary a p p' = (p PUnit.unit,{p' PUnit.unit}) := by
   apply Prod.ext

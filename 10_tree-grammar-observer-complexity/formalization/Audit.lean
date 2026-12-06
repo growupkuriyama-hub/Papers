@@ -306,3 +306,7 @@ import P10
 #print axioms P10.LinearContext.boolSensitive_iff_summary
 #print axioms P10.LinearContext.full_iff_boolSensitive
 #print axioms P10.LinearContext.switchSummary_fork
+#print axioms P10.capHoles_sum
+#print axioms P10.mem_finiteCappedSwitches
+#print axioms P10.cancellationBound_iff_capSearch
+#print axioms P10.cancellationBoundDecidable
