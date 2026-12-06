@@ -102,3 +102,13 @@ import P10
 #print axioms P10.rareMacro_closed
 #print axioms P10.rareMacro_language
 #print axioms P10.Rooted2.level_regular
+#print axioms P10.rareMacro_resetFree
+#print axioms P10.Template.varAt_branch
+#print axioms P10.Template.varAt_spoiler
+#print axioms P10.rareVariant_not_proper
+#print axioms P10.rareTemplates_unique_level
+#print axioms P10.rareTemplates_no_proper
+#print axioms P10.preciseRareMacro_closed
+#print axioms P10.preciseRareMacro_deterministic
+#print axioms P10.preciseRareMacro_language
+#print axioms P10.Rooted2.level_substitutable_tall_seed

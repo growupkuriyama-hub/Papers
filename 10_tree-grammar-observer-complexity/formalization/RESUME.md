@@ -23,3 +23,5 @@ Checkpoint 11: `RareFamily` verifies semantics, unique rare tree and size recurr
 Author direction (2026-12-06): use the work branch for verified changes and merge passing batches to main by PR. Never state Lean verification in the English or Japanese article. Edit the article only for justified mathematical corrections, synchronizing both languages and PDFs. PR #192 merged checkpoint 11. `MacroGrammar` next needs the concrete rare templates and witnesses for its side conditions.
 
 Checkpoint 13: `RareMacro` is a finite explicit RTG with the correct language, but includes root templates in its auxiliary set. Do not rely on determinism before excluding duplicated root roles and proving the disjointness conditions. `MacroContexts` contains the matching/context proofs.
+
+Checkpoint 14: use `PreciseRareGrammar`, not the initial all-aux `RareMacro`. The precise grammar now satisfies the role conditions and gives a substitutable target. The remaining quantitative work is the linear rule/thickness budgets and the final theorem. PR #193 merged the preceding regular-language implementation.
