@@ -23,7 +23,7 @@ CHECKED-FINITE (finite computation) / REFUTED / OPEN. No item has an independent
 | T5 | eps-free f-MCFG, S in LG => tau linear in mu theta (thm:mcfg) | CHECKED-LOCAL | same shape as 02-v4 Thm A reps; nonabelian f>=2 depends on 02-v4 block lemma |
 | P6 | empty components: trivial fresh-identity typing, fan-out 2, tau >= 2^n (prop:empty) | CHECKED-LOCAL + CHECKED-FINITE (n<=8, E2) | |
 | P7 | lift minimality (prop:lift-minimal) | CHECKED-LOCAL | |
-| T6 | all basic translations bijective => kappa(lift) <= A_k(b_k+k+1) (thm:cftg-poly, lem:power, lem:pattern) | CHECKED-LOCAL | NEW (generalised 2026-12-07 from automorphic linear group observers); Mirsky chain/antichain; chain: conjugation identity in Sym(A)^rows; antichain: cancellative bound in power algebra A^rows |
+| T6 | all basic translations bijective => kappa(lift) <= A_k(b_k+k+1) (thm:cftg-poly, lem:power, lem:pattern) | CHECKED-LOCAL + CHECKED-FINITE (chain case, Z3, 60 random nested patterns with rows; cftg_chain_check.py) | NEW (generalised 2026-12-07 from automorphic linear group observers); Mirsky chain/antichain; chain: conjugation identity in Sym(A)^rows; antichain: cancellative bound in power algebra A^rows |
 | T7 | dichotomy for observers with a bijective basic translation (thm:dichotomy) | CHECKED-LOCAL | NEW |
 | P8 | M_h^+ not in LG => exponential tau for monadic simple CFTG (prop:cftg-exp) | CHECKED-LOCAL + CHECKED-FINITE (n<=8, E1) | NEW; typed thickness only |
 | C2 | affine observer with constant op: poly on RTG, exp on monadic CFTG; semigroup observers with a bijective translation lift polynomially iff group; right-zero example (cor:nonlifting) | CHECKED-LOCAL | NEW |
