@@ -51,3 +51,9 @@ import P11
 #print axioms P11.GroundTrees.contextCover_count
 #print axioms P11.GroundTrees.OneHole.split_spec
 #print axioms P11.GroundTrees.OneHole.recovered_in_cover
+#print axioms P11.GroundTrees.MarkerSearch.mem_allocations
+#print axioms P11.GroundTrees.MarkerSearch.allocations_count
+#print axioms P11.GroundTrees.MarkerSearch.markers_count_le
+#print axioms P11.GroundTrees.contextCover_node_bound
+#print axioms P11.GroundTrees.hasRank_spec
+#print axioms P11.GroundTrees.rankCover_bound

@@ -59,6 +59,9 @@ substitutability at unbounded levels still requires an exact tree/address model.
 `P11/TreeCuts.lean` verifies the rooted address/mark candidate enumeration,
 its `n*(n*k+1)^k` count bound, and the one-hole split/plug inverse
 (including the identity context). Multi-hole antichain cuts are proved
-to succeed and place all prescribed distinct parameters. The list is a
-raw syntactic cover, not yet typed operation enumeration or a full
-polynomial-time bound for the learner.
+to succeed and place all prescribed distinct parameters. A checked filter
+retains precisely contexts with each of the required rank labels once. `P11/TreeMarkers.lean` also verifies exhaustive ordered marker allocations,
+including stem and coincident cuts, with exact raw count `m! * n^m` and
+`m ≤ b*(k+1)`. The remaining bridge is to decode precisely the valid
+allocations as typed template applications and prove full update time.
+**Proposition 4.2 remains partial.**

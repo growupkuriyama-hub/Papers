@@ -30,6 +30,25 @@ mutual
     | t :: ts, i => (positions t).map (List.cons i) ++ childPositions ts (i+1)
 end
 
+
+mutual
+  def nodeCount : Tree → Nat
+    | .node _ ts => 1 + forestCount ts
+  def forestCount : List Tree → Nat
+    | [] => 0
+    | t :: ts => nodeCount t + forestCount ts
+end
+
+mutual
+  theorem position_length : ∀ t : Tree, (positions t).length = nodeCount t
+    | .node _ ts => by simp [positions,nodeCount,child_position_length ts 0,Nat.add_comm]
+  theorem child_position_length : ∀ (ts : List Tree) (i : Nat),
+      (childPositions ts i).length = forestCount ts
+    | [], _ => rfl
+    | t :: ts, i => by
+      simp [childPositions,forestCount,position_length t,child_position_length ts (i+1)]
+end
+
 private theorem childPositions_spec (ts : List Tree) (i j : Nat) (p : Address) :
     j :: p ∈ childPositions ts i ↔
       ∃ (a : Nat) (s : Tree), ts[a]? = some s ∧ j = i + a ∧ p ∈ positions s := by
@@ -328,6 +347,51 @@ theorem contextCover_count (t : Tree) (k : Nat) :
   apply le_trans (contextCuts_count s k)
   exact Nat.pow_le_pow_left (Nat.add_le_add_right
     (Nat.mul_le_mul_right k (positions_count_subtree p hp)) 1) k
+
+theorem contextCover_node_bound (t : Tree) (k : Nat) :
+    (contextCover t k).length ≤ nodeCount t * (nodeCount t * k + 1)^k := by
+  simpa only [position_length] using contextCover_count t k
+
+
+mutual
+  /-- Read parameter labels and reject any odd-labelled internal constructor. -/
+  def holeLabels : Tree → Option (List Nat)
+    | .node f ts =>
+      if f % 2 = 0 then forestLabels ts
+      else if ts.isEmpty then some [f / 2] else none
+
+  def forestLabels : List Tree → Option (List Nat)
+    | [] => some []
+    | t :: ts => do
+      let a ← holeLabels t
+      let b ← forestLabels ts
+      return a ++ b
+end
+
+def hasRank (j : Nat) (c : Tree) : Bool :=
+  match holeLabels c with
+  | none => false
+  | some labels => labels.isPerm (List.range j)
+
+theorem hasRank_spec (c : Tree) (j : Nat) :
+    hasRank j c = true ↔ ∃ labels, holeLabels c = some labels ∧ labels.Perm (List.range j) := by
+  cases h : holeLabels c with
+  | none => simp [hasRank,h]
+  | some labels => simp [hasRank,h,List.isPerm_iff]
+
+/-- Label-preserving rank filter: each of 0,...,j-1 occurs exactly once.
+    Terminal ranked-alphabet validation is independent of this filter. -/
+def contextCoverOfRank (t : Tree) (k j : Nat) : List Tree :=
+  (contextCover t k).filter (hasRank j)
+
+theorem mem_rankCover (t c : Tree) (k j : Nat) :
+    c ∈ contextCoverOfRank t k j ↔ c ∈ contextCover t k ∧
+      ∃ labels, holeLabels c = some labels ∧ labels.Perm (List.range j) := by
+  simp only [contextCoverOfRank,List.mem_filter,hasRank_spec]
+
+theorem rankCover_bound (t : Tree) (k j : Nat) :
+    (contextCoverOfRank t k j).length ≤ nodeCount t * (nodeCount t * k + 1)^k :=
+  (List.length_filter_le _ _).trans (contextCover_node_bound t k)
 
 inductive OneHole where
   | hole
