@@ -81,3 +81,11 @@ import P11
 #print axioms P11.GroundTrees.contextCover_result_count
 #print axioms P11.GroundTrees.MarkerDecoder.searchCuts_exact
 #print axioms P11.GroundTrees.MarkerDecoder.searchCuts_count
+#print axioms P11.GroundTrees.MarkerDecoder.detachArgs_eq
+#print axioms P11.GroundTrees.MarkerDecoder.operand_rank
+#print axioms P11.GroundTrees.MarkerDecoder.operand_profile
+#print axioms P11.GroundTrees.MarkerDecoder.evaluate_detach
+#print axioms P11.GroundTrees.MarkerDecoder.rankedOperand_value
+#print axioms P11.GroundTrees.MarkerDecoder.evaluate_sorted
+#print axioms P11.GroundTrees.MarkerDecoder.RankedOp.encodes_recovered
+#print axioms P11.GroundTrees.MarkerDecoder.derives_of_marker

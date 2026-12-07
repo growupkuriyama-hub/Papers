@@ -17,6 +17,7 @@ lake env lean ReconstructSmoke.lean
 lake env lean CutSmoke.lean
 lake env lean MarkerSmoke.lean
 lake env lean MarkerCoverageSmoke.lean
+lake env lean SortedFactorsSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -106,10 +107,16 @@ lake env lean MarkerCoverageSmoke.lean
     `P11/MarkerSearchBound.lean` combines ranked cuts and bounded-profile
     decompositions and proves a polynomial bound in the original query's
     expanded node count, with repetition included.
-  - The inlined syntax puts each operand body at its call site.
-    The correspondence with the manuscript's grammar-level typed
-    template applications and closure of their chart inputs are tracked
-    separately, as is the full update-time bound.
+  - `P11/MarkerFactors.lean` detaches the marked representation into
+    an ordinary outer expression and separately indexed operand shapes.
+    `P11/SortedMarkerFactors.lean` constructs a dependent tuple at the
+    input profile and proves expansion agreement under independent
+    evaluation. `P11/RankedGrammarBridge.lean` connects encoded
+    applications of a semantically presented operation to actual
+    `TypedOp` and `Grammar.Derives` at bounded parameter sorts.
+  - A uniform construction of the encoding and concrete chart closure
+    for all legal source templates, and the full update-time bound,
+    remain separate obligations.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.
