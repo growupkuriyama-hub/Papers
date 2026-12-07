@@ -95,3 +95,9 @@
   required binary/leaf signature, 3,460 pass the limited transport
   scan and 1,122 fail. CSV, log, command and SHA-pinned code are on
   this branch. The all-level hypotheses remain open.
+
+## Step 7
+- Drafted the English outline from proved statements only
+  (SKELETON.tex), compiled locally to two pages without warnings.
+  Scope and unresolved monadic implications are explicit; the live
+  English and Japanese manuscripts stay untouched.
