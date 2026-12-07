@@ -1,4 +1,5 @@
 import P11.RankedPlug
+import P11.SourceRuleBridge
 import P11.RankedRuleSearch
 
 open P11 P11.GroundTrees P11.GroundTrees.MarkerDecoder
@@ -106,3 +107,17 @@ example : decide (Outer.call 0 [(0,.param 0),(1,.param 1)] =
 
 example : (plugOne (⟨.node 2 [parameter 0],by decide⟩ : RankValue 1) zeroValue).val =
     .node 2 [.node 0 []] := by decide
+
+private theorem apply_source_ready :
+    SourceReady ranks (RankedOp.inputEnv applyOp xs) code.outer := by
+  change ([(0,Outer.call 1 [])].map Prod.fst).Perm (List.range 1) ∧
+    SourceArgsReady ranks (RankedOp.inputEnv applyOp xs) [(0,Outer.call 1 [])] ∧
+    ∃ s, RankedOp.inputEnv applyOp xs 0 = some s ∧ hasRank 1 s = true ∧ alphabetTree ranks s
+  refine ⟨by decide, ?_, parameter 0, by decide, by decide, by simp [alphabetTree,parameter]⟩
+  refine ⟨?_,True.intro⟩
+  refine ⟨by decide,True.intro,.node 0 [],by decide,by decide,?_⟩
+  simp [alphabetTree,alphabetForest,ranks]
+
+example : ∃ t, inlineOuter (RankedOp.inputEnv applyOp xs) code.outer = some t ∧
+    t ∈ RankedOp.searchNormalized ranks code xs :=
+  RankedOp.source_application_recovered ranks code xs apply_source_ready (by decide) (by decide)

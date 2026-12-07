@@ -32,3 +32,5 @@ import P11.RankedRuleSearch
 import P11.SourceInlining
 import P11.SourceInliningSemantics
 import P11.SourceCompiler
+import P11.SourceNormalization
+import P11.SourceRuleBridge

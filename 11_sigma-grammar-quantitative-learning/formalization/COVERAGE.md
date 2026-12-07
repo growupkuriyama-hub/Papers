@@ -136,3 +136,14 @@ validity. Separate profile and output-parameter hypotheses check
 linearity. The generated code evaluates to the same tree as the
 ordinary source evaluator and occurs in the exhaustive marker list.
 No witness of encoding or marker placement is assumed.
+
+
+When operand holes are traversed in a different order from the source
+argument list, literal equality of detached argument lists is too strong.
+The normalization theorem resolves this by ordering call arguments by
+slot and preserving terminal child order. The normalized search theorem
+for a presented TypedOp produces a code from independent readiness,
+linearity and profile conditions, with exact operand values at each index.
+This completes the automatic source-to-marker step on that interface;
+the full chart/cover instantiation and polynomial time analysis for
+Proposition 4.2 are not claimed.
