@@ -39,3 +39,8 @@ import P11
 #print axioms P11.GroundTrees.accepts_tree
 #print axioms P11.FiniteQuotient.connected_correct
 #print axioms P11.Candidates.decideNonterm
+#print axioms P11.Candidates.Enumeration.ruleList_complete
+#print axioms P11.Candidates.Enumeration.shared_spec
+#print axioms P11.CoverFamily.ExecutableCovers.cellEq
+#print axioms P11.CoverFamily.ExecutableCovers.textLearner
+#print axioms P11.Grammar.FinitePresentation.tuples_count_le

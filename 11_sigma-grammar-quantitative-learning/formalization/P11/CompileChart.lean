@@ -57,6 +57,25 @@ theorem mem_tuples {m : Nat} {K : Fin m → Type v} (cs : ∀ j, List (K j))
   apply List.mem_map.mpr
   exact ⟨fun j _ => f j, (List.mem_pi cs _).mpr (fun j _ => hf j), rfl⟩
 
+private theorem length_listPi {I : Type} [DecidableEq I] {K : I → Type v}
+    (ls : List I) (cs : ∀ j, List (K j)) :
+    (List.pi ls cs).length = (ls.map fun j => (cs j).length).prod := by
+  induction ls with
+  | nil => simp
+  | cons i ls ih =>
+    simp [List.length_flatMap, List.map_const', ih]
+
+/-- Bound pre-filter tuple enumeration, including the one empty tuple
+    for a nullary operation. This is a count, not a time-complexity claim. -/
+theorem tuples_count_le {m : Nat} {K : Fin m → Type v} (cs : ∀ j, List (K j))
+    (q : Nat) (hq : ∀ j, (cs j).length ≤ q) : (tuples cs).length ≤ q ^ m := by
+  have bound (ls : List (Fin m)) : (ls.map fun j => (cs j).length).prod ≤ q ^ ls.length := by
+    induction ls with
+    | nil => simp
+    | cons i ls ih =>
+      simpa [pow_succ', List.prod_cons] using Nat.mul_le_mul (hq i) ih
+  simpa [tuples, length_listPi] using bound (List.finRange m)
+
 def apps : List G.App :=
   (P.rules.flatMap fun r =>
     (tuples (fun j => V.values (r.val.op.arg j))).map

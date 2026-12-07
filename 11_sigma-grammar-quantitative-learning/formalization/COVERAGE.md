@@ -12,7 +12,7 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 | Definition 3.3 | def:operator | MODELLED — `P11.Candidates.reconstruct` |
 | Proposition 3.4 | prop:sound | CHECKED — `P11.reconstruction_sound_mono` |
 | Theorem 3.5 | thm:charsample | CHECKED — `P11.Grammar.characteristic_bound_original` |
-| Proposition 3.6 | prop:text-learner | CHECKED FROM EXPLICIT FINITE CHARTS — `P11.CoverFamily.FiniteCharts.textLearner` |
+| Proposition 3.6 | prop:text-learner | CHECKED FROM EXECUTABLE COVERS — `P11.CoverFamily.ExecutableCovers.textLearner` |
 | Lemma 3.7 | lem:output-fibre | CHECKED — `P11.output_fibre_exclusion` |
 | Proposition 4.1 | prop:lift-minimal | NOT CHECKED |
 | Lemma 4.2 | lem:pattern | NOT CHECKED |
@@ -44,10 +44,12 @@ It proves the learner, exact grammatical membership via finite saturation, synta
 The compiler now constructs the finite charts given finite grammar lists and a
 downward-closed cover, not an enumeration of covered rule applications.
 For ground ordered trees the cover itself is computed from the query.
-Quotient equality is computed given finite candidate lists and decidable
-elementary edges. No positive-parameter concrete cut enumerator or polynomial
-time accounting is claimed. Next: finish the executable reconstruction inputs
-and the concrete cover for context-valued objects (current Proposition 4.2).
+Equality of observer types and finite listed contexts decide elementary edges;
+saturation decides equality of the actual quotient nonterminals. The reconstructed
+rules, initial classes and charts are then compiled from the executable covers.
+The candidate tuple bound `q ^ m` is checked, but no polynomial time claim is made.
+Next: implement and prove the concrete cut/plug cover for context-valued objects
+and account for the full running time (current Proposition 4.2).
 The auxiliary cardinal estimate on all possible lifts before pruning, and the effective
 enumeration statements for concrete signatures, are not claimed here. Native-code
 substitutability at unbounded levels still requires an exact tree/address model.

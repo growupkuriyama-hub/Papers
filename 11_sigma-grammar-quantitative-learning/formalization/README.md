@@ -13,6 +13,7 @@ lake build
 lake env lean Audit.lean
 lake env lean Smoke.lean
 lake env lean TreeSmoke.lean
+lake env lean ReconstructSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -59,8 +60,15 @@ lake env lean TreeSmoke.lean
   - `P11/FiniteQuotient.lean` decides equality in the reconstruction
     quotient by computing the reflexive, symmetric, transitive closure of
     its finite decidable edge relation.
-  - `Smoke.lean` and `TreeSmoke.lean` verify saturation, the repeat
-    update, quotient reachability, and acceptance/rejection of concrete trees.
+  - `P11/CompileReconstruction.lean` constructs the quotient grammar and
+    chart inputs from executable lists of candidate operands, contexts and
+    operations and a downward-closed query cover, and connects them to
+    Proposition 3.6 without an assumed membership oracle.
+  - `Smoke.lean`, `TreeSmoke.lean`, and `ReconstructSmoke.lean` verify
+    saturation, repeat updates, quotient reachability, concrete tree acceptance,
+    and the compiled machine on a concrete nullary reconstruction.
+  - The tuple counter bounds the number of pre-filter tuples by
+    `q ^ m` at arity `m` when each input has at most `q` candidates.
   - Context-valued operands of positive parameter rank still require a
     concrete enumeration of cuts and plugs. A polynomial running-time proof
     is separate from termination and soundness.
