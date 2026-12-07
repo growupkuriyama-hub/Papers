@@ -19,6 +19,7 @@ lake env lean MarkerSmoke.lean
 lake env lean MarkerCoverageSmoke.lean
 lake env lean SortedFactorsSmoke.lean
 lake env lean RankedPluginSmoke.lean
+lake env lean SourceInliningSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -121,8 +122,15 @@ lake env lean RankedPluginSmoke.lean
     implements rank-one plugging as a total operation on the ranked
     carriers. The smoke suite runs a two-sort grammar application all
     the way from marker search to its kernel-checked derivation.
-  - A uniform construction of the encoding and concrete chart closure
-    for all legal source templates, and the full update-time bound,
+  - `P11/SourceCompiler.lean` now builds the encoding from an ordinary
+    independently well-formed outer template and ranked input trees.
+    `P11/SourceNormalization.lean` proves that argument maps agree
+    after placing each argument at its numeric slot; ordered terminal
+    children are not reordered. `P11/SourceRuleBridge.lean` proves
+    existence of a computed and recovered code for a presented typed
+    operation and ordinary well-formed source data.
+  - Uniform discharge of the concrete chart/cover hypotheses for the
+    manuscript's entire signature and the full update-time bound
     remain separate obligations.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code

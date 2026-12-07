@@ -94,3 +94,14 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.plugOne_spec
 #print axioms P11.GroundTrees.MarkerDecoder.RankedOp.searchApplication_spec
 #print axioms P11.GroundTrees.MarkerDecoder.RankedOp.searchApplication_count
+#print axioms P11.GroundTrees.MarkerDecoder.readBody_sound
+#print axioms P11.GroundTrees.MarkerDecoder.readBody_of_rank
+#print axioms P11.GroundTrees.MarkerDecoder.readBody_bijective
+#print axioms P11.GroundTrees.MarkerDecoder.inline_evaluates
+#print axioms P11.GroundTrees.MarkerDecoder.inline_total
+#print axioms P11.GroundTrees.MarkerDecoder.compile_source
+#print axioms P11.GroundTrees.MarkerDecoder.lookup_perm
+#print axioms P11.GroundTrees.MarkerDecoder.inline_normal
+#print axioms P11.GroundTrees.MarkerDecoder.inline_uses_env
+#print axioms P11.GroundTrees.MarkerDecoder.RankedOp.searchNormalized_spec
+#print axioms P11.GroundTrees.MarkerDecoder.RankedOp.source_application_recovered
