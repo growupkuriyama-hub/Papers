@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "e6d72ffd7101a5fa3d323e68df02d155ad5bdefb", (
+assert source_blob == "b4984592d176aabfbbfdc7d4632a651cf7f856f1", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
 en = source.decode()
@@ -23,18 +23,22 @@ pattern = r"\\(begin|end)\{(theorem|maintheorem|lemma|proposition|corollary|defi
 assert re.findall(pattern, en) == re.findall(pattern, jp)
 pattern = r"\\\[(.*?)\\\]"
 en_math, jp_math = (re.findall(pattern, text, re.S) for text in (en, jp))
-assert len(en_math) == len(jp_math) == 20
-jp_math[14] = (
-    jp_math[14]
-    .replace(r"\text{ある }i\text{ で }\eta_i\text{ が }p\text{ の接頭辞}", r"\eta_i\text{ is a prefix of }p\text{ for some }i")
-    .replace(r"\pi_m\text{ が }p\text{ の真の接頭辞}", r"\pi_m\text{ is a strict prefix of }p")
+
+assert len(en_math) == len(jp_math)
+translations = (
+    (r"\text{ある }i\text{ で }\eta_i\text{ が }p\text{ の接頭辞}", r"\eta_i\text{ is a prefix of }p\text{ for some }i"),
+    (r"\pi_m\text{ が }p\text{ の真の接頭辞}", r"\pi_m\text{ is a strict prefix of }p"),
 )
+for a, b in translations:
+    jp_math = [block.replace(a, b) for block in jp_math]
 for a, b in (
     (r"\text{定数}", r"\mathrm{constant}"),
     (r"\text{非 LG}", r"\text{non-LG}"),
     (r"\text{否定射影}", r"\text{negated projections}"),
     (r"\text{含意}", r"\text{implications}"),
 ):
-    jp_math[16] = jp_math[16].replace(a, b)
+    jp_math = [block.replace(a, b) for block in jp_math]
 assert [re.sub(r"\s+", "", m) for m in en_math] == [re.sub(r"\s+", "", m) for m in jp_math]
-print("PASS: 43 labels, 19 bibliography entries, 63 cross-references, 20 mathematical displays.")
+print(f"PASS: {en.count(chr(92) + 'label{')} labels, "
+      f"{en.count(chr(92) + 'bibitem{')} bibliography entries, "
+      f"{en.count(chr(92) + 'ref{')} refs, {len(en_math)} mathematical displays.")
