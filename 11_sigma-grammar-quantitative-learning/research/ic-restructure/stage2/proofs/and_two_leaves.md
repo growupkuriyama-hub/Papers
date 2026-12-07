@@ -221,14 +221,24 @@ changes these acceptances. Thus this restriction is not even
 ground-substitutable. Using the mixed anchor fixes the geometry
 but destroys the observation that distinguishes the suffixes.
 
-## Regression
+## Regression (CHECKED-FINITE)
 
-Run `python3 -I check_and.py` from this proof directory. It uses
-stage 1's exact cut checker on levels 1 and 2, and records
-full, reset-fibre, and neutral-fibre outcomes separately.
-A pass checks both ranks 0 and 1. The synthetic-atom witness
-is also asserted by its four explicit incidences. Deleting
-the orientation restriction on both closers is the deliberately
-broken positive control (the exact checker must report a violation).
-The separate-anchor control is the known three-leaf case only;
-its success cannot close the exactly-two-leaf case.
+Run the quick test flag in the script, with the command given below.
+The completed quick log is CHECKS.log. The bundled exact checker interns
+syntactic trees and contexts, and enumerates all actual cuts (not just
+the chosen spine). It compares finite application sets over each
+canonical type. A pass checks both ranks 0 and 1. The quick run
+checks the separate-anchor and direct perfect-anchor variants at
+levels 1 and 2 (height 0 and height 2 at level 2), with all three
+full/reset/neutral columns independently. It also checks the marker,
+irregular, and mixed variants at level 1. These finite diagnostics
+do not replace the paper proofs above.
+
+The positive control uses the baseline's deliberately broken two-tree
+AND language, where the checker must accept ground substitutability
+and find the sort-one violation. The synthetic-atom witness's exact
+incidences are asserted independently. Optional non-quick mode also
+tests unlocking both closing orientations, and the flag --census-dir
+can point at stage 1's census directory to run its independent checker
+with the same generators.
+```sh\npython3 -I check_and.py --quick\n```\n

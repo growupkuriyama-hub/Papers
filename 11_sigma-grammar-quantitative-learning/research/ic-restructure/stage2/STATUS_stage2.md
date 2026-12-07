@@ -98,3 +98,9 @@
   exact-two-leaf AND/OR, not a refutation of T2.
 - The broader U2 upper proof is in independent audit; current
   verified main remains Step 0 only.
+- CHECKED-FINITE: bounded AND tests now have an independent packed
+  implementation and complete portable quick-run log, including n=1,2
+  controls and explicit rank-one failure at the smallest two heights.
+- Additional affine proof files and backend logs are pinned here; the
+  most general reset-interface variant is not required for the affine
+  case partition.

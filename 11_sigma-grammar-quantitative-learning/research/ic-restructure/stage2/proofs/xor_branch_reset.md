@@ -81,3 +81,66 @@ The compact grammar construction still has fixed phase cost,
 one of a fixed number of terminal templates), and ordinary
 thickness \(O(n)\). The required positive trees retain their
 exponential number of spine suffixes of distinct sizes.
+
+## More general distinct reset slice
+
+**PROVED.** In the preceding theorem \(H\) need not be a constant
+operation. It suffices that some coordinate of \(H\) gives a
+constant map when every other coordinate is fixed at the state
+of a literal leaf \(a\). In particular the conclusion holds when
+\(H\) is affine and has a dummy coordinate. Use this designated
+leaf for the code and put \(y=h(H(a,\ldots,a))\). Allow a
+\(c\)-continuation exactly in the set of all slots whose all-\(a\)
+slice has constant value \(y\). The value of a constant slice
+must equal \(y\) by testing the hole on \(h(a)\); hence no
+direction having that same type is omitted.
+
+The proof above still works with \(Q_0=H(a,\ldots,a)\).
+Use \(D=a\) if its value is opposite \(y\), and otherwise
+use the padded form of \(F(a,a)\) if \(G(h(a),\ldots,h(a))\)
+is opposite \(y\). If another literal leaf has value opposite
+\(y\), it also gives an anchor disjoint from the tag family.
+In the remaining case all leaf values and both diagonals
+under consideration are \(y\). Ontoness supplies some root
+terminal \(J\) with \(J(y,\ldots,y)=1-y\), which is different
+from \(G,H\). Use the actual anchor \(D=J(a,\ldots,a)\)
+directly, without changing the code leaf. Its root only
+occurs at the terminal anchor. A factor entering that root
+has a \(J\)-step on its path and ends at its one fixed plug
+\(a\). Ground cuts align because a proper anchor cut is now
+recognized by the root \(J\); anchor \(D\) itself never
+occurs inside a tag and cannot be a tag. The retained
+continuation at a turn consequently identifies the same
+roles as before. The argument also covers \(D=b\) an unused
+opposite-valued literal leaf (no lower anchor cuts).
+
+The only substantive difference is at a first mark inside a
+tag atom. One-edge \(H\)-direction contexts with all fixed
+siblings \(a\) can be used on the spine **only** in their
+selected \(c\)-directions; no side turn has only such siblings,
+because it retains a proper spine suffix. Two such one-edge
+operands compared at the atom have the same type, and
+therefore either both are selected or neither is. If both
+are selected, interchangeability holds at the atom and on
+the spine as before. If neither is selected, both have
+singleton plug \(a\) and can only be used at the atom.
+All comparisons involving longer off-spine paths and
+earlier side turns persist from the preceding proof, with
+the same singleton-plug reasoning; all typed comparisons
+there have been preserved. A \(G\)-padding-side cut still
+cannot compete with the only exceptional nonsingleton
+one-edge \(H\) factor at \(H(a,\ldots,a)\), since such a
+\(G\)-padding factor contributes \(G\) inside its completed
+subtree and the outside \(K\) fixes the entire atom.
+Thus the full language is **typed** substitutable at sorts
+zero and one, which is all that the output-fibre lemma needs.
+The grammar size, ordinary thickness, and subtree-DAG
+bounds are unchanged.
+
+In particular, lower-bound cases made from affine terminal
+operations can use either the same-symbol result (if the
+affine operation with at least two essential coordinates
+also has a dummy), or this distinct-symbol result (if a
+different terminal has a dummy or is a positive-arity constant).
+If no affine terminal has a dummy, every positive one-hole
+translation is a permutation and there is no non-LG case.
