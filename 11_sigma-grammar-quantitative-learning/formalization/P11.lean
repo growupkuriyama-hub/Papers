@@ -17,3 +17,6 @@ import P11.FiniteQuotient
 import P11.CompileReconstruction
 import P11.TreeCuts
 import P11.TreeMarkers
+import P11.MarkerDecoder
+import P11.MarkerSemantics
+import P11.MarkerOverlay

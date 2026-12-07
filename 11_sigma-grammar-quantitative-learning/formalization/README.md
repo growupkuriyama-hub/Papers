@@ -15,6 +15,7 @@ lake env lean Smoke.lean
 lake env lean TreeSmoke.lean
 lake env lean ReconstructSmoke.lean
 lake env lean CutSmoke.lean
+lake env lean MarkerSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -85,9 +86,18 @@ lake env lean CutSmoke.lean
     occurrences on n edges the raw list has `m! * n^m` entries; m is at
     most `b*(k+1)` for b operands of rank at most k. Enumeration does not
     determine whether an allocation decodes to a valid operation.
+  - `P11/MarkerDecoder.lean` proves an exact inverse between accepted
+    annotated trees and the two-mode template/operand syntax.
+    `P11/MarkerSemantics.lean` checks ranked terminals, prescribed operand
+    profiles, and linear parameter/exit use; filling the extracted
+    operand skeletons with the recorded payload values preserves the
+    expanded result. `P11/MarkerOverlay.lean` connects this parser to the
+    finite marker allocation enumeration without shifting addresses,
+    and proves expansion equality and profile validity for every output.
   - This is not yet the full concrete cover for positive-parameter
-    reconstruction: closure under concrete typed templates, operation
-    decoding, and full polynomial running-time accounting remain open.
+    reconstruction: completeness of the decoration representation for
+    arbitrary concrete derivations, closure of the typed chart inputs,
+    and full polynomial running-time accounting remain open.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.

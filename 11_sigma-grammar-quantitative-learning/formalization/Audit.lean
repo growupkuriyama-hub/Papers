@@ -57,3 +57,15 @@ import P11
 #print axioms P11.GroundTrees.contextCover_node_bound
 #print axioms P11.GroundTrees.hasRank_spec
 #print axioms P11.GroundTrees.rankCover_bound
+#print axioms P11.GroundTrees.MarkerDecoder.parse_iff
+#print axioms P11.GroundTrees.MarkerDecoder.skeleton_hole_labels
+#print axioms P11.GroundTrees.MarkerDecoder.instantiate_skeleton
+#print axioms P11.GroundTrees.MarkerDecoder.valid_profile_spec
+#print axioms P11.GroundTrees.MarkerDecoder.decode_spec
+#print axioms P11.GroundTrees.MarkerDecoder.decoded_expansion
+#print axioms P11.GroundTrees.MarkerDecoder.overlay_preserves
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_spec
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_sound
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_count
+#print axioms P11.GroundTrees.MarkerDecoder.inspect_reflect
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_verified

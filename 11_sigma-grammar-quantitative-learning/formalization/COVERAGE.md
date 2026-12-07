@@ -65,3 +65,15 @@ including stem and coincident cuts, with exact raw count `m! * n^m` and
 `m ≤ b*(k+1)`. The remaining bridge is to decode precisely the valid
 allocations as typed template applications and prove full update time.
 **Proposition 4.2 remains partial.**
+
+
+### Marker decoder checkpoint
+
+For a supplied bounded allocation, the two-mode parser recovers the outer
+template and operand bodies, with an exact round trip to accepted marked
+syntax. Terminal arities, the stated profile, and once-only parameter/slot
+use are reflected in propositions. Overlay/erasure preserve the expanded
+target; the returned list has the pre-existing factorial-times-power
+count as an upper bound. This characterizes and verifies *decoded
+allocations*. It does not yet prove that every concrete derivation
+application yields such an allocation, nor polynomial update time.
