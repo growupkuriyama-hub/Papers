@@ -1,8 +1,7 @@
-# Paper 11 — Typed Thickness of Simple Tree Grammars: A Local-Group Dichotomy and a Positive-Evidence Separation
-
+# Paper 11: The Complexity of Positive Evidence for Simple Tree Grammars: Local Groups and Fixed Signatures
 Takayuki Kuriyama. TCS-oriented author-review draft; not submitted or externally refereed.
 
-- [Current English TeX](main.tex) and [PDF](main.pdf), 25 pages. Build with `latexmk -pdf main.tex`.
+- [Current English TeX](main.tex) and [PDF](main.pdf), 26 pages. Build with `latexmk -pdf main.tex`.
 - [Progress](PROGRESS.md), [source and proof audits](research/minimal/), and [prior research](research/).
 - [Exact 26-page baseline and safe restore steps](archive/README.md); [full-text omission index](archive/OMITTED_INDEX.md).
 
@@ -13,3 +12,5 @@ Takayuki Kuriyama. TCS-oriented author-review draft; not submitted or externally
 - [Fixed-branching results and census](research/fixed-branching/MANUSCRIPT_CHECKPOINT.md).
 
 - [Complete minimal two-state dichotomy and reproduction](research/fixed-branching/MINIMAL_DICHOTOMY.md).
+
+- [Pre-refactor 25-page snapshot](archive/pre-evidence-refactor-2026-12-07-c0dbfaa/README.md) and [two-hole obstruction check](research/fixed-branching/check_sort_two.py).

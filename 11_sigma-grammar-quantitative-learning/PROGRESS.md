@@ -69,3 +69,23 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 ## Complete minimal branching boundary (2026-12-07 JST)
 - Theorem 8.2 and Corollary 8.3 complete the one-binary/one-leaf, two-state dichotomy and give literal subalphabet transfer. Other branching signatures remain open. 25-page PDF built and checked; old 22-page version archived.
 - TeX blob `c0c8bfe6dce11f9f4d8ede8ff664e1112ae0a2f3`; PDF blob `22de062273115cbe29e148dfaecc56d2cede0aae`. [Audit and checks](research/fixed-branching/MINIMAL_DICHOTOMY.md). No submission.
+
+### Evidence proof refactor and parameter scope (2026-12-07)
+
+- The title, abstract and introduction now prioritize the extension-stable
+  LG boundary, the native monadic boundary on the minimal branching signature,
+  and the same-semigroup unary counterexample.
+- Section 8 separates parser subdivision from a binary-spine coding lemma.
+  Figure 1 shows phases and spine, tag, and anchor cuts. The three code checks
+  retain their distinct height tests, anchor exceptions, and orientation cases.
+- The native theorem is explicitly for parameter bound one. The manuscript
+  gives a verified two-hole obstruction for the existing negated-projection
+  language. This refutes a direct lift of the witness, not the general
+  fixed-signature conjecture for higher parameter bounds. The LG upper bound
+  still holds there. Extension witnesses use unary outputs and have no
+  accepted applications of higher-rank operands.
+- The previous TeX/PDF are preserved in
+  `archive/pre-evidence-refactor-2026-12-07-c0dbfaa/`.
+- Next research step: a higher-rank native construction would need to prevent
+  a tag hole from moving relative to fixed spine phases, or prove such moves
+  have identical distributions on all admitted plug tuples.
