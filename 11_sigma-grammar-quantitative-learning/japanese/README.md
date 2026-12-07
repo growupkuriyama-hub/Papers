@@ -3,8 +3,8 @@
 **単純木文法における正例証拠の複雑性：局所群と固定シグネチャ**
 
 - [日本語 PDF](main_JP.pdf)・[日本語 TeX](main_JP.tex)
-- [底本の英語 TeX](https://github.com/growupkuriyama-hub/Papers/blob/cf59c7edf803f1a6ef10f4142dbb3ba81b700e71/11_sigma-grammar-quantitative-learning/main.tex)・[英語 PDF](https://github.com/growupkuriyama-hub/Papers/blob/cf59c7edf803f1a6ef10f4142dbb3ba81b700e71/11_sigma-grammar-quantitative-learning/main.pdf)
-- 底本のコミット: `cf59c7edf803f1a6ef10f4142dbb3ba81b700e71`。英語 TeX の Git blob: `c3dd7484b6659cdbdc5bbebde68bbb68322b0c9a`。
+- [底本の英語 TeX](../main.tex)・[英語 PDF（再ビルド前）](../main.pdf)
+- 底本の英語 TeX の Git blob: `e6d72ffd7101a5fa3d323e68df02d155ad5bdefb`。英文・和文の参考文献を同期し、公開済みの #1 のみを自己引用として残した。保存済み PDF は再ビルドまで旧版。
 
 要旨から結論まで全9節を翻訳し、全定理・補題等の主張と証明、例、注意、図1、表1、再現性の記載、AI利用の宣言を収録しています。参考文献は書誌情報を原綴りで掲載しました。節・定理等・図表・文献の番号は英語版と同じです。ページ番号は組版により異なります。著者確認前の作業稿で、投稿は行っていません。
 

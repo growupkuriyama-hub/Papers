@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "c3dd7484b6659cdbdc5bbebde68bbb68322b0c9a", (
+assert source_blob == "e6d72ffd7101a5fa3d323e68df02d155ad5bdefb", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
 en = source.decode()
@@ -37,4 +37,4 @@ for a, b in (
 ):
     jp_math[16] = jp_math[16].replace(a, b)
 assert [re.sub(r"\s+", "", m) for m in en_math] == [re.sub(r"\s+", "", m) for m in jp_math]
-print("PASS: 43 labels, 21 bibliography entries, 63 cross-references, 20 mathematical displays.")
+print("PASS: 43 labels, 19 bibliography entries, 63 cross-references, 20 mathematical displays.")
