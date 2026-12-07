@@ -40,3 +40,22 @@
 - ALT 2011 publisher abstract checked; full Lemma 3 not independently
   accessible in that preview. Implementation proof is self-contained
   and does not claim novelty of polynomial stub enumeration.
+
+## Step 3 / Gate 1
+- PROVED: the data-side neutral-code condition is equivalent to a
+  branching (possibly parallel-labelled) internal edge in a mergeable
+  pair SCC. The condition uses actual frame syntax, not just maps.
+  See proofs/cyclic_pair_graph.md. CHECKED-FINITE: independent graph
+  calculation agrees with the minimum-word test on all 5,164 orbits.
+- PROVED: at two states, non-LG cyclic observers are exactly those
+  with one unary permutation symbol and only constant branching
+  operations. At three states there are cyclic observers with a
+  nonconstant branching operation.
+- PROVED: cyclic observers have a polynomial rank-zero typed-thickness
+  (hence evidence) bound at every finite carrier size. They cannot have
+  a relative conjunctive context. See proofs/cyclic_rank_zero.md.
+- Gate 1: the naive transport implication is false, but H(B) and
+  monadic H(C) are not contradicted by these experiments. Refine H
+  using the exact pair-SCC condition; synchronization is still an
+  extra proof obligation. 02-v3 read only; its isolated-letter proof
+  does not yet lift to the full monadic cyclic case.
