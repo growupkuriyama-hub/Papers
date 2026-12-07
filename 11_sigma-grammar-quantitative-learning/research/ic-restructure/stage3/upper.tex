@@ -1,0 +1,329 @@
+\subsection{A polynomial bound with one permutation letter}
+\label{sec:cyclic-upper}
+
+\begin{theorem}\label{thm:cyclic-upper}
+Fix a finite onto tree observer with a unary permutation terminal \(a\).
+Suppose every other positive-arity terminal is interpreted by a
+constant operation. For monadic simple grammars of bounded rule
+arity presenting canonically typed-substitutable languages,
+representative thickness is polynomial in presentation size,
+ordinary thickness, and maximum template cost. The polynomial may
+depend on the observer and the arity bound.
+\end{theorem}
+
+The theorem concerns representatives in the ambient language, not
+shortest same-type yields of the given grammar. For a two-state
+observer outside the local groups, the hypothesis is precisely
+the cyclic case. We give the proof also for permutations of any
+fixed finite order.
+
+\begin{proof}
+Let \(r\) be the order of the permutation induced by \(a\). A
+one-hole context is a word of frames, read from root to hole: a
+frame records the terminal, the continuation child, and all ground
+siblings. Multiplication is composition in that order. A
+\emph{pure} context \(a^j\), including the identity, has permutation
+type determined by \(j\bmod r\); every other context is a reset.
+Its map is determined by the first non-\(a\) frame and the
+preceding power of \(a\). Frame words are used as syntax; their
+additive size counts all terminal nodes, including siblings.
+
+Write \(u\sim v\) for equality of sort-one distributions in the
+target language. This is a congruence under composition. We also
+use the following cancellation: from \(pu\sim pv\) with nonempty
+distribution and equal types of \(u,v\), infer \(u\sim v\).
+An accepting application of the two products absorbs \(p\) into
+its outer context and supplies a shared application of \(u,v\).
+For right cancellation absorb the common suffix into the plug.
+Both conclusions use typed substitutability.
+
+\paragraph{Normalization and a pure derivation.}
+For the proof, name the subexpressions of each template, using
+sort one precisely when the formal output parameter is present.
+An operand application uses a composition or ground application
+rule; a terminal-rooted subexpression combines its immediate
+children. This gives an equivalent grammar whose rule cost is
+at most one and whose arity is bounded by a fixed \(b\ge2\).
+Separate the terminal \(a\) as a nullary context-producing
+rule so that pure derivations use only binary composition,
+units, and the context constants \(a,\Box\). The construction
+has polynomial size and ordinary thickness: fill the original
+operands of a subtemplate by ordinary least yields, whose total
+size is bounded by the original arity times ordinary thickness.
+Write \(N\) for the normalized nonterminal count and \(T\ge1\)
+for its ordinary thickness bound, after trimming. The temporary
+arity bound is not used as a bound on the presentations in the
+learning statement.
+
+Fix a reachable typed nonterminal of sort one with a pure yield.
+If the empty context is a yield of the desired type, use it.
+Otherwise choose a shortest pure yield \(a^n\) of that type,
+breaking ties by derivation node count. The entire derivation is
+pure by nondeletion. A path has at most \(rN\) nodes: a repeated
+nonterminal with the same residue permits substitution of the
+lower derivation at the higher one, preserving type and decreasing
+size or breaking the tie. All occurrences of a given
+nonterminal and residue in this derivation have equal pure
+length, by the same replacement comparison.
+
+Call a node heavy if its pure length exceeds \(T\), and call a
+minimal heavy node a seed. Each seed has length at most \(2T\).
+A subtree containing \(q>0\) seeds has length at most
+\(q(rN+2)T\): its heavy nodes lie on the paths to those seeds,
+and each nonseed heavy node has at most one light child. A
+subtree with no seed is light. Consecutive seed starts are at
+distance at most \(2(rN+1)T\), since between them the subtrees
+hanging from the two paths to their least common ancestor
+are light. The entire span of \(r^2N+1\) consecutive seed
+starts is therefore \(O(N^2T)\) for fixed \(r\).
+
+A heavy node is exceptional if its nonterminal has a pure yield
+of length at most \(T\). Its substitution would change the
+residue. There cannot be \(r\) incomparable exceptional nodes:
+among the \(r+1\) prefix sums of the corresponding residue
+changes, two agree. Changing that nonempty interval of nodes
+would preserve the root residue and shorten its yield. The
+exceptional nodes thus lie on at most \(r-1\) root paths.
+Every other heavy node has a reset yield of size at most \(T\).
+
+Colour a seed by its label, its length modulo \(r\), and its
+absolute start modulo \(r\). Remove the root paths to the first
+seed of each colour, and the paths covering exceptional nodes.
+At most \(O(N^2)\) nodes are removed. Each remaining component
+is a derivation subtree; let \(B\) be one of maximum pure length
+\(n_B\). If there is none, \(n=O(N^2)\). Otherwise
+\(n=O(N^2)(n_B+1)\), since each removed node owns at most one
+terminal and has boundedly many children.
+
+Set \(H=r^2N(rN+2)T+T\). If \(n_B\le H\) there is nothing
+to prove. Follow maximum-length children from \(B\) until the
+last node \(X_{i_*}\) of length greater than \(H\). Both children
+have length at most \(H\), so its length is at most \(2H+1\).
+It contains more than \(r^2N\) seeds. Among the first
+\(r^2N+1\) choose two of the same colour, at distance \(D_0\).
+Their common width is \(m\), and \(D_0=O(N^2T)\) and \(r\mid D_0\).
+The first seed of this colour in the whole derivation lies
+strictly to the left of \(B\). Let \(E\) be its distance to the
+earlier of the two inner seeds. Thus \(r\mid E\), \(E\le n\),
+and \(E\) may be large. All three seeds have a common short reset
+yield \(\omega\), since the inner seeds are nonexceptional.
+
+\paragraph{A fixed guard for different reset colours.}
+Let \(g=D_0-m\). Replacing either inner seed by \(\omega\)
+gives equally typed accepted contexts in a common reaching
+application. Replacing both has the same type as replacing
+only the earlier one. Cancel the common pure fringes, using
+nonempty support, to obtain
+\[
+ \omega a^{D_0}\sim a^{D_0}\omega,\qquad
+ \omega a^g\omega\sim\omega a^{D_0}.
+\]
+The external and earlier inner seed similarly give
+\(\omega a^E\sim a^E\omega\). The equal start residues
+preserve the reset colour in these comparisons.
+
+Put \(d=\gcd(D_0,E)\). The commutations with \(a^{D_0}\)
+and \(a^E\) are supported, and Euclidean subtraction preserves
+support: for \(0<p<q\) both multiples of \(r\), rewrite
+\(a^p\omega a^{q-p}\sim \omega a^q\sim a^q\omega\)
+and cancel \(a^p\) using the common nonempty distribution.
+Consequently, for \(z_0=\omega a^g\),
+\[
+ z_0a^d\sim a^d z_0,\qquad z_0^2\sim a^{D_0}z_0 .
+\]
+The distribution of \(z_0\) is nonempty, since it occurs in
+the double replacement.
+
+For each path node \(X_i\) from \(X_0=B\) through \(X_{i_*}\),
+let \(L_i,R_i\) be the pure lengths around the earlier inner
+seed. Thus \(n_i=|X_i|=L_i+m+R_i\), where \(|X_i|\) here
+denotes its chosen pure yield length. Its short reset yield
+\(\omega_i\) need not have the colour of \(\omega\).
+The gap from the external seed to \(X_i\), measured after
+that seed, is \(F_i=E-m-L_i\ge0\). Replace the external
+seed by \(\omega\) and \(X_i\) either by \(\omega_i\) or by
+\(a^{L_i}\omega a^{R_i}\). The factors extending from the
+external seed through \(X_i\) share an application and have
+the same first reset. Thus, with nonempty support,
+\[
+ \omega a^{F_i}\omega_i\sim\omega a^{E-m}\omega a^{R_i}.
+ \tag{G}
+\]
+
+Choose \(p\ge0\) least with \(F_i+pd\ge g\), and write
+\(F_i+pd-g=kd+s'_i\), \(0\le s'_i<d\). Prefix (G) by
+\(a^{pd}\) and commute \(d\)-blocks past \(\omega\).
+The two sides become equivalent to
+\(a^{kd}z_0a^{s'_i}\omega_i\) and
+\(a^{pd+E-D_0}z_0\omega a^{R_i}\). The exponent difference
+is \(pd+E-D_0-kd=L_i+s'_i\), a nonnegative multiple of \(d\).
+If \(p>0\) then \(k=0\) by minimality; otherwise cancel
+\(a^{kd}\) using the nonempty support of (G).
+The inner colours agree since \(r\mid d\).
+Choose \(s_i\ge0\) least with \(R_i+s_i\ge g\) and
+\(R_i+s_i\equiv g\pmod d\). Append \(a^{s_i}\) and use
+the square relation. With \(z_i=a^{s'_i}\omega_i a^{s_i}\)
+we obtain
+\[
+ z_0z_i\sim a^{v_i}z_0,\qquad
+ v_i=n_i+s_i+s'_i,\quad d\mid v_i,\quad
+ n_i\le v_i<n_i+3D_0 .
+ \tag{1}
+\]
+Each code \(z_i\) has size \(O(T+D_0)\) and contains a reset.
+Assign it the displayed value; assign \(a^R\) value \(R\)
+for \(d\mid R\). For any specified product \(P\) of codes
+and such blocks, induction gives
+\(z_0P\sim a^{\operatorname{val}(P)}z_0\), with additive
+values. The guard remains in place; this does not require
+equating unguarded resets of different colours.
+
+\paragraph{A short application and a value test.}
+Keep the two derivation paths to the external seed and \(B\).
+Off-path operands in their intervening interval keep their
+pure yields, making the possibly enormous gap \(F_0\).
+All operands before or after that interval can use ordinary
+least yields. Indeed pure derivation subtrees are disjoint
+intervals or nested intervals; the hanging operands lie
+entirely before, between, or after the two distinguished
+subtrees. Together with a short reaching path for the
+original nonterminal, this gives outside pieces \(K,t\)
+of size \(O(N(1+bT))\), enclosing the interval. The gap
+does not contribute to their size.
+
+Replacing just the external seed gives the accepted datum
+\(K[\omega a^{F_0+n_B}[t]]\). If \(F_0+n_B<g+d\) then
+\(n_B=O(D_0)\). Otherwise move the \(d\)-blocks in
+\(a^{F_0+n_B-g}\) past \(z_0\), and absorb the residual
+exponent into the plug. We obtain a short application
+\(K_*,t_*\) accepting \(a^{V_*}z_0\), where
+\[
+ V_*=d\left\lfloor(F_0+n_B-g)/d\right\rfloor,\qquad
+ n_B-g-d<V_*\le n+n_B .
+\]
+Only the numerical value, not the actual gap, enters below.
+
+The periods \(p\ge0\) with \(d\mid p\) and
+\(a^pz_0\sim z_0\) are closed under sums and nonnegative
+differences, by congruence and supported same-type
+cancellation. They are the multiples of the least positive
+period \(D\), or just zero (write \(D=\infty\)). In the
+fixed application \(K_*,t_*\), membership of \(a^vz_0\)
+for \(d\mid v\) is exactly \(v\equiv V_*\pmod D\) (equality
+if \(D=\infty\)): two accepted exponents share an application
+and have the same type, so their difference is a period,
+and any period may be added or subtracted. If \(D<\infty\),
+it is also a period of positive pure powers. An application
+accepting \(z_0\) accepts \(a^Dz_0\) and \(a^{2D}z_0\);
+placing \(a^{D-1}\) above and \(z_0\) below a factor gives
+a shared application of \(a,a^{D+1}\), which have the same
+type. Thus each positive power has a representative of
+the same type of length at most \(D\).
+
+\paragraph{Selection and counting.}
+Along the path, \(v_i\le2v_{i+1}+3D_0\), and
+\(v_{i_*}=O(N^2T)\). Let \(\lambda=\min(V_*,D,v_0)\).
+Select superincreasing path values, in reverse index order,
+of total less than \(\lambda\). If \(v_{i_*}\ge\lambda\)
+take none, otherwise start there. Given sum \(S\) and last
+index \(j\), choose the largest \(i<j\) with \(v_i>S\)
+(which exists since \(v_0\ge\lambda\)), and stop if adding
+it reaches \(\lambda\). The chosen or stopping increment
+is at most \(2S+3D_0\) by the path recurrence. For \(M\)
+selected values this gives
+\(\lambda\le3^M(v_{i_*}+3D_0)\).
+
+When \(M\) is large, fill \(V_*\) minus the selected sum by
+a fixed short product \(Q\): in forward path order append
+as many copies of \(z_i\) as the current remainder admits.
+The first quotient is at most \((n+n_B)/v_0=O(N^2)\);
+later it is at most \(2+3D_0\) by the recurrence and
+\(v_i\ge1\). The final remainder is a multiple of \(d\)
+less than \(v_{i_*}\); append the corresponding pure block.
+For every permutation of the \(M\) selected code instances,
+the guarded product followed by \(Q\) is accepted in the
+fixed application by (1) and the value test. The expanded
+size \(s\) of these trees is polynomial in \(M,N,T\).
+
+Here is the splice argument allowing side branches.
+In each such datum follow the designated hole spine through
+the fixed prefix, guard, permuted codes and \(Q\), and then
+a fixed path in the final plug to a leaf. Mark the first
+spine node of each selected code. In any normalized
+derivation a node's weight is the number of marks owned
+by its subtree, at most one locally plus its children's
+weights. Taking a lowest node of weight above \(M/2\),
+some child has weight between \(M/(3b)\) and \(M/2\) for
+sufficiently large \(M\). Select that child.
+
+The selected derivation's physical footprint is a rooted
+subtree minus at most one plug subtree. Its intersection
+with the designated spine is one half-open interval.
+Record the nonterminal, the cut mode (no hole, on-spine
+hole, off-spine hole), and the two endpoint depths
+(root and one past the leaf are allowed). At an endpoint
+strictly within a selected code record also its index and
+local offset. If the hole is off the spine, record its
+fixed or indexed code piece and local address in that
+piece. That extra record pins down the \emph{literal}
+retained plug, even if its piece moves in another permutation.
+The record count is polynomial in \(s,M,N\).
+
+If two permutations have the same record, swap the selected
+subderivations. This is a legitimate grammar derivation.
+A cut code is rejoined with the same code at the same
+offset. Fixed pieces rejoin identically because the depths
+of their boundaries do not depend on code order. In the
+off-spine case the unchanged literal plug exactly fills
+the imported hole, so no side branch is altered within
+a rejoined piece. Writing \(I,I'\) for the complete code
+spine intervals in the two footprints, the resulting
+accepted product changes code multiplicities by
+\(-\mathbf 1_I+\mathbf 1_{I'}\).
+The value test makes the two subset sums congruent modulo
+\(D\); since each is below \(D\) and the values are
+superincreasing, \(I=I'\).
+
+These instances form one contiguous block of some size \(j\).
+The mark weight differs from \(j\) by at most one because
+only the final marked code can extend past the interval.
+Hence \(M/(4b)\le j\le M/2\) for large \(M\). A record
+permits at most \(j!(M-j+1)!\) permutations. Dividing
+\(M!\) by this bound gives
+\(\binom{M+1}{j}/(M+1)\ge2^{M/(4b)}/(M+1)\).
+The polynomial record bound therefore implies
+\(M=O_b(\log(N+T+2))\), with bounded \(M\) covered as well.
+
+It follows that \(\lambda\) is polynomial. If its minimum is
+\(D\), use the global pure period. Otherwise \(V_*,v_0\)
+are both at least \(n_B-O(D_0)\), so \(n_B\), hence \(n\),
+is polynomial. This proves the pure representative bound.
+
+\paragraph{Reset and ground representatives.}
+For a required reset context follow a derivation to the first
+reset on its hole spine. Before it, every contributing context
+operand is pure; after it, and off the spine, types do not
+affect the map. Delete repeated nonterminal/map pairs on
+the distinguished derivation path, retaining the upper
+map, and fill ignored operands by ordinary least yields.
+The retained path is polynomial in \(N\). This is still an
+actual yield of the same map and therefore has the desired
+distribution. Replace the pure operands by their short
+equal-type and equal-distribution representatives using
+congruence. For a ground typed pair, follow its unique
+influential ground argument while the root operation is a
+permutation or applies a permutation context; a constant
+root, a reset context application, or a leaf terminates this
+chain. Delete repeated ground nonterminal/state pairs,
+use ordinary least yields in ignored slots, and substitute
+the short representatives of retained context operands.
+The result has the required state and distribution and
+polynomial size. These constructions bound representative
+thickness of the original presentation.
+\end{proof}
+
+Applying the characteristic-sample bound and its text-learning
+transfer gives polynomial total expanded-node size of the
+samples and of semantic locking sequences for the corresponding
+operator and learner, respectively. The proof does not claim
+a bound on locks of arbitrary learners or on raw typed thickness.
