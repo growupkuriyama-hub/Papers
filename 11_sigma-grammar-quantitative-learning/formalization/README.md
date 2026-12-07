@@ -20,6 +20,7 @@ lake env lean MarkerCoverageSmoke.lean
 lake env lean SortedFactorsSmoke.lean
 lake env lean RankedPluginSmoke.lean
 lake env lean SourceInliningSmoke.lean
+lake env lean FragmentCoverSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -129,9 +130,22 @@ lake env lean SourceInliningSmoke.lean
     children are not reordered. `P11/SourceRuleBridge.lean` proves
     existence of a computed and recovered code for a presented typed
     operation and ordinary well-formed source data.
-  - Uniform discharge of the concrete chart/cover hypotheses for the
-    manuscript's entire signature and the full update-time bound
-    remain separate obligations.
+  - `P11/TreePrune.lean` proves fragment transitivity and that each
+    operand of a well-formed application is a fragment of its result.
+    `P11/GrammarFragmentCover.lean` turns this into a downward-closed,
+    executable cover and an exact membership chart under ordinary
+    source-readiness conditions on the grammar rules.
+    `P11/PruneAddressSound.lean` proves every address-enumerated
+    candidate is a genuine fragment.
+  - `P11/PruneAddressReplay.lean` replays a structural pruning from
+    numbered address marks; `P11/PruneAddressComplete.lean` proves that
+    every ranked fragment is returned by the bounded address search.
+    `P11/GrammarAddressCover.lean` uses that search in the exact chart.
+    `P11/AddressChartBudget.lean` proves polynomial cell, application
+    and saturation-round counts at fixed parameter/rule arity bounds.
+    The direct, potentially exponential cover is only an auxiliary
+    implementation. Primitive operation costs and the reconstruction
+    and prefix-wide end-to-end time bound remain open.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.

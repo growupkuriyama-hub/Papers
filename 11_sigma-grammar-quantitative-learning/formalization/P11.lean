@@ -34,3 +34,11 @@ import P11.SourceInliningSemantics
 import P11.SourceCompiler
 import P11.SourceNormalization
 import P11.SourceRuleBridge
+import P11.TreePrune
+import P11.FinitePruneCover
+import P11.GrammarFragmentCover
+import P11.PruneAddressSound
+import P11.PruneAddressReplay
+import P11.PruneAddressComplete
+import P11.GrammarAddressCover
+import P11.AddressChartBudget
