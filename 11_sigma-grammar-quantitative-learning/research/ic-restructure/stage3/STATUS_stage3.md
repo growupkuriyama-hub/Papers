@@ -30,3 +30,6 @@
   high-arity cases. The flexible same-symbol proof is retained as
   an unaudited draft and is not used in the certified frontier.
 - Read REPORT_stage3.md first; links therein select finished files.
+- CHECKED-FINITE only: the unaudited flexible-tag draft also has
+  its n=1,2 ternary checks archived, including a broken positive
+  control. This does not promote the draft.
