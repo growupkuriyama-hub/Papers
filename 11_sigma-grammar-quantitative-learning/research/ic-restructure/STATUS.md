@@ -59,3 +59,15 @@
   using the exact pair-SCC condition; synchronization is still an
   extra proof obligation. 02-v3 read only; its isolated-letter proof
   does not yet lift to the full monadic cyclic case.
+
+## Step 4 checkpoint: fresh-root transfer
+- PROVED: a one-layer leaf inflation using a fresh root preserves
+  sort-0/1 canonical substitutability of finite witnesses, even for
+  mixed interior/exterior cuts; it preserves the forced-tree DAG lower
+  bound. See proofs/leaf_inflation.md. Ambient onto two-state observers
+  containing a binary terminal from the old onto minimal-signature
+  exponential cases inherit their lower bounds even when no ambient leaf
+  has the required value.
+- Gate 2 is not closed: full cyclic monadic upper bound remains open,
+  as does a uniformly synchronized coding for arbitrary branching
+  operations. The new proof is a scope enlargement, not a classification.
