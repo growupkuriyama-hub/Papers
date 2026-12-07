@@ -19,6 +19,7 @@ lake env lean MarkerSmoke.lean
 lake env lean MarkerCoverageSmoke.lean
 lake env lean SortedFactorsSmoke.lean
 lake env lean RankedPluginSmoke.lean
+lake env lean SourceInliningSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
