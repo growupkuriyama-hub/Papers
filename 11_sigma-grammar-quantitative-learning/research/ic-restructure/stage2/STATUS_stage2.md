@@ -45,3 +45,24 @@
   648 settings. This does not refute the cyclic upper bound.
 - Theory in progress: exact reduction for U1; branching one-colour
   case is being reviewed. U2 remains open.
+
+## Step 3 theory / Gate C
+- PROVED: if the sole permutation is unary identity and every
+  positive reset has one common constant value, cyclic rank-one
+  evidence is polynomial, even with constant branching symbols.
+  Self-contained seed/counting argument and explicit monadic
+  off-spine plug splice: proofs/cyclic_upper.md. It adapts, but
+  does not assume, the unpublished 02-v3 isolated-letter theorem.
+- PROVED, conditional reduction only: U1 can alternatively
+  import 02-v3 via a fixed literal leaf slice and controlled
+  production-occurrence thickness.
+- PROVED: in the remaining colours/parity cases it suffices
+  to bound pure permutation-context representatives. The
+  constant-type context and ground cases then follow.
+- REFUTED: merely merging reset types preserves substitutability.
+  Explicit witnesses for two colours with identity, and for
+  negation with one literal reset. Equal-parity seed positions
+  repair the two-seed step but not the ancestor shortcut type.
+- Gate C: partial U3 proved, remaining U2/U3 open. No counterexample
+  to the proposed upper implication, and no claim that raw
+  typed thickness is generally small.
