@@ -30,3 +30,13 @@
   in census/TRANSPORT.md. H(B) itself is existential and remains open.
 - Three-state transport is running; next scrutinize cyclic observers
   and design finite, syntax-level synchronization requirements.
+
+## Step 6 (independent, completed ahead of classification gates)
+- PROVED: fixed k,b admit polynomial expanded-data decomposition,
+  membership, exact reconstruction and per-prefix text-learner time.
+  Proof: proofs/poly_time.md. Edge/stem marker chains handle coincident
+  cuts and zero-cost primitives. LG is used for the evidence bound,
+  not the update-time bound. No compressed-input claim.
+- ALT 2011 publisher abstract checked; full Lemma 3 not independently
+  accessible in that preview. Implementation proof is self-contained
+  and does not claim novelty of polynomial stub enumeration.
