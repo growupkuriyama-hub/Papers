@@ -103,6 +103,9 @@ lake env lean MarkerCoverageSmoke.lean
     template supplies an allocation of the required markers. As a result,
     the recovered list is exactly the valid inlined templates expanding
     to the queried tree, not merely sound for a supplied allocation.
+    `P11/MarkerSearchBound.lean` combines ranked cuts and bounded-profile
+    decompositions and proves a polynomial bound in the original query's
+    expanded node count, with repetition included.
   - The inlined syntax puts each operand body at its call site.
     The correspondence with the manuscript's grammar-level typed
     template applications and closure of their chart inputs are tracked

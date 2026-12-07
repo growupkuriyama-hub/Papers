@@ -96,3 +96,10 @@ is a permutation of the profile's prescribed markers.
 inlined syntax. The correspondence with full many-sorted grammar-level
 application enumeration and the time bound for all of Proposition 4.2
 remain separate obligations.
+
+`P11/MarkerSearchBound.lean` composes the checked cut and exact template
+enumerations. Cutting cannot increase expanded node count. For source
+size N, the combined candidate list has length at most
+`N*(N*k+1)^k * (k+2)^b * (b*(k+1))! * N^(b*(k+1))`.
+This counts list entries, not the cost of comparing values, constructing
+equivalence classes, or processing whole text prefixes.

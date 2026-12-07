@@ -1,4 +1,5 @@
 import P11.MarkerCoverage
+import P11.MarkerSearchBound
 
 open P11.GroundTrees P11.GroundTrees.MarkerDecoder P11.GroundTrees.MarkerSearch
 
@@ -38,3 +39,7 @@ example : record [] (encode nested) =
      (Marker.entry 0,[0]),(Marker.exit 0 0,[0])] := by decide
 example : (overlay (record [] (encode reversedExits)) [] (expand reversedExits)).isSome = true :=
   by decide
+
+example : (searchCuts ranks 0 1 1 (.node 0 [])).length = 3 := by native_decide
+example : (searchCuts ranks 1 1 1 (.node 0 [])).length = 2 := by native_decide
+example : (searchCuts ranks 2 1 1 (.node 0 [])).isEmpty = true := by native_decide

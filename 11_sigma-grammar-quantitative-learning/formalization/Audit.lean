@@ -78,3 +78,6 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_complete
 #print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_exact
 #print axioms P11.GroundTrees.MarkerDecoder.recoveredAtBounds_exact
+#print axioms P11.GroundTrees.contextCover_result_count
+#print axioms P11.GroundTrees.MarkerDecoder.searchCuts_exact
+#print axioms P11.GroundTrees.MarkerDecoder.searchCuts_count

@@ -23,3 +23,4 @@ import P11.MarkerOverlay
 import P11.MarkerBounds
 import P11.MarkerCompleteness
 import P11.MarkerCoverage
+import P11.MarkerSearchBound
