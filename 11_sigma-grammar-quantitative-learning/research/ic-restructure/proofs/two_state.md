@@ -257,3 +257,217 @@ If there are two different leaf values either one can serve as the
 opposite value. This is a complete lower-side argument for this slice,
 not a proof of the upper side for observers with only one unary
 permutation symbol.
+
+## Symmetric branching with separate anchor atoms
+
+**PROVED.** Let a binary terminal have a symmetric operation on a
+two-element state set. Suppose there are three distinct leaf symbols
+$a,b,d$. Let $P_j(t)$ be the perfect binary tree of height $j$ on leaf
+$t$. Assume that in the $a$ family there are arbitrarily large heights
+whose child translation is the same permutation $g$, in the $b$
+family there are arbitrarily large heights whose child translation
+is the constant $z$, and the $d$ family has a tree of value $x\ne z$.
+Then there is a fixed-signature exponential lower bound at parameter
+bound one, also for subtree DAGs. For example, for AND it suffices
+to have two different leaves of value one (one for the $a$ family
+and one for $d$) and one of value zero; the dual statement holds for
+OR. NAND/NOR with the minimal signature are already in the baseline
+and need not be deduced using the extra leaves.
+
+Use separate letters $b_+,b_-,c_+,c_-$ for opening and closing in
+$W_n$; the base letter stays $u$. The same stack graph now labels
+opens and closes separately. The common-endpoint proof from Lemma 5.1
+works verbatim with disjoint open/close labels: after two different
+opening choices diverge, the two surviving markers prevent reunion
+until both finish that top task, and a complete level word pops the
+corresponding level from any stack on which it is defined. The latter
+assertion is easier with distinct close labels: the first letter of a
+positive-level complete word must open, and its first child forces the
+correct level by induction. The graph is deterministic in both
+directions. Every one-edge path is rigid between its endpoints:
+closes and $u$ are forced at their source, and distinct opening
+choices cannot meet before their task is finished. At any target
+with incoming close edges, both close labels occur. Indeed, the tail
+below a completed task does not depend on its opening choice, and the
+reachable start of the task permits either choice. Conversely no
+other labels arrive at such a target, by the stack description
+(closing yields a frame product with lowest index at least two, or
+the terminal empty stack, whereas $u$ produces lowest marker index
+one, and opens do not produce frame products). All other targets
+have a unique incoming label.
+
+Subdivide each of $u,b_+,b_-$ into $\operatorname{ord}(g)$ phases,
+each of $c_+,c_-$ into one phase; label every phase distinctly.
+As before, equal partial maps for paths with common endpoints
+survive subdivision, and the one-edge rigidity persists. The
+incoming labels at each noninitial vertex are either a singleton
+or the pair consisting of the last phases of $b_-$ and $c_-$.
+Choose fixed tags for each neutral phase from the $a$ family at
+heights of type $g$, and for each reset phase from the $b$ family
+at heights of type $z$. Choose all these heights pairwise
+separated by at least two, and make the last $b_-$ tag maximal in
+the $a$ family, the last $c_-$ tag maximal in the $b$ family.
+This is possible because both families have arbitrarily large
+admissible heights. Choose the anchor $D=P_H(d)$ of value $x$.
+Its height need not exceed the phase heights. For the final phase of $b_-$ fix continuation on the first child;
+for the final phase of $c_-$ fix it on the second child.
+In every other spine phase allow continuation on either child
+independently and put its tag on the other child. The third family
+for $D$ is syntactically disjoint from the two tag families,
+regardless of their values. The two rigid tags, being maximal in
+their respective families, are never siblings on a path in any
+perfect region. Thus imposing their orientations creates no
+off-spine mirror conflict.
+
+**Ground cuts.** The only occurrence of $D$ is as the terminal
+anchor: proper spine ancestors strictly contain $D$, all tag
+subtrees are from a different leaf family, and the proper
+subtrees of $D$ are smaller. Thus a fixed sibling containing $D$
+identifies a turn into a tag; a tag sibling without $D$
+identifies a continuation, and its height identifies the
+phase label. The proper anchor region has only siblings of
+the $d$ family, distinguishing entry into it. Following the
+fixed siblings in a shared outer context aligns both cuts, as
+in the baseline binary coding lemma. If the mark is on the
+spine, it cannot reach the final anchor in one of two
+completions and a proper spine suffix in the other, since the
+physical prefix reaching the accepting parser state cannot
+extend. Accepting ground environments of two sharing spine
+suffixes agree: backward determinism makes their start states
+equal, and independent orientation choices never restrict a
+prefix. A ground tag cut fixes the phase by its prefix and
+suffix parser states and one-edge rigidity; consequently its
+filler is unique (all tags are deterministic). Anchor
+interior fillers are fixed. This proves ground substitutability.
+
+**Two spine marks.** All fixed siblings of a spine factor are
+phase tags. Such an operand cannot turn into a tag, because
+then a retained sibling contains $D$; it also cannot enter a
+proper descendant of $D$, which requires a $d$-family sibling.
+If its length is at least two it cannot occur in any perfect
+tree, since successive sibling heights on perfect paths
+decrease by one, but all phase heights are separated by at
+least two (repetitions give difference zero). Hence every
+application of such a factor is between spine marks. Two
+sharing spine factors have the same parser endpoints. If
+both are of length at least two, parser partial-map equality
+and independent orientation recover equality of their full
+distributions. No length-zero or length-one factor has a
+different label path between its endpoints, by rigidity and
+acyclicity. Their equal-phase comparisons are identical
+or single-step mirrors of a nonrigid phase (a rigid phase has
+only one permitted orientation). A single-step mirror with a
+nonrigid phase tag has the same complete distribution: at the
+spine both mirror orientations are permitted and in a perfect
+region a fixed sibling forces the identical plug, when an
+application exists. A common plug containing $D$ is always
+on the spine, so these comparisons do not mix with the
+side- or anchor-interior cases.
+
+**First mark on spine, second elsewhere.** If a factor turns
+into a tag, it retains a sibling containing $D$ and thus cannot
+occur wholly in a perfect region; such a sibling identifies
+the turn syntactically in every occurrence. A proper cut in the
+tag forces its plug: the first sibling inside the tag gives
+the tag height and leaf family, hence the complete tag, and
+the rest of the path determines the unique subtree. For a
+whole-tag turn, the retained continuation determines the
+target parser vertex by reading backwards from the accepting
+vertex. The possible incoming labels at that vertex are
+a singleton or precisely the two rigid phases, whose
+directions are opposite. The fixed direction in the operand
+therefore determines the phase even without the outer prefix.
+For the nonempty application set of this operand, its plug
+set is the singleton fixed tag. For an operand passing into
+the anchor interior, the first $d$-family sibling after the
+phase tags forces the unique $D$ entry; neither can a factor
+with a $d$-family sibling turn into a tag, nor can a factor
+containing both phase tags and a $d$-family sibling appear
+wholly in a homogeneous perfect region. Its plug is the
+unique prescribed proper subtree of $D$.
+If the factor starts at $D$ itself, all its siblings are
+from the $d$ family; in any application the path must stay
+within that family, and its last sibling forces the plug.
+Consequently two sharing operands in this case both have the
+same singleton plug set. Their completions at the common
+plug share a ground outer context; equality of their ground
+distributions proves equality of the rank-one distributions.
+
+**First mark off spine.** Both completed subtrees at the
+first mark are identical perfect trees (by the ground cut
+analysis). A common plug fixes path depth. At zero depth the
+operands coincide. At depth one any distinct pair consists
+of mirrors whose fixed sibling belongs to a perfect region.
+Neither of the two rigid phase tags can occur there as a
+fixed sibling. If the sibling is a nonrigid phase tag the
+mirror is globally permitted in spine uses and in perfect
+regions; otherwise the pair has only perfect-region uses,
+where a fixed sibling forces the plug. A retained continuation
+at any tag turn contains $D$, so it cannot be a fixed sibling
+in either tag family. In the $d$ family such a continuation
+could equal $D$, but then it is not a sibling in a perfect
+region (the largest $d$-family subtree is $D$ itself).
+At depth at least two a perfect path with successively
+descending sibling heights cannot live on the spine. It
+cannot turn into a tag because its sibling at the turn would
+contain $D$ (the tag family lacks $d$). Nor can it cross into
+the anchor after a phase: the tag family and the $d$ family
+then differ, whereas every sibling of a perfect path has the
+same leaf family. Thus all applications of these operands
+are in perfect regions and their last siblings force their
+plugs. Their completed subtrees at the shared plug are
+identical, so they have equal rank-one distributions.
+This proves untyped substitutability.
+
+The neutral phase powers give identity; either reset phase
+acts by the same constant $z$. The reset-free word is unique,
+although its independent orientation choices give several
+trees. All have exponential spine length and distinct-height
+suffixes. The output-fibre deletion, grammar size, ordinary
+thickness and evidence arguments from the previous section
+apply, with split open and close macros and independent
+per-phase orientation choices. This proves the asserted lower
+bound.
+
+**Failed variant (REFUTED as a coding claim, not as a statement
+about H).** Allowing both orientations for the closing tags
+fails already under AND at level two. In the all-$b$ logical
+word $b_+b_+uub_-b_+uub_-b_-$, fix the outer prefix through
+the first $u$. The first operand follows the next $u$ then
+turns into the first $b_-$ tag; the second follows the
+remaining spine until it turns into the final $b_-$ tag.
+They share this plug and outer context, and both maps are
+identity. With free orientation the first operand also
+accepts the $c_-$ tag: start at the only child of an inner
+$c$-choice and use the same retained continuation after it.
+The second cannot accept that tag, because then the root
+would be a $c$-choice with one child but its retained body
+before the last close completes the first inner $b$-choice
+and then reads a complete second inner $b$-choice.
+The rigid close orientations remove this ambiguity. Extending
+the construction to exactly two available leaf symbols
+requires a different anchor or a further argument. A small
+anchor in a tag family can share its plug with a proper
+tag cut; a short spine factor can then have extra applications
+inside a perfect region, so the third-family assumption
+was not dropped above.
+
+**Additional anchor variant (PROVED).** The same construction uses
+just the two tag leaves $a,b$ if there is a ground tree
+$D=G(a_1,\ldots,a_s)$ of value $x\ne z$, where $G$ is a terminal
+different from the spine binary terminal and all $a_i$ are leaves.
+An unused leaf is the case $s=0$. Choose the phase tag heights at
+least two. No tag or proper anchor subtree contains $G(\ldots)$,
+and $G$ occurs only at the anchor root in witness trees. Replace
+the third-family tests in the proof by this unique $G$ occurrence:
+a factor crossing into the anchor has a final fixed frame labelled
+$G$, prescribing its leaf plug. A factor beginning at the anchor
+has either an empty path or a single $G$ frame; each such frame
+has the one prescribed leaf plug and cannot occur anywhere else.
+A shared first mark strictly below it is a leaf and admits only
+the identity. No perfect-region factor can cross this boundary, and
+no rigid tag occurs as a fixed sibling inside this depth-one anchor.
+All remaining spine/tag comparisons are identical. In particular
+one additional unary terminal producing a non-reset output on
+some leaf is enough for symmetric binary conjunction or disjunction
+when both tag values are available as leaves.

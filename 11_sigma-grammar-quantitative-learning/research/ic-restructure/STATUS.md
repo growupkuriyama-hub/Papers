@@ -101,3 +101,9 @@
   (SKELETON.tex), compiled locally to two pages without warnings.
   Scope and unresolved monadic implications are explicit; the live
   English and Japanese manuscripts stay untouched.
+- PROVED (additional slice): a symmetric binary operation, including
+  conjunction/disjunction, admits a native lower bound with a separate
+  anchor leaf family (or a distinct depth-one anchor terminal) and the
+  stated phase-tag hypotheses. Free orientation at the closing phases
+  is refuted by a level-two mixed-plug example; the construction fixes
+  opposite orientations at the two maximal closing tags.
