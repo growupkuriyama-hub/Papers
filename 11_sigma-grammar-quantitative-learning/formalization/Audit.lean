@@ -69,3 +69,6 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_count
 #print axioms P11.GroundTrees.MarkerDecoder.inspect_reflect
 #print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_verified
+#print axioms P11.GroundTrees.MarkerDecoder.mem_profiles
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredAtBounds_iff
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredAtBounds_count

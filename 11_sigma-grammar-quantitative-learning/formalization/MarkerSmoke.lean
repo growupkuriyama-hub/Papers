@@ -1,4 +1,5 @@
 import P11.MarkerOverlay
+import P11.MarkerBounds
 
 open P11.GroundTrees P11.GroundTrees.MarkerDecoder P11.GroundTrees.MarkerSearch
 
@@ -33,3 +34,14 @@ example : (decodeAllocation ranks [1] 0 (.node 0 [])
     [(Marker.exit 0 0, []), (Marker.entry 0, [])]).isNone = true := by decide
 example : (recoveredTemplates ranks [1] 0 (.node 0 [])).length = 1 := by native_decide
 example : (recoveredTemplates ranks [2] 0 (.node 0 [])).isEmpty = true := by native_decide
+
+-- Both x-uses are unique; the first expands across the stem while the
+-- second can only begin after the matching exit at the child edge.
+example : (decodeAllocation ranks [1,1] 0 (.node 2 [.node 0 []])
+    [(Marker.entry 0, []), (Marker.exit 0 0, [0]),
+     (Marker.entry 1, [0]), (Marker.exit 1 0, [0])]).isSome = true := by decide
+
+example : profiles 0 1 = [[],[0]] := by decide
+example : [1,0] ∈ profiles 1 2 := by decide
+example : [2] ∉ profiles 1 2 := by decide
+example : (recoveredAtBounds ranks 0 1 1 (.node 0 [])).length = 3 := by native_decide

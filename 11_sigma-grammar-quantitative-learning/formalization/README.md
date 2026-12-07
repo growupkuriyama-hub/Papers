@@ -94,6 +94,8 @@ lake env lean MarkerSmoke.lean
     expanded result. `P11/MarkerOverlay.lean` connects this parser to the
     finite marker allocation enumeration without shifting addresses,
     and proves expansion equality and profile validity for every output.
+    `P11/MarkerBounds.lean` enumerates all profiles at fixed bounds and
+    proves a uniform polynomial on the number of returned decompositions.
   - This is not yet the full concrete cover for positive-parameter
     reconstruction: completeness of the decoration representation for
     arbitrary concrete derivations, closure of the typed chart inputs,

@@ -77,3 +77,9 @@ target; the returned list has the pre-existing factorial-times-power
 count as an upper bound. This characterizes and verifies *decoded
 allocations*. It does not yet prove that every concrete derivation
 application yields such an allocation, nor polynomial update time.
+
+For fixed operand and parameter bounds b and k, `P11/MarkerBounds.lean`
+proves completeness of the enumeration of profiles and the uniform
+candidate-output bound `(k+2)^b * (b*(k+1))! * n^(b*(k+1))`. This is a
+list-size bound (including duplicates), not a complete accounting of
+the run time of the concrete learner in Proposition 4.2.
