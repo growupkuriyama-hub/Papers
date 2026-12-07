@@ -16,6 +16,7 @@ lake env lean TreeSmoke.lean
 lake env lean ReconstructSmoke.lean
 lake env lean CutSmoke.lean
 lake env lean MarkerSmoke.lean
+lake env lean MarkerCoverageSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -96,10 +97,19 @@ lake env lean MarkerSmoke.lean
     and proves expansion equality and profile validity for every output.
     `P11/MarkerBounds.lean` enumerates all profiles at fixed bounds and
     proves a uniform polynomial on the number of returned decompositions.
-  - This is not yet the full concrete cover for positive-parameter
-    reconstruction: completeness of the decoration representation for
-    arbitrary concrete derivations, closure of the typed chart inputs,
-    and full polynomial running-time accounting remain open.
+  - `P11/MarkerCompleteness.lean` recovers a valid address record from
+    any marked tree and proves that replay reconstructs it exactly.
+    `P11/MarkerCoverage.lean` proves that every ranked, linear inlined
+    template supplies an allocation of the required markers. As a result,
+    the recovered list is exactly the valid inlined templates expanding
+    to the queried tree, not merely sound for a supplied allocation.
+    `P11/MarkerSearchBound.lean` combines ranked cuts and bounded-profile
+    decompositions and proves a polynomial bound in the original query's
+    expanded node count, with repetition included.
+  - The inlined syntax puts each operand body at its call site.
+    The correspondence with the manuscript's grammar-level typed
+    template applications and closure of their chart inputs are tracked
+    separately, as is the full update-time bound.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.
