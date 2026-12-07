@@ -1,13 +1,14 @@
 # Paper 11: The Complexity of Positive Evidence for Simple Tree Grammars: Local Groups and Fixed Signatures
 Takayuki Kuriyama. TCS-oriented author-review draft; not submitted or externally refereed.
 
-- [Current English TeX](main.tex) and [PDF](main.pdf), 29 pages. Build with `latexmk -pdf main.tex`.
+- [Current English TeX](main.tex) and [PDF](main.pdf), 27 pages. Build with `latexmk -pdf main.tex`.
+- [日本語版 PDF](japanese/main_JP.pdf)・[TeX](japanese/main_JP.tex)・[底本とビルド方法](japanese/README.md)。英語版と定理・図表・文献番号が対応します。
 - [Progress](PROGRESS.md), [source and proof audits](research/minimal/), and [prior research](research/).
 - [Exact 26-page baseline and safe restore steps](archive/README.md); [full-text omission index](archive/OMITTED_INDEX.md).
 
 - [Claude mock-review response](reviews/RESPONSE_TO_CLAUDE_2026-12-07.md).
 
-- [Terminal-extension results and finite checks](research/non-lg-evidence/RESULT.md); the complete extension proof is now in Section 6 of the manuscript.
+- [Terminal-extension results and finite checks](research/non-lg-evidence/RESULT.md); the complete extension proof is now in Section 5 of the manuscript.
 
 - [Fixed-branching results and census](research/fixed-branching/MANUSCRIPT_CHECKPOINT.md).
 
