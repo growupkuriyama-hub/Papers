@@ -19,3 +19,14 @@
   is solely for the context counts.
 - Next: build and test transport; extract cyclic classifications; do not
   take finite substitution checks as proofs of H. Gates remain open.
+
+## Step 2 checkpoint: transport experiments
+- CHECKED-FINITE: all qualifying two-state orbits tested at n=1,2 with
+  the exact least candidate pair, short padding, and up to two anchors
+  of each allowed state. See census/transport2.csv.gz and the log.
+- REFUTED (stronger, naive transport assertion only): replacing each
+  letter of W_n by arbitrary noncommuting neutral contexts and a reset
+  does not preserve substitutability; the n=1 AND witness is explicit
+  in census/TRANSPORT.md. H(B) itself is existential and remains open.
+- Three-state transport is running; next scrutinize cyclic observers
+  and design finite, syntax-level synchronization requirements.
