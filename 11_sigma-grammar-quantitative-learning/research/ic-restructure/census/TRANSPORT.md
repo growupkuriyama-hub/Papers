@@ -33,3 +33,10 @@ output value is 1). This is the exact sort-one obstruction.
 It refutes the unrestricted coding implication, not H(B), which
 asserts existence of an exponential construction, not validity of
 every coding. The ordinary output-fibre mechanism is not at fault.
+
+**CHECKED-FINITE (three states):** the same search on the 4,582
+noncyclic orbits of the binary/leaf signature passes for 3,460 and
+fails for 1,122. Repeat using
+`python3 -I transport_parallel.py --jobs 6 --output transport3-parallel.csv 3-0-1-1.csv.gz`.
+Batches preserve the row order and original data-row indices.
+Cyclic or LG orbits are correctly not counted as code failures.

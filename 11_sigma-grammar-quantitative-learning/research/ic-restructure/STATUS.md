@@ -87,3 +87,11 @@
 - Gate 3: arbitrary state count is covered for the cyclic rank-zero
   upper and native disjoint-run-code lower, but neither closes H at
   rank one. Do not replace the live manuscript.
+- PROVED: a genuinely native additional binary-projection lower
+  bound when both state values have leaf names. See proofs/projection.md.
+
+## Step 2 final finite checkpoint
+- CHECKED-FINITE: on all 4,582 noncyclic three-state orbits in the
+  required binary/leaf signature, 3,460 pass the limited transport
+  scan and 1,122 fail. CSV, log, command and SHA-pinned code are on
+  this branch. The all-level hypotheses remain open.
