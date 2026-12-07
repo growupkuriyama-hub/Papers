@@ -253,13 +253,14 @@ elementary structure.
   light subtrees, together with the first seed (a slightly
   weaker \(2(N+1)T\) bound also suffices). No hanging subtree
   strictly between consecutive seeds can itself be heavy.
-* Follow the heavier child from the root, and let \(i^*\)
-  be the last index containing at least \(N+1\) seeds.
-  If there are not that many seeds, the preceding bound
-  is already polynomial. Otherwise the node \(X_{i^*}\)
-  has at most \(2N\) seeds (both children have at most \(N\)),
-  hence length at most \(2N(N+2)T\). Its seeds are consecutive
-  in the full derivation. Among its first \(N+1\) seeds there
+* Put \(H=N(N+2)T+T\). If the root's pure length is
+  at most \(H\), it is already polynomial. Otherwise follow
+  the child of maximum pure length and take the **last** node
+  \(X_{i^*}\) of length greater than \(H\). Both children
+  have length at most \(H\), so that node has length at most
+  \(2H+1\). Its length \(>H\) forces at least \(N+1\) seeds
+  by the preceding seed-count bound. Its seeds are consecutive
+  in the full derivation. Among the first \(N+1\) there
   are two with a common label \(Y\); their left endpoints
   are \(x\) and \(x+d\), with \(d=O(N^2T)\). Let their common
   pure size be \(m_Y\), \(g=d-m_Y\ge0\), and let \(s\) be
@@ -666,3 +667,439 @@ the naive coarsening/transfer, not the U2 or T2 polynomial
 bounds. Neither a polynomial same-distribution bound for
 the remaining pure pairs nor a contrary exponential target
 family has been shown by this argument.
+
+### A guarded repair under a precise occurrence hypothesis
+
+**PROVED conditional splice lemma (not a proof of the U2 occurrence
+hypothesis).** This identifies a possible way around the ancestor
+colour obstruction. Suppose a least pure derivation of a reachable
+nonterminal contains a subtree \(B\) and two seeds with the same
+label and absolute spine parity. The first seed is strictly to
+the left of and disjoint from \(B\); the second is the seed reached
+by repeatedly following a heavier child from \(B\). Let \(d\)
+be their separation in pure spine length. Then either the pure
+length \(n_B\) or a positive distributional period of the whole
+language's powers of \(a\) is polynomial in \(d,N,T\) for fixed
+grammar rule arity. A polynomial period immediately supplies
+short pure representatives everywhere (requiring \(d\) even
+ensures the period preserves the permutation type). What is
+not proved is that whenever a very long pure representative
+is needed, such an occurrence exists with \(B\) sufficiently
+large and \(d\) polynomial in the original parameters.
+
+Here is the guarded calculation and its use. The equal labels
+give equal seed width \(m\), a common short reset yield \(\omega\),
+and gap \(g=d-m\). Equal parity means the two singly replaced
+words have the same outermost reset value, even if \(a\) flips.
+The double-reset word has the first one's value. Thus the
+same seed-cancellation equations as above hold:
+\(\omega a^d\sim a^d\omega\) and
+\(\omega a^g\omega\sim\omega a^d\). Set \(z_0=\omega a^g\),
+which commutes up to distribution with \(a^d\) and satisfies
+\(z_0^2\sim a^d z_0\).
+
+At any ancestor \(X_i\) of the inner seed on the chosen path
+inside \(B\), write \(L_i,R_i\) for the pure lengths around
+the inner seed there. Since the external seed is disjoint on
+the left, \(0\le L_i\le g\); the gap from the external seed's
+right end to the start of \(X_i\) is \(G_i=g-L_i\).
+Compare the two actual derivations replacing the external
+seed by \(\omega\) and \(X_i\) either by its short reset
+yield \(\omega_i\) or by \(a^{L_i}\omega a^{R_i}\).
+The factors covering the guard through \(X_i\) share an
+application and have the same first reset, regardless of
+the colour of \(\omega_i\). Hence
+\[
+ \omega a^{G_i}\omega_i\ \sim\ z_0\omega a^{R_i}.
+\]
+Choose \(0\le s_i',s_i<d\) with \(L_i+s_i'\equiv0\)
+and \(R_i+s_i\equiv g\pmod d\). Prefix both objects
+by \(a^{L_i+s_i'}\), using congruence rather than assuming
+nonempty distributions after padding. Commute these \(d\)-blocks
+across the first \(\omega\) on the left-hand side, and append
+\(a^{s_i}\) to both sides. With \(z_i=a^{s_i'}\omega_i a^{s_i}\)
+this proves
+\[
+                 z_0 z_i\sim a^{v_i}z_0,\qquad
+                 v_i=n_i+s'_i+s_i .
+\]
+Indeed the right side becomes a power of \(a^d\) times
+\(z_0^2\) and the exponent identity is
+\((L_i+s'_i)+(R_i+s_i-g)+d=n_i+s'_i+s_i\).
+Here \(R_i+s_i-g\ge0\) because \(g\in[0,d)\).
+The individual \(z_i\) need not be equivalent to a
+pure shift of \(z_0\); unlike in the one-colour proof,
+the common guard must remain on the left of every
+product. Repeatedly applying the displayed relation under
+composition gives \(z_0P\sim a^{\operatorname{val}(P)}z_0\)
+for any specified code/pure-block product \(P\).
+The pure blocks use multiples of \(d\) and the guard's
+commutation relation.
+
+For completeness, the lengths in the permutation count are
+local, rather than those of the possibly huge pure derivation
+containing \(B\). Retain the two derivation paths to the
+external seed and to \(B\), and the original pure syntax
+between them (length \(G_0\le d\)). Fill every hanging operand
+strictly before the external seed or after \(B\) by an ordinary
+least yield, then use a short reaching application for the
+pure derivation's root. This gives outside application pieces
+\(K,t\) of total size polynomial in \(d,N,T\) for the interval
+consisting of the guard, the gap and the chosen yield of \(B\).
+The paths have length at most \(2N\) in the original least
+pure derivation; every hanging interval is entirely inside
+the gap or outside the interval because pure derivations
+compose as binary strings. The accepted member obtained by
+replacing only the external seed is
+\(K[\omega a^{G_0+n_B}[t]]=K[z_0 a^{n_B-L_0}[t]]\).
+Move whole \(d\)-blocks to the left of \(z_0\) and put the
+remainder into \(t\); this gives a reference value
+\(V_*=d\lfloor(n_B-L_0)/d\rfloor\) with
+\(n_B-2d<V_*\le n_B\).
+For sequences of multiples of \(d\) the same period argument
+works: all tested \(a^p z_0\) have the same type since \(d\)
+is even when necessary. The periods among these multiples
+are the multiples of a least \(D>0\) or just zero. If finite,
+\(D\) is also a period of positive pure powers as above.
+
+Now apply selection, filler and the monadic splice count
+past the common fixed initial guard \(z_0\). The heavy path
+ends at the selected seed of length at most \(2T\), so
+\(v_{i^*}\le2T+2d\), and \(v_0\ge n_B\). The filler bound
+still holds at the bottom: every \(v_i\) is a positive
+multiple of \(d\), so \(v_{i-1}\le2v_i+2d\le4v_i\).
+The annotation congruence is with the reference
+\(V_*\) modulo \(D\). The common guard is just a fixed
+piece in the recorded physical path, so the side-hole
+case is unchanged. As before this gives
+\(\min(V_*,D)\) polynomial in \(d,N,T\), with \(D=\infty\)
+in the aperiodic case. This proves the stated conditional
+dichotomy. Its unresolved condition concerns the *same
+label* of the two seeds across the boundary, not merely
+the existence of two colours or repeated seeds somewhere
+in one interval.
+
+## FINAL U2/U3: all cyclic two-state monadic upper bounds
+
+**PROVED, superseding the open conclusion and the occurrence
+hypothesis in the exploratory notes above.** Let the sole unary
+permutation terminal \(a\) act by a permutation of order
+\(r\in\{1,2\}\), and suppose that every other positive-arity
+terminal has a constant interpretation, possibly of either
+colour. Nullary terminals may have either value. For any fixed
+observer and fixed rule-arity bound, every canonically
+substitutable monadic grammar has polynomial representative
+thickness in its presentation size, ordinary thickness, and
+maximum rule cost. In particular the required polynomial-size
+characteristic samples and semantic locking sequences exist
+for the reconstruction operator and text learner, respectively.
+This is the full cyclic upper side of T2, not the still separate
+noncyclic lower classification. It does not invoke the unpublished
+02-v3 theorem as a black box; it adapts that work's explicitly
+credited permutation counting strategy.
+
+Use the normalized grammar and monadic splice count above.
+The temporary normalization may increase the fixed rule-arity bound
+for this proof, but it preserves each original nonterminal language
+and is not used as a presentation in the final learning theorem.
+Let \(N\) be its number of productive reachable nonterminals,
+\(T\ge1\) their ordinary thickness bound, and \(B_{\rm ar}\ge2\)
+the fixed normalized maximum rule arity. Every rank-one object
+is either the power \(a^j\) or is reset: the first frame on
+its hole path not labelled by the unary \(a\) has a constant
+map, since it necessarily has positive arity. The map of
+a reset is the value of that first reset preceded by the
+permutation action of the initial \(a\)-run. In particular
+a power \(a^p\) with \(r\mid p\) neither changes a reset
+colour on the left nor alters a reset on the right.
+As before, \(\sim\) is full sort-1 distribution equality;
+it is a congruence for composition. Same-type left or right
+cancellation is valid whenever the common outer distribution
+is nonempty. This follows by turning one such accepted pair
+of compositions into an actual shared application of the
+inner operands, exactly as proved in the one-colour case.
+
+### Choosing the inner subtree and the external seed
+
+For a reachable identity or negation typed pair, take a shortest
+pure yield \(a^n\) of the required residue modulo \(r\); among
+derivations of that size use a smallest derivation tree.
+If the empty word is an eligible yield we are done.
+All of this derivation is pure because terminals are not deleted.
+Its path length is at most \(rN\): a repeated pair
+(nonterminal, pure exponent modulo \(r\)) would allow replacement
+of the upper derivation by the lower one, retaining the type and
+decreasing size or node count. Two occurrences of the same pair
+have the same pure length, since otherwise substituting the
+shorter for the longer again contradicts minimality.
+
+Use the threshold \(T\) for heavy nodes and take their minimal
+ones as seeds. Call a heavy node **exceptional** if its label
+has any pure yield of size at most \(T\). At each exceptional
+node such a short pure yield necessarily has the *other* parity
+when \(r=2\): a short same-type replacement would contradict
+the chosen root size. For \(r=1\) there are no exceptional
+nodes. For \(r=2\) any two incomparable exceptional nodes
+could both be shortened by their opposite-parity yields,
+preserving the root parity while strictly decreasing length.
+Hence all exceptional nodes lie on a single root path.
+At any other heavy node an ordinary least yield of size at
+most \(T\) must be reset.
+
+Colour every seed by the triple (nonterminal label, its pure
+length modulo \(r\), its absolute left endpoint modulo \(r\)).
+There are at most \(r^2N\) such colours. Mark the first seed
+of each colour in left-to-right order. Remove the paths to
+all those marked seed roots and the path to the deepest
+exceptional node, if any. There are \(O(N^2)\) removed
+derivation nodes, since the depth bound is \(rN\), and there are
+\(O(B_{\rm ar}N^2)\) remaining components, each a full derivation
+subtree. Each removed node owns at most one terminal.
+Choose a component \(B\) of largest pure length \(n_B\) if
+one exists. Then \(n\le O(B_{\rm ar}N^2)(n_B+1)\); if there
+are no components, \(n=O(N^2)\). No heavy node in \(B\) is
+exceptional and no seed in it is a first occurrence of its
+colour, since the physical yield of any subtree is one
+contiguous interval of the original pure chain.
+
+Put \(H=(r^2N)(rN+2)T+T\). If \(n_B\le H\), its
+length is already polynomial. A subtree with \(q\ge1\)
+seeds has length at most \(q(rN+2)T\), and a subtree
+with none is light. Otherwise follow children of maximum
+pure length starting at \(B\), and take the **last** node
+\(X_{i^*}\) of length greater than \(H\). Both children
+have length at most \(H\), so its length is at most
+\(2H+1=O(N^2T)\). Its length \(>H\) forces at least
+\(r^2N+1\) seeds. Among the first \(r^2N+1\) of these
+choose two of the same colour. Let the earlier of those
+two be the **inner seed**, their separation \(D_0\), and
+their common pure width \(m\). Then \(r\mid D_0\),
+\(D_0\ge m\), and \(D_0=O(N^2T)\), since consecutive
+seeds are separated by at most \(2(rN+1)T\).
+There is a third seed of this colour which is the first
+occurrence in the original derivation; it lies strictly
+before \(B\). Call it the **external seed** and let its
+distance from the inner seed be \(E\). We have \(r\mid E\),
+\(E\ge m\), and \(E\le n\), but it need not be short.
+All three seeds have the same label and same local
+type, hence the same pure width and the same available
+short reset yield \(\omega\), by the non-exceptional
+condition at the inner seed.
+
+### Short commutation step, guarded codes and nonempty support
+
+Put \(g=D_0-m\). Comparing the two single replacements at
+the inner pair in the original pure derivation, and then the
+double replacement with the earlier-only replacement, gives
+\[
+ \omega a^{D_0}\sim a^{D_0}\omega,\qquad
+ \omega a^g\omega\sim\omega a^{D_0}.
+\]
+These are the seed equations already derived above: equal
+start residues ensure that both single replacements act by
+the same global reset colour, and the double replacement has
+the earlier one's colour. After stripping equal pure fringes,
+the compared reset subobjects still have equal maps. They
+have nonempty distribution because the corresponding full
+derivations are accepted in a reaching application.
+The external seed and inner seed similarly give
+\(\omega a^E\sim a^E\omega\) with nonempty distribution
+(where this second commutation may have enormous exponent).
+
+Let \(d=\gcd(D_0,E)\); then \(r\mid d\) and \(d\le D_0\).
+Euclidean subtraction proves \(\omega a^d\sim a^d\omega\)
+with nonempty support. In detail, if \(0<p<q\) are supported
+commutation exponents divisible by \(r\), then
+\[
+ a^p(\omega a^{q-p})\sim\omega a^q
+ \sim a^q\omega=a^p(a^{q-p}\omega).
+\]
+The outer distribution is nonempty by the \(q\) relation
+and the two stripped objects have the same constant map
+since \(r\mid(q-p)\). Cancel \(a^p\) using one actual
+accepting application; it also proves nonempty support of
+the difference relation. This proves the gcd assertion.
+With \(z_0=\omega a^g\), we therefore have
+\[
+ z_0a^d\sim a^d z_0,\qquad z_0^2\sim a^{D_0}z_0,
+ \qquad \operatorname{Dist}_L(z_0)\ne\varnothing .
+\]
+There is no requirement that the exponent in the square
+identity equal the shorter commutation step \(d\).
+
+For each \(X_i\) from \(X_0=B\) down the heavier path
+to \(X_{i^*}\), let \(n_i\) be its pure length, and let
+\(L_i,R_i\) be the pure lengths around the inner seed within
+it. Thus \(n_i=L_i+m+R_i\). Let \(\omega_i\) be a short reset
+yield of its label (it is heavy and non-exceptional), and
+put \(F_i=E-m-L_i\ge0\) for the distance from the end of the
+external seed to the start of \(X_i\). In the pure derivation,
+replace the external seed by \(\omega\), and replace \(X_i\)
+either by \(\omega_i\) or by its yield
+\(a^{L_i}\omega a^{R_i}\). Both factors from the external
+seed through \(X_i\) have the *same first reset* \(\omega\)
+and share an actual accepting application in the original
+tree language. Hence
+\[
+       \omega a^{F_i}\omega_i
+        \ \sim\ \omega a^{E-m}\omega a^{R_i}.             \tag{G}
+\]
+This equality is supported regardless of the colour of
+\(\omega_i\); no unequal-type cancellation is invoked.
+
+Choose \(p_i\ge0\) least so that \(F_i+p_i d\ge g\), and
+write \(F_i+p_i d-g=k_i d+s'_i\) with \(0\le s'_i<d\).
+After prefixing (G) by \(a^{p_i d}\) and commuting \(d\)-blocks
+across \(\omega\), its two sides are equivalent to
+\[
+ a^{k_i d} z_0 a^{s'_i}\omega_i
+ \quad\hbox{and}\quad
+ a^{p_i d+E-D_0} z_0\omega a^{R_i}.
+\]
+Here \(p_i d+E-D_0-k_i d=L_i+s'_i\) is a nonnegative
+multiple of \(d\). If \(p_i>0\), minimal padding gives
+\(k_i=0\), so no support is needed for a cancellation.
+If \(k_i>0\), then \(p_i=0\), and the equivalence is
+nonempty by (G); cancel the shared \(a^{k_i d}\), as
+the stripped guard objects have the same map (their
+prefix difference is a multiple of \(r\)). Thus always
+\[
+ z_0a^{s'_i}\omega_i
+       \sim a^{L_i+s'_i} z_0\omega a^{R_i}.
+\]
+Choose the least \(s_i\ge0\) with \(R_i+s_i\ge g\) and
+\(R_i+s_i\equiv g\pmod d\). Then \(s_i<g+d\)
+(or \(s_i=0\) in the immediate match). Append \(a^{s_i}\)
+and use the square/commutation identities. This yields
+\[
+ z_0 z_i\sim a^{v_i}z_0,\qquad
+ z_i=a^{s'_i}\omega_i a^{s_i},\qquad v_i=n_i+s_i+s'_i .
+\]
+Indeed the exponent is
+\((L_i+s_i')+(R_i+s_i-g)+D_0=v_i\), a multiple of \(d\).
+Every such code still contains a reset, has expanded size
+\(O(T+D_0)\), and \(n_i\le v_i<n_i+3D_0\).
+Products of selected codes and \(d\)-multiple pure blocks
+satisfy \(z_0P\sim a^{\operatorname{val}(P)}z_0\) by simple
+induction, keeping the common guard at the front. This is
+why no cross-colour shortcut cancellation is needed.
+
+### Reference value, greedy filler and conclusion
+
+A cheap reaching application \(K[\,\Box\,[t]]\) for the
+physical interval from the start of the external seed to
+the end of \(B\) is constructed as follows. In the pure
+derivation retain the paths to those two disjoint derivation
+nodes; they have length at most \(rN\) each. For siblings
+lying strictly before or after that interval, use ordinary
+short yields. Siblings lying between the two selected nodes
+are kept pure as in the chosen derivation: their length can
+be enormous, but it is exclusively the middle gap \(F_0\),
+not part of \(K,t\). The two paths, and a short productive
+reaching path from the start to the original nonterminal,
+give outside frame/ground pieces of total size
+\(O(B_{\rm ar}N(1+T))\). To justify the partition, each
+sibling's yield in a pure composition occupies a single
+interval disjoint from the two distinguished subtrees.
+Such an interval lies wholly before them, wholly between
+them, or wholly after them. A rank-one sibling filled
+by its ordinary short yield may have side branches, but
+still composes along the same hole and its terminals stay
+in its designated outside piece. This construction makes
+no assumption about the type of either outer piece.
+
+The exterior described above accepts the original pure yield
+of \(B\) when just the external seed is replaced by its
+short reset \(\omega\). In that particular datum the interval
+is \(\omega a^{F_0+n_B}\). If \(F_0+n_B<g+d\), then
+\(n_B<O(D_0)\) and we are done. Otherwise set
+\[
+ H=F_0+n_B-g,\qquad V_*=d\lfloor H/d\rfloor .
+\]
+The datum has the factor \(z_0 a^H\). Move the \(d\)-blocks
+across \(z_0\) and absorb the residual exponent \(<d\)
+into the fixed plug, obtaining a short application \(K_*,t_*\)
+which accepts \(a^{V_*}z_0\). The inequalities
+\[
+ n_B-g-d<V_*\le n+n_B,\qquad
+ n=O(B_{\rm ar}N^2)(n_B+1)
+\]
+show that the possible enormous gap enters only as a
+numerical value \(V_*\), at most a polynomial factor larger
+than the top code value \(v_0\ge n_B\). It is not explicitly
+emitted in the permutation count.
+
+Let \(D_{\rm per}\) be the least positive period of \(z_0\)
+among multiples of \(d\), or infinity. The supported
+same-type cancellation argument gives precisely the multiples
+of \(D_{\rm per}\) as periods among those exponents, and in
+the fixed application membership of \(a^p z_0\) for
+\(d\mid p\) is exactly congruence to \(V_*\) modulo
+\(D_{\rm per}\). If finite, \(D_{\rm per}\) is a global
+pure distributional period: an application accepting \(z_0\)
+also accepts exponents \(D_{\rm per},2D_{\rm per}\), giving
+a shared application for \(a,a^{D_{\rm per}+1}\).
+These have the same permutation map because \(r\mid d\).
+Congruence gives a representative of every positive exponent
+of the same type of length at most \(D_{\rm per}\).
+
+Use \(\lambda=\min(V_*,D_{\rm per},v_0)\) and select
+superincreasing path values of total less than \(\lambda\)
+as above. The recurrence here is
+\(v_i\le2v_{i+1}+3D_0\), so the same proof gives
+\(\lambda\le3^M(v_{i^*}+3D_0)\). Choose greedily the largest
+previous index with value exceeding the current sum.
+Such an index always exists while the sum is below
+\(\lambda\), because \(v_0\ge\lambda\). The next value
+is at most twice that sum plus \(3D_0\), which proves
+the growth estimate. Empty or bounded \(M\) is harmless.
+For large \(M\), the remainder
+\(R=V_*-\sum w_j>0\) is divisible by \(d\). In forward
+path order output \(\lfloor R/v_i\rfloor\) copies of
+\(z_i\), then replace \(R\) by its modulus. The first
+quotient is at most \((n+n_B)/v_0=O(B_{\rm ar}N^2)\),
+since \(n_B\ge1\). At later indices \(R<v_{i-1}\le
+2v_i+3D_0\) and \(v_i\ge d\ge1\); each quotient is at
+most \(2+3D_0\). The last remainder \(<v_{i^*}\) is an
+explicit short pure block of length divisible by \(d\).
+This fills the value with polynomial expanded size in
+\(N,T,B_{\rm ar}\) even when the original gap is enormous.
+The case \(n_B\) small already gives \(n\) polynomial and
+needs neither codes nor division.
+
+Permute the selected codes inside the fixed application
+after the guard \(z_0\), retaining the short filler and
+ground plug. The guarded value identity and congruence
+condition give acceptance of every permutation. The
+monadic splice count proved above applies unchanged:
+the common guard is merely an extra fixed frame piece,
+the slot contribution is still a subtree minus at most
+one ground plug, and all subset sums lie below
+\(D_{\rm per}\). It yields
+\(M=O_{B_{\rm ar}}(\log(N+T+2))\), hence \(\lambda\)
+is polynomial. If this minimum is \(D_{\rm per}\), the
+global pure period gives the promised short representative.
+Otherwise both \(V_*\) and \(v_0\) are at least
+\(n_B-O(D_0)\), so \(n_B\), and therefore the shortest
+pure length \(n\), are polynomial. This completes the pure
+step for each reachable parity/identity pair. Empty identity
+representatives were treated at the outset.
+
+The earlier all-types reduction now applies with no
+unproved hypotheses. A required constant-map context is
+reached along its first-reset path after shortening repeated
+typed nodes; before that reset use the just-proved short
+pure representatives and thereafter use ordinary least
+yields in ignored slots. Ground pairs follow the unique
+influential ground child (when one exists), shortening
+repeated typed nodes and inserting the context reps. All
+rewrites are either actual derivations of the same type,
+hence of the same distribution at a reachable pair, or
+substitutions of equal-distribution representatives with
+the same type. This yields a polynomial
+\(\tau_{\rm rep}\) for every presentation in the stated class.
+The characteristic-size theorem and the text-learner
+locking-sequence construction from Paper 11 then give the
+upper side in total expanded nodes, with no claim on all
+learners' locks or on raw typed thickness. The LG side was
+already known independently.
