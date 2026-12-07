@@ -147,3 +147,16 @@ linearity and profile conditions, with exact operand values at each index.
 This completes the automatic source-to-marker step on that interface;
 the full chart/cover instantiation and polynomial time analysis for
 Proposition 4.2 are not claimed.
+
+
+### Executable fragment cover for semantically presented grammars
+
+The recursive pruning relation is transitive even when a fragment
+chooses a new root. Each operand of an independently well-formed source
+application is a fragment of its expanded result. Consequently, the
+finite recursive fragment cover, filtered by sort, is closed under
+successful applications of any grammar satisfying the stated
+source-readiness interface. The exact membership chart runs on this
+cover. The address enumerator is proved sound for the same relation.
+The finite recursive cover is not the polynomial address implementation;
+its filter may run after exponentially many raw choices.

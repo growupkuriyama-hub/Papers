@@ -105,3 +105,9 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.inline_uses_env
 #print axioms P11.GroundTrees.MarkerDecoder.RankedOp.searchNormalized_spec
 #print axioms P11.GroundTrees.MarkerDecoder.RankedOp.source_application_recovered
+#print axioms P11.GroundTrees.Fragment.trans
+#print axioms P11.GroundTrees.MarkerDecoder.operand_fragment
+#print axioms P11.GroundTrees.fragmentChoices_exact
+#print axioms P11.GroundTrees.MarkerDecoder.RankedOp.input_fragment
+#print axioms P11.GroundTrees.MarkerDecoder.GrammarSources.compile_source_grammar
+#print axioms P11.GroundTrees.contextCover_fragment
