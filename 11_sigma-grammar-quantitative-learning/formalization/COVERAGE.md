@@ -12,7 +12,7 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 | Definition 3.3 | def:operator | MODELLED — `P11.Candidates.reconstruct` |
 | Proposition 3.4 | prop:sound | CHECKED — `P11.reconstruction_sound_mono` |
 | Theorem 3.5 | thm:charsample | CHECKED — `P11.Grammar.characteristic_bound_original` |
-| Proposition 3.6 | prop:text-learner | NOT CHECKED |
+| Proposition 3.6 | prop:text-learner | CHECKED FROM EXECUTABLE COVERS — `P11.CoverFamily.ExecutableCovers.textLearner` |
 | Lemma 3.7 | lem:output-fibre | CHECKED — `P11.output_fibre_exclusion` |
 | Proposition 4.1 | prop:lift-minimal | NOT CHECKED |
 | Lemma 4.2 | lem:pattern | NOT CHECKED |
@@ -39,7 +39,17 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 | Proposition 8.1 | prop:compressed-evidence | NOT CHECKED |
 | Corollary 8.2 | cor:explicit-output | NOT CHECKED |
 
-Next: Proposition 3.6 (effective membership via saturation and the locking-size upper bound).
+The Proposition 3.6 checkpoint matches the TCS text at main `2346dacee03d51e5aa6a286caf0c1a7708fbf16b`.
+It proves the learner, exact grammatical membership via finite saturation, syntactic convergence, and the weighted locking bound with executable finite charts supplied uniformly. Chart generation, including decidable equality for the finite reconstruction quotient, is kept as an explicit interface, not a membership oracle. No polynomial-time bound is credited.
+The compiler now constructs the finite charts given finite grammar lists and a
+downward-closed cover, not an enumeration of covered rule applications.
+For ground ordered trees the cover itself is computed from the query.
+Equality of observer types and finite listed contexts decide elementary edges;
+saturation decides equality of the actual quotient nonterminals. The reconstructed
+rules, initial classes and charts are then compiled from the executable covers.
+The candidate tuple bound `q ^ m` is checked, but no polynomial time claim is made.
+Next: implement and prove the concrete cut/plug cover for context-valued objects
+and account for the full running time (current Proposition 4.2).
 The auxiliary cardinal estimate on all possible lifts before pruning, and the effective
 enumeration statements for concrete signatures, are not claimed here. Native-code
 substitutability at unbounded levels still requires an exact tree/address model.

@@ -11,6 +11,9 @@ From this directory with Elan and the pinned Lean toolchain:
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean Smoke.lean
+lake env lean TreeSmoke.lean
+lake env lean ReconstructSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -37,6 +40,38 @@ lake env lean Audit.lean
   The nullary arity case uses a separate bound on representative sizes.
   The finite decomposition coverage and additivity requirements are
   explicit input hypotheses, just as in the paper.
+- `P11/TextLearner.lean`: Proposition 3.6’s prefix learner, syntactic
+  convergence, and factor-two locking size given a correct Boolean
+  membership interface. Complete covers provably preserve all observations.
+  `P11/Saturation.lean` implements finite closure with a cardinality fuel
+  and proves it sound and complete, including for cyclic rule systems.
+  `P11/GrammarChart.lean` compiles chart rules from genuine typed applications
+  and connects that closure to grammar derivations and the learner.
+  This checkpoint uses explicit finite-chart data (executable cell equality,
+  rule application enumeration and query-cover completeness); derivation
+  of those data for the concrete tree signature and the time bound are open.
+  The next modules supply more of this data:
+  - `P11/CompileChart.lean` enumerates all covered rule applications
+    and initial cells from a finite grammar and a downward-closed value cover.
+    It uses executable dependent tuple enumeration, including the nullary tuple.
+  - `P11/TreeChart.lean` constructs that cover directly from the query
+    for single-sort ground tree operations placing each input at a subtree.
+    This includes ordinary ranked tree grammars, without a bound on terminal arity.
+  - `P11/FiniteQuotient.lean` decides equality in the reconstruction
+    quotient by computing the reflexive, symmetric, transitive closure of
+    its finite decidable edge relation.
+  - `P11/CompileReconstruction.lean` constructs the quotient grammar and
+    chart inputs from executable lists of candidate operands, contexts and
+    operations and a downward-closed query cover, and connects them to
+    Proposition 3.6 without an assumed membership oracle.
+  - `Smoke.lean`, `TreeSmoke.lean`, and `ReconstructSmoke.lean` verify
+    saturation, repeat updates, quotient reachability, concrete tree acceptance,
+    and the compiled machine on a concrete nullary reconstruction.
+  - The tuple counter bounds the number of pre-filter tuples by
+    `q ^ m` at arity `m` when each input has at most `q` candidates.
+  - Context-valued operands of positive parameter rank still require a
+    concrete enumeration of cuts and plugs. A polynomial running-time proof
+    is separate from termination and soundness.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.
