@@ -11,7 +11,7 @@ Checked: three proof-bearing statements (Lemma 3.2, Proposition 3.4 and Lemma 3.
 | Lemma 3.2 | lem:distcong | CHECKED — `P11.distribution_congruence` |
 | Definition 3.3 | def:operator | MODELLED — `P11.Candidates.reconstruct` |
 | Proposition 3.4 | prop:sound | CHECKED — `P11.reconstruction_sound_mono` |
-| Theorem 3.5 | thm:charsample | PARTIAL — `P11.Witnesses.exact_on_target` assumes the witnessing sample; existence, path-length bound and size bound remain |
+| Theorem 3.5 | thm:charsample | QUANTITATIVE CORE CHECKED — `P11.characteristic_bound` constructs and bounds the sample for a productive reachable coherent grammar. Automated construction of that pruned grammar from the original remains. |
 | Proposition 3.6 | prop:text-learner | NOT CHECKED |
 | Lemma 3.7 | lem:output-fibre | CHECKED — `P11.output_fibre_exclusion` |
 | Proposition 4.1 | prop:lift-minimal | NOT CHECKED |
