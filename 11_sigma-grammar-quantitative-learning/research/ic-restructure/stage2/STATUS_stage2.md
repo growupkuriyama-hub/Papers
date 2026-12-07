@@ -31,3 +31,17 @@
   proofs/xor_reset.md, proofs/xor_padding.md, and experiments/.
 - Remaining: two-leaf AND/OR, nonaffine framed minors, and affine
   reset available only as a branching frame, among others.
+
+## Step 3 adversarial checkpoint
+- CHECKED-FINITE: three cyclic searches completed. 392 unary schemes
+  that passed both sorts at n=2 failed at n=3; no pass among 4,188
+  constant-binary two-fibre cases at n=2; 181 alternating-role
+  successes at n=2 all failed at n=3. Regenerate from
+  experiments/cyclic/README.md. Not an asymptotic claim.
+- PROVED: distinct same-type pure powers cannot share an accepting
+  environment in a finite target (would pump). REFUTED as a lower
+  witness: the specified uniform padded unary scheme with bracket
+  reset fails by level four, with an exact certificate; checked on
+  648 settings. This does not refute the cyclic upper bound.
+- Theory in progress: exact reduction for U1; branching one-colour
+  case is being reviewed. U2 remains open.
