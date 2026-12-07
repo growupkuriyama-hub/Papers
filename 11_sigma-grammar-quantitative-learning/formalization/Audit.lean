@@ -44,3 +44,10 @@ import P11
 #print axioms P11.CoverFamily.ExecutableCovers.cellEq
 #print axioms P11.CoverFamily.ExecutableCovers.textLearner
 #print axioms P11.Grammar.FinitePresentation.tuples_count_le
+#print axioms P11.GroundTrees.positions_spec
+#print axioms P11.GroundTrees.at_replace_separate
+#print axioms P11.GroundTrees.separated_cuts_succeed
+#print axioms P11.GroundTrees.mem_contextCover
+#print axioms P11.GroundTrees.contextCover_count
+#print axioms P11.GroundTrees.OneHole.split_spec
+#print axioms P11.GroundTrees.OneHole.recovered_in_cover

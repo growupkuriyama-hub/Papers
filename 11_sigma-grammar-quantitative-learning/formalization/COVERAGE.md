@@ -53,3 +53,12 @@ and account for the full running time (current Proposition 4.2).
 The auxiliary cardinal estimate on all possible lifts before pruning, and the effective
 enumeration statements for concrete signatures, are not claimed here. Native-code
 substitutability at unbounded levels still requires an exact tree/address model.
+
+## Proposition 4.2 partial checkpoint (TCS main after PR #252)
+
+`P11/TreeCuts.lean` verifies the rooted address/mark candidate enumeration,
+its `n*(n*k+1)^k` count bound, and the one-hole split/plug inverse
+(including the identity context). Multi-hole antichain cuts are proved
+to succeed and place all prescribed distinct parameters. The list is a
+raw syntactic cover, not yet typed operation enumeration or a full
+polynomial-time bound for the learner.
