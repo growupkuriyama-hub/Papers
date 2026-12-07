@@ -14,6 +14,7 @@ lake env lean Audit.lean
 lake env lean Smoke.lean
 lake env lean TreeSmoke.lean
 lake env lean ReconstructSmoke.lean
+lake env lean CutSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -69,9 +70,24 @@ lake env lean ReconstructSmoke.lean
     and the compiled machine on a concrete nullary reconstruction.
   - The tuple counter bounds the number of pre-filter tuples by
     `q ^ m` at arity `m` when each input has at most `q` candidates.
-  - Context-valued operands of positive parameter rank still require a
-    concrete enumeration of cuts and plugs. A polynomial running-time proof
-    is separate from termination and soundness.
+  - `P11/TreeCuts.lean` enumerates rooted cuts with up to k pairwise
+    incomparable addresses and distinct hole labels on ordered trees. It
+    proves completeness for the specified address/mark description, that
+    separated cuts succeed and preserve the chosen hole positions, an
+    exact one-hole split/plug inverse, and a bound of `n*(n*k+1)^k` on
+    the raw candidate count for n node occurrences. Membership in the
+    list alone does not certify a well-typed template. A separate filter
+    checks that exactly the labels 0 through j-1 occur, once each, for
+    rank j; terminal arities are not checked by this filter.
+  - `P11/TreeMarkers.lean` enumerates and counts ordered entry/exit
+    marker allocations on the original node-occurrence edges, including
+    the stem and multiple markers at a single address. For m marker
+    occurrences on n edges the raw list has `m! * n^m` entries; m is at
+    most `b*(k+1)` for b operands of rank at most k. Enumeration does not
+    determine whether an allocation decodes to a valid operation.
+  - This is not yet the full concrete cover for positive-parameter
+    reconstruction: closure under concrete typed templates, operation
+    decoding, and full polynomial running-time accounting remain open.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.

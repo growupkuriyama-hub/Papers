@@ -15,3 +15,5 @@ import P11.CompileChart
 import P11.TreeChart
 import P11.FiniteQuotient
 import P11.CompileReconstruction
+import P11.TreeCuts
+import P11.TreeMarkers
