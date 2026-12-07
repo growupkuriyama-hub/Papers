@@ -10,3 +10,7 @@ import P11
 #print axioms P11.characteristic_exclusion
 #print axioms P11.semantic_lock_exclusion
 #print axioms P11.output_fibre_exclusion
+#print axioms P11.Candidates.reconstruct_finite
+#print axioms P11.Candidates.reconstruct_uses
+#print axioms P11.reconstruction_sound_mono
+#print axioms P11.Witnesses.exact_on_target

@@ -24,6 +24,11 @@ lake env lean Audit.lean
   Typed refinement uses all typed pairs (including unproductive pairs);
   this yields the same language. It does not prove the productive/reachable
   pruning and quantitative counting needed elsewhere in the paper.
+- `P11/Reconstruction.lean`: the actual equivalence quotient of available
+  objects, finite rules and initial classes, soundness by distribution
+  congruence and monotonicity by a map of quotient classes (Proposition 3.4).
+- `P11/Witnesses.lean`: the simulation and exactness part of Theorem 3.5
+  given the prescribed witnesses; witness construction and bounds remain.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.
