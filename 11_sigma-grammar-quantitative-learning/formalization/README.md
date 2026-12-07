@@ -37,6 +37,10 @@ lake env lean Audit.lean
   The nullary arity case uses a separate bound on representative sizes.
   The finite decomposition coverage and additivity requirements are
   explicit input hypotheses, just as in the paper.
+- `P11/TextLearner.lean`: Proposition 3.6’s prefix learner, syntactic
+  convergence, and factor-two locking size given a correct Boolean
+  membership interface. Complete covers provably preserve all observations.
+  The finite-chart implementation of that interface is tracked separately.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.

@@ -12,7 +12,7 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 | Definition 3.3 | def:operator | MODELLED — `P11.Candidates.reconstruct` |
 | Proposition 3.4 | prop:sound | CHECKED — `P11.reconstruction_sound_mono` |
 | Theorem 3.5 | thm:charsample | CHECKED — `P11.Grammar.characteristic_bound_original` |
-| Proposition 3.6 | prop:text-learner | NOT CHECKED |
+| Proposition 3.6 | prop:text-learner | PARTIAL — state machine, TxtEx and locking size checked assuming correct membership |
 | Lemma 3.7 | lem:output-fibre | CHECKED — `P11.output_fibre_exclusion` |
 | Proposition 4.1 | prop:lift-minimal | NOT CHECKED |
 | Lemma 4.2 | lem:pattern | NOT CHECKED |
@@ -39,7 +39,8 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 | Proposition 8.1 | prop:compressed-evidence | NOT CHECKED |
 | Corollary 8.2 | cor:explicit-output | NOT CHECKED |
 
-Next: Proposition 3.6 (effective membership via saturation and the locking-size upper bound).
+Next for Proposition 3.6: connect executable finite chart saturation to the reconstructed grammars.
+The control-flow and weighted locking bound are already checked in `P11/TextLearner.lean`.
 The auxiliary cardinal estimate on all possible lifts before pruning, and the effective
 enumeration statements for concrete signatures, are not claimed here. Native-code
 substitutability at unbounded levels still requires an exact tree/address model.

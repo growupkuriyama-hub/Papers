@@ -8,3 +8,5 @@ import P11.Characteristic
 import P11.SampleSize
 import P11.CharacteristicBound
 import P11.Pruning
+import P11.TextLearner
+import P11.Saturation

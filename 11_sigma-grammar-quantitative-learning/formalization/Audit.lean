@@ -24,3 +24,9 @@ import P11
 #print axioms P11.Grammar.ready_reachable
 #print axioms P11.representativeThickness_le_derivationCap
 #print axioms P11.Grammar.characteristic_bound_original
+#print axioms P11.TextLearner.Machine.txtEx
+#print axioms P11.TextLearner.Machine.locking_bound
+#print axioms P11.CoverFamily.sample_covered
+#print axioms P11.CoverFamily.textLearner_of_membership
+#print axioms P11.Saturation.chart_spec
+#print axioms P11.Saturation.accepts_spec
