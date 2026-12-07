@@ -17,3 +17,11 @@ private def always : TextLearner.Machine Nat :=
 example : always.hyp [1, 2] = ∅ := by decide
 example : always.hyp [1, 2, 1] = {1, 2} := by decide
 example : always.hyp [1, 2, 1, 3, 3] = {1, 2} := by decide
+
+private def adjacent (a b : Fin 4) : Prop := a.val + 1 = b.val ∧ b.val < 3
+private instance : DecidableRel adjacent := fun a b => by unfold adjacent; infer_instance
+
+-- The edges are directed; equivalence also uses symmetry and transitivity.
+example : P11.FiniteQuotient.connected Finset.univ adjacent 2 0 = true := by decide
+example : P11.FiniteQuotient.connected Finset.univ adjacent 0 3 = false := by decide
+example : P11.FiniteQuotient.connected Finset.univ adjacent 3 3 = true := by decide

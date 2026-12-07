@@ -11,3 +11,6 @@ import P11.Pruning
 import P11.TextLearner
 import P11.Saturation
 import P11.GrammarChart
+import P11.CompileChart
+import P11.TreeChart
+import P11.FiniteQuotient

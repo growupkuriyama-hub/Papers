@@ -12,6 +12,7 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 lake env lean Smoke.lean
+lake env lean TreeSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -48,7 +49,21 @@ lake env lean Smoke.lean
   This checkpoint uses explicit finite-chart data (executable cell equality,
   rule application enumeration and query-cover completeness); derivation
   of those data for the concrete tree signature and the time bound are open.
-  Five executable regression examples are in `Smoke.lean`.
+  The next modules supply more of this data:
+  - `P11/CompileChart.lean` enumerates all covered rule applications
+    and initial cells from a finite grammar and a downward-closed value cover.
+    It uses executable dependent tuple enumeration, including the nullary tuple.
+  - `P11/TreeChart.lean` constructs that cover directly from the query
+    for single-sort ground tree operations placing each input at a subtree.
+    This includes ordinary ranked tree grammars, without a bound on terminal arity.
+  - `P11/FiniteQuotient.lean` decides equality in the reconstruction
+    quotient by computing the reflexive, symmetric, transitive closure of
+    its finite decidable edge relation.
+  - `Smoke.lean` and `TreeSmoke.lean` verify saturation, the repeat
+    update, quotient reachability, and acceptance/rejection of concrete trees.
+  - Context-valued operands of positive parameter rank still require a
+    concrete enumeration of cuts and plugs. A polynomial running-time proof
+    is separate from termination and soundness.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.

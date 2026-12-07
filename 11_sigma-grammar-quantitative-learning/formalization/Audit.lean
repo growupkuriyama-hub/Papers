@@ -34,3 +34,8 @@ import P11
 #print axioms P11.Grammar.ChartInput.chart_complete
 #print axioms P11.Grammar.ChartInput.run_correct
 #print axioms P11.CoverFamily.FiniteCharts.textLearner
+#print axioms P11.Grammar.FinitePresentation.compile_correct
+#print axioms P11.GroundTrees.mem_subtrees
+#print axioms P11.GroundTrees.accepts_tree
+#print axioms P11.FiniteQuotient.connected_correct
+#print axioms P11.Candidates.decideNonterm

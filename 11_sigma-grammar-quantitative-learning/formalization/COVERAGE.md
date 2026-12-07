@@ -41,7 +41,13 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 
 The Proposition 3.6 checkpoint matches the TCS text at main `2346dacee03d51e5aa6a286caf0c1a7708fbf16b`.
 It proves the learner, exact grammatical membership via finite saturation, syntactic convergence, and the weighted locking bound with executable finite charts supplied uniformly. Chart generation, including decidable equality for the finite reconstruction quotient, is kept as an explicit interface, not a membership oracle. No polynomial-time bound is credited.
-Next: construct the finite charts and quotient equality for the concrete tree signature, then account for expanded-input update time (current Proposition 4.2).
+The compiler now constructs the finite charts given finite grammar lists and a
+downward-closed cover, not an enumeration of covered rule applications.
+For ground ordered trees the cover itself is computed from the query.
+Quotient equality is computed given finite candidate lists and decidable
+elementary edges. No positive-parameter concrete cut enumerator or polynomial
+time accounting is claimed. Next: finish the executable reconstruction inputs
+and the concrete cover for context-valued objects (current Proposition 4.2).
 The auxiliary cardinal estimate on all possible lifts before pruning, and the effective
 enumeration statements for concrete signatures, are not claimed here. Native-code
 substitutability at unbounded levels still requires an exact tree/address model.
