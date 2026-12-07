@@ -18,6 +18,7 @@ lake env lean CutSmoke.lean
 lake env lean MarkerSmoke.lean
 lake env lean MarkerCoverageSmoke.lean
 lake env lean SortedFactorsSmoke.lean
+lake env lean RankedPluginSmoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -114,6 +115,12 @@ lake env lean SortedFactorsSmoke.lean
     evaluation. `P11/RankedGrammarBridge.lean` connects encoded
     applications of a semantically presented operation to actual
     `TypedOp` and `Grammar.Derives` at bounded parameter sorts.
+    `P11/RankedRuleSearch.lean` filters the marker search for a known
+    operation and its exact input tuple; it compares ordinary detached
+    syntax, not the expanded result alone. `P11/RankedPlug.lean`
+    implements rank-one plugging as a total operation on the ranked
+    carriers. The smoke suite runs a two-sort grammar application all
+    the way from marker search to its kernel-checked derivation.
   - A uniform construction of the encoding and concrete chart closure
     for all legal source templates, and the full update-time bound,
     remain separate obligations.

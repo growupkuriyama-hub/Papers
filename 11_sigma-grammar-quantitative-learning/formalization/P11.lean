@@ -27,3 +27,5 @@ import P11.MarkerSearchBound
 import P11.MarkerFactors
 import P11.SortedMarkerFactors
 import P11.RankedGrammarBridge
+import P11.RankedPlug
+import P11.RankedRuleSearch
