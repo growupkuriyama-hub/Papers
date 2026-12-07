@@ -1,6 +1,6 @@
 # Statement coverage
 
-Checked: three proof-bearing statements (Lemma 3.2, Proposition 3.4 and Lemma 3.7). Definitions and examples are tracked separately.
+Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, Theorem 3.5). Definitions and examples are tracked separately.
 
 | Number | Manuscript label | Status |
 |---|---|---|
@@ -11,7 +11,7 @@ Checked: three proof-bearing statements (Lemma 3.2, Proposition 3.4 and Lemma 3.
 | Lemma 3.2 | lem:distcong | CHECKED — `P11.distribution_congruence` |
 | Definition 3.3 | def:operator | MODELLED — `P11.Candidates.reconstruct` |
 | Proposition 3.4 | prop:sound | CHECKED — `P11.reconstruction_sound_mono` |
-| Theorem 3.5 | thm:charsample | QUANTITATIVE CORE CHECKED — `P11.characteristic_bound` constructs and bounds the sample for a productive reachable coherent grammar. Automated construction of that pruned grammar from the original remains. |
+| Theorem 3.5 | thm:charsample | CHECKED — `P11.Grammar.characteristic_bound_original` |
 | Proposition 3.6 | prop:text-learner | NOT CHECKED |
 | Lemma 3.7 | lem:output-fibre | CHECKED — `P11.output_fibre_exclusion` |
 | Proposition 4.1 | prop:lift-minimal | NOT CHECKED |
@@ -39,4 +39,7 @@ Checked: three proof-bearing statements (Lemma 3.2, Proposition 3.4 and Lemma 3.
 | Proposition 8.1 | prop:compressed-evidence | NOT CHECKED |
 | Corollary 8.2 | cor:explicit-output | NOT CHECKED |
 
-Next: construct the witnesses in a reachable typed grammar, prove the length and size bounds, then formalize the locking upper bound. In parallel with the paper order, the native cut proof will need exact tree/context addresses and the bidirectional stack parser; finite cases are useful regression tests but cannot certify the all-level lemma.
+Next: Proposition 3.6 (effective membership via saturation and the locking-size upper bound).
+The auxiliary cardinal estimate on all possible lifts before pruning, and the effective
+enumeration statements for concrete signatures, are not claimed here. Native-code
+substitutability at unbounded levels still requires an exact tree/address model.

@@ -132,3 +132,106 @@ def refinementCoherent (G : Grammar h N obs) (F : Set (B obs)) : (G.refine F).Co
     rfl
 
 end P11.Grammar
+
+namespace P11.Grammar
+open scoped BigOperators
+universe u v w n
+variable {S : Type u} {O : S → Type v} {B : S → Type w}
+variable {h : (i : S) → O i → B i} {obs : S} {N : S → Type n}
+variable (G : Grammar h N obs)
+
+abbrev rawRefined := G.refine Set.univ
+abbrev productives := G.rawRefined.restrict G.rawRefined.Productive
+abbrev ReadyN := Keep G.productives.Reachable
+abbrev learningRefinement : Grammar h G.ReadyN obs :=
+  G.productives.restrict G.productives.Reachable
+
+theorem learningRefinement_lang : G.learningRefinement.lang = G.lang := by
+  rw [show G.learningRefinement.lang = G.productives.lang from reachable_lang,
+    show G.productives.lang = G.rawRefined.lang from productives_lang,
+    refine_lang]
+  simp
+
+theorem ready_rule_origin {q : Rule h G.ReadyN} (hq : q ∈ G.learningRefinement.rules) :
+    ∃ r ∈ G.rules, q.op = r.op := by
+  obtain ⟨r₁, hr₁, e₁⟩ := restrict_rule_origin hq
+  obtain ⟨r₂, hr₂, e₂⟩ := restrict_rule_origin hr₁
+  obtain ⟨r, hr, _, rfl⟩ := hr₂
+  exact ⟨r, hr, e₁.trans e₂⟩
+
+theorem ready_rules_finite [∀ i, Fintype (N i)] [∀ i, Fintype (B i)] (hg : G.rules.Finite) :
+    G.learningRefinement.rules.Finite := by
+  have hp : G.rawRefined.rules.Finite :=
+    (G.finite_refine hg (Set.toFinite G.initial) Set.univ).1
+  exact restrict_rules_finite (restrict_rules_finite hp)
+
+def readyCoherent : G.learningRefinement.Coherent :=
+  ((G.refinementCoherent Set.univ).restrict G.rawRefined.Productive).restrict
+    G.productives.Reachable
+
+theorem ready_productive (a : Sigma G.ReadyN) :
+    G.learningRefinement.Productive a := by
+  obtain ⟨x, dx⟩ := productive_restriction (G := G.rawRefined) ⟨a.1, a.2.val⟩
+  exact ⟨x, keep_derivation reach_keep_children dx a.2.property⟩
+
+theorem ready_reachable (a : Sigma G.ReadyN) : G.learningRefinement.Reachable a :=
+  reachable_restriction a
+
+noncomputable def readyActual (a : Sigma G.ReadyN) : O a.1 :=
+  Classical.choose (G.ready_productive a)
+
+theorem readyActual_derives (a : Sigma G.ReadyN) :
+    G.learningRefinement.Derives a.1 a.2 (G.readyActual a) :=
+  Classical.choose_spec (G.ready_productive a)
+
+noncomputable def readyFintype [Fintype S] [∀ i, Fintype (N i)] [∀ i, Fintype (B i)] :
+    Fintype (Sigma G.ReadyN) := by
+  classical
+  letI : ∀ i, Fintype (G.ReadyN i) := fun i => inferInstanceAs
+    (Fintype {x : {y : N i × B i // G.rawRefined.Productive ⟨i, y⟩} //
+      G.productives.Reachable ⟨i, x⟩})
+  infer_instance
+
+variable {ops : Set (TypedOp O B h)}
+
+theorem ready_uses (uses : G.Uses ops) : G.learningRefinement.Uses ops := by
+  intro q hq
+  obtain ⟨r, hr, e⟩ := G.ready_rule_origin hq
+  exact e.symm ▸ uses r hr
+
+/-- Establish the characteristic sample with both size bounds using the
+    actual productive/reachable typed refinement of the input grammar.
+    The manifest uses the exact rule count of that refinement. -/
+theorem characteristic_bound_original [Fintype S] [∀ i, Fintype (N i)] [∀ i, Fintype (B i)]
+    (F : CoverFamily ops obs) (Fh : F.Complete)
+    (uses : G.Uses ops) (hsub : (termModel ops obs).Substitutable G.lang)
+    (hg : G.rules.Finite) (A : AdditiveSize ops) {r C : Nat}
+    (hr : ∀ q ∈ G.rules, q.op.arity ≤ r) (hC : ∀ q ∈ G.rules, A.cost q.op ≤ C) :
+    letI := G.readyFintype
+    let nh := Fintype.card (Sigma G.ReadyN)
+    let rh := (G.ready_rules_finite hg).toFinset.card
+    let τ := representativeThickness (G.ready_uses uses) G.readyCoherent
+      G.readyActual G.readyActual_derives A
+    ∃ K : Finset (O obs),
+      CharSample (fun D => ((F.ofSample D).reconstruct D).lang) id G.lang K ∧
+      K.card ≤ nh + rh ∧
+      (∑ x ∈ K, A.size obs x) ≤ (nh + rh) * nh * (C + r * τ) := by
+  letI := G.readyFintype
+  have hsub' : (termModel ops obs).Substitutable G.learningRefinement.lang :=
+    G.learningRefinement_lang.symm ▸ hsub
+  have hr' : ∀ q ∈ G.learningRefinement.rules, q.op.arity ≤ r := by
+    intro q hq
+    obtain ⟨t, ht, he⟩ := G.ready_rule_origin hq
+    rw [he]
+    exact hr t ht
+  have hc' : ∀ q ∈ G.learningRefinement.rules, A.cost q.op ≤ C := by
+    intro q hq
+    obtain ⟨t, ht, he⟩ := G.ready_rule_origin hq
+    rw [he]
+    exact hC t ht
+  obtain ⟨K, hk, hc, hs⟩ := P11.characteristic_bound F Fh (G.ready_uses uses)
+    G.readyCoherent hsub' G.readyActual G.readyActual_derives G.ready_reachable
+    (G.ready_rules_finite hg) A hr' hc'
+  exact ⟨K, G.learningRefinement_lang ▸ hk, hc, hs⟩
+
+end P11.Grammar

@@ -133,3 +133,29 @@ theorem characteristic_bound (F : CoverFamily ops obs) (Fh : F.Complete)
         exact Nat.mul_le_mul_right _ (P.card_finData hg)
 
 end P11
+
+namespace P11
+universe u v w n
+variable {S : Type u} {O : S → Type v} {B : S → Type w}
+variable {h : (i : S) → O i → B i} {obs : S}
+variable {ops : Set (TypedOp O B h)} {N : S → Type n}
+variable {G : Grammar h N obs} [Fintype (Sigma N)]
+
+/-- Any uniform cap on the least localized derivation sizes at the
+    typed pairs is also a cap on their distributional representatives. -/
+theorem representativeThickness_le_derivationCap
+    (uses : G.Uses ops) (Q : G.Coherent) (hsub : (termModel ops obs).Substitutable G.lang)
+    (actual : (a : Sigma N) → O a.1) (ha : ∀ a, G.Derives a.1 a.2 (actual a))
+    (reachable : ∀ a, Nonempty (G.Trace a)) (A : AdditiveSize ops) {τ : Nat}
+    (cap : ∀ a : Sigma N, ∃ x, G.Derives a.1 a.2 x ∧ A.size a.1 x ≤ τ) :
+    representativeThickness uses Q actual ha A ≤ τ := by
+  classical
+  apply Finset.sup_le
+  intro a _
+  obtain ⟨x, dx, hx⟩ := cap a
+  obtain ⟨p⟩ := reachable a
+  refine (Nat.find_min' (reps_exist uses Q actual ha A a)
+    ⟨x, ⟨G.derives_generated uses dx, Q.derivation_type dx,
+      p.equal_distributions uses Q hsub actual ha dx⟩, rfl⟩).trans hx
+
+end P11

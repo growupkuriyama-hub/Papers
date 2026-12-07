@@ -28,14 +28,15 @@ lake env lean Audit.lean
   objects, finite rules and initial classes, soundness by distribution
   congruence and monotonicity by a map of quotient classes (Proposition 3.4).
 - `P11/Witnesses.lean`, `P11/Reach.lean`, `P11/Characteristic.lean`,
-  `P11/SampleSize.lean`, and `P11/CharacteristicBound.lean`: the semantic
-  and quantitative parts of Theorem 3.5 over the supplied productive,
-  reachable typed refinement. This includes selecting minimum
-  distributional representatives, producing observations, shortest-path
-  length at most the number of nonterminals minus one, both bounds on
-  the characteristic sample, and the nullary case. The remaining bridge
-  is the pruning construction that produces the specified refinement
-  from an arbitrary original grammar.
+  `P11/SampleSize.lean`, `P11/CharacteristicBound.lean`, and
+  `P11/Pruning.lean`: Theorem 3.5, end to end from the original finite
+  grammar. The proof builds the typed refinement, removes unproductive
+  and unreachable states, selects minimum distributional representatives,
+  constructs witnesses, and proves both bounds on the sample. Shortest
+  paths have length at most the number of nonterminals minus one.
+  The nullary arity case uses a separate bound on representative sizes.
+  The finite decomposition coverage and additivity requirements are
+  explicit input hypotheses, just as in the paper.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.
