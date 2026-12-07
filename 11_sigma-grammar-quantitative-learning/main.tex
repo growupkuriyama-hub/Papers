@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\usepackage{microtype}
+\usepackage{microtype,needspace}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem*{maintheorem}{Main Theorem}
@@ -83,7 +83,7 @@ thickness and maximum operation cost, with the observer and rank
 bounds fixed. The classes in the statement use canonical
 substitutability (Section~\ref{sec:learn}).
 
-\newpage
+\Needspace{5\baselineskip}
 \begin{maintheorem}
 \leavevmode
 \begin{enumerate}[label=(\roman*),leftmargin=*]
@@ -113,9 +113,7 @@ and its output-type restriction, but evidence for the former must
 include a tree excluded by the latter (Lemma~\ref{lem:output-fibre}).
 In the unary construction, type is used to admit the restricted
 competitor; in the native binary constructions it can also
-distinguish two possible cuts of the same tree. A conditional
-comparison at a fixed unary signature is given separately in
-Section~\ref{sec:unary-comparison}.
+distinguish two possible cuts of the same tree.
 
 \paragraph{What we inherit from distributional learning.}
 For strings the starting point is Clark and Eyraud's
@@ -194,36 +192,21 @@ record evaluations in a fixed finite tree algebra. Parallel
 multiple context-free grammars furnish another instance of the
 distributional approach \cite{ClarkYoshinaka2014}.
 
-Knuutila and Steinby \cite{KnuutilaSteinby1994} use quotients
-of tree recognizers for finite-sample inference. Our observer is
-supplied in advance; the question is how it limits the size of
-positive evidence for a grammar presentation.
-
-The pair-graph test uses reachability on ordered pairs of
-states. Fleischer and Jack \cite{FleischerJack} study
-recognition problems for generated transformation semigroups,
-including the group property. Here the condition is that
-\emph{each local monoid} is a group; the point is its link
-to the grammar and evidence bounds, not the graph-search
-algorithm itself.
-
-Kasprzik \cite[Section~3.1.3]{KasprzikCharacterizability} also
-measures tree samples by their total node count and discusses
-exponential examples relative to automaton size. Here the
-reference parameters include ordinary thickness, and the
-lower bounds concern positive text learning independently
-of a particular learner, rather than the representative
-sample required by a given query algorithm.
-
-The lower-bound words are adapted from
-\cite[Proposition~6.4]{KuriyamaTCS1}, with related variants in
-\cite{KuriyamaClass}. On encoded combs the two-state observer
-implements the same semilattice test for a reset letter. Thus the
-exponential word family is not a new construction on strings.
-The tree result must additionally handle substitutability for
-context-valued nonterminals (including the identity), give an upper
-bound for \emph{all} regular tree grammars over the same observer,
-and account for ordinary subtree DAG representations.
+Knuutila and Steinby \cite{KnuutilaSteinby1994} infer quotients
+of tree recognizers; here the observer is fixed in advance.
+Fleischer and Jack \cite{FleischerJack} study computational
+properties of generated transformation semigroups. We use a
+pair graph to test the local-group property, not just whether
+the full semigroup is a group.
+Kasprzik \cite[Section~3.1.3]{KasprzikCharacterizability}
+also counts total sample nodes in tree inference; our bounds
+add ordinary thickness as a parameter and concern positive
+text rather than query algorithms.
+We reuse the doubling word family of
+\cite[Proposition~6.4]{KuriyamaTCS1} (see also \cite{KuriyamaClass}).
+The new issues are which tree cuts can be interchanged,
+whether large trees are necessary as data, and whether
+subtree sharing removes the lower bound.
 
 \section{Additive signatures and shortening}\label{sec:model}
 A \emph{signature} $\Sigma$ has finitely many sorts $o$, each a set $\Obj_o$ of
@@ -619,6 +602,20 @@ outputs. If a semantic locking sequence avoided it, extending
 that sequence to a text for $L^-$ would contradict identification.
 \end{proof}
 
+\paragraph{Why the filter matters.}
+In the unary witness of Section~\ref{sec:extension}, a word is
+observed as a unary chain above a fixed leaf, and the filter
+removes the unique word with no reset letter $c$. For $n\ge2$,
+take a reset-free word $v$ and a word $w$ with a reset at level
+$n-1$. Both prefixes $bv,bw$ accept both suffixes $vb,wb$
+at level $n$. After filtering, only the combination
+$bv\cdot vb$ disappears. The suffix trees now share a context but
+have different distributions, so the filtered language is not
+untyped substitutable. Their types differ, however, and
+Lemma~\ref{lem:output-fibre} puts the filtered competitor in the
+typed class. It is the admissibility of that competitor,
+not just the presence of a long tree, that forces the lower bound.
+
 \section{Simple context-free tree grammars}\label{sec:cftg}
 
 \subsection{The signature and the lifted typing}
@@ -735,6 +732,11 @@ For $q$ states and $g_0$ explicit basic maps the test takes $O(q^2g_0)$
 time. On explicit operation tables it is polynomial in the input size.
 \end{proposition}
 \begin{proof}
+The standard ideal criterion for finite local groups is that
+all idempotents lie in the minimal ideal
+\cite[Proposition~2.3 and its proof]{AlmeidaMargolisSteinbergVolkov2009}.
+For transformations the following direct rank argument
+connects this criterion to the graph.
 Let $e$ be an idempotent of $S$. If $|e(A)|=\rho$, every $ese$ has image size $\rho$ and is determined by its
 restriction to $e(A)$, where it is a permutation. These restrictions
 form a finite submonoid of the permutation group, hence a group.
@@ -899,26 +901,20 @@ disproves (iii) in its uniform range of fixed ranks.
 
 
 The equivalence does not assert necessity for parameter-rank zero
-alone. It also does not assert necessity for rule rank at most one:
+alone. It also does not assert necessity for rule arity at most one:
 in that case the additive path bound already suffices even outside
 $\LG$. The lower bound fixes both ranks at $(1,2)$ and is polynomially
 encoded: the terminal templates have bounded size and only the
 nonterminal indices grow.
 
-\section{A separation on actual positive data}\label{sec:comb-evidence}
-
-The word component adapts the bracketed doubling construction of
-\cite[Proposition~6.4]{KuriyamaTCS1} and its three-letter variant
-\cite{KuriyamaClass}; using different opening and closing symbols
-simplifies the argument with the empty factor.
-Take $U=\{u,b,B,c,C\}$ and use the two variants
-\begin{align*}
- V_0=W_0&=\{u\},\\
- V_i&=b V_{i-1}V_{i-1}B\ \cup\ c V_{i-1} C,\qquad
- W_i=b W_{i-1}W_{i-1}b\ \cup\ c W_{i-1} c.
-\end{align*}
+\section{Evidence bounds under terminal extensions}\label{sec:extension}
+The extension and native lower bounds use the same word family,
+adapted from \cite[Proposition~6.4]{KuriyamaTCS1}:
+\[
+ W_0=\{u\},\qquad W_i=bW_{i-1}W_{i-1}b\ \cup\ cW_{i-1}c .
+\]
 \begin{lemma}[Word factors]\label{lem:word-factors}
-For every $n\ge0$, any two factors of $V_n$ (respectively, of $W_n$) sharing a two-sided
+For every $n\ge0$, any two factors of $W_n$ sharing a two-sided
 accepting context have equal two-sided distributions. The empty
 word is included.
 \end{lemma}
@@ -928,9 +924,9 @@ Use a stack with top on the left, starting at $X_n$ and accepting the
 empty stack. The letter $u$ pops $X_0$. At $X_i$ for $i>0$, $b$ replaces
 it by $X_{i-1}X_{i-1}\bar b_i$, and $c$ by $X_{i-1}\bar c_i$.
 For every index $i$, the markers $\bar b_i$ and $\bar c_i$ are
-popped by $B,C$ for $V_n$ and by $b,c$ for $W_n$.
+popped by $b,c$.
 Induction on $i$ gives that the words popping $X_i$ from a singleton stack
-are exactly the level-$i$ language in the respective system: a run finishes each pushed symbol in order, and a
+are exactly the level-$i$ language: a run finishes each pushed symbol in order, and a
 completed run can be replayed above any fixed tail. Every move decreases
 the integer weight with weights $4^i$ on $X_i$ and $1$ on each marker.
 
@@ -944,8 +940,7 @@ closing letter pops a marker the new stack is a product of frames, and
 the removed index is one less than the lowest remaining marker index,
 or $n$ if the stack is empty. Thus each closing letter is injective.
 The symbol $u$ pops a fixed symbol, while opening letters recover the
-old top from the newly pushed symbols. With repeated delimiters
-the opening and closing images of each letter are disjoint:
+old top from the newly pushed symbols. The opening and closing images of each letter are disjoint:
 an opening by $b$ produces two consecutive $X$ symbols; an
 opening by $c$ produces an $X$ followed by a $c$-marker.
 Neither begins a product of frames.
@@ -967,7 +962,7 @@ wherever it is defined. Induct on $i$, the base being $u$. If
 the first letter opens a task, the first complete child forces
 the index by induction; the remaining child, if any, and the
 close finish the task. If instead the first letter closes a
-marker in the repeated-delimiter system, the resulting product
+marker, the resulting product
 of frames can read the first child only if it starts with
 $X_{i-1}\bar b_i$. After that child the top is $\bar b_i$.
 The $c$ case cannot close it and the $b$ case cannot read its
@@ -981,131 +976,7 @@ distributions, including when one factor is empty.
 
 \end{proof}
 
-For each $l\in U$ introduce a binary $f_l$, and introduce nullaries
-$a,z$. For $p=l_1\cdots l_j$ let $C_p[x]$ be the left-spine context
-with labels $f_{l_1},\ldots,f_{l_j}$ and right child $z$ at every
-node. Assign $a$ type $1$ and $z$ type $0$ in $A=\{0,1\}$.
-The operations $f_u,f_b,f_B$ are left projections and $f_c,f_C$
-are constant $0$.
 
-\begin{proposition}[Regular-tree upper bound]\label{prop:rtg-bound}
-For the stated observer, any productive RTG with nonterminal set $N$,
-ordinary thickness $\theta$, and one terminal symbol per rule has
-$\tau\le (|N|-1)(1+\theta)+1+2\theta$.
-\end{proposition}
-\begin{proof}
-In a size-minimal derivation of a prescribed type at a nonterminal,
-follow the left child through projection rules until a nullary or
-a constant-zero rule. The type is fixed all along this path.
-A repeated nonterminal would allow replacement by its proper
-descendant of the same type, strictly decreasing the size. Each
-projection contributes one terminal and can use an ordinary
-shortest right-child witness. The endpoint costs at most
-$1+2\theta$, by choosing ordinary shortest children if needed.
-There are at most $|N|-1$ projection steps before the
-endpoint, since their nonterminals and the endpoint are
-pairwise distinct. This works for every productive
-nonterminal--type pair.
-\end{proof}
-
-\begin{theorem}[Same-observer separation]\label{thm:comb-evidence}
-There are a fixed ranked alphabet of maximum arity two and an onto two-element
-tree observer $h$ such that:
-\begin{enumerate}[label=(\roman*)]
-\item Every $h$-substitutable language given by a regular tree grammar
-admits a characteristic sample for $\Lop$ on the RTG signature, of
-total size at most $(M+4|R|)M(1+2B)$, where $M=2|N|$ and
-$B=(|N|-1)(1+\theta)+1+2\theta$.
-\item For each $b\ge2$, in $\mathcal C^{1,b}_{\hat h}(\Gamma)$ there are
-targets $L_n$ and $L_n\setminus\{t_n\}$ with $O(n)$ rules of bounded cost and arity and ordinary thickness
-$O(n)$, for which every characteristic sample of $L_n$ for any operator admitting
-characteristic samples throughout the class, and every semantic
-locking sequence of $L_n$ for any learner TxtEx-identifying the
-class, contains $t_n$. The tree $t_n$ has $\Omega(2^n)$ nodes and needs
-$\Omega(2^n)$ nodes even in an ordinary subtree DAG.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Part (i) follows from Proposition~\ref{prop:rtg-bound} and
-Theorem~\ref{thm:charsample}: the refined grammar has at most
-$M$ nonterminals and $4|R|$ rules, and $\tau_{\rm rep}\le\tau$.
-\emph{Substitutability in the monadic signature.}
-For (ii), set $L_n=\{C_p[a]:p\in V_n\}$. We check membership in the class for \emph{both} sorts. Every outer function context on a
-tree input is $s\mapsto K[s]$, and on a rank-one context input it
-is $Z\mapsto K[Z[v]]$, for a fixed ordinary one-hole context $K$
-and ground $v$. Indeed, expand every fixed operand in a template
-composition, leaving the single marked input of rank zero or one
-unexpanded. Conversely these forms are legal templates. Even if
-two such descriptions gave the same function, one description
-works for both arguments of any given common context.
-
-For sort zero a shared context $K$ fixes the address of its hole.
-If the address is on the spine, both fillers are suffix combs
-$C_q[a]$ and all their accepting contexts are $C_p$, with
-criterion $pq\in V_n$. Lemma~\ref{lem:word-factors} implies equality
-of these prefix distributions by taking an empty right word context. If the address is on a side leaf,
-both fillers must be $z$.
-
-For sort one, any nonidentity context in an accepting description
-$K[Z[v]]$ must be plugged at a spine address of $K$, since its root
-is binary. A spine-hole $Z=C_q$ requires $v=C_w[a]$, whereas a
-side-hole $Z$ requires $v=z$. Distinct roles therefore cannot
-share a function context, regardless of typing. Within the
-spine-hole case accept exactly when $pqw\in V_n$; within the
-side-hole case write $Z[z]=C_q[a]$ and accept exactly when
-$pq\in V_n$. Lemma~\ref{lem:word-factors} gives the respective
-distribution equalities. Finally the identity can occur at a
-side address, so it must be treated separately. If it shares
-an accepting outer context with a nonidentity $Z$, the outer
-hole must be on the spine; hence the plug into the identity
-is a suffix comb, ruling out a side-hole $Z$. Sharing with a
-nonidentity spine-hole would give a common two-sided word
-context for the empty word and a nonempty factor, impossible
-by strict stack-weight decrease. Thus $L_n$ is substitutable
-on both sorts even before typing.
-
-\emph{Thin grammars and the mandatory example.}
-The monadic grammar uses $X_0(x)\to C_u[x]$ and
-\[
- X_i(x)\to C_b[X_{i-1}(X_{i-1}(C_B[x]))]
-       \ \mid\ C_c[X_{i-1}(C_C[x])],\qquad S\to X_n(a).
-\]
-For $n\ge1$, the grammar has constant cost and arity per rule and linear thickness
-(use only unary bracket choices in the word grammar). The single
-type-$1$ member $t_n$ has the all-binary word of length
-$3\cdot 2^n-2$. The smaller language is the output-type-$0$
-filter of Lemma~\ref{lem:output-fibre}. To generate the smaller language, add a copy $Y_i$ of each
-$X_i$ for $i\ge1$ that must use a $c,C$ choice: keep the
-$c,C$ production, and in the $b,B$ production require a $Y_{i-1}$
-at either child, omitting such productions for $i=1$.
-Start with $Y_n(a)$ and remove unused symbols. The sizes and
-thickness bounds remain linear. Lemma~\ref{lem:output-fibre} gives the sample and locking claims. The spine suffixes of $t_n$ have
-pairwise different heights, so they require different ordinary
-DAG nodes. The next section treats straight-line sharing separately.
-\end{proof}
-
-This is a separation in presentation size, not in which languages
-are regular: both lower-bound targets are finite. It uses the same
-terminal observer throughout, with the canonical lift on the
-additional domain. Neither a large internal context alone nor a
-large derivation would imply Theorem~\ref{thm:comb-evidence}.
-
-\begin{corollary}[Polynomial evidence for one state]\label{cor:one-state}
-A single-state observer has polynomial-size characteristic samples
-and admits a learner with polynomial-size locking sequences at
-fixed ranks and bounded template cost, relative to grammar size
-and ordinary thickness.
-\end{corollary}
-\begin{proof}
-For one state $\tau=\theta$, so Theorem~\ref{thm:charsample} gives
-the sample bound and Proposition~\ref{prop:text-learner} gives a
-learner with the stated locking sequences. This does not assert
-such a bound for every learner.
-\end{proof}
-
-
-\section{Evidence bounds under terminal extensions}\label{sec:extension}
 A \emph{semigroup-preserving terminal extension} of an onto
 observer adds finitely many terminal symbols interpreted on the
 same carrier, leaves all old operations unchanged, and does not
@@ -1128,12 +999,12 @@ Its tree size and ordinary subtree-DAG size are both $3\cdot2^n-1$.
 \end{theorem}
 \begin{proof}
 Choose an idempotent $e$ for which $eSe$ is not a group.
-A nonunit has an idempotent positive power $z\ne e$ in
+A nonunit has an idempotent positive power $e_{\mathrm r}\ne e$ in
 this finite monoid: a power equal to $e$ would give an
-inverse. Thus $ez=ze=z$. Choose $x\in e(A)$ with $z(x)\ne x$;
-otherwise $z=ze=e$. Both $x$ and $z(x)$ are fixed by $e$.
+inverse. Thus $ee_{\mathrm r}=e_{\mathrm r}e=e_{\mathrm r}$. Choose $x\in e(A)$ with $e_{\mathrm r}(x)\ne x$;
+otherwise $e_{\mathrm r}=e_{\mathrm r}e=e$. Both $x$ and $e_{\mathrm r}(x)$ are fixed by $e$.
 
-Add fresh unary symbols $u,b,c$ with maps $e,e,z$ and a fresh
+Add fresh unary symbols $u,b,c$ with maps $e,e,e_{\mathrm r}$ and a fresh
 nullary $a$ of value $x$. The old basic translations are
 unchanged because the old ground values already exhaust the
 carrier. The unary maps are in $S$ and the nullary introduces
@@ -1168,9 +1039,9 @@ Use sort-one nonterminals $Y_i$ with rules
  \qquad I_0\to Y_n(a).
 \]
 The unique chain $t_n$ whose word has no $c$ has type $x$,
-whereas all others have type $z(x)$: $e,z$ are idempotent,
-and $ez=ze=z$. Therefore the smaller target is the output-type
-filter retaining $z(x)$ (Lemma~\ref{lem:output-fibre}). For a grammar for this
+whereas all others have type $e_{\mathrm r}(x)$: $e,e_{\mathrm r}$ are idempotent,
+and $ee_{\mathrm r}=e_{\mathrm r}e=e_{\mathrm r}$. Therefore the smaller target is the output-type
+filter retaining $e_{\mathrm r}(x)$ (Lemma~\ref{lem:output-fibre}). For a grammar for this
 filter, copy $Y_i$ for $i\ge1$ with the requirement that a
 $c$-production is used. Either use $c$ at once, or use $b$
 and pass the requirement to one child if $i\ge2$. Start from
@@ -1216,60 +1087,6 @@ Proposition~\ref{prop:text-learner} supplies the locking upper
 bound. Theorem~\ref{thm:semigroup-extension} disproves both
 bounds with an alias extension when $S\notin\LG$.
 \end{proof}
-
-\subsection{Fixed unary signatures and the isolated-letter bound}\label{sec:unary-comparison}
-This comparison is conditional on the isolated-letter result of
-the unpublished companion
-\cite[Corollary on polynomial data from isolated letters, case~(ii)]{KuriyamaClass};
-the extension theorem and its corollary do not use that result.
-Take three unary symbols and one nullary, which has value $1$
-in the two-state carrier. Interpret each unary symbol by $I$
-(identity) or $Z$ (reset to $0$), with both maps present. The
-semigroup is always the same non-local group $\{I,Z\}$.
-If two symbols realize $I$, the extension proof uses them
-and the reset directly, with $e=I,z=Z,x=1$.
-
-With only one identity symbol, the cited result gives a
-polynomial upper bound. Delete the final leaf or hole of a
-unary chain and read each template as concatenation, obtaining
-a context-free word grammar of polynomial size. Binary
-normalization preserves the languages of the original
-nonterminals; the shortest auxiliary yields are bounded by
-the maximum literal cost plus the rule-arity bound times the
-original ordinary thickness. Substitutability in sort one
-implies fixed-map substitutability on nonempty factors, since
-every two-sided word context is realized by a unary template.
-Ground types are also distinguished by the two maps evaluated
-at $1$. The isolated-letter bound gives short representatives
-with the same map and two-sided distribution for the
-nonempty-word fibres. Removing the empty word from the accepted
-word language does not affect nonempty-factor distributions;
-in an original fibre containing the empty word, take the empty
-word itself. The representatives transfer in both sorts (only
-the left-context distribution is needed in sort zero).
-Theorem~\ref{thm:charsample} and Proposition~\ref{prop:text-learner}
-give polynomial sample and locking bounds, respectively.
-Conditional on that result, even the polynomial clone does not
-determine evidence complexity: both signatures give exactly the
-same term operations, since the same identity and reset maps
-and the same leaf value are available. Only their multiplicities
-as terminal labels differ.
-
-
-\paragraph{Why the filter matters.}
-In the two word constructions, the full language is substitutable
-without types. The filtered language is not, already in sort zero
-for every $n\ge2$. In the top binary rule, let $v$ be the
-unique reset-free word at level $n-1$ and $w$ any word with a
-reset at that level. Take the prefixes $bv,bw$ and the suffixes
-$vB,wB$ for $V_n$ or $vb,wb$ for $W_n$. As tree prefix
-contexts and ground suffix trees these give four combinations
-in the full language. Exactly the combination with $v$ on both
-sides is removed. The two suffixes now share one context but
-have different distributions; the observer assigns them different
-types. The exponential requirement is thus about which competing
-languages remain in the typed class, not about the cost of
-reconstructing the larger target in the untyped class.
 
 \section{Rank-zero observers}\label{sec:rankzero}
 Rank zero uses ground trees as the only sort. For any template
@@ -1678,19 +1495,44 @@ the plug-set observation. This proves substitutability in
 sort one, with no assertion about higher sorts.
 \end{proof}
 
-\paragraph{How the cut conditions are checked.}
-The proof uses arbitrary parser prefixes and suffixes; the
-case checks below do not enumerate those words. Along the
-marked path, the only junctions to inspect are consecutive
-phases, entry into the anchor, and the turn from a phase
-into its tag. Consecutive phases have labels in the fixed
-five-letter phase alphabet. The interiors of all tags and
-the anchor are fixed finite trees. For a path entering one
-of those trees, its initial fixed siblings identify the
-junction, and the nearest perfect sibling pins the plug,
-except for the whole-tag and one-step mirror cases explicitly
-handled below. This reduces the off-spine comparisons to
-the listed gadgets independently of $n$.
+\paragraph{Common checks for (a)--(d).}
+In all three codes the only occurrences of the anchor $D$ are
+the terminal anchors: tags have no copy of $D$, and proper
+spine ancestors are taller. Along the marked path in a shared
+ground cut, read the fixed siblings from the root. At a phase,
+a fixed sibling without $D$ identifies the phase and continues
+the spine; one with $D$ identifies a turn into its tag. At a
+turn the preceding fixed siblings determine the phase index
+and prefix, and the retained coded suffix determines the
+phase word after the turn. The label is fixed by these words
+and the one-edge property. If one run reaches $D$ along
+the shared prefix, the other cannot continue by prefix
+freeness. The remaining path is in that same fixed anchor.
+Thus (a) reduces to recognizing coded suffixes, recovering
+individual phases, and checking the variants and proper tag
+fillers.
+
+For (b), a common plug containing $D$ is on the spine
+and all other plugs are off it. To check an operand that is
+a pure spine factor in some application, inspect its fixed
+siblings: they are all phase tags. It can neither turn into
+a tag (that would retain $D$) nor enter the anchor (that
+would require an anchor-entry sibling). The remaining
+alternative, a path entirely off the spine, is tested in
+each case below. Within a perfect tree a path with fixed
+siblings of heights $j,j-1,\ldots$ ends in a perfect plug
+of the same height as its final sibling; if two paths in the
+same perfect subtree share a plug, its height fixes their
+depth. We use these two facts to verify singleton plug
+sets in (c), (d). A turn into a tag from the spine leaves a fixed
+sibling containing $D$; a proper ancestor-to-anchor cut
+leaves the anchor-entry sibling as well as at least one
+phase tag. Whenever a first mark is on the spine in one
+shared application it is on the spine in the other by (a).
+Each list below follows the lemma's order: (a) ground
+roles and tag recovery; (b) use of spine factors;
+(c) plug sets after leaving the spine; (d) shared
+applications starting off the spine.
 
 \paragraph{From a code to an evidence bound.}
 For each code below the anchor has value zero, $u,b$ act
@@ -1735,40 +1577,57 @@ tag child is perfect of even height at most eight, and its
 other child contains the unique anchor. All subtrees away
 from the coded spine are perfect.
 
-The tree checks in Lemma~\ref{lem:binary-coding} reduce to
-the following observations.
+\noindent\emph{Checks for Lemma~\ref{lem:binary-coding}.}
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item A fixed sibling of height at most eight on the spine is
-a tag; one containing the anchor means the path turns into a
-tag. The first step inside the anchor has sibling $P_9$.
-A proper continuation and the anchor cannot both fit at the
-last address, by prefix freeness. Each phase has a single tag.
-\item A spine plug has height at least ten; tag and strict
-anchor plugs have smaller height. A multi-phase pure factor
-cannot occur in a perfect region: successive perfect sibling
-heights would drop by one, but phase heights are even.
-It cannot turn into a tag or enter the anchor, because it
-has neither $P_{10}$ nor $P_9$ as a fixed sibling.
-\item A turn into a tag retains the complete anchor; an anchor
-entry has fixed sibling $P_9$. Neither shape occurs away
-from coded suffixes. For a whole tag use phase recovery; for
-a proper cut the nearest perfect sibling fixes the plug.
-\item In a perfect insertion a common plug fixes the depth.
-Different one-step mirrors of the same sibling have different
-types (negation and a constant). A deeper perfect path must
-have successive sibling heights dropping by one. This cannot
-happen between phases or on entering the anchor from a phase.
-A turn into a tag retains a sibling of height at least ten,
-too large for any proper subtree of a perfect region. Thus
-the operand is confined to perfect regions and its nearest
-sibling pins the plug.
+\item Recognize $D=P_{10}$ and the phase tags by their
+distinct heights. The common check fixes the role,
+anchor boundary, tag index and flanking phase words.
+Tags have no variants; the fixed phase therefore also fixes
+every proper tag filler. A subtree with $D$ is on the spine.
+\item The entry sibling $P_9$ is not a phase tag.
+A path entirely off the spine lies in a perfect subtree;
+two consecutive phase tags have even heights, so their
+heights cannot drop by one. This rules out every extra
+application of a factor of length at least two.
+There are no phases with multiple variants.
+\item A tag turn is confined to the spine and the fixed
+continuation recovers the phase from its tail and missing
+direction. The unique tag and the given path into it
+force the plug, for the whole tag as well as a proper cut.
+An anchor entry has sibling $P_9$, which occurs along
+such a path only at the root of $P_{10}$, not in a tag or
+at a proper spine phase. All such applications therefore
+start on the spine and end at the unique perfect plug
+determined by the last sibling. There are no nontrivial
+variant sets.
+\item Off the spine both completions at the first mark
+are the same perfect subtree by (a) and the single tag
+choice. A common plug fixes their depth. At depth zero
+the operands are identical; at depth one the only distinct
+possibilities are mirrors, with distinct types (negation
+versus a constant). At depth at least two a perfect path
+cannot start on the spine and remain there (even heights),
+enter $D$ directly from a phase (entry height nine exceeds
+all phase heights), or turn into a tag (the retained suffix
+has height at least ten). A path starting at $D$ itself is
+also perfect. Thus every application of either operand
+has the perfect plug forced by its last sibling. The
+completed subtrees at the shared plug are equal.
 \end{enumerate}
 The common size and exclusion argument applies. The tags are
 deterministic, so the removed fibre is a singleton. The removed
 tree has $1727+330\,2^n$ expanded nodes, whereas choosing only
 $c$ at positive levels gives $2057+1024n$ nodes. Indeed
 $P_{10}$ has 2047 nodes, and the three macros add 10, 160
-and 512 nodes respectively. The size gap is asymptotic.
+and 512 nodes respectively. Writing $m_i$ for the minimum contribution before
+adding the anchor, $m_0=10$ and
+$m_i=\min\{320+2m_{i-1},1024+m_{i-1}\}$.
+The excluded tree is the unique smallest member for $n=1,2$.
+For $n\ge3$, taking a reset at the root and the reset-free
+word below gives a smaller member: the reset-free
+level-$(n-1)$ contribution exceeds $704$. The all-reset
+member used for the linear upper bound is smaller than the
+excluded tree from $n=4$ onward.
 \end{proof}
 
 The corresponding two-state RTG has polynomial evidence
@@ -1837,44 +1696,56 @@ nine and value zero, and the codes
  u=R_5R_3,\qquad b=R_6R_2,\qquad c=L_4.
 \]
 The first two maps are identity and the third is constant
-one. Reflection treats the other implication. The tree checks are as follows.
+one. Reflection treats the other implication.
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item A turn into a tag retains $D$, which has height nine
-and cannot occur in a tag. Anchor-entry siblings $P_0,P_8$
-are not phase tags. Prefix freeness gives the anchor boundary,
-and height confines coded suffixes to the spine.
-\item Spine plugs have height at least nine; tag and strict
-anchor plugs are shorter. A pure factor has neither a fixed
-copy of $D$ nor an anchor-entry sibling. Adjacent phase heights
-are $(5,3),(6,2)$ within letters and go from $\{3,2,4\}$ to
-$\{5,6,4\}$ between letters. None drops by one, so no
-multi-phase factor occurs in a perfect region.
-\item A side cut contains $D$ intact. At a whole-tag cut
-use phase recovery; for a proper tag or strict anchor cut
-the nearest perfect sibling or the fixed position in $D$
-pins the plug. The anchor-entry siblings distinguish those
-cuts globally except for $f(\Box,a)$, which can act also
-inside $P_1$. At $D$ its plug $P_8$ occurs at exactly
-one address, so any shared application there is identical.
-\item At a perfect insertion a common plug fixes the depth.
-One-step mirrors have distinct types: identity versus constant
-one for $P_j$ with $j\ge1$, and constant one versus negation
-for $P_0$. For deeper perfect paths the height-drop test
-excludes crossing into $D$ from a phase (entry height zero or
-eight), and excludes starting at the root of $D$ (the deep
-branch starts with sibling heights zero and seven). A turn
-into a tag retains a nonperfect sibling containing $D$.
-Thus the operand is confined to perfect regions and its
-nearest sibling forces its plug.
+\item The phase heights are distinct and below the height
+of $D$. The common check recovers roles, the anchor boundary,
+and the tag index and flanks. There are no variants, so the
+phase determines the tag and its proper fillers; $D$ itself
+fixes the anchor fillers. Only spine subtrees contain $D$.
+\item The anchor-entry siblings $P_0,P_8$ are absent from
+the phase tags. Off-spine regions are perfect. Within
+letters the height pairs are $(5,3),(6,2)$; between letters
+heights go from $\{3,2,4\}$ to $\{5,6,4\}$. No pair drops
+by one. There are no multiple-tag phases.
+\item A tag turn retains $D$, so all uses start on the
+spine. Recover the phase from the retained suffix and
+the missing direction; its fixed tag pins the plug.
+For an anchor cut, the entry starts with $P_8$ or $P_0$.
+With $P_8$ the path goes directly to the leaf; with $P_0$
+it goes into $P_8$, and any further step has sibling $P_7$.
+These paths cannot occur in a tag, a proper perfect
+subtree of $D$, or across a phase. The sole overlap is
+$f(\Box,a)$, which also occurs in $P_1$. In a shared
+application at $D$ its plug $P_8$ occurs at just one
+address, so the operands are identical. In all other
+anchor cuts the entry and remaining path force the plug.
+All plug sets required here are singletons.
+\item At an off-spine first mark, both completions are
+the same perfect subtree; a common plug fixes depth.
+One-step mirrors on $P_j$ have different types:
+identity versus constant one for $j\ge1$, constant one
+versus negation for $j=0$. A path of two or more steps
+with successive heights dropping by one cannot follow
+two phases, turn into a tag, cross from a phase into
+$D$ (neither entry height follows a phase by a drop of
+one), or start at the root of $D$ (the only deep
+direction starts with sibling heights zero and seven).
+Thus the final sibling pins the plug in all applications,
+and the completed subtrees are equal at the shared plug.
 \end{enumerate}
 
+The excluded implication tree has $241+352\,2^n$ nodes;
+the all-reset member has $593+64n$. The latter is smaller
+already at $n=1$, and the difference increases thereafter.
+
 \emph{NAND and NOR.}
-For NAND take $H$ with $h(P_H)=1$. With leaf value zero take
-$H=9$ and $(j_1,j_2,j_3,j_4,j_5)=(0,2,4,6,1)$; with
-leaf value one take $H=8$ and $(1,5,3,7,0)$. For each
+For NAND take $J$ with $h(P_J)=1$. With leaf value zero take
+$J=9$ and $(j_1,j_2,j_3,j_4,j_5)=(0,2,4,6,1)$; with
+leaf value one take $J=8$ and $(1,5,3,7,0)$. For each
 label $j$ allow either tag
-$f(P_H,P_j)$ or $f(P_j,P_H)$, independently at every
-occurrence. Use $P_{H+1}$ as anchor (value zero). Encode
+$f(P_J,P_j)$ or $f(P_j,P_J)$, independently at every
+occurrence. Use $P_{J+1}$ as anchor (value zero). Encode
 $u,b$ as two right-hole phases with labels $j_1,j_2$ and
 $j_3,j_4$, respectively, and $c$ as one left-hole phase
 with label $j_5$. Thus the neutral phases negate, and the
@@ -1882,63 +1753,78 @@ reset phase has constant value one. Complementing both
 states conjugates NAND to NOR and exchanges leaf values,
 so both choices of leaf have been included.
 
-Write $D=P_{H+1}$. The checks in
-Lemma~\ref{lem:binary-coding} are as follows.
+Write $D=P_{J+1}$. The tag variants are nonperfect,
+each with one child of height $J$ and a smaller child
+of phase-specific height $j$. The checks are:
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item The continuation contains $D$ and no tag does, although
-they have equal height at the last phase. To enter $D$ the
-fixed sibling is perfect, unlike a phase tag. Prefix freeness
-handles the boundary at $D$. A shared cut below the tag root
-fixes the mirror, since the children have different heights. The anchor confines coded
-suffixes to the spine. A nonperfect variant of height $H+1$
-occurs only as a whole tag and its smaller child gives its
-unique label.
-\item A spine plug contains $D$; a tag or strict anchor plug
-does not. Nonperfect tag siblings prevent a spine factor from
-being used at a tag root or in a perfect region. It lacks both
-a fixed copy of $D$ and the anchor-entry sibling $P_H$, so
-cannot turn into a tag or enter the anchor.
-\item A side cut retains $D$. For whole-tag cuts use phase
-recovery. At a child of a tag root, the phase label and
-other child fix the plug; deeper down the nearest perfect
-sibling does so. Whole-tag plugs are nonperfect and their
-sets disjoint by label; proper plugs are perfect.
-A strict anchor cut from a proper spine ancestor has both
-a nonperfect phase tag and the anchor-entry sibling $P_H$
-on its path, so it is confined to coded suffixes and its
-nearest sibling fixes the plug. At the anchor root a deeper
-cut also cannot occur at a tag root: a first sibling $P_H$
-there cannot be followed by a sibling of height $H-1$ on
-the path into the small child. Nor can it occur at a coded
-ancestor (no phase sibling of height $H$), or in a smaller
-perfect region. The sole overlap is a depth-one cut at the
-anchor root: $f(\Box,P_H)$ and $f(P_H,\Box)$ can also
-act at a tag root. The plug $P_H$ occurs only at the two
-children of $D$, so a shared application is identical or
-a mirror. These mirrors act alike at $D$ and implement
-permitted mirrors at tag roots; the first-sibling test
-excludes a proper coded ancestor.
-\item In a perfect insertion a common plug fixes the depth.
-One-step mirrors are interchangeable in perfect regions
-and at tag roots and cannot be used at a proper coded
-ancestor: its only possible perfect fixed sibling is
-the anchor, too tall. Deeper perfect paths cannot cross
-a tag root (unequal child heights prohibit a drop by one)
-or start at a proper coded ancestor (nonperfect or too
-tall a first sibling). The nearest sibling forces the plug.
-At a shared tag-root insertion, a depth-zero operand can
-only share with itself: both completed tags have the same
-size, and a nonempty operand adds nodes to the common plug.
-Two depth-one operands are identical or mirrors and
-interchangeable as above.
-Two deeper operands have forced plugs; the height jump
-excludes perfect regions and the first-sibling test
-excludes coded ancestors. Their completed tags have the
-same label. In the mixed-depth case the plug must be
-the small child $P_j$. The shallow map negates
-(fixed sibling $P_H$ of value one), while the deep map
-is constant (it passes a value-zero sibling $P_{H-1}$
-inside the large child). Thus the types differ.
+\item Though equally tall, only the anchor is perfect.
+The common check fixes the role, anchor boundary, tag
+index, and flanking words. The direction and the small
+child identify the phase. Below the tag root a shared
+cut fixes the mirror because the fixed other child
+distinguishes the two orientations; the rest is a cut
+in a fixed perfect tree. Strict anchor fillers are fixed.
+The only nonperfect trees of height $J+1$ are whole
+tags, so every variant occurs exclusively as a tag of its phase.
+\item The nonperfect phase tags cannot be fixed siblings
+along paths in perfect regions or starting at a tag root.
+The entry sibling $P_J$ is not a tag, and no tag
+contains $D$. This rules out every extra use of a
+nonempty spine factor, including a one-phase factor.
+\item A tag turn retains $D$ and therefore starts on the
+spine. At a whole tag recover the missing phase
+backwards; the plug set consists of its two mirrors,
+and the suffix's phase word is unchanged by the choice.
+At a proper cut, the phase and the fixed other child
+at the turn within the tag distinguish large and small
+children and fix the perfect plug. An anchor cut
+starting above $D$ retains a nonperfect phase tag and
+an entry sibling $P_J$; it cannot occur off the spine,
+where all fixed siblings are perfect. Nor can the
+entry be a tag turn, since $P_J$ does not contain $D$.
+At the root of $D$ a deeper cut starts with fixed
+siblings of heights $J,J-1$; it cannot start at a tag
+root (after sibling $P_J$ the small child is too short),
+a proper spine phase, or a smaller perfect tree. All
+these proper cuts have singleton perfect plugs,
+disjoint from the whole-tag choices. The depth-one
+overlap $f(\Box,P_J)$ or $f(P_J,\Box)$ at $D$ has
+plug $P_J$, available there at just the two children.
+Distinct operands in this overlap are global mirror
+exceptions: they act alike at $D$ and swap permissible
+tags at tag roots. No proper spine ancestor has such
+a fixed sibling, and no strictly smaller perfect
+region can use it.
+\item At an off-spine first mark strictly inside a tag or
+anchor, the completed
+trees coincide. In a perfect region a common plug fixes
+depth. One-step mirrors are interchangeable in perfect
+regions and at tag roots; their perfect fixed sibling
+cannot occur at a proper spine ancestor except as a
+retained $D$, which is too tall. A deeper perfect
+path cannot cross a tag root (the two child heights are
+unequal) or start at a proper spine phase (a fixed
+sibling is nonperfect or contains $D$). Thus its nearest
+sibling forces the plug. It remains to compare operands
+at a whole tag. The completions have the same phase by
+(a) and hence the same size. A depth-zero operand can
+only share with itself. Two depth-one operands with
+the same plug are identical or the tag-root mirrors
+just checked. Two deeper operands have singleton plugs:
+the fixed heights at the first two steps preclude
+perfect regions, and the first sibling precludes
+proper spine ancestors. They can occur only at a
+tag root, where their fixed siblings and path determine
+the plug. At the shared plug their completions are
+the same tag or its mirror, hence have equal ground
+distributions by (a) and independent variant choices.
+In the mixed-depth case the common plug must be the
+small child $P_j$, since every strict descendant of
+either child has height smaller than $J$.
+The shallow map negates (fixed
+sibling $P_J$ of value one); the deep map is constant
+(it passes a value-zero sibling $P_{J-1}$ inside the
+large child). This case cannot have equal types.
 \end{enumerate}
 The common size and exclusion argument handles these tables
 even though the removed fibre need not be a singleton.
@@ -1957,6 +1843,18 @@ It is a single output-type fibre of the full tree language,
 so any context has the same acceptance on equal-typed
 operands. This holds at every parameter bound with rule
 arity at least two.
+\end{example}
+
+\begin{example}[An infinite rank-zero target not determined by type]
+On the same XNOR observer let $S_0\to a\mid f(B,S_0)$
+and $B\to f(S_0,S_0)$, with start $S_0$. The
+right-hand sides are distinct and each nonterminal has at
+most one rule per root symbol, so Lemma~\ref{lem:role} gives
+untyped substitutability at rank zero. Iterating the recursive
+rule gives infinitely many trees, all of even parity, but
+$f(f(a,a),a)$ is accepted and $f(a,f(a,a))$ is not. Thus
+acceptance does not depend only on the output type. This
+argument does not claim substitutability at higher sorts.
 \end{example}
 
 \begin{remark}[Why parameter bound one matters]\label{rem:sort-two}
@@ -2020,7 +1918,7 @@ including context-valued nonterminals, as in straight-line tree
 grammars \cite[Section~3]{LohreyManethSchmidtSchauss2012}; it is
 not restricted to sharing identical subtrees. Those authors
 already give a unary-chain example separating linear
-straight-line grammars from subtree DAGs (Example~2).
+straight-line grammars from subtree DAGs \cite[Example~2]{LohreyManethSchmidtSchauss2012}.
 Here the learning result is that some such large tree is
 \emph{forced in the evidence}, and that a full characteristic
 sample has a small straight-line description.
@@ -2056,13 +1954,6 @@ dictionary of operations and ordinary gate indices gives the
 stated bit-size bound.
 \end{proof}
 
-Consequently the evidence of Theorem~\ref{thm:comb-evidence}
-has a polynomial-size characteristic representation as straight-line
-templates despite its unavoidable exponential size as expanded trees
-or subtree DAGs. This is not a runtime bound for learning on
-compressed input: on the witness family, even the expanded output
-size is superpolynomial in the encoded program length.
-
 \begin{corollary}\label{cor:explicit-output}
 For characteristic samples encoded by signature-native straight-line
 programs, the explicit substructure reconstruction of
@@ -2073,26 +1964,37 @@ The lower bound is superpolynomial in the SLP bit length, not
 necessarily exponential in that bit length.
 \end{corollary}
 \begin{proof}
-Use the larger comb target $L_n$. Its unique type-$1$ tree
-$t_n$ lies in every characteristic sample and has exponentially
-many distinct spine suffixes, all of type $1$.
-For each suffix, the context above it accepts only that suffix
-among them: inserting another preserves type $1$ and can
-only be accepted if the result is $t_n$. Thus the suffixes
-have pairwise different target distributions, and soundness
-of the merging relation leaves a distinct nonterminal for each
-in the explicit reconstruction. Proposition~\ref{prop:compressed-evidence}
-provides $O(n^2)$ gates, with $O(n^2\log(2+n))$ bits under the
-explicit encoding above (bounded arity and a constant dictionary
-for the witness templates). The output bound is exponential in $n$,
-so it is superpolynomial in the input bit length.
-For an arbitrary equivalent RTG, a repeated nonterminal on an
-accepting derivation along that spine would permit grafting a
-lower subtree into the upper occurrence, giving a strictly shorter
-type-$1$ tree that the grammar accepts. Thus every such RTG has
-at least $3\cdot 2^n-1$ nonterminals, the number of spine nodes. This is a bound on
-explicit output, not on learned compact CFTG hypotheses or on
-the complexity of deciding membership from compressed input.
+Use $L_n$ from Theorem~\ref{thm:negated-projection}.
+Its unique type-$0$ tree $t_n$ occurs in every characteristic
+sample for $\Lop$. At each boundary of a complete logical
+letter in its $c$-free spine, the ground suffix has type zero:
+the anchor has type zero and every $u$- or $b$-macro acts
+as the identity. Include both the full tree and the anchor.
+There are $3\cdot2^n-1$ such suffixes, all of different
+heights. For each, its prefix accepts only that suffix among
+the listed ones: any different plug preserves type zero and
+changes the resulting tree, whereas only $t_n$ is accepted
+with type zero. They therefore have pairwise different
+distributions. Each is a subterm value (decompose along
+ordinary binary nodes), so soundness leaves a distinct
+nonterminal for each in the explicit reconstruction.
+
+For an equivalent RTG in single-terminal normal form, take
+any accepting derivation of $t_n$. A repeated nonterminal
+at two of these boundary addresses would permit grafting
+the lower derivation into the higher one, yielding a
+strictly smaller tree of type zero in $L_n$. Hence every
+such RTG needs at least $3\cdot2^n-1$ nonterminals. The
+same exponential encoded-size bound holds for arbitrary
+explicit tree templates, since naming their proper
+subtemplates uses at most linearly many new symbols in the
+total explicit right-hand-side size.
+Proposition~\ref{prop:compressed-evidence} provides
+$O(n^2)$ gates and $O(n^2\log(2+n))$ bits (bounded arity and
+a fixed template dictionary), so these output sizes are
+superpolynomial in the SLP bit length. This does not bound
+the size of a compact CFTG hypothesis or the cost of
+membership testing on compressed input.
 \end{proof}
 
 
@@ -2102,7 +2004,7 @@ the complexity of deciding membership from compressed input.
 Witness family & Expanded trees & Subtree DAG & Linear SLP \\
 \hline
 Rank-zero conjunctive & exponential & $O(n)$ for excluded tree & polynomial \\
-Monadic comb, aliases, native & exponential & exponential & polynomial
+Monadic aliases and native codes & exponential & exponential & polynomial
 \end{tabular}
 \caption{Evidence and representation sizes. An exponential bound
 forces a large example; the SLP column concerns an entire
@@ -2114,23 +2016,15 @@ level, so the expanded lower bound is not a DAG lower bound.}
 \end{table}
 
 \section{Conclusion}
-The algebraic dichotomy concerns the canonical lift and internal
-typed thickness. The two-state example shows that large necessary
-positive data can separately be proved under the same observer for
-a richer presentation formalism. Polynomial positive-evidence
-bounds over all semigroup-preserving terminal extensions have an
-exact local-group boundary; this is not a classification for each
-fixed signature. The native negated-projection witness shows
-that the distinction can already occur with very few terminal
-symbols: its regular-tree side is polynomial but its monadic
-side is exponential on the original signature. For monadic grammars the local-group boundary is exact on the
-minimal two-state branching signature. The fixed-signature
-lower bound for parameter bounds at least two and the general
-fixed-branching boundary remain open. The conditional unary comparison isolates the role of terminal
-multiplicities (Section~\ref{sec:unary-comparison}). The distinction between
-expanded trees, subtree DAGs and signature-native programs leaves
-open the complexity of learning compact hypotheses directly from
-compressed input.
+Local groups give the exact evidence boundary under
+semigroup-preserving extensions and, without extensions,
+on the minimal two-state branching signature at parameter
+bound one. For negated projection the same observer gives
+polynomial evidence for regular tree grammars but forces
+exponential evidence for monadic grammars. The general
+fixed-signature and higher-parameter lower bounds remain
+open, as does learning compact hypotheses from
+straight-line evidence.
 
 \paragraph{Reproducibility.}
 The \href{https://github.com/growupkuriyama-hub/Papers/tree/7b52effcc7d7f6debda5387e45b412b0e3835d4e/11_sigma-grammar-quantitative-learning/research}{archived reproducibility files}
@@ -2138,9 +2032,9 @@ contain scripts for the pair criterion on two- and three-state binary
 tables, the small comb instances, and the stack parser. The
 \href{https://github.com/growupkuriyama-hub/Papers/tree/b333632c3fb9446850761cb1ecef1aa2e5877c75/11_sigma-grammar-quantitative-learning/research/non-lg-evidence}{extension checks}
 test the repeated-delimiter parser and the idempotent construction.
-The \href{https://github.com/growupkuriyama-hub/Papers/tree/c123f4ccce387b431988ff906f0d8af27abda400/11_sigma-grammar-quantitative-learning/reviews/tcs1_lens_2026-12-07}{native coding checks}
-include exhaustive monadic cuts for NAND/NOR at level one
-with both leaf values and all tag mirrors, and checks through
+The \href{https://github.com/growupkuriyama-hub/Papers/tree/37e246d9d2b2241e2806c414c0c4e64babfd4cb5/11_sigma-grammar-quantitative-learning/research/native-coding-reproduction}{native coding checks}
+were independently implemented by Claude and include exhaustive monadic cuts for NAND at level one
+with both leaf values and all tag mirrors (NOR follows by conjugacy), and checks through
 level three for negated projection and implication.
 The accompanying \texttt{check\_local\_gadgets.py} tests
 the phase maps and finite height predicates independently
@@ -2156,6 +2050,13 @@ presented in this article. Author review and approval of the AI-assisted
 content and of this declaration are pending in this draft.
 
 \begin{thebibliography}{99}
+
+\bibitem{AlmeidaMargolisSteinbergVolkov2009}
+J.~Almeida, S.~Margolis, B.~Steinberg, and M.~Volkov.
+\newblock Representation theory of finite semigroups, semigroup radicals and
+formal language theory.
+\newblock {\em Transactions of the American Mathematical Society},
+361(3):1429--1461, 2009.
 
 \bibitem{BlumBlum1975}
 L.~Blum and M.~Blum.
@@ -2199,7 +2100,7 @@ H.~Fernau.
 \bibitem{KasprzikCharacterizability}
 A.~Kasprzik.
 \newblock One-shot learning and the polynomial characterizability barrier.
-\newblock Technical Report 12-4, University of Trier.
+\newblock Technical Report 12-4, University of Trier, 2012.
 
 \bibitem{KasprzikYoshinaka2011}
 A.~Kasprzik and R.~Yoshinaka.
