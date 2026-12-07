@@ -1,8 +1,8 @@
 # Paper 11: proof verification
 
 This package is checked against the English TeX blob
-`c3dd7484b6659cdbdc5bbebde68bbb68322b0c9a` at revision
-[`cf59c7e`](https://github.com/growupkuriyama-hub/Papers/commit/cf59c7edf803f1a6ef10f4142dbb3ba81b700e71).
+`e6d72ffd7101a5fa3d323e68df02d155ad5bdefb` at revision
+[`17d1cf2`](https://github.com/growupkuriyama-hub/Papers/commit/17d1cf26fd0c5b9fbae61a3bb2cd1de71a1777a3).
 It is a work in progress, not a certificate for the whole paper.
 
 From this directory with Elan and the pinned Lean toolchain:
@@ -27,8 +27,16 @@ lake env lean Audit.lean
 - `P11/Reconstruction.lean`: the actual equivalence quotient of available
   objects, finite rules and initial classes, soundness by distribution
   congruence and monotonicity by a map of quotient classes (Proposition 3.4).
-- `P11/Witnesses.lean`: the simulation and exactness part of Theorem 3.5
-  given the prescribed witnesses; witness construction and bounds remain.
+- `P11/Witnesses.lean`, `P11/Reach.lean`, `P11/Characteristic.lean`,
+  `P11/SampleSize.lean`, `P11/CharacteristicBound.lean`, and
+  `P11/Pruning.lean`: Theorem 3.5, end to end from the original finite
+  grammar. The proof builds the typed refinement, removes unproductive
+  and unreachable states, selects minimum distributional representatives,
+  constructs witnesses, and proves both bounds on the sample. Shortest
+  paths have length at most the number of nonterminals minus one.
+  The nullary arity case uses a separate bound on representative sizes.
+  The finite decomposition coverage and additivity requirements are
+  explicit input hypotheses, just as in the paper.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.
