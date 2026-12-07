@@ -72,3 +72,9 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.mem_profiles
 #print axioms P11.GroundTrees.MarkerDecoder.recoveredAtBounds_iff
 #print axioms P11.GroundTrees.MarkerDecoder.recoveredAtBounds_count
+#print axioms P11.GroundTrees.MarkerDecoder.record_address
+#print axioms P11.GroundTrees.MarkerDecoder.overlay_record
+#print axioms P11.GroundTrees.MarkerDecoder.encoded_record_is_allocation
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_complete
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredTemplates_exact
+#print axioms P11.GroundTrees.MarkerDecoder.recoveredAtBounds_exact

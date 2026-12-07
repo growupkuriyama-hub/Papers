@@ -83,3 +83,16 @@ proves completeness of the enumeration of profiles and the uniform
 candidate-output bound `(k+2)^b * (b*(k+1))! * n^(b*(k+1))`. This is a
 list-size bound (including duplicates), not a complete accounting of
 the run time of the concrete learner in Proposition 4.2.
+
+
+### Exact marker coverage for inlined templates
+
+`P11/MarkerCompleteness.lean` records marker addresses from arbitrary
+annotated syntax and proves exact overlay replay, including shared-edge
+stacks and identical subtrees at different addresses. In
+`P11/MarkerCoverage.lean`, the recorded marker list for a valid template
+is a permutation of the profile's prescribed markers.
+`recoveredAtBounds_exact` now gives soundness and completeness for this
+inlined syntax. The correspondence with full many-sorted grammar-level
+application enumeration and the time bound for all of Proposition 4.2
+remain separate obligations.
