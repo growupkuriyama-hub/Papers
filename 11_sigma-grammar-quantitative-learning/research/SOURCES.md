@@ -17,3 +17,9 @@ Additional Round 2: [Kasprzik–Yoshinaka (2011) publisher page](https://link.sp
 
 - [Lohrey, Maneth and Schmidt-Schauß (2012), JCSS 78:1651–1669](https://www.sciencedirect.com/science/article/pii/S0022000012000888): original article on linear straight-line context-free tree grammar compression and monadic reduction, not a characteristic-sample result. C1 uses elementary acyclic typed representative gates; no algorithm from that paper is used.
 - 02-v4 compendium pinned blob 079d3cf6d30e74409992fd38ba69583361e59295: audited the exact at-most-f-lines/blocks hypotheses and the ordered prefix-product argument; new Appendix A proof uses Ramsey rather than its sharper order-homogenization lemma.
+
+**Full-source follow-up (2026-12-07).** The earlier limitation to the
+abstract of Kasprzik–Yoshinaka (2011) is resolved. Its published chapter
+and seven further references were checked against the manuscript.
+See [Reference Reader 13 audit](REFERENCE_READER_13_AUDIT.md) for the
+locators, comparison, and regression checks. Source PDF bundle not archived.

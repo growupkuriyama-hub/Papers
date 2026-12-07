@@ -124,19 +124,24 @@ notions (Section~\ref{sec:unary-comparison}).
 \end{enumerate}
 \end{maintheorem}
 
-\paragraph{What we inherit from Yoshinaka.}
-The qualitative framework is Yoshinaka's
-\cite[Sections~4, 6.1 and 8]{Yoshinaka2015}: learning by
-substitution within sorts, refinement by types, and
-reconstruction from reaching contexts and rule observations.
-His substructure construction uses at most one characteristic
-datum for each nonterminal and each rule. We do not claim a
-new qualitative learning theorem or a new sample-cardinality
-bound. Our quantitative argument bounds the total size of
-those data. In particular, we permit representatives outside
-a nonterminal's own language when they have the required type
-and distribution, and bound sample size in terms of their
-sizes (Theorem~\ref{thm:charsample}).
+\paragraph{What we inherit from distributional learning.}
+We use Yoshinaka's many-sorted framework, including contexts as
+functions and the reconstruction from finitely many rule
+observations \cite[Sections~2, 4, 6.1 and 8]{Yoshinaka2015}.
+For simple tree grammars, Kasprzik and Yoshinaka already define
+the decomposition into stubs and ranked environments and give a
+positive-only substitutability learner
+\cite[Sections~3.1--3.2, Algorithm~1 and Theorem~1]{KasprzikYoshinaka2011}.
+Their rule witnesses use representatives and accepting
+environments; the number of data is bounded by the number
+of rules of the normal-form grammar. We do not claim a new
+qualitative learning theorem or sample-cardinality bound.
+Our question is when a fixed observer permits the \emph{total
+expanded size} of adequate evidence to be bounded in the size
+and ordinary thickness of a given presentation. In the upper
+bound, a representative may lie outside its nonterminal's
+language provided it has the required type and distribution
+(Theorem~\ref{thm:charsample}).
 
 \paragraph{What we do not claim.}
 The lower bounds concern the size of a required positive
@@ -162,24 +167,38 @@ the companion manuscript \cite{KuriyamaTrees}. The changes are
 additive costs, including zero costs, and the positive-size condition
 on the bases of switches. We do not count the regular-tree proof scheme as new.
 
-Fernau \cite[Sections~4--6]{Fernau2007} studies function-distinguishable
-regular tree languages, with telltales built from minimum-size trees
-and accepting contexts in a canonical automaton. Our regular-tree
-bound is in terms of a supplied grammar and its ordinary thickness.
-Kasprzik and Yoshinaka \cite{KasprzikYoshinaka2011} adapt distributional
-learning to simple context-free tree grammars. Clark, Kanazawa, Kobele
-and Yoshinaka \cite{CKKY2016} study enumeration of substructures and
-contexts for certain nonlinear tree formalisms. Related frameworks
-study abstract categorial grammars \cite{YoshinakaKanazawa2011} and
-parallel multiple context-free grammars \cite{ClarkYoshinaka2014}.
-We use linear
-nondeleting templates and ask how a fixed evaluation of ground trees
-constrains context-valued nonterminals. Our decision procedure uses
-the standard product graph on pairs of states; the point of the
-criterion is to connect the local monoids of the positive
-transformation semigroup with the grammar bound. For other properties
-of transformation semigroups given by generators see
-\cite{FleischerJack}.
+Fernau's shared-context characterization and telltale
+construction \cite[Theorems~4.5 and 5.1, Remark~6.6]{Fernau2007}
+are direct predecessors of the rank-zero setting here. He uses
+minimum-size state representatives and accepting contexts in a
+canonical automaton. Our bounds are relative to a supplied grammar
+and its ordinary thickness; we do not treat the telltale
+construction as new. The conventions on leaves differ, as explained
+in Section~\ref{sec:learn}.
+
+Clark, Kanazawa, Kobele and Yoshinaka
+\cite[Theorems~2.14, 3.5 and 3.18]{CKKY2016} study enumerability
+and learning in nonlinear tree formalisms. Their efficiency
+analysis separates update time measured in the total input size
+from bounds on the \emph{cardinality} of evidence for their
+algorithms. Our lower bounds apply to the least possible
+\emph{size} of positive examples, irrespective of the learner's
+update algorithm. Yoshinaka and Kanazawa
+\cite[Section~5.1, Lemma~6 and Corollary~3]{YoshinakaKanazawa2011}
+use typed $\lambda$-term substructures and rule observations
+for substitutable abstract categorial grammars. Their types
+are object types of terms in the higher-order signature; ours
+record evaluations in a fixed finite tree algebra. Parallel
+multiple context-free grammars furnish another instance of the
+distributional approach \cite{ClarkYoshinaka2014}.
+
+The pair-graph test uses reachability on ordered pairs of
+states. Fleischer and Jack \cite{FleischerJack} study
+recognition problems for generated transformation semigroups,
+including the group property. Here the condition is that
+\emph{each local monoid} is a group; the point is its link
+to the grammar and evidence bounds, not the graph-search
+algorithm itself.
 
 The lower-bound words are adapted from
 \cite[Proposition~6.4]{KuriyamaTCS1}, with related variants in
@@ -348,10 +367,17 @@ $h$-substitutable.
 \end{definition}
 
 With trivial typing this is Yoshinaka's substitutability
-\cite[Definition~1]{Yoshinaka2015}. In the regular-tree case the
-condition is the shared-context implication underlying Fernau's
-distinguishability, here applying the same typing convention
-also to leaves.
+\cite[Definition~1]{Yoshinaka2015}. In the regular-tree case it
+is the shared-context condition of Fernau
+\cite[Section~2, Remark~2.1 and Theorem~4.5]{Fernau2007},
+with one difference in conventions: his leaves retain their
+literal labels, whereas our observer can identify distinct
+leaves. For example, the language
+$\{f(a,a),f(a,b),f(b,a)\}$, with $a,b$ leaves, is distinguishable
+with one common value for all internal trees in Fernau's
+convention. It is not substitutable for a one-state observer
+here: $a,b$ both fit $f(\Box,a)$ but only $a$ fits
+$f(\Box,b)$.
 
 \begin{lemma}\label{lem:distcong}
 If $s_j,t_j$ are generated and $\Dist_L(s_j)=\Dist_L(t_j)$ for
@@ -586,7 +612,7 @@ number of $\Gamma$-occurrences in the template; since parameters and
 arguments are used exactly once, the size is additive.
 $\Sigma^k_\Gamma$-grammars are the simple (linear and non-deleting)
 context-free tree grammars of parameter rank at most $k$
-\cite{KasprzikYoshinaka2011}; they are \emph{monadic} when nonterminals have at most one parameter.  In regular tree grammars (RTGs) we use sort-$0$ nonterminals and
+\cite[Section~2]{KasprzikYoshinaka2011}; they are \emph{monadic} when nonterminals have at most one parameter.  In regular tree grammars (RTGs) we use sort-$0$ nonterminals and
 one terminal symbol per rule. Their signature has just the terminal
 operations.
 
@@ -607,8 +633,10 @@ finite enumeration gives legal function contexts as well as all
 needed decompositions. Every substructure candidate is generated by
 a nullary template. For the RTG signature only ground subtrees,
 ordinary one-hole contexts along their addresses, and terminal
-operations are needed. No efficiency of the simple-grammar
-enumeration is used in the evidence bounds.
+operations are needed. No efficiency of this enumeration is used in the evidence
+bounds. The polynomial extraction of bounded-rank stubs and
+environments in \cite[Lemma~3]{KasprzikYoshinaka2011} is a
+separate result under their conventions.
 
 A \emph{finite tree observer} is the evaluation $h:T_\Gamma\to A$
 of a finite $\Gamma$-algebra, taken onto by restricting to the
@@ -1213,7 +1241,10 @@ we give the argument here rather than assuming its results.
 Deterministic reset-free tree automata underlie the following
 criterion (Sakakibara \cite{Sakakibara1992}; López, Sempere and
 García \cite[Lemma~3.1 and Theorem~3.4]{LopezSempereGarcia2004}).
-This criterion concerns ordinary tree operands, not context operands.
+Their Theorem~3.4 uses equality of depth-$k$ root truncations
+when testing two trees that share an accepting context.
+We use the following untyped sufficient condition, which
+concerns ordinary tree operands, not context operands.
 
 \begin{lemma}[Reversibility criterion]\label{lem:role}
 Let $G$ be an RTG with start symbol $S_0$ whose nonterminals are all
@@ -1875,8 +1906,13 @@ $O(E+(g+q+\sum_{i=1}^{g}r_i)\log(2+g+b+q))$ bits, where gate
 $i$ uses an operation of arity $r_i$.
 For simple CFTGs this is sharing by linear grammar nonterminals,
 including context-valued nonterminals, as in straight-line tree
-grammars \cite{LohreyManethSchmidtSchauss2012}; it is not restricted
-to sharing identical subtrees.
+grammars \cite[Section~3]{LohreyManethSchmidtSchauss2012}; it is
+not restricted to sharing identical subtrees. Those authors
+already give a unary-chain example separating linear
+straight-line grammars from subtree DAGs (Example~2).
+Here the learning result is that some such large tree is
+\emph{forced in the evidence}, and that a full characteristic
+sample has a small straight-line description.
 
 \begin{proposition}\label{prop:compressed-evidence}
 Given finite decomposition covers and a grammar $G$ for an
@@ -2007,8 +2043,8 @@ R.~Eyraud, J.~Heinz and R.~Yoshinaka.
 
 \bibitem{FleischerJack}
 L.~Fleischer and T.~Jack.
-\newblock On the complexity of properties of transformation semigroups.
-\newblock {\em International Journal of Algebra and Computation}, 2020.
+\newblock The complexity of properties of transformation semigroups.
+\newblock {\em International Journal of Algebra and Computation}, 30(3):585--606, 2020.
 \newblock doi:10.1142/S0218196720500125.
 
 \bibitem{Fernau2007}
@@ -2022,6 +2058,7 @@ A.~Kasprzik and R.~Yoshinaka.
 \newblock Distributional learning of simple context-free tree grammars.
 \newblock In {\em Algorithmic Learning Theory (ALT 2011)}, LNAI 6925,
 pp.~398--412. Springer, 2011.
+\newblock doi:10.1007/978-3-642-24412-4\_31.
 
 \bibitem{KuriyamaTCS1}
 T.~Kuriyama.
