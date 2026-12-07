@@ -71,3 +71,19 @@
 - Gate 2 is not closed: full cyclic monadic upper bound remains open,
   as does a uniformly synchronized coding for arbitrary branching
   operations. The new proof is a scope enlargement, not a classification.
+
+## Step 4 / Step 5 checkpoint: synchronized run codes
+- PROVED: fixed-signature lower bounds for three distinct unary glyphs
+  with powers inducing e,e,z; this includes every noncyclic non-LG
+  two-state unary-only case. PROVED: two unary permutation glyphs plus
+  a constant branching reset also suffice under the stated anchor
+  condition. Full proofs: proofs/two_state.md. Both bounds survive
+  ordinary subtree-DAG sharing. The constant-branch construction uses
+  a long final run which forces singleton plugs at the mixed spine/tag cut.
+- PROVED: efficient detection of the pair-graph condition in explicit
+  operation tables without building trees (proofs/cyclic_algorithm.md).
+- Gate 2 remains open: the lower-side slices do not exhaust arbitrary
+  branching signatures, and the cyclic monadic upper is unresolved.
+- Gate 3: arbitrary state count is covered for the cyclic rank-zero
+  upper and native disjoint-run-code lower, but neither closes H at
+  rank one. Do not replace the live manuscript.
