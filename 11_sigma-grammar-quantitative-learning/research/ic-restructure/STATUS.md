@@ -118,3 +118,7 @@
   unary observer, while the particular raw construction fails sort-zero
   substitutability (`proofs/monadic_obstruction.md`).
 - No submission, arXiv action, external contact, or purchase.
+- CONJECTURE (late proof draft, not part of the proved inventory):
+  `proofs/xor_draft.md` preserves a unary-reset construction for XOR/XNOR.
+  Audit its shared spine/tag applications before promoting it. Gate 3
+  decision and the live manuscript are unchanged.
