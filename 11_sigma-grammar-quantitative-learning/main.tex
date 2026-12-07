@@ -29,42 +29,29 @@
 \newcommand{\eps}{\lambda}
 
 
-\title{Typed Thickness of Simple Tree Grammars:\\
-A Local-Group Dichotomy and a Positive-Evidence Separation}
+\title{The Complexity of Positive Evidence for Simple Tree Grammars:\\
+Local Groups and Fixed Signatures}
 \author{Takayuki Kuriyama}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For a grammar equipped with a finite typing, its typed thickness is
-the maximum, over realized nonterminal--type pairs, of the smallest
-size of a value of that type. We characterize when this internal
-quantity is polynomially bounded for simple context-free tree
-grammars under the canonical lift of a fixed finite tree observer:
-for a nonempty set of basic translations and for each fixed parameter
-bound at least one and rule-arity bound at least two, this holds
-exactly when the transformations of
-nonempty one-hole contexts form a local group. A graph on pairs of
-observer states tests the condition in polynomial time on explicit
-operation tables. The proof uses a shortening criterion for additive
-signatures, including zero-cost operations. Separately, we bound the
-total size of characteristic samples by the sizes of short
-distributional representatives. For one fixed two-state observer,
-regular tree presentations admit polynomial-size characteristic data,
-whereas thin monadic simple tree grammars force a tree of exponential
-size in every characteristic sample and semantic locking sequence,
-even when the examples are represented by subtree DAGs.
-Signature-native straight-line programs instead give polynomial-size
-characteristic descriptions. Every non-local-group observer
-admits an exponential evidence lower bound after adding three
-unary terminals and one nullary terminal without changing its
-carrier or its positive translation semigroup. Thus polynomial
-evidence over all such terminal extensions has a local-group
-boundary, not a classification at fixed terminal signatures.
-We also give the exact fixed-signature boundary for two-state
-observers on a single binary symbol and a single leaf, including
-a separation from regular-tree evidence for negated projection.
+We study the total size of characteristic samples for positive-data
+learning of simple context-free tree grammars under finite observers.
+First, polynomial evidence bounds in grammar size and ordinary
+thickness hold for every fixed terminal extension preserving the
+positive translation semigroup if and only if it is locally a group. In the negative case it suffices to
+add three unary terminals and one leaf, without changing the carrier.
+Second, for onto two-state observers on a fixed signature with one
+binary symbol and one leaf, the same dichotomy holds without any
+extension for monadic grammars. The lower bounds force an
+exponentially large tree in every characteristic sample and semantic
+locking sequence, even with subtree DAG sharing. Third, at a fixed
+unary signature, observers with the same non-local-group semigroup
+can have different evidence complexity: the number of identity
+letters matters. We distinguish these learning results from the
+internal typed-thickness dichotomy used in the upper bounds.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -82,30 +69,33 @@ the largest of its shortest nonterminal witnesses. A succinct
 grammar for a singleton with one long word would not by itself
 show a lower bound at small ordinary thickness.
 
-We distinguish three results.
+The main results are about actual positive evidence.
 \begin{enumerate}[leftmargin=*]
-\item For a finite observer on trees, the canonical lift records the
-action of each context on the types of its inputs. At fixed positive
-parameter rank and rule arity at least two, the local-group
-property gives an exact boundary for \emph{typed thickness}
-(Theorem~\ref{thm:dichotomy}). The negative case is a statement
-about derivation values, not about data needed to learn a target.
-\item For a particular two-state observer, there is a separation in
-\emph{actual positive evidence} between regular-tree and monadic simple
-context-free tree presentations (Theorem~\ref{thm:comb-evidence}).
-The underlying languages in the negative case are finite. The
-bound concerns necessary positive tree size, not the number of
-examples or the time to learn. We then characterize polynomial
-evidence bounds that remain valid after every finite terminal
-extension preserving the positive translation semigroup
-(Section~\ref{sec:extension}). We also give the affine/non-affine
-boundary for two-state RTG observers and a fixed-signature
-monadic separation for negated projection on one binary symbol
-and one leaf (Sections~\ref{sec:rankzero} and~\ref{sec:negated-projection}).
-\item Characteristic data admit polynomial-size straight-line
-descriptions. This does not imply small explicit hypotheses or
-efficient learning on compressed input (Section~\ref{sec:slp}).
+\item \emph{Stability under terminal extensions.} Polynomial total
+evidence over every semigroup-preserving finite terminal extension
+is equivalent to the positive translation semigroup being locally a
+group (Section~\ref{sec:extension}).
+\item \emph{Exact boundary at a fixed branching signature.} For
+onto two-state observers with one binary symbol and one leaf,
+this algebraic condition already characterizes polynomial evidence
+without extending the signature, for monadic grammars
+(Theorem~\ref{thm:minimal-boundary}). A single coding criterion
+separates word parsing from the checks on tree cuts.
+\item \emph{Failure at a fixed unary signature.} With the same
+ranked alphabet, carrier and non-local-group semigroup, one observer
+admits polynomial evidence and the other forces exponential evidence
+(Section~\ref{sec:extension}). The polynomial side uses the
+isolated-letter bound of the unpublished companion
+\cite{KuriyamaClass}.
 \end{enumerate}
+Here evidence size counts nodes in the positive examples, not the
+number of examples or learner updates. The internal typed-thickness
+dichotomy (Theorem~\ref{thm:dichotomy}) supplies upper bounds; its
+negative side alone is not a data lower bound. We also compare the
+regular-tree and monadic classes under a single observer and give a
+polynomial bound on straight-line descriptions of characteristic
+data (Sections~\ref{sec:comb-evidence}, \ref{sec:rankzero}
+and~\ref{sec:slp}).
 
 \paragraph{Relation to earlier work.}
 Our shortening proof uses the same path, large-node, antichain and
@@ -1358,40 +1348,71 @@ second. Thus the rank-zero lower construction does not
 automatically establish monadic substitutability.
 
 
-\section{A native lower bound on a minimal branching signature}
+\section{Native evidence bounds on a minimal branching signature}
 \label{sec:negated-projection}
-The following example uses a single binary symbol and a single
-leaf. In particular, different effective letters are represented
-by different sibling trees, not by additional terminal symbols.
 
-\begin{theorem}[Negated projection]\label{thm:negated-projection}
-Let the unique nullary have value $0$, and let the unique binary
-symbol be interpreted by $f(x,y)=1-x$ on $\{0,1\}$, or by its
-argument reversal. With no terminal extension, there are
-monadic canonically substitutable targets $L_n$ and
-$L_n\setminus\{t_n\}$, $n\ge1$, with $O(n)$ rules of arity at
-most two, bounded cost, and ordinary thickness $O(n)$.
-Every characteristic set and semantic locking sequence as in
-Theorem~\ref{thm:semigroup-extension} contains $t_n$, which has
-$\Omega(2^n)$ nodes even as an ordinary subtree DAG.
-\end{theorem}
+\subsection{A coding criterion for tree cuts}
+Let $P$ be the physical language of $W_n$ obtained by replacing
+$u,b$ by two phases each and $c$ by one phase. The five phase labels
+are distinct. Realize a phase by a binary node with a specified
+continuation direction and a side tree, called its tag. A phase may
+allow several tags, with independent choices at each occurrence.
+The direction and tag recover the phase label. The continuation
+of the last phase is a fixed ground tree $D$, the anchor. A coded
+suffix is the tree rooted at any spine position, including the
+anchor position. Figure~\ref{fig:spine-cuts} shows the three types of
+cuts used below.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(344,149)
+\put(8,135){\makebox(80,14){\small (a) Physical phases}}
+\put(15,111){\circle*{4}}
+\put(15,111){\vector(1,0){34}}
+\put(50,111){\circle{4}}
+\put(52,111){\vector(1,0){33}}
+\put(87,111){\circle*{4}}
+\put(27,118){\makebox(0,0){\scriptsize $b_1$}}
+\put(69,118){\makebox(0,0){\scriptsize $b_2$}}
+\put(8,90){\makebox(80,12){\scriptsize private midpoint}}
+\put(125,135){\makebox(180,14){\small (b) A coded tree}}
+\put(183,120){\makebox(12,10){$f$}}
+\put(187,120){\line(-2,-1){21}}
+\put(194,120){\line(2,-1){21}}
+\put(131,101){\makebox(57,10){\scriptsize tag $T_{b_1}$}}
+\put(210,101){\makebox(12,10){$f$}}
+\put(213,100){\line(-2,-1){21}}
+\put(219,100){\line(2,-1){21}}
+\put(168,80){\makebox(48,11){\scriptsize tag $T_{b_2}$}}
+\put(233,80){\makebox(12,12){$\vdots$}}
+\put(233,64){\makebox(12,12){$D$}}
+\put(245,77){\line(1,0){16}}
+\put(263,70){\makebox(75,14)[l]{\scriptsize spine cut}}
+\put(151,96){\line(0,-1){17}}
+\put(116,61){\makebox(70,14){\scriptsize tag cut}}
+\put(239,63){\line(0,-1){11}}
+\put(209,35){\makebox(65,14){\scriptsize anchor cut}}
+\put(6,10){\makebox(325,14)[l]{\scriptsize A depth-zero cut at $D$ is a spine cut; a cut strictly inside $D$ is an anchor cut.}}
+\end{picture}
+\caption{Subdivision of a logical $b$-edge and the possible cuts
+in a binary encoding. Directions may differ between phases;
+the two tagged nodes shown are schematic.}
+\label{fig:spine-cuts}
+\end{figure}
+
+\begin{lemma}[Subdivision and phase recovery]\label{lem:physical-parser}
+The physical parser for $P$ is acyclic, deterministic in both
+directions, and prefix-free. Physical factors with common endpoints
+have the same two-sided distributions, including the empty factor.
+A one-edge factor has no distinct path between its endpoints.
+If $b,c$ end in opposite directions, an incoming phase is
+determined by the target vertex and its direction.
+\end{lemma}
 \begin{proof}
-It suffices to consider $1-x$. Let $P_j$ be the perfect binary
-tree of height $j$. Its value is $j\bmod2$. Write
-$L_j=f(\Box,P_j)$ and $R_j=f(P_j,\Box)$ for physical spine
-steps. Replace logical letters $u,b,c$ in the words of $W_n$
-by $L_0L_2,L_4L_6,R_8$, respectively, and attach each resulting
-spine to the anchor $P_{10}$. The u- and b-macros have identity
-map and the c-macro has constant value $1$. Every proper
-coded-spine ancestor of the anchor is nonperfect; its fixed
-tag child is perfect of even height at most eight, and its
-other child contains the unique anchor. All subtrees away
-from the coded spine are perfect.
-
-\emph{Physical parser.}
 Subdivide each $u$ or $b$ edge of the repeated-delimiter stack
-graph from Lemma~\ref{lem:word-factors}, with a separate
-internal vertex per edge. A physical phase has a distinct
+graph from Lemma~\ref{lem:word-factors}, putting one private
+vertex in each subdivided edge. A physical phase has a distinct
 label; retain $c$ as a single edge. There is at most one
 successor or predecessor for each letter. Two factors with
 common endpoints still have equal partial maps: strip the
@@ -1419,96 +1440,157 @@ produce frame products. Thus a last phase entering any
 logical vertex is uniquely identified by its orientation:
 $b$ and $c$ use opposite final orientations.
 
-\emph{Ground cuts.}
-A common outer context $K$ fixes the hole address and the
-siblings on its path. While the address is on the spine,
-a fixed sibling of tag size means that the path continues
-on the spine, and a fixed sibling containing the anchor
-means that the path enters a tag. Entering the anchor is
-distinguished by fixed sibling $P_9$; a coded step has
-sibling of height at most eight or at least ten.
-At the last address, an anchor root and a continuing
-spine could not both fit, by prefix freeness. Thus both
-insertions have the same role. If the cut enters a tag,
-the physical prefix and suffix around that tag are fixed,
-and the no-alternative property forces the whole tag.
-The cut consequently determines one perfect subtree.
-The same is true for a cut within the anchor. Spine
-suffixes have accepting prefix distributions from the
-physical graph; they cannot occur also inside a tag
-or properly inside the anchor. This proves ground
-substitutability.
+\end{proof}
 
-\emph{Cuts with a one-hole operand.}
-A common accepting context for two operands is represented
-by the same $(K,t)$, applying each operand to $t$ and then
-plugging the result into $K$. The ground-cut argument fixes
-the outer role.
+For a rank-one operand $Z$, write
+$U(Z)=\{t:K[Z[t]]\text{ is accepted for some }K\}$. If two
+operands have the same $U$ and for each $t$ therein the same
+ground distribution of their completed trees, then their rank-one
+distributions agree. This follows immediately by testing the
+pairs $(K,t)$, which represent all outer contexts in sort one.
 
-If the common insertion is perfect, the completed perfect
-tree is the same for both operands. With the same plug,
-their hole depths are equal. At depth zero both are
-identities. At depth one they are identical or have opposite
-orientations, in which case their types differ (negation
-versus a constant). For depth at least two, these operand
-shapes can only occur in perfect regions. Indeed their
-successive sibling heights decrease by one, which is
-impossible with consecutive even tags on the spine.
-A path from a coded root into the anchor jumps from tag
-height at most eight to sibling height nine. A path from
-a coded root into a tag would have a fixed sibling containing
-the anchor, too large for a fixed proper subtree of a
-perfect region. In a perfect region the nearest sibling
-forces a unique perfect plug. Thus the two operands have
-equal distributions in this case.
+\begin{lemma}[Binary spine coding]\label{lem:binary-coding}
+Use the encoding and parser above, with opposite final directions
+for $b,c$, and assume the following checks on the tree realization.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A shared accepting ground cut aligns the spine, tag, or
+anchor roles, including the anchor-root boundary. Coded
+suffixes occur only on the spine. At a tag cut the shared
+outer context fixes the physical prefix and suffix around the
+tag. A proper tag cut or strict anchor cut fixes the filler.
+If a phase has multiple tag variants, each of them occurs
+only as a whole tag of that phase.
+\item For two rank-one operands sharing an accepting application
+at a coded suffix, a spine hole cannot face a tag hole or a
+strict anchor hole with the same plug. A pure spine factor with
+at least two phases is usable only on the spine. If two
+one-phase factors have the same phase label but distinct tags,
+neither is usable away from the spine.
+\item For a shared application at a coded suffix with neither
+hole on the spine, the operands are either identical, interchangeable in all
+embeddings, or are usable only in such non-spine cuts of coded suffixes. In the
+latter case, their plug sets are singletons for proper cuts and
+the full set of variants of the recovered phase for a whole-tag
+cut. For two such operands a shared plug must identify the same
+plug set.
+\item At a shared insertion away from the coded spine, equal-typed
+operands are identical, are interchangeable in all embeddings,
+or have a common uniquely forced plug and produce ground fillers
+with the same distribution.
+\end{enumerate}
+Then the encoded language is canonically substitutable for
+parameter bound one.
+\end{lemma}
+\begin{proof}
+A completed coded suffix determines its phase word, so its
+ground distribution is the prefix distribution of that word:
+any accepting prefix places it on the spine by (a), and any
+accepted physical concatenation permits all independent tag choices.
+By (a) the anchor-interior filler is fixed. At a tag cut the
+physical prefix and suffix determine both endpoints of the
+missing edge. One-edge rigidity fixes its label. At a proper cut the filler is fixed. At a whole-tag cut
+any distinct variants occur only in this role for that phase
+and are interchangeable by independence. This proves
+substitutability in sort zero.
 
-Now suppose the common insertion is nonperfect, with its
-root on the coded spine. An operand with its hole in a tag
-always contains the entire anchor, distinguishing this
-role in any accepting embedding. A strict cut inside the
-anchor has a fixed sibling $P_9$ and no intact anchor, and
-is distinguished both from a side cut and from a pure
-spine factor (which has only tag siblings). Neither shape
-can occur within a perfect region, by the preceding
-height arguments. In either case the plug is unique:
-for an interior cut of a perfect tag or anchor, the nearest
-sibling determines it. For a hole at a whole tag, the
-surviving suffix determines the target vertex of the
-missing phase by backward determinism. At an internal
-vertex the incoming phase is unique, and at a logical
-vertex its orientation (known from the position of the
-tag hole) specifies its label. Thus two such operands
-sharing an application have the same unique plug and
-produce suffixes with equal accepting prefix distributions.
-This applies also when one hole is in a tag and the other
-is within the anchor.
+For rank one, let $(K,t)$ be a shared accepting application.
+For spine holes it fixes the start and end states of both
+physical factors, using forward and backward determinism.
+Empty and one-phase factors have no alternative path of
+different phases. For a one-phase factor the tag itself is
+fixed as part of the operand; if variants differ, independence
+interchanges them in every spine use, and (b) excludes extra
+uses. Two empty factors are identical. For longer factors, (b)
+and Lemma~\ref{lem:physical-parser} give equality of the entire
+rank-one distributions. For non-spine holes at coded suffixes,
+the whole-tag phase can be recovered even with no given outer
+prefix: read back the surviving suffix from the accepting state
+and use the known missing direction. By (c) the two operands
+have the same plug set unless already identical or
+interchangeable. Replacing a shared plug by another in
+that set changes at most the variant of a missing tag, never
+the phase word. The completed suffixes therefore still have
+equal ground distributions. Away from the spine use (d) and
+the plug-set observation. This proves substitutability in
+sort one, with no assertion about higher sorts.
+\end{proof}
 
-In the remaining case the hole is on the coded spine, with
-a whole suffix as plug, of height at least ten. Such a plug
-cannot be one of the preceding rigid plugs. Both operands
-are pure spine factors with a common physical prefix and
-suffix, hence have equal physical factor distributions.
-A factor of at least two steps cannot also be accepted in a
-perfect region (consecutive even sibling heights); it
-cannot act with a hole in a tag or strictly in the anchor
-since it contains neither $P_{10}$ nor $P_9$ as a fixed
-subtree. A one-step factor is uniquely determined among
-factors with a common accepting context. The identity
-cannot share a physical factor context with a nonempty
-factor by acyclicity. This completes typed substitutability
-in the context sort.
+\paragraph{From a code to an evidence bound.}
+For each code below the anchor has value zero, $u,b$ act
+as the identity and $c$ is constant one. The level grammar for
+$W_n$ gives rank-one nonterminals, with a ground start that
+applies the level-$n$ context to the anchor. For a phase with
+more than one tag, a ground nonterminal chooses the tag and a
+rank-one nonterminal inserts it by the fixed binary template.
+Splitting each fixed composition pattern into binary compositions
+keeps the rule arity at most two and gives $O(n)$ bounded-cost
+rules. Choosing $c$ at positive levels gives ordinary thickness
+$O(n)$, including for the filtered grammar that records a required
+$c$-production. Filtering to value one preserves typed
+substitutability, since replacement preserves the output type.
+The excluded value-zero fibre consists exactly of encodings
+of the unique $c$-free word of length $3\cdot2^n-2$. A
+characteristic set must meet the fibre, by taking its union
+with one for the filtered target; a semantic locking sequence
+avoiding the fibre would extend to a text for that target.
+Each fibre element has at least one node per letter and
+distinct-height spine suffixes. This proves the exponential
+bound even for ordinary subtree DAGs.
 
-The word productions for $W_n$ become the corresponding
-compositions of the three fixed macros, with start
-applying the rank-one nonterminal at level $n$ to $P_{10}$.
-Use only the $c$ alternative above level zero for the
-ordinary thickness bound. The unique word avoiding $c$
-has length $3\cdot2^n-2$; its chain is the unique target
-with output type $0$. The output-$1$ filter remains typed
-substitutable and has the same bounds by adding copies
-recording a required $c$-production. Apply the
-target-pair exclusion argument. Distinct spine suffixes
-have distinct heights; subtree sharing cannot remove them.
+\begin{theorem}[Negated projection]\label{thm:negated-projection}
+Let the unique nullary have value $0$, and let the unique binary
+symbol be interpreted by $f(x,y)=1-x$ on $\{0,1\}$, or by its
+argument reversal. With no terminal extension, there are
+monadic canonically substitutable targets $L_n$ and
+$L_n\setminus\{t_n\}$, $n\ge1$, with $O(n)$ rules of arity at
+most two, bounded cost, and ordinary thickness $O(n)$.
+Every characteristic set and semantic locking sequence as in
+Theorem~\ref{thm:semigroup-extension} contains $t_n$, which has
+$\Omega(2^n)$ nodes even as an ordinary subtree DAG.
+\end{theorem}
+\begin{proof}
+It suffices to consider $1-x$. Let $P_j$ be the perfect binary
+tree of height $j$. Its value is $j\bmod2$. Write
+$L_j=f(\Box,P_j)$ and $R_j=f(P_j,\Box)$ for physical spine
+steps. Replace logical letters $u,b,c$ in the words of $W_n$
+by $L_0L_2,L_4L_6,R_8$, respectively, and attach each resulting
+spine to the anchor $P_{10}$. The u- and b-macros have identity
+map and the c-macro has constant value $1$. Every proper
+coded-spine ancestor of the anchor is nonperfect; its fixed
+tag child is perfect of even height at most eight, and its
+other child contains the unique anchor. All subtrees away
+from the coded spine are perfect.
+
+The tree checks in Lemma~\ref{lem:binary-coding} reduce to
+the following observations.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A fixed sibling of height at most eight on the spine is
+a tag; one containing the anchor means the path turns into a
+tag. The first step inside the anchor has sibling $P_9$.
+A proper continuation and the anchor cannot both fit at the
+last address, by prefix freeness. Each phase has a single tag.
+\item A spine plug has height at least ten; tag and strict
+anchor plugs have smaller height. A multi-phase pure factor
+cannot occur in a perfect region: successive perfect sibling
+heights would drop by one, but phase heights are even.
+It cannot turn into a tag or enter the anchor, because it
+has neither $P_{10}$ nor $P_9$ as a fixed sibling.
+\item A turn into a tag retains the complete anchor; an anchor
+entry has fixed sibling $P_9$. Neither shape occurs away
+from coded suffixes. For a whole tag use phase recovery; for
+a proper cut the nearest perfect sibling fixes the plug.
+\item In a perfect insertion a common plug fixes the depth.
+Different one-step mirrors of the same sibling have different
+types (negation and a constant). A deeper perfect path must
+have successive sibling heights dropping by one. This cannot
+happen between phases or on entering the anchor from a phase.
+A turn into a tag retains a sibling of height at least ten,
+too large for any proper subtree of a perfect region. Thus
+the operand is confined to perfect regions and its nearest
+sibling pins the plug.
+\end{enumerate}
+The common size and exclusion argument applies. The tags are
+deterministic, so the removed fibre is a singleton.
 \end{proof}
 
 The corresponding two-state RTG has polynomial evidence
@@ -1566,29 +1648,9 @@ Theorem~\ref{thm:charsample}; Proposition~\ref{prop:text-learner}
 gives the locking bound. Theorem~\ref{thm:negated-projection}
 handles the negated projections.
 
-We use the same repeated-delimiter language $W_n$ for the
-remaining cases and a common argument for the external
-spine. The codes for $u,b$ use two physical phases and
-the code for $c$ uses one. Each phase is identified by its
-own tag label and direction. The parser subdivision proof
-of Theorem~\ref{thm:negated-projection} depends only on these
-facts, including that the final directions of $b,c$ differ,
-not on the shape of the tags. We use its equal factor
-distributions, prefix freeness, one-edge rigidity, and
-recognition of a missing phase from its suffix and direction.
-In particular, a common outer cut on a coded spine fixes
-the role of the insertion until it reaches either a tag or
-the anchor. A tag cut fixes the missing phase from the
-physical prefix and suffix (the completed word is accepted
-in both cases, so two candidate edges would have the same
-endpoints). At the anchor boundary, acceptance of both the
-anchor and a strict spine suffix at a shared address would
-contradict prefix freeness. Below we check the remaining
-possibilities for shared typed applications $K[Z[t]]$ of
-one-hole operands $Z$. It is enough to check all ordinary
-pairs $(K,t)$, since all outer functions on these operands
-have that representation.
-
+For the remaining tables it suffices to give the codes and
+check the tree conditions of Lemma~\ref{lem:binary-coding}.
+\par
 \emph{Implication.}
 For $f(x,y)=\neg x\vee y$, $P_j$ has value $1$ for every
 $j\ge1$. Use the nonperfect anchor $D=f(P_8,a)$, of height
@@ -1597,56 +1659,36 @@ nine and value zero, and the codes
  u=R_5R_3,\qquad b=R_6R_2,\qquad c=L_4.
 \]
 The first two maps are identity and the third is constant
-one. Reflection treats the other implication. Every proper
-spine ancestor contains $D$ once, which is too tall to
-occur in a tag; at entry into $D$ the fixed sibling is
-$P_0$ or $P_8$, whereas the phase tags have heights two
-through six. These tests prove the cut-role assertion for
-this encoding. A tag or anchor cut fixes its ground filler;
-strict spine suffixes have the prefix distributions of the
-physical words. No suffix occurs inside a tag or properly
-inside $D$.
-
-At a shared perfect insertion, the common plug implies
-equal hole depths. At depth one different mirror operands
-with sibling $P_j$ have different types: for $j\ge1$ the
-maps are identity and constant one; for $j=0$ they are
-constant one and negation. At depth at least two, a perfect
-operand's sibling heights must decrease by one. The legal
-adjacent phases have heights $5,3$ or $6,2$ within a letter,
-and transition from one of $3,2,4$ to one of $5,6,4$
-between letters. None decreases by one. Neither does a
-transition to an anchor-entry sibling of height zero or
-eight. A turn into a tag has a fixed nonperfect suffix
-containing $D$, and a perfect path cannot start at the
-nonperfect root of $D$ and extend below it: on its only
-deep branch the heights begin with zero and seven.
-Thus at depth at least two a perfect insertion can occur
-only in a perfect region and the nearest sibling fixes
-the plug. Two operands sharing it and producing the same
-perfect tree have equal distributions.
-
-For spine-rooted insertions, pure spine factors have a
-plug of height at least nine. They use the physical factor
-distributions and lack the fixed anchor or a distinguished
-anchor-entry sibling, so cannot be used at side or anchor
-interior cuts. Factors of length at least two cannot occur
-in a perfect region by the preceding height test, while a
-one-edge factor is rigid and the identity has no nonempty
-competitor. A side cut contains all of $D$ as a fixed
-subtree. This pins its role globally; the nearest perfect
-sibling fixes a proper tag plug, and the surviving suffix
-and orientation fix the label if an entire tag is missing.
-A cut strictly inside the anchor uses its distinguished
-entry sibling and likewise fixes the plug. The sole
-exception is the one-step operand $f(\Box,a)$, which can
-also act inside $P_1$. At the anchor insertion its plug
-is $P_8$, which has exactly one occurrence in $D$; any
-operand sharing this application is therefore identical.
-At a perfect insertion the exception is already covered
-by the depth-one check. All other rigid cuts with the same
-plug reduce to equality of ground prefix distributions.
-This proves substitutability in both sorts for implication.
+one. Reflection treats the other implication. The tree checks are as follows.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A turn into a tag retains $D$, which has height nine
+and cannot occur in a tag. Anchor-entry siblings $P_0,P_8$
+are not phase tags. Prefix freeness gives the anchor boundary,
+and height confines coded suffixes to the spine.
+\item Spine plugs have height at least nine; tag and strict
+anchor plugs are shorter. A pure factor has neither a fixed
+copy of $D$ nor an anchor-entry sibling. Adjacent phase heights
+are $(5,3),(6,2)$ within letters and go from $\{3,2,4\}$ to
+$\{5,6,4\}$ between letters. None drops by one, so no
+multi-phase factor occurs in a perfect region.
+\item A side cut contains $D$ intact. At a whole-tag cut
+use phase recovery; for a proper tag or strict anchor cut
+the nearest perfect sibling or the fixed position in $D$
+pins the plug. The anchor-entry siblings distinguish those
+cuts globally except for $f(\Box,a)$, which can act also
+inside $P_1$. At $D$ its plug $P_8$ occurs at exactly
+one address, so any shared application there is identical.
+\item At a perfect insertion a common plug fixes the depth.
+One-step mirrors have distinct types: identity versus constant
+one for $P_j$ with $j\ge1$, and constant one versus negation
+for $P_0$. For deeper perfect paths the height-drop test
+excludes crossing into $D$ from a phase (entry height zero or
+eight), and excludes starting at the root of $D$ (the deep
+branch starts with sibling heights zero and seven). A turn
+into a tag retains a nonperfect sibling containing $D$.
+Thus the operand is confined to perfect regions and its
+nearest sibling forces its plug.
+\end{enumerate}
 
 \emph{NAND and NOR.}
 For NAND take $H$ with $h(P_H)=1$. With leaf value zero take
@@ -1662,114 +1704,94 @@ reset phase has constant value one. Complementing both
 states conjugates NAND to NOR and exchanges leaf values,
 so both choices of leaf have been included.
 
-Each tag is nonperfect of height $H+1$; the continuation,
-but not the tag, contains the perfect anchor. A shared
-ground-cut address distinguishes spine and tag using this
-property and distinguishes entry into the anchor by its
-perfect siblings. Below the root of a tag, the fixed
-sibling fixes its mirror orientation, since the two
-children have different heights. A shared tag-root cut can
-differ only by the two variants of the same phase, which
-have identical distributions by independence of the
-variants. Other shared ground cuts fix the perfect filler
-or have the same coded-suffix prefix distributions.
-
-For pure spine factors, the siblings are nonperfect tags;
-the factors cannot appear in a perfect region or at a tag
-root, and contain neither the fixed anchor nor the perfect
-entry sibling $P_H$ on their path. This rules out their
-using holes in tags or strictly inside the anchor. Their
-distributions are therefore given by physical factor
-distributions, with the identity and one-step cases as
-before. On a coded root, a side-cut operand has the entire
-anchor as a fixed subtree. A whole-tag hole has exactly the
-two tag variants of its recovered phase as possible plugs.
-For a proper tag hole, first recover the phase from the
-coded suffix and direction. If the hole is a child of the
-tag root, that label and the other child fix the missing
-perfect tree. For a deeper hole, the nearest sibling lies
-inside a perfect child and fixes the plug there. An anchor
-cut strictly below its root also has one
-perfect plug, and the sibling $P_H$ at the anchor entry
-identifies this role. These shapes cannot be used in
-perfect regions or at a tag root: a side cut already
-contains the complete anchor, and an anchor cut from a
-coded root has a nonperfect tag on its path. A pure spine plug contains the anchor, while these rigid
-plugs do not, so the two cases cannot share an application.
-Among the rigid cases, sharing a plug gives the same plug
-set (the two variants of one label, or a singleton). For each such plug the completed suffixes have
-equal ground distributions, since the variants of a phase
-are interchangeable and the fixed surviving suffix recovers
-the phase. Comparing these plug sets proves equality of
-the corresponding one-hole distributions.
-
-It remains to compare operands whose insertion is inside
-a perfect region or at a tag root. A depth-zero operand
-cannot share an application with a nonempty one there:
-the possible completed fillers all have the same size and
-nonidentity operands add nodes to the common plug. At a
-perfect insertion both operands
-have the same depth for a common plug. Depth-one mirrors
-are interchangeable in every application: at a tag root
-they implement a permitted mirror; in a perfect region
-they do not change the output; and at a coded root a
-perfect fixed sibling could only be the final anchor,
-which is too large to be the fixed sibling in either of
-these two roles. A perfect-path operand of depth at least
-two cannot also cross a tag root: its consecutive perfect
-sibling heights must drop by one, whereas the two children
-of a tag have unequal heights. Nor can it be rooted on the
-coded spine: the first sibling would be nonperfect, contain
-a nonperfect suffix, or be the anchor (which would require
-a perfect tree of height $H+2$). The nearest sibling again
-forces the plug.
-
-For a shared tag-root insertion, depth-one operands with
-the same plug are identical or mirror each other.
-Two deeper operands have individually forced plugs; their
-sibling-height jump across the tag root prevents use in a
-perfect region, and their perfect fixed siblings of height
-at most $H$ prevent use at a coded root. Their completed
-tags have the same label and hence equal distributions.
-In the mixed-depth case the common plug must be the small
-child $P_j$: $P_H$ is not a proper descendant of either
-child. The depth-one map then negates, because the fixed
-sibling is $P_H$ of value one. The deeper path enters the
-large child and passes a sibling $P_{H-1}$ of value zero;
-at that node NAND is constant, so the composed map is
-constant. Thus the mixed-depth operands have different
-types. This finishes the typed cut comparisons.
-
-\emph{Sizes and exclusion.}
-Use the level grammar for $W_n$ with the indicated codes
-as unary contexts. In the symmetric case create one
-rank-zero tag nonterminal per label with two alternative
-constant templates, and one rank-one phase nonterminal
-applying the tag at the chosen side. Binary composition
-of phase nonterminals keeps rule arity at most two:
-if a production uses more operands, introduce intermediate
-rank-one nonterminals for that fixed concatenation pattern.
-This adds only constantly many rules at each level. All
-ordinary shortest sizes are $O(n)$ by using only the
-$c$-choice above level zero. The filter keeping output
-one is obtained by adding copies requiring a $c$-production,
-as in Theorem~\ref{thm:semigroup-extension}. Typed
-substitutability is preserved by filtering.
-
-All value-zero trees encode the all-$b$ word (with its
-base letters), of length $3\cdot2^n-2$. The tags do not
-affect the type; trees in this output fibre need not be
-a singleton. A characteristic set for the full language
-must meet the removed fibre, since otherwise its union
-with a characteristic set for the filtered language would
-force contradictory outputs. A locking sequence avoiding
-the removed fibre likewise extends to a text for the
-filtered language, contradicting identification. Every
-tree in the removed fibre has at least one spine node per
-letter, and the spine suffixes have strictly different
-heights. The exponential lower bound therefore holds for
-both expansion and ordinary subtree sharing.
+Write $D=P_{H+1}$. The checks in
+Lemma~\ref{lem:binary-coding} are as follows.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The continuation contains $D$ and no tag does, although
+they have equal height at the last phase. To enter $D$ the
+fixed sibling is perfect, unlike a phase tag. Prefix freeness
+handles the boundary at $D$. A shared cut below the tag root
+fixes the mirror, since the children have different heights. The anchor confines coded
+suffixes to the spine. A nonperfect variant of height $H+1$
+occurs only as a whole tag and its smaller child gives its
+unique label.
+\item A spine plug contains $D$; a tag or strict anchor plug
+does not. Nonperfect tag siblings prevent a spine factor from
+being used at a tag root or in a perfect region. It lacks both
+a fixed copy of $D$ and the anchor-entry sibling $P_H$, so
+cannot turn into a tag or enter the anchor.
+\item A side cut retains $D$. For whole-tag cuts use phase
+recovery. At a child of a tag root, the phase label and
+other child fix the plug; deeper down the nearest perfect
+sibling does so. Whole-tag plugs are nonperfect and their
+sets disjoint by label; proper plugs are perfect.
+A strict anchor cut from a proper spine ancestor has both
+a nonperfect phase tag and the anchor-entry sibling $P_H$
+on its path, so it is confined to coded suffixes and its
+nearest sibling fixes the plug. At the anchor root a deeper
+cut also cannot occur at a tag root: a first sibling $P_H$
+there cannot be followed by a sibling of height $H-1$ on
+the path into the small child. Nor can it occur at a coded
+ancestor (no phase sibling of height $H$), or in a smaller
+perfect region. The sole overlap is a depth-one cut at the
+anchor root: $f(\Box,P_H)$ and $f(P_H,\Box)$ can also
+act at a tag root. The plug $P_H$ occurs only at the two
+children of $D$, so a shared application is identical or
+a mirror. These mirrors act alike at $D$ and implement
+permitted mirrors at tag roots; the first-sibling test
+excludes a proper coded ancestor.
+\item In a perfect insertion a common plug fixes the depth.
+One-step mirrors are interchangeable in perfect regions
+and at tag roots and cannot be used at a proper coded
+ancestor: its only possible perfect fixed sibling is
+the anchor, too tall. Deeper perfect paths cannot cross
+a tag root (unequal child heights prohibit a drop by one)
+or start at a proper coded ancestor (nonperfect or too
+tall a first sibling). The nearest sibling forces the plug.
+At a shared tag-root insertion, a depth-zero operand can
+only share with itself: both completed tags have the same
+size, and a nonempty operand adds nodes to the common plug.
+Two depth-one operands are identical or mirrors and
+interchangeable as above.
+Two deeper operands have forced plugs; the height jump
+excludes perfect regions and the first-sibling test
+excludes coded ancestors. Their completed tags have the
+same label. In the mixed-depth case the plug must be
+the small child $P_j$. The shallow map negates
+(fixed sibling $P_H$ of value one), while the deep map
+is constant (it passes a value-zero sibling $P_{H-1}$
+inside the large child). Thus the types differ.
+\end{enumerate}
+The common size and exclusion argument handles these tables
+even though the removed fibre need not be a singleton.
 \end{proof}
+
+\paragraph{Why parameter bound one matters.}
+A monadic presentation is syntactically allowed at larger
+parameter bounds, but substitutability must then also be tested
+in the higher sorts. The negated-projection witness already
+fails in sort two. For $n=1$ write $j$ for phase $L_j$
+and $8$ for $R_8$; the two accepted phase words, on the
+anchor $P_{10}$, are $46020246$ and $8028$. Put
+\[
+ Z_1(x,y)=L_0L_2[f(y,x)],\qquad
+ Z_2(x,y)=f(L_2L_0[y],x).
+\]
+Both have type $(x,y)\mapsto1-y$. With physical prefix
+$46$, plug $P_0$ for $x$, and suffix $246[P_{10}]$ for
+$y$, both produce the accepted word $46020246$.
+With prefix $4602$, plug $P_4$ for $x$, and suffix
+$6[P_{10}]$ for $y$, the first still produces $46020246$
+but the second produces $46024206$, which is not accepted.
+These are legal outer applications with a single occurrence
+of the rank-two operand. Thus the native lower bound does
+not follow at $k\ge2$ by reusing these witnesses. The LG
+upper bound still holds at every fixed $k\ge1$ by
+Theorems~\ref{thm:dichotomy} and~\ref{thm:charsample}.
+The extension construction, in contrast, has only unary
+output chains: a context with two or more holes must contain
+a branching terminal, which cannot survive into those chains.
+Its substitution checks in higher sorts are vacuous.
 
 \begin{corollary}[Literal subalphabet transfer]\label{cor:minimal-transfer}
 If a larger observer has a binary terminal and a leaf whose
@@ -1886,8 +1908,12 @@ exact local-group boundary; this is not a classification for each
 fixed signature. The native negated-projection witness shows
 that the distinction can already occur with very few terminal
 symbols: its regular-tree side is polynomial but its monadic
-side is exponential on the original signature. The local-group boundary is exact on the minimal two-state branching
-signature; the general fixed-branching boundary remains open. The distinction between
+side is exponential on the original signature. For monadic grammars the local-group boundary is exact on the
+minimal two-state branching signature. The fixed-signature
+lower bound for parameter bounds at least two and the general
+fixed-branching boundary remain open. At a fixed unary signature,
+even the full translation semigroup may fail to determine
+whether evidence is polynomial. The distinction between
 expanded trees, subtree DAGs and signature-native programs leaves
 open the complexity of learning compact hypotheses directly from
 compressed input.
