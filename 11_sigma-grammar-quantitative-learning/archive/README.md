@@ -31,3 +31,5 @@ git hash-object "$work"/main.tex "$work"/main.pdf
 The checksums before rebuilding must match the table. The source contains the bibliography inline and has no local TeX inputs, assets or styles; it uses standard TeX Live packages `article`, `geometry`, `amsmath`, `amssymb`, `amsthm`, `mathtools`, `enumitem`, `hyperref` and `microtype`. Rebuild metadata can change the PDF checksum. To restore the exact baseline, first keep the backup above, then use a new branch and copy **both** original files from the snapshot (not the rebuilt output), check with `git hash-object`, inspect the diff, and commit normally. Do not reset or force-push. Baseline blobs compared against local byte-for-byte copies, including a workspace-only restoration of the TeX.
 
 The minimal-edition audit also rebuilt the archived TeX in a separate writable build directory with the available TeX Live format and verified the result was 26 pages. It did not overwrite the archived PDF.
+
+- [TCS candidate at f72637a](tcs-candidate-2026-12-07-f72637a/): byte-exact English and Japanese sources and PDFs, before the I&C research branch.
