@@ -160,3 +160,20 @@ source-readiness interface. The exact membership chart runs on this
 cover. The address enumerator is proved sound for the same relation.
 The finite recursive cover is not the polynomial address implementation;
 its filter may run after exponentially many raw choices.
+
+
+### Exact address-based ranked membership chart
+
+Any structural pruning with a valid output rank at most k replays
+from incomparable address marks whose distinct labels are precisely
+the output parameters. Therefore the polynomial-count address list,
+filtered by rank, equals the fragment relation. The address version
+of GrammarSources.cover is executable, downward closed, and produces
+a correct chart for the presented bounded-rank grammar.
+
+The instrumented saturation has the same result as the existing
+algorithm and makes at most one next-call per available cell.
+The supporting polynomial bounds count chart cells, instantiated rule
+applications, and rounds, not bit-level instruction counts or total
+learning time. Uniform reconstruction-cover enumeration of contexts
+and the full prefix-update bound of Proposition 4.2 remain open.

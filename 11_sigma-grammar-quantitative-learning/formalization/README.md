@@ -137,10 +137,15 @@ lake env lean FragmentCoverSmoke.lean
     source-readiness conditions on the grammar rules.
     `P11/PruneAddressSound.lean` proves every address-enumerated
     candidate is a genuine fragment.
-  - The direct fragment cover generates all prunings before rank
-    filtering; this can be exponential. The reverse bridge for the
-    polynomial-count address enumeration and full update-time proof
-    are not assumed.
+  - `P11/PruneAddressReplay.lean` replays a structural pruning from
+    numbered address marks; `P11/PruneAddressComplete.lean` proves that
+    every ranked fragment is returned by the bounded address search.
+    `P11/GrammarAddressCover.lean` uses that search in the exact chart.
+    `P11/AddressChartBudget.lean` proves polynomial cell, application
+    and saturation-round counts at fixed parameter/rule arity bounds.
+    The direct, potentially exponential cover is only an auxiliary
+    implementation. Primitive operation costs and the reconstruction
+    and prefix-wide end-to-end time bound remain open.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.

@@ -111,3 +111,9 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.RankedOp.input_fragment
 #print axioms P11.GroundTrees.MarkerDecoder.GrammarSources.compile_source_grammar
 #print axioms P11.GroundTrees.contextCover_fragment
+#print axioms P11.GroundTrees.replay_prunes
+#print axioms P11.GroundTrees.prunes_in_contextCuts
+#print axioms P11.GroundTrees.MarkerDecoder.rankedAddressChoices_exact
+#print axioms P11.GroundTrees.MarkerDecoder.GrammarSources.compile_address_grammar
+#print axioms P11.Saturation.countClose_spec
+#print axioms P11.GroundTrees.MarkerDecoder.address_chart_budgets

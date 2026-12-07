@@ -1,4 +1,5 @@
 import P11.PruneAddressSound
+import P11.AddressChartBudget
 
 open P11 P11.GroundTrees P11.GroundTrees.MarkerDecoder
 
@@ -63,3 +64,15 @@ example : (finite.compile (sources.cover a)).run = true := by native_decide
 example : (finite.compile (sources.cover b)).run = false := by native_decide
 example : a ∈ G.lang :=
   (sources.compile_source_grammar finite a).mp (by native_decide)
+
+example : cropped ∈ contextCoverOfRank ground 2 2 := by decide
+example : (⟨cropped,by decide⟩ : RankValue 2) ∈ rankedAddressChoices 2 2 ground :=
+  (rankedAddressChoices_exact (by decide : 2 ≤ 2) ground _).mpr
+    ((rankedFragmentChoices_exact 2 2 ground _).mp (by decide))
+example : (⟨parameter 0,by decide⟩ : RankValue 1) ∈
+    rankedAddressChoices 1 1 (parameter 0) :=
+  (rankedAddressChoices_exact (by decide : 1 ≤ 1) _ _).mpr (Fragment.of_subtree (.refl _))
+example : (finite.compile (sources.addressCover a)).run = true := by native_decide
+example : (finite.compile (sources.addressCover b)).run = false := by native_decide
+example : a ∈ G.lang :=
+  (sources.compile_address_grammar finite a).mp (by native_decide)
