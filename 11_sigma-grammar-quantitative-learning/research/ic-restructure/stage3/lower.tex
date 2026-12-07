@@ -1,0 +1,302 @@
+\subsection{Native lower bounds in the affine case}
+\label{sec:affine-lower}
+
+\begin{theorem}\label{thm:affine-lower}
+Let the observer be onto two states and let every terminal
+operation be affine. If it is neither local-group nor cyclic,
+there are monadic targets at every fixed operand bound at least
+two, with \(O(n)\) rules, bounded cost and ordinary thickness
+\(O(n)\), such that every class-wide characteristic set and
+semantic lock contains a tree with \(\Omega(2^n)\) distinct
+subtrees. All witness terminals belong to the original signature.
+\end{theorem}
+
+We describe the shared word parser and the interfaces, rather than
+reprove separate word lemmas for each table. Let
+\[
+ W_0=\{u\},\qquad W_{j+1}=bW_jW_jb\ \cup\ cW_jc .
+\]
+We use the reversible stack graph for \(W_n\) of Paper~11,
+Lemma~5.1 and the parser lemma of Section~7 (identified by labels
+\texttt{lem:word-factors} and \texttt{lem:physical-parser}).
+It is acyclic, forward and backward deterministic. Two paths
+between common endpoints induce the same partial map on the
+parser states. Moreover, a single edge has no alternative path
+between its endpoints: an opening \(b\) or \(c\) stores a
+different marker until the task finishes, while finishing lies
+strictly beyond its one-edge target. The incoming labels of a
+vertex are either \(u\) alone or a subset of \(\{b,c\}\).
+Splitting edges into disjoint phase-labelled paths preserves
+these properties by deleting the unique forced fringes at private
+endpoints. The same holds for appending a private terminal chain
+with fresh phase labels. A composite has the output of the anchor
+if it uses only neutral macros; otherwise it has the reset value,
+provided each neutral macro is identity and every reset has the
+same constant value. There is one reset-free logical word, of length
+\(3\cdot2^n-2\).
+
+A ground cut is \(K[s]\). A context cut is \(K[Z[t]]\), so its
+environment is \((K,t)\). We repeatedly use two tests: if a path
+is on the spine, its endpoints are determined by its prefix and
+suffix, and same-endpoint phase paths have identical acceptance,
+with free direction choices restored independently. If two
+equal-typed factors with a common environment both have the
+singleton plug set \(\{t\}\), ground substitutability applied
+to \(Z[t]\) and \(Z'[t]\) gives equality of all their applications.
+These tests concern the actual syntax, not just the induced maps.
+
+\paragraph{Two unary permutations and an actual constant.}
+Take the two permutations as the glyphs of \(u,b\), each repeated
+by its order, and a distinct constant terminal for \(c\). If the
+constant has rank \(s>1\), make one fixed frame by choosing its
+first child for continuation and putting the same leaf \(a\) in the
+others. Uniform repetition of these three distinct physical glyphs
+preserves the word-parser comparison. Indeed, after stripping
+common fringes, two different same-endpoint paths first diverge at
+a \(b/c\) opening; their unequal markers prevent reunion until each
+finishes the child task and reads a \(u\). Hence both paths contain
+a glyph change. Every glyph change fixes the phases on both sides
+of it, and then all positions of the factor modulo their run
+lengths; the decoration is the same in every occurrence. Common
+prefixes and suffixes are decorated from the respective ends, so the
+undecorated factors with a shared application have the same full
+distributions. A physical one-glyph factor cannot be a different
+same-endpoint alternative because neither differing path would
+then have the required glyph change.
+
+If a permutation flips, choose it as \(u\). Choose \(a\) or a
+permutation image of \(a\) of value opposite the constant. With
+only identities, such a leaf exists whenever all nonpermutation
+positive terminals are constants and the observer is onto.
+Append a fixed \(u\)-run at the end with the required value at
+the anchor and length greater than twice the ordinary \(u\)-run
+bound in the body. It is outside the logical word and of fixed
+size. One can first append full logical \(u\)-edges and then
+truncate the final subdivision. To see why the partial-map
+property survives appending a \(u\)-edge at a sink, any new
+occurrence ends in \(u\). Old same-endpoint alternative paths
+ending in \(u\) both have this final label by the incoming-label
+property; strip it using backward determinism. Paths ending at
+the new sink likewise have the common final edge, and a stripped
+successful prefix cannot already have used that newest edge.
+Induction and restriction to the terminal part of the retained
+graph justify the prescribed run. The first glyph of the appended
+run follows \(b\) or \(c\), so suffix decoding knows its final
+phase.
+
+For a branching reset, side cuts always end at the leaf \(a\);
+their positive operands necessarily contain a reset. A pure
+spine factor sharing such a plug and that type must contain the
+reset glyph, and if it ends at \(a\) on the spine it includes the
+entire long terminal run. That run is unique, making its plug
+set singleton too. A fixed outer context distinguishes taking a
+noncontinuation child from continuing on the spine. Ground cuts
+are therefore either a comparison of suffix distributions in the
+parser or have the same literal filler. The singleton test
+handles mixed context cuts. In the unary reset case there are
+no side cuts. This proves the required substitutability.
+
+\paragraph{An essential projection or negated projection.}
+Let \(F\) have rank \(r\ge2\) and output \(x_i\) or \(1-x_i\).
+Choose a leaf \(a\) of value \(x\). Denote by \(P_j\) the
+homogeneous perfect \(F\)-trees over \(a\). For projection,
+an opposite base \(B\) may be a leaf; if all leaves have
+value \(x\), the root \(H\ne F\) of a smallest opposite-valued
+tree takes the all-\(x\) tuple to \(1-x\), so use
+\(B=H(a,\ldots,a)\). Write \(Q_j\) for the perfect \(F\)-skeletons
+over \(B\). For projection use one active-direction phase each
+for \(u,b\) with uniform sibling tags \(P_0,P_2\), a reset phase
+with any inactive direction and a \(Q\)-tag of ordinary height
+four, and anchor \(P_6\). For negated projection use two active
+phases each for \(u,b\) with tags \(P_0,P_2,P_4,P_6\), reset
+with any inactive direction and tag \(P_8\), and anchor \(P_{10}\).
+Each phase puts its tag in every noncontinuation child. The
+neutral products are identity and the reset value is \(1-x\).
+
+The anchor is unique and taller than all tags. On the path to a
+cut, a retained anchor-containing child identifies a turn; otherwise
+the fixed tag determines the continuation phase. At a turn the
+prefix and retained suffix determine the missing phase endpoints,
+hence its tag, by one-edge rigidity. The anchor region is fixed.
+This proves ground substitutability by the parser comparison.
+For two spine marks, a multi-edge factor has no interior use:
+perfect sibling heights decrease by one, whereas phase heights
+are even. A turn retains the anchor; an entry into the anchor
+has sibling height one below the anchor, above all tags. At
+one-edge comparisons the only allowed nonidentical directions
+are inactive reset directions, interchangeable everywhere because
+siblings are homogeneous. For a turn, the known continuation
+direction determines the incoming phase when \(b,c\) both enter
+the target, since they use active versus inactive continuation.
+Its whole tag, hence its plug at any address, is then determined.
+Anchor-entry plugs are similarly forced. A shared pure spine
+plug contains the anchor, so cannot be compared with a proper
+off-spine plug. For first marks in one fixed perfect region,
+a common plug fixes depth. At one edge, active and inactive
+directions have different types. Two inactive directions are
+interchangeable in perfect regions and, when the tag is the
+reset tag, on the spine. At longer depths the factors are confined
+to homogeneous regions; the last sibling gives the whole plug.
+A path crossing the distinct \(H\)-base ends in \(a\) and has
+singleton plug globally. An \(F\)-only path in the same
+\(Q\)-skeleton does not end at that leaf. These cases establish
+all equal-type context comparisons.
+
+\paragraph{Two essential inputs and a distinct constant terminal.}
+First take a true binary affine \(F(x,y)=x+y+\delta\) over
+\(\mathbb F_2\) and a constant terminal \(H\). Put \(Q_0=H(a,\ldots,a)\)
+and \(Q_{j+1}=F(Q_j,Q_j)\). The tags \(Q_j\) for \(j\ge1\) all
+have value \(\delta\). Use \(u,b,m\) with respective tags
+\(Q_1,Q_3,Q_4\) and both directions, where \(m\) is appended at
+the sink. For \(c\) use all \(H\)-directions with every other
+child \(a\). Take \(D=a\) or \(F(a,a)\) of opposite value to the
+reset. If a needed anchor value is not obtained in this way
+for any leaf, use a hypothetical opposite leaf, then inflate it
+by a depth-one term with fresh root. Such a root exists by
+onto-ness and is distinct from \(F,H\). We use the verified
+fresh-root inflation lemma for a finite one-leaf witness
+(Stage~1, \texttt{leaf\_inflation.md}): exterior cuts decode
+literally, and interior-ending factors have the singleton leaf
+plug and no shared plug with exterior factors. The identity
+cannot share with a distinct positive equal-typed exterior
+factor in a finite substitutable language, since it would pump.
+
+Here the last phase with maximal \(Q_4\) uniquely marks every
+proper suffix; no tag contains it as a child. At an \(F\)-turn,
+retaining a suffix instead of a tag identifies the direction,
+and the lost phase is fixed by the two endpoints for ground
+cuts. A turn at \(H\) retains a proper suffix and its plug is
+\(a\). Ground cut roles align; the only other role is in the
+fixed anchor. The pure factors of length at least two cannot
+occur wholly in a tag: descending consecutive tag heights never
+occur on the spine (the predecessor of \(m\) is \(b\) or \(c\)),
+and an \(H\)-atom inside a tag is preceded by sibling \(Q_0\),
+not a phase tag. One-edge mirror comparisons are globally
+equivalent, including \(H\)-atom mirrors since all \(H\)-directions
+are allowed on the spine. At a whole-tag \(F\)-turn its retained
+suffix fixes a parser vertex with at most one incoming \(F\)-phase,
+since \(c\) has root \(H\). Proper tag cuts and anchor cuts have
+a unique plug as well. A positive pure factor sharing the plug
+\(D=a\) with an off-spine factor contains the maximal marker and
+therefore also has a singleton plug. Starting inside tags, a
+long factor must stay in the tags by the descending-height
+and \(Q_0\)-entry arguments, so its last sibling or atom fixes
+its plug. At one edge the only distinct comparisons are the
+interchangeable mirrors just described. This proves substitution.
+
+For an actual affine \(G\) with two or more essential inputs
+use its binary slice at two such positions, putting literal
+\(a\)'s in every other child. This replacement requires a cut
+check because \(a\) is reused. A padding leaf is identifiable
+by the path's slot, and ground cuts there always have filler
+\(a\). In the source \(a\) cannot share a ground context with a
+distinct ground operand: off-spine ground cuts fix the filler,
+and on the spine the only possible \(a\) is the terminal suffix,
+unshared by prefix freeness. Pure exterior factors decode
+exactly; factors entering padding have sole plug \(a\).
+An exterior positive factor accepting \(a\) has singleton
+plug by the preceding proof except a one-step \(H\)-atom frame.
+The latter's exceptional application completes \(H(a,\ldots,a)\)
+at a fixed off-spine ground cut. A new padding turn, necessarily
+through \(G\), cannot complete that same tree. Thus no
+non-singleton mixed comparison occurs. Identity comparisons
+are excluded by finite pumping for an exterior partner, or
+by the ground property of \(a\) for a padding-turn partner.
+Ground types and the maps of the exterior factors are preserved.
+If needed, inflate the hypothetical leaf after this padding;
+choose the distinct fresh root by the same smallest-tree argument
+using the diagonal of \(G\).
+
+\paragraph{The affine symbol itself has a dummy position.}
+Let \(G=\delta+\sum_{i\in I}x_i\), with \(2\le t=|I|<r\).
+Put \(B=G(a,\ldots,a)\), \(y=h(B)\), and choose anchor of value
+\(1-y\): \(a\), a literal opposite leaf, or a fresh-root
+depth-one term from the smallest-tree argument. Set \(Q_0=B\);
+at each next \(Q\)-level all essential children are the
+previous \(Q\) and dummy children are \(a\). At tagged phases
+choose every essential continuation independently, leaving the
+same \(Q_j\) in the other essential slots and the leaf in all
+dummy slots. The shared phase map is identity if \(t\) is even
+(\(h(Q_j)=\delta\) for \(j\ge1\)); if \(t\) is odd it is
+\(z\mapsto z+\delta\). Give \(u,b\) and the terminal marker
+macro that map's order in phases. Use distinct spaced positive
+tag heights with the final one maximal. The reset is the
+all-leaf frame with continuation in any dummy position.
+
+An essential continuing frame has \(t-1\) equal nonleaf tags;
+a dummy continuing frame is the all-leaf reset. A turn retains
+a proper marker-containing suffix, unless it is at the terminal
+phase where it retains \(D\). Thus turns and continuations are
+distinguished, even for \(t=2,D=a\), when the terminal essential
+turn still cannot be a continuing reset. The missing tagged
+phase is determined by its endpoints, so ground substitution
+follows as before. Long pure phase factors cannot occur inside
+a tag: essential siblings descend by one, and a reset-shaped
+atom is preceded by \(Q_0\) rather than a phase tag.
+One-phase directions are interchangeable on the spine and in
+the homogeneous region with the matching frame; dummy reset
+directions are interchangeable at \(B\) as well.
+
+For a rank-one turn retaining a proper suffix, the marker
+identifies the turn in every use. At a tagged turn the target
+vertex has at most one incoming tagged phase; a proper inner
+tag step reveals its height via a \(Q\)-sibling. At a terminal
+turn, fixed siblings include \(D\) and possibly \(Q_{\max}\):
+they cannot be a homogeneous tag-internal frame, except for
+an essential hole when \(t=2,D=a\). That exceptional one-edge
+frame has all siblings \(a\) and also occurs at \(B\).
+Its two essential mirrors are interchangeable both at \(B\)
+and at the terminal tag turn. Extending the path after this
+frame precludes an atom use (a leaf has no child); an atom
+use ending a longer path would have a \(Q_0\)-predecessor,
+not a preceding phase tag. In a shared spine-first use of
+the isolated exception the plug is \(Q_{\max}\), and no
+longer factor can take that whole maximal tag. All other
+turns have singleton plugs. A mixed pure factor ending at
+\(D=a\) includes the maximal marker and also has singleton
+plug. If the anchor has a fresh root its child entries
+similarly force the literal leaf plug.
+
+For first marks off spine, the fixed completion is a
+\(Q\)-skeleton, its atom, or an anchor child. A \(Q\)-plug
+determines depth and a dummy-leaf exit forces plug \(a\)
+regardless of depth. Longer essential paths have decreasing
+sibling levels; a final dummy padding frame or \(Q_0\)
+entry cannot be an additional pure spine or turn use.
+Thus these longer factors have singleton plugs. Distinct
+one-edge comparisons at a fixed ordinary \(Q\)-level have
+the same essential siblings; if tagged, all essential
+orientations are permitted; otherwise they are confined
+to the perfect regions. At \(B\), essential and dummy
+directions have different maps, and the only nonsingleton
+comparisons within either group are the mirrors already
+checked. This establishes typed substitutability without
+assuming equal depths for arbitrary repeated leaf plugs.
+
+\paragraph{Exhaustion and quantitative transfer.}
+On two states, non-LG means both a permutation and a constant
+frame occur. The identity is the only bad local identity.
+If all branching operations are constant, noncyclicity means
+at least two unary permutations; use the first construction.
+Otherwise a branching affine symbol may have exactly one
+essential input, handled directly. If there are two or more
+essential inputs and an actual constant, use the distinct-reset
+construction. In the remaining case a constant frame comes
+from a dummy position of an affine symbol. That symbol
+has an essential input, or it would be an actual constant;
+the one-essential or the self-reset construction applies.
+This list does not identify arbitrary nonaffine minors with
+named terminal operations.
+
+In every construction each macro and direction option has
+fixed size. The \(W_n\) grammar realizes them with \(O(n)\)
+rules by binary association, and the reset-requiring competitor
+uses one additional copy of each level (when expanding
+\(b\), require a reset in one child). Ordinary shortest
+witnesses at every level and in both copies use reset choices,
+so have size \(O(n)\); fixed intermediate templates have the
+same bound. The output-fibre lemma both admits the competitor
+and forces evidence to meet the excluded nonreset fibre.
+Every tree in that fibre has exponentially many spine suffixes
+of distinct sizes. Hence sharing identical subtrees cannot
+remove the lower bound. This proves Theorem~\ref{thm:affine-lower}.

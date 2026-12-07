@@ -11,3 +11,12 @@
   and an independent partial-upper attack.
 - Higher-arity transfer: examine shared-cut interface conditions,
   not semantic substitution of operations.
+
+## Proof rewrite checkpoint
+- Compact English cyclic upper and affine lower now compile as a
+  9-page proof booklet. The earlier length/seed stopping correction,
+  supported gcd, and off-spine splice remain explicit. Affine frame
+  interfaces are separated from the common word parser.
+- Internal audit is complete on Stage 2 mathematics. A separate
+  external review packet is prepared, not submitted or represented
+  as approval by a different service or a human.
