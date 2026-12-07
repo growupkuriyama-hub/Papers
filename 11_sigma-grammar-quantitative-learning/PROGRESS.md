@@ -117,3 +117,18 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - No change to the three main claims, proofs, or rank scope. The
   [source audit](research/REFERENCE_READER_13_AUDIT.md) records exact
   locators and successful finite rechecks.
+
+### TCS #1-lens mock referee revision (2026-12-07)
+
+- Main Theorem is now self-contained in two parts; the unpublished
+  isolated-letter comparison is explicitly conditional in Section 6.1.
+- New output-fibre lemma and a proof of untyped failure after filtering
+  for every n >= 2 in the two word encodings. The lower bound under
+  aliases preserves the polynomial clone as well as the semigroup.
+- Tree-cut hypotheses now use node addresses and application/plug sets.
+  Added a level-independent gadget check and notes on its limits.
+- Added explicit fixed-rank classes, infinite XNOR example, scope and
+  representation table, anchored references and current reproducibility.
+- See [point-by-point response](reviews/RESPONSE_TO_TCS1_LENS_2026-12-07.md).
+  Manuscript remains an author-review draft. Further compression and
+  independent human review remain open.

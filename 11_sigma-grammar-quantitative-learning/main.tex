@@ -27,7 +27,6 @@
 \newcommand{\Lop}{\mathcal L_h}
 \newcommand{\Sym}{\mathrm{Sym}}
 \newcommand{\LG}{\mathbf{LG}}
-\newcommand{\eps}{\lambda}
 
 
 \title{The Complexity of Positive Evidence for Simple Tree Grammars:\\
@@ -38,21 +37,17 @@ Local Groups and Fixed Signatures}
 \maketitle
 
 \begin{abstract}
-We study the total size of characteristic samples for positive-data
-learning of simple context-free tree grammars under finite observers.
-First, polynomial evidence bounds in grammar size and ordinary
-thickness hold for every fixed terminal extension preserving the
-positive translation semigroup if and only if it is locally a group. In the negative case it suffices to
-add three unary terminals and one leaf, without changing the carrier.
-Second, for onto two-state observers on a fixed signature with one
-binary symbol and one leaf, the same dichotomy holds without any
-extension for monadic grammars. The lower bounds force an
-exponentially large tree in every characteristic sample and semantic
-locking sequence, even with subtree DAG sharing. Third, at a fixed
-unary signature, observers with the same non-local-group semigroup
-can have different evidence complexity: the number of identity
-letters matters. We distinguish these learning results from the
-internal typed-thickness dichotomy used in the upper bounds.
+We ask how large the positive example trees must be to learn a
+language given by a simple context-free tree grammar. An algebraic
+condition, the local-group property of the observer's one-hole
+transformations, characterizes when polynomial bounds survive
+the addition of new names for existing operations without
+changing those transformations. The condition also gives
+an exact bound without adding symbols in the monadic case with
+two observer states, one binary symbol and one leaf. In the
+negative cases of this minimal branching classification, every
+adequate sample contains a tree that is exponentially large even
+when identical subtrees are shared.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -75,12 +70,6 @@ new unary symbols and one leaf, with no change of carrier.
 signature for two-state observers with one binary symbol and one
 leaf, for monadic grammars. A binary-spine coding lemma separates
 the parser argument from the checks specific to the observer.
-\item We show why the same algebraic criterion does not classify
-arbitrary fixed signatures: two observers on the same unary
-signature have the same positive translation semigroup but
-different evidence complexity. The polynomial side uses an
-isolated-letter bound from the unpublished companion
-\cite{KuriyamaClass}.
 \end{enumerate}
 
 For the statement below, the \emph{positive translation semigroup}
@@ -114,17 +103,26 @@ bounded maximum operation cost and ordinary thickness $O(n)$
 for which characteristic samples and semantic locking sequences
 must include a tree with $\Omega(2^n)$ nodes, even as a subtree
 DAG (Theorem~\ref{thm:minimal-boundary}).
-\item \textbf{Fixed unary signature.} On three unary symbols
-and one leaf, two onto two-state observers have the same
-semigroup $\{I,Z\}$, with $I$ the identity and $Z$ the reset to
-zero. With one identity letter, polynomial evidence is possible;
-with two, exponential evidence is necessary. This holds in
-the same monadic setting as in (ii), and for both evidence
-notions (Section~\ref{sec:unary-comparison}).
 \end{enumerate}
 \end{maintheorem}
 
+The lower-bound targets are finite. The point is not a separation
+in expressive power: a small grammar may describe both a target
+and its output-type restriction, but evidence for the former must
+include a tree excluded by the latter (Lemma~\ref{lem:output-fibre}).
+In the unary construction, type is used to admit the restricted
+competitor; in the native binary constructions it can also
+distinguish two possible cuts of the same tree. A conditional
+comparison at a fixed unary signature is given separately in
+Section~\ref{sec:unary-comparison}.
+
 \paragraph{What we inherit from distributional learning.}
+For strings the starting point is Clark and Eyraud's
+substitutability learner \cite[Definition~5 and Section~4.2.1]{ClarkEyraud2007},
+which already distinguishes cardinality from total sample size.
+Yoshinaka \cite{Yoshinaka2008} studies local restrictions
+of string substitutability; here the restriction comes
+from evaluating objects in a fixed finite algebra.
 We use Yoshinaka's many-sorted framework, including contexts as
 functions and the reconstruction from finitely many rule
 observations \cite[Sections~2, 4, 6.1 and 8]{Yoshinaka2015}.
@@ -154,8 +152,11 @@ is not itself a dichotomy for evidence.
 The fixed-signature classification in (ii) does not cover
 arbitrary branching observers or parameter bounds $k\ge2$:
 one of our monadic witnesses already fails the two-hole
-substitution test. The subtree-DAG lower bound does not apply
-to signature-native straight-line programs. Such programs
+substitution test. Expanded size measures the cost of positive trees presented as
+nodes, rather than the cost of a compressed description. Subtree
+DAGs share identical subtrees; straight-line programs can also
+share contexts. These measures need not have the same boundary
+(Table~\ref{tab:evidence-modes}). Such programs
 give polynomial-size characteristic descriptions, not a
 guarantee that explicit hypotheses are small or can be learned
 efficiently from compressed input (Section~\ref{sec:slp}).
@@ -192,6 +193,11 @@ record evaluations in a fixed finite tree algebra. Parallel
 multiple context-free grammars furnish another instance of the
 distributional approach \cite{ClarkYoshinaka2014}.
 
+Knuutila and Steinby \cite{KnuutilaSteinby1994} use quotients
+of tree recognizers for finite-sample inference. Our observer is
+supplied in advance; the question is how it limits the size of
+positive evidence for a grammar presentation.
+
 The pair-graph test uses reachability on ordered pairs of
 states. Fleischer and Jack \cite{FleischerJack} study
 recognition problems for generated transformation semigroups,
@@ -199,6 +205,14 @@ including the group property. Here the condition is that
 \emph{each local monoid} is a group; the point is its link
 to the grammar and evidence bounds, not the graph-search
 algorithm itself.
+
+Kasprzik \cite[Section~3.1.3]{KasprzikCharacterizability} also
+measures tree samples by their total node count and discusses
+exponential examples relative to automaton size. Here the
+reference parameters include ordinary thickness, and the
+lower bounds concern positive text learning independently
+of a particular learner, rather than the representative
+sample required by a given query algorithm.
 
 The lower-bound words are adapted from
 \cite[Proposition~6.4]{KuriyamaTCS1}, with related variants in
@@ -246,10 +260,10 @@ tables, one for each symbol, even when the signature has infinitely
 many symbols. Let $r$ be the maximum rule arity and $C$ the maximum rule
 cost. The \emph{ordinary thickness} $\theta$ is the maximum,
 over $X$, of the smallest size in $L_G(X)$. A pair $(X,p)$
-is realized if some value of $X$ has type $p$. Write $\mu$ for the
+is productive if some value of $X$ has type $p$. Write $\mu$ for the
 number of such pairs and define the \emph{typed thickness}
 \[
- \tau(G,h)=\max_{(X,p)\ \mathrm{realized}}\min\{ |x|:x\in L_G(X),\ h(x)=p\}.
+ \tau(G,h)=\max_{(X,p)\ \mathrm{productive}}\min\{ |x|:x\in L_G(X),\ h(x)=p\}.
 \]
 Here $\theta\le\tau$ and $\mu\le |N|\max_o |B_o|$. If $h'$ refines $h$
 by a sortwise projection, each old fibre is a union of new ones,
@@ -258,9 +272,9 @@ so $\tau(G,h)\le\tau(G,h')$.
 \begin{definition}[Positive-base cancellation]\label{def:cancellation}
 A linear polynomial of the type algebra is a term of its operations
 and constants in which each listed variable occurs exactly once.
-For each variable choose a base type realized by an object of
-positive size and an arbitrary realized alternative of the same
-sort. The configuration is \emph{fully sensitive} when replacing
+For each variable choose a base type in the image under $h$ of a positive-size
+generated object and an alternative in the image under $h$ of
+a generated object of the same sort. The configuration is \emph{fully sensitive} when replacing
 the bases by the alternatives on any nonempty subset changes the
 value of the polynomial. Define $\kappa_+$ to be one plus the
 supremum of the numbers of variables of fully sensitive
@@ -272,7 +286,7 @@ In a derivation cut at incomparable nodes, the root type is a
 linear polynomial in the types at the cuts.
 \begin{theorem}[Shortening]\label{thm:shorten}
 Let the size be additive, let $\kappa=\kappa_+<\infty$, and let $G$
-have rank $r\ge1$, largest cost $C$ and thickness $\theta$.  Put
+have maximum rule arity $r\ge1$, largest cost $C$ and thickness $\theta$.  Put
 $T=C+r\theta$.  Then
 \[
  \tau(G,h)\le T+(\kappa-1)\,\mu(G,h)\,\bigl(C+(r-1)T\bigr).
@@ -283,7 +297,7 @@ assumption on cancellation.
 
 \begin{proof}
 If $r=0$ only a nullary rule can be used, so $\tau\le C$.
-Fix a realized pair $(X,p)$.  Among all derivations from $X$ whose value
+Fix a productive pair $(X,p)$.  Among all derivations from $X$ whose value
 has type $p$ choose one, $d$, that minimizes first the size of its value
 $x$ and then its number of nodes.  For a node $v$ of $d$ write $x_v$ for
 the value of the subderivation at $v$, $N(v)$ for the left-hand side of
@@ -402,7 +416,10 @@ a class if on every text for each nonempty target it eventually
 outputs one fixed grammar for that target. A \emph{semantic locking
 sequence} for $L$ is a finite sequence from $L$ on which the learner
 outputs a grammar for $L$ and continues to generate $L$ after every
-finite extension by positives from $L$. Neither a bound on a
+finite extension by positives from $L$. Syntactic locking also
+requires the grammar itself to stay fixed (cf. the locking
+argument of Blum and Blum~\cite{BlumBlum1975}), so a lower bound for
+semantic locking applies to syntactic locking as well. Neither a bound on a
 characteristic sample nor a bound on the size of a locking sequence
 bounds the number or cost of updates
 (cf.\ \cite{EyraudHeinzYoshinaka2016}).
@@ -425,23 +442,9 @@ each nonempty input. A context acting on equal types gives equal
 output types by the homomorphism property.
 
 This is the effective setup of Yoshinaka's substructure algorithm
-\cite[Sections~4 and 6.1, Algorithm~1]{Yoshinaka2015}. For the correspondence with signature refinement, restrict each
-operation to each tuple of input type fibres; its output fibre is
-determined by the homomorphism. Take a fresh copy of the observed
-sort and add a unary identity from each observed fibre into that copy,
-of cost zero. A context with its hole in a fixed fibre is the restriction
-of an original context to that fibre: erase the annotations in one
-direction and propagate the hole type and the types of the fixed
-values in the other. Thus, for two objects in the same fibre,
-common context and equality of accepting distributions are exactly
-the original typed conditions. In particular, equal accepting
-distributions on the fibre agree also on the original context
-descriptions, since any two descriptions with the same restriction
-have the same acceptance behavior there. At the fresh observed
-sort the only context is identity, because no operation takes that
-sort as input. This connects the qualitative setting to
-Yoshinaka's finer signatures; the direct proof below does not rely
-on a finer-signature implementation.
+\cite[Sections~4 and 6.1, Algorithm~1]{Yoshinaka2015}. Refining
+each sort by its type fibres gives the analogous untyped
+formulation; we work directly with the original sorts.
 
 \begin{definition}[The operator $\Lop$]\label{def:operator}
 For finite $D\subseteq\Obj^{\mathrm{gen}}_{o_*}$ let $s\sim s'$ for $s,s'\in\mathrm{SUB}(D)$ if
@@ -474,10 +477,10 @@ and initial nonterminals to initial nonterminals.
 \subsection{Typed refinement and representatives}
 
 Let $G$ be a $\Sigma$-grammar for $L$. Its \emph{typed refinement}
-$G^h$ starts with the realized pairs $(X,p)$ and initial pairs whose
+$G^h$ starts with the productive pairs $(X,p)$ and initial pairs whose
 first coordinate belongs to $I$. Each rule $X\leftarrow f(Y_1,\dots,Y_k)$
 lifts to rules $(X,p)\leftarrow f((Y_1,p_1),\dots,(Y_k,p_k))$
-between realized pairs with $f^\B(p_1,\dots,p_k)=p$. Then discard
+between productive pairs with $f^\B(p_1,\dots,p_k)=p$. Then discard
 pairs unreachable from the initial pairs in this rule graph.
 Annotating derivations with types shows
 $L_{G^h}((X,p))=L_G(X)\cap h^{-1}(p)$ for the nonterminals of $G^h$ and
@@ -587,11 +590,33 @@ forcing an update. An exact hypothesis never changes after the
 one-time repeat update has occurred, so the convergence is
 syntactic. Listing $\mathcal K$ without repetitions and then
 repeating one element forces an exact last update and locks the
-learner. If an exact characteristic set is empty, a singleton
-subset of the nonempty target may be used instead.
+learner.
 \end{proof}
 No polynomial time bound is asserted for computing the covers or
 for updating the learner.
+
+\begin{lemma}[Output-fibre exclusion]\label{lem:output-fibre}
+Let $L\in\mathcal C_h(\Sigma)$, let $F$ be a set of output
+types, and suppose both $L^- = L\cap h^{-1}(F)$ and
+$L\setminus L^-$ are nonempty. Then $L^-\in\mathcal C_h(\Sigma)$.
+Every characteristic sample of $L$ for a set-driven operator
+having characteristic samples throughout $\mathcal C_h(\Sigma)$
+meets $L\setminus L^-$, as does every semantic locking sequence
+of $L$ for a TxtEx learner of the class.
+\end{lemma}
+\begin{proof}
+Refine a grammar for $L$ by types and retain just the initial
+pairs with type in $F$. Thus $L^-$ has a grammar in the same
+signature. For equal-typed operands $s,s'$, every context
+takes $h(s)$ and $h(s')$ to the same output type. A common
+accepting context for $L^-$ witnesses a common accepting
+context for $L$. Their equal $L$-distributions are therefore
+restricted by identical tests in forming their $L^-$-distributions.
+If a sample for $L$ avoided $L\setminus L^-$, its union with
+a characteristic sample for $L^-$ would require contradictory
+outputs. If a semantic locking sequence avoided it, extending
+that sequence to a text for $L^-$ would contradict identification.
+\end{proof}
 
 \section{Simple context-free tree grammars}\label{sec:cftg}
 
@@ -617,11 +642,11 @@ one terminal symbol per rule. Their signature has just the terminal
 operations.
 
 \paragraph{Effective decompositions.}
-For the simple-grammar learner, fix a positive rule-rank bound and keep all
+For the simple-grammar learner, fix a positive rule-arity bound and keep all
 templates up to that bound. For an example tree $d$ of size $m$,
 additivity bounds the number of terminal nodes in any operation
 or substructure in a derivation of $d$ by $m$. A template also has
-at most the rule-rank bound many operand symbols and at most $k$
+at most the rule-arity bound many operand symbols and at most $k$
 parameters; a substructure has at most $k$ parameters. Enumerate all
 such well-sorted candidates. An induced function context is obtained
 by expanding all fixed operands and leaving a single marked operand
@@ -644,6 +669,12 @@ values attained by ground trees.  For a $j$-context $c$ let $\hat h(c):A^j\to A$
 function.  The term functions of $j$-contexts form finite sets $B_j$, and
 templates act on them by the same substitution, so $\hat h$ is a typing
 of $\Sigma^k_\Gamma$, the \emph{canonical lift} of $h$.
+
+For $b\ge1$, write $\mathcal C^{k,b}_{\hat h}(\Gamma)$ for
+$\mathcal C_{\hat h}(\Sigma)$ on the signature of all
+$\Sigma^k_\Gamma$ templates with at most $b$ operands.
+We call members \emph{canonically substitutable}.
+The monadic class has $k=1$, with the indicated rule-arity bound.
 
 \begin{proposition}\label{prop:lift-minimal}
 Every typing $h'$ of $\Sigma^k_\Gamma$ that agrees with $h$ on sort $0$
@@ -699,7 +730,7 @@ Let $S$ be nonempty. Put an edge $(x,y)\to(g(x),g(y))$ on $A^2$
 for each basic translation $g$. Call a distinct pair mergeable if it
 can reach the diagonal. Then $S\in\LG$ if and only if no mergeable
 distinct pair lies on a directed cycle of positive length.
-For $q$ states and $b$ explicit basic maps the test takes $O(q^2b)$
+For $q$ states and $g_0$ explicit basic maps the test takes $O(q^2g_0)$
 time. On explicit operation tables it is polynomial in the input size.
 \end{proposition}
 \begin{proof}
@@ -719,16 +750,16 @@ the claimed graph bound. From a full operation table the basic
 maps are obtained by fixing all but one entry of the input tuple;
 the extraction is polynomial in the size of the explicit tables.
 \end{proof}
-Let $\lambda$ be the maximum of one and the number of distinct
+Let $\ell_0$ be the maximum of one and the number of distinct
 mergeable ordered pairs.
 \begin{lemma}[Long products]\label{lem:long-products}
-If $S\in\LG$, every product of at least $\lambda$ members of $S$
+If $S\in\LG$, every product of at least $\ell_0$ members of $S$
 has image size $\rho$, and its image contains no mergeable pair.
 \end{lemma}
 \begin{proof}
 An image larger than $\rho$ contains a pair merged by a map of
 minimum image size. Trace preimages of this pair through the
-product in application order. Each of the at least $\lambda+1$
+product in application order. Each of the at least $\ell_0+1$
 pairs seen is distinct in its two coordinates and mergeable. A
 repetition gives a positive return product, and its expansion
 in basic translations gives a forbidden closed walk in
@@ -739,14 +770,14 @@ a minimum-size image would give a product of even smaller image.
 \begin{lemma}[Simultaneous product cancellation]\label{lem:lift-path}
 Suppose $S\in\LG$. Let $S^1=S\cup\{\mathrm{id}_A\}$, and let
 $\nu\ge1$. In a product of factors from $(S^1)^\nu$, suppose at
-least $H_\nu=\lambda+(\lambda+1)(\rho!)^\nu$ distinct positions
+least $H_\nu=\ell_0+(\ell_0+1)(\rho!)^\nu$ distinct positions
 have prescribed alternatives in $(S^1)^\nu$ and baseline factors
 in $S^\nu$. Then replacing the baseline factors at some nonempty
 subset of these positions by their alternatives preserves the
 entire product.
 \end{lemma}
 \begin{proof}
-Select $J=(\rho!)^\nu$ spaced opportunities with at least $\lambda$
+Select $J=(\rho!)^\nu$ spaced opportunities with at least $\ell_0$
 unselected opportunities before, between and after them. In each
 row the path map has the form
 $W_0F_1W_1\cdots F_JW_J$ in composition order (rightmost first),
@@ -796,7 +827,9 @@ every extension of the tree typing. This is not an
 evidence lower bound.
 \end{theorem}
 \begin{proof}
-Use Lemma~\ref{lem:pattern}. A parameter row is an assignment of
+Use Lemma~\ref{lem:pattern}, choosing a positive-size
+realization for each baseline as specified in
+Definition~\ref{def:cancellation}. A parameter row is an assignment of
 observer states to the output parameters. There are at most
 $|A|^k$ rows. To evaluate a path simultaneously, regard its factor
 at each position as the tuple of maps for those rows. A chain of
@@ -872,15 +905,6 @@ encoded: the terminal templates have bounded size and only the
 nonterminal indices grow.
 
 \section{A separation on actual positive data}\label{sec:comb-evidence}
-
-Suppose $L$ and the nonempty language $L\setminus\{w\}$ both
-belong to a class. For an operator
-having characteristic samples throughout the class, every characteristic
-sample of $L$ contains $w$: otherwise its union with a sample for the
-smaller language would require two different outputs. Likewise any
-semantic locking sequence of $L$ for a TxtEx learner of the class
-contains $w$, since a prefix omitting it can be continued to a text for
-the smaller target. These arguments are semantic and do not count updates.
 
 The word component adapts the bracketed doubling construction of
 \cite[Proposition~6.4]{KuriyamaTCS1} and its three-letter variant
@@ -966,7 +990,7 @@ are constant $0$.
 \begin{proposition}[Regular-tree upper bound]\label{prop:rtg-bound}
 For the stated observer, any productive RTG with nonterminal set $N$,
 ordinary thickness $\theta$, and one terminal symbol per rule has
-$\tau\le |N|(1+\theta)+1+2\theta$.
+$\tau\le (|N|-1)(1+\theta)+1+2\theta$.
 \end{proposition}
 \begin{proof}
 In a size-minimal derivation of a prescribed type at a nonterminal,
@@ -977,7 +1001,10 @@ descendant of the same type, strictly decreasing the size. Each
 projection contributes one terminal and can use an ordinary
 shortest right-child witness. The endpoint costs at most
 $1+2\theta$, by choosing ordinary shortest children if needed.
-This works for every realized nonterminal--type pair.
+There are at most $|N|-1$ projection steps before the
+endpoint, since their nonterminals and the endpoint are
+pairwise distinct. This works for every productive
+nonterminal--type pair.
 \end{proof}
 
 \begin{theorem}[Same-observer separation]\label{thm:comb-evidence}
@@ -987,8 +1014,8 @@ tree observer $h$ such that:
 \item Every $h$-substitutable language given by a regular tree grammar
 admits a characteristic sample for $\Lop$ on the RTG signature, of
 total size at most $(M+4|R|)M(1+2B)$, where $M=2|N|$ and
-$B=|N|(1+\theta)+1+2\theta$.
-\item In the canonically lifted monadic simple-CFTG class there are
+$B=(|N|-1)(1+\theta)+1+2\theta$.
+\item For each $b\ge2$, in $\mathcal C^{1,b}_{\hat h}(\Gamma)$ there are
 targets $L_n$ and $L_n\setminus\{t_n\}$ with $O(n)$ rules of bounded cost and arity and ordinary thickness
 $O(n)$, for which every characteristic sample of $L_n$ for any operator admitting
 characteristic samples throughout the class, and every semantic
@@ -1047,18 +1074,12 @@ For $n\ge1$, the grammar has constant cost and arity per rule and linear thickne
 (use only unary bracket choices in the word grammar). The single
 type-$1$ member $t_n$ has the all-binary word of length
 $3\cdot 2^n-2$. The smaller language is the output-type-$0$
-filter. Filtering an $\hat h$-substitutable language by a set of output
-types preserves $\hat h$-substitutability: an outer context takes
-equal types to equal types, so any common filtered distribution
-reduces to equal original distributions restricted by the same
-test. The smaller target is asserted to be substitutable only
-in the typed sense. To generate the smaller language, add a copy $Y_i$ of each
+filter of Lemma~\ref{lem:output-fibre}. To generate the smaller language, add a copy $Y_i$ of each
 $X_i$ for $i\ge1$ that must use a $c,C$ choice: keep the
 $c,C$ production, and in the $b,B$ production require a $Y_{i-1}$
 at either child, omitting such productions for $i=1$.
 Start with $Y_n(a)$ and remove unused symbols. The sizes and
-thickness bounds remain linear. The exclusion arguments give the
-sample and locking claims. The spine suffixes of $t_n$ have
+thickness bounds remain linear. Lemma~\ref{lem:output-fibre} gives the sample and locking claims. The spine suffixes of $t_n$ have
 pairwise different heights, so they require different ordinary
 DAG nodes. The next section treats straight-line sharing separately.
 \end{proof}
@@ -1069,7 +1090,7 @@ terminal observer throughout, with the canonical lift on the
 additional domain. Neither a large internal context alone nor a
 large derivation would imply Theorem~\ref{thm:comb-evidence}.
 
-\begin{corollary}[One state does not suffice]\label{cor:one-state}
+\begin{corollary}[Polynomial evidence for one state]\label{cor:one-state}
 A single-state observer has polynomial-size characteristic samples
 and admits a learner with polynomial-size locking sequences at
 fixed ranks and bounded template cost, relative to grammar size
@@ -1093,8 +1114,10 @@ change the positive translation semigroup.
 Let $h$ be an onto finite tree observer whose nonempty positive
 translation semigroup $S$ is not a local group. It has a
 semigroup-preserving terminal extension by three unary symbols
-and one nullary symbol such that for every $n\ge1$ there are
-canonically substitutable monadic targets $L_n$ and $L_n\setminus\{t_n\}$.
+and one nullary symbol, on an alphabet $\Gamma^+$. For all $k\ge1$
+and $b\ge2$, the following holds in $\mathcal C^{k,b}_{\hat h}(\Gamma^+)$:
+for every $n\ge1$ there are monadic targets $L_n$ and
+$L_n\setminus\{t_n\}$.
 Each has a presentation with $O(n)$ rules of arity at most two,
 constant maximum cost and ordinary thickness $O(n)$.
 Every characteristic set of $L_n$ for an operator having such
@@ -1103,19 +1126,21 @@ of $L_n$ for a TxtEx learner of the class, contains $t_n$.
 Its tree size and ordinary subtree-DAG size are both $3\cdot2^n-1$.
 \end{theorem}
 \begin{proof}
-By the minimum-image argument in Proposition~\ref{prop:pair-graph},
-$S$ has an idempotent $e$ with image size greater than the
-minimum $\rho$. Take $m\in S$ of image size $\rho$ and an
-idempotent positive power $z$ of $eme$. Then $ez=ze=z$ and
-$|z(A)|\le \rho<|e(A)|$, so $z\ne e$. Some $x\in e(A)$ satisfies
-$z(x)\ne x$; otherwise $z=ze=e$. Both $x$ and $z(x)$ are fixed
-by $e$.
+Choose an idempotent $e$ for which $eSe$ is not a group.
+A nonunit has an idempotent positive power $z\ne e$ in
+this finite monoid: a power equal to $e$ would give an
+inverse. Thus $ez=ze=z$. Choose $x\in e(A)$ with $z(x)\ne x$;
+otherwise $z=ze=e$. Both $x$ and $z(x)$ are fixed by $e$.
 
 Add fresh unary symbols $u,b,c$ with maps $e,e,z$ and a fresh
 nullary $a$ of value $x$. The old basic translations are
 unchanged because the old ground values already exhaust the
 carrier. The unary maps are in $S$ and the nullary introduces
-no basic translation.
+no basic translation. Each new map already has a one-hole
+term over the old alphabet, and $x$ has a ground term. Replacing
+new symbols by these terms preserves term functions and hence
+the polynomial clone, namely the operations given by terms
+with parameters from $A$. No new operation on $A$ is needed.
 
 Let $p[a]$ be the unary chain of a word $p$ ending at $a$, and
 take $L_n=\{p[a]:p\in W_n\}$. Expand an outer context leaving
@@ -1130,7 +1155,10 @@ inside the operand in sort zero or in its fixed plug in
 sort one. All these prefix and prefix--suffix contexts are
 realizable by unary templates. Lemma~\ref{lem:word-factors}
 therefore gives untyped substitutability at both sorts,
-including for the empty one-hole context.
+including for the empty one-hole context. An operand with
+at least two holes must contain a branching node, which
+would survive in the output. Thus the higher-sort tests
+are vacuous for these unary outputs.
 
 Use sort-one nonterminals $Y_i$ with rules
 \[
@@ -1141,17 +1169,15 @@ Use sort-one nonterminals $Y_i$ with rules
 The unique chain $t_n$ whose word has no $c$ has type $x$,
 whereas all others have type $z(x)$: $e,z$ are idempotent,
 and $ez=ze=z$. Therefore the smaller target is the output-type
-filter retaining $z(x)$, which preserves typed substitutability
-as in Theorem~\ref{thm:comb-evidence}. For a grammar for this
+filter retaining $z(x)$ (Lemma~\ref{lem:output-fibre}). For a grammar for this
 filter, copy $Y_i$ for $i\ge1$ with the requirement that a
 $c$-production is used. Either use $c$ at once, or use $b$
 and pass the requirement to one child if $i\ge2$. Start from
 the required copy at level $n$. Both grammars have the stated
 cost and thickness bounds by using only $c$-choices above
 the base when constructing short witnesses. The smaller
-target is nonempty. The exclusion argument of
-Section~\ref{sec:comb-evidence} forces $t_n$ into both kinds of
-evidence. Its word length satisfies $a_0=1$, $a_i=2a_{i-1}+2$,
+target is nonempty. Lemma~\ref{lem:output-fibre} forces $t_n$
+into both kinds of evidence. Its word length satisfies $a_0=1$, $a_i=2a_{i-1}+2$,
 so the tree has $3\cdot2^n-1$ nodes and as many distinct
 suffix heights.
 \end{proof}
@@ -1169,13 +1195,17 @@ size, ordinary thickness and maximum operation cost.
 Equivalently, (ii) may require a text learner identifying the class
 with semantic locking sequences of polynomial total size for each
 presentation.
-The polynomials may depend on the extension and the rank bounds.
+The polynomials may depend on the extension and the bounds.
+The equivalence is unchanged if one quantifies only over extensions
+by aliases for existing term operations that preserve $S$.
 \end{corollary}
 \begin{proof}
 On the local-group side, the upper part of
-Theorem~\ref{thm:dichotomy} (which also works with parameter
-bound zero) and Theorem~\ref{thm:shorten} for the degenerate rule
-arities give a polynomial typed-thickness bound. At rule-arity
+Theorem~\ref{thm:dichotomy} and Theorem~\ref{thm:shorten}
+for the degenerate rule arities give a polynomial typed-thickness
+bound. For parameter bound zero and rule arity at least two,
+the proof of the upper bound of Theorem~\ref{thm:dichotomy}
+uses just one row, because $A^0$ is a singleton. At rule-arity
 bound zero, the sample can simply be the finite target itself
 and the learner memorizes it; each datum is a rule constant.
 Otherwise apply
@@ -1183,11 +1213,12 @@ Theorem~\ref{thm:charsample}, since $\tau_{\rm rep}\le\tau$ and
 the signature has effective decomposition covers.
 Proposition~\ref{prop:text-learner} supplies the locking upper
 bound. Theorem~\ref{thm:semigroup-extension} disproves both
-bounds otherwise.
+bounds with an alias extension when $S\notin\LG$.
 \end{proof}
 
 \subsection{Fixed unary signatures and the isolated-letter bound}\label{sec:unary-comparison}
-This comparison uses a result of the unpublished companion
+This comparison is conditional on the isolated-letter result of
+the unpublished companion
 \cite[Corollary on polynomial data from isolated letters, case~(ii)]{KuriyamaClass};
 the extension theorem and its corollary do not use that result.
 Take three unary symbols and one nullary, which has value $1$
@@ -1217,10 +1248,27 @@ word itself. The representatives transfer in both sorts (only
 the left-context distribution is needed in sort zero).
 Theorem~\ref{thm:charsample} and Proposition~\ref{prop:text-learner}
 give polynomial sample and locking bounds, respectively.
-Consequently even identical ranked alphabets, carriers and
-positive semigroups do not suffice to predict evidence
-complexity when the terminal interpretations can differ.
+Conditional on that result, even the polynomial clone does not
+determine evidence complexity: both signatures give exactly the
+same term operations, since the same identity and reset maps
+and the same leaf value are available. Only their multiplicities
+as terminal labels differ.
 
+
+\paragraph{Why the filter matters.}
+In the two word constructions, the full language is substitutable
+without types. The filtered language is not, already in sort zero
+for every $n\ge2$. In the top binary rule, let $v$ be the
+unique reset-free word at level $n-1$ and $w$ any word with a
+reset at that level. Take the prefixes $bv,bw$ and the suffixes
+$vB,wB$ for $V_n$ or $vb,wb$ for $W_n$. As tree prefix
+contexts and ground suffix trees these give four combinations
+in the full language. Exactly the combination with $v$ on both
+sides is removed. The two suffixes now share one context but
+have different distributions; the observer assigns them different
+types. The exponential requirement is thus about which competing
+languages remain in the typed class, not about the cost of
+reconstructing the larger target in the untyped class.
 
 \section{Rank-zero observers}\label{sec:rankzero}
 Rank zero uses ground trees as the only sort. For any template
@@ -1287,19 +1335,19 @@ A two-hole tree context has exactly one occurrence of each of its
 two parameters. Write its induced operation on observer states
 using the same symbol as the context when no confusion is possible.
 \begin{definition}\label{def:conj}
-A \emph{conjunctive context} for $h$ is a pair $(\Gamma,R)$ of a 2-context
-$\Gamma$ and a set $R$ with $\emptyset\ne R\subsetneq A$ such that, for all
-$p,p'\in A$, $h_\Gamma(p,p')\in R$ iff $p\in R$ and $p'\in R$. More
-generally, a \emph{conjunctive context relative to} a set $S\subseteq A$ is
-a pair $(\Gamma,R)$ with $\emptyset\ne R\subsetneq S$ and
-$h_\Gamma(S\times S)\subseteq S$ such that the equivalence holds for all
-$p,p'\in S$. It is \emph{rooted} if the two holes of $\Gamma$ lie in
+A \emph{conjunctive context} for $h$ is a pair $(\mathcal J,\mathcal Q)$ of a 2-context
+$\mathcal J$ and a set $\mathcal Q$ with $\emptyset\ne \mathcal Q\subsetneq A$ such that, for all
+$p,p'\in A$, $h_{\mathcal J}(p,p')\in \mathcal Q$ iff $p\in \mathcal Q$ and $p'\in \mathcal Q$. More
+generally, a \emph{conjunctive context relative to} a set $\mathcal P\subseteq A$ is
+a pair $(\mathcal J,\mathcal Q)$ with $\emptyset\ne \mathcal Q\subsetneq \mathcal P$ and
+$h_{\mathcal J}(\mathcal P\times \mathcal P)\subseteq \mathcal P$ such that the equivalence holds for all
+$p,p'\in \mathcal P$. It is \emph{rooted} if the two holes of $\mathcal J$ lie in
 different children of its root.
 \end{definition}
 
 \begin{theorem}\label{thm:conj}
-If $h$ admits a conjunctive context relative to some $S\subseteq A$
-(including $S=A$), then there is a constant $c$ and, for
+If $h$ admits a conjunctive context relative to some $\mathcal P\subseteq A$
+(including $\mathcal P=A$), then there is a constant $c$ and, for
 every $n\ge1$, an RTG $G_n$ with at most $cn+c$ rules and
 $\theta(G_n)\le c(n+1)$ such that $L(G_n)\in\mathcal C_h(\Sigma_{\rm RTG})$,
 $\tau(G_n,h)\ge2^n$, and every characteristic sample of $L(G_n)$ for every
@@ -1311,36 +1359,35 @@ at least $2^n$ nodes.
 \begin{proof}
 \emph{Splitting at the root.}
 Identify a context with its induced map when evaluating values.
-At the lowest common ancestor of the holes factor $\Gamma=c\circ\mathcal A_0$,
+At the lowest common ancestor of the holes factor $\mathcal J=c\circ\mathcal A_0$,
 where $c$ is a one-hole context and $\mathcal A_0$ is rooted.
-Write $S'=\mathcal A_0(S,S)$ and $R'=S'\cap c^{-1}(R)$. Since
-$\Gamma(S,S)\subseteq S$, we have $c(S')\subseteq S$. With
-$\Delta(u,v)=\mathcal A_0[c[u],c[v]]$ it follows that
+Write $\mathcal P'=\mathcal A_0(\mathcal P,\mathcal P)$ and $\mathcal Q'=\mathcal P'\cap c^{-1}(\mathcal Q)$. Since
+$\mathcal J(\mathcal P,\mathcal P)\subseteq \mathcal P$, we have $c(\mathcal P')\subseteq \mathcal P$. With
+$\mathcal D(u,v)=\mathcal A_0[c[u],c[v]]$ it follows that
 \[
- \Delta(S',S')\subseteq S',
+ \mathcal D(\mathcal P',\mathcal P')\subseteq \mathcal P',
  \qquad
- \Delta(p,p')\in R'\iff c(p),c(p')\in R\iff p,p'\in R'.
+ \mathcal D(p,p')\in \mathcal Q'\iff c(p),c(p')\in \mathcal Q\iff p,p'\in \mathcal Q'.
 \]
-For $r_0\in R$ and $s_0\in S\setminus R$, the values $\mathcal A_0(r_0,r_0)$
-and $\mathcal A_0(s_0,s_0)$ witness that $R'$ is nonempty and proper in $S'$.
+For $r_0\in \mathcal Q$ and $s_0\in \mathcal P\setminus \mathcal Q$, the values $\mathcal A_0(r_0,r_0)$
+and $\mathcal A_0(s_0,s_0)$ witness that $\mathcal Q'$ is nonempty and proper in $\mathcal P'$.
 Thus the context is now rooted, including in the relative case.
 Let $g$ be the root of $\mathcal A_0$ and let $c_i,c_j$ be the one-hole
 contexts at its distinct hole-containing children $i,j$.
-For the remainder of the construction use $S'$ in place of $S$.
 
-\emph{Gadgets.} Fix ground terms $t_+,t_-$ with $h(t_+)\in R'$ and
-$h(t_-)\in S'\setminus R'$, and put $\Gamma^*(u,v)=\Delta(u,v)$ and
-$\Pi(u)=\Delta(t_+,\Delta(u,t_-))$. Then $h(\Gamma^*(u,v))\in R'$ iff
-$h(u),h(v)\in R'$, and $h(\Pi(u))\notin R'$ because
-$h(\Delta(u,t_-))\notin R'$, provided $h(u),h(v)\in S$; since $S$ is
-closed under $\Delta$, all trees built below from $t_+$, $t_-$ by
-$\Gamma^*$ and $\Pi$ have values in $S$. Let $\beta_0=t_+$ and
-$\beta_{m+1}=\Gamma^*(\beta_m,\beta_m)$; the height increases with $m$.
+\emph{Gadgets.} Fix ground terms $t_+,t_-$ with $h(t_+)\in \mathcal Q'$ and
+$h(t_-)\in \mathcal P'\setminus \mathcal Q'$, and put $\mathcal J^*(u,v)=\mathcal D(u,v)$ and
+$\Pi(u)=\mathcal D(t_+,\mathcal D(u,t_-))$. Then $h(\mathcal J^*(u,v))\in \mathcal Q'$ iff
+$h(u),h(v)\in \mathcal Q'$, and $h(\Pi(u))\notin \mathcal Q'$ because
+$h(\mathcal D(u,t_-))\notin \mathcal Q'$, provided $h(u),h(v)\in \mathcal P'$; since $\mathcal P'$ is
+closed under $\mathcal D$, all trees built below from $t_+$, $t_-$ by
+$\mathcal J^*$ and $\Pi$ have values in $\mathcal P'$. Let $\beta_0=t_+$ and
+$\beta_{m+1}=\mathcal J^*(\beta_m,\beta_m)$; the height increases with $m$.
 Fix $J$ such that $\beta_J$ is taller than every ground subterm of
-$\Gamma^*(\Box,\Box)$ and $\Pi(\Box)$.
+$\mathcal J^*(\Box,\Box)$ and $\Pi(\Box)$.
 
 \emph{The grammar.} Treat $A_1,\dots,A_n$ as variables and put $A_0=\beta_J$.
-For $1\le m\le n$ let $T^\Gamma_m=\Gamma^*(A_{m-1},A_{m-1})$ and
+For $1\le m\le n$ let $T^\mathcal J_m=\mathcal J^*(A_{m-1},A_{m-1})$ and
 $T^\Pi_m=\Pi(A_{m-1})$, terms over $\Sigma\cup\{A_1,\dots,A_{n-1}\}$. Let
 $Q$ be the set of subterms of these $2n$ templates and of $\beta_J$, except
 the variables and the templates themselves. $G_n$ has a nonterminal $K_s$ for
@@ -1348,18 +1395,18 @@ each $s\in Q$ with the single rule $K_s\to g'(\hat s_1,\dots,\hat s_l)$ for
 $s=g'(s_1,\dots,s_l)$, where $\hat t=A_m$ if $t$ is the variable $A_m$,
 $\hat t=A_0:=K_{\beta_J}$ if $t=\beta_J$, and $\hat t=K_t$ otherwise; and
 the two rules of $A_m$ obtained in the same way from the roots of
-$T^\Gamma_m$ and $T^\Pi_m$. The start symbol is $A_n$. By induction,
+$T^\mathcal J_m$ and $T^\Pi_m$. The start symbol is $A_n$. By induction,
 $L(A_0)=\{\beta_J\}$ and
-$L(A_m)=\{\Gamma^*(u,v),\Pi(u):u,v\in L(A_{m-1})\}$; hence the only tree of
-$L(A_m)$ with value in $R'$ is $\beta_{J+m}$, of size at least $2^m$, and
+$L(A_m)=\{\mathcal J^*(u,v),\Pi(u):u,v\in L(A_{m-1})\}$; hence the only tree of
+$L(A_m)$ with value in $\mathcal Q'$ is $\beta_{J+m}$, of size at least $2^m$, and
 $\tau(G_n,h)\ge2^n$.
 
 \emph{Conditions (D) and (R).}
 No root template occurs as a proper subterm of another. At the same
-level $T^\Gamma_m$ has two occurrences of the replaced argument and
-$T^\Pi_m$ has one. If the two hole depths in $\Delta$ are $d_x,d_y>0$,
+level $T^\mathcal J_m$ has two occurrences of the replaced argument and
+$T^\Pi_m$ has one. If the two hole depths in $\mathcal D$ are $d_x,d_y>0$,
 the latter occurrence has depth $d_x+d_y$, greater than either depth
-in $T^\Gamma_m$; this excludes the opposite containment.
+in $T^\mathcal J_m$; this excludes the opposite containment.
 For $m=1$, occurrences of the argument are occurrences of $\beta_J$:
 the fixed ground subterms have smaller height, and a proper supertree
 of $\beta_J$ cannot equal it. Different positive levels with variables
@@ -1372,14 +1419,13 @@ arguments come from $c_i[c[A_{m-1}]]$ and $c_i[c[t_+]]$, where $c_i$ is
 the context of $x$ inside the $i$-th child of $\mathcal A_0$; these
 differ, because $A_{m-1}\ne t_+$ (for $m=1$, $\beta_J$ is taller than
 $t_+$). Their $j$-th arguments come from $c_j[c[A_{m-1}]]$ and
-$c_j[c[\Delta(A_{m-1},t_-)]]$, which differ in size. This gives (R).
+$c_j[c[\mathcal D(A_{m-1},t_-)]]$, which differ in size. This gives (R).
 
 \emph{Conclusion.} By Lemma~\ref{lem:role}, $L=L(G_n)$ is substitutable;
-$L^-=L\cap h^{-1}(A\setminus R')=L\setminus\{\beta_{J+n}\}$ is in
-$\mathcal C_h(\Sigma_{\rm RTG})$ by the output-type filtering argument of
-Theorem~\ref{thm:comb-evidence}. The single-tree exclusion
-at the start of Section~\ref{sec:comb-evidence} applies. Each level contributes at most
-$\size{T^\Gamma_m}+\size{T^\Pi_m}$ rules, a constant. The tree
+$L^-=L\cap h^{-1}(A\setminus \mathcal Q')=L\setminus\{\beta_{J+n}\}$ is in
+$\mathcal C_h(\Sigma_{\rm RTG})$ by Lemma~\ref{lem:output-fibre}, which also forces the excluded
+tree into the evidence. Each level contributes at most
+$\size{T^\mathcal J_m}+\size{T^\Pi_m}$ rules, a constant. The tree
 $\Pi^m(\beta_J)\in L(A_m)$ has size linear in $m$, and every nonterminal of
 level $m$ derives a tree built from at most two trees of $L(A_{m-1})$ and a
 constant number of further nodes; hence $\theta(G_n)=O(n)$.
@@ -1524,44 +1570,79 @@ $b$ and $c$ use opposite final orientations.
 
 \end{proof}
 
-For a rank-one operand $Z$, write
-$U(Z)=\{t:K[Z[t]]\text{ is accepted for some }K\}$. If two
-operands have the same $U$ and for each $t$ therein the same
-ground distribution of their completed trees, then their rank-one
-distributions agree. This follows immediately by testing the
-pairs $(K,t)$, which represent all outer contexts in sort one.
+\begin{definition}[Cut addresses and plugs]\label{def:cuts}
+For a tree $T$ encoded by $m$ phases, put $\pi_0=\epsilon$ and
+$\pi_{i+1}=\pi_i d_i$ for $0\le i<m$, where $d_i\in\{1,2\}$
+is the continuation direction of phase $i+1$. The tag address
+at this phase is $\eta_i=\pi_i(3-d_i)$. Define the role
+$r_T(p)$ of an address $p$ by
+\[
+ r_T(p)=\begin{cases}
+ \mathrm{spine} & p\in\{\pi_0,\ldots,\pi_m\},\\
+ \mathrm{tag} & \eta_i\text{ is a prefix of }p\text{ for some }i,\\
+ \mathrm{anchor} & \pi_m\text{ is a strict prefix of }p .
+ \end{cases}
+\]
+A subtree at a spine address is a coded suffix; this includes
+the anchor itself. In a ground cut $T=K[s]$ the marked address
+is the hole $p$ of $K$. A rank-one application $T=K[Z[t]]$
+marks $p$ and $p q$, where $q$ is the hole of $Z$. Here $K,Z$
+are one-hole tree contexts and $t$ is a ground tree. With
+$E$ the encoded language, put
+\[
+ \mathcal A(Z)=\{(K,t): K[Z[t]]\in E\},\qquad
+ U(Z)=\{t:\exists K\ (K,t)\in\mathcal A(Z)\}.
+\]
+We call $U(Z)$ the plug set. In an application with both
+marks on the spine, $Z$ is a spine factor and its phase
+length is the difference between the spine indices.
+\end{definition}
+
+Every outer context in sort one is represented by a pair
+$(K,t)$. Thus equality of $\mathcal A$ is equivalent to
+equality of distributions in sort one. In particular, equal
+plug sets and equal ground distributions at every plug
+suffice. Below, a \emph{mirror exception} means a pair related
+by exchanging left and right at its root and satisfying
+$K'[Z[v]]\in E\Longleftrightarrow K'[Z'[v]]\in E$
+for all $K',v$. The case proofs establish this by checking
+which positions permit the exchange.
 
 \begin{lemma}[Binary spine coding]\label{lem:binary-coding}
 Use the encoding and parser above, with opposite final directions
-for $b,c$, and assume the following checks on the tree realization.
+for $b,c$. The following conditions imply canonical substitutability
+of $E$ at parameter bound one.
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item A shared accepting ground cut aligns the spine, tag, or
-anchor roles, including the anchor-root boundary. Coded
-suffixes occur only on the spine. At a tag cut the shared
-outer context fixes the physical prefix and suffix around the
-tag. A proper tag cut or strict anchor cut fixes the filler.
-If a phase has multiple tag variants, each of them occurs
-only as a whole tag of that phase.
-\item For two rank-one operands sharing an accepting application
-at a coded suffix, a spine hole cannot face a tag hole or a
-strict anchor hole with the same plug. A pure spine factor with
-at least two phases is usable only on the spine. If two
-one-phase factors have the same phase label but distinct tags,
-neither is usable away from the spine.
-\item For a shared application at a coded suffix with neither
-hole on the spine, the operands are either identical, interchangeable in all
-embeddings, or are usable only in such non-spine cuts of coded suffixes. In the
-latter case, their plug sets are singletons for proper cuts and
-the full set of variants of the recovered phase for a whole-tag
-cut. For two such operands a shared plug must identify the same
-plug set.
-\item At a shared insertion away from the coded spine, equal-typed
-operands are identical, are interchangeable in all embeddings,
-or have a common uniquely forced plug and produce ground fillers
-with the same distribution.
+\item If $T=K[s]$ and $T'=K[s']$ are in $E$ with mark $p$,
+then $r_T(p)=r_{T'}(p)$. If $p$ is the anchor root in one
+tree it is the anchor root in both. A coded suffix from any
+tree in $E$ occurs only at spine addresses in $E$. For a
+tag cut the phase index and the phase words before and after
+it agree in both trees. For a cut strictly below a tag
+root or inside the anchor, $s=s'$. Each variant of a phase
+with multiple tags occurs only as a whole tag of that phase.
+\item For $(K,t)\in\mathcal A(Z)\cap\mathcal A(Z')$ with
+first marks on the spine, the second mark is on the spine
+in both trees or in neither. Every application of a spine
+factor of phase length at least two has both marks on the
+spine. This also holds for each one-phase factor of a
+phase with multiple variants.
+\item For a shared application with first marks on the
+spine and second marks off it, either $Z=Z'$, the pair
+is a mirror exception, or the following hold for each
+operand. All applications have first mark on the spine
+and second mark off it. The plug set is a singleton for a
+proper tag or anchor cut, and the tag-variant set of a single
+phase for a whole-tag cut. Non-singleton variant sets for
+different phases are disjoint and include no singleton
+plugs of proper cuts or of other phases. Changing a plug
+within a variant set does not change the completed suffix's
+phase word.
+\item For a shared application $(K,t)$ with first marks
+off the spine and $\hat h(Z)=\hat h(Z')$, either $Z=Z'$,
+the pair is a mirror exception, or
+$U(Z)=U(Z')=\{t\}$ and $\Dist_E(Z[t])=\Dist_E(Z'[t])$.
 \end{enumerate}
-Then the encoded language is canonically substitutable for
-parameter bound one.
 \end{lemma}
 \begin{proof}
 A completed coded suffix determines its phase word, so its
@@ -1587,15 +1668,28 @@ and Lemma~\ref{lem:physical-parser} give equality of the entire
 rank-one distributions. For non-spine holes at coded suffixes,
 the whole-tag phase can be recovered even with no given outer
 prefix: read back the surviving suffix from the accepting state
-and use the known missing direction. By (c) the two operands
-have the same plug set unless already identical or
-interchangeable. Replacing a shared plug by another in
+and use the known missing direction. By (c) the shared plug forces the same plug set unless
+the operands are identical or form a mirror exception. Replacing a shared plug by another in
 that set changes at most the variant of a missing tag, never
 the phase word. The completed suffixes therefore still have
 equal ground distributions. Away from the spine use (d) and
 the plug-set observation. This proves substitutability in
 sort one, with no assertion about higher sorts.
 \end{proof}
+
+\paragraph{How the cut conditions are checked.}
+The proof uses arbitrary parser prefixes and suffixes; the
+case checks below do not enumerate those words. Along the
+marked path, the only junctions to inspect are consecutive
+phases, entry into the anchor, and the turn from a phase
+into its tag. Consecutive phases have labels in the fixed
+five-letter phase alphabet. The interiors of all tags and
+the anchor are fixed finite trees. For a path entering one
+of those trees, its initial fixed siblings identify the
+junction, and the nearest perfect sibling pins the plug,
+except for the whole-tag and one-step mirror cases explicitly
+handled below. This reduces the off-spine comparisons to
+the listed gadgets independently of $n$.
 
 \paragraph{From a code to an evidence bound.}
 For each code below the anchor has value zero, $u,b$ act
@@ -1608,13 +1702,8 @@ Splitting each fixed composition pattern into binary compositions
 keeps the rule arity at most two and gives $O(n)$ bounded-cost
 rules. Choosing $c$ at positive levels gives ordinary thickness
 $O(n)$, including for the filtered grammar that records a required
-$c$-production. Filtering to value one preserves typed
-substitutability, since replacement preserves the output type.
-The excluded value-zero fibre consists exactly of encodings
-of the unique $c$-free word of length $3\cdot2^n-2$. A
-characteristic set must meet the fibre, by taking its union
-with one for the filtered target; a semantic locking sequence
-avoiding the fibre would extend to a text for that target.
+$c$-production. The excluded value-zero fibre consists exactly of encodings
+of the unique $c$-free word of length $3\cdot2^n-2$. Lemma~\ref{lem:output-fibre} forces the evidence to meet this fibre.
 Each fibre element has at least one node per letter and
 distinct-height spine suffixes. This proves the exponential
 bound even for ordinary subtree DAGs.
@@ -1622,12 +1711,14 @@ bound even for ordinary subtree DAGs.
 \begin{theorem}[Negated projection]\label{thm:negated-projection}
 Let the unique nullary have value $0$, and let the unique binary
 symbol be interpreted by $f(x,y)=1-x$ on $\{0,1\}$, or by its
-argument reversal. With no terminal extension, there are
-monadic canonically substitutable targets $L_n$ and
+argument reversal. For every $b\ge2$, with no terminal
+extension there are targets in $\mathcal C^{1,b}_{\hat h}(\Gamma)$:
+$L_n$ and
 $L_n\setminus\{t_n\}$, $n\ge1$, with $O(n)$ rules of arity at
 most two, bounded cost, and ordinary thickness $O(n)$.
-Every characteristic set and semantic locking sequence as in
-Theorem~\ref{thm:semigroup-extension} contains $t_n$, which has
+Every characteristic set and semantic locking sequence for the class $\mathcal C^{1,b}_{\hat h}(\Gamma)$ (under the
+operator and learner quantifiers of Lemma~\ref{lem:output-fibre})
+contains $t_n$, which has
 $\Omega(2^n)$ nodes even as an ordinary subtree DAG.
 \end{theorem}
 \begin{proof}
@@ -1672,7 +1763,11 @@ the operand is confined to perfect regions and its nearest
 sibling pins the plug.
 \end{enumerate}
 The common size and exclusion argument applies. The tags are
-deterministic, so the removed fibre is a singleton.
+deterministic, so the removed fibre is a singleton. The removed
+tree has $1727+330\,2^n$ expanded nodes, whereas choosing only
+$c$ at positive levels gives $2057+1024n$ nodes. Indeed
+$P_{10}$ has 2047 nodes, and the three macros add 10, 160
+and 512 nodes respectively. The size gap is asymptotic.
 \end{proof}
 
 The corresponding two-state RTG has polynomial evidence
@@ -1697,8 +1792,8 @@ for NAND and NOR mirror orientations must be allowed in the tags.
 Fix a ranked alphabet with one binary symbol and one leaf, an
 onto two-state observer, parameter bound one, and rule-arity
 bound at least two. Polynomial total characteristic-evidence
-size, relative to encoded grammar size and ordinary thickness,
-is possible exactly when the positive translation semigroup is
+size, relative to encoded presentation size, ordinary thickness and maximum operation
+cost, is possible exactly when the positive translation semigroup is
 a local group. The same boundary holds for the existence of a
 TxtEx learner with polynomial-size semantic locking sequences.
 In every non-local-group case, there are pairs of targets in the original signature with
@@ -1848,7 +1943,22 @@ The common size and exclusion argument handles these tables
 even though the removed fibre need not be a singleton.
 \end{proof}
 
-\paragraph{Why parameter bound one matters.}
+\begin{example}[An infinite binary target on the LG side]
+Under XNOR with leaf value zero the observation is the
+parity of the number of internal nodes. The even-parity
+language has no bound on depth or width and is generated
+from $E_0$ by
+\[
+ E_0\to a\mid f(E_0,E_1)\mid f(E_1,E_0),\qquad
+ E_1\to f(E_0,E_0)\mid f(E_1,E_1).
+\]
+It is a single output-type fibre of the full tree language,
+so any context has the same acceptance on equal-typed
+operands. This holds at every parameter bound with rule
+arity at least two.
+\end{example}
+
+\begin{remark}[Why parameter bound one matters]\label{rem:sort-two}
 A monadic presentation is syntactically allowed at larger
 parameter bounds, but substitutability must then also be tested
 in the higher sorts. The negated-projection witness already
@@ -1870,10 +1980,10 @@ of the rank-two operand. Thus the native lower bound does
 not follow at $k\ge2$ by reusing these witnesses. The LG
 upper bound still holds at every fixed $k\ge1$ by
 Theorems~\ref{thm:dichotomy} and~\ref{thm:charsample}.
-The extension construction, in contrast, has only unary
-output chains: a context with two or more holes must contain
-a branching terminal, which cannot survive into those chains.
-Its substitution checks in higher sorts are vacuous.
+The extension witnesses are valid in higher sorts for the
+reason given in Theorem~\ref{thm:semigroup-extension}.
+
+\end{remark}
 
 \begin{corollary}[Literal subalphabet transfer]\label{cor:minimal-transfer}
 If a larger observer has a binary terminal and a leaf whose
@@ -1921,7 +2031,7 @@ $G^h$ has a
 characteristic sample represented by a straight-line program of at
 most $n_h+n_h(n_h+|R^h|)$ gates using only operations of $G$.
 In particular the description length is polynomial in the encoded
-grammar size for fixed typing and bounded rule rank.
+grammar size for fixed typing and bounded rule arity.
 Additivity of the size function is not needed.
 \end{proposition}
 \begin{proof}
@@ -1985,6 +2095,23 @@ the complexity of deciding membership from compressed input.
 \end{proof}
 
 
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}llll@{}}
+Witness family & Expanded trees & Subtree DAG & Linear SLP \\
+\hline
+Rank-zero conjunctive & exponential & $O(n)$ for excluded tree & polynomial \\
+Monadic comb, aliases, native & exponential & exponential & polynomial
+\end{tabular}
+\caption{Evidence and representation sizes. An exponential bound
+forces a large example; the SLP column concerns an entire
+characteristic sample. At rank zero the excluded tree is built
+by using two copies of the preceding tree in a fixed context.
+Only a constant number of distinct subtrees is added at each
+level, so the expanded lower bound is not a DAG lower bound.}
+\label{tab:evidence-modes}
+\end{table}
+
 \section{Conclusion}
 The algebraic dichotomy concerns the canonical lift and internal
 typed thickness. The two-state example shows that large necessary
@@ -1998,9 +2125,8 @@ symbols: its regular-tree side is polynomial but its monadic
 side is exponential on the original signature. For monadic grammars the local-group boundary is exact on the
 minimal two-state branching signature. The fixed-signature
 lower bound for parameter bounds at least two and the general
-fixed-branching boundary remain open. At a fixed unary signature,
-even the full translation semigroup may fail to determine
-whether evidence is polynomial. The distinction between
+fixed-branching boundary remain open. The conditional unary comparison isolates the role of terminal
+multiplicities (Section~\ref{sec:unary-comparison}). The distinction between
 expanded trees, subtree DAGs and signature-native programs leaves
 open the complexity of learning compact hypotheses directly from
 compressed input.
@@ -2011,9 +2137,14 @@ contain scripts for the pair criterion on two- and three-state binary
 tables, the small comb instances, and the stack parser. The
 \href{https://github.com/growupkuriyama-hub/Papers/tree/b333632c3fb9446850761cb1ecef1aa2e5877c75/11_sigma-grammar-quantitative-learning/research/non-lg-evidence}{extension checks}
 test the repeated-delimiter parser and the idempotent construction.
-The revision
-records the Python version, commands, and pass status. These finite
-checks supplement, but do not replace, the proofs.
+The \href{https://github.com/growupkuriyama-hub/Papers/tree/c123f4ccce387b431988ff906f0d8af27abda400/11_sigma-grammar-quantitative-learning/reviews/tcs1_lens_2026-12-07}{native coding checks}
+include exhaustive monadic cuts for NAND/NOR at level one
+with both leaf values and all tag mirrors, and checks through
+level three for negated projection and implication.
+The accompanying \texttt{check\_local\_gadgets.py} tests
+the phase maps and finite height predicates independently
+of the level. These checks supplement the parser and cut
+proofs; they do not replace them.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation and revision of this manuscript, the author used
@@ -2025,10 +2156,20 @@ content and of this declaration are pending in this draft.
 
 \begin{thebibliography}{99}
 
+\bibitem{BlumBlum1975}
+L.~Blum and M.~Blum.
+\newblock Toward a mathematical theory of inductive inference.
+\newblock {\em Information and Control}, 28(2):125--155, 1975.
+
 \bibitem{CKKY2016}
 A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
 \newblock Distributional learning of some nonlinear tree grammars.
 \newblock {\em Fundamenta Informaticae}, 146(4):339--377, 2016.
+
+\bibitem{ClarkEyraud2007}
+A.~Clark and R.~Eyraud.
+\newblock Polynomial identification in the limit of substitutable context-free languages.
+\newblock {\em Journal of Machine Learning Research}, 8:1725--1745, 2007.
 
 \bibitem{delaHiguera1997}
 C.~de la Higuera.
@@ -2039,7 +2180,8 @@ C.~de la Higuera.
 \bibitem{EyraudHeinzYoshinaka2016}
 R.~Eyraud, J.~Heinz and R.~Yoshinaka.
 \newblock Efficiency in the identification in the limit learning paradigm.
-\newblock In {\em Topics in Grammatical Inference}, Springer, 2016.
+\newblock In J.~Heinz and J.~M. Sempere, eds.,
+{\em Topics in Grammatical Inference}, pp.~25--46. Springer, 2016.
 
 \bibitem{FleischerJack}
 L.~Fleischer and T.~Jack.
@@ -2053,12 +2195,22 @@ H.~Fernau.
 \newblock {\em RAIRO -- Theoretical Informatics and Applications},
 41(4):351--374, 2007.
 
+\bibitem{KasprzikCharacterizability}
+A.~Kasprzik.
+\newblock One-shot learning and the polynomial characterizability barrier.
+\newblock Technical Report 12-4, University of Trier.
+
 \bibitem{KasprzikYoshinaka2011}
 A.~Kasprzik and R.~Yoshinaka.
 \newblock Distributional learning of simple context-free tree grammars.
 \newblock In {\em Algorithmic Learning Theory (ALT 2011)}, LNAI 6925,
 pp.~398--412. Springer, 2011.
 \newblock doi:10.1007/978-3-642-24412-4\_31.
+
+\bibitem{KnuutilaSteinby1994}
+T.~Knuutila and M.~Steinby.
+\newblock The inference of tree languages from finite samples: an algebraic approach.
+\newblock {\em Theoretical Computer Science}, 129(2):337--367, 1994.
 
 \bibitem{KuriyamaTCS1}
 T.~Kuriyama.
@@ -2105,6 +2257,12 @@ R.~Yoshinaka and M.~Kanazawa.
 A.~Clark and R.~Yoshinaka.
 \newblock Distributional learning of parallel multiple context-free grammars.
 \newblock {\em Machine Learning}, 96:5--31, 2014.
+
+\bibitem{Yoshinaka2008}
+R.~Yoshinaka.
+\newblock Identification in the limit of $k,l$-substitutable context-free languages.
+\newblock In {\em Grammatical Inference: Algorithms and Applications (ICGI 2008)},
+LNAI 5278, pp.~266--279. Springer, 2008.
 
 \bibitem{Yoshinaka2015}
 R.~Yoshinaka.
