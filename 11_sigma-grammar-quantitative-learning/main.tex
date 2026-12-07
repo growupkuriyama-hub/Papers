@@ -37,20 +37,25 @@ Local Groups and Fixed Signatures}
 \maketitle
 
 \begin{abstract}
-We ask how large the positive example trees must be to learn a
-language given by a simple context-free tree grammar. An algebraic
-condition, the local-group property of the observer's one-hole
-transformations, characterizes when polynomial bounds survive
-the addition of new names for existing operations without
-changing those transformations. At rank zero, a weaker condition on
-syntax-labelled mergeable cycles suffices for polynomial evidence.
-The local-group condition also gives
-an exact bound without adding symbols in the monadic case with
-two observer states, one binary symbol and one leaf. In the
-negative cases of this minimal branching classification, every
-adequate sample contains a tree that is exponentially large even
-when identical subtrees are shared.
+We study the size of characteristic samples and semantic locking
+sequences for simple context-free tree languages under a fixed
+finite observer. The parameters are grammar presentation size,
+ordinary thickness (the largest minimum witness size of a
+nonterminal), and maximum operation cost. Polynomial bounds hold
+in every finite terminal extension preserving the positive
+one-hole translation semigroup if and only if that semigroup is
+locally a group. The same boundary holds without extensions for
+onto two-state observers on one binary symbol and one leaf, at
+parameter bound one and rule-arity bound at least two. In each
+negative case of this fixed-signature classification, every
+characteristic sample or semantic locking sequence contains an
+exponentially large tree even when identical subtrees are shared.
+For negated projection, the same observer admits polynomial
+evidence at parameter bound zero.
 \end{abstract}
+\noindent\textbf{Keywords:}
+Grammatical inference; context-free tree grammars; substitutability;
+characteristic samples; local groups
 
 \section{Introduction}\label{sec:intro}
 How large must the positive examples be to learn a tree language
@@ -72,10 +77,12 @@ new unary symbols and one leaf, with no change of carrier.
 signature for two-state observers with one binary symbol and one
 leaf, for monadic grammars. A binary-spine coding lemma separates
 the parser argument from the checks specific to the observer.
-\item We obtain a syntax-sensitive pair-graph criterion and a
-rank-zero polynomial bound beyond local groups. We also give a
-polynomial implementation of reconstruction and text updates
-on expanded input at fixed bounds.
+\item We separate regular from monadic tree grammars for the same
+negated-projection observer: polynomial expanded evidence at
+parameter bound zero, but exponential evidence even as a subtree
+DAG at parameter bound one. We also give polynomial-time
+reconstruction and text updates on expanded input at fixed
+parameter and rule-arity bounds (Proposition~\ref{prop:poly-updates}).
 \end{enumerate}
 
 For the statement below, the \emph{positive translation semigroup}
@@ -110,13 +117,6 @@ bounded maximum operation cost and ordinary thickness $O(n)$
 for which characteristic samples and semantic locking sequences
 must include a tree with $\Omega(2^n)$ nodes, even as a subtree
 DAG (Theorem~\ref{thm:minimal-boundary}).
-\item \textbf{Rank zero beyond local groups.} If no strongly
-connected component of mergeable distinct pairs branches internally
-when edges distinguish actual frame syntax, rank-zero evidence
-is polynomial on the original signature. This sufficient
-condition can hold even when $S\notin\LG$
-(Proposition~\ref{prop:syntax-pairs} and Theorem~\ref{thm:unbranched-zero}).
-
 \end{enumerate}
 \end{maintheorem}
 
@@ -220,6 +220,17 @@ We reuse the doubling word family of
 The new issues are which tree cuts can be interchanged,
 whether large trees are necessary as data, and whether
 subtree sharing removes the lower bound.
+
+\paragraph{Proof strategy.}
+The upper bound turns local-group cancellation into short
+typed witnesses and then uses them in the reconstruction.
+The lower bounds instead construct a finite target and a
+smaller admissible target obtained by deleting one output
+fibre. The deleted tree is forced into the evidence, regardless
+of the learner's update rule. For the fixed minimal signature,
+the crucial additional step is proving substitutability for
+every physical cut of the encoded trees, not just for cuts
+between codewords.
 
 \section{Additive signatures and shortening}\label{sec:model}
 A \emph{signature} $\Sigma$ has finitely many sorts $o$, each a set $\Obj_o$ of
@@ -819,57 +830,6 @@ the claimed graph bound. From a full operation table the basic
 maps are obtained by fixing all but one entry of the input tuple;
 the extraction is polynomial in the size of the explicit tables.
 \end{proof}
-\begin{proposition}[Syntax-labelled pair graph]\label{prop:syntax-pairs}
-A \emph{frame} is a terminal with one designated hole child and a
-specific ground tree in each other child. In the pair graph of
-Proposition~\ref{prop:pair-graph}, label each edge by its frame,
-counting distinct frames with the same action separately. The following
-are equivalent:
-\begin{enumerate}[label=(\alph*),leftmargin=*]
-\item For some idempotent $e\in S$ with $eSe$ not a group, there are
-two noncommuting positive one-hole contexts inducing $e$.
-\item Some strongly connected component of mergeable off-diagonal
-pairs has a vertex with two distinct outgoing internal frame edges.
-\end{enumerate}
-We call an observer \emph{unbranched on mergeable cycles} when (b)
-fails. This is decidable in polynomial time on explicit operation tables.
-\end{proposition}
-\begin{proof}
-Each positive context is a nonempty word of frames. The pair graph
-reads these words in application order, from the hole outwards;
-reversal preserves commutation. For (a), $e(A)$ has size greater than
-$\rho$ by the proof of Proposition~\ref{prop:pair-graph}. Hence it
-contains a mergeable distinct pair. The two frame words give
-noncommuting loops at that pair. If (b) fails, each cyclic component
-of mergeable pairs is a single frame-labelled directed cycle, so all
-loops based at any one vertex are powers of its return word,
-a contradiction.
-
-For the converse, close the two edges in (b) by return paths.
-The loop words $U,V$ start with different frames. Raise them to
-powers of equal frame length; they still differ in their first frames.
-Choose a minimum-image idempotent $e$ in the semigroup generated by
-their maps: a positive idempotent power of any minimum-image element
-has this image size. All maps of this semigroup fix the loop's pair
-$(x,y)$. Let $E$ realize $e$. The maps of $EUE,EVE$ restrict to
-permutations of $e(A)$ by minimality of the image size in this
-subsemigroup. Their common positive power, chosen to kill both
-permutations, induces $e$ on $A$. The resulting frame words are
-distinct of equal length (cancel their equal outer $E$ words),
-so cannot commute. A merging map $r$ for $(x,y)$ makes $ere$
-noninvertible on $e(A)$, proving (a).
-
-To decide (b), for each tuple of sibling states one needs only the
-number of its syntax realizations capped at two. Compute each ground
-fibre count capped at two by bottom-up iteration from zero, applying
-the operation tables, adding over root symbols and child-state
-tuples and multiplying child counts. The $i$th iterate counts trees
-of height less than $i$ with truncation, and the increasing vector
-has at most $2|A|$ strict changes. Use one or two parallel edges
-per frame profile according to its capped realization count;
-this preserves both reachability and detection of branching.
-\end{proof}
-
 Let $\ell_0$ be the maximum of one and the number of distinct
 mergeable ordered pairs.
 \begin{lemma}[Long products]\label{lem:long-products}
@@ -1219,98 +1179,6 @@ under unit paths, leaving the same nonterminal languages.
 Consequently regular-tree bounds are also meaningful in the
 rank-zero setting. The lower bounds below originate in the author's earlier
 unpublished regular-tree work; we give the complete argument here.
-
-\subsection{A rank-zero upper bound beyond local groups}
-
-\begin{theorem}[Unbranched mergeable cycles]\label{thm:unbranched-zero}
-Fix an onto finite observer unbranched on mergeable cycles and a
-positive rule-arity bound $b$. At parameter bound zero, typed
-thickness is polynomial in the number of nonterminals, ordinary
-thickness and maximum template cost. Thus the reconstruction
-operator has polynomial-size characteristic samples, and a text
-learner has polynomial-size semantic locking sequences, on the
-canonically substitutable rank-zero class. These are bounds on
-expanded size.
-\end{theorem}
-\begin{proof}
-Only constants and identity steps are possible if $S$ is empty.
-Otherwise let $B$ be the largest size of a ground tree that is its
-state's unique realizer (zero if there is none). A frame with a
-sibling larger than $B$ has a syntactically different equal-action
-frame, obtained by replacing that sibling with another realizer.
-By Proposition~\ref{prop:syntax-pairs} such an edge cannot be internal
-to a mergeable off-diagonal component.
-
-A path product with at least $\ell_0$ such frames has image size
-$\rho$. Otherwise two distinct points of its image are merged by
-a minimum-image map. Trace preimages of those points through the
-path in application order. All intermediate pairs are distinct and
-mergeable; each of the distinguished frames crosses an SCC boundary.
-The condensation on at most $\ell_0$ vertices permits at most
-$\ell_0-1$ such crossings. Also no pair in a minimum-size image can
-merge, by minimality of $\rho$.
-
-Let $J=\rho!$ and $H=\ell_0+(\ell_0+1)J$. Suppose a path has at least
-$H$ of these frames, each with one prescribed alternative that changes
-only that frame. Choose $J$ positions leaving at least $\ell_0$
-unchanged distinguished frames in each of the $J+1$ intervening
-blocks (including both ends). Write the product as
-$W_0 F_1 W_1\cdots F_J W_J$ in composition order. Each $W_i$ has
-minimum image size. For either choice at $F_i$, $W_{i-1}F_i$
-bijects $W_i(A)$ with $W_{i-1}(A)$ since pairs within $W_i(A)$
-cannot merge. Identify these images with a common $\rho$-element set
-and write $a_i,b_i$ for the two permutations (baseline first).
-Put $Q_i=a_1\cdots a_i$, $Q_0=1$. Among the $J+1$ prefix products
-of $Q_{i-1}b_i Q_i^{-1}$, including the empty prefix, two agree.
-Switch the nonempty consecutive interval between them. In the
-normalized product the switched interval is the identity and every
-other factor is the identity. Undoing the normalization shows that
-the full map on $A$ is unchanged.
-
-For any realized nonterminal/type choose a derivation minimizing
-tree size and then derivation node count. No path repeats a typed
-nonterminal, because replacing the earlier subderivation by the
-later one preserves type and cannot increase size. Let $N$ be the
-nonterminal set, $C$ maximum cost, $\theta$ ordinary thickness,
-$\mu=|N||A|$, $T=\max(B,\theta)$ and
-$\Delta=\max(2,\max_{f\in\Gamma}\operatorname{arity}(f))$.
-Big derivation nodes (yield size greater than $T$) are ancestor-closed.
-An antichain of big nodes can be expanded into separate marked leaves
-of one terminal pattern, since all operands have rank zero and each
-is used once. If there are more than $L=\Delta^{H-1}$ marks, their
-spanning tree has a root-to-mark path with at least $H$ branching
-vertices. Indeed a tree of branching depth at most $H-1$, after
-suppressing unary paths, has at most $L$ leaves. At each branch on
-the path select a marked subtree in an off-path child. The children
-are disjoint, each has size greater than $B$, and replacing any
-selected mark by a shortest ordinary yield of its nonterminal
-changes just its corresponding frame. The switch argument preserves
-the root type while strictly decreasing size, a contradiction.
-
-Thus the big subtree has at most $L$ leaves, at most $L\mu$ nodes,
-and at most $(b-1)L\mu+1$ attached maximal small subderivations.
-The yield size is at most
-\[
-T+L\mu\bigl(C+(b-1)T\bigr).
-\]
-This also covers a small root. All observer constants are fixed.
-Theorem~\ref{thm:charsample} and Proposition~\ref{prop:text-learner}
-then give the evidence bounds.
-\end{proof}
-For example, take a unary identity, a unary constant-zero reset,
-and a leaf of value one on two states. The identity frame alone
-returns the mergeable off-diagonal pairs; the reset leaves the
-off-diagonal graph. Thus the theorem applies even though the
-positive translation semigroup is not a local group.
-
-The condition is sufficient but not necessary: a binary XOR observer with a value-one leaf and a unary constant-zero reset has distinct parallel identity frames on a mergeable cycle, yet all its operations are affine and Corollary~\ref{cor:rtg-affine} gives polynomial RTG evidence.
-
-The theorem does not control rank-one composition on a physical
-spine. Even on a unary signature with one identity letter and one
-reset, a rule can compose two context operands, each of which
-generates a long pure identity context. A short typed yield is then
-not guaranteed, and this alone says nothing about a short
-distributionally equivalent representative.
 
 \subsection{Reversibility and lower bounds}
 
@@ -2280,12 +2148,12 @@ semigroup-preserving extensions and, without extensions,
 on the minimal two-state branching signature at parameter
 bound one. For negated projection the same observer gives
 polynomial evidence for regular tree grammars but forces
-exponential evidence for monadic grammars. At rank zero the syntax-labelled condition extends the polynomial
-upper bound beyond local groups. Polynomial updates on expanded
+exponential evidence for monadic grammars. Polynomial updates on expanded
 input do not imply small evidence or efficient learning from compressed
-input. The general fixed-signature boundary at rank one, the
-higher-parameter lower bounds, and learning compact hypotheses from
-straight-line evidence remain open.
+input. This paper does not classify arbitrary fixed signatures at
+parameter bound one or settle a boundary at parameter bounds above
+one. Learning compact hypotheses directly from straight-line
+evidence also remains open.
 
 \paragraph{Reproducibility.}
 The \href{https://github.com/growupkuriyama-hub/Papers/tree/7b52effcc7d7f6debda5387e45b412b0e3835d4e/11_sigma-grammar-quantitative-learning/research}{archived reproducibility files}
@@ -2301,13 +2169,6 @@ The accompanying \texttt{check\_local\_gadgets.py} tests
 the phase maps and finite height predicates independently
 of the level. These checks supplement the parser and cut
 proofs; they do not replace them.
-
-The \href{https://github.com/growupkuriyama-hub/Papers/tree/c205a04a28e879894203358454b3fb209ec4190b/11_sigma-grammar-quantitative-learning/research/ic-restructure}{syntax-labelled census and proof notes}
-give an independent check of Proposition~\ref{prop:syntax-pairs}
-on small operation tables and additional bounded transport tests.
-Failures of a particular transport code do not disprove an
-existential lower bound. The proof notes also record further
-fixed-signature lower-bound slices.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation and revision of this manuscript, the author used
