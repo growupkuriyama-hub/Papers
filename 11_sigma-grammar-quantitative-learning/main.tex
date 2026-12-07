@@ -6,6 +6,7 @@
 \usepackage{microtype}
 
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem*{maintheorem}{Main Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -55,61 +56,111 @@ internal typed-thickness dichotomy used in the upper bounds.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-Distributional learning compares parts of positive examples that
-occur in common contexts. We inherit the qualitative learnability
-framework from Yoshinaka \cite[Sections~4, 6.1 and 8]{Yoshinaka2015}:
-sorting objects more finely can permit more targets, and his
-substructure construction uses at most one characteristic datum for
-each nonterminal and each rule. This paper concerns the total size,
-not just the number, of those data. As in de la Higuera's
-characteristic-set framework \cite{delaHiguera1997}, the size of
-the sample and the running time of a learner are separate. Here the
-bounds are relative to both the grammar and its ordinary thickness,
-the largest of its shortest nonterminal witnesses. A succinct
-grammar for a singleton with one long word would not by itself
-show a lower bound at small ordinary thickness.
+How large must the positive examples be to learn a tree language
+when a finite observer specifies which parts of a tree may be
+substituted for one another? We measure the total number of nodes
+in characteristic samples or semantic locking sequences. The
+reference parameters are the size of a grammar presentation and
+its ordinary thickness, the largest of its shortest nonterminal
+witnesses. A succinct grammar for a singleton with one long tree
+does not by itself give an evidence lower bound at small thickness.
 
-The main results are about actual positive evidence.
+\paragraph{Contributions.}
 \begin{enumerate}[leftmargin=*]
-\item \emph{Stability under terminal extensions.} Polynomial total
-evidence over every semigroup-preserving finite terminal extension
-is equivalent to the positive translation semigroup being locally a
-group (Section~\ref{sec:extension}).
-\item \emph{Exact boundary at a fixed branching signature.} For
-onto two-state observers with one binary symbol and one leaf,
-this algebraic condition already characterizes polynomial evidence
-without extending the signature, for monadic grammars
-(Theorem~\ref{thm:minimal-boundary}). A single coding criterion
-separates word parsing from the checks on tree cuts.
-\item \emph{Failure at a fixed unary signature.} With the same
-ranked alphabet, carrier and non-local-group semigroup, one observer
-admits polynomial evidence and the other forces exponential evidence
-(Section~\ref{sec:extension}). The polynomial side uses the
-isolated-letter bound of the unpublished companion
+\item We characterize which polynomial evidence bounds survive
+every finite terminal extension that preserves the observer's
+positive translation semigroup. The lower bound needs only three
+new unary symbols and one leaf, with no change of carrier.
+\item We obtain an exact evidence classification on the original
+signature for two-state observers with one binary symbol and one
+leaf, for monadic grammars. A binary-spine coding lemma separates
+the parser argument from the checks specific to the observer.
+\item We show why the same algebraic criterion does not classify
+arbitrary fixed signatures: two observers on the same unary
+signature have the same positive translation semigroup but
+different evidence complexity. The polynomial side uses an
+isolated-letter bound from the unpublished companion
 \cite{KuriyamaClass}.
 \end{enumerate}
-Here evidence size counts nodes in the positive examples, not the
-number of examples or learner updates. The internal typed-thickness
-dichotomy (Theorem~\ref{thm:dichotomy}) supplies upper bounds; its
-negative side alone is not a data lower bound. We also compare the
-regular-tree and monadic classes under a single observer and give a
-polynomial bound on straight-line descriptions of characteristic
-data (Sections~\ref{sec:comb-evidence}, \ref{sec:rankzero}
-and~\ref{sec:slp}).
+
+For the statement below, the \emph{positive translation semigroup}
+$S$ consists of the transformations induced by nonempty one-hole
+tree contexts. Write $S\in\LG$ if every local monoid $eSe$ at an
+idempotent $e$ is a group. A \emph{semigroup-preserving terminal
+extension} adds symbols on the same observer carrier, retains the
+old interpretations and leaves $S$ unchanged. A polynomial evidence
+bound means a uniform polynomial in presentation size, ordinary
+thickness and maximum operation cost, with the observer and rank
+bounds fixed. The classes in the statement use canonical
+substitutability (Section~\ref{sec:learn}).
+
+\begin{maintheorem}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \textbf{Extension-stable boundary.} For an onto finite
+observer with nonempty $S$, polynomial characteristic evidence
+in every semigroup-preserving finite terminal extension, for
+all fixed parameter and rule-arity bounds, is possible if and
+only if $S\in\LG$. Equivalently, one can require a text learner
+with polynomial-size semantic locking sequences in each such
+class (Theorem~\ref{thm:semigroup-extension} and
+Corollary~\ref{cor:robust-evidence}).
+\item \textbf{Fixed minimal branching signature.} For an onto
+two-state observer on one binary symbol and one leaf, with
+parameter bound one and rule-arity bound at least two, the
+same equivalence holds without extending the signature. In
+every non-$\LG$ case there are targets with $O(n)$ rules,
+bounded maximum operation cost and ordinary thickness $O(n)$
+for which characteristic samples and semantic locking sequences
+must include a tree with $\Omega(2^n)$ nodes, even as a subtree
+DAG (Theorem~\ref{thm:minimal-boundary}).
+\item \textbf{Fixed unary signature.} On three unary symbols
+and one leaf, two onto two-state observers have the same
+semigroup $\{I,Z\}$, with $I$ the identity and $Z$ the reset to
+zero. With one identity letter, polynomial evidence is possible;
+with two, exponential evidence is necessary. This holds in
+the same monadic setting as in (ii), and for both evidence
+notions (Section~\ref{sec:unary-comparison}).
+\end{enumerate}
+\end{maintheorem}
+
+\paragraph{What we inherit from Yoshinaka.}
+The qualitative framework is Yoshinaka's
+\cite[Sections~4, 6.1 and 8]{Yoshinaka2015}: learning by
+substitution within sorts, refinement by types, and
+reconstruction from reaching contexts and rule observations.
+His substructure construction uses at most one characteristic
+datum for each nonterminal and each rule. We do not claim a
+new qualitative learning theorem or a new sample-cardinality
+bound. Our quantitative argument bounds the total size of
+those data. In particular, we permit representatives outside
+a nonterminal's own language when they have the required type
+and distribution, and bound sample size in terms of their
+sizes (Theorem~\ref{thm:charsample}).
+
+\paragraph{What we do not claim.}
+The lower bounds concern the size of a required positive
+example, not the number of examples or the running time of a
+learner (cf. the characteristic-set framework of
+\cite{delaHiguera1997}). They are not sample-complexity
+bounds under a probability distribution. The internal
+typed-thickness dichotomy (Theorem~\ref{thm:dichotomy})
+is not itself a dichotomy for evidence.
+The fixed-signature classification in (ii) does not cover
+arbitrary branching observers or parameter bounds $k\ge2$:
+one of our monadic witnesses already fails the two-hole
+substitution test. The subtree-DAG lower bound does not apply
+to signature-native straight-line programs. Such programs
+give polynomial-size characteristic descriptions, not a
+guarantee that explicit hypotheses are small or can be learned
+efficiently from compressed input (Section~\ref{sec:slp}).
 
 \paragraph{Relation to earlier work.}
 Our shortening proof uses the same path, large-node, antichain and
 counting argument as the cancellation criterion for regular trees in
 the companion manuscript \cite{KuriyamaTrees}. The changes are
 additive costs, including zero costs, and the positive-size condition
-on the bases of switches. The sample construction uses the same
-reaching contexts and per-rule observations as Yoshinaka
-\cite[Section~6.1, Lemma~3]{Yoshinaka2015} and the companion's
-regular-tree bound. Its extension here allows generated representatives
-outside the nonterminal's own language and bounds the size in terms of
-these representatives rather than typed thickness itself. We give
-complete proofs; we do not count the underlying reconstruction, sample
-cardinality, or regular-tree proof scheme as new.
+on the bases of switches. We do not count the regular-tree proof scheme as new.
 
 Fernau \cite[Sections~4--6]{Fernau2007} studies function-distinguishable
 regular tree languages, with telltales built from minimum-size trees
@@ -1107,7 +1158,7 @@ bound. Theorem~\ref{thm:semigroup-extension} disproves both
 bounds otherwise.
 \end{proof}
 
-\paragraph{Fixed signatures: comparison using the isolated-letter bound.}
+\subsection{Fixed unary signatures and the isolated-letter bound}\label{sec:unary-comparison}
 This comparison uses a result of the unpublished companion
 \cite[Corollary on polynomial data from isolated letters, case~(ii)]{KuriyamaClass};
 the extension theorem and its corollary do not use that result.
@@ -1928,11 +1979,14 @@ The revision
 records the Python version, commands, and pass status. These finite
 checks supplement, but do not replace, the proofs.
 
-\section*{Declaration on the use of AI}
-Claude (Anthropic) and ChatGPT (OpenAI) assisted with mathematical
-exploration, proof checking and drafting. This draft is pending the
-author's review and approval, including approval of the disclosure;
-it has not been independently refereed.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation and revision of this manuscript, the author used
+OpenAI's ChatGPT and Anthropic's Claude to assist with language editing,
+manuscript organization, mathematical exploration, and the examination of
+mathematical arguments. The author is responsible for the results and proofs
+presented in this article. Author review and approval of the AI-assisted
+content and of this declaration are pending in this draft.
+
 \begin{thebibliography}{99}
 
 \bibitem{CKKY2016}

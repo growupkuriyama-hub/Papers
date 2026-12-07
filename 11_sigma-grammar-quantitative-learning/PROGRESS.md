@@ -89,3 +89,19 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - Next research step: a higher-rank native construction would need to prevent
   a tag hole from moving relative to fixed spine phases, or prove such moves
   have identical distributions on all admitted plug tuples.
+
+### Submission-facing introduction (2026-12-07)
+
+- An opening contributions list and a three-part Main Theorem
+  collect the existing extension-stable, fixed minimal branching,
+  and fixed unary evidence results. The proofs and the monadic
+  scope of the native lower bound are unchanged.
+- The introduction separates what is inherited from Yoshinaka
+  (qualitative framework, reconstruction and sample cardinality)
+  from what is measured here (total positive evidence size).
+  It explicitly disclaims higher-rank fixed-signature conclusions
+  and efficient learning from compressed input.
+- The AI-declaration heading, location and structure match Paper 01
+  and its archived TCS revision. This draft records the actual
+  assistance and leaves author review and approval explicitly
+  pending; it does not certify that they already happened.
