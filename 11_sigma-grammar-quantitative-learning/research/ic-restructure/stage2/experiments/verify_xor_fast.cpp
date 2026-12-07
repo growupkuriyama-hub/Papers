@@ -27,14 +27,14 @@ struct Hash {
 struct Rec {int object,prefix,plug;};
 struct Visit { int node,prefix,kind,pos,sibling; };
 struct Arena {
-    int delta,reset,leaf,padding; // 0=binary; 1=ternary dummy; 2=ternary active
+    int delta,reset,leaf,padding,reset_mode; // 0=binary; 1=ternary dummy; 2=ternary active
     enum {a,R,F,f,r};
     vector<Key> tr;
     vector<int> val,tm;
     unordered_map<Key,int,Hash> ts, ps, zs, sibling_pairs;
     vector<int> pair_parity;
     vector<Rec> d0,d1;
-    Arena(int d,int y,int x,int p=0):delta(d),reset(y),leaf(x),padding(p) {tm.push_back(2);}
+    Arena(int d,int y,int x,int p=0,int mode=0):delta(d),reset(y),leaf(x),padding(p),reset_mode(mode) {tm.push_back(2);}
     int unary(int l,int)const{
         if(l==R)return reset;
         if(l==f||l==r)return 0;
@@ -43,7 +43,7 @@ struct Arena {
     int tree(int l,int x=-1,int y=-1) {
         Key k{l,x,y,0}; auto [it, fresh]=ts.emplace(k,tr.size());
         if(fresh){
-            tr.push_back(k); val.push_back(l==a?leaf:l==F?(val[x]^val[y]^delta):unary(l,val[x]));
+            tr.push_back(k); val.push_back(l==a?leaf:l==F?(val[x]^val[y]^delta):l==R&&reset_mode==2?val[x]:unary(l,val[x]));
         }
         return it->second;
     }
@@ -60,6 +60,7 @@ struct Arena {
         auto[it,fresh]=zs.emplace(k,tm.size());
         if(fresh){
             auto g=[&](int x){
+                if(l==R&&reset_mode==2)return p==0?x:val[sib];
                 if(l!=F)return unary(l,x);
                 if(p==2)return pair_parity[sib]^delta^(padding==2?leaf^x:0);
                 return x^val[sib]^delta;
@@ -146,8 +147,10 @@ vector<string> words(int n){
 int main(int argc,char**argv){
     int n=argc>=2?stoi(argv[1]):2, padding=argc>=3?stoi(argv[2]):0;
     assert(n==1 || n==2); assert(padding>=0 && padding<=2);
-    bool branch=argc>=4&&stoi(argv[3]);
-    if(branch)cout<<"binary constant reset, both orientations"<<endl;
+    int branch=argc>=4?stoi(argv[3]):0;
+    assert(branch>=0&&branch<=2);
+    if(branch==1)cout<<"binary constant reset, both orientations"<<endl;
+    if(branch==2)cout<<"nonconstant binary projection reset via dummy slot"<<endl;
     if(padding)cout<<"ternary padding: "<<(padding==2?"active":"dummy")<<endl;
     {
         Arena t(0,0,0);
@@ -159,8 +162,9 @@ int main(int argc,char**argv){
     cout<<"delta y a n mode trees (sort0 objs incidences violations) (sort1 objs incidences violations)"<<endl;
     for(int d=0;d<2;d++)for(int y=0;y<2;y++)for(int a=0;a<2;a++){
         if(a==y&&d==y)continue;
+        if(branch==2&&y!=a)continue;
         for(bool filtered:{false,true}){
-            Arena t(d,y,a,padding); int leaf=t.tree(t.a);
+            Arena t(d,y,a,padding,branch); int leaf=t.tree(t.a);
             vector<int> q{t.tree(t.R,leaf,branch?leaf:-1)};
             for(int j=0;j<4;j++){int u=q.back();q.push_back(t.tree(t.F,u,u));}
             int D=a!=y?leaf:t.tree(t.F,leaf,leaf);
@@ -169,12 +173,13 @@ int main(int argc,char**argv){
                 bool has=w.find('c')!=string::npos;
                 if(filtered&&!has)continue;
                 w+="m";
-                int dirs=w.size()-(branch?0:count(w.begin(),w.end(),'c'));
+                int dirs=w.size()-(branch==1?0:count(w.begin(),w.end(),'c'));
                 for(int mask=0;mask<(1<<dirs);++mask){
                     int v=D,i=0;
                     for(auto p=w.rbegin();p!=w.rend();++p){
                         if(*p=='c'){
                             if(!branch)v=t.tree(t.R,v);
+                            else if(branch==2)v=t.tree(t.R,leaf,v);
                             else if((mask>>i++)&1)v=t.tree(t.R,leaf,v);
                             else v=t.tree(t.R,v,leaf);
                             continue;

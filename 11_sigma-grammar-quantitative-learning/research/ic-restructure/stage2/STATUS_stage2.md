@@ -1,22 +1,14 @@
-# I&C Stage 2: status
+# I&C Stage 2: 完了
 
-- Base: main `02f44d5` after Step 0 (PR #250). The single bilingual
-  scope sentence uses XOR plus a constant-zero reset: XOR by itself
-  has no mergeable off-diagonal pair. Stage-one report, proofs and
-  census are now on main; author prompts and source branch preserved.
-  Bilingual alignment passes. No further manuscript edits authorized.
-- Read: Followup 3, current pair graph/rank-zero/parser results,
-  stage-one classification and cut notes, 02-v3 isolated-letter statement.
-- Step 1 / Gate A: PROVED finite exhaustive *algebraic* reduction in
-  CASES.md, not an exhaustive syntactic lower-proof reduction.
-  PROVED fresh-leaf padding transfer; REFUTED without freshness
-  by an explicit binary XOR two-tree example. CHECKED-FINITE:
-  4,788 two-tree padding tests in experiments/padding.log.
-- In progress: Step 2 XOR/reset audit, two-leaf AND/OR, other arities;
-  Step 3 cyclic upper and finite counterexample search. No verified
-  arbitrary rank-one classification. Next: close or delimit these
-  slices, then write T2.md and final report. Do not update the
-  skeleton unless the entire theorem is proved.
+- Base: main `02f44d5`, Step 0 only ([PR #250](https://github.com/growupkuriyama-hub/Papers/pull/250)). Stage 1 notes and census are on main, author prompts and source branch preserved. One aligned sentence explains that the rank-zero sufficient condition is not necessary (XOR **with** an affine reset), and both PDFs were rebuilt. No further manuscript, appendix skeleton, or formalization edits.
+- **Gate A:** PROVED exhaustive finite *semantic* case split (CASES.md), not a complete syntax transfer for grounded higher-arity minors. Fresh-pad transfer is proved; same-leaf transfer is refuted by an explicit XOR example.
+- **Gate B:** PROVED lower bound on every affine non-LG/noncyclic observer, including native high arity and branching or same-symbol resets. Some nonaffine slices also close. The general nonaffine lower implication, including exact-two-leaf AND/OR, stays CONJECTURE. REFUTED: every all-good anchor in the rigid-maximal split-close code; no refutation of the actual evidence bound.
+- **Gate C:** PROVED full cyclic upper, including sole negation, two reset colours, all fixed ranks of constant branching, and rank-one side cuts. The final section of proofs/cyclic_upper.md is authoritative. Independent audit caught and repaired a length/seed stopping-rule gap; see proofs/audit_cyclic_upper.md.
+- **Step 4:** PROVED complete T2 on affine signatures. Original T2 remains a CONJECTURE only because of the remaining nonaffine lower cases. See T2.md and REPORT_stage2.md. No T2 upper counterexample was found.
+- **Step 5:** Not triggered: no SKELETON.tex update unless the entire T2 is proved. No submission, arXiv posting, external contact or purchase. Everything after Step 0 stays on the research branch.
+- **Next:** attack a genuinely different AND/OR code, changing closing-tag geometry rather than just the anchor; then audit how to synchronize nonaffine fixed-sibling minors beyond the proved fresh-padding case. Alternatively, if the author chooses the narrower I&C scope, edit around the completed affine classification and the general cyclic upper rather than advertising universal T2.
+
+## Checkpoint history (older scope statements superseded)
 
 ## Step 2 checkpoint: affine branching with a unary reset
 - PROVED: actual XOR/XNOR and an actual unary constant, including
