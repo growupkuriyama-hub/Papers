@@ -20,3 +20,17 @@
 - Internal audit is complete on Stage 2 mathematics. A separate
   external review packet is prepared, not submitted or represented
   as approval by a different service or a human.
+
+## New mathematical checkpoints
+- PROVED: exact two-leaf AND/OR exponential expanded evidence at
+  parameter 1 via ordered partial count algebra. Its forced DAG
+  is small. Same-tag comb upper/obstructions and failed full-bad
+  union are separately documented.
+- PROVED: exact cut transfer with disjoint positive palettes,
+  including repeated leaves and nonleaf pads; coded literal
+  NAND/NOR and distinct-anchor implication slices applied.
+- PROVED: direct expanded lower from a literal AND/OR minor.
+  General expanded boundary now exact for binary signatures or
+  when both values have literal leaf names, not arbitrary DAG T2.
+- Booklet's independent internal audit corrected the choice of
+  unary reset, level-zero witness, and b>=2 in the preamble.
