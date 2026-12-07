@@ -105,3 +105,15 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
   and its archived TCS revision. This draft records the actual
   assistance and leaves author review and approval explicitly
   pending; it does not certify that they already happened.
+
+### Primary-source comparison (2026-12-07)
+
+- Inspected the eight source texts supplied in Reference Reader 13 and
+  checked the relevant sections of Yoshinaka (2015).
+- Revised the credit to Kasprzik–Yoshinaka and the comparisons to Fernau,
+  Clark et al., Yoshinaka–Kanazawa, the reversibility sources, and Lohrey
+  et al. The signature-native compression argument now explicitly credits
+  the known linear straight-line versus subtree-DAG size gap.
+- No change to the three main claims, proofs, or rank scope. The
+  [source audit](research/REFERENCE_READER_13_AUDIT.md) records exact
+  locators and successful finite rechecks.
