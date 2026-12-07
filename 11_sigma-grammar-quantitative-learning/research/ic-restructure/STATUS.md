@@ -1,9 +1,11 @@
-# I&C restructuring: handoff
+# I&C restructuring: 完了（第1段階）
+
 - Baseline: `f72637a7303f90e14336f94881a6bf383ff00b28`.
-- Step 0: byte-exact TCS snapshot created and checksum checks passed. Only this checkpoint is eligible for main integration.
-- Next: read three mock referee reports, then carry out Step 1, distinguishing bounded enumeration from an exact test for cyclicity. Steps 1–7 and gates remain open.
-- PROVED (baseline): LG upper bound and alias-extension dichotomy; native classification only on the stated minimal two-state branching signature at parameter bound 1.
-- CONJECTURE: H(B) and H(C) on general fixed signatures. Neither failed parsing nor finite success decides either implication.
+- Only Step 0 was merged to main ([PR #248](https://github.com/growupkuriyama-hub/Papers/pull/248)); no live English, Japanese, or formalization files were changed. This branch contains the research checkpoints only.
+- Decision: Gate 3 reached; stop the manuscript replacement because neither the general nor the complete two-state rank-one classification is proved. See [REPORT.md](REPORT.md) and the compiled English [outline](SKELETON.tex).
+- PROVED: exact syntax-labelled pair criterion; cyclic rank-zero upper bound; fixed-signature monadic lower bounds on the stated slices; polynomial time in expanded prefix size at fixed parameter and rule arity.
+- CONJECTURE: H(B) for arbitrary branching codes and H(C) for rank one. REFUTED: unrestricted transport using arbitrary neutral pairs, and free orientations on all closing phases in the symmetric code.
+- Resume with `proofs/monadic_obstruction.md` and `proofs/cyclic_rank_zero.md`: tackle representative (not raw yield) size for exactly one unary permutation and all other positive operations constant; then tackle synchronization on the remaining binary/two-leaf cases. Do not merge research or overwrite main without the author's review of REPORT.md.
 
 ## Step 1 (required signatures completed)
 - Step 0 merged alone in PR #248; live manuscripts unchanged.
@@ -107,3 +109,12 @@
   stated phase-tag hypotheses. Free orientation at the closing phases
   is refuted by a level-two mixed-plug example; the construction fixes
   opposite orientations at the two maximal closing tags.
+
+## Closeout
+- CHECKED-FINITE: `python3 -I census/verify_native.py` corroborates the native
+  projection at levels 1 and 2, and separate-anchor AND at level 1, both
+  languages, sorts 0 and 1.
+- PROVED: raw typed thickness can already be exponential for a cyclic
+  unary observer, while the particular raw construction fails sort-zero
+  substitutability (`proofs/monadic_obstruction.md`).
+- No submission, arXiv action, external contact, or purchase.
