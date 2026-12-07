@@ -1,5 +1,7 @@
 # Paper 11 archive
 
+**TCS / I&C split:** [exact bilingual pre-split snapshot, omissions and restore instructions](pre-tcs-split-2026-12-07-6ecd224/).
+
 Snapshot recorded 2026-12-06 17:25 UTC (2026-12-07 02:25 JST), from main commit `597e3f9a97987bc53d165aa4798d8dda08284456`. The 26-page edition and every tracked root file are stored unchanged in [pre-minimal-2026-12-07-597e3f9](pre-minimal-2026-12-07-597e3f9/). All research and review records remain in their original paths.
 
 | File | Original Git blob checksum |

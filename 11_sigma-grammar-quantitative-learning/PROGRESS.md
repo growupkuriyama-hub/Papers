@@ -1,5 +1,14 @@
 # PROGRESS
 
+## TCS candidate · 2026-12-07
+
+- Submitted nowhere. TCS candidate is maintained on `11/tcs-final-2026-12-07`.
+- Removed the syntax-labelled pair criterion and its general rank-zero polynomial bound from the bilingual manuscript. The map-labelled LG criterion, semigroup-preserving extension boundary, exact minimal branching result, rank-zero comparison, and expanded-input update bound remain.
+- Archived exact pre-split English/Japanese TeX and PDFs in [archive](archive/pre-tcs-split-2026-12-07-6ecd224/), with cryptographic hashes and restoration instructions.
+- English 29 pages, Japanese 27 pages. Clean TeX builds and alignment: 45 labels, 19 bibliography entries, 68 references and 20 mathematical displays. Finite regressions rechecked: two/three-state pair graph, two-hole obstruction, type-filter examples, size formulae and four local coding gadgets.
+- [Author checklist and draft submission materials](submission/tcs/). Author approval and journal submission remain separate.
+
+
 Last verified remote SHA before the commit adding this line: cd819daa02dd (branch 11/claude-sigma-quantitative-2026-12-06).
 Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f45ea2eebc29983867defca2a2675f7d8f18f.
 
