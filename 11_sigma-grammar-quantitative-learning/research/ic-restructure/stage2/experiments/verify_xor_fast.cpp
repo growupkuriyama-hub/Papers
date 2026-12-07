@@ -79,10 +79,10 @@ struct Arena {
         if(t.a==a)return;
         path.push_back({v,k,t.a,0,t.c});
         walk(t.b,prefix(k,t.a,0,t.c),path);
-        if(t.a==F){
+        if(t.a==F || (t.a==R&&t.c>=0)){
             path.back()={v,k,t.a,1,t.b};
             walk(t.c,prefix(k,t.a,1,t.b),path);
-            if(padding){
+            if(t.a==F&&padding){
                 int s=pair_id(t.b,t.c);
                 path.back()={v,k,t.a,2,s};
                 walk(tree(a),prefix(k,t.a,2,s),path);
@@ -146,6 +146,8 @@ vector<string> words(int n){
 int main(int argc,char**argv){
     int n=argc>=2?stoi(argv[1]):2, padding=argc>=3?stoi(argv[2]):0;
     assert(n==1 || n==2); assert(padding>=0 && padding<=2);
+    bool branch=argc>=4&&stoi(argv[3]);
+    if(branch)cout<<"binary constant reset, both orientations"<<endl;
     if(padding)cout<<"ternary padding: "<<(padding==2?"active":"dummy")<<endl;
     {
         Arena t(0,0,0);
@@ -159,7 +161,7 @@ int main(int argc,char**argv){
         if(a==y&&d==y)continue;
         for(bool filtered:{false,true}){
             Arena t(d,y,a,padding); int leaf=t.tree(t.a);
-            vector<int> q{t.tree(t.R,leaf)};
+            vector<int> q{t.tree(t.R,leaf,branch?leaf:-1)};
             for(int j=0;j<4;j++){int u=q.back();q.push_back(t.tree(t.F,u,u));}
             int D=a!=y?leaf:t.tree(t.F,leaf,leaf);
             vector<int> roots;
@@ -167,11 +169,16 @@ int main(int argc,char**argv){
                 bool has=w.find('c')!=string::npos;
                 if(filtered&&!has)continue;
                 w+="m";
-                int dirs=w.size()-count(w.begin(),w.end(),'c');
+                int dirs=w.size()-(branch?0:count(w.begin(),w.end(),'c'));
                 for(int mask=0;mask<(1<<dirs);++mask){
                     int v=D,i=0;
                     for(auto p=w.rbegin();p!=w.rend();++p){
-                        if(*p=='c'){v=t.tree(t.R,v);continue;}
+                        if(*p=='c'){
+                            if(!branch)v=t.tree(t.R,v);
+                            else if((mask>>i++)&1)v=t.tree(t.R,leaf,v);
+                            else v=t.tree(t.R,v,leaf);
+                            continue;
+                        }
                         const int s=q[*p=='u'?1:*p=='b'?3:4];
                         if((mask>>i++)&1)v=t.tree(t.F,s,v);
                         else v=t.tree(t.F,v,s);

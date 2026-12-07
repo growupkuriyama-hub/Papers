@@ -65,13 +65,13 @@ Table codes use order (00,01,10,11).
 | Semantic situation | Named binary table(s) or source | Status at this checkpoint |
 |---|---|---|
 | No nonconstant branching, at least two unary permutations | reset unary or actual constant branching | PROVED stage one, synchronized run and constant-branch methods |
-| Projection | 0011, 0101 | PROVED with opposite actual leaves (Cor 7.10); only one leaf value with the other ground-realized is not automatic |
-| Negated projection | 1100, 1010 | PROVED with an onto one-leaf restriction; fresh-root leaf inflation allows an onto ambient two-state signature without the required literal leaf (stage-one proof) |
+| Projection | 0011, 0101 | PROVED for actual projection of arbitrary arity, including only one literal leaf value; see proofs/essential_projection.md |
+| Negated projection | 1100, 1010 | PROVED for arbitrary arity, including a single leaf; see proofs/essential_projection.md |
 | Symmetric nonaffine with diagonal flip | 1110, 1000 | PROVED: NAND/NOR, Thm 7.5; onto one-leaf cases and fresh-root transfer as above |
 | Polarized implications | 1011, 1101, 0010, 0100 | PROVED: each has a suitable one-leaf onto case; Thm 7.5, reflection/conjugacy, then fresh-root transfer |
 | AND/OR | 0001, 0111 | PROVED with separate anchor family or unused depth-one anchor from stage one; exactly two leaves and no such anchor pending |
-| XOR/XNOR and unary reset | 0110, 1001 | Stage-one draft needs shared-cut audit, and has an explicit anchor threshold; not all affine reset sources are covered |
-| XOR/XNOR without a unary constant | 0110, 1001 | If a nonaffine named binary symbol already gives a proved witness use it; remaining reset sources include true constant branching, inactive slots, and other grounded frames |
+| XOR/XNOR and unary reset | 0110, 1001 | PROVED for affine terminal of arbitrary arity with at least two active slots and an actual unary constant; see proofs/xor_reset.md and xor_padding.md |
+| XOR/XNOR without a unary constant | 0110, 1001 | If a nonaffine named binary symbol already gives a proved witness use it; true constant branching reset is now PROVED by proofs/xor_branch_reset.md; other grounded reset frames still need proof |
 | Higher-arity versions of any nonconstant case | padded minor, named symbol absent | Framed more general; no unrestricted transfer. Fresh-leaf interface slice in proofs/padded_minor.md |
 | Constants | 0000, 1111 | Not a source of permutation; accounted for above as reset providers |
 

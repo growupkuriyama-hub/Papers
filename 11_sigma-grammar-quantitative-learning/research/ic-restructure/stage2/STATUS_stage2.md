@@ -66,3 +66,18 @@
 - Gate C: partial U3 proved, remaining U2/U3 open. No counterexample
   to the proposed upper implication, and no claim that raw
   typed thickness is generally small.
+
+## Step 2 checkpoint: direct essential projections and branching reset
+- PROVED on an arbitrary original signature with a terminal of rank
+  at least two inducing projection or negated projection on one
+  essential coordinate, including when only one leaf value is named.
+  The proof treats all inactive orientations, homogeneous tags and
+  the fresh-root base. CHECKED-FINITE at n=1,2 in three realizations,
+  both sorts and targets, with broken-padding control.
+- PROVED: an actual constant branching terminal also supplies the
+  reset for any affine terminal with at least two essential inputs;
+  use all reset orientations, including at its tag atoms. Finite
+  checks include binary and ternary affine instances.
+- Remaining Gate B: exact-two-leaf conjunction and arbitrary
+  nonaffine framed minors, plus affine reset sources without actual
+  constant symbols beyond screened cases.
