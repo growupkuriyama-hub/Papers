@@ -11,6 +11,7 @@ From this directory with Elan and the pinned Lean toolchain:
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean Smoke.lean
 ```
 
 - `P11/Contexts.lean`: concrete generated objects and functions of linear
@@ -40,7 +41,14 @@ lake env lean Audit.lean
 - `P11/TextLearner.lean`: Proposition 3.6’s prefix learner, syntactic
   convergence, and factor-two locking size given a correct Boolean
   membership interface. Complete covers provably preserve all observations.
-  The finite-chart implementation of that interface is tracked separately.
+  `P11/Saturation.lean` implements finite closure with a cardinality fuel
+  and proves it sound and complete, including for cyclic rule systems.
+  `P11/GrammarChart.lean` compiles chart rules from genuine typed applications
+  and connects that closure to grammar derivations and the learner.
+  This checkpoint uses explicit finite-chart data (executable cell equality,
+  rule application enumeration and query-cover completeness); derivation
+  of those data for the concrete tree signature and the time bound are open.
+  Five executable regression examples are in `Smoke.lean`.
 - `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
   to later statements merely because they use it. Native-code
   substitutability for unbounded levels is not yet formalized.

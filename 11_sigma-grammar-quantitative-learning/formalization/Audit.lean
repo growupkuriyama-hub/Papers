@@ -30,3 +30,7 @@ import P11
 #print axioms P11.CoverFamily.textLearner_of_membership
 #print axioms P11.Saturation.chart_spec
 #print axioms P11.Saturation.accepts_spec
+#print axioms P11.Grammar.ChartInput.chart_derives
+#print axioms P11.Grammar.ChartInput.chart_complete
+#print axioms P11.Grammar.ChartInput.run_correct
+#print axioms P11.CoverFamily.FiniteCharts.textLearner
