@@ -17,3 +17,17 @@
   arbitrary rank-one classification. Next: close or delimit these
   slices, then write T2.md and final report. Do not update the
   skeleton unless the entire theorem is proved.
+
+## Step 2 checkpoint: affine branching with a unary reset
+- PROVED: actual XOR/XNOR and an actual unary constant, including
+  ambient anchors obtained by fresh-root inflation.
+- PROVED: affine terminal of arbitrary arity with at least two
+  essential coordinates and an actual unary constant. The proof
+  separately handles the colliding padding leaf via the compact
+  witness's singleton plug invariant, not an unrestricted transfer.
+- CHECKED-FINITE: all six binary anchor interpretations at levels
+  1 and 2, sorts 0/1 and both fibres. Independent implementations
+  agree at level 1; broken-language controls succeed. See
+  proofs/xor_reset.md, proofs/xor_padding.md, and experiments/.
+- Remaining: two-leaf AND/OR, nonaffine framed minors, and affine
+  reset available only as a branching frame, among others.
