@@ -65,3 +65,7 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 
 ## Fixed-branching checkpoint (2026-12-07 JST)
 - New native lower bound without adding symbols (one binary negated projection and one leaf), alongside the 2-state affine RTG dichotomy and relative conjunction from Paper 10. 22-page PDF checked; old 17-page baseline archived. [Scope and tests](research/fixed-branching/MANUSCRIPT_CHECKPOINT.md). The full fixed-signature branching conjecture remains open.
+
+## Complete minimal branching boundary (2026-12-07 JST)
+- Theorem 8.2 and Corollary 8.3 complete the one-binary/one-leaf, two-state dichotomy and give literal subalphabet transfer. Other branching signatures remain open. 25-page PDF built and checked; old 22-page version archived.
+- TeX blob `c0c8bfe6dce11f9f4d8ede8ff664e1112ae0a2f3`; PDF blob `22de062273115cbe29e148dfaecc56d2cede0aae`. [Audit and checks](research/fixed-branching/MINIMAL_DICHOTOMY.md). No submission.
