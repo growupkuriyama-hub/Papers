@@ -1,14 +1,14 @@
 # A fresh-padding transfer for a higher-arity minor
 
 **PROVED (restricted).** Suppose a finite simple-tree witness
-language (L) on a signature with a binary terminal (f)
+language \(L\) on a signature with a binary terminal \(f\)
 is canonically substitutable in sorts zero and one. Replace
-each (f)-node by an (r)-ary (F)-node, keeping its two original
+each \(f\)-node by an \(r\)-ary \(F\)-node, keeping its two original
 children in two different predetermined slots, and putting a
 fixed leaf in each other slot. The padding leaves may vary by
 slot, but none may occur as a leaf of the original witness, and
-(F) cannot already occur in the source. No other symbol changes.
-Interpret (f) by the binary minor of (F) given by those padding
+\(F\) cannot already occur in the source. No other symbol changes.
+Interpret \(f\) by the binary minor of \(F\) given by those padding
 values, on the same state carrier. Then the padded language is
 canonically substitutable at the same two sorts over the ambient
 signature. It preserves the grammar's operand arity, parameter
@@ -16,21 +16,21 @@ bound, evidence lower bound from a fibre, and, for a forced
 tree, the number of distinct old subtrees as a lower bound on
 the number of distinct padded subtrees.
 
-**Proof.** Decoding deletes the unused children at each (F);
+**Proof.** Decoding deletes the unused children at each \(F\);
 it is inverse to inflation on exterior subtrees and injective.
 The path in an outside context determines whether the cut
 lies at one of the added leaves (interior), or is exterior:
-at (F) an inactive slot always ends at its padding leaf.
+at \(F\) an inactive slot always ends at its padding leaf.
 For a shared ground application, interior cuts have a
 prescribed literal plug; exterior applications correspond
 exactly to source applications. The values of exterior
 objects and pure exterior factors are unchanged by inflation.
 
-For sort one, a shared environment ((K,t)) fixes the role of
-the first cut by (K). An interior first cut admits only the
+For sort one, a shared environment \((K,t)\) fixes the role of
+the first cut by \(K\). An interior first cut admits only the
 identity factor. From exterior first cuts a nonidentity
 factor is either pure (its path stays exterior), or has a
-last step at (F) into a fixed inactive slot. In the second
+last step at \(F\) into a fixed inactive slot. In the second
 case the factor is usable only with the single padding leaf
 of that slot, because hole directions and terminal labels
 are part of the factor. In the pure case, all applications
@@ -46,8 +46,8 @@ use. If at an exterior use it shares an application with a
 distinct pure equal-typed factor, the source substitutability
 would make their distributions equal. A positive factor in
 the identity distribution can be inserted repeatedly at the
-same outer prefix, since acceptance of (K[t]) implies
-acceptance of (K[Z[t]]) for every such plug; this makes the
+same outer prefix, since acceptance of \(K[t]\) implies
+acceptance of \(K[Z[t]]\) for every such plug; this makes the
 finite source language infinite. Hence that case cannot occur.
 An impure factor cannot share an exterior identity use
 because the respective plugs are interior and exterior.

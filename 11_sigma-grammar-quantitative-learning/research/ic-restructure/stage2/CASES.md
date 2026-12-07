@@ -1,11 +1,10 @@
 # Gate A: two-state non-LG/noncyclic cases
 
-**PROVED (semantic reduction).** Let (A={0,1}), and use actual
+**PROVED (semantic reduction).** Let \(A=\{0,1\}\), and use actual
 ground realizations of each state (ontoneness). Every one-hole frame
 is an identity, a flip, or a constant. Composition with a constant
 is constant; every permutation has positive identity power. Hence
-(S
-otinmathsf{LG}) iff both a permutation frame and a constant
+\(S\notin\mathsf{LG}\) iff both a permutation frame and a constant
 frame exist. The identity is the only bad local identity. By the
 stage-one pair result, its fibre is noncyclic iff either there are
 two distinct unary permutation symbols or a nonconstant branching
@@ -33,7 +32,7 @@ that symbol or of its square.
    some arguments of a nonconstant symbol is **not** automatically
    a constant terminal for these proofs.
 2. **A nonconstant branching symbol occurs.** Classify each such
-   symbol by its Boolean polynomial over (mathbb F_2).
+   symbol by its Boolean polynomial over \(\mathbb F_2\).
    - Exactly one essential variable: the operation is a projection
      or negated projection on that coordinate. A second coordinate
      provides a binary projection minor. Its inactive-coordinate
@@ -49,8 +48,8 @@ that symbol or of its square.
      yields a binary operation with odd weight (one or three ones).
      Such a table is either AND/OR, NAND/NOR, or one of the four
      polarized implications. This is because every two-variable
-     Boolean polynomial is (coplus alpha xopluseta yoplus dxy);
-     (d=1) exactly when its four outputs have odd parity.
+     Boolean polynomial is \(c\oplus\alpha x\oplus\beta y\oplus dxy\);
+     \(d=1\) exactly when its four outputs have odd parity.
 
 These tests are finite and cover every arity. A binary minor is a
 *two-hole term*, not a named binary symbol. Its fixed siblings can
@@ -60,7 +59,7 @@ is not justified without a syntactic transfer theorem.
 
 ## Named binary or unary situations (partial coverage)
 
-Table codes use order (00,01,10,11).
+Table codes use order \(00,01,10,11\).
 
 | Semantic situation | Named binary table(s) or source | Status at this checkpoint |
 |---|---|---|
@@ -71,7 +70,7 @@ Table codes use order (00,01,10,11).
 | Polarized implications | 1011, 1101, 0010, 0100 | PROVED: each has a suitable one-leaf onto case; Thm 7.5, reflection/conjugacy, then fresh-root transfer |
 | AND/OR | 0001, 0111 | PROVED with separate anchor family or unused depth-one anchor from stage one; exactly two leaves and no such anchor pending |
 | XOR/XNOR and unary reset | 0110, 1001 | PROVED for affine terminal of arbitrary arity with at least two active slots and an actual unary constant; see proofs/xor_reset.md and xor_padding.md |
-| XOR/XNOR without a unary constant | 0110, 1001 | If a nonaffine named binary symbol already gives a proved witness use it; true constant branching reset is now PROVED by proofs/xor_branch_reset.md; other grounded reset frames still need proof |
+| XOR/XNOR without a unary constant | 0110, 1001 | If a nonaffine named binary symbol already gives a proved witness use it; true constant branching reset is now PROVED by proofs/xor_branch_reset.md; affine dummy-slot reset proved in proofs/xor_same_symbol.md; nonaffine interfaces remain |
 | Higher-arity versions of any nonconstant case | padded minor, named symbol absent | Framed more general; no unrestricted transfer. Fresh-leaf interface slice in proofs/padded_minor.md |
 | Constants | 0000, 1111 | Not a source of permutation; accounted for above as reset providers |
 
@@ -81,7 +80,7 @@ decompositions. It does not identify a fixed sibling with an
 unused terminal, or turn a hole in a side tag into a literal
 binary cut. Leaf inflation applies to a unique artificial leaf
 replaced by a depth-one tree with genuinely fresh root; it
-does not justify adding a fresh name for the (F)-minor.
+does not justify adding a fresh name for the \(F\)-minor.
 
 **Gate A.** The semantic list is finite and complete. The
 syntactic lower-bound reduction is partial: arbitrary padded

@@ -5,9 +5,9 @@
 The all-parameter result in [uniform_no_go.md](uniform_no_go.md) rules
 out a natural unary compressed witness, not T2: the uniform recursion
 with one pure seed, a padded binary concatenation, and a bracket
-reset (R V_{i-1} S) necessarily fails typed substitutability by
+reset \(R V_{i-1} S\) necessarily fails typed substitutability by
 level four, for arbitrary nonnegative padding, either sole unary
-permutation, and either reset colours, even allowing (R=S).
+permutation, and either reset colours, even allowing \(R=S\).
 The certificate explicitly identifies the shared and distinguishing
 environments; the bounded companion tested 648 parameter settings.
 The note also proves that in a finite target, distinct pure powers
@@ -41,8 +41,8 @@ output type, since those cannot give this output-fibre lower bound.
 It does not test every grammar with two kinds of nonterminal.
 
 The strongest uniform sampled unary level-2 gap has
-(V_0=a^2), (V_i=a^2 V_{i-1}a^2 V_{i-1}a^2cup r_1V_{i-1}r_0),
-and leaf value zero under (a=mathrm{id}). Its rare-fibre member
+\(V_0=a^2\), \(V_i=a^2 V_{i-1}a^2 V_{i-1}a^2\cup r_1V_{i-1}r_0\),
+and leaf value zero under \(a=\mathrm{id}\). Its rare-fibre member
 has size 27 and its shortest tree size 7; the rank-one neutral
 representative has size 26. It fails at level 3. The largest
 alternating-role level-2 gap is 40 versus 6 expanded nodes and

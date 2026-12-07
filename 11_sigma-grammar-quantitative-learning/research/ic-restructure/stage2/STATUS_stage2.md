@@ -81,3 +81,20 @@
 - Remaining Gate B: exact-two-leaf conjunction and arbitrary
   nonaffine framed minors, plus affine reset sources without actual
   constant symbols beyond screened cases.
+
+## Step 2 / Gate B
+- PROVED: one affine terminal with at least two essential inputs
+  and a dummy input supplies both the neutral spine and its own
+  reset; all anchor shapes handled, including a fresh depth-one
+  root. Typed cut proof and exact regressions saved. This closes
+  the lower implication on all affine two-state signatures.
+- REFUTED for a specific code: exact-two-leaf AND/OR cannot be
+  repaired just by changing or adding all-good anchors in the
+  rigid-maximal split-close scheme. Mixed anchors can repair
+  parsing but collapse the output type; the structural filter
+  fails already in sort zero. The actual lower-bound question
+  remains open. See proofs/and_two_leaves.md.
+- Gate B: incomplete for arbitrary nonaffine framed minors and
+  exact-two-leaf AND/OR, not a refutation of T2.
+- The broader U2 upper proof is in independent audit; current
+  verified main remains Step 0 only.
