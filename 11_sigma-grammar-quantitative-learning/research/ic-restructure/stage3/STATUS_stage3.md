@@ -1,36 +1,32 @@
-# I&C Stage 3: in progress
+# I&C Stage 3: 完了
 
-- Base main d55049a and Stage 2 proof checkpoint 58fb6a4. Do not modify
-  the live manuscript, previous research branches, or other papers.
-- Draft compact English upper proof and separately reviewed TCS
-  split are ready. Reviewer handoff and lower compression pending.
-- Fresh internal proof audit found no blocking issue in Stage 2's
-  final cyclic upper or affine lower. This is not human/outside review.
-- Exact two-leaf AND/OR remains open. The full bad-fibre union does
-  not preserve substitutability; continue with a restricted competitor
-  and an independent partial-upper attack.
-- Higher-arity transfer: examine shared-cut interface conditions,
-  not semantic substitution of operations.
-
-## Proof rewrite checkpoint
-- Compact English cyclic upper and affine lower now compile as a
-  9-page proof booklet. The earlier length/seed stopping correction,
-  supported gcd, and off-spine splice remain explicit. Affine frame
-  interfaces are separated from the common word parser.
-- Internal audit is complete on Stage 2 mathematics. A separate
-  external review packet is prepared, not submitted or represented
-  as approval by a different service or a human.
-
-## New mathematical checkpoints
-- PROVED: exact two-leaf AND/OR exponential expanded evidence at
-  parameter 1 via ordered partial count algebra. Its forced DAG
-  is small. Same-tag comb upper/obstructions and failed full-bad
-  union are separately documented.
-- PROVED: exact cut transfer with disjoint positive palettes,
-  including repeated leaves and nonleaf pads; coded literal
-  NAND/NOR and distinct-anchor implication slices applied.
-- PROVED: direct expanded lower from a literal AND/OR minor.
-  General expanded boundary now exact for binary signatures or
-  when both values have literal leaf names, not arbitrary DAG T2.
-- Booklet's independent internal audit corrected the choice of
-  unary reset, level-zero witness, and b>=2 in the preamble.
+- Main baseline d55049a; Stage 2 proofs pinned at 58fb6a4.
+  Only the research branch is updated. Do not alter the current
+  manuscript, archived notes, or other papers when resuming.
+- PROVED: two-leaf AND/OR has exponential expanded evidence at
+  parameter 1, via a direct partial-algebra construction.
+  Its required tree has a small subtree DAG. Neither a general
+  polynomial DAG upper bound nor a DAG lower bound is established.
+- PROVED: exact expanded dichotomy with terminal arity at most 2
+  or when both Boolean values have literal leaf names, including
+  nonaffine cases (EXPANDED_FRONTIER.md). Unrestricted high-arity
+  one-value leaf case remains open.
+- PROVED: exact padding interface with disjoint positive palettes,
+  allowing nonleaf pads and repeated leaves; scoped DAG transfers
+  for NAND/NOR and fresh-anchor implication. REFUTED: all-bad
+  union and simple padding-only heuristics. Distinct frame/plug
+  obstructions and CHECKED-FINITE tests saved separately.
+- Nine-page compact proof booklet rebuilt without document warnings.
+  Fresh independent internal check of old and compact proofs; the
+  three local corrections are incorporated. External or human audit
+  of the compact proof is NOT completed: send EXTERNAL_REVIEW.md
+  with the pinned booklet and source only on the author's direction.
+- Recommendation: keep syntax-labelled pair graph and rank-zero
+  non-LG upper for I&C, not the TCS submission. Reversible TCS-only
+  split tested in English (28 pages) and Japanese (26 pages).
+  Main untouched; no submission or external contact.
+- Next: a genuinely heterogeneous long-spine construction, or a
+  general DAG upper for two-leaf AND/OR; then nonliteral-grounded
+  high-arity cases. The flexible same-symbol proof is retained as
+  an unaudited draft and is not used in the certified frontier.
+- Read REPORT_stage3.md first; links therein select finished files.
