@@ -11,6 +11,7 @@ From this directory with Elan and the pinned Lean toolchain:
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean FixedTypingSmoke.lean
 lake env lean Smoke.lean
 lake env lean TreeSmoke.lean
 lake env lean ReconstructSmoke.lean
@@ -183,3 +184,18 @@ or custom axioms are introduced.
 - Next: extend the productivity/trace line-count argument to many-sorted
   programs for Proposition 6.3. Unlike Proposition 6.2, that result
   counts template instructions rather than distinct ground subtrees.
+
+## Current fixed-typing manuscript
+
+- `P11/FibreWords.lean` models positive-word semigroup typings, proves the
+  free-word common-power criterion, and proves the comparable-idempotent
+  step in Theorem 7.1. It does not prove the whole classification.
+  The new statements are included in `Audit.lean`.
+
+- `P11/RectangularIdeal.lean` constructs the unique homomorphism extending
+  the rectangular-group coordinate.
+- `P11/NilpotentPrefix.lean` proves the finite prefix collision bound
+  after the zero quotient has been formed.
+- `P11/GroupPrefixSplice.lean` proves the group-prefix interval replacement
+  step for §7.2 without assuming commutativity. The transducer/grammar
+  bridge is outside this checkpoint.

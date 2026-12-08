@@ -170,3 +170,13 @@ import P11
 #print axioms P11.Grammar.eraseRule_injective
 #print axioms P11.Grammar.ready_nonterm_card_le
 #print axioms P11.Grammar.ready_rule_card_le
+
+#print axioms P11.FixedTyping.commute_iff_common_power
+#print axioms P11.FixedTyping.idempotent_images_eq_of_commute
+#print axioms P11.FixedTyping.idempotent_eq_of_absorption
+#print axioms P11.FixedTyping.prefixSplice_preserves_product
+#print axioms P11.FixedTyping.exists_prefixSplice_preserving_product
+#print axioms P11.FixedTyping.RectangularIdeal.insert_neutral
+#print axioms P11.FixedTyping.RectangularIdeal.existsUnique_extend
+#print axioms P11.FixedTyping.eq_zero_of_mul_absorbs_nilpotent
+#print axioms P11.FixedTyping.prod_eq_zero_of_long_nilpotent

@@ -67,3 +67,8 @@ import P11.FlattenUnary
 import P11.RankZeroDAG
 import P11.RankZeroGrammar
 import P11.LiftCardinality
+
+import P11.FibreWords
+import P11.GroupPrefixSplice
+import P11.RectangularIdeal
+import P11.NilpotentPrefix
