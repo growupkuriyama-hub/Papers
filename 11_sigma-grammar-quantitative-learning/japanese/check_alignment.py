@@ -12,7 +12,7 @@ assert source_blob == "a8527b132c2e248b1f93ea7b111bc7ddd4e7b9ae", (
 )
 
 # Pin split English proof sources as well as the main TeX blob.
-source_inputs = {'typing-unary-en.tex': 'd153f36996dc35567269e9986d746f815290e151', 'typing-lower-en.tex': '6efb2dc3b37ce78f83c8ca1b0ec8c07bdd8b72ac', 'typing-upper-en.tex': '2fec2dc606ce6a61758093d0d2bf9b57a794f923', 'typing-diagnostics-en.tex': 'd78bd2fc4526184d143be9a15560c0f767b4433f', 'typing-stable-en.tex': 'f394d11b6d130b220d74848b56bf952c651f206d', 'typing-minimum-en.tex': 'eed8a2d330e840698ce8de7fcfb5d5cde0f5e2ca', 'typing-examples-en.tex': '31ee546713f5efaa6451cd50a6b64d01456a1c42'}
+source_inputs = {'typing-unary-en.tex': 'd153f36996dc35567269e9986d746f815290e151', 'typing-lower-en.tex': '6efb2dc3b37ce78f83c8ca1b0ec8c07bdd8b72ac', 'typing-upper-en.tex': 'eaa632541f0dc8087a5730379c40b1e2a0e53bcf', 'typing-diagnostics-en.tex': 'd78bd2fc4526184d143be9a15560c0f767b4433f', 'typing-stable-en.tex': 'f394d11b6d130b220d74848b56bf952c651f206d', 'typing-minimum-en.tex': 'eed8a2d330e840698ce8de7fcfb5d5cde0f5e2ca', 'typing-examples-en.tex': '31ee546713f5efaa6451cd50a6b64d01456a1c42'}
 for filename, expected in source_inputs.items():
     data = (root.parent / filename).read_bytes()
     actual = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
