@@ -136,3 +136,10 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.LegalOp.ready_of_shape
 #print axioms P11.GroundTrees.MarkerDecoder.LegalOp.Source.input_fragment
 #print axioms P11.GroundTrees.MarkerDecoder.legalChart_correct
+#print axioms P11.typedCap_exists
+#print axioms P11.typedThickness_mono
+#print axioms P11.GroundTrees.MarkerDecoder.groundFill_spec
+#print axioms P11.GroundTrees.MarkerDecoder.evaluate_instantiated
+#print axioms P11.GroundTrees.MarkerDecoder.terminal_lift_minimal
+#print axioms P11.GroundTrees.MarkerDecoder.terminal_lift_factor
+#print axioms P11.GroundTrees.MarkerDecoder.terminal_lift_thickness
