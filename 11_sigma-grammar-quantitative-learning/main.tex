@@ -769,34 +769,42 @@ the claimed graph bound. From a full operation table the basic
 maps are obtained by fixing all but one entry of the input tuple;
 the extraction is polynomial in the size of the explicit tables.
 \end{proof}
-Let $\ell_0$ be the maximum of one and the number of distinct
-mergeable ordered pairs.
+Let $\ell_0$ be the maximum of one and the number of mergeable
+unordered pairs of distinct states.
 \begin{lemma}[Long products]\label{lem:long-products}
 If $S\in\LG$, every product of at least $\ell_0$ members of $S$
 has image size $\rho$, and its image contains no mergeable pair.
 \end{lemma}
 \begin{proof}
 An image larger than $\rho$ contains a pair merged by a map of
-minimum image size. Trace preimages of this pair through the
-product in application order. Each of the at least $\ell_0+1$
-pairs seen is distinct in its two coordinates and mergeable. A
-repetition gives a positive return product, and its expansion
-in basic translations gives a forbidden closed walk in
+minimum image size. Trace its preimages backward through the product.
+Each of the at least $\ell_0+1$ unordered pairs contains two distinct
+states and is mergeable by the remaining suffix followed by the merger.
+If an unordered pair recurs, the intervening positive product preserves
+the two-element set and its square fixes both points. Expansion in
+basic translations gives a forbidden closed walk in
 Proposition~\ref{prop:pair-graph}. Finally, any mergeable pair in
 a minimum-size image would give a product of even smaller image.
 \end{proof}
 
+For a finite group $G$, write $D^*(G)$ for the least length at
+which every sequence in $G$ has a nonempty subsequence with
+product $1$ in its original order. Repeated prefix products give
+$D^*(G)\le |G|$. For $G=\Sym(\rho)^\nu$, $D^*(G)=1$ if $\rho=1$,
+and it is at most $\nu+1$ if $\rho=2$: any $\nu+1$ vectors over
+$\mathbb{F}_2$ are linearly dependent.
+
 \begin{lemma}[Simultaneous product cancellation]\label{lem:lift-path}
 Suppose $S\in\LG$. Let $S^1=S\cup\{\mathrm{id}_A\}$, and let
 $\nu\ge1$. In a product of factors from $(S^1)^\nu$, suppose at
-least $H_\nu=\ell_0+(\ell_0+1)(\rho!)^\nu$ distinct positions
+least $H_\nu=\ell_0+(\ell_0+1)D^*(\Sym(\rho)^\nu)$ distinct positions
 have prescribed alternatives in $(S^1)^\nu$ and baseline factors
 in $S^\nu$. Then replacing the baseline factors at some nonempty
 subset of these positions by their alternatives preserves the
 entire product.
 \end{lemma}
 \begin{proof}
-Select $J=(\rho!)^\nu$ spaced opportunities with at least $\ell_0$
+Select $J=D^*(\Sym(\rho)^\nu)$ spaced opportunities with at least $\ell_0$
 unselected opportunities before, between and after them. In each
 row the path map has the form
 $W_0F_1W_1\cdots F_JW_J$ in composition order (rightmost first),
@@ -810,12 +818,11 @@ The variable part of the path product is now a word in the
 group $\Sym(\rho)^\nu$, with a fixed tail $W_J$. Write baseline factors $a_i$, alternatives $b_i$, and
 $Q_i=a_1\cdots a_i$ with $Q_0=1$. For either choice $x_i$,
 the product of $Q_{i-1}x_iQ_i^{-1}$ over $i$ equals
-$(x_1\cdots x_J)Q_J^{-1}$. Each baseline contributes identity.
-The $J+1$ prefixes of the differences $Q_{i-1}b_iQ_i^{-1}$
-include a repetition since the group has size $J$.
-The corresponding nonempty interval in the selected positions
-has product identity. Switch these same positions in every row,
-with all unselected positions still at baseline.
+$(x_1\cdots x_J)Q_J^{-1}$. Each baseline contributes identity. Thus for a
+switch set $U$ the normalized product is the ordered product of the
+$d_i=Q_{i-1}b_iQ_i^{-1}$ with $i\in U$. By the definition of $J$,
+a nonempty $U$ makes that product $1$, so switching those
+positions in every row preserves the entire product.
 \end{proof}
 
 \begin{theorem}[Typed-thickness dichotomy]\label{thm:dichotomy}
@@ -838,6 +845,11 @@ Then $\kappa_+\le 1+H\Delta^{H-1}$ and for $r\ge1$,
   \tau(G,\hat h)\le T+H\Delta^{H-1}\mu(C+(r-1)T),
   \qquad T=C+r\theta.
 \]
+If $\rho\le2$, then $D^*(\Sym(\rho)^{|A|^k})\le |A|^k+1$.
+For a two-state local-group observer, $H\le 2^{k+1}+3$:
+all basic translations are permutations or all are constants (a
+mixture would fix the unique mergeable pair by a positive power
+of a permutation), and $\ell_0=1$ in either case.
 The bound is at most linear in $|N|$ and in $C+\theta$ separately
 for fixed observer and ranks, but the constant can be large.
 Outside $\LG$, rank-$(1,2)$ grammars with $O(n)$ rules and
@@ -1113,28 +1125,35 @@ $C+r\theta$ by filling the operands with their shortest yields.
 Identity-template unit rules can be eliminated without changing any
 nonterminal language.
 
-\begin{corollary}[Affine rank-zero upper bound]\label{cor:rtg-affine}
-For an onto two-state observer with affine terminal operations over
-$\mathbb Z_2$, canonically substitutable RTG languages have
-polynomial-size characteristic samples and a text learner with
-polynomial-size semantic locks.
+\begin{corollary}[Abelian affine rank-zero upper bound]\label{cor:rtg-affine}
+Let $(B,+)$ be a finite abelian group and suppose every terminal operation
+on $B$ has the form $f(x_1,\ldots,x_j)=c_f+\sum_i\varphi_{f,i}(x_i)$,
+where $\varphi_{f,i}\in\operatorname{End}(B)$. Let the observer restrict
+these operations to the set $A\subseteq B$ of values of ground trees.
+On the RTG signature $\kappa_+\le D(B)$, where $D(B)$ is the least
+length forcing a nonempty zero-sum subsequence
+\cite[Section~1]{GeroldingerGrynkiewiczSchmid2011}.
+Hence canonically substitutable RTG languages have polynomial-size
+characteristic samples and a text learner with polynomial-size
+semantic locks.
 \end{corollary}
 \begin{proof}
-Every linear polynomial on types is affine. Among any two switch
-variables, either one change is zero, or both changes are one and
-cancel. Thus $\kappa_+\le2$, and Theorems~\ref{thm:shorten}
-and~\ref{thm:charsample} give the evidence bound.
-Proposition~\ref{prop:text-learner} gives the locking bound.
+The set $A$ is closed under terminal operations by grafting, but need
+not be a subgroup. Evaluated in $B$, a linear polynomial has the form
+$p(y)=c+\sum_i\psi_i(y_i)$, with $\psi_i$ the composite of endomorphisms
+along the path to $y_i$. Switching a set $U$ changes the value by
+$\sum_{i\in U}(\psi_i(b_i)-\psi_i(a_i))$ in $B$. Since equality of outputs
+in $A$ is the same as in $B$, every fully sensitive configuration
+gives a zero-sum-free sequence in $B$, of length at most $D(B)-1$.
+Apply Theorems~\ref{thm:shorten} and~\ref{thm:charsample} and
+Proposition~\ref{prop:text-learner}.
 \end{proof}
 
 \section{Native evidence bounds on a minimal branching signature}
 \label{sec:negated-projection}
 
-Negated projection is the worked affine case of
-Theorem~\ref{thm:affine-lower}. We spell out the checks for all
-physical cuts as a guide to Appendix~\ref{app:affine}. What the
-minimal-signature classification (Theorem~\ref{thm:minimal-boundary})
-additionally needs is the nonaffine cases: implication and NAND/NOR.
+Negated projection illustrates the affine lower bound
+(Theorem~\ref{thm:affine-lower}) with full cut checks.
 
 \subsection{A coding criterion for tree cuts}
 Let $\mathsf{P}_n$ be the physical language of $W_n$ obtained by replacing
@@ -1777,8 +1796,9 @@ expanded positive evidence, whereas the monadic class has
 exponential lower bounds even for subtree DAGs.
 \end{corollary}
 \begin{proof}
-Negated projection and the leaf operation are affine, so the first
-claim is Corollary~\ref{cor:rtg-affine}; the second is
+Negated projection and the leaf operation are affine over
+$\mathbb Z_2$, so the first claim is the case $B=\mathbb Z_2$ of
+Corollary~\ref{cor:rtg-affine}; the second is
 Theorem~\ref{thm:negated-projection}.
 \end{proof}
 
@@ -1791,7 +1811,11 @@ minimal branching signatures; the one-permutation upper bound also
 applies beyond two states. Corollary~\ref{cor:rtg-monadic} pairs the
 affine RTG upper bound with the worked monadic case of
 Theorem~\ref{thm:affine-lower} on the same negated-projection signature. Arbitrary fixed signatures and parameter bounds
-greater than one remain open in general. Polynomial updates on
+greater than one remain open in general. The regular upper bound
+extends to all finite abelian affine observers; when $k\ge1$,
+composing independently switched context maps can produce
+cross terms in the switches, so the same argument does not apply.
+Polynomial updates on
 expanded input do not imply efficient learning from compressed
 data.
 
@@ -1812,6 +1836,9 @@ finite checks for the projection, affine self-reset and XOR
 witnesses in \href{https://github.com/growupkuriyama-hub/Papers/blob/fe3e0387bf8928cc24fe6c1db95399f789482346/11_sigma-grammar-quantitative-learning/research/native-affine-checks/booklet_lower_check.py}{the native affine checks}
 and \href{https://github.com/growupkuriyama-hub/Papers/blob/fe3e0387bf8928cc24fe6c1db95399f789482346/11_sigma-grammar-quantitative-learning/research/native-affine-checks/xor_reset_check.py}{the XOR checks}. These checks supplement
 the parser and cut proofs; they do not replace them.
+Separate regressions check \href{https://github.com/growupkuriyama-hub/Papers/blob/e8df73b01275a5563fb5d5cb4cb9bc44fceff686/11_sigma-grammar-quantitative-learning/research/sharpen-2026-12-08/abelian_affine_check.py}{the abelian
+affine bound} and \href{https://github.com/growupkuriyama-hub/Papers/blob/e8df73b01275a5563fb5d5cb4cb9bc44fceff686/11_sigma-grammar-quantitative-learning/research/sharpen-2026-12-08/davenport_check.py}{ordered product
+cancellation}.
 
 \appendix
 \input{appendix-cyclic.tex}
@@ -1829,84 +1856,10 @@ content and of this declaration are pending in this draft.
 \small
 \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 
-\bibitem{AlmeidaMargolisSteinbergVolkov2009}
-J.~Almeida, S.~Margolis, B.~Steinberg, and M.~Volkov.
-\newblock Representation theory of finite semigroups, semigroup radicals and
-formal language theory.
-\newblock {\em Transactions of the American Mathematical Society},
-361(3):1429--1461, 2009.
-
-\bibitem{BlumBlum1975}
-L.~Blum and M.~Blum.
-\newblock Toward a mathematical theory of inductive inference.
-\newblock {\em Information and Control}, 28(2):125--155, 1975.
-
-\bibitem{CKKY2016}
-A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
-\newblock Distributional learning of some nonlinear tree grammars.
-\newblock {\em Fundamenta Informaticae}, 146(4):339--377, 2016.
-
 \bibitem{ClarkEyraud2007}
 A.~Clark and R.~Eyraud.
 \newblock Polynomial identification in the limit of substitutable context-free languages.
 \newblock {\em Journal of Machine Learning Research}, 8:1725--1745, 2007.
-
-\bibitem{delaHiguera1997}
-C.~de la Higuera.
-\newblock Characteristic sets for polynomial grammatical inference.
-\newblock {\em Machine Learning}, 27(2):125--138, 1997.
-\newblock doi:10.1023/A:1007353007695.
-
-\bibitem{EyraudHeinzYoshinaka2016}
-R.~Eyraud, J.~Heinz and R.~Yoshinaka.
-\newblock Efficiency in the identification in the limit learning paradigm.
-\newblock In J.~Heinz and J.~M. Sempere, eds.,
-{\em Topics in Grammatical Inference}, pp.~25--46. Springer, 2016.
-
-\bibitem{FleischerJack}
-L.~Fleischer and T.~Jack.
-\newblock The complexity of properties of transformation semigroups.
-\newblock {\em International Journal of Algebra and Computation}, 30(3):585--606, 2020.
-\newblock doi:10.1142/S0218196720500125.
-
-\bibitem{Fernau2007}
-H.~Fernau.
-\newblock Learning tree languages from text.
-\newblock {\em RAIRO -- Theoretical Informatics and Applications},
-41(4):351--374, 2007.
-
-\bibitem{KasprzikCharacterizability}
-A.~Kasprzik.
-\newblock One-shot learning and the polynomial characterizability barrier.
-\newblock Technical Report 12-4, University of Trier, 2012.
-
-\bibitem{KasprzikYoshinaka2011}
-A.~Kasprzik and R.~Yoshinaka.
-\newblock Distributional learning of simple context-free tree grammars.
-\newblock In {\em Algorithmic Learning Theory (ALT 2011)}, LNAI 6925,
-pp.~398--412. Springer, 2011.
-\newblock doi:10.1007/978-3-642-24412-4\_31.
-
-\bibitem{KnuutilaSteinby1994}
-T.~Knuutila and M.~Steinby.
-\newblock The inference of tree languages from finite samples: an algebraic approach.
-\newblock {\em Theoretical Computer Science}, 129(2):337--367, 1994.
-
-\bibitem{KuriyamaTCS1}
-T.~Kuriyama.
-\newblock Distributional learning of context-free languages under fixed
-finite-semigroup typing.
-\newblock arXiv:1409.6247v5, 2026.
-
-\bibitem{YoshinakaKanazawa2011}
-R.~Yoshinaka and M.~Kanazawa.
-\newblock Distributional learning of abstract categorial grammars.
-\newblock In {\em LACL 2011}, LNCS 6736, pp.~251--266. Springer, 2011.
-
-\bibitem{ClarkYoshinaka2014}
-A.~Clark and R.~Yoshinaka.
-\newblock Distributional learning of parallel multiple context-free grammars.
-\newblock {\em Machine Learning}, 96:5--31, 2014.
 
 \bibitem{Yoshinaka2008}
 R.~Yoshinaka.
@@ -1920,6 +1873,85 @@ R.~Yoshinaka.
 \newblock In {\em Proceedings of the 14th Meeting on the Mathematics of
 Language (MoL 2015)}, pp.~87--98, 2015.
 \newblock doi:10.3115/v1/W15-2308.
+
+\bibitem{KasprzikYoshinaka2011}
+A.~Kasprzik and R.~Yoshinaka.
+\newblock Distributional learning of simple context-free tree grammars.
+\newblock In {\em Algorithmic Learning Theory (ALT 2011)}, LNAI 6925,
+pp.~398--412. Springer, 2011.
+\newblock doi:10.1007/978-3-642-24412-4\_31.
+
+\bibitem{delaHiguera1997}
+C.~de la Higuera.
+\newblock Characteristic sets for polynomial grammatical inference.
+\newblock {\em Machine Learning}, 27(2):125--138, 1997.
+\newblock doi:10.1023/A:1007353007695.
+
+\bibitem{Fernau2007}
+H.~Fernau.
+\newblock Learning tree languages from text.
+\newblock {\em RAIRO -- Theoretical Informatics and Applications},
+41(4):351--374, 2007.
+
+\bibitem{CKKY2016}
+A.~Clark, M.~Kanazawa, G.~M. Kobele, and R.~Yoshinaka.
+\newblock Distributional learning of some nonlinear tree grammars.
+\newblock {\em Fundamenta Informaticae}, 146(4):339--377, 2016.
+
+\bibitem{YoshinakaKanazawa2011}
+R.~Yoshinaka and M.~Kanazawa.
+\newblock Distributional learning of abstract categorial grammars.
+\newblock In {\em LACL 2011}, LNCS 6736, pp.~251--266. Springer, 2011.
+
+\bibitem{ClarkYoshinaka2014}
+A.~Clark and R.~Yoshinaka.
+\newblock Distributional learning of parallel multiple context-free grammars.
+\newblock {\em Machine Learning}, 96:5--31, 2014.
+
+\bibitem{KnuutilaSteinby1994}
+T.~Knuutila and M.~Steinby.
+\newblock The inference of tree languages from finite samples: an algebraic approach.
+\newblock {\em Theoretical Computer Science}, 129(2):337--367, 1994.
+
+\bibitem{FleischerJack}
+L.~Fleischer and T.~Jack.
+\newblock The complexity of properties of transformation semigroups.
+\newblock {\em International Journal of Algebra and Computation}, 30(3):585--606, 2020.
+\newblock doi:10.1142/S0218196720500125.
+
+\bibitem{KasprzikCharacterizability}
+A.~Kasprzik.
+\newblock One-shot learning and the polynomial characterizability barrier.
+\newblock Technical Report 12-4, University of Trier, 2012.
+
+\bibitem{KuriyamaTCS1}
+T.~Kuriyama.
+\newblock Distributional learning of context-free languages under fixed
+finite-semigroup typing.
+\newblock arXiv:1409.6247v5, 2026.
+
+\bibitem{BlumBlum1975}
+L.~Blum and M.~Blum.
+\newblock Toward a mathematical theory of inductive inference.
+\newblock {\em Information and Control}, 28(2):125--155, 1975.
+
+\bibitem{EyraudHeinzYoshinaka2016}
+R.~Eyraud, J.~Heinz and R.~Yoshinaka.
+\newblock Efficiency in the identification in the limit learning paradigm.
+\newblock In J.~Heinz and J.~M. Sempere, eds.,
+{\em Topics in Grammatical Inference}, pp.~25--46. Springer, 2016.
+
+\bibitem{AlmeidaMargolisSteinbergVolkov2009}
+J.~Almeida, S.~Margolis, B.~Steinberg, and M.~Volkov.
+\newblock Representation theory of finite semigroups, semigroup radicals and
+formal language theory.
+\newblock {\em Transactions of the American Mathematical Society},
+361(3):1429--1461, 2009.
+
+\bibitem{GeroldingerGrynkiewiczSchmid2011}
+A.~Geroldinger, D.~J. Grynkiewicz, and W.~A. Schmid.
+\newblock Zero-sum problems with congruence conditions.
+\newblock \emph{Acta Mathematica Hungarica}, 131(4):323--345, 2011.
 
 \end{thebibliography}
 \end{document}
