@@ -228,3 +228,15 @@ negative control. Next, migrate the generic typed input/operation
 interface to the legal carrier (or prove invariants with the same
 effect), prove flattening uniformly, and charge primitive running costs.
 Proposition 4.2 is still partial.
+
+### Legal-carrier grammar membership
+
+`LegalGrammarChart` now runs the exact finite membership algorithm on the
+ranked-alphabet carrier. Its `LegalOp.Source` asks only for static syntax
+checks (terminal arities, argument keys, occurrence profile and output
+parameters) and semantic agreement with the stated operation. Source
+readiness on all legal operands is a theorem, not a field in the interface.
+The verified chart handles an actual recursive rank-zero/rank-one
+grammar with a two-operand application rule. This does not yet migrate
+the unrestricted sample/reconstruction adapter or prove its general
+unary flattening theorem; nor is it a costed end-to-end implementation.

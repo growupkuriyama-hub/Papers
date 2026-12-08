@@ -133,3 +133,6 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.LegalUnarySource.recover
 #print axioms P11.GroundTrees.MarkerDecoder.call_requires_legal
 #print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.sample_budgets
+#print axioms P11.GroundTrees.MarkerDecoder.LegalOp.ready_of_shape
+#print axioms P11.GroundTrees.MarkerDecoder.LegalOp.Source.input_fragment
+#print axioms P11.GroundTrees.MarkerDecoder.legalChart_correct

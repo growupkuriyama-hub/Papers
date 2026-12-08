@@ -48,3 +48,4 @@ import P11.RankedDecomposition
 import P11.UnaryContextBridge
 import P11.RankedAlphabet
 import P11.DecompositionBudget
+import P11.LegalGrammarChart

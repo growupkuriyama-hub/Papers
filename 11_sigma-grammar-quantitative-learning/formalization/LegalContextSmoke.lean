@@ -1,4 +1,4 @@
-import P11.RankedAlphabet
+import P11.LegalGrammarChart
 
 open P11.GroundTrees P11.GroundTrees.MarkerDecoder
 
@@ -47,3 +47,76 @@ example : wrongLeft ∉ legalChoices (by decide : 1 ≤ 1) (legalPlugOne left a)
 example : ¬ alphabetTree ranks wrongArity.val := by decide
 example : ¬ SourceReady ranks (unaryInput wrongArity) (.call 0 []) :=
   call_requires_legal wrongArity [] (by decide)
+
+open P11
+
+private def TB (_ : Fin 2) : Type := Unit
+private def typing (i : Fin 2) (_ : LegalValue ranks i.val) : TB i := ()
+private def N (_ : Fin 2) : Type := Unit
+private instance (i : Fin 2) : DecidableEq (N i) := inferInstanceAs (DecidableEq Unit)
+private def cst (i : Fin 2) (x : LegalValue ranks i.val) : LegalOp ranks typing :=
+  ⟨0,Fin.elim0,i,fun _ => x,fun _ => (),fun _ => rfl⟩
+private def plug : LegalOp ranks typing where
+  arity := 2
+  arg := fun j => if j.val = 0 then 1 else 0
+  out := 0
+  eval x := legalPlugOne (x 0) (x 1)
+  evalType _ := ()
+  preserves _ := rfl
+
+private def aRule : Rule typing N := ⟨cst 0 a,(),Fin.elim0⟩
+private def lRule : Rule typing N := ⟨cst 1 left,(),Fin.elim0⟩
+private def pRule : Rule typing N := ⟨plug,(),fun _ => ()⟩
+private def G : Grammar typing N 0 := ⟨{r | r = aRule ∨ r = lRule ∨ r = pRule},{()}⟩
+
+private def finite : G.FinitePresentation where
+  sorts := List.finRange 2
+  allSorts := List.mem_finRange
+  nts := fun _ => [()]
+  allNts := by intro i x; cases x; simp
+  rules := [⟨aRule,Or.inl rfl⟩,⟨lRule,Or.inr (Or.inl rfl)⟩,⟨pRule,Or.inr (Or.inr rfl)⟩]
+  allRules := by rintro ⟨r,hr⟩; rcases hr with rfl | rfl | rfl <;> simp
+  starts := [⟨(),rfl⟩]
+  allStarts := by rintro ⟨x,_⟩; cases x; simp
+
+private def argCode : Outer := .call 0 [(0,.call 1 [])]
+private def ruleOuter (r : Rule typing N) : Outer :=
+  if r.op.arity = 2 then argCode else
+  if r.op.out.val = 0 then .term 0 [] else .term 2 [.param 0,.term 1 []]
+
+private def ruleSource (r : Rule typing N) (hr : r ∈ G.rules) : LegalOp.Source r.op where
+  outer := ruleOuter r
+  shape := by
+    rcases hr with rfl | rfl | rfl
+    · exact ⟨rfl,trivial⟩
+    · exact ⟨rfl,trivial,⟨rfl,trivial⟩,trivial⟩
+    · exact ⟨rfl,List.Perm.refl _,⟨rfl,List.Perm.refl _,trivial⟩,trivial⟩
+  calls := by rcases hr with rfl | rfl | rfl <;> exact List.Perm.refl _
+  params := by rcases hr with rfl | rfl | rfl <;> exact List.Perm.refl _
+  correct := by
+    rcases hr with rfl | rfl | rfl
+    · intro xs; rfl
+    · intro xs; rfl
+    · intro xs
+      have hground : instantiate (fun j => (lookup ([] : List (Nat × Tree)) Prod.fst j).map Prod.snd)
+          (xs (⟨1,by decide⟩ : Fin 2)).val.val = some (xs (⟨1,by decide⟩ : Fin 2)).val.val :=
+        ground_identity _ _ (rank_zero_labels (xs (⟨1,by decide⟩ : Fin 2)).val)
+      simp only [ruleOuter,pRule,plug,if_true,argCode,evalDetached,evalDetachedArgs,LegalOp.input,
+        legalPlugOne,dif_pos (by decide : 0 < 2),dif_pos (by decide : 1 < 2),Option.bind_some]
+      dsimp only [Bind.bind, Option.bind]
+      rw [hground]
+      dsimp only [Pure.pure, Option.pure_def]
+      change instantiate (fun j => (lookup [(0,(xs (1 : Fin 2)).val.val)] Prod.fst j).map Prod.snd)
+        (xs (0 : Fin 2)).val.val = some (plugOne (xs (0 : Fin 2)).val (xs (1 : Fin 2)).val).val
+      have he : (fun j => (lookup [(0,(xs (1 : Fin 2)).val.val)] Prod.fst j).map Prod.snd) =
+          oneEnv (xs (1 : Fin 2)).val := by
+        funext j
+        by_cases hj : j = 0 <;> simp [lookup,oneEnv,hj,eq_comm]
+      rw [he]
+      exact plugOne_spec _ _
+
+example : (finite.compile (legalChartCover ruleSource a)).run = true := by native_decide
+example : (finite.compile (legalChartCover ruleSource (legalPlugOne left a))).run = true := by native_decide
+example : (finite.compile (legalChartCover ruleSource (legalPlugOne left (legalPlugOne left a)))).run = true := by native_decide
+example : (finite.compile (legalChartCover ruleSource (legalPlugOne right a))).run = false := by native_decide
+example : (finite.compile (legalChartCover ruleSource b)).run = false := by native_decide
