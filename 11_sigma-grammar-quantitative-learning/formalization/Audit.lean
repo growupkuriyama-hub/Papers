@@ -123,3 +123,13 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.RankedSources.context_fragment
 #print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.extract_complete
 #print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.compiled_reconstruction_correct
+#print axioms P11.GroundTrees.MarkerDecoder.UnarySource.recover
+#print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.adequate_of_unary_sources
+#print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.compiled_textLearner
+#print axioms P11.GroundTrees.MarkerDecoder.alphabet_fragment
+#print axioms P11.GroundTrees.MarkerDecoder.legalChoices_exact
+#print axioms P11.GroundTrees.MarkerDecoder.legalChoices_count
+#print axioms P11.GroundTrees.MarkerDecoder.legalPlugOne
+#print axioms P11.GroundTrees.MarkerDecoder.LegalUnarySource.recover
+#print axioms P11.GroundTrees.MarkerDecoder.call_requires_legal
+#print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.sample_budgets
