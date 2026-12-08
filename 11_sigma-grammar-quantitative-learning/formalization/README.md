@@ -183,3 +183,10 @@ or custom axioms are introduced.
 - Next: extend the productivity/trace line-count argument to many-sorted
   programs for Proposition 6.3. Unlike Proposition 6.2, that result
   counts template instructions rather than distinct ground subtrees.
+
+## Current fixed-typing manuscript
+
+- `P11/FibreWords.lean` models positive-word semigroup typings, proves the
+  free-word common-power criterion, and proves the comparable-idempotent
+  step in Theorem 7.1. It does not prove the whole classification.
+  The new statements are included in `Audit.lean`.

@@ -170,3 +170,7 @@ import P11
 #print axioms P11.Grammar.eraseRule_injective
 #print axioms P11.Grammar.ready_nonterm_card_le
 #print axioms P11.Grammar.ready_rule_card_le
+
+#print axioms P11.FixedTyping.commute_iff_common_power
+#print axioms P11.FixedTyping.idempotent_images_eq_of_commute
+#print axioms P11.FixedTyping.idempotent_eq_of_absorption
