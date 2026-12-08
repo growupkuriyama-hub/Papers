@@ -42,3 +42,6 @@ import P11.PruneAddressReplay
 import P11.PruneAddressComplete
 import P11.GrammarAddressCover
 import P11.AddressChartBudget
+import P11.DecompositionUnion
+import P11.TreeSampleOrder
+import P11.RankedDecomposition

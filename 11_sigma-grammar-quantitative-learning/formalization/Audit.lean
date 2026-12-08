@@ -117,3 +117,9 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.GrammarSources.compile_address_grammar
 #print axioms P11.Saturation.countClose_spec
 #print axioms P11.GroundTrees.MarkerDecoder.address_chart_budgets
+#print axioms P11.CoverFamily.LocalLists.complete
+#print axioms P11.CoverFamily.LocalLists.enumeration
+#print axioms P11.GroundTrees.sampleCode_injective
+#print axioms P11.GroundTrees.MarkerDecoder.RankedSources.context_fragment
+#print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.extract_complete
+#print axioms P11.GroundTrees.MarkerDecoder.SemanticDecoder.compiled_reconstruction_correct
