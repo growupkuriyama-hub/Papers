@@ -1,0 +1,222 @@
+\section{The fixed-alphabet obstruction}\label{sec:fibre-lower}
+The logical word family is adapted from \cite[Proposition~6.4]{KuriyamaTCS1}.
+Its three letters are \(\lu,\lb,\lc\), and its levels are
+\[
+ W_0=\{\lu\},\qquad W_i=\lb W_{i-1}W_{i-1}\lb\ \cup\ \lc W_{i-1}\lc .
+\]
+The unique \(\lc\)-free word in \(W_n\) has length \(3\cdot2^n-2\):
+each new level doubles the preceding length and adds two letters.
+
+\begin{lemma}[Word factors]\label{lem:word}
+For every \(n\ge0\), factors of \(W_n\) sharing an accepting
+two-sided context have equal distributions, including the empty
+factor. Moreover, a factor labelled by a power of a single letter
+(or by the empty word) is the only label of a parser path with its
+given two endpoints.
+\end{lemma}
+
+\begin{proof}
+Start a stack at \(X_n\), with top on the left, accepting the empty
+stack. The letter \(\lu\) pops \(X_0\). At \(X_i\), \(i>0\), \(\lb\)
+pushes \(X_{i-1}X_{i-1}\bar\lb_i\) in its place and \(\lc\) pushes
+\(X_{i-1}\bar\lc_i\). The closing markers \(\bar\lb_i,\bar\lc_i\)
+are popped by \(\lb,\lc\), respectively. Induction on \(i\) identifies
+the complete words popping a singleton \(X_i\) as \(W_i\); they can be
+replayed above any fixed tail. With weight \(4^i\) on \(X_i\) and
+\(1\) on markers, every move strictly decreases weight.
+
+On reachable nonempty stacks the leading symbol has index \(j\)
+and the following frames, in order, have indices \(j+1,\ldots,n\).
+Frame \(i\) is \(X_{i-1}\bar\lb_i,\bar\lb_i\), or \(\bar\lc_i\).
+A binary opening puts one task at the head and installs
+\(X_{i-1}\bar\lb_i\) as frame \(i\); a unary opening installs
+\(\bar\lc_i\) as frame \(i\). On removal of a leader, the
+first available frame supplies the next leader. If that frame
+has two entries, removing its first entry from the frame leaves
+its marker as a one-entry frame. This proves the invariant.
+
+For backward cancellation, \(\lu\) pops a fixed symbol; an opening
+recovers the old index from the new children. A closing leaves a
+frame list, with removed index one below the lowest remaining marker
+index (or \(n\) for an empty list). A nonempty frame list
+begins with a marker or with a task immediately followed by a
+binary marker. Neither a binary opening, which begins with
+two tasks, nor a unary opening, which begins with a task followed
+by a unary marker, has such an image. Thus every letter is
+injective on its domain.
+
+A complete word of \(W_i\), wherever defined, pops \(X_i\).
+Induct on \(i\), with \(\lu\) as base. If the first letter opens,
+the first complete child forces the index by induction, and the
+remaining child, if any, and the close complete the task. If the
+first letter closes instead, the resulting frame list could read the
+first child only if it begins \(X_{i-1}\bar\lb_i\). Then \(\lc\) cannot
+read its close and \(\lb\) cannot read its second child.
+
+Two words between the same reachable endpoints act alike on all
+reachable stacks (including undefinedness). Induct on their total
+length, removing a common first letter where possible. If only
+one is empty, strict weight decrease rules out equal endpoints.
+A first distinct choice must open \(\lb\) and \(\lc\) at the same
+\(X_i\) over a tail \(Z\). Until reaching \(Z\), the runs have
+different surviving markers immediately above it. If exactly one
+reaches \(Z\), its endpoint has weight at most that of \(Z\), whereas
+the other endpoint has greater weight. Thus both reach \(Z\),
+initially popping \(X_i\) by complete \(W_i\)-words, which act alike
+everywhere; the shorter suffixes from \(Z\) then act alike by
+induction. In this distinct-choice case both complete words contain
+a leaf \(\lu\), and each starts with an opening letter different
+from \(\lu\). Neither compared word can therefore be a pure power,
+even if a common prefix was removed. The empty-power case follows
+from the weight. A common exterior context fixes the left endpoint
+by determinism and the right endpoint by backward injectivity.
+\end{proof}
+
+\begin{theorem}[Fixed-alphabet lower bound]\label{thm:fibre-lower}
+Let \(s:\Sigma^+\twoheadrightarrow S\) be a fixed finite typing.
+If an idempotent \(e\) with \(eSe\) not a group has a noncommutative
+positive fibre, then over the \emph{same} alphabet there are finite
+typed-substitutable targets and their one-word deletions with
+\(O(n)\) rules and ordinary thickness \(O(n)\). Every characteristic
+sample for the larger target, for any operator admitting characteristic
+samples throughout the fixed-typing class, and every semantic locking
+sequence for it, for any TxtEx learner of that class, contains the
+deleted word of length \(\Omega(2^n)\). In the unary realization of
+Section~\ref{sec:unary-embedding} this lower bound holds even in
+subtree-DAG nodes, for parameter bound one and rule arity two.
+\end{theorem}
+
+\begin{proof}
+Choose noncommuting \(X,Y\in s^{-1}(e)\) and an integer \(h\) with
+\(h|X|\ge |Y|+2|X|\). Put \(A=X^hY\), \(B=YX^h\), and \(d=|A|=|B|\).
+Both words have type \(e\). If \(A\) were a proper power with root
+length \(q\mid d\), \(q\le d/2\), then \(q+|X|\le h|X|\). Comparing
+the length-\(|X|\) windows at offsets \(0,q\) inside \(X^h\) shows
+that rotation by \(q\) fixes \(X\). Invariance under the gcd shift
+shows that \(q\) is a multiple of the length of the primitive root
+of \(X\). The first \(q\) letters of \(A\) are powers of that root,
+and then so are \(A\) and \(Y\), a contradiction. Thus \(A\) is
+primitive and \(B\), its nontrivial rotation, is different from it.
+
+An idempotent power of a nonunit of \(eSe\) gives an idempotent
+\(z\ne e\) with \(ez=ze=z\); a nonunit cannot have a unit power.
+Choose a positive name \(T\) of \(z\), and put \(t=|T|\), \(k=t+8\).
+Use the three physical blocks
+\[
+ M=BA^kB,\quad (P_{\lu},P_{\lb},P_{\lc})=(AA,AB,BA),\quad
+ (J_{\lu},J_{\lb},J_{\lc})=(A^t,A^t,T^d),\quad C_i=MP_iJ_iP_i .
+\]
+They are distinct of length \(D=(k+6+t)d\). The first two have type
+\(e\), the third type \(z\). The token of a block is placed at the
+first position of \(J_i\), offset \(r=|M|+2d\) from zero. Both the
+prefix through the token and the suffix from the token distinguish
+the block, by the two tags.
+
+\emph{Synchronization.} Every occurrence of \(A^k\) in a block
+concatenation is one of the designated cores. If an occurrence
+overlaps a designated core by at least \(d\) letters, a common
+length-\(d\) window compares two rotations of \(A\). Primitivity
+forces the same phase modulo \(d\). Any nonzero displacement then
+protrudes by at least \(d\) letters and reads the entire adjoining
+\(B\) as an \(A\)-block, impossible. If all overlaps are shorter
+than \(d\), the occurrence occupies at most one gap between cores
+(or an end gap), with at most \(d-1\) letters of either neighboring
+core. The gaps have length at most \((6+t)d\), so the interval is
+shorter than \(kd\). A factor containing at least two tokens includes
+the whole core of the block containing its second token. Such a
+factor fixes its starting offset modulo \(D\) in every occurrence.
+
+\emph{Cuts.} Write \(pFq,pGq\) for two accepted coded words with
+a common exterior. Both factors start and end at the same offsets.
+Project each interval to the logical tokens it contains. The
+projections of \(p\) coincide because any partially seen block
+whose token it contains is identified by the prefix through the
+token. The same holds for \(q\) by the suffix test. Thus the factor
+projections join the same parser endpoints. If either projection
+is empty or pure, Lemma~\ref{lem:word} gives the same token list
+for both. The list length and the two offsets determine the
+physical length, and every block intersecting the factor is
+identified either by the common exterior or by the common token
+list. Thus \(F=G\) in this case.
+
+For the length check, let \([x,y)\) be the physical factor interval,
+\(a,b\) the residues of \(x,y\) modulo \(D\), and \(m\) the token count.
+Counting token positions congruent to \(r\) modulo \(D\) gives
+\[
+ m=\left\lceil\frac{y-r}{D}\right\rceil-\left\lceil\frac{x-r}{D}\right\rceil,\qquad
+ y-x=mD+b-a-D\bigl(\mathbf{1}_{b>r}-\mathbf{1}_{a>r}\bigr).
+\]
+In particular a token exactly at the left cut is counted and one
+at the right cut is not. The identity works also when \(m=0\).
+If both cuts lie strictly in the same block, its token lies inside
+the factor or in exactly one of the exterior pieces. The block is
+identified once, by the test for that one piece.
+
+Otherwise both factors determine their alignment by synchronization.
+At a new occurrence of either factor its token list is unchanged:
+complete blocks identify themselves, and a strict partial block
+whose token lies inside is identified by its available prefix or
+suffix through the token. The table lists the four strict partial cuts. Its prefixes and
+suffixes are pieces of the cut block, not of the entire factor.
+\smallskip\noindent
+\begin{tabular}{@{}p{.16\linewidth}p{.38\linewidth}p{.38\linewidth}@{}}
+\textbf{Cut} & \textbf{Original comparison} & \textbf{New occurrence}\\ \hline
+Left, \(a>r\) & The exterior prefix identifies the block; its inside suffixes agree. & Replace the suffix by itself, whatever the exterior prefix.\\
+Left, \(0<a\le r\) & Each inside suffix identifies its block; the required exterior prefixes agree. & Keep the common prefix and complete it by the new suffix.\\
+Right, \(0<b\le r\) & The exterior suffix identifies the block; its inside prefixes agree. & Replace the prefix by itself, whatever the exterior suffix.\\
+Right, \(b>r\) & Each inside prefix identifies its block; the required exterior suffixes agree. & Keep the common suffix and complete it by the new prefix.
+\end{tabular}
+\par\smallskip
+An aligned end leaves no partial block. The two strict partial
+ends cannot lie in the same block because there are at least two
+tokens. The same checks apply with \(F,G\) interchanged.
+
+These checks allow either exchange in every occurrence,
+performing exactly the corresponding logical exchange. By
+Lemma~\ref{lem:word}, the full coded language is untyped
+substitutable. This uses no new symbol.
+
+\emph{Filter and cost.} Let \(L_n\) be the code of \(W_n\), and let
+\(L_n^-\) keep its \(z\)-type words. Because \(e^2=e\) and
+\(ez=ze=z^2=z\), this keeps exactly the words with \(\lc\).
+Exchanging equal-type factors preserves the output type, so the
+filter is typed-substitutable. For \(n\ge1\) it is nonempty and
+deletes exactly the \(\lc\)-free word of length \(D(3\cdot2^n-2)\).
+
+Explicitly, start at \(U_n\) for the full target and \(V_n\) for
+the filtered target. The rule templates are
+\[
+\begin{aligned}
+ U_0&\to C_{\lu},\\
+ U_i&\to C_{\lb}U_{i-1}U_{i-1}C_{\lb}\mid C_{\lc}U_{i-1}C_{\lc}
+                                         &&(1\le i\le n),\\
+ V_i&\to C_{\lc}U_{i-1}C_{\lc}            &&(1\le i\le n),\\
+ V_i&\to C_{\lb}V_{i-1}U_{i-1}C_{\lb}\mid C_{\lb}U_{i-1}V_{i-1}C_{\lb}
+                                         &&(2\le i\le n).
+\end{aligned}
+\]
+There is no \(V_0\). Here \(V_i\) checks for a logical
+\(C_{\lc}\) token rather than presence of a physical letter
+within a block. Give each literal \(C_i\) a shared fixed chain
+of literal productions. For a four-factor template add helpers
+for its last three and last two factors; for a three-factor
+template add a helper for the last two. Each template then
+costs at most three rules with at most two operands.
+The witness bound below concerns ordinary thickness, not the
+thickness of a type-refined display: the only \(e\)-type yield
+of \(U_n\) is the exponential word.
+
+At each usable level \(i\), the
+all-unary parse has length \(D(2i+1)\) and also meets the constraint
+when \(i>0\). Helpers concatenate only a bounded number of these
+short yields and literal pieces. Both ordinary thicknesses are
+therefore \(O(n)\), with constant local costs.
+
+If a characteristic sample for \(L_n\) avoided its deleted word,
+its union with a characteristic sample for \(L_n^-\) would force
+opposite outputs. A semantic lock avoiding it could be followed
+by a text for \(L_n^-\), contradicting identification. Finally
+Proposition~\ref{prop:unary-equivalence} transfers the presentations
+and both forcing arguments; the \(D(3\cdot2^n-2)+1\) distinct suffix
+subtrees survive subtree sharing.
+\end{proof}
