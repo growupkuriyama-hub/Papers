@@ -1,9 +1,9 @@
 # Paper 11: proof verification
 
-This package is checked against the English TeX blob
-`e6d72ffd7101a5fa3d323e68df02d155ad5bdefb` at revision
-[`17d1cf2`](https://github.com/growupkuriyama-hub/Papers/commit/17d1cf26fd0c5b9fbae61a3bb2cd1de71a1777a3).
-It is a work in progress, not a certificate for the whole paper.
+See [current statement coverage](COVERAGE_CURRENT.md) for the exact
+manuscript revision, current numbering and scope of the checks.
+This is a work in progress, not a certificate for the whole paper.
+The [historical coverage](COVERAGE.md) retains earlier checkpoints.
 
 From this directory with Elan and the pinned Lean toolchain:
 
@@ -153,3 +153,21 @@ lake env lean FragmentCoverSmoke.lean
 The prepend construction follows the one in Paper 10, generalized here
 to semantic locking and arbitrary proper sublanguages. No proof holes
 or custom axioms are introduced.
+
+## Current manuscript checkpoint
+
+- `P11/TextLearner.lean` proves the exact cost of repeating a chosen
+  sample member and then chooses a cheapest member. The compiled-cover
+  theorem also proves nonemptiness of the sample from nonemptiness of
+  the target (the empty reconstruction has no initial classes).
+- `P11/RankZeroDAG.lean` proves that each rank-zero template adds at
+  most its terminal cost to the inventory of distinct ground subtrees.
+  A program of at most `2*n` lines with cost at most `C` per line
+  accordingly yields observations of DAG size at most `2*C*n`.
+  This is the counting part of Proposition 6.2, not the full result.
+  Check the small duplicated-subtree example with
+  `lake env lean RankZeroDAGSmoke.lean`.
+- Next: construct such programs directly from productive typed
+  nonterminals and the shortest reaching traces, and prove that the
+  resulting observations are characteristic samples. Context-sharing
+  programs in Proposition 6.3 require a separate many-sorted bridge.

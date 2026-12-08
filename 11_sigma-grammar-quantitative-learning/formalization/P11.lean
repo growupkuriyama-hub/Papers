@@ -64,3 +64,4 @@ import P11.FlattenLabels
 import P11.SubstMultiplicity
 import P11.InlineMultiplicity
 import P11.FlattenUnary
+import P11.RankZeroDAG

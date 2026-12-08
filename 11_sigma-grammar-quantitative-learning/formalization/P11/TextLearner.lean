@@ -1,5 +1,6 @@
 import P11.CharacteristicBound
 import Mathlib.Data.List.OfFn
+import Mathlib.Data.Finset.Max
 
 namespace P11
 namespace TextLearner
@@ -222,11 +223,10 @@ theorem txtEx {L : Set T} {K : Finset T} (hk : M.Characteristic L K)
       simp only [step, ha, hb, Bool.not_true, Bool.false_or, Bool.false_eq_true, if_false]
       exact ih
 
-theorem locking_bound {L : Set T} {K : Finset T} (hk : M.Characteristic L K)
-    (hne : K.Nonempty) (size : T → Nat) :
+theorem locking_repeat_cost {L : Set T} {K : Finset T} (hk : M.Characteristic L K)
+    {a : T} (ha : a ∈ K) (size : T → Nat) :
     ∃ s, SemanticLock M.hyp M.lang L s ∧
-      (s.map size).sum ≤ 2 * ∑ x ∈ K, size x := by
-  obtain ⟨a, ha⟩ := hne
+      (s.map size).sum = (∑ x ∈ K, size x) + size a := by
   let l := K.toList
   let s := l ++ [a]
   have hnodup : l.Nodup := K.nodup_toList
@@ -251,9 +251,25 @@ theorem locking_bound {L : Set T} {K : Finset T} (hk : M.Characteristic L K)
     rw [(M.run_locked_code he hrepeat hp).1, he]
   · have hsum : (l.map size).sum = ∑ x ∈ K, size x := by
       simp [l, Finset.sum_toList]
-    have hle : size a ≤ ∑ x ∈ K, size x := Finset.single_le_sum (fun _ _ => Nat.zero_le _) ha
     simp [s, hsum]
-    omega
+
+/-- Pick the cheapest element for the one repeat. -/
+theorem locking_min_cost {L : Set T} {K : Finset T} (hk : M.Characteristic L K)
+    (hne : K.Nonempty) (size : T → Nat) :
+    ∃ a ∈ K, (∀ x ∈ K, size a ≤ size x) ∧
+      ∃ s, SemanticLock M.hyp M.lang L s ∧
+        (s.map size).sum = (∑ x ∈ K, size x) + size a := by
+  obtain ⟨a, ha, hmin⟩ := Finset.exists_min_image K size hne
+  exact ⟨a, ha, hmin, M.locking_repeat_cost hk ha size⟩
+
+theorem locking_bound {L : Set T} {K : Finset T} (hk : M.Characteristic L K)
+    (hne : K.Nonempty) (size : T → Nat) :
+    ∃ s, SemanticLock M.hyp M.lang L s ∧
+      (s.map size).sum ≤ 2 * ∑ x ∈ K, size x := by
+  obtain ⟨a, ha⟩ := hne
+  obtain ⟨s, hs, heq⟩ := M.locking_repeat_cost hk ha size
+  have hle : size a ≤ ∑ x ∈ K, size x := Finset.single_le_sum (fun _ _ => Nat.zero_le _) ha
+  exact ⟨s, hs, by omega⟩
 
 end Machine
 end TextLearner
