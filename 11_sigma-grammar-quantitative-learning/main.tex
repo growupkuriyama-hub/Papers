@@ -44,7 +44,9 @@ locking sequences, relative to grammar presentation size,
 ordinary thickness and maximum operation cost. Local-group
 observers admit polynomial bounds; every other observer admits
 an exponential lower bound after adding aliases without changing
-its positive translation semigroup. At parameter bound one, an
+its positive translation semigroup. An exponential upper bound
+matches the scale of these examples for fixed observers and rank bounds.
+At parameter bound one, an
 observer with a single unary permutation terminal and otherwise
 constant positive-arity terminals also has polynomial evidence.
 For onto two-state affine observers with nonempty translation
@@ -99,7 +101,7 @@ many ground trees.
 \leavevmode
 \begin{enumerate}[label=(\roman*),leftmargin=*]
 \item \textbf{Local groups.} For an onto finite observer with nonempty $S\in\LG$, polynomial characteristic evidence and a text learner with polynomial-size semantic locks exist at all fixed parameter and rule-arity bounds (Corollary~\ref{cor:robust-evidence}).
-\item \textbf{Outside local groups.} If $S\notin\LG$, an extension by three unary aliases and one leaf alias preserves $S$ and forces exponential evidence even in the subtree-DAG measure, for every fixed parameter bound at least one and rule-arity bound at least two (Theorem~\ref{thm:semigroup-extension}). Together, (i) and (ii) give the exact extension-stable boundary.
+\item \textbf{Outside local groups.} If $S\notin\LG$, an extension by three unary aliases and one leaf alias preserves $S$ and forces exponential evidence even in the subtree-DAG measure, for every fixed parameter bound at least one and rule-arity bound at least two (Theorem~\ref{thm:semigroup-extension}). Together, (i) and (ii) give the exact extension-stable boundary. For fixed observers and rank bounds, the witnesses attain the exponential scale of the general upper bound (Proposition~\ref{prop:exp-ceiling}).
 \item \textbf{Fixed signatures.} At parameter bound one, a single unary permutation terminal with all other positive-arity terminals constant gives a polynomial bound (Theorem~\ref{thm:cyclic-upper}); this includes cyclic two-state observers. For onto two-state affine signatures with nonempty $S$ and rule-arity bound at least two, polynomial evidence holds exactly for local-group or cyclic observers (Theorem~\ref{thm:affine-lower}). For an onto two-state signature with one binary terminal and one leaf at the same bounds, the condition is exactly $S\in\LG$; the cyclic exception is impossible (Theorem~\ref{thm:minimal-boundary}).
 \end{enumerate}
 \end{maintheorem}
@@ -499,7 +501,7 @@ With computable finite decomposition covers there is a text learner
 that TxtEx-identifies the nonempty members of $\mathcal C_h(\Sigma)$.
 For every nonempty characteristic sample $\mathcal K$ of $\Lop$,
 this learner has a locking sequence of size at most
-$2\sum_{v\in\mathcal K}|v|$.
+$\sum_{v\in\mathcal K}|v|+\min_{v\in\mathcal K}|v|$.
 \end{proposition}
 \begin{proof}
 Keep the set of observations and initialize the hypothesis to
@@ -523,8 +525,8 @@ missing positive has not yet been seen and must eventually occur,
 forcing an update. An exact hypothesis never changes after the
 one-time repeat update has occurred, so the convergence is
 syntactic. Listing $\mathcal K$ without repetitions and then
-repeating one element forces an exact last update and locks the
-learner.
+repeating a smallest element forces an exact last update and locks the
+learner, with exactly that total size.
 \end{proof}
 A polynomial implementation in the simple tree signature is given in
 Proposition~\ref{prop:poly-updates}.
@@ -566,6 +568,30 @@ Lemma~\ref{lem:output-fibre} puts the filtered competitor in the
 typed class. It is the admissibility of that competitor,
 not just the presence of a long tree, that forces the lower bound.
 
+\begin{proposition}[Exponential ceiling]\label{prop:exp-ceiling}
+For $r\ge2$, every grammar in Section~\ref{sec:model} satisfies
+$\tau(G,h)\le C(r^\mu-1)/(r-1)$, without any cancellation assumption.
+For a fixed observer and fixed rank bounds, the simple-tree classes
+have $\Lop$-characteristic samples of total expanded size
+$2^{O(|N|)}\,\mathrm{poly}(|R|,C)$, and the learner of
+Proposition~\ref{prop:text-learner} has semantic locks of the same order.
+\end{proposition}
+\begin{proof}
+The Paths argument in Theorem~\ref{thm:shorten} uses only typing,
+additivity and lexicographic minimality: a repeated productive pair
+allows replacement by its descendant, preserving type without increasing
+size and reducing the derivation node count. Thus at most $\mu$ nodes
+occur per path. With arity $r\ge2$ the total number is at most
+$(r^\mu-1)/(r-1)$, and each contributes at most $C$.
+For $r=0,1$ use the unconditional bounds of
+Theorem~\ref{thm:shorten}. Apply Theorem~\ref{thm:charsample}, using
+$\tau_{\mathrm{rep}}\le\tau$, $n_h\le\mu\le |N|\beta$ and
+$|R^h|\le |R|\beta^r$. Here $\beta$ is bounded by the fixed observer
+and parameter bound, and $r$ by the fixed rule-arity bound.
+Proposition~\ref{prop:text-learner} transfers this bound to locks.
+The same expanded-size upper bound is also a subtree-DAG upper bound.
+\end{proof}
+
 \section{Simple context-free tree grammars}\label{sec:cftg}
 
 \subsection{The signature and the lifted typing}
@@ -590,24 +616,11 @@ one terminal symbol per rule. Their signature has just the terminal
 operations.
 
 \paragraph{Effective decompositions.}
-For the simple-grammar learner, fix a positive rule-arity bound and keep all
-templates up to that bound. For an example tree $d$ of size $m$,
-additivity bounds the number of terminal nodes in any operation
-or substructure in a derivation of $d$ by $m$. A template also has
-at most the rule-arity bound many operand symbols and at most $k$
-parameters; a substructure has at most $k$ parameters. Enumerate all
-such well-sorted candidates. An induced function context is obtained
-by expanding all fixed operands and leaving a single marked operand
-of the input sort unexpanded. After expansion its only symbols are
-the terminals and that marked operand, which occurs exactly once.
-It has at most $m$ terminal nodes, since the operands are linear
-and nondeleting. Such a pattern is itself a unary template, so the
-finite enumeration gives legal function contexts as well as all
-needed decompositions. Every substructure candidate is generated by
-a nullary template. For the RTG signature only ground subtrees,
-ordinary one-hole contexts along their addresses, and terminal
-operations are needed. No efficiency of this enumeration is used in the evidence
-bounds. The polynomial extraction of bounded-rank stubs and
+For fixed $k$ and positive rule-arity bound $b$, compute the
+covers by Proposition~\ref{prop:poly-updates}.
+For the RTG signature, ground subtrees, one-hole contexts along
+their addresses and terminal operations suffice.
+The polynomial extraction of bounded-rank stubs and
 environments in \cite[Lemma~3]{KasprzikYoshinaka2011} is a
 separate result under their conventions.
 
@@ -1771,6 +1784,8 @@ Theorem~\ref{thm:negated-projection}.
 
 \section{Conclusion}
 Local groups characterize the extension-stable evidence boundary.
+For fixed observers and rank bounds, the lower-bound families attain
+the exponential scale of Proposition~\ref{prop:exp-ceiling}.
 The fixed-signature boundary is exact for the two-state affine and
 minimal branching signatures; the one-permutation upper bound also
 applies beyond two states. Corollary~\ref{cor:rtg-monadic} pairs the
