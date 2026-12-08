@@ -1,8 +1,8 @@
 # Paper 11: The Complexity of Positive Evidence for Simple Tree Grammars: Local Groups and Fixed Signatures
 Takayuki Kuriyama. TCS submission candidate for author approval; not submitted or journal-refereed.
 
-- [Current English TeX](main.tex) and [PDF](main.pdf), 30 pages (including Appendices A and B). Build with `latexmk -pdf main.tex`, keeping `appendix-cyclic.tex` and `appendix-affine.tex` beside `main.tex`.
-- [日本語版 PDF](japanese/main_JP.pdf)（31頁）・[TeX](japanese/main_JP.tex)・[底本とビルド方法](japanese/README.md)。英語版と定理・図表・文献番号が対応します。
+- [Current English TeX](main.tex) and [PDF](main.pdf), 33 pages (including Appendices A and B). Build with `latexmk -pdf main.tex`, keeping `appendix-cyclic.tex` and `appendix-affine.tex` beside `main.tex`.
+- [日本語版 PDF](japanese/main_JP.pdf)（33頁）・[TeX](japanese/main_JP.tex)・[底本とビルド方法](japanese/README.md)。英語版と定理・図表・文献番号が対応します。
 - [TCS author checklist, draft highlights and cover letter](submission/tcs/).
 - The full proofs of Theorems 8.1 and 8.2 are **Appendices A and B of the manuscript**, not a separately linked supplement. [Former stand-alone proof supplement and pre-integration originals](archive/pre-integral-appendix-2026-12-08/README.md).
 - [Consolidation archive](archive/consolidated-2026-12-08/README.md): complete former Paper 10, the I&C versions and research, plus the pre-edit TCS English/Japanese TeX and PDFs. The old top-level Paper 10 directory is no longer tracked.
@@ -46,3 +46,7 @@ Proposition 6.2 bounds rank-zero evidence under subtree sharing for every observ
 ## Compression (2026-12-08)
 
 English 35→30 pages, Japanese 33→31, by rewriting only: no theorem, hypothesis or proof step was removed. Former Corollary 8.3 is now the last sentence of Corollary 6.3. [Report](research/compress-2026-12-08/REPORT.md); [exact 35/33-page predecessor](archive/pre-compress-2026-12-08/).
+
+## Review fixes (2026-12-08)
+
+Addresses the TCS-lens mock review: Definition 4.1 fixes the evidence measure, Proposition 6.3 shows that context sharing makes evidence polynomial for every observer, and the introduction relates the results to the string case of Paper 01. English 31→33 pages, Japanese 31→33. [Report](research/review-fixes-2026-12-08/REPORT.md); [exact predecessor](archive/pre-review-fixes-2026-12-08/).
