@@ -1,6 +1,10 @@
 # PROGRESS
 
-## Current TCS candidate · 2026-12-08 (rank-zero sharing)
+## Current TCS candidate · 2026-12-08 (compressed)
+
+- **English 30 pages; Japanese 31 pages**, Appendices A and B included. Prose rewritten throughout; all statements, hypotheses and proof steps kept. Former Corollary 8.3 merged into Corollary 6.3. [Compression report](research/compress-2026-12-08/REPORT.md); [exact 35/33-page predecessor](archive/pre-compress-2026-12-08/).
+
+## Historical rank-zero sharing checkpoint · 2026-12-08
 
 - **English 35 pages; Japanese 33 pages**, Appendices A and B included.
 - New Proposition 6.2: at parameter bound zero, characteristic samples and locks have polynomial subtree-DAG size for every observer. Corollary 6.3: after the alias extension, every non-LG observer separates regular and monadic classes in the DAG measure. The tag-spacing lemma is folded into Lemma 7.4(ii); negated projection is Thm. 7.5 and the minimal branching classification is Thm. 7.6.

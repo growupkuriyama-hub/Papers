@@ -1,0 +1,111 @@
+\section{総サイズに上界を持つ特性標本}\label{sec:learn}
+\subsection{型付き代入可能性}
+$F$ 上の項を\emph{基底項}、その値を\emph{生成対象}と呼び、ソート $o$ の生成対象を $\Obj^{\mathrm{gen}}_o$ と書く。ソート $o$ の\emph{文脈項}とは、$F$ と生成対象（定数として）を用い、ソート $o$ の穴 $\Box_o$ がちょうど一回現れる、結果ソート $o_*$ の項である。\cite[第~2節]{Yoshinaka2015} に従い、\emph{文脈}とは文脈項が誘導する写像 $c:\Obj_o\to\Obj_{o_*}$（関数表示）をいう。異なる項が同じ文脈を誘導しうる。穴のみの項はソート $o_*$ の恒等文脈を誘導する。加法性から $\size{c(s)}-\size s$ は $s$ によらず、文脈項の演算費用と定数のサイズの和に等しい。これを $\size c$ と書けば $\size{c(s)}=\size c+\size s$ である。$L\subseteq\Obj_{o_*}$ と $s\in\Obj^{\mathrm{gen}}_o$ に対し、$\Dist_L(s)$ は $c(s)\in L$ となるソート $o$ の文脈 $c$ の集合である。
+
+\begin{definition}\label{def:subst}
+任意のソート $o$ と $s,s'\in\Obj^{\mathrm{gen}}_o$ について、$h(s)=h(s')$ かつ $\Dist_L(s)\cap\Dist_L(s')\ne\emptyset$ なら $\Dist_L(s)=\Dist_L(s')$ となるとき、$L\subseteq\Obj_{o_*}$ は\emph{$h$-代入可能}であるという。$\mathcal C_h(\Sigma)$ は $h$-代入可能な $\Sigma$-文法の言語 $L(G)$ のクラスである。
+\end{definition}
+自明な型付けのとき、これは Yoshinaka の代入可能性 \cite[定義~1]{Yoshinaka2015} である。正則木の場合は Fernau の共通文脈条件 \cite[第~2節・注意~2.1・定理~4.5]{Fernau2007} に対応するが、彼の定義では葉は文字どおりのラベルを保持するのに対し、本稿では異なる葉を観測子が同一視しうる。例えば、葉 $a,b$ を持つ言語 $\{f(a,a),f(a,b),f(b,a)\}$ は、Fernau の規約では内部ノードを持つすべての木に一つの共通値を用いて識別可能である。しかし、ここでの一状態観測子に対しては代入可能でない。$a,b$ はともに $f(\Box,a)$ に入るが、$f(\Box,b)$ に入るのは $a$ だけだからである。
+
+\begin{lemma}\label{lem:distcong}
+$s_j,t_j$ が生成対象で、$1\le j\le k$ について $\Dist_L(s_j)=\Dist_L(t_j)$ ならば、
+\[\Dist_L(f(s_1,\dots,s_k))=\Dist_L(f(t_1,\dots,t_k)).\]
+\end{lemma}
+\begin{proof}
+文脈 $c$ に対し次の文脈を用いて、引数を一つずつ置換すればよい。
+\[c(f(t_1,\dots,t_{j-1},\Box,s_{j+1},\dots,s_k)).\qedhere\]
+\end{proof}
+
+\subsection{学習モデルと再構成}
+\label{sec:learning-models}
+\emph{集合駆動作用素}は各有限正例標本を文法に写す。$\mathcal K\subseteq L$ がこの作用素の\emph{特性標本}であるとは、$\mathcal K\subseteq D\subseteq L$ となる任意の有限 $D$ に対し、仮説が $L$ を生成することをいう。空でない言語の\emph{テキスト}とは、その言語を値域とする無限列であり、反復を許す。テキスト学習器がクラスを\emph{TxtEx 同定}するとは、空でない各対象のどのテキストでも、最終的にその対象を生成する一つの固定文法を出力することをいう。$L$ の\emph{意味的ロッキング列}とは、学習器が $L$ の文法を出力し、その後 $L$ の正例で任意に有限延長しても $L$ を生成し続ける $L$ 内の有限列である。構文的ロッキングでは文法自体も変わらない（Blum と Blum \cite{BlumBlum1975} を参照）。したがって意味的ロッキングの下界は構文的ロッキングにも及ぶ。特性標本やロッキング列のサイズの上界は、更新回数や更新費用の上界ではない（\cite{EyraudHeinzYoshinaka2016} 参照）。
+
+\paragraph{有限分解被覆}
+生成された各観測データ $d$ に対し、値が $d$ である基底項に現れる、全ての部分項の値、誘導される関数文脈、および演算をそれぞれ含む有限集合 $\mathrm{SUB}(d)$、$\mathrm{CON}(d)$、$\mathrm{FUN}(d)$ を取る。それらの部分構造値は生成対象で、文脈には実効的な表示が必要である。一つの関数の複数の表示を残してよい。学習器はそれらを評価するだけである。集合には必要な分解以外の要素を含めてもよく、その追加候補の対象分布は空でもよい。有限集合 $D$ では、各集合を $d\in D$ について合併する。実効的学習器には計算可能な被覆を要求するが、特性標本サイズの議論には被覆性だけが必要である。空でない入力なら $\mathrm{CON}$ に観測ソートの恒等文脈を含める。準同型性により、文脈に同じ型の対象を入れれば出力型も等しい。
+
+これは Yoshinaka の部分構造アルゴリズムの実効的な設定に対応する \cite[第~4、6.1節・アルゴリズム~1]{Yoshinaka2015}。各ソートを型ファイバーで細分化すれば型なしの定式化もできるが、ここでは元のソートを直接用いる。
+
+\begin{definition}[作用素 $\Lop$]\label{def:operator}
+有限な $D\subseteq\Obj^{\mathrm{gen}}_{o_*}$ と $s,s'\in\mathrm{SUB}(D)$ に対し、ソートと型が等しく、ある $c\in\mathrm{CON}(D)$ について $c(s),c(s')\in D$ であるとき、$s\sim s'$ とする。$\sim$ が生成する同値関係を $\equiv$ とする。$\Lop(D)$ はソート付きの $\equiv$ 類を非終端記号とし、$f\in\mathrm{FUN}(D)$、$s_j\in\mathrm{SUB}(D)$、$f(s_1,\dots,s_k)\in\mathrm{SUB}(D)$ のときに規則 $[f(s_1,\dots,s_k)]\leftarrow f([s_1],\dots,[s_k])$ を持つ。初期非終端記号は $d\in D$ に対する $[d]$ である。
+\end{definition}
+
+\begin{proposition}[健全性と単調性]\label{prop:sound}
+$L$ を $h$-代入可能とする。(1) 有限な $D\subseteq L$ について $L(\Lop(D))\subseteq L$ である。(2) $D\subseteq D'$ なら $L(\Lop(D))\subseteq L(\Lop(D'))$ である。
+\end{proposition}
+\begin{proof}
+(1) $s\sim s'$ なら、共通文脈が $\Dist_L(s)\cap\Dist_L(s')$ に属するため $\Dist_L(s)=\Dist_L(s')$ である。よって同値類の各要素は同一の分布を持ち、補題~\ref{lem:distcong} と導出に関する帰納法により、その類から導出される各対象も同じ分布を持つ。初期類には $d\in D\subseteq L$ があり、その分布が恒等文脈を含むので、そこから導出されるすべての対象は $L$ に属する。(2) $D$ が増えると $\mathrm{SUB}$、$\mathrm{CON}$、$\mathrm{FUN}$ および $\sim$ も増加する。よって $[s]_D\mapsto[s]_{D'}$ は規則を規則に、初期記号を初期記号に写す。
+\end{proof}
+
+\subsection{型による細分化と代表元}
+$G$ を $L$ の $\Sigma$-文法とする。\emph{型による細分化} $G^h$ は生産的な対 $(X,p)$ を使い、第一成分が $I$ に属する対を初期対とする。各規則 $X\leftarrow f(Y_1,\dots,Y_k)$ を、$f^\B(p_1,\dots,p_k)=p$ となる生産的な対の間の規則 $(X,p)\leftarrow f((Y_1,p_1),\dots,(Y_k,p_k))$ に持ち上げ、この規則グラフで初期対から到達できない対を除く。導出に型を付記すれば、$G^h$ の非終端記号に対し $L_{G^h}((X,p))=L_G(X)\cap h^{-1}(p)$、かつ $L(G^h)=L(G)$ が分かる。$G^h$ の非終端記号数を $n_h$、規則集合を $R^h$ とすれば、$n_h\le\mu(G,h)$、$\size{R^h}\le\size R\,\beta^r$ である。ただし $\beta=\max_o\size{B_o}$ とする。
+
+$L$ が $h$-代入可能なら、$L_{G^h}(x)$ のすべての対象は同じ型を持ち、$x$ を通る成功導出から得られる文脈を共有するので、分布も等しい。その分布を $\Dist_L(x)$ と書く。次を定める。
+\[
+ \tau_{\mathrm{rep}}(G,h)=\max_{x=(X,p)}\ \min\{\size s:
+ s\in\Obj^{\mathrm{gen}},\ h(s)=p,\ \Dist_L(s)=\Dist_L(x)\}\le\tau(G,h).
+\]
+
+\begin{theorem}[特性標本]\label{thm:charsample}
+上記の有限分解被覆が与えられ、$L\in\mathcal C_h(\Sigma)$ とし、$G$ を非終端記号が生産的かつ到達可能な $L$ の任意の $\Sigma$-文法とする。ある有限 $\mathcal K\subseteq L$ が存在して、$\mathcal K\subseteq D\subseteq L$ を満たすすべての有限 $D$ について $L(\Lop(D))=L$ となり、次を満たす。
+\[
+ \#\mathcal K\le n_h+\size{R^h},\qquad
+ \sum_{t\in \mathcal K}\size t\le(n_h+\size{R^h})\,n_h\,(C+r\,\tau_{\mathrm{rep}}(G,h)).
+\]
+\end{theorem}
+\begin{proof}
+$G^h$ の各非終端記号 $x$ に対し、$\tau_{\mathrm{rep}}$ の定義の最小値を達成する $\omega_x$ を取る。$x_0$ が初期記号で、各 $x_{i+1}$ が $x_i$ の規則の子である最短列 $x_0,x_1,\dots,x_\ell=x$ を固定する。すると $\ell\le n_h-1$ である。列に沿って規則を適用し、各経路外の兄弟位置の非終端記号 $y$ に $\omega_y$ を入れて得る文脈を $c_x$ とする。$x$ が初期記号なら恒等文脈である。$r\ge1$ なら文脈の加法的サイズは高々 $\ell(C+(r-1)\tau_{\mathrm{rep}})$ である。$r=0$ なら到達可能な対はすべて初期対で、各文脈のサイズはゼロである。
+
+経路外の子に実際の導出を入れて到達経路を埋めれば、$x$ からのすべての導出を受理する文脈を得る。補題~\ref{lem:distcong} により兄弟位置の値を一つずつ代表元に替えても受理は保たれる。したがって、$s$ の分布が $x$ の分布と等しければ $c_x(s)\in L$ である。次を取る。
+\[
+ \mathcal K=\{c_x(\omega_x)\}_x
+ \;\cup\;\{c_x(f(\omega_{x_1},\ldots,\omega_{x_j})):
+                   x\leftarrow f(x_1,\ldots,x_j)\in R^h\}.
+\]
+各規則の $s=f(\omega_{x_1},\ldots,\omega_{x_j})$ は補題~\ref{lem:distcong} により $x$ と同じ分布を持つので、両方の観測が $L$ に属する。各代表元は生成対象である。その出現を基底項に置き換えれば、対応する規則と入出力および $c_x$ が列挙した集合に含まれることが分かる。$h(s)=h(\omega_x)$ かつ $c_x$ が両者を $\mathcal K$ 内で受理するため、$\Lop(\mathcal K)$ に規則 $[\omega_x]\leftarrow f([\omega_{x_1}],\ldots,[\omega_{x_j}])$ が現れる。初期記号 $x$ なら $\omega_x\in\mathcal K$ である。$G^h$ の全導出はこの再構成に写るので、健全性と単調性により任意の $D$ について所要の等式を得る。各標本要素のサイズは高々 $|c_x|+C+r\tau_{\mathrm{rep}}$ である。$r=0$ でも $\tau_{\mathrm{rep}}\le C$ なのでこの評価は代表元の観測を含む。経路長と観測数の上界から総和の評価を得る。
+\end{proof}
+型付き厚さと分布に基づく代表元サイズは指数的に異なりうる。葉 $a_0,a_1$ と二項記号 $f$ の RTG シグネチャを取り、$h(a_i)=i$、$f^A=\wedge$ とする。規則は次のとおりである。
+\[
+  Z\to a_0\mid a_1\mid f(Z,Z)\mid f(X_n,Z),\quad X_0\to a_1,\quad
+  X_i\to a_0\mid f(X_{i-1},X_{i-1})\quad (1\le i\le n),
+\]
+初期記号は $Z$ である。全非終端記号は到達可能で、葉の導出を持つ。生成されるのは全基底木言語であり、すべての木の分布が全文脈集合なので代入可能である。したがって各ファイバーの分布的代表元には葉で足りるが、$X_n$ から導出される型 $1$ の値は高さ $n$ の完全二分木でなければならない。
+
+\begin{proposition}[再構成から得られるテキスト学習器]\label{prop:text-learner}
+計算可能な有限分解被覆があれば、$\mathcal C_h(\Sigma)$ の空でない言語を TxtEx 同定する学習器が存在する。$\Lop$ の任意の空でない特性標本 $\mathcal K$ について、この学習器はサイズ高々 $\sum_{v\in\mathcal K}|v|+\min_{v\in\mathcal K}|v|$ のロッキング列を持つ。
+\end{proposition}
+\begin{proof}
+観測集合を保持し、初期仮説を $\Lop(\varnothing)$ とする。観測時に旧仮説がそのデータを拒否するか、初めての反復データであるときだけ、蓄積済み集合に $\Lop$ を適用して更新する。後者による更新は一度だけとする。現在の文法での所属は決定可能である。判定するデータについて、その有限部分構造被覆内の値と非終端記号の対を飽和させる。零項規則を起点とし、登録済みの子の値に規則を適用した結果の対を追加する。各段階に関する帰納法で健全性が成り立ち、成功導出がすべて被覆されているので完全である。
+
+各更新で、全観測データの基底項に含まれる演算・部分値が被覆内にあるため、新仮説は全観測を被覆する。更新の間にも拒否検査により被覆が保たれる。命題~\ref{prop:sound} により仮説はすべて健全である。特性標本が含まれた後、次の更新が必要ならそれで言語が厳密に一致する。そのような更新がないのに仮説が真部分集合なら、未被覆の正例はまだ観測されていないので、いずれ出現して更新を強制する。一度きりの反復更新が済めば、厳密な仮説は変化しないため構文的にも収束する。$\mathcal K$ を重複なしに列挙し、次に最小サイズの一要素を反復すれば、最後の更新が厳密な仮説を生み、学習器がロックする。その総サイズは上記の式に等しい。
+\end{proof}
+単純木シグネチャでの多項式時間実装を命題~\ref{prop:poly-updates}に示す。
+
+\begin{lemma}[出力ファイバーの除外]\label{lem:output-fibre}
+$L\in\mathcal C_h(\Sigma)$、$F$ を出力型の集合とし、$L^- = L\cap h^{-1}(F)$ と $L\setminus L^-$ がともに空でないとする。このとき $L^-\in\mathcal C_h(\Sigma)$ である。$\mathcal C_h(\Sigma)$ の全体で特性標本を持つ集合駆動作用素に対し、$L$ の任意の特性標本は $L\setminus L^-$ と交わる。このクラスの TxtEx 学習器について、$L$ の任意の意味的ロッキング列も同様である。
+\end{lemma}
+\begin{proof}
+$L$ の文法を型で細分化し、型が $F$ に属する初期対だけを残すと、同じシグネチャの $L^-$ の文法を得る。同じ型を持つ被演算対象 $s,s'$ に対し、どの文脈も $h(s)$ と $h(s')$ から同じ出力型を得る。$L^-$ の共通受理文脈は $L$ でも共通受理文脈である。よって等しい $L$-分布を同じ条件で制限して $L^-$-分布が得られる。$L$ の特性標本が $L\setminus L^-$ を避ければ、$L^-$ の特性標本との和集合に対し矛盾する出力を要求することになる。意味的ロッキング列が避ける場合も、その列を $L^-$ のテキストに延長すると同定に反する。
+\end{proof}
+
+\paragraph{なぜ型フィルタが必要か}
+第~\ref{sec:extension}節の単項証人では、語を固定した葉の上の単項鎖として観測し、フィルタはリセット文字 $c$ のない唯一の語を除く。$n\ge2$ について、レベル $n-1$ のリセットなしの語 $v$ とリセットを含む語 $w$ を取る。レベル $n$ では接頭辞 $bv,bw$ のどちらも接尾辞 $vb,wb$ のどちらをも受理する。フィルタ後には組合せ $bv\cdot vb$ だけが消える。二つの接尾辞木は文脈を共有するのに分布が異なり、制限後の言語は型なしでは代入可能でない。しかし型は互いに異なり、補題~\ref{lem:output-fibre} により制限後の競合言語も型付きクラスに属する。この競合言語が許されることが下界を強制するのであって、単に長い木が存在するからではない。
+
+\begin{proposition}[指数上限]\label{prop:exp-ceiling}
+$r\ge2$ なら、第~\ref{sec:model}節の任意の文法は、相殺を仮定せず
+$\tau(G,h)\le C(r^\mu-1)/(r-1)$ を満たす。
+観測子とランクの上界を固定すれば、単純木文法のクラスで $\Lop$ の特性標本の展開総サイズは
+$2^{O(|N|)}\,\mathrm{poly}(|R|,C)$ 以下であり、命題~\ref{prop:text-learner}の学習器
+の意味的ロックにも同じオーダーの上界がある。
+\end{proposition}
+\begin{proof}
+定理~\ref{thm:shorten}の経路の議論が使うのは、型付け、加法性、辞書式の最小性だけである。
+同じ生産的な対が再出現すれば、その子孫で置換でき、型を保ってサイズを増やさずに導出のノード数を減らせる。
+よって各経路に現れるノードは高々 $\mu$ 個である。
+アリティ $r\ge2$ なら総ノード数は高々 $(r^\mu-1)/(r-1)$、各ノードの費用は高々 $C$ である。
+$r=0,1$ には定理~\ref{thm:shorten}の無条件の上界を用いる。
+$\tau_{\mathrm{rep}}\le\tau$、$n_h\le\mu\le |N|\beta$、$|R^h|\le |R|\beta^r$ として
+定理~\ref{thm:charsample}を適用する。ここで $\beta$ は固定した観測子とパラメータ上界で、
+$r$ は固定した規則アリティ上界で抑えられる。命題~\ref{prop:text-learner}によりロックにも上界が移る。
+展開サイズに対する上界は部分木 DAG に対する上界でもある。
+\end{proof}
+
