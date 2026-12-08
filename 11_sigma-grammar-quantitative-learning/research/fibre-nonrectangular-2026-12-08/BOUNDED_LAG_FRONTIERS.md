@@ -59,3 +59,10 @@ This is unchanged if several short literal exits coincide: code indices are anno
 For \(K^1\), combine the short unit representatives with the prior arbitrary-minimum anchor argument to obtain short representatives of every \(K\)-type, **when every live operand admitting a unit yield has this form for some such pure yield**. Since any two positive unit yields of a fixed label share a context and type, it suffices to shorten one. The usual typed-thickness witness route then gives polynomial evidence. The result rules out the whole bounded-lag recurrence family as a source of an exponential unit obstruction, not just the few depth-four grammars tested in the preceding round.
 
 The proof does not assert that an arbitrary pure derivation has a bounded-lag spine: a large right child can have labels completely different from the selected left family. The packing also needs an actual contiguous frontier and simultaneously short suffix, not merely a high Strahler number or many large subtrees. This is the remaining combinatorial issue for nonspecial grammars.
+
+The argument also gives the explicit qualitative dependence
+\[
+ \ell_{\mathrm{rep}}
+ \le B^{\,O(C\,|S|\,\log(N+B+h+T+T'+2))}.
+\]
+The logarithm comes only from the record count and the \(C|S|\) penalty from pigeonholing; this displays a quasi-polynomial regime for logarithmic lag, fixed branching and fixed typing. The proof uses a direct, marked interchange of CFG subtrees, related to the classical [Ogden–Ross–Winklmann interchange lemma](https://epubs.siam.org/doi/abs/10.1137/0214031), not an application of that theorem with constants left implicit: the code-count and boundary annotations are necessary for the raw-type and value equalities here.
