@@ -1,12 +1,14 @@
 # Statement coverage
 
-**6/24 proof-bearing numbered results checked** in the consolidated
+**6/25 proof-bearing numbered results checked** in the consolidated
 TCS main manuscript; Proposition 4.2 is partial. Count includes numbered
 theorems, lemmas, propositions and corollaries, excluding definitions,
-examples, remarks, the unnumbered summary theorem and the separate
-technical supplement. Proposition 3.6 has the stated computable-cover
-hypothesis. The historical 6/27 denominator belongs to the pre-consolidation
-manuscript; no formal proofs were added by the editorial change.
+examples, remarks and the unnumbered summary theorem. The complete
+proofs of Theorems 8.1 and 8.2 are now part of the manuscript; their
+appendices do not duplicate the theorem count, but the
+newly included numbered leaf-inflation lemma adds one. Proposition 3.6 has the stated computable-cover
+hypothesis. The historical 6/27 and 6/24 denominators belong to earlier
+manuscripts; no formal proofs were added by the editorial change.
 
 | Number | Manuscript label | Status |
 |---|---|---|
@@ -40,6 +42,7 @@ manuscript; no formal proofs were added by the editorial change.
 | Theorem 8.1 | thm:cyclic-upper | NOT CHECKED |
 | Theorem 8.2 | thm:affine-lower | NOT CHECKED |
 | Corollary 8.3 | cor:rtg-monadic | NOT CHECKED |
+| Lemma B.1 | lem:inflation | NOT CHECKED |
 
 The Proposition 3.6 checkpoint matches the TCS text at main `2346dacee03d51e5aa6a286caf0c1a7708fbf16b`.
 It proves the learner, exact grammatical membership via finite saturation, syntactic convergence, and the weighted locking bound with executable finite charts supplied uniformly. Chart generation, including decidable equality for the finite reconstruction quotient, is kept as an explicit interface, not a membership oracle. No polynomial-time bound is credited.
