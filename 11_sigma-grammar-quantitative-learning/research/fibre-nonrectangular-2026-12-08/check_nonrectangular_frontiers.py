@@ -95,6 +95,37 @@ def modular_filler(rng):
     print(f"modular filler: 16000 random inputs; {controls} wrong-count controls without reserve")
 
 
+def crossed_packing():
+    cases=0
+    for h in range(7,45):
+        for offset in range(2):
+            chosen=list(range(h-3-offset,2,-2))
+            if not chosen:
+                continue
+            queue=deque([('A',h)])
+            def split():
+                c,k=queue.popleft()
+                assert k>0
+                other='B' if c=='A' else 'A'
+                queue.extendleft(((other,k-1),(c,k-1)))
+            consumed=0
+            for j in chosen:
+                while queue[0] != ('A',j+1):
+                    assert queue[0][0]=='A' and queue[0][1]>j+1
+                    split()
+                split()
+                assert queue.popleft()==('A',j)
+                assert queue[0]==('B',j)
+                split()
+                assert queue.popleft()==('B',j-1)
+                assert queue[0]==('A',j-1)
+                consumed+=3*2**(j-1)
+            assert consumed+sum(2**k for _,k in queue)==2**h
+            assert len(queue) <= 2*h
+            cases+=1
+    print(f"crossed doubling: {cases} paired-prefix packings")
+
+
 def word_type(w):
     reset = w.replace('a','')
     if not reset:
@@ -161,4 +192,5 @@ if __name__ == '__main__':
     rng=Random(20261208)
     packing(rng)
     modular_filler(rng)
+    crossed_packing()
     search()
