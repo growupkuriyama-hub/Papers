@@ -1005,6 +1005,64 @@ distributions, including when one factor is empty.
 \end{proof}
 
 
+\begin{lemma}[From a spine code to an evidence lower bound]\label{lem:spine-transfer}
+Fix $k\ge1$, $b\ge2$ and three nonempty finite families of
+positive-size one-hole contexts for $u,b,c$, respectively,
+together with a nonempty finite family of ground anchors.
+For $w\in W_n$, compose one context per letter, with independent
+choices at each occurrence, and fill the final hole with an anchor.
+Let $E_n$ be the resulting language. Suppose $E_n$ is canonically
+substitutable at parameter bound $k$, and a coded tree has output
+type $x$ exactly when its word has no $c$. For $n\ge1$, both $E_n$
+and its filter excluding $x$ belong to $\mathcal C^{k,b}_{\hat h}(\Gamma)$.
+They have monadic presentations with $O(n)$ rules and nonterminals,
+rule arity at most two, bounded cost and ordinary thickness $O(n)$.
+Under the quantifiers of Lemma~\ref{lem:output-fibre}, every characteristic
+sample and semantic lock for $E_n$ contains a tree with at least
+$3\cdot2^n-2$ distinct-size suffix subtrees.
+\end{lemma}
+\begin{proof}
+Make rank-one nonterminals for the three fixed context families and a
+ground nonterminal for the anchors. A fixed phase with a variable
+tag can use a ground nonterminal listing its variants and a template
+inserting the selected tag once. If a variant fixes several correlated
+siblings, list the finitely many whole frames instead; no operand is
+duplicated. Compose the phases by binary rules to realize the three
+families. The level-zero nonterminal selects a $u$-context; at
+positive levels the $b$-production composes $b$, two copies of the
+preceding level, and $b$; the $c$-production composes $c$, one copy
+of that level, and $c$. Here each written copy is a separate operand.
+Use fresh auxiliary nonterminals for binary compositions and a ground
+start applying level $n$ to an anchor.
+
+For the filter add one copy of each positive level requiring a $c$.
+Use the ordinary $c$-production there, or a $b$-production with
+one required and one ordinary child when the preceding level is
+positive. There is no required level zero. A derivation uses a $c$
+exactly when it can choose a branch witnessing this requirement,
+so the required start generates precisely the filter by hypothesis.
+Each level introduces only a constant number of rules and auxiliaries:
+the two ordinary alternatives introduce three auxiliaries for their
+compositions of length four and three, respectively. A required level
+reuses the reset composition and needs at most four auxiliaries for its
+two length-four alternatives. Thus there are at most four ordinary and
+five additional required nonterminals per positive level.
+The all-$c$ choices above level zero give linear-size witnesses
+for both versions of the level nonterminals. An auxiliary combines only
+a bounded number of such witnesses and fixed contexts, so its
+least yield also has size $O(n)$.
+
+The all-$c$ choice and the unique $c$-free word make the filter
+and its complement nonempty. Lemma~\ref{lem:output-fibre} admits
+the filtered target and forces evidence to meet the excluded
+fibre. The length of the $c$-free word is $3\cdot2^n-2$, from
+the recurrence $a_0=1$, $a_i=2a_{i-1}+2$. Each macro has a proper
+hole, and the successive continuations are proper subtrees, so
+the suffixes at macro boundaries have strictly different sizes.
+The same bound therefore holds for ordinary subtree DAGs. Neither
+a singleton fibre nor injective coding is needed for this count.
+\end{proof}
+
 A \emph{semigroup-preserving terminal extension} of an onto
 observer adds finitely many terminal symbols interpreted on the
 same carrier, leaves all old operations unchanged, and does not
@@ -1060,26 +1118,14 @@ at least two holes must contain a branching node, which
 would survive in the output. Thus the higher-sort tests
 are vacuous for these unary outputs.
 
-Use sort-one nonterminals $Y_i$ with rules
-\[
- Y_0(y)\to u(y),\qquad
- Y_i(y)\to b(Y_{i-1}(Y_{i-1}(b(y))))\mid c(Y_{i-1}(c(y))),
- \qquad I_0\to Y_n(a).
-\]
-The unique chain $t_n$ whose word has no $c$ has type $x$,
-whereas all others have type $e_{\mathrm r}(x)$: $e,e_{\mathrm r}$ are idempotent,
-and $ee_{\mathrm r}=e_{\mathrm r}e=e_{\mathrm r}$. Therefore the smaller target is the output-type
-filter retaining $e_{\mathrm r}(x)$ (Lemma~\ref{lem:output-fibre}). For a grammar for this
-filter, copy $Y_i$ for $i\ge1$ with the requirement that a
-$c$-production is used. Either use $c$ at once, or use $b$
-and pass the requirement to one child if $i\ge2$. Start from
-the required copy at level $n$. Both grammars have the stated
-cost and thickness bounds by using only $c$-choices above
-the base when constructing short witnesses. The smaller
-target is nonempty. Lemma~\ref{lem:output-fibre} forces $t_n$
-into both kinds of evidence. Its word length satisfies $a_0=1$, $a_i=2a_{i-1}+2$,
-so the tree has $3\cdot2^n-1$ nodes and as many distinct
-suffix heights.
+The three unary macros have positive size. The unique chain $t_n$
+with no $c$ has type $x$; every other chain has type
+$e_{\mathrm r}(x)$ by idempotence and
+$ee_{\mathrm r}=e_{\mathrm r}e=e_{\mathrm r}$.
+Lemma~\ref{lem:spine-transfer} therefore gives both presentations
+and forces every indicated sample and lock to contain $t_n$.
+There is exactly one node per macro and one final leaf, so its tree
+and ordinary subtree-DAG sizes both equal $3\cdot2^n-1$.
 \end{proof}
 
 \begin{corollary}[Bounds stable under terminal extension]\label{cor:robust-evidence}
@@ -1206,44 +1252,66 @@ the two tagged nodes shown are schematic.}
 \end{figure}
 
 \begin{lemma}[Subdivision and phase recovery]\label{lem:physical-parser}
-The physical parser for $\mathsf{P}_n$ is acyclic, deterministic in both
-directions, and prefix-free. Physical factors with common endpoints
-have the same two-sided distributions, including the empty factor.
-A one-edge factor has no distinct path between its endpoints.
-If $b,c$ end in opposite directions, an incoming phase is
-determined by the target vertex and its direction.
+In the stack parser for $W_n$, replace each edge of a given label
+$u,b,c$ by a path of the same positive length, with private internal
+vertices and a distinct label for each letter--phase pair.
+One may also append a private chain at the accepting sink, with new
+and distinct phase labels. The parser is acyclic and deterministic in
+both directions, and its accepted words are prefix-free. Factors with
+the same endpoints induce the same partial map, including the empty
+factor. No single edge has an alternative path with its endpoints.
+At a logical vertex, the incoming phases are the last phase of $u$
+alone, or a subset of the last phases of $b,c$; at any new private
+vertex the incoming edge is unique. Thus if the final phases of $b,c$
+use disjoint sets of continuation directions, the target and direction
+determine an incoming phase.
+
+Alternatively, a chain of logical $u$-edges can be appended before
+subdivision, and the final subdivided edge can be cut short. The same
+conclusions hold for the retained graph with its new accepting sink.
 \end{lemma}
 \begin{proof}
-Subdivide each $u$ or $b$ edge of the repeated-delimiter stack
-graph from Lemma~\ref{lem:word-factors}, putting one private
-vertex in each subdivided edge. A physical phase has a distinct
-label; retain $c$ as a single edge. There is at most one
-successor or predecessor for each letter. Two factors with
-common endpoints still have equal partial maps: strip the
-common incident edges when an endpoint is internal to a code,
-leaving factors of whole codes between logical states.
-An alternative path wholly inside a single code could not
-leave and re-enter it by acyclicity and uniqueness of the
-incident edges. Nonempty whole-code words start only at
-logical states, since no first phase labels a later edge.
-The logical equality of partial maps then transfers, and
-the common fringes can be restored. In particular, the
-physical language is prefix-free. A one-edge factor has no
-different path sharing its endpoints: for an edge incident
-with a subdivision vertex use its unique incident edge and
-acyclicity. For a $c$ edge between logical states, a closing
-move is forced; for an opening, a divergent $b$ branch
-carries a different marker until it exposes the old tail,
-while the single $c$-edge target still carries its marker.
-Finally, at a logical state the incoming labels are either
-$u$ alone or a subset of $\{b,c\}$. A $u$-pop produces a frame
-product with smallest marker index one (or empty at level
-zero); a closing pop has smallest index at least two (or is
-empty for a positive level), and opening moves do not
-produce frame products. Thus a last phase entering any
-logical vertex is uniquely identified by its orientation:
-$b$ and $c$ use opposite final orientations.
+The logical stack graph is acyclic by decreasing weight and
+deterministic in both directions by Lemma~\ref{lem:word-factors}.
+A logical edge is rigid: if its source has only one outgoing
+edge, acyclicity suffices. Otherwise the first divergent move is
+$b$ versus $c$ at $X_i$ above a tail $Z$. The alternative carries its
+own marker until it reaches $Z$, while the one-edge target carries
+the other marker and has weight greater than $Z$. The incoming
+labels are $u$ alone or a subset of $\{b,c\}$: a $u$-pop yields a
+frame product with smallest marker index one (empty for $n=0$);
+a closing pop yields one with smallest index at least two (or empty
+for $n>0$), and opening moves do not yield frame products.
 
+For the logical $u$-chain option, append one edge at a time.
+At an old endpoint, two paths with the same endpoints either both
+end in $u$ or neither does (for nonempty paths). Only those ending
+in $u$ can acquire new occurrences, since the newest edge ends at
+a sink. Their prefixes have the same endpoints by backward
+determinism, hence the same old partial maps; both or neither can
+reach the old sink before the new edge. Paths ending at the new
+sink share the new final edge, and their prefixes ending at the
+old sink cannot use that edge. The empty path case is immediate
+from acyclicity. Thus the partial-map property is preserved; the
+new edge is rigid and has sole incoming label $u$ at its target.
+
+Subdivision preserves both kinds of determinism and acyclicity.
+For two different paths with common endpoints, strip the forced
+fringes at private endpoints. If these fringes meet inside one private segment, they determine
+the entire path; leaving and returning to that segment would
+require a cycle. Otherwise the remaining paths
+are nonempty words of whole codes between logical vertices. In any
+occurrence their first phase forces a logical start, and each
+complete code ends at a logical vertex. Their partial maps agree
+by the logical property, and restoring the fixed fringes preserves
+equality. A fresh-label terminal chain similarly just adds forced
+fringes. An edge incident to a private vertex is rigid by its sole
+incoming or outgoing edge and acyclicity; the unsubdivided logical
+edges retain rigidity. Truncation restricts the graph to the vertices
+up to the new sink without introducing any path between retained
+vertices. The accepting sink gives prefix freeness. Finally, each
+incoming logical label becomes its own final phase, which gives
+the stated direction test.
 \end{proof}
 
 \begin{definition}[Cut addresses and plugs]\label{def:cuts}
@@ -1353,6 +1421,45 @@ the plug-set observation. This proves substitutability in
 sort one, with no assertion about higher sorts.
 \end{proof}
 
+\begin{lemma}[Homogeneous-region rigidity]\label{lem:homogeneous-rigidity}
+Let $Q_0=B$ and let $Q_{j+1}$ have root $F$, with $Q_j$ in each
+of a fixed set of at least two recursive slots and fixed literal
+leaf padding in the other slots. Along a nonempty path in $Q_m$
+using only these recursive edges down to or above $B$, a fixed
+recursive sibling records the level at each step. These levels
+decrease by one, the last such sibling equals the plug, and the
+level of a common $Q_j$ plug fixes the depth in $Q_m$. A padding
+exit fixes the plug to its literal leaf, but need not fix the depth.
+\end{lemma}
+\begin{proof}
+A recursive step from $Q_{j+1}$ retains at least one $Q_j$ and
+descends into another copy of it. Iterate this observation; the
+$Q_j$ are distinct by size. A padding edge lands directly at its
+fixed leaf. In the unpadded perfect-tree case, levels can equally
+be read as ordinary heights, since $\mathrm{ht}(Q_j)=\mathrm{ht}(B)+j$.
+\end{proof}
+
+\begin{lemma}[Tag spacing]\label{lem:tag-spacing}
+Suppose a physical factor of length at least two has, on each edge,
+a fixed sibling recording a level in a recursive slot of the
+region.
+If its first two recorded levels do not decrease by one, it cannot
+be used wholly along recursive edges in that region. In particular,
+a spine factor consisting of phase tags cannot have an extra
+application if its levels are spaced, off-spine uses other than wholly
+recursive ones have been excluded, and applications crossing a
+turn or an anchor entrance are excluded by their fixed siblings.
+This test gives no exclusion for a single edge.
+\end{lemma}
+\begin{proof}
+Equality of physical factors fixes the slots and all fixed siblings.
+Lemma~\ref{lem:homogeneous-rigidity} therefore requires successive
+recorded levels to decrease by one at any recursive application.
+A path using both spine and off-spine edges has to cross one of the
+stated interfaces. No consecutive levels are compared at one edge,
+where the physical directions must instead be checked directly.
+\end{proof}
+
 \paragraph{Common checks for (a)--(d).}
 In all three codes the only occurrences of the anchor $D$ are
 the terminal anchors: tags have no copy of $D$, and proper
@@ -1377,12 +1484,10 @@ siblings: they are all phase tags. It can neither turn into
 a tag (that would retain $D$) nor enter the anchor (that
 would require an anchor-entry sibling). The remaining
 alternative, a path entirely off the spine, is tested in
-each case below. Within a perfect tree a path with fixed
-siblings of heights $j,j-1,\ldots$ ends in a perfect plug
-of the same height as its final sibling; if two paths in the
-same perfect subtree share a plug, its height fixes their
-depth. We use these two facts to verify singleton plug
-sets in (c), (d). A turn into a tag from the spine leaves a fixed
+each case below using Lemma~\ref{lem:tag-spacing}.
+For (c), (d), Lemma~\ref{lem:homogeneous-rigidity} supplies
+the plug once the compatible homogeneous region is identified.
+A turn into a tag from the spine leaves a fixed
 sibling containing $D$; a proper ancestor-to-anchor cut
 leaves the anchor-entry sibling as well as at least one
 phase tag. Whenever a first mark is on the spine in one
@@ -1392,22 +1497,10 @@ roles and tag recovery; (b) use of spine factors;
 (c) plug sets after leaving the spine; (d) shared
 applications starting off the spine.
 
-\paragraph{From a code to an evidence bound.}
-For each code below the anchor has value zero, $u,b$ act
-as the identity and $c$ is constant one. The level grammar for
-$W_n$ gives rank-one nonterminals, with a ground start that
-applies the level-$n$ context to the anchor. For a phase with
-more than one tag, a ground nonterminal chooses the tag and a
-rank-one nonterminal inserts it by the fixed binary template.
-Splitting each fixed composition pattern into binary compositions
-keeps the rule arity at most two and gives $O(n)$ bounded-cost
-rules. Choosing $c$ at positive levels gives ordinary thickness
-$O(n)$, including for the filtered grammar that records a required
-$c$-production. The excluded value-zero fibre consists exactly of encodings
-of the unique $c$-free word of length $3\cdot2^n-2$. Lemma~\ref{lem:output-fibre} forces the evidence to meet this fibre.
-Each fibre element has at least one node per letter and
-distinct-height spine suffixes. This proves the exponential
-bound even for ordinary subtree DAGs.
+The codes below use an anchor of value zero, positive-size
+identity macros $u,b$ and constant-one macros $c$.
+Once the cuts are checked, Lemma~\ref{lem:spine-transfer} transfers
+these codes to evidence lower bounds at $k=1$.
 
 \noindent The lower-bound scale below also follows from the
 noncyclic affine case of Theorem~\ref{thm:affine-lower}: the active
@@ -1449,12 +1542,10 @@ distinct heights. The common check fixes the role,
 anchor boundary, tag index and flanking phase words.
 Tags have no variants; the fixed phase therefore also fixes
 every proper tag filler. A subtree with $D$ is on the spine.
-\item The entry sibling $P_9$ is not a phase tag.
-A path entirely off the spine lies in a perfect subtree;
-two consecutive phase tags have even heights, so their
-heights cannot drop by one. This rules out every extra
-application of a factor of length at least two.
-There are no phases with multiple variants.
+\item Apply Lemma~\ref{lem:tag-spacing}: the off-spine
+regions are perfect, all phase heights are even, the anchor
+entry uses $P_9$, and a turn retains the anchor. There are
+no phases with multiple variants.
 \item A tag turn is confined to the spine and the fixed
 continuation recovers the phase from its tail and missing
 direction. The unique tag and the given path into it
@@ -1463,23 +1554,22 @@ An anchor entry has sibling $P_9$, which occurs along
 such a path only at the root of $P_{10}$, not in a tag or
 at a proper spine phase. All such applications therefore
 start on the spine and end at the unique perfect plug
-determined by the last sibling. There are no nontrivial
+given by Lemma~\ref{lem:homogeneous-rigidity}. There are no nontrivial
 variant sets.
 \item Off the spine both completions at the first mark
 are the same perfect subtree by (a) and the single tag
-choice. A common plug fixes their depth. At depth zero
-the operands are identical; at depth one the only distinct
-possibilities are mirrors, with distinct types (negation
-versus a constant). At depth at least two a perfect path
-cannot start on the spine and remain there (even heights),
-enter $D$ directly from a phase (entry height nine exceeds
-all phase heights), or turn into a tag (the retained suffix
-has height at least ten). A path starting at $D$ itself is
-also perfect. Thus every application of either operand
-has the perfect plug forced by its last sibling. The
+choice. By Lemma~\ref{lem:homogeneous-rigidity} they have
+equal depth. At depth zero they are identical; at depth one
+distinct mirrors have different types (negation versus a
+constant). At depth at least two Lemma~\ref{lem:tag-spacing}
+excludes an all-phase application (even heights).
+Entry into $D$ would increase the sibling height to nine,
+and a tag turn retains a suffix of height at least ten.
+Paths starting at $D$ are perfect too. Hence
+Lemma~\ref{lem:homogeneous-rigidity} fixes the plug globally. The
 completed subtrees at the shared plug are equal.
 \end{enumerate}
-The common size and exclusion argument applies. The tags are
+Lemma~\ref{lem:spine-transfer} applies. The tags are
 deterministic, so the removed fibre is a singleton. The removed
 tree has $1727+330\,2^n$ expanded nodes, whereas choosing only
 $c$ at positive levels gives $2057+1024n$ nodes. Indeed
@@ -1567,7 +1657,8 @@ fixes the anchor fillers. Only spine subtrees contain $D$.
 the phase tags. Off-spine regions are perfect. Within
 letters the height pairs are $(5,3),(6,2)$; between letters
 heights go from $\{3,2,4\}$ to $\{5,6,4\}$. No pair drops
-by one. There are no multiple-tag phases.
+by one; turning retains $D$. Apply Lemma~\ref{lem:tag-spacing}.
+There are no multiple-tag phases.
 \item A tag turn retains $D$, so all uses start on the
 spine. Recover the phase from the retained suffix and
 the missing direction; its fixed tag pins the plug.
@@ -1578,20 +1669,21 @@ These paths cannot occur in a tag, a proper perfect
 subtree of $D$, or across a phase. The sole overlap is
 $f(\Box,a)$, which also occurs in $P_1$. In a shared
 application at $D$ its plug $P_8$ occurs at just one
-address, so the operands are identical. In all other
-anchor cuts the entry and remaining path force the plug.
+address, so the operands are identical. Otherwise the
+entry specifies the child and
+Lemma~\ref{lem:homogeneous-rigidity} gives the interior plug.
 All plug sets required here are singletons.
 \item At an off-spine first mark, both completions are
-the same perfect subtree; a common plug fixes depth.
-One-step mirrors on $P_j$ have different types:
-identity versus constant one for $j\ge1$, constant one
-versus negation for $j=0$. A path of two or more steps
-with successive heights dropping by one cannot follow
-two phases, turn into a tag, cross from a phase into
-$D$ (neither entry height follows a phase by a drop of
-one), or start at the root of $D$ (the only deep
-direction starts with sibling heights zero and seven).
-Thus the final sibling pins the plug in all applications,
+the same perfect subtree, so Lemma~\ref{lem:homogeneous-rigidity}
+fixes their common depth. One-step mirrors on $P_j$ have
+different types: identity versus constant one for $j\ge1$,
+constant one versus negation for $j=0$. For a longer
+operand use the spacing test (Lemma~\ref{lem:tag-spacing})
+against two consecutive phases. A turn retains $D$;
+neither anchor-entry height follows a phase by a drop of
+one; the only deep direction starting at the nonperfect
+root of $D$ has sibling heights zero and seven.
+Lemma~\ref{lem:homogeneous-rigidity} now fixes the plug in all applications,
 and the completed subtrees are equal at the shared plug.
 \end{enumerate}
 
@@ -1631,18 +1723,18 @@ distinguishes the two orientations; the rest is a cut
 in a fixed perfect tree. Strict anchor fillers are fixed.
 The only nonperfect trees of height $\ell_{\mathrm{tag}}+1$ are whole
 tags, so every variant occurs exclusively as a tag of its phase.
-\item The nonperfect phase tags cannot be fixed siblings
-along paths in perfect regions or starting at a tag root.
-The entry sibling $P_{\ell_{\mathrm{tag}}}$ is not a tag, and no tag
-contains $D$. This rules out every extra use of a
-nonempty spine factor, including a one-phase factor.
+\item Direct frame comparison excludes even a single edge:
+the siblings in a perfect region or at a tag root are perfect,
+not phase tags. The entry
+sibling $P_{\ell_{\mathrm{tag}}}$ is not a tag, and no tag
+contains $D$. Thus even one-phase factors have no extra use.
 \item A tag turn retains $D$ and therefore starts on the
 spine. At a whole tag recover the missing phase
 backwards; the plug set consists of its two mirrors,
 and the suffix's phase word is unchanged by the choice.
 At a proper cut, the phase and the fixed other child
 at the turn within the tag distinguish large and small
-children and fix the perfect plug. An anchor cut
+children; Lemma~\ref{lem:homogeneous-rigidity} fixes the plug. An anchor cut
 starting above $D$ retains a nonperfect phase tag and
 an entry sibling $P_{\ell_{\mathrm{tag}}}$; it cannot occur off the spine,
 where all fixed siblings are perfect. Nor can the
@@ -1662,23 +1754,24 @@ a fixed sibling, and no strictly smaller perfect
 region can use it.
 \item At an off-spine first mark strictly inside a tag or
 anchor, the completed
-trees coincide. In a perfect region a common plug fixes
-depth. One-step mirrors are interchangeable in perfect
-regions and at tag roots; their perfect fixed sibling
-cannot occur at a proper spine ancestor except as a
-retained $D$, which is too tall. A deeper perfect
-path cannot cross a tag root (the two child heights are
-unequal) or start at a proper spine phase (a fixed
-sibling is nonperfect or contains $D$). Thus its nearest
-sibling forces the plug. It remains to compare operands
+trees coincide. Lemma~\ref{lem:homogeneous-rigidity} fixes
+their common depth. One-step mirrors are interchangeable in
+perfect regions and at tag roots; a perfect fixed sibling
+at a proper spine phase would be a retained $D$, too tall.
+For deeper operands, apply the spacing test
+(Lemma~\ref{lem:tag-spacing}) at a tag root: with child
+heights $p\ne q$, the initial pair is $(p,q-1)$ or
+$(q,p-1)$ whenever the indicated second step exists.
+Neither is a unit descent. A proper spine phase has a
+nonperfect sibling or retains $D$. By
+Lemma~\ref{lem:homogeneous-rigidity} the plug is fixed. It remains to compare operands
 at a whole tag. The completions have the same phase by
 (a) and hence the same size. A depth-zero operand can
 only share with itself. Two depth-one operands with
 the same plug are identical or the tag-root mirrors
 just checked. Two deeper operands have singleton plugs:
-the fixed heights at the first two steps preclude
-perfect regions, and the first sibling precludes
-proper spine ancestors. They can occur only at a
+the same spacing test precludes perfect regions,
+and the first sibling precludes proper spine ancestors. They can occur only at a
 tag root, where their fixed siblings and path determine
 the plug. At the shared plug their completions are
 the same tag or its mirror, hence have equal ground
@@ -1691,8 +1784,9 @@ sibling $P_{\ell_{\mathrm{tag}}}$ of value one); the deep map is constant
 (it passes a value-zero sibling $P_{\ell_{\mathrm{tag}}-1}$ inside the
 large child). This case cannot have equal types.
 \end{enumerate}
-The common size and exclusion argument handles these tables
-even though the removed fibre need not be a singleton.
+The cut checks for both codes give canonical substitutability,
+so Lemma~\ref{lem:spine-transfer} applies, including when the
+removed fibre has multiple tag realizations.
 \end{proof}
 
 \begin{remark}[Why parameter bound one matters]\label{rem:sort-two}
@@ -1761,9 +1855,9 @@ For Theorem~\ref{thm:affine-lower}, the upper cases use
 Theorems~\ref{thm:dichotomy} and~\ref{thm:cyclic-upper}.
 Appendix~\ref{app:affine} realizes the logical frames of
 Lemma~\ref{lem:word-factors} by the four constructions in
-Table~\ref{tab:affine-roles}. After checking cuts, the
-exponentially long reset-free spine gives distinct suffix subtrees,
-and Lemma~\ref{lem:output-fibre} forces its inclusion in the evidence.
+Table~\ref{tab:affine-roles}. The cut checks give substitutability,
+and Lemma~\ref{lem:spine-transfer} supplies the presentation and
+subtree-DAG evidence bounds.
 
 \begin{table}[tb]
 \centering\small
@@ -1776,13 +1870,13 @@ Distinct repeated symbols for the two neutral frames; a constant frame for the r
 A change of symbol synchronizes subdivision phases; branching-reset side cuts end at a fixed leaf.\\
 Essential projection or negated projection &
 Orientations and fixed tags distinguish the neutral and reset frames &
-The marked suffix distinguishes a turn from a continuation; the anchor and tag boundaries determine allowable plugs.\\
+Lemmas~\ref{lem:homogeneous-rigidity} and~\ref{lem:tag-spacing}; check anchor turns and inactive directions.\\
 Two essential affine inputs and a distinct constant &
 Binary slice with literal padding and a fixed reset terminal &
-A turn into padding ends at a leaf; an exterior reset-atom use is checked separately from such a turn.\\
+Lemmas~\ref{lem:homogeneous-rigidity} and~\ref{lem:tag-spacing}; check the \(Q_0\) atom and padding turns separately.\\
 At least two essential inputs and a dummy position &
 Continue in essential slots for neutral frames and in a dummy slot for a reset &
-One-edge mirror cases are checked separately; longer paths are confined by tag heights and the maximal terminal marker.\\
+Lemmas~\ref{lem:homogeneous-rigidity} and~\ref{lem:tag-spacing}; check terminal-marker turns and one-edge mirrors separately.\\
 \hline
 \end{tabular}
 \caption{Role checks for native affine witnesses. Appendix~\ref{app:affine} proves the checks for all physical cuts, not only cuts between logical letters.}

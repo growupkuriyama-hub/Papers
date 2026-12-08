@@ -8,24 +8,10 @@ reprove separate word lemmas for each table. Let
 \[
  W_0=\{u\},\qquad W_{j+1}=bW_jW_jb\ \cup\ cW_jc .
 \]
-We use the reversible stack graph for \(W_n\) of
-Lemma~\ref{lem:word-factors} and the subdivision and phase-recovery
-lemma (Lemma~\ref{lem:physical-parser}).
-It is acyclic, forward and backward deterministic. Two paths
-between common endpoints induce the same partial map on the
-parser states. Moreover, a single edge has no alternative path
-between its endpoints: an opening \(b\) or \(c\) stores a
-different marker until the task finishes, while finishing lies
-strictly beyond its one-edge target. The incoming labels of a
-vertex are either \(u\) alone or a subset of \(\{b,c\}\).
-Splitting edges into disjoint phase-labelled paths preserves
-these properties by deleting the unique forced fringes at private
-endpoints. The same holds for appending a private terminal chain
-with fresh phase labels. A composite has the output of the anchor
-if it uses only neutral macros; otherwise it has the reset value,
-provided each neutral macro is identity and every reset has the
-same constant value. There is one reset-free logical word, of length
-\(3\cdot2^n-2\).
+Use the stack parser and its subdivisions from
+Lemma~\ref{lem:physical-parser}, including the terminal-chain option
+when a last marker is needed. In each construction the neutral macros
+act as identities and the reset sends the anchor value to its opposite.
 
 A ground cut is \(K[s]\). A context cut is \(K[Z[t]]\), so its
 environment is \((K,t)\). We repeatedly use two tests: if a path
@@ -69,17 +55,9 @@ of the opposite value, which exists by onto-ness in this case.
 Append a fixed \(u\)-run at the end with the required value at
 the anchor and length greater than twice the ordinary \(u\)-run
 bound in the body. It is outside the logical word and of fixed
-size. One can first append full logical \(u\)-edges and then
-truncate the final subdivision. To see why the partial-map
-property survives appending a \(u\)-edge at a sink, any new
-occurrence ends in \(u\). Old same-endpoint alternative paths
-ending in \(u\) both have this final label by the incoming-label
-property; strip it using backward determinism. Paths ending at
-the new sink likewise have the common final edge, and a stripped
-successful prefix cannot already have used that newest edge.
-Induction and restriction to the terminal part of the retained
-graph justify the prescribed run. The first glyph of the appended
-run follows \(b\) or \(c\), so suffix decoding knows its final
+size. The logical \(u\)-chain and truncation clause of
+Lemma~\ref{lem:physical-parser} justifies the appended parser.
+The first glyph of the appended run follows \(b\) or \(c\), so suffix decoding knows its final
 phase.
 
 For a branching reset, side cuts always end at the leaf \(a\);
@@ -126,10 +104,13 @@ the fixed tag determines the continuation phase. At a turn the
 prefix and retained suffix determine the missing phase endpoints,
 hence its tag, by one-edge rigidity. The anchor region is fixed.
 This proves ground substitutability by the parser comparison.
-For two spine marks, a multi-edge factor has no interior use:
-perfect sibling heights decrease by one, whereas phase heights
-are even. A turn retains the anchor; an entry into the anchor
-has sibling height one below the anchor, above all tags. At
+For two spine marks, apply Lemma~\ref{lem:tag-spacing}:
+phase tag heights are even, and the $P$ and $Q$ regions
+test them as ordinary heights along recursive steps.
+A turn retains the anchor; an entry into the anchor
+has sibling height one below the anchor, above all tags.
+A path entering a distinct $H$-base contains an $H$-frame,
+not a phase. At
 one-edge comparisons the only allowed nonidentical directions
 are inactive reset directions, interchangeable everywhere because
 siblings are homogeneous. For a turn, the known continuation
@@ -139,11 +120,13 @@ Its whole tag, hence its plug at any address, is then determined.
 Anchor-entry plugs are similarly forced. A shared pure spine
 plug contains the anchor, so cannot be compared with a proper
 off-spine plug. For first marks in one fixed perfect region,
-a common plug fixes depth. At one edge, active and inactive
-directions have different types. Two inactive directions are
-interchangeable in perfect regions and, when the tag is the
-reset tag, on the spine. At longer depths the factors are confined
-to homogeneous regions; the last sibling gives the whole plug.
+Lemma~\ref{lem:homogeneous-rigidity} fixes depth for a
+common skeleton plug. At one edge, active and inactive directions
+have different types; two inactive directions are interchangeable
+in perfect regions and, for the reset tag, on the spine.
+For deeper $F$-only factors the same spacing and boundary tests
+confine applications to homogeneous regions, so
+Lemma~\ref{lem:homogeneous-rigidity} fixes the plug.
 A path crossing the distinct \(H\)-base ends in \(a\) and has
 singleton plug globally. An \(F\)-only path in the same
 \(Q\)-skeleton does not end at that leaf. These cases establish
@@ -179,11 +162,11 @@ retaining a suffix instead of a tag identifies the direction,
 and the lost phase is fixed by the two endpoints for ground
 cuts. A turn at \(H\) retains a proper suffix and its plug is
 \(a\). Ground cut roles align; the only other role is in the
-fixed anchor. The pure factors of length at least two cannot
-occur wholly in a tag: descending consecutive tag heights never
-occur on the spine (the predecessor of \(m\) is \(b\) or \(c\)),
-and an \(H\)-atom inside a tag is preceded by sibling \(Q_0\),
-not a phase tag. One-edge mirror comparisons are globally
+fixed anchor. For pure factors of length at least two,
+Lemma~\ref{lem:tag-spacing} excludes recursive interior use:
+the levels \(1,3,4\) do not descend by one on the spine
+(the predecessor of \(m\) is \(b\) or \(c\)). An \(H\)-atom
+inside a tag has predecessor sibling \(Q_0\), not a phase tag. One-edge mirror comparisons are globally
 equivalent, including \(H\)-atom mirrors since all \(H\)-directions
 are allowed on the spine. At a whole-tag \(F\)-turn its retained
 suffix fixes a parser vertex with at most one incoming \(F\)-phase,
@@ -191,9 +174,10 @@ since \(c\) has root \(H\). Proper tag cuts and anchor cuts have
 a unique plug as well. A positive pure factor sharing the plug
 \(D=a\) with an off-spine factor contains the maximal marker and
 therefore also has a singleton plug. Starting inside tags, a
-long factor must stay in the tags by the descending-height
-and \(Q_0\)-entry arguments, so its last sibling or atom fixes
-its plug. At one edge the only distinct comparisons are the
+long factor must stay in the tags by the spacing and
+\(Q_0\)-entry tests. Lemma~\ref{lem:homogeneous-rigidity}
+fixes its plug for a recursive ending; an ending inside
+the \(H\)-atom instead forces \(a\). At one edge the only distinct comparisons are the
 interchangeable mirrors just described. This proves substitution.
 
 For an actual affine \(G\) with two or more essential inputs
@@ -247,9 +231,10 @@ phase where it retains \(D\). Thus turns and continuations are
 distinguished, even for \(t=2,D=a\), when the terminal essential
 turn still cannot be a continuing reset. The missing tagged
 phase is determined by its endpoints, so ground substitution
-follows as before. Long pure phase factors cannot occur inside
-a tag: essential siblings descend by one, and a reset-shaped
-atom is preceded by \(Q_0\) rather than a phase tag.
+follows as before. Lemma~\ref{lem:tag-spacing} excludes
+long pure phase factors in the recursive tag region by the
+spaced positive levels. A reset-shaped atom is preceded by
+\(Q_0\), not by a phase tag.
 One-phase directions are interchangeable on the spine and in
 the homogeneous region with the matching frame; dummy reset
 directions are interchangeable at \(B\) as well.
@@ -275,10 +260,11 @@ plug. If the anchor has a fresh root its child entries
 similarly force the literal leaf plug.
 
 For first marks off spine, the fixed completion is a
-\(Q\)-skeleton, its atom, or an anchor child. A \(Q\)-plug
-determines depth and a dummy-leaf exit forces plug \(a\)
-regardless of depth. Longer essential paths have decreasing
-sibling levels; a final dummy padding frame or \(Q_0\)
+\(Q\)-skeleton, its atom, or an anchor child.
+Lemma~\ref{lem:homogeneous-rigidity} fixes the depth for a
+\(Q\)-plug and gives plug \(a\) for a dummy-leaf exit, without
+fixing depth. The spacing test confines longer essential
+paths; a final dummy padding frame or \(Q_0\)
 entry cannot be an additional pure spine or turn use.
 Thus these longer factors have singleton plugs. Distinct
 one-edge comparisons at a fixed ordinary \(Q\)-level have
@@ -305,18 +291,15 @@ the one-essential or the self-reset construction applies.
 This list does not identify arbitrary nonaffine minors with
 named terminal operations.
 
-In every construction each macro and direction option has
-fixed size. The \(W_n\) grammar realizes them with \(O(n)\)
-rules by binary association, and the reset-requiring competitor
-uses one additional copy of each level (when expanding
-\(b\), require a reset in one child). Ordinary shortest
-witnesses at positive levels and in both copies use reset choices,
-so have size \(O(n)\) (the ordinary level-zero witness is fixed); intermediate templates have the
-same bound. Lemma~\ref{lem:output-fibre} both admits the competitor
-and forces evidence to meet the excluded nonreset fibre.
-Every tree in that fibre has exponentially many spine suffixes
-of distinct sizes. Hence sharing identical subtrees cannot
-remove the lower bound.
+The cut checks establish the substitutability hypothesis of
+Lemma~\ref{lem:spine-transfer} at $k=1$. Its finite context families
+are the fixed macros with their direction or tag choices;
+absorb any fixed terminal run or marker (with its variants)
+into the finite anchor family. The output at the anchor is
+unchanged by neutral macros and switched by the first reset;
+subsequent resets have the same constant value. The lemma gives
+the size and thickness bounds and forces evidence to meet the
+reset-free fibre with the claimed subtree-DAG size.
 \end{proof}
 
 \subsection{Fresh-root leaf inflation}
