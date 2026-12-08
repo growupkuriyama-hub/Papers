@@ -163,3 +163,7 @@ import P11
 #print axioms P11.CoverFamily.ExecutableCovers.textLearner_min_cost
 #print axioms P11.GroundTrees.RankZeroDAG.Program.inventory_bound
 #print axioms P11.GroundTrees.RankZeroDAG.observation_bound
+#print axioms P11.GroundTrees.RankZeroDAG.productive_program
+#print axioms P11.GroundTrees.RankZeroDAG.trace_program
+#print axioms P11.GroundTrees.RankZeroDAG.characteristic_dag_original
+#print axioms P11.GroundTrees.RankZeroDAG.locking_dag_original

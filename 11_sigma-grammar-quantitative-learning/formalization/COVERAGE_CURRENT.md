@@ -29,7 +29,7 @@ for prior numbering and the still-open parts of the executable learner.
 | Theorem 5.3 | `thm:semigroup-extension` | NOT CHECKED |
 | Corollary 5.4 | `cor:robust-evidence` | NOT CHECKED |
 | Corollary 6.1 | `cor:rtg-affine` | NOT CHECKED |
-| Proposition 6.2 | `prop:rank-zero-dag` | PARTIAL — checked per-observation DAG count for a bounded rank-zero program; typed grammar to program and evidence bridge open |
+| Proposition 6.2 | `prop:rank-zero-dag` | PARTIAL — both evidence bounds from the original grammar on the rank-zero graft and cover interfaces; auxiliary lifted-rule and nonterminal cardinality estimates not yet checked |
 | Proposition 6.3 | `prop:template-slp` | NOT CHECKED |
 | Corollary 6.4 | `cor:dag-separation` | NOT CHECKED |
 | Lemma 7.1 | `lem:physical-parser` | NOT CHECKED |
