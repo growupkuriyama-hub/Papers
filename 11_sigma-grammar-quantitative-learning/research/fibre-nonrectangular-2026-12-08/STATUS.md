@@ -2,8 +2,8 @@
 
 Base main: 27108d3bd8b8684f23638d891b38546669b58ba8 (PR #282). Research only.
 
-## Checkpoint 2
+## Checkpoint 3
 
-- PROVED: bounded-lag pure recurrences (including arbitrary mixed-radix doubling and Fibonacci branching) have polynomial unit representatives for any fixed finite monoid typing. The proof handles finite and infinite targets and does not require factorability of used sandwich entries. An extra count in the splicing record preserves the raw group type.
-- Applies to the concrete nonrectangular 9-element monoid with all reset transitions, under the stated grammar structure. Does not settle unrestricted grammars.
-- Next: stress-test packing and the period cut, find an explicit all-four-pairs target outside previous conditional conditions, and investigate what would yield analogous frontiers for a general CFG.
+- PROVED: bounded-lag frontier theorem, including mixed-radix doubling and Fibonacci, for finite or infinite targets and all raw reset pairs.
+- PROVED: for **arbitrary pure parse shapes** with one common short-exit group type on heavy labels, the unit representatives are polynomial. The q+1-to-one collapse and reserved filler preserve the code count modulo q. This also permits nonidempotent exits.
+- Unrestricted nine-element case still open: neither a bounded-lag supply nor a common exit type is known for arbitrary grammars. Next: finite controls of both arguments, expand counterexample tests and record precise audit.
