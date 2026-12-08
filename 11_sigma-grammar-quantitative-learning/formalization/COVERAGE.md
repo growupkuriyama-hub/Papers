@@ -1,6 +1,6 @@
 # Statement coverage
 
-Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, Theorem 3.5). Definitions and examples are tracked separately.
+**6/27 proof-bearing numbered results checked**, and Proposition 4.2 is partial. Count includes numbered theorems, lemmas, propositions and corollaries, excluding definitions, examples, remarks and the unnumbered summary theorem. Proposition 3.6 has the stated computable-cover hypothesis.
 
 | Number | Manuscript label | Status |
 |---|---|---|
@@ -14,12 +14,13 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 | Theorem 3.5 | thm:charsample | CHECKED — `P11.Grammar.characteristic_bound_original` |
 | Proposition 3.6 | prop:text-learner | CHECKED FROM EXECUTABLE COVERS — `P11.CoverFamily.ExecutableCovers.textLearner` |
 | Lemma 3.7 | lem:output-fibre | CHECKED — `P11.output_fibre_exclusion` |
-| Proposition 4.1 | prop:lift-minimal | NOT CHECKED |
-| Lemma 4.2 | lem:pattern | NOT CHECKED |
-| Proposition 4.3 | prop:pair-graph | NOT CHECKED |
-| Lemma 4.4 | lem:long-products | NOT CHECKED |
-| Lemma 4.5 | lem:lift-path | NOT CHECKED |
-| Theorem 4.6 | thm:dichotomy | NOT CHECKED |
+| Proposition 4.1 | prop:lift-minimal | CHECKED — `terminal_lift_factor`, `terminal_lift_thickness` |
+| Proposition 4.2 | prop:poly-updates | PARTIAL — exact chart and bounded sample enumeration; see checkpoints below |
+| Lemma 4.3 | lem:pattern | NOT CHECKED |
+| Proposition 4.4 | prop:pair-graph | NOT CHECKED |
+| Lemma 4.5 | lem:long-products | NOT CHECKED |
+| Lemma 4.6 | lem:lift-path | NOT CHECKED |
+| Theorem 4.7 | thm:dichotomy | NOT CHECKED |
 | Lemma 5.1 | lem:word-factors | NOT CHECKED |
 | Theorem 5.2 | thm:semigroup-extension | NOT CHECKED |
 | Corollary 5.3 | cor:robust-evidence | NOT CHECKED |
@@ -36,6 +37,7 @@ Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, The
 | Example 7.7 | unlabelled | NOT CHECKED |
 | Remark 7.8 | rem:sort-two | NOT CHECKED |
 | Corollary 7.9 | cor:minimal-transfer | NOT CHECKED |
+| Corollary 7.10 | cor:projection-two-leaves | NOT CHECKED |
 | Proposition 8.1 | prop:compressed-evidence | NOT CHECKED |
 | Corollary 8.2 | cor:explicit-output | NOT CHECKED |
 
@@ -240,3 +242,18 @@ The verified chart handles an actual recursive rank-zero/rank-one
 grammar with a two-operand application rule. This does not yet migrate
 the unrestricted sample/reconstruction adapter or prove its general
 unary flattening theorem; nor is it a costed end-to-end implementation.
+
+### Proposition 4.1: canonical lift minimality
+
+`LiftMinimal` defines total ground substitution at arbitrary parameter
+rank on legal trees; no ordering assumption is made on the positions
+of numbered holes. `CanonicalTreeEval` proves its compatibility with
+ordinary terminal-algebra evaluation and proves that any extension
+of the ground observer preserving the unary ground-test templates
+factors onto the canonical term functions on realized types.
+Preservation of those templates is the corresponding special case
+of the typing homomorphism law. The same derivation fibres give the
+typed-thickness inequality, with existence of caps for finite sorts,
+nonterminals and type sets. The smoke test fills two rank-two trees
+with differently ordered holes and verifies that their term functions
+are distinguished by one input assignment.
