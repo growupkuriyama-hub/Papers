@@ -1,0 +1,9 @@
+# Round 2 author-review status: REVISE
+
+The synchronized English draft is 30 pages (66 labels; clean build). The principal new mathematical results relative to the cited internal papers are (i) same-observer positive-data separation for genuinely branching ranked trees, with the ordinary subtree-DAG lower bound and a signature-native straight-line upper bound; (ii) the local-group criterion for polynomial lifted typed thickness on all unary signatures and arbitrary ranked signatures with up to five states. The factor parser adapts a prior word construction and is attributed. The MCFG block-existence proof is now internal to the appendix, explicitly crediting the sharper earlier proof; it is not the novelty anchor.
+
+The proof of the separation checks both hole roles and the two targets. The typing classification is not a classification of learning-data complexity. The restricted-cancellation decision procedure does not decide polynomial thickness in general. The explicit six-state half-overlap example has a polynomial layered lift but does not settle the general six-state case. Full-text prior-art review, especially Kasprzik–Yoshinaka (2011), and author verification are still due. No external reviewer or author approval is implied.
+
+Provisional quality score (not acceptance probability): importance 9, originality 8, proof depth 8, generality 8, completeness 7, learning theory 8, algebra 8, impact 8, reliability 8, organization 7; total 79/100. The mathematical-linguistics relevance is a precise cost difference when admitting adjunction-style operations on the same observed trees, not an empirical acquisition result.
+
+Expected PDF blob `355f2edcc4f05ec7ea47c1ac4b53c52f43635810`; previously verified remote predecessor `dbf6be5d5e44a879270283d266bd184e195d27af`. The next steps are the six-state rank-four overlap, original-source comparison, and focused editorial shortening. No external submission or publication was performed.

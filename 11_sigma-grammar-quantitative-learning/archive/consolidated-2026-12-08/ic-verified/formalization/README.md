@@ -1,0 +1,46 @@
+# Paper 11: proof verification
+
+This package is checked against the English TeX blob
+`e6d72ffd7101a5fa3d323e68df02d155ad5bdefb` at revision
+[`17d1cf2`](https://github.com/growupkuriyama-hub/Papers/commit/17d1cf26fd0c5b9fbae61a3bb2cd1de71a1777a3).
+It is a work in progress, not a certificate for the whole paper.
+
+From this directory with Elan and the pinned Lean toolchain:
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+- `P11/Contexts.lean`: concrete generated objects and functions of linear
+  one-hole terms over sorted, finite-arity operations; distribution congruence
+  (Lemma 3.2) by changing a finite set of arguments one at a time.
+- `P11/Grammar.lean` and `P11/Evidence.lean`: exact fibre filtering on
+  finite grammars in the original signature, preservation of canonical
+  substitutability, and the two distinct evidence exclusion conclusions
+  of Lemma 3.7. The learner part is semantic locking and explicitly
+  constructs a text of the nonempty filtered language using encodability.
+  Typed refinement uses all typed pairs (including unproductive pairs);
+  this yields the same language. It does not prove the productive/reachable
+  pruning and quantitative counting needed elsewhere in the paper.
+- `P11/Reconstruction.lean`: the actual equivalence quotient of available
+  objects, finite rules and initial classes, soundness by distribution
+  congruence and monotonicity by a map of quotient classes (Proposition 3.4).
+- `P11/Witnesses.lean`, `P11/Reach.lean`, `P11/Characteristic.lean`,
+  `P11/SampleSize.lean`, `P11/CharacteristicBound.lean`, and
+  `P11/Pruning.lean`: Theorem 3.5, end to end from the original finite
+  grammar. The proof builds the typed refinement, removes unproductive
+  and unreachable states, selects minimum distributional representatives,
+  constructs witnesses, and proves both bounds on the sample. Shortest
+  paths have length at most the number of nonterminals minus one.
+  The nullary arity case uses a separate bound on representative sizes.
+  The finite decomposition coverage and additivity requirements are
+  explicit input hypotheses, just as in the paper.
+- `COVERAGE.md`: manuscript-level accounting. A checked lemma is not credited
+  to later statements merely because they use it. Native-code
+  substitutability for unbounded levels is not yet formalized.
+
+The prepend construction follows the one in Paper 10, generalized here
+to semantic locking and arbitrary proper sublanguages. No proof holes
+or custom axioms are introduced.

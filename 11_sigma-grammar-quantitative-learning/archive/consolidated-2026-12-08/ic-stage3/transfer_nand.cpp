@@ -1,0 +1,181 @@
+// Exhaustive compact XOR/XNOR regression, independent packed-incidence implementation.
+// g++ -O3 -std=c++17 verify_xor_fast.cpp -o /tmp/p11-verify-xor
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <functional>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <string>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using U=uint64_t;
+struct Key {
+    int a,b,c,d;
+    bool operator==(const Key& x) const {return a==x.a&&b==x.b&&c==x.c&&d==x.d;}
+};
+struct Hash {
+    size_t operator()(Key k) const {
+        U h=0x9e3779b97f4a7c15ULL;
+        for(auto x:{k.a,k.b,k.c,k.d}) h=(h^(U(x)+0x9e3779b97f4a7c15ULL))*(0xc2b2ae3d27d4eb4fULL);
+        return h;
+    }
+};
+struct Rec {int object,prefix,plug;};
+struct Visit { int node,prefix,kind,pos,sibling; };
+struct Arena {
+    int reset,leaf;
+    enum {a,R,F,f,r,b};
+    vector<Key> tr;
+    vector<int> val,tm;
+    unordered_map<Key,int,Hash> ts, ps, zs, sibling_pairs;
+    vector<int> pair_parity;
+    vector<Rec> d0,d1;
+    Arena(int y,int x):reset(y),leaf(x) {tm.push_back(2);}
+    int unary(int l,int)const{
+        if(l==R)return 1-leaf;
+        if(l==f||l==r)return 0;
+        assert(false); return 0;
+    }
+    int tree(int l,int x=-1,int y=-1,int z=-1) {
+        Key k{l,x,y,z}; auto [it, fresh]=ts.emplace(k,tr.size());
+        if(fresh){
+            tr.push_back(k); val.push_back(l==a?leaf:l==b?1-leaf:l==F?((1-(val[x]&val[y]))^val[z]^leaf):unary(l,val[x]));
+        }
+        return it->second;
+    }
+    int prefix(int prefix,int l,int pos,int sib){
+        return ps.emplace(Key{prefix,l,pos,sib},ps.size()+1).first->second;
+    }
+    int pair_id(int x,int y){
+        auto [it,fresh]=sibling_pairs.emplace(Key{x,y,0,0},pair_parity.size());
+        if(fresh)pair_parity.push_back(val[x]+2*val[y]);
+        return it->second;
+    }
+    int fac(int z,int l,int p,int sib) {
+        Key k{z,l,p,sib};
+        auto[it,fresh]=zs.emplace(k,tm.size());
+        if(fresh){
+            auto g=[&](int x){
+                if(l!=F)return unary(l,x);
+                if(p==2)return (1-((pair_parity[sib]&1)&(pair_parity[sib]>>1)))^x^leaf;
+                return (1-(x&(pair_parity[sib]&1)))^(pair_parity[sib]>>1)^leaf;
+            };
+            tm.push_back(g(tm[z]&1)+2*g(tm[z]>>1));
+        }
+        return it->second;
+    }
+    void walk(int v,int k,vector<Visit>& path){
+        d0.push_back({v,k,0}); d1.push_back({0,k,v});
+        int z=0;
+        for(auto it=path.rbegin();it!=path.rend();++it){
+            z=fac(z,it->kind,it->pos,it->sibling);
+            d1.push_back({z,it->prefix,v});
+        }
+        auto t=tr[v];
+        if(t.a==a||t.a==b)return;
+        if(t.a!=F){
+            path.push_back({v,k,t.a,0,-1});
+            walk(t.b,prefix(k,t.a,0,-1),path);
+            path.pop_back(); return;
+        }
+        array<int,3> ch{t.b,t.c,t.d};
+        for(int p=0;p<3;p++){
+            int pairs=p==0?pair_id(ch[1],ch[2]):p==1?pair_id(ch[0],ch[2]):pair_id(ch[0],ch[1]);
+            path.push_back({v,k,t.a,p,pairs});
+            walk(ch[p],prefix(k,t.a,p,pairs),path);
+            path.pop_back();
+        }
+    }
+    struct Result{size_t objects,incidences,bad;};
+    Result check(vector<Rec>& rs,const vector<int>& types){
+        auto cmp=[](Rec a,Rec b){return tie(a.object,a.prefix,a.plug)<tie(b.object,b.prefix,b.plug);};
+        auto eq=[](Rec a,Rec b){return tie(a.object,a.prefix,a.plug)==tie(b.object,b.prefix,b.plug);};
+        sort(rs.begin(),rs.end(),cmp); rs.erase(unique(rs.begin(),rs.end(),eq),rs.end());
+        // Fingerprints are only lookup hints: equality is confirmed by exact comparison.
+        unordered_map<U,vector<int>> seen;
+        vector<pair<size_t,size_t>> ranges;
+        vector<int> classes(types.size(),-1);
+        for(size_t i=0,j;i<rs.size();i=j) {
+            U h=0x9e3779b97f4a7c15ULL;
+            for(j=i;j<rs.size()&&rs[j].object==rs[i].object;++j){
+                h=(h ^ ((U(rs[j].prefix)<<32)|U(rs[j].plug)))*1099511628211ULL;
+            }
+            auto& xs=seen[h]; int c=-1;
+            for(int y:xs) {
+                auto [a,b]=ranges[y]; if(b-a!=j-i)continue;
+                if(equal(rs.begin()+a,rs.begin()+b,rs.begin()+i,[](Rec p,Rec q){
+                    return p.prefix==q.prefix&&p.plug==q.plug;
+                })){c=y;break;}
+            }
+            if(c<0){c=ranges.size(); ranges.emplace_back(i,j); xs.push_back(c);}
+            classes[rs[i].object]=c;
+        }
+        size_t objects=count_if(classes.begin(),classes.end(),[](int x){return x>=0;});
+        size_t bad=0;
+        sort(rs.begin(),rs.end(),[&](Rec a,Rec b){
+            return tie(a.prefix,a.plug,types[a.object])<tie(b.prefix,b.plug,types[b.object]);
+        });
+        for(size_t i=1;i<rs.size();++i){
+            auto a=rs[i-1],b=rs[i];
+            if(a.prefix==b.prefix&&a.plug==b.plug&&types[a.object]==types[b.object]
+               &&classes[a.object]!=classes[b.object])++bad;
+        }
+        return {objects,rs.size(),bad};
+    }
+    array<Result,2> lang(vector<int> roots){
+        sort(roots.begin(),roots.end());
+        assert(adjacent_find(roots.begin(),roots.end())==roots.end());
+        vector<Visit> path;
+        for(auto r:roots)walk(r,0,path);
+        return {check(d0,val),check(d1,tm)};
+    }
+};
+int main(int argc,char**argv){
+    int leaf=argc>=2?stoi(argv[1]):0;
+    assert(leaf==0 || leaf==1);
+    {
+        Arena t(0,0);
+        int a=t.tree(t.a),f=t.tree(t.f,a);
+        auto ys=t.lang({a,f,t.tree(t.r,a),t.tree(t.f,f)});
+        assert(ys[0].bad>0&&ys[1].bad>0);
+        cout<<"positive control: violations detected in sorts 0 and 1\n";
+    }
+    int H=leaf==0?9:8;
+    vector<int> js=leaf==0?vector<int>{2,4,6,8,1}:vector<int>{1,5,3,7,2};
+    vector<string> W{"buub","cuc"};
+    cout<<"Ternary F=NAND(x,y) xor z xor leaf; pad z=leaf, level 1"<<endl;
+    for(bool filtered:{false,true}){
+        Arena a(0,leaf);
+        int A=a.tree(a.a);
+        auto fk=[&](int l,int r){return a.tree(a.F,l,r,A);};
+        vector<int> p{A};
+        for(int i=1;i<=H+1;i++)p.push_back(fk(p.back(),p.back()));
+        int D=p[H+1];
+        vector<int> L;
+        for(auto w:W){
+            bool has=w.find('c')!=string::npos;
+            if(filtered&&!has)continue;
+            vector<int> tmp{D};
+            for(int i=w.size()-1;i>=0;i--){
+                auto cl=w[i];
+                vector<int> small=cl=='c'?vector<int>{js[4]}:cl=='u'?vector<int>{js[0],js[1]}:vector<int>{js[2],js[3]};
+                for(int j=small.size()-1;j>=0;j--){
+                    int q=small[j],s1=fk(p[H],p[q]),s2=fk(p[q],p[H]);
+                    vector<int> nt;
+                    for(int v:tmp)for(int s:{s1,s2})nt.push_back(cl=='c'?fk(v,s):fk(s,v));
+                    tmp.swap(nt);
+                }
+            }
+            for(int v:tmp){assert(a.val[v]==has);L.push_back(v);}
+        }
+        auto res=a.lang(L);
+        cout<<leaf<<" "<<(filtered?"filtered":"full")<<" "<<L.size();
+        for(auto z:res)cout<<" ("<<z.objects<<", "<<z.incidences<<", "<<z.bad<<")";
+        cout<<endl;
+        assert(res[0].bad==0&&res[1].bad==0);
+    }
+}
