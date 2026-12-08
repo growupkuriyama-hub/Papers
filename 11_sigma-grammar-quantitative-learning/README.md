@@ -1,11 +1,12 @@
 # Paper 11: The Complexity of Positive Evidence for Simple Tree Grammars: Local Groups and Fixed Signatures
 Takayuki Kuriyama. TCS submission candidate for author approval; not submitted or journal-refereed.
 
-- [Current English TeX](main.tex) and [PDF](main.pdf), 33 pages (including Appendices A and B). Build with `latexmk -pdf main.tex`, keeping `appendix-cyclic.tex` and `appendix-affine.tex` beside `main.tex`.
-- [日本語版 PDF](japanese/main_JP.pdf)・[TeX](japanese/main_JP.tex)・[底本とビルド方法](japanese/README.md)。英語版と定理・図表・文献番号が対応します。
+- [Current English TeX](main.tex) and [PDF](main.pdf), 32 pages (including Appendices A and B). Build with `latexmk -pdf main.tex`, keeping `appendix-cyclic.tex` and `appendix-affine.tex` beside `main.tex`.
+- [日本語版 PDF](japanese/main_JP.pdf)（31頁）・[TeX](japanese/main_JP.tex)・[底本とビルド方法](japanese/README.md)。英語版と定理・図表・文献番号が対応します。
 - [TCS author checklist, draft highlights and cover letter](submission/tcs/).
 - The full proofs of Theorems 8.1 and 8.2 are **Appendices A and B of the manuscript**, not a separately linked supplement. [Former stand-alone proof supplement and pre-integration originals](archive/pre-integral-appendix-2026-12-08/README.md).
 - [Consolidation archive](archive/consolidated-2026-12-08/README.md): complete former Paper 10, the I&C versions and research, plus the pre-edit TCS English/Japanese TeX and PDFs. The old top-level Paper 10 directory is no longer tracked.
+- [Tightening report](research/tighten-2026-12-08/REPORT.md), [native affine checks](research/native-affine-checks/) and [exact pre-tightening snapshot](archive/pre-tighten-2026-12-08/).
 - [Progress](PROGRESS.md), [source and proof audits](research/minimal/), and [prior research](research/).
 - [Exact 26-page baseline and safe restore steps](archive/README.md); [full-text omission index](archive/OMITTED_INDEX.md).
 

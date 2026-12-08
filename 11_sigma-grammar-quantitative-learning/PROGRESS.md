@@ -1,6 +1,27 @@
 # PROGRESS
 
-## TCS candidate · 2026-12-07
+## Current TCS candidate · 2026-12-08
+
+- **English 32 pages; Japanese 31 pages**, both including Appendices A and B.
+  Both were rebuilt with latexmk without warnings, undefined references or
+  overfull boxes. Structural checks match all 44 labels and 24 displayed
+  equations. No mathematical statement or AI declaration was changed.
+- §7 gives negated projection as the full-cut example of the affine
+  boundary; Appendix B points back to it for binary negated projection
+  and retains the other arities/cases. Corollary 8.3 pairs that monadic
+  lower bound with the affine RTG upper bound.
+- [Native affine regression sources and logs](research/native-affine-checks/);
+  [full change report](research/tighten-2026-12-08/REPORT.md).
+- [Exact pre-edit archive (EN 33, JA 32)](archive/pre-tighten-2026-12-08/).
+  Author verification and AI declaration approval are still pending.
+  Neither submission nor external contact was made.
+
+## Historical checkpoints below
+
+The remaining dated entries are historical, not current submission
+instructions or current mathematical status.
+
+## Historical TCS candidate · 2026-12-07
 
 - Submitted nowhere. TCS candidate is maintained on `11/tcs-final-2026-12-07`.
 - Removed the syntax-labelled pair criterion and its general rank-zero polynomial bound from the bilingual manuscript. The map-labelled LG criterion, semigroup-preserving extension boundary, exact minimal branching result, rank-zero comparison, and expanded-input update bound remain.
@@ -12,7 +33,7 @@
 Last verified remote SHA before the commit adding this line: cd819daa02dd (branch 11/claude-sigma-quantitative-2026-12-06).
 Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f45ea2eebc29983867defca2a2675f7d8f18f.
 
-## State (2026-12-07 JST)
+## Historical state (22-page draft, 2026-12-07 JST)
 - main.tex (English, master) compiles with pdfLaTeX/latexmk, 22 pages, no overfull boxes, no undefined refs.
   main.pdf is in sync with main.tex at the commit that contains this file (sha256 prefix of main.pdf: ce110b74613f3d61; of main.tex: c0df99b99e252fc4).
 - Proven (CHECKED-LOCAL only; no independent audit): see research/LEDGER.md (T1-T7, P1-P10, L1-L3, C1-C2, E1-E2).
@@ -54,13 +75,13 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - Actual data: two-state comb observer is minimal; proof now explicitly treats the identity context. Same transformation semigroup admits polynomial actual data on a different unary signature via 02-v3's prior isolated-letter theorem. Explicit reconstruction and explicit RTG outputs can be superpolynomial on compressed characteristic input, but compact hypotheses remain open.
 - Round 2 source and PDF remain in Git. New proof notes and reproducible experiments are under research/round3. Next: compact-hypothesis learning, actual-evidence characterization, full-text Kasprzik--Yoshinaka original comparison, and author verification. No external submission.
 
-## Minimal self-contained revision (current, 2026-12-07 JST)
+## Minimal self-contained revision (historical, 2026-12-07 JST)
 - Previous branch checkpoint `059fb0db8744db93477a46f04072d171f32f7d3a`. Latest canonical PDF: 13 pages; 26-page baseline independently rebuilt from the preserved copy. TeX blob `e675e0a071227f0a039b94ba7a135177a699d82e`; PDF blob `454c2e5e5241e45f8f54e16e881a2423fb2c9208`.
 - Main mathematical inventory and the open submission gates are in `research/minimal/`. Companion preprints are credited but not needed in any proof. All omitted material remains in `archive/` and earlier research records remain in place.
 - Next: obtain an authorized full copy of Kasprzik–Yoshinaka (2011) if available, check the final manuscript and AI declaration with the author, then reassess submission. No submission made.
 
 ## Referee-response revision (2026-12-07 JST)
-- Archived the 13-page copy (main `23608523e4d4812fc02d2c79daf0ff55780ec86a`). Current canonical TeX/PDF: 15 pages, clean compile and visual check. TeX blob `7da69c19bbe1e0b69a2c089129086a6bd89f6f46`; PDF blob `f77c70d5e4f45609418813e9d4020ed6ae3a0187`.
+- Archived the 13-page copy (main `23608523e4d4812fc02d2c79daf0ff55780ec86a`). TeX/PDF at that checkpoint: 15 pages, clean compile and visual check. TeX blob `7da69c19bbe1e0b69a2c089129086a6bd89f6f46`; PDF blob `f77c70d5e4f45609418813e9d4020ed6ae3a0187`.
 - [Point-by-point response](reviews/RESPONSE_TO_CLAUDE_2026-12-07.md). LG classified quantity and rank bounds made explicit; learning statement and compression assumption repaired. KY2011 full-text comparison, author approval and final AI disclosure remain open. No submission or arXiv action.
 
 ## Non-LG actual-evidence check (2026-12-07 JST)

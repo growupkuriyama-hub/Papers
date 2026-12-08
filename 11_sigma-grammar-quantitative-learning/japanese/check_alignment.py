@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "cef1c7661029a7dad7888335bdd06dbe8ee1cd53", (
+assert source_blob == "3bef97327ae89a80099594e7854b1cf10867ed80", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
 def expand_inputs(path, base):
