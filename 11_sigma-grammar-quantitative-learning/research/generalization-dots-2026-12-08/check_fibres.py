@@ -149,6 +149,19 @@ def test_trees():
                     condition = not any(c is not None for _, c, _ in info.values())
                     assert condition == (len(set(u)) == 2 and len(set(f)) == 1)
                 total += 1
+    rand = Random(20261208 + 1)
+    more = defaultdict(int)
+    for d in range(3, 6):
+        for _ in range(12):
+            unary = {(i,): rand.randrange(d) for i in range(d)}
+            binary = {p: rand.randrange(d) for p in product(range(d), repeat=2)}
+            # Naming all values ensures reachability; the one-leaf two-state
+            # census above is a separate test.
+            gens = tree_frame_types(d, [(1, unary), (2, binary)], list(range(d)))
+            infos = bad_and_f(gens, compose)
+            more["LG" if not infos else "nonLG_notF" if any(c is not None for _, c, _ in infos.values()) else "nonLG_F"] += 1
+            more["rotations"] += test_rotations(gens, compose, infos)
+    print("random onto unary/binary trees, d=3..5 (seed 20261209):", dict(more))
     print("onto two-state signatures (one unary, one binary, one/two leaves):", total,
           "; non-LG:", nbad, "; exact T agreement")
 
@@ -209,6 +222,24 @@ def test_codes():
         assert all(min(len(w) for w in Y if h2(w)==0)==2*n+1 for Y in (L2,D2))
         print(f"n={n}: Brandt coded |L|={len(L)}, excluded={len(t)}; U1 short minima=1,{2*n+1}")
     assert violation({"ab","ac","db"}, lambda _:0) is not None
+    three = dict(a=(0, 1), b=(1, 0), c=(0, 1))
+    for n in range(1, 4):
+        code = dict(u="ab", b="cb", c="bb")
+        L = {"".join(code[c] for c in w) for w in W(n)}
+        Z = {w for w in L if evaluate(three, brandt, w) == 0}
+        assert len(L-Z) == 1
+        assert violation(L, lambda _:0) is None
+        assert violation(Z, lambda w:evaluate(three, brandt, w) if w else "id") is None
+    print("three-letter Brandt, ambiguous filler: all n=1..3 checks pass")
+    diag = dict(d=(0, 0), x=(0, 1), y=(1, 0))
+    for n in range(1, 4):
+        code = dict(u="dd", b="xy", c="yy")
+        L = {"".join(code[c] for c in w) for w in W(n)}
+        Z = {w for w in L if evaluate(diag, brandt, w) == 0}
+        assert len(L-Z) == 1
+        assert violation(L, lambda _:0) is None
+        assert violation(Z, lambda w:evaluate(diag, brandt, w) if w else "id") is None
+    print("three-letter Brandt, diagonal generator: all n=1..3 checks pass")
     print("positive control: ordinary missing rectangle detected")
 
 if __name__ == "__main__":
