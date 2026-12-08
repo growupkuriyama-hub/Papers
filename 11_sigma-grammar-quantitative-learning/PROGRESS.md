@@ -1,6 +1,10 @@
 # PROGRESS
 
-## Current TCS candidate · 2026-12-08 (compressed)
+## Current TCS candidate · 2026-12-08 (post-compression audit)
+
+- **English 31 pages; Japanese 31 pages**, including Appendices A and B. Proposition 6.2 now states the bounds on the presenting grammar; Lemma 7.4(ii) specifies which siblings are inspected. The introduction and conclusion distinguish evidence size from sample cardinality and learning time. See the [audit report](research/post-compression-audit-2026-12-08/REPORT.md). Author approval is pending; not submitted.
+
+## Historical compression checkpoint · 2026-12-08
 
 - **English 30 pages; Japanese 31 pages**, Appendices A and B included. Prose rewritten throughout; all statements, hypotheses and proof steps kept. Former Corollary 8.3 merged into Corollary 6.3. [Compression report](research/compress-2026-12-08/REPORT.md); [exact 35/33-page predecessor](archive/pre-compress-2026-12-08/).
 
