@@ -203,3 +203,28 @@ frozen one-hole term flattens to a unary template *on every argument*.
 `extract_complete` exposes this remaining obligation in `Adequate.unary`;
 it is not inferred from agreement on an observed positive. No end-to-end
 polynomial bit/time bound is claimed.
+
+### Bounded samples and legal alphabet checkpoint
+
+`DecompositionBudget` proves polynomial list-size bounds for all three
+executable sample candidate families in the **total expanded size** of
+the finite sample, including the empty case. These are upper bounds on
+the returned lists (including duplicates), not costs of all operations.
+
+`UnaryContextBridge` reduces unary coverage to an ordinary source
+presentation with equality of evaluated functions on every input.
+The marker recovery is proved, not assumed. Under the explicit
+adapter assumptions, the concrete reconstruction machine inherits
+syntactic TxtEx convergence and the weighted semantic-locking bound.
+
+`RankedAlphabet` isolates a necessary domain correction: a raw
+`RankValue j` checks parameter labels only, not terminal arities,
+so a call cannot be source-ready on every such value in general.
+The alphabet-legal carrier is closed under ranked address extraction
+and rank-one plugging. An ordinary unary presentation on this carrier
+has checked marker recovery; the smoke suite includes a rank-one
+function tested with two distinct contexts and a malformed-terminal
+negative control. Next, migrate the generic typed input/operation
+interface to the legal carrier (or prove invariants with the same
+effect), prove flattening uniformly, and charge primitive running costs.
+Proposition 4.2 is still partial.
