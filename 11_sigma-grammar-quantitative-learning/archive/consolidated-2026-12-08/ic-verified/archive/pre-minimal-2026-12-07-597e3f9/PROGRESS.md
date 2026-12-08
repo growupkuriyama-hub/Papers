@@ -1,0 +1,46 @@
+# PROGRESS
+
+Last verified remote SHA before the commit adding this line: cd819daa02dd (branch 11/claude-sigma-quantitative-2026-12-06).
+Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f45ea2eebc29983867defca2a2675f7d8f18f.
+
+## State (2026-12-07 JST)
+- main.tex (English, master) compiles with pdfLaTeX/latexmk, 22 pages, no overfull boxes, no undefined refs.
+  main.pdf is in sync with main.tex at the commit that contains this file (sha256 prefix of main.pdf: ce110b74613f3d61; of main.tex: c0df99b99e252fc4).
+- Proven (CHECKED-LOCAL only; no independent audit): see research/LEDGER.md (T1-T7, P1-P10, L1-L3, C1-C2, E1-E2).
+- New results (relative to papers 10, 02-v3, 02-v4, Yoshinaka 2015):
+  1. thm:cftg-poly / thm:dichotomy: lift of a tree typing to simple CFTGs; polynomial iff all basic translations bijective
+     (for observers with at least one bijective translation). Non-lifting example: affine Z2 with constant op.
+  2. prop:lg-kappa / cor:lg-iff: S in LG iff finite cancellation number on positive types (strings, tuples, trees);
+     gives reps linear in mu*theta (CFG, MCFG) -- same shape as 02-v3 / 02-v4 bounds, new uniform proof (f>=2 nonabelian
+     still uses the 02-v4 block lemma).
+  3. prop:empty: empty components make the trivial fresh-identity typing exponential at fan-out 2.
+  4. thm:charsample with tau_rep; ex:detour (tau exponential, tau_rep constant).
+  5. cor:nonlifting(iii): semigroup observers with a bijective translation lift polynomially iff group;
+     right-zero (rightmost-leaf) observer: polynomial for RTG/CFG, exponential for monadic simple CFTG (TAG-like).
+  6. Appendix A re-proves the lemmas borrowed from paper 10 (word form, conjugation identity, LG facts).
+- Refuted / corrected during the session: contexts must be function representations (term-contexts make CON(d) infinite);
+  the first version of prop:lg-kappa ignored several close components of one variable (merging templates) -> clusters.
+- Open: q:cftg (observers without bijective translation); learning-level lower bound for CFTG non-lifting;
+  structural condition for transferring conjunctive lower bounds (Section 7.2).
+
+## Next concrete operations
+1. Independent audit (another model/human) of thm:cftg-poly (pattern lemma, Mirsky split, power-algebra cancellation),
+   prop:lg-kappa (cluster counting, Rees formulas), thm:charsample.
+2. Q1: restricted kappa with bases = non-identity types; try LG-window argument on chains in M_h^+.
+3. CFTG learning lower bound: unary alphabets, fresh-identity typing of the identity context, compare with 02-v3 U_1
+   two-letter targets; check suffix (sort-0) substitutability. Notes in research/attempts/D_cftg_lower_bound.md.
+4. Japanese translation after mathematical core is fixed.
+
+
+
+## Round 2 verified manuscript checkpoint
+- Last verified predecessor: `dbf6be5d5e44a879270283d266bd184e195d27af`. English final-for-this-round PDF: 30 pages, 66 labels, no compiler warnings, unresolved references or overfull boxes. TeX blob `65f74c11e63345ef21f940c38bc816e877d5f11e`; PDF blob `355f2edcc4f05ec7ea47c1ac4b53c52f43635810`. Earlier checkpoints are preserved on this branch.
+- Main results: same-observer positive-data separation (also for ordinary subtree DAGs), polynomial-size signature-native straight-line characteristic descriptions, complete typed-thickness dichotomy on unary alphabets and on arbitrary ranked alphabets on ≤5 states, and an effective restricted-cancellation test. Finite checks are separate from proofs.
+- The MCFG noncommutative dependency now has a self-contained Ramsey proof in the appendix, with credit to 02-v4 for the existing block lemma and sharper bound.
+- Next concrete operations: (1) settle the general six-state rank-four half-overlap case; B7 gives an explicit methodological obstruction but also a positive layered proof for that example; (2) compare against the full Kasprzik–Yoshinaka 2011 through authorized access and deepen the novelty review; (3) trim the survey material around the focused tree and evidence theorems before author review. No posting, PR, merge or new recurring task.
+
+## Round 3 manuscript checkpoint
+- Verified predecessor `99f7594873588321040c152f0fffbd77c440e231`. English PDF: 26 pages, 59 labels, clean LaTeX build. TeX blob `a1ec2548cd1dfe5061efe4e596064d1b398205c8`; PDF blob `ff5d955f387850cbcc074172d6d36ec103ef735b`.
+- All finite observers: at fixed positive parameter rank and rule rank allowing binary composition, typed thickness is polynomial exactly on the local-group side. Branching-path proof closes the former six-state question. Pair-graph recognition is polynomial on explicit operation tables.
+- Actual data: two-state comb observer is minimal; proof now explicitly treats the identity context. Same transformation semigroup admits polynomial actual data on a different unary signature via 02-v3's prior isolated-letter theorem. Explicit reconstruction and explicit RTG outputs can be superpolynomial on compressed characteristic input, but compact hypotheses remain open.
+- Round 2 source and PDF remain in Git. New proof notes and reproducible experiments are under research/round3. Next: compact-hypothesis learning, actual-evidence characterization, full-text Kasprzik--Yoshinaka original comparison, and author verification. No external submission.

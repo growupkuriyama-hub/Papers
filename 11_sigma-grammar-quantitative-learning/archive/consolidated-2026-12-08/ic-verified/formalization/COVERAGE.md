@@ -1,0 +1,45 @@
+# Statement coverage
+
+Checked: four proof-bearing statements (Lemmas 3.2 and 3.7, Proposition 3.4, Theorem 3.5). Definitions and examples are tracked separately.
+
+| Number | Manuscript label | Status |
+|---|---|---|
+| Main theorem | unnumbered | NOT CHECKED |
+| Definition 2.1 | def:cancellation | NOT CHECKED |
+| Theorem 2.2 | thm:shorten | NOT CHECKED |
+| Definition 3.1 | def:subst | MODEL ONLY |
+| Lemma 3.2 | lem:distcong | CHECKED — `P11.distribution_congruence` |
+| Definition 3.3 | def:operator | MODELLED — `P11.Candidates.reconstruct` |
+| Proposition 3.4 | prop:sound | CHECKED — `P11.reconstruction_sound_mono` |
+| Theorem 3.5 | thm:charsample | CHECKED — `P11.Grammar.characteristic_bound_original` |
+| Proposition 3.6 | prop:text-learner | NOT CHECKED |
+| Lemma 3.7 | lem:output-fibre | CHECKED — `P11.output_fibre_exclusion` |
+| Proposition 4.1 | prop:lift-minimal | NOT CHECKED |
+| Lemma 4.2 | lem:pattern | NOT CHECKED |
+| Proposition 4.3 | prop:pair-graph | NOT CHECKED |
+| Lemma 4.4 | lem:long-products | NOT CHECKED |
+| Lemma 4.5 | lem:lift-path | NOT CHECKED |
+| Theorem 4.6 | thm:dichotomy | NOT CHECKED |
+| Lemma 5.1 | lem:word-factors | NOT CHECKED |
+| Theorem 5.2 | thm:semigroup-extension | NOT CHECKED |
+| Corollary 5.3 | cor:robust-evidence | NOT CHECKED |
+| Lemma 6.1 | lem:role | NOT CHECKED |
+| Definition 6.2 | def:conj | NOT CHECKED |
+| Theorem 6.3 | thm:conj | NOT CHECKED |
+| Corollary 6.4 | cor:rtg-affine | NOT CHECKED |
+| Lemma 7.1 | lem:physical-parser | NOT CHECKED |
+| Definition 7.2 | def:cuts | NOT CHECKED |
+| Lemma 7.3 | lem:binary-coding | NOT CHECKED |
+| Theorem 7.4 | thm:negated-projection | NOT CHECKED |
+| Theorem 7.5 | thm:minimal-boundary | NOT CHECKED |
+| Example 7.6 | unlabelled | NOT CHECKED |
+| Example 7.7 | unlabelled | NOT CHECKED |
+| Remark 7.8 | rem:sort-two | NOT CHECKED |
+| Corollary 7.9 | cor:minimal-transfer | NOT CHECKED |
+| Proposition 8.1 | prop:compressed-evidence | NOT CHECKED |
+| Corollary 8.2 | cor:explicit-output | NOT CHECKED |
+
+Next: Proposition 3.6 (effective membership via saturation and the locking-size upper bound).
+The auxiliary cardinal estimate on all possible lifts before pruning, and the effective
+enumeration statements for concrete signatures, are not claimed here. Native-code
+substitutability at unbounded levels still requires an exact tree/address model.

@@ -1,0 +1,376 @@
+diff --git a/11_sigma-grammar-quantitative-learning/japanese/README.md b/11_sigma-grammar-quantitative-learning/japanese/README.md
+index 26ff576..192c613 100644
+--- a/11_sigma-grammar-quantitative-learning/japanese/README.md
++++ b/11_sigma-grammar-quantitative-learning/japanese/README.md
+@@ -4,7 +4,7 @@
+ 
+ - [日本語 PDF](main_JP.pdf)・[日本語 TeX](main_JP.tex)
+ - [底本の英語 TeX](../main.tex)・[英語 PDF](../main.pdf)
+-- 底本の英語 TeX の Git blob: `0456b8d7364ee18cb947b42425c62526a34d5c7e`。構文ラベル付き対グラフ、ランクゼロの上界、展開入力での多項式時間実装を日英双方に反映し、PDF を再ビルドした。
++- 底本の英語 TeX の Git blob: `75ba28143fa7a56b172868f87550778f843c2ec5`。TCS 向けの分離候補。展開入力での多項式時間実装を保持し、I&C 向けの構文ラベル付き対グラフと、それに基づくランクゼロ上界は本文から外した。パッチ適用後に日英 PDF を再生成する。
+ 
+ 要旨から結論まで全9節を翻訳し、全定理・補題等の主張と証明、例、注意、図1、表1、再現性の記載、AI利用の宣言を収録しています。参考文献は書誌情報を原綴りで掲載しました。節・定理等・図表・文献の番号は英語版と同じです。ページ番号は組版により異なります。著者確認前の作業稿で、投稿は行っていません。
+ 
+diff --git a/11_sigma-grammar-quantitative-learning/japanese/check_alignment.py b/11_sigma-grammar-quantitative-learning/japanese/check_alignment.py
+index 915da81..c3c2f39 100644
+--- a/11_sigma-grammar-quantitative-learning/japanese/check_alignment.py
++++ b/11_sigma-grammar-quantitative-learning/japanese/check_alignment.py
+@@ -7,7 +7,7 @@ from pathlib import Path
+ root = Path(__file__).resolve().parent
+ source = (root.parent / "main.tex").read_bytes()
+ source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
+-assert source_blob == "0456b8d7364ee18cb947b42425c62526a34d5c7e", (
++assert source_blob == "75ba28143fa7a56b172868f87550778f843c2ec5", (
+     "English source has changed; resynchronize the translation or check out its pinned source"
+ )
+ en = source.decode()
+diff --git a/11_sigma-grammar-quantitative-learning/japanese/main_JP.tex b/11_sigma-grammar-quantitative-learning/japanese/main_JP.tex
+index f785da7..e36c3da 100644
+--- a/11_sigma-grammar-quantitative-learning/japanese/main_JP.tex
++++ b/11_sigma-grammar-quantitative-learning/japanese/main_JP.tex
+@@ -1,5 +1,5 @@
+ % !TeX program = xelatex
+-% Translation source: English Git blob 0456b8d7364ee18cb947b42425c62526a34d5c7e
++% Translation source: English Git blob 75ba28143fa7a56b172868f87550778f843c2ec5
+ \documentclass[11pt]{article}
+ \usepackage[margin=1in]{geometry}
+ \usepackage{amsmath,amssymb,amsthm,mathtools}
+diff --git a/11_sigma-grammar-quantitative-learning/japanese/sections/01-02-introduction-shortening.tex b/11_sigma-grammar-quantitative-learning/japanese/sections/01-02-introduction-shortening.tex
+index 42c62f0..e128128 100644
+--- a/11_sigma-grammar-quantitative-learning/japanese/sections/01-02-introduction-shortening.tex
++++ b/11_sigma-grammar-quantitative-learning/japanese/sections/01-02-introduction-shortening.tex
+@@ -1,5 +1,5 @@
+ \begin{abstract}
+-単純文脈自由木文法で与えられる言語の学習には、どれほど大きな正例木が必要だろうか。観測子の一穴変換がなす半群の局所群性は、変換を変えずに既存の演算に新しい名前を加えても多項式上界が成り立つための必要十分条件である。ランクゼロでは、構文ラベル付きの合流可能なサイクルに関する、より弱い条件で多項式証拠量が従う。二状態・二項記号一つ・葉記号一つのモナディックな設定では、記号を追加しない場合にもこの条件が厳密な境界になる。この最小分岐シグネチャの否定側では、どの十分な標本にも、同一部分木を共有してなお指数的に大きい木が含まれる。
++単純文脈自由木文法で与えられる言語の学習には、どれほど大きな正例木が必要だろうか。観測子の一穴変換がなす半群の局所群性は、変換を変えずに既存の演算に新しい名前を加えても多項式上界が成り立つための必要十分条件である。二状態・二項記号一つ・葉記号一つのモナディックな設定では、記号を追加しない場合にも局所群性が厳密な境界になる。この最小分岐シグネチャの否定側では、どの十分な標本にも、同一部分木を共有してなお指数的に大きい木が含まれる。
+ \end{abstract}
+ 
+ \section{序論}\label{sec:intro}
+@@ -9,7 +9,7 @@
+ \begin{enumerate}[leftmargin=*]
+ \item 観測子の正の平行移動半群を保つ任意の有限終端拡張に対して、多項式証拠量上界が成り立つ条件を特徴づける。下界に必要なのは新しい単項記号三つと葉記号一つだけで、台集合は変えない。
+ \item 二項記号一つと葉記号一つを持つ二状態観測子について、もとのシグネチャのまま、モナディック文法の証拠量を完全に分類する。二分主軸の符号化補題により、構文解析の議論と観測子固有の検査を分離する。
+-\item 構文を区別する対グラフの判定条件を与え、局所群を越えてランクゼロの多項式上界を得る。さらに、上界を固定したとき、展開入力に対する再構成とテキスト更新を多項式時間で実装する。
++\item パラメータと規則アリティの上界を固定したとき、展開入力に対する再構成とテキスト更新を多項式時間で実装する（命題~\ref{prop:poly-updates}）。
+ \end{enumerate}
+ 
+ 以下で\emph{正の平行移動半群} $S$ は空でない一穴木文脈が誘導する変換からなる。すべての冪等元 $e$ について局所モノイド $eSe$ が群であるとき、$S\in\LG$ と書く。\emph{半群を保つ終端拡張}は、同じ観測子の台集合に記号を追加し、もとの解釈と $S$ を変えない。多項式証拠量上界とは、観測子とランクの上界を固定したとき、表示サイズ、通常厚さ、および最大演算費用について一様な多項式で抑えられることをいう。以下の言語クラスは標準持ち上げによる代入可能性を用いる（第~\ref{sec:learn}節）。
+@@ -20,8 +20,6 @@
+ \begin{enumerate}[label=(\roman*),leftmargin=*]
+ \item \textbf{拡張に対して安定な境界。} $S$ が空でない全射な有限観測子について、任意の固定したパラメータ数・規則アリティの上界のもと、半群を保つどの有限終端拡張でも特性証拠量が多項式となるための必要十分条件は $S\in\LG$ である。同値な定式化として、各クラスで多項式サイズの意味的ロッキング列を持つテキスト学習器の存在を要求してもよい（定理~\ref{thm:semigroup-extension}、系~\ref{cor:robust-evidence}）。
+ \item \textbf{固定した最小分岐シグネチャ。} 二項記号一つと葉記号一つを持つ全射な二状態観測子、パラメータ上界一、規則アリティ上界二以上では、シグネチャを拡張せずに同じ同値性が成り立つ。$S\notin\LG$ の各場合に、規則数 $O(n)$、最大演算費用が定数、通常厚さ $O(n)$ にもかかわらず、特性標本と意味的ロッキング列に、部分木 DAG でも $\Omega(2^n)$ ノードを要する木が必ず含まれる対象がある（定理~\ref{thm:minimal-boundary}）。
+-\item \textbf{局所群を越えるランクゼロの上界。} 辺が具体的なフレームの構文を区別するとき、合流可能な異なる状態対のどの強連結成分も内部で分岐しなければ、元のシグネチャでランクゼロの証拠量は多項式になる。この十分条件は $S\notin\LG$ でも成り立ちうる（命題~\ref{prop:syntax-pairs}、定理~\ref{thm:unbranched-zero}）。
+-
+ \end{enumerate}
+ \end{maintheorem}
+ 
+diff --git a/11_sigma-grammar-quantitative-learning/japanese/sections/04-05-observers-extensions.tex b/11_sigma-grammar-quantitative-learning/japanese/sections/04-05-observers-extensions.tex
+index 4f10cac..42c068a 100644
+--- a/11_sigma-grammar-quantitative-learning/japanese/sections/04-05-observers-extensions.tex
++++ b/11_sigma-grammar-quantitative-learning/japanese/sections/04-05-observers-extensions.tex
+@@ -44,22 +44,6 @@ $S$ を空でないとする。各基本平行移動 $g$ に対し $A^2$ に辺
+ \begin{proof}
+ 有限局所群の標準的なイデアル条件は、すべての冪等元が最小イデアルに属することである \cite[命題~2.3 とその証明]{AlmeidaMargolisSteinbergVolkov2009}。変換半群では、次の直接的なランクの議論でこの条件をグラフと結びつけられる。$e$ を $S$ の冪等元とする。$|e(A)|=\rho$ ならすべての $ese$ の像サイズは $\rho$ であり、$e(A)$ 上への制限で決まる。その制限は置換で、置換群の有限部分モノイドをなすため群である。$|e(A)|>\rho$ なら像サイズ $\rho$ の写像 $s$ と合成すると、$ese$ は $eSe$ で可逆でなく、$e(A)$ の異なる二点が $s$ で合流する。$e$ を表す正の語はその対を固定する。逆に、合流可能な対を固定する正の復帰語があれば、その冪等な冪 $e$ も対を固定する。$u$ がその対を合流させると $ue$ の像は $e$ の像より小さいので、$e$ の像サイズは $\rho$ ではなく、$eSe$ は群ではない。対角線からの逆到達可能性と（自己ループを含む）強連結成分で、所要の計算量が得られる。完全な演算表からは入力組の一成分以外を固定して基本写像を得られ、抽出は明示表サイズの多項式時間でできる。
+ \end{proof}
+-\begin{proposition}[構文ラベル付き対グラフ]\label{prop:syntax-pairs}
+-終端記号、一つの穴の子位置、それ以外の各子位置に入る具体的な基底木の組を\emph{フレーム}と呼ぶ。命題~\ref{prop:pair-graph}の対グラフの辺にフレームをラベルとして付ける。同じ作用を誘導しても、異なるフレームは別の辺と数える。次は同値である。
+-\begin{enumerate}[label=(\alph*),leftmargin=*]
+-\item $eSe$ が群でないある冪等元 $e\in S$ について、$e$ を誘導する互いに可換でない二つの正の一穴文脈がある。
+-\item 合流可能な非対角の状態対の強連結成分の中に、異なる二本の内部出辺を持つ頂点がある。
+-\end{enumerate}
+-(b) が成り立たないとき、観測子は\emph{合流可能なサイクル上で非分岐}であるという。この性質は明示的な演算表に対して多項式時間で判定できる。
+-\end{proposition}
+-\begin{proof}
+-正の文脈は空でないフレーム列として一意に表せる。対グラフでは穴から外へ作用順に列を読み、列の反転は可換性を保つ。(a) では命題~\ref{prop:pair-graph}の証明により $e(A)$ の大きさは $\rho$ より大きく、合流可能な異なる状態対を含む。二つのフレーム列はその対を固定する、互いに可換でない閉路を与える。(b) が成り立たなければ、合流可能な状態対のうち閉路を含む強連結成分はフレームラベル付きの単一の有向サイクルであり、同じ頂点から出る閉路は一つの周回語の冪に限られる。これは矛盾である。
+-
+-逆に (b) の二辺それぞれに戻り道をつなぐ。できる閉路語 $U,V$ の先頭のフレームは異なる。冪を取って同じフレーム長にそろえても、先頭は異なる。両者の写像が生成する半群の中で最小像サイズの冪等元 $e$ を選ぶ。最小像サイズの元の正の冪として取れる。この半群のすべての写像は閉路の状態対 $(x,y)$ を固定する。$e$ を実現する文脈を $E$ とする。$EUE,EVE$ の写像は、この部分半群内での像サイズの最小性により $e(A)$ 上で置換になる。両置換が恒等になる共通の正の冪を取ると、$A$ 上で $e$ を誘導する。得られるフレーム列は同長で、共通の外側の $E$ を消去すれば異なる。したがって可換ではない。一方、$(x,y)$ を合流させる写像 $r$ に対して $ere$ は $e(A)$ 上で可逆ではない。よって (a) が成り立つ。
+-
+-(b) の判定には、兄弟木の状態の各組を実現する構文の個数を二で打ち切って数えればよい。各状態の基底木の個数をゼロからボトムアップで反復し、根の記号と子状態の組ごとに子の個数の積を足して二で打ち切る。第 $i$ 回の値は高さが $i$ 未満の木の個数の打ち切り値であり、増加するベクトルの真の変化は高々 $2|A|$ 回である。各フレームの状態プロファイルに対応する平行辺を実現数に応じて一本または二本とすれば、到達可能性と分岐の判定は保たれる。
+-\end{proof}
+-
+ $\ell_0$ を、一と、異なる二状態の合流可能な順序対の個数の大きい方とする。
+ \begin{lemma}[長い積]\label{lem:long-products}
+ $S\in\LG$ なら、$S$ の $\ell_0$ 個以上の元の積の像サイズは $\rho$ であり、その像は合流可能な対を含まない。
+diff --git a/11_sigma-grammar-quantitative-learning/japanese/sections/06-rank-zero.tex b/11_sigma-grammar-quantitative-learning/japanese/sections/06-rank-zero.tex
+index e1d281c..6a2d319 100644
+--- a/11_sigma-grammar-quantitative-learning/japanese/sections/06-rank-zero.tex
++++ b/11_sigma-grammar-quantitative-learning/japanese/sections/06-rank-zero.tex
+@@ -1,32 +1,6 @@
+ \section{ランクゼロの観測子}\label{sec:rankzero}
+ ランクゼロでは基底木だけをソートとする。テンプレートのアリティ上界が一以上なら、外側文脈は通常の一穴木文脈にちょうど一致する。各文脈は単項テンプレートであり、テンプレートの合成でそれ以外の文脈関数は生じない。基底テンプレート文法は真部分テンプレートに名前を付けることで、符号化サイズの多項式増加で RTG に変換できる。補助非終端記号に通常の最短証人を入れると、補助記号の最小サイズは高々 $C+r\theta$ である。恒等テンプレートによる単位規則は単位規則経路について閉じることで除去でき、非終端記号の言語は変わらない。したがって正則木での上界・下界はランクゼロ設定でも意味を持つ。以下の下界は著者の未公開の正則木の研究に由来するが、ここで完全な論証を与える。
+ 
+-\subsection{局所群を越えるランクゼロの上界}
+-
+-\begin{theorem}[合流可能なサイクル上での非分岐]\label{thm:unbranched-zero}
+-合流可能なサイクル上で非分岐である全射な有限観測子と、正の規則アリティ上界 $b$ を固定する。パラメータ上界ゼロでは、型付き厚さは非終端記号数、通常厚さ、最大テンプレート費用の多項式で抑えられる。したがって標準型付けで代入可能なランクゼロのクラス上で、再構成演算子には多項式サイズの特性標本があり、テキスト学習器には多項式サイズの意味的ロッキング列がある。いずれも展開サイズで測る。
+-\end{theorem}
+-\begin{proof}
+-$S$ が空なら、定数と恒等ステップしかない。以下では、状態の実現木が一つしかない場合のその基底木の最大サイズを $B$ とし、そのような木がなければゼロとする。$B$ より大きな兄弟木を持つフレームには、その兄弟を同じ状態の別の木に置き換えた、同じ作用の別フレームがある。命題~\ref{prop:syntax-pairs}により、その辺は合流可能な非対角の強連結成分の内部辺ではない。
+-
+-このようなフレームを $\ell_0$ 個以上含む経路積の像サイズは $\rho$ である。そうでなければ、その像の異なる二点が最小像サイズの写像によって合流する。この二点の原像を作用順に経路に沿って追うと、途中の対はすべて異なる二点からなり合流可能で、指定の各フレームで強連結成分をまたぐ。頂点数が高々 $\ell_0$ の縮約グラフでは、そのような移動は高々 $\ell_0-1$ 回しかない。また $\rho$ の最小性から、最小サイズの像の中に合流可能な対はない。
+-
+-$J=\rho!$、$H=\ell_0+(\ell_0+1)J$ とする。一つの経路上にこの種のフレームが少なくとも $H$ 個あり、それぞれそのフレームだけを変更する代替が一つ指定されているとする。両端を含む $J+1$ 個のブロックのそれぞれに未変更の指定フレームが少なくとも $\ell_0$ 個残るように、切替え位置を $J$ 個選ぶ。合成順に積を $W_0 F_1 W_1\cdots F_J W_J$ と書く。各 $W_i$ の像は最小サイズである。$F_i$ のどちらの選択でも、$W_i(A)$ の対は合流しないから、$W_{i-1}F_i$ は $W_i(A)$ から $W_{i-1}(A)$ への全単射となる。それらの像を共通の $\rho$ 元集合と同一視し、二つの置換を基準側から $a_i,b_i$ と書く。$Q_i=a_1\cdots a_i$、$Q_0=1$ とおく。$Q_{i-1}b_i Q_i^{-1}$ の列の空接頭辞を含む $J+1$ 個の接頭積のうち、二つが等しい。その間の空でない連続区間だけを切り替える。正規化した積では、切り替えた区間は恒等で、他の因子もすべて恒等である。正規化を戻すと、$A$ 上の全体の写像は変わらない。
+-
+-実現される非終端記号と型の組ごとに、木サイズを最小化し、その中で導出ノード数を最小化する導出を選ぶ。経路上で同じ型付き非終端記号は繰り返されない。先に現れる部分導出を後のもので置き換えれば、型を保ち、サイズを増やさずに導出ノード数を減らせるからである。非終端記号集合を $N$、最大費用を $C$、通常厚さを $\theta$ とし、$\mu=|N||A|$、$T=\max(B,\theta)$、$\Delta=\max(2,\max_{f\in\Gamma}\operatorname{arity}(f))$ とおく。導出木の大ノード、すなわち生成サイズが $T$ を越えるノードの集合は祖先について閉じている。すべてのオペランドはランクゼロで一度ずつ使われるので、大ノードの反鎖は単一の終端パターン上の互いに異なる印付き葉まで展開できる。印が $L=\Delta^{H-1}$ 個より多ければ、印を結ぶ木に少なくとも $H$ 個の分岐頂点を通る根から印への経路がある。実際、単項経路を縮約して分岐深さが高々 $H-1$ の木の葉数は高々 $L$ である。経路上の各分岐で、経路外の子から印付き部分木を一つ選ぶ。これらの子部分木は互いに素で、それぞれのサイズは $B$ より大きい。選んだ印をその非終端記号の最短の通常の生成木に置き換えると、対応するフレームだけが変化する。切替えにより根の型を保ったままサイズを真に減らせる。これは矛盾である。
+-
+-したがって大ノードからなる部分木には高々 $L$ 枚の葉、高々 $L\mu$ 個のノードがあり、高々 $(b-1)L\mu+1$ 個の極大な小部分導出が付く。生成サイズは
+-\[
+-T+L\mu\bigl(C+(b-1)T\bigr).
+-\]
+-以下である。根が小さい場合にも成り立つ。観測子に依存する定数は固定である。定理~\ref{thm:charsample}と命題~\ref{prop:text-learner}から証拠量の上界が従う。
+-\end{proof}
+-たとえば、二状態上で単項の恒等演算、単項の定数ゼロへのリセット、および値一の葉を取る。合流可能な非対角の対を元に戻すのは恒等のフレームだけで、リセットは非対角グラフの外に出る。よって正の平行移動半群は局所群でないが、定理は適用できる。
+-
+-この条件は十分だが必要ではない。たとえば、二項 XOR、値一の葉、定数ゼロへの単項リセットを持つ観測子では、合流可能なサイクル上に別々の恒等フレームが平行辺として現れるが、演算はすべてアフィンであり、系~\ref{cor:rtg-affine}によって正則木文法の証拠量は多項式となる。
+-
+-この定理は木の主軸に沿うランク一の文脈合成を制御しない。恒等記号一つとリセット一つの単項シグネチャでも、長い純恒等文脈を生成する二つの文脈オペランドを合成する規則がありうる。したがって短い型付き生成木は保証されないが、それだけでは分布同値な短い代表元があるかどうかは分からない。
+-
+ \subsection{可逆性と下界}
+ 
+ 次の判定条件の背景には、決定的でリセットのない木オートマトンがある（Sakakibara \cite{Sakakibara1992}、López、Sempere、García \cite[補題~3.1・定理~3.4]{LopezSempereGarcia2004}）。後者の定理~3.4 は受理文脈を共有する二つの木の検査で、根から深さ $k$ までの切り詰めの一致を要求する。ここで用いるのは型なしの十分条件で、対象は通常の木であって文脈ではない。
+diff --git a/11_sigma-grammar-quantitative-learning/japanese/sections/08-09-compression-conclusion.tex b/11_sigma-grammar-quantitative-learning/japanese/sections/08-09-compression-conclusion.tex
+index fb662c9..7af7184 100644
+--- a/11_sigma-grammar-quantitative-learning/japanese/sections/08-09-compression-conclusion.tex
++++ b/11_sigma-grammar-quantitative-learning/japanese/sections/08-09-compression-conclusion.tex
+@@ -30,14 +30,12 @@
+ \end{table}
+ 
+ \section{結論}
+-局所群は、半群を保つ終端拡張のもとでの厳密な証拠量の境界を与える。パラメータ上界一の最小二状態分岐シグネチャでは、拡張なしでも同じ境界となる。否定射影の場合、同一観測子で正則木文法には多項式の証拠で足りるが、モナディック文法には指数的な証拠が強制される。ランクゼロでは構文ラベルを区別する条件によって、局所群を越えて多項式上界を得た。展開入力での多項式時間更新は、証拠が小さいことや圧縮入力から効率よく学べることを意味しない。ランク一の一般の固定シグネチャでの境界、高いパラメータ上界での下界、および直線記述の証拠からコンパクトな仮説を学習する問題は未解決である。
++局所群は、半群を保つ終端拡張のもとでの厳密な証拠量の境界を与える。パラメータ上界一の最小二状態分岐シグネチャでは、拡張なしでも同じ境界となる。否定射影の場合、同一観測子で正則木文法には多項式の証拠で足りるが、モナディック文法には指数的な証拠が強制される。展開入力での多項式時間更新は、証拠が小さいことや圧縮入力から効率よく学べることを意味しない。ランク一の一般の固定シグネチャでの境界、高いパラメータ上界での下界、および直線記述の証拠からコンパクトな仮説を学習する問題は未解決である。
+ 
+ \paragraph{再現性}
+ \href{https://github.com/growupkuriyama-hub/Papers/tree/7b52effcc7d7f6debda5387e45b412b0e3835d4e/11_sigma-grammar-quantitative-learning/research}{保存済みの再現資料}には、二状態・三状態の二項表に対する対グラフ判定とスタックパーサのスクリプトが含まれる。
+ \href{https://github.com/growupkuriyama-hub/Papers/tree/b333632c3fb9446850761cb1ecef1aa2e5877c75/11_sigma-grammar-quantitative-learning/research/non-lg-evidence}{終端拡張の検査}は、反復区切り文字のパーサと冪等元の構成を検査する。
+ \href{https://github.com/growupkuriyama-hub/Papers/tree/37e246d9d2b2241e2806c414c0c4e64babfd4cb5/11_sigma-grammar-quantitative-learning/research/native-coding-reproduction}{元のシグネチャ上の符号化の検査}は Claude が独立実装したもので、NAND のレベル一のモナディックな切断を、両方の葉の値と全タグ鏡映について全数検査する（NOR は共役で従う）。否定射影と含意はレベル三まで検査する。付属の \texttt{check\_local\_gadgets.py} はレベルと独立に、フェーズ写像と有限個の高さの条件を検査する。これらの検査はパーサと切断の証明を補うものであり、証明に代わるものではない。
+ 
+-\href{https://github.com/growupkuriyama-hub/Papers/tree/c205a04a28e879894203358454b3fb209ec4190b/11_sigma-grammar-quantitative-learning/research/ic-restructure}{構文ラベル付きの全数計算と証明ノート}では、小さな演算表について命題~\ref{prop:syntax-pairs}を独立に照合し、有限段階での移送も検査した。特定の移送符号の失敗は、下界構成の存在を否定しない。証明ノートには、固定シグネチャで下界が成り立つ追加の範囲も記録している。
+-
+ \section*{原稿作成における生成 AI および AI 支援技術の利用に関する宣言}
+ 本稿の作成・改訂にあたり、著者は OpenAI の ChatGPT と Anthropic の Claude を、文章の編集、原稿構成の整理、数学的探索、および数学的論証の検討の補助に用いた。本稿に掲載する結果と証明に対する責任は著者が負う。本稿は作業稿であり、AI 支援による内容と本宣言の著者確認・承認は未了である。
+diff --git a/11_sigma-grammar-quantitative-learning/main.tex b/11_sigma-grammar-quantitative-learning/main.tex
+index 0456b8d..75ba281 100644
+--- a/11_sigma-grammar-quantitative-learning/main.tex
++++ b/11_sigma-grammar-quantitative-learning/main.tex
+@@ -42,10 +42,8 @@ language given by a simple context-free tree grammar. An algebraic
+ condition, the local-group property of the observer's one-hole
+ transformations, characterizes when polynomial bounds survive
+ the addition of new names for existing operations without
+-changing those transformations. At rank zero, a weaker condition on
+-syntax-labelled mergeable cycles suffices for polynomial evidence.
+-The local-group condition also gives
+-an exact bound without adding symbols in the monadic case with
++changing those transformations. The local-group condition also gives
++an exact boundary without adding symbols in the monadic case with
+ two observer states, one binary symbol and one leaf. In the
+ negative cases of this minimal branching classification, every
+ adequate sample contains a tree that is exponentially large even
+@@ -72,10 +70,9 @@ new unary symbols and one leaf, with no change of carrier.
+ signature for two-state observers with one binary symbol and one
+ leaf, for monadic grammars. A binary-spine coding lemma separates
+ the parser argument from the checks specific to the observer.
+-\item We obtain a syntax-sensitive pair-graph criterion and a
+-rank-zero polynomial bound beyond local groups. We also give a
+-polynomial implementation of reconstruction and text updates
+-on expanded input at fixed bounds.
++\item We give polynomial-time reconstruction and text updates on
++expanded input at fixed parameter and rule-arity bounds
++(Proposition~\ref{prop:poly-updates}).
+ \end{enumerate}
+ 
+ For the statement below, the \emph{positive translation semigroup}
+@@ -110,13 +107,6 @@ bounded maximum operation cost and ordinary thickness $O(n)$
+ for which characteristic samples and semantic locking sequences
+ must include a tree with $\Omega(2^n)$ nodes, even as a subtree
+ DAG (Theorem~\ref{thm:minimal-boundary}).
+-\item \textbf{Rank zero beyond local groups.} If no strongly
+-connected component of mergeable distinct pairs branches internally
+-when edges distinguish actual frame syntax, rank-zero evidence
+-is polynomial on the original signature. This sufficient
+-condition can hold even when $S\notin\LG$
+-(Proposition~\ref{prop:syntax-pairs} and Theorem~\ref{thm:unbranched-zero}).
+-
+ \end{enumerate}
+ \end{maintheorem}
+ 
+@@ -819,57 +809,6 @@ the claimed graph bound. From a full operation table the basic
+ maps are obtained by fixing all but one entry of the input tuple;
+ the extraction is polynomial in the size of the explicit tables.
+ \end{proof}
+-\begin{proposition}[Syntax-labelled pair graph]\label{prop:syntax-pairs}
+-A \emph{frame} is a terminal with one designated hole child and a
+-specific ground tree in each other child. In the pair graph of
+-Proposition~\ref{prop:pair-graph}, label each edge by its frame,
+-counting distinct frames with the same action separately. The following
+-are equivalent:
+-\begin{enumerate}[label=(\alph*),leftmargin=*]
+-\item For some idempotent $e\in S$ with $eSe$ not a group, there are
+-two noncommuting positive one-hole contexts inducing $e$.
+-\item Some strongly connected component of mergeable off-diagonal
+-pairs has a vertex with two distinct outgoing internal frame edges.
+-\end{enumerate}
+-We call an observer \emph{unbranched on mergeable cycles} when (b)
+-fails. This is decidable in polynomial time on explicit operation tables.
+-\end{proposition}
+-\begin{proof}
+-Each positive context is a nonempty word of frames. The pair graph
+-reads these words in application order, from the hole outwards;
+-reversal preserves commutation. For (a), $e(A)$ has size greater than
+-$\rho$ by the proof of Proposition~\ref{prop:pair-graph}. Hence it
+-contains a mergeable distinct pair. The two frame words give
+-noncommuting loops at that pair. If (b) fails, each cyclic component
+-of mergeable pairs is a single frame-labelled directed cycle, so all
+-loops based at any one vertex are powers of its return word,
+-a contradiction.
+-
+-For the converse, close the two edges in (b) by return paths.
+-The loop words $U,V$ start with different frames. Raise them to
+-powers of equal frame length; they still differ in their first frames.
+-Choose a minimum-image idempotent $e$ in the semigroup generated by
+-their maps: a positive idempotent power of any minimum-image element
+-has this image size. All maps of this semigroup fix the loop's pair
+-$(x,y)$. Let $E$ realize $e$. The maps of $EUE,EVE$ restrict to
+-permutations of $e(A)$ by minimality of the image size in this
+-subsemigroup. Their common positive power, chosen to kill both
+-permutations, induces $e$ on $A$. The resulting frame words are
+-distinct of equal length (cancel their equal outer $E$ words),
+-so cannot commute. A merging map $r$ for $(x,y)$ makes $ere$
+-noninvertible on $e(A)$, proving (a).
+-
+-To decide (b), for each tuple of sibling states one needs only the
+-number of its syntax realizations capped at two. Compute each ground
+-fibre count capped at two by bottom-up iteration from zero, applying
+-the operation tables, adding over root symbols and child-state
+-tuples and multiplying child counts. The $i$th iterate counts trees
+-of height less than $i$ with truncation, and the increasing vector
+-has at most $2|A|$ strict changes. Use one or two parallel edges
+-per frame profile according to its capped realization count;
+-this preserves both reachability and detection of branching.
+-\end{proof}
+-
+ Let $\ell_0$ be the maximum of one and the number of distinct
+ mergeable ordered pairs.
+ \begin{lemma}[Long products]\label{lem:long-products}
+@@ -1220,98 +1159,6 @@ Consequently regular-tree bounds are also meaningful in the
+ rank-zero setting. The lower bounds below originate in the author's earlier
+ unpublished regular-tree work; we give the complete argument here.
+ 
+-\subsection{A rank-zero upper bound beyond local groups}
+-
+-\begin{theorem}[Unbranched mergeable cycles]\label{thm:unbranched-zero}
+-Fix an onto finite observer unbranched on mergeable cycles and a
+-positive rule-arity bound $b$. At parameter bound zero, typed
+-thickness is polynomial in the number of nonterminals, ordinary
+-thickness and maximum template cost. Thus the reconstruction
+-operator has polynomial-size characteristic samples, and a text
+-learner has polynomial-size semantic locking sequences, on the
+-canonically substitutable rank-zero class. These are bounds on
+-expanded size.
+-\end{theorem}
+-\begin{proof}
+-Only constants and identity steps are possible if $S$ is empty.
+-Otherwise let $B$ be the largest size of a ground tree that is its
+-state's unique realizer (zero if there is none). A frame with a
+-sibling larger than $B$ has a syntactically different equal-action
+-frame, obtained by replacing that sibling with another realizer.
+-By Proposition~\ref{prop:syntax-pairs} such an edge cannot be internal
+-to a mergeable off-diagonal component.
+-
+-A path product with at least $\ell_0$ such frames has image size
+-$\rho$. Otherwise two distinct points of its image are merged by
+-a minimum-image map. Trace preimages of those points through the
+-path in application order. All intermediate pairs are distinct and
+-mergeable; each of the distinguished frames crosses an SCC boundary.
+-The condensation on at most $\ell_0$ vertices permits at most
+-$\ell_0-1$ such crossings. Also no pair in a minimum-size image can
+-merge, by minimality of $\rho$.
+-
+-Let $J=\rho!$ and $H=\ell_0+(\ell_0+1)J$. Suppose a path has at least
+-$H$ of these frames, each with one prescribed alternative that changes
+-only that frame. Choose $J$ positions leaving at least $\ell_0$
+-unchanged distinguished frames in each of the $J+1$ intervening
+-blocks (including both ends). Write the product as
+-$W_0 F_1 W_1\cdots F_J W_J$ in composition order. Each $W_i$ has
+-minimum image size. For either choice at $F_i$, $W_{i-1}F_i$
+-bijects $W_i(A)$ with $W_{i-1}(A)$ since pairs within $W_i(A)$
+-cannot merge. Identify these images with a common $\rho$-element set
+-and write $a_i,b_i$ for the two permutations (baseline first).
+-Put $Q_i=a_1\cdots a_i$, $Q_0=1$. Among the $J+1$ prefix products
+-of $Q_{i-1}b_i Q_i^{-1}$, including the empty prefix, two agree.
+-Switch the nonempty consecutive interval between them. In the
+-normalized product the switched interval is the identity and every
+-other factor is the identity. Undoing the normalization shows that
+-the full map on $A$ is unchanged.
+-
+-For any realized nonterminal/type choose a derivation minimizing
+-tree size and then derivation node count. No path repeats a typed
+-nonterminal, because replacing the earlier subderivation by the
+-later one preserves type and cannot increase size. Let $N$ be the
+-nonterminal set, $C$ maximum cost, $\theta$ ordinary thickness,
+-$\mu=|N||A|$, $T=\max(B,\theta)$ and
+-$\Delta=\max(2,\max_{f\in\Gamma}\operatorname{arity}(f))$.
+-Big derivation nodes (yield size greater than $T$) are ancestor-closed.
+-An antichain of big nodes can be expanded into separate marked leaves
+-of one terminal pattern, since all operands have rank zero and each
+-is used once. If there are more than $L=\Delta^{H-1}$ marks, their
+-spanning tree has a root-to-mark path with at least $H$ branching
+-vertices. Indeed a tree of branching depth at most $H-1$, after
+-suppressing unary paths, has at most $L$ leaves. At each branch on
+-the path select a marked subtree in an off-path child. The children
+-are disjoint, each has size greater than $B$, and replacing any
+-selected mark by a shortest ordinary yield of its nonterminal
+-changes just its corresponding frame. The switch argument preserves
+-the root type while strictly decreasing size, a contradiction.
+-
+-Thus the big subtree has at most $L$ leaves, at most $L\mu$ nodes,
+-and at most $(b-1)L\mu+1$ attached maximal small subderivations.
+-The yield size is at most
+-\[
+-T+L\mu\bigl(C+(b-1)T\bigr).
+-\]
+-This also covers a small root. All observer constants are fixed.
+-Theorem~\ref{thm:charsample} and Proposition~\ref{prop:text-learner}
+-then give the evidence bounds.
+-\end{proof}
+-For example, take a unary identity, a unary constant-zero reset,
+-and a leaf of value one on two states. The identity frame alone
+-returns the mergeable off-diagonal pairs; the reset leaves the
+-off-diagonal graph. Thus the theorem applies even though the
+-positive translation semigroup is not a local group.
+-
+-The condition is sufficient but not necessary: a binary XOR observer with a value-one leaf and a unary constant-zero reset has distinct parallel identity frames on a mergeable cycle, yet all its operations are affine and Corollary~\ref{cor:rtg-affine} gives polynomial RTG evidence.
+-
+-The theorem does not control rank-one composition on a physical
+-spine. Even on a unary signature with one identity letter and one
+-reset, a rule can compose two context operands, each of which
+-generates a long pure identity context. A short typed yield is then
+-not guaranteed, and this alone says nothing about a short
+-distributionally equivalent representative.
+-
+ \subsection{Reversibility and lower bounds}
+ 
+ Deterministic reset-free tree automata underlie the following
+@@ -2280,8 +2127,7 @@ semigroup-preserving extensions and, without extensions,
+ on the minimal two-state branching signature at parameter
+ bound one. For negated projection the same observer gives
+ polynomial evidence for regular tree grammars but forces
+-exponential evidence for monadic grammars. At rank zero the syntax-labelled condition extends the polynomial
+-upper bound beyond local groups. Polynomial updates on expanded
++exponential evidence for monadic grammars. Polynomial updates on expanded
+ input do not imply small evidence or efficient learning from compressed
+ input. The general fixed-signature boundary at rank one, the
+ higher-parameter lower bounds, and learning compact hypotheses from
+@@ -2302,13 +2148,6 @@ the phase maps and finite height predicates independently
+ of the level. These checks supplement the parser and cut
+ proofs; they do not replace them.
+ 
+-The \href{https://github.com/growupkuriyama-hub/Papers/tree/c205a04a28e879894203358454b3fb209ec4190b/11_sigma-grammar-quantitative-learning/research/ic-restructure}{syntax-labelled census and proof notes}
+-give an independent check of Proposition~\ref{prop:syntax-pairs}
+-on small operation tables and additional bounded transport tests.
+-Failures of a particular transport code do not disprove an
+-existential lower bound. The proof notes also record further
+-fixed-signature lower-bound slices.
+-
+ \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+ During the preparation and revision of this manuscript, the author used
+ OpenAI's ChatGPT and Anthropic's Claude to assist with language editing,

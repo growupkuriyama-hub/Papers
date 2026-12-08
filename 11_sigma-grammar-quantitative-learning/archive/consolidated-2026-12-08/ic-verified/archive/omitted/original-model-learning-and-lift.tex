@@ -1,0 +1,238 @@
+\section{Sized signatures, grammars and typings}\label{sec:model}
+
+\begin{definition}[Signature {\cite[Section~2]{Yoshinaka2015}}]
+\label{def:signature}
+A \emph{signature} $\Sigma=(\Omega,F,o_*)$ consists of a finite set
+$\Omega$ of \emph{sorts}, for each sort $o$ a set $\Obj_o$ of
+\emph{objects} with a finite encoding, a (possibly infinite) set $F$ of
+\emph{operation symbols}, each with a \emph{profile}
+$f:o_1\times\dots\times o_k\to o_0$ of \emph{rank} $\rk(f)=k\le r_\Sigma$ and
+a total computable map $f:\Obj_{o_1}\times\dots\times\Obj_{o_k}\to\Obj_{o_0}$,
+and a distinguished \emph{observed sort} $o_*$.
+\end{definition}
+
+Yoshinaka's sorts are subsets of one universe of objects; we use
+disjoint carriers, which amounts to tagging every object with its sort.
+We write $\Obj$ for the family $(\Obj_o)_{o\in\Omega}$.
+
+\begin{definition}[Grammars]\label{def:grammar}
+A \emph{$\Sigma$-grammar} $G=(N,\sigma,R,I)$ has a finite set $N$ of
+nonterminals with sorts $\sigma(X)\in\Omega$, a finite set $R$ of
+\emph{rules} $X\leftarrow f(Y_1,\dots,Y_k)$, where $f$ has profile
+$\sigma(Y_1)\times\dots\times\sigma(Y_k)\to\sigma(X)$, and a set
+$I\subseteq N$ of initial nonterminals of sort $o_*$.  A
+\emph{derivation} from $X$ is a finite tree whose nodes are labelled by
+rules, whose root rule has left-hand side $X$, and in which the $j$-th
+child of a node labelled $X'\leftarrow f(Y_1,\dots,Y_k)$ is labelled by
+a rule with left-hand side $Y_j$.  Its \emph{value} is computed bottom
+up by the operations.  $L_G(X)\subseteq\Obj_{\sigma(X)}$ is the set of
+values of derivations from $X$, and $L(G)=\bigcup_{X\in I}L_G(X)$.
+\end{definition}
+
+A nonterminal is \emph{productive} if $L_G(X)\ne\emptyset$.  Throughout,
+grammars have only productive nonterminals; for statements about
+learning they are also reachable from $I$.  We write $m=|N|$,
+$r=r(G)$ for the largest rank of a rule of $G$, and assume $r\ge1$
+unless stated otherwise (if $r=0$ every nonterminal derives a finite
+set of constants).
+
+\begin{definition}[Additive size]\label{def:size}
+A \emph{size} on $\Sigma$ is a family of maps
+$\size{\cdot}:\Obj_o\to\nat$.  It is \emph{additive} if every
+$f\in F$ has a \emph{cost} $c_f\in\nat$ with
+\[
+ \size{f(x_1,\dots,x_k)}=c_f+\size{x_1}+\dots+\size{x_k}
+ \qquad\text{for all arguments.}
+\]
+For a grammar $G$ let $C=C(G)=\max\{c_f: X\leftarrow f(\vec Y)\in R\}$.
+\end{definition}
+
+Costs may be zero: unit rules $X\leftarrow\mathrm{id}(Y)$, the
+concatenation of two strings without terminals, and the operation
+returning the empty string all have cost zero.  We do not identify the
+sum of costs with the number of nodes of a derivation.
+
+\begin{lemma}\label{lem:additive}
+If the size is additive, the value $x$ of a derivation $d$ satisfies
+$\size x=\sum_{v}c_{f_v}$, the sum over the nodes $v$ of $d$ of the cost
+of the operation at $v$.  In particular the value at a node is at least
+as large as the value at any of its descendants.
+\end{lemma}
+\begin{proof}
+Induction on $d$.
+\end{proof}
+
+\begin{definition}[Typings]\label{def:typing}
+A \emph{type algebra} for $\Sigma$ is a family $\B=(B_o)_{o\in\Omega}$ of
+finite sets together with, for each $f\in F$ of profile
+$o_1\times\dots\times o_k\to o_0$, a map
+$f^\B:B_{o_1}\times\dots\times B_{o_k}\to B_{o_0}$.  A \emph{typing} is a
+family $h=(h_o:\Obj_o\to B_o)_o$ of computable maps that is a
+homomorphism:
+$h(f(x_1,\dots,x_k))=f^\B(h(x_1),\dots,h(x_k))$.
+\end{definition}
+
+Because the carriers are finite and ranks are bounded, the set
+$F^\B=\{f^\B:f\in F\}$ is finite even when $F$ is infinite; we assume
+that $f\mapsto f^\B$ is computable and that $F^\B$ is given by tables.
+The typing is a function of the \emph{object}.  A quantity computed
+along derivations that is not determined by the value, such as the
+parity of the number of rule applications in a context-free
+derivation, is not a typing in this sense.
+
+\begin{definition}[Thicknesses]\label{def:thick}
+Let $G$ be a $\Sigma$-grammar and $h$ a typing.  The \emph{thickness} is
+$\theta(G)=\max_{X\in N}\min\{\size x:x\in L_G(X)\}$.  A pair $(X,p)$
+with $p\in B_{\sigma(X)}$ is \emph{realized} if $p\in h(L_G(X))$; let
+$\mu=\mu(G,h)$ be the number of realized pairs and
+\[
+ \tau(G,h)=\max_{(X,p)\text{ realized}}\ \min\{\size x:x\in L_G(X),\ h(x)=p\}
+\]
+the \emph{typed thickness}.  Clearly $\theta\le\tau$ and
+$\mu\le\sum_{X}\size{B_{\sigma(X)}}$.
+\end{definition}
+
+If $h'$ refines $h$, that is $h=\pi\circ h'$ for maps
+$\pi_o:B'_o\to B_o$, then $\tau(G,h)\le\tau(G,h')$: the least object
+of a realized $h$-pair is the least among the least objects of the
+$h'$-pairs above it.
+
+\begin{example}[Standard signatures]\label{ex:signatures}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Trees.} For a ranked alphabet $\Gamma$ let
+$\Sigma_\Gamma$ have one sort $T_\Gamma$ (ground trees), the symbols of
+$\Gamma$ as operations, and size the number of nodes; all costs are
+$1$.  $\Sigma_\Gamma$-grammars are regular tree grammars without unit
+rules.  A typing is a finite $\Gamma$-algebra with its evaluation map,
+an \emph{observer} in the terminology of \cite{KuriyamaTrees}.
+\item \emph{Strings} \cite[Example~2]{Yoshinaka2015}.  $\Sigma_{\mathrm{cfg}}$
+has the sort $\Delta^*$ and, for every $k\le r_\Sigma$ and $u_0,\dots,u_k\in\Delta^*$,
+the operation $(v_1,\dots,v_k)\mapsto u_0v_1u_1\cdots v_ku_k$ of cost
+$\size{u_0\cdots u_k}$, with size the length.  These grammars are
+context-free grammars (with the empty word, written $\eps$, and unit
+rules allowed).
+Every monoid morphism $\varphi:\Delta^*\to Q$ into a finite monoid is a
+typing.
+\item \emph{Tuples} \cite[Example~3]{Yoshinaka2015}.  For $f\ge1$,
+$\Sigma^{f}_{\mathrm{mcfg}}$ has sorts $1,\dots,f$ with
+$\Obj_d=(\Delta^*)^d$, observed sort $1$, and as operations all
+\emph{linear non-deleting templates}: tuples of words over $\Delta$ and
+variables $\xi_j^\kappa$ in which every variable occurs exactly once.
+The cost is the number of terminal occurrences and the size of a tuple
+is the sum of the lengths of its components; non-deletion makes it
+additive.  Every monoid morphism $\varphi$ induces the componentwise
+typing $\varphi^{(d)}(w_1,\dots,w_d)=(\varphi(w_1),\dots,\varphi(w_d))$.
+\item \emph{Tree contexts.} See Section~\ref{sec:cftg}.
+\end{enumerate}
+Copying operations (a variable used twice), deleting operations and
+partial operations are excluded by additivity or totality; we return
+to them in Section~\ref{sec:limits}.
+\end{example}
+
+\section{Shortening typed representatives}\label{sec:shorten}
+
+Fix an additively sized signature $\Sigma$, a typing $h$ into $\B$, and a
+grammar $G$.
+
+\subsection{Switch configurations}
+
+A \emph{linear polynomial} of $\B$ is a term built from the operations
+$F^\B$, constants from the sets $B_o$, and sorted variables
+$z_1,\dots,z_s$, each occurring exactly once; it induces a map
+$\pi:B_{o_1}\times\dots\times B_{o_s}\to B_{o_0}$.  If a derivation is
+cut at $s$ pairwise incomparable nodes $v_1,\dots,v_s$, the type of
+the root value is $\pi(h(x_{v_1}),\dots,h(x_{v_s}))$ for the linear
+polynomial $\pi$ obtained by replacing the remaining subderivations by
+the types of their values (they are constants), because $h$ is a
+homomorphism.  Let
+\[
+ B^+_o=\{h(f(x_1,\dots,x_k)):f\in F,\ \rk(f)\ge1,\ f\text{ of result sort }o\}
+\]
+be the types of objects of sort $o$ produced by operations of positive
+rank (\emph{compound types}).
+
+\begin{definition}[Cancellation number]\label{def:kappa}
+A \emph{switch configuration} is a linear polynomial $\pi$ with $s\ge1$
+variables of sorts $o_1,\dots,o_s$ together with pairs
+$(p_i,p'_i)\in B^+_{o_i}\times B^+_{o_i}$.  For $U\subseteq\{1,\dots,s\}$ let
+$\pi_U$ be the value of $\pi$ with $p'_i$ at the variables $i\in U$ and
+$p_i$ elsewhere.  The configuration is \emph{fully sensitive} if
+$\pi_U\ne\pi_\emptyset$ for every nonempty $U$.  The \emph{cancellation
+number} $\kappa(h)\in\nat\cup\{\infty\}$ is $1$ plus the supremum of the
+numbers of variables of fully sensitive configurations ($1$ if there
+are none).
+\end{definition}
+
+If a configuration is fully sensitive, then so is its restriction to
+any subterm containing variables: a nonempty set of switches below a
+node that leaves the value of that node unchanged leaves the root
+value unchanged.  For $\Sigma_\Gamma$ this is the definition of
+\cite[Section~3.3]{KuriyamaTrees}, where compound types are the
+values of trees with at least two nodes.
+
+\subsection{The shortening theorem}
+
+\begin{theorem}[Shortening]\label{thm:shorten}
+Let the size be additive, let $\kappa=\kappa(h)<\infty$, and let $G$
+have rank $r\ge1$, largest cost $C$ and thickness $\theta$.  Put
+$T=C+r\theta$.  Then
+\[
+ \tau(G,h)\le T+(\kappa-1)\,\mu(G,h)\,\bigl(C+(r-1)T\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a realized pair $(X,p)$.  Among all derivations from $X$ whose value
+has type $p$ choose one, $d$, that minimizes first the size of its value
+$x$ and then its number of nodes.  For a node $v$ of $d$ write $x_v$ for
+the value of the subderivation at $v$, $N(v)$ for the left-hand side of
+its rule and $f_v$ for its operation; the pair $(N(v),h(x_v))$ is
+realized.  By Lemma~\ref{lem:additive}, $\size{x_v}$ is the sum of the
+costs in the subderivation at $v$.
+
+\emph{Paths.} Suppose a node $u$ has a proper descendant $v$ with
+$(N(u),h(x_u))=(N(v),h(x_v))$.  Replacing the subderivation at $u$ by
+the one at $v$ yields a derivation from $X$.  The type of its value is
+$p$, since the type of the root depends only on the type at $u$ and on
+the rest of the derivation.  Its size is
+$\size x-\size{x_u}+\size{x_v}\le\size x$, and it has fewer nodes.  This
+contradicts the choice of $d$.  So every root-to-leaf path of $d$ has at
+most $\mu$ nodes.
+
+\emph{Big nodes.} Call $v$ \emph{big} if $\size{x_v}>T$, and let $\mathcal V$ be
+the set of big nodes.  By Lemma~\ref{lem:additive} ancestors of big
+nodes are big.  A node whose rule has rank $0$ has value of size at
+most $C\le T$, so big nodes have operations of positive rank and their
+types are compound.
+
+\emph{Antichains.} Let $U$ be a set of pairwise incomparable big nodes
+with $\size U\ge\kappa$.  For $v\in U$ with rule
+$N(v)\leftarrow f_v(Y_1,\dots,Y_k)$, $k\ge1$, let $w_v=f_v(m_1,\dots,m_k)$ where
+$m_j$ is a least object of $L_G(Y_j)$.  Then $w_v\in L_G(N(v))$,
+$\size{w_v}\le C+k\theta\le T<\size{x_v}$, and $h(w_v)$ is compound.  If
+$h(w_v)=h(x_v)$ for some $v\in U$, replacing the subderivation at $v$ by
+a derivation of $w_v$ gives a derivation from $X$ of type $p$ and smaller
+size, a contradiction.  Otherwise the linear polynomial obtained by
+cutting $d$ at $U$, with $p_v=h(x_v)$ and $p'_v=h(w_v)$, is a switch
+configuration with at least $\kappa$ variables.  It is not fully
+sensitive, so some nonempty $U'\subseteq U$ satisfies
+$\pi_{U'}=\pi_\emptyset=p$.  Replacing the subderivations at all $v\in U'$
+by derivations of the $w_v$ gives a derivation from $X$ of type $p$ whose
+value has size $\size x-\sum_{v\in U'}(\size{x_v}-\size{w_v})<\size x$,
+a contradiction.  Hence every antichain of big nodes has fewer than
+$\kappa$ elements.
+
+\emph{Counting.} If the root is not big then $\size x\le T$.  Otherwise
+$\mathcal V$ is a subtree containing the root; its leaves form an antichain,
+so there are at most $\kappa-1$ of them, and every node of $\mathcal V$ lies on
+a path from the root to a leaf of $\mathcal V$, which has at most $\mu$ nodes.
+Hence $\size{\mathcal V}\le(\kappa-1)\mu$.  The nodes of $d$ outside $\mathcal V$ whose
+parent is in $\mathcal V$ number at most
+$\sum_{v\in\mathcal V}\rk(f_v)-(\size{\mathcal V}-1)\le(r-1)\size{\mathcal V}+1$, and each roots a
+subderivation of value size at most $T$.  By Lemma~\ref{lem:additive},
+\[
+ \size x\le C\size{\mathcal V}+\bigl((r-1)\size{\mathcal V}+1\bigr)T
+ =T+\size{\mathcal V}\bigl(C+(r-1)T\bigr).\qedhere
+\]
+\end{proof}
+
