@@ -51,3 +51,6 @@ import P11.DecompositionBudget
 import P11.LegalGrammarChart
 import P11.LiftMinimal
 import P11.CanonicalTreeEval
+import P11.InstantiateCompose
+import P11.FreezeOperands
+import P11.FreezeProfile

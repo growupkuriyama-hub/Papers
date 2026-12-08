@@ -143,3 +143,7 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.terminal_lift_minimal
 #print axioms P11.GroundTrees.MarkerDecoder.terminal_lift_factor
 #print axioms P11.GroundTrees.MarkerDecoder.terminal_lift_thickness
+#print axioms P11.GroundTrees.MarkerDecoder.instantiate_fusion
+#print axioms P11.GroundTrees.MarkerDecoder.composeFill_assoc
+#print axioms P11.GroundTrees.MarkerDecoder.frozen_same_on_all_successes
+#print axioms P11.GroundTrees.MarkerDecoder.paste_preserves_profile

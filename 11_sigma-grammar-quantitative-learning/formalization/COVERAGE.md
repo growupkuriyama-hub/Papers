@@ -257,3 +257,23 @@ typed-thickness inequality, with existence of caps for finite sorts,
 nonterminals and type sets. The smoke test fills two rank-two trees
 with differently ordered holes and verifies that their term functions
 are distinguished by one input assignment.
+
+### One-hole flattening: local symbolic specialization
+
+`InstantiateCompose` proves fusion for the entire partial substitution
+evaluator, including missing parameters, and associativity of the
+substitution environments. `FreezeOperands` computes a symbolic source
+expression by expanding fixed operands while leaving other calls intact.
+The proven specialization is uniform: the same frozen expression
+returns the same result under every extending environment in which the
+original evaluates successfully. `FreezeProfile` verifies that pasting
+a rank-correct linear nondeleting operand preserves every unresolved
+call and external parameter exactly once (up to order). It uses
+numbered parameters, not their physical order.
+
+A rank-two test freezes a swapping operand around a still-symbolic call
+and checks the resulting single syntax on two valuations. This is a
+local step toward the full inductive flattening of sorted one-hole
+terms. Closing Proposition 4.2 still requires composition along
+arbitrary term-context paths, appropriate profile and legality
+invariants, and an end-to-end cost proof.
