@@ -167,3 +167,6 @@ import P11
 #print axioms P11.GroundTrees.RankZeroDAG.trace_program
 #print axioms P11.GroundTrees.RankZeroDAG.characteristic_dag_original
 #print axioms P11.GroundTrees.RankZeroDAG.locking_dag_original
+#print axioms P11.Grammar.eraseRule_injective
+#print axioms P11.Grammar.ready_nonterm_card_le
+#print axioms P11.Grammar.ready_rule_card_le

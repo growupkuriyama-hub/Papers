@@ -175,6 +175,11 @@ or custom axioms are introduced.
   graft and cover interfaces it checks both the characteristic-sample
   and locking-sequence bounds of Proposition 6.2, in terms of the exact
   cardinalities of that refinement.
-- Next: prove the auxiliary cardinality estimates for the typed refinement
-  in terms of the original grammar and observer. The context-sharing
-  result in Proposition 6.3 requires a separate many-sorted bridge.
+- `P11/LiftCardinality.lean` proves both size estimates used by
+  Proposition 6.2: at most `|N| * |A|` ready nonterminals, and at most
+  `|R| * |A|^b` ready rules. The rule estimate first counts type tuples
+  for each input rule, then proves that each pruning step cannot increase
+  the number of rules.
+- Next: extend the productivity/trace line-count argument to many-sorted
+  programs for Proposition 6.3. Unlike Proposition 6.2, that result
+  counts template instructions rather than distinct ground subtrees.
