@@ -31,7 +31,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Proposition 5.1 | `prop:unary-equivalence` | NOT CHECKED |
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
-| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — common roots and the comparable-idempotent step; no full classification yet |
+| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — common powers, comparable idempotents, rectangular-group extension, nilpotent-quotient prefix bound and group-prefix splice |
 | Lemma 7.2 | `lem:fibre-sentinels` | NOT CHECKED |
 | Corollary 7.3 | `cor:fibre-isolated` | NOT CHECKED |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
@@ -50,7 +50,21 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   (f) is commutative and (fe=f) for an idempotent (e), then (f=e).
   The proof cancels literal words only. It does not cancel in the target
   semigroup or assume that it has a unit.
-- Next: prove the group-prefix splice used in §7.2, then connect it to
-  grammar derivations and the transducer cells. Independently the
-  finite-semigroup nilpotency reduction and the rectangular-group coordinate
-  homomorphism in Theorem 7.1 remain open in the formal package.
+- `P11.FixedTyping.RectangularIdeal.existsUnique_extend`: the group
+  coordinate extends uniquely from any nonempty two-sided rectangular-group
+  ideal to a semigroup homomorphism. The proof uses a single sandwich anchor
+  and gives the coordinate-extending map used in the algebraic reduction.
+- `P11.FixedTyping.prod_eq_zero_of_long_nilpotent`: in a finite monoid with
+  zero, the nonempty-prefix collision bounds the length of nonzero products
+  from a multiplicatively closed family of elements with a zero power.
+  The construction of the local quotient and the reduction of interleaved
+  factors to quotient blocks are not yet formalized.
+- `P11.FixedTyping.exists_prefixSplice_preserving_product`: for a finite
+  group, sufficiently many aligned original/alternative multipliers guarantee
+  a nonempty replacement interval preserving the overall product. The group
+  need not be abelian. This is the algebraic replacement step of §7.2,
+  not yet its marked grammar or transducer correctness argument.
+- Next: construct the local quotient and prove the threshold for interleaved
+  factors, or connect the splice to the marked grammar product of §7.2.
+  Theorem 7.1 is still partial. The native lower bound, representative
+  length theorem, and full expanded-time bound are not claimed.
