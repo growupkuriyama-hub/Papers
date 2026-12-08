@@ -1,20 +1,13 @@
-# 論文11 日本語版
+# 論文11 日本語版：固定有限型付けのもとでの正例証拠
 
-**単純木文法における正例証拠の複雑性：局所群と固定シグネチャ**
+[日本語 PDF（26頁）](main_JP.pdf)・[英語 PDF（28頁）](../main.pdf)・[英語 TeX](../main.tex)。
+日本語版は著者確認用で、定理・ラベル・表示数式・文献の対応を確認している。
 
-- [日本語 PDF](main_JP.pdf)・[日本語 TeX](main_JP.tex)
-- [底本の英語 TeX](../main.tex)・[英語 PDF](../main.pdf)
-- 底本の英語 TeX の Git blob: `fcb302e8ac41732beef013e92e1d5e41bf18f853`。TCS 向けの著者確認稿。日英 PDF はこの底本に合わせて再生成した。
+このフォルダで `latexmk -xelatex main_JP.tex` を実行する。
+ソースは `main_JP.tex` と `sections/` の各入力ファイル。構造の確認は論文11のフォルダで
+`python3 -IWerror japanese/check_alignment.py` を実行する。検査は英語本体と分割された証明ファイルのハッシュも固定する。
 
-要旨から結論までの全9節と付録A・Bを翻訳し、全定理・補題等の主張と本文の証明、例、注意、符号化の図、役割の表、再現性の記載、AI利用の宣言を収録しています。参考文献は書誌情報を原綴りで掲載しました。節・定理等・図表・文献の番号は英語版と同じです。ページ番号は組版により異なります。著者確認前の作業稿で、投稿は行っていません。
-
-## ビルドと対応検査
-
-TeX Live（XeLaTeX、latexmk、fontspec）と Noto Serif CJK JP の Regular／Bold を用意し、このディレクトリで次を実行します。
-
-```sh
-latexmk -xelatex -interaction=nonstopmode -halt-on-error main_JP.tex
-python3 check_alignment.py
-```
-
-対応検査は底本 TeX の一致、定理環境の順序、ラベル、引用キー、再現性リンク、数式ブロックの一致を確認します。式中の説明文の翻訳は正規化して比較します。翻訳の意味の一致を自動検査だけで保証するものではありません。
+[範囲の検証](../research/typing-classification-2026-12-08/VERIFICATION.md)・
+[改稿報告](../research/typing-classification-2026-12-08/REPORT.md)・
+[変更前の英日原稿](../archive/pre-typing-classification-2026-12-08/)。
+投稿は行っていない。
