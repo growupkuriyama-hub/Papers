@@ -2,8 +2,8 @@
 
 Base main: 27108d3bd8b8684f23638d891b38546669b58ba8 (PR #282). Research only.
 
-## Checkpoint 1
+## Checkpoint 2
 
-- DRAFT: a monochromatic dyadic-frontier method rules out exponentially short literal exits in finite unrestricted doubling grammars, even when the nine-element benchmark realizes all reset pairs. The proposed proof uses all same-type exits as additive codes, a short fixed dyadic suffix, and a splicing record that also stores the number of complete codes.
-- OPEN: how to obtain such a frontier from a general pure derivation. Neutral two-sentinel padding cannot be used blindly when the middle short alternative has a different group residue.
-- Next: prove the dyadic result, probe infinite doubling via finite periods, and search for a general packing lemma or a counterexample grammar.
+- PROVED: bounded-lag pure recurrences (including arbitrary mixed-radix doubling and Fibonacci branching) have polynomial unit representatives for any fixed finite monoid typing. The proof handles finite and infinite targets and does not require factorability of used sandwich entries. An extra count in the splicing record preserves the raw group type.
+- Applies to the concrete nonrectangular 9-element monoid with all reset transitions, under the stated grammar structure. Does not settle unrestricted grammars.
+- Next: stress-test packing and the period cut, find an explicit all-four-pairs target outside previous conditional conditions, and investigate what would yield analogous frontiers for a general CFG.
