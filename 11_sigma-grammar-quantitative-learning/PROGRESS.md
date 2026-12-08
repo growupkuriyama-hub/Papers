@@ -1,6 +1,12 @@
 # PROGRESS
 
-## Current TCS candidate · 2026-12-08
+## Current TCS candidate · 2026-12-08 (rank-zero sharing)
+
+- **English 35 pages; Japanese 33 pages**, Appendices A and B included.
+- New Proposition 6.2: at parameter bound zero, characteristic samples and locks have polynomial subtree-DAG size for every observer. Corollary 6.3: after the alias extension, every non-LG observer separates regular and monadic classes in the DAG measure. The tag-spacing lemma is folded into Lemma 7.4(ii); negated projection is Thm. 7.5 and the minimal branching classification is Thm. 7.6.
+- [Report and finite regression](research/rank-zero-dag-2026-12-08/REPORT.md); [exact 34/32-page predecessor](archive/pre-dag-2026-12-08/). Author review and AI declaration approval are pending; no submission.
+
+## Historical sharpening checkpoint · 2026-12-08
 
 - **English 34 pages; Japanese 32 pages**, Appendices A and B included.
 - New cancellation-free evidence ceiling (Prop. 3.8), abelian affine RTG upper bound (Cor. 6.1), and sharper local-group constants. Negated projection is Thm. 7.6; the minimal branching classification is Thm. 7.7; the extension lower bound is Thm. 5.3.

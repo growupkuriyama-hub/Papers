@@ -53,8 +53,11 @@ For onto two-state affine observers with nonempty translation
 semigroup, these are exactly the polynomial cases. We also give an exact classification on the
 two-state signature with one binary terminal and one leaf.
 The negative cases on these original signatures force a tree
-with exponentially many distinct subtrees. Negated projection
-separates regular and monadic grammars for the same observer.
+with exponentially many distinct subtrees. Under sharing of
+identical subtrees, regular tree grammars have polynomial evidence
+for every fixed observer, so every non-local-group observer separates
+regular and monadic grammars after the alias extension; for negated
+projection the regular bound holds even in expanded size.
 \end{abstract}
 \noindent\textbf{Keywords:}
 Grammatical inference; context-free tree grammars; substitutability;
@@ -77,6 +80,10 @@ does not by itself give an evidence lower bound at small thickness.
 \item Negated projection illustrates the monadic affine lower bound
 (Theorem~\ref{thm:affine-lower}); its affine rank-zero upper bound
 gives the regular--monadic separation (Corollary~\ref{cor:rtg-monadic}).
+Under subtree sharing, rank-zero evidence is polynomial for every
+observer (Proposition~\ref{prop:rank-zero-dag}), so every non-local-group
+observer gives such a separation in that measure
+(Corollary~\ref{cor:dag-separation}).
 Reconstruction and text updates are polynomial in expanded input at
 fixed parameter and rule-arity bounds (Proposition~\ref{prop:poly-updates}).
 \end{enumerate}
@@ -1192,6 +1199,72 @@ Apply Theorems~\ref{thm:shorten} and~\ref{thm:charsample} and
 Proposition~\ref{prop:text-learner}.
 \end{proof}
 
+Under sharing of identical subtrees, no condition on the observer
+is needed at parameter bound zero.
+
+\begin{proposition}[Rank-zero evidence under sharing]\label{prop:rank-zero-dag}
+Fix an onto finite tree observer and $b\ge1$. Let $G$ be a grammar
+with productive, reachable nonterminals and largest cost $C$ for a
+language in $\mathcal C^{0,b}_{\hat h}(\Gamma)$. Then $\Lop$ has a
+characteristic sample of at most $n_h+\size{R^h}$ trees, each with
+an ordinary subtree DAG of at most $2Cn_h$ nodes, and the learner
+of Proposition~\ref{prop:text-learner} has a semantic locking
+sequence of total subtree-DAG size at most
+$2Cn_h(n_h+\size{R^h}+1)$. Here $n_h\le|N|\,|A|$ and
+$\size{R^h}\le|R|\,|A|^b$, so for a fixed observer and fixed $b$
+these bounds are polynomial in $|N|,|R|,C$; no local-group,
+affinity or thickness assumption is used.
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{thm:charsample} uses only that each
+$\omega_x$ is a generated object with the type and distribution of
+$x$; every yield of $x$ has both. Choose yields as follows. In the
+productivity saturation of $G^h$, select for each pair $x$ a rule
+$\rho_x$ whose children became productive at earlier stages, and
+let $\omega_x$ be $\rho_x$ applied to the chosen yields of its
+children. At parameter bound zero a template grafts its operands
+as whole subtrees below at most $C$ terminal nodes. Hence every
+subtree of $\omega_x$ is a subtree of a child's chosen yield or is
+rooted at a node of the template of $\rho_x$; by induction over the
+stages, all chosen yields together have at most $Cn_h$ distinct
+subtrees.
+
+Each observation of Theorem~\ref{thm:charsample} is $c_x(s)$ with
+$s=\omega_x$ or $s$ a rule applied to chosen yields. Along the
+reaching path of length at most $n_h-1$, each step adds the at
+most $C$ nodes of one template and grafts chosen yields as
+siblings, and $s$ adds at most $C$ further nodes. So every
+distinct subtree of the observation is a subtree of a chosen yield
+or is rooted at one of at most $Cn_h$ template nodes, giving at
+most $2Cn_h$ nodes in its subtree DAG. The locking sequence of
+Proposition~\ref{prop:text-learner} lists the sample and repeats
+one member. Finally $\beta=|A|$ at parameter bound zero.
+\end{proof}
+
+This bound concerns shared size only: the complete binary tree of
+height $n$ has $2^{n+1}-1$ nodes but only $n+1$ distinct subtrees.
+Corollary~\ref{cor:rtg-affine} bounds expanded size.
+
+\begin{corollary}[Regular--monadic separation under sharing]\label{cor:dag-separation}
+Let $h$ be an onto finite tree observer with nonempty $S\notin\LG$,
+and let $\Gamma^+$ be its alias extension from
+Theorem~\ref{thm:semigroup-extension}. In the subtree-DAG measure,
+the classes $\mathcal C^{0,b}_{\hat h}(\Gamma^+)$ have polynomial
+characteristic samples and semantic locks, whereas for all $k\ge1$
+and $b\ge2$ the classes $\mathcal C^{k,b}_{\hat h}(\Gamma^+)$
+contain monadic targets with $O(n)$ rules, bounded cost and ordinary
+thickness $O(n)$ whose evidence has subtree-DAG size at least
+$3\cdot2^n-1$. The same contrast holds without extension, at parameter
+bound one, for the native lower bounds of
+Theorems~\ref{thm:minimal-boundary} and~\ref{thm:affine-lower}.
+\end{corollary}
+\begin{proof}
+The upper bound is Proposition~\ref{prop:rank-zero-dag}, which
+applies to every observer, in particular after extension. The lower
+bounds are Theorem~\ref{thm:semigroup-extension} and the
+subtree-sharing statements of the native theorems.
+\end{proof}
+
 \section{Native evidence bounds on a minimal branching signature}
 \label{sec:negated-projection}
 
@@ -1421,12 +1494,18 @@ sort one, with no assertion about higher sorts.
 \begin{lemma}[Homogeneous-region rigidity]\label{lem:homogeneous-rigidity}
 Let $Q_0=B$ and let $Q_{j+1}$ have root $F$, with $Q_j$ in each
 of a fixed set of at least two recursive slots and fixed literal
-leaf padding in the other slots. Along a nonempty path in $Q_m$
-using only these recursive edges down to or above $B$, a fixed
-recursive sibling records the level at each step. These levels
-decrease by one, the last such sibling equals the plug, and the
-level of a common $Q_j$ plug fixes the depth in $Q_m$. A padding
-exit fixes the plug to its literal leaf, but need not fix the depth.
+leaf padding in the other slots.
+\begin{enumerate}[label=(\roman*),ref=\thetheorem(\roman*),leftmargin=*]
+\item Along a nonempty path in $Q_m$ using only these recursive
+edges down to or above $B$, a fixed recursive sibling records the
+level at each step. These levels decrease by one, the last such
+sibling equals the plug, and the level of a common $Q_j$ plug fixes
+the depth in $Q_m$. A padding exit fixes the plug to its literal
+leaf, but need not fix the depth.
+\item\label{lem:tag-spacing} \emph{Spacing.} A factor with at least
+two edges whose first two fixed siblings are not $Q_j,Q_{j-1}$ for
+some $j$ has no application along recursive edges of such a region.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
 A recursive step from $Q_{j+1}$ retains at least one $Q_j$ and
@@ -1434,22 +1513,13 @@ descends into another copy of it. Iterate this observation; the
 $Q_j$ are distinct by size. A padding edge lands directly at its
 fixed leaf. In the unpadded perfect-tree case, levels can equally
 be read as ordinary heights, since $\mathrm{ht}(Q_j)=\mathrm{ht}(B)+j$.
+For (ii), the fixed siblings of an application are those of the
+factor, and by (i) they record a unit descent.
 \end{proof}
-
-\begin{lemma}[Tag spacing]\label{lem:tag-spacing}
-A factor with at least two edges cannot occur on a recursive
-path in a homogeneous region if its first two fixed recursive
-siblings do not record a unit descent. To exclude an extra use
-of a spine factor by this test, also exclude other off-spine
-regions, turns and anchor entrances by direct frame comparison.
-The test alone says nothing about single-edge factors.
-\end{lemma}
-\begin{proof}
-Equal factors have identical slots and fixed siblings. The
-recursive paths descend by one level at a time by
-Lemma~\ref{lem:homogeneous-rigidity}, and any mixed path
-crosses a turn or anchor entrance.
-\end{proof}
+Part~(ii) concerns one region only. To exclude an extra
+application of a spine factor, other off-spine regions, turns and
+anchor entrances are excluded by direct frame comparison, and
+single-edge factors are compared directly.
 
 \paragraph{Common checks for (a)--(d).}
 In all three codes the only occurrences of the anchor $D$ are
@@ -1861,13 +1931,13 @@ Distinct repeated symbols for the two neutral frames; a constant frame for the r
 A change of symbol synchronizes subdivision phases; branching-reset side cuts end at a fixed leaf.\\
 Essential projection or negated projection &
 Orientations and fixed tags distinguish the neutral and reset frames &
-Lemmas~\ref{lem:homogeneous-rigidity} and~\ref{lem:tag-spacing}; check anchor turns and inactive directions.\\
+Lemma~\ref{lem:homogeneous-rigidity}; check anchor turns and inactive directions.\\
 Two essential affine inputs and a distinct constant &
 Binary slice with literal padding and a fixed reset terminal &
-Lemmas~\ref{lem:homogeneous-rigidity} and~\ref{lem:tag-spacing}; check the \(Q_0\) atom and padding turns separately.\\
+Lemma~\ref{lem:homogeneous-rigidity}; check the \(Q_0\) atom and padding turns separately.\\
 At least two essential inputs and a dummy position &
 Continue in essential slots for neutral frames and in a dummy slot for a reset &
-Lemmas~\ref{lem:homogeneous-rigidity} and~\ref{lem:tag-spacing}; check terminal-marker turns and one-edge mirrors separately.\\
+Lemma~\ref{lem:homogeneous-rigidity}; check terminal-marker turns and one-edge mirrors separately.\\
 \hline
 \end{tabular}
 \caption{Role checks for native affine witnesses. Appendix~\ref{app:affine} proves the checks for all physical cuts, not only cuts between logical letters.}
@@ -1895,7 +1965,9 @@ The fixed-signature boundary is exact for the two-state affine and
 minimal branching signatures; the one-permutation upper bound also
 applies beyond two states. Corollary~\ref{cor:rtg-monadic} pairs the
 affine RTG upper bound with the worked monadic case of
-Theorem~\ref{thm:affine-lower} on the same negated-projection signature. Arbitrary fixed signatures and parameter bounds
+Theorem~\ref{thm:affine-lower} on the same negated-projection signature.
+Under subtree sharing the regular side needs no hypothesis on the
+observer (Corollary~\ref{cor:dag-separation}). Arbitrary fixed signatures and parameter bounds
 greater than one remain open in general. The regular upper bound
 extends to all finite abelian affine observers; when $k\ge1$,
 composing independently switched context maps can produce
