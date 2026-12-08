@@ -177,3 +177,29 @@ The supporting polynomial bounds count chart cells, instantiated rule
 applications, and rounds, not bit-level instruction counts or total
 learning time. Uniform reconstruction-cover enumeration of contexts
 and the full prefix-update bound of Proposition 4.2 remain open.
+
+### Positive sample reconstruction checkpoint
+
+`DecompositionUnion` constructs the actual monotone decomposition cover and its
+computable enumeration from certified lists per example. It concatenates the
+lists instead of comparing extensional functions. Finite sample lists use
+computable sorting, not the noncomputable `Finset.toList`. `TreeSampleOrder`
+supplies this order: a postorder code is injective by a stack decoder and
+has exactly one token per expanded node.
+
+`RankedDecomposition` generates the three code lists from address cuts, unary
+marker enumeration, and bounded-arity marker enumeration at all ranked
+fragments. It proves that an object substituted anywhere in a linear term
+context is a physical fragment of the result. Applied to a witnessed rule
+result, this also proves that the rule's code is enumerated at an available
+fragment. It compiles the resulting hypothesis into the exact query chart
+using the *same* source presentation assumptions, without supplying a second
+per-hypothesis cover. `DecompositionSmoke.lean` executes this path on positive,
+negative, empty and reordered samples with a concrete finite adapter.
+
+Still partial for Proposition~4.2: the generic `SemanticDecoder` must be
+instantiated for all simple template operations, including a proof that a
+frozen one-hole term flattens to a unary template *on every argument*.
+`extract_complete` exposes this remaining obligation in `Adequate.unary`;
+it is not inferred from agreement on an observed positive. No end-to-end
+polynomial bit/time bound is claimed.
