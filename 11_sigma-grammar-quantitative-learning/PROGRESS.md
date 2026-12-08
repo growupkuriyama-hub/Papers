@@ -1,6 +1,10 @@
 # PROGRESS
 
-## Current TCS candidate · 2026-12-08 (post-compression audit)
+## Current TCS candidate · 2026-12-08 (review fixes)
+
+- **English 33 pages; Japanese 33 pages**, including Appendices A and B. New Definition 4.1 (presentation size, (k,b)-polynomial evidence) and Proposition 6.3 (polynomial evidence under context sharing); a paragraph relating the results to the string case and Paper 01; Data availability and competing-interest sections. See the [review-fix report](research/review-fixes-2026-12-08/REPORT.md) and the [exact 31/31-page predecessor](archive/pre-review-fixes-2026-12-08/). Author approval is pending; not submitted.
+
+## Historical post-compression audit · 2026-12-08
 
 - **English 31 pages; Japanese 31 pages**, including Appendices A and B. Proposition 6.2 now states the bounds on the presenting grammar; Lemma 7.4(ii) specifies which siblings are inspected. The introduction and conclusion distinguish evidence size from sample cardinality and learning time. See the [audit report](research/post-compression-audit-2026-12-08/REPORT.md). Author approval is pending; not submitted.
 
