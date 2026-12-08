@@ -19,3 +19,10 @@ positive control: ordinary missing rectangle detected
 same-root ternary AND/OR (one leaf), n=1..3: 144 complete finite partial-action checks
 
 最後の行の 144 例は、有限な構文状態系で可能な実観測型つき部分作用を閉包し、同じ入出力対・同じ実型をもつ作用が一致するかを検査したもの。実行は `python3 -I check_and_actions.py`。全レベルの証明は TWO_STATE.md。
+
+## Brandt 全分類の続報
+
+`python3 -I check_brandt_boundary.py`（標準ライブラリのみ）。[実行ログ](BRANDT_CHECK.log)。
+- 三頂点の単純有向グラフを全列挙。強連結144個・分岐辺の対504組から21種の符号を得て、任意の3ブロック列の全因子で位相条件を検査。
+- そのうち構造を変えた7例、別途の不等長・共有帰路、並行ループ、一頂点の例で、$n=1,2,3$ の全因子の分布を比較。群ラベルには $S_3$ の非可換な元も使用。型フィルタ前と後を両方検査。
+- 陽性対照は前後の識別条件を満たすのに混合因子が二つの位相をもつ壊れた符号を検出。これは位相条件の検出器の対照であり、符号化定理への反例ではない。
