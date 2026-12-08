@@ -39,3 +39,20 @@ frontier, and incomplete high-arity transfers. The
 the syntax-labelled graph and rank-zero bound beyond LG. The newly
 used cyclic and affine proofs are promoted to the [TCS manuscript appendices](../main.pdf). The separately linked
 [previous draft and proof supplement](pre-integral-appendix-2026-12-08/README.md) remain available as historical files.
+
+
+## 2026-12-08 fixed-typing classification revision
+
+The [complete pre-typing snapshot](pre-typing-classification-2026-12-08/)
+at baseline `4b2e6e2ca5547c628806d2b5e5c61eabeb24ebe9` preserves the
+original English/Japanese sources, PDFs, appendices, alignment checker and READMEs.
+[Parked sources and restoration instructions](../parked/typing-classification-2026-12-08/README.md)
+list the source units below. These are historical results, not assertions of the revised article.
+
+| Old material | English baseline lines / labels | Parked source |
+|---|---|---|
+| Relation to the string case | 172–202; unlabelled paragraph, now replaced by the dedicated fresh-identity embedding | [EN](../parked/typing-classification-2026-12-08/relation-to-strings-en.tex), [JA](../parked/typing-classification-2026-12-08/relation-to-strings-ja.tex) |
+| §6 (regular/monadic comparisons, subtree-DAG and context sharing) | 1093–1217; `sec:rankzero`, `cor:rtg-affine`, `prop:rank-zero-dag`, `prop:template-slp`, `cor:dag-separation` | [EN §6–8](../parked/typing-classification-2026-12-08/native-and-sharing-en.tex), [JA §6](../parked/typing-classification-2026-12-08/japanese/06-rank-zero.tex) |
+| §7 (tree cuts, negated projection, minimal branching and rank caveat) | 1218–1743; `sec:negated-projection`, `lem:physical-parser`, `def:cuts`, `lem:binary-coding`, `lem:homogeneous-rigidity`, `lem:tag-spacing`, `thm:negated-projection`, `thm:minimal-boundary`, `rem:sort-two` | [EN §6–8](../parked/typing-classification-2026-12-08/native-and-sharing-en.tex), [JA cutting criterion](../parked/typing-classification-2026-12-08/japanese/07a-coding-criterion.tex), [JA boundary](../parked/typing-classification-2026-12-08/japanese/07b-minimal-boundary.tex) |
+| §8 (one-permutation and native affine bounds) | 1744–1807; `sec:native-affine`, `thm:cyclic-upper`, `thm:affine-lower`, `tab:affine-roles` | [EN §6–8](../parked/typing-classification-2026-12-08/native-and-sharing-en.tex), [complete JA snapshot](pre-typing-classification-2026-12-08/japanese/) |
+| Appendices A and B | `app:cyclic`, `app:affine`, `lem:inflation` | [EN A](../parked/typing-classification-2026-12-08/appendix-cyclic.tex), [EN B](../parked/typing-classification-2026-12-08/appendix-affine.tex), [JA A](../parked/typing-classification-2026-12-08/japanese/appendix-cyclic.tex), [JA B](../parked/typing-classification-2026-12-08/japanese/appendix-affine.tex) |
