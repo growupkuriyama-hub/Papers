@@ -7,11 +7,15 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "5ed659967f02aab7e948efc280406c9647748897", (
+assert source_blob == "cef1c7661029a7dad7888335bdd06dbe8ee1cd53", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
-en = source.decode()
-jp = re.sub(r"\\input\{([^}]+)\}", lambda m: (root / m[1]).read_text(), (root / "main_JP.tex").read_text())
+def expand_inputs(path, base):
+    return re.sub(r"\\input\{([^}]+)\}", lambda m: expand_inputs(base / m[1], base),
+                  path.read_text())
+
+en = expand_inputs(root.parent / "main.tex", root.parent)
+jp = expand_inputs(root / "main_JP.tex", root)
 for macro in ("label", "bibitem", "href"):
     pattern = r"\\" + macro + r"\{([^{}]+)\}"
     assert re.findall(pattern, en) == re.findall(pattern, jp), macro

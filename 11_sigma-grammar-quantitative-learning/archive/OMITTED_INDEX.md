@@ -37,5 +37,5 @@ both-leaf AND/OR proofs, limitations for subtree DAGs, the nonaffine
 frontier, and incomplete high-arity transfers. The
 [verified I&C snapshot](consolidated-2026-12-08/ic-verified/) retains
 the syntax-labelled graph and rank-zero bound beyond LG. The newly
-used cyclic and affine proofs are promoted to the [TCS technical
-supplement](../submission/tcs/technical-supplement/).
+used cyclic and affine proofs are promoted to the [TCS manuscript appendices](../main.pdf). The separately linked
+[previous draft and proof supplement](pre-integral-appendix-2026-12-08/README.md) remain available as historical files.

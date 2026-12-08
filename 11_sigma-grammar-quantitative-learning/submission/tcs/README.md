@@ -1,6 +1,6 @@
 # 論文11：TCS 投稿前の著者確認
 
-- **提出候補**：[英語 PDF](../../main.pdf) と [英語 TeX](../../main.tex)。英語本文は図・参考文献を含む単一ファイル。巡回上界・アフィン下界を査読できるよう、[技術補遺 PDF](technical-supplement/positive-evidence-supplement.pdf) と [補遺の TeX 一式](technical-supplement/) を本文とセットで扱う。
+- **提出候補**：[英語 PDF](../../main.pdf)（付録A・Bを含む1本のPDF）。TeX提出時は [main.tex](../../main.tex)、[付録A](../../appendix-cyclic.tex)、[付録B](../../appendix-affine.tex) を同じフォルダに置く。主定理の証明に別冊PDFやGitHub上の参照先は不要。
 - [日本語 PDF](../../japanese/main_JP.pdf) は著者確認用。投稿物ではない。
 - [Highlights案](highlights.txt) と [カバーレター案](cover-letter-draft.md)。いずれも未送信。
 - 論文10とI&C版は [論文11内の統合アーカイブ](../../archive/consolidated-2026-12-08/README.md) に保存。非アフィンの一般分類、構文ラベル付き対グラフ、階数0でLGを越える一般上界は投稿候補に含めない。GitHubの旧版・研究履歴は保持する。
@@ -9,4 +9,4 @@
 
 投稿、公開手続きおよび編集部への連絡は行っていない。
 
-巡回上界・アフィン下界は短い主張だけでなく補遺の証明ごと著者が確認する。第三者の人間による確認は実施していない。
+巡回上界・アフィン下界は短い主張だけでなく本文付録の証明ごと著者が確認する。第三者の人間による確認は実施していない。

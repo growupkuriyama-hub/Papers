@@ -149,10 +149,25 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
   the original Paper 10 tree (469 files) is unchanged there.
 - The TCS candidate centers the extension-stable LG boundary, precise
   monadic fixed-signature results and the negated-projection separation.
-  The main paper and technical supplement are separate TeX entry points.
+  The original consolidation used a separate supplement; it has since been superseded by Appendices A and B in the main PDF.
 - The companion proofs retain the fixed observer, parameter and operand
   scopes. Expanded-tree, subtree-DAG and context-sharing costs are not
   conflated. No theorem about all high-arity nonaffine signatures is added.
 - Next author gates: review both full fixed-signature proofs, obtain
   human mathematical feedback if possible, and approve the AI
   declarations and related-work disclosures before any submission.
+
+
+## 2026-12-08 — proofs included in the manuscript
+
+- Theorems 8.1 and 8.2 now have complete proofs in Appendices A and B
+  of the same PDF; the leaf-inflation lemma is included in Appendix B.
+- In the cyclic proof, move the padding power across the reset first,
+  and establish a nonnegative residual exponent before splitting.
+  Seed width, span, threshold, recurrence and subsequent bounds account
+  for the one local terminal per normalized rule.
+- The conclusion no longer asserts the archived two-leaf AND/OR result.
+  The older bilingual manuscripts and external proof supplement have
+  been kept unchanged in `archive/pre-integral-appendix-2026-12-08/`.
+- The AI declaration and human/author mathematical review are still
+  pending; nothing was submitted.
