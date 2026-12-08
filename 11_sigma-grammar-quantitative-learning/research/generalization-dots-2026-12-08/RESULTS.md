@@ -14,3 +14,8 @@ three-letter Brandt, ambiguous filler: all n=1..3 checks pass
 three-letter Brandt, diagonal generator: all n=1..3 checks pass
 positive control: ordinary missing rectangle detected
 ```
+
+原稿照合：二文字 Brandt の位相・空語除去と規則厚さ、対角文字つき符号 L4 の半ブロック、同一根 AND/OR の二元部分作用は、計算とは別に独立の読み直しを実施。有限検査の出力はこれらの一般証明の代わりではない。
+same-root ternary AND/OR (one leaf), n=1..3: 144 complete finite partial-action checks
+
+最後の行の 144 例は、有限な構文状態系で可能な実観測型つき部分作用を閉包し、同じ入出力対・同じ実型をもつ作用が一致するかを検査したもの。実行は `python3 -I check_and_actions.py`。全レベルの証明は TWO_STATE.md。
