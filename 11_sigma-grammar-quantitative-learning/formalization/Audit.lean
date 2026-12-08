@@ -147,3 +147,9 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.composeFill_assoc
 #print axioms P11.GroundTrees.MarkerDecoder.frozen_same_on_all_successes
 #print axioms P11.GroundTrees.MarkerDecoder.paste_preserves_profile
+#print axioms P11.GroundTrees.MarkerDecoder.substCallArgs
+#print axioms P11.GroundTrees.MarkerDecoder.eval_substOuter
+#print axioms P11.GroundTrees.MarkerDecoder.inlineSymbolic_eval
+#print axioms P11.GroundTrees.MarkerDecoder.inline_ready
+#print axioms P11.GroundTrees.MarkerDecoder.identitySource_correct
+#print axioms P11.GroundTrees.MarkerDecoder.linear_flatten_eval

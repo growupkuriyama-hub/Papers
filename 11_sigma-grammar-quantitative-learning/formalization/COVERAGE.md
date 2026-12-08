@@ -277,3 +277,26 @@ local step toward the full inductive flattening of sorted one-hole
 terms. Closing Proposition 4.2 still requires composition along
 arbitrary term-context paths, appropriate profile and legality
 invariants, and an end-to-end cost proof.
+
+### Arbitrary-depth semantic flattening
+
+`NamedInstantiation` proves that every named argument of a legal,
+linear and nondeleting operand is available after successful
+substitution. This premise is indispensable: on malformed/deleting
+operands, success need not certify the omitted argument. The key
+order from source arguments is preserved by evaluation.
+
+`OuterSubstitution`, `InlineSymbolic` and `InlineReadiness` verify
+symbolic composition across nested calls. `FlattenLinear.linear_flatten_eval`
+then obtains a single `Outer` expression for an arbitrarily deep
+sorted one-hole term, on the legal ranked alphabet, from the
+independent source syntax of each operation. It evaluates to the
+same result and is source-ready for **every** legal input. A witness
+only proves that the syntactic compiler succeeds, not agreement.
+
+Still to prove: the resulting expression meets the global unary
+occurrence profile (one call for slot zero of the original hole rank,
+each output parameter exactly once). Source readiness is a local
+checker and does not imply that profile. Then connect to the actual
+sample reconstruction on legal values and cost the complete update.
+Proposition 4.2 remains partial; coverage still 6/27.

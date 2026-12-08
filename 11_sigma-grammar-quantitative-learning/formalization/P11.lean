@@ -54,3 +54,9 @@ import P11.CanonicalTreeEval
 import P11.InstantiateCompose
 import P11.FreezeOperands
 import P11.FreezeProfile
+import P11.NamedInstantiation
+import P11.OuterSubstitution
+import P11.InlineSymbolic
+import P11.InlineReadiness
+import P11.QuoteContext
+import P11.FlattenLinear
