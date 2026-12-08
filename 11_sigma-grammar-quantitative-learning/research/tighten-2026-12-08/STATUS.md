@@ -1,17 +1,15 @@
 # TCS tightening status — 2026-12-08
 
-- **Current checkpoint: bilingual manuscript and PDFs built.**
-- Archive and reproducibility checkpoints already pushed on
-  `11/tcs-tighten-2026-12-08`; copied checks are pinned at
-  `fe3e0387bf8928cc24fe6c1db95399f789482346`.
-- Tasks 1, 3, 4: §7 marks negated projection as the fully checked affine
-  example without weakening Thm 7.4. Appendix B invokes that theorem in
-  the binary negated case (state conjugacy and unused terminals) and
-  keeps all higher-arity/projection checks. Four role guides added. §2
-  text and proof condensed without changing the argument.
-- Build checkpoint: 32 pp. EN, 31 pp. JA; both latexmk builds clean,
-  structural alignment passes and theorem/definition blocks, displays,
-  and AI declarations match the archived version.
-- Next: finalize README, PROGRESS, PAPER.yaml, submission checklist and
-  REPORT; verify final scope against main, then PR and merge. No
-  submission, publication, or changes to the formalization.
+- **完了。** 起点 main `09342c7ce739e20bcddf30b78ba8739be8a3d8de` の
+  英日 TeX/PDF を `archive/pre-tighten-2026-12-08/` に完全保存。
+- §7 に定理8.2の具体例として否定射影を位置づけ、定理7.4の全文を維持。
+  付録Bは二項否定射影を§7に委ね、他の場合の検査は保持。序論・結論、
+  系8.3との関係、§2の説明と付録Bの4構成の案内を英日で整備した。
+- 再現性資料とログは `research/native-affine-checks/` に保存。
+  内容の固定先は `fe3e0387bf8928cc24fe6c1db95399f789482346`。
+- 両版の latexmk ビルドは警告なし（英語32頁・日本語31頁）。
+  指定の構造照合と、定理・補題・定義・数式・AI宣言の保存検査に合格。
+- [REPORT.md](REPORT.md) に節別変更、検査、付録Bの論証経路の変更、
+  §2の形式化との照合事項を記録。README、PROGRESS、PAPER.yaml、提出用案内を更新。
+- 残る出版前作業は著者確認と AI 宣言の承認。今回の作業としては完了。
+  投稿、公開、外部連絡、形式化の編集、他論文の編集はなし。
