@@ -20,3 +20,22 @@ The line ranges below are 1-based and inclusive in the [byte-exact 26-page sourc
 | [original-comb-and-sharing.tex](omitted/original-comb-and-sharing.tex) | Original comb proof, actual evidence and compression, 1403–1685; `sec:comb-evidence`, `thm:comb-evidence`, `prop:compressed-evidence`, `cor:explicit-output` | Complete previous formulation, including all examples/notes between them | Baseline only; Learning section and provenance citations | Separation and compression |
 
 - [TCS candidate at f72637a](tcs-candidate-2026-12-07-f72637a/): restoration point for the complete 27-page English and 25-page Japanese tracked editions; no manuscript cuts in this step.
+
+## 2026-12-08 consolidated TCS candidate
+
+The exact prior English/Japanese manuscript and PDFs live at
+[`consolidated-2026-12-08/tcs-before-consolidation/`](consolidated-2026-12-08/tcs-before-consolidation/).
+For the former general additive-signature exposition, see its
+Sections 2–3. For the rank-zero conjunctive lower bound, individual
+transfer corollaries, and the straight-line description section,
+see its Sections 6–8. The revised paper retains only the proof tools
+used for simple tree grammars, the affine rank-zero upper tool,
+and a caveat on sharing contexts.
+
+The [I&C Stage 3 archive](consolidated-2026-12-08/ic-stage3/) retains
+both-leaf AND/OR proofs, limitations for subtree DAGs, the nonaffine
+frontier, and incomplete high-arity transfers. The
+[verified I&C snapshot](consolidated-2026-12-08/ic-verified/) retains
+the syntax-labelled graph and rank-zero bound beyond LG. The newly
+used cyclic and affine proofs are promoted to the [TCS technical
+supplement](../submission/tcs/technical-supplement/).

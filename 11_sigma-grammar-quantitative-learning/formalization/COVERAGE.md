@@ -1,6 +1,12 @@
 # Statement coverage
 
-**6/27 proof-bearing numbered results checked**, and Proposition 4.2 is partial. Count includes numbered theorems, lemmas, propositions and corollaries, excluding definitions, examples, remarks and the unnumbered summary theorem. Proposition 3.6 has the stated computable-cover hypothesis.
+**6/24 proof-bearing numbered results checked** in the consolidated
+TCS main manuscript; Proposition 4.2 is partial. Count includes numbered
+theorems, lemmas, propositions and corollaries, excluding definitions,
+examples, remarks, the unnumbered summary theorem and the separate
+technical supplement. Proposition 3.6 has the stated computable-cover
+hypothesis. The historical 6/27 denominator belongs to the pre-consolidation
+manuscript; no formal proofs were added by the editorial change.
 
 | Number | Manuscript label | Status |
 |---|---|---|
@@ -24,22 +30,16 @@
 | Lemma 5.1 | lem:word-factors | NOT CHECKED |
 | Theorem 5.2 | thm:semigroup-extension | NOT CHECKED |
 | Corollary 5.3 | cor:robust-evidence | NOT CHECKED |
-| Lemma 6.1 | lem:role | NOT CHECKED |
-| Definition 6.2 | def:conj | NOT CHECKED |
-| Theorem 6.3 | thm:conj | NOT CHECKED |
-| Corollary 6.4 | cor:rtg-affine | NOT CHECKED |
+| Corollary 6.1 | cor:rtg-affine | NOT CHECKED |
 | Lemma 7.1 | lem:physical-parser | NOT CHECKED |
 | Definition 7.2 | def:cuts | NOT CHECKED |
 | Lemma 7.3 | lem:binary-coding | NOT CHECKED |
 | Theorem 7.4 | thm:negated-projection | NOT CHECKED |
 | Theorem 7.5 | thm:minimal-boundary | NOT CHECKED |
-| Example 7.6 | unlabelled | NOT CHECKED |
-| Example 7.7 | unlabelled | NOT CHECKED |
-| Remark 7.8 | rem:sort-two | NOT CHECKED |
-| Corollary 7.9 | cor:minimal-transfer | NOT CHECKED |
-| Corollary 7.10 | cor:projection-two-leaves | NOT CHECKED |
-| Proposition 8.1 | prop:compressed-evidence | NOT CHECKED |
-| Corollary 8.2 | cor:explicit-output | NOT CHECKED |
+| Remark 7.6 | rem:sort-two | NOT CHECKED |
+| Theorem 8.1 | thm:cyclic-upper | NOT CHECKED |
+| Theorem 8.2 | thm:affine-lower | NOT CHECKED |
+| Corollary 8.3 | cor:rtg-monadic | NOT CHECKED |
 
 The Proposition 3.6 checkpoint matches the TCS text at main `2346dacee03d51e5aa6a286caf0c1a7708fbf16b`.
 It proves the learner, exact grammatical membership via finite saturation, syntactic convergence, and the weighted locking bound with executable finite charts supplied uniformly. Chart generation, including decidable equality for the finite reconstruction quotient, is kept as an explicit interface, not a membership oracle. No polynomial-time bound is credited.
