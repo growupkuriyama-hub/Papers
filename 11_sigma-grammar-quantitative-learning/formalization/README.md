@@ -167,7 +167,19 @@ or custom axioms are introduced.
   This is the counting part of Proposition 6.2, not the full result.
   Check the small duplicated-subtree example with
   `lake env lean RankZeroDAGSmoke.lean`.
-- Next: construct such programs directly from productive typed
-  nonterminals and the shortest reaching traces, and prove that the
-  resulting observations are characteristic samples. Context-sharing
-  programs in Proposition 6.3 require a separate many-sorted bridge.
+- `P11/RankZeroGrammar.lean` constructs the program: select an enabled
+  rule with an unselected left-hand side at each stage, extend along
+  shortest reaching traces, and use the resulting observations in the
+  reconstruction. The check starts with the original grammar and uses
+  its actual productive, reachable typed refinement. On the rank-zero
+  graft and cover interfaces it checks both the characteristic-sample
+  and locking-sequence bounds of Proposition 6.2, in terms of the exact
+  cardinalities of that refinement.
+- `P11/LiftCardinality.lean` proves both size estimates used by
+  Proposition 6.2: at most `|N| * |A|` ready nonterminals, and at most
+  `|R| * |A|^b` ready rules. The rule estimate first counts type tuples
+  for each input rule, then proves that each pruning step cannot increase
+  the number of rules.
+- Next: extend the productivity/trace line-count argument to many-sorted
+  programs for Proposition 6.3. Unlike Proposition 6.2, that result
+  counts template instructions rather than distinct ground subtrees.

@@ -3,7 +3,7 @@
 Manuscript baseline: [`a74fdb5b`](https://github.com/growupkuriyama-hub/Papers/commit/a74fdb5bb120598a6c00446bc97af33101202b74),
 English TeX blob `fcb302e8ac41732beef013e92e1d5e41bf18f853`. The PDFs are not part of the formal package.
 
-**6/30** proof-bearing numbered results are checked on their recorded model/interfaces.
+**7/30** proof-bearing numbered results are checked on their recorded model/interfaces.
 Partial results are not counted. The unnumbered summary theorem, definitions,
 examples, remarks and questions are excluded. See [historical coverage](COVERAGE.md)
 for prior numbering and the still-open parts of the executable learner.
@@ -29,7 +29,7 @@ for prior numbering and the still-open parts of the executable learner.
 | Theorem 5.3 | `thm:semigroup-extension` | NOT CHECKED |
 | Corollary 5.4 | `cor:robust-evidence` | NOT CHECKED |
 | Corollary 6.1 | `cor:rtg-affine` | NOT CHECKED |
-| Proposition 6.2 | `prop:rank-zero-dag` | PARTIAL — checked per-observation DAG count for a bounded rank-zero program; typed grammar to program and evidence bridge open |
+| Proposition 6.2 | `prop:rank-zero-dag` | CHECKED with rank-zero template presentations and decomposition covers — `locking_dag_original`, `ready_nonterm_card_le`, `ready_rule_card_le` |
 | Proposition 6.3 | `prop:template-slp` | NOT CHECKED |
 | Corollary 6.4 | `cor:dag-separation` | NOT CHECKED |
 | Lemma 7.1 | `lem:physical-parser` | NOT CHECKED |
