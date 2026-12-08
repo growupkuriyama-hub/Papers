@@ -60,3 +60,7 @@ import P11.InlineSymbolic
 import P11.InlineReadiness
 import P11.QuoteContext
 import P11.FlattenLinear
+import P11.FlattenLabels
+import P11.SubstMultiplicity
+import P11.InlineMultiplicity
+import P11.FlattenUnary

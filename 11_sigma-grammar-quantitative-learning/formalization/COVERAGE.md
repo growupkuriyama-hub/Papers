@@ -300,3 +300,23 @@ each output parameter exactly once). Source readiness is a local
 checker and does not imply that profile. Then connect to the actual
 sample reconstruction on legal values and cost the complete update.
 Proposition 4.2 remains partial; coverage still 6/27.
+
+### Full unary source profile and marker recovery
+
+`FlattenLabels` derives the global output parameter profile from
+successful evaluation and output rank, and proves that every surviving
+call is to the marked operand at its correct rank.
+`SubstMultiplicity` and `InlineMultiplicity` prove exact call-count
+conservation: each template parameter consumes the matching argument
+once, and every frozen sibling contributes zero calls. A fully
+source-presented linear operation uses each original slot exactly once,
+so each layer preserves the single marked occurrence.
+`FlattenUnary.linear_flatten_unary` proves existence of an actual unary
+source certificate at arbitrary depth, and
+`linear_context_recovered` recovers it by the existing bounded marker
+search. All equalities of contexts are extensional on legal inputs.
+The concrete recursive grammar smoke test checks this result for two
+composed layers. This closes the global-profile obligation above.
+Still open for Proposition 4.2: wire the resulting context certificates
+to the full executable learner on legal inputs, and prove an
+end-to-end running-time bound. Coverage remains 6/27.
