@@ -1,0 +1,346 @@
+% !TeX program = xelatex
+% Reference manuscript: Paper 11, commit af13606bf7cf464cba173c279f5d71fb49b8268c.
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=19mm,right=19mm,top=17mm,bottom=16mm]{geometry}
+\usepackage{amsmath,amssymb,array,enumitem,xcolor}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=0.17}]{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.63em}
+\setlength{\emergencystretch}{2em}
+\setlength{\arrayrulewidth}{0.45pt}
+\linespread{1.13}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{182937}
+\definecolor{sea}{HTML}{03635E}
+\definecolor{muted}{HTML}{4B5C64}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{edge}{HTML}{ADC8C6}
+\definecolor{slate}{HTML}{253F52}
+\hypersetup{pdftitle={論文11を読む 01 木文法と多ソート署名}}
+\color{ink}
+\newcommand{\pagehead}[3]{%
+  {\small\sffamily\bfseries\color{sea} 論文11を読む \quad 01 \enspace / \enspace #1}\par
+  {\sffamily\bfseries\fontsize{25}{31}\selectfont #2}\par
+  {\small\sffamily\color{muted} #3}\par
+  {\color{edge}\hrule height 0.6pt}\vspace{0.4em}%
+}
+\newcommand{\coursefoot}{%
+  \vfill\noindent{\color{edge}\rule{\linewidth}{0.5pt}}\par
+  {\footnotesize\sffamily\color{muted} 木文法と多ソート署名 \hfill 論文11 読解ノート \enspace \thepage\enspace / \enspace 9}\par
+}
+\newcommand{\nextpage}{\coursefoot\newpage}
+\newcommand{\sub}[1]{\par\vspace{0.25em}{\sffamily\bfseries\color{slate} #1}\par\nopagebreak}
+\newcommand{\note}[2]{%
+  \par\noindent{\setlength{\fboxsep}{9pt}%
+  \colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  {\sffamily\bfseries\color{sea}#1}\par\smallskip #2}}}\par
+}
+\newcommand{\Tree}{T_\Gamma}
+\newcommand{\arity}{\operatorname{ar}}
+\newcommand{\fillc}[2]{#1[#2]}
+\newcommand{\C}{\mathcal O}
+\newcommand{\syn}{\Sigma_\Gamma^k}
+\newcommand{\ans}[2]{\par\noindent{\sffamily\bfseries\color{sea}#1}\enspace #2\par}
+\setlist{leftmargin=1.8em,itemsep=0.55em,topsep=0.25em}
+\begin{document}
+
+\pagehead{木}{木文法と多ソート署名}{第1回：木を作る規則から、穴あきの木を組み立てる規則へ}
+
+出発点は \(f(a(c),b(c))\) という一つの式です。左から順に読む文字列としてではなく、\textbf{根が \(f\)、左の子が \(a(c)\)、右の子が \(b(c)\)} と読んでみます。これが論文11での観測データの形です。
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(137,43)
+\color{sea}
+\put(33,35){\line(-1,-1){12}}\put(33,35){\line(1,-1){12}}
+\put(21,19){\line(0,-1){9}}\put(45,19){\line(0,-1){9}}
+\put(33,36){\makebox(0,0)[b]{\(\boldsymbol{f}\)}}
+\put(21,21){\makebox(0,0){\(a\)}}\put(45,21){\makebox(0,0){\(b\)}}
+\put(21,8){\makebox(0,0){\(c\)}}\put(45,8){\makebox(0,0){\(c\)}}
+\put(33,0){\makebox(0,0)[b]{\(f(a(c),b(c))\)}}
+\color{slate}
+\put(103,35){\line(-1,-1){12}}\put(103,35){\line(1,-1){12}}
+\put(91,19){\line(0,-1){9}}\put(115,19){\line(0,-1){9}}
+\put(103,36){\makebox(0,0)[b]{\(\boldsymbol{f}\)}}
+\put(91,21){\makebox(0,0){\(b\)}}\put(115,21){\makebox(0,0){\(a\)}}
+\put(91,8){\makebox(0,0){\(c\)}}\put(115,8){\makebox(0,0){\(c\)}}
+\put(103,0){\makebox(0,0)[b]{\(f(b(c),a(c))\)}}
+\put(68,22){\makebox(0,0){\(\ne\)}}
+\end{picture}
+\end{center}
+
+\sub{順位付きアルファベット}
+\(\Gamma=\{c,a,b,f\}\) とし、\(\arity(c)=0\)、\(\arity(a)=\arity(b)=1\)、\(\arity(f)=2\) とします。ノードのラベルを見ただけで、そのノードに必要な子の数が決まります。この約束つきの記号集合が \textbf{順位付きアルファベット}（ranked alphabet）です。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\textbf{記号} & \textbf{必要な子} & \textbf{作れるもの}\\ \hline
+\(c\) & \(0\) & 葉 \(c\)\\
+\(a,b\) & \(1\) & 子を一つ包む \(a(c)\), \(b(a(c))\)\\
+\(f\) & \(2\) & 左右の子を一つずつ取る \(f(c,a(c))\)
+\end{tabular}
+\end{center}
+
+穴も非終端もない、\(\Gamma\) だけでできた完成木を \textbf{地の木}（ground tree）と呼びます。その全体が \(\Tree\)、文法が生成する一部が木言語 \(L\subseteq\Tree\) です。上の二つの木のサイズは、\(c\) を二回数えて、どちらも \(5\) です。
+
+\note{最初の見取り図}{\(f\) の子は二つ。いっぽう、完成木に残っている穴はゼロ。\textbf{子の数と穴の数は別の数}です。この区別だけ持って、次のページに進んでください。}
+
+\nextpage
+\pagehead{生成}{正則木文法を動かす}{例1　「右に伸びる木の各段で、左の枝を \(a\) か \(b\) から選ぶ」}
+
+開始記号を \(S\) とし、\(S,A\) は非終端、つまり「この場所をあとで木にする」という目印です。まずは見やすく、\(a(c),b(c)\) を一つの規則にまとめて書きます。
+\[
+  S\to c\mid f(A,S),\qquad A\to a(c)\mid b(c).
+\]
+\(S\to f(A,S)\) を選ぶたびに、左には選択肢 \(A\) が生まれ、右ではまた同じ \(S\) が続きます。\(S\to c\) を選べば止まります。各 \(A\) の選択は独立です。
+
+\sub{実際に一語ならぬ一木を導出する}
+\[
+\begin{aligned}
+ S&\Rightarrow f(A,S)
+   \Rightarrow f(a(c),S)\\
+  &\Rightarrow f(a(c),f(A,S))
+   \Rightarrow f(a(c),f(b(c),S))\\
+  &\Rightarrow f(a(c),f(b(c),c)).
+\end{aligned}
+\]
+途中の \(f(A,S)\) はまだ完成木ではありません。非終端のない最後の木だけが、今回の導出で得られた観測対象です。同じ規則から \(c\)、\(f(b(c),c)\)、\(f(b(c),f(b(c),c))\) も作れます。
+
+\sub{逆向きに、作れないものを判定する}
+\(f(c,a(c))\) は \(\Gamma\) 上の立派な木です。しかし、この文法では生成できません。根を \(f\) にする唯一の規則から、左は \(A\) でなければなりません。その \(A\) は \(c\) 単独を作れないからです。さらに、右の \(S\) も \(a(c)\) を作れません。
+
+\sub{論文の規則表記に合わせる}
+論文11の正則木文法（RTG）は、一規則につき終端を一つ置く形で扱います。上の例なら非終端 \(E\) を追加して、
+\[
+   S\to c\mid f(A,S),\qquad A\to a(E)\mid b(E),\qquad E\to c
+\]
+とすれば、同じ木言語になります。\(\,S\to f(A,S)\,\) を論文の一般形で書けば \(S\leftarrow f(A,S)\)。矢印の向きは読み方の違いです。左の非終端が、右で組み立てた値を受け取ります。
+
+\note{文字列の CFG との接点}{CFG の \(S\to AB\) では二つの導出語を連結します。ここでは二つの導出木を \(f\) の左右に載せます。どちらも「下の部分を作り、上で指定の演算を適用する」と読むと、論文の一般形につながります。}
+
+\nextpage
+\pagehead{穴}{木に穴を残す}{例2　\(x_1,x_2\) は、あとで木を差し込む場所}
+
+\(x_i\) を番号つきの穴とします。論文では \textbf{\(j\)-文脈}（\(j\)-context）は、\(x_1,\ldots,x_j\) を \textbf{それぞれ一度だけ} 含む木です。穴の番号は左右の位置を意味しません。どの引数をどの穴に挿すかを指定します。
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(139,37)
+\color{slate}
+\put(22,30){\line(0,-1){12}}
+\put(22,31){\makebox(0,0)[b]{\(\boldsymbol{a}\)}}
+\put(22,15){\makebox(0,0){\(c\)}}
+\put(22,0){\makebox(0,0)[b]{穴 \(0\): \(a(c)\)}}
+\put(69,30){\line(0,-1){12}}
+\put(69,31){\makebox(0,0)[b]{\(\boldsymbol{a}\)}}
+\put(69,15){\makebox(0,0){\color{sea}\(x_1\)}}
+\put(69,0){\makebox(0,0)[b]{穴 \(1\): \(a(x_1)\)}}
+\put(116,30){\line(-1,-1){10}}\put(116,30){\line(1,-1){10}}
+\put(106,17){\line(0,-1){9}}
+\put(116,31){\makebox(0,0)[b]{\(\boldsymbol{f}\)}}
+\put(106,18){\makebox(0,0){\(a\)}}
+\put(126,18){\makebox(0,0){\color{sea}\(x_1\)}}
+\put(106,6){\makebox(0,0){\color{sea}\(x_2\)}}
+\put(116,0){\makebox(0,0)[b]{穴 \(2\): \(f(a(x_2),x_1)\)}}
+\end{picture}
+\end{center}
+
+\sub{差し込みは添字で読む}
+\(C=a(x_1)\) に \(b(c)\) を差し込むと \(C[b(c)]=a(b(c))\)。\(D=f(a(x_2),x_1)\) なら、
+\[
+ \begin{aligned}
+ D[c,b(c)]&= f(a(b(c)),c),\\
+ D[b(c),c]&= f(a(c),b(c)).
+ \end{aligned}
+\]
+最初の式で左側に現れるのは二番目の引数 \(b(c)\) です。左の穴が \(x_2\) だからです。穴そのもの \(x_1\) も一穴文脈で、何を入れてもそのまま返す恒等文脈です。
+
+\sub{なぜ「一度だけ」が効くのか}
+穴は \(\Gamma\) のノードではないので、サイズに数えません。\(D\) のサイズは \(2\)、\(D[c,b(c)]\) は \(2+1+2=5\)。一般に、地の木 \(t_i\) を差し込めば、
+\[
+     |C[t_1,\ldots,t_j]|=|C|+\sum_{i=1}^j|t_i|.
+\]
+\(f(x_1,x_1)\) では同じ木が二重に入り、\(a(x_2)\) を二穴文脈としようとすれば \(x_1\) が使われません。どちらも論文の \(j\)-文脈ではありません。
+
+\note{先にこの区別}{\(a(c)\) と \(a(x_1)\) では、根 \(a\) のアリティはどちらも \(1\)。違うのは木全体に残った穴の数です。論文ではこの穴の数を、木を組み立てるときの \textbf{ソート} とします。}
+
+\nextpage
+\pagehead{型の約束}{多ソート署名とは何か}{例3　演算ごとに、入れてよい種類と返す種類を決める}
+
+\textbf{ソート}（sort）とは対象の種類です。\textbf{多ソート署名}（many-sorted signature）の基本は、ソートの一覧と、各演算の入力・出力の約束です。この約束を \textbf{プロファイル} と呼びます。例えば数のソート \(N\) と真偽のソート \(B\) を持たせるなら、
+\[
+ \mathsf{zero}:()\to N,\quad \mathsf{suc}:N\to N,\quad
+ \mathsf{is0}:N\to B,\quad \mathsf{if}:B\times N\times N\to N .
+\]
+\(\mathsf{is0}(\mathsf{zero})\) は作れますが、\(\mathsf{suc}(\mathsf{is0}(\mathsf{zero}))\) は入力の約束に反します。\(\mathsf{if}\) のアリティは、ソートが二種類でも \textbf{引数を三つ取るので \(3\)} です。集合を \(N=\mathbb{N}\), \(B=\{\mathrm{false},\mathrm{true}\}\) とし、演算を実際の関数として決めると多ソート代数になります。論文の §2 では、署名の段階で対象集合と具体的な演算まで指定します。
+
+\sub{この論文では、種類が「穴の個数」}
+\[
+ \begin{array}{c|l|l}
+ \text{ソート} & \text{対象集合} & \text{例}\\ \hline
+ 0 & \C_0=\Tree\quad\text{（地の木）} & c,\ f(a(c),b(c))\\
+ 1 & \C_1\quad\text{（一穴文脈）} & x_1,\ a(x_1),\ f(c,x_1)\\
+ 2 & \C_2\quad\text{（二穴文脈）} & f(a(x_2),x_1)
+ \end{array}
+\]
+穴が高々 \(k\) 個までなら、署名は \(\syn\)、ソートは \(0,\ldots,k\)。観測する言語はソート \(0\) です。ソート \(1\) や \(2\) は、完成木を作る途中で使う対象です。
+
+\sub{ここで混ざりやすい三つの数字}
+\begin{enumerate}
+ \item \textbf{終端記号のアリティ}：例えば \(f\) は子を二つ取るので \(2\)。
+ \item \textbf{パラメータ階数}：非終端の値に穴がいくつ残るか。例えば \(F(x_1)\) を生成する \(F\) はランク \(1\)。
+ \item \textbf{規則のアリティ}：右辺で他の非終端の値をいくつ使うか。出来上がる木のノード数とも、穴の数とも別。
+\end{enumerate}
+
+\note{論文の記号を一つ読んでみる}{\(1\times0\to0\) は「一穴文脈一つと地の木一つを受け取り、地の木を返す」。演算のアリティは \(2\)。出力のソートは \(0\)。具体的にどう組み立てるかが、次のテンプレートです。}
+
+\nextpage
+\pagehead{組み立て}{テンプレートを計算する}{例4　\(x_i\) は残す穴、\(Y_i\) はこれから受け取る部品}
+
+演算を指定する木を \textbf{テンプレート} と呼びます。\(Y_i\) は入力の置き場所です。入力が一穴文脈なら \(Y_i(u)\) と書き、その文脈の穴に \(u\) を差し込みます。入力が地の木なら穴はないので、葉 \(Y_i\) をその木で置き換えるだけです。
+
+\sub{計算A：一穴文脈を受け取り、一穴文脈を返す}
+\[
+  \mathsf{pre}(Y_1)=Y_1(a(x_1)) \qquad [\,1\to1\,].
+\]
+\(Y_1\) に \(b(x_1)\) を入れると \(b(a(x_1))\)。ここでは \(a(x_1)\) を \(b\) の下の穴に差し込みます。\(a\) を外から \(b(x_1)\) にかぶせた \(a(b(x_1))\) とは違います。
+
+\sub{計算B：異なるソートの部品を一つずつ受け取る}
+\[
+  \mathsf{join}(Y_1,Y_2)=f(Y_1(a(c)),Y_2)\qquad [\,1\times0\to0\,].
+\]
+\(Y_1=b(x_1)\)、\(Y_2=b(c)\) を選ぶと、左の部品の穴には \(a(c)\) が入り、右には \(b(c)\) がそのまま入ります。
+\[
+    f\bigl(\underbrace{b(a(c))}_{Y_1\text{ を埋める}},\
+           \underbrace{b(c)}_{Y_2\text{ を置く}}\bigr).
+\]
+テンプレート自体が置く終端は \(f,a,c\) の \(3\) 個。入力のサイズは \(1\) と \(2\) なので、出力は \(3+1+2=6\) ノードです。
+
+\sub{計算C：一穴文脈を二つ合成する}
+\(Y_1(Y_2(x_1))\) のプロファイルは \(1\times1\to1\)。
+\(Y_1=a(x_1)\)、\(Y_2=f(x_1,c)\) なら \(a(f(x_1,c))\)。
+このテンプレート自体の終端は \(0\) 個なので、演算のコストは \(0\) です。
+
+\note{単純 CFTG の「単純」}{最終的に残す各 \(x_i\) と、受け取る各 \(Y_i\) を、一度ずつ使います。例えば地の木一個を受け取る演算として、\(f(Y_1,Y_1)\) は入力を複製し、\(c\) は入力を捨てます。両者を除くので、出力サイズは「テンプレートのコスト \(+\) 各入力のサイズ」の和になります。}
+
+\nextpage
+\pagehead{一穴の働き}{木を作る「関数」を非終端にする}{例5　左の \(a\) と下の \(b\) を、一つの再帰で同じ回数だけ増やす}
+
+\(S\) は地の木を、\(F\) は一穴文脈を作る非終端とします。以下では論文の穴 \(x_1\) を \(x\) と略します。
+\[
+ S\to F(c),\qquad
+ F(x)\to f(x,c)\ \mid\ a(F(b(x))).
+\]
+文法規則として見ると、右の再帰規則は「内側の \(F\) が作った文脈を受け取り、その穴の側に \(b\)、外側に \(a\) を一つ加える」。土台は \(f(x,c)\) です。
+
+\[
+\begin{array}{c|l|l}
+\text{再帰回数} & \text{\(F\) の値（一穴文脈）} & \text{\(S\) の値（完成木）}\\ \hline
+0 & f(x,c) & f(c,c)\\
+1 & a(f(b(x),c)) & a(f(b(c),c))\\
+2 & a(a(f(b(b(x)),c))) & a(a(f(b(b(c)),c)))
+\end{array}
+\]
+したがって \(L=\{a^n(f(b^n(c),c)):n\ge0\}\)。ここで \(a^n\) と \(b^n\) は、それぞれ \(n\) 回包む略記です。再帰規則を一回使うと二つが同時に一回ずつ増える、と分かれば帰納法で上の等式が出ます。
+
+\sub{同じ規則を論文のテンプレート表記で見る}
+\[
+\begin{array}{c|c|c|c}
+\text{左辺} & \text{演算を示す木} & \text{プロファイル} & \text{コスト}\\ \hline
+S & Y_1(c) & 1\to0 & 1\\
+F & f(x,c) & ()\to1 & 2\\
+F & a(Y_1(b(x))) & 1\to1 & 2
+\end{array}
+\]
+右辺で非終端の値を使う回数は順に \(1,0,1\)。パラメータの上界も \(1\) なのでこの文法は \textbf{単項（monadic）CFTG} です。それでも、終端 \(f\) は二分岐します。
+
+\sub{発展：なぜこの言語は正則木文法だけでは作れないか}
+もし正則木文法で作れたら、各 \(n\) の導出で \(a^n\) の直下にある部分木 \(f(b^n(c),c)\) を作る非終端を一つ記録できます。非終端は有限だから、異なる \(n,m\) で同じ非終端が現れます。その部分の導出だけを交換すると \(a^n(f(b^m(c),c))\) も生成します。しかし \(n\ne m\) ならこれは \(L\) に入りません。一穴文脈 \(F\) を再帰する例が、二つの場所の回数を揃える力を持つ理由です。
+
+\nextpage
+\pagehead{観測}{穴のソートと観測型を分ける}{例6　木の形は違っても、穴に対する働きは同じことがある}
+
+ここまでのソートは「穴がいくつあるか」。論文11はさらに、有限集合 \(A\) を使って木を評価し、\textbf{同じソートの中を観測型で分けます}。一例として \(A=\{0,1\}\) を取り、木の \(b\) と \(f\) のノード数の合計を偶奇で観測します。評価は葉から根へ計算します（右辺は法 \(2\)）。
+\[
+ \begin{aligned}
+ h(c)&=0, & h(a(t))&=h(t), & h(b(t))&=1+h(t),\\
+ h(f(t,u))&=1+h(t)+h(u).
+ \end{aligned}
+\]
+例えば \(h(a(c))=0\)、\(h(b(c))=1\)、\(h(f(a(c),b(c)))=1+0+1=0\)。
+
+\sub{穴あきの木に上げると、値が関数になる}
+一穴文脈の型は、穴の木そのものではなくその観測値 \(v\in A\) を入力にした \(\hat h(C):A\to A\) です。
+\[
+ \begin{array}{c|c|c}
+ \text{一穴文脈} & \text{働き}\quad \hat h(C)(v) & (v=0,\ v=1)\\ \hline
+ a(x_1) & v & (0,1)\\
+ b(x_1) & 1+v & (1,0)\\
+ f(x_1,c) & 1+v+0 & (1,0)
+ \end{array}
+\]
+\(b(x_1)\) と \(f(x_1,c)\) は同じソート \(1\)、同じ観測型 \((1,0)\) ですが、違う木です。二穴文脈 \(f(x_2,b(x_1))\) なら、型は \(A^2\to A\)、働きは \((v_1,v_2)\mapsto v_1+v_2\) です。
+
+\sub{この先の「代入可能性」は、言語についての条件}
+型が同じだけでは、同じ場所に差し替えてよいとは限りません。例えば \(L=\{f(c,c)\}\) に対して、\(c\) と \(a(c)\) の観測値はともに \(0\)。でも外側の \(f(x_1,c)\) に差し込むと、前者は \(L\) に入り、後者は入りません。この外側は受理文脈として \textbf{共有されていません}。
+
+逆に \(L'=\{c,a(c),b(c)\}\) なら、\(c,a(c)\) は恒等文脈 \(x_1\) を共有します。ところが \(b(x_1)\) に入れると、\(b(c)\) だけが \(L'\) に入ります。同型で受理文脈を共有するのに、別の文脈で区別できるので、これは代入可能性が破れる例です。
+
+\note{論文11へつなぐ一文}{同型の対象が \textbf{同じ受理文脈を一つ共有した} ときに、受理される外側の文脈がすべて一致する。これが論文の代入可能性の趣旨です。地の木なら「外側に差し込む」、穴あきの対象なら「テンプレート中の部品として使う」と読めば、§3 の分布の定義に進めます。}
+
+\nextpage
+\pagehead{手を動かす}{6問で混同をほどく}{答えは次ページ。図や式を一行書いてから見るのがおすすめ。}
+
+\begin{enumerate}[label={\sffamily\bfseries\color{sea}\arabic*.},itemsep=0.95em]
+ \item \textbf{木として正しいか。}\\
+ \(\Gamma=\{c,a,b,f\}\) とします。\(f(a(c),c)\)、\(a(c,c)\)、\(f(b(c))\) のうち地の木はどれですか。正しい木はサイズも数えてください。
+ \item \textbf{正則木文法で作れるか。}\\
+ p.~2 の文法で \(f(b(c),f(a(c),c))\) を導出してください。\(f(a(c),b(c))\) を作れない理由も、一規則を指して説明してください。
+ \item \textbf{穴番号で差し込む。}\\
+ \(C=f(b(x_2),a(x_1))\) のソートとサイズは何ですか。\(C[b(c),c]\) を計算し、サイズを差し込み前から計算して確かめてください。
+ \item \textbf{四つの数を別々に答える。}\\
+ \(f(Y_1(a(c)),Y_2)\) で \(Y_1\) は一穴文脈、\(Y_2\) は地の木です。\(f\) のアリティ、テンプレートのアリティ、出力のソート、テンプレートのコストを求めてください。
+ \item \textbf{一穴の再帰を一回増やす。}\\
+ p.~6 の文法で、\(F\) の現在の値を \(a(f(b(x),c))\) とします。再帰規則の \(Y_1\) にこの値を入れた結果を、\(b(x)\) の置き場所に注意して求めてください。最後に \(S\) の値も出してください。
+ \item \textbf{型の関数表を作る。}\\
+ p.~7 の観測器で \(a(b(x_1))\) と \(f(c,x_1)\) は同じ型ですか。\(v=0,1\) で各々を計算してください。同じ型だと分かっただけで、この二つの文脈を任意の言語に対して交換してよいでしょうか。
+\end{enumerate}
+
+\note{発展の一問}{\(k=0\) でも、\(f(Y_1,Y_2)\) は演算として使えますか。答えを「入力の穴数」と「入力の個数」を使って、言葉で説明してください。}
+
+\nextpage
+\pagehead{答え合わせ}{解答と、論文へ戻る順序}{式の計算が合えば、§2 と §4 の記号を読み始められます。}
+
+\ans{1}{\(f(a(c),c)\) だけ。サイズは \(4\)。\(a\) は子を二つ持てず、\(f\) は子が一つでは足りません。}
+
+\ans{2}{\(S\Rightarrow f(A,S)\Rightarrow f(b(c),S)\Rightarrow f(b(c),f(A,S))\)
+\(\Rightarrow f(b(c),f(a(c),S))\Rightarrow f(b(c),f(a(c),c))\)。
+後者は根の規則 \(S\to f(A,S)\) の右の \(S\) が \(b(c)\) を作れません。}
+
+\ans{3}{ソート \(2\)、サイズ \(3\)。\(x_1\) に \(b(c)\)、\(x_2\) に \(c\) を入れるので \(C[b(c),c]=f(b(c),a(b(c)))\)。完成木のサイズは \(3+2+1=6\)。}
+
+\ans{4}{順に \(2,2,0,3\)。二つの \(2\) はこの例でたまたま同じです。
+p.~6 の \(a(Y_1(b(x)))\) では、規則のアリティと出力ソートは \(1\) ですが、コストは \(2\) です。}
+
+\ans{5}{\(a(\underbrace{a(f(b(b(x)),c))}_{Y_1(b(x))})\) が新しい \(F\) の値。
+外側の \(a\) を一個加えるのと同じ一手で、内側の \(b\) も一個増えます。
+\(S\) は \(x\) に \(c\) を入れた \(a(a(f(b(b(c)),c)))\)。}
+
+\ans{6}{どちらも \(1+v\pmod 2\) なので、関数表は \((1,0)\)。交換できるとは限りません。例えば \(L=\{a(b(c))\}\) なら、外から両方に \(c\) を入れる同じ操作で、前者は入りますが後者は入りません。}
+
+\ans{発展}{使えます。入力は \textbf{穴をゼロ個ずつ持つ二つ} の木で、出力も穴ゼロ。プロファイルは \(0\times0\to0\) です。\(k\) が制限するのは各対象の穴数であって、入力が何個並ぶかではありません。}
+
+\sub{論文11では、まず §4.1、その次に §2}
+\textbf{§4.1} の \(\syn\) とテンプレートの行を、p.~5 の計算Bで照合してください。次に \textbf{§2} の \(X\leftarrow f(Y_1,\ldots,Y_j)\) と加法的サイズの式を p.~6 の規則表に当てはめます。最後に \textbf{§3.1} の分布を p.~7 の \(L=\{f(c,c)\}\) と見比べると、「何を観測し、何を差し替えるか」が揃います。
+
+{\small
+参照版：\href{https://github.com/growupkuriyama-hub/Papers/blob/af13606bf7cf464cba173c279f5d71fb49b8268c/11_sigma-grammar-quantitative-learning/main.pdf}{論文11 英語版（af13606）}。
+単純 CFTG の先行文献：
+\href{https://doi.org/10.1007/978-3-642-24412-4_31}{Kasprzik--Yoshinaka (ALT 2011), §2}。}
+\coursefoot
+\end{document}
