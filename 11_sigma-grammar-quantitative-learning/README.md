@@ -1,8 +1,8 @@
 # Paper 11: The Complexity of Positive Evidence for Simple Tree Grammars: Local Groups and Fixed Signatures
 Takayuki Kuriyama. TCS submission candidate for author approval; not submitted or journal-refereed.
 
-- [Current English TeX](main.tex) and [PDF](main.pdf), 34 pages (including Appendices A and B). Build with `latexmk -pdf main.tex`, keeping `appendix-cyclic.tex` and `appendix-affine.tex` beside `main.tex`.
-- [日本語版 PDF](japanese/main_JP.pdf)（32頁）・[TeX](japanese/main_JP.tex)・[底本とビルド方法](japanese/README.md)。英語版と定理・図表・文献番号が対応します。
+- [Current English TeX](main.tex) and [PDF](main.pdf), 35 pages (including Appendices A and B). Build with `latexmk -pdf main.tex`, keeping `appendix-cyclic.tex` and `appendix-affine.tex` beside `main.tex`.
+- [日本語版 PDF](japanese/main_JP.pdf)（33頁）・[TeX](japanese/main_JP.tex)・[底本とビルド方法](japanese/README.md)。英語版と定理・図表・文献番号が対応します。
 - [TCS author checklist, draft highlights and cover letter](submission/tcs/).
 - The full proofs of Theorems 8.1 and 8.2 are **Appendices A and B of the manuscript**, not a separately linked supplement. [Former stand-alone proof supplement and pre-integration originals](archive/pre-integral-appendix-2026-12-08/README.md).
 - [Consolidation archive](archive/consolidated-2026-12-08/README.md): complete former Paper 10, the I&C versions and research, plus the pre-edit TCS English/Japanese TeX and PDFs. The old top-level Paper 10 directory is no longer tracked.
@@ -38,3 +38,7 @@ the main body gives the proof mechanisms and the appended proofs give
 the details. The complete nonaffine frontier and discarded material
 are archival, not independent submissions. Two-leaf AND/OR is not treated in the submission candidate. No human referee audit or author
 approval has been recorded.
+
+## Rank-zero sharing update (2026-12-08)
+
+Proposition 6.2 bounds rank-zero evidence under subtree sharing for every observer, and Corollary 6.3 turns every non-local-group observer into a regular–monadic separation in the subtree-DAG measure. The former tag-spacing lemma is now Lemma 7.4(ii). [Report](research/rank-zero-dag-2026-12-08/REPORT.md); [exact 34/32-page predecessor](archive/pre-dag-2026-12-08/).
