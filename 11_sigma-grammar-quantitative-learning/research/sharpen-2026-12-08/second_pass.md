@@ -269,3 +269,32 @@ with item 2 this yields polynomial compressed-prefix updates and
 polynomial ordinary DAG evidence for ordinary RTGs independently
 of the observer. Neither the determinism argument nor the
 address-free closure carries over to general context templates.
+
+### Further checks and limits
+
+The [detailed algebra notes](deeper_sharpening.md) give the full
+mark-span and minimum-image arguments. The mark-span finite regression
+checks 461,871 ownership and mark assignments on ordered unary/binary
+trees through seven vertices; it does not replace the path proof.
+When ρ=|A| no guard blocks are needed, so one can take H_ν
+equal to D* of the actual row group. When ρ=1, λ+1 eligible
+positions suffice: keep the first λ in composition order at baseline,
+so that the left prefix is constant in every row, and switch only a
+later position. In the group-word proof for |A|, left cancellation
+suffices if comparing prefixes: cancel their identical switched
+prefix, then prepend the original baseline prefix to show that
+the intervening interval alone leaves the output unchanged.
+Right cancellation suffices dually for suffixes. The finite
+D* bound still refers to an ambient group.
+
+A separate AI re-audit of items 2 and 7 confirmed the need for a
+consistent multisource forest and for retaining every quotient
+transition as a literal observed transition retagged by its current
+classes. It checked all three merge invariants and the no-repeat
+lock argument. Fernau (2007), pp. 363–365, already indexes transitions
+by distinct subtree signatures and uses the three conflict types.
+Do not claim DAG-aware quotienting itself as novel. The quantitative
+point is the bound from arbitrary grammar presentation to compressed
+evidence and the explicit compressed-prefix/monadic separation.
+See [Fernau, Algorithm 6.1 and Theorem 6.5](https://www.numdam.org/item/10.1051/ita%3A2007030.pdf#page=14);
+Theorem 5.1 gives the original transition-witness precedent.
