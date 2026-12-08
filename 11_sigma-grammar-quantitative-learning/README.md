@@ -11,5 +11,6 @@ Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 The positive bounds use the manuscript's reconstruction and learner. The necessary side concerns arbitrary operators or TxtEx learners of the whole fixed class. Expanded total size, sample cardinality, and running time are separate measures. Arbitrary nonrectangular minima and fixed branching signatures are not classified here.
 
 - [Verification and finite checks](research/typing-classification-2026-12-08/VERIFICATION.md), [revision report](research/typing-classification-2026-12-08/REPORT.md), [progress](PROGRESS.md).
+- [Section 7 follow-up: reference audit and transducer-product thickness](research/section7-followup-2026-12-08/REPORT.md).
 - [Exact previous English/Japanese originals and PDFs](archive/pre-typing-classification-2026-12-08/), [parked proofs](parked/typing-classification-2026-12-08/), [omission index](archive/OMITTED_INDEX.md).
 - [Consolidation archive](archive/consolidated-2026-12-08/README.md): former Paper 10 and I&C research. [Author checklist and submission drafts](submission/tcs/).

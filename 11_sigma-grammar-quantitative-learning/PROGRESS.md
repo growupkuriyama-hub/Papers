@@ -5,6 +5,8 @@
 - **English 28 pages; Japanese 26 pages**, including the new appendices. A proves the fixed-alphabet necessary condition; B proves exact classification for rectangular-group minimal ideals; C gives the extension-stable tree boundary. General fixed branching and general nonrectangular minima are not classified.
 - [Verification](research/typing-classification-2026-12-08/VERIFICATION.md), [Japanese report](research/typing-classification-2026-12-08/REPORT.md), [exact predecessor](archive/pre-typing-classification-2026-12-08/) and [parked material](parked/typing-classification-2026-12-08/). Section 2 and the declaration texts are unchanged. No change to the formalization or to other papers. Author approval pending; not submitted.
 
+- §7 の再査読対応：出典と証明概略を追加し、文法積の通常の厚さを状態対ごとに証明した。英日とも頁数の増減なし。[報告・有限回帰](research/section7-followup-2026-12-08/REPORT.md)。
+
 ## Historical TCS candidate · 2026-12-08 (review fixes)
 
 - **English 33 pages; Japanese 33 pages**, including Appendices A and B. New Definition 4.1 (presentation size, (k,b)-polynomial evidence) and Proposition 6.3 (polynomial evidence under context sharing); a paragraph relating the results to the string case and Paper 01; Data availability and competing-interest sections. See the [review-fix report](research/review-fixes-2026-12-08/REPORT.md) and the [exact 31/31-page predecessor](archive/pre-review-fixes-2026-12-08/). Author approval is pending; not submitted.
