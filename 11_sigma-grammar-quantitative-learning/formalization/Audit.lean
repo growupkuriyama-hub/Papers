@@ -158,3 +158,8 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.inline_count
 #print axioms P11.GroundTrees.MarkerDecoder.linear_flatten_unary
 #print axioms P11.GroundTrees.MarkerDecoder.linear_context_recovered
+#print axioms P11.TextLearner.Machine.locking_repeat_cost
+#print axioms P11.TextLearner.Machine.locking_min_cost
+#print axioms P11.CoverFamily.ExecutableCovers.textLearner_min_cost
+#print axioms P11.GroundTrees.RankZeroDAG.Program.inventory_bound
+#print axioms P11.GroundTrees.RankZeroDAG.observation_bound

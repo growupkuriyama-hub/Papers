@@ -152,6 +152,32 @@ theorem textLearner (fc : F.Complete) {L : Set (O obs)}
         (s.map size).sum ≤ 2 * ∑ x ∈ K, size x :=
   E.charts.textLearner fc gen sub hk hne size
 
+/-- The sharpened locking bound of the current Proposition 3.7. Empty
+characteristic samples are impossible for a nonempty target because
+reconstruction from the empty sample has no initial classes. -/
+theorem textLearner_min_cost (fc : F.Complete) {L : Set (O obs)}
+    (gen : ∀ x ∈ L, Generated ops obs x) (sub : (termModel ops obs).Substitutable L)
+    {K : Finset (O obs)}
+    (hk : CharSample (fun D => ((F.ofSample D).reconstruct D).lang) id L K)
+    (hL : L.Nonempty) (size : O obs → Nat) :
+    TxtExOn E.charts.machine.hyp E.charts.machine.lang L ∧
+      ∃ a ∈ K, (∀ x ∈ K, size a ≤ size x) ∧
+        ∃ s, SemanticLock E.charts.machine.hyp E.charts.machine.lang L s ∧
+          (s.map size).sum = (∑ x ∈ K, size x) + size a := by
+  have hne : K.Nonempty := by
+    by_contra hn
+    have hK : K = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+    subst K
+    have he : ((F.ofSample (∅ : Set (O obs))).reconstruct ∅).lang = L :=
+      hk.2.2 ∅ Set.finite_empty (by simp) (Set.empty_subset L)
+    obtain ⟨x, hx⟩ := hL
+    rw [← he] at hx
+    obtain ⟨_, ⟨_, hx', _⟩, _⟩ := hx
+    exact hx'
+  refine ⟨(E.textLearner fc gen sub hk hne size).1, ?_⟩
+  exact E.charts.machine.locking_min_cost
+    (E.charts.machine.char_of_set_operator _ (fun _ => rfl) hk) hne size
+
 end ExecutableCovers
 end CoverFamily
 end P11
