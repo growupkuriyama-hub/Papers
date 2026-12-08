@@ -2,6 +2,14 @@
 
 ## Current TCS candidate · 2026-12-08
 
+- **English 34 pages; Japanese 32 pages**, Appendices A and B included.
+- New cancellation-free evidence ceiling (Prop. 3.8), abelian affine RTG upper bound (Cor. 6.1), and sharper local-group constants. Negated projection is Thm. 7.6; the minimal branching classification is Thm. 7.7; the extension lower bound is Thm. 5.3.
+- Spine transfer, parser subdivisions and recurring cut checks share proved lemmas. Expanded and DAG sizes remain distinct.
+- [Report and finite regressions](research/sharpen-2026-12-08/REPORT.md) and [exact 32/31-page predecessor](archive/pre-sharpen-2026-12-08/).
+- [Further proved refinements and research limitations](research/sharpen-2026-12-08/second_pass.md) are separate from the manuscripts. Author review and AI declaration approval are pending; no submission.
+
+## Historical tightening checkpoint · 2026-12-08
+
 - **English 32 pages; Japanese 31 pages**, both including Appendices A and B.
   Both were rebuilt with latexmk without warnings, undefined references or
   overfull boxes. Structural checks match all 44 labels and 24 displayed
