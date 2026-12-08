@@ -17,7 +17,10 @@ eh(u)e\in H_e\iff u\in\rho^*,\qquad H_e=\langle e h(\rho)\rangle .
 
 $\rho=pq$、$a=h(p),b=h(q)$。$e=(ab)^m$ とし、$N$ を $m$ の倍数かつ $(ba)^N=f$ が冪等となるように取る。$A=e a=a f$、$B=b(ab)^{N-1}e$ は、$AB=e, BA=f$、$eA=Af=A$、$fB=Be=B$ を満たす。実際 $(ab)^N=e$, $b(ab)^{N-1} a=(ba)^N=f$ を代入すればよい。$eSe\to fSf$ は $s\mapsto BsA$ と逆写像 $t\mapsto AtB$ で同型。$A\mathcal R e$ は $A=eA,e=AB$ から、$A\mathcal L f$ は $A=Af,f=BA$ から従うので $e\mathcal D f$。特に $e$ が悪ければ $f$ も悪い。
 
-$v\in F_f$ とおけば $eh(pvq)e=e a f b e=e ab$ は $H_e$ に入るので、S より $pvq\in(pq)^*$。$|v|$ が $|pq|$ の倍数で、この周期語の $p$ の直後から始まるため $v\in(qp)^+$。従って $F(f)$ が成り立つ。逆も $qp$ を出発語とした同じ議論。**任意の $\mathcal D$ 関係で同様に移るとは主張しない。**
+$v\in F_f$ とおけば $eh(pvq)e=e a f b e=e ab$ は $H_e$ に入るので、S より $pvq\in(pq)^*$。$|v|$ が $|pq|$ の倍数で、この周期語の $p$ の直後から始まるため $v\in(qp)^+$。従って $F(f)$ が成り立つ。逆も $qp$ を出発語とした同じ議論。
+
+**強化（証明済み）：悪い冪等元に限らず、冪等元の全 $\mathcal D$ 類で $F$ は一定。**
+$e\,\mathcal R\, A\,\mathcal L\, f$ を取ると $eA=A=Af$、$e=Ax$、$f=yA$（$x,y\in S^1$）である。$B=fxe\in S$ とすれば $AB=e$、$BA=fxA=yAxA=yeA=f$。従って $A,B$ は正語 $P,Q$ で実現でき、$PQ$ と $PvQ$（任意の $v\in F_f$）はともに $F_e$ に属する。$F(e)$ の下で両方とも $\rho$ の冪。共通の $P,Q$ の長さを除くと $|v|$ は $|\rho|$ の倍数、$v$ は $|P|$ の位相から始まる。ただ一つの巡回移動 $\sigma$ の正の冪にすべての $v$ が入る。逆向きは $A,B$ を交換する。空語の単位を表す文字を加える必要はない。
 
 ## D：判定（証明済み、半群サイズの条件つき）
 
