@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict, deque
 from functools import cache
 from itertools import product, permutations
+from random import Random
 
 
 def shortest(gens, mul):
@@ -247,9 +248,85 @@ def test_bounded_suffix():
               "state paths; unpadded typing fails the same comparison")
 
 
+def test_bounded_fringe():
+    rng = Random(20261208)
+    good = {"ab", "ba"}
+    blocks = sorted(good | {"bc", "ca", "aa", "cb", "ac"})
+    edges = {"a": (0, 1), "b": (1, 0), "c": (0, 1)}
+
+    def evaluate(w):
+        if "c" in w[:-1] or any(edges[a][1] != edges[b][0] for a, b in zip(w, w[1:])):
+            return None
+        return ("r" if w[-1] == "c" else "e", edges[w[0]][0], edges[w[-1]][1])
+
+    # Every length has a non-idempotent surviving type, hence no common
+    # periodic block profile in the earlier, more restrictive sense.
+    for n in range(1, 101):
+        word = ("ab" * n)[0 : n-1] if n % 2 else ("ba" * n)[0 : n-1]
+        assert evaluate(word + "c")[0] == "r"
+
+    for ell in (1, 2, 3):
+        m = ell + 1
+        def state(w):
+            B = w[0]
+            if B not in good:
+                assert len(w) >= m
+                return "literal", w[:m]
+            if len(w) >= m and all(t == B for t in w[:m]):
+                return "constant", B
+            j = next(j for j, t in enumerate(w) if t != B)
+            assert len(w) >= j + m
+            return "literal", w[:j+m]
+
+        def pad(q):
+            return (q[1],) * m if q[0] == "constant" else q[1]
+
+        def prepend(B, q):
+            return state((B,) + pad(q))
+
+        results, unequal = {}, defaultdict(set)
+        ops = 0
+        rng_cases = ((tuple(rng.choices(blocks, k=2*m)),
+                      tuple(rng.choices(blocks, k=2*m)),
+                      tuple(rng.choices(blocks, k=rng.randint(1, 8)))) for _ in range(6500))
+        same_ends = ("ba",) * (2*m)
+        control_cases = ((same_ends, same_ends, ("ab",)*m + (b,) + ("ab",)*m)
+                         for b in ("ab", "ba"))
+        from itertools import chain
+        for L, R, W in chain(rng_cases, control_cases):
+            ql, qr = state(L[::-1]), state(R)
+            ls, rs = [ql], [qr]
+            for B in W:
+                ls.append(prepend(B, ls[-1]))
+            for B in reversed(W):
+                rs.append(prepend(B, rs[-1]))
+            assert ls[-1] == state((L+W)[::-1]) and rs[-1] == state(W+R)
+            rs.reverse()
+            atom = W[0] if all(
+                B == W[0] and ls[j] == ls[j+1] == rs[j] == rs[j+1] == ("constant", B)
+                for j, B in enumerate(W)) else None
+            W_raw = evaluate("".join(W))
+            key = ls[0], ls[-1], rs[0], rs[-1], atom
+            if atom is None:
+                lp, rp = pad(ql)[::-1], pad(qr)
+                assert L[-len(lp):] == lp and R[:len(rp)] == rp
+                value = evaluate("".join(lp + W + rp))
+                assert value is None
+            else:
+                value = W_raw
+                assert value is not None
+            assert results.setdefault(key, value) == value
+            unequal[key].add(W_raw)
+            ops += 1
+        assert any(len(vals) > 1 for vals in unequal.values())
+        print("two-sided", ell, "fringe:", ops,
+              "seeded paths on the nonregular two-phase example")
+
+
 if __name__ == "__main__":
     test_inverse()
     test_nonregular()
     test_nonabelian_decoration()
     test_rectangular_barrier()
     test_bounded_suffix()
+    test_bounded_fringe()
