@@ -12,6 +12,21 @@ Proposition~\ref{prop:text-learner}. In particular the result applies
 when $K$ is a group, including when $S$ has a zero.
 \end{theorem}
 
+\paragraph{Proof overview.}
+Necessity follows from the fixed-typing lower bound. For sufficiency,
+the algebraic reduction shows that enough nonunit excursions take
+an outside local monoid into the minimal ideal. The two-sentinel
+lemma uses this collapse to turn a long pure power into independent
+short codes: if too many codes fit, their permutations force more
+distinguishable derivation intervals than the grammar can provide.
+We apply the lemma in finite-state block slices, proving separately
+that their grammar products retain small ordinary thickness.
+Simon's theorem then partitions each outside-type yield into a
+bounded number of pure pieces and singleton tokens. Once outside
+yields have short representatives, a group-prefix comparison
+shortens yields of minimal-ideal type while two protected factors
+fix the row and column.
+
 \begin{proof}[Algebraic reduction]
 For $e^2=e\in K$, $eSe=eKe$ is a group by the coordinate product.
 For $e\notin K$, $eKe$ is a proper nonempty ideal of $eSe$, so $e$
@@ -286,92 +301,87 @@ splits $X\to X_r r$, $|r|<D$, where the new label derives just the
 nonempty $v$ with $vr$ an old yield of $X$. Use the original $X$
 for empty $r$. The split grammar preserves the old yield languages.
 
-Both the suffix splits and the slice grammar are finite-transducer
-products. The first checks and deletes a fixed suffix; the second
-checks and deletes the two fixed ends, uses a buffer of length
-$<D$, and emits the labelled block upon completion. It tracks the
-group state at block boundaries and records the partial progress
-of each deletion in its finite state. For each pair of entry and
-exit states, a long raw input produces positive output and is
-feasible exactly according to bounded literal head and tail tests,
-length modulo $D$, and its product under $\phi s$. Indeed the
-deletion phases have bounded length, the boundary buffers are
-fixed by the states, and group inversion adds the entering buffer
-and removes the outgoing buffer and deleted ends to test the
-group product of the completed blocks. Inputs never crossing
-the interior phase are bounded in length. The standard product
-labels $(X,\text{entry},\text{exit})$ and the constant number of
-intermediate state choices per binary rule give polynomial size.
+Both the suffix split and the slice grammar are obtained by products
+with fixed finite transducers. In the slice transducer the modes
+are prefix deletion, block emission, and suffix deletion, in that
+order. On the block mode, $(b,g)$ stores a buffer $|b|<D$ and a
+group state; when a block $B$ completes, emit $(g,B)$ and reset the
+state to $(\epsilon,g\phi(s(B)))$. Start the block mode at
+$(\epsilon,g_0)$ and allow suffix deletion only from
+$(\epsilon,g_1)$. Deletion modes read the prescribed literals and
+emit nothing.
 
-More explicitly, on the interior mode the buffer and group state
-are $(b,g)$, $|b|<D$. Upon reaching buffer length $D$ one emits
-$(g,B)$ and updates the state to $(\epsilon,g\phi(s(B)))$. When
-testing an entry/exit pair, a prefix-deletion state supplies a
-fixed remaining piece $\alpha$ of $p_0$ and starts the interior
-with $(\epsilon,g_0)$. An entry already in the interior supplies
-its own $(b,g)$ and $\alpha=\epsilon$. An exit in the final
-deletion phase specifies a piece $\beta$ of $q_0$ already
-consumed and requires $(\epsilon,g_1)$ upon leaving the interior;
-an exit in the interior sets $\beta=\epsilon$ and specifies
-$(b',g')$ directly. In either case, write the input as $\alpha u\beta$.
-For inputs of length $>4D$ the interior always completes a block.
-Writing $\gamma(w)=\phi(s(w))$ for nonempty $w$ and
-$\gamma(\epsilon)=1$, the tests, in addition to the fixed literal
-ends $\alpha,\beta$, are
+For entry in prefix deletion let $\alpha$ be the unread part of
+$p_0$ and set $(b,g)=(\epsilon,g_0)$; for entry in block mode take
+$\alpha=\epsilon$ and read $(b,g)$ from the entry state. For exit
+in suffix deletion let $\beta$ be the part of $q_0$ already read
+and set $(b',g')=(\epsilon,g_1)$; for exit in block mode take
+$\beta=\epsilon$ and read $(b',g')$ from the exit state.
+These four combinations cover every long run: a run entirely in
+one deletion mode reads fewer than $D$ letters, and backwards
+moves between modes are forbidden. For an input longer than $4D$,
+write it as $\alpha u\beta$ with the required literal ends.
+There is a run with these states exactly when, writing
+$\gamma=\phi s$ and extending it by $\gamma(\epsilon)=1$,
 \[
  |b|+|u|-|b'|\equiv0\bmod D,\qquad
  b'\text{ is a suffix of }bu,\qquad
  g\,\gamma(b)\gamma(u)=g'\gamma(b').
 \]
-The last equality tests the product of just the completed blocks.
-Because $|b'|<D$ and $u$ is long, the suffix test concerns only
-the bounded literal end of $u$. The group equation is a test
-on the input product after removing $\alpha,\beta$; the congruence
-is a test on the input length residue. All tests amount to a
-bounded literal end profile and a value in
-$H\times(\mathbb Z/D\mathbb Z)$. A state pair restricted to one
-deletion phase cannot consume a long input. An empty move between
-modes can be absorbed by the finite closure at the preceding or
-following transition; it does not change the long-input tests.
-For the suffix split alone take $D=1$ and the trivial group, with
-only a fixed suffix deletion. For the bounded-length cases a
-positive witness, if present, already has bounded length.
+Indeed these tests give the correct residual buffer and the right
+group value after all complete blocks, of which there is at least
+one. The run is obtained by reading $\alpha$, then $u$, then
+$\beta$ in the indicated modes. Since $|u|>|b'|$, the whole test
+fixes the literal head $\alpha$, the literal tail $b'\beta$, and
+one group value of the input in $H\times(\mathbb Z/D\mathbb Z)$.
+For the suffix split, use the same construction with block
+length one, trivial group, $p_0=\epsilon$ and $q_0=r$; keep the
+original threshold $4D$ for long inputs.
 
-For a binary rule $X\to YZ$, the product rule joins its children's
-exit and entry at one intermediate transducer state. Unit and
-terminal rules preserve the path or trace one transition.
-Inductively the product derivations are exactly runs on yields
-of the raw labels; the encoded output is their concatenated
-emission. Restrict cells to positive output by allowing a child
-whose output can be empty to be omitted, keeping only nonempty
-terminal yields and the resulting unit rules. The selected
-initial/final pair is then the positive slice language, not a
-larger language with guessed unmatched state labels.
+The product labels $(X,\text{entry},\text{exit})$ derive the outputs
+of the corresponding runs on yields of $X$. A binary rule joins
+the child cells at one intermediate state; unit rules keep the
+states and terminal rules trace one letter transition with any
+adjacent empty mode moves. This gives the output characterization
+by induction, and uses only a constant number of cells per label
+and choices per rule. Removing empty outputs by nullable
+elimination, and then taking the live part, preserves exactly
+the nonempty cell languages.
 
-For clarity, let $G_0$ be any fixed finite group used to test the
-product and length residue together. A shortest derivation with a
-prescribed group value has height at most $N|G_0|$ after contracting
-a repeated label and value; minimise nodes among ties. For an
-ordered antichain of $|G_0|$ subtrees longer than $T$, compare their
-group contributions before and after replacing by ordinary short
-yields, incorporating fixed intervening material into successive
-contributions. Two of the $|G_0|+1$ ratios $H_iG_i^{-1}$ of
-new and old prefix products agree, so replacing the nonempty
-interval between them preserves the group value. This contradicts
-minimality. Thus long nodes have bounded width and length is
-$O(|G_0|^2NT)$. For a feasible long input mark the bounded literal
-ends and enough further letters to retain the long-input condition.
-On a marked chain contract repeated label and group-value pairs
-with the same descendant mark set. Use short same-value yields at
-off-path siblings. The literal ends and length threshold survive:
-between adjacent mandatory end letters no nonempty sibling was
-ever available, and empty branches there stay empty. This yields
-polynomial length $O_S(N^2T)$ before encoding, hence polynomial
-ordinary thickness of the positive cells. Eliminating empty
-outputs by nullable elimination and taking the live part gives
-the required positive slice grammar. Apply the bound to both
-products in order; at no point is a short yield of a specified raw
-outside type assumed.
+To bound the ordinary thickness, a cell with a positive run on
+an input of length at most $4D$ already has a short witness.
+Otherwise take a long run and mark $M=4D+1$ letters of its input,
+including the entire required literal head and tail. Write
+$G_0$ for the group testing the input value and length residue,
+and $h=|G_0|$. Among derivations at the raw label that preserve
+this group value, the marked letters in order, and the literal
+ends, minimise length and then nodes. On any path there are at
+most $M+1$ distinct descendant mark sets. Replacing an ancestor by
+a descendant with the same label, group value and mark set keeps
+all the constraints: it only deletes unmarked letters and keeps
+the total group value. Thus there are at most $Nh(M+1)$ labelled
+nodes on a path.
+
+There cannot be $h$ disjoint unmarked subtrees of length greater
+than the ordinary bound $T$. In their left-to-right order, let
+$P_i,Q_i$ be the old and new group prefix products through the
+$i$-th subtree, including all intervening letters, with $i=0$
+just before the first subtree. Each new subtree uses an ordinary
+shortest yield at its label. If $Q_iP_i^{-1}=Q_jP_j^{-1}$ for
+$i<j$, changing only subtrees $i+1,\ldots,j$ gives prefix product
+$P_iQ_i^{-1}Q_j=P_j$. It therefore preserves the whole group value.
+It also leaves the literal ends and all $M$ marks in place, but
+strictly shortens the input, a contradiction. At any depth at most
+$M$ subtrees contain marks, so the number of long subtrees at that
+depth is at most $M+h-1$. If the root is long, the maximal short
+subtrees are children of long nodes and each yields at most $T$
+letters. This bounds the input length by
+$[1+2Nh(M+1)(M+h-1)]T$, also covering a short root. The run is still
+long because it contains all $M$ marks. The state tests give a
+positive output with length no greater than this input bound.
+Apply the argument to the suffix split and then to the slice
+product, using the ordinary thickness of each raw input grammar.
+No short yield of a prescribed raw outside type is assumed.
 
 \subsection{All types and the evidence bound}
 
@@ -390,8 +400,9 @@ For an outside type take a shortest typed slice derivation in
 this augmented grammar. Its height is linear in the number of
 labels by contracting repeated label/type pairs, and every
 pure-periodic subtree is short by the added alternatives. Apply
-Simon's factorization-forest theorem with height at most $3|S|$
-\cite{Kufleitner2007} to the \emph{yield}, not to the derivation.
+Simon's factorization-forest theorem \cite{Simon1990}, using the
+height bound $3|S|$ in \cite{Kufleitner2007}, to the \emph{yield},
+not to the derivation.
 All its factors have outside type, since $K$ is an ideal.
 Stop at every forest node of arity at least three: its children
 name one outside idempotent, hence its segment is a pure power of
