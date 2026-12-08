@@ -1,0 +1,7 @@
+# Initial route: row/column sentinels from repeated seeds
+
+In an accepting occurrence of a shortest pure parse, first and last occurrences of each seed label can be held out as unchanged positions in an outer derivation. For a subtree lying between those positions, replace these two occurrences of a chosen label by the same short yield. Interior changes now cannot alter the row or column of the two-anchor factor in a rectangular band; in a rectangular group also track the group coordinate by a fixed finite state. This avoids the earlier attempt to impose row/column constraints in a grammar product, which made ordinary thickness exponential.
+
+The positions of repeated equal-label pure yields also generate commuting distances for their common short substitute. A small repeated-pair distance inside the analysis window bounds the minimum distance globally; taking the gcd of all positions lets long powers move outward past the physical sentinels. Partial proof: choose the minimum global gap to define the two-substitute collapse; never subtract it from gaps without proving those gaps at least as long. The outside extreme occurrences can lie far from both cuts. Counting should use a short unrelated derivational context of the analyzed label, since code equivalences are global after derivation-based borrowing.
+
+This initial design is not a lower-bound result. It replaces the false premise that all nonpure factors bracketed by a unit automatically have one type.
