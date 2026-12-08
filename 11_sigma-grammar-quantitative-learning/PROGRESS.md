@@ -141,3 +141,18 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - See [point-by-point response](reviews/RESPONSE_TO_TCS1_LENS_2026-12-07.md).
   Manuscript remains an author-review draft. Further compression and
   independent human review remain open.
+
+
+## 2026-12-08 — TCS consolidation
+
+- Paper 10 and I&C are archived under `archive/consolidated-2026-12-08/`;
+  the original Paper 10 tree (469 files) is unchanged there.
+- The TCS candidate centers the extension-stable LG boundary, precise
+  monadic fixed-signature results and the negated-projection separation.
+  The main paper and technical supplement are separate TeX entry points.
+- The companion proofs retain the fixed observer, parameter and operand
+  scopes. Expanded-tree, subtree-DAG and context-sharing costs are not
+  conflated. No theorem about all high-arity nonaffine signatures is added.
+- Next author gates: review both full fixed-signature proofs, obtain
+  human mathematical feedback if possible, and approve the AI
+  declarations and related-work disclosures before any submission.
