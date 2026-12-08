@@ -153,3 +153,8 @@ import P11
 #print axioms P11.GroundTrees.MarkerDecoder.inline_ready
 #print axioms P11.GroundTrees.MarkerDecoder.identitySource_correct
 #print axioms P11.GroundTrees.MarkerDecoder.linear_flatten_eval
+#print axioms P11.GroundTrees.MarkerDecoder.evaluated_params
+#print axioms P11.GroundTrees.MarkerDecoder.subst_uses_each_arg
+#print axioms P11.GroundTrees.MarkerDecoder.inline_count
+#print axioms P11.GroundTrees.MarkerDecoder.linear_flatten_unary
+#print axioms P11.GroundTrees.MarkerDecoder.linear_context_recovered

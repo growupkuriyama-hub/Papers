@@ -1,4 +1,4 @@
-import P11.LegalGrammarChart
+import P11.FlattenUnary
 
 open P11.GroundTrees P11.GroundTrees.MarkerDecoder
 
@@ -120,3 +120,48 @@ example : (finite.compile (legalChartCover ruleSource (legalPlugOne left a))).ru
 example : (finite.compile (legalChartCover ruleSource (legalPlugOne left (legalPlugOne left a)))).run = true := by native_decide
 example : (finite.compile (legalChartCover ruleSource (legalPlugOne right a))).run = false := by native_decide
 example : (finite.compile (legalChartCover ruleSource b)).run = false := by native_decide
+
+private def ops : Set (LegalOp ranks typing) := {f | f = cst 1 left ∨ f = plug}
+
+private def scopedSource (f : LegalOp ranks typing) (hf : f ∈ ops) : LegalOp.Source f := by
+  let r : Rule typing N := ⟨f,(),fun _ => ()⟩
+  have hr : r ∈ G.rules := by
+    rcases hf with hf | hf
+    · exact Or.inr (Or.inl (by subst f; rfl))
+    · exact Or.inr (Or.inr (by subst f; rfl))
+  exact ruleSource r hr
+
+private def held (j : Fin 2) (h : j ≠ (1 : Fin 2)) : LegalValue ranks (plug.arg j).val := by
+  have e : j = (0 : Fin 2) := by
+    have hj := j.isLt
+    by_contra hn
+    have h' : j.val ≠ 0 := fun h0 => hn (Fin.ext h0)
+    exact h (Fin.ext (by change j.val = 1; omega))
+  exact e.symm ▸ left
+
+private theorem held_generated (j : Fin 2) (h : j ≠ (1 : Fin 2)) : Generated ops (plug.arg j) (held j h) := by
+  have e : j = (0 : Fin 2) := by
+    have hj := j.isLt
+    by_contra hn
+    have h' : j.val ≠ 0 := fun h0 => hn (Fin.ext h0)
+    exact h (Fin.ext (by change j.val = 1; omega))
+  subst j
+  exact Generated.step (cst 1 left) (Or.inl rfl) (fun j => Fin.elim0 j) (fun j => Fin.elim0 j)
+
+private def layer (d : LegalValue ranks 0 → LegalValue ranks 0) (x : LegalValue ranks 0) :
+    LegalValue ranks 0 := plug.eval (splice (1 : Fin 2) held (d x))
+
+private theorem layer_context (d : LegalValue ranks 0 → LegalValue ranks 0)
+    (hd : LinearContext ops 0 0 d) : LinearContext ops 0 0 (layer d) :=
+  .step plug (Or.inr rfl) (1 : Fin 2) held held_generated hd
+
+private theorem twoLayers : LinearContext ops 0 0 (layer (layer id)) :=
+  layer_context _ (layer_context _ (.hole 0))
+
+example : Nonempty (LegalUnarySource (k := 1) (i := 0) (out := 0) ranks (layer (layer id))) :=
+  linear_flatten_unary scopedSource twoLayers a
+
+example : ∃ p : LegalUnarySource (k := 1) (i := 0) (out := 0) ranks (layer (layer id)),
+    ∃ t ∈ recoveredTemplates ranks [0] 0 (layer (layer id) b).val.val,
+      normalOuter (detach t) = normalOuter p.outer :=
+  linear_context_recovered scopedSource twoLayers b
