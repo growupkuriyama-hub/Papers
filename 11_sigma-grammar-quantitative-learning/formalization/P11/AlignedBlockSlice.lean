@@ -3,6 +3,7 @@ import P11.PositiveTyping
 import Mathlib.Data.Fintype.Vector
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Sigma
+import Mathlib.Data.Fintype.Pi
 
 /-! Restrict the operational transducer to its finite state carrier.
 The slice grammar is positive, even though deletion and partial
@@ -56,6 +57,22 @@ instance [Finite A] {D : ℕ} {pre tail : List A} :
   classical
   letI := Fintype.ofFinite A
   exact Finite.of_injective _ stateCode_injective
+
+/-- A fixed-width slicer has a fixed state bound. The empty buffer
+is the width-zero summand (including for a one-letter block). -/
+theorem state_card_bound [Fintype A] (D : ℕ) (pre tail : List A)
+    [Fintype (State D pre tail)] :
+    Fintype.card (State D pre tail) ≤
+      pre.length+1 + (∑ i : Fin D, Fintype.card A^i.val) + (tail.length+1) := by
+  classical
+  have h := Fintype.card_le_of_injective _ (stateCode_injective (D:=D) (pre:=pre) (tail:=tail))
+  have hc (i : Fin D) : Fintype.card (List.Vector A i.val)=Fintype.card A^i.val := by
+    rw [Fintype.card_congr (Equiv.vectorEquivFin A i.val),Fintype.card_fun,Fintype.card_fin]
+  simp only [Fintype.card_sum,Fintype.card_coe,Fintype.card_sigma,hc] at h
+  have hp := List.toFinset_card_le pre.tails
+  have ht := List.toFinset_card_le tail.tails
+  rw [List.length_tails] at hp ht
+  exact h.trans (by omega)
 
 theorem step_live {D : ℕ} {pre tail : List A} {p q : Phase A} {a : A} {o}
     (hD : 0<D) (hs : Step D tail p a o q) (hp : Live D pre tail p) :
