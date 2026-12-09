@@ -310,3 +310,23 @@ import P11
 #print axioms P11.FixedTyping.AlignedBlocks.slice_hasShort
 #print axioms P11.FixedTyping.AlignedBlocks.suffix_cell_iff
 #print axioms P11.FixedTyping.AlignedBlocks.suffix_hasShort
+
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.Deriv.restore
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.language_eq
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.PureTable.count_le
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.exists_pure_table
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.Deriv.Best.height_le
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.PureTable.best_pure_length_le
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.forest_piece_cover
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.inside_piece
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.length_le_cuts
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.outside_word_representative
+#print axioms P11.FixedTyping.AlignedBlocks.exists_common_width
+#print axioms P11.FixedTyping.AlignedBlocks.pureFibre_of_aligned
+#print axioms P11.FixedTyping.guarded_with_ambient_typing
+#print axioms P11.FixedTyping.AlignedBlocks.outside_letter_guard
+#print axioms P11.FixedTyping.BinaryCFG.trimReach_lang
+#print axioms P11.FixedTyping.BinaryCFG.trimReach_reachable
+#print axioms P11.FixedTyping.AlignedBlocks.aligned_outside_representative
+#print axioms P11.FixedTyping.AlignedBlocks.aligned_context_ends
+#print axioms P11.FixedTyping.AlignedBlocks.slice_to_raw_distribution

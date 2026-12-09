@@ -1,6 +1,6 @@
 # Current statement coverage
 
-Manuscript baseline for this check: [main `f797e8ab`](https://github.com/growupkuriyama-hub/Papers/commit/f797e8ab8c758ea0495fd9da65ae28b03f1fe4b6).
+Manuscript baseline for this check: [main `3b5adb9b`](https://github.com/growupkuriyama-hub/Papers/commit/3b5adb9b11683583be9ee85e32b055968c7d5c66).
 The English main file has Git blob `54dc829620f9db96e0b58d74c310046395cc282e`;
 the [source inventory](checkpoints/fixed-typing-sources.txt) pins the included sections.
 
@@ -31,7 +31,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Proposition 5.1 | `prop:unary-equivalence` | NOT CHECKED |
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
-| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — guarded threshold, short pure representatives, and fixed-width slice/suffix grammars; all-type and evidence reduction remain |
+| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — outside-type bound in a trimmed slice given a bounded factorization prefix; raw access and evidence reduction remain |
 | Lemma 7.2 | `lem:fibre-sentinels` | CHECKED on positive binary CFGs — `P11.FixedTyping.BinaryCFG.many_sentinels` |
 | Corollary 7.3 | `cor:fibre-isolated` | CHECKED on the same interface — `P11.FixedTyping.BinaryCFG.isolated_representative` |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
@@ -278,5 +278,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 See the [completed interchange and representative proof](checkpoints/many-sentinels-2026-12-09.md).
 The [slice and suffix-split checkpoint](checkpoints/block-slices-2026-12-09.md)
 checks the fixed-transducer products and their ordinary thickness.
-Theorem 7.1 remains partial: raw nullable-input normalization, insertion
-of pure representatives, factorization forests, and Appendix A remain.
+The [outside-type checkpoint](checkpoints/outside-type-bounds-2026-12-09.md)
+checks insertion of pure literals and the outside-type bound in the
+actual trimmed slice, given the bounded forest certificates. Still open:
+forest existence, the raw label-to-slice access proof, nullable-input
+normalization, Appendix A, and the end-to-end evidence bound.

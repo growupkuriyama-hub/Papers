@@ -286,3 +286,13 @@ For fixed width it has linear label and rule growth and ordinary
 thickness polynomial in the number of raw nonterminals and their
 ordinary shortest-yield bound. The proof also covers literal suffix
 deletion at a noninitial raw label. See the [verification checkpoint](checkpoints/block-slices-2026-12-09.md).
+
+
+## Outside-type representatives
+
+Short pure literals preserve language, realized types and pure-yield
+availability at old labels. For a given bounded factorization prefix,
+the aligned slice yields a short distribution representative of every
+outside type at a reachable label. This is checked on the positive
+binary interface. Forest existence and the full lift from raw labels
+remain separate; see the [checkpoint](checkpoints/outside-type-bounds-2026-12-09.md).
