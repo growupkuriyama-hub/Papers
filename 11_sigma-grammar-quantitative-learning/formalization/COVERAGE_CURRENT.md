@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — local short codes, pure-parse height, and minimal-seed counting; full sentinel construction and representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels and local short codes; full representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -157,10 +157,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   the initial [2,2T] bound and the existence of a nonpure short
   alternative at each base seed. The next checkpoint verifies the
   two subsequent layers as actual derivations.
-- Next: choose pure derivations consistently across occurrences
-  of each label, construct the shared macro/super sentinel from
-  those alternatives, and formalize the scales, filler and interchange.
-  The full representative bound is not yet verified.
+- The shared-seed checkpoint below continues from these local
+  results. The full representative bound is not yet verified.
 
 ## Shared-seed checkpoint
 
@@ -183,3 +181,12 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   threshold hypothesis. `Parse.exists_super_seed` then builds the
   short idempotent sentinel at the super-seed threshold, not merely
   its raw type.
+
+- `Parse.exists_dense_shared_sentinels` verifies the quantitative
+  dense shared-sentinel claim: once the original word is larger
+  than 2P, it supplies at least three disjoint occurrences, one
+  common literal sentinel of length at most 2U, one common original
+  pure length, and the bound `n ≤ m*P`. The construction reuses
+  a single replacement at sites whose nonterminal matches; it
+  does not need the original parse shapes to be identical. The
+  uniform exponent and the guarded-threshold hypothesis are explicit.

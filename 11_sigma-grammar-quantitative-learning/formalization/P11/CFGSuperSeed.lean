@@ -11,7 +11,7 @@ open FreeMonoid
 
 variable {N A : Type*} {G : BinaryCFG N A} {X Y : N}
 
-private theorem some_label_repeated [Fintype N] [DecidableEq N]
+theorem some_label_repeated [Fintype N] [DecidableEq N]
     (xs : List N) (r : ℕ) (h : (r-1)*Fintype.card N < xs.length) :
     ∃ y : N, r ≤ xs.count y := by
   classical

@@ -226,3 +226,6 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.Layout.alternate_guards
 #print axioms P11.FixedTyping.BinaryCFG.Parse.exists_macro_seed
 #print axioms P11.FixedTyping.BinaryCFG.Parse.exists_super_seed
+
+#print axioms P11.FixedTyping.BinaryCFG.Mark.selected_keep
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_dense_shared_sentinels
