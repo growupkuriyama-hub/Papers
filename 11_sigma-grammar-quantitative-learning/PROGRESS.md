@@ -262,3 +262,14 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
 - The AI declaration (English and Japanese) now uses the same minimal
   wording as the TCS #1 manuscript; the draft-stage "pending" sentence
   is removed. Policy: manuscripts do not link to GitHub.
+
+
+## 2026-12-09 — factorization-forest citation
+
+- Replaced the arXiv note (Kufleitner, arXiv:0710.5130) by the refereed
+  MFCS 2008 paper (LNCS 5162, pp. 443-454), cited as Theorem 1. The
+  paper's proof of Theorem 1 establishes height at most 3|S| (the
+  sharper 3|S|-1 is deferred there to a journal version), which is the
+  bound the manuscript uses. Its forests require nodes of degree at
+  least three to have children of one idempotent image, as used in
+  Section 7.3. English and Japanese synchronized.
