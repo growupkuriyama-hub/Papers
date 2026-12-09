@@ -106,7 +106,7 @@ theorem Parse.framed_depth_bound {D T : ℕ} (p : Parse G X) (short : ShortChoic
     {H K : List A} (hD : 0 < D) (hp : HasEnds H K p.yield)
     (minlen : ∀ q : Parse G X, HasEnds H K q.yield →
       q.yield.length ≡ p.yield.length [MOD D] → p.yield.length ≤ q.yield.length) (k : ℕ) :
-    ((p.depthSpans short k 0).filter fun z => decide (T < z.width)).length  ≤ 
+    ((p.depthSpans short k 0).filter fun z => decide (T < z.width)).length  ≤
       H.length+K.length+(D-1) := by
   classical
   let n := p.yield.length
