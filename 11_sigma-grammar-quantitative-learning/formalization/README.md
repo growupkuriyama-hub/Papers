@@ -263,3 +263,16 @@ still open.
 ```sh
 lake env lean -DwarningAsError=true CFGScaleCodeSmoke.lean
 ```
+
+## Many sentinels (complete on the positive binary CFG interface)
+
+The literal splice, balanced complete-code count and grammar exchange
+feed the exponential versus polynomial record bound. The retained
+scales and greedy filler are constructed, not assumed. The last
+arithmetic reduction obtains the polynomial representative cost,
+and shortest reaching contexts put it on the manuscript's `N,T`
+interface. `CFGManySentinels` checks Lemma 7.2 and
+`CFGIsolatedRepresentative` checks Corollary 7.3. The expressiveness
+and whole fixed-typing sufficiency theorem are not certified by these
+results. See `CFGInterchangeSmoke.lean` for internal and exterior cuts,
+plus a regression in which two distinct indices have the same spelling.

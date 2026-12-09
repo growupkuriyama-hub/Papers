@@ -279,3 +279,17 @@ import P11
 #print axioms P11.FixedTyping.Interchange.factorial_record_capacity
 #print axioms P11.FixedTyping.Interchange.record_count
 #print axioms P11.FixedTyping.Interchange.quarter_choose_exponential
+
+#print axioms P11.FixedTyping.Interchange.Literal.Span.splice
+#print axioms P11.FixedTyping.Interchange.Literal.Span.count
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.Data.exchange
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.exists_balanced
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.inside_perm
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.interchange_bound
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.retained_interchange_bound
+#print axioms P11.FixedTyping.Grid.eliminate_eligible_scales
+#print axioms P11.FixedTyping.BinaryCFG.CanonicalWindow.residue_unique
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.representative_from_shared_sentinels
+#print axioms P11.FixedTyping.BinaryCFG.ParseContext.exists_short_reaching
+#print axioms P11.FixedTyping.BinaryCFG.many_sentinels
+#print axioms P11.FixedTyping.BinaryCFG.isolated_representative

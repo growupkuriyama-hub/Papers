@@ -1,10 +1,10 @@
 # Current statement coverage
 
-Manuscript baseline: [PR #294, main `f524563e`](https://github.com/growupkuriyama-hub/Papers/commit/f524563eb861d0bb235f1b5a1bbc338fc35a4a4a).
-The English main file has Git blob `3cf1dc328dcd6042801f525201581234131bf309`;
+Manuscript baseline for this check: [main `e15dd952`](https://github.com/growupkuriyama-hub/Papers/commit/e15dd952fc00ca54f5a384c18eecb84c78a9e41c).
+The English main file has Git blob `ae8613d4d57b93e9ad45b64afd6460e18dc0cde3`;
 the [source inventory](checkpoints/fixed-typing-sources.txt) pins the included sections.
 
-**6/23 proof-bearing numbered results** are checked on their recorded
+**8/23 proof-bearing numbered results** are checked on their recorded
 models/interfaces in the current manuscript. Definitions, examples, the
 unnumbered summary theorem and partial proofs are not counted. The former
 rank-zero DAG proposition is no longer an active statement. Its verification
@@ -32,8 +32,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — scale codes, polynomial padding and balanced cuts; literal interchange records and representative bound open |
-| Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
+| Lemma 7.2 | `lem:fibre-sentinels` | CHECKED on positive binary CFGs — `P11.FixedTyping.BinaryCFG.many_sentinels` |
+| Corollary 7.3 | `cor:fibre-isolated` | CHECKED on the same interface — `P11.FixedTyping.BinaryCFG.isolated_representative` |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
 | Proposition A.1 | `prop:minimum-reduction` | NOT CHECKED |
@@ -278,18 +278,14 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   carrying more than one third and at most two thirds of the
   marked code starts. `CanonicalWindow.inside_masks_agree`
   turns acceptance at the value of a valid splice into equality
-  of the inside code indices. The boundary-code reconstruction
-  for an actual record is not an assumption in the arithmetic;
-  it remains to be verified separately.
+  of the inside code indices. The separate literal reconstruction
+  theorem discharges that premise in the final count.
 - `Interchange.record_count` proves the integer binomial lower
   bound for the number of records, conditional on the literal
   record's inside-set and consecutive-slot guarantees.
   `Interchange.quarter_choose_exponential` gives the exponential
   numerator for the quarter-size cut bound.
 
-Next: construct the actual record from the two literal cuts,
-including positions and the identities and offsets of any cut
-boundary codes. Verify that equal records permit the literal
-splice with the exchange value used above; then apply the count
-and close the representative-length estimate. No complete proof
-of Lemma 7.2 is counted yet.
+See the [completed interchange and representative proof](checkpoints/many-sentinels-2026-12-09.md).
+Theorem 7.1 remains partial: next are aligned-block grammar/thickness bounds,
+factorization forests outside the ideal, and the shortening in Appendix A.
