@@ -1,7 +1,7 @@
 # Current statement coverage
 
-Manuscript baseline: [PR #290, main `803e0901`](https://github.com/growupkuriyama-hub/Papers/commit/803e09016d2984394134c08fd8d194412a5c8e04).
-The English main file has Git blob `a8f0a057d50500a9e8beb8ca4efb9c5e828bb716`;
+Manuscript baseline: [PR #294, main `f524563e`](https://github.com/growupkuriyama-hub/Papers/commit/f524563eb861d0bb235f1b5a1bbc338fc35a4a4a).
+The English main file has Git blob `3cf1dc328dcd6042801f525201581234131bf309`;
 the [source inventory](checkpoints/fixed-typing-sources.txt) pins the included sections.
 
 **6/23 proof-bearing numbered results** are checked on their recorded
@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — neutral raw-type interval and canonical periods; grammar and representative bounds open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — local short codes, pure-parse height, and minimal-seed counting; full sentinel construction and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -116,3 +116,48 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   The block-slice grammar/thickness, many-sentinel counting and
   interchange, complete representative bound, lower bound and
   expanded-time bound remain open.
+
+## Positive binary CFG checkpoint
+
+- `BinaryCFG.Parse` records actual derivations with terminal, unit and
+  binary productions, and no empty yield.
+- `Mark.compile_original` and `Mark.compile_selected` recover the original
+  derivation and its selected antichain in left-to-right order. Adjacent
+  seed positions are permitted and retain an empty gap.
+- `Plan.replay_yield` and `word_mem_lang` verify that installing the
+  sentinels and changing any independently selected set of gaps produces
+  a valid derivation of the predicted literal word.
+- `Mark.gap_short_bound` supplies the bound `2 * height * T` for **each**
+  internal gap, using ordinary (untyped) short yields at its hanging
+  subtrees. The compiler never replaces a selected occurrence while
+  shortening a gap.
+- `ParseContext.plug_yield` proves the exact literal reaching
+  context for a marked subderivation that need not be initial.
+  `Plan.neutral_interval_same_distribution` then gives a nonempty
+  interval whose original and shortened anchored words are accepted
+  in that same exterior, have the same raw type, and hence have
+  equal distributions in the full language. The code uses a fresh
+  identity on the empty word via `extendTyping`.
+- `Mark.exists_short_code` combines the grammar, group and pure-gap
+  collapse arguments. Given the selected same-label sentinel
+  occurrences and the witnessed pure-gap identities, it produces
+  the short literal code, its bound, and its equality of distribution
+  with the canonical power whose exponent is the sum of the pure
+  gap widths plus the common seed-length parameter per gap.
+- `Parse.PureBest.height_le_card` proves the height bound by
+  selecting a shortest pure word and minimizing nodes among ties.
+  Unit rules cannot produce spurious repeats on a tallest path.
+  `ParseContext.best_focus` gives the same optimality in every
+  subderivation, yielding the manuscript's `2 * N * T` gap bound.
+- `Parse.seedCount_density` proves the length bound in terms of
+  the number of minimal marks. `Parse.exists_minimal_marks`
+  realizes that integer as an actual nonoverlapping set of parse
+  occurrences. `Parse.no_super_layer_bound` checks the two nested
+  macro/super thresholds, and `Parse.base_seed_alternative` checks
+  the initial [2,2T] bound and the existence of a nonpure short
+  alternative at each base seed. The alternate derivations at the
+  macro and super layers are not constructed here.
+- Next: choose pure derivations consistently across occurrences
+  of each label, construct the shared macro/super sentinel from
+  those alternatives, and formalize the scales, filler and interchange.
+  The full representative bound is not yet verified.

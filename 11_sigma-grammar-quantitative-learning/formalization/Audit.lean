@@ -199,3 +199,21 @@ import P11
 #print axioms P11.FixedTyping.isolated_mixed_mem_minimal
 #print axioms P11.FixedTyping.MinimalIdeal.exists_of_finite
 #print axioms P11.FixedTyping.MinimalIdeal.card_units_corner
+
+#print axioms P11.FixedTyping.BinaryCFG.Plan.replay_yield
+#print axioms P11.FixedTyping.BinaryCFG.Plan.fringe_bound
+#print axioms P11.FixedTyping.BinaryCFG.Mark.compile_original
+#print axioms P11.FixedTyping.BinaryCFG.Mark.compile_selected
+#print axioms P11.FixedTyping.BinaryCFG.Mark.gap_short_bound
+
+#print axioms P11.FixedTyping.BinaryCFG.ParseContext.plug_yield
+#print axioms P11.FixedTyping.wordSubst_extendTyping
+#print axioms P11.FixedTyping.BinaryCFG.Plan.neutral_interval_same_distribution
+#print axioms P11.FixedTyping.BinaryCFG.Mark.exists_short_code
+
+#print axioms P11.FixedTyping.BinaryCFG.ParseContext.best_focus
+#print axioms P11.FixedTyping.BinaryCFG.Parse.PureBest.height_le_card
+#print axioms P11.FixedTyping.BinaryCFG.Parse.seedCount_density
+#print axioms P11.FixedTyping.BinaryCFG.Parse.no_super_layer_bound
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_minimal_marks
+#print axioms P11.FixedTyping.BinaryCFG.Parse.base_seed_alternative
