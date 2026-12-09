@@ -180,3 +180,6 @@ import P11
 #print axioms P11.FixedTyping.RectangularIdeal.existsUnique_extend
 #print axioms P11.FixedTyping.eq_zero_of_mul_absorbs_nilpotent
 #print axioms P11.FixedTyping.prod_eq_zero_of_long_nilpotent
+
+#print axioms P11.FixedTyping.exists_pos_idempotent_pow
+#print axioms P11.FixedTyping.corner_interleaved_mem_ideal

@@ -72,3 +72,5 @@ import P11.FibreWords
 import P11.GroupPrefixSplice
 import P11.RectangularIdeal
 import P11.NilpotentPrefix
+
+import P11.LocalCorner
