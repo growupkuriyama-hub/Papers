@@ -7,6 +7,9 @@
 ソースは `main_JP.tex` と `sections/` の各入力ファイル。構造の確認は論文11のフォルダで
 `python3 -IWerror japanese/check_alignment.py` を実行する。検査は英語本体と分割された証明ファイルのハッシュも固定する。
 
+[全有限半群への拡張と検証](../research/general-minimum-2026-12-09/INTEGRATION.md)・
+[直前の英日原稿](../archive/pre-general-minimum-2026-12-09/)。
+
 [範囲の検証](../research/typing-classification-2026-12-08/VERIFICATION.md)・
 [改稿報告](../research/typing-classification-2026-12-08/REPORT.md)・
 [変更前の英日原稿](../archive/pre-typing-classification-2026-12-08/)。

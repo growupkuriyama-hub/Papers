@@ -1,6 +1,11 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-08 (fixed-typing classification)
+## Current TCS manuscript · 2026-12-09 (all finite word typings)
+
+- **English 28 pages; Japanese 26 pages.** B no longer assumes that the minimal ideal is a rectangular group: (F) is necessary and sufficient for each fixed finite-semigroup word typing and its unary realization. A and C are unchanged; general fixed branching remains open.
+- [Integration and verification](research/general-minimum-2026-12-09/INTEGRATION.md), [full research proof](research/general-minimum-2026-12-09/PROOF.md), [exact predecessor](archive/pre-general-minimum-2026-12-09/). Author approval and submission remain separate.
+
+## Historical TCS manuscript · 2026-12-08 (fixed-typing classification)
 
 - **English 28 pages; Japanese 26 pages**, including the new appendices. A proves the fixed-alphabet necessary condition; B proves exact classification for rectangular-group minimal ideals; C gives the extension-stable tree boundary. General fixed branching and general nonrectangular minima are not classified.
 - [Verification](research/typing-classification-2026-12-08/VERIFICATION.md), [Japanese report](research/typing-classification-2026-12-08/REPORT.md), [exact predecessor](archive/pre-typing-classification-2026-12-08/) and [parked material](parked/typing-classification-2026-12-08/). Section 2 and the declaration texts are unchanged. No change to the formalization or to other papers. Author approval pending; not submitted.
