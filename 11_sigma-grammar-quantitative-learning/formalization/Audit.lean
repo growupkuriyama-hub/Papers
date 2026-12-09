@@ -274,3 +274,8 @@ import P11
 #print axioms P11.FixedTyping.Grid.select_interval_parity
 #print axioms P11.FixedTyping.Grid.parity_values_superincreasing
 #print axioms P11.FixedTyping.BinaryCFG.CanonicalWindow.inside_masks_agree
+
+#print axioms P11.FixedTyping.Interchange.blockArrangements_card
+#print axioms P11.FixedTyping.Interchange.factorial_record_capacity
+#print axioms P11.FixedTyping.Interchange.record_count
+#print axioms P11.FixedTyping.Interchange.quarter_choose_exponential

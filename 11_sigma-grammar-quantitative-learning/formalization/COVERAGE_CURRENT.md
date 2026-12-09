@@ -281,3 +281,15 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   of the inside code indices. The boundary-code reconstruction
   for an actual record is not an assumption in the arithmetic;
   it remains to be verified separately.
+- `Interchange.record_count` proves the integer binomial lower
+  bound for the number of records, conditional on the literal
+  record's inside-set and consecutive-slot guarantees.
+  `Interchange.quarter_choose_exponential` gives the exponential
+  numerator for the quarter-size cut bound.
+
+Next: construct the actual record from the two literal cuts,
+including positions and the identities and offsets of any cut
+boundary codes. Verify that equal records permit the literal
+splice with the exchange value used above; then apply the count
+and close the representative-length estimate. No complete proof
+of Lemma 7.2 is counted yet.
