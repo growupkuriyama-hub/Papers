@@ -105,3 +105,6 @@ import P11.CFGInterchangeWeights
 import P11.InterchangeRecordCount
 
 import P11.CFGIsolatedRepresentative
+
+import P11.CFGSuffixSplit
+import P11.CFGProductSize
