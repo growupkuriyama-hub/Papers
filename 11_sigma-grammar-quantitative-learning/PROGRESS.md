@@ -247,3 +247,11 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
   PASS (41 labels, 23 bibliography entries, 68 refs, 31 displays).
   English 28 pages, Japanese 27 pages; no warnings. No theorem,
   proof or appendix changed. Nothing submitted.
+
+
+## 2026-12-09 — repository links removed from the manuscript
+
+- Removed the Reproducibility paragraph (two GitHub links to the
+  verification record and regression script) from the English and
+  Japanese manuscripts at the author's request. Data availability now
+  states that no data were used. No mathematical text changed.
