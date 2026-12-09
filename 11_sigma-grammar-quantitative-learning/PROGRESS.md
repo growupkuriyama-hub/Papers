@@ -255,3 +255,10 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
   verification record and regression script) from the English and
   Japanese manuscripts at the author's request. Data availability now
   states that no data were used. No mathematical text changed.
+
+
+## 2026-12-09 — AI declaration aligned with TCS #1
+
+- The AI declaration (English and Japanese) now uses the same minimal
+  wording as the TCS #1 manuscript; the draft-stage "pending" sentence
+  is removed. Policy: manuscripts do not link to GitHub.
