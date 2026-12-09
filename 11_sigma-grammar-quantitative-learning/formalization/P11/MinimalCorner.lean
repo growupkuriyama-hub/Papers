@@ -17,6 +17,44 @@ structure MinimalIdeal (S : Type*) [Semigroup S] where
   least : ∀ I : Set S, I.Nonempty →
     (∀ {x y}, y ∈ I → x*y ∈ I) → (∀ {x y}, x ∈ I → x*y ∈ I) → carrier ⊆ I
 
+namespace MinimalIdeal
+
+/-- In a finite nonempty semigroup, choose a two-sided ideal of
+minimum positive cardinality. Its intersection with each nonempty
+ideal is nonempty, witnessed by a product of two elements. -/
+theorem exists_of_finite [Finite S] [Nonempty S] : Nonempty (MinimalIdeal S) := by
+  classical
+  letI := Fintype.ofFinite S
+  let P (n : ℕ) := ∃ I : Finset S, I.card = n ∧ I.Nonempty ∧
+    (∀ {x y : S}, y ∈ I → x*y ∈ I) ∧ (∀ {x y : S}, x ∈ I → x*y ∈ I)
+  have hn : ∃ n, P n := ⟨Fintype.card S, Finset.univ, Finset.card_univ,
+    Finset.univ_nonempty, fun _ => Finset.mem_univ _, fun _ => Finset.mem_univ _⟩
+  obtain ⟨I,hcard,hI,hleft,hright⟩ := Nat.find_spec hn
+  refine ⟨⟨I, ?_, hleft, hright, ?_⟩⟩
+  · obtain ⟨x,hx⟩ := hI
+    exact ⟨x,hx⟩
+  · intro J hJ hl hr
+    let Y := I.filter (fun x => x ∈ J)
+    have hYn : Y.Nonempty := by
+      obtain ⟨x,hx⟩ := hI
+      obtain ⟨y,hy⟩ := hJ
+      exact ⟨x*y,Finset.mem_filter.mpr ⟨hright hx,hl hy⟩⟩
+    have hY : P Y.card := by
+      refine ⟨Y,rfl,hYn,?_,?_⟩
+      · intro a b hb
+        obtain ⟨hbI,hbJ⟩ := Finset.mem_filter.mp hb
+        exact Finset.mem_filter.mpr ⟨hleft hbI,hl hbJ⟩
+      · intro a b ha
+        obtain ⟨haI,haJ⟩ := Finset.mem_filter.mp ha
+        exact Finset.mem_filter.mpr ⟨hright haI,hr haJ⟩
+    have hle : I.card ≤ Y.card := hcard.trans_le (Nat.find_min' hn hY)
+    have hy_eq : Y = I := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) hle
+    intro z hz
+    have hzy : z ∈ Y := hy_eq.symm ▸ hz
+    exact (Finset.mem_filter.mp hzy).2
+
+end MinimalIdeal
+
 namespace Corner
 
 variable {e : S}
@@ -94,6 +132,15 @@ theorem allUnits_corner_iff [Finite S] (K : MinimalIdeal S) {e : S}
   have heq : (↑u⁻¹ : Corner e) * y = 1 := by rw [← hu, Units.inv_mul]
   have hm : ((↑u⁻¹ : Corner e) * y).val ∈ K.carrier := K.mul_mem_left hy
   simpa only [heq, Corner.val_one he] using hm
+
+/-- The local group's cardinality is exactly the size of the
+corner, so the interval length condition can use either. -/
+theorem card_units_corner (K : MinimalIdeal S) [Finite S] {e : S}
+    (he : e*e=e) (hk : e ∈ K.carrier) :
+    letI := Corner.monoid e he; Nat.card (Corner e)ˣ = Nat.card (Corner e) := by
+  letI := Corner.monoid e he
+  exact Nat.card_congr (Equiv.ofBijective (fun u : (Corner e)ˣ => (u : Corner e))
+    ⟨Units.ext, fun x => K.isUnit_corner he hk x⟩)
 
 end MinimalIdeal
 

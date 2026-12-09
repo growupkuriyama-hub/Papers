@@ -32,8 +32,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — group-neutral gap interval in raw types; grammar and representative bounds open |
-| Corollary 7.3 | `cor:fibre-isolated` | NOT CHECKED |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — neutral raw-type interval and canonical periods; grammar and representative bounds open |
+| Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
 | Proposition A.1 | `prop:minimum-reduction` | NOT CHECKED |
@@ -49,7 +49,9 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   hence the proof does not need a Rees quotient or a global group coordinate.
 - `P11.FixedTyping.MinimalIdeal.allUnits_corner_iff` proves the exact
   identification of bad idempotents with those outside the minimal
-  ideal. It derives it from the least-ideal property and finiteness,
+  ideal. `exists_of_finite` also constructs such an ideal in every
+  finite nonempty semigroup. The corner result uses the least-ideal
+  property and finiteness,
   including the one-element minimal ideal. It does not invoke Rees
   coordinates or assume any group structure on the ambient semigroup.
 - `P11.FixedTyping.aligned_power_in_fibre` proves that the aligned
@@ -65,10 +67,20 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   verifies the nonempty interval of shortened gaps directly in the raw
   type semigroup. Empty gaps use the fresh identity; between identical
   idempotent sentinels the raw product is the product of the capped gap
-  types. Equality to the pure interval follows from
+  types. `card_units_corner` identifies the group and corner
+  cardinalities at a minimal-ideal idempotent. Equality to the pure interval follows from
   `anchoredProduct_of_pure`. The negative regression in
   `FixedTypingSmoke.lean` computes a nonrectangular Rees product:
   one change fails to preserve the anchor type; two restore it.
+- `P11.FixedTyping.witnessedCommute_gcd` verifies the Euclidean
+  reduction of witnessed commuting distances.
+  `WordDist.pure_gap_collapse` verifies the one-gap literal identity.
+  `period_set`, `accepted_iff_period`, and
+  `letter_period_of_word_period` verify the exact singleton/residue-class
+  test and its implication for positive pure powers. The context
+  witnesses are explicit; no cancellation of observer types is used.
+- `P11.FixedTyping.isolated_mixed_mem_minimal` checks the local algebra
+  of Corollary 7.3; it does not replace the invocation of Lemma 7.2.
 - The previous rectangular-group coordinate extension and old splice
   statement are retained as independently verified results. They are
   not the proof of the present representative bound.
@@ -99,8 +111,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   a nonempty replacement interval preserving the overall product. The group
   need not be abelian. This is a more general group splice lemma; the current argument uses
   identical idempotent anchors and compares against neutral pure gaps.
-- Next: formalize the pure-gap distribution identities and connect the
-  raw-product interval to independently replaceable subderivations.
+- Next: connect the raw-product interval to independently replaceable
+  subderivations and formalize the code/scale construction.
   The block-slice grammar/thickness, many-sentinel counting and
   interchange, complete representative bound, lower bound and
   expanded-time bound remain open.

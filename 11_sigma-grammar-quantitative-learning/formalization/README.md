@@ -206,5 +206,6 @@ See [current coverage](COVERAGE_CURRENT.md#algebraic-reduction-for-the-current-a
 `LocalCorner`, `MinimalCorner`, `GuardedBlocks`, and `GuardedCriterion`
 verify the raw guarded-factor threshold used in §7. `SentinelProduct`
 verifies the neutral interval in the actual local group of a minimal
-ideal. These checks do not require a rectangular ideal. The
+ideal. `WitnessedPeriods` checks the canonical-word identities and exact
+period test. These checks do not require a rectangular ideal. The
 representative length theorem is not yet verified.

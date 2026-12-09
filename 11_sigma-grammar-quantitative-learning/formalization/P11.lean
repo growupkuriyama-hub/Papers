@@ -79,3 +79,5 @@ import P11.MinimalCorner
 import P11.GuardedBlocks
 import P11.SentinelProduct
 import P11.GuardedCriterion
+
+import P11.WitnessedPeriods

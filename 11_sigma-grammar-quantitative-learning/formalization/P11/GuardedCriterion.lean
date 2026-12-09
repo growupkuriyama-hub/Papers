@@ -84,3 +84,38 @@ theorem guardedRaw_mem_minimal [Fintype S] [DecidableEq S]
   exact heq ▸ hc
 
 end P11.FixedTyping
+
+namespace P11.FixedTyping
+
+variable {S α : Type*} [Semigroup S]
+
+/-- The isolated-letter corollary's local reduction: if every mixed
+word containing a has one type k, that type actually belongs to the
+minimal ideal. This does not assume that the minimal ideal is a group.
+The case with no other letter has no mixed guarded factors. -/
+theorem isolated_mixed_mem_minimal (s : PosWord α →ₙ* S) (onto : Function.Surjective s)
+    (K : MinimalIdeal S) {a b : α} (hb : b ≠ a) {k : S}
+    (h : ∀ w : PosWord α, a ∈ w.val.toList →
+      (∃ c ∈ w.val.toList, c ≠ a) → s w = k) :
+    k*k=k ∧ k ∈ K.carrier := by
+  let w := letter a * letter b
+  have ha : a ∈ w.val.toList := by
+    change a ∈ [a,b]
+    simp
+  have hb' : b ∈ w.val.toList := by
+    change b ∈ [a,b]
+    simp
+  have hw := h w ha ⟨b,hb',hb⟩
+  have hmem (u : PosWord α) : s (w*u) = k := by
+    exact h _ (List.mem_append_left _ ha) ⟨b,List.mem_append_left _ hb',hb⟩
+  refine ⟨?_,?_⟩
+  · simpa only [map_mul, hw] using hmem w
+  · obtain ⟨z,hz⟩ := K.nonempty
+    obtain ⟨u,hu⟩ := onto z
+    have hk : k*(z*k) = k := calc
+      _ = s w * (s u * s w) := by rw [hw, hu]
+      _ = s (w*(u*w)) := by rw [map_mul s w (u*w), map_mul s u w]
+      _ = k := hmem (u*w)
+    exact hk ▸ K.mul_mem_left (K.mul_mem_right hz)
+
+end P11.FixedTyping

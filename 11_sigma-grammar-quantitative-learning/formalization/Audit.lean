@@ -189,3 +189,13 @@ import P11
 #print axioms P11.FixedTyping.guardedValue_nonunit
 #print axioms P11.FixedTyping.guardedRaw_mem_minimal
 #print axioms P11.FixedTyping.MinimalIdeal.exists_neutral_anchored_interval
+
+#print axioms P11.FixedTyping.witnessedCommute_gcd
+#print axioms P11.FixedTyping.WordDist.pure_gap_collapse
+#print axioms P11.FixedTyping.letter_period_of_word_period
+#print axioms P11.FixedTyping.period_set
+#print axioms P11.FixedTyping.accepted_iff_period
+
+#print axioms P11.FixedTyping.isolated_mixed_mem_minimal
+#print axioms P11.FixedTyping.MinimalIdeal.exists_of_finite
+#print axioms P11.FixedTyping.MinimalIdeal.card_units_corner

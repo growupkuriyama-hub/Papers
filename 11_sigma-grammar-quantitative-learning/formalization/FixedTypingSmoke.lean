@@ -82,3 +82,32 @@ example : anchoredProduct anchor [↑gap] ≠ (anchor : WithOne NonrectCell) := 
 example : anchoredProduct anchor [↑gap, ↑gap] = (anchor : WithOne NonrectCell) := rfl
 
 end P11.FixedTyping.Smoke
+
+namespace P11.FixedTyping.Smoke
+
+private def a : FreeMonoid Unit := FreeMonoid.of ()
+private def evenLen : Set (FreeMonoid Unit) := {w | w.length % 2 = 0}
+
+private theorem parity_subst : WordSubst evenLen (1 : FreeMonoid Unit →* FreeMonoid Unit) := by
+  rintro x y _ ⟨l,r,hx,hy⟩ p q
+  change (l*x*r).length % 2 = 0 at hx
+  change (l*y*r).length % 2 = 0 at hy
+  change (p*x*q).length % 2 = 0 ↔ (p*y*q).length % 2 = 0
+  simp only [FreeMonoid.length_mul] at *
+  omega
+
+/-- Both shifts are tested in the same ambient context. -/
+example : IsPeriod evenLen a (a^2) 2 := by
+  have hh := accepted_iff_period (a := a) (z := a^2) parity_subst (by simp)
+    (l := 1) (r := 1) 0 2 (by change 2 % 2 = 0; decide)
+  exact hh.mp (by change 4 % 2 = 0; decide)
+
+example : ¬ IsPeriod evenLen a (a^2) 1 := by
+  have hh := accepted_iff_period (a := a) (z := a^2) parity_subst (by simp)
+    (l := 1) (r := 1) 0 1 (by change 2 % 2 = 0; decide)
+  intro h
+  have hw := hh.mpr h
+  change 3 % 2 = 0 at hw
+  omega
+
+end P11.FixedTyping.Smoke
