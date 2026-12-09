@@ -183,3 +183,9 @@ import P11
 
 #print axioms P11.FixedTyping.exists_pos_idempotent_pow
 #print axioms P11.FixedTyping.corner_interleaved_mem_ideal
+
+#print axioms P11.FixedTyping.MinimalIdeal.allUnits_corner_iff
+#print axioms P11.FixedTyping.aligned_power_in_fibre
+#print axioms P11.FixedTyping.guardedValue_nonunit
+#print axioms P11.FixedTyping.guardedRaw_mem_minimal
+#print axioms P11.FixedTyping.MinimalIdeal.exists_neutral_anchored_interval

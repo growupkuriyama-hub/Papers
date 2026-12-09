@@ -74,3 +74,8 @@ import P11.RectangularIdeal
 import P11.NilpotentPrefix
 
 import P11.LocalCorner
+
+import P11.MinimalCorner
+import P11.GuardedBlocks
+import P11.SentinelProduct
+import P11.GuardedCriterion

@@ -48,3 +48,37 @@ example {H} [Group H] (h : H) :
   (exampleIdeal (H := H)).extend_embed true true (false, h, false)
 
 end P11.FixedTyping.Smoke
+
+namespace P11.FixedTyping.Smoke
+
+/-- A genuinely nonrectangular Rees matrix over the two-element group:
+the normalization matrix is 1 everywhere except at (1,1). -/
+private structure NonrectCell where
+  row : Bool
+  coord : Bool
+  col : Bool
+  deriving DecidableEq
+
+private instance : Semigroup NonrectCell where
+  mul x y := ⟨x.row, (x.coord ^^ (x.col && y.row)) ^^ y.coord, y.col⟩
+  mul_assoc x y z := by
+    change NonrectCell.mk _ ((((x.coord ^^ (x.col && y.row)) ^^ y.coord) ^^
+      (y.col && z.row)) ^^ z.coord) _ =
+      NonrectCell.mk _ ((x.coord ^^ (x.col && y.row)) ^^
+        ((y.coord ^^ (y.col && z.row)) ^^ z.coord)) _
+    simp only [Bool.xor_assoc]
+    rfl
+
+private def anchor : NonrectCell := ⟨true,true,true⟩
+private def gap : NonrectCell := ⟨false,false,false⟩
+
+example : anchor * anchor = anchor := rfl
+example : anchoredProduct anchor [1] = (anchor : WithOne NonrectCell) := rfl
+example : anchoredProduct anchor [↑gap] ≠ (anchor : WithOne NonrectCell) := by
+  intro h
+  have hh : some (NonrectCell.mk true false true) = some (NonrectCell.mk true true true) := h
+  have hb := congrArg NonrectCell.coord (Option.some.inj hh)
+  cases hb
+example : anchoredProduct anchor [↑gap, ↑gap] = (anchor : WithOne NonrectCell) := rfl
+
+end P11.FixedTyping.Smoke

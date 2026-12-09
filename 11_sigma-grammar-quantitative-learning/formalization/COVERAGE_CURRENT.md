@@ -31,8 +31,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Proposition 5.1 | `prop:unary-equivalence` | NOT CHECKED |
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
-| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — common powers, comparable idempotents, and the interleaved nonunit threshold in the local monoid |
-| Lemma 7.2 | `lem:fibre-sentinels` | NOT CHECKED |
+| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — group-neutral gap interval in raw types; grammar and representative bounds open |
 | Corollary 7.3 | `cor:fibre-isolated` | NOT CHECKED |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -47,9 +47,28 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   It applies to any two-sided ideal outside which idempotent fibres
   commute. The repeated prefix absorbs a nonidentity idempotent power;
   hence the proof does not need a Rees quotient or a global group coordinate.
-  In this checkpoint, the word-to-block bridge and the identification
-  of bad idempotents with those outside the minimal ideal are not yet
-  part of this declaration.
+- `P11.FixedTyping.MinimalIdeal.allUnits_corner_iff` proves the exact
+  identification of bad idempotents with those outside the minimal
+  ideal. It derives it from the least-ideal property and finiteness,
+  including the one-element minimal ideal. It does not invoke Rees
+  coordinates or assume any group structure on the ambient semigroup.
+- `P11.FixedTyping.aligned_power_in_fibre` proves that the aligned
+  positive names of a commutative fibre are powers of a chosen
+  fixed-length name. Equal-length names are unique.
+  `commFibre_of_injective_expansion` transports the fibre condition
+  along a compatible injective alphabet/block expansion.
+- `P11.FixedTyping.guardedRaw_mem_minimal` combines the threshold,
+  the nonunit guard test, and the raw product. The disjoint factorization
+  is supplied as a list; its gaps may be empty. The only exterior
+  condition is the stated identity `e*t*e=t`.
+- `P11.FixedTyping.MinimalIdeal.exists_neutral_anchored_interval`
+  verifies the nonempty interval of shortened gaps directly in the raw
+  type semigroup. Empty gaps use the fresh identity; between identical
+  idempotent sentinels the raw product is the product of the capped gap
+  types. Equality to the pure interval follows from
+  `anchoredProduct_of_pure`. The negative regression in
+  `FixedTypingSmoke.lean` computes a nonrectangular Rees product:
+  one change fails to preserve the anchor type; two restore it.
 - The previous rectangular-group coordinate extension and old splice
   statement are retained as independently verified results. They are
   not the proof of the present representative bound.
@@ -80,7 +99,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   a nonempty replacement interval preserving the overall product. The group
   need not be abelian. This is a more general group splice lemma; the current argument uses
   identical idempotent anchors and compares against neutral pure gaps.
-- Next: identify the minimal-ideal local groups, verify the guard test for
-  equal-length blocks, and connect the neutral interval to raw semigroup
-  products. The many-sentinel grammar/counting argument, complete
-  representative bound, lower bound and expanded-time bound remain open.
+- Next: formalize the pure-gap distribution identities and connect the
+  raw-product interval to independently replaceable subderivations.
+  The block-slice grammar/thickness, many-sentinel counting and
+  interchange, complete representative bound, lower bound and
+  expanded-time bound remain open.

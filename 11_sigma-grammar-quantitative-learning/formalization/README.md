@@ -199,3 +199,12 @@ or custom axioms are introduced.
 - `P11/GroupPrefixSplice.lean` proves the group-prefix interval replacement
   step for §7.2 without assuming commutativity. The transducer/grammar
   bridge is outside this checkpoint.
+
+## All-finite-semigroup algebraic checkpoint
+
+See [current coverage](COVERAGE_CURRENT.md#algebraic-reduction-for-the-current-all-finite-semigroup-theorem).
+`LocalCorner`, `MinimalCorner`, `GuardedBlocks`, and `GuardedCriterion`
+verify the raw guarded-factor threshold used in §7. `SentinelProduct`
+verifies the neutral interval in the actual local group of a minimal
+ideal. These checks do not require a rectangular ideal. The
+representative length theorem is not yet verified.
