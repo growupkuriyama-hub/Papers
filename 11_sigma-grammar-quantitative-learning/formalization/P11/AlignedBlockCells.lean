@@ -143,8 +143,8 @@ private theorem fringe_bounds {s t : State D pre tail} {α b β c : List A}
 /-- Exact long-input acceptance in any cell of the finite transducer.
 This is an equivalence for nonempty output **without** imposing a raw
 semigroup type on the input or an output type on the emitted blocks. -/
-theorem long_cell_iff {s t : State D pre tail} {w : List A} (hD : 0<D)
-    (hp : pre.length<D) (ht : tail.length<D) (hw : 4*D<w.length) :
+theorem long_cell_iff {E : ℕ} {s t : State D pre tail} {w : List A} (hD : 0<D)
+    (hDE : D≤E) (hp : pre.length<E) (ht : tail.length<E) (hw : 4*E<w.length) :
     (∃ out ≠ ([] : List (Block A D)), (transducer D pre tail).Run s w out t) ↔
       ∃ α b β c u, Entry s.val α b ∧ Exit tail t.val β c ∧
         w=α++u++β ∧ c <:+ u ∧ D ∣ b.length+u.length-c.length := by

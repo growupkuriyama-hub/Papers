@@ -176,34 +176,34 @@ namespace P11.FixedTyping.AlignedBlocks
 open LetterTransducer BinaryCFG
 variable {N A : Type*}
 
-def sliceBound (D N T : ℕ) : ℕ :=
-  max (4*D) ((1+2*(5*D)*N*((4*D+4)*D)^2)*T)
+def sliceBound (D E N T : ℕ) : ℕ :=
+  max (4*E) ((1+2*(5*E)*N*((4*E+4)*D)^2)*T)
 
 /-- Ordinary thickness of the actual positive block-slice grammar.
 No type or shortest typed-yield bound appears among the hypotheses. -/
 theorem slice_hasShort [Fintype N] [Finite A] (G : BinaryCFG N A)
-    {D T : ℕ} {pre tail : List A} (hD : 0 < D) (hp : pre.length < D) (ht : tail.length < D)
+    {D E T : ℕ} {pre tail : List A} (hD : 0 < D) (hDE : D ≤ E) (hp : pre.length < E) (ht : tail.length < E)
     (hT : 1 ≤ T) (short : ShortChoice G T) :
-    HasShort (sliceGrammar G D pre tail) (sliceBound D (Fintype.card N) T) := by
+    HasShort (sliceGrammar G D pre tail) (sliceBound D E (Fintype.card N) T) := by
   apply Product.hasShort_of_cell_input_bound
   rintro ⟨X,s,t⟩ ⟨out,hn,p,hr⟩
-  by_cases hs : p.yield.length ≤ 4*D
+  by_cases hs : p.yield.length ≤ 4*E
   · exact ⟨p,out,hn,hr,hs.trans (Nat.le_max_left ..)⟩
-  · obtain ⟨H,K,hHK,hends,hreach⟩ := frame_long_cell hD hp ht (Nat.lt_of_not_ge hs) ⟨out,hn,hr⟩
+  · obtain ⟨H,K,hHK,hends,hreach⟩ := frame_long_cell hD hDE hp ht (Nat.lt_of_not_ge hs) ⟨out,hn,hr⟩
     obtain ⟨q,hq,hmod,hH,hmin⟩ := shortest_with_ends hD H K p hends
     obtain ⟨out',hne,hr'⟩ := hreach q.yield hq hmod
-    have hW : ∀ k, ((q.depthSpans short k 0).filter fun z => decide (T < z.width)).length  ≤  5*D := by
+    have hW : ∀ k, ((q.depthSpans short k 0).filter fun z => decide (T < z.width)).length  ≤  5*E := by
       intro k
       have hl := q.framed_depth_bound short hD hq
         (fun r hr hm => hmin r hr (hm.trans hmod)) k
       omega
     have hbound := q.length_of_depth_width short hT 0 hW
-    have hh : q.height ≤ Fintype.card N*((4*D+4)*D)^2 := by
-      have he : H.length+K.length+3=4*D+4 := by omega
+    have hh : q.height ≤ Fintype.card N*((4*E+4)*D)^2 := by
+      have he : H.length+K.length+3=4*E+4 := by omega
       rwa [he] at hH
-    refine ⟨q,out',hne,hr',hbound.trans (?_ : _ ≤ sliceBound D (Fintype.card N) T)⟩
+    refine ⟨q,out',hne,hr',hbound.trans (?_ : _ ≤ sliceBound D E (Fintype.card N) T)⟩
     apply le_trans _ (Nat.le_max_right ..)
-    rw [Nat.mul_assoc (2*(5*D)) (Fintype.card N)]
+    rw [Nat.mul_assoc (2*(5*E)) (Fintype.card N)]
     exact Nat.mul_le_mul_right T (Nat.add_le_add_left (Nat.mul_le_mul_left _ hh) 1)
 
 end P11.FixedTyping.AlignedBlocks
