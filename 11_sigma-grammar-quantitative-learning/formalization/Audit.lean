@@ -234,3 +234,25 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.Mark.retain_pair
 #print axioms P11.FixedTyping.BinaryCFG.Plan.two_sentinel_identities
 #print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.pair_witnesses
+
+#print axioms P11.FixedTyping.BinaryCFG.Mark.compile_locations
+#print axioms P11.FixedTyping.BinaryCFG.Mark.retain_located_pair
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.spacing_witnesses
+#print axioms P11.FixedTyping.canonical_identities
+#print axioms P11.FixedTyping.canonical_shift
+#print axioms P11.FixedTyping.canonical_acceptance_test
+#print axioms P11.FixedTyping.shorten_pure_power
+
+#print axioms P11.FixedTyping.BinaryCFG.Plan.first_seed_witness
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.canonical_window
+
+#print axioms P11.FixedTyping.Grid.count_bad_levels
+#print axioms P11.FixedTyping.Grid.good_separated_starts
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.good_mark_subset
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.bad_level_bound
+#print axioms P11.FixedTyping.CodePiece.normalize
+#print axioms P11.FixedTyping.CodePiece.permutations_accepted
+
+#print axioms P11.FixedTyping.CodeWeights.superincreasing_of_ratio
+#print axioms P11.FixedTyping.CodeWeights.selectedSum_injective
+#print axioms P11.FixedTyping.CodeWeights.equal_of_small_congruent

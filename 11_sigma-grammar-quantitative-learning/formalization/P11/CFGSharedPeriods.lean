@@ -22,22 +22,18 @@ theorem allA_power {a : A} {w : List A} (h : AllA a w) :
 
 namespace SharedSentinels
 
-theorem pair_witnesses {p : Parse G X} {s : FreeMonoid A →* WithOne S}
+theorem retained_pair_witnesses {p : Parse G X} {s : FreeMonoid A →* WithOne S}
     {K : MinimalIdeal S} {e : S} {P U T : ℕ}
     (v : SharedSentinels p s K e P U) {a : A} (hp : p.Pure a)
     (ha : s (FreeMonoid.of a) = (e : WithOne S)) (hsub : WordSubst G.lang s)
     (short : ShortChoice G T) (c : ParseContext G X Y) (hy : Y ∈ G.initial)
-    {pre mid post : List (Slot G)} {i j : Slot G}
-    (h : v.mark.selected = pre ++ [i] ++ mid ++ [j] ++ post) :
-    ∃ (m : Mark G p) (gap : List (Slot G)) (g : ℕ),
-      m.selected=[i,j] ∧ (m.compile short).layout.middle = [(gap,j)] ∧
-      g=(Layout.oldGap gap).length ∧
+    {i j : Slot G} (hi : i ∈ v.mark.selected) (hj : j ∈ v.mark.selected)
+    (m : Mark G p) (hm : m.selected=[i,j]) :
+    ∃ (gap : List (Slot G)) (g : ℕ),
+      (m.compile short).layout.middle = [(gap,j)] ∧ g=(Layout.oldGap gap).length ∧
       WitnessedCommute G.lang (FreeMonoid.of a) (ofList v.literal) (g+v.pureLength) ∧
       WordDist G.lang (ofList v.literal * (FreeMonoid.of a)^g * ofList v.literal)
         (ofList v.literal * (FreeMonoid.of a)^(g+v.pureLength)) := by
-  have hi : i ∈ v.mark.selected := by rw [h]; simp
-  have hj : j ∈ v.mark.selected := by rw [h]; simp
-  obtain ⟨m,hm⟩ := v.mark.retain_pair h
   let pₘ := m.compile short
   have hanch : pₘ.layout.anchors = [i,j] := (m.compile_selected short).trans hm
   have hhead : pₘ.layout.first = i := (List.cons.inj hanch).1
@@ -87,8 +83,28 @@ theorem pair_witnesses {p : Parse G X} {s : FreeMonoid A →* WithOne S}
   have heK : s (ofList v.literal) * s (ofList v.literal) = s (ofList v.literal) := by
     rw [v.evaluated,← WithOne.coe_mul,v.type_idempotent]
   rw [← hhead] at hi₁ hi₂
-  exact ⟨m,gap,g,hm,hl,rfl,pₘ.two_sentinel_identities s hsub c hy _ _ hl hi₁ hj₁ hi₂ hj₂
+  exact ⟨gap,g,hl,rfl,pₘ.two_sentinel_identities s hsub c hy _ _ hl hi₁ hj₁ hi₂ hj₂
     hg heL heR heK⟩
+
+theorem pair_witnesses {p : Parse G X} {s : FreeMonoid A →* WithOne S}
+    {K : MinimalIdeal S} {e : S} {P U T : ℕ}
+    (v : SharedSentinels p s K e P U) {a : A} (hp : p.Pure a)
+    (ha : s (FreeMonoid.of a) = (e : WithOne S)) (hsub : WordSubst G.lang s)
+    (short : ShortChoice G T) (c : ParseContext G X Y) (hy : Y ∈ G.initial)
+    {pre mid post : List (Slot G)} {i j : Slot G}
+    (h : v.mark.selected = pre ++ [i] ++ mid ++ [j] ++ post) :
+    ∃ (m : Mark G p) (gap : List (Slot G)) (g : ℕ),
+      m.selected=[i,j] ∧ (m.compile short).layout.middle = [(gap,j)] ∧
+      g=(Layout.oldGap gap).length ∧
+      WitnessedCommute G.lang (FreeMonoid.of a) (ofList v.literal) (g+v.pureLength) ∧
+      WordDist G.lang (ofList v.literal * (FreeMonoid.of a)^g * ofList v.literal)
+        (ofList v.literal * (FreeMonoid.of a)^(g+v.pureLength)) := by
+  have hi : i ∈ v.mark.selected := by rw [h]; simp
+  have hj : j ∈ v.mark.selected := by rw [h]; simp
+  obtain ⟨m,hm⟩ := v.mark.retain_pair h
+  obtain ⟨gap,g,hl,hg,hw,hc⟩ :=
+    v.retained_pair_witnesses hp ha hsub short c hy hi hj m hm
+  exact ⟨m,gap,g,hm,hl,hg,hw,hc⟩
 
 end SharedSentinels
 end P11.FixedTyping.BinaryCFG

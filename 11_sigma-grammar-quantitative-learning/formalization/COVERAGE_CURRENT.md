@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, pair witnesses, and local short codes; scales and representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, exact residue test, occupied-grid count and local short codes; representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -197,6 +197,43 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   one reaching context: install the first, install the second, or
   install both. This gives the witnessed commuting distance and
   the double-anchor collapse, without cancellation in the observer.
-- Next: derive the minimum-distance and gcd data uniformly from
-  these pairs; formalize the occupied scales, filler, interchange
-  count, and representative length bound. Lemma 7.2 remains partial.
+- `Mark.compile_locations` equates the cursor over the old literal
+  layout to physical parse addresses, and `retain_located_pair`
+  preserves those addresses even across skipped occurrences.
+  `SharedSentinels.spacing_witnesses` constructs the shortest
+  distance (`d₀ < 2P`), the positive gcd witness of all distances,
+  and the pure-gap collapse at the shortest pair.
+- `canonical_shift` and `canonical_acceptance_test` verify the
+  two-remainder shift on accepted words and the exact singleton
+  or residue-class test. `shorten_pure_power` uses the derived
+  positive period to get a positive representative of length at
+  most that period. The full grammar and scale assembly remains
+  separate. Lemma 7.2 is still partial.
+
+- `SharedSentinels.canonical_window` constructs the accepted
+  canonical word in the original CFG language at an actual
+  minimum-distance pair. The shifted exterior length is less
+  than the supplied reaching-context length plus `2*d`, and
+  its value is within `2*d` below the original yield length.
+  The double-anchor identities and exact acceptance test are
+  included, rather than supplied as assumptions.
+
+- `Grid.count_bad_levels` proves the integer form of the
+  factor-of-two loss per bad level. The density gives
+  `2^(number of bad levels) ≤ B*P` with the stated covering scale.
+  `SharedSentinels.good_mark_subset` returns `h+2` actual
+  nonoverlapping marked occurrences in a good scale, with the
+  prescribed lower and upper bounds on their distances.
+- `CodePiece.normalize` combines admissible codes and pure pieces
+  without requiring unique decoding; `permutations_accepted`
+  gives acceptance of every permutation at the target total
+  value, provided the fixed filler and pieces are supplied.
+- `CodeWeights.selectedSum_injective` checks the uniqueness of
+  code-index subsets with superincreasing weights; the factor-two
+  criterion and the short modular-difference check are also
+  verified. This does not bound the number of interchange records.
+- Next: identify an arbitrary shortened gap interval's summed
+  value with its physical endpoint distance, then assemble the
+  occupied-scale code family, greedy filler, and interchange
+  record bound. No complete representative-length bound is
+  credited yet.
