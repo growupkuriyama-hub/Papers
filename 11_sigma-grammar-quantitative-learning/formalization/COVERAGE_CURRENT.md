@@ -209,3 +209,11 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   positive period to get a positive representative of length at
   most that period. The full grammar and scale assembly remains
   separate. Lemma 7.2 is still partial.
+
+- `SharedSentinels.canonical_window` constructs the accepted
+  canonical word in the original CFG language at an actual
+  minimum-distance pair. The shifted exterior length is less
+  than the supplied reaching-context length plus `2*d`, and
+  its value is within `2*d` below the original yield length.
+  The double-anchor identities and exact acceptance test are
+  included, rather than supplied as assumptions.

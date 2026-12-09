@@ -11,6 +11,53 @@ open FreeMonoid
 
 variable {N A S : Type*} {G : BinaryCFG N A} {X Y : N} [Semigroup S]
 
+namespace Plan
+
+/-- In the actual reaching context, install the first of two
+retained sentinels. Both exterior pieces of the original parse
+remain pure; the suffix includes the intervening gap and the
+unchanged second seed. -/
+theorem first_seed_witness (m : Plan G X) (c : ParseContext G X Y) (hy : Y ∈ G.initial)
+    {a : A} (hp : m.original.Pure a) {gap : List (Slot G)} {last : Slot G}
+    (hg : m.layout.middle = [(gap,last)]) {b : ℕ}
+    (hb₁ : (m.layout.first.word false).length=b) (hb₂ : (last.word false).length=b)
+    {ω : FreeMonoid A} (hω : ofList (m.layout.first.word true)=ω) :
+    ∃ L R : ℕ, L+b+R=m.original.yield.length ∧
+      (Layout.oldGap gap).length+b ≤ R ∧
+      ofList c.prefixWord * ((FreeMonoid.of a)^L*ω*(FreeMonoid.of a)^R) *
+        ofList c.suffixWord ∈ G.lang := by
+  let w := m.layout
+  let L := (Layout.oldGap w.front).length
+  let g := (Layout.oldGap gap).length
+  let E := (Layout.oldGap w.back).length
+  have hw : ∀ t ∈ w.seedWord (fun _ => false) 0, t=a := by
+    rw [← m.replaySeeds_yield, m.replaySeeds_all_old]
+    exact hp
+  have hlast : AllA a (last.word false) := by
+    intro t ht
+    apply hw t
+    simp only [w,Layout.seedWord,hg,Layout.seedBody,List.append_nil]
+    exact List.mem_append_left _ (List.mem_append_right _ (List.mem_append_right _ ht))
+  obtain ⟨hf,he,hm⟩ := w.seedGap_pure hw
+  let A := FreeMonoid.of a
+  have hfront : ofList (Layout.oldGap w.front) = A^L := allA_power hf
+  have hgap : ofList (Layout.oldGap gap) = A^g := allA_power (hm (gap,last) (by simp [w,hg]))
+  have hback : ofList (Layout.oldGap w.back) = A^E := allA_power he
+  have hlast' : ofList (last.word false)=A^b := (allA_power hlast).trans (by rw [hb₂])
+  have hlen := congrArg List.length (m.replaySeeds_yield (fun _ => false) 0)
+  rw [m.replaySeeds_all_old] at hlen
+  simp only [Layout.seedWord,hg,Layout.seedBody,List.append_nil,List.length_append,hb₁,hb₂] at hlen
+  refine ⟨L,g+b+E,?_,by omega,?_⟩
+  · dsimp only [L,g,E,w]
+    omega
+  · have ha := c.plug_mem_lang hy (m.replaySeeds (fun i => i==0) 0)
+    rw [m.replaySeeds_yield] at ha
+    simpa only [w,Layout.seedWord,hg,Layout.seedBody,Nat.reduceAdd,beq_self_eq_true,
+      (show ((1:ℕ)==0) = false by rfl),List.append_nil,ofList_append,hω,hlast',
+      hfront,hgap,hback,pow_add,mul_assoc] using ha
+
+end Plan
+
 namespace SharedSentinels
 
 def starts {p : Parse G X} {s : FreeMonoid A →* WithOne S}
@@ -42,7 +89,10 @@ theorem witness_physical_distance {p : Parse G X} {s : FreeMonoid A →* WithOne
     {D : ℕ} (hD : D ∈ distances v.starts) :
     v.pureLength ≤ D ∧ WitnessedCommute G.lang (FreeMonoid.of a) (ofList v.literal) D ∧
       WordDist G.lang (ofList v.literal * (FreeMonoid.of a)^(D-v.pureLength) * ofList v.literal)
-        (ofList v.literal * (FreeMonoid.of a)^D) := by
+        (ofList v.literal * (FreeMonoid.of a)^D) ∧
+      ∃ L R : ℕ, L+v.pureLength+R=p.yield.length ∧ D≤R ∧
+        ofList c.prefixWord * ((FreeMonoid.of a)^L*ofList v.literal*(FreeMonoid.of a)^R) *
+          ofList c.suffixWord ∈ G.lang := by
   obtain ⟨⟨x,y⟩,hxy,rfl⟩ := List.mem_map.mp hD
   change (x,y) ∈ orderedPairs ((v.mark.locations 0).map Prod.fst) at hxy
   rw [orderedPairs_map] at hxy
@@ -76,9 +126,22 @@ theorem witness_physical_distance {p : Parse G X} {s : FreeMonoid A →* WithOne
   change v.pureLength ≤ j.1-i.1 ∧
     WitnessedCommute G.lang (FreeMonoid.of a) (ofList v.literal) (j.1-i.1) ∧
     WordDist G.lang (ofList v.literal * (FreeMonoid.of a)^((j.1-i.1)-v.pureLength) * ofList v.literal)
-      (ofList v.literal * (FreeMonoid.of a)^(j.1-i.1))
+      (ofList v.literal * (FreeMonoid.of a)^(j.1-i.1)) ∧
+    ∃ L R : ℕ, L+v.pureLength+R=p.yield.length ∧ j.1-i.1≤R ∧
+      ofList c.prefixWord * ((FreeMonoid.of a)^L*ofList v.literal*(FreeMonoid.of a)^R) *
+        ofList c.suffixWord ∈ G.lang
   rw [hd]
-  exact ⟨by omega,hw,by simpa only [Nat.add_sub_cancel] using hc⟩
+  let plan := m.compile short
+  have hpo : plan.original.Pure a := by rw [m.compile_original]; exact hp
+  have hb₁ : (plan.layout.first.word false).length=v.pureLength := by
+    rw [ha₁]; exact hf
+  have hb₂ : (j.2.word false).length=v.pureLength := (v.same_choices j.2 hj).2.1
+  have hω : ofList (plan.layout.first.word true) = ofList v.literal := by
+    rw [ha₁]; exact congrArg ofList (v.same_choices i.2 hi).2.2
+  obtain ⟨L,R,hlen,hR,hword⟩ := plan.first_seed_witness c hy hpo hgap hb₁ hb₂ hω
+  rw [m.compile_original] at hlen
+  rw [← hg] at hR
+  exact ⟨by omega,hw,by simpa only [Nat.add_sub_cancel] using hc,L,R,hlen,hR,hword⟩
 
 /-- All ingredients of the shortest-gap Euclidean step, with bounds
 expressed in the same P as the dense sentinel statement. -/
@@ -93,7 +156,10 @@ theorem spacing_witnesses {p : Parse G X} {s : FreeMonoid A →* WithOne S}
       WitnessedCommute G.lang (FreeMonoid.of a) (ofList v.literal) (distanceGcd (distances v.starts)) ∧
       WordDist G.lang
         (ofList v.literal * (FreeMonoid.of a)^(d₀-v.pureLength) * ofList v.literal)
-        (ofList v.literal * (FreeMonoid.of a)^d₀) := by
+        (ofList v.literal * (FreeMonoid.of a)^d₀) ∧
+      ∃ L R : ℕ, L+v.pureLength+R=p.yield.length ∧ d₀≤R ∧
+        ofList c.prefixWord * ((FreeMonoid.of a)^L*ofList v.literal*(FreeMonoid.of a)^R) *
+          ofList c.suffixWord ∈ G.lang := by
   have hcount : 3 ≤ v.starts.length := by rw [v.starts_length]; exact v.at_least_three
   have hprec : v.starts.Pairwise (· < ·) := v.mark.locations_strict 0
   obtain ⟨d₀,hmem,hpos,hmin⟩ := exists_minimum_distance hprec (by omega)

@@ -94,3 +94,4 @@ import P11.CFGSharedPeriods
 
 import P11.CFGSentinelPeriodData
 import P11.SentinelCanonical
+import P11.CFGCanonicalWindow

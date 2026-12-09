@@ -242,3 +242,6 @@ import P11
 #print axioms P11.FixedTyping.canonical_shift
 #print axioms P11.FixedTyping.canonical_acceptance_test
 #print axioms P11.FixedTyping.shorten_pure_power
+
+#print axioms P11.FixedTyping.BinaryCFG.Plan.first_seed_witness
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.canonical_window
