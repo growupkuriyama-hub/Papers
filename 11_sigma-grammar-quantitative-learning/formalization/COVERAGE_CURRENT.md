@@ -155,8 +155,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   occurrences. `Parse.no_super_layer_bound` checks the two nested
   macro/super thresholds, and `Parse.base_seed_alternative` checks
   the initial [2,2T] bound and the existence of a nonpure short
-  alternative at each base seed. The alternate derivations at the
-  macro and super layers are not constructed here.
+  alternative at each base seed. The next checkpoint verifies the
+  two subsequent layers as actual derivations.
 - Next: choose pure derivations consistently across occurrences
   of each label, construct the shared macro/super sentinel from
   those alternatives, and formalize the scales, filler and interchange.
@@ -174,3 +174,12 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   only on the fixed finite semigroup. No choice of Rees coordinates is
   needed. Pure-best parses of a common label have equal yield lengths,
   so reusing a replacement never requires structural equality of parses.
+
+- `Layout.alternate_guards` checks the literal guard factorization,
+  including empty physical gaps: an unchanged seed of length at
+  least two supplies different guards on its two sides.
+- `Parse.exists_macro_seed` builds a fixed-size macro alternative
+  directly from the base marks under the manuscript's guarded
+  threshold hypothesis. `Parse.exists_super_seed` then builds the
+  short idempotent sentinel at the super-seed threshold, not merely
+  its raw type.

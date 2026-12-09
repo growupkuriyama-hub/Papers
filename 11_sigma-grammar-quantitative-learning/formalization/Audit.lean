@@ -222,3 +222,7 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.Mark.replaceFirst_type
 #print axioms P11.FixedTyping.BinaryCFG.Mark.exists_amplified_seed
 #print axioms P11.FixedTyping.BinaryCFG.Plan.replaySeeds_yield
+
+#print axioms P11.FixedTyping.BinaryCFG.Layout.alternate_guards
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_macro_seed
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_super_seed
