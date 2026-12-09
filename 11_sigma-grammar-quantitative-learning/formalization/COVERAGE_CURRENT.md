@@ -161,3 +161,16 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   of each label, construct the shared macro/super sentinel from
   those alternatives, and formalize the scales, filler and interchange.
   The full representative bound is not yet verified.
+
+## Shared-seed checkpoint
+
+- `Plan.replaySeeds_yield` supports independent choices of original
+  or alternative derivations at selected seed positions.
+- `Mark.exists_amplified_seed` constructs the same-label amplification
+  from ordinary short macro alternatives satisfying the required type
+  properties. A single literal replacement is copied the chosen number
+  of times; `Mark.replaceFirst_type` checks the exact power.
+- `exists_uniform_semigroup_power` gives a positive exponent depending
+  only on the fixed finite semigroup. No choice of Rees coordinates is
+  needed. Pure-best parses of a common label have equal yield lengths,
+  so reusing a replacement never requires structural equality of parses.

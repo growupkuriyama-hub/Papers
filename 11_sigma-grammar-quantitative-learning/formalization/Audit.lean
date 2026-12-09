@@ -217,3 +217,8 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.Parse.no_super_layer_bound
 #print axioms P11.FixedTyping.BinaryCFG.Parse.exists_minimal_marks
 #print axioms P11.FixedTyping.BinaryCFG.Parse.base_seed_alternative
+
+#print axioms P11.FixedTyping.exists_uniform_semigroup_power
+#print axioms P11.FixedTyping.BinaryCFG.Mark.replaceFirst_type
+#print axioms P11.FixedTyping.BinaryCFG.Mark.exists_amplified_seed
+#print axioms P11.FixedTyping.BinaryCFG.Plan.replaySeeds_yield
