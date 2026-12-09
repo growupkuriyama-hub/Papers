@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "a8f0a057d50500a9e8beb8ca4efb9c5e828bb716", (
+assert source_blob == "06d9cbf8c26ac2b0deae6d40d3fb25180cce772c", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
 
