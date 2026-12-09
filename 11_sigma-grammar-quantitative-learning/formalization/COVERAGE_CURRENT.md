@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels and local short codes; full representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, pair witnesses, and local short codes; scales and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -190,3 +190,13 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   a single replacement at sites whose nonterminal matches; it
   does not need the original parse shapes to be identical. The
   uniform exponent and the guarded-threshold hypothesis are explicit.
+
+- `Mark.retain_pair` extracts any two occurrences in the selected
+  order, retaining their original parse and their replacements.
+  `SharedSentinels.pair_witnesses` builds three actual derivations in
+  one reaching context: install the first, install the second, or
+  install both. This gives the witnessed commuting distance and
+  the double-anchor collapse, without cancellation in the observer.
+- Next: derive the minimum-distance and gcd data uniformly from
+  these pairs; formalize the occupied scales, filler, interchange
+  count, and representative length bound. Lemma 7.2 remains partial.

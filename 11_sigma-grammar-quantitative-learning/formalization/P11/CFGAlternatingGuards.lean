@@ -19,6 +19,16 @@ inductive Guards (a : A) : ℕ → List A → Prop
       (∃ b ∈ x, b ≠ a) → Guards a q tail →
       Guards a (q+1) (pre ++ [a] ++ x ++ [a] ++ tail)
 
+theorem Guards.length_bound {a : A} {q : ℕ} {w : List A} (h : Guards a q w) :
+    3*q ≤ w.length := by
+  induction h with
+  | zero => simp
+  | suc pre x tail hx _ ih =>
+    obtain ⟨b,hb,_⟩ := hx
+    have hp : 0 < x.length := List.length_pos_of_mem hb
+    simp only [List.length_append,List.length_singleton]
+    omega
+
 theorem allA_append {a : A} {l r : List A} (hl : AllA a l) (hr : AllA a r) :
     AllA a (l++r) := fun b hb => (List.mem_append.mp hb).elim (hl b) (hr b)
 

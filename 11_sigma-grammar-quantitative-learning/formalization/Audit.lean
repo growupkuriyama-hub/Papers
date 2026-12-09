@@ -229,3 +229,8 @@ import P11
 
 #print axioms P11.FixedTyping.BinaryCFG.Mark.selected_keep
 #print axioms P11.FixedTyping.BinaryCFG.Parse.exists_dense_shared_sentinels
+
+#print axioms P11.FixedTyping.BinaryCFG.Guards.length_bound
+#print axioms P11.FixedTyping.BinaryCFG.Mark.retain_pair
+#print axioms P11.FixedTyping.BinaryCFG.Plan.two_sentinel_identities
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.pair_witnesses
