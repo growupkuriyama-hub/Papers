@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, physical spacing/gcd, canonical residue test, and local short codes; scales and representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, exact residue test, occupied-grid count and local short codes; representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -217,3 +217,19 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   its value is within `2*d` below the original yield length.
   The double-anchor identities and exact acceptance test are
   included, rather than supplied as assumptions.
+
+- `Grid.count_bad_levels` proves the integer form of the
+  factor-of-two loss per bad level. The density gives
+  `2^(number of bad levels) ≤ B*P` with the stated covering scale.
+  `SharedSentinels.good_mark_subset` returns `h+2` actual
+  nonoverlapping marked occurrences in a good scale, with the
+  prescribed lower and upper bounds on their distances.
+- `CodePiece.normalize` combines admissible codes and pure pieces
+  without requiring unique decoding; `permutations_accepted`
+  gives acceptance of every permutation at the target total
+  value, provided the fixed filler and pieces are supplied.
+- Next: identify an arbitrary shortened gap interval's summed
+  value with its physical endpoint distance, then assemble the
+  occupied-scale code family, greedy filler, and interchange
+  record bound. No complete representative-length bound is
+  credited yet.

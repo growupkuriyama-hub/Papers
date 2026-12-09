@@ -235,3 +235,17 @@ and interchange bound are still open in the formalization.
 ```sh
 lake env lean -DwarningAsError=true CFGSharedSeedsSmoke.lean
 ```
+
+## Spacing, canonical window and occupied grid
+
+`CFGSentinelPeriodData` computes actual start distances in the
+original derivation. `CFGCanonicalWindow` builds the shifted
+accepting context and exact period test. `CFGGridSelection` checks
+the occupied-grid estimates and returns actual retained marks;
+`SentinelCodeProduct` checks acceptance of permutations after
+normalizing their total value. This does not construct the filler
+or prove the final representative-length bound.
+
+```sh
+lake env lean -DwarningAsError=true CFGSentinelPeriodSmoke.lean
+```

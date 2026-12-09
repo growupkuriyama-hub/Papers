@@ -245,3 +245,10 @@ import P11
 
 #print axioms P11.FixedTyping.BinaryCFG.Plan.first_seed_witness
 #print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.canonical_window
+
+#print axioms P11.FixedTyping.Grid.count_bad_levels
+#print axioms P11.FixedTyping.Grid.good_separated_starts
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.good_mark_subset
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.bad_level_bound
+#print axioms P11.FixedTyping.CodePiece.normalize
+#print axioms P11.FixedTyping.CodePiece.permutations_accepted
