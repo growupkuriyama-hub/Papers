@@ -84,6 +84,7 @@ theorem exists_short_code {S : Type*} [Semigroup S] [Finite S] {T : ℕ} {X Y : 
     (s : PosWord A →ₙ* S) (hsub : PositiveWordSubst G.lang s)
     (a ω : FreeMonoid A) (ha : (extendTyping s) a = (e : WithOne S))
     (hω : (extendTyping s) ω = (k : WithOne S))
+    (hωpos : 0 < ω.length)
     (hfirst : FreeMonoid.ofList ((m.compile short).layout.first.word true) = ω)
     (hseeds : ∀ x ∈ (m.compile short).layout.middle, FreeMonoid.ofList (x.2.word true) = ω)
     (hl : letI := Corner.monoid k hk; Nat.card (Corner k)ˣ ≤ (m.compile short).layout.middle.length)
@@ -93,6 +94,7 @@ theorem exists_short_code {S : Type*} [Semigroup S] [Finite S] {T : ℕ} {X Y : 
       let n := (Layout.gap x false).length
       Layout.gap x false = a^n ∧ g ≤ n ∧ d ∣ n-g) :
     ∃ (i j : ℕ) (code : FreeMonoid A), i < j ∧ j ≤ (m.compile short).layout.middle.length ∧
+      0 < code.length ∧
       code.length ≤ (j-i+1)*ω.length + (j-i)*(2*p.height*T) + a.length*g ∧
       let D := ((((m.compile short).layout.middle.take j).drop i).map
         (fun x => (Layout.gap x false).length + b)).sum
@@ -122,7 +124,10 @@ theorem exists_short_code {S : Type*} [Semigroup S] [Finite S] {T : ℕ} {X Y : 
     intro n hm
     obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hm
     exact (hp x (hmem x hx)).2
-  refine ⟨i,j,after*a^g,hij,hj,?_,?_⟩
+  refine ⟨i,j,after*a^g,hij,hj,?_,?_,?_⟩
+  · change 0 < (chain ω _ * a^g).length
+    rw [length_mul,chain,length_mul]
+    omega
   · have hcount : mid.length = j-i := by
       simp only [mid,List.length_drop,List.length_take,Nat.min_eq_left hj]
     have hlength := chain_length_bound ω (mid.map (fun x => Layout.gap x true))

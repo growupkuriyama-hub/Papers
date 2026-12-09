@@ -42,6 +42,7 @@ theorem exists_scale_code [Finite S]
       z.Valid G.lang (FreeMonoid.of a) (ofList v.literal*(FreeMonoid.of a)^(d₀-v.pureLength))
         (distanceGcd (distances v.starts)) d₀ ∧
       B^i+d₀≤z.value ∧ z.value<B^(i+1)+d₀ ∧
+      0 < z.word.length ∧
       z.word.length ≤ (v.anchorGroupSize+2)*v.literal.length +
         (v.anchorGroupSize+1)*(2*p.height*T) + (d₀-v.pureLength) := by
   let d := distanceGcd (distances v.starts)
@@ -100,9 +101,13 @@ theorem exists_scale_code [Finite S]
   have hmin' : WordDist G.lang (Ω*a₀^g*Ω) (Ω*a₀^(g+v.pureLength)) := by
     rw [hsum]
     exact hcollapse
-  obtain ⟨i₀,j₀,word,hij,hj,hl,hw⟩ := m.exists_short_code short c hy K
+  have hΩpos : 0 < Ω.length := by
+    rw [← hΩ]
+    change 0 < (w.first.2.choose true).yield.length
+    exact List.length_pos_iff_ne_nil.mpr (w.first.2.choose true).yield_ne_nil
+  obtain ⟨i₀,j₀,word,hij,hj,hpos,hl,hw⟩ := m.exists_short_code short c hy K
     v.type_idempotent v.type_minimal v.absorbs_right s hsub a₀ Ω ha v.evaluated
-    hΩ hseeds (show h≤w.middle.length by omega) hcomm hmin' (by rwa [hsum]) hpure
+    hΩpos hΩ hseeds (show h≤w.middle.length by omega) hcomm hmin' (by rwa [hsum]) hpure
   change j₀≤w.middle.length at hj
   let D := (((w.middle.take j₀).drop i₀).map (fun x => (Layout.oldGap x.1).length+v.pureLength)).sum
   have hD : D ∈ distances ((w.locations 0).map Prod.fst) := w.interval_weight_mem _ _ _ hwidth hij hj
@@ -117,7 +122,7 @@ theorem exists_scale_code [Finite S]
       (Nat.mul_le_mul_right _ hh₂)) _)
   let out : CodePiece (FreeMonoid A) := ⟨word,D+d₀,true⟩
   refine ⟨out,rfl,⟨Nat.dvd_add hdD hd₀,fun _ => by dsimp [out]; omega,?_⟩,
-    by dsimp [out]; omega,by dsimp [out]; omega,hl'⟩
+    by dsimp [out]; omega,by dsimp [out]; omega,hpos,hl'⟩
   simpa only [out,normalPart,if_pos rfl,Nat.add_sub_cancel,D,Layout.gap,Layout.oldGap] using hw
 
 /-- Uniform wording of the occupied-scale code-family step, with
@@ -134,6 +139,7 @@ theorem exists_codes_at_good_scales [Finite S]
           z.Valid G.lang (FreeMonoid.of a) (ofList v.literal*(FreeMonoid.of a)^(d₀-v.pureLength))
             (distanceGcd (distances v.starts)) d₀ ∧
           B^i+d₀≤z.value ∧ z.value<B^(i+1)+d₀ ∧
+          0 < z.word.length ∧
           z.word.length ≤ (v.anchorGroupSize+2)*v.literal.length +
             (v.anchorGroupSize+1)*(2*p.height*T) + (d₀-v.pureLength) := by
   obtain ⟨d₀,hm,h₀,hP,hb,hall,_,hcomm,hgap,_⟩ :=

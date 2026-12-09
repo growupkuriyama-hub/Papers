@@ -39,6 +39,9 @@ theorem exists_filled_permutations [Finite S]
     (hW : CodePiece.total sel≤w.value) :
     let bad := Grid.badCount B v.anchorGroupSize v.starts.toFinset J
     ∃ fixed : List (CodePiece (FreeMonoid A)),
+      (∀ q ∈ fixed, q.Valid G.lang (FreeMonoid.of a)
+        (ofList v.literal*(FreeMonoid.of a)^(w.leastDistance-v.pureLength))
+        (distanceGcd (distances v.starts)) w.leastDistance) ∧
       CodePiece.total fixed=w.value-CodePiece.total sel ∧
       (CodePiece.product fixed).length≤
         J*(B^(bad+2)+w.leastDistance)*v.uniformCodeLength T w.leastDistance +
@@ -67,7 +70,7 @@ theorem exists_filled_permutations [Finite S]
       ∃ q : CodePiece (FreeMonoid A), q.Valid G.lang a₀ z d w.leastDistance ∧
         B^i+w.leastDistance≤q.value ∧ q.value<B^(i+1)+w.leastDistance ∧
           q.word.length≤v.uniformCodeLength T w.leastDistance := by
-    obtain ⟨q,_,hv,hl,hu,hlen⟩ := v.exists_scale_code hp ha hsub short c hy hb
+    obtain ⟨q,_,hv,hl,hu,_,hlen⟩ := v.exists_scale_code hp ha hsub short c hy hb
       hmin w.divides_distance hcomm.1 hgap hB hg
     exact ⟨q,hv,hl,hu,hlen⟩
   obtain ⟨fixed,hv,hvalid,hlen⟩ :=
@@ -76,7 +79,7 @@ theorem exists_filled_permutations [Finite S]
       J*(B^(bad+2)+w.leastDistance)*v.uniformCodeLength T w.leastDistance+
         (B^(bad+1)+w.leastDistance) := by
     simpa only [a₀,FreeMonoid.length_of,Nat.one_mul] using hlen
-  refine ⟨fixed,hv,hlen',?_⟩
+  refine ⟨fixed,hvalid,hv,hlen',?_⟩
   intro qs hperm
   have hh (p : CodePiece (FreeMonoid A)) (hp : p ∈ sel++fixed) :
       p.Valid G.lang a₀ z d w.leastDistance :=
