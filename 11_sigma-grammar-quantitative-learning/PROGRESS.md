@@ -3,6 +3,7 @@
 ## Current TCS manuscript · 2026-12-09 (Introduction rewritten)
 
 - **English 31 pages; Japanese 29 pages.** Section 1 rewritten from the motivation down: Gold/Angluin and Harris's distributional idea; substitutability and its failure on agreement (*dog/dogs*); typings as finite prior knowledge of morphosyntactic features; the price of a typing (negation typing into U_1, typed vs ordinary thickness, the one-word-difference lower bound of the companion paper); words, trees and observers (simple CFTGs, monadic case and TAG, an adverb-adjunction example, the canonical lift, the unary realization); Main Theorem unchanged; how to read it (local groups, letter assignment, aliases as synonyms); proof ideas; related work and scope; organization. New references: Gold 1967, Angluin 1980, Harris 1954, Shieber 1985, Kepser–Rogers 2011. No statement, proof or later section changed.
+- Abstract rewritten (both editions): setting, question, the fibre criterion as one iff, the marker example, the tree boundary, one sentence on technique.
 - [Exact predecessor](archive/pre-intro-rewrite-2026-12-09/). Author approval pending; not submitted.
 
 ## Historical TCS manuscript · 2026-12-09 (all finite word typings)
