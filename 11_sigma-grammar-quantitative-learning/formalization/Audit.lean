@@ -256,3 +256,8 @@ import P11
 #print axioms P11.FixedTyping.CodeWeights.superincreasing_of_ratio
 #print axioms P11.FixedTyping.CodeWeights.selectedSum_injective
 #print axioms P11.FixedTyping.CodeWeights.equal_of_small_congruent
+
+#print axioms P11.FixedTyping.BinaryCFG.interval_weight_is_distance
+#print axioms P11.FixedTyping.BinaryCFG.Layout.interval_weight_mem
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_scale_code
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_codes_at_good_scales

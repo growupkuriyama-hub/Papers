@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, exact residue test, occupied-grid count and local short codes; representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — short codes at all good scales with exact value bands; filler/interchange and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -237,3 +237,16 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   occupied-scale code family, greedy filler, and interchange
   record bound. No complete representative-length bound is
   credited yet.
+
+## Short codes at all occupied scales
+
+- `Layout.interval_weight_mem` verifies that the sum of the old
+  gap widths plus the common seed width per gap is an exact
+  endpoint distance. This is an identity in the original
+  parse, including when intervening candidate marks were dropped.
+- `SharedSentinels.exists_codes_at_good_scales` constructs an
+  actual short literal code at each good level, from a
+  group-neutral interval. It proves the value band
+  `B^i + d₀ ≤ V < B^(i+1) + d₀`, divisibility by the distance gcd,
+  distributional equivalence with the canonical word, and the
+  expanded-length bound with the local-group cardinal.

@@ -98,3 +98,5 @@ import P11.CFGCanonicalWindow
 import P11.CFGGridSelection
 import P11.SentinelCodeProduct
 import P11.SentinelCodeWeights
+
+import P11.CFGScaleCodes
