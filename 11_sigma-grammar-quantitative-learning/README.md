@@ -3,7 +3,7 @@
 Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
 - **English (28 pages):** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping the `typing-*-en.tex` section files beside it.
-- **日本語（26頁）:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
+- **日本語（27頁）:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
 - **A.** Failure of commutativity at a bad idempotent forces exponential evidence with the original fixed alphabet.
 - **B.** For every finite semigroup, commutativity of the positive fibres at all bad idempotents exactly characterizes polynomial expanded evidence under the fixed word typing.
 - **C.** For arbitrary ranked tree observers in the stated rank range, polynomial evidence is stable under semigroup-preserving extensions exactly for local groups.

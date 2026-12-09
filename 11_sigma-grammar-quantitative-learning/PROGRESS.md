@@ -230,3 +230,20 @@ Base: main 7b0a05c0ae2e194cf2a255ec232ef69a8a55ea7d; paper 10 main.tex blob 003f
   been kept unchanged in `archive/pre-integral-appendix-2026-12-08/`.
 - The AI declaration and human/author mathematical review are still
   pending; nothing was submitted.
+
+
+## 2026-12-09 — abstract and introduction
+
+- Abstract: the converse is stated as one direction followed by the
+  per-typing characterization; polynomial is relative to presentation
+  size and ordinary thickness; the technique sentence names consecutive
+  intervals cancelling in a maximal subgroup of the minimal ideal.
+- Introduction: informal definition of polynomial evidence and of the
+  class-wide operator/learner scope before the Main Theorem (Theorem A
+  previously referred to hypotheses "above" that were not stated);
+  new Techniques and Organization paragraphs; clarified the
+  cardinality/total-size paragraph. Title unchanged.
+- Japanese edition synchronized; `check_alignment.py` re-pinned and
+  PASS (41 labels, 23 bibliography entries, 68 refs, 31 displays).
+  English 28 pages, Japanese 27 pages; no warnings. No theorem,
+  proof or appendix changed. Nothing submitted.
