@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, pair witnesses, and local short codes; scales and representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, physical spacing/gcd, canonical residue test, and local short codes; scales and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -197,6 +197,15 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   one reaching context: install the first, install the second, or
   install both. This gives the witnessed commuting distance and
   the double-anchor collapse, without cancellation in the observer.
-- Next: derive the minimum-distance and gcd data uniformly from
-  these pairs; formalize the occupied scales, filler, interchange
-  count, and representative length bound. Lemma 7.2 remains partial.
+- `Mark.compile_locations` equates the cursor over the old literal
+  layout to physical parse addresses, and `retain_located_pair`
+  preserves those addresses even across skipped occurrences.
+  `SharedSentinels.spacing_witnesses` constructs the shortest
+  distance (`d₀ < 2P`), the positive gcd witness of all distances,
+  and the pure-gap collapse at the shortest pair.
+- `canonical_shift` and `canonical_acceptance_test` verify the
+  two-remainder shift on accepted words and the exact singleton
+  or residue-class test. `shorten_pure_power` uses the derived
+  positive period to get a positive representative of length at
+  most that period. The full grammar and scale assembly remains
+  separate. Lemma 7.2 is still partial.

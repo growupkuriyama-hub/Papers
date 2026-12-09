@@ -91,3 +91,6 @@ import P11.CFGSeedLayout
 import P11.CFGSeedConstruction
 import P11.CFGDenseSentinels
 import P11.CFGSharedPeriods
+
+import P11.CFGSentinelPeriodData
+import P11.SentinelCanonical
