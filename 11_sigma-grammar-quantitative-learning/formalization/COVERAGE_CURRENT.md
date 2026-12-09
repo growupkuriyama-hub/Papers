@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — neutral raw-type interval, canonical periods, and bounded CFG gap replacement |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — checked local short-code construction for marked CFG derivations; seed selection, counting and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -131,7 +131,18 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   internal gap, using ordinary (untyped) short yields at its hanging
   subtrees. The compiler never replaces a selected occurrence while
   shortening a gap.
-- Next: apply the raw-type neutral interval to these literal words in
-  a common exterior. Deriving the seed density and height bound from
-  shortest pure parses, the scale/interchange argument, and the full
-  representative bound are not counted as verified.
+- `ParseContext.plug_yield` proves the exact literal reaching
+  context for a marked subderivation that need not be initial.
+  `Plan.neutral_interval_same_distribution` then gives a nonempty
+  interval whose original and shortened anchored words are accepted
+  in that same exterior, have the same raw type, and hence have
+  equal distributions in the full language. The code uses a fresh
+  identity on the empty word via `extendTyping`.
+- `Mark.exists_short_code` combines the grammar, group and pure-gap
+  collapse arguments. Given the selected same-label sentinel
+  occurrences and the witnessed pure-gap identities, it produces
+  the short literal code, its bound, and its equality of distribution
+  with the canonical power at the actual start-position distance.
+- Next: derive the complete seed selection and density from shortest
+  pure derivations, then formalize the scales, filler and interchange.
+  The full representative bound is not yet verified.

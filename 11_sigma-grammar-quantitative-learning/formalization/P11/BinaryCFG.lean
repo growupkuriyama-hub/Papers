@@ -60,5 +60,46 @@ def lang (G : BinaryCFG N A) : Set (FreeMonoid A) :=
 theorem Parse.mem_lang {X : N} (p : Parse G X) (hX : X ∈ G.initial) :
     FreeMonoid.ofList p.yield ∈ G.lang := ⟨X,hX,p,rfl⟩
 
+/-- A genuine reaching derivation with a hole at nonterminal X.
+The outer nonterminal and every sibling are part of the certificate. -/
+inductive ParseContext (G : BinaryCFG N A) (X : N) : N → Type _ where
+  | hole : ParseContext G X X
+  | unit {Y Z} : G.single Y Z → ParseContext G X Z → ParseContext G X Y
+  | left {Y Z V} : G.pair Y Z V → ParseContext G X Z → Parse G V → ParseContext G X Y
+  | right {Y Z V} : G.pair Y Z V → Parse G Z → ParseContext G X V → ParseContext G X Y
+
+namespace ParseContext
+
+variable {X Y : N}
+
+def plug (p : Parse G X) : {Y : N} → ParseContext G X Y → Parse G Y
+  | _, .hole => p
+  | _, .unit h c => .unit h (plug p c)
+  | _, .left h c t => .fork h (plug p c) t
+  | _, .right h t c => .fork h t (plug p c)
+
+def prefixWord : {Y : N} → ParseContext G X Y → List A
+  | _, .hole => []
+  | _, .unit _ c => c.prefixWord
+  | _, .left _ c _ => c.prefixWord
+  | _, .right _ t c => t.yield ++ c.prefixWord
+
+def suffixWord : {Y : N} → ParseContext G X Y → List A
+  | _, .hole => []
+  | _, .unit _ c => c.suffixWord
+  | _, .left _ c t => c.suffixWord ++ t.yield
+  | _, .right _ _ c => c.suffixWord
+
+theorem plug_yield (c : ParseContext G X Y) (p : Parse G X) :
+    (c.plug p).yield = c.prefixWord ++ p.yield ++ c.suffixWord := by
+  induction c <;> simp [plug, prefixWord, suffixWord, Parse.yield, List.append_assoc, *]
+
+theorem plug_mem_lang (c : ParseContext G X Y) (hY : Y ∈ G.initial) (p : Parse G X) :
+    FreeMonoid.ofList c.prefixWord * FreeMonoid.ofList p.yield * FreeMonoid.ofList c.suffixWord ∈ G.lang := by
+  rw [← FreeMonoid.ofList_append, ← FreeMonoid.ofList_append, ← c.plug_yield]
+  exact (c.plug p).mem_lang hY
+
+end ParseContext
+
 end BinaryCFG
 end P11.FixedTyping

@@ -205,3 +205,8 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.Mark.compile_original
 #print axioms P11.FixedTyping.BinaryCFG.Mark.compile_selected
 #print axioms P11.FixedTyping.BinaryCFG.Mark.gap_short_bound
+
+#print axioms P11.FixedTyping.BinaryCFG.ParseContext.plug_yield
+#print axioms P11.FixedTyping.wordSubst_extendTyping
+#print axioms P11.FixedTyping.BinaryCFG.Plan.neutral_interval_same_distribution
+#print axioms P11.FixedTyping.BinaryCFG.Mark.exists_short_code
