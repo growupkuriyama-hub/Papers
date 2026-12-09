@@ -276,3 +276,13 @@ interface. `CFGManySentinels` checks Lemma 7.2 and
 and whole fixed-typing sufficiency theorem are not certified by these
 results. See `CFGInterchangeSmoke.lean` for internal and exterior cuts,
 plus a regression in which two distinct indices have the same spelling.
+
+
+## Aligned block slices
+
+The positive product grammar preserves the exact nonempty cell
+languages, including when an internal raw child emits no tokens.
+For fixed width it has linear label and rule growth and ordinary
+thickness polynomial in the number of raw nonterminals and their
+ordinary shortest-yield bound. The proof also covers literal suffix
+deletion at a noninitial raw label. See the [verification checkpoint](checkpoints/block-slices-2026-12-09.md).

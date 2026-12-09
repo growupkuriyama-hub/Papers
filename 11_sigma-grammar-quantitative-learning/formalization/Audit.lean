@@ -293,3 +293,20 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.ParseContext.exists_short_reaching
 #print axioms P11.FixedTyping.BinaryCFG.many_sentinels
 #print axioms P11.FixedTyping.BinaryCFG.isolated_representative
+
+#print axioms P11.FixedTyping.LetterTransducer.Product.nonempty_output_iff
+#print axioms P11.FixedTyping.LetterTransducer.Product.term_rule_bound
+#print axioms P11.FixedTyping.LetterTransducer.Product.unit_rule_bound
+#print axioms P11.FixedTyping.LetterTransducer.Product.fork_rule_bound
+#print axioms P11.FixedTyping.AlignedBlocks.state_card_bound
+#print axioms P11.FixedTyping.AlignedBlocks.slice_language
+#print axioms P11.FixedTyping.AlignedBlocks.slice_substitutable
+#print axioms P11.FixedTyping.AlignedBlocks.long_cell_iff
+#print axioms P11.FixedTyping.BinaryCFG.exists_balanced_saving
+#print axioms P11.FixedTyping.BinaryCFG.Mark.shorter_same_residue
+#print axioms P11.FixedTyping.AlignedBlocks.shortest_with_ends
+#print axioms P11.FixedTyping.AlignedBlocks.frame_long_cell
+#print axioms P11.FixedTyping.BinaryCFG.Parse.framed_depth_bound
+#print axioms P11.FixedTyping.AlignedBlocks.slice_hasShort
+#print axioms P11.FixedTyping.AlignedBlocks.suffix_cell_iff
+#print axioms P11.FixedTyping.AlignedBlocks.suffix_hasShort
