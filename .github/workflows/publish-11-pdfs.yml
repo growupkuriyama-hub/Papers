@@ -1,0 +1,110 @@
+name: Publish 11 (Positive Evidence under Fixed Finite Typings) PDFs to fixed URLs
+
+# Builds the English and Japanese PDFs of paper 11 and commits them to fixed
+# paths on main whenever their sources change:
+#   11_sigma-grammar-quantitative-learning/main.pdf               (pdfLaTeX, from main.tex and typing-*-en.tex)
+#   11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf   (XeLaTeX, from japanese/main_JP.tex and japanese/sections/)
+# Commits made here use GITHUB_TOKEN, which does not trigger further workflow
+# runs, and they touch only the PDFs, so there is no loop.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "11_sigma-grammar-quantitative-learning/main.tex"
+      - "11_sigma-grammar-quantitative-learning/typing-*.tex"
+      - "11_sigma-grammar-quantitative-learning/japanese/main_JP.tex"
+      - "11_sigma-grammar-quantitative-learning/japanese/sections/**"
+      - ".github/workflows/publish-11-pdfs.yml"
+  schedule:
+    - cron: "41 18 * * *"   # daily at 03:41 JST, as a safety net
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stable-paper-pdf-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Decide which PDFs are out of date
+        id: stale
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=11_sigma-grammar-quantitative-learning
+          wf=.github/workflows/publish-11-pdfs.yml
+          check() {  # $1 pdf, rest sources -> prints true if the PDF must be rebuilt
+            local pdf_path=$1 src pdf; shift
+            src=$(git log -1 --format=%ct -- "$@" "$wf")
+            pdf=$(git log -1 --format=%ct -- "$pdf_path" || true)
+            if [ "${{ github.event_name }}" != "schedule" ] || [ ! -f "$pdf_path" ] || [ -z "$pdf" ] || [ "$pdf" -lt "$src" ]; then
+              echo true
+            else
+              echo false
+            fi
+          }
+          echo "en=$(check "$d/main.pdf" "$d/main.tex" "$d/typing-*.tex")" >> "$GITHUB_OUTPUT"
+          echo "jp=$(check "$d/japanese/main_JP.pdf" "$d/japanese/main_JP.tex" "$d/japanese/sections")" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      - name: Check English/Japanese alignment
+        run: python3 -IWerror 11_sigma-grammar-quantitative-learning/japanese/check_alignment.py
+
+      - name: Compile English PDF (pdfLaTeX)
+        if: steps.stale.outputs.en == 'true'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: 11_sigma-grammar-quantitative-learning
+          root_file: main.tex
+          texlive_version: 2026
+
+      - name: Compile Japanese PDF (XeLaTeX, Noto Serif CJK JP)
+        if: steps.stale.outputs.jp == 'true'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: 11_sigma-grammar-quantitative-learning/japanese
+          root_file: main_JP.tex
+          texlive_version: 2026
+          os: debian
+          extra_system_packages: "fonts-noto-cjk"
+          latexmk_use_xelatex: true
+
+      - name: Verify PDFs and report page counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pdf in 11_sigma-grammar-quantitative-learning/main.pdf 11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf; do
+            test -s "$pdf"
+            test "$(head -c 4 "$pdf")" = "%PDF"
+            pages=$( (command -v pdfinfo >/dev/null && pdfinfo "$pdf" | awk '/^Pages:/{print $2}') || echo "?")
+            echo "Verified $pdf ($(wc -c < "$pdf") bytes, about $pages pages)"
+            echo "- \`$pdf\`: about $pages pages" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Commit PDFs to fixed URLs
+        if: steps.stale.outputs.en == 'true' || steps.stale.outputs.jp == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- 11_sigma-grammar-quantitative-learning/main.pdf 11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf
+          if git diff --cached --quiet; then
+            echo "Both PDFs already match the current sources."
+            exit 0
+          fi
+          git commit -m "Refresh 11 (Positive Evidence under Fixed Finite Typings) PDFs from sources [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
