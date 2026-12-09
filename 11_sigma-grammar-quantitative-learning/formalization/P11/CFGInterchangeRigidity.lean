@@ -83,9 +83,9 @@ abbrev Witness (ys : List I) (Y : N) (u v : ℕ) :=
 
 /-- Equal grammar-and-boundary records force the inside *indices* to be
 the same set. No uniqueness of the literal spelling is needed. -/
-theorem inside_perm {xs ys zs : List I} {u v : ℕ}
+theorem inside_perm {xs ys zs : List I} {X' : N} {u v : ℕ}
     (c : Witness (X:=X) code w fixed ys Y u v)
-    (e : Witness (X:=X) code w fixed zs Y u v)
+    (e : Witness (X:=X') code w fixed zs Y u v)
     (hY : X ∈ G.initial) (hN : xs.Nodup) (hys : ys.Perm xs) (hzs : zs.Perm xs)
     (hleft : c.cut.body.left = e.cut.body.left)
     (hright : c.cut.body.right = e.cut.body.right)

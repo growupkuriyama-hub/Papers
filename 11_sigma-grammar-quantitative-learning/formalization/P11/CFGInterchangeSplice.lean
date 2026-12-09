@@ -172,8 +172,8 @@ theorem Data.fragments {Y : N} {u v : ℕ} (c : Data G X word l r xs Y u v) :
   exact fragment_unique hh (c.leftLength.trans c.cut.before_length.symm)
     (by rw [c.cut.inside_length]; omega)
 
-theorem Data.exchange {Y : N} {u v : ℕ}
-    (c : Data G X word l r xs Y u v) (e : Data G X word l r ys Y u v)
+theorem Data.exchange {Y X' : N} {u v : ℕ}
+    (c : Data G X word l r xs Y u v) (e : Data G X' word l r ys Y u v)
     (hw : (render word xs).length = (render word ys).length)
     (hl : c.cut.body.left = e.cut.body.left) (hr : c.cut.body.right = e.cut.body.right) :
     (c.context.plug e.sub).yield = l ++
