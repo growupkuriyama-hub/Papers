@@ -249,3 +249,17 @@ or prove the final representative-length bound.
 ```sh
 lake env lean -DwarningAsError=true CFGSentinelPeriodSmoke.lean
 ```
+
+## Short scale codes, greedy filler and interchange groundwork
+
+`CFGScaleCodes` constructs a literal code with a certified
+value band at each good scale. `SentinelScaleSchedule` and
+`CFGScaleFiller` construct one fixed filler with an exact total
+value. `CFGInterchangeCut` locates a balanced subtree of a real
+parse; `InterchangeRecordCount` supplies the conditional
+counting argument. The literal boundary-record construction is
+still open.
+
+```sh
+lake env lean -DwarningAsError=true CFGScaleCodeSmoke.lean
+```

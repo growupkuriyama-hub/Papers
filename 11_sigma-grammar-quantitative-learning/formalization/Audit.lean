@@ -256,3 +256,26 @@ import P11
 #print axioms P11.FixedTyping.CodeWeights.superincreasing_of_ratio
 #print axioms P11.FixedTyping.CodeWeights.selectedSum_injective
 #print axioms P11.FixedTyping.CodeWeights.equal_of_small_congruent
+
+#print axioms P11.FixedTyping.BinaryCFG.interval_weight_is_distance
+#print axioms P11.FixedTyping.BinaryCFG.Layout.interval_weight_mem
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_scale_code
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_codes_at_good_scales
+
+#print axioms P11.FixedTyping.CodePiece.greedy_spec
+#print axioms P11.FixedTyping.CodePiece.exists_greedy_filler
+#print axioms P11.FixedTyping.Grid.consecutive_gap
+#print axioms P11.FixedTyping.Grid.exists_grid_filler
+
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_filled_permutations
+#print axioms P11.FixedTyping.BinaryCFG.Parse.balanced_interchange_cut
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_cover_and_bad_bound
+#print axioms P11.FixedTyping.Grid.padding_polynomial_bound
+#print axioms P11.FixedTyping.Grid.select_interval_parity
+#print axioms P11.FixedTyping.Grid.parity_values_superincreasing
+#print axioms P11.FixedTyping.BinaryCFG.CanonicalWindow.inside_masks_agree
+
+#print axioms P11.FixedTyping.Interchange.blockArrangements_card
+#print axioms P11.FixedTyping.Interchange.factorial_record_capacity
+#print axioms P11.FixedTyping.Interchange.record_count
+#print axioms P11.FixedTyping.Interchange.quarter_choose_exponential

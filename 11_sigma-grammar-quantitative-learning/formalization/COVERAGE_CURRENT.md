@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, exact residue test, occupied-grid count and local short codes; representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — scale codes, polynomial padding and balanced cuts; literal interchange records and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -237,3 +237,59 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   occupied-scale code family, greedy filler, and interchange
   record bound. No complete representative-length bound is
   credited yet.
+
+## Short codes at all occupied scales
+
+- `Layout.interval_weight_mem` verifies that the sum of the old
+  gap widths plus the common seed width per gap is an exact
+  endpoint distance. This is an identity in the original
+  parse, including when intervening candidate marks were dropped.
+- `SharedSentinels.exists_codes_at_good_scales` constructs an
+  actual short literal code at each good level, from a
+  group-neutral interval. It proves the value band
+  `B^i + d₀ ≤ V < B^(i+1) + d₀`, divisibility by the distance gcd,
+  distributional equivalence with the canonical word, and the
+  expanded-length bound with the local-group cardinal.
+
+- `CodePiece.exists_greedy_filler` realizes each greedy quotient
+  as copies of the corresponding literal code and the final
+  remainder as one pure block. The value is exact, and the
+  length bound uses the actual word lengths.
+- `Grid.exists_grid_filler` obtains the head, adjacent-ratio
+  and tail bounds from the descending order of all good
+  levels. With `bad` bad levels the maximum quotient is at
+  most `B^(bad+2)+d₀`, and the last remainder is below
+  `B^(bad+1)+d₀`.
+
+- `SharedSentinels.exists_filled_permutations` uses the same
+  witnessed shortest distance for both the scale codes and
+  the canonical acceptance window. It builds one common
+  filler, with an exact total value, and checks acceptance
+  of every ordering of the selected pieces.
+- `SharedSentinels.exists_cover_and_bad_bound` obtains a grid
+  depth no greater than the number of nonterminals.
+  `Grid.padding_polynomial_bound` turns the integer bad-level
+  bound into a polynomial physical-length bound for fixed B.
+- `Grid.select_interval_parity` checks the finite cardinality
+  inequality for the retained parity, and
+  `Grid.parity_values_superincreasing` shows their common total
+  is below the stated cap.
+- `Parse.balanced_interchange_cut` locates an actual subtree
+  carrying more than one third and at most two thirds of the
+  marked code starts. `CanonicalWindow.inside_masks_agree`
+  turns acceptance at the value of a valid splice into equality
+  of the inside code indices. The boundary-code reconstruction
+  for an actual record is not an assumption in the arithmetic;
+  it remains to be verified separately.
+- `Interchange.record_count` proves the integer binomial lower
+  bound for the number of records, conditional on the literal
+  record's inside-set and consecutive-slot guarantees.
+  `Interchange.quarter_choose_exponential` gives the exponential
+  numerator for the quarter-size cut bound.
+
+Next: construct the actual record from the two literal cuts,
+including positions and the identities and offsets of any cut
+boundary codes. Verify that equal records permit the literal
+splice with the exchange value used above; then apply the count
+and close the representative-length estimate. No complete proof
+of Lemma 7.2 is counted yet.
