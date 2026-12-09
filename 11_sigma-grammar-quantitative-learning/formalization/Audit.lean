@@ -210,3 +210,10 @@ import P11
 #print axioms P11.FixedTyping.wordSubst_extendTyping
 #print axioms P11.FixedTyping.BinaryCFG.Plan.neutral_interval_same_distribution
 #print axioms P11.FixedTyping.BinaryCFG.Mark.exists_short_code
+
+#print axioms P11.FixedTyping.BinaryCFG.ParseContext.best_focus
+#print axioms P11.FixedTyping.BinaryCFG.Parse.PureBest.height_le_card
+#print axioms P11.FixedTyping.BinaryCFG.Parse.seedCount_density
+#print axioms P11.FixedTyping.BinaryCFG.Parse.no_super_layer_bound
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_minimal_marks
+#print axioms P11.FixedTyping.BinaryCFG.Parse.base_seed_alternative

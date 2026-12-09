@@ -209,3 +209,16 @@ verifies the neutral interval in the actual local group of a minimal
 ideal. `WitnessedPeriods` checks the canonical-word identities and exact
 period test. These checks do not require a rectangular ideal. The
 representative length theorem is not yet verified.
+
+## Binary CFG sentinel checkpoint
+
+`BinaryCFG`, `CFGSentinelPlan` and `CFGMarkCompile` record the exact
+derivation, nonoverlapping marked occurrences and independent gap
+shortenings. `CFGSentinelCode` combines those results with the local
+group and word-distribution checks. `CFGPureHeight`, `CFGSeedDensity`,
+`CFGMinimalSeeds` and `CFGBaseSeeds` verify the shortest-parse height,
+minimal-mark counts and the first layer of seed alternatives.
+Run `lake env lean CFGSentinelSmoke.lean` to replay two different
+interior replacements, adjacent seeds, and minimal mark selection.
+See [statement coverage](COVERAGE_CURRENT.md#positive-binary-cfg-checkpoint)
+for the precise limits of this checkpoint.

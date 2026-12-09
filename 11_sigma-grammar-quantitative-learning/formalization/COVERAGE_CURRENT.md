@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — checked local short-code construction for marked CFG derivations; seed selection, counting and representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — local short codes, pure-parse height, and minimal-seed counting; full sentinel construction and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -142,7 +142,22 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   collapse arguments. Given the selected same-label sentinel
   occurrences and the witnessed pure-gap identities, it produces
   the short literal code, its bound, and its equality of distribution
-  with the canonical power at the actual start-position distance.
-- Next: derive the complete seed selection and density from shortest
-  pure derivations, then formalize the scales, filler and interchange.
+  with the canonical power whose exponent is the sum of the pure
+  gap widths plus the common seed-length parameter per gap.
+- `Parse.PureBest.height_le_card` proves the height bound by
+  selecting a shortest pure word and minimizing nodes among ties.
+  Unit rules cannot produce spurious repeats on a tallest path.
+  `ParseContext.best_focus` gives the same optimality in every
+  subderivation, yielding the manuscript's `2 * N * T` gap bound.
+- `Parse.seedCount_density` proves the length bound in terms of
+  the number of minimal marks. `Parse.exists_minimal_marks`
+  realizes that integer as an actual nonoverlapping set of parse
+  occurrences. `Parse.no_super_layer_bound` checks the two nested
+  macro/super thresholds, and `Parse.base_seed_alternative` checks
+  the initial [2,2T] bound and the existence of a nonpure short
+  alternative at each base seed. The alternate derivations at the
+  macro and super layers are not constructed here.
+- Next: choose pure derivations consistently across occurrences
+  of each label, construct the shared macro/super sentinel from
+  those alternatives, and formalize the scales, filler and interchange.
   The full representative bound is not yet verified.
