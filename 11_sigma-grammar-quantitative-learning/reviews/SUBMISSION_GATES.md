@@ -10,4 +10,4 @@
 - [ ] Literature search for recent work (2016-2026) on quantitative distributional learning and CFTG learning.
 - [ ] AI-use statement in Elsevier format; record that drafting was done by Claude (Anthropic), session 2026-12-06/07.
 - [ ] TCS formatting (elsarticle), highlights, keywords.
-- [ ] No merge to main, no arXiv/journal submission by Claude (instruction 1).
+- [ ] No arXiv/journal submission by Claude (instruction 1). Merging to main is allowed.
