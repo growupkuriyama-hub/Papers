@@ -50,13 +50,15 @@ namespace SharedSentinels
 /-- The canonical word and its exact acceptance test, in a short
 extension of any supplied reaching context. The comparison is in
 the original CFG language. -/
-theorem canonical_window {p : Parse G X} {s : FreeMonoid A →* WithOne S}
+theorem canonical_window_pinned {p : Parse G X} {s : FreeMonoid A →* WithOne S}
     {K : MinimalIdeal S} {e : S} {P U T : ℕ}
     (v : SharedSentinels p s K e P U) {a : A} (hp : p.Pure a)
     (ha : s (FreeMonoid.of a) = (e : WithOne S)) (he : e*e=e) (hsub : WordSubst G.lang s)
     (short : ShortChoice G T) (c : ParseContext G X Y) (hy : Y ∈ G.initial) :
-    Nonempty (CanonicalWindow G.lang (FreeMonoid.of a) (ofList v.literal) p.yield.length v.pureLength
-      P (distanceGcd (distances v.starts)) (c.prefixWord.length+c.suffixWord.length)) := by
+    ∃ w : CanonicalWindow G.lang (FreeMonoid.of a) (ofList v.literal) p.yield.length v.pureLength
+      P (distanceGcd (distances v.starts)) (c.prefixWord.length+c.suffixWord.length),
+      w.leastDistance ∈ distances v.starts ∧
+        ∀ D ∈ distances v.starts, w.leastDistance≤D := by
   let A := FreeMonoid.of a
   let Ω := ofList v.literal
   let d := distanceGcd (distances v.starts)
@@ -88,7 +90,18 @@ theorem canonical_window {p : Parse G X} {s : FreeMonoid A →* WithOne S}
   have he' : s A*s A=s A := by rw [ha,← WithOne.coe_mul,he]
   have htest := canonical_acceptance_test hsub htype he' hV hdV hword
   rw [hLR] at hnear hcap
-  exact ⟨⟨d₀,left,right,V,h₀,hP,hb,hdiv,hd,hnear,hcap,hV,hdV,hcontext,hcommZ,hdup,hword,htest⟩⟩
+  exact ⟨⟨d₀,left,right,V,h₀,hP,hb,hdiv,hd,hnear,hcap,hV,hdV,hcontext,hcommZ,hdup,hword,htest⟩,
+    hm,fun D hD => (hall D hD).1⟩
+
+theorem canonical_window {p : Parse G X} {s : FreeMonoid A →* WithOne S}
+    {K : MinimalIdeal S} {e : S} {P U T : ℕ}
+    (v : SharedSentinels p s K e P U) {a : A} (hp : p.Pure a)
+    (ha : s (FreeMonoid.of a) = (e : WithOne S)) (he : e*e=e) (hsub : WordSubst G.lang s)
+    (short : ShortChoice G T) (c : ParseContext G X Y) (hy : Y ∈ G.initial) :
+    Nonempty (CanonicalWindow G.lang (FreeMonoid.of a) (ofList v.literal) p.yield.length v.pureLength
+      P (distanceGcd (distances v.starts)) (c.prefixWord.length+c.suffixWord.length)) := by
+  obtain ⟨w,_,_⟩ := v.canonical_window_pinned hp ha he hsub short c hy
+  exact ⟨w⟩
 
 end SharedSentinels
 end P11.FixedTyping.BinaryCFG

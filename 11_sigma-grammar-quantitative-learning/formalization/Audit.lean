@@ -266,3 +266,11 @@ import P11
 #print axioms P11.FixedTyping.CodePiece.exists_greedy_filler
 #print axioms P11.FixedTyping.Grid.consecutive_gap
 #print axioms P11.FixedTyping.Grid.exists_grid_filler
+
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_filled_permutations
+#print axioms P11.FixedTyping.BinaryCFG.Parse.balanced_interchange_cut
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_cover_and_bad_bound
+#print axioms P11.FixedTyping.Grid.padding_polynomial_bound
+#print axioms P11.FixedTyping.Grid.select_interval_parity
+#print axioms P11.FixedTyping.Grid.parity_values_superincreasing
+#print axioms P11.FixedTyping.BinaryCFG.CanonicalWindow.inside_masks_agree

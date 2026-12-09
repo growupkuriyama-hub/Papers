@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — short codes at all good scales with exact value bands; filler/interchange and representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — scale codes, polynomial padding and balanced cuts; literal interchange records and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -260,3 +260,24 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   levels. With `bad` bad levels the maximum quotient is at
   most `B^(bad+2)+d₀`, and the last remainder is below
   `B^(bad+1)+d₀`.
+
+- `SharedSentinels.exists_filled_permutations` uses the same
+  witnessed shortest distance for both the scale codes and
+  the canonical acceptance window. It builds one common
+  filler, with an exact total value, and checks acceptance
+  of every ordering of the selected pieces.
+- `SharedSentinels.exists_cover_and_bad_bound` obtains a grid
+  depth no greater than the number of nonterminals.
+  `Grid.padding_polynomial_bound` turns the integer bad-level
+  bound into a polynomial physical-length bound for fixed B.
+- `Grid.select_interval_parity` checks the finite cardinality
+  inequality for the retained parity, and
+  `Grid.parity_values_superincreasing` shows their common total
+  is below the stated cap.
+- `Parse.balanced_interchange_cut` locates an actual subtree
+  carrying more than one third and at most two thirds of the
+  marked code starts. `CanonicalWindow.inside_masks_agree`
+  turns acceptance at the value of a valid splice into equality
+  of the inside code indices. The boundary-code reconstruction
+  for an actual record is not an assumption in the arithmetic;
+  it remains to be verified separately.
