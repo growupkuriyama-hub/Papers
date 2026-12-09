@@ -180,3 +180,22 @@ import P11
 #print axioms P11.FixedTyping.RectangularIdeal.existsUnique_extend
 #print axioms P11.FixedTyping.eq_zero_of_mul_absorbs_nilpotent
 #print axioms P11.FixedTyping.prod_eq_zero_of_long_nilpotent
+
+#print axioms P11.FixedTyping.exists_pos_idempotent_pow
+#print axioms P11.FixedTyping.corner_interleaved_mem_ideal
+
+#print axioms P11.FixedTyping.MinimalIdeal.allUnits_corner_iff
+#print axioms P11.FixedTyping.aligned_power_in_fibre
+#print axioms P11.FixedTyping.guardedValue_nonunit
+#print axioms P11.FixedTyping.guardedRaw_mem_minimal
+#print axioms P11.FixedTyping.MinimalIdeal.exists_neutral_anchored_interval
+
+#print axioms P11.FixedTyping.witnessedCommute_gcd
+#print axioms P11.FixedTyping.WordDist.pure_gap_collapse
+#print axioms P11.FixedTyping.letter_period_of_word_period
+#print axioms P11.FixedTyping.period_set
+#print axioms P11.FixedTyping.accepted_iff_period
+
+#print axioms P11.FixedTyping.isolated_mixed_mem_minimal
+#print axioms P11.FixedTyping.MinimalIdeal.exists_of_finite
+#print axioms P11.FixedTyping.MinimalIdeal.card_units_corner

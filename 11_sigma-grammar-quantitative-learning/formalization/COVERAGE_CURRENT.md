@@ -1,7 +1,7 @@
 # Current statement coverage
 
-Manuscript baseline: [PR #287, main `f034aa5e`](https://github.com/growupkuriyama-hub/Papers/commit/f034aa5e828c91122ca47315c7f9237893bc7b8e).
-The English main file has Git blob `a8527b132c2e248b1f93ea7b111bc7ddd4e7b9ae`;
+Manuscript baseline: [PR #290, main `803e0901`](https://github.com/growupkuriyama-hub/Papers/commit/803e09016d2984394134c08fd8d194412a5c8e04).
+The English main file has Git blob `a8f0a057d50500a9e8beb8ca4efb9c5e828bb716`;
 the [source inventory](checkpoints/fixed-typing-sources.txt) pins the included sections.
 
 **6/23 proof-bearing numbered results** are checked on their recorded
@@ -31,14 +31,61 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Proposition 5.1 | `prop:unary-equivalence` | NOT CHECKED |
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
-| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — common powers, comparable idempotents, rectangular-group extension, nilpotent-quotient prefix bound and group-prefix splice |
-| Lemma 7.2 | `lem:fibre-sentinels` | NOT CHECKED |
-| Corollary 7.3 | `cor:fibre-isolated` | NOT CHECKED |
+| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — neutral raw-type interval and canonical periods; grammar and representative bounds open |
+| Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
 | Proposition A.1 | `prop:minimum-reduction` | NOT CHECKED |
 
-## New fixed-typing checkpoint
+## Algebraic reduction for the current all-finite-semigroup theorem
+
+- `P11.FixedTyping.Corner` constructs the actual local monoid at an
+  idempotent of the ambient semigroup.
+- `P11.FixedTyping.corner_interleaved_mem_ideal` proves the uniform
+  threshold `card S + 1` for arbitrarily interleaved nonunit factors.
+  It applies to any two-sided ideal outside which idempotent fibres
+  commute. The repeated prefix absorbs a nonidentity idempotent power;
+  hence the proof does not need a Rees quotient or a global group coordinate.
+- `P11.FixedTyping.MinimalIdeal.allUnits_corner_iff` proves the exact
+  identification of bad idempotents with those outside the minimal
+  ideal. `exists_of_finite` also constructs such an ideal in every
+  finite nonempty semigroup. The corner result uses the least-ideal
+  property and finiteness,
+  including the one-element minimal ideal. It does not invoke Rees
+  coordinates or assume any group structure on the ambient semigroup.
+- `P11.FixedTyping.aligned_power_in_fibre` proves that the aligned
+  positive names of a commutative fibre are powers of a chosen
+  fixed-length name. Equal-length names are unique.
+  `commFibre_of_injective_expansion` transports the fibre condition
+  along a compatible injective alphabet/block expansion.
+- `P11.FixedTyping.guardedRaw_mem_minimal` combines the threshold,
+  the nonunit guard test, and the raw product. The disjoint factorization
+  is supplied as a list; its gaps may be empty. The only exterior
+  condition is the stated identity `e*t*e=t`.
+- `P11.FixedTyping.MinimalIdeal.exists_neutral_anchored_interval`
+  verifies the nonempty interval of shortened gaps directly in the raw
+  type semigroup. Empty gaps use the fresh identity; between identical
+  idempotent sentinels the raw product is the product of the capped gap
+  types. `card_units_corner` identifies the group and corner
+  cardinalities at a minimal-ideal idempotent. Equality to the pure interval follows from
+  `anchoredProduct_of_pure`. The negative regression in
+  `FixedTypingSmoke.lean` computes a nonrectangular Rees product:
+  one change fails to preserve the anchor type; two restore it.
+- `P11.FixedTyping.witnessedCommute_gcd` verifies the Euclidean
+  reduction of witnessed commuting distances.
+  `WordDist.pure_gap_collapse` verifies the one-gap literal identity.
+  `period_set`, `accepted_iff_period`, and
+  `letter_period_of_word_period` verify the exact singleton/residue-class
+  test and its implication for positive pure powers. The context
+  witnesses are explicit; no cancellation of observer types is used.
+- `P11.FixedTyping.isolated_mixed_mem_minimal` checks the local algebra
+  of Corollary 7.3; it does not replace the invocation of Lemma 7.2.
+- The previous rectangular-group coordinate extension and old splice
+  statement are retained as independently verified results. They are
+  not the proof of the present representative bound.
+
+## Earlier fixed-typing checkpoint
 
 - `P11.FixedTyping.commute_iff_common_power`: a pair of literal free
   words commutes exactly when it consists of powers of a common word.
@@ -62,9 +109,10 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 - `P11.FixedTyping.exists_prefixSplice_preserving_product`: for a finite
   group, sufficiently many aligned original/alternative multipliers guarantee
   a nonempty replacement interval preserving the overall product. The group
-  need not be abelian. This is the algebraic replacement step of §7.2,
-  not yet its marked grammar or transducer correctness argument.
-- Next: construct the local quotient and prove the threshold for interleaved
-  factors, or connect the splice to the marked grammar product of §7.2.
-  Theorem 7.1 is still partial. The native lower bound, representative
-  length theorem, and full expanded-time bound are not claimed.
+  need not be abelian. This is a more general group splice lemma; the current argument uses
+  identical idempotent anchors and compares against neutral pure gaps.
+- Next: connect the raw-product interval to independently replaceable
+  subderivations and formalize the code/scale construction.
+  The block-slice grammar/thickness, many-sentinel counting and
+  interchange, complete representative bound, lower bound and
+  expanded-time bound remain open.
