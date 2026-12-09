@@ -1,5 +1,6 @@
 import P11.CFGGridSelection
 import P11.SentinelCodeProduct
+import P11.SentinelCodeWeights
 
 open P11.FixedTyping P11.FixedTyping.BinaryCFG
 
@@ -38,5 +39,15 @@ example : Grid.badCount 8 0 starts 1 = 0 := by decide
 example : Grid.badCount 8 1 starts 1 = 1 := by decide
 example : ∃ t ⊆ starts, t.card=2 ∧ ∀ x ∈ t, ∀ y ∈ t, x<y → 1≤y-x ∧ y-x<8 := by
   exact Grid.good_separated_starts (B:=8) (h:=0) (i:=0) (s:=starts) (by decide) (by decide)
+
+example : CodeWeights.Superincreasing [16,4,1] := by
+  apply CodeWeights.superincreasing_of_ratio
+  · intro x hx
+    simp at hx
+    omega
+  · exact ⟨by decide,by decide,trivial⟩
+
+example : CodeWeights.selectedSum [16,4,1] [true,false,true] = 17 := rfl
+example : CodeWeights.selectedSum [16,4,1] [true,true,false] = 20 := rfl
 
 end CFGSentinelPeriodSmoke

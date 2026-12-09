@@ -252,3 +252,7 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.bad_level_bound
 #print axioms P11.FixedTyping.CodePiece.normalize
 #print axioms P11.FixedTyping.CodePiece.permutations_accepted
+
+#print axioms P11.FixedTyping.CodeWeights.superincreasing_of_ratio
+#print axioms P11.FixedTyping.CodeWeights.selectedSum_injective
+#print axioms P11.FixedTyping.CodeWeights.equal_of_small_congruent

@@ -228,6 +228,10 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   without requiring unique decoding; `permutations_accepted`
   gives acceptance of every permutation at the target total
   value, provided the fixed filler and pieces are supplied.
+- `CodeWeights.selectedSum_injective` checks the uniqueness of
+  code-index subsets with superincreasing weights; the factor-two
+  criterion and the short modular-difference check are also
+  verified. This does not bound the number of interchange records.
 - Next: identify an arbitrary shortened gap interval's summed
   value with its physical endpoint distance, then assemble the
   occupied-scale code family, greedy filler, and interchange
