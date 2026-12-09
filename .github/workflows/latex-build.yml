@@ -106,6 +106,12 @@ jobs:
             pdf: "main.pdf"
             artifact: "09-typed-fcp-fkp-pdf"
             texlive: 2026
+          - name: "11 Positive Evidence under Fixed Finite Typings"
+            dir: "11_sigma-grammar-quantitative-learning"
+            root: "main.tex"
+            pdf: "main.pdf"
+            artifact: "11-fixed-finite-typings-pdf"
+            texlive: 2026
 
     steps:
       - name: Checkout repository
@@ -178,6 +184,37 @@ jobs:
           path: |
             09_typed-fcp-fkp/japanese/main_JP.pdf
             09_typed-fcp-fkp/japanese/main_JP.tex
+          if-no-files-found: error
+          retention-days: 30
+
+  build-japanese-11:
+    name: "XeLaTeX — 11 Positive Evidence under Fixed Finite Typings Japanese"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check English/Japanese alignment
+        run: python3 -IWerror 11_sigma-grammar-quantitative-learning/japanese/check_alignment.py
+
+      - name: Compile Japanese version with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main_JP.tex
+          working_directory: 11_sigma-grammar-quantitative-learning/japanese
+          texlive_version: 2026
+          os: debian
+          extra_system_packages: "fonts-noto-cjk"
+          latexmk_use_xelatex: true
+
+      - name: Upload Japanese PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: 11-fixed-finite-typings-japanese-pdf
+          path: |
+            11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf
+            11_sigma-grammar-quantitative-learning/japanese/main_JP.tex
           if-no-files-found: error
           retention-days: 30
 
