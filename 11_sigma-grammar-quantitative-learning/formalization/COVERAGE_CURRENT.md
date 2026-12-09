@@ -104,19 +104,13 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 - `P11.FixedTyping.prod_eq_zero_of_long_nilpotent`: in a finite monoid with
   zero, the nonempty-prefix collision bounds the length of nonzero products
   from a multiplicatively closed family of elements with a zero power.
-  The construction of the local quotient and the reduction of interleaved
-  factors to quotient blocks are not yet formalized.
+  The current guarded threshold instead uses the direct corner argument
+  above, without constructing a local quotient.
 - `P11.FixedTyping.exists_prefixSplice_preserving_product`: for a finite
   group, sufficiently many aligned original/alternative multipliers guarantee
   a nonempty replacement interval preserving the overall product. The group
   need not be abelian. This is a more general group splice lemma; the current argument uses
   identical idempotent anchors and compares against neutral pure gaps.
-- Next: connect the raw-product interval to independently replaceable
-  subderivations and formalize the code/scale construction.
-  The block-slice grammar/thickness, many-sentinel counting and
-  interchange, complete representative bound, lower bound and
-  expanded-time bound remain open.
-
 ## Positive binary CFG checkpoint
 
 - `BinaryCFG.Parse` records actual derivations with terminal, unit and
@@ -207,8 +201,8 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   two-remainder shift on accepted words and the exact singleton
   or residue-class test. `shorten_pure_power` uses the derived
   positive period to get a positive representative of length at
-  most that period. The full grammar and scale assembly remains
-  separate. Lemma 7.2 is still partial.
+  most that period. The full grammar and scale assembly is
+  linked in the completion checkpoint below.
 
 - `SharedSentinels.canonical_window` constructs the accepted
   canonical word in the original CFG language at an actual
@@ -232,11 +226,6 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   code-index subsets with superincreasing weights; the factor-two
   criterion and the short modular-difference check are also
   verified. This does not bound the number of interchange records.
-- Next: identify an arbitrary shortened gap interval's summed
-  value with its physical endpoint distance, then assemble the
-  occupied-scale code family, greedy filler, and interchange
-  record bound. No complete representative-length bound is
-  credited yet.
 
 ## Short codes at all occupied scales
 
