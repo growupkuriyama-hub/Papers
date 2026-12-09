@@ -67,21 +67,186 @@ finite semigroups; local groups
 
 \section{Introduction}\label{sec:intro}
 
-A finite typing permits a learner to compare only factors with the same
-type. How much positive evidence is needed when the typing is fixed?
-We measure a sample or a semantic locking sequence by the sum of
-expanded sizes of its observations. The comparison is with the size
-and ordinary thickness of a supplied grammar, not with the maximum
-length of a shortest yield \emph{of a prescribed type}. We distinguish
-that last quantity, typed thickness, from the lengths of distribution
-representatives, which need not be yields of the displayed nonterminal.
+\subsection{Learning from distributions}
+
+Can a grammar be learned from example sentences alone? In Gold's
+model of identification in the limit \cite{Gold1967}, a learner reads
+an enumeration of the sentences of a target language and must
+eventually settle on a correct grammar. The model was motivated by
+first-language acquisition, where a learner hears grammatical
+sentences but is rarely told which strings are ungrammatical. Gold
+showed that no learner identifies all regular languages in this way,
+and Angluin characterized the indexed families that can be identified
+\cite{Angluin1980}. Learning from positive data is therefore always
+learning of a restricted class, and the question is which restriction
+is natural.
+
+Distributional learning restricts the class by an idea of structural
+linguistics: expressions that occur in the same environments belong
+to the same category \cite{Harris1954}. For a language \(L\) and a
+string \(u\), let \(\Dist_L(u)\) be the set of contexts \((l,r)\) with
+\(lur\in L\). Clark and Eyraud call \(L\) \emph{substitutable} if two
+nonempty strings sharing one context share all contexts, and they
+proved that substitutable context-free languages are polynomially
+identifiable in the limit: a learner may merge any two substrings
+seen in a common context \cite{ClarkEyraud2007}. Yoshinaka relaxed the
+condition to \((k,l)\)-substitutability, which compares only
+substrings framed by the same \(k\) letters on the left and \(l\)
+letters on the right \cite{Yoshinaka2008}, and recast distributional learning for general
+many-sorted signatures, so that tuples of strings and trees are treated
+uniformly \cite{Yoshinaka2015}. Kasprzik and Yoshinaka treated simple
+context-free tree grammars in this way \cite{KasprzikYoshinaka2011}.
+
+For natural language, plain substitutability is too strong. Suppose
+that a language contains the sentences
+\begin{center}
+\emph{I saw the dog},\quad \emph{I saw the dogs},\quad
+\emph{the dog barks},\quad \emph{the dogs bark}.
+\end{center}
+The words \emph{dog} and \emph{dogs} share the context
+\((\textit{I saw the},\varepsilon)\). If the language were
+substitutable, they would share every context, and \emph{the dogs
+barks} would be a sentence. Merging \emph{dog} with \emph{dogs} is
+exactly the overgeneralization that agreement forbids.
+
+\subsection{Typing the comparisons}
+
+A natural remedy is to compare only expressions that agree in some
+finite respect fixed in advance. A \emph{typing} is a morphism
+\(s:\Sigma^+\to S\) onto a finite semigroup; equivalently, \(s(u)\) is
+the transformation by which a fixed finite automaton reads \(u\). A
+language is \emph{\(s\)-substitutable} if nonempty words of the same
+type that share one context share all contexts \cite{KuriyamaTCS1}. A
+typing computed by a small automaton that records grammatical number
+assigns \emph{dog} and \emph{dogs} different types, so they are never
+compared, while \emph{dog} and \emph{cat} still receive the same type
+and can be identified. The typing thus plays the role of finite prior
+knowledge of morphosyntactic features: the learner does not discover
+it, but uses it to decide which comparisons are licensed. The trivial
+typing gives Clark and Eyraud's condition, and typings by fixed
+windows of first and last letters capture the locality behind
+Yoshinaka's; at the other extreme,
+every regular language is substitutable for its own syntactic
+morphism. A typing is therefore an explicit, adjustable bias between
+no prior knowledge and complete knowledge of a regular language.
+
+The companion paper \cite{KuriyamaTCS1} developed this programme for
+context-free languages and a fixed typing \(s\). Qualitative learning
+there follows from Yoshinaka's general framework. The new question is
+quantitative, and it is the subject of the present paper.
+
+\subsection{The price of a typing}
+
+A typing makes more languages learnable, but it can make them
+expensive to learn. Two expressions may be merged only if they have
+the same type, so a learner may need, for a single category, an
+example of every type in which that category occurs. How large must
+these examples be?
+
+We measure positive evidence by its \emph{total expanded size}: the
+sum of the lengths of the sentences in a characteristic sample (a
+finite set such that every finite sample containing it and contained
+in the target yields the target), or in a semantic locking sequence
+of a text learner. The benchmark is the size \(\|G\|\) of a grammar
+and its \emph{ordinary thickness} \(\theta\), the largest length of a
+shortest yield of a nonterminal. Evidence must in general exhibit some
+yield of every nonterminal, and with the trivial typing
+Theorem~\ref{thm:charsample} gives evidence of size polynomial in
+\(\|G\|\) and \(\theta\). We ask whether this survives a typing.
+
+A simple example shows the difficulty. Let \(s:\{a,c\}^+\to
+U_1=\{1,0\}\) record only whether a word contains \(c\) (type \(0\))
+or not (type \(1\)). One may think of \(c\) as a negation marker:
+whether a phrase contains a negation is the kind of finite information
+needed to license a negative polarity item such as \emph{any}. The
+rules
+\[
+ X_0\to a,\qquad X_i\to X_{i-1}X_{i-1}\mid c\qquad(1\le i\le n)
+\]
+have size \(O(n)\), and every \(X_i\) has the one-letter yield \(c\),
+so \(\theta=1\). Yet the only \(c\)-free yield of \(X_n\) is
+\(a^{2^n}\). The shortest yield of a given nonterminal \emph{with a
+given type}, the \emph{typed thickness} \(\tau\) of
+Section~\ref{sec:model}, is exponential.
+
+Large typed thickness alone is not a lower bound on evidence. Some
+short word may have the same type and distribution as \(a^{2^n}\) and
+represent it instead; Appendix~\ref{app:worked} gives a target in
+which \(a\) does so (see also Example~\ref{ex:rep-thickness}). A real
+lower bound must show that a long word is unavoidable \emph{for every
+learner}. The companion paper obtained one for a typing of this kind
+into \(U_1\): finite languages \(L_n\) with grammars of size and thickness
+\(O(n)\), and a single word \(w_n\in L_n\) of length \(3\cdot2^n-2\),
+such that \(L_n^-=L_n\setminus\{w_n\}\) belongs to the same class.
+Because the typing separates \(w_n\) from all other words of \(L_n\),
+any sample of \(L_n\) that omits \(w_n\) is also a sample of \(L_n^-\),
+so every characteristic sample of \(L_n\) must contain \(w_n\)
+(Lemma~\ref{lem:output-fibre}). On the positive side, the companion
+paper obtained polynomial bounds when the image of the typing is
+built from fixed windows and finite groups.
+
+This leaves the central question open. \emph{Which typings carry an
+intrinsic exponential cost?} Is it a property of the finite semigroup
+\(S\), or of the way in which words are mapped into \(S\)? The present
+paper answers this question exactly for every fixed word typing, and
+determines the boundary that is stable under enlarging the
+vocabulary, for tree grammars as well.
+
+\subsection{Words, trees and observers}
+
+Syntactic structure is tree-shaped, and context-free string grammars
+are too weak for some constructions, such as the cross-serial
+dependencies of Swiss German \cite{Shieber1985}. We therefore work with
+\emph{simple} (linear and non-deleting) context-free tree grammars,
+placed in Yoshinaka's many-sorted framework (Sections~\ref{sec:model}
+and~\ref{sec:cftg}). A nonterminal of parameter rank \(j\) generates
+trees with \(j\) holes. Rank zero gives the regular tree grammars.
+Rank at most one, the \emph{monadic} case, is closely tied to
+linguistics: monadic linear context-free tree grammars generate the
+same tree languages as tree adjoining grammars \cite{KepserRogers2011}.
+In the monadic grammar
+\[
+ S\to\mathit{s}\bigl(\mathit{np}(\mathit{John}),\,V(\mathit{v}(\mathit{sleeps}))\bigr),\qquad
+ V(x)\to\mathit{vp}\bigl(\mathit{adv}(\mathit{often}),\,V(x)\bigr)\mid x,
+\]
+the nonterminal \(V\) generates one-hole contexts, and its recursive
+rule adjoins an adverb to a verb phrase any number of times.
+
+A typing of trees is a \emph{finite tree observer}: the evaluation
+\(h:T_\Gamma\to A\) of a finite algebra, or equivalently a
+deterministic bottom-up tree automaton. A context with \(j\) holes is
+typed by the map \(A^j\to A\) that it induces; this canonical lift is
+the coarsest typing of contexts compatible with \(h\)
+(Proposition~\ref{prop:lift-minimal}). For example, let \(h\) record in
+two states whether a tree contains the leaf \(\mathit{not}\). Then the
+context \(\mathit{vp}(\mathit{adv}(\mathit{not}),\Box)\) induces the
+constant map to the negative state, and
+\(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\) induces the
+identity. The maps induced by nonempty one-hole contexts form the
+\emph{positive translation semigroup} \(S\) of \(h\), the tree
+analogue of the image of a word typing; here \(S\cong U_1\).
+
+Words become unary trees: \emph{the dog barks} is read as
+\(\mathit{the}(\mathit{dog}(\mathit{barks}(\bot)))\), and a word typing
+\(s\) becomes a unary observer (Section~\ref{sec:unary-embedding}).
+Under this realization the \(s\)-substitutable context-free languages
+correspond exactly to a class of monadic tree languages, with
+polynomial translations of presentations in both directions
+(Proposition~\ref{prop:unary-equivalence}). Results A and B below are
+therefore statements about context-free grammars, proved with tree
+machinery; result C concerns branching tree grammars.
+
+\subsection{Main results}
 
 An idempotent \(e\) of a finite semigroup \(S\) is \emph{bad} if
 \(eSe\) is not a group. For an onto morphism \(s:\Sigma^+\to S\), its
 positive fibre at \(e\) is the set of nonempty words naming \(e\).
 Commutativity of that fibre means \(xy=yx\) as literal words for all
 \(x,y\) in it. Equivalently, all its words are powers of one primitive
-word \cite[Prop.~1.3.2]{Lothaire1983}. Write \textup{(F)} for this condition at every bad idempotent.
+word \cite[Prop.~1.3.2]{Lothaire1983}. Write \textup{(F)} for this
+condition at every bad idempotent. In the example above, \(1\) is a
+bad idempotent of \(U_1\) and its fibre consists of the \(c\)-free
+words.
 
 A typing has \emph{polynomial evidence} if some set-driven operator
 having a characteristic sample for every language of the class, and
@@ -118,22 +283,45 @@ lower bound (Theorem~\ref{thm:extension}).
 \end{enumerate}
 \end{maintheorem}
 
-The point in A and B is that the alphabet and its letter assignment
-are held fixed. For example, take the two-element monoid
-\(U_1=\{1,0\}\) with zero. An onto typing with exactly one letter of
-type \(1\) satisfies \textup{(F)}, whereas a typing with two such
-letters fails it. The semigroup is the same in both cases. In
-contrast, if aliases may be added then a bad idempotent can acquire
-two new names; C concerns this stable boundary for tree signatures.
+\paragraph{Reading the theorem.}
+A finite semigroup is a \emph{local group}, \(S\in\LG\), if it has no
+bad idempotent. Then \textup{(F)} holds vacuously, so every typing
+into a local group has polynomial evidence. Local groups include all
+finite groups, such as typings by parity or by counting modulo \(m\),
+and all locally trivial semigroups, such as the window typings behind
+\((k,l)\)-substitutability; they include the window-and-group typings
+of the companion paper.
 
-\paragraph{Techniques.}
-For A, the two noncommuting names of a bad idempotent code a doubling
-family over the fixed alphabet; the code stays synchronized when
-factors are cut inside a codeword. For B, long powers of the name of
-an outside idempotent must be shortened without changing their
-distribution. When the minimal ideal is not a rectangular group, a
-single replacement in a gap between anchors can change the type,
-although two such changes may cancel (Appendix~\ref{app:worked}). The many-sentinel lemma
+Outside \(\LG\), the semigroup alone does not decide. Take again the
+negation typing into \(U_1\). If the alphabet has a single letter of
+type \(1\), its fibre is \(a^+\), which is commutative, and evidence
+is polynomial. If two letters have type \(1\), they do not commute,
+and evidence is exponential. The semigroup is the same in both cases.
+In a natural vocabulary the neutral type has many words, so a
+presence feature such as \emph{contains a negation} carries an
+exponential worst-case evidence cost, whereas a group-valued feature such as
+parity does not.
+
+Result C explains why the local groups are the right boundary once
+the vocabulary may grow. An \emph{alias} is a new terminal symbol
+interpreted as an existing expression, that is, a synonym from the
+observer's point of view. Aliases do not change \(S\), but they can
+give a bad idempotent two new noncommuting names. Polynomial evidence
+that survives every such lexical extension holds exactly for local
+groups.
+
+\paragraph{Why fibres matter.}
+For A, two noncommuting names \(X,Y\) of a bad idempotent give two
+distinct neutral blocks \(X^hY\) and \(YX^h\). These act as bits of a
+code that writes the doubling family over the fixed alphabet. The code
+stays synchronized when factors are cut inside a codeword, which is
+the main difficulty; comma-free codes \cite{Golomb1958} are a classical
+comparison. For B, with commutative fibres every name of a bad
+idempotent is a power of one primitive word. Long powers must then be shortened
+without changing their distribution. When the minimal ideal is not a
+rectangular group, a single replacement in a gap between anchors can
+change the type, although two such changes may cancel
+(Appendix~\ref{app:worked}). The many-sentinel lemma
 (Lemma~\ref{lem:fibre-sentinels}) therefore installs identical
 idempotent sentinels inside the minimal ideal and shortens only a
 consecutive interval of gaps whose changes cancel in the local group
@@ -144,7 +332,10 @@ many scales can be available, which forces a polynomial period.
 Simon's factorization forests reduce every outside type to these pure
 powers, and alternating anchors finish inside the minimal ideal
 (Appendix~\ref{app:minimum}). No step uses a group-coordinate
-morphism on the whole semigroup.
+morphism on the whole semigroup. For C, the cancellation of
+simultaneous changes in local groups bounds typed thickness
+(Theorem~\ref{thm:dichotomy}), while aliases reproduce the obstruction
+of A on any non-local-group observer.
 
 \paragraph{Relation to the companion paper.}
 The first paper \cite{KuriyamaTCS1} treats distributional learning of
@@ -155,13 +346,13 @@ local-group classification at that level, does not decide which
 particular typings of a non-local-group semigroup have polynomial
 evidence. The fixed-alphabet synchronization construction and the
 shortening of periodic distribution representatives supply this finer
-classification for all fixed finite word typings. Section~\ref{sec:unary-embedding}
-establishes the exact unary realization, not an identification of the
-two reconstruction operators. Comma-free coding \cite{Golomb1958}
-provides a classical comparison; here synchronization must also handle
-factors cut inside a codeword.
+classification for all fixed finite word typings.
+Section~\ref{sec:unary-embedding} establishes the exact unary
+realization, not an identification of the two reconstruction
+operators.
 
-\paragraph{Related work and scope.}
+\subsection{Related work and scope}
+
 Clark and Eyraud distinguish sample cardinality from total string size
 \cite[Definition~5 and Section~4.2.1]{ClarkEyraud2007};
 Yoshinaka's local restrictions motivate fixing a typing
@@ -173,49 +364,46 @@ simple tree grammars \cite[Sections~3.1--3.2 and Theorem~1]{KasprzikYoshinaka201
 Fernau's shared-context condition retains literal leaf labels
 \cite[Theorems~4.5 and 5.1]{Fernau2007}; our observer can identify
 leaves. Preclones provide a related algebraic view of tree operations
-\cite{EsikWeil2005}; here we fix the observer. Clark, Kanazawa, Kobele and Yoshinaka separate update time
-and cardinality in nonlinear tree formalisms \cite{CKKY2016}.
-Here the lower bound concerns \emph{total size} of necessary positives.
-It implies neither a cardinality bound nor a running-time lower
-bound. The upper argument uses Rees structure and Simon's factorization
-forests to organize the shortening; it does not claim a new
-qualitative learner. The counting of characteristic data is by
-presentation parameters, not probabilistic sample complexity
-\cite{delaHiguera1997}.
+\cite{EsikWeil2005}; here we fix the observer. Clark, Kanazawa, Kobele
+and Yoshinaka separate update time and cardinality in nonlinear tree
+formalisms \cite{CKKY2016}. Typed lambda substructures
+\cite{YoshinakaKanazawa2011} and distributional results for parallel
+multiple context-free grammars \cite{ClarkYoshinaka2014} concern
+different structural restrictions. Knuutila and Steinby infer
+recognizer quotients \cite{KnuutilaSteinby1994}, whereas the observer
+here is an input. Work on transformation semigroups
+\cite{FleischerJack} is relevant to testing the supplied algebra. Our
+tests distinguish the pair graph for the local-group property
+(Proposition~\ref{prop:pair-graph}) from the fibre test for the actual
+generator assignment (Proposition~\ref{prop:fibre-test}); the latter
+is not an algebra-only test.
 
-The distinction between cardinality and total size is already
-visible in the lower-bound family.
-For each fixed observer the refinement has only a constant number
-of types per original nonterminal, and every rule has bounded arity.
-Theorem~\ref{thm:charsample} therefore still gives a characteristic
-sample of cardinality \(O(n)\) for the larger target in A. What
-fails is a polynomial bound on its total expanded size: the long
-word is forced even in a sample with few observations. Ordinary
-thickness is measured on the same small grammar throughout.
-
-Knuutila and Steinby infer recognizer quotients
-\cite{KnuutilaSteinby1994}, whereas the observer here is an input.
-Work on transformation semigroups \cite{FleischerJack} is relevant
-to testing the supplied algebra. Our tests distinguish the pair
-graph for the local-group property (Proposition~\ref{prop:pair-graph})
-from the fibre test for the actual generator assignment
-(Proposition~\ref{prop:fibre-test}). The latter is not an algebra-only
-test. Typed lambda substructures \cite{YoshinakaKanazawa2011}
-and distributional results for parallel multiple context-free
-grammars \cite{ClarkYoshinaka2014} concern different structural
-restrictions. Kasprzik's characterizability study
+Our lower bounds concern the \emph{total size} of necessary positive
+data. They imply neither a cardinality bound nor a running-time lower
+bound. Indeed, for each fixed observer the typed refinement has only a
+constant number of types per original nonterminal and bounded rule
+arity, so Theorem~\ref{thm:charsample} still gives a characteristic
+sample of cardinality \(O(n)\) for the larger target in A; what fails
+is a polynomial bound on its total size, because one long word is
+forced. Ordinary thickness is measured on the same small grammar
+throughout. Kasprzik's characterizability study
 \cite[Section~3.1.3]{KasprzikCharacterizability} also counts sample
 nodes; the present bounds are relative to ordinary thickness and
-apply to characteristic samples and semantic locks.
+apply to characteristic samples and semantic locks. The counting is
+by presentation parameters, not probabilistic sample complexity
+\cite{delaHiguera1997}. The upper argument uses Rees structure and
+Simon's factorization forests to organize the shortening; it does not
+claim a new qualitative learner.
 
-\paragraph{Organization.}
+\subsection{Organization}
+
 Sections~\ref{sec:model} and~\ref{sec:learn} develop typed shortening
-and characteristic samples of bounded total size.
-Section~\ref{sec:cftg} treats simple context-free tree grammars and
-the local-group boundary. Section~\ref{sec:unary-embedding} realizes
-fixed word typings as unary tree observers.
-Sections~\ref{sec:fibre-lower} and~\ref{sec:fibre-upper} prove A and
-B, and Section~\ref{sec:extension} proves C.
+and characteristic samples of bounded total size in the many-sorted
+setting. Section~\ref{sec:cftg} specializes to simple context-free
+tree grammars and proves the local-group boundary for typed thickness.
+Section~\ref{sec:unary-embedding} realizes fixed word typings as unary
+tree observers. Sections~\ref{sec:fibre-lower} and~\ref{sec:fibre-upper}
+prove A and B, and Section~\ref{sec:extension} proves C.
 Appendix~\ref{app:minimum} finishes inside the minimal ideal, and
 Appendix~\ref{app:worked} contains worked checks.
 
@@ -1054,6 +1242,32 @@ S.~W. Golomb, B.~Gordon and L.~R. Welch.
 Z.~\'Esik and P.~Weil.
 \newblock Algebraic recognizability of regular tree languages.
 \newblock {\em Theoretical Computer Science}, 340(2):291--321, 2005.
+
+\bibitem{Gold1967}
+E.~M. Gold.
+\newblock Language identification in the limit.
+\newblock {\em Information and Control}, 10(5):447--474, 1967.
+
+\bibitem{Angluin1980}
+D.~Angluin.
+\newblock Inductive inference of formal languages from positive data.
+\newblock {\em Information and Control}, 45(2):117--135, 1980.
+
+\bibitem{Harris1954}
+Z.~S. Harris.
+\newblock Distributional structure.
+\newblock {\em Word}, 10(2--3):146--162, 1954.
+
+\bibitem{Shieber1985}
+S.~M. Shieber.
+\newblock Evidence against the context-freeness of natural language.
+\newblock {\em Linguistics and Philosophy}, 8(3):333--343, 1985.
+
+\bibitem{KepserRogers2011}
+S.~Kepser and J.~Rogers.
+\newblock The equivalence of tree adjoining grammars and monadic linear
+context-free tree grammars.
+\newblock {\em Journal of Logic, Language and Information}, 20(3):361--384, 2011.
 
 \end{thebibliography}
 \end{document}
