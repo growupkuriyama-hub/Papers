@@ -100,3 +100,4 @@ import P11.SentinelCodeProduct
 import P11.SentinelCodeWeights
 
 import P11.CFGScaleCodes
+import P11.SentinelScaleSchedule

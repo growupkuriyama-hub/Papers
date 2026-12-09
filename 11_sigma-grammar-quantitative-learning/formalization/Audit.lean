@@ -261,3 +261,8 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.Layout.interval_weight_mem
 #print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_scale_code
 #print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.exists_codes_at_good_scales
+
+#print axioms P11.FixedTyping.CodePiece.greedy_spec
+#print axioms P11.FixedTyping.CodePiece.exists_greedy_filler
+#print axioms P11.FixedTyping.Grid.consecutive_gap
+#print axioms P11.FixedTyping.Grid.exists_grid_filler

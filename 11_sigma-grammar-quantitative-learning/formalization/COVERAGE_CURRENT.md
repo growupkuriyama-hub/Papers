@@ -250,3 +250,13 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   `B^i + d₀ ≤ V < B^(i+1) + d₀`, divisibility by the distance gcd,
   distributional equivalence with the canonical word, and the
   expanded-length bound with the local-group cardinal.
+
+- `CodePiece.exists_greedy_filler` realizes each greedy quotient
+  as copies of the corresponding literal code and the final
+  remainder as one pure block. The value is exact, and the
+  length bound uses the actual word lengths.
+- `Grid.exists_grid_filler` obtains the head, adjacent-ratio
+  and tail bounds from the descending order of all good
+  levels. With `bad` bad levels the maximum quotient is at
+  most `B^(bad+2)+d₀`, and the last remainder is below
+  `B^(bad+1)+d₀`.
