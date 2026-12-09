@@ -199,3 +199,9 @@ import P11
 #print axioms P11.FixedTyping.isolated_mixed_mem_minimal
 #print axioms P11.FixedTyping.MinimalIdeal.exists_of_finite
 #print axioms P11.FixedTyping.MinimalIdeal.card_units_corner
+
+#print axioms P11.FixedTyping.BinaryCFG.Plan.replay_yield
+#print axioms P11.FixedTyping.BinaryCFG.Plan.fringe_bound
+#print axioms P11.FixedTyping.BinaryCFG.Mark.compile_original
+#print axioms P11.FixedTyping.BinaryCFG.Mark.compile_selected
+#print axioms P11.FixedTyping.BinaryCFG.Mark.gap_short_bound
