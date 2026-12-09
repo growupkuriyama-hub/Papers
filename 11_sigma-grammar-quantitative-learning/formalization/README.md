@@ -222,3 +222,16 @@ Run `lake env lean CFGSentinelSmoke.lean` to replay two different
 interior replacements, adjacent seeds, and minimal mark selection.
 See [statement coverage](COVERAGE_CURRENT.md#positive-binary-cfg-checkpoint)
 for the precise limits of this checkpoint.
+
+## Shared sentinel construction and pairs
+
+`CFGSeedConstruction` builds the guarded macro alternative and then
+an idempotent super-seed alternative; `CFGDenseSentinels` obtains a
+dense set of positions with one common literal. `CFGSharedPeriods`
+extracts two such positions and verifies the corresponding witnessed
+distribution identities. The result is local: the occupied-scale
+and interchange bound are still open in the formalization.
+
+```sh
+lake env lean -DwarningAsError=true CFGSharedSeedsSmoke.lean
+```

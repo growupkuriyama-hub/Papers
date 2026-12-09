@@ -217,3 +217,20 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.Parse.no_super_layer_bound
 #print axioms P11.FixedTyping.BinaryCFG.Parse.exists_minimal_marks
 #print axioms P11.FixedTyping.BinaryCFG.Parse.base_seed_alternative
+
+#print axioms P11.FixedTyping.exists_uniform_semigroup_power
+#print axioms P11.FixedTyping.BinaryCFG.Mark.replaceFirst_type
+#print axioms P11.FixedTyping.BinaryCFG.Mark.exists_amplified_seed
+#print axioms P11.FixedTyping.BinaryCFG.Plan.replaySeeds_yield
+
+#print axioms P11.FixedTyping.BinaryCFG.Layout.alternate_guards
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_macro_seed
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_super_seed
+
+#print axioms P11.FixedTyping.BinaryCFG.Mark.selected_keep
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_dense_shared_sentinels
+
+#print axioms P11.FixedTyping.BinaryCFG.Guards.length_bound
+#print axioms P11.FixedTyping.BinaryCFG.Mark.retain_pair
+#print axioms P11.FixedTyping.BinaryCFG.Plan.two_sentinel_identities
+#print axioms P11.FixedTyping.BinaryCFG.SharedSentinels.pair_witnesses

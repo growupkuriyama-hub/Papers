@@ -32,7 +32,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
 | Theorem 7.1 | `thm:fibre-upper` | PARTIAL — minimal-ideal corners, aligned blocks, and the guarded nonunit threshold |
-| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — local short codes, pure-parse height, and minimal-seed counting; full sentinel construction and representative bound open |
+| Lemma 7.2 | `lem:fibre-sentinels` | PARTIAL — dense shared sentinels, pair witnesses, and local short codes; scales and representative bound open |
 | Corollary 7.3 | `cor:fibre-isolated` | PARTIAL — common mixed type lies in the minimal ideal; representative bound uses Lemma 7.2 |
 | Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
@@ -155,9 +155,48 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
   occurrences. `Parse.no_super_layer_bound` checks the two nested
   macro/super thresholds, and `Parse.base_seed_alternative` checks
   the initial [2,2T] bound and the existence of a nonpure short
-  alternative at each base seed. The alternate derivations at the
-  macro and super layers are not constructed here.
-- Next: choose pure derivations consistently across occurrences
-  of each label, construct the shared macro/super sentinel from
-  those alternatives, and formalize the scales, filler and interchange.
-  The full representative bound is not yet verified.
+  alternative at each base seed. The next checkpoint verifies the
+  two subsequent layers as actual derivations.
+- The shared-seed checkpoint below continues from these local
+  results. The full representative bound is not yet verified.
+
+## Shared-seed checkpoint
+
+- `Plan.replaySeeds_yield` supports independent choices of original
+  or alternative derivations at selected seed positions.
+- `Mark.exists_amplified_seed` constructs the same-label amplification
+  from ordinary short macro alternatives satisfying the required type
+  properties. A single literal replacement is copied the chosen number
+  of times; `Mark.replaceFirst_type` checks the exact power.
+- `exists_uniform_semigroup_power` gives a positive exponent depending
+  only on the fixed finite semigroup. No choice of Rees coordinates is
+  needed. Pure-best parses of a common label have equal yield lengths,
+  so reusing a replacement never requires structural equality of parses.
+
+- `Layout.alternate_guards` checks the literal guard factorization,
+  including empty physical gaps: an unchanged seed of length at
+  least two supplies different guards on its two sides.
+- `Parse.exists_macro_seed` builds a fixed-size macro alternative
+  directly from the base marks under the manuscript's guarded
+  threshold hypothesis. `Parse.exists_super_seed` then builds the
+  short idempotent sentinel at the super-seed threshold, not merely
+  its raw type.
+
+- `Parse.exists_dense_shared_sentinels` verifies the quantitative
+  dense shared-sentinel claim: once the original word is larger
+  than 2P, it supplies at least three disjoint occurrences, one
+  common literal sentinel of length at most 2U, one common original
+  pure length, and the bound `n ≤ m*P`. The construction reuses
+  a single replacement at sites whose nonterminal matches; it
+  does not need the original parse shapes to be identical. The
+  uniform exponent and the guarded-threshold hypothesis are explicit.
+
+- `Mark.retain_pair` extracts any two occurrences in the selected
+  order, retaining their original parse and their replacements.
+  `SharedSentinels.pair_witnesses` builds three actual derivations in
+  one reaching context: install the first, install the second, or
+  install both. This gives the witnessed commuting distance and
+  the double-anchor collapse, without cancellation in the observer.
+- Next: derive the minimum-distance and gcd data uniformly from
+  these pairs; formalize the occupied scales, filler, interchange
+  count, and representative length bound. Lemma 7.2 remains partial.
