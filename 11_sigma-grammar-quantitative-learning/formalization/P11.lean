@@ -108,3 +108,6 @@ import P11.CFGIsolatedRepresentative
 
 import P11.CFGSuffixSplit
 import P11.CFGProductSize
+
+import P11.CFGAlignedOutsideBound
+import P11.CFGSliceRepresentativeTransport
