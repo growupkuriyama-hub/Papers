@@ -2,14 +2,15 @@
 
 Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
-- **English (28 pages):** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping the `typing-*-en.tex` section files beside it.
-- **日本語（27頁）:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
+- **English (31 pages):** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping the `typing-*-en.tex` section files beside it.
+- **日本語（29頁）:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
 - **A.** Failure of commutativity at a bad idempotent forces exponential evidence with the original fixed alphabet.
 - **B.** For every finite semigroup, commutativity of the positive fibres at all bad idempotents exactly characterizes polynomial expanded evidence under the fixed word typing.
 - **C.** For arbitrary ranked tree observers in the stated rank range, polynomial evidence is stable under semigroup-preserving extensions exactly for local groups.
 
 The positive bounds use the manuscript's reconstruction and learner. The necessary side concerns arbitrary operators or TxtEx learners of the whole fixed class. Expanded total size, sample cardinality, and running time are separate measures. Arbitrary fixed branching tree signatures are not classified here.
 
+- [Predecessor of the rewritten Introduction](archive/pre-intro-rewrite-2026-12-09/) (EN 28 / JA 27 pages).
 - [General-minimum proof and verification](research/general-minimum-2026-12-09/INTEGRATION.md), [previous 28/26-page edition](archive/pre-general-minimum-2026-12-09/).
 - [Verification and finite checks](research/typing-classification-2026-12-08/VERIFICATION.md), [revision report](research/typing-classification-2026-12-08/REPORT.md), [progress](PROGRESS.md).
 - [Section 7 follow-up: reference audit and transducer-product thickness](research/section7-followup-2026-12-08/REPORT.md).
