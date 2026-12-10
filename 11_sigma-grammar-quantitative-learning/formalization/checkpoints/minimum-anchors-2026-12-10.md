@@ -22,3 +22,15 @@ strictly shorter alternative at each selected subderivation.
 derivation with the exact new yield, through both sides of each binary
 rule. Selection excludes branches already ended at that depth.
 The uniform length argument and final restoration are in progress.
+
+Third checkpoint: Proposition 7.4 is complete on its positive binary
+CFG interface. The best expanded-literal parse has at most |N|(|S|+1)
+nodes on a path. Its long subtrees, all of minimal-ideal type after
+adding the short outside literals, number at most 2|K|² at any depth.
+The uniform bound is (1+4|K|²|N|(|S|+1))T. Restoring the conservative
+literal additions and using the same original reaching context proves
+full distribution equality, not merely a matching type.
+
+The outside bound and this reduction are joined in
+`all_type_representative_of_forests`. The forest premise and final
+evidence transfer are still separate.
