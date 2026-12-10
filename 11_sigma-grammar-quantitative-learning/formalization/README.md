@@ -295,4 +295,13 @@ availability at old labels. For a given bounded factorization prefix,
 the aligned slice yields a short distribution representative of every
 outside type at a reachable label. The [marked-slice proof](checkpoints/marked-slice-access-2026-12-10.md)
 transports the same uniform bound to original positive binary CFG
-occurrences. Forest existence and Proposition 7.4 remain separate.
+occurrences. [Proposition 7.4](checkpoints/minimum-anchors-2026-12-10.md)
+now lifts the bound to all realized types using an intrinsic minimum-ideal
+argument. To run the nonabelian regression from a fresh cache:
+
+```sh
+lake build +Mathlib.GroupTheory.Perm.Basic +Mathlib.Data.Fintype.Perm
+lake env lean -DwarningAsError=true CFGMinimumAnchorSmoke.lean
+```
+
+Forest existence and the full evidence theorem remain separate.
