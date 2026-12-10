@@ -111,3 +111,5 @@ import P11.CFGProductSize
 
 import P11.CFGAlignedOutsideBound
 import P11.CFGSliceRepresentativeTransport
+
+import P11.CFGRawOutsideBound
