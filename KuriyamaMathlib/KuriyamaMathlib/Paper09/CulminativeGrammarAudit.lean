@@ -1,0 +1,8 @@
+import KuriyamaMathlib.Families.CulminativeCFG
+
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_closed
+#print axioms KuriyamaMathlib.BracketedDoubling.tree_mem_oneMarkRules
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_yield
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_clean_yield
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkRules_marked_yield

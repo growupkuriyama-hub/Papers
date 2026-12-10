@@ -1,0 +1,11 @@
+import KuriyamaMathlib.Learning.ExtendedFiniteSoundness
+
+#print axioms KuriyamaMathlib.rhs_realizes_map_iff
+#print axioms KuriyamaMathlib.leastClosed_hom
+#print axioms KuriyamaMathlib.grammarLanguage_hom
+#print axioms KuriyamaMathlib.extended_run_stable_closed
+#print axioms KuriyamaMathlib.extended_run_stable_sound
+#print axioms KuriyamaMathlib.extended_finite_stable_correct
+#print axioms KuriyamaMathlib.mapMixedSymbol_tupleRhs
+#print axioms KuriyamaMathlib.extended_candidate_map
+#print axioms KuriyamaMathlib.extended_stage_covers_presentation

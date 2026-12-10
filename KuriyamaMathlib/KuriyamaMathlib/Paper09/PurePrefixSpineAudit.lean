@@ -1,0 +1,51 @@
+import KuriyamaMathlib.Families.WeakFCPCategoryShape
+import KuriyamaMathlib.Families.WeakFCPContextExclusion
+import KuriyamaMathlib.Families.WeakFCPImbalance
+import KuriyamaMathlib.Families.WeakFCPNestedMirror
+import KuriyamaMathlib.Families.WeakFCPDoubleSpine
+import KuriyamaMathlib.CFG.SpineBoundary
+import KuriyamaMathlib.Families.WeakFCPMirrorLoop
+import KuriyamaMathlib.CFG.PurePrefixSpine
+
+#print axioms KuriyamaMathlib.pureWord_weight
+#print axioms KuriyamaMathlib.pure_prefix_cut
+#print axioms KuriyamaMathlib.pure_prefix_spine_repeat
+#print axioms KuriyamaMathlib.pure_prefix_spine_pump
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_count
+#print axioms KuriyamaMathlib.WeakFCPWitness.pureWord_eq_replicate
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_matching
+
+#print axioms KuriyamaMathlib.spine_prefix_cut_or_cross
+#print axioms KuriyamaMathlib.spine_pure_eq_replicate
+#print axioms KuriyamaMathlib.bounded_spine_drop_prefix
+
+#print axioms KuriyamaMathlib.two_pure_prefix_spine_pumps
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirrorABWeight_count
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_rule_prefix_bound_ab
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_spine_bounded_ab
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_word_ab_spine
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_loop_matching_of_reach
+#print axioms KuriyamaMathlib.WeakFCPWitness.ky_mirror_input
+#print axioms KuriyamaMathlib.WeakFCPWitness.ky_loop_witness
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.pump_left_append
+#print axioms KuriyamaMathlib.WeakFCPWitness.pump_count_left
+#print axioms KuriyamaMathlib.WeakFCPWitness.pump_right_length
+#print axioms KuriyamaMathlib.WeakFCPWitness.ky_imbalance_of_loops
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.hash_initial_block
+#print axioms KuriyamaMathlib.WeakFCPWitness.nonempty_V0_suffix_L123
+#print axioms KuriyamaMathlib.WeakFCPWitness.L2_initial_inequality
+#print axioms KuriyamaMathlib.WeakFCPWitness.L3_initial_inequality
+#print axioms KuriyamaMathlib.WeakFCPWitness.completion_a_heavy
+#print axioms KuriyamaMathlib.WeakFCPWitness.completion_b_heavy
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.trim_protected_middle
+#print axioms KuriyamaMathlib.WeakFCPWitness.trim_mirror_completion
+#print axioms KuriyamaMathlib.WeakFCPWitness.trim_diagonal_completion
+#print axioms KuriyamaMathlib.WeakFCPWitness.category_shape_of_imbalance
+#print axioms KuriyamaMathlib.WeakFCPWitness.ky_mirror_category
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_not_typed

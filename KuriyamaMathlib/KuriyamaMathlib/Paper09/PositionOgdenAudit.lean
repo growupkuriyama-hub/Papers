@@ -1,0 +1,11 @@
+import KuriyamaMathlib.CFG.PositionOgden
+import KuriyamaMathlib.Distribution.FiniteFrameObstruction
+
+#print axioms KuriyamaMathlib.tagged_cost_lift
+#print axioms KuriyamaMathlib.tagged_cost_erase
+#print axioms KuriyamaMathlib.tagged_yield_iff
+#print axioms KuriyamaMathlib.tagged_reach_erase
+#print axioms KuriyamaMathlib.position_ogden
+#print axioms KuriyamaMathlib.finite_frames_eventually
+#print axioms KuriyamaMathlib.typed_closure_no_finite_frames
+#print axioms KuriyamaMathlib.closure_extension_agreement

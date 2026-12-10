@@ -1,0 +1,13 @@
+import KuriyamaMathlib.Paper09.DeletionLowerBound
+import KuriyamaMathlib.Families.BracketedCFG
+
+/-! Independent audit: later upper-bound work cannot block the lower-bound
+verification target. -/
+#check KuriyamaMathlib.general_kernel_lower_bound
+#check KuriyamaMathlib.BracketedDoubling.deleted_kernel_lower_bound
+#check KuriyamaMathlib.BracketedDoubling.deleted_typed_kernel_lower_bound
+#print axioms KuriyamaMathlib.general_kernel_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.rightmost_capture
+#print axioms KuriyamaMathlib.BracketedDoubling.deleted_kernel_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.deleted_typed_kernel_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.levelRules_initial_language

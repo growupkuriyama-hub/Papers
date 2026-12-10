@@ -1,0 +1,11 @@
+import KuriyamaMathlib.Paper09.CulminativeLowerBounds
+
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_iff
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_length_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMarkLanguage_minimum
+#print axioms KuriyamaMathlib.finite_language_kernel_minimum
+#print axioms KuriyamaMathlib.finite_language_frame_minimum
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_kernel_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_typed_kernel_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_typed_frame_lower
+#print axioms KuriyamaMathlib.BracketedDoubling.oneMark_untyped_frame_lower

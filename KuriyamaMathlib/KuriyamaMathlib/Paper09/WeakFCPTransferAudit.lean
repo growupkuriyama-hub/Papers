@@ -1,0 +1,9 @@
+import KuriyamaMathlib.Families.WeakFCPTransfer
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.V_decompose
+#print axioms KuriyamaMathlib.WeakFCPWitness.J0_subset_L23
+#print axioms KuriyamaMathlib.WeakFCPWitness.Lprime_plain
+#print axioms KuriyamaMathlib.WeakFCPWitness.Lplus_plain_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.dollar_closure_agreement
+#print axioms KuriyamaMathlib.WeakFCPWitness.indicator_restricted_language
+#print axioms KuriyamaMathlib.WeakFCPWitness.dollar_obstruction_transfer

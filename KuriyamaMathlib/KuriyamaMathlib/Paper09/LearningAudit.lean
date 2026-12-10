@@ -1,0 +1,58 @@
+import KuriyamaMathlib.Learning.DualConvergence
+import KuriyamaMathlib.Learning.DualStableStage
+import KuriyamaMathlib.Learning.DualStageBound
+import KuriyamaMathlib.Learning.DualRootContexts
+import KuriyamaMathlib.Learning.FullReconstruction
+import KuriyamaMathlib.Learning.DualRefutation
+import KuriyamaMathlib.Learning.Reconstruction
+import KuriyamaMathlib.Learning.PrimalDataBound
+
+/-! Audit the sample-factor combinatorics and reconstruction/primal
+data consequences separately from the later algorithmic convergence layer. -/
+#print axioms KuriyamaMathlib.sampleFactors_spec
+#print axioms KuriyamaMathlib.sampleFactors_card
+#print axioms KuriyamaMathlib.rec_kernel_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.rec_data_lower_bound
+#print axioms KuriyamaMathlib.small_kernel_labels_card
+#print axioms KuriyamaMathlib.homogeneous_kernel_injective
+#print axioms KuriyamaMathlib.BracketedDoubling.primal_data_lower_bound
+
+#print axioms KuriyamaMathlib.rhs_realizes_eventually
+#print axioms KuriyamaMathlib.stable_reset_coverage
+#print axioms KuriyamaMathlib.stable_dual_sound
+#print axioms KuriyamaMathlib.stable_primal_sound
+#print axioms KuriyamaMathlib.BracketedDoubling.untyped_dual_candidate_invalid
+#print axioms KuriyamaMathlib.BracketedDoubling.typed_dual_candidate_invalid
+#print axioms KuriyamaMathlib.BracketedDoubling.dual_untyped_data_of_rejection
+#print axioms KuriyamaMathlib.BracketedDoubling.dual_typed_data_of_rejection
+
+#print axioms KuriyamaMathlib.start_old_yield
+#print axioms KuriyamaMathlib.start_language
+#print axioms KuriyamaMathlib.fullRec_kernel_spp
+#print axioms KuriyamaMathlib.BracketedDoubling.fullRec_data_lower_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.rec_characteristic_lower_bound
+
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.suffix_rigid
+#print axioms KuriyamaMathlib.BracketedDoubling.binary_left_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.binary_right_frame
+#print axioms KuriyamaMathlib.BracketedDoubling.root_context_of_sample
+
+#print axioms KuriyamaMathlib.generated_terminal_seen
+#print axioms KuriyamaMathlib.dualStage_terminal_observed
+#print axioms KuriyamaMathlib.dual_invalid_candidate_rejected
+#print axioms KuriyamaMathlib.BracketedDoubling.observed_binary_tuple
+#print axioms KuriyamaMathlib.BracketedDoubling.untyped_dual_stage_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.typed_dual_stage_bound
+
+#print axioms KuriyamaMathlib.rhs_realizes_eventually_on_rhs
+#print axioms KuriyamaMathlib.reset_dual_covers
+#print axioms KuriyamaMathlib.sampleFactors_monotone
+#print axioms KuriyamaMathlib.sampleFactors_exhaust
+#print axioms KuriyamaMathlib.dual_stage_stable_sound
+
+#print axioms KuriyamaMathlib.dualReset_eq_on_failure
+#print axioms KuriyamaMathlib.dualReset_subsample
+#print axioms KuriyamaMathlib.dual_run_sound
+#print axioms KuriyamaMathlib.BracketedDoubling.dual_run_reset_nonempty
+#print axioms KuriyamaMathlib.BracketedDoubling.untyped_dual_convergence_bound
+#print axioms KuriyamaMathlib.BracketedDoubling.typed_dual_convergence_bound

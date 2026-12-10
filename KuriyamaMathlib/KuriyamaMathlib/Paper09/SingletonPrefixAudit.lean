@@ -1,0 +1,9 @@
+import KuriyamaMathlib.CFG.SingletonContextCompression
+
+#print axioms KuriyamaMathlib.contextExpands_iff
+#print axioms KuriyamaMathlib.ContextExpands.append
+#print axioms KuriyamaMathlib.compress_rhs_singleton
+#print axioms KuriyamaMathlib.cut_append_middle_weak
+#print axioms KuriyamaMathlib.compress_prefix_spine
+#print axioms KuriyamaMathlib.singleton_prefix_compression
+#print axioms KuriyamaMathlib.singleton_prefix_separator

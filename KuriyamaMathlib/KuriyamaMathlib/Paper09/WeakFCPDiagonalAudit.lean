@@ -1,0 +1,10 @@
+import KuriyamaMathlib.Families.WeakFCPNegativeReduction
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.diag_old_context
+#print axioms KuriyamaMathlib.WeakFCPWitness.diag_percent_context
+#print axioms KuriyamaMathlib.WeakFCPWitness.old_frame_shape_eventually
+#print axioms KuriyamaMathlib.WeakFCPWitness.diag_percent_not_L5
+#print axioms KuriyamaMathlib.WeakFCPWitness.diag_percent_not_Lprime
+#print axioms KuriyamaMathlib.WeakFCPWitness.bounded_category_percent_frame
+#print axioms KuriyamaMathlib.WeakFCPWitness.category_eventual_diagonal_obstruction
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_not_typed_of_KY
