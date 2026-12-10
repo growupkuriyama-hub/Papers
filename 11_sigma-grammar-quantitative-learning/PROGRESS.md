@@ -1,6 +1,13 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-10 ("Branching trees" stated by definition)
+## Current TCS manuscript · 2026-12-11 (Corollary 7.5: the TCS #1 word operator)
+
+- New Corollary 7.5: (F) holds iff the word reconstruction operator \(\mathsf{Rec}_s\) of TCS #1 has characteristic samples of total length polynomial in \(|G|,\tau_G\). Lower side: Theorem 6.2 applies since \(\mathsf{Rec}_s\) has characteristic samples throughout the class (TCS #1 Thm 5.3). Upper side: the equivalent word grammar built in the proof of Theorem 7.1 (before the unary conversion), put in TCS #1's BUNF, has polynomial typed thickness; TCS #1 Lemma 6.2 and Theorem 5.3 finish. No identification of the word and tree operators. Locking: the repeat-update learner of Prop. 3.7 on \(\mathsf{Rec}_s\); no claim for TCS #1's conservative learner.
+- Main Theorem B and the "Relation to the companion paper" paragraph mention the corollary; §7.2 labelled `sec:fibre-slices`. No forward reference outside the introduction.
+- Checks recorded in [research/tcs1-learner-2026-12-11/NOTE.md](research/tcs1-learner-2026-12-11/NOTE.md) (TCS #1 numbering verified against the R1/arXiv v5 PDF). Correctness is that of Theorem 7.1; the independent audit of §7 remains open.
+- Local builds: English 33, Japanese 31 pages, no warnings. Japanese synchronized; `check_alignment.py` re-pinned and PASS. [Predecessor commit](archive/pre-tcs1-operator-2026-12-11/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-10 ("Branching trees" stated by definition)
 
 - §1.4 "Branching trees" replaced by a definition: result C concerns trees over an arbitrary ranked alphabet (symbols with two or more children), where a node's value can depend on several subtrees and a one-hole context can carry fixed side subtrees; placed in Yoshinaka's framework with holes as sorts. Removed the adverb-adjunction example (its fixed sibling made the context act like a single letter and its derivations were a chain, so it did not illustrate what is new in C), the Swiss German sentence and the TAG sentence; Shieber 1985 and Kepser–Rogers 2011 removed from the bibliography.
 - §1.4 now notes that "monadic" refers to the number of holes, not to the number of children of a symbol. §1.5: the alias example *usually/often* removed ("as \(b\) joined \(a\)" remains).
