@@ -113,3 +113,5 @@ import P11.CFGAlignedOutsideBound
 import P11.CFGSliceRepresentativeTransport
 
 import P11.CFGRawOutsideBound
+
+import P11.CFGAllTypeRepresentatives

@@ -341,3 +341,15 @@ import P11
 #print axioms P11.FixedTyping.AlignedBlocks.raw_outside_of_slice_bound
 #print axioms P11.FixedTyping.AlignedBlocks.slice_rep_bound_of_forests
 #print axioms P11.FixedTyping.AlignedBlocks.raw_outside_representative_of_forests
+
+#print axioms P11.FixedTyping.finite_left_stable
+#print axioms P11.FixedTyping.MinimalIdeal.common_right_anchor
+#print axioms P11.FixedTyping.MinimumAnchorSplice.exists_neutral_interval
+#print axioms P11.FixedTyping.MinimumAnchorWords.word_shorten
+#print axioms P11.FixedTyping.MinimumAnchorWords.fragments_shorten
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.Deriv.frontier_replay
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.Deriv.best_width
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.Deriv.length_of_bounded_frontiers
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.minimum_reduction
+#print axioms P11.FixedTyping.AlignedBlocks.exists_uniform_idempotent_exponent
+#print axioms P11.FixedTyping.AlignedBlocks.all_type_representatives_fixed_typing

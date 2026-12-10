@@ -1,10 +1,10 @@
 # Current statement coverage
 
-Manuscript baseline for this check: [main `9c698359`](https://github.com/growupkuriyama-hub/Papers/commit/9c6983592f62280907acd107765b50b9cbe12b82).
-The English main file has Git blob `9078fc5f4c84c99f69a7e88b4c150abd513bcd54`;
+Manuscript baseline for this check: [main `04c88e10`](https://github.com/growupkuriyama-hub/Papers/commit/04c88e10e87bd482d3990a60c75df2bdca703a60).
+The English main file has Git blob `9de2c0c82ed5eaec5f7eef3c6cda95eb286adc3a`;
 the [source inventory](checkpoints/fixed-typing-sources.txt) pins the included sections.
 
-**8/23 proof-bearing numbered results** are checked on their recorded
+**9/24 proof-bearing numbered results** are checked on their recorded
 models/interfaces in the current manuscript. Definitions, examples, the
 unnumbered summary theorem and partial proofs are not counted. The former
 rank-zero DAG proposition is no longer an active statement. Its verification
@@ -31,11 +31,12 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Proposition 5.1 | `prop:unary-equivalence` | NOT CHECKED |
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
-| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — uniform raw outside-type representatives given bounded factorization prefixes; the minimum-ideal reduction and final evidence bound remain |
+| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — uniform raw all-type representatives on reduced positive binary CFGs given bounded factorization prefixes; normalization and final evidence assembly remain |
 | Lemma 7.2 | `lem:fibre-sentinels` | CHECKED on positive binary CFGs — `P11.FixedTyping.BinaryCFG.many_sentinels` |
 | Corollary 7.3 | `cor:fibre-isolated` | CHECKED on the same interface — `P11.FixedTyping.BinaryCFG.isolated_representative` |
-| Proposition 7.4 | `prop:minimum-reduction` | NOT CHECKED |
-| Proposition 7.5 | `prop:fibre-test` | NOT CHECKED |
+| Proposition 7.4 | `prop:minimum-reduction` | CHECKED on positive binary CFGs — `BinaryCFG.LiteralExtension.minimum_reduction` |
+| Corollary 7.5 | `cor:tcs1-operator` | NOT CHECKED — new word-reconstruction transfer (PR #324) |
+| Proposition 7.6 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
 
 ## Algebraic reduction for the current all-finite-semigroup theorem
@@ -282,5 +283,6 @@ The [outside-type checkpoint](checkpoints/outside-type-bounds-2026-12-09.md)
 checks insertion of pure literals and the outside-type bound in the
 actual trimmed slice. [Marked slice access](checkpoints/marked-slice-access-2026-12-10.md)
 now transports that bound to genuine raw occurrences, uniformly in
-the literal fringes. Still open: forest existence, nullable-input
-normalization, Proposition 7.4, and the end-to-end evidence bound.
+the literal fringes. [The minimum-ideal reduction](checkpoints/minimum-anchors-2026-12-10.md)
+then gives representatives of all realized types. Still open: forest
+existence, nullable-input normalization, and the end-to-end evidence bound.
