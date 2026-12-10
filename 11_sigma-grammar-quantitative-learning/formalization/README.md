@@ -293,6 +293,6 @@ deletion at a noninitial raw label. See the [verification checkpoint](checkpoint
 Short pure literals preserve language, realized types and pure-yield
 availability at old labels. For a given bounded factorization prefix,
 the aligned slice yields a short distribution representative of every
-outside type at a reachable label. This is checked on the positive
-binary interface. Forest existence and the full lift from raw labels
-remain separate; see the [checkpoint](checkpoints/outside-type-bounds-2026-12-09.md).
+outside type at a reachable label. The [marked-slice proof](checkpoints/marked-slice-access-2026-12-10.md)
+transports the same uniform bound to original positive binary CFG
+occurrences. Forest existence and Proposition 7.4 remain separate.

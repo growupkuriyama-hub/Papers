@@ -1,7 +1,7 @@
 # Current statement coverage
 
-Manuscript baseline for this check: [main `3b5adb9b`](https://github.com/growupkuriyama-hub/Papers/commit/3b5adb9b11683583be9ee85e32b055968c7d5c66).
-The English main file has Git blob `54dc829620f9db96e0b58d74c310046395cc282e`;
+Manuscript baseline for this check: [main `9c698359`](https://github.com/growupkuriyama-hub/Papers/commit/9c6983592f62280907acd107765b50b9cbe12b82).
+The English main file has Git blob `9078fc5f4c84c99f69a7e88b4c150abd513bcd54`;
 the [source inventory](checkpoints/fixed-typing-sources.txt) pins the included sections.
 
 **8/23 proof-bearing numbered results** are checked on their recorded
@@ -14,7 +14,7 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 
 | Result | Manuscript label | Status |
 |---|---|---|
-| Theorem 2.2 | `thm:shorten` | NOT CHECKED |
+| Theorem 2.4 | `thm:shorten` | NOT CHECKED |
 | Lemma 3.2 | `lem:distcong` | CHECKED — `P11.distribution_congruence` |
 | Proposition 3.4 | `prop:sound` | CHECKED — `P11.reconstruction_sound_mono` |
 | Theorem 3.5 | `thm:charsample` | CHECKED with finite decomposition covers — `P11.Grammar.characteristic_bound_original` |
@@ -31,12 +31,12 @@ See [earlier coverage](COVERAGE.md) for the original interfaces.
 | Proposition 5.1 | `prop:unary-equivalence` | NOT CHECKED |
 | Lemma 6.1 | `lem:word` | NOT CHECKED |
 | Theorem 6.2 | `thm:fibre-lower` | NOT CHECKED |
-| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — outside-type bound in a trimmed slice given a bounded factorization prefix; raw access and evidence reduction remain |
+| Theorem 7.1 | `thm:fibre-upper` | PARTIAL — uniform raw outside-type representatives given bounded factorization prefixes; the minimum-ideal reduction and final evidence bound remain |
 | Lemma 7.2 | `lem:fibre-sentinels` | CHECKED on positive binary CFGs — `P11.FixedTyping.BinaryCFG.many_sentinels` |
 | Corollary 7.3 | `cor:fibre-isolated` | CHECKED on the same interface — `P11.FixedTyping.BinaryCFG.isolated_representative` |
-| Proposition 7.4 | `prop:fibre-test` | NOT CHECKED |
+| Proposition 7.4 | `prop:minimum-reduction` | NOT CHECKED |
+| Proposition 7.5 | `prop:fibre-test` | NOT CHECKED |
 | Theorem 8.1 | `thm:extension` | NOT CHECKED |
-| Proposition A.1 | `prop:minimum-reduction` | NOT CHECKED |
 
 ## Algebraic reduction for the current all-finite-semigroup theorem
 
@@ -280,6 +280,7 @@ The [slice and suffix-split checkpoint](checkpoints/block-slices-2026-12-09.md)
 checks the fixed-transducer products and their ordinary thickness.
 The [outside-type checkpoint](checkpoints/outside-type-bounds-2026-12-09.md)
 checks insertion of pure literals and the outside-type bound in the
-actual trimmed slice, given the bounded forest certificates. Still open:
-forest existence, the raw label-to-slice access proof, nullable-input
-normalization, Appendix A, and the end-to-end evidence bound.
+actual trimmed slice. [Marked slice access](checkpoints/marked-slice-access-2026-12-10.md)
+now transports that bound to genuine raw occurrences, uniformly in
+the literal fringes. Still open: forest existence, nullable-input
+normalization, Proposition 7.4, and the end-to-end evidence bound.

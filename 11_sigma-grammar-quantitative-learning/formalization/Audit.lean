@@ -330,3 +330,14 @@ import P11
 #print axioms P11.FixedTyping.AlignedBlocks.aligned_outside_representative
 #print axioms P11.FixedTyping.AlignedBlocks.aligned_context_ends
 #print axioms P11.FixedTyping.AlignedBlocks.slice_to_raw_distribution
+
+#print axioms P11.FixedTyping.LetterTransducer.Product.lift_context
+#print axioms P11.FixedTyping.AlignedBlocks.aligned_focus
+#print axioms P11.FixedTyping.BinaryCFG.LiteralSuffix.sound
+#print axioms P11.FixedTyping.BinaryCFG.LiteralSuffix.complete
+#print axioms P11.FixedTyping.AlignedBlocks.SuffixAugment.language_eq
+#print axioms P11.FixedTyping.AlignedBlocks.SuffixAugment.expose
+#print axioms P11.FixedTyping.AlignedBlocks.SuffixAugment.hasShort
+#print axioms P11.FixedTyping.AlignedBlocks.raw_outside_of_slice_bound
+#print axioms P11.FixedTyping.AlignedBlocks.slice_rep_bound_of_forests
+#print axioms P11.FixedTyping.AlignedBlocks.raw_outside_representative_of_forests
