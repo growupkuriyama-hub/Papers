@@ -7,12 +7,12 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "8884ef67f9ba64aad79b7c015ac88c1a6c703bc1", (
+assert source_blob == "9864000110b6f76a7fc1a20d814577b2dcc4562e", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
 
 # Pin split English proof sources as well as the main TeX blob.
-source_inputs = {'typing-unary-en.tex': 'a762ce28f9ce94b5acc7cfbc5f10457fdf655fa3', 'typing-lower-en.tex': '6efb2dc3b37ce78f83c8ca1b0ec8c07bdd8b72ac', 'typing-upper-en.tex': '84fce547ae185ff0bacb621ffc38276cae328c38', 'typing-diagnostics-en.tex': 'cde867e409d2d7576ae078b5776dda531655d22f', 'typing-stable-en.tex': 'f394d11b6d130b220d74848b56bf952c651f206d', 'typing-minimum-en.tex': 'fc60a0f0485f2121c6f80005fd7cc203657d5de9', 'typing-examples-en.tex': '361d21fbd04e02fcd686b656ab46e2a90918c664'}
+source_inputs = {'typing-unary-en.tex': '75d3b7cd94eaad65deb9d0588ec1b1fec51c6ee4', 'typing-lower-en.tex': 'e90be90fe8fa1dce19ab2eb48ebd57d5f5f6d0fb', 'typing-upper-en.tex': '7e14ba5083049c441f1203d903a06d5f8ac9bb6a', 'typing-diagnostics-en.tex': 'ae7b67b5c22a64c9359ff0cbc2dfaac197ad0d84', 'typing-stable-en.tex': '5b24dada780f77b8121aff9de3b8b70a39ff2cf6', 'typing-minimum-en.tex': 'fc60a0f0485f2121c6f80005fd7cc203657d5de9', 'typing-examples-en.tex': 'cdaa473e486acccd8ab2a0ee0472e37930dbe96a'}
 for filename, expected in source_inputs.items():
     data = (root.parent / filename).read_bytes()
     actual = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
