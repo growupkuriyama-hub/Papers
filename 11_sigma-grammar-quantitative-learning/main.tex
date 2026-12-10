@@ -18,13 +18,13 @@
 
 \newcommand{\B}{\mathfrak B}
 \newcommand{\Obj}{\mathcal O}
-\newcommand{\Dist}{\mathrm{Dist}}
+\newcommand{\Dist}{\mathcal D}
 \newcommand{\Ctx}{\mathrm{Ctx}}
 \newcommand{\rk}{\mathrm{rk}}
 \newcommand{\G}{\mathbb G}
 \newcommand{\nat}{\mathbb N}
 \newcommand{\size}[1]{\lvert #1\rvert}
-\newcommand{\Lop}{\mathcal L_h}
+\newcommand{\Lop}{\mathsf{Rec}_h}
 \newcommand{\Sym}{\mathrm{Sym}}
 \newcommand{\LG}{\mathbf{LG}}
 \newcommand{\lu}{\mathtt{u}}
@@ -51,7 +51,7 @@ large evidence: when the total length of the sentences in
 characteristic samples and locking sequences cannot be bounded by a
 polynomial in the grammar size and its ordinary thickness. For every
 fixed word typing we give an exact answer. Evidence is polynomial if
-and only if, at every idempotent \(e\) whose local monoid \(eSe\) is
+and only if, at every idempotent \(e\) whose local monoid \(e\mathsf Se\) is
 not a group, all words of type \(e\) commute. The cost therefore
 depends not only on the semigroup but on how the alphabet is mapped
 into it: a typing that records only whether a word contains a marker
@@ -88,8 +88,8 @@ is natural.
 Distributional learning restricts the class by an idea of structural
 linguistics: expressions that occur in the same environments belong
 to the same category \cite[\S~3.4, p.~159]{Harris1954}. For a language \(L\) and a
-string \(u\), let \(\Dist_L(u)\) be the set of contexts \((l,r)\) with
-\(lur\in L\). Clark and Eyraud call \(L\) \emph{substitutable} if two
+string \(x\), let \(\Dist_L(x)\) be the set of contexts \((u,v)\) with
+\(uxv\in L\). Clark and Eyraud call \(L\) \emph{substitutable} if two
 nonempty strings sharing one context share all contexts, and they
 proved that substitutable context-free languages are polynomially
 identifiable in the limit: a learner may merge any two substrings
@@ -108,7 +108,7 @@ that a language contains the sentences
 \emph{the dog barks},\quad \emph{the dogs bark}.
 \end{center}
 The words \emph{dog} and \emph{dogs} share the context
-\((\textit{I saw the},\varepsilon)\). If the language were
+\((\textit{I saw the},\lambda)\). If the language were
 substitutable, they would share every context, and \emph{the dogs
 barks} would be a sentence. Merging \emph{dog} with \emph{dogs} is
 exactly the overgeneralization that agreement forbids.
@@ -117,9 +117,10 @@ exactly the overgeneralization that agreement forbids.
 
 A natural remedy is to compare only expressions that agree in some
 finite respect fixed in advance. A \emph{typing} is a morphism
-\(s:\Sigma^+\to S\) onto a finite semigroup; equivalently, \(s(u)\) is
+\(s:\Sigma^+\to \mathsf S\) onto a finite semigroup; equivalently, \(s(u)\) is
 the transformation by which a fixed finite automaton reads \(u\). A
-language is \emph{\(s\)-substitutable} if nonempty words of the same
+language is \emph{\(\sim_s\)-substitutable}, where \(\sim_s\) is the
+kernel of \(s\), if nonempty words of the same
 type that share one context share all contexts \cite{KuriyamaTCS1}. A
 typing computed by a small automaton that records grammatical number
 assigns \emph{dog} and \emph{dogs} different types, so they are never
@@ -152,14 +153,14 @@ sum of the lengths of the sentences in a characteristic sample (a
 finite set such that every finite sample containing it and contained
 in the target yields the target), or in a semantic locking sequence
 of a text learner. The benchmark is the size \(\|G\|\) of a grammar
-and its \emph{ordinary thickness} \(\theta\), the largest length of a
+and its \emph{ordinary thickness} \(\tau_G\), the largest length of a
 shortest yield of a nonterminal. Evidence must in general exhibit some
 yield of every nonterminal, and with the trivial typing
 Theorem~\ref{thm:charsample} gives evidence of size polynomial in
-\(\|G\|\) and \(\theta\). We ask whether this survives a typing.
+\(\|G\|\) and \(\tau_G\). We ask whether this survives a typing.
 
 A simple example shows the difficulty. Let \(s:\{a,c\}^+\to
-U_1=\{1,0\}\) record only whether a word contains \(c\) (type \(0\))
+U_1=\{1,\zeta\}\) record only whether a word contains \(c\) (type \(\zeta\))
 or not (type \(1\)). One may think of \(c\) as a negation marker:
 whether a phrase contains a negation is the kind of finite information
 needed to license a negative polarity item such as \emph{any}. The
@@ -168,9 +169,9 @@ rules
  X_0\to a,\qquad X_i\to X_{i-1}X_{i-1}\mid c\qquad(1\le i\le n)
 \]
 have size \(O(n)\), and every \(X_i\) has the one-letter yield \(c\),
-so \(\theta=1\). Yet the only \(c\)-free yield of \(X_n\) is
+so \(\tau_G=1\). Yet the only \(c\)-free yield of \(X_n\) is
 \(a^{2^n}\). The shortest yield of a given nonterminal \emph{with a
-given type}, the \emph{typed thickness} \(\tau\) of
+given type}, the \emph{typed thickness} \(\tau^{\mathrm{typ}}\) of
 Section~\ref{sec:model}, is exponential.
 
 Large typed thickness alone is not a lower bound on evidence. Some
@@ -191,7 +192,7 @@ built from fixed windows and finite groups.
 
 This leaves the central question open. \emph{Which typings carry an
 intrinsic exponential cost?} Is it a property of the finite semigroup
-\(S\), or of the way in which words are mapped into \(S\)? The present
+\(\mathsf S\), or of the way in which words are mapped into \(\mathsf S\)? The present
 paper answers this question exactly for every fixed word typing, and
 determines the boundary that is stable under enlarging the
 vocabulary, for tree grammars as well.
@@ -209,10 +210,10 @@ Read every letter as a symbol with one child, and add a leaf \(\bot\)
 to end a word. The sentence \emph{the dog barks} becomes the tree
 \(\mathit{the}(\mathit{dog}(\mathit{barks}(\bot)))\), and the word
 \(ac\) over the alphabet of Section~\ref{sec:price} becomes \(a(c(\bot))\). A
-factor is now a tree with a hole. In the sentence \(puq\) the factor
-\(u\) becomes the \emph{one-hole context} \(u(\Box)\), and its context
-\((p,q)\) becomes the part of the tree around the hole: the prefix
-\(p\) above it and the tree \(q(\bot)\) plugged into it.
+factor is now a tree with a hole. In the sentence \(uwv\) the factor
+\(w\) becomes the \emph{one-hole context} \(w(\Box)\), and its context
+\((u,v)\) becomes the part of the tree around the hole: the prefix
+\(u\) above it and the tree \(v(\bot)\) plugged into it.
 
 \paragraph{Typings as observers.}
 A \emph{finite tree observer} computes, bottom up, a value in a finite
@@ -221,37 +222,37 @@ by an operation on \(A\); equivalently, an observer is a deterministic
 bottom-up finite tree automaton. The negation typing
 \(s:\{a,c\}^+\to U_1\) of Section~\ref{sec:price} becomes the observer with three
 values: \(\mathbf{1}_{\sharp}\) for the bare leaf \(\bot\), and \(1\) and
-\(0\) as before. As in the companion paper \cite{KuriyamaTCS1} and in
+\(\zeta\) as before. As in the companion paper \cite{KuriyamaTCS1} and in
 Section~\ref{sec:unary-embedding}, \(\mathbf{1}_{\sharp}\) is a fresh
-unit adjoined as the type of the empty word, even though \(U_1\)
+identity adjoined as the type of the empty word, even though \(U_1\)
 already has the identity \(1\). The leaf has value \(\mathbf{1}_{\sharp}\),
-the letter \(c\) sends every value to \(0\), and the letter \(a\) sends
-\(\mathbf{1}_{\sharp}\) to \(1\) and keeps \(1\) and \(0\). Then the value of \(w(\bot)\) is
+the letter \(c\) sends every value to \(\zeta\), and the letter \(a\) sends
+\(\mathbf{1}_{\sharp}\) to \(1\) and keeps \(1\) and \(\zeta\). Then the value of \(w(\bot)\) is
 \(s(w)\) for every nonempty word \(w\).
 
 A context has no value of its own, but the value of a filled context
 depends only on the value of what fills the hole. So a one-hole
 context is typed by the map \(A\to A\) that it induces, and a context
 with \(j\) holes by a map \(A^j\to A\). Here \(c(\Box)\) induces the
-constant map to \(0\), and \(a(\Box)\) induces the map described for
+constant map to \(\zeta\), and \(a(\Box)\) induces the map described for
 the letter \(a\). This \emph{canonical lift} of the observer is the
 coarsest typing of contexts compatible with it
 (Proposition~\ref{prop:lift-minimal}). The maps induced by nonempty
 one-hole contexts form a semigroup under composition, the
-\emph{positive translation semigroup} \(S\) of the observer. In the
-example, \(u(\Box)\) induces the constant map to \(0\) when \(u\)
-contains \(c\) and the map of \(a\) otherwise, so \(S\cong U_1\): we
+\emph{positive translation semigroup} \(\mathsf S\) of the observer. In the
+example, \(w(\Box)\) induces the constant map to \(\zeta\) when \(w\)
+contains \(c\) and the map of \(a\) otherwise, so \(\mathsf S\cong U_1\): we
 recover the semigroup of the word typing. The same holds for every
 word typing (Section~\ref{sec:unary-embedding}).
 
 \paragraph{Grammars as tree grammars.}
 A nonterminal \(X\) of a context-free grammar now stands for the
-one-hole contexts \(u(\Box)\) with \(u\) derived from \(X\). We write
+one-hole contexts \(w(\Box)\) with \(w\) derived from \(X\). We write
 \(X(x)\) with a parameter \(x\) for the hole, so a rule
 \(X\to YZ\) becomes \(X(x)\to Y(Z(x))\). The doubling grammar of
 Section~\ref{sec:price} becomes
 \[
- Z\to X_n(\bot),\qquad X_0(x)\to a(x),\qquad
+ S\to X_n(\bot),\qquad X_0(x)\to a(x),\qquad
  X_i(x)\to X_{i-1}(X_{i-1}(x))\mid c(x)\qquad(1\le i\le n).
 \]
 Grammars of this kind, in which nonterminals take parameters and each
@@ -260,7 +261,7 @@ parameter is used exactly once on the right, are the \emph{simple}
 with \(j\) parameters generates trees with \(j\) holes; with \(j=0\)
 throughout one obtains the regular tree grammars, and with \(j\le1\)
 the \emph{monadic} grammars. Under the translation above, the
-\(s\)-substitutable context-free languages correspond exactly to a
+\(\sim_s\)-substitutable context-free languages correspond exactly to a
 class of monadic tree languages, with polynomial translations of
 grammars in both directions (Proposition~\ref{prop:unary-equivalence}).
 Results A and B below are therefore statements about context-free
@@ -274,7 +275,7 @@ German \cite{Shieber1985}, while monadic linear context-free tree
 grammars generate the same tree languages as tree adjoining grammars
 \cite{KepserRogers2011}. In the monadic grammar
 \[
- Z\to\mathit{s}\bigl(\mathit{np}(\mathit{John}),\,V(\mathit{v}(\mathit{sleeps}))\bigr),\qquad
+ S\to\mathit{s}\bigl(\mathit{np}(\mathit{John}),\,V(\mathit{v}(\mathit{sleeps}))\bigr),\qquad
  V(x)\to\mathit{vp}\bigl(\mathit{adv}(\mathit{often}),\,V(x)\bigr)\mid x,
 \]
 the nonterminal \(V\) generates, just as \(X_i\) generates words, the
@@ -285,7 +286,7 @@ its recursive rule adjoins an adverb to a verb phrase. Let the observer record w
 \(\mathit{vp}(\mathit{adv}(\mathit{not}),\Box)\) induces the constant
 map to the negative value, and
 \(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\) induces the
-identity, so again \(S\cong U_1\): the adverb \emph{often} plays the
+identity, so again \(\mathsf S\cong U_1\): the adverb \emph{often} plays the
 role of \(a\), and \emph{not} the role of \(c\). Result C concerns such
 branching grammars. They are placed in Yoshinaka's many-sorted
 framework (Sections~\ref{sec:model} and~\ref{sec:cftg}), whose sorts
@@ -293,8 +294,8 @@ are the numbers of holes.
 
 \subsection{Main results}
 
-An idempotent \(e\) of a finite semigroup \(S\) is \emph{bad} if
-\(eSe\) is not a group. For an onto morphism \(s:\Sigma^+\to S\), its
+An idempotent \(e\) of a finite semigroup \(\mathsf S\) is \emph{bad} if
+\(e\mathsf Se\) is not a group. For an onto morphism \(s:\Sigma^+\to \mathsf S\), its
 positive fibre at \(e\) is the set of nonempty words naming \(e\).
 Commutativity of that fibre means \(xy=yx\) as literal words for all
 \(x,y\) in it. Equivalently, all its words are powers of one primitive
@@ -308,7 +309,7 @@ having a characteristic sample for every language of the class, and
 some learner that TxtEx-identifies the class, admit for every target
 a characteristic sample and a semantic locking sequence of total
 expanded size polynomial in the presentation size \(\|G\|\) and the
-ordinary thickness \(\theta\) (Definition~\ref{def:poly-evidence}).
+ordinary thickness \(\tau_G\) (Definition~\ref{def:poly-evidence}).
 Our lower bounds hold against every such operator and every such
 learner, not only against the reconstruction used for the upper bounds.
 
@@ -316,7 +317,7 @@ learner, not only against the reconstruction used for the upper bounds.
 \leavevmode
 \begin{enumerate}[label=\textup{\Alph*.},leftmargin=*]
 \item \textbf{Fixed-typing necessity.}
-If \(s:\Sigma^+\twoheadrightarrow S\) fails \textup{(F)}, a pair of
+If \(s:\Sigma^+\twoheadrightarrow \mathsf S\) fails \textup{(F)}, a pair of
 targets over the same \(\Sigma\) differs by one word of length
 \(2^{\Omega(n)}\), with presentation size and ordinary thickness
 \(O(n)\). The word is necessary for every characteristic sample and
@@ -324,22 +325,22 @@ every semantic locking sequence, for every operator and learner as
 above. The same lower bound holds in subtree-DAG size for the
 left-regular unary realization (Theorem~\ref{thm:fibre-lower}).
 \item \textbf{Fixed-typing classification.}
-For every fixed onto typing \(s:\Sigma^+\twoheadrightarrow S\) with
-\(S\) finite, polynomial evidence is equivalent to \textup{(F)}.
+For every fixed onto typing \(s:\Sigma^+\twoheadrightarrow \mathsf S\) with
+\(\mathsf S\) finite, polynomial evidence is equivalent to \textup{(F)}.
 The upper bound uses the tree reconstruction \(\Lop\) and its text
 learner, via the unary realization (Theorem~\ref{thm:fibre-upper}).
 \item \textbf{Extension-stable tree boundary.}
 Fix an onto tree observer with nonempty positive translation semigroup
-\(S\), parameter bound \(k\ge1\), and rule-arity bound \(b\ge2\).
+\(\mathsf S\), parameter bound \(k\ge1\), and rule-arity bound \(b\ge2\).
 Polynomial evidence holds in every terminal extension on the same
-carrier preserving \(S\) exactly when \(S\in\LG\); outside \(\LG\),
+carrier preserving \(\mathsf S\) exactly when \(\mathsf S\in\LG\); outside \(\LG\),
 adding unary and nullary aliases already suffices for the exponential
 lower bound (Theorem~\ref{thm:extension}).
 \end{enumerate}
 \end{maintheorem}
 
 \paragraph{Reading the theorem.}
-A finite semigroup is a \emph{local group}, \(S\in\LG\), if it has no
+A finite semigroup is a \emph{local group}, \(\mathsf S\in\LG\), if it has no
 bad idempotent. Then \textup{(F)} holds vacuously, so every typing
 into a local group has polynomial evidence. Local groups include all
 finite groups, such as typings by parity or by counting modulo \(m\),
@@ -360,7 +361,7 @@ parity does not.
 Result C explains why the local groups are the right boundary once
 the vocabulary may grow. An \emph{alias} is a new terminal symbol
 interpreted as an existing expression, that is, a synonym from the
-observer's point of view. Aliases do not change \(S\), but they can
+observer's point of view. Aliases do not change \(\mathsf S\), but they can
 give a bad idempotent two new noncommuting names. Polynomial evidence
 that survives every such lexical extension holds exactly for local
 groups.
@@ -495,16 +496,16 @@ to a finite sorted algebra $\B=(B_o)_o$: for each symbol $f$,
 $h(f(\vec x))=f^\B(h(\vec x))$, with computable finite operation
 tables, one for each symbol, even when the signature has infinitely
 many symbols. Let $r$ be the maximum rule arity and $C$ the maximum rule
-cost. The \emph{ordinary thickness} $\theta$ is the maximum,
+cost. The \emph{ordinary thickness} $\tau_G$ is the maximum,
 over $X$, of the smallest size in $L_G(X)$. A pair $(X,p)$
 is productive if some value of $X$ has type $p$. Write $\mu$ for the
 number of such pairs and define the \emph{typed thickness}
 \[
- \tau(G,h)=\max_{(X,p)\ \mathrm{productive}}\min\{ |x|:x\in L_G(X),\ h(x)=p\}.
+ \tau^{\mathrm{typ}}_{h}(G)=\max_{(X,p)\ \mathrm{productive}}\min\{ |x|:x\in L_G(X),\ h(x)=p\}.
 \]
-Here $\theta\le\tau$ and $\mu\le |N|\max_o |B_o|$. If $h'$ refines $h$
+Here $\tau_G\le\tau^{\mathrm{typ}}$ and $\mu\le |N|\max_o |B_o|$. If $h'$ refines $h$
 by a sortwise projection, each old fibre is a union of new ones,
-so $\tau(G,h)\le\tau(G,h')$.
+so $\tau^{\mathrm{typ}}_{h}(G)\le\tau^{\mathrm{typ}}_{h'}(G)$.
 
 \begin{definition}[Positive-base cancellation]\label{def:cancellation}
 A linear polynomial of the type algebra is a term of its operations
@@ -523,17 +524,17 @@ In a derivation cut at incomparable nodes, the root type is a
 linear polynomial in the types at the cuts.
 \begin{theorem}[Shortening]\label{thm:shorten}
 Let the size be additive, let $\kappa=\kappa_+<\infty$, and let $G$
-have maximum rule arity $r\ge1$, largest cost $C$ and thickness $\theta$.  Put
-$T=C+r\theta$.  Then
+have maximum rule arity $r\ge1$, largest cost $C$ and thickness $\tau_G$.  Put
+$T=C+r\tau_G$.  Then
 \[
- \tau(G,h)\le T+(\kappa-1)\,\mu(G,h)\,\bigl(C+(r-1)T\bigr).
+ \tau^{\mathrm{typ}}_{h}(G)\le T+(\kappa-1)\,\mu(G,h)\,\bigl(C+(r-1)T\bigr).
 \]
-For $r=0$, $\tau\le C$; for $r=1$, $\tau\le C\mu$ without any
+For $r=0$, $\tau^{\mathrm{typ}}\le C$; for $r=1$, $\tau^{\mathrm{typ}}\le C\mu$ without any
 assumption on cancellation.
 \end{theorem}
 
 \begin{proof}
-For $r=0$, each derivation is a nullary rule, so $\tau\le C$.
+For $r=0$, each derivation is a nullary rule, so $\tau^{\mathrm{typ}}\le C$.
 For a productive $(X,p)$ choose a derivation $d$ of type $p$
 from $X$ minimizing first value size and then node count.
 Write $x_v,N(v),f_v$ for the value, left-hand nonterminal and
@@ -553,7 +554,7 @@ positive arity since nullary values have size at most $C\le T$.
 For an antichain $U\subseteq\mathcal V$ of size at least $\kappa$,
 take $w_v=f_v(m_1,\ldots,m_k)$ at each $v\in U$, where $m_j$
 is a least yield of the $j$th child nonterminal. These are
-yields of $N(v)$ with $\size{w_v}\le C+k\theta\le T<\size{x_v}$.
+yields of $N(v)$ with $\size{w_v}\le C+k\tau_G\le T<\size{x_v}$.
 If one replacement preserves type, it shortens the root yield.
 Otherwise the cut defines a linear polynomial with realized
 alternatives $h(w_v)$ and positive-size bases $h(x_v)$. By
@@ -700,8 +701,8 @@ If $L$ is $h$-substitutable, all objects of $L_{G^h}(x)$ have the same
 distribution, written $\Dist_L(x)$: they have the same type and share
 the context obtained from a successful derivation through $x$.  Define
 \[
- \tau_{\mathrm{rep}}(G,h)=\max_{x=(X,p)}\ \min\{\size s:
- s\in\Obj^{\mathrm{gen}},\ h(s)=p,\ \Dist_L(s)=\Dist_L(x)\}\le\tau(G,h).
+ \tau^{\mathrm{rep}}_h(G)=\max_{x=(X,p)}\ \min\{\size s:
+ s\in\Obj^{\mathrm{gen}},\ h(s)=p,\ \Dist_L(s)=\Dist_L(x)\}\le\tau^{\mathrm{typ}}_{h}(G).
 \]
 
 \begin{theorem}[Characteristic samples]\label{thm:charsample}
@@ -712,18 +713,18 @@ reachable.  There is a finite $\mathcal K\subseteq L$ such that
 $L(\Lop(D))=L$ for every finite $D$ with $\mathcal K\subseteq D\subseteq L$, and
 \[
  \#\mathcal K\le n_h+\size{R^h},\qquad
- \sum_{t\in \mathcal K}\size t\le(n_h+\size{R^h})\,n_h\,(C+r\,\tau_{\mathrm{rep}}(G,h)).
+ \sum_{t\in \mathcal K}\size t\le(n_h+\size{R^h})\,n_h\,(C+r\,\tau^{\mathrm{rep}}_h(G)).
 \]
 \end{theorem}
 
 \begin{proof}
 For each nonterminal $x$ of $G^h$ fix $\omega_x$ attaining the
-minimum in $\tau_{\mathrm{rep}}$, and a shortest sequence
+minimum in $\tau^{\mathrm{rep}}$, and a shortest sequence
 $x_0,\dots,x_\ell=x$ with $x_0$ initial and each $x_{i+1}$ a child in
 a rule for $x_i$, so $\ell\le n_h-1$. Let $c_x$ apply these rules,
 filling each sibling position of nonterminal $y$ with $\omega_y$; it
 is the identity for initial $x$ and has size at most
-$\ell(C+(r-1)\tau_{\mathrm{rep}})$ (all reachable pairs are initial
+$\ell(C+(r-1)\tau^{\mathrm{rep}})$ (all reachable pairs are initial
 if $r=0$). With actual derivations at the siblings this context
 accepts every derivation from $x$, and replacing them one at a time
 by representatives keeps acceptance (Lemma~\ref{lem:distcong}). Thus
@@ -743,8 +744,8 @@ $[\omega_x]\leftarrow f([\omega_{x_1}],\ldots,[\omega_{x_j}])$, and
 $\omega_x\in\mathcal K$ for initial $x$. Every derivation of $G^h$
 thus maps into the reconstruction; soundness and monotonicity give
 equality for all $D$. Each observation has size at most
-$|c_x|+C+r\tau_{\mathrm{rep}}$ (also for $r=0$, where
-$\tau_{\mathrm{rep}}\le C$), which gives the sum bound.
+$|c_x|+C+r\tau^{\mathrm{rep}}$ (also for $r=0$, where
+$\tau^{\mathrm{rep}}\le C$), which gives the sum bound.
 \end{proof}
 
 \begin{example}\label{ex:rep-thickness}
@@ -808,7 +809,7 @@ avoiding it extends to a text for $L^-$, contradicting identification.
 
 \begin{proposition}[Exponential ceiling]\label{prop:exp-ceiling}
 For $r\ge2$, every grammar over a signature with additive size satisfies
-$\tau(G,h)\le C(r^\mu-1)/(r-1)$, without any cancellation assumption.
+$\tau^{\mathrm{typ}}_{h}(G)\le C(r^\mu-1)/(r-1)$, without any cancellation assumption.
 For a fixed observer and fixed rank bounds, the simple-tree classes
 have $\Lop$-characteristic samples of total expanded size
 $2^{O(|N|)}\,\mathrm{poly}(|R|,C)$, and the learner of
@@ -818,7 +819,7 @@ Proposition~\ref{prop:text-learner} has semantic locking sequences of the same o
 The Paths step of Theorem~\ref{thm:shorten} uses no cancellation,
 so a minimal derivation has at most $\mu$ nodes per path, hence at
 most $(r^\mu-1)/(r-1)$ nodes of cost at most $C$ ($r=0,1$ are covered
-there). Apply Theorem~\ref{thm:charsample} with $\tau_{\mathrm{rep}}\le\tau$,
+there). Apply Theorem~\ref{thm:charsample} with $\tau^{\mathrm{rep}}\le\tau^{\mathrm{typ}}$,
 $n_h\le\mu\le|N|\beta$ and $|R^h|\le|R|\beta^r$, where $\beta$ and $r$
 are fixed, and Proposition~\ref{prop:text-learner} for semantic locking sequences; subtree-DAG sizes
 are no larger.
@@ -875,11 +876,11 @@ nonempty members, and a polynomial $p$, such that for every
 $\Sigma^k_\Gamma$-grammar $G$ with rules of arity at most $b$ and
 productive, reachable nonterminals whose language is nonempty and
 lies in the class, $L(G)$ has a characteristic sample and a semantic
-locking sequence each of total size at most $p(\|G\|,\theta)$.
+locking sequence each of total size at most $p(\|G\|,\tau_G)$.
 \end{definition}
 \begin{proposition}\label{prop:lift-minimal}
 Every typing $h'$ of $\Sigma^k_\Gamma$ that agrees with $h$ on sort $0$
-refines $\hat h$.  Hence $\tau(G,h')\ge\tau(G,\hat h)$ for every
+refines $\hat h$.  Hence $\tau^{\mathrm{typ}}_{h'}(G)\ge\tau^{\mathrm{typ}}_{\hat h}(G)$ for every
 $\Sigma^k_\Gamma$-grammar $G$.
 \end{proposition}
 
@@ -887,7 +888,7 @@ $\Sigma^k_\Gamma$-grammar $G$.
 Let $c$ be a $j$-context and $a\in A^j$; choose trees $t_l$ with
 $h(t_l)=a_l$.  The template $Y_1(t_1,\dots,t_j)$ is an operation $g$ of
 profile $j\to0$, so $\hat h(c)(a)=h(g(c))=h'_0(g(c))=g^{\B'}(h'_j(c))$
-depends only on $h'_j(c)$.  The inequality is the monotonicity of $\tau$
+depends only on $h'_j(c)$.  The inequality is the monotonicity of $\tau^{\mathrm{typ}}$
 under refinement (Section~\ref{sec:model}).
 \end{proof}
 
@@ -939,15 +940,15 @@ as many updates as data.
 \subsection{The local-group boundary and its recognition}
 
 A \emph{basic translation} fixes all but one input of a
-positive-arity terminal operation. The semigroup $S$ of nonempty
+positive-arity terminal operation. The semigroup $\mathsf S$ of nonempty
 products of basic translations (composition rightmost first) consists
 exactly of the maps of one-hole contexts with a terminal: the hole path
 reads such a product, and surjectivity supplies the fixed inputs. If
-$S$ is empty, objects are constants and the identity context, so typed
-thickness is at most one; below $S$ is nonempty. A finite semigroup is in the class $\LG$ of
+$\mathsf S$ is empty, objects are constants and the identity context, so typed
+thickness is at most one; below $\mathsf S$ is nonempty. A finite semigroup is in the class $\LG$ of
 \emph{local groups} if for each idempotent $e$ its local monoid
-$eSe=\{ese:s\in S\}$ is a group with identity $e$.
-Write $\rho=\min_{a\in S}|a(A)|$ for the minimum image size.
+$e\mathsf Se=\{ese:s\in \mathsf S\}$ is a group with identity $e$.
+Write $\rho=\min_{a\in \mathsf S}|a(A)|$ for the minimum image size.
 
 \begin{lemma}[Expansion of linear polynomials]\label{lem:pattern}
 Any linear polynomial in the canonical lift has a tree expression
@@ -965,9 +966,9 @@ fixed value.
 \end{proof}
 
 \begin{proposition}[Pair graph]\label{prop:pair-graph}
-Let $S$ be nonempty. Put an edge $(x,y)\to(g(x),g(y))$ on $A^2$
+Let $\mathsf S$ be nonempty. Put an edge $(x,y)\to(g(x),g(y))$ on $A^2$
 for each basic translation $g$. Call a distinct pair mergeable if it
-can reach the diagonal. Then $S\in\LG$ if and only if no mergeable
+can reach the diagonal. Then $\mathsf S\in\LG$ if and only if no mergeable
 distinct pair lies on a directed cycle of positive length.
 For $q$ states and $g_0$ explicit basic maps the test takes $O(q^2g_0)$
 time. On explicit operation tables it is polynomial in the input size.
@@ -976,24 +977,24 @@ time. On explicit operation tables it is polynomial in the input size.
 Finite local groups are those whose idempotents lie in the minimal
 ideal \cite[Proposition~2.3 and its proof]{AlmeidaMargolisSteinbergVolkov2009};
 for transformations a rank argument links this to the graph.
-Let $e$ be an idempotent of $S$. If $|e(A)|=\rho$, every $ese$ has image size $\rho$ and is determined by its
+Let $e$ be an idempotent of $\mathsf S$. If $|e(A)|=\rho$, every $ese$ has image size $\rho$ and is determined by its
 restriction to $e(A)$, where it is a permutation. These restrictions
 form a finite submonoid of the permutation group, hence a group.
 If $|e(A)|>\rho$, compose with a map $s$ of image size $\rho$: $ese$ is not
-invertible in $eSe$, and some distinct pair in $e(A)$ is merged
+invertible in $e\mathsf Se$, and some distinct pair in $e(A)$ is merged
 by $s$. A positive word for $e$ fixes that pair.
 Conversely a positive return word on a mergeable distinct pair has an
 idempotent power $e$ fixing the pair. The image of $e$ cannot have
 size $\rho$: if $u$ merges the pair, $ue$ has image size less
 than $\rho$.
-Thus $eSe$ is not a group. Reverse reachability from the diagonal
+Thus $e\mathsf Se$ is not a group. Reverse reachability from the diagonal
 and strongly connected components (with self-loops) give the time
 bound, and basic maps are read off explicit tables in polynomial time.
 \end{proof}
 Let $\ell_0$ be the maximum of one and the number of mergeable
 unordered pairs of distinct states.
 \begin{lemma}[Long products]\label{lem:long-products}
-If $S\in\LG$, every product of at least $\ell_0$ members of $S$
+If $\mathsf S\in\LG$, every product of at least $\ell_0$ members of $\mathsf S$
 has image size $\rho$, and its image contains no mergeable pair.
 \end{lemma}
 \begin{proof}
@@ -1018,11 +1019,11 @@ $D^*(G)=1$ if $\rho=1$, and it is at most $\nu+1$ if $\rho=2$: any
 $\nu+1$ vectors over $\mathbb{F}_2$ are linearly dependent.
 
 \begin{lemma}[Simultaneous product cancellation]\label{lem:lift-path}
-Suppose $S\in\LG$. Let $S^1=S\cup\{\mathrm{id}_A\}$, and let
-$\nu\ge1$. In a product of factors from $(S^1)^\nu$, suppose at
+Suppose $\mathsf S\in\LG$. Let $\mathsf S^1=\mathsf S\cup\{\mathrm{id}_A\}$, and let
+$\nu\ge1$. In a product of factors from $(\mathsf S^1)^\nu$, suppose at
 least $H_\nu=\ell_0+(\ell_0+1)D^*(\Sym(\rho)^\nu)$ distinct positions
-have prescribed alternatives in $(S^1)^\nu$ and baseline factors
-in $S^\nu$. Then replacing the baseline factors at some nonempty
+have prescribed alternatives in $(\mathsf S^1)^\nu$ and baseline factors
+in $\mathsf S^\nu$. Then replacing the baseline factors at some nonempty
 subset of these positions by their alternatives preserves the
 entire product.
 \end{lemma}
@@ -1049,15 +1050,15 @@ positions in every row preserves the entire product.
 \end{proof}
 
 \begin{theorem}[Typed-thickness dichotomy]\label{thm:dichotomy}
-Fix an onto finite tree observer with nonempty $S$, a parameter
+Fix an onto finite tree observer with nonempty $\mathsf S$, a parameter
 bound $k\ge1$, and a rule-arity bound $b\ge2$. Use the template
 signature containing all templates within these bounds. The
 following are equivalent:
 \begin{enumerate}[label=(\roman*),leftmargin=*]
-\item $S\in\LG$.
+\item $\mathsf S\in\LG$.
 \item The positive-base cancellation number $\kappa_+$ of the
 canonical lift on this signature is finite.
-\item A polynomial in $|N|,\theta,C$ bounds $\tau(G,\hat h)$
+\item A polynomial in $|N|,\tau_G,C$ bounds $\tau^{\mathrm{typ}}_{\hat h}(G)$
 for all grammars on this signature, with the observer and bounds fixed.
 \end{enumerate}
 The same cancellation equivalence holds for the full signature
@@ -1065,8 +1066,8 @@ with no rule-arity bound. On the local-group side, let
 $H=H_{|A|^k}$ and $\Delta=\max(2,\text{maximum terminal arity})$.
 Then $\kappa_+\le 1+H\Delta^{H-1}$ and for $r\ge1$,
 \[
-  \tau(G,\hat h)\le T+H\Delta^{H-1}\mu(C+(r-1)T),
-  \qquad T=C+r\theta.
+  \tau^{\mathrm{typ}}_{\hat h}(G)\le T+H\Delta^{H-1}\mu(C+(r-1)T),
+  \qquad T=C+r\tau_G.
 \]
 \end{theorem}
 \begin{proof}
@@ -1101,7 +1102,7 @@ antichains at most $\Delta^{H-1}$ marks; splitting by depth in the
 marked-ancestor order gives at most $H\Delta^{H-1}$ marks. This is
 (ii), and Theorem~\ref{thm:shorten} gives (iii).
 
-If $S\notin\LG$, take a nonempty return word $s$ fixing a
+If $\mathsf S\notin\LG$, take a nonempty return word $s$ fixing a
 distinct mergeable pair and a word $t$ merging it, from
 Proposition~\ref{prop:pair-graph}. Using only binary composition of one-parameter contexts, an
 arbitrary composition of variables with baselines $s$ and alternatives $t$ is
