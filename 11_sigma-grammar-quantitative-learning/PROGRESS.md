@@ -1,6 +1,13 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-10 (Introduction §1.6 compressed)
+## Current TCS manuscript · 2026-12-10 (Examples 2.1–2.2 written out)
+
+- Example 2.1 (the opening example as a two-sorted signature) now spells out the objects of each sort (including the bare leaf and the hole), the four operation symbols with their profiles, why the node count is additive with costs 1/1/0/1, the typing on both sorts (identity, the map \(\alpha\) of \(a\), the constant map; comp as composition, plug as evaluation at \(\mathbf 1_\sharp\)) and the copy of \(U_1\).
+- **Correction:** in this tree version the ordinary thickness is 2 (\(S\) yields \(c(\bot)\)) and the typed thickness is \(2^n+1\) (\(S\) with type 1 yields \(a^{2^n}(\bot)\)); the previous text said one and \(2^n\), which are the values of the word grammar of §1.3. Checked by brute force for \(n\le5\). Example 2.2 now records the word values and the one-node difference.
+- Example 2.2 (words and ground trees) now explains the operations and costs, that the word signature has infinitely many symbols, the normal form of CFG rules (with \(Z_a\to a\) for mixed rules), why \(s\) is a homomorphism, why the tree grammars are RTGs, and that a finite tree observer is a bottom-up DTA without accepting states, with \(\Gamma=\{\bot,a,c\}\) linking back to Example 2.1 and §1.4.
+- Local builds: English 33 pages, Japanese 31 pages (+1 each). No theorem, label, citation or display changed. Japanese synchronized; `check_alignment.py` re-pinned and PASS. [Exact predecessor](archive/pre-sec2-examples-2026-12-10/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-10 (Introduction §1.6 compressed)
 
 - §1.6 "Related work and scope" compressed by about 30% (321 → 225 words). Removed sentences that repeat §§1.1–1.5 (Yoshinaka 2008 as motivation for fixing a typing; inheritance from Yoshinaka 2015; pair-graph vs fibre test; Rees structure and Simon forests, no new qualitative learner) or later sections (Fernau's literal leaf labels, stated with an example after Definition 3.1; Yoshinaka 2015 section pointers in Section 3).
 - Kept: Kasprzik–Yoshinaka cardinality bound, CKKY 2016, typed lambda substructures, PMCFG, preclones, Knuutila–Steinby, transformation semigroups (now pointing to the test in Section 7.6), and the measure paragraph (total size vs cardinality and running time, O(n) cardinality in A, Kasprzik's node counting, not probabilistic sample complexity).
