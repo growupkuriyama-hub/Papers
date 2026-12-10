@@ -1,6 +1,12 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-10 (Introduction §§1.4–1.5 tightened)
+## Current TCS manuscript · 2026-12-10 (Introduction §1.6 compressed)
+
+- §1.6 "Related work and scope" compressed by about 30% (321 → 225 words). Removed sentences that repeat §§1.1–1.5 (Yoshinaka 2008 as motivation for fixing a typing; inheritance from Yoshinaka 2015; pair-graph vs fibre test; Rees structure and Simon forests, no new qualitative learner) or later sections (Fernau's literal leaf labels, stated with an example after Definition 3.1; Yoshinaka 2015 section pointers in Section 3).
+- Kept: Kasprzik–Yoshinaka cardinality bound, CKKY 2016, typed lambda substructures, PMCFG, preclones, Knuutila–Steinby, transformation semigroups (now pointing to the test in Section 7.6), and the measure paragraph (total size vs cardinality and running time, O(n) cardinality in A, Kasprzik's node counting, not probabilistic sample complexity).
+- Every bibliography entry is still cited. Local builds: English 32 pages, Japanese 30 pages (both unchanged). No theorem, label or display changed. Japanese synchronized; `check_alignment.py` re-pinned and PASS. [Exact predecessor](archive/pre-intro-1-6-compress-2026-12-10/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-10 (Introduction §§1.4–1.5 tightened)
 
 - §1.4 compressed: the standard tree-grammar background (unary trees, bottom-up observers, simple/monadic CFTGs, TAG) is stated briefly for specialist referees; the paper's own framing (fresh identity \(\mathbf 1_\sharp\), canonical lift, positive translation semigroup, recovery of \(U_1\), unary realization, adverb example for C) is kept. Four paragraphs merged into two.
 - §1.5: local groups (LG) are now defined before the Main Theorem, which uses them in C (previously defined only afterwards); set-driven operator glossed; "Reading the theorem" no longer repeats the \(s_1\)/\(s_2\) contrast of §1.3; "Why fibres matter" renamed "Proof ideas" and tightened; relation to the companion paper shortened. Main Theorem text unchanged.
