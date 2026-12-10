@@ -10,7 +10,7 @@ Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
 The positive bounds use the manuscript's reconstruction and learner. The necessary side concerns arbitrary operators or TxtEx learners of the whole fixed class. Expanded total size, sample cardinality, and running time are separate measures. Arbitrary fixed branching tree signatures are not classified here.
 
-- [Predecessor of the rewritten Introduction](archive/pre-intro-rewrite-2026-12-09/) (EN 28 / JA 27 pages).
+- [Predecessor of the tightened Introduction §§1.1–1.3](archive/pre-intro-tighten-2026-12-10/); [predecessor of the rewritten Introduction](archive/pre-intro-rewrite-2026-12-09/) (EN 28 / JA 27 pages).
 - [General-minimum proof and verification](research/general-minimum-2026-12-09/INTEGRATION.md), [previous 28/26-page edition](archive/pre-general-minimum-2026-12-09/).
 - [Verification and finite checks](research/typing-classification-2026-12-08/VERIFICATION.md), [revision report](research/typing-classification-2026-12-08/REPORT.md), [progress](PROGRESS.md).
 - [Section 7 follow-up: reference audit and transducer-product thickness](research/section7-followup-2026-12-08/REPORT.md).

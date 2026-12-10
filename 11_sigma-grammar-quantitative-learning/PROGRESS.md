@@ -1,6 +1,13 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-09 (Introduction rewritten)
+## Current TCS manuscript · 2026-12-10 (Introduction §§1.1–1.3 tightened)
+
+- §§1.1–1.3 rewritten for concision with the TCS #1 referees in mind (R1: terms glossed at first use, no repeated points; R2: why a fixed typing matters and what is new relative to Yoshinaka). About 12% fewer words (1209 → 1058); English one page shorter in a local build, Japanese unchanged in length.
+- Kept: Gold/Angluin, Harris, Clark–Eyraud, Yoshinaka, the *dog/dogs* agreement example, the negation typing \(s_1\), the doubling grammar, \(s_2\) and \(W_n\), the central question. Removed: the MCFG operation example, the repeated "why a typing helps" sentence, and the closing remark on window-and-group bounds (it is in "Reading the theorem").
+- Added: one-line glosses of semantic locking sequence; \(s\) is fixed for the whole class, not chosen per target; \(W_n\) and \(W_n^-\) stated as \(\sim_{s_2}\)-substitutable (rechecked by brute force for \(n\le3\)).
+- No theorem, label, reference, citation key or display changed; Japanese synchronized; `check_alignment.py` re-pinned and PASS. [Exact predecessor](archive/pre-intro-tighten-2026-12-10/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-09 (Introduction rewritten)
 
 - **English 31 pages; Japanese 29 pages.** Section 1 rewritten from the motivation down: Gold/Angluin and Harris's distributional idea; substitutability and its failure on agreement (*dog/dogs*); typings as finite prior knowledge of morphosyntactic features; the price of a typing (negation typing into U_1, typed vs ordinary thickness, the one-word-difference lower bound of the companion paper); words, trees and observers (simple CFTGs, monadic case and TAG, an adverb-adjunction example, the canonical lift, the unary realization); Main Theorem unchanged; how to read it (local groups, letter assignment, aliases as synonyms); proof ideas; related work and scope; organization. New references: Gold 1967, Angluin 1980, Harris 1954, Shieber 1985, Kepser–Rogers 2011. No statement, proof or later section changed.
 - Narrative order (both editions): no forward references after the Introduction. §2 retitled 'Typed thickness and shortening' with a purpose paragraph, Example (words and ground trees; finite tree observers) and Example (cancellation number for U_1 vs parity); §3 no longer uses tree notions from §4; the minimal-ideal finish moved from Appendix A into §7 (\texttt{sec:minimum}); signature symbol \(\mathcal F\) (was \(\Sigma\)); JA terms unified (観測器, 標準的持ち上げ).
