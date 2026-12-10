@@ -1,6 +1,13 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-10 (Introduction §§1.1–1.3 tightened)
+## Current TCS manuscript · 2026-12-10 (Introduction §§1.4–1.5 tightened)
+
+- §1.4 compressed: the standard tree-grammar background (unary trees, bottom-up observers, simple/monadic CFTGs, TAG) is stated briefly for specialist referees; the paper's own framing (fresh identity \(\mathbf 1_\sharp\), canonical lift, positive translation semigroup, recovery of \(U_1\), unary realization, adverb example for C) is kept. Four paragraphs merged into two.
+- §1.5: local groups (LG) are now defined before the Main Theorem, which uses them in C (previously defined only afterwards); set-driven operator glossed; "Reading the theorem" no longer repeats the \(s_1\)/\(s_2\) contrast of §1.3; "Why fibres matter" renamed "Proof ideas" and tightened; relation to the companion paper shortened. Main Theorem text unchanged.
+- About 18% fewer words in §§1.4–1.5 (1665 → 1370). Local builds: English 32 pages (unchanged), Japanese 31 → 30.
+- No theorem, label, citation key or display changed; references to §1.3 from §1.4 dropped (both editions). Japanese synchronized; `check_alignment.py` re-pinned and PASS. [Exact predecessor](archive/pre-intro-1-4-1-5-tighten-2026-12-10/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-10 (Introduction §§1.1–1.3 tightened)
 
 - §§1.1–1.3 rewritten for concision with the TCS #1 referees in mind (R1: terms glossed at first use, no repeated points; R2: why a fixed typing matters and what is new relative to Yoshinaka). About 12% fewer words (1209 → 1058); English one page shorter in a local build, Japanese unchanged in length.
 - Kept: Gold/Angluin, Harris, Clark–Eyraud, Yoshinaka, the *dog/dogs* agreement example, the negation typing \(s_1\), the doubling grammar, \(s_2\) and \(W_n\), the central question. Removed: the MCFG operation example, the repeated "why a typing helps" sentence, and the closing remark on window-and-group bounds (it is in "Reading the theorem").

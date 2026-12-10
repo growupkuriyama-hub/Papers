@@ -209,121 +209,101 @@ enlarging the vocabulary.
 
 \subsection{From words to trees}\label{sec:words-trees}
 
-The examples so far are about words, but our proofs, and our third
-result, are about trees. This subsection explains how one passes from
-words to trees. It follows the negation typing and the doubling
-grammar of the previous subsection step by step; the formal
-definitions are in Sections~\ref{sec:cftg} and~\ref{sec:unary-embedding}.
+The examples so far concern words, but our proofs, and result C,
+concern trees. We pass from words to trees along the running example;
+the formal definitions are in Sections~\ref{sec:cftg}
+and~\ref{sec:unary-embedding}.
 
-\paragraph{Words as unary trees.}
-Read every letter as a symbol with one child, and add a leaf \(\bot\)
-to end a word. The sentence \emph{the dog barks} becomes the tree
-\(\mathit{the}(\mathit{dog}(\mathit{barks}(\bot)))\), and the word
-\(ac\) over the alphabet of Section~\ref{sec:price} becomes \(a(c(\bot))\). A
-factor is now a tree with a hole. In the sentence \(uwv\) the factor
-\(w\) becomes the \emph{one-hole context} \(w(\Box)\), and its context
-\((u,v)\) becomes the part of the tree around the hole: the prefix
-\(u\) above it and the tree \(v(\bot)\) plugged into it.
+\paragraph{Words, typings and grammars as trees.}
+Read every letter as a symbol with one child and end each word with a
+leaf \(\bot\); thus \(ac\) becomes \(a(c(\bot))\). A factor \(w\) of a
+sentence \(uwv\) becomes the \emph{one-hole context} \(w(\Box)\), and
+its context \((u,v)\) becomes the surrounding tree: the prefix \(u\)
+above the hole and \(v(\bot)\) plugged into it. A \emph{finite tree
+observer} is a deterministic bottom-up finite tree automaton: every
+tree receives a value in a finite set \(A\), each leaf having a value
+and each symbol acting by an operation on \(A\). The typing \(s_1\)
+becomes the observer with values \(\mathbf{1}_{\sharp},1,\zeta\). The
+leaf has value \(\mathbf{1}_{\sharp}\), a fresh identity adjoined as
+the type of the empty word as in \cite{KuriyamaTCS1}, even though
+\(U_1\) already has the identity \(1\); the letter \(c\) sends every
+value to \(\zeta\); and \(a\), like \(b\) for \(s_2\), sends
+\(\mathbf{1}_{\sharp}\) to \(1\) and fixes \(1\) and \(\zeta\). Then
+\(w(\bot)\) has value \(s_1(w)\) for every nonempty word \(w\).
 
-\paragraph{Typings as observers.}
-A \emph{finite tree observer} computes, bottom up, a value in a finite
-set \(A\) for every tree. Each leaf has a value, and each symbol acts
-by an operation on \(A\); equivalently, an observer is a deterministic
-bottom-up finite tree automaton. The negation typing
-\(s_1:\{a,c\}^+\to U_1\) of Section~\ref{sec:price} becomes the observer with three
-values: \(\mathbf{1}_{\sharp}\) for the bare leaf \(\bot\), and \(1\) and
-\(\zeta\) as before. As in the companion paper \cite{KuriyamaTCS1} and in
-Section~\ref{sec:unary-embedding}, \(\mathbf{1}_{\sharp}\) is a fresh
-identity adjoined as the type of the empty word, even though \(U_1\)
-already has the identity \(1\). The leaf has value \(\mathbf{1}_{\sharp}\),
-the letter \(c\) sends every value to \(\zeta\), and the letter \(a\) sends
-\(\mathbf{1}_{\sharp}\) to \(1\) and keeps \(1\) and \(\zeta\). Then the value of
-\(w(\bot)\) is \(s_1(w)\) for every nonempty word \(w\). For \(s_2\) the
-second neutral letter \(b\) acts exactly as \(a\).
-
-A context has no value of its own, but the value of a filled context
-depends only on the value of what fills the hole. So a one-hole
+A context has no value of its own, but it induces a map: a one-hole
 context is typed by the map \(A\to A\) that it induces, and a context
-with \(j\) holes by a map \(A^j\to A\). Here \(c(\Box)\) induces the
-constant map to \(\zeta\), and \(a(\Box)\) induces the map described for
-the letter \(a\). This \emph{canonical lift} of the observer is the
-coarsest typing of contexts compatible with it
+with \(j\) holes by a map \(A^j\to A\). This \emph{canonical lift} is
+the coarsest typing of contexts compatible with the observer
 (Proposition~\ref{prop:lift-minimal}). The maps induced by nonempty
-one-hole contexts form a semigroup under composition, the
-\emph{positive translation semigroup} \(\mathsf S\) of the observer. In the
-example, \(w(\Box)\) induces the constant map to \(\zeta\) when \(w\)
-contains \(c\) and the map of \(a\) otherwise, so \(\mathsf S\cong U_1\): we
-recover the semigroup of the word typing. The same holds for every
-word typing (Section~\ref{sec:unary-embedding}).
+one-hole contexts form the \emph{positive translation semigroup}
+\(\mathsf S\) of the observer. For \(s_1\), \(w(\Box)\) induces the
+constant map to \(\zeta\) if \(w\) contains \(c\) and the map of \(a\)
+otherwise, so \(\mathsf S\cong U_1\); the semigroup of every word typing
+is recovered in this way (Section~\ref{sec:unary-embedding}).
 
-\paragraph{Grammars as tree grammars.}
-A nonterminal \(X\) of a context-free grammar now stands for the
-one-hole contexts \(w(\Box)\) with \(w\) derived from \(X\). We write
-\(X(x)\) with a parameter \(x\) for the hole, so a rule
-\(X\to YZ\) becomes \(X(x)\to Y(Z(x))\). The doubling grammar of
-Section~\ref{sec:price} becomes
+A nonterminal \(X\) of a context-free grammar now generates one-hole
+contexts. Writing \(X(x)\) with a parameter \(x\) for the hole, a rule
+\(X\to YZ\) becomes \(X(x)\to Y(Z(x))\), and the doubling grammar
+becomes
 \[
  S\to X_n(\bot),\qquad X_0(x)\to a(x),\qquad
  X_i(x)\to X_{i-1}(X_{i-1}(x))\mid c(x)\qquad(1\le i\le n).
 \]
-Grammars of this kind, in which nonterminals take parameters and each
-parameter is used exactly once on the right, are the \emph{simple}
-(linear and non-deleting) context-free tree grammars. A nonterminal
-with \(j\) parameters generates trees with \(j\) holes; with \(j=0\)
-throughout one obtains the regular tree grammars, and with \(j\le1\)
-the \emph{monadic} grammars. Under the translation above, the
+Grammars whose nonterminals take parameters, each used exactly once on
+the right, are the \emph{simple} (linear, non-deleting) context-free
+tree grammars; parameter bound \(0\) gives the regular tree grammars,
+and bound \(1\) the \emph{monadic} grammars. Under this translation the
 \(\sim_s\)-substitutable context-free languages correspond exactly to a
 class of monadic tree languages, with polynomial translations of
 grammars in both directions (Proposition~\ref{prop:unary-equivalence}).
-Results A and B below are therefore statements about context-free
-grammars, proved in this tree form.
+Results A and B are thus statements about context-free grammars,
+proved in tree form.
 
 \paragraph{Branching trees.}
-The same notions apply when symbols have several children, and this
-is where syntax lives. Context-free string grammars are too weak for
-some constructions, such as the cross-serial dependencies of Swiss
-German \cite{Shieber1985}, while monadic linear context-free tree
-grammars generate the same tree languages as tree adjoining grammars
+Syntax lives in branching trees. Context-free string grammars cannot
+describe constructions such as the cross-serial dependencies of Swiss
+German \cite{Shieber1985}, whereas monadic linear context-free tree
+grammars generate the tree languages of tree adjoining grammars
 \cite{KepserRogers2011}. In the monadic grammar
 \[
  S\to\mathit{s}\bigl(\mathit{np}(\mathit{John}),\,V(\mathit{v}(\mathit{sleeps}))\bigr),\qquad
  V(x)\to\mathit{vp}\bigl(\mathit{adv}(\mathit{often}),\,V(x)\bigr)\mid x,
 \]
-the nonterminal \(V\) generates, just as \(X_i\) generates words, the
-one-hole contexts obtained by stacking
-\(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\) any number of times:
-its recursive rule adjoins an adverb to a verb phrase. Let the observer record whether a tree contains the leaf
-\(\mathit{not}\). The context
-\(\mathit{vp}(\mathit{adv}(\mathit{not}),\Box)\) induces the constant
-map to the negative value, and
-\(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\) induces the
-identity, so again \(\mathsf S\cong U_1\): the adverb \emph{often} plays the
-role of \(a\), and \emph{not} the role of \(c\). Result C concerns such
-branching grammars. They are placed in Yoshinaka's many-sorted
-framework (Sections~\ref{sec:model} and~\ref{sec:cftg}), whose sorts
-are the numbers of holes.
+\(V\) generates, as \(X_i\) does, one-hole contexts: stacks of the
+adverb adjunction \(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\).
+If the observer records whether a tree contains the leaf
+\(\mathit{not}\), then \(\mathit{vp}(\mathit{adv}(\mathit{not}),\Box)\)
+induces the constant map to the negative value and
+\(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\) the identity, so
+again \(\mathsf S\cong U_1\), with \emph{often} as \(a\) and \emph{not}
+as \(c\). Result C concerns such branching grammars, placed in
+Yoshinaka's many-sorted framework with the number of holes as the sort
+(Sections~\ref{sec:model} and~\ref{sec:cftg}).
 
 \subsection{Main results}
 
 An idempotent \(e\) of a finite semigroup \(\mathsf S\) is \emph{bad} if
-\(e\mathsf Se\) is not a group. For an onto morphism \(s:\Sigma^+\to \mathsf S\), its
-positive fibre at \(e\) is the set of nonempty words naming \(e\).
-Commutativity of that fibre means \(xy=yx\) as literal words for all
-\(x,y\) in it. Equivalently, all its words are powers of one primitive
-word \cite[Prop.~1.3.2]{Lothaire1983}. Write \textup{(F)} for this
-condition at every bad idempotent. In the running example, \(1\) is a
-bad idempotent of \(U_1\). Its fibre is \(a^+\) for \(s_1\),
-which is commutative, and \(\{a,b\}^+\) for \(s_2\), which is
-not.
+the local monoid \(e\mathsf Se\) is not a group, and \(\mathsf S\) is a
+\emph{local group}, \(\mathsf S\in\LG\), if it has no bad idempotent.
+For an onto morphism \(s:\Sigma^+\to \mathsf S\), the \emph{positive
+fibre} at \(e\) is the set of nonempty words of type \(e\). It is
+\emph{commutative} if \(xy=yx\) as words for all \(x,y\) in it,
+equivalently if all its words are powers of one primitive word
+\cite[Prop.~1.3.2]{Lothaire1983}. Write \textup{(F)} for commutativity
+of the positive fibre at every bad idempotent. In the running example
+\(1\) is a bad idempotent of \(U_1\), with fibre \(a^+\) for \(s_1\)
+(commutative) and \(\{a,b\}^+\) for \(s_2\) (not).
 
 A typing has \emph{polynomial evidence} if some set-driven operator
-having a characteristic sample for every language of the class, and
-some learner that TxtEx-identifies the class, admit for every target
-a characteristic sample and a semantic locking sequence of total
+(one whose output depends only on the set of data) having a
+characteristic sample for every language of the class, and some
+learner that TxtEx-identifies the class, admit for every target a
+characteristic sample and a semantic locking sequence of total
 expanded size polynomial in the presentation size \(\|G\|\) and the
 ordinary thickness \(\tau_G\) (Definition~\ref{def:poly-evidence}).
-Our lower bounds hold against every such operator and every such
-learner, not only against the reconstruction used for the upper bounds.
+Our lower bounds hold against every such operator and learner, not
+only against the reconstruction used for the upper bounds.
 
 \begin{maintheorem}
 \leavevmode
@@ -352,71 +332,60 @@ lower bound (Theorem~\ref{thm:extension}).
 \end{maintheorem}
 
 \paragraph{Reading the theorem.}
-A finite semigroup is a \emph{local group}, \(\mathsf S\in\LG\), if it has no
-bad idempotent. Then \textup{(F)} holds vacuously, so every typing
-into a local group has polynomial evidence. Local groups include all
-finite groups, such as typings by parity or by counting modulo \(m\),
-and all locally trivial semigroups, such as the window typings behind
-\((k,l)\)-substitutability; they include the window-and-group typings
-of the companion paper.
+Every typing into a local group satisfies \textup{(F)} vacuously and
+has polynomial evidence. Local groups include the finite groups, such
+as parity or counting modulo \(m\), and the locally trivial
+semigroups, such as the window typings behind
+\((k,l)\)-substitutability; hence they include the window-and-group
+typings of the companion paper. Outside \(\LG\) the semigroup alone
+does not decide, as \(s_1\) and \(s_2\) show. A natural vocabulary has
+many neutral words, so a presence feature such as \emph{contains a
+negation} has exponential worst-case evidence, whereas recording the
+parity of the number of markers is a group typing with polynomial
+evidence over every alphabet.
 
-Outside \(\LG\), the semigroup alone does not decide, and the running
-example is the general picture: \(s_1\), with the single neutral
-letter \(a\), has polynomial evidence, and \(s_2\), with the two neutral
-letters \(a,b\), has exponential evidence. In a natural vocabulary the neutral type has many words,
-so a presence feature such as \emph{contains a negation} carries an
-exponential worst-case evidence cost. A typing that records instead
-the parity of the number of markers is a group typing, and it has
-polynomial evidence over every alphabet.
+Result C makes the local groups the right boundary once the vocabulary
+may grow. An \emph{alias} is a new terminal interpreted as an existing
+expression, a synonym for the observer, such as \emph{usually} read
+exactly as \emph{often}. Aliases leave \(\mathsf S\) unchanged but can give
+a bad idempotent two noncommuting names, as \(b\) joined \(a\);
+polynomial evidence that survives all such extensions holds exactly
+for local groups.
 
-Result C explains why the local groups are the right boundary once
-the vocabulary may grow. An \emph{alias} is a new terminal symbol
-interpreted as an existing expression, that is, a synonym from the
-observer's point of view, such as a word \emph{usually} read exactly as
-\emph{often} in the tree example. Aliases do not change \(\mathsf S\), but
-they can give a bad idempotent two new noncommuting names, just as
-\(b\) joined \(a\) in the running example. Polynomial evidence
-that survives every such lexical extension holds exactly for local
-groups.
-
-\paragraph{Why fibres matter.}
-For A, two noncommuting names \(X,Y\) of a bad idempotent give two
-distinct neutral blocks \(X^hY\) and \(YX^h\). These act as bits of a
-code that writes the doubling family over the fixed alphabet. The code
-stays synchronized when factors are cut inside a codeword, which is
-the main difficulty; comma-free codes \cite{Golomb1958} are a classical
-comparison. For B, with commutative fibres every name of a bad
-idempotent is a power of one primitive word. Long powers must then be shortened
-without changing their distribution. When the minimal ideal is not a
-rectangular group, a single replacement in a gap between anchors can
-change the type, although two such changes may cancel
-(Appendix~\ref{app:worked}). The many-sentinel lemma
+\paragraph{Proof ideas.}
+For A, two noncommuting names \(X,Y\) of a bad idempotent give
+distinct neutral blocks \(X^hY\) and \(YX^h\), which serve as bits of a
+code writing the doubling family over the fixed alphabet. The main
+difficulty is to keep the code synchronized when factors are cut
+inside a codeword; comma-free codes \cite{Golomb1958} are a classical
+comparison. For B, every name of a bad idempotent is a power of one
+primitive word, and long powers must be shortened without changing
+their distribution. When the minimal ideal is not a rectangular group,
+one replacement in a gap between anchors may change the type, although
+two may cancel (Appendix~\ref{app:worked}). The many-sentinel lemma
 (Lemma~\ref{lem:fibre-sentinels}) therefore installs identical
-idempotent sentinels inside the minimal ideal and shortens only a
-consecutive interval of gaps whose changes cancel in the local group
-at the sentinel; pigeonhole on prefix products finds one. The
-resulting short words serve as superincreasing codes at many scales,
-and a grammar interchange argument shows that only logarithmically
-many scales can be available, which forces a polynomial period.
-Simon's factorization forests reduce every outside type to these pure
-powers, and alternating anchors finish inside the minimal ideal
-(Section~\ref{sec:minimum}). No step uses a group-coordinate
-morphism on the whole semigroup. For C, the cancellation of
-simultaneous changes in local groups bounds typed thickness
-(Theorem~\ref{thm:dichotomy}), while aliases reproduce the obstruction
-of A on any non-local-group observer.
+idempotent sentinels in the minimal ideal and shortens a consecutive
+interval of gaps whose changes cancel in the local group at the
+sentinel, found by pigeonhole on prefix products. The short words act
+as superincreasing codes at many scales, and a grammar interchange
+argument shows that only logarithmically many scales are available,
+which forces a polynomial period. Simon's factorization forests reduce
+every type outside the minimal ideal to such pure powers, and
+alternating anchors finish inside it (Section~\ref{sec:minimum}); no
+group-coordinate morphism on the whole semigroup is used. For C,
+simultaneous changes cancel in local groups, which bounds typed
+thickness (Theorem~\ref{thm:dichotomy}), while aliases reproduce the
+obstruction of A on every non-local-group observer.
 
 \paragraph{Relation to the companion paper.}
-The first paper \cite{KuriyamaTCS1} treats distributional learning of
-context-free strings under a fixed finite-semigroup typing; it supplies
-the logical doubling family and the argument comparing targets that
-differ by one word. A semigroup-level boundary, even an exact
-local-group classification at that level, does not decide which
-particular typings of a non-local-group semigroup have polynomial
-evidence. The fixed-alphabet synchronization construction and the
-shortening of periodic distribution representatives supply this finer
+The companion paper \cite{KuriyamaTCS1} supplies the doubling family
+and the argument comparing targets that differ by one word. A
+semigroup-level boundary, even an exact local-group classification,
+cannot decide which typings of a non-local-group semigroup have
+polynomial evidence; the fixed-alphabet synchronization and the
+shortening of periodic distribution representatives give this finer
 classification for all fixed finite word typings.
-Section~\ref{sec:unary-embedding} establishes the exact unary
+Section~\ref{sec:unary-embedding} establishes an exact unary
 realization, not an identification of the two reconstruction
 operators.
 
