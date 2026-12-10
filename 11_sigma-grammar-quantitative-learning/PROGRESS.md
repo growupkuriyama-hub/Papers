@@ -1,6 +1,12 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-10 (typings written \(s\) throughout)
+## Current TCS manuscript · 2026-12-10 ("Branching trees" stated by definition)
+
+- §1.4 "Branching trees" replaced by a definition: result C concerns trees over an arbitrary ranked alphabet (symbols with two or more children), where a node's value can depend on several subtrees and a one-hole context can carry fixed side subtrees; placed in Yoshinaka's framework with holes as sorts. Removed the adverb-adjunction example (its fixed sibling made the context act like a single letter and its derivations were a chain, so it did not illustrate what is new in C), the Swiss German sentence and the TAG sentence; Shieber 1985 and Kepser–Rogers 2011 removed from the bibliography.
+- §1.4 now notes that "monadic" refers to the number of holes, not to the number of children of a symbol. §1.5: the alias example *usually/often* removed ("as \(b\) joined \(a\)" remains).
+- Local builds: English 32, Japanese 31 pages. No theorem, label or reference changed. Japanese synchronized; `check_alignment.py` re-pinned and PASS (26 bibliography entries). [Exact predecessor](archive/pre-branching-trees-2026-12-10/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-10 (typings written \(s\) throughout)
 
 - Every typing is now \(s\), as in TCS #1: signature typings and tree observers (\(s\), \(s'\), canonical lift \(\hat s\)), \(s\)-substitutable, \(\mathcal C_s\), \(\tau^{\mathrm{typ}}_s\), \(\tau^{\mathrm{rep}}_s\), \(G^s,n_s,R^s\), \(\mu(G,s)\), \(\mathsf{Rec}_s\). In Example 2.1 the extended typing is still written \(s_1\).
 - To avoid clashes: the unary observer of a word typing \(s\) (was \(h_s\)) is \(s_\bot\), with lift \(\widehat{s_\bot}\); Theorem 7.1 and §5 name the tree operator \(\mathsf{Rec}_{\widehat{s_\bot}}\), distinct from the word operator \(\mathsf{Rec}_s\) of TCS #1; Main Theorem B says "applies the tree reconstruction and its text learner to the unary realization". Other letters formerly written \(h\): the exponent in \(X^\ell Y\) (§1.5, §6, Appendix A), the subgroup order \(\theta\) (§7), the Rees group element \(g'\) (§7.3). The tree label \(\mathit{s}\) in the adverb example is now \(\mathit{sent}\).
