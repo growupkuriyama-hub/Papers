@@ -486,15 +486,39 @@ Section~\ref{sec:minimum}. Section~\ref{sec:extension} proves C, and
 Appendix~\ref{app:worked} contains worked checks.
 
 \section{Typed thickness and shortening}\label{sec:model}
-This section sets up the general framework in which all our results
-are proved, and gives its main quantitative tool. Objects of several
-sorts are combined by operations, a grammar generates objects, and a
-typing evaluates them in a finite algebra. The quantity to control is
-the typed thickness, the size of a shortest object of each
-nonterminal and type. The shortening theorem of this section bounds
-it by a cancellation number that depends only on the type algebra.
+Return to the doubling grammar of Section~\ref{sec:words-trees}. Its
+nonterminals \(X_i\) stand for one-hole contexts \(w(\Box)\), while the
+start symbol \(S\) stands for trees \(w(\bot)\): the grammar handles two
+kinds of objects. Its rules combine them in only three ways. They take
+a one-letter context \(a(\Box)\) or \(c(\Box)\), they compose two
+contexts, \(\mathrm{comp}(C,D)=C[D]\), and they plug the leaf into a
+context, \(\mathrm{plug}(C)=C[\bot]\). In this notation the grammar is
+\[
+ S\leftarrow\mathrm{plug}(X_n),\qquad X_0\leftarrow a(\Box),\qquad
+ X_i\leftarrow\mathrm{comp}(X_{i-1},X_{i-1})\mid c(\Box)\qquad(1\le i\le n).
+\]
+The typing into \(U_1\) respects this structure. A tree has one of the
+three values \(\mathbf{1}_{\sharp},1,\zeta\), and a context has the map
+that it induces on these values; composition of contexts is
+composition of maps, and plugging is evaluation at
+\(\mathbf{1}_{\sharp}\). The type of a derived object is therefore
+computed from the types of its parts, rule by rule.
 
-A \emph{signature} $\mathcal F$ has finitely many sorts $o$, object sets
+The same pattern recurs throughout the paper. Words under
+concatenation form one kind of object. The simple context-free tree
+grammars use one kind for each number of holes, and multiple
+context-free grammars combine tuples of words, for instance by
+\((u_1,u_2),(v_1,v_2)\mapsto(u_1v_1,u_2v_2)\). Yoshinaka's many-sorted
+signatures \cite{Yoshinaka2015} capture all of these at once: objects
+come in finitely many sorts, operations combine them, grammars
+generate objects by rules, and a typing maps objects
+homomorphically to a finite algebra. We work at this level because
+the main tool of this section does not depend on the kind of object.
+It bounds the \emph{typed thickness}, the size of a shortest object of
+each nonterminal and type, by a cancellation number that depends only
+on the type algebra.
+
+Formally, a \emph{signature} $\mathcal F$ has finitely many sorts $o$, object sets
 $\Obj_o$ (disjoint by sort tagging), observed sort $o_*$, and
 operation symbols $F$, each with a total
 computable map $f:\Obj_{o_1}\times\cdots\times\Obj_{o_j}\to\Obj_{o_0}$.
@@ -532,6 +556,18 @@ Here $\tau_G\le\tau^{\mathrm{typ}}$ and $\mu\le |N|\max_o |B_o|$. If $h'$ refine
 by a sortwise projection, each old fibre is a union of new ones,
 so $\tau^{\mathrm{typ}}_{h}(G)\le\tau^{\mathrm{typ}}_{h'}(G)$.
 
+\begin{example}[The opening example]\label{ex:two-sorts}
+The signature of the opening example has sort \(0\), observed,
+consisting of the trees \(w(\bot)\), and sort \(1\) consisting of the
+one-hole contexts \(w(\Box)\), including the hole alone. The constants
+\(a(\Box)\) and \(c(\Box)\) and the operation \(\mathrm{plug}\) cost
+one and \(\mathrm{comp}\) costs zero, so the size is the number of
+nodes and is additive. The nonterminals \(X_0,\dots,X_n\) have sort
+\(1\) and \(S\) has sort \(0\). The typing into \(U_1\) is a typing of
+this signature. Ordinary thickness is one and typed thickness is
+\(2^n\).
+\end{example}
+
 \begin{example}[Words and ground trees]\label{ex:signatures}
 Nonempty words over a finite alphabet form a signature with one sort:
 the letters are nullary operations, and for each $j\ge2$ the
@@ -539,9 +575,7 @@ concatenation of $j$ words is a $j$-ary operation. Length is an
 additive size. A context-free grammar whose rules have the forms
 $X\to a$ and $X\to Y_1\cdots Y_j$ with $j\ge2$ is a grammar over this
 signature, and a typing $s:\Sigma^+\to\mathsf S$ as in the introduction
-is a typing of it. For the doubling grammar of Section~\ref{sec:price}
-and the typing into $U_1$, ordinary thickness is one and typed
-thickness is $2^n$.
+is a typing of it.
 
 For a finite ranked alphabet $\Gamma$ with a nullary symbol, the
 ground trees $T_\Gamma$ form a signature with one sort whose
@@ -550,35 +584,6 @@ additive size. Its grammars are the regular tree grammars. A typing
 of it is the evaluation $h:T_\Gamma\to A$ of a finite $\Gamma$-algebra,
 which we call a \emph{finite tree observer}.
 \end{example}
-
-\begin{example}[Two sorts: trees and one-hole contexts]\label{ex:two-sorts}
-Several sorts are needed as soon as a grammar manipulates objects
-with holes, as the grammars of Section~\ref{sec:words-trees} do. Read the
-letters \(a,c\) as unary symbols and add a leaf \(\bot\). Sort \(0\)
-consists of the trees \(w(\bot)\) and is observed; sort \(1\)
-consists of the one-hole contexts \(w(\Box)\), including the hole
-alone. The operations are the constants \(a(\Box)\) and \(c(\Box)\)
-of sort \(1\), the composition \(\mathrm{comp}(C,D)=C[D]\) of profile
-\(1\times1\to1\), and the plug \(\mathrm{plug}(C)=C[\bot]\) of profile
-\(1\to0\); the size is the number of nodes, so \(a(\Box)\),
-\(c(\Box)\) and \(\mathrm{plug}\) cost one and \(\mathrm{comp}\)
-costs zero. The doubling grammar of Section~\ref{sec:price}, in the
-form of Section~\ref{sec:words-trees}, is the grammar
-\[
- S\leftarrow\mathrm{plug}(X_n),\qquad X_0\leftarrow a(\Box),\qquad
- X_i\leftarrow\mathrm{comp}(X_{i-1},X_{i-1})\mid c(\Box)\qquad(1\le i\le n)
-\]
-with \(X_0,\dots,X_n\) of sort \(1\) and \(S\) of sort \(0\). The
-typing into \(U_1\) becomes a typing of this signature: sort \(0\)
-takes the three values \(\mathbf{1}_{\sharp},1,\zeta\), sort \(1\)
-takes the maps that contexts induce on these values, \(\mathrm{comp}\)
-acts as composition of maps and \(\mathrm{plug}\) as evaluation at
-\(\mathbf{1}_{\sharp}\). Allowing more holes and symbols with several
-children gives the simple context-free tree grammars; taking tuples
-of words as objects gives the multiple context-free grammars
-\cite{Yoshinaka2015}.
-\end{example}
-
 \begin{definition}[Positive-base cancellation]\label{def:cancellation}
 A linear polynomial of the type algebra is a term of its operations
 and constants in which each listed variable occurs exactly once.
@@ -658,7 +663,7 @@ $a$, and the alternative $\zeta$, the type of $c$. Switching any
 nonempty set of variables turns the value $1$ into $\zeta$, so the
 configuration is fully sensitive for every $k$ and $\kappa_+=\infty$;
 Theorem~\ref{thm:shorten} does not apply, and typed thickness is
-indeed exponential (Example~\ref{ex:signatures}). For the typing into
+indeed exponential (Example~\ref{ex:two-sorts}). For the typing into
 $\mathbb Z/2\mathbb Z$ that records the parity of the number of
 occurrences of $c$, two switches that change the value cancel, so no
 configuration with two or more variables is fully sensitive and
