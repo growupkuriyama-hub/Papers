@@ -139,7 +139,7 @@ context-free languages and a fixed typing \(s\). Qualitative learning
 there follows from Yoshinaka's general framework. The new question is
 quantitative, and it is the subject of the present paper.
 
-\subsection{The price of a typing}
+\subsection{The price of a typing}\label{sec:price}
 
 A typing makes more languages learnable, but it can make them
 expensive to learn. Two expressions may be merged only if they have
@@ -196,49 +196,97 @@ paper answers this question exactly for every fixed word typing, and
 determines the boundary that is stable under enlarging the
 vocabulary, for tree grammars as well.
 
-\subsection{Words, trees and observers}
+\subsection{From words to trees}
 
-Syntactic structure is tree-shaped, and context-free string grammars
-are too weak for some constructions, such as the cross-serial
-dependencies of Swiss German \cite{Shieber1985}. We therefore work with
-\emph{simple} (linear and non-deleting) context-free tree grammars,
-placed in Yoshinaka's many-sorted framework (Sections~\ref{sec:model}
-and~\ref{sec:cftg}). A nonterminal of parameter rank \(j\) generates
-trees with \(j\) holes. Rank zero gives the regular tree grammars.
-Rank at most one, the \emph{monadic} case, is closely tied to
-linguistics: monadic linear context-free tree grammars generate the
-same tree languages as tree adjoining grammars \cite{KepserRogers2011}.
-In the monadic grammar
+The examples so far are about words, but our proofs, and our third
+result, are about trees. This subsection explains how one passes from
+words to trees. It follows the negation typing and the doubling
+grammar of the previous subsection step by step; the formal
+definitions are in Sections~\ref{sec:cftg} and~\ref{sec:unary-embedding}.
+
+\paragraph{Words as unary trees.}
+Read every letter as a symbol with one child, and add a leaf \(\bot\)
+to end a word. The sentence \emph{the dog barks} becomes the tree
+\(\mathit{the}(\mathit{dog}(\mathit{barks}(\bot)))\), and the word
+\(ac\) over the alphabet of Section~\ref{sec:price} becomes \(a(c(\bot))\). A
+factor is now a tree with a hole. In the sentence \(puq\) the factor
+\(u\) becomes the \emph{one-hole context} \(u(\Box)\), and its context
+\((p,q)\) becomes the part of the tree around the hole: the prefix
+\(p\) above it and the tree \(q(\bot)\) plugged into it.
+
+\paragraph{Typings as observers.}
+A \emph{finite tree observer} computes, bottom up, a value in a finite
+set \(A\) for every tree. Each leaf has a value, and each symbol acts
+by an operation on \(A\); equivalently, an observer is a deterministic
+bottom-up finite tree automaton. The negation typing
+\(s:\{a,c\}^+\to U_1\) of Section~\ref{sec:price} becomes the observer with three
+values: \(\varnothing\) for the bare leaf \(\bot\), and \(1\) and
+\(0\) as before. The leaf has value \(\varnothing\), the letter \(c\)
+sends every value to \(0\), and the letter \(a\) sends \(\varnothing\)
+to \(1\) and keeps \(1\) and \(0\). Then the value of \(w(\bot)\) is
+\(s(w)\) for every nonempty word \(w\).
+
+A context has no value of its own, but the value of a filled context
+depends only on the value of what fills the hole. So a one-hole
+context is typed by the map \(A\to A\) that it induces, and a context
+with \(j\) holes by a map \(A^j\to A\). Here \(c(\Box)\) induces the
+constant map to \(0\), and \(a(\Box)\) induces the map described for
+the letter \(a\). This \emph{canonical lift} of the observer is the
+coarsest typing of contexts compatible with it
+(Proposition~\ref{prop:lift-minimal}). The maps induced by nonempty
+one-hole contexts form a semigroup under composition, the
+\emph{positive translation semigroup} \(S\) of the observer. In the
+example, \(u(\Box)\) induces the constant map to \(0\) when \(u\)
+contains \(c\) and the map of \(a\) otherwise, so \(S\cong U_1\): we
+recover the semigroup of the word typing. The same holds for every
+word typing (Section~\ref{sec:unary-embedding}).
+
+\paragraph{Grammars as tree grammars.}
+A nonterminal \(X\) of a context-free grammar now stands for the
+one-hole contexts \(u(\Box)\) with \(u\) derived from \(X\). We write
+\(X(x)\) with a parameter \(x\) for the hole, so a rule
+\(X\to YZ\) becomes \(X(x)\to Y(Z(x))\). The doubling grammar of
+Section~\ref{sec:price} becomes
 \[
- S\to\mathit{s}\bigl(\mathit{np}(\mathit{John}),\,V(\mathit{v}(\mathit{sleeps}))\bigr),\qquad
+ Z\to X_n(\bot),\qquad X_0(x)\to a(x),\qquad
+ X_i(x)\to X_{i-1}(X_{i-1}(x))\mid c(x)\qquad(1\le i\le n).
+\]
+Grammars of this kind, in which nonterminals take parameters and each
+parameter is used exactly once on the right, are the \emph{simple}
+(linear and non-deleting) context-free tree grammars. A nonterminal
+with \(j\) parameters generates trees with \(j\) holes; with \(j=0\)
+throughout one obtains the regular tree grammars, and with \(j\le1\)
+the \emph{monadic} grammars. Under the translation above, the
+\(s\)-substitutable context-free languages correspond exactly to a
+class of monadic tree languages, with polynomial translations of
+grammars in both directions (Proposition~\ref{prop:unary-equivalence}).
+Results A and B below are therefore statements about context-free
+grammars, proved in this tree form.
+
+\paragraph{Branching trees.}
+The same notions apply when symbols have several children, and this
+is where syntax lives. Context-free string grammars are too weak for
+some constructions, such as the cross-serial dependencies of Swiss
+German \cite{Shieber1985}, while monadic linear context-free tree
+grammars generate the same tree languages as tree adjoining grammars
+\cite{KepserRogers2011}. In the monadic grammar
+\[
+ Z\to\mathit{s}\bigl(\mathit{np}(\mathit{John}),\,V(\mathit{v}(\mathit{sleeps}))\bigr),\qquad
  V(x)\to\mathit{vp}\bigl(\mathit{adv}(\mathit{often}),\,V(x)\bigr)\mid x,
 \]
-the nonterminal \(V\) generates one-hole contexts, and its recursive
-rule adjoins an adverb to a verb phrase any number of times.
-
-A typing of trees is a \emph{finite tree observer}: the evaluation
-\(h:T_\Gamma\to A\) of a finite algebra, or equivalently a
-deterministic bottom-up tree automaton. A context with \(j\) holes is
-typed by the map \(A^j\to A\) that it induces; this canonical lift is
-the coarsest typing of contexts compatible with \(h\)
-(Proposition~\ref{prop:lift-minimal}). For example, let \(h\) record in
-two states whether a tree contains the leaf \(\mathit{not}\). Then the
-context \(\mathit{vp}(\mathit{adv}(\mathit{not}),\Box)\) induces the
-constant map to the negative state, and
+the nonterminal \(V\) generates, just as \(X_i\) generates words, the
+one-hole contexts obtained by stacking
+\(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\) any number of times:
+its recursive rule adjoins an adverb to a verb phrase. Let the observer record whether a tree contains the leaf
+\(\mathit{not}\). The context
+\(\mathit{vp}(\mathit{adv}(\mathit{not}),\Box)\) induces the constant
+map to the negative value, and
 \(\mathit{vp}(\mathit{adv}(\mathit{often}),\Box)\) induces the
-identity. The maps induced by nonempty one-hole contexts form the
-\emph{positive translation semigroup} \(S\) of \(h\), the tree
-analogue of the image of a word typing; here \(S\cong U_1\).
-
-Words become unary trees: \emph{the dog barks} is read as
-\(\mathit{the}(\mathit{dog}(\mathit{barks}(\bot)))\), and a word typing
-\(s\) becomes a unary observer (Section~\ref{sec:unary-embedding}).
-Under this realization the \(s\)-substitutable context-free languages
-correspond exactly to a class of monadic tree languages, with
-polynomial translations of presentations in both directions
-(Proposition~\ref{prop:unary-equivalence}). Results A and B below are
-therefore statements about context-free grammars, proved with tree
-machinery; result C concerns branching tree grammars.
+identity, so again \(S\cong U_1\): the adverb \emph{often} plays the
+role of \(a\), and \emph{not} the role of \(c\). Result C concerns such
+branching grammars. They are placed in Yoshinaka's many-sorted
+framework (Sections~\ref{sec:model} and~\ref{sec:cftg}), whose sorts
+are the numbers of holes.
 
 \subsection{Main results}
 
