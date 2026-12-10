@@ -1,4 +1,4 @@
-# Paper 11: Positive Evidence under Fixed Finite Typings: Local Groups and Commutative Fibres
+# Paper 11: The Size of Positive Evidence in Typed Distributional Learning: Local Groups and Commutative Fibres
 
 Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
