@@ -1,6 +1,12 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-10 (Examples 2.1–2.2 written out)
+## Current TCS manuscript · 2026-12-10 (typings written \(s\) throughout)
+
+- Every typing is now \(s\), as in TCS #1: signature typings and tree observers (\(s\), \(s'\), canonical lift \(\hat s\)), \(s\)-substitutable, \(\mathcal C_s\), \(\tau^{\mathrm{typ}}_s\), \(\tau^{\mathrm{rep}}_s\), \(G^s,n_s,R^s\), \(\mu(G,s)\), \(\mathsf{Rec}_s\). In Example 2.1 the extended typing is still written \(s_1\).
+- To avoid clashes: the unary observer of a word typing \(s\) (was \(h_s\)) is \(s_\bot\), with lift \(\widehat{s_\bot}\); Theorem 7.1 and §5 name the tree operator \(\mathsf{Rec}_{\widehat{s_\bot}}\), distinct from the word operator \(\mathsf{Rec}_s\) of TCS #1; Main Theorem B says "applies the tree reconstruction and its text learner to the unary realization". Other letters formerly written \(h\): the exponent in \(X^\ell Y\) (§1.5, §6, Appendix A), the subgroup order \(\theta\) (§7), the Rees group element \(g'\) (§7.3). The tree label \(\mathit{s}\) in the adverb example is now \(\mathit{sent}\).
+- Notation only; no statement or proof changed. English 33 / Japanese 31 pages locally. Japanese synchronized; `check_alignment.py` re-pinned (main and split sources) and PASS. [Predecessor commit](archive/pre-notation-s-2026-12-10/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-10 (Examples 2.1–2.2 written out)
 
 - Example 2.1 (the opening example as a two-sorted signature) now spells out the objects of each sort (including the bare leaf and the hole), the four operation symbols with their profiles, why the node count is additive with costs 1/1/0/1, the typing on both sorts (identity, the map \(\alpha\) of \(a\), the constant map; comp as composition, plug as evaluation at \(\mathbf 1_\sharp\)) and the copy of \(U_1\).
 - **Correction:** in this tree version the ordinary thickness is 2 (\(S\) yields \(c(\bot)\)) and the typed thickness is \(2^n+1\) (\(S\) with type 1 yields \(a^{2^n}(\bot)\)); the previous text said one and \(2^n\), which are the values of the word grammar of §1.3. Checked by brute force for \(n\le5\). Example 2.2 now records the word values and the one-node difference.
