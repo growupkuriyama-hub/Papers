@@ -72,126 +72,118 @@ finite semigroups; local groups
 \subsection{Learning from distributions}
 
 Can a grammar be learned from example sentences alone? In Gold's
-model of identification in the limit \cite{Gold1967}, a learner reads
-an enumeration of the sentences of a target language and must
-eventually settle on a correct grammar. Gold also explicitly discussed
-its implications for first-language acquisition (Section~4): children
-hear grammatical sentences but are rarely told which strings are
-ungrammatical.\footnote{Gold's original motivation was artificial
-intelligence \cite[p.~447]{Gold1967}.} Gold
-showed that no learner identifies all regular languages in this way,
-and Angluin characterized the indexed families that can be identified
-\cite{Angluin1980}. Learning from positive data is therefore always
-learning of a restricted class, and the question is which restriction
-is natural.
+model of identification in the limit, a learner reads an enumeration
+of the sentences of a target language and must eventually settle on a
+correct grammar. Gold discussed the bearing of the model on
+first-language acquisition, where children are rarely told which
+strings are ungrammatical \cite[Section~4]{Gold1967}.\footnote{Gold's
+original motivation was artificial intelligence
+\cite[p.~447]{Gold1967}.} He showed that no learner identifies all
+regular languages in this way, and Angluin characterized the indexed
+families that can be identified \cite{Angluin1980}. Learning from
+positive data is therefore learning of a restricted class, and the
+question is which restriction is natural.
 
-Distributional learning restricts the class by an idea that Harris
-formulated for structural linguistics: expressions that occur in the
-same environments belong to the same category \cite[\S~3.4, p.~159]{Harris1954}. For a language \(L\) and a
+Distributional learning restricts the class by Harris's principle that
+expressions occurring in the same environments belong to the same
+category \cite[\S~3.4, p.~159]{Harris1954}. For a language \(L\) and a
 string \(x\), let \(\Dist_L(x)\) be the set of contexts \((u,v)\) with
 \(uxv\in L\). Clark and Eyraud call \(L\) \emph{substitutable} if two
-nonempty strings sharing one context share all contexts, and they
-proved that substitutable context-free languages are polynomially
-identifiable in the limit: a learner may merge any two substrings
-seen in a common context \cite{ClarkEyraud2007}. Yoshinaka relaxed the
-condition to \((k,l)\)-substitutability, which compares only
-substrings framed by the same \(k\) letters on the left and \(l\)
-letters on the right \cite{Yoshinaka2008}, and recast distributional learning for general
-many-sorted signatures \cite{Yoshinaka2015}. There the objects of a
-grammar may be of several sorts, such as words, pairs of words, or
-trees with holes, and rules combine them by fixed operations; a
-multiple context-free grammar, for instance, combines pairs of words
-by operations such as \((u_1,u_2),(v_1,v_2)\mapsto(u_1v_1,u_2v_2)\).
-Words, tuples of words and trees are thus treated uniformly. Kasprzik and Yoshinaka treated simple
-context-free tree grammars in this way \cite{KasprzikYoshinaka2011}.
+nonempty strings sharing one context share all contexts. Substitutable
+context-free languages are polynomially identifiable in the limit,
+since a learner may merge any two substrings seen in a common context
+\cite{ClarkEyraud2007}. Yoshinaka relaxed the condition to
+\((k,l)\)-substitutability, which compares only substrings framed by
+the same \(k\) letters on the left and \(l\) letters on the right
+\cite{Yoshinaka2008}, and recast distributional learning for
+many-sorted signatures, in which words, tuples of words and trees with
+holes are combined uniformly by fixed operations \cite{Yoshinaka2015};
+Kasprzik and Yoshinaka treated simple context-free tree grammars in
+this way \cite{KasprzikYoshinaka2011}.
 
-For natural language, plain substitutability is too strong. Suppose
-that a language contains the sentences
+For natural language, plain substitutability is too strong. In a
+language containing
 \begin{center}
 \emph{I saw the dog},\quad \emph{I saw the dogs},\quad
-\emph{the dog barks},\quad \emph{the dogs bark}.
+\emph{the dog barks},\quad \emph{the dogs bark},
 \end{center}
-The words \emph{dog} and \emph{dogs} share the context
-\((\textit{I saw the},\lambda)\). If the language were
-substitutable, they would share every context, and \emph{the dogs
-barks} would be a sentence. Merging \emph{dog} with \emph{dogs} is
+the words \emph{dog} and \emph{dogs} share the context
+\((\textit{I saw the},\lambda)\). Substitutability would make them
+share every context, and \emph{the dogs barks} would be a sentence:
 exactly the overgeneralization that agreement forbids.
 
 \subsection{Typing the comparisons}
 
-A natural remedy is to compare only expressions that agree in some
-finite respect fixed in advance. A \emph{typing} is a morphism
-\(s:\Sigma^+\to \mathsf S\) onto a finite semigroup; equivalently, \(s(u)\) is
-the transformation by which a fixed finite automaton reads \(u\). A
-language is \emph{\(\sim_s\)-substitutable}, where \(\sim_s\) is the
-kernel of \(s\), if nonempty words of the same
-type that share one context share all contexts \cite{KuriyamaTCS1}. A
-typing computed by a small automaton that records grammatical number
-assigns \emph{dog} and \emph{dogs} different types, so they are never
-compared, while \emph{dog} and \emph{cat} still receive the same type
-and can be identified. The typing thus plays the role of finite prior
-knowledge of morphosyntactic features: the learner does not discover
-it, but uses it to decide which comparisons are licensed. The trivial
-typing gives Clark and Eyraud's condition, and typings by fixed
-windows of first and last letters capture the locality behind
-Yoshinaka's; at the other extreme,
-every regular language is substitutable for its own syntactic
-morphism. A typing is therefore an explicit, adjustable bias between
-no prior knowledge and complete knowledge of a regular language.
+The remedy is to compare only expressions that agree in some finite
+respect fixed in advance. A \emph{typing} is a morphism
+\(s:\Sigma^+\to \mathsf S\) onto a finite semigroup; equivalently,
+\(s(u)\) is the transformation by which a fixed finite automaton reads
+\(u\). A language is \emph{\(\sim_s\)-substitutable}, where \(\sim_s\)
+is the kernel of \(s\), if nonempty words of the same type that share
+one context share all contexts \cite{KuriyamaTCS1}. A typing that
+records grammatical number separates \emph{dog} from \emph{dogs} but
+can still identify \emph{dog} with \emph{cat}; it plays the role of
+finite prior knowledge of morphosyntactic features. The trivial typing
+gives Clark and Eyraud's condition, typings by windows of first and
+last letters capture the locality behind Yoshinaka's, and every
+regular language is substitutable for its own syntactic morphism. A
+typing is thus an explicit, adjustable bias between no prior knowledge
+and complete knowledge of a regular language. The learner does not
+discover it: \(s\) is fixed for the whole class, not chosen for each
+target.
 
 The companion paper \cite{KuriyamaTCS1} developed this programme for
-context-free languages and a fixed typing \(s\). Qualitative learning
-there follows from Yoshinaka's general framework. The new question is
-quantitative, and it is the subject of the present paper.
+context-free languages under a fixed typing \(s\); its qualitative
+learnability results specialize Yoshinaka's general framework. What a
+typing adds is a quantitative question, and it is the subject of the
+present paper.
 
 \subsection{The price of a typing}\label{sec:price}
 
-A typing makes more languages learnable, but it can make them
-expensive to learn. Two expressions may be merged only if they have
-the same type, so a learner may need, for a single category, an
-example of every type in which that category occurs. How large must
-these examples be?
+A bias is useful only if it is cheap to use. Since only expressions of
+the same type may be merged, a learner may need, for a single
+category, an example of every type in which that category occurs. How
+large must these examples be?
 
 We measure positive evidence by its \emph{total expanded size}: the
 sum of the lengths of the sentences in a characteristic sample (a
 finite set such that every finite sample containing it and contained
-in the target yields the target), or in a semantic locking sequence
-of a text learner. The benchmark is the size \(\|G\|\) of a grammar
-and its \emph{ordinary thickness} \(\tau_G\), the largest length of a
-shortest yield of a nonterminal. Evidence must in general exhibit some
-yield of every nonterminal, and with the trivial typing
-Theorem~\ref{thm:charsample} gives evidence of size polynomial in
-\(\|G\|\) and \(\tau_G\). We ask whether this survives a typing.
+in the target yields the target), or in a semantic locking sequence of
+a text learner (a finite sequence after which the learner conjectures
+only correct grammars on further data from the target). The benchmark
+is the size \(\|G\|\) of a grammar and its \emph{ordinary thickness}
+\(\tau_G\), the largest length of a shortest yield of a nonterminal.
+Evidence must in general exhibit some yield of every nonterminal, and
+with the trivial typing it is polynomial in \(\|G\|\) and \(\tau_G\)
+(Theorem~\ref{thm:charsample}). We ask whether this survives a typing.
 
-Agreement shows why a typing helps. The simplest typing that is not
-a group, the presence of a marker, shows what a typing can cost. Let
-\(s_1:\{a,c\}^+\to U_1=\{1,\zeta\}\) record only whether a word contains
-\(c\) (type \(\zeta\)) or not (type \(1\)), and call the letters of
-type \(1\) \emph{neutral}. One may think of \(c\) as a negation marker:
-whether a phrase contains a negation is the kind of finite information
-needed to license a negative polarity item such as \emph{any}. The
-rules
+The simplest typing into a semigroup that is not a group records the
+presence of a marker. Let \(s_1:\{a,c\}^+\to U_1=\{1,\zeta\}\) record
+only whether a word contains \(c\) (type \(\zeta\)) or not
+(type \(1\)), and call the letters of type \(1\) \emph{neutral}. Think
+of \(c\) as a negation marker: whether a phrase contains a negation is
+the finite information that licenses a negative polarity item such as
+\emph{any}. The rules
 \[
  X_0\to a,\qquad X_i\to X_{i-1}X_{i-1}\mid c\qquad(1\le i\le n)
 \]
-have size \(O(n)\), and every \(X_i\) has the one-letter yield \(c\),
-so \(\tau_G=1\). Yet the only \(c\)-free yield of \(X_n\) is
-\(a^{2^n}\). The shortest yield of a given nonterminal \emph{with a
-given type}, the \emph{typed thickness} \(\tau^{\mathrm{typ}}\) of
+have size \(O(n)\), and every \(X_i\) has the yield \(c\), so
+\(\tau_G=1\). Yet the only \(c\)-free yield of \(X_n\) is
+\(a^{2^n}\): the shortest yield of a nonterminal \emph{with a given
+type}, the \emph{typed thickness} \(\tau^{\mathrm{typ}}\) of
 Section~\ref{sec:model}, is exponential.
 
-Over this alphabet the cost is only apparent. Every neutral word is a
-power of \(a\), so it carries nothing but its length, and a long power
-can be traded for a short power with the same type and distribution:
-in the target of Appendix~\ref{app:worked} the single letter \(a\)
-represents \(a^{2^n}\) (see also Example~\ref{ex:rep-thickness}), and
-result B below shows that \(s_1\) has polynomial evidence.
+Over this alphabet the cost is only apparent. A neutral word is a
+power of \(a\) and carries nothing but its length, so a short power
+can represent a long one with the same type and distribution (in
+Appendix~\ref{app:worked}, \(a\) represents \(a^{2^n}\); see also
+Example~\ref{ex:rep-thickness}). Result B below gives \(s_1\)
+polynomial evidence.
 
-Now add a second neutral letter \(b\), and let
-\(s_2:\{a,b,c\}^+\to U_1\) still record only the presence of \(c\);
-the subscript counts the neutral letters.
-The cost becomes real: a long word becomes unavoidable for every
-learner. Consider the finite languages
+A second neutral letter makes the cost real. Let
+\(s_2:\{a,b,c\}^+\to U_1\) still record only the presence of \(c\)
+(the subscript counts the neutral letters), and consider the finite
+languages
 \[
  W_0=\{a\},\qquad W_i=b\,W_{i-1}W_{i-1}\,b\ \cup\ c\,W_{i-1}\,c\qquad(1\le i\le n),
 \]
@@ -199,23 +191,21 @@ adapted from the companion paper \cite{KuriyamaTCS1}
 (Section~\ref{sec:fibre-lower}). They have grammars of size and
 thickness \(O(n)\), and the unique \(c\)-free word \(w_n\in W_n\) has
 length \(3\cdot2^n-2\). Both \(W_n\) and \(W_n^-=W_n\setminus\{w_n\}\)
-belong to the class. Because the typing separates \(w_n\) from all
-other words of \(W_n\), any sample of \(W_n\) that omits \(w_n\) is
-also a sample of \(W_n^-\), so every characteristic sample of \(W_n\)
-must contain \(w_n\) (Lemma~\ref{lem:output-fibre}). The second
-neutral letter is what makes this possible: a neutral word now records
-which branches of the doubling were taken, not just a length.
+are \(\sim_{s_2}\)-substitutable, and the typing separates \(w_n\) from all other
+words of \(W_n\). So a sample of \(W_n\) that omits \(w_n\) is also a
+sample of \(W_n^-\), and every characteristic sample of \(W_n\) must
+contain \(w_n\) (Lemma~\ref{lem:output-fibre}). With two neutral
+letters, a neutral word records which branches of the doubling were
+taken, not just a length.
 
-The typings \(s_1\) and \(s_2\) have the same semigroup \(U_1\) and record the same
-feature; they differ only in how many letters are neutral. This is
-the central question of the paper. \emph{Which typings carry an
-intrinsic exponential cost?} Is it a property of the finite semigroup
-\(\mathsf S\), or of the way in which words are mapped into \(\mathsf S\)?
-On the positive side, the companion paper obtained polynomial bounds
-when the image of the typing is built from fixed windows and finite
-groups. The present paper answers the question exactly for every fixed
-word typing, and determines the boundary that is stable under
-enlarging the vocabulary, for tree grammars as well.
+Thus \(s_1\) and \(s_2\) have the same semigroup and record the same
+feature, yet one has polynomial and the other exponential evidence.
+This contrast is the subject of the paper. \emph{Which typings carry
+an intrinsic exponential cost: is it a property of the finite
+semigroup \(\mathsf S\), or of the way words are mapped into
+\(\mathsf S\)?} We answer it exactly for every fixed word typing,
+and, for tree grammars, determine the boundary that is stable under
+enlarging the vocabulary.
 
 \subsection{From words to trees}\label{sec:words-trees}
 
