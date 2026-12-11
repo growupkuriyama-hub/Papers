@@ -77,4 +77,3 @@ def count(p):return len(re.sub(r'\s','',expand(p)))
 base_chars, proposed_chars = count(root/'main.tex'), count(out/'main.tex')
 print(f"Non-whitespace characters, with TeX inputs expanded: {base_chars} -> {proposed_chars}")
 print(f"Proportional estimate: {29 * proposed_chars/base_chars:.2f} pages")
-
