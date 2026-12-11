@@ -1,55 +1,229 @@
 % !TeX program = xelatex
-% Reference manuscript: Paper 11, commit af13606bf7cf464cba173c279f5d71fb49b8268c.
+% 論文11 読解ノート 01 —— 基礎から主定理A・B・Cまで
+% Reference manuscript: Paper 11 (English main.tex and Japanese japanese/main_JP.tex),
+%   repository commit 57b664d120b6f22325c364255402dd504e0e0548 (2026-12-09, general-minimum revision).
+% Theorem and section numbers below follow that build (English 28 pp.).
+% Numerical examples are checked by check_01_examples.py in this directory.
 \documentclass[12pt,a4paper]{article}
-\usepackage[a4paper,left=19mm,right=19mm,top=17mm,bottom=16mm]{geometry}
-\usepackage{amsmath,amssymb,array,enumitem,xcolor}
+\usepackage[a4paper,left=19mm,right=19mm,top=17mm,bottom=20mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,array,enumitem,xcolor,booktabs}
 \usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,lastpage}
 \usepackage[hidelinks]{hyperref}
-\setmainfont[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=0.17}]{Noto Serif CJK JP}
-\setsansfont{Noto Sans CJK JP}
+\setmainfont[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=0.17},BoldFont={Noto Serif CJK JP Bold}]{Noto Serif CJK JP}
+\setsansfont[BoldFont={Noto Sans CJK JP Bold}]{Noto Sans CJK JP}
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
 \XeTeXlinebreaklocale "ja"
 \XeTeXlinebreakskip=0pt plus 1pt
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.63em}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{3em}
 \setlength{\arrayrulewidth}{0.45pt}
 \linespread{1.13}
-\pagestyle{empty}
 \definecolor{ink}{HTML}{182937}
 \definecolor{sea}{HTML}{03635E}
 \definecolor{muted}{HTML}{4B5C64}
 \definecolor{pale}{HTML}{EAF5F2}
 \definecolor{edge}{HTML}{ADC8C6}
 \definecolor{slate}{HTML}{253F52}
-\hypersetup{pdftitle={論文11を読む 01 木文法と多ソート署名}}
+\definecolor{warm}{HTML}{8A4B12}
+\definecolor{paleWarm}{HTML}{FBF1E6}
+\hypersetup{pdftitle={論文11を読む 01 基礎から主定理まで},pdfauthor={論文11 読解ノート}}
 \color{ink}
-\newcommand{\pagehead}[3]{%
-  {\small\sffamily\bfseries\color{sea} 論文11を読む \quad 01 \enspace / \enspace #1}\par
-  {\sffamily\bfseries\fontsize{25}{31}\selectfont #2}\par
-  {\small\sffamily\color{muted} #3}\par
+
+% ---------- running footer ----------
+\newcommand{\lessontitle}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}\lessontitle}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}論文11 読解ノート 01\enspace\thepage\enspace/\enspace\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\footnotesize\sffamily\color{muted}論文11 読解ノート 01\enspace\thepage\enspace/\enspace\pageref{LastPage}}}
+
+% ---------- lesson headings ----------
+\newcounter{lesson}
+\newcommand{\partlabel}{}
+\newcommand{\setpart}[1]{\renewcommand{\partlabel}{#1}}
+% \lesson{label}{short tag}{title}{subtitle}
+\newcommand{\lesson}[4]{%
+  \clearpage\refstepcounter{lesson}\label{#1}%
+  \renewcommand{\lessontitle}{第\thelesson 講\enspace #3}%
+  {\small\sffamily\bfseries\color{sea} 論文11を読む \quad 01 \enspace / \enspace \partlabel\enspace / \enspace 第\thelesson 講 \enspace #2}\par
+  {\sffamily\bfseries\fontsize{23}{29}\selectfont #3}\par
+  {\small\sffamily\color{muted} #4}\par
   {\color{edge}\hrule height 0.6pt}\vspace{0.4em}%
 }
-\newcommand{\coursefoot}{%
-  \vfill\noindent{\color{edge}\rule{\linewidth}{0.5pt}}\par
-  {\footnotesize\sffamily\color{muted} 木文法と多ソート署名 \hfill 論文11 読解ノート \enspace \thepage\enspace / \enspace 9}\par
-}
-\newcommand{\nextpage}{\coursefoot\newpage}
-\newcommand{\sub}[1]{\par\vspace{0.25em}{\sffamily\bfseries\color{slate} #1}\par\nopagebreak}
-\newcommand{\note}[2]{%
-  \par\noindent{\setlength{\fboxsep}{9pt}%
-  \colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-  {\sffamily\bfseries\color{sea}#1}\par\smallskip #2}}}\par
-}
+\newcommand{\sub}[1]{\par\vspace{0.35em}{\sffamily\bfseries\color{slate} #1}\par\nopagebreak}
+\newtcolorbox{notebox}[1]{breakable,enhanced,colback=pale,colframe=pale,boxrule=0pt,arc=0pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=0.6em,after skip=0.6em,
+  title={#1},coltitle=sea,fonttitle=\sffamily\bfseries,attach title to upper={\par\smallskip}}
+\newcommand{\note}[2]{\begin{notebox}{#1}#2\end{notebox}}
+\newtcolorbox{paperbox}[1]{breakable,enhanced,colback=white,colframe=edge,boxrule=0.6pt,arc=0pt,
+  leftrule=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=0.6em,after skip=0.6em,
+  title={#1},coltitle=slate,fonttitle=\sffamily\bfseries\small,attach title to upper={\par\smallskip}}
+\newtcolorbox{warnbox}[1]{breakable,enhanced,colback=paleWarm,colframe=paleWarm,boxrule=0pt,arc=0pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=0.6em,after skip=0.6em,
+  title={#1},coltitle=warm,fonttitle=\sffamily\bfseries,attach title to upper={\par\smallskip}}
+\newcommand{\ans}[2]{\par\noindent{\sffamily\bfseries\color{sea}#1}\enspace #2\par}
+\newcommand{\term}[2]{\textbf{#1}（#2）}
+
+% ---------- mathematical shorthands (aligned with the manuscript) ----------
 \newcommand{\Tree}{T_\Gamma}
 \newcommand{\arity}{\operatorname{ar}}
-\newcommand{\fillc}[2]{#1[#2]}
 \newcommand{\C}{\mathcal O}
+\newcommand{\Obj}{\mathcal O}
 \newcommand{\syn}{\Sigma_\Gamma^k}
-\newcommand{\ans}[2]{\par\noindent{\sffamily\bfseries\color{sea}#1}\enspace #2\par}
-\setlist{leftmargin=1.8em,itemsep=0.55em,topsep=0.25em}
-\begin{document}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\Dist}{\mathrm{Dist}}
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\LG}{\mathbf{LG}}
+\newcommand{\Lop}{\mathcal L_h}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\lu}{\mathtt{u}}
+\newcommand{\lb}{\mathtt{b}}
+\newcommand{\lc}{\mathtt{c}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\gen}{\mathrm{gen}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\Fcond}{\textup{(F)}}
+\newcommand{\pp}[1]{\textsf{#1}}% paper cross-reference
+\setlist{leftmargin=1.8em,itemsep=0.45em,topsep=0.25em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\pagehead{木}{木文法と多ソート署名}{第1回：木を作る規則から、穴あきの木を組み立てる規則へ}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{sea} 論文11を読む \quad 01}\par\vspace{0.3em}
+{\sffamily\bfseries\fontsize{27}{34}\selectfont 基礎から主定理まで}\par\vspace{0.2em}
+{\sffamily\color{muted} 木文法・有限半群・分布学習 —— 「正例証拠はどれだけ要るか」を、定義の一つひとつから}\par
+{\color{edge}\hrule height 0.6pt}\vspace{0.6em}
+
+この冊子は、論文11
+\begin{center}
+\emph{Positive Evidence under Fixed Finite Typings: Local Groups and Commutative Fibres}\\
+（日本語版：固定有限型付けのもとでの正例証拠 —— 局所群と可換ファイバー）
+\end{center}
+を、予備知識をほとんど仮定せずに読み通すための解説です。木と文法の基本から始め、有限半群の言葉、分布学習の枠組み、そして主定理 A・B・C の証明の骨組みまで、論文の §1 から付録 B までを順に扱います。
+
+\sub{使い方}
+\begin{itemize}
+ \item 各講は、\textbf{定義 → 小さな例を手で計算 → 論文のどの記号に当たるか} の順に進みます。枠線の箱 \fcolorbox{edge}{white}{\small 論文} は論文の主張の要約、緑の箱は理解の要点、橙の箱は誤解しやすい点です。
+ \item 論文の番号は英語版（28頁版、日本語版も同番号）に合わせています。例えば「\pp{定理 3.5}」は論文の定理 3.5 です。
+ \item 第I部と第II部は前提知識、第III部が学習理論の土台（論文 §2--§3）、第IV部が木の境界（§4）、第V部が主定理 A・B（§5--§7、付録）、第VI部が主定理 C（§8）です。
+ \item 証明の長い部分（§6 の同期論法、§7 の多数番兵補題）は、行ごとの再現ではなく、\textbf{何をなぜ示すのか} と \textbf{小さな数値例} で骨組みを示します。細部は論文本文と照合してください。
+ \item 演習と解答は第35・36講にまとめました。各講の終わりに、対応する演習番号を書いてあります。
+\end{itemize}
+
+\sub{目次}
+{\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}L{0.30\linewidth}L{0.55\linewidth}r@{}}
+\toprule
+\textbf{部} & \textbf{講} & \textbf{頁}\\ \midrule
+序 & 0 論文11は何を問うか & \pageref{L:map}\\ \midrule
+I 木・文脈・署名 & 1 木 \quad 2 正則木文法 \quad 3 穴と文脈 & \pageref{L:tree}\\
+ & 4 多ソート署名と一般の文法 \quad 5 テンプレート & \pageref{L:sig}\\
+ & 6 単項 CFTG \quad 7 サイズ・表示の大きさ・厚さ & \pageref{L:monadic}\\ \midrule
+II 有限半群 & 8 半群と型付け \quad 9 冪と冪等元 & \pageref{L:semigroup}\\
+ & 10 局所モノイドと悪い冪等元 \quad 11 最小イデアルと Rees 構造 & \pageref{L:local}\\
+ & 12 原始語・可換な語・条件 \Fcond & \pageref{L:words}\\ \midrule
+III 分布学習と証拠 & 13 木の観測と標準持ち上げ \quad 14 分布と代入可能性 & \pageref{L:observe}\\
+（論文 §2--§3） & 15 学習の枠組み \quad 16 再構成作用素 \(\Lop\) & \pageref{L:models}\\
+ & 17 型による細分化と三つの厚さ \quad 18 特性標本と学習器 & \pageref{L:refine}\\
+ & 19 一語を強制する仕組み \quad 20 短縮定理と相殺数 & \pageref{L:force}\\ \midrule
+IV 局所群の境界（§4） & 21 平行移動半群 \quad 22 局所群と対グラフ & \pageref{L:translation}\\
+ & 23 同時相殺 \quad 24 型付き厚さの二分定理 & \pageref{L:davenport}\\ \midrule
+V 固定文字列型付け & 25 単項実現（§5）\quad 26 論理語族 \(W_n\) & \pageref{L:unary}\\
+（§5--§7、付録） & 27 下界 A：固定字母での符号化（§6） & \pageref{L:lowerA}\\
+ & 28 上界 B の全体像 \quad 29--30 多数番兵補題 & \pageref{L:upperB}\\
+ & 31 すべての型へ \quad 32 小さな例と判定 & \pageref{L:alltypes}\\ \midrule
+VI 拡張安定境界（§8） & 33 別名と主定理 C & \pageref{L:extension}\\ \midrule
+VII まとめ & 34 全体像と未解決問題 \quad 35 演習 \quad 36 解答 & \pageref{L:summary}\\
+ & 37 用語対照表・記号表・論文への戻り方 & \pageref{L:glossary}\\
+\bottomrule
+\end{tabular}}
+
+\sub{前提とする知識}
+集合と写像、帰納法、文脈自由文法（CFG）を一度見たことがあること。群論は「群・単位元・逆元」の定義だけで足ります。半群・冪等元・最小イデアルは第II部で一から説明します。
+\setpart{序}
+\setcounter{lesson}{-1}
+\lesson{L:map}{地図}{論文11は何を問うか}{問い・答え・証明の流れを、最初に一枚で}
+
+\sub{場面：正例だけから文法を当てる}
+学習器（learner）は、ある未知の言語 \(L\) に属する文（正例）だけを次々に受け取り、\(L\) を生成する文法を推測します。言語 \(L\) はあらかじめ決めた \textbf{類}（class）\(\mathcal C\) に入っていると約束します。負例（\(L\) に入らない文）は一切もらえません。
+
+学習器が正しい文法に到達するために、\textbf{どれだけの正例を見せる必要があるか}。これが論文11の問いです。ここで「どれだけ」は例の個数ではなく、
+\[
+ \text{総展開サイズ}=\sum_{\text{見せた例 } t}|t| \qquad (|t| \text{ は木 } t \text{ のノード数、語なら長さ})
+\]
+で測ります。例が一つでも長さが \(2^{100}\) なら、その証拠は「大きい」と数えます。
+
+\sub{何と比べて大きいのか}
+比べる相手は、目標言語を表す文法 \(G\) の
+\begin{itemize}
+ \item \textbf{表示のサイズ} \(\|G\|\)：規則を書き下したときの記号の数（第7講）、
+ \item \textbf{通常厚さ} \(\theta\)：各非終端記号が生成できる最短の対象の大きさの最大値（第7講）
+\end{itemize}
+です。どの非終端記号からも短いものが作れ、文法自体も小さいなら、証拠も小さくて済むはずだ、と期待するのが自然です。その期待が\textbf{いつ成り立ち、いつ崩れるか}を、論文は正確に決めます。
+
+\sub{型付け：比べてよい部分を「型」で制限する}
+分布学習では、二つの部分列（木なら部分構造）が同じ文脈に現れたら「入れ替え可能」とみなして文法を組み立てます（第14・16講）。論文11では、各部分に有限集合の値である\textbf{型}を割り当て、\textbf{同じ型どうし}にだけこの推論を許します。型の割り当ては有限半群への準同型 \(s:\Sigma^+\to S\) で与えます（第8講）。そして、
+\begin{center}
+\textbf{字母 \(\Sigma\) も、各文字の型も、固定したまま考える}
+\end{center}
+のが要点です。
+
+\begin{paperbox}{論文 主定理（§1）をやさしく言い直すと}
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=1.6em]
+ \item \textbf{必要条件}：ある「悪い冪等元」\(e\)（第10講）に、互いに可換でない二つの名前（\(xy\ne yx\) となる型 \(e\) の語 \(x,y\)）があれば、表示のサイズも通常厚さも \(O(n)\) なのに、長さ \(2^{\Omega(n)}\) の一語を\textbf{どんな学習器にも}必ず見せなければならない目標がある。
+ \item \textbf{分類}：逆に、すべての悪い冪等元で「名前どうしが可換」（条件 \Fcond、第12講）なら、多項式サイズの証拠で足りる。つまり \Fcond は、固定した型付けで多項式証拠が可能なことと\textbf{同値}。
+ \item \textbf{木の拡張安定境界}：一般の木では、同じ値を表す新しい記号（別名）を足すことまで許すと、多項式証拠が保たれる境界はちょうど「平行移動半群が局所群」（第22講）である。
+\end{enumerate}
+\end{paperbox}
+
+\sub{一番小さな例：同じ半群、違う結論}
+二元モノイド \(U_1=\{1,0\}\)（\(1\cdot x=x\)、\(0\cdot x=0\)）を使い、字母 \(\{a,b,c\}\) に型を割り当てます。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \(a\) & \(b\) & \(c\)\\ \midrule
+型付け \(s_1\) & \(1\) & \(0\) & \(0\)\\
+型付け \(s_2\) & \(1\) & \(1\) & \(0\)\\ \bottomrule
+\end{tabular}
+\end{center}
+型 \(1\) を持つ語は、\(s_1\) では \(a,aa,aaa,\ldots\) だけ、\(s_2\) では \(\{a,b\}\) 上のすべての非空語です。\(s_1\) では型 \(1\) の語は互いに可換（どれも \(a\) の冪）なので \Fcond を満たし、証拠は多項式で済みます。\(s_2\) では \(ab\ne ba\) なので \Fcond が破れ、指数の証拠が避けられません。\textbf{半群は同じ \(U_1\) なのに、文字への割り当てだけで結論が変わる}——これが「型付けを固定する」意味です（論文 §1 の例、§7.5 末尾の例）。
+
+直観を一言でいうと、型 \(1\) の名前が二つあれば、型を変えずに二進符号（\(a\) と \(b\) を 0 と 1 として使う）を書き込めるので、学習器は情報を省略できません。名前が実質一つなら、型 \(1\) の部分は「\(a\) が何個並ぶか」という数でしかなく、数は周期性で短縮できます。
+
+\sub{論文の論理の流れ}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\sffamily\small,align=center},
+  box/.style={draw=edge,fill=white,inner sep=4pt,minimum width=30mm},
+  key/.style={draw=sea,fill=pale,inner sep=4pt,minimum width=30mm},
+  ->,>=Stealth]
+\node[box] (s2) {§2 短縮定理\\型付き厚さ \(\tau\)};
+\node[box,right=of s2] (s3) {§3 特性標本\\再構成 \(\Lop\)・学習器};
+\node[box,right=of s3] (s4) {§4 木文法\\局所群と \(\tau\)};
+\node[box,below=8mm of s2] (s5) {§5 単項実現\\語 \(\leftrightarrow\) 単項木};
+\node[key,right=of s5] (s6) {§6 主定理 A\\指数下界};
+\node[key,right=of s6] (s7) {§7・付録A 主定理 B\\多項式上界};
+\node[key,below=8mm of s6] (s8) {§8 主定理 C\\別名を許す境界};
+\draw (s2)--(s3); \draw (s3)--(s4); \draw (s3.south) .. controls +(0,-4mm) and +(0,4mm) .. (s5.north east);
+\draw (s5)--(s6); \draw (s6)--(s7); \draw (s4.south)--(s7.north);
+\draw (s4.south west) .. controls +(-4mm,-14mm) and +(4mm,6mm) .. (s8.north east);
+\draw (s6.south)--(s8.north);
+\end{tikzpicture}
+\end{center}
+§2--§3 で「文法の型付き厚さが小さければ証拠も小さい」という一般原理を作り、§4 で木の場合に局所群が境界になることを示します。§5 で語の型付けを単項木に移し、§6 で \Fcond が破れたときの下界、§7 と付録 A で \Fcond が成り立つときの上界を証明します。§8 は §4 と §6 の論法を組み合わせた木の境界です。
+
+\begin{warnbox}{最初に区別しておく三つの量}
+\textbf{総展開サイズ}（例のサイズの総和）、\textbf{個数}（例が何個か）、\textbf{計算時間}は別物です。論文の下界は総展開サイズについてのもので、個数の下界や時間の下界を主張しません。実際、主定理 A の目標でも特性標本の\emph{個数}は \(O(n)\) で済みます（第19講）。さらに、同じ部分木を共有して数える\textbf{部分木 DAG サイズ}も別の量で、主定理 A の下界はこれでも成り立ちます（第25講）。
+\end{warnbox}
+\setpart{I 木・文脈・署名}
+\lesson{L:tree}{木}{木と順位付きアルファベット}{木を作る規則から、穴あきの木を組み立てる規則へ}
 
 出発点は \(f(a(c),b(c))\) という一つの式です。左から順に読む文字列としてではなく、\textbf{根が \(f\)、左の子が \(a(c)\)、右の子が \(b(c)\)} と読んでみます。これが論文11での観測データの形です。
 
@@ -75,7 +249,7 @@
 \end{center}
 
 \sub{順位付きアルファベット}
-\(\Gamma=\{c,a,b,f\}\) とし、\(\arity(c)=0\)、\(\arity(a)=\arity(b)=1\)、\(\arity(f)=2\) とします。ノードのラベルを見ただけで、そのノードに必要な子の数が決まります。この約束つきの記号集合が \textbf{順位付きアルファベット}（ranked alphabet）です。
+\(\Gamma=\{c,a,b,f\}\) とし、\(\arity(c)=0\)、\(\arity(a)=\arity(b)=1\)、\(\arity(f)=2\) とします。ノードのラベルを見ただけで、そのノードに必要な子の数が決まります。この約束つきの記号集合が \term{順位付きアルファベット}{ranked alphabet}です。アリティ \(0\) の記号を\textbf{零項}（葉になる記号）、\(1\) を\textbf{単項}、\(2\) を\textbf{二項}と呼びます。
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
@@ -86,12 +260,14 @@
 \end{tabular}
 \end{center}
 
-穴も非終端もない、\(\Gamma\) だけでできた完成木を \textbf{地の木}（ground tree）と呼びます。その全体が \(\Tree\)、文法が生成する一部が木言語 \(L\subseteq\Tree\) です。上の二つの木のサイズは、\(c\) を二回数えて、どちらも \(5\) です。
+穴も非終端もない、\(\Gamma\) だけでできた完成木を \term{地の木}{ground tree}と呼びます。その全体が \(\Tree\)、文法が生成する一部が木言語 \(L\subseteq\Tree\) です。木の\textbf{サイズ} \(|t|\) はノードの個数です。上の二つの木は、\(c\) を二回数えて、どちらもサイズ \(5\) です。論文は零項記号が少なくとも一つあることを仮定します（そうでないと地の木が一つもありません）。
 
-\note{最初の見取り図}{\(f\) の子は二つ。いっぽう、完成木に残っている穴はゼロ。\textbf{子の数と穴の数は別の数}です。この区別だけ持って、次のページに進んでください。}
+\sub{語は「一本道の木」}
+単項記号だけを積み、最後に葉を一つ置いた木 \(a(b(b(\bot)))\) は、上から読めば語 \(abb\) です。語 \(w\) を木 \(w(\bot)\) として扱う見方は、第25講で論文 §5 の「単項実現」になります。語の長さ \(|w|\) と木のサイズは \(|w(\bot)|=|w|+1\) の関係です。
 
-\nextpage
-\pagehead{生成}{正則木文法を動かす}{例1　「右に伸びる木の各段で、左の枝を \(a\) か \(b\) から選ぶ」}
+\note{最初の見取り図}{\(f\) の子は二つ。いっぽう、完成木に残っている穴はゼロ。\textbf{子の数と穴の数は別の数}です。この区別だけ持って、次の講に進んでください。}
+
+\lesson{L:rtg}{生成}{正則木文法を動かす}{例1　「右に伸びる木の各段で、左の枝を \(a\) か \(b\) から選ぶ」}
 
 開始記号を \(S\) とし、\(S,A\) は非終端、つまり「この場所をあとで木にする」という目印です。まずは見やすく、\(a(c),b(c)\) を一つの規則にまとめて書きます。
 \[
@@ -99,34 +275,33 @@
 \]
 \(S\to f(A,S)\) を選ぶたびに、左には選択肢 \(A\) が生まれ、右ではまた同じ \(S\) が続きます。\(S\to c\) を選べば止まります。各 \(A\) の選択は独立です。
 
-\sub{実際に一語ならぬ一木を導出する}
+\sub{一木を導出する}
 \[
 \begin{aligned}
  S&\Rightarrow f(A,S)
-   \Rightarrow f(a(c),S)\\
-  &\Rightarrow f(a(c),f(A,S))
-   \Rightarrow f(a(c),f(b(c),S))\\
-  &\Rightarrow f(a(c),f(b(c),c)).
+   \Rightarrow f(a(c),S)
+  \Rightarrow f(a(c),f(A,S))\\
+  &\Rightarrow f(a(c),f(b(c),S))
+  \Rightarrow f(a(c),f(b(c),c)).
 \end{aligned}
 \]
-途中の \(f(A,S)\) はまだ完成木ではありません。非終端のない最後の木だけが、今回の導出で得られた観測対象です。同じ規則から \(c\)、\(f(b(c),c)\)、\(f(b(c),f(b(c),c))\) も作れます。
+途中の \(f(A,S)\) はまだ完成木ではありません。非終端のない最後の木だけが、今回の導出で得られた観測対象です。同じ規則から \(c\)、\(f(b(c),c)\)、\(f(b(c),f(b(c),c))\) も作れます。この言語の木は、右に伸びる「背骨」の各段で \(a\) か \(b\) を選んだ記録なので、\(m\) 段なら \(2^m\) 通りあります。
 
 \sub{逆向きに、作れないものを判定する}
-\(f(c,a(c))\) は \(\Gamma\) 上の立派な木です。しかし、この文法では生成できません。根を \(f\) にする唯一の規則から、左は \(A\) でなければなりません。その \(A\) は \(c\) 単独を作れないからです。さらに、右の \(S\) も \(a(c)\) を作れません。
+\(f(c,a(c))\) は \(\Gamma\) 上の立派な木です。しかし、この文法では生成できません。根を \(f\) にする唯一の規則から、左は \(A\) でなければなりません。その \(A\) は \(c\) 単独を作れないからです。
 
 \sub{論文の規則表記に合わせる}
 論文11の正則木文法（RTG）は、一規則につき終端を一つ置く形で扱います。上の例なら非終端 \(E\) を追加して、
 \[
    S\to c\mid f(A,S),\qquad A\to a(E)\mid b(E),\qquad E\to c
 \]
-とすれば、同じ木言語になります。\(\,S\to f(A,S)\,\) を論文の一般形で書けば \(S\leftarrow f(A,S)\)。矢印の向きは読み方の違いです。左の非終端が、右で組み立てた値を受け取ります。
+とすれば、同じ木言語になります。\(\,S\to f(A,S)\,\) を論文の一般形で書けば \(S\leftarrow f(A,S)\)。矢印の向きは読み方の違いです。\textbf{右で組み立てた値を、左の非終端が受け取る}と読みます。この読み方が、第4講の「演算 \(f\) を子の値に適用する」という代数的な見方につながります。
 
-\note{文字列の CFG との接点}{CFG の \(S\to AB\) では二つの導出語を連結します。ここでは二つの導出木を \(f\) の左右に載せます。どちらも「下の部分を作り、上で指定の演算を適用する」と読むと、論文の一般形につながります。}
+\note{文字列の CFG との接点}{CFG の \(S\to AB\) では二つの導出語を連結します。ここでは二つの導出木を \(f\) の左右に載せます。どちらも「下の部分を作り、上で指定の演算を適用する」と読むと、論文の一般形 \(X\leftarrow f(Y_1,\ldots,Y_j)\) につながります。CFG の連結も一つの「演算」です。}
 
-\nextpage
-\pagehead{穴}{木に穴を残す}{例2　\(x_1,x_2\) は、あとで木を差し込む場所}
+\lesson{L:holes}{穴}{木に穴を残す}{例2　\(x_1,x_2\) は、あとで木を差し込む場所}
 
-\(x_i\) を番号つきの穴とします。論文では \textbf{\(j\)-文脈}（\(j\)-context）は、\(x_1,\ldots,x_j\) を \textbf{それぞれ一度だけ} 含む木です。穴の番号は左右の位置を意味しません。どの引数をどの穴に挿すかを指定します。
+\(x_i\) を番号つきの穴とします。論文では \term{\(j\)-文脈}{\(j\)-context}は、\(x_1,\ldots,x_j\) を \textbf{それぞれちょうど一度} 含む木です（\(x_l\) は零項記号として扱う）。穴の番号は左右の位置を意味しません。どの引数をどの穴に挿すかを指定します。\(0\)-文脈は地の木そのものです。
 
 \begin{center}
 \setlength{\unitlength}{1mm}
@@ -153,33 +328,44 @@
 \sub{差し込みは添字で読む}
 \(C=a(x_1)\) に \(b(c)\) を差し込むと \(C[b(c)]=a(b(c))\)。\(D=f(a(x_2),x_1)\) なら、
 \[
- \begin{aligned}
- D[c,b(c)]&= f(a(b(c)),c),\\
- D[b(c),c]&= f(a(c),b(c)).
- \end{aligned}
+ D[c,b(c)]= f(a(b(c)),c),\qquad D[b(c),c]= f(a(c),b(c)).
 \]
-最初の式で左側に現れるのは二番目の引数 \(b(c)\) です。左の穴が \(x_2\) だからです。穴そのもの \(x_1\) も一穴文脈で、何を入れてもそのまま返す恒等文脈です。
+最初の式で左側に現れるのは二番目の引数 \(b(c)\) です。左の穴が \(x_2\) だからです。穴そのもの \(x_1\) も一穴文脈で、何を入れてもそのまま返す\textbf{恒等文脈}です。
 
-\sub{なぜ「一度だけ」が効くのか}
+\sub{なぜ「ちょうど一度」が効くのか}
 穴は \(\Gamma\) のノードではないので、サイズに数えません。\(D\) のサイズは \(2\)、\(D[c,b(c)]\) は \(2+1+2=5\)。一般に、地の木 \(t_i\) を差し込めば、
 \[
      |C[t_1,\ldots,t_j]|=|C|+\sum_{i=1}^j|t_i|.
 \]
-\(f(x_1,x_1)\) では同じ木が二重に入り、\(a(x_2)\) を二穴文脈としようとすれば \(x_1\) が使われません。どちらも論文の \(j\)-文脈ではありません。
+\(f(x_1,x_1)\) では同じ木が二重に入り（\textbf{複製}）、\(a(x_2)\) を二穴文脈としようとすれば \(x_1\) が使われません（\textbf{削除}）。どちらも論文の \(j\)-文脈ではありません。複製も削除もないことを、それぞれ\textbf{線形}・\textbf{非削除}といいます。この二つがあるから、サイズが「足し算」で計算できます（第7講の加法的サイズ）。
 
 \note{先にこの区別}{\(a(c)\) と \(a(x_1)\) では、根 \(a\) のアリティはどちらも \(1\)。違うのは木全体に残った穴の数です。論文ではこの穴の数を、木を組み立てるときの \textbf{ソート} とします。}
 
-\nextpage
-\pagehead{型の約束}{多ソート署名とは何か}{例3　演算ごとに、入れてよい種類と返す種類を決める}
+\lesson{L:sig}{型の約束}{多ソート署名と一般の文法}{例3　演算ごとに、入れてよい種類と返す種類を決める（論文 §2）}
 
-\textbf{ソート}（sort）とは対象の種類です。\textbf{多ソート署名}（many-sorted signature）の基本は、ソートの一覧と、各演算の入力・出力の約束です。この約束を \textbf{プロファイル} と呼びます。例えば数のソート \(N\) と真偽のソート \(B\) を持たせるなら、
+\term{ソート}{sort}とは対象の種類です。\term{多ソート署名}{many-sorted signature}の基本は、ソートの一覧と、各演算の入力・出力の約束です。この約束を \textbf{プロファイル} と呼びます。例えば数のソート \(N\) と真偽のソート \(B\) を持たせるなら、
 \[
  \mathsf{zero}:()\to N,\quad \mathsf{suc}:N\to N,\quad
  \mathsf{is0}:N\to B,\quad \mathsf{if}:B\times N\times N\to N .
 \]
-\(\mathsf{is0}(\mathsf{zero})\) は作れますが、\(\mathsf{suc}(\mathsf{is0}(\mathsf{zero}))\) は入力の約束に反します。\(\mathsf{if}\) のアリティは、ソートが二種類でも \textbf{引数を三つ取るので \(3\)} です。集合を \(N=\mathbb{N}\), \(B=\{\mathrm{false},\mathrm{true}\}\) とし、演算を実際の関数として決めると多ソート代数になります。論文の §2 では、署名の段階で対象集合と具体的な演算まで指定します。
+\(\mathsf{is0}(\mathsf{zero})\) は作れますが、\(\mathsf{suc}(\mathsf{is0}(\mathsf{zero}))\) は入力の約束に反します。\(\mathsf{if}\) のアリティは、ソートが二種類でも \textbf{引数を三つ取るので \(3\)} です。集合を \(N=\mathbb{N}\), \(B=\{\mathrm{false},\mathrm{true}\}\) とし、演算を実際の関数として決めると多ソート代数になります。
 
-\sub{この論文では、種類が「穴の個数」}
+\begin{paperbox}{論文 §2 の署名と文法}
+署名 \(\Sigma\) は、有限個のソート \(o\)、ソートごとの対象集合 \(\Obj_o\)、観測するソート \(o_*\)、演算記号 \(f\) とその全域な計算可能写像 \(f:\Obj_{o_1}\times\cdots\times\Obj_{o_j}\to\Obj_{o_0}\) からなる。\(j\) が \(f\) のアリティ。
+
+文法 \(G\) は、ソート付きの非終端記号の有限集合 \(N\)、ソート \(o_*\) の初期非終端 \(I\subseteq N\)、ソートの合う規則 \(X\leftarrow f(Y_1,\ldots,Y_j)\) の有限集合 \(R\) からなる。導出は規則を節点とする木で、各 \(Y_i\) の位置に子の導出をつなぎ、下から \(f\) で評価する。\(X\) から得られる値の全体を \(L_G(X)\)、\(L(G)=\bigcup_{X\in I}L_G(X)\)。
+\end{paperbox}
+
+論文の §2 では、署名の段階で\textbf{対象集合と具体的な演算まで}指定します。つまり「署名」はほとんど代数そのものです。こうしておくと、CFG も木文法も同じ形の文法として扱えます。
+
+\sub{例：CFG を §2 の文法として読む}
+ソートは一つ（\(o_*\)）、対象は \(\Sigma^*\) の語、演算は連結 \(\mathsf{cat}(u,v)=uv\)（アリティ \(2\)）と各文字の定数 \(a:()\to o_*\)。CFG の規則 \(S\to aSb\mid c\) は
+\[
+ S\leftarrow \mathsf{cat}(A,T),\quad T\leftarrow\mathsf{cat}(S,B),\quad S\leftarrow c,\quad A\leftarrow a,\quad B\leftarrow b
+\]
+と書けます。\(S\) から \(c\to acb\to aacbb\to\cdots\) が得られ、\(L_G(S)=\{a^ncb^n:n\ge0\}\)。この言語は第14・16・18講で何度も使う\textbf{走り例}です。
+
+\sub{この論文では、木のソートが「穴の個数」}
 \[
  \begin{array}{c|l|l}
  \text{ソート} & \text{対象集合} & \text{例}\\ \hline
@@ -193,16 +379,19 @@
 \sub{ここで混ざりやすい三つの数字}
 \begin{enumerate}
  \item \textbf{終端記号のアリティ}：例えば \(f\) は子を二つ取るので \(2\)。
- \item \textbf{パラメータ階数}：非終端の値に穴がいくつ残るか。例えば \(F(x_1)\) を生成する \(F\) はランク \(1\)。
- \item \textbf{規則のアリティ}：右辺で他の非終端の値をいくつ使うか。出来上がる木のノード数とも、穴の数とも別。
+ \item \textbf{パラメータ階数}（ソート）：非終端の値に穴がいくつ残るか。例えば \(F(x_1)\) を生成する \(F\) はランク \(1\)。論文の上界は \(k\)。
+ \item \textbf{規則のアリティ}：右辺で他の非終端の値をいくつ使うか。出来上がる木のノード数とも、穴の数とも別。論文の上界は \(b\)（最大値は \(r\) と書く）。
 \end{enumerate}
 
-\note{論文の記号を一つ読んでみる}{\(1\times0\to0\) は「一穴文脈一つと地の木一つを受け取り、地の木を返す」。演算のアリティは \(2\)。出力のソートは \(0\)。具体的にどう組み立てるかが、次のテンプレートです。}
+\note{論文の記号を一つ読んでみる}{\(1\times0\to0\) は「一穴文脈一つと地の木一つを受け取り、地の木を返す」。演算のアリティは \(2\)。出力のソートは \(0\)。具体的にどう組み立てるかが、次の講のテンプレートです。}
 
-\nextpage
-\pagehead{組み立て}{テンプレートを計算する}{例4　\(x_i\) は残す穴、\(Y_i\) はこれから受け取る部品}
+\lesson{L:template}{組み立て}{テンプレートを計算する}{例4　\(x_i\) は残す穴、\(Y_i\) はこれから受け取る部品}
 
-演算を指定する木を \textbf{テンプレート} と呼びます。\(Y_i\) は入力の置き場所です。入力が一穴文脈なら \(Y_i(u)\) と書き、その文脈の穴に \(u\) を差し込みます。入力が地の木なら穴はないので、葉 \(Y_i\) をその木で置き換えるだけです。
+演算を指定する木を \term{テンプレート}{template}と呼びます。\(Y_i\) は入力の置き場所です。入力が一穴文脈なら \(Y_i(u)\) と書き、その文脈の穴に \(u\) を差し込みます。入力が地の木なら穴はないので、葉 \(Y_i\) をその木で置き換えるだけです。
+
+\begin{paperbox}{論文 §4.1 のテンプレート}
+プロファイル \(j_1\times\cdots\times j_n\to j_0\) のテンプレートは、\(\Gamma\cup\{x_1,\ldots,x_{j_0}\}\cup\{Y_1,\ldots,Y_n\}\) 上の木（\(Y_i\) はランク \(j_i\)）で、各 \(x_l\) と各 \(Y_i\) をちょうど一度ずつ含む。入力 \((c_1,\ldots,c_n)\) に対し、各部分項 \(Y_i(u_1,\ldots,u_{j_i})\) を \(c_i[u_1,\ldots,u_{j_i}]\) で置き換えた結果を返す。\textbf{コスト}はテンプレート中の \(\Gamma\) の出現数。
+\end{paperbox}
 
 \sub{計算A：一穴文脈を受け取り、一穴文脈を返す}
 \[
@@ -224,12 +413,14 @@
 \sub{計算C：一穴文脈を二つ合成する}
 \(Y_1(Y_2(x_1))\) のプロファイルは \(1\times1\to1\)。
 \(Y_1=a(x_1)\)、\(Y_2=f(x_1,c)\) なら \(a(f(x_1,c))\)。
-このテンプレート自体の終端は \(0\) 個なので、演算のコストは \(0\) です。
+このテンプレート自体の終端は \(0\) 個なので、演算のコストは \(0\) です。語の世界では、これが\textbf{連結}にあたります（第25講）。
 
-\note{単純 CFTG の「単純」}{最終的に残す各 \(x_i\) と、受け取る各 \(Y_i\) を、一度ずつ使います。例えば地の木一個を受け取る演算として、\(f(Y_1,Y_1)\) は入力を複製し、\(c\) は入力を捨てます。両者を除くので、出力サイズは「テンプレートのコスト \(+\) 各入力のサイズ」の和になります。}
+\sub{計算D：恒等テンプレート}
+\(Y_1\)（プロファイル \(0\to0\)）や \(Y_1(x_1)\)（\(1\to1\)）もテンプレートで、コストは \(0\)。入力をそのまま返します。論文で「恒等はコスト \(0\)」と書くのはこれです。
 
-\nextpage
-\pagehead{一穴の働き}{木を作る「関数」を非終端にする}{例5　左の \(a\) と下の \(b\) を、一つの再帰で同じ回数だけ増やす}
+\note{単純 CFTG の「単純」}{最終的に残す各 \(x_i\) と、受け取る各 \(Y_i\) を、一度ずつ使います。例えば地の木一個を受け取る演算として、\(f(Y_1,Y_1)\) は入力を複製し、\(c\) は入力を捨てます。両者を除くので、出力サイズは「テンプレートのコスト \(+\) 各入力のサイズ」の和になります。\(\syn\) の文法がちょうど、パラメータ階数 \(k\) 以下の\textbf{単純（線形・非削除）文脈自由木文法}です（Kasprzik--Yoshinaka 2011, §2）。}
+
+\lesson{L:monadic}{一穴の働き}{木を作る「関数」を非終端にする}{例5　左の \(a\) と下の \(b\) を、一つの再帰で同じ回数だけ増やす}
 
 \(S\) は地の木を、\(F\) は一穴文脈を作る非終端とします。以下では論文の穴 \(x_1\) を \(x\) と略します。
 \[
@@ -257,75 +448,1196 @@ F & f(x,c) & ()\to1 & 2\\
 F & a(Y_1(b(x))) & 1\to1 & 2
 \end{array}
 \]
-右辺で非終端の値を使う回数は順に \(1,0,1\)。パラメータの上界も \(1\) なのでこの文法は \textbf{単項（monadic）CFTG} です。それでも、終端 \(f\) は二分岐します。
+右辺で非終端の値を使う回数は順に \(1,0,1\)。パラメータの上界も \(1\) なのでこの文法は \term{単項}{monadic}CFTG です。それでも、終端 \(f\) は二分岐します。
 
 \sub{発展：なぜこの言語は正則木文法だけでは作れないか}
 もし正則木文法で作れたら、各 \(n\) の導出で \(a^n\) の直下にある部分木 \(f(b^n(c),c)\) を作る非終端を一つ記録できます。非終端は有限だから、異なる \(n,m\) で同じ非終端が現れます。その部分の導出だけを交換すると \(a^n(f(b^m(c),c))\) も生成します。しかし \(n\ne m\) ならこれは \(L\) に入りません。一穴文脈 \(F\) を再帰する例が、二つの場所の回数を揃える力を持つ理由です。
 
-\nextpage
-\pagehead{観測}{穴のソートと観測型を分ける}{例6　木の形は違っても、穴に対する働きは同じことがある}
+\note{この交換論法は後で何度も出る}{「同じ非終端の二つの部分導出を入れ替えても、文法の導出として正しい」という観察は、第20講の短縮定理（経路の短縮）や、第30講の多数番兵補題の\textbf{交換論法}の原型です。}
 
-ここまでのソートは「穴がいくつあるか」。論文11はさらに、有限集合 \(A\) を使って木を評価し、\textbf{同じソートの中を観測型で分けます}。一例として \(A=\{0,1\}\) を取り、木の \(b\) と \(f\) のノード数の合計を偶奇で観測します。評価は葉から根へ計算します（右辺は法 \(2\)）。
+\lesson{L:size}{測る}{サイズ・表示の大きさ・厚さ}{例6　「証拠が大きい」を測るための物差しをそろえる（論文 §2, 定義 4.1）}
+
+\sub{加法的サイズ}
+論文 §2 は、署名のサイズ \(|\cdot|\) が\textbf{加法的}であることを仮定します：
 \[
- \begin{aligned}
- h(c)&=0, & h(a(t))&=h(t), & h(b(t))&=1+h(t),\\
- h(f(t,u))&=1+h(t)+h(u).
- \end{aligned}
+ |f(x_1,\ldots,x_j)|=c_f+\sum_{i=1}^j|x_i|\qquad(c_f\ge0 \text{ は演算 } f \text{ のコスト}).
 \]
-例えば \(h(a(c))=0\)、\(h(b(c))=1\)、\(h(f(a(c),b(c)))=1+0+1=0\)。
+木のテンプレートでは \(c_f\) は置かれる終端の数でした（第5講）。帰納法により、\textbf{導出の値のサイズは、使った規則のコストの総和}に等しく、各部分導出の値以上です。
+
+\textbf{確認}：第6講の文法で \(a(f(b(c),c))\) を導出すると、規則 \(S\leftarrow Y_1(c)\)（コスト1）、\(F\leftarrow a(Y_1(b(x)))\)（2）、\(F\leftarrow f(x,c)\)（2）を一回ずつ使い、合計 \(5\)。木のノード数 \(a,f,b,c,c\) も \(5\) です。
+
+\sub{表示のサイズ \(\|G\|\)}
+\begin{paperbox}{論文 定義 4.1（前半）}
+テンプレート署名上の文法 \(G\) のサイズは、規則 \(X\leftarrow f(Y_1,\ldots,Y_j)\) ごとの \(1+c_f+j\) の総和 \(\|G\|\)。特に \(|N|,|R|,C\le\|G\|\)（\(C\) は規則コストの最大値）。
+\end{paperbox}
+第6講の文法なら、規則ごとに \(1+1+1=3\)、\(1+2+0=3\)、\(1+2+1=4\) で、\(\|G\|=10\)。
+
+\sub{通常厚さ \(\theta\)}
+各非終端 \(X\) について、\(L_G(X)\) の中で最小のサイズを取り、その最大値を \term{通常厚さ}{ordinary thickness}\(\theta\) と呼びます：
+\[
+ \theta(G)=\max_{X\in N}\ \min\{|x|:x\in L_G(X)\}.
+\]
+第6講の文法では \(\min L_G(S)=|f(c,c)|=3\)、\(\min L_G(F)=|f(x,c)|=2\) なので \(\theta=3\)。
+
+\textbf{\(\theta\) 自体が指数的になりうる}：語の文法 \(X_0\to a\), \(X_i\to X_{i-1}X_{i-1}\)（\(1\le i\le n\)）では \(X_n\) は \(a^{2^n}\) しか作らず、\(\|G\|=O(n)\) なのに \(\theta=2^n\)。このように \(\theta\) が大きいときに証拠が大きいのは当然なので、論文は証拠を \(\|G\|\) と \(\theta\) の\textbf{両方}の多項式で測ります。問題にするのは、\(\theta\) が小さいのに証拠が大きくなる場合です。
+
+\sub{総サイズと部分木 DAG サイズ}
+有限集合（または列）の\textbf{総サイズ}は要素のサイズの和。\textbf{総部分木 DAG サイズ}は、要素ごとの\textbf{相異なる部分木の個数}の和です。同じ部分木を一度だけ数える「共有した表現」の大きさです。
+\begin{itemize}
+ \item \(f(a(c),a(c))\)：サイズ \(5\)、相異なる部分木は \(c,\ a(c),\ f(a(c),a(c))\) の \(3\) 個。
+ \item 完全二分木（高さ \(n\)、葉はすべて \(c\)）：サイズ \(2^{n+1}-1\)、DAG サイズ \(n+1\)。共有で指数的に縮む。
+ \item 単項の鎖 \(w(\bot)\)：サイズ \(|w|+1\)、接尾部分木の長さがすべて違うので DAG サイズも \(|w|+1\)。\textbf{共有しても縮まない}。
+\end{itemize}
+最後の観察が、主定理 A の下界が DAG サイズでも成り立つ理由です（第25・27講）。
+
+\sub{生産的・到達可能}
+非終端 \(X\) は、\(L_G(X)\ne\emptyset\) のとき\textbf{生産的}、初期非終端からの規則の連鎖で現れるとき\textbf{到達可能}です。論文は非生産的な非終端を捨て、学習の定理では到達不能なものも捨てて考えます。空言語は空の特性データで済むので、非空の場合だけを考えます。
+
+\note{ここまでの物差し}{証拠の大きさ＝例のサイズの総和。比較の相手＝\(\|G\|\) と \(\theta\)。「多項式証拠」とは、\(p(\|G\|,\theta)\) で抑えられる特性標本とロッキング列がとれること（第15講、論文 定義 4.1）。}
+\setpart{II 有限半群}
+\lesson{L:semigroup}{型の算法}{半群と型付け}{例7　語に「型」を付ける仕組みを、掛け算表で持つ（論文 §1, §5）}
+
+\sub{半群とモノイド}
+集合 \(S\) と、結合法則 \((xy)z=x(yz)\) を満たす二項演算の組を \term{半群}{semigroup}といいます。単位元 \(1\)（\(1x=x1=x\)）があれば \term{モノイド}{monoid}、さらに全元が逆元を持てば群です。
+\begin{itemize}
+ \item \((\mathbb Z/2,+)=\{0,1\}\)：群。
+ \item \(U_1=\{1,0\}\)、掛け算：\(1\cdot1=1\)、ほかは \(0\)。モノイドだが群ではない（\(0\) に逆元がない）。
+ \item \(\Sigma^+\)：字母 \(\Sigma\) 上の\textbf{非空}語全体と連結。\textbf{自由半群}と呼ぶ。空語 \(\varepsilon\) を足すと自由モノイド \(\Sigma^*\)。
+ \item 有限集合 \(A\) 上の写像全体と合成 \(g\circ h\)（右から先に作用）。\(A=\{0,1\}\) なら \(T_2=\{\id,\ \mathrm{sw},\ c_0,\ c_1\}\)（恒等・入れ替え・定数 \(0\)・定数 \(1\)）。
+ \item 右零半群 \(\{p,q\}\)：\(xy=y\)。「最後に掛けたものが残る」。
+\end{itemize}
+
+\sub{型付け＝自由半群からの全射準同型}
+写像 \(s:\Sigma^+\to S\) が \(s(uv)=s(u)s(v)\) を満たすとき準同型といいます。自由半群からの準同型は\textbf{文字の行き先を決めれば一意に決まり}、\(s(a_1\cdots a_n)=s(a_1)\cdots s(a_n)\)。論文は全射（onto、\(\twoheadrightarrow\)）を仮定し、\(s(w)\) を語 \(w\) の\textbf{型}と呼びます。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+型付け & 文字の型 & 語の型が表すもの\\ \midrule
+長さの偶奇 & \(a,b\mapsto 1\in\mathbb Z/2\) & \(|w|\bmod 2\)\\
+\(b\) を含むか & \(a\mapsto1,\ b\mapsto0\in U_1\) & \(b\) を含まなければ \(1\)\\
+最後の文字 & \(a\mapsto p,\ b\mapsto q\)（右零） & \(w\) の最後の文字\\
+第0講の \(s_2\) & \(a,b\mapsto1,\ c\mapsto0\in U_1\) & \(c\) を含まなければ \(1\)\\ \bottomrule
+\end{tabular}
+\end{center}
+例：偶奇の型付けで \(s(abba)=0\)、\(s(aba)=1\)。\(U_1\) の型付けで \(s(aab)=1\cdot1\cdot0=0\)。
+
+\sub{乗積表}
+有限半群は掛け算表で与えられます。論文の判定アルゴリズム（第32講）は、この表と各文字の像だけを入力にします。
+\begin{center}
+\begin{tabular}{c|cc}
+\(U_1\) & \(1\) & \(0\)\\ \hline
+\(1\) & \(1\) & \(0\)\\
+\(0\) & \(0\) & \(0\)
+\end{tabular}\qquad
+\begin{tabular}{c|cc}
+\(\mathbb Z/2\) & \(0\) & \(1\)\\ \hline
+\(0\) & \(0\) & \(1\)\\
+\(1\) & \(1\) & \(0\)
+\end{tabular}\qquad
+\begin{tabular}{c|cccc}
+\(T_2\) & \(\id\) & \(\mathrm{sw}\) & \(c_0\) & \(c_1\)\\ \hline
+\(\id\) & \(\id\) & \(\mathrm{sw}\) & \(c_0\) & \(c_1\)\\
+\(\mathrm{sw}\) & \(\mathrm{sw}\) & \(\id\) & \(c_1\) & \(c_0\)\\
+\(c_0\) & \(c_0\) & \(c_0\) & \(c_0\) & \(c_0\)\\
+\(c_1\) & \(c_1\) & \(c_1\) & \(c_1\) & \(c_1\)
+\end{tabular}
+\end{center}
+\(T_2\) の表は「行 \(\circ\) 列」、つまり列の写像を先に施します。例えば \(\mathrm{sw}\circ c_0=c_1\)。
+
+\sub{なぜ半群（空語なし）なのか}
+型は\textbf{非空}語にだけ付けます。空語は「何もしない」もので、正の長さの語と同じ型にすると話が変わるからです。論文 §5 では、空語に相当する木の葉に\textbf{新しい単位元} \(1_\sharp\)（\(S\) に元から単位元があっても別に足す）を与え、空と非空が混ざらないようにします（第25講）。
+
+\note{型付けが言語学習で果たす役割}{分布学習は「同じ文脈に現れる部分は入れ替えてよい」と推論します。型付けは、この推論を\textbf{同じ型の部分どうし}に限る安全装置です。型を細かくするほど推論は慎重になり、学習できる言語の類は大きくなります（第14講）。}
+
+\lesson{L:powers}{冪}{冪と冪等元}{例8　有限半群では、どの元も冪を取り続けると周期に入る}
+
+\sub{冪等元}
+\(e^2=e\) となる元を \term{冪等元}{idempotent}といいます。\(U_1\) では \(1\) と \(0\) の両方、群では単位元だけ、右零半群ではすべての元、\(T_2\) では \(\id,c_0,c_1\) です（\(\mathrm{sw}^2=\id\ne\mathrm{sw}\)）。
+
+\sub{冪の列はいつか周期に入る}
+有限半群の元 \(x\) の冪 \(x,x^2,x^3,\ldots\) は有限個の値しか取らないので、ある \(i\)（指数）と \(p\)（周期）で \(x^{i+p}=x^i\) となり、そこから先は周期 \(p\) で回ります。
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},>=Stealth]
+\node (a1) at (0,0) {\(x\)};
+\node (a2) at (1.4,0) {\(x^2\)};
+\node (a3) at (2.8,0) {\(\cdots\)};
+\node (ai) at (4.2,0) {\(x^i\)};
+\node (aj) at (5.9,0.8) {\(x^{i+1}\)};
+\node (ak) at (7.6,0) {\(\cdots\)};
+\node (al) at (5.9,-0.8) {\(x^{i+p-1}\)};
+\draw[->] (a1)--(a2); \draw[->] (a2)--(a3); \draw[->] (a3)--(ai);
+\draw[->] (ai)--(aj); \draw[->] (aj)--(ak); \draw[->] (ak)--(al); \draw[->] (al)--(ai);
+\node[font=\small\sffamily,color=muted] at (10.6,0) {「ρ」の形：尾と輪};
+\end{tikzpicture}
+\end{center}
+輪の中にはちょうど一つ冪等元があり、\(x^\omega\) と書きます（\(m\) を \(i\) 以上の \(p\) の倍数にとれば \(x^m\) が冪等）。
+\begin{itemize}
+ \item \((\mathbb Z/6,+)\) の \(2\)：\(2,4,0,2,\ldots\)。尾なし、周期 \(3\)、冪等元 \(0\)。
+ \item \(T_3\) の \(t=(0\mapsto1,\,1\mapsto2,\,2\mapsto2)\)：\(t^2=t^3=\)定数 \(2\)。指数 \(2\)、周期 \(1\)。
+ \item \(U_1\) の \(0\)：\(0,0,\ldots\)。\(x\) 自身が冪等。
+\end{itemize}
+
+\sub{論文で使う二つの事実}
+\begin{enumerate}
+ \item \textbf{有限巡回半群は冪等元をちょうど一つ持つ}。\(\{x,x^2,\ldots\}\) の冪等元は輪の中の一つだけだからです。§7 の代数的還元で、\Fcond から「外側の冪等元どうしは比較できない」ことを導くのに使います（第28講）。
+ \item \textbf{有限モノイドが群 \(\iff\) 単位元が唯一の冪等元}。\(x^m=1\) なら \(x\) は \(x^{m-1}\) を逆元に持つので、逆元のない元（\textbf{非単元}）の冪等な冪は単位元と異なります。逆に冪等元が単位元だけなら、各 \(x\) の \(x^\omega=1\) から \(x\) は可逆。§7.5 の判定（命題 7.4）はこの表の検査です。
+\end{enumerate}
+
+\note{冪等元は「繰り返しても変わらない型」}{型 \(e\) の語 \(w\) が冪等なら \(w,ww,www,\ldots\) はすべて型 \(e\)。型付けだけでは長さを区別できないので、\textbf{長い冪 \(w^N\) をどこまで短くできるか}が上界の中心問題になります（第29講）。}
+
+\lesson{L:local}{局所}{局所モノイドと悪い冪等元}{例9　冪等元 \(e\) で両側を挟んだ「\(e\) から見た世界」}
+
+\sub{局所モノイド \(eSe\)}
+冪等元 \(e\) に対し、\(eSe=\{ese:s\in S\}\) は \(e\) を単位元とするモノイドです（\(e(ese)=ese\) など）。これを \(e\) の \term{局所モノイド}{local monoid}といいます。
+
+\begin{paperbox}{論文 §1 の定義}
+有限半群 \(S\) の冪等元 \(e\) は、\(eSe\) が群でないとき\textbf{悪い}（bad）。
+\end{paperbox}
+
+\sub{例で判定する}
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+半群 & 冪等元 \(e\) & \(eSe\) & 群か & 判定\\ \midrule
+\(U_1\) & \(1\) & \(\{1,0\}=U_1\) & いいえ（\(0\) が非単元） & 悪い\\
+ & \(0\) & \(\{0\}\) & はい & よい\\
+群 \(G\) & \(1\) & \(G\) & はい & よい\\
+右零 \(\{p,q\}\) & \(p\) & \(\{p\}\) & はい & よい\\
+\(T_2\) & \(\id\) & \(T_2\) & いいえ & 悪い\\
+ & \(c_0\) & \(\{c_0\}\) & はい & よい\\
+上三角行列単位 & \(e_{11}\) & \(\{e_{11},0\}\) & いいえ & 悪い\\
+\(\{e_{11},e_{12},e_{22},0\}\) & \(e_{22}\) & \(\{e_{22},0\}\) & いいえ & 悪い\\
+ & \(0\) & \(\{0\}\) & はい & よい\\ \bottomrule
+\end{tabular}
+\end{center}
+上三角行列単位の積は \(e_{ij}e_{jl}=e_{il}\)、添字が合わなければ \(0\) です（\(e_{12}\) は「頂点 \(1\) から \(2\) への辺」、\(e_{11},e_{22}\) は各頂点のループ）。
+
+\sub{悪い冪等元の下には「リセット」がある}
+\(e\) が悪いとき、\(eSe\) の非単元 \(x\) を取り、その冪等な冪を \(z=x^\omega\) とします。前講の事実から \(z\ne e\)、そして \(z\in eSe\) なので
+\[
+ ez=ze=z,\qquad z^2=z .
+\]
+\(z\) は「\(e\) の世界の中で、もう戻れない状態」です。主定理 A（第27講）と C（第33講）は、\(e\) の二つの名前と、この \(z\) の名前を使って符号を作ります。\(U_1\) なら \(e=1\)、\(z=0\)。
+
+\note{なぜ「悪い」のか（予告）}{\(eSe\) が群なら、型 \(e\) の世界の変化はいつか打ち消し合います（群の元は有限回で \(1\) に戻る）。群でなければ、一度 \(z\) に落ちると戻れません。この「戻れなさ」が、\(e\) の名前が二つあるときに情報を消さずに運ぶ通路になります。}
+
+\lesson{L:minideal}{構造}{最小イデアルと Rees 構造}{例10　悪い冪等元＝最小イデアルの外にある冪等元}
+
+\sub{イデアルと最小イデアル}
+\(I\subseteq S\) が \(SI\cup IS\subseteq I\) を満たすとき（両側）\textbf{イデアル}といいます。「掛けると中に吸い込まれる部分」です。有限半群には、すべてのイデアルに含まれる最小のイデアル \(K\) がただ一つあります（すべてのイデアルの共通部分は、任意の二つのイデアル \(I,J\) について \(IJ\subseteq I\cap J\) なので空でない）。
+\begin{itemize}
+ \item \(U_1\)：\(K=\{0\}\)。\(T_2\)：\(K=\{c_0,c_1\}\)。上三角行列単位：\(K=\{0\}\)。群・右零半群：\(K=S\)。
+\end{itemize}
+
+\sub{Rees の構造定理}
+有限半群の最小イデアル \(K\) は\textbf{完全単純}で、群 \(H\)、添字集合 \(I,J\)、\textbf{サンドイッチ行列} \(P=(P_{\lambda j})_{\lambda\in J,\,j\in I}\)（成分は \(H\) の元）を使って
+\[
+ K\cong I\times H\times J,\qquad (i,g,\lambda)(j,h,\mu)=(i,\ g\,P_{\lambda j}\,h,\ \mu)
+\]
+と書けます（Rees 1940）。\(i\) を\textbf{行}、\(\lambda\) を\textbf{列}、\(g\) を\textbf{群座標}と呼びます。積の行は左の因子、列は右の因子から来て、群座標の間に \(P\) の成分が挟まります。
+\begin{itemize}
+ \item \(H\) が自明 \(\Rightarrow\) \textbf{矩形帯}（\((i,\lambda)(j,\mu)=(i,\mu)\)）。右零半群は \(|I|=1\) の矩形帯。
+ \item \(P\) をすべて \(1\) にできる \(\Rightarrow\) \textbf{矩形群}（矩形帯 \(\times\) 群）。
+\end{itemize}
+
+\sub{矩形群でない例（論文 付録 B）}
+\(H=\{1,g\}\)（位数 2）、\(I=J=\{0,1\}\)、\(P_{11}=g\)、ほかの成分は \(1\) とします。\(b=(0,1,0)\)、\(f=(1,g,1)\) とおくと
+\[
+\begin{aligned}
+ b^2&=(0,\,1\cdot P_{00}\cdot1,\,0)=b, & f^2&=(1,\,g\,P_{11}\,g,\,1)=(1,g^3,1)=f,\\
+ bf&=(0,\,P_{01}\,g,\,1)=(0,g,1), & (bf)^2&=(0,\,g\,P_{10}\,g,\,1)=(0,1,1)\ne bf,\\
+ fb&=(1,\,g\,P_{10}\,1,\,0)=(1,g,0), & fbf&=(1,\,g\,P_{01}\,g,\,1)=(1,1,1)\ne f.
+\end{aligned}
+\]
+冪等元の積が冪等でないので矩形群ではありません。\(f\) を錨として並べた \(fff=f\) の隙間を一つだけ \(b\) に替えると \(fbf=(1,1,1)\ne f\) で型が変わりますが、二つの隙間を替えた \(fbfbf\) は \((1,1,1)\,b\,f=(1,1,0)\,f=(1,\,P_{01}\,g,\,1)=(1,g,1)=f\) に戻ります。この「一つの置換では型が変わるが、二つで打ち消し合う」現象が、上界 B の証明が\textbf{区間ごとの打ち消し}を使う理由です（第30・31講）。
+
+\begin{paperbox}{論文 §7 冒頭（代数的還元）の第一段}
+\(K\) の冪等元 \(e\) では \(eSe=eKe\) は群。\(K\) の外の冪等元 \(e\) では \(eKe\) が \(eSe\) の真のイデアルになり、\(eSe\) は群でない。よって\textbf{悪い冪等元 \(=\) 最小イデアルの外の冪等元}。
+\end{paperbox}
+\(eKe\) が真のイデアルである理由：\(e\notin K\) で \(eKe\subseteq K\) なので \(e\notin eKe\)、単位元を含まないイデアルの元は非単元です。
+
+\sub{局所群}
+\begin{paperbox}{論文 §4.2 の定義}
+有限半群 \(S\) は、すべての冪等元 \(e\) で局所モノイド \(eSe\) が（\(e\) を単位元とする）群のとき\textbf{局所群}（\(S\in\LG\)）。
+\end{paperbox}
+上の還元から、\(S\in\LG\iff\) \textbf{すべての冪等元が最小イデアルにある} \(\iff\) 悪い冪等元がない。群・矩形帯・矩形群・完全単純半群は \(\LG\)。\(U_1\)、\(T_2\)、上三角行列単位は \(\LG\) ではありません。
+
+\lesson{L:words}{語}{原始語・可換な語・条件 \Fcond}{例11　「名前が実質一つ」を語の言葉で言う（論文 §1, Lothaire Prop.~1.3.2）}
+
+\sub{原始語}
+非空語 \(w\) が \(u^m\)（\(m\ge2\)）の形に書けないとき\textbf{原始的}（primitive）といいます。\(ab\)、\(aab\)、\(a\) は原始的、\(abab=(ab)^2\) や \(aaa=a^3\) は原始的ではありません。各非空語は、ある原始語 \(v\)（\textbf{原始根}）のちょうど一つの冪 \(v^m\) です。
+
+\sub{可換な語の補題}
+\begin{paperbox}{Lyndon--Schützenberger（論文が引く Lothaire, Prop.~1.3.2）}
+非空語 \(x,y\) について、\(xy=yx\iff x,y\) が同じ語の冪 \(\iff\) 原始根が等しい。
+\end{paperbox}
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+\(x\) & \(y\) & \(xy\) と \(yx\) & 可換\\ \midrule
+\(ab\) & \(abab\) & \(ababab=ababab\) & ○（根 \(ab\)）\\
+\(aba\) & \(ab\) & \(abaab\ne ababa\) & ×\\
+\(a\) & \(b\) & \(ab\ne ba\) & ×\\
+\(abab\) & \(ababab\) & 同じ & ○\\ \bottomrule
+\end{tabular}
+\end{center}
+もう一つの基本事実：\textbf{原始語 \(A\) の回転（共役）\(A=uv\mapsto vu\) は、自明でない限り \(A\) と異なる}。主定理 A の証明で \(B=YX^h\) が \(A=X^hY\) と違うことの根拠です（第27講）。
+
+\sub{ファイバーと条件 \Fcond}
+\begin{paperbox}{論文 §1 の定義}
+全射 \(s:\Sigma^+\twoheadrightarrow S\) と冪等元 \(e\) に対し、\(e\) の\textbf{正のファイバー}は \(s^{-1}(e)\)（\(e\) を表す非空語の全体）。ファイバーが\textbf{可換}とは、その任意の二語が文字列として \(xy=yx\) を満たすこと。同値に、全語が一つの原始語の冪。
+\textbf{\Fcond}：\textbf{すべての悪い冪等元}でファイバーが可換。
+\end{paperbox}
+ファイバーが可換 \(\iff\) ある原始語 \(v\) で \(s^{-1}(e)\subseteq v^+\)。つまり \(e\) の名前は「\(v\) を何回繰り返すか」という\textbf{数}だけで決まります。
+
+\sub{例で判定する}
+\begin{itemize}
+ \item \textbf{群への型付け}：悪い冪等元がないので \Fcond は自動的に成立。
+ \item \textbf{第0講の \(s_1,s_2\)}（\(U_1\)、悪い冪等元は \(1\)）：\(s_1^{-1}(1)=a^+\) は可換、\(s_2^{-1}(1)=\{a,b\}^+\) は \(ab\ne ba\) で非可換。
+ \item \textbf{\(T_2\) への型付け}：\(p\mapsto\mathrm{sw}\)、\(k\mapsto c_0\) とすると全射（\(\mathrm{sw}\circ c_0=c_1\)、\(\mathrm{sw}^2=\id\)）。悪い冪等元は \(\id\) だけで、そのファイバーは \(k\) を含まず \(p\) が偶数個の語、つまり \((pp)^+\)。可換なので \Fcond 成立。ここに \(q\mapsto\id\) を足すと \(q\) と \(pp\) が非可換で \Fcond は破れます。
+ \item \textbf{上三角行列単位}：頂点 \(1\) のループに戻る語は、辺 \(1\to2\) を通れない（戻れない）ので、ループ文字だけからなる。よって \Fcond \(\iff\) 各ループにちょうど一つの文字（論文 §7.4）。
+\end{itemize}
+\(T_2\) の例が示すように、\Fcond は「半群が局所群か」とは別の条件です。局所群でなくても、\textbf{文字の割り当てしだいで} \Fcond は成り立ちえます。
+
+\begin{warnbox}{\Fcond は代数だけでは決まらない}
+局所群かどうかは半群 \(S\) の性質ですが、\Fcond は \(S\) と\textbf{各文字の像}の組の性質です。論文は前者を対グラフ（命題 4.5）、後者をファイバー検査（命題 7.4）で判定し、両者をはっきり区別しています（§1 Related work）。主定理 A・B は後者、主定理 C は前者に関わります。
+\end{warnbox}
+
+\note{主定理 A の材料（予告）}{悪い \(e\) に可換でない名前 \(X,Y\) があれば、\(A=X^hY\) と \(B=YX^h\) は同じ長さ・同じ型 \(e\) の相異なる原始語になり、型を変えずに使える「二つの文字」として働きます。さらにリセット \(z\) の名前 \(T\) を第三の文字に使います（第27講）。}
+\setpart{III 分布学習と証拠}
+\lesson{L:observe}{観測}{木の観測と標準持ち上げ}{例12　穴のソートと観測型を分ける（論文 §2, §4.1, 命題 4.2）}
+
+\sub{一般の型付け（論文 §2）}
+型付け \(h\) とは、対象の代数から有限のソート付き代数 \(\B=(B_o)_o\) への計算可能な準同型です：各演算 \(f\) について \(h(f(\vec x))=f^{\B}(h(\vec x))\)。言い換えると、\textbf{部品の型から全体の型が計算できる}ように型を付けます。
+
+\sub{有限木観測器}
+木の場合はもっと具体的です。有限集合 \(A\) と、各記号の解釈（\(A\) 上の演算）を決め、木を葉から根へ評価する写像 \(h:\Tree\to A\) を\textbf{有限木観測器}といいます。地の木で実現される値だけに制限して全射にします。
+
+一例として \(A=\{0,1\}\) を取り、木の \(b\) と \(f\) のノード数の合計を偶奇で観測します（右辺は法 \(2\)）。
+\[
+ h(c)=0,\quad h(a(t))=h(t),\quad h(b(t))=1+h(t),\quad h(f(t,u))=1+h(t)+h(u).
+\]
+例えば \(h(a(c))=0\)、\(h(b(c))=1\)、\(h(f(a(c),b(c)))=1+0+1=0\)。これを\textbf{偶奇観測器}と呼ぶことにします。
+
+もう一つ、葉 \(o,i\) と二項記号 \(f\) だけを持ち、\(h(o)=0\)、\(h(i)=1\)、\(h(f(t,u))=h(t)\wedge h(u)\) とする\textbf{AND 観測器}も以後たびたび使います。
 
 \sub{穴あきの木に上げると、値が関数になる}
-一穴文脈の型は、穴の木そのものではなくその観測値 \(v\in A\) を入力にした \(\hat h(C):A\to A\) です。
+一穴文脈の型は、穴に入る木そのものではなくその観測値 \(v\in A\) を入力にした関数 \(\hat h(C):A\to A\) です。
 \[
  \begin{array}{c|c|c}
- \text{一穴文脈} & \text{働き}\quad \hat h(C)(v) & (v=0,\ v=1)\\ \hline
+ \text{一穴文脈（偶奇観測器）} & \text{働き}\quad \hat h(C)(v) & (v=0,\ v=1)\\ \hline
  a(x_1) & v & (0,1)\\
  b(x_1) & 1+v & (1,0)\\
  f(x_1,c) & 1+v+0 & (1,0)
  \end{array}
 \]
-\(b(x_1)\) と \(f(x_1,c)\) は同じソート \(1\)、同じ観測型 \((1,0)\) ですが、違う木です。二穴文脈 \(f(x_2,b(x_1))\) なら、型は \(A^2\to A\)、働きは \((v_1,v_2)\mapsto v_1+v_2\) です。
+\(b(x_1)\) と \(f(x_1,c)\) は同じソート \(1\)、同じ観測型 \((1,0)\) ですが、違う木です。二穴文脈 \(f(x_2,b(x_1))\) なら、型は \(A^2\to A\)、働きは \((v_1,v_2)\mapsto v_1+v_2\) です。AND 観測器では \(\hat h(f(x_1,o))\) は定数 \(0\)、\(\hat h(f(x_1,i))\) は恒等写像です。
 
-\sub{この先の「代入可能性」は、言語についての条件}
-型が同じだけでは、同じ場所に差し替えてよいとは限りません。例えば \(L=\{f(c,c)\}\) に対して、\(c\) と \(a(c)\) の観測値はともに \(0\)。でも外側の \(f(x_1,c)\) に差し込むと、前者は \(L\) に入り、後者は入りません。この外側は受理文脈として \textbf{共有されていません}。
+\begin{paperbox}{論文 §4.1 標準持ち上げ}
+\(j\)-文脈 \(c\) に、その項関数 \(\hat h(c):A^j\to A\) を対応させる。項関数の集合 \(B_j\) は有限で、テンプレートは同じ代入で作用するので、\(\hat h\) は署名 \(\syn\) の型付けになる。これを \(h\) の\textbf{標準持ち上げ}（canonical lift）と呼ぶ。
+\end{paperbox}
 
-逆に \(L'=\{c,a(c),b(c)\}\) なら、\(c,a(c)\) は恒等文脈 \(x_1\) を共有します。ところが \(b(x_1)\) に入れると、\(b(c)\) だけが \(L'\) に入ります。同型で受理文脈を共有するのに、別の文脈で区別できるので、これは代入可能性が破れる例です。
+\sub{標準持ち上げは「一番粗い」型付け（命題 4.2）}
+ソート \(0\) で \(h\) と一致する \(\syn\) の型付け \(h'\) は、どれも \(\hat h\) を\textbf{細分}します（\(h'\) が同じなら \(\hat h\) も同じ）。理由：\(j\)-文脈 \(c\) と \(a\in A^j\) について、\(h(t_l)=a_l\) となる木を選ぶと、テンプレート \(Y_1(t_1,\ldots,t_j)\) は \(c\) を地の木 \(c[t_1,\ldots,t_j]\) に写す演算 \(g\) で、
+\[
+ \hat h(c)(a)=h(g(c))=h'_0(g(c))=g^{\B'}(h'_j(c))
+\]
+は \(h'_j(c)\) だけで決まるからです。細分すると型付き厚さ \(\tau\) は増えるだけなので（第17講）、\textbf{持ち上げに対する下界は、\(h\) を拡張するすべての型付けに効きます}。
 
-\note{論文11へつなぐ一文}{同型の対象が \textbf{同じ受理文脈を一つ共有した} ときに、受理される外側の文脈がすべて一致する。これが論文の代入可能性の趣旨です。地の木なら「外側に差し込む」、穴あきの対象なら「テンプレート中の部品として使う」と読めば、§3 の分布の定義に進めます。}
+\lesson{L:dist}{分布}{文脈・分布・代入可能性}{例13　「同じ型で、同じ文脈を一つ共有したら、文脈がすべて一致する」（論文 §3.1）}
 
-\nextpage
-\pagehead{手を動かす}{6問で混同をほどく}{答えは次ページ。図や式を一行書いてから見るのがおすすめ。}
+\sub{文脈と分布}
+ソート \(o\) の\textbf{文脈項}は、演算と生成された対象（定数として）からなる項で、ソート \(o\) の穴 \(\Box_o\) をちょうど一つ含み、結果が観測ソート \(o_*\) のものです。それが引き起こす写像 \(c:\Obj_o\to\Obj_{o_*}\) を\textbf{文脈}と呼びます（Yoshinaka 2015 の関数表現）。違う項が同じ文脈を表すこともあります。加法性から \(|c(s)|-|s|\) は \(s\) によらず一定で、これを \(|c|\) と書きます。
+\[
+ \Dist_L(s)=\{\,c:\ c\text{ はソート } o \text{ の文脈},\ c(s)\in L\,\}.
+\]
+語の場合は、文脈は「前後に付ける語の対」で、\(\Dist_L(u)=\{(p,q):puq\in L\}\) です。
 
-\begin{enumerate}[label={\sffamily\bfseries\color{sea}\arabic*.},itemsep=0.95em]
- \item \textbf{木として正しいか。}\\
- \(\Gamma=\{c,a,b,f\}\) とします。\(f(a(c),c)\)、\(a(c,c)\)、\(f(b(c))\) のうち地の木はどれですか。正しい木はサイズも数えてください。
- \item \textbf{正則木文法で作れるか。}\\
- p.~2 の文法で \(f(b(c),f(a(c),c))\) を導出してください。\(f(a(c),b(c))\) を作れない理由も、一規則を指して説明してください。
- \item \textbf{穴番号で差し込む。}\\
- \(C=f(b(x_2),a(x_1))\) のソートとサイズは何ですか。\(C[b(c),c]\) を計算し、サイズを差し込み前から計算して確かめてください。
- \item \textbf{四つの数を別々に答える。}\\
- \(f(Y_1(a(c)),Y_2)\) で \(Y_1\) は一穴文脈、\(Y_2\) は地の木です。\(f\) のアリティ、テンプレートのアリティ、出力のソート、テンプレートのコストを求めてください。
- \item \textbf{一穴の再帰を一回増やす。}\\
- p.~6 の文法で、\(F\) の現在の値を \(a(f(b(x),c))\) とします。再帰規則の \(Y_1\) にこの値を入れた結果を、\(b(x)\) の置き場所に注意して求めてください。最後に \(S\) の値も出してください。
- \item \textbf{型の関数表を作る。}\\
- p.~7 の観測器で \(a(b(x_1))\) と \(f(c,x_1)\) は同じ型ですか。\(v=0,1\) で各々を計算してください。同じ型だと分かっただけで、この二つの文脈を任意の言語に対して交換してよいでしょうか。
+\begin{paperbox}{論文 定義 3.1}
+\(L\subseteq\Obj_{o_*}\) が\textbf{\(h\)-代入可能}とは、どのソート \(o\) でも、生成された \(s,s'\) が \(h(s)=h(s')\) かつ \(\Dist_L(s)\cap\Dist_L(s')\ne\emptyset\) なら \(\Dist_L(s)=\Dist_L(s')\)。\(h\)-代入可能な文法言語の類を \(\mathcal C_h(\Sigma)\) と書く。
+\end{paperbox}
+型付けが自明（一点）なら、これは Clark--Eyraud／Yoshinaka の代入可能性そのものです。
+
+\sub{例1：\(\{a^ncb^n:n\ge0\}\) は代入可能}
+\(c\) と \(acb\) は文脈 \((\varepsilon,\varepsilon)\) を共有し、どちらも分布は \(\{(a^n,b^n):n\ge0\}\) で一致します。ほかの因子、例えば \(a\) の文脈では右側に必ず \(c\) が入り、\(aac\) の文脈では右側に \(c\) が入らないので、両者は文脈を共有しません。こうして全対を調べると代入可能です。
+
+\sub{例2：\(\{a^nb^n:n\ge1\}\) は代入可能でない}
+\(a\) と \(aab\) はどちらも文脈 \((\varepsilon,b)\) を持ちます（\(ab\) と \(aabb\)）。ところが \((\varepsilon,abb)\) は \(a\) を受理（\(aabb\)）し \(aab\) を受理しません（\(aababb\notin L\)）。文脈を一つ共有するのに分布が違うので、条件が破れます。
+
+\sub{例3：型を付けると代入可能になる}
+\(L=\{ab,ac,db\}\) は型なしでは代入可能ではありません：\(a,d\) は \((\varepsilon,b)\) を共有するが \((\varepsilon,c)\) は \(a\) だけを受理し、\(b,c\) は \((a,\varepsilon)\) を共有するが \((d,\varepsilon)\) は \(b\) だけを受理します。ここで \(\mathbb Z/2\) への型付け \(a,b\mapsto0\)、\(c,d\mapsto1\) を入れると、\(a\) と \(d\)、\(b\) と \(c\) は型が違うので比べる必要がなくなり、残りの同型の対はどれも条件を満たします。よって \(L\) は型付き代入可能です。\textbf{型を細かくすると比べる対が減り、類は大きくなる}。
+
+\sub{例4：木の場合（偶奇観測器）}
+\(L=\{f(c,c)\}\) では、\(c\) と \(a(c)\) は観測値がともに \(0\) です。外側の \(f(x_1,c)\) に差し込むと前者は \(L\) に入り後者は入らない。ただしこの二つは受理文脈を共有していないので、条件違反ではありません。\textbf{同型だけでは差し替えてよいとは限らない}という例です。
+
+\(L'=\{c,a(c),b(c)\}\) なら、\(c,a(c)\) は恒等文脈 \(x_1\) を共有します。ところが \(b(x_1)\) に入れると \(b(c)\) だけが \(L'\) に入ります。同型で受理文脈を共有するのに別の文脈で区別できるので、\(L'\) は偶奇観測器について代入可能ではありません。
+
+\sub{例5：葉を同一視する観測（Fernau との違い）}
+\(\{f(a,a),f(a,b),f(b,a)\}\) は、葉のラベルをそのまま見る Fernau の流儀では区別できますが、観測器が一状態（すべての木が同じ値）なら代入可能ではありません：\(a,b\) はともに \(f(\Box,a)\) に合い、\(f(\Box,b)\) には \(a\) だけが合うからです（論文 §3.1）。
+
+\begin{paperbox}{論文 補題 3.2（分布は合同）}
+各 \(j\) で \(\Dist_L(s_j)=\Dist_L(t_j)\) なら \(\Dist_L(f(s_1,\ldots,s_k))=\Dist_L(f(t_1,\ldots,t_k))\)。
+\end{paperbox}
+証明は一つずつ置き換えるだけです。文脈 \(c\) に対し、\(c(f(t_1,\ldots,t_{j-1},\Box,s_{j+1},\ldots,s_k))\) を新しい文脈として使います。語なら「\(u\sim u'\) なら \(puq\sim pu'q\)」という、分布の一致が連結と両立する事実です。
+
+\note{代入可能性の気持ち}{「一度でも同じ場所に入れたなら、どこでも入れ替えてよい」。だから学習器は、正例の中で同じ文脈に現れた（同型の）部分を同じ非終端にまとめてよい。これが次々講の再構成作用素の原理です。}
+
+\lesson{L:models}{学習}{学習の枠組み}{例14　特性標本・テキスト・ロッキング列を、小さな類で確かめる（論文 §3.2, 定義 4.1）}
+
+\sub{集合駆動作用素と特性標本}
+\textbf{集合駆動作用素}は、有限の正例集合 \(D\) を文法に写す写像です（データの順序や重複は見ない）。有限集合 \(\mathcal K\subseteq L\) が \(L\) の\textbf{特性標本}であるとは、
+\[
+ \mathcal K\subseteq D\subseteq L\ \ (D\text{ は有限})\quad\Longrightarrow\quad \text{仮説 } \text{は } L \text{ を生成する}
+\]
+が成り立つことです。「\(\mathcal K\) さえ含めば、ほかに何を足しても（\(L\) の中なら）正解」。
+
+\sub{テキストと TxtEx 同定}
+非空言語 \(L\) の\textbf{テキスト}は、値域がちょうど \(L\) の無限列（重複可）。学習器（列の各接頭辞に文法を出す）が類を\textbf{TxtEx 同定}するとは、各目標のどのテキストでも、ある時点から先ずっと同じ一つの正しい文法を出し続けることです（Gold の極限同定）。
+
+\sub{意味的ロッキング列}
+\(L\) の要素からなる有限列 \(\sigma\) が\textbf{意味的ロッキング列}であるとは、\(\sigma\) の後に \(L\) の要素をどう有限個続けても、学習器の仮説が \(L\) を生成することです。文法の形まで固定する構文的ロッキングは意味的ロッキングの特別な場合なので、意味的な下界は構文的にも効きます。
+
+\sub{小さな類で確かめる}
+\begin{itemize}
+ \item \textbf{有限言語全体の類}：作用素 \(D\mapsto\)「\(D\) をそのまま列挙する文法」を使えば、\(L\) 自身が特性標本。証拠の総サイズは \(\sum_{w\in L}|w|\)。
+ \item \textbf{有限言語全体に無限言語を一つ足した類}は TxtEx 同定できない（Gold 1967）。どの時点でも、見たデータだけからなる有限言語が目標である可能性を排除できないからです。
+\end{itemize}
+論文の類 \(\mathcal C_h\) は TxtEx 同定でき（命題 3.7）、問題は\textbf{証拠の大きさ}だけです。
+
+\sub{総サイズの数え方}
+集合や列の総サイズは要素のサイズの和です。\textbf{列では重複も数えます}。ロッキング列の末尾で最小の例をもう一度繰り返すと、その分も足します（命題 3.7）。
+
+\begin{paperbox}{論文 定義 4.1（後半）：\((k,b)\)-多項式証拠量}
+全射有限木観測器 \(h\)、\(k\ge0\)、\(b\ge1\) を固定する。\(h\) が\textbf{\((k,b)\)-多項式証拠量}を持つとは、類 \(\mathcal C^{k,b}_{\hat h}(\Gamma)\) のすべての要素に特性標本を持つ集合駆動作用素、非空要素を TxtEx 同定する学習器、多項式 \(p\) があって、規則アリティ \(b\) 以下・非終端が生産的かつ到達可能で言語が非空かつ類に入るすべての \(\syn\)-文法 \(G\) について、\(L(G)\) が総サイズ \(p(\|G\|,\theta)\) 以下の特性標本と意味的ロッキング列を持つこと。
+\end{paperbox}
+
+\begin{warnbox}{「ある」と「すべて」の向き}
+上界（多項式で\emph{できる}）は「\textbf{ある}作用素・\textbf{ある}学習器」で示せば十分で、論文は再構成 \(\Lop\) とその学習器を使います。下界（指数が\emph{必要}）は「類全体で特性標本を持つ\textbf{すべての}作用素」「類を TxtEx 同定する\textbf{すべての}学習器」に対して示します。だから下界は特定のアルゴリズムの弱点ではなく、類そのものの性質です。
+\end{warnbox}
+
+\note{測らないもの}{特性標本の\textbf{個数}（Clark--Eyraud はこれを総サイズと区別した）、更新回数、計算時間は、この定義では縛りません。論文の下界から個数や時間の下界は従いません（Eyraud--Heinz--Yoshinaka 2016 も参照）。}
+
+\lesson{L:recon}{再構成}{再構成作用素 \(\Lop\)}{例15　データの中で同じ文脈に現れた同型の部分を、一つの非終端にまとめる（論文 定義 3.3, 命題 3.4）}
+
+\sub{有限分解被覆}
+各観測データ \(d\) について、\(d\) を値とする基底項に現れる
+\begin{itemize}
+ \item 部分項の値を含む有限集合 \(\mathrm{SUB}(d)\)、
+ \item 誘導される文脈を含む有限集合 \(\mathrm{CON}(d)\)（観測ソートの恒等文脈を含む）、
+ \item 使われる演算を含む有限集合 \(\mathrm{FUN}(d)\)
+\end{itemize}
+を用意し、有限集合 \(D\) にはこれらの和集合を使います。余分な候補（目標の分布が空のもの）が混じってもかまいません。木の \(\syn\) では、根の番地と高々 \(k\) 個の互いに比較できない部分木を選んで穴に替える、というやり方で多項式個の候補で済みます（命題 4.3）。
+
+\begin{paperbox}{論文 定義 3.3（作用素 \(\Lop\)）}
+有限な \(D\) について、\(s,s'\in\mathrm{SUB}(D)\) が同じソート・同じ型で、ある \(c\in\mathrm{CON}(D)\) について \(c(s),c(s')\in D\) となるとき \(s\sim s'\)。\(\sim\) が生成する同値関係を \(\equiv\) とする。\(\Lop(D)\) は、\(\equiv\)-類を非終端とし、\(f(s_1,\ldots,s_k)\in\mathrm{SUB}(D)\) となるたびに規則 \([f(s_1,\ldots,s_k)]\leftarrow f([s_1],\ldots,[s_k])\) を持ち、\(d\in D\) の類 \([d]\) を初期非終端とする文法。
+\end{paperbox}
+
+\sub{文字列版で手を動かす}
+論文の \(\Lop\) は木（語なら単項木、第25講）の上の作用素ですが、考え方は語でそのまま見えます。目標を \(L=\{a^ncb^n\}\)（型なし）、データを \(D=\{c,\ acb\}\) とします。
+\begin{enumerate}
+ \item \textbf{部分語}：\(c\) からは \(c\)。\(acb\) からは \(a,c,b,ac,cb,acb\)。
+ \item \textbf{同じ文脈}：\(c\) は \(D\) の中で文脈 \((\varepsilon,\varepsilon)\)（\(c\) 自身）と \((a,b)\)（\(acb\) の中）に、\(acb\) は \((\varepsilon,\varepsilon)\) に現れる。共通の \((\varepsilon,\varepsilon)\) により \(c\sim acb\)。ほかに共通文脈を持つ対はない。
+ \item \textbf{類}：\(\{c,acb\}\)、\(\{a\}\)、\(\{b\}\)、\(\{ac\}\)、\(\{cb\}\)。
+ \item \textbf{規則}（連結の分け方ごとに一つ）：\([acb]\leftarrow[a][cb]\)、\([acb]\leftarrow[ac][b]\)、\([cb]\leftarrow[c][b]\)、\([ac]\leftarrow[a][c]\)、\([c]\leftarrow c\)、\([a]\leftarrow a\)、\([b]\leftarrow b\)。
+\end{enumerate}
+\([c]=[acb]\) を \(S\) と書けば \(S\leftarrow c\mid[a][cb]\)、\([cb]\leftarrow S\,[b]\)。つまり \(S\to c\mid aSb\) が復元され、\(L(\Lop(D))=L\)。例えば \(S\Rightarrow[a][cb]\Rightarrow a\,S\,b\Rightarrow a\,[a][cb]\,b\Rightarrow aacbb\)。
+
+\sub{型を見ないと過剰一般化する}
+\(D=L=\{ab,ac,db\}\)（前講の例3）で型を無視すると、\(a\sim d\)（文脈 \((\varepsilon,b)\)）、\(b\sim c\)（文脈 \((a,\varepsilon)\)）となり、規則 \([ab]\leftarrow[a][b]\) から \(dc\notin L\) も生成されます。\(\mathbb Z/2\) の型付け（\(a,b\mapsto0\)、\(c,d\mapsto1\)）で \(\sim\) を同型に限ると、\(a\not\sim d\)、\(b\not\sim c\) です。語の型は \(ab\mapsto0\)、\(ac\mapsto1\)、\(db\mapsto1\) なので、まとまるのは同型の \(ac\sim db\)（ともに型 \(1\)、文脈 \((\varepsilon,\varepsilon)\)）だけ。規則 \([ab]\leftarrow[a][b]\)、\([ac]\leftarrow[a][c]\)、\([ac]\leftarrow[d][b]\) から生成されるのはちょうど \(\{ab,ac,db\}\) です。
+
+\begin{paperbox}{論文 命題 3.4（健全性と単調性）}
+\(L\) が \(h\)-代入可能とする。(1) 有限な \(D\subseteq L\) なら \(L(\Lop(D))\subseteq L\)。(2) \(D\subseteq D'\) なら \(L(\Lop(D))\subseteq L(\Lop(D'))\)。
+\end{paperbox}
+(1) の理由：\(s\sim s'\) の共通文脈は \(\Dist_L(s)\cap\Dist_L(s')\) に入るので、代入可能性から分布が等しい。よって一つの類の要素は分布を共有し、補題 3.2 から、類から導出されるものもその分布を持つ。初期類は \(L\) の元を含み、その分布は恒等文脈を含むので、導出されるものはすべて \(L\) に入る。(2) はデータが増えると \(\mathrm{SUB},\mathrm{CON},\mathrm{FUN}\) と \(\sim\) が増えるだけだからです。
+
+\begin{warnbox}{語の再構成と同一視しない}
+論文 §5 末尾が注意するとおり、語の型付けについての上界は「単項木上の \(\Lop\) とその学習器を語に引き戻したもの」についての主張です。上の文字列版の計算は直観のための図解で、前論文（TCS\#1）の語の作用素 \(\mathrm{Rec}_s\) と文字どおり同じだとは主張しません。
+\end{warnbox}
+\lesson{L:refine}{細分化}{型による細分化と三つの厚さ}{例16　\(\theta\)・\(\tau\)・\(\tau_{\rep}\) は何が違うのか（論文 §2, §3.3, 例 3.6）}
+
+\sub{型による細分化 \(G^h\)}
+文法 \(G\) の各非終端 \(X\) を、値の型 \(p\) ごとに分けた対 \((X,p)\) を新しい非終端とします。\(X\) の値で型 \(p\) のものがあるとき \((X,p)\) は\textbf{生産的}。規則 \(X\leftarrow f(Y_1,\ldots,Y_k)\) は、\(f^{\B}(p_1,\ldots,p_k)=p\) となる生産的な対の間の規則
+\[
+ (X,p)\leftarrow f\bigl((Y_1,p_1),\ldots,(Y_k,p_k)\bigr)
+\]
+に持ち上げ、初期非終端からの到達不能な対を捨てます。導出に型を書き添えれば
+\[
+ L_{G^h}((X,p))=L_G(X)\cap h^{-1}(p),\qquad L(G^h)=L(G).
+\]
+生産的な対の個数を \(\mu=\mu(G,h)\) と書きます。\(G^h\) の非終端数 \(n_h\le\mu\le|N|\max_o|B_o|\)、規則数 \(|R^h|\le|R|\beta^r\)（\(\beta=\max_o|B_o|\)、\(r\) は最大規則アリティ）。
+
+\textbf{例}：\(S\leftarrow\mathsf{cat}(A,T)\mid c\)、\(T\leftarrow\mathsf{cat}(S,B)\)、\(A\leftarrow a\)、\(B\leftarrow b\)（\(\{a^ncb^n\}\)）に長さの偶奇を付けると、\(S\) の値は奇数長、\(T\) の値 \(a^ncb^{n+1}\) は偶数長なので、生産的な対は \((S,1),(T,0),(A,1),(B,1)\) の \(4\) 個。規則は \((S,1)\leftarrow\mathsf{cat}((A,1),(T,0))\) など、元の規則と一対一です。
+
+\sub{三つの厚さ}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lL{0.62\linewidth}@{}}
+\toprule
+\textbf{通常厚さ} \(\theta\) & \(\max_X\min\{|x|:x\in L_G(X)\}\)。型を見ない。\\
+\textbf{型付き厚さ} \(\tau(G,h)\) & \(\max_{(X,p)\text{ 生産的}}\min\{|x|:x\in L_G(X),\ h(x)=p\}\)。\(X\) 自身の値で、\textbf{指定された型}を持つ最短のもの。\\
+\textbf{代表元厚さ} \(\tau_{\rep}(G,h)\) & \(\max_{x=(X,p)}\min\{|s|:h(s)=p,\ \Dist_L(s)=\Dist_L(x)\}\)。\(X\) から生成できなくてもよい、同じ型・同じ分布の最短の対象。\\ \bottomrule
+\end{tabular}
+\end{center}
+常に \(\theta\le\tau\)、\(\tau_{\rep}\le\tau\)。\(L\) が \(h\)-代入可能なら \(L_{G^h}(x)\) のすべての対象は同じ型を持ち、\(x\) を通る成功導出の文脈を共有するので、同じ分布 \(\Dist_L(x)\) を持ちます。だから \(\tau_{\rep}\) が意味を持ちます。また、型付けを細かくすると古いファイバーは新しいファイバーの和になるので \(\tau(G,h)\le\tau(G,h')\)（\(h'\) が \(h\) を細分）。
+
+\sub{\(\tau\) が \(\theta\) より指数的に大きい例}
+\(U_1\) への型付け \(a\mapsto1\)、\(b\mapsto0\)（型 \(1\) \(\iff\) \(b\) を含まない）で、
+\[
+ X_0\to a,\qquad X_i\to X_{i-1}X_{i-1}\mid b\quad(1\le i\le n).
+\]
+どの \(X_i\) も \(b\) か \(a\) を作れるので \(\theta=1\)。ところが \((X_n,1)\) の値は \(b\) を含んではいけないので、すべての段で倍化を選ぶしかなく、ただ一つの \(a^{2^n}\)。よって \(\tau\ge2^n\)。
+
+\sub{\(\tau_{\rep}\) は小さいままのことがある}
+上の \(X_n\) を、すべての非空語 \(\{a,b\}^+\) を作る文法 \(Z\to X_n\mid a\mid b\mid ZZ\) の中に置きます。どの非空語も分布は「すべての文脈」なので、\((X_n,1)\) の代表元には長さ \(1\) の \(a\) が使えます。\(\tau=2^n\) でも \(\tau_{\rep}=1\)。論文の例 3.6 は、これを AND 観測器の木で行ったものです：葉 \(a_0,a_1\)（値 \(0,1\)）、\(f^{\B}=\wedge\)、
+\[
+ Z\leftarrow a_0\mid a_1\mid f(Z,Z)\mid f(X_n,Z),\quad X_0\leftarrow a_1,\quad X_i\leftarrow a_0\mid f(X_{i-1},X_{i-1}).
+\]
+\(Z\) はすべての地の木を作り、葉が代表元になりますが、\(X_n\) の型 \(1\) の値は高さ \(n\) の完全二分木です。
+
+\note{なぜ \(\tau_{\rep}\) を分けるのか}{特性標本に必要なのは、各非終端の値と\textbf{同じ分布}を持つ代表元です（次講）。それが \(X\) 自身から生成できる必要はありません。上界の証明（主定理 B）は、\(\tau\) ではなく\textbf{\(\tau_{\rep}\) を多項式に抑える}ことが目標で、そのために文法に「短い代表元」を別ルートとして足してから型付き厚さを測ります（第31講）。}
+
+\lesson{L:charsample}{特性標本}{特性標本定理と学習器}{例17　\(\{a^ncb^n\}\) の特性標本を、定理の構成どおりに作る（論文 定理 3.5, 命題 3.7, 4.3, 3.9）}
+
+\begin{paperbox}{論文 定理 3.5（特性標本）}
+有限分解被覆を与え、\(L\in\mathcal C_h(\Sigma)\)、\(G\) を \(L\) の文法（非終端は生産的かつ到達可能）とする。有限集合 \(\mathcal K\subseteq L\) で、\(\mathcal K\subseteq D\subseteq L\) なるすべての有限 \(D\) について \(L(\Lop(D))=L\) となるものがあり、
+\[
+ \#\mathcal K\le n_h+|R^h|,\qquad \sum_{t\in\mathcal K}|t|\le(n_h+|R^h|)\,n_h\,(C+r\,\tau_{\rep}(G,h)).
+\]
+\end{paperbox}
+
+\sub{構成の三つの部品}
+\begin{enumerate}
+ \item \textbf{代表元} \(\omega_x\)：\(G^h\) の各非終端 \(x\) に、\(\tau_{\rep}\) の最小を実現する対象。
+ \item \textbf{到達文脈} \(c_x\)：初期非終端から \(x\) までの最短の規則の連鎖 \(x_0,\ldots,x_\ell=x\)（\(\ell\le n_h-1\)）をたどり、途中の兄弟の位置 \(y\) には \(\omega_y\) を詰めた文脈。大きさは \(\ell(C+(r-1)\tau_{\rep})\) 以下。
+ \item \textbf{標本}：
+ \(\mathcal K=\{c_x(\omega_x)\}_x\ \cup\ \{c_x(f(\omega_{x_1},\ldots,\omega_{x_j})):x\leftarrow f(x_1,\ldots,x_j)\in R^h\}\)。
+\end{enumerate}
+各規則 \(x\leftarrow f(x_1,\ldots,x_j)\) について、\(f(\omega_{x_1},\ldots)\) は（補題 3.2 で）\(x\) と同じ分布を持ち、\(\omega_x\) と同型。両方が同じ文脈 \(c_x\) で \(\mathcal K\) に入るので、\(\Lop(\mathcal K)\) は規則 \([\omega_x]\leftarrow f([\omega_{x_1}],\ldots)\) を持ちます。こうして \(G^h\) の導出がすべて再構成に写り、健全性と単調性で等号になります。
+
+\sub{手で計算する}
+\(G\)：\(S\leftarrow\mathsf{cat}(A,T)\mid c\)、\(T\leftarrow\mathsf{cat}(S,B)\)、\(A\leftarrow a\)、\(B\leftarrow b\)（型付けは自明）。
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\(x\) & \(\omega_x\) & 到達の仕方 & \(c_x\) & \(c_x(\omega_x)\)\\ \midrule
+\(S\) & \(c\) & 初期 & \((\varepsilon,\varepsilon)\) & \(c\)\\
+\(T\) & \(cb\) & \(S\leftarrow\mathsf{cat}(A,T)\)、兄弟 \(A\) に \(a\) & \((a,\varepsilon)\) & \(acb\)\\
+\(A\) & \(a\) & \(S\leftarrow\mathsf{cat}(A,T)\)、兄弟 \(T\) に \(cb\) & \((\varepsilon,cb)\) & \(acb\)\\
+\(B\) & \(b\) & \(S\to T\to B\)、兄弟に \(a\) と \(c\) & \((ac,\varepsilon)\) & \(acb\)\\ \bottomrule
+\end{tabular}
+\end{center}
+規則からの観測は \(c_S(a\cdot cb)=acb\)、\(c_S(c)=c\)、\(c_T(c\cdot b)=acb\)、\(c_A(a)=acb\)、\(c_B(b)=acb\)。よって
+\[
+ \mathcal K=\{c,\ acb\},\qquad \#\mathcal K=2\le n_h+|R^h|=9,\qquad \textstyle\sum|t|=4\le 9\cdot4\cdot(1+2\cdot2)=180 .
+\]
+第16講で \(D=\{c,acb\}\) から \(L\) が復元されたのは、偶然ではなくこの定理の例です。
+
+\begin{paperbox}{論文 命題 3.7（再構成からのテキスト学習器）}
+計算可能な分解被覆があれば、\(\mathcal C_h(\Sigma)\) の非空要素を TxtEx 同定する学習器がある。各 \(L\) と \(\Lop\) についての任意の特性標本 \(\mathcal K\) に対し、総サイズ \(\sum_{v\in\mathcal K}|v|+\min_{v\in\mathcal K}|v|\) 以下の意味的ロッキング列がある。
+\end{paperbox}
+学習器は \(\Lop(\varnothing)\) から始め、現在の仮説が新しいデータを受理しないときと、\textbf{最初に同じデータが繰り返されたとき}に一度だけ、それまでのデータ全体の \(\Lop\) に更新します。\(\mathcal K\) を並べてから最小の要素をもう一度見せると、最後の更新が正確になり、以後仮説は変わりません。上の例ならロッキング列は \(c,\ acb,\ c\)（総サイズ \(5=4+1\)）。
+
+\sub{計算時間と、最悪でも指数}
+\begin{itemize}
+ \item \textbf{命題 4.3}：単純木文法（終端署名、\(k\)、\(b\) を固定）では、分解被覆・再構成・所属判定が展開された入力の多項式時間で計算でき、学習器は接頭辞の総サイズの多項式時間で動く。\textbf{局所群の仮定は不要}。
+ \item \textbf{命題 3.9（指数の天井）}：\(r\ge2\) なら打ち消しの仮定なしに \(\tau(G,h)\le C(r^\mu-1)/(r-1)\)。観測器と階数上界を固定すれば、特性標本とロッキング列の総サイズは \(2^{O(|N|)}\mathrm{poly}(|R|,C)\)。
+\end{itemize}
+つまり「多項式か、指数か」が問題のすべてで、それ以上悪くはなりません。主定理 A は、この天井に届く例が固定した型付けで現れる条件を与えます。
+
+\lesson{L:force}{強制}{一語を強制する仕組み}{例18　出力の型で一語だけを外すと、その語はどの証拠にも入る（論文 補題 3.8）}
+
+\begin{paperbox}{論文 補題 3.8（出力ファイバー除外）}
+\(L\in\mathcal C_h(\Sigma)\)、\(F\) を出力型の集合とし、\(L^-=L\cap h^{-1}(F)\) と \(L\setminus L^-\) がともに空でないとする。このとき \(L^-\in\mathcal C_h(\Sigma)\)。さらに、類全体で特性標本を持つどの集合駆動作用素についても、\(L\) の特性標本は \(L\setminus L^-\) と交わる。類を TxtEx 同定するどの学習器についても、\(L\) の意味的ロッキング列は \(L\setminus L^-\) と交わる。
+\end{paperbox}
+
+\sub{なぜ \(L^-\) も類に入るのか}
+文法は型による細分化で、初期対を型が \(F\) に入るものだけに制限すれば \(L^-\) の文法になります。代入可能性については：同型の \(s,s'\) はどの文脈に入れても同じ出力型になるので、\(L^-\) での共通受理文脈は \(L\) での共通受理文脈でもあり、\(L\) で分布が等しければ、それを型 \(F\) に制限した \(L^-\) の分布も等しい。
+
+\sub{なぜ外した部分の語が必要なのか}
+\(\mathcal K\) を \(L\) の特性標本、\(\mathcal K^-\) を \(L^-\) の特性標本とし、もし \(\mathcal K\subseteq L^-\) だったとします。\(D=\mathcal K\cup\mathcal K^-\) は
+\[
+ \mathcal K\subseteq D\subseteq L^-\subseteq L,\qquad \mathcal K^-\subseteq D\subseteq L^-
+\]
+を満たすので、作用素は \(D\) に対して \(L\) と \(L^-\) の両方を出力しなければならず、矛盾です。ロッキング列も同様：\(L\) のロッキング列が \(L^-\) の中だけでできていれば、その後に \(L^-\) のテキストを続けると、学習器は \(L\) を出し続けるのに目標は \(L^-\)、矛盾です。
+
+\sub{小さな例}
+\(U_1\) への型付け \(a\mapsto1\)、\(c\mapsto0\) で \(L=\{a,c\}\)、\(F=\{0\}\) とすると \(L^-=\{c\}\)。どの作用素の特性標本にも \(a\) が入ります。当たり前に見えますが、主定理 A と C は、これを
+\[
+ L\setminus L^-=\{\text{長さ } 2^{\Omega(n)} \text{ のただ一語}\},\qquad \|G\|,\ \theta=O(n)
+\]
+となるように仕組みます。するとその長い語が\textbf{どの学習器のどの証拠にも}入り、総サイズの下界になります。
+
+\note{個数は少なくてよい}{主定理 A の目標でも、型による細分化の非終端は元の非終端あたり定数個、規則アリティも有界なので、定理 3.5 の特性標本は個数 \(O(n)\) で済みます。崩れるのは\textbf{総サイズ}の多項式性だけ——長い一語が、少数の観測の中に強制されるのです（論文 §1 Related work 末）。}
+
+\lesson{L:shorten}{短縮}{短縮定理と相殺数 \(\kappa_+\)}{例19　導出の中で「同型の短いもの」に置き換えられれば、型付き厚さは小さい（論文 定義 2.1, 定理 2.2）}
+
+\sub{線形多項式}
+型の代数の演算と定数からなる項で、並べた各変数がちょうど一度現れるものを\textbf{線形多項式}といいます。導出木を互いに比較できない（祖先・子孫でない）節点の集合で切ると、根の型はそれらの切り口の型の線形多項式になります。木の部品は線形・非削除だからです。
+
+\begin{paperbox}{論文 定義 2.1（正サイズ基準型の相殺）}
+線形多項式の各変数に、正サイズの生成対象の型である\textbf{基準型}と、同じソートの生成対象の型である\textbf{代替型}を選ぶ。空でない任意の部分集合で基準を代替に替えると多項式の値が変わるとき、この配置は\textbf{完全敏感}。完全敏感な配置の変数の個数の上限に \(1\) を足したものを \(\kappa_+\)（正サイズ基準型の相殺数）とする（なければ \(1\)、上限がなければ \(\infty\)）。
+\end{paperbox}
+\(\kappa_+\) が有限 \(=\)「十分多く置き換えれば、そのうちの何個かは必ず打ち消し合う」という性質です。
+
+\sub{例：偶奇観測器では \(\kappa_+=2\)}
+偶奇観測器の演算はどれも \(\mathbb Z/2\) 上の「係数 \(1\) の一次式」（\(v\)、\(1+v\)、\(1+v_1+v_2\)）なので、線形多項式の値は \(\text{定数}+\sum_i x_i\) の形です。変数 \(i\) を替えると値は \(\delta_i=(\text{代替})-(\text{基準})\) だけ変わり、\(\delta_i\in\{0,1\}\)。\(\delta_i=0\) の変数があれば、それ一つを替えても値が変わらないので完全敏感ではない。二つ以上の変数がすべて \(\delta_i=1\) なら、二つを同時に替えると \(1+1=0\) で打ち消し合う。よって完全敏感な配置は変数一個まで、\(\kappa_+=2\)。
+
+\sub{例：AND 観測器では \(\kappa_+=\infty\)}
+一穴文脈の合成 \(x_1\circ x_2\circ\cdots\circ x_m\)（テンプレート \(Y_1(Y_2(\cdots Y_m(x)))\)）を考え、基準を恒等写像（\(f(x,i)\)、サイズ \(2\) で実現）、代替を定数 \(0\)（\(f(x,o)\)）とします。空でない部分集合を替えると合成は必ず定数 \(0\) になり、恒等と異なる。どの \(m\) でも完全敏感なので \(\kappa_+=\infty\)。\textbf{一度 \(0\) に落ちたら戻れない}——第10講の「リセット」がここで効いています。
+
+\begin{paperbox}{論文 定理 2.2（短縮）}
+サイズは加法的、\(\kappa=\kappa_+<\infty\)、\(G\) の最大規則アリティ \(r\ge1\)、最大コスト \(C\)、通常厚さ \(\theta\) とし、\(T=C+r\theta\) とおく。このとき
+\[
+ \tau(G,h)\le T+(\kappa-1)\,\mu(G,h)\,\bigl(C+(r-1)T\bigr).
+\]
+\(r=0\) なら \(\tau\le C\)、\(r=1\) なら打ち消しの仮定なしに \(\tau\le C\mu\)。
+\end{paperbox}
+
+\sub{証明の三段（型 \(p\) の最小の導出 \(d\) を取る）}
+\begin{enumerate}
+ \item \textbf{経路}：一つの道の上で（非終端, 型）の対が繰り返したら、上の部分導出を下のもので置き換える。根の型は変わらず、サイズは増えず、節点数は減る——最小性に反する。よって道の長さは \(\mu\) 以下。\(r=1\) なら導出は一本道なので \(\tau\le C\mu\)。
+ \item \textbf{大きな節点と反鎖}：値のサイズが \(T\) を超える節点（祖先について閉じた集合 \(\mathcal V\)）を「大きい」と呼ぶ。大きな節点 \(v\) では、同じ規則の子を最短の値で埋めた \(w_v\) が \(|w_v|\le C+r\theta=T<|x_v|\)。互いに比較できない大きな節点が \(\kappa\) 個以上あれば、切り口の線形多項式は完全敏感でありえず、ある空でない部分集合を \(w_v\) に替えても根の型が保たれる。それはサイズを真に減らすので矛盾。よって反鎖の大きな節点は \(\kappa\) 個未満。
+ \item \textbf{数え上げ}：\(\mathcal V\) の葉は反鎖なので \(<\kappa\) 個、各節点はそのどれかへの道の上にあり道の長さは \(\le\mu\) なので \(|\mathcal V|\le(\kappa-1)\mu\)。\(\mathcal V\) からはみ出す子は高々 \((r-1)|\mathcal V|+1\) 個で、それぞれ値のサイズ \(\le T\)。合計して定理の式。
 \end{enumerate}
 
+\begin{center}
+\begin{tikzpicture}[level distance=9mm,sibling distance=16mm,every node/.style={font=\scriptsize,circle,inner sep=1.5pt,draw=edge},
+  big/.style={fill=sea!25,draw=sea},>=Stealth]
+\node[big] {}
+  child {node[big] {}
+     child {node[big] {} child{node {}} child{node{}}}
+     child {node {}}}
+  child {node[big] {}
+     child {node {}}
+     child {node[big] {} child{node{}} child{node{}}}};
+\node[draw=none,font=\small\sffamily,color=muted,align=left] at (5.4,-1.4) {塗った節点：値が \(T\) より大きい\\（祖先について閉じている）\\その葉（反鎖）は \(\kappa\) 個未満\\道の長さは \(\mu\) 以下};
+\end{tikzpicture}
+\end{center}
+
+\note{この定理の読み方}{\(\kappa_+<\infty\) なら \(\tau\) は \(\theta\)・\(\mu\)・\(C\) の多項式。特性標本定理と組み合わせると多項式証拠になります。第IV部では、木の観測器で \(\kappa_+<\infty\iff\) 平行移動半群が局所群、を示します（定理 4.8）。ただし \(\tau\) は\textbf{与えられた文法}の量で、証拠の下界そのものではないことに注意（第24講）。}
+\setpart{IV 局所群の境界}
+\lesson{L:translation}{平行移動}{基本平行移動と平行移動半群}{例20　一穴文脈の「働き」を集めると半群になる（論文 §4.2 冒頭）}
+
+\sub{基本平行移動}
+正のアリティを持つ終端記号の演算で、入力を一つだけ残し、ほかの入力を \(A\) の値に固定した写像 \(A\to A\) を\textbf{基本平行移動}と呼びます。例えば二項の \(f\) なら \(x\mapsto f^A(x,v)\) と \(x\mapsto f^A(v,x)\)（\(v\in A\)）、単項の \(a\) なら \(x\mapsto a^A(x)\)。観測器は全射なので、固定した値 \(v\) は必ずある地の木で実現できます。
+
+\begin{paperbox}{論文 §4.2 の平行移動半群}
+基本平行移動の空でない合成（右から先に作用）全体を \(S\) とする。\(S\) はちょうど、\textbf{終端を少なくとも一つ含む一穴文脈}の写像 \(\hat h(c)\) の全体である。\(S\) が空なら対象は定数と恒等文脈だけで、型付き厚さは \(1\) 以下。以下 \(S\ne\emptyset\) とする。
+\end{paperbox}
+一穴文脈の根から穴までの道を読むと、道の各節点が基本平行移動を一つずつ与え、その合成が文脈の写像になります。例えば偶奇観測器で \(a(f(b(x_1),c))\) の写像は \(\id\circ(v\mapsto1+v+0)\circ(v\mapsto1+v)=\id\)。
+
+\sub{三つの観測器で計算する}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lL{0.38\linewidth}ll@{}}
+\toprule
+観測器 & 基本平行移動 & \(S\) & 局所群か\\ \midrule
+偶奇（第13講） & \(a\):\(\id\)、\(b\):\(\mathrm{sw}\)、\(f(\cdot,0)\):\(\mathrm{sw}\)、\(f(\cdot,1)\):\(\id\) & \(\{\id,\mathrm{sw}\}\cong\mathbb Z/2\) & はい（群）\\
+AND & \(f(\cdot,0)=f(0,\cdot)\):\(c_0\)、\(f(\cdot,1)=f(1,\cdot)\):\(\id\) & \(\{\id,c_0\}\cong U_1\) & いいえ\\
+定数リセット & 単項 \(k_0,k_1\)：定数 \(0,1\) & \(\{c_0,c_1\}\)（左零） & はい\\
+AND＋否定 & AND の二つに、単項 \(n\):\(\mathrm{sw}\) & \(T_2=\{\id,\mathrm{sw},c_0,c_1\}\) & いいえ\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{最小像サイズ} \(\rho=\min_{a\in S}|a(A)|\) は、偶奇で \(2\)、ほかの三つで \(1\) です。
+
+\sub{AND 観測器の \(\id\) は「正の」文脈}
+AND 観測器の \(S\) に入る \(\id\) は、終端 \(f\) と葉 \(i\) を含む \(f(x_1,i)\) の写像で、空の文脈（穴だけ）ではありません。\(U_1\) の単位元 \(1\) が「何もしない」のではなく「何かしたが値を変えない」働きとして現れていること、これが \(U_1\) が局所群でない源です。
+
+\note{局所群かどうかは観測器の性質}{平行移動半群 \(S\) は観測器（終端の解釈）だけで決まり、文法や言語によりません。主定理 C はこの \(S\) が局所群かどうかで境界を引きます。}
+
+\lesson{L:pairgraph}{判定}{局所群と対グラフ}{例21　二点の組が「くっつく」か「回り続ける」かを見る（論文 命題 4.5, 補題 4.6）}
+
+\begin{paperbox}{論文 命題 4.5（対グラフ）}
+\(S\ne\emptyset\) とする。\(A^2\) 上に、各基本平行移動 \(g\) について辺 \((x,y)\to(g(x),g(y))\) を張る。相異なる対が対角線（\(x=y\) の点）に到達できるとき\textbf{併合可能}と呼ぶ。このとき \(S\in\LG\iff\) 併合可能な相異なる対が、正の長さの有向閉路上にない。状態数 \(q\)、基本写像 \(g_0\) 個なら \(O(q^2g_0)\) 時間。
+\end{paperbox}
+
+\sub{図で判定する}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},
+  st/.style={draw=sea,rounded corners=2pt,inner sep=3pt,fill=white},
+  dg/.style={draw=edge,rounded corners=2pt,inner sep=3pt,fill=pale}]
+\node[font=\sffamily\bfseries\small,color=slate] at (0,1.5) {AND};
+\node[st] (a01) at (0,0) {\((0,1)\)};
+\node[dg] (a00) at (2.2,0) {\((0,0)\)};
+\draw[->] (a01) -- node[above]{\(c_0\)} (a00);
+\draw[->] (a01) edge[loop left] node[left]{\(\id\)} (a01);
+\node[font=\scriptsize\sffamily,color=warm,align=center] at (0.6,-1.0) {併合可能かつ閉路上\\\(\Rightarrow\) 局所群でない};
+\node[font=\sffamily\bfseries\small,color=slate] at (5.6,1.5) {偶奇};
+\node[st] (p01) at (5.0,0) {\((0,1)\)};
+\node[st] (p10) at (6.9,0) {\((1,0)\)};
+\draw[->] (p01) to[bend left] node[above]{\(\mathrm{sw}\)} (p10);
+\draw[->] (p10) to[bend left] node[below]{\(\mathrm{sw}\)} (p01);
+\node[font=\scriptsize\sffamily,color=sea,align=center] at (6.0,-1.0) {対角線へ行けない\\\(\Rightarrow\) 局所群};
+\node[font=\sffamily\bfseries\small,color=slate] at (10.6,1.5) {定数リセット};
+\node[st] (r01) at (10.6,0) {\((0,1)\)};
+\node[dg] (r00) at (9.6,-1.0) {\((0,0)\)};
+\node[dg] (r11) at (11.6,-1.0) {\((1,1)\)};
+\draw[->] (r01) -- node[left]{\(c_0\)} (r00);
+\draw[->] (r01) -- node[right]{\(c_1\)} (r11);
+\node[font=\scriptsize\sffamily,color=sea,align=center] at (10.6,-1.8) {併合可能だが閉路なし \(\Rightarrow\) 局所群};
+\end{tikzpicture}
+\end{center}
+（対 \((1,0)\) も同様。偶奇の \(\id\) による自己ループはありますが、併合可能な対がないので問題ありません。）
+
+\sub{なぜこれで判定できるのか}
+\begin{itemize}
+ \item 冪等元 \(e\) の像が最小サイズ \(\rho\) なら、\(ese\) はどれも像サイズ \(\rho\) で、\(e(A)\) 上の置換として決まる。置換の有限モノイドは群なので \(eSe\) は群。
+ \item 像が \(\rho\) より大きい冪等元 \(e\) なら、最小像の写像と合成すると \(e(A)\) のある相異なる対が併合され、\(ese\) は非可逆。しかも \(e\) を表す正の語はその対を固定する「戻り道」——併合可能な対の上の閉路です。
+ \item 逆に、併合可能な相異なる対の上の閉路の語は、冪等な冪 \(e\) がその対を固定し、像は \(\rho\) より大きいので \(eSe\) は群でない。
+\end{itemize}
+局所群 \(=\) 冪等元がすべて最小イデアルにある、という Almeida--Margolis--Steinberg--Volkov の特徴付けを、変換の像サイズで言い直したものです。
+
+\sub{長い積は最小像に落ちる（補題 4.6）}
+\(\ell_0\) を「\(1\) と、併合可能な相異なる非順序対の個数の大きい方」とします。
+\begin{paperbox}{論文 補題 4.6（長い積）}
+\(S\in\LG\) なら、\(S\) の元を \(\ell_0\) 個以上掛けた積は像サイズ \(\rho\) を持ち、その像は併合可能な対を含まない。
+\end{paperbox}
+理由：像が \(\rho\) より大きければ、その中の対を最小像の写像が併合する。その対を積の各段の逆像でさかのぼると \(\ell_0+1\) 個以上の併合可能な対が並び、どれかが繰り返す。繰り返しの間の積はその二点集合を保ち、その二乗は両点を固定——併合可能な対の上の閉路で、命題 4.5 に反します。定数リセットの例では \(\ell_0=1\) で、確かにどの積も像サイズ \(1\) です。
+
+\lesson{L:davenport}{打ち消し}{同時相殺と Davenport 定数}{例22　群の元を十分長く並べれば、順序を保った部分列の積が \(1\) になる（論文 補題 4.7）}
+
+\sub{順序付き Davenport 定数 \(D^*(G)\)}
+有限群 \(G\) について、長さ \(D^*(G)\) のどんな列も、元の順序のまま積を取ると \(1\) になる空でない部分列を持つ——そういう最小の長さを \(D^*(G)\) とします（論文での臨時の定義）。
+
+\sub{接頭積の鳩の巣}
+列 \(g_1,\ldots,g_m\) の接頭積 \(Q_0=1,\ Q_1=g_1,\ \ldots,\ Q_m=g_1\cdots g_m\) は \(m+1\) 個。\(m\ge|G|\) なら二つが等しく \(Q_i=Q_j\)（\(i<j\)）、すると \textbf{連続した区間}の積 \(g_{i+1}\cdots g_j=1\)。よって \(D^*(G)\le|G|\)。この「接頭積が一致すれば、間の連続区間が打ち消し合う」という論法は、§7 の多数番兵補題と付録 A で\textbf{連続区間の打ち消し}として何度も使われます。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+群 \(G\) & \(D^*(G)\) & 理由・例\\ \midrule
+\(\mathbb Z/3\) & \(3\) & \((1,1)\) は和が \(0\) の部分列を持たない\\
+\((\mathbb Z/2)^2\) & \(3\) & \((10),(01)\) は駄目、\(3\) 個なら一次従属\\
+\(\Sym(3)\) & \(4\) & \(|G|=6\) より小さい。\(D^*\le|G|\) は一般に最良でない\\
+\(\Sym(2)^\nu=(\mathbb Z/2)^\nu\) & \(\le\nu+1\) & \(\mathbb F_2\) 上の \(\nu+1\) 本のベクトルは一次従属\\ \bottomrule
+\end{tabular}
+\end{center}
+（表の値は付属の検算スクリプトで確認できます。）
+
+\sub{同時相殺（補題 4.7）の仕組み}
+局所群で、パラメータ行が \(\nu\) 本ある状況を考えます（各行は穴にどの値を入れるかの一通り）。基準の因子 \(a_i\) と代替の因子 \(b_i\) の位置が \(H_\nu=\ell_0+(\ell_0+1)D^*(\Sym(\rho)^\nu)\) 個以上あれば、\textbf{ある空でない部分集合を一斉に替えても積全体が変わらない}、というのが補題です。
+\begin{enumerate}
+ \item 選んだ位置の間に \(\ell_0\) 個以上の余白を置くと、余白の積 \(W_i\) は補題 4.6 で像サイズ \(\rho\) に落ちる。その間の変化部分は像の間の全単射になり、番号を付け直すと\textbf{置換群 \(\Sym(\rho)\) の元}として読める。\(\nu\) 行同時に見れば \(\Sym(\rho)^\nu\) の元。
+ \item 基準の接頭積 \(Q_i=a_1\cdots a_i\) で正規化すると、各位置の選択 \(x_i\in\{a_i,b_i\}\) について
+ \[
+  \prod_{i=1}^J Q_{i-1}x_iQ_i^{-1}=(x_1\cdots x_J)\,Q_J^{-1}
+ \]
+ （隣どうしが打ち消す「望遠鏡」）。基準を選んだ位置は \(1\) を寄与するので、替えた集合 \(U\) での正規化積は \(d_i=Q_{i-1}b_iQ_i^{-1}\)（\(i\in U\)）の順序積。
+ \item \(J=D^*\) 個あれば、空でない \(U\) で \(\prod_{i\in U}d_i=1\)、つまり積全体が不変。
+\end{enumerate}
+\textbf{小さな確認}：\(\mathbb Z/2\)（加法）で \(a=(0,0,0)\)、\(b=(1,1,0)\) なら \(d=(1,1,0)\)、\(U=\{1,2\}\) で和 \(0\)。最初の二か所を同時に替えれば全体は不変です。
+
+\note{局所群でないと何が起こるか}{AND 観測器では、基準 \(\id\) の列のどこか一か所でも \(c_0\) に替えると積は \(c_0\) になり、二度と \(\id\) に戻りません。群に「読み替える」第一段が失敗するのです（像サイズが \(\rho=1\) より大きい \(\id\) が、何度掛けても小さくならない）。}
+
+\lesson{L:dichotomy}{二分定理}{型付き厚さの二分定理}{例23　局所群なら多項式、そうでなければ倍化で指数（論文 定理 4.8）}
+
+\begin{paperbox}{論文 定理 4.8（型付き厚さの二分）}
+空でない \(S\) を持つ全射有限木観測器、パラメータ上界 \(k\ge1\)、規則アリティ上界 \(b\ge2\) を固定し、この範囲のテンプレートをすべて含む署名を使う。次は同値：
+(i) \(S\in\LG\)。\quad (ii) 標準持ち上げの \(\kappa_+\) が有限。\quad (iii) \(|N|,\theta,C\) の多項式が、すべての文法の \(\tau(G,\hat h)\) を抑える。\\
+局所群側では \(H=H_{|A|^k}\)、\(\Delta=\max(2,\text{終端の最大アリティ})\) として \(\kappa_+\le1+H\Delta^{H-1}\)、そして
+\(\tau(G,\hat h)\le T+H\Delta^{H-1}\mu(C+(r-1)T)\)（\(T=C+r\theta\)）。
+\end{paperbox}
+
+\sub{(i)\(\Rightarrow\)(ii)：鎖と反鎖を分けて数える}
+線形多項式を補題 4.4 で木の形に展開し、変数を「印」の付いた記号として置きます。
+\begin{itemize}
+ \item \textbf{鎖}（祖先・子孫に並ぶ印）が \(H+1\) 個あると、最後の印への道に沿った各段の変化は、道の上の基本平行移動の積の一因子を替えることになり、\(|A|^k\) 本のパラメータ行について補題 4.7 が使える。
+ \item \textbf{反鎖}（互いに比較できない印）が \(\Delta^{H-1}\) 個より多いと、印を葉とする張られた部分木に、分岐点を \(H\) 個以上持つ道がある（分岐深さ \(j\)・次数 \(\Delta\) 以下の木の葉は \(\Delta^j\) 個以下）。各分岐点の道から外れた子に印を一つずつ残せば、それぞれの切替は分岐点の基本平行移動を替えるだけになり、再び補題 4.7。
+\end{itemize}
+どちらも完全敏感でありえないので、印は高々 \(H\Delta^{H-1}\) 個。これが (ii)、短縮定理 2.2 から (iii)。
+
+\sub{(ii) が破れる：\(S\notin\LG\) なら \(\kappa_+=\infty\)}
+命題 4.5 から、併合可能な相異なる対を固定する正の戻り語 \(s\) と、それを併合する語 \(t\) が取れます。一穴文脈の合成 \(x_1\circ\cdots\circ x_m\) で基準を \(s\)、代替を \(t\) にすると、どこを替えても最も右の \(t\) が対を併合し（その右の因子は対を固定するので）、値が変わる。どの \(m\) でも完全敏感です。前々講の AND の計算がまさにこれ（\(s=\id\)、\(t=c_0\)）。
+
+\sub{(iii) が破れる：倍化文法（AND 観測器で具体化）}
+\(c_s=f(x,i)\)（写像 \(\id\)、冪等）、\(c_t=f(x,o)\)（写像 \(c_0\)）、地の木 \(a=i\) として
+\[
+ X_0(x)\leftarrow f(x,i),\qquad X_i(x)\leftarrow X_{i-1}(X_{i-1}(x))\ \mid\ f(x,o),\qquad Z\leftarrow X_n(i).
+\]
+\(X_n\) の値で型が \(\id\)（対 \((0,1)\) の両点を固定）なのは、すべての段で倍化を選び \(c_t\) を一度も使わない導出だけです。その値は \(f(\cdots f(f(x,i),i)\cdots,i)\)（\(f\) が \(2^n\) 個）で、サイズ \(2^{n+1}\)。一方、各 \(X_i\) は \(f(x,o)\)（サイズ \(2\)）を作れるので \(\theta\) は定数、\(\|G\|=O(n)\)。よって \(\tau\ge2^{n+1}\) は \(\theta\) の多項式で抑えられません。命題 4.2 により、\(h\) を拡張する\textbf{どの}型付けでも同じです。
+
+\begin{warnbox}{これは証拠の下界ではない}
+定理 4.8 は\textbf{与えられた文法の型付き厚さ}についての主張です。第17講で見たとおり、言語全体では短い代表元があるかもしれないので、\(\tau\) が大きくても証拠が大きいとは限りません。任意の作用素に対する証拠の下界には、§6（固定字母、第27講）や §8（別名、第33講）の別の構成——出力ファイバー除外で一語を強制する——が必要です（論文 定理 4.8 直後の注意）。
+\end{warnbox}
+\setpart{V 固定文字列型付け}
+\lesson{L:unary}{単項実現}{語の型付けを単項木の観測器にする}{例24　新しい単位元を葉に与え、語 \(w\) を木 \(w(\bot)\) として読む（論文 §5, 命題 5.1）}
+
+\sub{語の分布と \(s\)-代入可能性}
+全射 \(s:\Sigma^+\twoheadrightarrow S\) を固定します。語の言語 \(L\subseteq\Sigma^*\) と \(u\in\Sigma^+\) について
+\[
+ \Dist_L^{\rm w}(u)=\{(p,q)\in\Sigma^*\times\Sigma^*:puq\in L\}.
+\]
+\(L\) が \textbf{\(s\)-代入可能}とは、同じ型の非空語で分布が交わるものは分布が等しいこと。空の接頭辞・接尾辞・空文は許しますが、空の因子を正の長さの語と比べることはしません。
+
+\sub{単項実現 \(h_s\)}
+\begin{itemize}
+ \item \(S^\sharp=S\sqcup\{1_\sharp\}\)：\textbf{新しい単位元}を足す（\(S\) が単位元を持っていても別に足す）。
+ \item 順位付きアルファベット \(\Gamma_\Sigma\)：\(\Sigma\) の各文字を単項記号に、葉 \(\bot\) を一つ。
+ \item 観測：葉の状態は \(1_\sharp\)、文字 \(a\) は \(x\mapsto s(a)x\)。これを \(h_s\) と書く。
+ \item \(T(L)=\{w(\bot):w\in L\}\)。\(w(\bot)\) の一番外の記号が \(w\) の最初の文字。
+\end{itemize}
+\(w\ne\varepsilon\) なら \(h_s(w(\bot))=s(w)\cdot1_\sharp=s(w)\)、\(w=\varepsilon\) なら \(1_\sharp\)。正の平行移動 \(x\mapsto s(u)x\) は \(1_\sharp\) での値 \(s(u)\) で決まるので、\textbf{正の平行移動半群は \(S\) と同型}で、正の語が \(S^\sharp\) 上の恒等写像として働くことはありません（\(1_\sharp\) を \(S\) の元に写すから）。
+
+\textbf{例}（第0講の \(s_2\)）：\(a(c(\bot))\) の状態は \(s(a)s(c)=1\cdot0=0\)、\(a(b(\bot))\) は \(1\)、\(\bot\) は \(1_\sharp\)。
+
+\begin{paperbox}{論文 命題 5.1}
+各 \(b\ge2\) について、\(T\) は \(s\)-代入可能な文脈自由語言語と \(\mathcal C^{1,b}_{\hat h_s}(\Gamma_\Sigma)\) の間の全単射。どちら向きにも、表示を多項式のサイズと通常厚さで翻訳できる。
+\end{paperbox}
+
+\sub{文法の対応}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+語の文法 & 単項木の文法（パラメータ \(1\)）\\ \midrule
+連結 \(XY\) & 一穴文脈の合成 \(Y_1(Y_2(x))\)\\
+終端 \(a\) & 一文字の文脈 \(a(x)\)\\
+空の生成 \(X\to\varepsilon\) & 穴そのもの \(x\)（恒等文脈）\\
+開始 & ソート \(0\) の新しい開始記号が葉 \(\bot\) を差し込む\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{例}：\(S_0\to U(\bot)\)、\(U(x)\to a(U(c(x)))\mid x\) を平らにすると \(S_0\to U\)、\(U\to aUc\mid\varepsilon\)。\(n\) 回再帰すると \(a^n(c^n(\bot))\)、\(n=0\) なら葉だけ（語は空）。
+
+\sub{大きさの対応}
+\(w(\bot)\) のノード数は \(|w|+1\)、相異なる部分木も \(|w|+1\) 個（接尾部分の長さがすべて違う）。だから語の総長と木の総サイズ・DAG サイズは定数倍しか違いません（ただし列で空語が何度も繰り返されると \(+1\) が効くので、列では正確に \(\sum(|w|+1)\) で数える）。
+
+\begin{warnbox}{なぜ「新しい」単位元が必要か}
+任意の単項観測器では、語の型付きの類に入っても木の類に入るとは限りません。論文の反例：状態 \(\{0,1\}\)、葉の状態 \(0\)、\(\mathtt d,\mathtt p\) は恒等、\(\mathtt e\) は入れ替え、\(\mathtt q\) は定数 \(0\)。\(L=\{\mathtt{dp},\mathtt{dq},\mathtt{ep}\}\) は語としては代入可能ですが、ソート \(0\) では \(\mathtt p(\bot)\) と \(\mathtt q(\bot)\) がともに状態 \(0\) で、受理される接頭辞の集合が \(\{\mathtt d,\mathtt e\}\) と \(\{\mathtt d\}\)——共有しつつ異なる。葉に\textbf{誰とも同じにならない}状態 \(1_\sharp\) を与えると、この混同が起きません。
+\end{warnbox}
+
+\lesson{L:wn}{論理語族}{倍化する語族 \(W_n\) と構文解析器}{例25　小さな文法・短い最短語・一つだけ指数的に長い語（論文 §6, 補題 6.1）}
+
+\sub{定義と最初の数段}
+三文字 \(\lu,\lb,\lc\) の語族を
+\[
+ W_0=\{\lu\},\qquad W_i=\lb\,W_{i-1}W_{i-1}\,\lb\ \cup\ \lc\,W_{i-1}\,\lc
+\]
+で定めます（前論文 TCS\#1 の命題 6.4 から）。
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\(i\) & \(W_i\) & 個数\\ \midrule
+0 & \(\lu\) & 1\\
+1 & \(\lb\lu\lu\lb,\ \lc\lu\lc\) & 2\\
+2 & \(\lc\lc\lu\lc\lc,\ \lc\lb\lu\lu\lb\lc,\ \lb\lc\lu\lc\lc\lu\lc\lb,\ \lb\lc\lu\lc\lb\lu\lu\lb\lb,\ \lb\lb\lu\lu\lb\lc\lu\lc\lb,\ \lb\lb\lu\lu\lb\lb\lu\lu\lb\lb\) & 6\\
+3 & （省略） & 42\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+ \item \textbf{\(\lc\) を含まない語}は各段で一つだけ：\(\lb\lb\lu\lu\lb\lb\lu\lu\lb\lb\) など。長さは \(\ell_0=1\)、\(\ell_i=2\ell_{i-1}+2\) から \(3\cdot2^n-2\)（\(1,4,10,22,\ldots\)）。
+ \item \textbf{最短の語}は \(\lc^n\lu\lc^n\)、長さ \(2n+1\)。
+ \item 文法 \(U_0\to\lu\)、\(U_i\to\lb U_{i-1}U_{i-1}\lb\mid\lc U_{i-1}\lc\) は大きさ \(O(n)\)、通常厚さ \(2n+1\)。
+\end{itemize}
+「\(\lc\) を一つも含まない」という条件だけが、指数的に長い語を一つ選び出します。
+
+\sub{決定的な構文解析器}
+スタックを \(X_n\) から始め（左端が先頭）、空スタックで受理します。\(\lu\) は \(X_0\) を取り除き、\(X_i\)（\(i>0\)）の上で \(\lb\) は \(X_{i-1}X_{i-1}\bar\lb_i\) を、\(\lc\) は \(X_{i-1}\bar\lc_i\) を積み、閉じ記号 \(\bar\lb_i,\bar\lc_i\) はそれぞれ \(\lb,\lc\) で取り除きます。\(n=1\) で \(\lb\lu\lu\lb\) を読むと
+\[
+ X_1\xrightarrow{\lb}X_0X_0\bar\lb_1\xrightarrow{\lu}X_0\bar\lb_1\xrightarrow{\lu}\bar\lb_1\xrightarrow{\lb}\varepsilon\quad(\text{受理}).
+\]
+\(X_i\) に重み \(4^i\)、印に重み \(1\) を付けると、どの動きでも重みが真に減ります。
+
+\begin{paperbox}{論文 補題 6.1（語の因子）}
+各 \(n\) で、\(W_n\) の因子で受理される両側文脈を共有するものは分布が等しい（空の因子も含む）。さらに、一文字の冪（または空語）でラベル付けされた因子は、両端を与えた解析器の経路のただ一つのラベルである。
+\end{paperbox}
+骨組み：解析器は前向きに決定的で、\textbf{後ろ向きにも各文字が定義域上で単射}です（どの動きから来たかが一意に戻せる）。すると因子の分布は「左のスタック状態と右のスタック状態」という端点の対で決まり、文脈を一つ共有した二つの因子は同じ端点を結ぶので、どこでも同じに振る舞う——つまり型なしで代入可能です。
+
+\note{なぜこの語族か}{\(W_n\) は代入可能な言語の中で、(1) 文法が小さく、(2) 最短の語が短く、(3) 出力型で選べる「\(\lc\) なし」の語が一つだけで指数的に長い、という三つを両立します。あとはこれを\textbf{固定した字母の上で}、型を保って実現できればよい——それが次講です。}
+
+\lesson{L:lowerA}{下界 A}{固定字母での符号化}{例26　\(U_1\)、\(a,b\mapsto1\)、\(c\mapsto0\) で、長さ 640 の語が強制されるまで（論文 定理 6.2, 付録 B 前半）}
+
+\begin{paperbox}{論文 定理 6.2（固定字母の下界）}
+\(s:\Sigma^+\twoheadrightarrow S\) を固定する。\(eSe\) が群でない冪等元 \(e\) が非可換な正のファイバーを持つなら、\textbf{同じ字母の上に}、規則 \(O(n)\)・通常厚さ \(O(n)\) の有限な型付き代入可能な目標と、その一語削除がある。類全体で特性標本を持つどの作用素の特性標本も、類を TxtEx 同定するどの学習器の意味的ロッキング列も、削除された長さ \(\Omega(2^n)\) の語を含む。単項実現では部分木 DAG サイズでも成り立つ（パラメータ \(1\)、規則アリティ \(2\)）。
+\end{paperbox}
+
+\sub{材料をそろえる}
+\begin{enumerate}
+ \item 非可換な \(X,Y\in s^{-1}(e)\) と、\(h|X|\ge|Y|+2|X|\) を満たす \(h\) を取り、\(A=X^hY\)、\(B=YX^h\)、\(d=|A|=|B|\)。どちらも型 \(e\)、\(A\) は原始的で、\(B\) はその自明でない回転なので \(B\ne A\)。
+ \item \(eSe\) の非単元の冪等な冪 \(z\ne e\)（\(ez=ze=z\)）の名前 \(T\)、\(t=|T|\)、\(k=t+8\)。
+ \item ブロック \(M=BA^kB\)、\((P_\lu,P_\lb,P_\lc)=(AA,AB,BA)\)、\((J_\lu,J_\lb,J_\lc)=(A^t,A^t,T^d)\)、
+ \(C_i=M\,P_i\,J_i\,P_i\)。長さはすべて \(D=(k+6+t)d\)。\(C_\lu,C_\lb\) は型 \(e\)、\(C_\lc\) は型 \(z\)。
+ \item 各ブロックの\textbf{トークン}は \(J_i\) の先頭、位置 \(r=|M|+2d\)。
+\end{enumerate}
+
+\sub{付録 B の数値で見る}
+\(X=a\)、\(Y=b\)、\(h=3\)（\(3\ge1+2\)）、\(T=c\)。すると \(A=aaab\)、\(B=baaa\)、\(d=4\)、\(t=1\)、\(k=9\)、\(|M|=4\cdot11=44\)、\(D=(9+6+1)\cdot4=64\)、\(r=44+8=52\)。
+\begin{center}
+\small\ttfamily
+\begin{tabular}{@{}l@{\ \ }l@{\,|\,}l@{\,|\,}l@{\,|\,}l@{}}
+\rmfamily\(C_\lu\) & \(M\) & aaabaaab & aaab & aaabaaab\\
+\rmfamily\(C_\lb\) & \(M\) & aaabbaaa & aaab & aaabbaaa\\
+\rmfamily\(C_\lc\) & \(M\) & baaaaaab & cccc & baaaaaab
+\end{tabular}\\[2pt]
+\rmfamily \(M=\texttt{baaa}\,(\texttt{aaab})^9\,\texttt{baaa}\)（44文字）、縦線の位置は \(44,52,56\)
+\end{center}
+\(M\) の中の \(A^k\) が\textbf{同期の芯}、\(P_i\) が前後の\textbf{タグ}（どのブロックかを両側から識別）、\(J_i\) の先頭がトークンです。
+
+\sub{同期：芯は芯にしか現れない}
+ブロックを並べた語の中で \(A^k\) が現れるのは、指定された芯の位置だけです。\(A\) が原始的なので、芯と \(d\) 文字以上重なる出現は位相が一致し、ずれていれば隣の \(B\) を \(A\) と読むことになって矛盾。芯から十分外れた出現は、芯の間の隙間（長さ \((6+t)d<kd\)）に収まらない。結果として、\textbf{トークンを二つ以上含む因子は、どこに現れても開始位置が法 \(D\) で決まる}。
+
+\sub{切断：ブロックの途中で切られた因子}
+\(pFq\)、\(pGq\) が共通の外側で受理されるとき、各因子をそれが含むトークンの列（論理語）に射影します。部分的に見えるブロックは、トークンまでの接頭（第一タグを含む）か、トークンからの接尾（第二タグを含む）で識別できます。論文の表は、左右の切断位置がトークンの前か後かで四通りの確認をします。
+
+\textbf{数値例}：論理語 \(\lb\lu\lu\lb\) のブロック列 \(C_\lb C_\lu C_\lu C_\lb\) で、最初のブロックの位置 58 から最後のブロックの位置 53 までの半開区間の因子は
+\[
+ \text{長さ }(64-58)+64+64+53=187,\qquad \text{トークン列 }(\lu,\lu,\lb).
+\]
+左端のブロックのトークン（位置 52）は外側に、右端のトークン（52）は内側に入ります。左は外側の接頭（第一タグを含む）が、右は内側の接頭が、それぞれブロックを識別します。二つの切断は\textbf{異なる確認}を要求する——表の四行が必要な理由です。
+
+これらの確認と補題 6.1 から、符号化した言語全体は（型なしで）代入可能。\textbf{新しい記号は一つも使っていません}。
+
+\sub{フィルタと費用}
+\(L_n\) を \(W_n\) の符号、\(L_n^-\) をその中で型 \(z\) の語とします。\(e^2=e\)、\(ez=ze=z^2=z\) なので、型 \(z\) \(\iff\) \(C_\lc\) を含む \(\iff\) 論理語が \(\lc\) を含む。削除されるのは \(\lc\) なしのただ一語で、長さ \(D(3\cdot2^n-2)\)。\(n=2\) なら \(64\cdot10=640\)、単項木では \(641\) 個の相異なる接尾部分木。
+
+文法は \(U_0\to C_\lu\)、\(U_i\to C_\lb U_{i-1}U_{i-1}C_\lb\mid C_\lc U_{i-1}C_\lc\)、そして \(\lc\) を必ず含む版 \(V_i\to C_\lc U_{i-1}C_\lc\mid C_\lb V_{i-1}U_{i-1}C_\lb\mid C_\lb U_{i-1}V_{i-1}C_\lb\)（\(V_0\) はない）。各 \(C_i\) は共有した固定の鎖で書き、四因子・三因子のテンプレートは補助記号で二項に分けます。規則 \(O(n)\)、通常厚さ \(O(n)\)（全段で \(\lc\) を選ぶ解析の長さ \(D(2i+1)\)）。
+
+最後に補題 3.8：\(L_n\) の特性標本やロッキング列が削除語を避ければ \(L_n^-\) と矛盾。命題 5.1 で単項木に移しても、DAG で共有できない接尾部分木 \(D(3\cdot2^n-2)+1\) 個が残ります。
+
+\begin{warnbox}{よくある誤解}
+削除されるのは「長い語すべて」ではなく、\(\lc\) を含まない\textbf{一語だけ}です。ほかの長い符号語は小さい目標 \(L_n^-\) に残ります。また比較は同じ字母・同じ型付けの中での比較で、別の類との比較ではありません（付録 B 前半の末尾）。
+\end{warnbox}
+\lesson{L:upperB}{上界 B}{上界 B の全体像と代数的還元}{例27　\Fcond のもとでは、悪い冪等元の「下」はすぐ最小イデアルに落ちる（論文 定理 7.1, §7 冒頭）}
+
+\begin{paperbox}{論文 定理 7.1（固定型付けの分類）}
+有限半群への任意の固定全射 \(s:\Sigma^+\twoheadrightarrow S\) とその単項観測器について、多項式の展開証拠量が可能 \(\iff\) \Fcond。多項式側の上界は \(\Lop\) と命題 3.7 の学習器で成り立つ。多項式は固定した型付けごとのもので、次数は \(S\) によってよい。
+\end{paperbox}
+必要性は定理 6.2（前講）。以下、\Fcond を仮定して十分性を示します。目標は、\textbf{すべての型について多項式長の分布代表元}を作ること（第17講の \(\tau_{\rep}\)）。そうすれば定理 3.5 と命題 3.7 で終わります。
+
+\sub{証明の五段（論文の Proof overview）}
+\begin{enumerate}
+ \item \textbf{代数的還元}：\Fcond のもとで、外側の冪等元の下の非単元は \(q\) 回で最小イデアルに落ちる（本講）。
+ \item \textbf{純粋な冪の短縮}：一文字 \(a\)（型 \(e\)）の長い冪 \(a^n\) を、分布を変えずに短くする。多数番兵補題（第29・30講）。
+ \item \textbf{ブロック切片}：\(e\) の名前を長さ \(D\) のブロック \(B_e\) にそろえ、ブロックを一文字とみなす（第31講）。
+ \item \textbf{外側の全ての型}：Simon の因子化森で、任意の外側の型を純粋な冪の積に分解する（第31講）。
+ \item \textbf{最小イデアルの内側}：交互の錨で仕上げる（付録 A、第31講）。
+\end{enumerate}
+どの段も、半群全体に「群座標」を与える準同型を使いません。
+
+\sub{代数的還元}
+\begin{enumerate}
+ \item 悪い冪等元 \(=\) 最小イデアル \(K\) の外の冪等元（第11講）。\(K\) は完全単純（一元の零の場合も含む）。
+ \item \textbf{\Fcond のもとで、外側の冪等元 \(f\) と冪等元 \(e\) が \(fe=ef=f\) なら \(f=e\)}。\(f,e\) の名前 \(u,v\) を取ると、\(u\) と \(uv\) はどちらも \(f\) を表すので \Fcond から可換、よって同じ原始語 \(w\) の冪。すると \(v\) も \(w\) の冪で、\(e\) と \(f\) は \(s(w)\) が生成する有限巡回半群の冪等元——ただ一つしかないので \(f=e\)（第9講）。
+ \item したがって外側の \(e\) では、\(eSe\) の非単元の全体 \(I_e\) はイデアルで、\(I_e/(eKe)\) の各元はある冪で \(0\) になる（冪零）。零でない積の接頭積は相異なるので、\textbf{ある固定の \(q\ge1\) があって、\(I_e\) の因子を \(q\) 個掛けると（間に \(eSe\) の因子をはさんでも）\(eKe\) に入る}。すべての外側の \(e\) について同時に。
+\end{enumerate}
+
+\sub{例で \(q\) を見る}
+\begin{itemize}
+ \item \(U_1\)（\(s_1\)）：\(e=1\)、非単元は \(\{0\}=eKe\)。\(q=1\)。
+ \item 上三角行列単位：\(e_{11}Se_{11}=\{e_{11},0\}\)、非単元 \(0\in K\)。\(q=1\)。
+ \item \(S=\{1,x,0\}\)、\(x^2=0\)：冪等元は \(1,0\)、\(K=\{0\}\)、悪いのは \(1\)。非単元 \(\{x,0\}\)、\(x\ne0\) だが \(x^2=0\)。\(q=2\)。\(1\) を表す文字が一つなら \Fcond 成立。
+\end{itemize}
+
+\note{\Fcond が効く場所}{\Fcond が破れると、悪い \(e\) の中で「\(e\) の二つの名前」が互いに混ざらず情報を運べた（第27講）。\Fcond が成り立つと、\(e\) の名前は一つの原始語の冪だけで、\(e\) の世界にあるのは「何周したか」という数と、\(q\) 回の寄り道で落ちる最小イデアルだけになります。}
+
+\lesson{L:sentinel1}{番兵 1}{多数番兵補題（1）：種・番兵・周期}{例28　長い冪 \(a^n\) の中に、同一の「番兵」を何度も置く（論文 補題 7.2 前半）}
+
+\begin{paperbox}{論文 補題 7.2（多数番兵）}
+\(a\) を冪等な型 \(e\) の文字、言語は型付き代入可能、\(K\) は最小イデアル。\(a\) で始まり \(a\) で終わり、互いに交わらない因子 \(axa\)（\(x\notin a^*\)）を \(q\) 個含む語は型が \(K\) に入る、と仮定する。このとき、縮約された正の二分 CFG で、\(a^+\) に生成物を持つ各ラベルは、\(a^+\) の中に同型の分布代表元を持ち、その長さはラベル数 \(N\) と通常最短生成物の上界 \(T\ge1\) の多項式。定数は \(q\) と固定した型付けだけによる。
+\end{paperbox}
+問題の形：\(X_0\to a\)、\(X_i\to X_{i-1}X_{i-1}\mid(\text{何か非純粋なもの})\) のように、ラベル \(X\) の純粋な生成物 \(a^n\) が指数的に長くても、\textbf{同じ分布の短い \(a^m\)} を見つけたい。
+
+\sub{段1：種を育てて番兵にする}
+各ラベルで最短の純粋導出を（節点数も最小に、部分導出で一貫して）選びます。道の上でラベルは繰り返さず、道の長さは \(N\) 以下。
+\begin{enumerate}
+ \item \textbf{基本種}：純粋な長さが \(T\) を超える極小の部分木。そのラベルの通常最短生成物は長さ \(T\) 以下なので、\textbf{非純粋}な短い代替がある（純粋なら最短の純粋導出という選び方に反する）。
+ \item \textbf{マクロ種}：基本種を \(2q+1\) 個以上含む極小の部分木。左から 2, 4, …, \(2q\) 番目の基本種を非純粋な代替に替えると、各代替の両側が \(a\) で守られた因子 \(axa\) になり、仮定から型は \(K\) の元 \(k'\)（\(ek'=k'e=k'\)）。
+ \item \textbf{スーパー種}：マクロ種を \((\rho-1)N+1\) 個以上含む極小の部分木（ここでの \(\rho\) は \(K\) の極大部分群の元の位数の公倍数、例えば \(|S|!\)。§4 の最小像サイズ \(\rho\) とは別の量です）。鳩の巣で同じラベルのマクロ種が \(\rho\) 個あり、そこに同じ代替を入れると型は \((k')^\rho\)——冪等な \(k\in K\)。この字面の語が\textbf{番兵} \(\Omega\)。
+\end{enumerate}
+数え上げの補助事実：「印」のない部分木の長さは短く、印の付いた極小部分木の個数に比例して長さが抑えられる。よって長い純粋生成物（長さ \(n\)）の中には、同じスーパー種ラベルの出現が \(m\ge n/P>2\) 個、互いに交わらずに並びます（\(P\) は多項式）。開始位置を \(p_1<\cdots<p_m\)、共通の純粋長を \(b\)、番兵を \(\Omega\)（型 \(k\)）とします。
+
+\sub{段2：番兵から周期を読む}
+\(\sim\) を「語の分布が等しい」とします（合同関係）。
+\begin{itemize}
+ \item 二つの種のどちらを番兵に替えるかを比べると（共通の外側、型はどちらも \(k\)）、開始距離 \(D\) について \(\Omega a^D\sim a^D\Omega\)。
+ \item 「証拠のある距離」は正の差について閉じている。よって\textbf{ユークリッドの互除法}で、距離の最大公約数 \(d\) についても \(\Omega a^d\sim a^d\Omega\)。（例：距離 \(12\) と \(18\) に証拠があれば、差 \(6\)、さらに \(6\) で互除法が止まる。）
+ \item 最小距離 \(d_0\) の二つを両方替えるか片方だけ替えるかを比べ、\(k^2=k\) から \(\Omega a^g\Omega\sim\Omega a^{d_0}\)（\(g=d_0-b\) は隙間）。\(z=\Omega a^g\) とおく。
+\end{itemize}
+こうして、ある固定の（多項式長の）文脈の中で \(a^{V_*-d_0}z\) が受理され（\(V_*\approx n\)、\(d\) の倍数）、受理される指数 \(f\)（\(a^fz\)）は一つの剰余類か一点、\(z\sim a^pz\) となる周期 \(p\) は \(0\) だけか最小の \(p_0\) の倍数全体になります。\(p_0<\infty\) なら \(a\sim a^{1+p_0}\)——純粋な語を長さ \(p_0\) 以下に縮められる。
+
+\note{あと示すこと}{\(\Lambda=\min(V_*,D')\)（\(D'=\mathrm{lcm}(p_0,d)\)、一点の場合は \(\infty\)）が多項式であること。\(\Lambda=V_*\) なら \(n\) 自体が多項式、そうでなければ \(p_0\) が多項式で、どちらでも短い代表元が得られます。次講でこれを示します。}
+
+\lesson{L:sentinel2}{番兵 2}{多数番兵補題（2）：中立区間・尺度・交換論法}{例29　短い符号を作り、使える尺度が対数個しかないことを数え上げで示す（論文 補題 7.2 後半, 系 7.3）}
+
+\sub{段3：群で打ち消す連続区間（中立区間）}
+選んだ種の位置を \(h+2\) 個とり（\(h\) は \(k\) を単位元とする極大部分群 \(H_k=kSk\) の位数）、すべてに番兵 \(\Omega\) を置きます。間の \(h+1\) 個の隙間は、それぞれ独立に長さ \(2NT\) 以下に縮められます（境界の番兵への二本の道を残し、間に完全に入る部分木を最短生成物に替える）。
+
+隙間 \(i\) を短い \(u_i\) に替えると、隣り合う冪等な番兵の間の寄与は \(k\,s(u_i)\,k\in H_k\)、替えなければ \(k\)。両端の錨の内側の値はこれらの寄与の\textbf{群 \(H_k\) での積}です。\(h+2\) 個の接頭積のうち二つが一致するので（第23講の鳩の巣）、\textbf{連続した空でない区間}の変化の積が単位元 \(k\) になり、その区間だけを縮めても型が変わらない。共通の外側を持つので分布も等しい。こうして短い字面の符号
+\[
+ z_I\sim a^{D_I}z,\qquad V_I=D_I+d_0
+\]
+が得られます（\(D_I\) は区間の両端の種の開始距離）。
+
+\textbf{小さな例}：\(H_k=\mathbb Z/3\)、四つの隙間の変化が \(1,1,2,2\) なら、接頭和は \(0,1,2,1,0\)。位置 \(1\) と \(3\) の接頭和が一致するので、区間 \(\{2,3\}\) の変化 \(1+2=0\) が打ち消し合う。\textbf{個々の置換は型を変えても、区間全体では変えない}——第11講の Rees 例と同じ現象です。
+
+\sub{段4：尺度と優増加な符号}
+底 \(B=4(h+2)\) の格子で位置を階層に分け、ある親区間に種の入った子が \(2h+3\) 個以上ある段を「良い段」と呼びます。良い段 \(i\) からは値が \([B^i+d_0,\ B^{i+1}+d_0)\) の符号が作れます。悪い段では、占有された親の子のうち占有されたものは \(2h+2\le B/2\) 個以下です。上の段から数えると、悪い段が一つあるごとに占有された位置の個数の上界が半分になり、\(m\ge n/P\) と合わせて悪い段の個数は \(\log_2(BP)\) 以下。\textbf{欠けた尺度の個数}を抑えるのであって、一様な密度を仮定するのではありません。
+
+良い段の符号から偶奇の一方を選ぶと、隣の値の比が \(B/2\ge4\) 以上——\textbf{優増加}（各値がそれより小さい値の総和より大きい）。\(1,4,16,64\) のように、\textbf{どの部分集合の和も相異なり、和から集合が復元できる}列です。その個数 \(M\) は
+\[
+ M\ \ge\ \tfrac12\log_B\Lambda-O(1+\log(P+1)).
+\]
+選んだ \(M\) 個の符号をどんな順に並べても、固定の詰め物（貪欲に作る）を後ろに付ければ、同じ固定文脈で受理されます（符号と純粋ブロックの列は、値の和 \(V\) について \(a^{V-d_0}z\) と同値だから）。
+
+\sub{段5：交換論法で \(M=O(\log)\)}
+\(M!\) 通りの並べ方それぞれの二分解析木で、\(M\) 個の符号の開始位置に印を付け、印が \(M/3\) より多く \(2M/3\) 以下の部分木を見つけます。その\textbf{記録}（ラベル、両端の絶対位置、端で切られた符号の素性とずれ）は多項式個しかありません。
+\begin{itemize}
+ \item 同じ記録の二つの並べ方は、その部分木を互いに移植できる（第6講の交換）。移植で値の和は「内側の完全な符号の和の差」だけ変わるが、受理の正確な判定からその差は \(0\)。優増加から\textbf{内側の符号の集合は同じ}。
+ \item 内側の集合を固定すると並べ方は高々 \(j!(M-j+1)!\) 通り。よって記録の個数は \(\binom{M}{\lfloor M/4\rfloor}/(M+1)\) 以上——\(M\) について指数的。
+\end{itemize}
+記録が多項式個しかないので \(M=O(\log(N+T+2))\)。段4の下界と合わせて \(\Lambda=(N+T+2)^{O(1)}\)。前講の最後の分岐で、短い純粋代表元が得られます。
+
+\begin{paperbox}{論文 系 7.3（孤立した文字）}
+\(s(a)\) の正のファイバーが \(a^+\) で、\(a\) を含む非純粋な語がすべて一つの型を持つなら、最小イデアルについての仮定なしに、純粋な型は多項式の分布代表元を持つ（\(q=1\) で補題 7.2 を適用）。
+\end{paperbox}
+
+\note{この補題の気持ち}{長さ \(n\) の \(a^n\) を短くするには「\(a\) の何個分を消しても分布が変わらないか」という周期 \(p_0\) が分かればよい。番兵は周期を読むための目盛りで、交換論法は「文法が小さいので、独立に動かせる目盛り（尺度）は対数個しかない」ことを示します。周期が大きいままでいられるのは \(n\) が小さいときだけ、というのが結論です。}
+\lesson{L:alltypes}{全ての型}{すべての型へ：ブロック切片・因子化森・最小イデアル}{例30　純粋な冪の短縮を、外側の全ての型、そして最小イデアルへ広げる（論文 §7.2--7.3, 付録 A・B）}
+
+\sub{ブロック切片（§7.2）}
+外側の各冪等元 \(e\) の正の名前の長さの公倍数 \(D\) を取ります（外側がなければ \(D=1\)）。\Fcond から、\(e\) には\textbf{長さ \(D\) のただ一つの名前} \(B_e\) があり、位置のそろった \(e\) の名前はどれも \(B_e\) の冪です（ただし \(B_e\) の原始根の冪がすべて \(e\) を表すとは主張しない）。
+
+長さ \(D\) 未満の字面の両端 \(p_0,q_0\) を固定し、\(p_0vq_0\in L\) となる位置のそろった内部 \(v\) を、長さ \(D\) のブロックの列として読んだものが\textbf{切片}です。ブロック一つを新しい一文字とみなします。ブロックへの分解は一意なので、\(L\) の代入可能性は切片に引き継がれます。
+
+\textbf{例}：\(T_2\) への型付け \(p\mapsto\mathrm{sw}\)、\(k\mapsto c_0\)（第12講）では、悪い \(e=\id\) の名前は \((pp)^+\)、\(D=2\)、\(B_e=pp\)。切片の字母は \(pp,pk,kp,kk\) の四ブロック。\(p\) 単独は \(e\) の名前ではないので、\textbf{位置をそろえる}ことが要ります。
+
+切片で \(a=B_e\) とすると、守られた非純粋な因子 \(axa\) の型は \(eSe\) の非単元です（もし単元なら、その字面の正の冪が \(e\) を表し、すべてのブロックが \(B_e\) になってしまう）。よって第28講の \(q\) を使えば、補題 7.2 の仮定が各切片で成り立ちます。補助文法の通常厚さが多項式であることは、固定のトランスデューサとの積で示されます（論文 §7.2 後半）。
+
+\sub{Simon の因子化森（§7.3）}
+\begin{paperbox}{Simon の定理（Simon 1990；高さ \(3|S|\) は Kufleitner 2008）}
+有限半群への型付けで、どの語にも高さ \(3|S|\) 以下の\textbf{因子化木}がある。各内部節点は、二分（子が二つ）か、\textbf{冪等節点}（子が三つ以上で、子の型がすべて同じ冪等元 \(e\)）。
+\end{paperbox}
+\begin{center}
+\begin{tikzpicture}[level distance=9mm,every node/.style={font=\small},
+  level 1/.style={sibling distance=34mm},level 2/.style={sibling distance=9mm}]
+\node {\(aaaa\cdot caa\)}
+  child {node[fill=pale,draw=sea,inner sep=2pt] {\(aaaa\)\ (冪等節点)}
+     child {node {\(a\)}} child {node {\(a\)}} child {node {\(a\)}} child {node {\(a\)}}}
+  child {node {\(c\cdot aa\)}
+     child {node {\(c\)}} child {node {\(aa\)} child{node{\(a\)}} child{node{\(a\)}}}};
+\end{tikzpicture}\\
+{\small\color{muted}\(U_1\) への \(s_1\)（\(a\mapsto1\)、\(c\mapsto0\)）での一例。冪等節点の子はすべて型 \(1\)。}
+\end{center}
+外側の型の最短生成物に Simon の木を当て、冪等節点で止めます。外側の型の語の因子はすべて外側の型（\(K\) はイデアルだから）なので、冪等節点の子は同じ外側の冪等型 \(e\) を持ち、その部分全体が \(B_e\) の冪——前講までで短い代替が入っている。残る二分の骨組みは生成物を \(2^{3|S|}\) 個以下の「一文字か純粋な冪」の断片に分け、各断片は短いので、\textbf{外側の型の最短生成物は多項式長}。さらに到達文脈を使って、元の語の文法のラベルごとに、外側の型の\textbf{分布代表元}が得られます。
+
+\sub{最小イデアルの内側（付録 A）}
+\begin{paperbox}{論文 命題 A.1（外側の型への還元）}
+固定した全射型付けと、代入可能な言語の縮約された二分正 CFG を考える。最小イデアルの外のすべての実現される型が、対応するラベルで多項式長の分布代表元を持つなら、すべての実現される型が多項式長の代表元を持つ。矩形性の仮定は不要。
+\end{paperbox}
+証明の要は\textbf{交互の錨}です。最短の生成物で、長い部分木（型は \(K\) の中）が反鎖に \(2|H|+1\) 個あるとき、奇数番目を錨 \(k_0,\ldots,k_{|H|}\in K\) として固定し、偶数番目を可変にします。Rees 座標 \(K\cong I\times H\times J\) で、錨 \(k_{i-1}\) までの接頭積 \(Y\) の列を \(\lambda\) とし、
+\[
+ f_\lambda=(j,\ P_{\lambda j}^{-1},\ \lambda)\quad(\text{任意に固定した行 } j)
+\]
+とおくと、\(f_\lambda\) は列 \(\lambda\) の元に右から掛けても変えません（\((i,g,\lambda)f_\lambda=(i,\,gP_{\lambda j}P_{\lambda j}^{-1},\,\lambda)\)）。よって
+\[
+ Y\,U_i\,k_i=Y\,(f_\lambda U_ik_i),
+\]
+括弧の中は行 \(j\)・列（\(k_i\) の列）が固定された元で、\textbf{隙間 \(U_i\) を渡ると \(Y\) の群座標に、隙間だけで決まる因子が右から掛かる}。前の可変部分の選び方に依存しないので、\(|H|+1\) 個の接頭比の鳩の巣で、ある連続区間を縮めても群座標が保たれ、行・列は錨で固定——型が保たれて短くなり、最小性に矛盾します。
+
+\textbf{付録 B の例で確認}（第11講）：錨 \(f=(1,g,1)\) の間の隙間を一つだけ \(b\) に替えると \(fbf=(1,1,1)\ne f\)、二つなら \(fbfbf=f\)。\textbf{一つの置換では型が変わり、二つで打ち消し合う}。だから「各置換が型を保つ」とは仮定できず、区間の打ち消しが必要です。
+
+\begin{warnbox}{指数的に厚い補助セルは証拠の下界ではない（付録 B 後半）}
+同じ例で、\(a\) を新しい単位元に、\(b\) を上の \(b\) に割り当て、\(X_0\to a\)、\(X_i\to X_{i-1}X_{i-1}\mid b\) とすると、\(X_n\) の生成物で \(f\,s(w)\,f=f\) を満たすのは \(a^{2^n}\) だけ。けれども全ての正の語を含む目標に入れれば \(a\) が \(a^{2^n}\) の分布を代表します。論文が文法積の個々のセルに「挟んだ型の検査」を課さないのはこのためです。
+\end{warnbox}
+
+\lesson{L:check}{判定}{小さな例と \Fcond の判定アルゴリズム}{例31　半群ごとの判定と、乗積表から多項式時間で調べる方法（論文 §7.4, §7.5, 命題 7.4）}
+
+\sub{半群ごとの判定（§7.4）}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{0.33\linewidth}L{0.6\linewidth}@{}}
+\toprule
+半群 & \Fcond が成り立つ条件\\ \midrule
+\(U_1=\{1,0\}\) & 型 \(1\) の文字がちょうど一つ。\(1\) のファイバーは型 \(1\) の文字の上の自由半群。\\
+矩形帯＋新しい単位元 & 同じ理由で、単位元を表す文字がちょうど一つ。\\
+上三角行列単位（2頂点） & 各ループに文字がちょうど一つ。橋の文字や \(0\) の文字の数は無関係。\\
+有限 Brandt 半群（零つき） & 文字を「行の頂点 \(\to\) 列の頂点、群座標つき」の辺と見たグラフが、\textbf{一本の有向閉路で、各辺に文字が一つ}。\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Brandt の小さな例}：群が自明な \(B_2=\{e_{11},e_{12},e_{21},e_{22},0\}\)、\(x\mapsto e_{12}\)、\(y\mapsto e_{21}\)。\(xy=e_{11}\)、\(yx=e_{22}\)、\(xx=0\) で全射。悪い冪等元 \(e_{11}\) のファイバーは \((xy)^+\) で可換。ここに \(x'\mapsto e_{12}\) を足すと \(xy\) と \(x'y\) が非可換になり \Fcond は破れます。また閉路の場合、全射であるためには群が巡回群で、一周の群積がそれを生成することが必要です（§7.5 末尾）。
+
+\begin{paperbox}{論文 命題 7.4（ファイバー条件の判定）}
+乗積表と文字の像で与えられた全射有限型付けについて、\Fcond は入力サイズの多項式時間で判定できる。否定の場合は、一つの悪い冪等元と、多項式長の非可換な二つの正の名前が証拠になる。
+\end{paperbox}
+
+\sub{アルゴリズム}
+\begin{enumerate}
+ \item 冪等元 \(e\) を列挙し、表から \(eSe\) を作る。\(eSe\) が群 \(\iff\) その中の冪等元が \(e\) だけ（第9講）。
+ \item 新しい開始状態 \(1_\sharp\) を持つ右 Cayley オートマトン（遷移 \(x\mapsto x\,s(a)\)）で幅優先探索し、悪い \(e\) の最短の名前 \(w_e\)（長さ \(|S|\) 以下）を得る。
+ \item \(w_e\) の原始根 \(v_e\)（\(d_e=|v_e|\)）を、\(|w_e|\) の約数を試して求める。\(w_e\) と可換な語は \(v_e\) の冪だけなので、\Fcond at \(e\) \(\iff\) \(s^{-1}(e)\subseteq v_e^+\)。
+ \item 包含を、\(v_e\) を綴る長さ \(d_e\) の輪と、合わない文字で落ちる吸い込み状態との積オートマトンで調べる。第一成分が \(e\) で第二成分が吸い込みか \(0\) でない位置、という状態に到達できれば失敗。その最短経路（\((|S|+1)(d_e+1)-1\) 辺以下）の語と \(w_e\) が非可換な証拠。
+\end{enumerate}
+
+\sub{手で走らせる}
+\begin{itemize}
+ \item \textbf{\(s_2\)}（\(U_1\)、\(a,b\mapsto1\)、\(c\mapsto0\)）：悪いのは \(1\)。\(w_1=a\)、\(v_1=a\)、\(d=1\)。\(b\) を読むと \((1,\text{吸い込み})\) に到達——失敗。証拠は \(a\) と \(b\)。
+ \item \textbf{\(s_1\)}（\(a\mapsto1\)、\(b,c\mapsto0\)）：\(a\) 以外を読むと状態は \(0\) になり \(1\) に戻れない。成功。
+ \item \textbf{\(T_2\)}（\(p\mapsto\mathrm{sw}\)、\(k\mapsto c_0\)）：悪いのは \(\id\)。\(w_\id=pp\)、原始根 \(v=p\)、\(d=1\)。\(k\) を読むと定数写像に落ちて \(\id\) に戻れないので成功。\(p\) 自身は \(\mathrm{sw}\) を表す——\textbf{包含 \(s^{-1}(e)\subseteq v_e^+\) は一方向だけ}で、\(v_e\) の冪がすべて \(e\) を表す必要はありません。
+ \item \textbf{\(T_2\) に \(q\mapsto\id\) を追加}：\(w_\id=q\)、\(v=q\)。\(pp\) を読むと一文字目で吸い込みに落ち、二文字目で状態 \(\id\)——失敗。証拠は \(q\) と \(pp\)。
+\end{itemize}
+
+\note{判定が見るもの}{この判定は乗積表と\textbf{文字の割り当て}を見ます。対グラフ（命題 4.5）が代数だけを見るのと対照的です。同じ字母 \(\{a,b,c\}\) で \(U_1\) への二つの型付けを区別できるのは、こちらの判定だけです。}
+\setpart{VI 拡張安定境界}
+\lesson{L:extension}{主定理 C}{別名と拡張安定な境界}{例32　AND 観測器に別名を四つ足すと、指数の下界が現れる（論文 §8, 定理 8.1）}
+
+\sub{別名と終端拡張}
+\textbf{別名}（alias）とは、古い項関数で解釈される新しい終端記号です。単項の別名は空でない一穴文脈の写像を、零項の別名は古い地の木の値を表します。別名を足しても\textbf{正の平行移動半群 \(S\) は変わりません}：単項の別名は \(S\) の元をもう一つの名前で呼ぶだけ、零項の別名は平行移動を増やさない（古い地の木が台集合を尽くしているので、固定する兄弟の値の可能性も変わらない）。
+
+\begin{paperbox}{論文 定理 8.1（安定な証拠の境界）}
+\(h\) を空でない正の平行移動半群 \(S\) を持つ全射有限木観測器とし、\(k\ge1\)、\(b\ge2\) を固定する。次は同値：
+(i) \(S\in\LG\)。(ii) 同じ台集合上で \(S\) を保つすべての終端拡張が \((k,b)\)-多項式証拠量を持つ。(iii) 単項・零項の別名によるすべての拡張が \((k,b)\)-多項式証拠量を持つ。\\
+\(S\notin\LG\) なら、単項の別名三つと零項の別名一つで足りる（\(k,b,n\) によらない拡張）。そこでは各 \(n\ge1\) で、サイズ \(3\cdot2^n-1\)（相異なる部分木も同数）の木一つだけ異なる二つの単項目標があり、表示のサイズと通常厚さは \(O(n)\)、その木はどの作用素の特性標本・どの学習器の意味的ロッキング列にも入る。
+\end{paperbox}
+
+\sub{(i)\(\Rightarrow\)(ii)\(\Rightarrow\)(iii)}
+局所群なら、定理 4.8 でどの拡張でも型付き厚さが多項式、\(\tau_{\rep}\le\tau\) から定理 3.5 と命題 3.7 で多項式証拠（多項式は拡張ごとでよい）。別名の拡張は \(S\) を保つ拡張の一種です。
+
+\sub{(iii) が破れる構成}
+\(S\notin\LG\) なら悪い冪等元 \(e\) があり、\(eSe\) の非単元の冪等な冪 \(z\ne e\)（\(ez=ze=z\)）を取れます。\(z\) が \(e(A)\) 全体を固定すると \(ze=e\) となって矛盾なので、\(z(x)\ne x\) となる \(x\in e(A)\) がある。そこで
+\[
+ \lu,\lb\ (\text{単項}):\ e,\qquad \lc\ (\text{単項}):\ z,\qquad a\ (\text{零項}):\ x
+\]
+という別名を足し、\(L_n=\{p[a]:p\in W_n\}\)（\(p[a]\) は \(p\) の単項の鎖の先に \(a\) を置いた木）とします。
+\begin{itemize}
+ \item 線形・非削除なテンプレートは文脈と部品の終端をすべて残すので、受理される適用は新しい記号だけを使い、部品は単項の背骨の上に乗る。よって \(L_n\) の分布は語の分布に帰着し、補題 6.1 から型なしでも代入可能。
+ \item \(\lc\) を含まない鎖 \(t_n\) の出力は \(e(x)=x\)、ほかの鎖は \(z(x)\ne x\)（\(e\) の冪等性と \(ez=ze=z\)）。出力の型でちょうど \(t_n\) だけを外せる。
+ \item 表示：\(X_0(x)\leftarrow\lu(x)\)、\(Z\leftarrow X_n(a)\)、\(X_i(x)\leftarrow\lb(X_{i-1}(X_{i-1}(\lb(x))))\mid\lc(X_{i-1}(\lc(x)))\)。二つの \(X_{i-1}\) は独立な部品なので規則アリティ \(2\)、パラメータ \(1\)。
+ \item 補題 3.8 で \(t_n\) が強制される。\(t_n\) のノード数は \(3\cdot2^n-1\)（語の長さ \(3\cdot2^n-2\) と葉）。
+\end{itemize}
+
+\sub{AND 観測器で具体化する}
+\(S=\{\id,c_0\}\cong U_1\)、悪い冪等元 \(e=\id\)、リセット \(z=c_0\)、\(e(A)=\{0,1\}\) で \(z(1)=0\ne1\) なので \(x=1\)。別名は
+\[
+ \lu,\lb\mapsto\id\ (\text{例えば } f(x_1,i)\text{ の写像}),\qquad \lc\mapsto c_0\ (f(x_1,o)),\qquad a\mapsto1\ (\text{葉 } i).
+\]
+\(n=2\) なら \(t_2=\lb(\lb(\lu(\lu(\lb(\lb(\lu(\lu(\lb(\lb(a))))))))))\)、ノード数 \(11\)。出力は \(1\)、ほかの \(L_2\) の木はどれも \(0\)。
+
+\begin{warnbox}{主定理 C が言っていないこと}
+別名は「同じ冪等元の二つの名前」と「その局所モノイドのリセット」を\textbf{外から供給}します。だから C は、局所群でない観測器が\textbf{もとの順位付きアルファベットのままで}失敗するとは主張しません。固定した（分岐のある）ネイティブな署名の分類は未解決です（論文 §9）。語の場合にこれを解いたのが主定理 A・B でした。
+\end{warnbox}
+
+\setpart{VII まとめ}
+\lesson{L:summary}{まとめ}{全体像と未解決問題}{論文11の結果を一つの表に}
+
+\sub{何が多項式で、何が指数か}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{0.27\linewidth}L{0.2\linewidth}L{0.24\linewidth}L{0.2\linewidth}@{}}
+\toprule
+\textbf{設定} & \textbf{条件} & \textbf{結論} & \textbf{論文}\\ \midrule
+どの設定でも & なし & 証拠は高々 \(2^{O(|N|)}\mathrm{poly}\) & 命題 3.9\\
+与えられた木文法の \(\tau\) & \(S\in\LG\) & \(\tau\) が多項式 \(\iff\) \(\LG\) & 定理 4.8\\
+固定した語の型付け \(s\) & \Fcond & 多項式証拠 \(\iff\) \Fcond & 主定理 A・B（定理 6.2, 7.1）\\
+木観測器＋\(S\) を保つ拡張 & \(S\in\LG\) & すべての拡張で多項式 \(\iff\) \(\LG\) & 主定理 C（定理 8.1）\\
+固定したネイティブな分岐署名 & ？ & \textbf{未解決} & §9\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\sub{二つの条件の関係}
+\begin{itemize}
+ \item \(S\in\LG\) なら悪い冪等元がないので、\textbf{どの}文字の割り当てでも \Fcond は成り立つ。
+ \item \(S\notin\LG\) でも、割り当てによっては \Fcond が成り立つ（\(U_1\) の \(s_1\)、\(T_2\) の \(p,k\)）。
+ \item 別名を許すと悪い冪等元に二つ目の名前を足せるので、\Fcond は必ず破れる——だから拡張に安定な境界は \(\LG\) になる。
+\end{itemize}
+「同じ有限半群が、多項式と指数の両方の固定型付けの体制を支えうる」（論文 §9 の第一文）とはこのことです。
+
+\sub{三つの測り方}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+量 & 主定理 A の目標では & 備考\\ \midrule
+総展開サイズ & \(2^{\Omega(n)}\) が必要 & 論文の主題\\
+特性標本の個数 & \(O(n)\) で足りる & 少数の観測に長い一語\\
+部分木 DAG サイズ（単項実現） & \(2^{\Omega(n)}\) が必要 & 鎖は共有で縮まない\\
+計算時間 & 主張しない & 命題 4.3 は更新ごとに多項式\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\sub{証明の技法の一覧}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{0.34\linewidth}L{0.58\linewidth}@{}}
+\toprule
+技法 & 使われる場所\\ \midrule
+最小導出の経路短縮（対の繰り返し） & 定理 2.2、命題 3.9、§7.3 の高さ\\
+接頭積の鳩の巣（連続区間の打ち消し） & 補題 4.7、補題 7.2（中立区間）、付録 A、§7.2\\
+出力ファイバー除外（一語の強制） & 補題 3.8 \(\to\) 定理 6.2、8.1\\
+決定的かつ後ろ向き単射な構文解析 & 補題 6.1\\
+原始語による同期符号 & 定理 6.2\\
+ユークリッドの互除法による周期 & 補題 7.2\\
+優増加符号と交換論法 & 補題 7.2\\
+Simon の因子化森 & §7.3\\
+Rees 座標と交互の錨 & 付録 A\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\sub{前論文（TCS\#1）との関係}
+前論文は、固定した有限半群の型付けのもとでの文脈自由語の分布学習を扱い、論理的な倍化語族と「一語だけ異なる二つの目標を比べる」論法を与えました。半群レベルの境界（局所群かどうか）だけでは、局所群でない半群の\textbf{どの型付けが}多項式証拠を持つかは決まりません。論文11は、固定字母での同期構成（§6）と周期的な分布代表元の短縮（§7）によって、この細かい分類をすべての有限語型付けについて与えます（§1）。
+\lesson{L:exercises}{手を動かす}{演習}{答えは第36講。図や式を一行書いてから見るのがおすすめ}
+
+\sub{第I部　木・文脈・署名}
+\begin{enumerate}[label={\sffamily\bfseries\color{sea}\arabic*.},itemsep=0.8em,series=ex]
+ \item \textbf{木として正しいか。}
+ \(\Gamma=\{c,a,b,f\}\) とします。\(f(a(c),c)\)、\(a(c,c)\)、\(f(b(c))\) のうち地の木はどれですか。正しい木はサイズも数えてください。
+ \item \textbf{正則木文法で作れるか。}
+ 第2講の文法で \(f(b(c),f(a(c),c))\) を導出してください。\(f(a(c),b(c))\) を作れない理由も、一規則を指して説明してください。
+ \item \textbf{穴番号で差し込む。}
+ \(C=f(b(x_2),a(x_1))\) のソートとサイズは何ですか。\(C[b(c),c]\) を計算し、サイズを差し込み前から計算して確かめてください。
+ \item \textbf{四つの数を別々に答える。}
+ \(f(Y_1(a(c)),Y_2)\) で \(Y_1\) は一穴文脈、\(Y_2\) は地の木です。\(f\) のアリティ、テンプレートのアリティ、出力のソート、テンプレートのコストを求めてください。
+ \item \textbf{一穴の再帰を一回増やす。}
+ 第6講の文法で、\(F\) の現在の値を \(a(f(b(x),c))\) とします。再帰規則の \(Y_1\) にこの値を入れた結果を、\(b(x)\) の置き場所に注意して求めてください。最後に \(S\) の値も出してください。
+ \item \textbf{型の関数表を作る。}
+ 偶奇観測器（第13講）で \(a(b(x_1))\) と \(f(c,x_1)\) は同じ型ですか。\(v=0,1\) で各々を計算してください。同じ型だと分かっただけで、この二つの文脈を任意の言語に対して交換してよいでしょうか。
+ \item \textbf{表示の大きさと厚さ。}
+ 第2講の論文表記の RTG（\(S\to c\mid f(A,S)\)、\(A\to a(E)\mid b(E)\)、\(E\to c\)）の \(\|G\|\) と \(\theta\) を求めてください。
+\end{enumerate}
 \note{発展の一問}{\(k=0\) でも、\(f(Y_1,Y_2)\) は演算として使えますか。答えを「入力の穴数」と「入力の個数」を使って、言葉で説明してください。}
 
-\nextpage
-\pagehead{答え合わせ}{解答と、論文へ戻る順序}{式の計算が合えば、§2 と §4 の記号を読み始められます。}
+\sub{第II部　有限半群}
+\begin{enumerate}[resume*=ex]
+ \item \(T_2=\{\id,\mathrm{sw},c_0,c_1\}\) の冪等元、悪い冪等元、最小イデアル \(K\) を答えてください。
+ \item \(S=\{1,x,0\}\)（\(x^2=0\)、\(1\) は単位元、\(0\) は零）と型付け \(a\mapsto1\)、\(b\mapsto x\)、\(c\mapsto0\)。全射ですか。悪い冪等元と \Fcond の成否、第28講の \(q\) を答えてください。さらに \(d\mapsto1\) を足すとどうなりますか。
+ \item \(abab\)、\(aabaab\)、\(aba\) の原始根を答えてください。\(aab\) と \(aabaab\) は可換ですか。\(aab\) と \(aba\) は。
+ \item 上三角行列単位 \(\{e_{11},e_{12},e_{22},0\}\) への型付け \(l,l'\mapsto e_{11}\)、\(r\mapsto e_{12}\)、\(m\mapsto e_{22}\) は全射ですか。\Fcond は成り立ちますか。成り立たなければ証拠の二語を挙げてください。
+\end{enumerate}
+
+\sub{第III部　分布学習と証拠}
+\begin{enumerate}[resume*=ex]
+ \item \(L=\{a^nb^n:n\ge1\}\) に \(\mathbb Z/2\) への型付け \(a\mapsto0\)、\(b\mapsto1\) を入れると、第14講の違反の対 \(a,aab\) は型が違うので比べなくてよくなります。\(L\) はこの型付けで代入可能になりますか。
+ \item \(X_0\to a\)、\(X_i\to X_{i-1}X_{i-1}\mid b\)（\(1\le i\le n\)）に、\(a\) の個数の偶奇の型付け（\(a\mapsto1\)、\(b\mapsto0\in\mathbb Z/2\)）を入れたときの \(\theta\) と \(\tau\) を求め、\(U_1\) の型付け（第17講）と比べてください（\(n\ge1\)）。
+ \item 定理 3.5 の構成を、\(\{a^ncb^n\}\) の別の二分化 \(S\leftarrow\mathsf{cat}(R,B)\mid c\)、\(R\leftarrow\mathsf{cat}(A,S)\)、\(A\leftarrow a\)、\(B\leftarrow b\) で実行し、\(\mathcal K\) を求めてください。
+ \item 観測器 \(A=\mathbb Z/3\)、葉 \(c\mapsto1\)、単項 \(a(x)=x+1\)、二項 \(f(x,y)=x+y\) の相殺数 \(\kappa_+\) を求めてください。
+ \item 補題 3.8 の証明で、ロッキング列についての議論を自分の言葉で書いてください。なぜ「\(L^-\) のテキストを続ける」と矛盾するのですか。
+\end{enumerate}
+
+\sub{第IV部　局所群の境界}
+\begin{enumerate}[resume*=ex]
+ \item AND＋否定の観測器（\(S=T_2\)）の対グラフを描き、局所群かどうか判定してください。
+ \item \(D^*(\mathbb Z/4)\) を求めてください。
+ \item 第24講の倍化文法で \(n=2\) のとき、型が \(\id\) の \(X_2\) の値を書き下し、サイズを確かめてください。
+\end{enumerate}
+
+\sub{第V・VI部　固定型付けと拡張}
+\begin{enumerate}[resume*=ex]
+ \item \(s_2\)（\(U_1\)、\(a,b\mapsto1\)、\(c\mapsto0\)）で \(X=a\)、\(Y=ba\) を非可換な名前に選びます。\(h\) の最小値、\(A,B,d\) を求め、\(A\) が原始的で \(B\ne A\) であることを確かめてください。
+ \item 付録 B の数値（\(D=64\)）で、\(n=3\) のときに強制される語の長さを求めてください。
+ \item 単項実現で、\(\{a^ncb^n\}\) の木 \(a(a(c(b(b(\bot)))))\) のサイズと DAG サイズはいくつですか。
+ \item 第33講の AND 観測器の構成で \(n=1\) のとき、\(L_1\) の二つの木と、その出力を求めてください。
+\end{enumerate}
+
+\lesson{L:answers}{答え合わせ}{解答}{式の計算が合えば、論文の記号を読み始められます}
 
 \ans{1}{\(f(a(c),c)\) だけ。サイズは \(4\)。\(a\) は子を二つ持てず、\(f\) は子が一つでは足りません。}
 
-\ans{2}{\(S\Rightarrow f(A,S)\Rightarrow f(b(c),S)\Rightarrow f(b(c),f(A,S))\)
-\(\Rightarrow f(b(c),f(a(c),S))\Rightarrow f(b(c),f(a(c),c))\)。
-後者は根の規則 \(S\to f(A,S)\) の右の \(S\) が \(b(c)\) を作れません。}
+\ans{2}{\(S\Rightarrow f(A,S)\Rightarrow f(b(c),S)\Rightarrow f(b(c),f(A,S))\Rightarrow f(b(c),f(a(c),S))\Rightarrow f(b(c),f(a(c),c))\)。
+後者は根の規則 \(S\to f(A,S)\) の右の \(S\) が \(b(c)\) を作れません（\(S\) が作る木は \(c\) か根が \(f\)）。}
 
 \ans{3}{ソート \(2\)、サイズ \(3\)。\(x_1\) に \(b(c)\)、\(x_2\) に \(c\) を入れるので \(C[b(c),c]=f(b(c),a(b(c)))\)。完成木のサイズは \(3+2+1=6\)。}
 
 \ans{4}{順に \(2,2,0,3\)。二つの \(2\) はこの例でたまたま同じです。
-p.~6 の \(a(Y_1(b(x)))\) では、規則のアリティと出力ソートは \(1\) ですが、コストは \(2\) です。}
+第6講の \(a(Y_1(b(x)))\) では、規則のアリティと出力ソートは \(1\) ですが、コストは \(2\) です。}
 
 \ans{5}{\(a(\underbrace{a(f(b(b(x)),c))}_{Y_1(b(x))})\) が新しい \(F\) の値。
 外側の \(a\) を一個加えるのと同じ一手で、内側の \(b\) も一個増えます。
@@ -333,14 +1645,147 @@ p.~6 の \(a(Y_1(b(x)))\) では、規則のアリティと出力ソートは \(
 
 \ans{6}{どちらも \(1+v\pmod 2\) なので、関数表は \((1,0)\)。交換できるとは限りません。例えば \(L=\{a(b(c))\}\) なら、外から両方に \(c\) を入れる同じ操作で、前者は入りますが後者は入りません。}
 
-\ans{発展}{使えます。入力は \textbf{穴をゼロ個ずつ持つ二つ} の木で、出力も穴ゼロ。プロファイルは \(0\times0\to0\) です。\(k\) が制限するのは各対象の穴数であって、入力が何個並ぶかではありません。}
+\ans{7}{規則は \(S\leftarrow c\)（\(1+1+0=2\)）、\(S\leftarrow f(A,S)\)（\(1+1+2=4\)）、\(A\leftarrow a(E)\)・\(A\leftarrow b(E)\)（各 \(1+1+1=3\)）、\(E\leftarrow c\)（\(2\)）で \(\|G\|=14\)。最短値は \(S\):\(c\)（1）、\(A\):\(a(c)\)（2）、\(E\):\(c\)（1）なので \(\theta=2\)。}
 
-\sub{論文11では、まず §4.1、その次に §2}
-\textbf{§4.1} の \(\syn\) とテンプレートの行を、p.~5 の計算Bで照合してください。次に \textbf{§2} の \(X\leftarrow f(Y_1,\ldots,Y_j)\) と加法的サイズの式を p.~6 の規則表に当てはめます。最後に \textbf{§3.1} の分布を p.~7 の \(L=\{f(c,c)\}\) と見比べると、「何を観測し、何を差し替えるか」が揃います。
+\ans{発展}{使えます。入力は \textbf{穴をゼロ個ずつ持つ二つ} の木で、出力も穴ゼロ。プロファイルは \(0\times0\to0\) です。\(k\) が制限するのは各対象の穴数であって、入力が何個並ぶかではありません（それを制限するのは \(b\)）。}
+
+\ans{8}{冪等元は \(\id,c_0,c_1\)。\(\id ST_2\id=T_2\) は群でないので \(\id\) が悪い。\(c_0Sc_0=\{c_0\}\)、\(c_1Sc_1=\{c_1\}\) は群。\(K=\{c_0,c_1\}\)（\(c_0\circ c_1=c_0\) の左零半群）。}
+
+\ans{9}{全射（\(1,x,0\) がすべて文字の像）。冪等元は \(1,0\)、\(K=\{0\}\)、悪いのは \(1\)。\(1\) のファイバーは \(a^+\) で可換、\Fcond 成立。非単元は \(\{x,0\}\) で \(x\notin K\)、\(x\cdot x=0\in K\) なので \(q=2\)。\(d\mapsto1\) を足すとファイバーが \(\{a,d\}^+\) になり、\(ad\ne da\) で \Fcond 不成立。}
+
+\ans{10}{\(abab\) の根は \(ab\)、\(aabaab\) の根は \(aab\)、\(aba\) は原始的で根は自身。\(aab\) と \(aabaab=(aab)^2\) は可換。\(aab\cdot aba=aababa\ne abaaab=aba\cdot aab\) で非可換。}
+
+\ans{11}{全射（\(e_{11},e_{12},e_{22}\) は文字、\(0=rr\)）。悪いのは \(e_{11}\) と \(e_{22}\)。\(e_{11}\) のファイバーは \(\{l,l'\}^+\) で \(ll'\ne l'l\)——\Fcond 不成立。証拠は \(l,l'\)。}
+
+\ans{12}{なりません。\(a\)（型 \(0\)）と \(aaabb\)（型 \(0+0+0+1+1=0\)）はどちらも文脈 \((\varepsilon,b)\) を持ちます（\(ab\)、\(aaabbb\)）。ところが \((\varepsilon,abb)\) は \(a\) を受理（\(aabb\)）し \(aaabb\) を受理しません。}
+
+\ans{13}{\(X_0\) は \(a\)（型 \(1\)）、\(X_i\)（\(i\ge1\)）の値は \(\{(\text{倍化}),\ b\}\) からなり、\(a\) の個数は常に偶数なので型 \(0\) だけ。生産的な対は \((X_0,1)\) と \((X_i,0)\)、最短値は \(a\) と \(b\)。よって \(\theta=\tau=1\)。\(U_1\) の型付けでは \((X_n,1)\) が \(a^{2^n}\) しかなく \(\tau\ge2^n\) でした。\textbf{同じ文法でも、型付けで \(\tau\) は激変する}。}
+
+\ans{14}{代表元 \(\omega_S=c\)、\(\omega_R=ac\)、\(\omega_A=a\)、\(\omega_B=b\)。到達文脈 \(c_S=(\varepsilon,\varepsilon)\)、\(c_R=(\varepsilon,b)\)、\(c_A=(\varepsilon,cb)\)（\(S\to R\to A\)、兄弟に \(b\) と \(c\)）、\(c_B=(ac,\varepsilon)\)。観測はすべて \(c\) か \(acb\) になり、\(\mathcal K=\{c,acb\}\)。}
+
+\ans{15}{\(S=\{v\mapsto v+\varepsilon\}\cong\mathbb Z/3\)（局所群）。どの線形多項式も「定数 \(+\) 変数の和」なので、変数を替えたときの変化 \(\delta_i\in\mathbb Z/3\) の空でない部分和がどれも \(0\) でないとき、そのときに限り完全敏感。そうした列の最大長は \(2\)（例 \(\delta=(1,1)\)、三つなら必ず和 \(0\) の部分列がある＝\(D^*(\mathbb Z/3)=3\)）。よって \(\kappa_+=1+2=3\)。}
+
+\ans{16}{\(L\) のロッキング列 \(\sigma\) が \(L^-\) の要素だけからなるとします。\(\sigma\) の後に \(L^-\) のテキストを続けた列は、全体として \(L^-\) のテキストです（値域が \(L^-\)）。ロッキングの定義から、その有限の接頭辞すべてで学習器は \(L\) を出す。ところが TxtEx 同定なら、\(L^-\) のテキストでは最終的に \(L^-\) を出さねばならない。\(L\ne L^-\) なので矛盾。}
+
+\ans{17}{辺を張るのは基本平行移動 \(\id\)（\(f(\cdot,1)\)）、\(c_0\)（\(f(\cdot,0)\)）、\(\mathrm{sw}\)（\(n\)）だけです（\(c_1\) は \(S\) の元だが基本平行移動ではない）。\((0,1)\) から：\(\id\) で自己ループ、\(c_0\) で \((0,0)\)、\(\mathrm{sw}\) で \((1,0)\)；\((1,0)\) から：\(\id\) で自己ループ、\(c_0\) で \((0,0)\)、\(\mathrm{sw}\) で \((0,1)\)。\((0,1)\) は併合可能で閉路上——局所群でない。}
+
+\ans{18}{\(D^*(\mathbb Z/4)=4\)。列 \((1,1,1)\) の空でない部分和は \(1,2,3\) で \(0\) にならず、長さ \(4\) なら接頭和の鳩の巣で必ず和 \(0\) の区間がある。}
+
+\ans{19}{\(f(f(f(f(x,i),i),i),i)\)（\(c_s=f(x,i)\) を \(4\) 回合成）、サイズ \(8=2^{2+1}\)。}
+
+\ans{20}{\(h|X|\ge|Y|+2|X|\) より \(h\ge4\)、最小 \(h=4\)。\(A=aaaaba\)、\(B=baaaaa\)、\(d=6\)。\(A\) の真の約数長 \(1,2,3\) の周期はどれも合わない（\(a\ne b\) の位置がずれる）ので原始的。\(B\) は \(A\) の自明でない回転で、原始語の回転は異なるので \(B\ne A\)（実際、先頭の文字が違う）。}
+
+\ans{21}{\(\lc\) なしの論理語の長さは \(3\cdot2^3-2=22\)、強制される語の長さは \(64\cdot22=1408\)。}
+
+\ans{22}{語 \(aacbb\) の長さは \(5\)、木のサイズは \(6\)、相異なる部分木は接尾の \(6\) 個（\(\bot\)、\(b(\bot)\)、…）で DAG サイズも \(6\)。}
+
+\ans{23}{\(W_1=\{\lb\lu\lu\lb,\ \lc\lu\lc\}\) なので \(L_1=\{\lb(\lu(\lu(\lb(a)))),\ \lc(\lu(\lc(a)))\}\)。前者の出力は \(\id(\id(\id(\id(1))))=1\)、後者は \(c_0(\id(c_0(1)))=0\)。外されるのは前者（ノード数 \(5=3\cdot2-1\)）。}
+
+\sub{論文に戻る順序}
+\begin{enumerate}
+ \item \textbf{§1} の主定理と U\(_1\) の例を、第0講・第12講と照合する。
+ \item \textbf{§2--§3}：定義 2.1・定理 2.2（第20講）、定義 3.1--3.3（第14・16講）、定理 3.5・命題 3.7・補題 3.8（第18・19講）。
+ \item \textbf{§4}：定義 4.1（第7・15講）、命題 4.5・補題 4.6・4.7（第22・23講）、定理 4.8（第24講）。
+ \item \textbf{§5--§6}：命題 5.1（第25講）、補題 6.1・定理 6.2（第26・27講）と付録 B 前半。
+ \item \textbf{§7}：冒頭の代数的還元（第28講）、補題 7.2（第29・30講）、§7.2--7.5（第31・32講）、付録 A・B 後半。
+ \item \textbf{§8--§9}：定理 8.1（第33講）、結論（第34講）。
+\end{enumerate}
+\lesson{L:glossary}{用語}{用語対照表・記号表・文献}{英語版と日本語版を行き来するために}
+
+\sub{用語対照表}
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{0.29\linewidth}L{0.24\linewidth}L{0.33\linewidth}r@{}}
+\toprule
+English & 日本語版の訳語 & ひとことで & 講\\ \midrule
+ranked alphabet & 順位付きアルファベット & 記号ごとに子の数が決まる & 1\\
+\(j\)-context & \(j\) 文脈 & 穴 \(x_1..x_j\) を一度ずつ含む木 & 3\\
+template & テンプレート & 部品 \(Y_i\) と穴 \(x_l\) を一度ずつ使う演算 & 5\\
+simple CFTG / monadic & 単純 CFTG／モナディック & 線形・非削除の木文法／パラメータ1 & 5, 6\\
+additive size & 加法的サイズ & \(|f(\vec x)|=c_f+\sum|x_i|\) & 7\\
+presentation size \(\|G\|\) & 表示のサイズ & 規則ごとの \(1+c_f+j\) の和 & 7\\
+ordinary thickness \(\theta\) & 通常厚さ & 各非終端の最短値の最大 & 7\\
+total (expanded) size & 総（展開）サイズ & 例のサイズの和 & 0, 7\\
+subtree-DAG size & 部分木 DAG サイズ & 相異なる部分木の個数 & 7\\
+typing & 型付け & 有限代数への準同型 & 8, 13\\
+idempotent / bad & 冪等元／悪い & \(e^2=e\)／\(eSe\) が群でない & 9, 10\\
+local monoid & 局所モノイド & \(eSe\) & 10\\
+minimal ideal & 最小イデアル & \(K\)、完全単純 & 11\\
+local group (\(\LG\)) & 局所群 & すべての \(eSe\) が群 & 11, 22\\
+rectangular band / group & 矩形帯／矩形群 & Rees で \(H\) 自明／\(P\equiv1\) & 11\\
+sandwich matrix & サンドイッチ行列 & Rees 積の \(P_{\lambda j}\) & 11\\
+primitive word & 原始語 & 真の冪でない語 & 12\\
+positive fibre & 正のファイバー & \(s^{-1}(e)\) & 12\\
+finite tree observer & 有限木観測器（観測子） & 木の有限評価 \(h:\Tree\to A\) & 13\\
+canonical lift \(\hat h\) & 標準持ち上げ & 文脈に項関数を対応 & 13\\
+\bottomrule
+\end{tabular}}
 
 {\small
-参照版：\href{https://github.com/growupkuriyama-hub/Papers/blob/af13606bf7cf464cba173c279f5d71fb49b8268c/11_sigma-grammar-quantitative-learning/main.pdf}{論文11 英語版（af13606）}。
-単純 CFTG の先行文献：
-\href{https://doi.org/10.1007/978-3-642-24412-4_31}{Kasprzik--Yoshinaka (ALT 2011), §2}。}
-\coursefoot
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{0.29\linewidth}L{0.24\linewidth}L{0.33\linewidth}r@{}}
+\toprule
+English & 日本語版の訳語 & ひとことで & 講\\ \midrule
+context / distribution & 文脈／分布 & \(c\)／\(\Dist_L(s)\) & 14\\
+\(h\)-substitutable & \(h\)-代入可能 & 同型で文脈共有なら分布一致 & 14\\
+set-driven operator & 集合駆動作用素 & 有限集合 \(\mapsto\) 文法 & 15\\
+characteristic sample & 特性標本 & 含めば必ず正解になる有限集合 & 15\\
+text / TxtEx & テキスト／TxtEx 同定 & 正例の無限列／極限同定 & 15\\
+semantic locking sequence & 意味的ロッキング列 & 以後必ず正解になる有限列 & 15\\
+\((k,b)\)-polynomial evidence & \((k,b)\)-多項式証拠量 & \(p(\|G\|,\theta)\) で抑えられる & 15\\
+finite decomposition cover & 有限分解被覆 & SUB, CON, FUN & 16\\
+typed refinement \(G^h\) & 型による細分化 & 非終端を \((X,p)\) に分ける & 17\\
+typed thickness \(\tau\) & 型付き厚さ & 指定型の最短値の最大 & 17\\
+positive-base cancellation \(\kappa_+\) & 正サイズ基準型の相殺数 & 打ち消しが必ず起こる個数 & 20\\
+fully sensitive & 完全敏感 & どの部分集合の置換でも値が変わる & 20\\
+basic translation & 基本平行移動 & 一入力だけ残した演算 & 21\\
+translation semigroup & 平行移動半群 & 基本平行移動の合成全体 \(S\) & 21\\
+pair graph / mergeable & 対グラフ／併合可能 & \(A^2\) 上のグラフ／対角線に届く & 22\\
+unary realization & 単項実現 & 語 \(w\mapsto w(\bot)\)、新しい単位元 & 25\\
+synchronization / token / tag & 同期／トークン／タグ & 符号の位相・論理文字・識別子 & 27\\
+sentinel / seed & 番兵／種 & 冪等な \(K\) の型の挿入語 & 29\\
+superincreasing & 優増加 & 各値が小さい値の総和より大 & 30\\
+factorization forest & 因子化森 & Simon の木（高さ \(\le3|S|\)） & 31\\
+alias / terminal extension & 別名／終端拡張 & 古い項関数で解釈する新記号 & 33\\ \bottomrule
+\end{tabular}}
+
+\sub{記号表（衝突に注意）}
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{0.17\linewidth}L{0.75\linewidth}@{}}
+\toprule
+記号 & 意味\\ \midrule
+\(k\), \(b\), \(r\) & パラメータ上界、規則アリティ上界、文法の最大規則アリティ。\textbf{§6 では \(k=t+8\) は芯の長さ、\(r=|M|+2d\) はトークン位置}（別物）\\
+\(C\), \(C_i\) & 最大規則コスト。§6 では \(C_i\) はブロック\\
+\(\rho\) & §4 では最小像サイズ \(\min_{a\in S}|a(A)|\)。§7 補題 7.2 では \(K\) の部分群の位数の公倍数\\
+\(h\) & 型付け・観測器。§6 では \(h|X|\ge|Y|+2|X|\) の整数（別物）\\
+\(T\) & §2 では \(C+r\theta\)。§6 ではリセット \(z\) の名前、§7 では通常最短生成物の上界（それぞれ別物）\\
+\(\mu\), \(n_h\), \(\beta\) & 生産的な対の数、\(G^h\) の非終端数、\(\max_o|B_o|\)\\
+\(\ell_0\), \(D^*\), \(H_\nu\), \(\Delta\) & 併合可能対の数（と1の大きい方）、順序付き Davenport 定数、補題 4.7 の閾値、終端の最大アリティ（と2の大きい方）\\
+\(e\), \(z\) & 悪い冪等元とそのリセット（\(ez=ze=z\)）。§7 補題 7.2 では \(z=\Omega a^g\)（別物）\\
+\(K\), \(H\), \(I,J,P\) & 最小イデアル、極大部分群、Rees の行・列・サンドイッチ行列\\
+\(q\) & 外側の非単元が最小イデアルに落ちるまでの段数（§7 冒頭）\\
+\(\lu,\lb,\lc\), \(W_n\) & 論理語族の文字と語族（§6, §8）\\
+\(A,B,d,D,T,t\) & §6 の符号語・その長さ・ブロック長・リセットの名前とその長さ（§4 の \(A\) は観測器の値集合）\\
+\(\Omega\), \(d_0\), \(d\), \(p_0\), \(\Lambda\) & 番兵、最小開始距離、距離の gcd、最小周期、\(\min(V_*,D')\)（§7）\\
+\(1_\sharp\), \(S^\sharp\), \(h_s\), \(T(L)\) & 新しい単位元、それを足した半群、単項実現の観測器、木への像（§5）\\ \bottomrule
+\end{tabular}}
+
+\sub{論文が引く主な文献（この冊子で触れたもの）}
+{\small
+\begin{itemize}[itemsep=0.15em]
+ \item A.~Clark, R.~Eyraud. Polynomial identification in the limit of substitutable context-free languages. JMLR 8, 2007.
+ \item R.~Yoshinaka. General perspective on distributionally learnable classes. MoL 2015.
+ \item A.~Kasprzik, R.~Yoshinaka. Distributional learning of simple context-free tree grammars. ALT 2011（\href{https://doi.org/10.1007/978-3-642-24412-4_31}{doi}）.
+ \item H.~Fernau. Learning tree languages from text. RAIRO-ITA 41(4), 2007.
+ \item J.~Almeida, S.~Margolis, B.~Steinberg, M.~Volkov. Representation theory of finite semigroups, semigroup radicals and formal language theory. Trans.\ AMS 361(3), 2009.
+ \item D.~Rees. On semi-groups. Proc.\ Cambridge Philos.\ Soc.\ 36(4), 1940.
+ \item I.~Simon. Factorization forests of finite height. TCS 72(1), 1990; M.~Kufleitner. The height of factorization forests. MFCS 2008.
+ \item M.~Lothaire. \emph{Combinatorics on Words}, 1983（Prop.~1.3.2）.
+ \item T.~Kuriyama. Distributional learning of context-free languages under fixed finite-semigroup typing. arXiv:1409.6247v5（TCS\#1）.
+\end{itemize}}
+
+\sub{この冊子の参照版と検算}
+参照した原稿は Papers リポジトリ \texttt{11\_sigma-grammar-quantitative-learning} の英語版 \texttt{main.tex} と日本語版 \texttt{japanese/main\_JP.tex}（commit \texttt{57b664d}、2026-12-09 の general-minimum 改訂、英語 28 頁）です。定理・節の番号はこの版に合わせています。数値例（\(W_n\)、付録 B のブロック長・位置、Rees 行列の積、平行移動半群、\(D^*\)、代入可能性の違反の対、演習の答え）は同じディレクトリの \texttt{check\_01\_examples.py} で検算できます。
+\label{LastPageAnchor}
 \end{document}
