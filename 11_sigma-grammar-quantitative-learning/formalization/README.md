@@ -5,6 +5,12 @@ manuscript revision, current numbering and scope of the checks.
 This is a work in progress, not a certificate for the whole paper.
 The [historical coverage](COVERAGE.md) retains earlier checkpoints.
 
+On the current word-only edition, the highest-level positive CFG result is
+`P11.FixedTyping.AlignedBlocks.all_type_representatives_of_bad_fibres`.
+It no longer takes a factorization-forest premise.
+[Run-cover checkpoint](checkpoints/outside-run-cover-2026-12-11.md).
+Numbering in the older implementation notes below refers to those earlier drafts.
+
 From this directory with Elan and the pinned Lean toolchain:
 
 ```sh
@@ -12,6 +18,7 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 lake env lean FixedTypingSmoke.lean
+lake env lean -DwarningAsError=true CFGOutsideRunSmoke.lean
 lake env lean Smoke.lean
 lake env lean TreeSmoke.lean
 lake env lean ReconstructSmoke.lean
@@ -304,4 +311,6 @@ lake build +Mathlib.GroupTheory.Perm.Basic +Mathlib.Data.Fintype.Perm
 lake env lean -DwarningAsError=true CFGMinimumAnchorSmoke.lean
 ```
 
-Forest existence and the full evidence theorem remain separate.
+The run-cover checkpoint discharges the forest input by an independent
+argument, using only the conclusion needed for this proof. Nullable
+normalization and the full evidence theorem remain separate.

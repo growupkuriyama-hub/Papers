@@ -12,11 +12,11 @@ open BinaryCFG BinaryCFG.LiteralExtension FreeMonoid
 variable {N A S : Type*} [Fintype N] [Fintype A]
 variable [Semigroup S] [Fintype S] [DecidableEq S] {G : BinaryCFG N A}
 
-def allTypesCost (alphabet states r D N T depth idealSize : ℕ) : ℕ :=
+def allTypesCost (alphabet states r D N T idealSize : ℕ) : ℕ :=
   minimumCost N (states+1) idealSize
-    (max T (D*rawSliceCost alphabet states r D N T depth+D))
+    (max T (D*rawSliceCost alphabet states r D N T+D))
 
-theorem all_type_representative_of_forests
+theorem all_type_representative
     (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
     (sub : PositiveWordSubst G.lang s) (K : MinimalIdeal S)
     (hF : ∀ f, f*f=f → f ∉ K.carrier → CommFibre s f)
@@ -25,15 +25,13 @@ theorem all_type_representative_of_forests
     (hnames : ∀ e, e*e=e → ∃ a : Block A D, sliceTyping s hD (letter a)=e)
     (hT : 1≤T) (hshort : HasShort G T)
     (reduced : ∀ {X}, G.Parse X → G.Reach X)
-    (depth : ℕ) (forest : ∀ w : List (Block A D), w≠[] →
-      ForestPrefix (extendTyping (sliceTyping s hD)) depth w)
     {X : N} (p : G.Parse X) :
     ∃ w : List A, w ≠ [] ∧
-      w.length≤allTypesCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T depth
+      w.length≤allTypesCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T
         (Nat.card K.carrier) ∧
       extendTyping s (ofList w)=extendTyping s (ofList p.yield) ∧
       WordDist G.lang (ofList p.yield) (ofList w) := by
-  let C := D*rawSliceCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T depth+D
+  let C := D*rawSliceCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T+D
   let T₀ := max T C
   have hT₀ : 1≤T₀ := hT.trans (le_max_left ..)
   have short : HasShort G T₀ := by
@@ -44,8 +42,8 @@ theorem all_type_representative_of_forests
       ∃ w : List A, w≠[] ∧ w.length≤T₀ ∧ extendTyping s (ofList w)=extendTyping s (ofList v.yield) ∧
         WordDist G.lang (ofList v.yield) (ofList w) := by
     obtain ⟨Z,hZ,⟨c⟩⟩ := reduced v
-    obtain ⟨w,hw,he,hl,hd⟩ := raw_outside_representative_of_forests s onto sub K hF
-      hD hr hpower hnames hT hshort depth forest c hZ v hv
+    obtain ⟨w,hw,he,hl,hd⟩ := raw_outside_representative s onto sub K hF
+      hD hr hpower hnames hT hshort c hZ v hv
     exact ⟨w,hw,hl.trans (le_max_right ..),he,hd⟩
   obtain ⟨Y,hY,⟨c⟩⟩ := reduced p
   exact minimum_reduction K s sub hT₀ short houtside c hY p
@@ -80,27 +78,43 @@ namespace P11.FixedTyping.AlignedBlocks
 open BinaryCFG BinaryCFG.LiteralExtension FreeMonoid
 variable {A S : Type*} [Fintype A] [Semigroup S] [Fintype S] [DecidableEq S]
 
-/-- Observer constants are chosen before the grammar. The only
-additional observer-level input is uniform bounded forest prefixes. -/
+/-- Observer constants are chosen before the grammar. The piece
+bound used in the outside step is proved, not a hypothesis. -/
 theorem all_type_representatives_fixed_typing
     (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
-    (K : MinimalIdeal S) (hF : ∀ f, f*f=f → f ∉ K.carrier → CommFibre s f)
-    (forests : ∀ D (hD : 0<D), ∃ depth, ∀ w : List (Block A D), w≠[] →
-      ForestPrefix (extendTyping (sliceTyping s hD)) depth w) :
-    ∃ r D depth : ℕ, ∀ {N : Type*} [Fintype N] (G : BinaryCFG N A),
+    (K : MinimalIdeal S) (hF : ∀ f, f*f=f → f ∉ K.carrier → CommFibre s f) :
+    ∃ r D : ℕ, 0<r ∧ 0<D ∧ ∀ {N : Type*} [Fintype N] (G : BinaryCFG N A),
       PositiveWordSubst G.lang s → (∀ {X}, G.Parse X → G.Reach X) →
       ∀ T, 1≤T → HasShort G T → ∀ {X} (p : G.Parse X),
       ∃ w : List A, w≠[] ∧
         w.length≤allTypesCost (Fintype.card A) (Fintype.card S) r D
-          (Fintype.card N) T depth (Nat.card K.carrier) ∧
+          (Fintype.card N) T (Nat.card K.carrier) ∧
         extendTyping s (ofList w)=extendTyping s (ofList p.yield) ∧
         WordDist G.lang (ofList p.yield) (ofList w) := by
   obtain ⟨D,hD,hn⟩ := exists_common_width s onto
   obtain ⟨r,hr,hR⟩ := exists_uniform_idempotent_exponent S
-  obtain ⟨depth,hforest⟩ := forests D hD
-  refine ⟨r,D,depth,?_⟩
+  refine ⟨r,D,hr,hD,?_⟩
   intro N _ G sub reduced T hT hshort X p
-  exact all_type_representative_of_forests s onto sub K hF hD hr hR hn hT hshort
-    reduced depth hforest p
+  exact all_type_representative s onto sub K hF hD hr hR hn hT hshort
+    reduced p
+
+/-- The representative theorem stated directly with the paper's bad
+idempotent condition. The minimal ideal is constructed internally. -/
+theorem all_type_representatives_of_bad_fibres [Nonempty S]
+    (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
+    (hF : ∀ (e : S) (he : e*e=e),
+      ¬(letI := Corner.monoid e he; ∀ x : Corner e, IsUnit x) → CommFibre s e) :
+    ∃ (K : MinimalIdeal S) (r D : ℕ), 0<r ∧ 0<D ∧
+      ∀ {N : Type*} [Fintype N] (G : BinaryCFG N A),
+        PositiveWordSubst G.lang s → (∀ {X}, G.Parse X → G.Reach X) →
+        ∀ T, 1≤T → HasShort G T → ∀ {X} (p : G.Parse X),
+        ∃ w : List A, w≠[] ∧
+          w.length≤allTypesCost (Fintype.card A) (Fintype.card S) r D
+            (Fintype.card N) T (Nat.card K.carrier) ∧
+          extendTyping s (ofList w)=extendTyping s (ofList p.yield) ∧
+          WordDist G.lang (ofList p.yield) (ofList w) := by
+  obtain ⟨K⟩ := MinimalIdeal.exists_of_finite (S := S)
+  exact ⟨K, all_type_representatives_fixed_typing s onto K
+    (fun e he hOut => hF e he (fun h => hOut ((K.allUnits_corner_iff he).mp h)))⟩
 
 end P11.FixedTyping.AlignedBlocks

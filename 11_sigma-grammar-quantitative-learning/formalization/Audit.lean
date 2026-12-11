@@ -339,8 +339,8 @@ import P11
 #print axioms P11.FixedTyping.AlignedBlocks.SuffixAugment.expose
 #print axioms P11.FixedTyping.AlignedBlocks.SuffixAugment.hasShort
 #print axioms P11.FixedTyping.AlignedBlocks.raw_outside_of_slice_bound
-#print axioms P11.FixedTyping.AlignedBlocks.slice_rep_bound_of_forests
-#print axioms P11.FixedTyping.AlignedBlocks.raw_outside_representative_of_forests
+#print axioms P11.FixedTyping.AlignedBlocks.slice_rep_bound
+#print axioms P11.FixedTyping.AlignedBlocks.raw_outside_representative
 
 #print axioms P11.FixedTyping.finite_left_stable
 #print axioms P11.FixedTyping.MinimalIdeal.common_right_anchor
@@ -353,3 +353,7 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.minimum_reduction
 #print axioms P11.FixedTyping.AlignedBlocks.exists_uniform_idempotent_exponent
 #print axioms P11.FixedTyping.AlignedBlocks.all_type_representatives_fixed_typing
+
+#print axioms P11.FixedTyping.exists_idempotent_interval
+#print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.outside_pieceCover_of_pureFibre
+#print axioms P11.FixedTyping.AlignedBlocks.all_type_representatives_of_bad_fibres
