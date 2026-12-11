@@ -8,37 +8,44 @@ fibres.
 For an onto finite word typing given by a multiplication table and
 letter images, \textup{(F)} is decidable in time polynomial in the
 input size. A negative result can be witnessed by one bad idempotent
-and two noncommuting positive names of polynomial length.
+and two noncommuting positive names of length at most \(2|\mathsf S|\).
 \end{proposition}
 \begin{proof}
-The product \(k_*\) of all elements, in any order, lies in \(K\), so
-\(K=\mathsf S^1k_*\mathsf S^1\). Here \(\mathsf S^1\) adjoins an
-identity only if one is needed, whereas \(\mathsf S^\sharp\)
-always adjoins a fresh one. By Lemma~\ref{lem:bad}, the bad
-idempotents are the idempotents outside this set.
+The product \(k_*\) of all table elements, in any order, contains
+a factor in \(K\), so it belongs to \(K\). Hence
+\(K=\mathsf S^1 k_*\mathsf S^1\), where \(\mathsf S^1\) adjoins
+an identity to \(\mathsf S\) only if necessary, and Lemma~\ref{lem:bad} identifies
+the bad idempotents as those outside \(K\).
 
-Use the right Cayley automaton of the typing with a fresh start
-state \(\mathbf{1}_{\sharp}\). It has a transition \(p\mapsto ps(a)\) for
-each letter \(a\); the first transition maps \(\mathbf{1}_{\sharp}\) to \(s(a)\).
-Breadth-first search supplies a nonempty shortest name \(w_e\) of
-every bad \(e\), of length at most \(|\mathsf S|\). Compute its primitive
-root \(v_e\) by testing divisors of \(|w_e|\). A positive word commutes with \(w_e\) exactly when it is a
-power of \(v_e\): the commuting-word lemma gives the forward
-implication, and the common root is unique. Therefore \textup{(F)}
-at \(e\) reduces to
-\[
- s^{-1}(e)\subseteq v_e^+ .
-\]
-Check containment by a product with the cycle of \(|v_e|\) positions
-spelling \(v_e\), and a sink for a letter that does not match the
-current position. A reachable state with first component \(e\)
-and second component either the sink or a nonzero position
-witnesses failure. The empty word cannot reach \(e\). If failure
-occurs then a shortest path in the product has at most
-\((|\mathsf S|+1)(|v_e|+1)-1\) edges. Its word and \(w_e\) are the required
-noncommuting names. If no bad idempotent fails, each of its fibres
-lies in the powers of one root, so every pair in each fibre commutes.
-All searches and table operations use polynomial time.
+In the right Cayley graph on \(\mathsf S^\sharp\), a letter \(a\)
+takes \(p\) to \(ps(a)\), starting at \(\mathbf{1}_{\sharp}\).
+Choose a shortest-path tree from that start; let \(u_p\) be
+the word reaching \(p\) in the tree. For a bad \(e\), let
+\(w_e=u_e\) and compute its primitive root \(v_e\) by testing
+divisors of \(|w_e|\). By the commuting-word lemma, it suffices
+to test whether every positive name of \(e\) belongs to \(v_e^+\).
+
+For this test, retain only vertices from which \(e\) is reachable
+and choose a shortest word \(\eta_p\) from each retained \(p\) to \(e\).
+For each retained edge \(p\xrightarrow{a}q\), test
+\(u_p a \eta_q\in v_e^+\). Every tested word
+names \(e\). Its length is at most \(2|\mathsf S|\), since a
+shortest prefix has length at most \(|\mathsf S|\), and each
+edge target belongs to \(\mathsf S\) and has a shortest suffix
+of length at most \(|\mathsf S|-1\).
+If a test fails, its word and \(w_e\) are noncommuting names.
+
+If all tests pass, the tree edge into \(q\) also tests
+\(u_q \eta_q\), since that edge and its prefix can reach \(e\).
+Comparing lengths gives
+\(|u_q|\equiv |u_p|+1\pmod{|v_e|}\), and the letter \(a\)
+in \(u_p a \eta_q\) is the next letter of the repeated root at
+phase \(|u_p|\bmod |v_e|\). Thus every path from the start
+to \(e\) spells an initial segment of the repeated root and
+ends at phase zero (because \(u_e\in v_e^+\)).
+It is nonempty, so it spells a positive power of \(v_e\).
+All searches, table operations and word tests take polynomial
+time, and checking all bad idempotents decides \textup{(F)}.
 \end{proof}
 
 \paragraph{Input by letter transitions.}
@@ -60,68 +67,62 @@ transition lists, and is \(\mathsf{NL}\)-complete under logspace
 reductions when the alphabet is part of the input.
 \end{proposition}
 \begin{proof}
-For an idempotent transformation \(e\), the local monoid \(e\mathsf Se\)
-acts faithfully on \(\operatorname{im}(e)\): each \(ete\) first applies \(e\),
-so its restriction determines it everywhere. A finite monoid of
-permutations is a group. Thus if \(e\) is bad, some \(ete\) merges
-distinct states of \(\operatorname{im}(e)\). If \(x_1,x_2\) are
-noncommuting names of \(e\), then \(x_1x_2\) and \(x_2x_1\) are distinct
-equal-length names and fix those states.
+For an idempotent transformation \(e\), restriction to
+\(\operatorname{im}(e)\) faithfully represents \(e\mathsf Se\):
+each \(ete\) first applies \(e\). Since a finite monoid of
+permutations is a group, \(e\) is bad exactly when its image
+contains a mergeable pair. Indeed, any word merging two points
+of the image can be sandwiched by \(e\) to give a nonpermutation
+of the image. If \(x_1,x_2\) are noncommuting names of a bad
+\(e\), then \(x_1x_2\) and \(x_2x_1\) are distinct equal-length
+words fixing such a pair.
 
-Conversely, let \(x_1,x_2\) be distinct equal-length words fixing a
-mergeable pair. Let \(\mathsf S_0\) be the semigroup generated by \(s(x_1),s(x_2)\)
-and take a minimum-rank idempotent \(e\) of \(\mathsf S_0\), obtained by taking
-an idempotent power of a minimum-rank element. All elements of \(\mathsf S_0\)
-fix the pair. Since \(ete\in\mathsf S_0\) for \(t\in\mathsf S_0\), the minimum rank
-ensures that every \(ete\) restricts to a permutation of
-\(\operatorname{im}(e)\); hence \(e\mathsf S_0e\) is a group. Let \(w\) be a positive
-name of \(e\) in concatenations of \(x_1\) and \(x_2\), and choose a common
-positive exponent \(m\) that sends \(es(x_1)e\) and \(es(x_2)e\) to the
-group identity \(e\). Then \((w x_1 w)^m\) and \((w x_2 w)^m\) are distinct
-equal-length names of \(e\), so cannot commute by the commuting-word
-lemma. A word merging the pair, sandwiched by \(e\), still merges
-it; thus \(e\) is bad in \(\mathsf S\).
+Conversely, suppose \(x_1,x_2\) are distinct equal-length return
+words at a mergeable pair. Concatenating \(d\) blocks chosen from
+\(\{x_1,x_2\}\) gives \(2^d\) distinct equal-length return words.
+For \(2^d>|\mathsf S|\), two have the same action. Raising both
+words to the same idempotent power of that action gives distinct
+equal-length names of one idempotent. It is bad because its
+image contains the pair, and its two names cannot commute:
+commuting words of equal length are equal.
 
-For the algorithm, use the labelled graph on ordered pairs, with an
-edge labelled \(a\) applying \(a\) to each component. Reverse
-reachability from the diagonal finds the mergeable off-diagonal
-pairs. There are two distinct equal-length return words at a pair
-exactly when its strongly connected component has a vertex with
-two internal outgoing edges with different letter labels. In one
-direction use the first differing position in the two return words.
-In the other, follow a common path to that vertex, take either
-label, and follow return paths to the starting pair. The resulting
-return words \(w_1,w_2\) differ before either ends, so \(w_1w_2\ne w_2w_1\)
-give distinct equal-length return words. Different labels count
-as different edges even when their endpoints coincide.
-The complexity bound follows from the graph size. Failure can also
-be certified in nondeterministic logarithmic space by guessing
-the pair, the branching vertex, its two internal edges, and the
-required reachability paths, each of polynomial length. By
-the Immerman--Szelepcs\'enyi theorem, the positive test is in
-\(\mathsf{NL}\) as well.
+Form the graph on ordered state pairs, with edges labelled by
+the letters acting on both components; different labels count
+separately even for parallel edges. Reverse reachability from
+the diagonal finds the mergeable pairs. Two distinct equal-length
+return words give a vertex in their strongly connected component
+with two differently labelled internal edges, by their first
+differing letter. Conversely, from such a vertex, take each of
+the two edges and a return path. The resulting two words begin
+with different letters, so their concatenations in opposite
+orders give distinct equal-length returns. Mergeability is
+constant on each strongly connected component. Thus checking
+for internal branching in mergeable off-diagonal components
+takes \(O(|\mathcal Q|^2|\Sigma|)\) time. Failure is in
+\(\mathsf{NL}\): guess the branching vertex, its two internal
+edges, paths back to that vertex, and a path to the diagonal.
+The paths need not be longer than the number of vertices.
 
-For hardness, reduce reachability from \(i_0\) to \(i_*\) in a directed
-acyclic graph. Use its vertices and two fresh states \(i_{\mathrm{trap}},i_{\mathrm{done}}\).
-For every graph edge use a letter that advances along that edge
-from its source and sends every other graph vertex to \(i_{\mathrm{trap}}\).
-Use one finish letter that sends \(i_*\) to \(i_{\mathrm{done}}\) and all other
-graph vertices to \(i_{\mathrm{trap}}\). All these letters fix \(i_{\mathrm{trap}},i_{\mathrm{done}}\).
-Two distinct reset letters send every state except \(i_{\mathrm{done}}\) to \(i_0\)
-and fix \(i_{\mathrm{done}}\). If \(i_*\) is reachable, \((i_0,i_{\mathrm{done}})\) is mergeable and
-both reset letters fix it. Otherwise no word from \(i_0\) reaches
-\(i_{\mathrm{done}}\): after the last reset (if any), reaching \(i_{\mathrm{done}}\) would require
-a path from \(i_0\) to \(i_*\). A pair avoiding \(i_{\mathrm{done}}\) has no common
-nonempty return word. A reset in such a word would merge the
-pair, and without a reset no graph vertex can return to itself.
-A mergeable pair involving \(i_{\mathrm{done}}\) must start at a graph vertex
-\(i\) and reach \(i_{\mathrm{done}}\) without a reset before its first arrival,
-so \(i\) reaches \(i_*\). A nonempty return from \(i\) to itself
-would have to use a reset and then a path from \(i_0\) to \(i\),
-contradicting the assumption. Thus there is no witness to failure
-when \(i_*\) is unreachable. The construction takes logspace,
-and \(\mathsf{NL}=\mathsf{coNL}\) gives hardness for the positive
-test as well.
+For hardness, reduce reachability from \(i_0\) to \(i_*\) in a
+directed acyclic graph. Add a trap and a done state. Each edge
+letter sends its source along that edge and all other graph
+vertices to the trap. A finish letter sends \(i_*\) to done
+and every other graph vertex to the trap. These letters fix
+trap and done. Two differently named resets send all states
+except done to \(i_0\) and fix done. If the target is reachable,
+the pair consisting of \(i_0\) and done is mergeable and both
+resets fix it. Otherwise no word from \(i_0\) reaches done:
+the part after the last reset, if any, would have to follow a
+graph path to \(i_*\). No pair avoiding done can return by a
+nonempty word: it cannot visit the absorbing done state, a
+reset would merge it, and without a reset a graph vertex
+cannot return by acyclicity. A mergeable pair involving done
+has its other state at a graph vertex that reaches \(i_*\)
+without a reset. Returning to that vertex would require a
+reset and then a path from \(i_0\) to it, contradicting
+nonreachability of \(i_*\). The construction takes logspace.
+The Immerman--Szelepcs\'enyi theorem transfers both membership
+and hardness for failure to the positive test.
 \end{proof}
 
 The graph also distinguishes \textup{(F)} from the local-group

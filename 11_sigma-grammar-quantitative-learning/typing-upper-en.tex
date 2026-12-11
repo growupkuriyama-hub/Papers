@@ -43,34 +43,24 @@ The polynomial in (ii) may depend on \(s\). In (iii) the bounds hold
 for \(\Wrec\) and the learner of Proposition~\ref{prop:text-learner}.
 \end{theorem}
 
-Theorem~\ref{thm:charsample} gives a characteristic sample of cost
-\(O(\|G\|^2\max(1,\tau_{\widehat s}^{\mathrm{rep}}(G)))\) for each
-fixed typing, and Proposition~\ref{prop:text-learner} turns such a
-sample into a semantic lock by appending one repetition of its cheapest
-datum. Together with normalization, this proves (ii) implies (iii).
-Theorem~\ref{thm:fibre-lower} proves (iii) implies (i).
-It also exhibits the obstruction directly at the representative
-stage: the deleted word is the only whole word of its type in the
-larger target. A representative at a retained initial label
-deriving it must have the same type and be accepted in the empty
-exterior, so it must be that word. The remaining implication,
-(i) to (ii), is the shortening argument completed at the end of
-Section~\ref{sec:minimum}.
+If \textup{(F)} fails, Theorem~\ref{thm:fibre-lower} gives targets
+with presentations of size and ordinary thickness \(O(n)\)
+whose characteristic samples and semantic locks contain a word
+of length \(\Omega(2^n)\). Thus (iii) fails. The same word is
+the only sentence of its type in the larger target. A representative
+of its type at an initial label deriving it must be accepted in
+the empty context, so it is that word. Normalization preserves
+the initial yields with polynomial size and thickness, so (ii)
+fails as well.
 
-\paragraph{Proof overview.}
-The goal is a short word with the same type and the same accepting
-contexts as a long word. First consider a long run of copies of one
-letter. A derivation gives many positions where the same short word
-of idempotent type can be inserted. Between such positions, we can
-shorten a consecutive set of gaps whose combined change is neutral.
-This produces short words that represent large lengths. If there are
-too many different length ranges, permuting these words and exchanging
-subderivations produces an impossible acceptance. Hence the run is
-short already, or its distribution has a short period. For a general
-word, group letters into blocks and apply a factorization forest to
-split a word whose type is outside the minimal ideal into single
-blocks and runs of identical blocks. A separate argument shortens
-words whose types lie in the minimal ideal.
+Assume henceforth \textup{(F)}. We prove (ii) in four steps.
+First we shorten powers of one letter when replacing some of its
+occurrences forces the type into the minimal ideal. Next we pass
+to aligned blocks, so every aligned name of an outside idempotent
+is a power of a single block of that type. We then shorten yields
+of outside types and read their short representatives back as words.
+Finally we use those representatives to shorten yields of types
+in the minimal ideal.
 
 \input{typing-sentinels-en.tex}
 
@@ -86,61 +76,73 @@ preserves the slice language and the realized types. Restore each
 added pure literal to a pure old yield; then even a newly derived pure
 word proves that the label had an old pure witness.
 
-\paragraph{Factorization and length bound.}
-For the block typing, a \emph{factorization tree} of a nonempty word
-is an ordered tree with the word's block letters as leaves.
-Each internal node concatenates the factors of its children. It has
-either two children with no type restriction, or at least three
-children whose factors all have the same idempotent type.
-Simon's factorization-forest theorem \cite{Simon1990} supplies such
-a tree for every nonempty word; we use the height bound
-\(3|\mathsf S|\) \cite[Theorem~1]{Kufleitner2008}, counting a leaf as
-height zero. This tree uses types of factors of the \emph{word};
-it is not its grammar parse.
+\paragraph{A bounded number of pieces.}
+Write \(p_i\) for the type of the prefix ending at block boundary
+\(i\), with the fresh identity at boundary zero. If \(p_i=p_j\)
+for \(i<j\), the intervening block word \(x\) satisfies
+\(p_i\widehat s(x)=p_i\), where the type is applied to its spelling.
+Hence \(p_i\widehat s(x)^m=p_i\) for every positive \(m\).
+Take \(m\) so that \(e=\widehat s(x)^m\) is idempotent.
+Here \(i>0\), since the fresh identity occurs only at boundary zero;
+so \(p_i\) is the type of a nonempty prefix, which is outside because
+the whole word is outside and \(K\) is an ideal. As
+\(p_i=p_ie\), the idempotent \(e\) is outside as well.
+Then \(x^m\) is an aligned name of \(e\), so it is a power of
+\(B_e\). Therefore \(x\) is itself a power of \(B_e\).
 
-Choose a shortest yield of a specified outside type at a label of the
-augmented slice grammar, and among ties a derivation with the fewest
-nodes. Its parse height \(h_{\rm parse}\) is linear in the number of labels
-for fixed \(s\) by Lemma~\ref{lem:contract}. Let \(\tau_{\rm pure}\ge 1\)
-bound the lengths of the added representatives. A subtree whose yield
-is a power of an eligible block \(B_e\) has length at most
-\(\tau_{\rm pure}\). Otherwise its label would have a shorter literal
-alternative of the same type \(e\), contradicting minimality of the
-full yield.
+From the current boundary \(i\), jump to the last boundary \(j\)
+of type \(p_i\), taking the intervening pure piece if \(i<j\).
+If \(j\) is not the end, take the next block as a singleton and
+iterate from \(j+1\). Every chosen prefix type is thereby used
+at most once. The fresh identity contributes at most one
+singleton and each of the other at most \(|\mathsf S|\) choices
+contributes at most two pieces. Thus there are at most
+\(2|\mathsf S|+1\) pieces.
 
-All nonempty factors of the chosen word have outside type because
-\(K\) is an ideal. In its factorization tree, stop at every node with
-at least three children. Their common idempotent type \(e\) is outside;
-each child factor is a block-aligned name of \(e\) and hence a power
-of \(B_e\). Thus each stopped node gives a pure piece. The surviving
-binary tree has height at most \(3|\mathsf S|\) and at most
-\(2^{3|\mathsf S|}\) leaves, giving that many pure or singleton pieces.
+\paragraph{Length in a shortest derivation.}
+At the specified label choose a shortest yield of the given outside
+type, with node count as the tie-breaker. By
+Lemma~\ref{lem:contract}, a path in its parse has \(O(N)\) nodes
+for the given typing, where \(N\) is the slice label count.
+Write \(\tau_{\rm pure}\ge1\) for the maximum length of an added
+literal (or one if none was added). A subtree yielding a power of
+\(B_e\) has length at most \(\tau_{\rm pure}\): it has type \(e\)
+and its label has a pure literal alternative. Indeed restoring
+any new leaves in a pure yield to old pure words preserves
+purity. Thus a longer pure subtree could be shortened at that
+label, preserving the root type.
 
-Now mark the first and last block positions of each piece in the
-grammar parse and take the union of the paths to the literal leaves
-containing these marks. This union has at most
-\(2\cdot 2^{3|\mathsf S|}(h_{\rm parse}+1)\) nodes. An unmarked subtree attached
-to this union has its entire yield within one piece: a contiguous
-yield crossing a boundary would contain a marked position.
-It therefore contributes at most \(\tau_{\rm pure}\) blocks (and a
-singleton contributes at most one). Every internal node of the
-union has at most one child off it by binarity, and every literal
-leaf of the union contributes at most \(\tau_{\rm pure}\) blocks.
-These portions cover the word, giving the claimed polynomial
-length bound.
+Mark the first position of each piece and keep the paths to
+their literal leaves. A subtree off these paths lies entirely in
+one piece, since crossing a boundary would include a mark. Its
+yield thus has length at most \(\tau_{\rm pure}\). There is at
+most one off-path child per internal node of the retained union,
+and each retained literal leaf has length at most \(\tau_{\rm pure}\).
+The bounded number of paths therefore gives the length bound
+\(O(N\tau_{\rm pure})\).
 
-For an original nonterminal \(X\), take a reaching occurrence
-\(u w v\) of an outside-type yield \(w=w'y\), with \(w'\) aligned at the
-start of \(w\) and \(|y|<\Delta\). If \(w'\) is empty the yield is short.
-Otherwise choose \(u_0\) to delete \(|u|\bmod\Delta\) letters and \(v_0\)
-to delete the final remainder, at most \(|yv|\) letters. The suffix
-split makes the block sequence of \(w'\) a yield of the product
-nonterminal for \(X_y\) whose start and end states are in block
-mode with empty buffers. The type of \(w'\) is outside \(K\),
-since \(w\) has type outside \(K\). Replace this block sequence
-by a short yield of the same type. Restoring the old suffix \(y\) gives a
-short word of the same type as \(w\) accepted in \((u,v)\), by
-Lemma~\ref{lem:augment} in the slice. This is a representative with
-the full distribution of \(w\).
+For a reaching occurrence \(uwv\), split \(w=w'y\) with
+\(|w'|\) divisible by \(\Delta\) and \(|y|<\Delta\). If \(w'\) is
+empty no shortening is needed. Otherwise let \(u_0\) be the
+prefix of \(u\) of length \(|u|\bmod\Delta\), and \(v_0\) the
+suffix of \(yv\) of length \(|yv|\bmod\Delta\).
+Enter the occurrence in \(\mathsf{blk}(\lambda)\). If
+\(|yv|\ge\Delta\), then \(v_0\) lies within \(v\), and the exit is
+\(\mathsf{blk}(y)\). If \(|yv|<\Delta\), then \(v_0=yv\):
+switch to suffix mode after \(w'\) and exit in
+\(\mathsf{suf}_{|y|}\). The empty move at the right boundary
+can be assigned to the occurrence when \(y=\lambda\).
+In both cases the output of the occurrence is exactly the
+block sequence of \(w'\). Its type is outside \(K\) since \(w\)
+has outside type.
+
+Replace this output by a short yield of the same type at the
+indicated product label. Lemma~\ref{lem:augment} keeps the
+result accepted in the same slice context. The restored right
+part spells \(yv\), either by processing \(v\) with the stored
+buffer \(y\) and restoring \(v_0\), or by restoring \(v_0=yv\).
+The restored left part spells \(u\). Thus the new output
+followed by \(y\) spells a short factor accepted in \((u,v)\)
+and of the same type as \(w\), giving the same distribution.
 
 \input{typing-minimum-en.tex}

@@ -232,37 +232,43 @@ each old witness is still present and old classes and rules map to
 new ones, so every derivation from \(\Wrec(D)\) carries over.
 
 \begin{theorem}[Characteristic samples]\label{thm:charsample}
-Let \(G\) generate a nonempty \(L\in\mathcal C_s\) using only the
-four rule forms above, and set \(\tau_*=\max(1,\tau_{\widehat s}^{\mathrm{rep}}(G))\).
-There is a characteristic sample for \(\Wrec\) with at most
-\(N_{\widehat s}+R_{\widehat s}\) elements and total cost at most
-\((N_{\widehat s}+R_{\widehat s})(N_{\widehat s}+1)\tau_*\).
+Let \(G\) generate a nonempty \(L\in\mathcal C_s\) using the four
+rule forms above. Set \(\tau_*=\max(1,\tau_{\widehat s}^{\mathrm{rep}}(G))\)
+and let \(N_{\widehat s}^{\mathrm{init}}\) count the initial
+labels of the retained refinement. There is a characteristic sample
+for \(\Wrec\) with at most \(N_{\widehat s}^{\mathrm{init}}+R_{\widehat s}\)
+words of individual cost at most \((N_{\widehat s}+1)\tau_*\).
 \end{theorem}
 \begin{proof}
-Fix a representative \(\omega_{\widetilde X}\) for each retained typed label
-\(\widetilde X\), of length at most \(\tau_*\). Follow a shortest dependency path
-from an initial label to \(\widetilde X\) in \(G^{\widehat s}\), using the actual rule and
-child at every step. It has at most \(N_{\widehat s}-1\) steps. Fill siblings
-with their representatives. The resulting word context \(\chi_{\widetilde X}\)
-accepts every yield of \(\widetilde X\): with genuine sibling yields this is
-true by construction, and replacing them in turn preserves
-acceptance by distribution equality. The left and right parts of
-\(\chi_{\widetilde X}\) have total length at most \((N_{\widehat s}-1)\tau_*\); take the empty
-exterior for an initial label.
+Choose shortest representatives \(\omega_{\widetilde X}\) and a
+shortest-path dependency forest rooted at all initial labels, with
+a rule and child position on each edge. Give roots the empty context
+and form a child's context from its parent's by inserting the rule,
+leaving the chosen child as the hole and filling any sibling with
+its representative. Inductively each context \(\chi_{\widetilde X}\)
+accepts every yield of its label: before replacing a sibling by its
+equivalent representative, the insertion gives a parent yield.
+The depth is at most \(N_{\widehat s}-1\), so each context has
+length at most \((N_{\widehat s}-1)\tau_*\).
 
-Write \(\chi[w]=uwv\) for a context \(\chi=(u,v)\).
-Observe \(\chi_{\widetilde X}[\omega_{\widetilde X}]\) for each label and, for every rule at \(\widetilde X\),
-observe \(\chi_{\widetilde X}[w]\), where \(w\) is its right side after inserting
-the children's representatives (or the literal right side).
-All observations lie in \(L\) by distribution equality. In the
-sample, \(w\) and \(\omega_{\widetilde X}\) have equal type and the common
-context \(\chi_{\widetilde X}\), so their classes merge. A binary rule is thereby
-simulated by a concatenation rule, a unit rule by equality of
-classes, and a literal rule by its literal. Each initial representative
-is a datum. Every derivation of \(G^{\widehat s}\) therefore has a simulation.
-Soundness and monotonicity now give exact reconstruction from every
-allowed superset. Each rule observation has cost at most
-\((N_{\widehat s}+1)\tau_*\), as does every representative observation.
+Observe the initial representatives and, for each rule at
+\(\widetilde X\), the datum \(\chi_{\widetilde X}[w]\), with \(w\)
+its right side filled by child representatives and \(\chi[w]=uwv\)
+for \(\chi=(u,v)\). Putting genuine
+yields in the rule first and then replacing them by equivalent
+representatives shows that this datum belongs to \(L\). The datum
+\(\chi_{\widetilde X}[\omega_{\widetilde X}]\) is already among
+the observations: at a root it is the initial representative,
+and elsewhere it is the observation of the parent edge's rule.
+Thus \([w]=[\omega_{\widetilde X}]\) by their common type and
+observed context, also in any allowed superset of the sample.
+A binary split of \(w\), a class equality, or a literal production
+simulates each binary, unit, or literal rule, respectively.
+Induction on derivation trees yields coverage, because all root
+classes are initial; soundness gives equality. There is at most
+one observation per root and rule. Each adds at most \(2\tau_*\)
+letters to its context, and even an empty datum costs at most
+\((N_{\widehat s}+1)\tau_*\).
 \end{proof}
 
 \begin{proposition}[A text learner from reconstruction]\label{prop:text-learner}
@@ -273,41 +279,36 @@ For each \(s\), update time is polynomial in the evidence cost of
 the text prefix.
 \end{proposition}
 \begin{proof}
-\emph{Update rule and invariant.}
-Store the distinct data seen, the current grammar (initially
-\(\Wrec(\emptyset)\)), and whether any datum has already repeated.
-After reading a datum, rebuild from the whole observed set if the
-current grammar rejects it or if this is the first repeat. If neither
-test triggers, keep the grammar unchanged. By soundness and data
-coverage, every rebuild on a text for \(L\) yields a sublanguage of
-\(L\) containing all observations to date. A step without a rebuild
-preserves this invariant because the new datum was accepted.
+Store the distinct observations, the current grammar (initially
+\(\Wrec(\emptyset)\)), and a bit recording whether a datum has
+repeated. On each observation rebuild from all observations seen
+so far if the stored grammar rejects it or if it is the first
+repeat; otherwise retain the grammar. After every step the stored
+language lies between the observed set and the target \(L\).
+At a rebuild this follows from soundness and coverage; otherwise
+the new observation was already accepted.
 
-\emph{Convergence on an arbitrary text.}
-A finite characteristic sample \(\mathcal F\) has been seen by some
-stage. If the text has a first repeat, take the stage after both that
-repeat and the appearance of \(\mathcal F\); if there is no repeat,
-take the stage after \(\mathcal F\) appears. From that stage on,
-only a rejected datum can trigger a rebuild, and any such rebuild is
-exact. If the current grammar already generates \(L\), it stays
-unchanged. Otherwise a word it misses has not yet appeared, by
-the invariant. Its later appearance forces a rebuild unless one
-has already occurred. Once an exact grammar is stored, no trigger
-remains, so the very same grammar is output thereafter.
+On any text for \(L\), a characteristic sample \(\mathcal F\) has
+appeared by a finite stage. If there is no subsequent rebuild, the
+single grammar retained from that stage accepts the entire text
+by the invariant, and hence generates \(L\). Otherwise the first
+subsequent rebuild is exact, since its data contain \(\mathcal F\).
+No further observation can then trigger rejection; only the first
+repeat, if still pending, can cause one more exact rebuild. Thus
+the grammar itself eventually stops changing.
 
-\emph{Lock and cost.}
-List the elements of \(\mathcal F\) once each, then repeat a cheapest
-element. The sample is nonempty because \(L\ne\emptyset\) while
-\(\Wrec(\emptyset)\) generates the empty language. This first repeat
-forces an exact rebuild even if earlier grammars accepted all the
-data. Neither trigger can occur on any continuation in \(L\), so
-the grammar never changes again and the prefix is a lock of the
-claimed cost.
-For the time bound, finite-data factor enumeration, contextual
-witness enumeration, connected components, and rule enumeration
-are polynomial in the explicit input length measured by evidence
-cost, as is CFG membership. At most one grammar is rebuilt at each
-position.
+The sample \(\mathcal F\) is nonempty, since \(\Wrec(\emptyset)\)
+generates the empty language. List its elements once and repeat
+one of minimum cost. This is the first repeat and forces an exact
+rebuild. On every continuation in \(L\) neither test can trigger,
+so this prefix locks even the grammar code at the stated cost.
+
+A prefix \(\sigma\) has at most \(\mathrm{cost}(\sigma)\) observations and
+\(O(\mathrm{cost}(\sigma)^2)\) factor occurrences described by their two cut positions.
+Grouping them by exterior context and type, computing classes and
+enumerating literal and binary rules are polynomial in \(\mathrm{cost}(\sigma)\).
+Context-free membership is polynomial, and each step makes at most
+one reconstruction.
 \end{proof}
 
 \begin{lemma}[Output-fibre exclusion]\label{lem:output-fibre}
