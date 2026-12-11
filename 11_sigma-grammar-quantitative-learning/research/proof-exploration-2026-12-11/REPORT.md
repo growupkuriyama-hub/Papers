@@ -978,39 +978,79 @@ distribution representative at the original label.
 
 #### (a) 現状の構造
 
-未着手。
+Proposition 3.4 は、健全・被覆のある再構成作用素から、非空の目標を同定するテキスト学習者を作る。保存された文法が新しい観測を拒絶した時、またはテキストで最初の重複を見た時に観測集合全体から文法を再構成する。依存は Proposition 3.2 と Theorem 3.3。後半で、特性標本を一度ずつ読み、最も安い要素を再提示して短いロックを得る。
 
 #### (b) 本質
 
-未着手。
+学習極限で安定すべきなのは言語だけでなく**文法そのもの**。ここで最初の重複は正しさの検査ではなく、拒絶がないときにも再構成を一回だけ強制する合図である。収束には、特性標本の到着後に再構成が起こらない場合と、起こる場合の二分で十分。重複の有無でテキストを分ける必要がない。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **標本到着後の再構成回数を直接数える（採用）。** 以後の最初の再構成で正しい文法になり、残り得る合図はまだ消費していない最初の重複だけ。以後の再構成が一度もなければ、保存文法がすべての後続語を受理するので同じ結論。この議論は \(\Wrec\) の細部や集合単調性ではなく、健全性、被覆、特性標本、空集合からの空言語だけに依存する。
+2. **新しい観測のたびに再構成する（不採用）。** 特性標本後に言語が等しくても文法の符号は変わり得る。たとえば \(L=a^+\)、\(a\) を含む集合には常に \(a^+\) の文法を返すが、観測集合に応じて到達不能な付加規則の数を変える作用素を考える。\(a,a^2,\ldots\) のテキストで常に再構成すれば、正しい言語を出し続けても TxtEx の構文的収束はしない。これを避けるための CFG 等価性判定は導入しない。
+3. **拒絶時だけ再構成する（ロックの証明には不採用）。** 抽象的な単調再構成でも、例えば \(L=\{a,b,c\}\) で \(a\) を見た時に \(\{a,b\}\)、集合 \(\{a,b\}\) からは \(L\) を返し、それ以外では観測集合を返す作用素（ただし \(a\) を含む上位集合では \(\{a,b\}\) を含める）なら、標本 \(a,b\) だけでは再構成が起きない。従って健全性などの抽象的仮定だけからは同じ短いロックは保証できない。これは \(\Wrec\) 自体に対する不可能性の主張ではない。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+定理文は現状のまま。以下で証明全体を置換する。
+
+~~~latex
+\begin{proof}
+Store the distinct observations, the current grammar (initially
+\(\Wrec(\emptyset)\)), and a bit recording whether a datum has
+repeated. On each observation rebuild from all observations seen
+so far if the stored grammar rejects it or if it is the first
+repeat; otherwise retain the grammar. After every step the stored
+language lies between the observed set and the target \(L\).
+At a rebuild this follows from soundness and coverage; otherwise
+the new observation was already accepted.
+
+On any text for \(L\), a characteristic sample \(\mathcal F\) has
+appeared by a finite stage. If there is no subsequent rebuild, the
+single grammar retained from that stage accepts the entire text
+by the invariant, and hence generates \(L\). Otherwise the first
+subsequent rebuild is exact, since its data contain \(\mathcal F\).
+No further observation can then trigger rejection; only the first
+repeat, if still pending, can cause one more exact rebuild. Thus
+the grammar itself eventually stops changing.
+
+The sample \(\mathcal F\) is nonempty, since \(\Wrec(\emptyset)\)
+generates the empty language. List its elements once and repeat
+one of minimum cost. This is the first repeat and forces an exact
+rebuild. On every continuation in \(L\) neither test can trigger,
+so this prefix locks even the grammar code at the stated cost.
+
+A prefix \(\sigma\) has at most \(\mathrm{cost}(\sigma)\) observations and
+\(O(\mathrm{cost}(\sigma)^2)\) factor occurrences described by their two cut positions.
+Grouping them by exterior context and type, computing classes and
+enumerating literal and binary rules are polynomial in \(\mathrm{cost}(\sigma)\).
+Context-free membership is polynomial, and each step makes at most
+one reconstruction.
+\end{proof}
+~~~
 
 #### (e) 検証
 
-未着手。
+- 観測前の集合で重複を判定し、更新に使う集合は観測後の集合。両条件が成立しても再構成は一回だけ。初期文法は空言語なので不変量の基底を満たす。
+- 標本を含んだ最初の時刻から再構成がない場合、それ以前の観測はその時点の不変量、以後の観測は各時点の不変量で同じ文法に含まれる。テキストの値域が \(L\) なので完全性が出る。再構成がある場合は、最初の再構成が特性標本の定義から正確で、その後の再構成は最大一回。重複がないテキストも両分岐に含まれる。
+- 最安要素は空語でもコスト1。標本が非空で、重複まで余分な語を加えないのでコストは指定どおり。合図は使い切っており、任意の \(L\) 内延長で、文法の言語だけでなく文法コードも同じものを保持する。
+- 各長さ \(\ell\) の観測語に \((\ell+1)(\ell+2)/2\) 個の切断がある。空語のコスト1を含むため、合計 \(O(\mathrm{cost}(\sigma)^2)\)。外側の文字列と有限の型は文字列として比較・計算でき、各再構成規則は因子の一切断に、各マージ辺は因子出現の対により列挙可能。保存文法のサイズも以前の接頭辞コスト の多項式以下。単項や空規則があっても区間表の有限飽和で文脈自由メンバーシップは多項式。
 
 #### (f) 長さ
 
-未着手。
+証明のみ、旧 1,669 字（0.46頁換算）→新 1,484 字（0.41頁換算）。基準版・No. 8 のみ差替えた版とも別ディレクトリで `latexmk -pdf` により全29頁、未定義参照・警告・ボックス診断なし。
 
 #### (g) 波及
 
-未着手。
+No. 9 の標本構成と独立に適用でき、その強化を採用しても主定理の次数は変わらない。必要なら No. 11 で「標本から最安の一例の追加で構文的ロック」の一文で参照する。\(\mathrm{cost}(\sigma)\) は既出の証拠コストの局所表記であって、新たな尺度ではない。対訳および alignment の英語ソースピンを同期し、表で新しい尺度を導入しない。
 
 #### (h) 価値
 
-未着手。
+最初の重複の役割と収束の本質が分離する。証拠到着後の全再構成回数が高々二回と読み取れ、言語同一性の判定を隠していないことが見える。有限標本の仕組みを持つ他の正データ学習者にも移植できる。
 
 #### (i) 計算による確認
 
-未着手。
+`p11-pe-learning-check.py` は、3語の目標を含む健全・被覆・単調な作用素を全列挙し、同じ言語でもデータ集合ごとに異なる文法コードとして扱った。先頭4項の全順序と巡回する完全接尾辞で 10,125 通り、全特性標本のロックと長さ3の全延長で 13,095 通りを検査。各重複で再構成するように意図的に壊した版では、後者のうち 5,820 通りで文法コード不変性が破れ、検査が言語一致だけでなくコード不変性を見ていることを確認した。無重複の無限テキストは有限実験の範囲外であり、(e) の場合分けで扱う。
 
 ### No. 9 Theorem 3.3: 特性標本
 
@@ -1277,7 +1317,7 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 8。次は指定順の次の証明を点検。
+未着手のエントリーはない。各案の残る条件と一時組込みの結果は §3–5 を参照。
 
 ## 6. 作業ログ
 
@@ -1302,3 +1342,5 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 - No. 10: 最短路木の位相で乗積表の反例長を線形に強化。
 
 - No. 9: 到達文脈を森にそろえ、非初期ラベルの代表元観測を親規則と共用。
+
+- No. 8: 標本到着後の再構成の有無で収束を証明し、残る再構成は高々2回。
