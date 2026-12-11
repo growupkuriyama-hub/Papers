@@ -509,39 +509,89 @@ and of the same type as \(w\), giving the same distribution.
 
 #### (a) 現状の構造
 
-未着手。
+§5.3 は純粋な短い代表元を文法に追加し、最短の外側型の語を考える。Simon の因子化木で定数個の純粋片と単一ブロックに切り、文法の導出木で境界に通じる道を数える。最後に元の字母へ復帰する（復帰段落は No. 2 に計上）。
 
 #### (b) 本質
 
-未着手。
+外側型の語を切る箇所の数が、元の文法や語長ではなく型付けだけに依存すること。因子化木の高さや、多分岐節の全体構造は必要ない。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **採用:** 区間自身の型でなく、その左の接頭型を保存する。接頭型 \(p\) が区間 \(x\) の前後に現れれば \(p\,s(x)=p\) であり、\(s(x)\) を冪等冪にしても \(p\) が変わらない。したがってその冪は外側で、(F) を \(x\) の冪に適用できる。この観察を「同型の最後の境界に飛ぶ」という貪欲法と合わせる。
+2. **成立するが不採用:** \(B_e\) の極大ラン \(2q_{\mathsf S}\) 個から \(q_{\mathsf S}\) 個の非純粋区間を切り出し、§5.2 の型条件で外側性と矛盾させる。残りのギャップは端点対を区間型で彩色する三角形論法で定数長。これは自足的だが、二段階でしかも型付け依存の定数が大きい。
+3. **注意:** \(p\,s(x)=p\) から直接 \(s(x)\) が冪等とは言えない。零元と位数 2 の群を合併した半群なら、\(p=0\), \(s(x)\) を群の非単位元に取れる。上の証明は冪等冪を取った後も \(p\) が変わらないことを使い、元の語に冪が出現するとは仮定していない。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+§5.3 の冒頭（リテラル追加と復元）を残し、因子化森林と導出の長さの段落を次に置換する。最後の復帰段落は独立に No. 2 の案へ置換できる。
+
+~~~latex
+\paragraph{A bounded number of pieces.}
+Write \(p_i\) for the type of the prefix ending at block boundary
+\(i\), with the fresh identity at boundary zero. If \(p_i=p_j\)
+for \(i<j\), the intervening block word \(x\) satisfies
+\(p_i\widehat s(x)=p_i\), where the type is applied to its spelling.
+Hence \(p_i\widehat s(x)^m=p_i\) for every positive \(m\).
+Take \(m\) so that \(e=\widehat s(x)^m\) is idempotent.
+As \(p_i\) is outside and \(K\) is an ideal, \(e\) is outside.
+Then \(x^m\) is an aligned name of \(e\), so it is a power of
+\(B_e\). Therefore \(x\) is itself a power of \(B_e\).
+
+From the current boundary \(i\), jump to the last boundary \(j\)
+of type \(p_i\), taking the intervening pure piece if \(i<j\).
+If \(j\) is not the end, take the next block as a singleton and
+iterate from \(j+1\). Every chosen prefix type is thereby used
+at most once. The fresh identity contributes at most one
+singleton and each of the other at most \(|\mathsf S|\) choices
+contributes at most two pieces. Thus there are at most
+\(2|\mathsf S|+1\) pieces.
+
+\paragraph{Length in a shortest derivation.}
+At the specified label choose a shortest yield of the given outside
+type, with node count as the tie-breaker. By
+Lemma~\ref{lem:contract}, a path in its parse has \(O(N)\) nodes
+for the given typing, where \(N\) is the slice label count.
+Write \(\tau_{\rm pure}\ge1\) for the maximum length of an added
+literal (or one if none was added). A subtree yielding a power of
+\(B_e\) has length at most \(\tau_{\rm pure}\): it has type \(e\)
+and its label has a pure literal alternative. Indeed restoring
+any new leaves in a pure yield to old pure words preserves
+purity. Thus a longer pure subtree could be shortened at that
+label, preserving the root type.
+
+Mark the first position of each piece and keep the paths to
+their literal leaves. A subtree off these paths lies entirely in
+one piece, since crossing a boundary would include a mark. Its
+yield thus has length at most \(\tau_{\rm pure}\). There is at
+most one off-path child per internal node of the retained union,
+and each retained literal leaf has length at most \(\tau_{\rm pure}\).
+The bounded number of paths therefore gives the length bound
+\(O(N\tau_{\rm pure})\).
+~~~
 
 #### (e) 検証
 
-未着手。
+1. 非空接頭語の型は全て外側。もし接頭語の型が \(K\) なら、後続の型を掛けても \(K\) から出ない。空接頭語に割り当てる新単位元だけは元の半群の外で、非空接頭語と衝突しない。
+2. 接頭型が一致した場合、帰納法で \(p_i\widehat s(x)^m=p_i\) が全ての \(m\) について成立。冪等冪 \(e\) は \(K\) に入らず、\(x^m\) のブロックはすべて \(B_e\)。したがって最初の \(x\) も純粋である。
+3. 最後の同型位置まで跳び、直後の単一ブロックまで取るので、次の開始位置ではその型は二度と使われない。開始位置は毎回進み、取り出した片の連結が全語となる。従って \(2|\mathsf S|+1\) 片以下。
+4. 純粋になった新しい導出の各リテラルは純粋な代替としてのみ追加されている。もし \(B_e\) だけからなる語の葉なら、そのリテラルは \(B_e\) のべきであり、追加以前の同じ文字のべきへ復元できる。古い純粋証人が存在するので該当ラベルに代替がある。
+5. 境界をまたぐ部分木は次の片の最初の位置を含む。葉が複数ブロックを出す場合でも、印を含む葉を保持し、その全出力は長い新規リテラルで最大 \(\tau_{\rm pure}\) または旧一文字。覆う部分木の数を多項式に保ち、型の縮約とは別に幅を制御する。
 
 #### (f) 長さ
 
-未着手。
+§5.3 中央のみで 2,031 → 1,848 非空白文字、同じ分母で約 0.05 頁減。No. 2 と重複なし。推奨理由は主として自足性、片数定数の改善、短い直接証明。コンパイル未実施。
 
 #### (g) 波及
 
-未着手。
+次数は不変。付録 C の「forest cut count」は「bounded piece count」に変更。序論・証明概観・日本語版も「同型接頭辞による区間」に同期。Simon/Kufleitner の引用が本文中の他所にない場合に限り参考文献から削除可能（変更前の引用判断とは異なる証明案）。\(p_i\) は型の添字付き表記で、この段落内に限定する。
 
 #### (h) 価値
 
-未着手。
+外側の接頭型が同じ、という直接検証できる不変量で分割が決まり、境界を求めるには接頭型の列と最終出現位置だけでよい。元の指数的な片数定数も線形 \(2|\mathsf S|+1\) に改善し、文法サイズの次数は維持する。Proof exploration の No. 7 担当の提案を採用した。
 
 #### (i) 計算による確認
 
-未着手。
+`check_outside_cover.py`: 3 元までのすべての結合的乗積表を列挙し、端点の貪欲法を 366 例で確認。二文字字母で全射かつ (F) を満たす 261 個の型付けについて、固定シードで得た外側語 2,353 本で、最終出現を用いた貪欲分割が元の語を復元し、片数上界を満たし、跳躍区間が全て適格な純粋語であることを確認した。ラン＋ギャップの別案の条件も確認した。二つの無印文字をもつ U_1 は負の対照で、(F) 違反とラン数超過を検出した。有限検査は任意長の証明の代わりではない。
 
 ### No. 7 Proposition 5.4: 最小イデアルへの帰着
 
@@ -743,7 +793,7 @@ and of the same type as \(w\), giving the same distribution.
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 6、No. 7、No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 7、No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -752,3 +802,5 @@ and of the same type as \(w\), giving the same distribution.
 - No. 1: 正の指数に限定した全分布周期と、尺度・交換の圧縮案。有限検査通過。
 
 - No. 2: 出口状態に末尾を保持して文法積を一段に削減。次数を 3d_s+4 に改善。
+
+- No. 6: 接頭型の最終出現へ飛ぶ貪欲分割を証明。因子化森を不要にし、片数を 2|S|+1 に削減。
