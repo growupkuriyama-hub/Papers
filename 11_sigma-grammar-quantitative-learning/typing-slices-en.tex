@@ -1,4 +1,4 @@
-\subsection{Block slices and their thickness}\label{sec:fibre-slices}
+\subsection{Grammars for aligned blocks}\label{sec:fibre-slices}
 
 Choose a common block length \(D\) that is a multiple of the length
 of one positive name of each outside idempotent \(e\), or \(D=1\) if
@@ -7,25 +7,27 @@ name \(B_e\), and any aligned positive name of \(e\) is a power of
 \(B_e\). This does not assert that every power of the primitive root
 names \(e\).
 
-For fixed literal ends \(p_0,q_0\) of lengths less than \(D\), the
-slice consists of the length-\(D\) block strings of nonempty aligned
-interiors \(v\) with \(p_0v q_0\in L\). A block \(B\) has type \(s(B)\).
-Unique block parsing and substitutability in \(L\) imply
-substitutability in the slice: a common block context gives a common
-raw context with the same fixed ends, and every other block context
-can be checked in the same way. No running group state is used.
+Choose the literal ends \(p_0,q_0\), each shorter than \(D\).
+A \emph{slice} is the language obtained by retaining the words
+\(p_0v q_0\in L\) with positive interior length divisible by \(D\),
+removing the two ends, and reading each interior \(v\) as a
+sequence of length-\(D\) blocks. A block has the type of the
+word it spells. A shared context of blocks gives a shared context
+of ordinary letters after restoring the two ends. Each other block
+context can be translated the same way. Thus substitutability in
+\(L\) implies substitutability in the slice. No running group state is used.
 
-At \(a=B_e\), a guarded nonpure factor \(axa\) of blocks has nonunit
-type in \(e\mathsf Se\). Otherwise a positive power of its raw word would
+For the block letter \(a=B_e\), a factor \(axa\) with \(x\notin a^*\) has nonunit
+type in \(e\mathsf Se\). Otherwise a positive power of the word it spells would
 name \(e\), so every block in the power, hence every block of \(x\),
 would be \(B_e\). For a word starting and ending in \(a\), insert
-the type \(e\) on both sides of its disjoint guarded factors (which
-already start and end in \(e\)). The nonunit threshold gives a type
+the type \(e\) on both sides of its disjoint factors of this form (which
+already start and end in \(e\)). The algebraic reduction gives a type
 in \(eKe\) as soon as there are \(q\) such factors. Thus the hypotheses
 of Lemma~\ref{lem:fibre-sentinels} hold in each slice.
 
-We explain why the auxiliary grammars have polynomial ordinary
-thickness. In the original CFG, a label with some positive yield
+\paragraph{Nonempty yields and suffix removal.}
+We first normalize the grammar while controlling its ordinary thickness. In the original CFG, a label with some positive yield
 has a dependency path to a rule containing a terminal. Use a
 shortest such path, recording its rules and filling the other
 positions by ordinary shortest yields. No head repeats along
@@ -46,8 +48,10 @@ words \(v\) such that \(vy\) is an old yield of \(X\), and an option
 \(X\to X_y y\); for \(y=\lambda\) use \(X\) itself. The old language
 does not change.
 
-The split and slice grammars use products with fixed transducers.
-For a slice, delete \(p_0\), emit blocks while storing a buffer
+\paragraph{Reading runs with prescribed start and end states.}
+The split and slice grammars use a finite-state transducer: a word
+reader that can emit blocks and remove the prescribed ends.
+For a slice, delete \(p_0\), emit blocks while storing the unfinished block as a \emph{buffer}
 \(b\), \(|b|<D\), and from an empty buffer switch to deleting \(q_0\).
 A long run (input length \(>4D\)) can enter either during prefix
 deletion or in block mode, and can exit in block mode or during
@@ -79,14 +83,15 @@ and trimming retain the nonempty languages. The number of labels and
 rules grows by at most a fixed factor at each product; binarizing the
 suffix options costs at most another fixed factor.
 
+\paragraph{A short input for each productive nonterminal.}
 A nonempty output on input of length at most \(4D\) already gives a
-short witness. For a long run at a raw label, mark \(M_0=4D+1\)
+short witness. For a long run at an input nonterminal, mark \(M_0=4D+1\)
 letters, including the entire required literal head and tail.
 Minimize input length, then derivation nodes, subject to retaining
 these marks in order and the length residue, with the marked literal
 ends still at the head and tail.
 On any path the mark sets are nested, so at most \(M_0+1\) different
-sets occur. Repeating a raw label, mark set and length residue
+sets occur. Repeating an input nonterminal, mark set and length residue
 allows contraction: only unmarked letters are deleted, and the
 literal ends and residue remain. The height is at most
 \(ND(M_0+1)\). There cannot be \(D\) disjoint unmarked subtrees of
@@ -101,7 +106,7 @@ long parents unless the root is short. Thus input length is at most
 \]
 The marked witness stays long and meets the same state test. The
 output length is no larger. This proof applies to the suffix split
-first and then to the slice, using the ordinary thickness of each raw
-input grammar, not the shortest yield of any prescribed raw type.
+first and then to the slice, using the ordinary thickness of each
+input grammar, not the shortest yield of any prescribed input type.
 
 \input{typing-minimum-en.tex}

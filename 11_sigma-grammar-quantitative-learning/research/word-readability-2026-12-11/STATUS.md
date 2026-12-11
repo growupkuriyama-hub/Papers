@@ -15,3 +15,15 @@ does not recur in the active model. Keep those archival sources untouched.
 - Next: divide the periodic shortening proof into named steps, localize
   its numerical estimates, rewrite both proof roadmaps in ordinary words,
   and check alignment and both PDFs.
+
+- Done: split the proof of the repeated-letter lemma into six steps;
+  replace the three seed terms with three levels of minimal marked subtrees.
+  Explain the exact acceptance test before it is used to compare two
+  exchanged derivations. Use the grid base beta and reserve D for block
+  length. Keep the complete numerical derivation in Appendix B.
+- Done: remove upfront jargon, define the block language and the
+  transducer buffers locally, and state the nonunit-factor threshold
+  argument with an explicit typing-only choice of q. Both A and B have
+  the same statements as the base edition.
+- Next: run the text-learner edge-case checks and final builds, review
+  both PDFs, and open/merge a PR from the verified branch.
