@@ -7,69 +7,123 @@ Its three letters are \(\lu,\lb,\lc\), and its levels are
 The unique \(\lc\)-free word in \(W_n\) has length \(3\cdot2^n-2\):
 each new level doubles the preceding length and adds two letters.
 
+\paragraph{A partial pushdown automaton.}
+For a fixed \(n\), the stack alphabet consists of task symbols
+\(X_0,\ldots,X_n\) and closing markers \(\bar\lb_i,\bar\lc_i\)
+for \(1\le i\le n\); the leftmost symbol is the top. The initial
+stack is \(X_n\), and only the empty stack \(\lambda\) is accepting.
+The following transitions replace the top symbol, leaving the tail
+unchanged. All other transitions, including those from an empty stack,
+are undefined. In the table, \(\sigma\) is the top, \(a\) the input
+letter, and \(\gamma\) the replacement:
+\[
+\begin{array}{c|c|l}
+\sigma&a&\gamma\\\hline
+X_0&\lu&\lambda\\
+X_i\ (i>0)&\lb&X_{i-1}X_{i-1}\bar\lb_i\\
+X_i\ (i>0)&\lc&X_{i-1}\bar\lc_i\\
+\bar\lb_i&\lb&\lambda\\
+\bar\lc_i&\lc&\lambda
+\end{array}
+\]
+For a word \(w\), write \(\delta_w\) for the partial map obtained by
+composing its letter transitions in reading order, with
+\(\delta_\lambda\) the identity. A stack is reachable if it is
+\(\delta_p(X_n)\) for some word \(p\). Two words have the same partial
+action on reachable stacks if their domains there agree and their
+values agree on that domain.
+
 \begin{lemma}[Word factors]\label{lem:word}
-For every \(n\ge0\), factors of \(W_n\) sharing an accepting
-two-sided context have equal distributions, including the empty
-factor. Moreover, a factor labelled by a power of a single letter
-(or by the empty word) is the only label of a parser path with its
-given two endpoints.
+Fix \(n\ge 0\). If \(f,g\) take a reachable stack \(R\) to the same
+stack \(R'\), then \(\delta_f,\delta_g\) have the same partial action
+on reachable stacks. If either word is empty or a power of a single
+letter, then \(f=g\). In particular, for factors \(f,g\), possibly
+empty, sharing an accepting two-sided context in \(W_n\),
+\(\Dist_{W_n}(f)=\Dist_{W_n}(g)\).
 \end{lemma}
 
 \begin{proof}
-\emph{The parser.} Start a stack at \(X_n\), with top on the left, accepting the empty
-stack. The letter \(\lu\) pops \(X_0\). At \(X_i\), \(i>0\), \(\lb\)
-pushes \(X_{i-1}X_{i-1}\bar\lb_i\) in its place and \(\lc\) pushes
-\(X_{i-1}\bar\lc_i\). The closing markers \(\bar\lb_i,\bar\lc_i\)
-are popped by \(\lb,\lc\), respectively. Induction on \(i\) identifies
-the complete words popping a singleton \(X_i\) as \(W_i\); they can be
-replayed above any fixed tail. With weight \(4^i\) on \(X_i\) and
-\(1\) on markers, every move strictly decreases weight.
+\emph{Acceptance and termination.}
+Starting from \(X_i Z\), the words that take the stack to the tail
+\(Z\) for the first time are exactly \(W_i\). For \(i=0\) the only
+choice is \(\lu\). For \(i>0\) an opening reads \(\lb\) or \(\lc\),
+and the newly pushed tasks must be removed in order before the
+corresponding marker can be removed. The induction hypothesis
+gives \(W_{i-1}\) for each of those tasks, independently of the
+tail. Thus the automaton accepts \(W_n\). Give \(X_i\) weight
+\(4^i\), each closing marker weight \(1\), and a stack the sum of
+its symbol weights. A binary opening replaces \(4^i\) by
+\(2\cdot4^{i-1}+1<4^i\); the unary opening adds only one task, and
+the remaining transitions pop a symbol. Hence every move strictly
+decreases weight.
 
-\emph{Reachable stacks.} On reachable nonempty stacks the leading symbol has index \(j\)
-and the following frames, in order, have indices \(j+1,\ldots,n\).
-Frame \(i\) is \(X_{i-1}\bar\lb_i,\bar\lb_i\), or \(\bar\lc_i\).
-A binary opening puts one task at the head and installs
-\(X_{i-1}\bar\lb_i\) as frame \(i\); a unary opening installs
-\(\bar\lc_i\) as frame \(i\). On removal of a leader, the
-first available frame supplies the next leader. If that frame
-has two entries, removing its first entry from the frame leaves
-its marker as a one-entry frame. This proves the invariant.
+\emph{Reachable stacks and inverse transitions.}
+A frame of level \(i\) is one of \(X_{i-1}\bar\lb_i\),
+\(\bar\lb_i\), or \(\bar\lc_i\). In every reachable nonempty
+stack, the first symbol has a subscript \(j\) and is followed by
+one frame at each level \(j+1,\ldots,n\) in that order. This is
+true of \(X_n\). An opening at \(X_j\) exposes \(X_{j-1}\)
+and installs frame \(j\) in front of the old frames. A pop
+exposes the first symbol of the next frame if there is one:
+a one-symbol frame is consumed as the new first symbol, whereas
+in \(X_{j}\bar\lb_{j+1}\) the task is exposed and the marker
+remains as a frame of level \(j+1\). This preserves the stated
+form, including when the resulting stack is empty.
 
-\emph{Backward injectivity.} For backward cancellation, \(\lu\) pops a fixed symbol; an opening
-recovers the old index from the new children. A closing leaves a
-frame list, with removed index one below the lowest remaining marker
-index (or \(n\) for an empty list). A nonempty frame list
-begins with a marker or with a task immediately followed by a
-binary marker. Neither a binary opening, which begins with
-two tasks, nor a unary opening, which begins with a task followed
-by a unary marker, has such an image. Thus every letter is
-injective on its domain.
+Each letter transition is injective on its reachable domain.
+The inverse of the \(\lu\) pop restores \(X_0\). For an opening,
+the subscript of the first pushed task determines the former
+task. A closing pop leaves only the old frame list; its removed
+subscript is one below the lowest remaining marker subscript,
+or \(n\) if the list is empty, and its marker is determined by
+the input letter. A nonempty such frame list begins with a marker
+or a task followed by a binary marker. For input \(\lb\) an opening
+instead begins with two tasks, and for input \(\lc\) it begins
+with a task followed by a unary marker. The opening and closing
+images for a given letter are therefore disjoint.
 
-\emph{Complete words.} A complete word of \(W_i\), wherever defined, pops \(X_i\).
-Induct on \(i\), with \(\lu\) as base. If the first letter opens,
-the first complete child forces the index by induction, and the
-remaining child, if any, and the close complete the task. If the
-first letter closes instead, the resulting frame list could read the
-first child only if it begins \(X_{i-1}\bar\lb_i\). Then \(\lc\) cannot
-read its close and \(\lb\) cannot read its second child.
+\emph{Domain of a complete task.}
+For every \(w\in W_i\), the domain of \(\delta_w\) among reachable
+stacks is precisely those beginning with \(X_i\), where it
+removes that symbol. The preceding acceptance argument gives the
+action at \(X_i\). To rule out other stacks, induct on \(i\),
+with the \(\lu\) transition as base. If the first letter of \(w\)
+opens \(X_j\), its first child from \(W_{i-1}\) must read
+\(X_{j-1}\), so \(j=i\). If the first letter instead closes a
+marker, the remaining frame list can contain the required top
+\(X_{i-1}\) only in a first frame \(X_{i-1}\bar\lb_i\).
+After the first child, \(\bar\lb_i\) is exposed. A \(\lc\)-branch
+would need to read \(\lc\) there; a \(\lb\)-branch would need another
+\(W_{i-1}\)-word there. Neither is defined. No letter can start
+at an empty stack.
 
-\emph{Endpoint rigidity.} Two words between the same reachable endpoints act alike on all
-reachable stacks (including undefinedness). Induct on their total
-length, removing a common first letter where possible. If only
-one is empty, strict weight decrease rules out equal endpoints.
-A first distinct choice must open \(\lb\) and \(\lc\) at the same
-\(X_i\) over a tail \(Z\). Until reaching \(Z\), the runs have
-different surviving markers immediately above it. If exactly one
-reaches \(Z\), its endpoint has weight at most that of \(Z\), whereas
-the other endpoint has greater weight. Thus both reach \(Z\),
-initially popping \(X_i\) by complete \(W_i\)-words, which act alike
-everywhere; the shorter suffixes from \(Z\) then act alike by
-induction. In this distinct-choice case both complete words contain
-a leaf \(\lu\), and each starts with an opening letter different
-from \(\lu\). Neither compared word can therefore be a pure power,
-even if a common prefix was removed. The empty-power case follows
-from the weight. A common exterior context fixes the left endpoint
-by determinism and the right endpoint by backward injectivity.
+\emph{Equality of partial actions.}
+Induct on \(|f|+|g|\) for paths with common reachable endpoints.
+If one word is empty, strict decrease of weight forces the other
+to be empty. If they start with the same letter, apply induction
+to the two suffixes from the common next stack and compose with
+that letter. The singleton assertion follows as well, because a
+suffix of a power of one letter is a power of that letter or
+empty.
+
+Otherwise two different first letters are enabled, which is only
+possible for the two openings at \(X_i\), \(i>0\). Write the
+starting stack \(X_i Z\). Until a path first reaches \(Z\), its
+own opening's closing marker remains directly above \(Z\). If
+neither path reaches \(Z\), their endpoints cannot coincide since
+the markers differ. If just one reaches \(Z\), its weight is at
+most that of \(Z\), and the other's exceeds it. Thus both have
+prefixes in \(W_i\) that first reach \(Z\). Those prefixes have
+the same partial action by the domain result, and induction
+applies to the suffixes from \(Z\). The prefixes each have an
+opening letter and a leaf letter \(\lu\), so neither compared
+word is a power of one letter in this case.
+
+Finally, if \(pfq,pgq\in W_n\), the prefix \(p\) fixes the same
+starting stack for \(f,g\), and \(\delta_q\) is injective on its
+reachable domain, so it fixes the same ending stack. Equality of
+the partial actions gives \(x f y\in W_n\) if and only if
+\(x g y\in W_n\) for every pair of words \(x,y\), as required.
 \end{proof}
 
 \begin{theorem}[Fixed-alphabet lower bound]\label{thm:fibre-lower}
@@ -109,69 +163,106 @@ first position of \(J_i\), offset \(r=|M|+2d\) from zero. Both the
 prefix through the token and the suffix from the token distinguish
 the block, by the two tags.
 
-\emph{Synchronization.} Every occurrence of \(A^k\) in a block
-concatenation is one of the designated cores. If an occurrence
-overlaps a designated core by at least \(d\) letters, a common
-length-\(d\) window compares two rotations of \(A\). Primitivity
-forces the same phase modulo \(d\). Any nonzero displacement then
-protrudes by at least \(d\) letters and reads the entire adjoining
-\(B\) as an \(A\)-block, impossible. If all overlaps are shorter
-than \(d\), the occurrence occupies at most one gap between cores
-(or an end gap), with at most \(d-1\) letters of either neighboring
-core. The gaps have length at most \((6+t)d\), so the interval is
-shorter than \(kd\). A factor containing at least two tokens includes
-the whole core of the block containing its second token. Such a
-factor fixes its starting offset modulo \(D\) in every occurrence.
+\emph{Claim (core synchronization).}
+In any concatenation of the \(C_i\), the only occurrences of
+\(A^k\) are the designated copies in \(M\). Consequently a factor
+containing at least two tokens determines its starting offset modulo
+\(D\) in every occurrence.
 
-\emph{Cuts.} Write \(pFq,pGq\) for two accepted coded words with
-a common exterior. Both factors start and end at the same offsets.
-Project each interval to the logical tokens it contains. The
-projections of \(p\) coincide because any partially seen block
-whose token it contains is identified by the prefix through the
-token. The same holds for \(q\) by the suffix test. Thus the factor
-projections join the same parser endpoints. If either projection
-is empty or pure, Lemma~\ref{lem:word} gives the same token list
-for both. The list length and the two offsets determine the
-physical length, and every block intersecting the factor is
-identified either by the common exterior or by the common token
-list. Thus \(F=G\) in this case.
+To prove the first assertion, if an occurrence overlaps a designated
+core by at least \(d\) letters, a common length-\(d\) window
+compares two rotations of \(A\). Primitivity forces the same phase
+modulo \(d\). Any nonzero displacement then protrudes by at least
+\(d\) letters and reads the entire adjoining \(B\) as an \(A\)-block,
+which is impossible. If all overlaps are shorter than \(d\), the
+occurrence occupies at most one gap between cores (or an end gap),
+with at most \(d-1\) letters of either neighboring core. Each gap has
+length at most \((6+t)d\), so the interval has length strictly
+less than \(kd\). For the second assertion, the token offset is
+the same in all blocks, and the core of a block lies wholly between
+the previous token and its own token. A factor containing two tokens
+therefore contains the core preceding the second one. In any other
+occurrence of that factor, the same internal copy of \(A^k\) is
+designated, fixing the starting offset.
 
-For the length check, let \([x,y)\) be the physical factor interval,
-\(a,b\) the residues of \(x,y\) modulo \(D\), and \(m\) the token count.
-Counting token positions congruent to \(r\) modulo \(D\) gives
+\emph{Claim (token and block identification).}
+Write \(pFq,pGq\) for two accepted coded words sharing an exterior.
+The projected words (the lists of logical tokens) of \(p\) agree in
+both occurrences, and likewise for \(q\). If the projections of
+\(F,G\) agree, then \(F=G\). Independently, a factor containing
+at least two tokens has the same token list in every occurrence.
+
+The starting cut of either factor has residue \(|p|\bmod D\).
+Its ending cut has residue \(-|q|\bmod D\), since both whole words
+have length divisible by \(D\). The portions of \(p\) in the
+two occurrences therefore have the same block boundaries. A partial
+block of \(p\) contributes a token only when \(p\) includes the
+prefix through that token, whose left tag identifies the block.
+The suffix \(q\) has the mirror property, using the right tag.
+
+For a factor interval \([x,y)\), let \(a,b\) be the residues of
+\(x,y\) modulo \(D\), and \(m\) the number of token positions in
+\([x,y)\). The positions of tokens are congruent to \(r\)
+modulo \(D\), so
 \[
  m=\left\lceil\frac{y-r}{D}\right\rceil-\left\lceil\frac{x-r}{D}\right\rceil,\qquad
  y-x=mD+b-a-D\bigl(\mathbf{1}_{b>r}-\mathbf{1}_{a>r}\bigr).
 \]
-In particular a token exactly at the left cut is counted and one
-at the right cut is not. The identity works also when \(m=0\).
-If both cuts lie strictly in the same block, its token lies inside
-the factor or in exactly one of the exterior pieces. The block is
-identified once, by the test for that one piece.
+This counts a token at the left cut but not one at the right cut,
+including when \(m=0\). If \(F,G\) have identical token lists, the
+formula gives identical lengths. Pair the corresponding intersected
+blocks. If the token of a block lies inside the factor, the common
+list gives its identity. Otherwise the piece of the block extending
+through the token lies in \(p\) or \(q\), which identifies it.
+This covers two cuts in the same block as well. Hence the physical
+factors coincide.
 
-Otherwise both factors determine their alignment by synchronization.
-At a new occurrence of either factor its token list is unchanged:
-complete blocks identify themselves, and a strict partial block
-whose token lies inside is identified by its available prefix or
-suffix through the token. The table lists the four strict partial cuts. Its prefixes and
-suffixes are pieces of the cut block, not of the entire factor.
-\smallskip\noindent
-\begin{tabular}{@{}p{.16\linewidth}p{.38\linewidth}p{.38\linewidth}@{}}
-\textbf{Cut} & \textbf{Original comparison} & \textbf{New occurrence}\\ \hline
-Left, \(a>r\) & The prefix identifies the block; its inside suffixes agree. & Replace the suffix by itself, whatever the exterior prefix.\\
-Left, \(0<a\le r\) & Each inside suffix identifies its block; the required exterior prefixes agree. & Keep the common prefix and complete it by the new suffix.\\
-Right, \(0<b\le r\) & The exterior suffix identifies the block; its inside prefixes agree. & Replace the prefix by itself, whatever the exterior suffix.\\
-Right, \(b>r\) & Each inside prefix identifies its block; the required exterior suffixes agree. & Keep the common suffix and complete it by the new prefix.
-\end{tabular}
-\par\smallskip
-An aligned end leaves no partial block. The two strict partial
-ends cannot lie in the same block because there are at least two
-tokens. The same checks apply with \(F,G\) interchanged.
+Finally, if a factor contains at least two tokens, synchronization
+fixes the cuts in every occurrence. Each token comes from a
+whole block or a partial boundary block. The two cuts cannot be in
+the same block, so such a boundary block is a suffix through the left
+token or a prefix through the right token. Its tag identifies the
+block, proving invariance of the token list.
 
-These checks allow either exchange in every occurrence,
-performing exactly the corresponding logical exchange. By
-Lemma~\ref{lem:word}, the full coded language is untyped
-substitutable. This uses no new symbol.
+\emph{Claim (transfer of the exchange).}
+If \(pFq,pGq\) are accepted coded words, then \(F,G\) can be
+exchanged in every occurrence without leaving the coded language.
+
+Let \(f,g\) be the respective projections of \(F,G\) in the two
+given words. Their projected exteriors agree by the previous claim,
+so \(f,g\) connect the same reachable stacks by determinism and
+injectivity of suffix transitions. If either \(f\) or \(g\) is
+empty or a power of one letter, Lemma~\ref{lem:word} gives \(f=g\),
+and the preceding claim gives \(F=G\). Otherwise each factor has
+at least two tokens. Both are synchronized and retain their token
+lists in any occurrence.
+
+Now take an arbitrary occurrence \(p'Fq'\). The cut residues
+agree with those in \(pFq\) and \(pGq\), so the replacement ends at
+the same residue and leaves the block alignment in \(q'\) unchanged.
+An aligned cut leaves no partial block. At a strict left cut with
+\(a>r\), the token is in the outside prefix of the cut block.
+The common original prefix identifies that block, so the inside
+suffixes of \(F\) and \(G\) are identical and the block in \(p'Fq'\)
+is unchanged. At a strict left cut with \(0<a\le r\), the token
+is in the inside suffix. The suffix of \(F\) identifies its block
+in every occurrence, so \(p'\) provides the same required block
+prefix as \(p\). This is also the prefix in \(pGq\); the suffix of
+\(G\) therefore forms its intended block. At a strict right cut
+with \(0<b\le r\), the token lies in the outside suffix. That
+suffix identifies the original block, so the inside prefixes of
+\(F\) and \(G\) are identical. At a strict right cut with \(b>r\),
+the token is in the inside prefix. The prefix of \(F\) identifies
+its block, so \(q'\) provides the same needed suffix as \(q\);
+the prefix of \(G\) completes its intended block with it.
+
+There are at least two tokens, so the two partial ends, when
+present, lie in distinct blocks. Thus these checks produce a
+block concatenation with the projected exteriors of \(p'Fq'\)
+unchanged and \(f\) replaced by \(g\). Lemma~\ref{lem:word} gives
+identical partial actions for \(f,g\), so this new word is accepted.
+The argument is symmetric in \(F,G\). In particular, the full coded
+language is untyped substitutable, with no new letter.
 
 \emph{Filter and cost.} Let \(L_n\) be the code of \(W_n\), and let
 \(L_n^-\) keep its \(z\)-type words. Because \(e^2=e\) and
