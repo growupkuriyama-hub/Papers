@@ -1,6 +1,13 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-11 (Corollary 7.5: the TCS #1 word operator)
+## Current TCS manuscript · 2026-12-11 (TCS #1 dependency confined to Corollary 7.5)
+
+- Main Theorem B no longer mentions Corollary 7.5; the statements of the main theorems do not refer to TCS #1.
+- §1.5 "Relation to the companion paper": the doubling family and the one-word comparison come from TCS #1 and are restated and proved here; Corollary 7.5 is the only result that uses results of TCS #1, and the main theorems do not depend on that paper.
+- §7.3: a sentence before Corollary 7.5 says it is the only place using TCS #1 results, used as stated, with arXiv v5 numbering.
+- Checked: every other citation of TCS #1 is attribution or notation (§1.2, §1.3, §1.4, Lemma 3.8, §5, §6). Local builds: English 33, Japanese 31 pages, no warnings. Japanese synchronized; `check_alignment.py` re-pinned and PASS. Not submitted.
+
+## Historical TCS manuscript · 2026-12-11 (Corollary 7.5: the TCS #1 word operator)
 
 - New Corollary 7.5: (F) holds iff the word reconstruction operator \(\mathsf{Rec}_s\) of TCS #1 has characteristic samples of total length polynomial in \(|G|,\tau_G\). Lower side: Theorem 6.2 applies since \(\mathsf{Rec}_s\) has characteristic samples throughout the class (TCS #1 Thm 5.3). Upper side: the equivalent word grammar built in the proof of Theorem 7.1 (before the unary conversion), put in TCS #1's BUNF, has polynomial typed thickness; TCS #1 Lemma 6.2 and Theorem 5.3 finish. No identification of the word and tree operators. Locking: the repeat-update learner of Prop. 3.7 on \(\mathsf{Rec}_s\); no claim for TCS #1's conservative learner.
 - Main Theorem B and the "Relation to the companion paper" paragraph mention the corollary; §7.2 labelled `sec:fibre-slices`. No forward reference outside the introduction.
