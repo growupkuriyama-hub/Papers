@@ -11,11 +11,26 @@ For \(L\subseteq\Sigma^*\), define
 A language is \emph{\(\sim_s\)-substitutable} if any two positive
 (that is, nonempty) words of the same \(s\)-type whose distributions intersect have equal
 distributions. Equivalently the test uses all words with equal
-\(\widehat s\)-type, since \(\lambda\) is alone in its fibre. Equality of
-distributions is preserved by concatenation: replacing one factor
-at a time moves the unchanged factors into the context.
+\(\widehat s\)-type, since \(\lambda\) is alone in its fibre.
 Write \(\mathcal C_s\) for the context-free languages satisfying this
-condition.
+condition, and \(x\sim_L y\) when \(\Dist_L(x)=\Dist_L(y)\). This is a
+congruence: extending both words on either side merely moves letters
+into the context.
+
+\begin{lemma}[Bad idempotents]\label{lem:bad}
+Let \(K\) be the minimal ideal of \(\mathsf S\). For an idempotent \(e\),
+the following are equivalent: \(e\mathsf Se\) is not a group;
+\(e\notin K\); some idempotent \(z\ne e\) satisfies \(ez=ze=z\).
+\end{lemma}
+\begin{proof}
+The idempotents of the monoid \(e\mathsf Se\) are those \(z\) with
+\(ez=ze=z\), and a finite monoid is a group exactly when its identity
+is its only idempotent: every element has an idempotent power, and an
+element with a power equal to the identity is invertible. If \(e\in K\),
+then \(e\mathsf Se=eKe\) is a group, as \(K\) is completely simple
+\cite{Rees1940}. If \(e\notin K\), the nonempty finite subsemigroup
+\(eKe\) contains an idempotent \(z\), and \(z\in K\) differs from \(e\).
+\end{proof}
 
 \begin{definition}[Presentation size and polynomial evidence]\label{def:poly-evidence}
 Let \(G\) be a context-free grammar. Write \(\|G\|\) for the
@@ -32,10 +47,10 @@ A \emph{text} for a nonempty \(L\) is an infinite sequence with range
 \(L\). A learner \emph{TxtEx-identifies} a class if, on each text
 for a target, its outputs eventually stabilize at a grammar for
 that target. A finite
-sequence from \(L\) is a \emph{semantic locking sequence} if the
+sequence from \(L\) is a \emph{semantic locking sequence}
+\cite{BlumBlum1975} if the
 learner outputs a grammar for \(L\) at that sequence and on every
-finite extension by words of \(L\). Syntactic locking also fixes the
-grammar itself \cite{BlumBlum1975}.
+finite extension by words of \(L\).
 
 The typing has \emph{polynomial evidence} if there exist a
 set-driven operator having characteristic samples throughout
@@ -54,6 +69,17 @@ letters or old yields, so the ordinary thickness of the new grammar
 is at most \(\|G\|\max(1,\tau_G)\). We can use a set of initial
 nonterminals; adding one start with unit rules does not affect the bounds.
 
+For the upper bounds we also use a \emph{positive form}. In the original
+grammar, a label with a positive yield has a dependency path to a rule
+containing a letter; along a shortest one no head repeats, so filling
+the other positions by ordinary shortest yields bounds its shortest
+positive yield by \(\|G\|\max(1,\tau_G)\). A binarization label gets
+the same bound from one positive yield of an original symbol in its
+segment. Then eliminate nullable productions by adding the nonempty
+omissions of nullable children (as unit rules when one child remains)
+and keep the empty sentence apart. This preserves all positive yield
+languages, with linear size growth.
+
 The \emph{typed refinement} \(G^{\widehat s}\) uses labels \((X,p)\) for
 realized yield types \(p\). A pair rule annotates each child by its
 type and the parent by the product of the types; unit rules preserve
@@ -66,30 +92,56 @@ type \(p\), since these can be plugged into its successful occurrence.
 For a given \(s\), the number \(n_{\widehat s}\) of these labels and the number
 \(r_{\widehat s}\) of rules are \(O(\|G\|)\) in binary form.
 
-The \emph{typed thickness} \(\tau_{\widehat s}^{\mathrm{typ}}(G)\) is the maximum
-shortest yield length over realized pairs \((X,p)\). For a target
-\(L\in\mathcal C_s\), retained yields of any one pair share both a
-type and an accepting context, so they have a common distribution.
-A \emph{distribution representative} is any word of the same type
-with that distribution, not necessarily a yield of \(X\). The
-maximum shortest representative length over retained pairs is denoted
-\(\tau_{\widehat s}^{\mathrm{rep}}(G)\); it is at most
-\(\tau_{\widehat s}^{\mathrm{typ}}(G)\). In the opening example, the type-\(1\)
-yield at \(X_n\) can be exponentially longer than its shortest
-representative in an appropriate ambient language (Appendix~\ref{app:worked}).
+For a target \(L\in\mathcal C_s\), retained yields of any one pair
+share both a type and an accepting context, so they are
+\(\sim_L\)-equivalent. A \emph{distribution representative} of the
+pair is any word of the same type in that class, not necessarily a
+yield of \(X\). The maximum shortest representative length over
+retained pairs is denoted \(\tau_{\widehat s}^{\mathrm{rep}}(G)\). It is
+at most the longest shortest yield of a retained pair, and can be
+exponentially smaller (Section~\ref{sec:price}).
 
 \paragraph{Notation for the size bounds.}
-The first two quantities describe the given grammar. The third uses
-all realized types; the fourth uses the labels retained in \(G^{\widehat s}\).
 \begin{center}\small
 \begin{tabular}{@{}l@{\quad}p{.73\linewidth}@{}}
 \(\|G\|\) & Number of rules plus right-hand-side symbols.\\
 \(\tau_G\) & Longest of the shortest yields, ignoring types.\\
-\(\tau_{\widehat s}^{\mathrm{typ}}(G)\) & Longest of the shortest yields of individual typed labels.\\
 \(\tau_{\widehat s}^{\mathrm{rep}}(G)\) & Longest of the shortest equal-type, equal-distribution
-representatives. A representative need not be a yield of its label.
+representatives of retained typed labels.
 \end{tabular}
 \end{center}
+
+Two elementary operations on grammars recur in the proofs. The first
+bounds the height of shortest derivations; the second inserts short
+representatives as literal alternatives.
+
+\begin{lemma}[Contraction]\label{lem:contract}
+Fix a label \(X\) and a set \(P\) of types. Among the derivations at
+\(X\) whose yield has type in \(P\), take one minimizing the yield
+length and then the number of nodes. No path in it repeats a label
+together with the type of its yield.
+\end{lemma}
+\begin{proof}
+Replacing the higher of two such subtrees by the lower one preserves
+the type of every ancestor, cannot lengthen the yield, and deletes
+nodes.
+\end{proof}
+
+\begin{lemma}[Adding representatives]\label{lem:augment}
+Let a reduced grammar \(G\) generate \(L\in\mathcal C_s\), and add
+literal rules \(X\to\omega\), each with \(\omega\) a positive
+distribution representative of a retained pair \((X,p)\). The new
+grammar generates \(L\), realizes the same pairs, and each of its
+yields at \(Y\) of type \(q\) is \(\sim_L\)-equivalent to a yield of
+\(Y\) in \(G\) of type \(q\).
+\end{lemma}
+\begin{proof}
+Restore each new leaf \(\omega\) to an old yield of its pair. These
+disjoint substitutions preserve types at every node and, as
+\(\sim_L\) is a congruence, the \(\sim_L\)-class of every yield. An
+initial yield is thus equivalent to a sentence of \(L\), which the
+empty context accepts.
+\end{proof}
 
 \section{From distribution representatives to evidence}\label{sec:learn}
 \label{sec:learning-models}
@@ -117,9 +169,8 @@ If \(D\subseteq L\in\mathcal C_s\), then \(L(\Wrec(D))\subseteq L\).
 For every finite \(D\), each datum in \(D\) is generated by \(\Wrec(D)\).
 \end{proposition}
 \begin{proof}
-Each merge preserves distribution by substitutability. Replacing
-one factor at a time proves that every word derived at \([u]\) has
-the distribution of \(u\). For an initial class the empty exterior
+Each merge preserves \(\sim_L\) by substitutability, so by congruence
+every word derived at \([u]\) is \(\sim_L\)-equivalent to \(u\). For an initial class the empty exterior
 accepts its datum, hence all its yields. Each datum can be built
 letter by letter (or by the empty rule) using only its factors.
 \end{proof}
@@ -197,7 +248,8 @@ element. The sample is nonempty because \(L\ne\emptyset\) while
 \(\Wrec(\emptyset)\) generates the empty language. This first repeat
 forces an exact rebuild even if earlier grammars accepted all the
 data. Neither trigger can occur on any continuation in \(L\), so
-the prefix is in fact a syntactic lock and has the claimed cost.
+the grammar never changes again and the prefix is a lock of the
+claimed cost.
 For the time bound, finite-data factor enumeration, contextual
 witness enumeration, connected components, and rule enumeration
 are polynomial in the explicit input length measured by evidence
