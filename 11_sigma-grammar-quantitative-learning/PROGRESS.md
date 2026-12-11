@@ -1,5 +1,9 @@
 # PROGRESS
 
+## Definition, learner and learnability in §1.2 · 2026-12-11
+
+- §1.2 displays the definition of \(\sim_s\)-substitutability, sketches the learner in three lines (factors of the data, transitive same-type merges in a common context, rules \([uv]\to[u][v]\), \([a]\to a\), start classes \([d]\); Definition 3.1), and states that the text learner identifies every nonempty \(\sim_s\)-substitutable CFL in the limit (Proposition 3.4), so the question is the amount of data. Formal versions stay in §§2–3. Both editions; local builds EN 23 / JA 22 pages, no warnings; `check_alignment.py` re-pinned and PASS.
+
 ## Minimal ideal glossed in Lemma 2.1 · 2026-12-11
 
 - Lemma 2.1 now says in parentheses what the minimal ideal is (the smallest nonempty set with \(\mathsf SK\subseteq K\) and \(K\mathsf S\subseteq K\)), why it exists (intersection of all such sets, nonempty because the product of two lies in both), and what it means for words (a factor of type in \(K\) forces the whole word into \(K\)). The proof notes \(e\mathsf Se\subseteq K\) for \(e\in K\). Both editions; `check_alignment.py` re-pinned and PASS.
