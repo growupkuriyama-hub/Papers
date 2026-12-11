@@ -2,11 +2,27 @@
 
 ## 0. 要約
 
-11件中1件を記録（No. 1）。原稿・PDF・main は変更しない。
+全11件の検討を完了。最優先は **No. 2 と No. 6**。積文法を二段から一段に落とし、一般の因子化森を、同型接頭辞に基づく貪欲分割へ置き換えられる。証拠上界は同じ \(d_s\) で \(O(\Gamma^{4d_s+4})) から \(O(\Gamma^{3d_s+4})) に改善する。証明の読みやすさと長さでは **No. 1** の効果が最大。全案の一時組込みは英文 **29 → 25頁**。
+
+| No. | 推奨判断 | 局所の頁数差（比例換算） |
+|---|---|---:|
+| 1 | 採用推奨。正の指数の受理を純粋文字そのものの分布周期に還元。 | −2.05 |
+| 2 | 最優先。出口状態からリテラル末尾を復元し、文法積を一段削除。 | −0.83 |
+| 3 | 採用推奨。切断を左右でなくトークンの内外で分類。 | −0.55 |
+| 4 | 採用推奨。共通接頭辞と完全タスクを一括処理。 | −0.17 |
+| 5 | 採用推奨。等長ブロックで衝突を強制。固定3文字の強化は別案。 | −0.21 |
+| 6 | 最優先。高々 \(2|\mathsf S|+1) 片の貪欲分割で因子化森を除去。 | −0.05 |
+| 7 | 採用推奨。Rees 行上の左作用で区間交換を一本化。 | −0.17 |
+| 8 | 採用推奨。標本到着後の再構成は高々二回。 | −0.05 |
+| 9 | 強化優先なら採用。非初期ラベルの観測を親規則で兼用。 | ＋0.03 |
+| 10 | 強化優先なら採用。非可換な二語の長さを各 \(2|\mathsf S|) 以下に。 | ＋0.06 |
+| 11 | 採用推奨。負方向を共通の下界で処理し、正方向を一列に整理。 | −0.12 |
 
 ## 1. 方法
 
-比較基準は英文29頁、コミット `eacee0372dcfb5fff1fe4a8bb059c9fffde506c8`。推定頁数は、空白を除く比較範囲のTeX文字数を本文で読み込む各TeXソースの総文字数で割り、29を掛ける。有限検査を証明と区別する。
+基準は `eacee0372dcfb5fff1fe4a8bb059c9fffde506c8`。本文・指定された二つの引継ぎ記録を確認。空白を除いた TeX 文字数を入力展開後の同じ基準分母により 29 頁へ比例換算し、合成案については英文 TeX を別ディレクトリで実測した。数学的な検証は各項の (e) 、有限の回帰検査は (i) に分けた。証明の置換に新たな外部定理は必要としない。
+
+一次資料として [Kufleitner の著者稿 §2](https://arxiv.org/pdf/0710.5130) の因子化木・高さの数え方を照合した。No. 6 はその結果を使わない証明である。[Fleischer–Jack §4、特に Lemmas 4.2–4.3](https://arxiv.org/pdf/1811.00060) は対の合流を使うが、No. 5 で必要な文字ラベル付き帰還の分岐とは異なり、その定理の引用で置き換えていない。[Pasti ほか (2023), Theorem 1・Lemma 1](https://aclanthology.org/2023.eacl-main.52/) の構成は ε 辺を含むオートマトンとの積の参考になるが、No. 2 で要るのは出力をもつ読取り機の端状態ごとの意味と普通厚み。短い自前の証明を残した。一次本文を確保できなかった資料を新しい証明の根拠にしていない。
 
 ## 2. エントリー別
 
@@ -1309,15 +1325,116 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 
 ## 3. 横断的な提案
 
-未着手。
+### 縮約と境界への道を分離する
+
+高さ \(h\) の二分木には \(2^{h-1}\) 枚の葉がありうる。縮約を共通化するなら高さと幅を別々に制御する必要がある。以下の二段の補題で No. 1・2・6・7 の共通部分を抽出できる。
+
+~~~latex
+\begin{lemma}[Contraction and bounded frontiers]
+In any nonempty family of parse trees, take a parse minimizing
+(length, number of nodes). If replacing an ancestor by a proper
+descendant of equal label and tag stays in the family, then a path
+has no repeat of a label and tag. Thus at most \(M\) different
+tags per label on a path imply at most \(NM\) label nodes.
+
+In a binary tree, retain an ancestor-closed set of \(J>0\) nodes
+with \(j\) leaves. If each retained leaf has full original yield
+length at most \(T_{\rm end}\), and each omitted child subtree
+at a retained internal node has length at most \(T_{\rm side}\),
+the full yield has length at most \(JT_{\rm side}+jT_{\rm end}\).
+\end{lemma}
+\begin{proof}
+The descendant replacement cannot increase length and removes
+nodes. For the second claim, the full subtrees of retained leaves
+and the omitted child subtrees at internal nodes partition the
+original yield. Each retained internal node has a retained child
+and hence at most one omitted child.
+\end{proof}
+~~~
+
+- **No. 1:** タグなし（純粋収量を保つ）。\(j\) 個の最小の印までの道の和集合は高々 \(jN\) 節点。印が \(2t\)、外枝が \(t\) 以下なので \(j(N+2)t\)。印がゼロの場合は直接 \(t\)。
+- **No. 2:** タグは印集合と長さ剰余。印集合は一本の道では入れ子なので高々 \(m_0+1\) 個。各深さの非印付き長節点は下の相殺で数える。長い節点を全て取り、短い境界子まで保持した木に後半を使える。
+- **No. 6:** タグは型。片の最初のブロックを含む葉への道を保持するだけで、外枝を一つの片の内部に閉じ込められる。複数文字を出すリテラル葉も短い。
+- **No. 7:** タグは型。左作用による交換で各深さの長い節点の個数を抑え、長い節点と短い境界子を保持する。
+
+共通化しても、タグが等しいだけで置換可能になるとは仮定しない。例えば No. 2 のリテラル端は剰余だけでは保存されず、印が必要。局所証明ごとに短く述べられるため、一時組込みでは共通補題そのものは追加せず、対応する議論を各箇所で残した。
+
+### 釣り合う区間
+
+~~~latex
+\begin{lemma}[Balanced interval]
+Let \(H\) be a finite group, and \(a_1,\ldots,a_h\) and
+\(b_1,\ldots,b_h\) two sequences in \(H\) with \(h\ge |H|\).
+Some \(0\le i<j\le h\) satisfy
+\(a_{i+1}\cdots a_j=b_{i+1}\cdots b_j\).
+\end{lemma}
+\begin{proof}
+Let \(A_i=a_1\cdots a_i\) and \(B_i=b_1\cdots b_i\), including
+empty products. Two of the \(h+1\) elements \(B_iA_i^{-1}\)
+coincide. For \(i<j\), multiply the equality on the left by
+\(B_i^{-1}\) and on the right by \(A_j\). This gives
+\(A_i^{-1}A_j=B_i^{-1}B_j\), the required interval equality.
+\end{proof}
+~~~
+
+No. 1 は旧寄与がすべて群単位元、No. 2 は \(\mathbb Z/\Delta\mathbb Z\) で旧寄与がゼロの場合。No. 7 は右延長と可換する左作用版で、個々の隙間の群座標を計算し直さない。共通化するのは相殺そのものであり、実際の部分木・リテラル境界・固定アンカーが保たれる理由は削らない。非可換な場合、逆順の比 \(A_i^{-1}B_i\) を選ぶと同じ区間等式は一般には導けない。
+
+### 定理 5.2 の上界の再設計
+
+推奨順序は **混合区間が最小イデアルに入る → 純粋語の周期評価 → 一段のブロック読み → 外側を接頭型で切る → 内側を左作用で処理 → 証拠へ**。因子化森を外せるのは、一般の因子化定理を改良したからではなく、(F) の下では同型接頭辞の間に一種類のブロックしか置けないからである。No. 2 の復号を No. 6 の末尾に置けば、積を二段作る動機づけも不要になる。
+
+Lemma 5.1(ii) も、同型接頭辞という No. 6 と共通の道具で直接示せる。(i) の可換性からの左消去も明記する。閾値・補題文は変えない。
+
+~~~latex
+In (i), commutativity of \(w_1\) and \(w_1w_2\) gives
+\(w_1w_1w_2=w_1w_2w_1\). Cancel the first \(w_1\).
+The two words are powers of a common word, and their types
+are idempotents of one finite cyclic semigroup, so \(f=e\).
+
+(ii) Record the prefix product just after each nonunit factor.
+There are more such products than elements of \(\mathsf S\),
+so two agree, say \(p=px\). The intervening product \(x\)
+contains a nonunit and is a nonunit, since in a finite monoid
+both factors of a unit are units. An idempotent power \(x^m\)
+differs from \(e\) and is fixed by \(e\) on both sides.
+By (i), \(x^m\in K\). Now \(p=px^m\in eKe\), and
+multiplying by the remaining factors stays in \(eKe\).
+~~~
+
+No. 6 では接頭型が外側なので間の型の冪等冪も外側、Lemma 5.1(ii) では間の積が**非単元**なのでその冪等冪が内側。この正反対の帰結を同じ式 \(p=px^m\) から読める。
+
+次数は、一段積で \(\Gamma_0=O(\Gamma^3)\)（旧 \(O(\Gamma^4)\)）。純粋語の \(d_s\) は変えず、外側・内側の高さ要因を各 \(O(\Gamma)\) 残すので、代表元は \(O(\Gamma^{3d_s+2})\)、証拠は \(O(\Gamma^{3d_s+4})\)。更新するなら Appendix C と本文末尾を同期する。
+
+### 推定と実測
+
+入力を展開した基準原稿全体の分母は非空白 **106,210文字**。比較範囲をそろえ、上界の鎖（Lemma 5.1、付録B、§5.2、§5.3、Prop. 5.4、完成段落。主定理の文と純粋語補題の文を除く）は **33,383 → 22,169文字（9.12 → 6.05頁換算）**。範囲の取り方が違うため、依頼文の約8.8頁と一致は要求しない。付録Bそのものは **16,442 → 8,951文字（4.49 → 2.44頁換算）**。
+
+全11案と周辺の参照・次数だけを反映した一時コピーは **106,210 → 90,508文字（約14.8%減、24.71頁換算）**。同じ設定で英文を `latexmk -pdf` にかけ、**29 → 25頁**を実測。Appendix A の開始は22→20頁。最終ログに未定義参照・警告・はみ出しなし。横断補題の新設、Lemma 5.1 の別案、3文字困難性の追記はこの計測に含めない。既存の参考文献は全て残して計測した。
+
+再現: このフォルダの `build_preview.py` に基準版の論文11ディレクトリと未作成の一時出力ディレクトリを渡し、その一時ディレクトリで `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` を実行する。基準の資料と main は書き換えない。
 
 ## 4. 新しく導入する記号の一覧と衝突の確認
 
-未着手。
+| 範囲 | 記号と役割 |
+|---|---|
+| No. 1 | \(r_{\mathsf S}=|\mathsf S|!\) は符号の指数 \(r\) と区別。\(t\) は境界長さに限る。 |
+| No. 2 | \(b_{\rm in},b_{\rm out},\Delta\) は既存の役割のまま。専用 \(X_y,\Delta'\) を除く。 |
+| No. 3–4 | \(x_{\rm tok},y_{\rm tok}\) は比較語のトークン列。\(d'\) はこの証明の語根長さ。外側 \((u,v)\) と切断記号は維持。 |
+| No. 5 | \(d,m\) は局所のブロック数・冪等指数。\(\mathcal Q,x_1,x_2\) は維持し、補助半群 \(\mathsf S_0\) は消える。 |
+| No. 6 | \(p_i\) は既存の型 \(p\) の接頭境界添字。 |
+| No. 7 | \(\upsilon,\upsilon_m,\xi_0,k'_m\) は左作用、固定した列、新接頭型。番兵の \(g\) と分離。 |
+| No. 8–9 | \(\mathrm{cost}(\sigma)\) は既存費用の局所表記、\(N_{\widehat s}^{\rm init}\) は既存 \(N_{\widehat s}\) の初期ラベル部分。 |
+| No. 10 | \(u_p,\eta_p\) は最短の接頭辞と接尾辞。原始根 \(v_e\) を維持。尺度の \(\eta\) は別の節。 |
+| No. 11 | 追加なし。定理文と量化子は維持。 |
+
+横断補題の \(M,J,j,T_{\rm end},T_{\rm side},A_i,B_i\) は全て局所記号。採用時には日英の記号検査・英語ソースの固定値を更新する。特に旧記号 \(\mathsf S_0,\Delta'\) を必須とする検査は新しい案に合わせる。今回それらは未変更。
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手のエントリーはない。各案の残る条件と一時組込みの結果は §3–5 を参照。
+- 11件の調査は完了。採否は別判断で、原稿・和訳・PDFの更新や main への反映は行っていない。
+- 多尺度の符号と構文木の交換を全廃する純粋語の短縮証明は得ていない。No. 1 は周期の論理を一本化したが、\(d_s\) の最適化は主張しない。
+- 三文字固定の NL 困難性は No. 5 の別案。二文字固定への拡張は未調査。No. 9 と No. 10 は定量的な強化を優先しており、純粋な頁数優先なら現行版を残してよい。
+- 一時組込みのビルドは配置と参照の検査。日英改稿や形式検証ではない。有限検査の成功も、一般証明とは区別した。
 
 ## 6. 作業ログ
 
@@ -1344,3 +1461,5 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 - No. 9: 到達文脈を森にそろえ、非初期ラベルの代表元観測を親規則と共用。
 
 - No. 8: 標本到着後の再構成の有無で収束を証明し、残る再構成は高々2回。
+
+- 最終: 横断補題と全案の英文プレビューを検証。集約版は警告なし25頁。基準 main を変更していないことを確認。
