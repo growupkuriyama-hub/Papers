@@ -2,8 +2,8 @@
 
 Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
-- **English (24 pages):** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping `word-learning-en.tex` and the `typing-*-en.tex` inputs beside it.
-- **日本語（22頁）:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
+- **English (23 pages):** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping `word-learning-en.tex` and the `typing-*-en.tex` inputs beside it.
+- **日本語（21頁）:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
 - **A.** Failure of commutativity at a bad idempotent forces exponential evidence with the original fixed alphabet.
 - **B.** For every finite semigroup, commutativity of the positive fibres at all bad idempotents exactly characterizes polynomial expanded evidence under the fixed word typing.
 
@@ -11,6 +11,7 @@ The main upper bounds use the paper's word reconstruction and learner; only the 
 
 - [Result C and the former shortening theorem: full bilingual source and PDF archive](archive/pre-word-only-2026-12-11/). [Word-only revision and checks](research/word-only-2026-12-11/STATUS.md).
 
+- [Redundancy revision: removed, merged and simplified passages](research/redundancy-2026-12-11/STATUS.md); [its predecessor](archive/pre-redundancy-2026-12-11/).
 - [Predecessor of the plain-first abstract and introduction](archive/pre-plain-first-2026-12-11/); [predecessor of Corollary 7.5](archive/pre-tcs1-operator-2026-12-11/); [predecessor of the shortened Branching trees paragraph](archive/pre-branching-trees-2026-12-10/); [predecessor of the notation change h → s](archive/pre-notation-s-2026-12-10/); [predecessor of the expanded Examples 2.1–2.2](archive/pre-sec2-examples-2026-12-10/); [predecessor of the compressed §1.6](archive/pre-intro-1-6-compress-2026-12-10/); [predecessor of §§1.4–1.5 tightening](archive/pre-intro-1-4-1-5-tighten-2026-12-10/); [predecessor of §§1.1–1.3 tightening](archive/pre-intro-tighten-2026-12-10/); [predecessor of the rewritten Introduction](archive/pre-intro-rewrite-2026-12-09/) (EN 28 / JA 27 pages).
 - [General-minimum proof and verification](research/general-minimum-2026-12-09/INTEGRATION.md), [previous 28/26-page edition](archive/pre-general-minimum-2026-12-09/).
 - [Verification and finite checks](research/typing-classification-2026-12-08/VERIFICATION.md), [revision report](research/typing-classification-2026-12-08/REPORT.md), [progress](PROGRESS.md).
