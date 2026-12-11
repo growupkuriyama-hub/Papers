@@ -4,7 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 pairs = {"foreground": "introduction", **{k: "typing-" + k for k in (
-    "motivation", "lower", "upper", "sentinels", "sentinel-scales",
+    "motivation", "lower", "upper", "sentinels", "sentinels-proof", "sentinel-scales",
     "slices", "minimum", "diagnostics", "companion", "examples", "degree")}}
 pairs["word-learning"] = "word-learning"
 
@@ -25,10 +25,11 @@ required = {
                       r"\chi_{\widetilde X}", r"N_{\widehat s}", r"R_{\widehat s}",
                       r"\tau_*", r"\mathbf{1}_{\sharp}"),
     "lower": (r"\llf", r"\kappa", r"\kappa_0", r"[\alpha_2>\kappa_0]",
-              r"\pi_1", r"\pi_2", "x_1", "x_2", "Y_i", r"\Pi"),
-    "sentinels": (r"\Psi", r"\gamma", r"\delta_0", r"\rho", r"\pi_1",
+              r"\pi_1", r"\pi_2", "w_1", "w_2", "Y_i", r"\Pi"),
+    "sentinels": (r"\Psi", r"q_{\mathsf S}", r"\bar\tau"),
+    "sentinels-proof": (r"\Psi", r"\gamma", r"\delta_0", r"\rho", r"\pi_1",
                   r"\nu_0", r"\ell_-", r"\ell_+", r"\bar\tau"),
-    "sentinel-scales": (r"\eta", r"\mu", r"\mu_1", r"\ell_z", r"\ell_{\mathrm{sen}}"),
+    "sentinel-scales": (r"\eta", r"\mu", r"\mu_1", r"\ell_z", r"\ell_{\mathrm{sen}}", r"\delta_{\mathrm c}"),
     "slices": (r"\Delta", "u_0", "v_0", r"\bar\tau", "m_0"),
     "minimum": (r"\Gamma", r"\tau_0", "d_s", "y_m", r"\varepsilon_\xi"),
     "diagnostics": ("k_*", "|v_e|", r"\mathcal Q", r"\mathsf S_0"),
@@ -36,11 +37,12 @@ required = {
     "examples": (r"\kappa", r"\kappa_0", "187", "640", r"\llf"),
 }
 forbidden = {
-    "lower": (r"\bD\b", r"\\lu\b", r"\b[UV]_[in0]\b", r"\\mathbf\{1\}_\{[ab]>"),
+    "lower": (r"\bD\b", r"\bx_[12]\b", r"\\lu\b", r"\b[UV]_[in0]\b", r"\\mathbf\{1\}_\{[ab]>"),
     "word-learning": (r"\\mathcal\s*K\b", r"\b[nr]_\{\\widehat s\}", r"\[d\]"),
-    "sentinels": (r"\\Omega\b", r"\\sim_\\ell", r"\bd_0\b", r"\b[pq]_0\b"),
-    "sentinel-scales": (r"\\Omega\b", r"\bd_0\b", r"\b[pq]_0\b", r"\bL_1\b"),
-    "slices": (r"\bD\b", r"\b[ pq]_0\b", r"\bM_0\b"),
+    "sentinels": (r"\\Omega\b", r"\bd_0\b", r"\b[pq]_0\b"),
+    "sentinels-proof": (r"\\Omega\b", r"\\sim_\\ell", r"\bd_0\b", r"\b[pq]_0\b"),
+    "sentinel-scales": (r"\\Omega\b", r"\bd_0\b", r"\b[pq]_0\b", r"\bL_1\b", r"\\delta'"),
+    "slices": (r"\bD\b", r"\b[ pq]_0\b", r"\bM_0\b", r"blk\}\(z"),
     "minimum": (r"\bE_i\b", r"\bT_0\b", r"\bk_s\b"),
     "diagnostics": (r"\bd_e\b", r"\\mai_", r"\bQ\b"),
     "degree": (r"\bk_s\b", r"\bd_0\b", r"\bT_[12]\b"),
