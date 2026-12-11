@@ -823,39 +823,89 @@ distribution representative at the original label.
 
 #### (a) 現状の構造
 
-未着手。
+定理 B の (i) は (F)、(ii) は同型・同分布の代表元厚みの一様多項式上界、(iii) は正例学習の証拠費用の一様多項式上界。現稿の冒頭で (ii)⇒(iii) と (iii)⇒(i) および直接の (ii)⇒(i) を処理し、(i)⇒(ii) を §5.1–5.4 に委ねる。末尾で元の語への移送、空語、費用指数を確認する。
 
 #### (b) 本質
 
-未着手。
+最短の代表元は文法の最短同型導出と一般には違う。両者をつなぐのは、型を保存したリテラル追加（補題 `lem:augment`）と、既知の文脈一つで受理された同型語は全分布が同じになるという性質である。下界で空の外部文脈を使えるのは**初期**ラベルだからであり、任意のラベルで代表元がもとの文法の生成語になるとは述べない。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **負方向をまとめ、正方向を一本道にする（採用）**。定理 4.2 の一組の族が、(ii) と (iii) を同時に否定すると先に示す。つぎに (i)⇒(ii) の4段の組合せ論を順序だけ述べ、(ii)⇒(iii) を代表元の構成後に置く。「学習器の証明を使わない上界」と「学習への変換」が明確に分かれる。
+2. **論理的に最短の三角形だけを残す： (i)⇒(ii)⇒(iii)⇒(i)**。正しいが、指数の障害が代表元の段階で既に起きるという直接の説明を落とす。主定理の意味を「通常の厚みによる代表元厚みの制御」と読ませるため不採用。
+3. **空語を最後に別ラベルへ入れ直す**。極端に短くはならず、元の規則数に対する特性標本定理の適用対象が曖昧になりうる。代表元の移送だけを行って、陽性でない型は定義上 \(\lambda\) で代表できると述べれば足りる。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+定理文をそのまま残し、後続の証明概観を以下に置き換える。小節見出し・ラベルは保持：
+
+```latex
+If \textup{(F)} fails, Theorem~\ref{thm:fibre-lower} gives targets
+with presentations of size and ordinary thickness \(O(n)\)
+whose characteristic samples and semantic locks contain a word
+of length \(\Omega(2^n)\). Thus (iii) fails. The same word is
+the only sentence of its type in the larger target. A representative
+of its type at an initial label deriving it must be accepted in
+the empty context, so it is that word. Normalization preserves
+the initial yields with polynomial size and thickness, so (ii)
+fails as well.
+
+Assume henceforth \textup{(F)}. We prove (ii) in four steps.
+First we shorten powers of one letter when replacing some of its
+occurrences forces the type into the minimal ideal. Next we pass
+to aligned blocks, so every aligned name of an outside idempotent
+is a power of a single block of that type. We then shorten yields
+of outside types and read their short representatives back as words.
+Finally we use those representatives to shorten yields of types
+in the minimal ideal.
+```
+
+最小イデアルの命題の直後は、次の段落にする：
+
+```latex
+\paragraph{Completion of the proof of Theorem~\ref{thm:fibre-upper}.}
+Proposition~\ref{prop:minimum-reduction} gives, together with the
+preceding step, a short representative for every realized positive
+type in the positive grammar. This form preserves positive yields
+at the old labels; their positive distributions are unchanged by
+separating off \(\lambda\), since no positive word can occur in
+\(\lambda\). A retained empty type has representative \(\lambda\)
+itself. This proves (ii) for the original normalized grammar.
+
+For (ii)\(\Rightarrow\)(iii), normalize an arbitrary presentation
+as in Section~\ref{sec:model}. Theorem~\ref{thm:charsample} then
+bounds the sample cost by a quadratic in the normalized size
+times its representative thickness (counting \(\lambda\) as one).
+Proposition~\ref{prop:text-learner} then adds only one repetition of a cheapest sample element. In the
+original parameters, with \(\Gamma=\|G\|+\tau_G+2\), the two
+costs are \(O(\Gamma^{4d_s+4})\), where
+\(d_s=O(\log^2(|\mathsf S|+2))\) by Appendix~\ref{app:degree}.
+\qed
+```
 
 #### (e) 検証
 
-未着手。
+1. 負の証拠量方向は定理 `thm:fibre-lower` が (iii) の存在量化を直接破る。特定の \(\Wrec\) だけに対する下界ではない。
+2. 元の下界文法の左辺（初期ラベル）・正例・型は正規化後も保存される。系の指数例と正規化の多項式増加を比較すれば、\(\|G\|,\tau_G\) のどの固定多項式でも \(2^n\) に届かない。空文脈で代表元が目標言語の元であることを保証する。
+3. (i)⇒(ii) は純粋語（補題 `lem:fibre-sentinels`、閾値は `lem:algebraic` による）→スライス→外側→最小イデアルの順。\(K\) 内の型は外側代表元が揃った後にのみ処理する。各段の量的評価を元の証明から落としていない。
+4. 旧の保持された正型ラベルでは、正の部分木を含む成功導出を選べる。空の兄弟を消してもその部分木は残る。正の語が任意の文脈で受理されるかどうかは、空文 \(\lambda\) を言語から除いても変わらない。逆に空型は \(\mathbf{1}_{\sharp}\) にあり、唯一の名前は \(\lambda\)。目標が \(\{\lambda\}\) のときは後者だけ。
+5. 定義の上界は任意表示に対して必要なので、(ii) を正規化済み入力に適用する前に正規化の多項式増加を使う。特性標本の見積りは規則数・ラベル数の積で \(O(\|G\|^2)\)、ロックは最安の語1回を加えるだけ。次数は Appendix C で元表示に戻した値を明示する。
 
 #### (f) 長さ
 
-未着手。
+定理文を共通として除き、冒頭の同値の組み立て・概観と末尾の完成段落のみ比較。空白を除く TeX 文字数は 2,217 → 1,771（20.1% 短縮）。入力展開後の 106,210 字を29頁として 0.61 → 0.48 頁換算。実コンパイルなし。
 
 #### (g) 波及
 
-未着手。
+主張、定理番号、学習器、Appendix C の次数は不変。他の提案で次数が変わるときだけ末尾の指数表記を調整する。日本語版では (ii)⇒(iii) の段落を末尾へ移動し、空語用ラベルが不要な理由を対応させる。新記号なし。記号検査と日英の参照・数式照合は採用後に実行。
 
 #### (h) 価値
 
-未着手。
+「どの側から見ても同じ境界」「学習理論以前の組合せ論が厚みの差を説明する」が読み分けられる。証明概観が定義前の補助用語に依存しない。圧縮よりも、空語の移送と負方向の量化子が追いやすくなる点が利点。
 
 #### (i) 計算による確認
 
-未着手。
+`p11-pe-11-check.py`。2個の葉ラベルと1個の親ラベルの有限非巡回文法を16,384個列挙し、空枝の省略で各ラベルの正の型付き生成語と、成功導出に残る正型ラベルを保存することを検査した。型は \(U_1\) のマーカー有無。正の因子の全分布が空文を除く前後で変わらないこと、および目標が空語だけの文法が423個あることも確認した。有限の回帰検査であり、同値の証明は(d)–(e)による。
 
 ## 3. 横断的な提案
 
@@ -867,7 +917,7 @@ distribution representative at the original label.
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -880,3 +930,5 @@ distribution representative at the original label.
 - No. 6: 接頭型の最終出現へ飛ぶ貪欲分割を証明。因子化森を不要にし、片数を 2|S|+1 に削減。
 
 - No. 7: 非可換な最小イデアルの区間交換を、右延長と可換する左作用で短く証明。
+
+- No. 11: 負方向を共通証人に統合し、空語用の追加ラベルを要しない等価性の組み立てを作成。
