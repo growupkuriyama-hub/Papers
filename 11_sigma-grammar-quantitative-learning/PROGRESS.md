@@ -1,5 +1,9 @@
 # PROGRESS
 
+## Learnability attributed in §1.2 · 2026-12-11
+
+- §1.2 states, as TCS #1 does, that learnability is known: with the nonempty fibres of \(s\) as sorts, Yoshinaka's framework gives identification in the limit (Yoshinaka 2015, Theorem 1 and Lemma 3), and TCS #1 gives an explicit construction for a given typing. Proposition 3.4 restates this in the form needed for the evidence bounds and is not claimed as new. Both editions; `check_alignment.py` re-pinned and PASS.
+
 ## Definition, learner and learnability in §1.2 · 2026-12-11
 
 - §1.2 displays the definition of \(\sim_s\)-substitutability, sketches the learner in three lines (factors of the data, transitive same-type merges in a common context, rules \([uv]\to[u][v]\), \([a]\to a\), start classes \([d]\); Definition 3.1), and states that the text learner identifies every nonempty \(\sim_s\)-substitutable CFL in the limit (Proposition 3.4), so the question is the amount of data. Formal versions stay in §§2–3. Both editions; local builds EN 23 / JA 22 pages, no warnings; `check_alignment.py` re-pinned and PASS.
