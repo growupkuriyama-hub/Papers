@@ -1054,39 +1054,82 @@ distribution representative at the original label.
 
 #### (a) 現状の構造
 
-未着手。
+命題 6.1（`prop:fibre-test`）は、乗積表と文字像から悪い冪等元を抽出し、各 $e$ の最短正名の原始根 $v_e$ について $s^{-1}(e)\subseteq v_e^+$ を積オートマトンで検査する。以下の置換は判定と証明書をともに保ち、証明書の各語長の上界を $2|\mathsf S|$ にする。
 
 #### (b) 本質
 
-未着手。
+`bad` は語の情報を用いず乗積表だけで判定できるが、悪い冪等元のファイバーの可換性は文字名を区別した検査が必要。各状態に「次に原始根のどこを読むか」の位相を割り当て、受理経路に使えるすべての辺がその位相を保存するか検査すればよい。位相を第二成分として探索する必要はない。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **採用：最短路木による線形長の証明書。** 各頂点への固定接頭辞 $u_p$ と目標までの短い接尾辞 $\eta_p$ を選び、各辺の標準的な経由語 $u_p a\eta_q$ だけを見る。選んだ接頭辞が木をなしていれば、頂点経由語 $u_q\eta_q$ もその辺検査の一つ。二語の長さの合同式の差と一文字の照合により、位相が一意に決まる。
+2. **不採用：正名の最短語全体を周期語とみなす。** 原始根を省くと偽陽性になる。例えば $\{x,e,0\}$ で $x^2=xe=ex=e^2=e$、$0$ は吸収元とし、文字 $a,b$ を $x,0$ に送る。$e$ は悪い冪等元で、その正名は $a^j$（$j\ge2$）。最短正名 $a^2$ の冪だけを認めると $a^3$ を誤って除く。
+3. **別案：No. 5 への統合。** 新しい単位元を含む $\mathsf S^\sharp$ 上の右正則作用 $p\mapsto ps(a)$ を使えば、単位元からの値が元を識別するため忠実であり、後続の命題 6.2 を前に移せば多項式時間判定はすぐ従う。ただしその証明から $|\mathsf S|$ に関する線形長の証明書を得るには別の議論が要る。入力の違い（明示表と生成作用）を読者に示すうえでも二つの証明を残す方が有益。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+```latex
+\begin{proof}
+The product \(k_*\) of all table elements, in any order, contains
+a factor in \(K\), so it belongs to \(K\). Hence
+\(K=\mathsf S^1 k_*\mathsf S^1\), where \(\mathsf S^1\) adjoins
+an identity to \(\mathsf S\) only if necessary, and Lemma~\ref{lem:bad} identifies
+the bad idempotents as those outside \(K\).
+
+In the right Cayley graph on \(\mathsf S^\sharp\), a letter \(a\)
+takes \(p\) to \(ps(a)\), starting at \(\mathbf{1}_{\sharp}\).
+Choose a shortest-path tree from that start; let \(u_p\) be
+the word reaching \(p\) in the tree. For a bad \(e\), let
+\(w_e=u_e\) and compute its primitive root \(v_e\) by testing
+divisors of \(|w_e|\). By the commuting-word lemma, it suffices
+to test whether every positive name of \(e\) belongs to \(v_e^+\).
+
+For this test, retain only vertices from which \(e\) is reachable
+and choose a shortest word \(\eta_p\) from each retained \(p\) to \(e\).
+For each retained edge \(p\xrightarrow{a}q\), test
+\(u_p a \eta_q\in v_e^+\). Every tested word
+names \(e\). Its length is at most \(2|\mathsf S|\), since a
+shortest prefix has length at most \(|\mathsf S|\), and each
+edge target belongs to \(\mathsf S\) and has a shortest suffix
+of length at most \(|\mathsf S|-1\).
+If a test fails, its word and \(w_e\) are noncommuting names.
+
+If all tests pass, the tree edge into \(q\) also tests
+\(u_q \eta_q\), since that edge and its prefix can reach \(e\).
+Comparing lengths gives
+\(|u_q|\equiv |u_p|+1\pmod{|v_e|}\), and the letter \(a\)
+in \(u_p a \eta_q\) is the next letter of the repeated root at
+phase \(|u_p|\bmod |v_e|\). Thus every path from the start
+to \(e\) spells an initial segment of the repeated root and
+ends at phase zero (because \(u_e\in v_e^+\)).
+It is nonempty, so it spells a positive power of \(v_e\).
+All searches, table operations and word tests take polynomial
+time, and checking all bad idempotents decides \textup{(F)}.
+\end{proof}
+```
 
 #### (e) 検証
 
-未着手。
+- $k_*\in K$ は少なくとも一つ $K$ の元を掛けていることと両側イデアル性から従う。$\mathsf S^1 k_*\mathsf S^1$ は $K$ の部分集合で、空でない両側イデアルなので最小性により一致。
+- 正の各要素は全射性により開始状態から到達可能。最短路木を作るので、任意の非開始頂点 $q$ のラベル語 $u_q$ は親の語と木の辺のラベルの連結になる。$q$ が目標へ到達可能ならその親も到達可能。新単位元には辺が入らないので、$q=e$ の場合を含め、各辺の終点に木の辺がある。
+- すべての試験語 $u_p a\eta_q$ は実際に $e$ に到達する正語。$q\in\mathsf S$ からの最短接尾辞は $\mathsf S$ の内側だけを通るので $|\mathsf S|-1$ 以下。従って反例の上界は $2|\mathsf S|$。最短名の原始根の冪でないことと最短名と非可換であることは、本文が引用する可換語の補題の同値そのもの。
+- 根の長さによる合同式を引くと、各辺で整合する位相が得られる。初期位相は空接頭辞により0、受理点の位相は $u_e=w_e\in v_e^+$ により0。任意の受理経路に帰納的に同じ位相を割り当てれば、経路で実際に読んだ語も非空の根の冪。最短接尾辞は辺テストの証明書の短さのためで、正しさ自体には任意の選択でよい。
 
 #### (f) 長さ
 
-未着手。
+証明環境のみ：空白を除く 1,371 → 1,600 文字。英文 TeX 総計 106,210 文字に対する 29 頁比例で 0.374 → 0.437 頁（約 0.062 頁増）。短さではなく証明書上界の改善を優先した案。一時コピー上の実ビルドは、基準・No. 5 単独・No. 10 単独・両方採用がいずれも英文29頁。いずれも最終ログに警告・未定義参照・はみ出しなし。原稿への変更は未保存。
 
 #### (g) 波及
 
-未着手。
+命題の文言（多項式長）はそのままでもよく、括弧で各語長 $\le 2|\mathsf S|$ と強めることもできる。付録 C の次数・学習定理に影響なし。日本語版には位相差の一行を必ず入れる。接頭辞 $u_p$、接尾辞 $\eta_p$ はこの証明だけの添字付きの語。根 $v_e$ と衝突しない。$\eta$ の尺度添字としての用法は付録 B 内だけに閉じているが、別の字を要求するならここを $\eta_p^{(e)}$ とし、位相の記号は導入しない。
 
 #### (h) 価値
 
-未着手。
+最短の反例を積グラフで探索する代わりに、文字像が導く一辺ごとに検査できる、一般の決定性ラベル付きグラフの証明になる。特に最短反例の保証を二次から線形に下げる。積オートマトンの方が短い場合でも、付加価値を重視して採用可能。
 
 #### (i) 計算による確認
 
-未着手。
+`p11-pe-diagnostics.py` で、20,926 個の生成作用のリストから 72,728 件の悪い冪等元ファイバーを取り出し、従来の積検査と辺検査の判定を比較した。全件一致。辺検査が返した非可換正名・語長上界は全件で直接検査し、この範囲では返された経由語の最大長は 16 だった。これは上界の証明の代わりではない。
 
 ### No. 11 Theorem 5.2: 同値の組み立て
 
@@ -1186,7 +1229,7 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -1207,3 +1250,5 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 - No. 4: 最長共通接頭辞と同じ完全タスクをまとめて除く帰納法。
 
 - No. 5: 等長帰還語の鳩の巣へ逆向きを圧縮。別案に3文字の困難性。
+
+- No. 10: 最短路木の位相で乗積表の反例長を線形に強化。
