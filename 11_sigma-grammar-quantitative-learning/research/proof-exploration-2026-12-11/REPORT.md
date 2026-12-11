@@ -2,7 +2,7 @@
 
 ## 0. 要約
 
-11件中0件。調査順は 1 → 2 → 6 → 7 → 11 → 3 → 4 → 5 → 10 → 9 → 8。原稿・PDF・main は変更しない。
+11件中1件を記録（No. 1）。原稿・PDF・main は変更しない。
 
 ## 1. 方法
 
@@ -14,39 +14,231 @@
 
 #### (a) 現状の構造
 
-未着手。
+付録 B の Claim 1 は三段の印で同じ置換語 \(\Psi\) の適用箇所を確保する。Claim 2 は交換から受理を剰余に還元。Claim 3 は群内の相殺で遠い二箇所を短い符号にする。Claims 4–5 は尺度ごとの符号で全順列を受理させ、Claim 6 は二分導出の交換で尺度数を抑える。必要なのは型付き代入可能性、最小イデアルの局所群、および二分木の数え上げ。因子化森はこの補題には不要。
 
 #### (b) 本質
 
-未着手。
+一つの文脈での受理を、すべての文脈に共通の周期に昇格させる部分が核心。既存証明のように一度 \(z\) の周期を分類して \(a\) に戻す必要はない。正の指数だけなら、共通の接頭辞・接尾辞を移すだけで \(a\) 自身の周期が分かる。多尺度の交換は依然、周期の大きさを制御するために必要。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **採用:** 最初から \(a\) 自身の周期だけを追う。\(\nu\le2\nu_0\) なら早期終了し、残りでは最左の置換位置の右に二つ以上の位置を残して、後段の判定は \(V>\delta_0\) に限る。すべてのコード値は \(\delta_0\) より大きい。
+2. **不採用:** unary CFG の正則性だけから周期・閾値を多項式評価。\(X_0\to a,\ X_i\to X_{i-1}X_{i-1}\mid c\) は厚み 1 なのに \(L(X_n)\cap a^+=\{a^{2^n}\}\)。長さ \(0,\ldots,2^n\) の接頭辞は補完で相互に区別できる。したがって一般の unary 抽出だけでは足りない。この例は補題の全仮定への反例ではない。
+3. **不採用:** 一番短い位置差だけを硬貨にする。必要な値 \(V_*\) が指数的なときは指数個の硬貨を要しうる。多尺度の議論はこれを防ぐ。
+4. **反例付きで不採用:** 型の吸収を確認せず、指数ゼロにも \(a\) の周期を使う。\(L=a^+b\) をその認識 DFA の変換で型付けすると代入可能であり \(a\sim a^2\) だが、\(b\) は不受理で \(ab\) は受理。この例では両者の型が異なる。実際の符号では \(ek=k\) を使えばゼロの場合も処理できるが、正の指数だけで全ての応用を覆えるため、追加の場合分けは不要。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+補題文は変更せず、付録 B の証明を置き換える。ここでの \(t\) は木の数え上げにだけ用いる局所的な長さの上限。
+
+```latex
+\begin{proof}
+For each label admitting a pure yield, choose a shortest pure parse,
+minimizing nodes among ties and fixing the choices by label. The
+minimizing pair (length, node count) decreases on descent, so such
+choices are consistent and no path repeats a label. Set
+\(\Gamma_0=N+\bar\tau+2\).
+
+\paragraph{Repeatable positions.}
+At each of three levels, mark the minimal subtrees satisfying a condition
+inherited by ancestors. If a mark has yield length at most \(2t\)
+and a subtree with no mark has length at most \(t\), a subtree with
+\(j>0\) marks has length at most \(j(N+2)t\). Indeed the union of
+paths to these marks has at most \(jN\) nodes; at most one child
+leaves the union per strict ancestor, and the marks are disjoint.
+
+First mark lengths greater than \(\bar\tau\). Each mark has length
+in \([2,2\bar\tau]\) and has a nonpure ordinary shortest alternative:
+a pure alternative contradicts minimality. Next mark subtrees
+containing at least \(2q_{\mathsf S}+1\) first-level marks. The
+children have length at most \(\tau_1=(2q_{\mathsf S}+1)(N+2)\bar\tau\).
+Use the nonpure alternatives at marks \(2,4,\ldots,2q_{\mathsf S}\)
+from left to right. The intervening marks each leave at least two
+\(a\)'s, so the resulting word starts and ends in \(a\) and contains
+\(q_{\mathsf S}\) disjoint nonpure factors \(axa\). Its type \(k'\)
+belongs to \(K\) and satisfies \(ek'=k'e=k'\).
+
+Put \(r_{\mathsf S}=|\mathsf S|!\). Finally mark subtrees with at least
+\((r_{\mathsf S}-1)N+1\) second-level marks. The count gives length at most
+\(\tau_2=((r_{\mathsf S}-1)N+1)(N+2)\tau_1\) in a subtree with no third-level
+mark, and at most \(2\tau_2\) at a third-level mark. At \(r_{\mathsf S}\)
+second-level marks of one label within a third-level mark, put the
+same alternative just constructed. Pure intervening pieces act
+as \(e\), so the type \(k=(k')^{r_{\mathsf S}}\) is idempotent, since \(k'\) belongs
+to a maximal subgroup of \(K\). Also \(ek=ke=k\). No replacement
+increases length; for each third-level label the consistent pure
+parse therefore admits a common alternative \(\Psi\) of length at
+most \(2\tau_2\).
+
+Let \(\nu\) be the pure length at the given label and
+\(\nu_0=N(N+2)\tau_2\). If \(\nu\le2\nu_0\), use this pure yield.
+Otherwise the count gives \(m\ge\nu/\nu_0\) disjoint third-level
+occurrences of one label. Let \(\pi_1<\cdots<\pi_m\) be their starts
+(from zero), \(\ell\) their common pure length, \(\delta_0\) their least
+positive start distance, and \(\gamma\) the gcd of all distances.
+Thus \(g=\delta_0-\ell\ge0\) and
+\(\delta_0\le(\nu-1)/(m-1)<2\nu_0\).
+
+\paragraph{Acceptance at positive exponents.}
+Call \(d>0\) witnessed if \(\Psi a^d,a^d\Psi\) share a context.
+Their types are both \(k\), so they are equivalent. Replacing
+one or the other of two occurrences witnesses every start
+distance. For witnessed \(d>d'\), in a context of \(\Psi a^d\)
+commute \(\Psi\) by \(d'\) and by \(d\); moving the common
+\(a^{d'}\) into the exterior witnesses \(d-d'\). Hence the
+Euclidean algorithm witnesses \(\gamma\). At a minimum-distance
+pair replacing both occurrences or only the first witnesses
+\(\Psi a^g\Psi\sim\Psi a^{\delta_0}\), by \(k^2=k\).
+Put \(z=\Psi a^g\); then
+\[
+ za^\gamma\sim a^\gamma z,\qquad z^2\sim a^{\delta_0}z.
+\]
+In a reaching context of length at most \(N\bar\tau\) (a simple
+label path with shortest siblings), replace the leftmost selected occurrence. Its surrounding pure lengths
+\(\ell_-,\ell_+\) give \(a^{\ell_-}za^{\ell_+-g}\).
+Writing \(\alpha_-,\alpha_+\) for the residues of
+\(\ell_-,\ell_+-g\) modulo \(\gamma\), commute the full multiples
+of \(\gamma\) to the left of \(z\) and move the residues into the
+exterior. The resulting context accepts \(a^{V_*-\delta_0}z\),
+where \(V_*=\nu-\alpha_- -\alpha_+\) is divisible by \(\gamma\)
+and \(\nu-2\gamma<V_*\le\nu\). The two later starts give \(\ell_+\ge2\delta_0\), so \(\ell_+-g\ge\delta_0+\ell>\gamma\) and \(V_*>\delta_0\).
+
+The periods \(d\ge0\) with \(a\sim a^{1+d}\) are closed under
+addition by congruence and under positive difference: for periods
+\(d>d'\), a context of \(a\) accepts both powers, and moving
+\(a^{d'}\) into the exterior witnesses \(a,a^{1+d-d'}\), of type \(e\).
+Thus there is either no positive period or all positive periods are
+multiples of the least one \(\rho\). A context accepting \(a^iz,a^jz\)
+for \(1\le i<j\) witnesses period \(j-i\) by moving \(a^{i-1}\)
+and \(z\) into the exterior. Conversely a period relates any two
+positive exponents of that difference by congruence. Hence for
+\(V>\delta_0\) divisible by \(\gamma\), the constructed context
+accepts \(a^{V-\delta_0}z\) exactly for \(V\equiv V_*\pmod Q\),
+where \(Q=\operatorname{lcm}(\gamma,\rho)\); if there is no
+positive period, put \(Q=\infty\) and require equality.
+
+\paragraph{Short codes.}
+Put \(\theta=|k\mathsf Sk|\). From any \(\theta+2\) selected starts
+install \(\Psi\) at all of them. In each intervening gap, replace
+maximal subtrees wholly inside the gap by ordinary shortest yields.
+Each hangs from one of the two paths to the bounding occurrences,
+so the shortened gap \(y\) has length at most \(2N\bar\tau\).
+The \(\theta+1\) new contributions \(k\widehat s(y)k\) lie in
+the group \(k\mathsf Sk\) with identity \(k\). Two of their
+\(\theta+2\) prefix products agree; hence the intervening nonempty
+interval of changes has product \(k\). Changing only those gaps or
+leaving them pure supplies two equivalent factors: they have
+type \(k\) and the same exterior. Append \(a^g\) and collapse the
+pure side by the identities for \(z\). Each pure gap \(j\ge g\)
+has \(\gamma\mid j-g\) and adds \(j-g+\delta_0=j+\ell\)
+to the exponent. The resulting short factor with \(a^g\) appended
+is equivalent to \(a^{\delta_{\mathrm c}}z\), with \(\delta_{\mathrm c}>0\)
+the distance between the bounding starts. Call the short word a
+code of value \(\delta_{\mathrm c}+\delta_0\) and length at most
+\(\ell_z=(\theta+2)|\Psi|+2(\theta+1)N\bar\tau+g\).
+The identities for \(z\) give \(a^{V-\delta_0}z\) for any
+concatenation of codes and blocks of \(a\)'s of lengths divisible by
+\(\gamma\), where \(V\) is their total value (a pure block contributes
+its length) and at least one code is present. Thus \(V>\delta_0\).
+
+\paragraph{Scales and exchanges.}
+Let \(\Lambda=\min(V_*,Q)\), \(\beta=4(\theta+2)\),
+and \(\eta=\lceil\log_\beta\nu\rceil\). In the radix-\(\beta\) grid on
+\([0,\beta^\eta)\), scale \(i\), \(0\le i<\eta\), is available if an
+interval of length \(\beta^{i+1}\) has \(2\theta+3\) or more
+children of length \(\beta^i\) containing starts. Taking a start
+from every other occupied child gives \(\theta+2\) starts separated
+by at least \(\beta^i\). The preceding construction gives value
+\(\beta^i+\delta_0\le V_i<\beta^{i+1}+\delta_0\).
+At each of the \(E\) unavailable levels occupied paths branch at
+most \(\beta/2\) ways. Thus
+\(m\le\beta^\eta 2^{-E}\le\beta\nu 2^{-E}\)
+and \(E\le\log_2(\beta\nu_0)\).
+
+Among available scales with \(\beta^i\ge\delta_0\) and
+\(\beta^{i+1}+\delta_0\le\Lambda/4\), take the larger parity
+class of size \(\mu\). Its values increase by at least the factor
+\(\beta/2\), so each exceeds the sum of its predecessors and their
+total \(\widetilde V\) is less than \(\Lambda\). Counting levels
+with \(\beta^i\ge\delta_0\) and \(\beta^{i+1}\le\Lambda/8\) gives
+\[
+ \log_\beta\Lambda\le 2\mu+\log_\beta\delta_0+E+O(1),
+\]
+also directly true when \(\Lambda<8\delta_0\).
+
+If \(\mu\ge12\), append a common filler of value \(V_*-\widetilde V\)
+to every permutation of the selected codes. Construct it by greedy
+division by values at all available scales in decreasing order,
+followed by a pure block for the remainder. The largest index is at
+least \(\eta-1-E\), so the first quotient is at most \(\beta^{E+1}\).
+Each later quotient is at most \(\beta^{E+2}+\delta_0\), by the
+ratio of consecutively available values, whose indices differ
+by at most \(E+1\). The final remainder is divisible by \(\gamma\)
+and below \(\beta^{E+1}+\delta_0\), using the smallest available
+index, at most \(E\). All these bounds are polynomial in
+\(\Gamma_0\) and \(\eta=O(N)\) by the pure parse height. With
+the fixed context these are accepted sentences of the same
+polynomial literal length \(\ell_{\mathrm{sen}}\).
+
+For each permutation choose a binary parse and mark the starts of
+the selected codes. Descend to the child with more marks until
+the subtree has at most \(2\mu/3\) marks; it still has more than
+\(\mu/3\). Record its label, both absolute endpoints, and the
+index and offset of the selected code cut at either end, if any.
+There are at most
+\(N(\ell_{\mathrm{sen}}+1)^2(\mu\ell_z+2)^2\) records.
+Equal records allow exchanging subtrees, reassembling cut codes and
+leaving the fixed exterior and filler literal (their absolute
+positions are independent of the permutation). The accepted
+exchange changes \(V_*\) only by the difference of the two sums of
+complete code values. Its magnitude is less than \(\Lambda\le Q\),
+so exact acceptance forces zero. The dominance of each selected
+value over its predecessors forces equality of the inside index
+sets, irrespective of uniqueness of literal decoding.
+
+If the set has \(\mu_1\) indices, its codes occupy consecutive slots.
+Only the right cut code can have a counted start without being
+complete; hence \(\mu/3-1<\mu_1\le2\mu/3\).
+At most \(\mu_1!(\mu-\mu_1+1)!\) permutations share the record,
+by the orders inside and outside and the insertion slot. Both
+\(\mu_1,\mu-\mu_1\) are at least \(\lfloor\mu/4\rfloor\).
+There are at least \(\binom{\mu}{\lfloor\mu/4\rfloor}/(\mu+1)\)
+records, exponential in \(\mu\). The polynomial upper bound
+gives \(\mu=O(\log\Gamma_0)\), also true for \(\mu<12\). The
+scale inequality gives \(\Lambda=\Gamma_0^{O(1)}\).
+
+If \(\Lambda=V_*\), then \(\nu<V_*+2\gamma\) is polynomial.
+Otherwise \(\rho\le Q=\Lambda\); reduce the exponent into
+\([1,\rho]\) by congruence, preserving type \(e\).
+All pure yields at the label already share a reaching context and
+type, so the resulting word represents their full distributions.
+\end{proof}
+```
 
 #### (e) 検証
 
-未着手。
+1. 第一段の短い代替は同じラベルの導出。第二段の交互選択では間の各印に少なくとも二文字あるため、左右に一文字ずつ割り当てられる。第三段の冪は有限完全単純半群の群成分で取るので冪等。\(m\ge\nu/\nu_0\) は根での三段目の個数を \(N\) で割ったもの。
+2. 最短距離での型は \(k^2=k=ke\)。\(\ell_+\ge g\) は右に選定位置があるため。左右の残余を除くと \(V_*-\delta_0\) が \(\gamma\) の倍数。右に二つの選定位置があるので \(\ell_+\ge2\delta_0\)。よって右から左に正の \(\gamma\) の倍数を移せる。
+3. 正の指数に関する周期判定の必要性は、比較する単位を \(a,a^{1+d}\) に変える操作で成立。十分性には語の合同のみを使用。空の指数には使わない。
+4. ギャップは選定した部分木どうしの間なので代替は任意の隣接選定対に適用可能。非可換な場合も接頭積の等式を左から消去するだけでよい。符号の連結を一つにまとめても値は保存され、必ず \(\delta_0\) より大きい。
+5. 欠けた桁の数 \(E\) で最大ギャップと余りを同時に抑える。各尺度の代表が \(V_i\) 範囲のどこにあっても、偶奇をそろえた比率と硬貨の商の評価は成立する。
+6. 端点が境界なら切断なし。等しい記録はコードの部分文字列の内容と位置を保証し、全コード集合の交換で外の被覆を壊さない。符号の共有部分・語として同じ順列を排除しない。乗法係数 \(\mu-\mu_1+1\) は外側スロットの選択数であり、少なくとも各交換で一つの全コードが残る。付録 C の全べき上界は同じ。
 
 #### (f) 長さ
 
-未着手。
+付録 B の二つの入力の展開が比較対象。空白除外の文字数と29頁比例換算は §3 に集計。一時組込みの実測と推定は区別する。
 
 #### (g) 波及
 
-未着手。
+初期閾値は変えず、\(d_s\) の導出・型依存定数の役割は不変。本文の六 Claim の概観、Appendix C の Claim 参照、和文、記号検査を採用時に同期する。
 
 #### (h) 価値
 
-未着手。
+\(z\) の分布周期と \(a\) の分布周期を二段階で追わない。排除した指数ゼロにはそもそも反例があるため、文脈に対する剰余判定の適用条件も明確になる。
 
 #### (i) 計算による確認
 
-未着手。
+`check_sentinels.py` は二文字二状態の全 DFA と二元型を組み合わせ、代入可能性でフィルタし、正の指数での剰余判定を有限に検査する。指数ゼロの上記例も型の吸収を外した場合の反例として検査する。264 通りの型付き DFA のうち、代入可能で \(a\) が観測される 118 通りに対して 19,734 回の比較が通過。有限検査は証明の代わりではない。
 
 ### No. 2 §5.2: ブロック単位の文法
 
@@ -438,8 +630,10 @@
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 1–11。次は Lemma 5.3 の6段階を読み、文脈ごとの周期性と全分布の一様な短縮を分けて検討する。
+未着手: No. 2、No. 6、No. 7、No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
 - 初回: 基準と11件の調査枠を登録。
+
+- No. 1: 正の指数に限定した全分布周期と、尺度・交換の圧縮案。有限検査通過。
