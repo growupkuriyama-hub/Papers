@@ -1,0 +1,202 @@
+\section{Word typings and the size of evidence}\label{sec:model}
+
+Fix a finite alphabet \(\Sigma\) and an onto morphism \(s:\Sigma^+\to\mathsf S\)
+to a finite semigroup. Write \(\lambda\) for the empty word and extend
+\(s\) to \(h:\Sigma^*\to\mathsf S^\sharp\) by sending \(\lambda\)
+to a \emph{fresh} identity, even if \(\mathsf S\) already has one.
+For \(L\subseteq\Sigma^*\), define
+\[
+ \Dist_L(w)=\{(u,v)\in\Sigma^*\times\Sigma^*:uwv\in L\}.
+\]
+A language is \emph{\(\sim_s\)-substitutable} if any two positive
+words of the same \(s\)-type whose distributions intersect have equal
+distributions. Equivalently the test uses all words with equal
+\(h\)-type, since \(\lambda\) is alone in its fibre. Equality of
+distributions is preserved by concatenation: replacing one factor
+at a time moves the unchanged factors into the context.
+Write \(\mathcal C_s\) for the context-free languages satisfying this
+condition.
+
+\begin{definition}[Presentation size and polynomial evidence]\label{def:poly-evidence}
+For a context-free grammar \(G\) let \(\|G\|\) count rules and
+right-hand-side symbols, and let \(\tau_G\) be the maximum over
+productive nonterminals of their shortest yield length. The cost of a
+word \(w\) in an evidence set or sequence is \(\max(1,|w|)\); the
+total is the sum over set elements or sequence positions, respectively.
+A sample \(\mathcal K\subseteq L\) is \emph{characteristic} for a
+set-driven operator if the operator outputs a grammar for \(L\) on
+every finite \(D\) with \(\mathcal K\subseteq D\subseteq L\).
+A \emph{text} for a nonempty \(L\) is an infinite sequence with range
+\(L\). A learner \emph{TxtEx-identifies} a class if it eventually
+outputs one fixed grammar for the target on every text. A finite
+sequence from \(L\) is a \emph{semantic locking sequence} if the
+learner outputs a grammar for \(L\) at that sequence and on every
+finite extension by words of \(L\). Syntactic locking also fixes the
+grammar itself \cite{BlumBlum1975}.
+
+The typing has \emph{polynomial evidence} if there exist a
+set-driven operator having characteristic samples throughout
+\(\mathcal C_s\), a learner TxtEx-identifying its nonempty languages,
+and a polynomial \(p\) such that for each grammar \(G\) of a nonempty
+target in the class the operator and learner have evidence of the
+respective kinds costing at most \(p(\|G\|,\tau_G)\).
+\end{definition}
+
+We use binary, unit, letter and empty rules. Delete useless rules
+and nonterminals before measuring a proof-side display. Any CFG can
+be brought to this form with linear size growth by sharing letter
+wrappers and binarizing right-hand sides. Each new concatenation
+label yields a concatenation of at most \(\|G\|\) right-hand-side
+letters or old yields, so the ordinary thickness of the new grammar
+is at most \(\|G\|\max(1,\tau_G)\). We can use a set of initial
+nonterminals; adding one start with unit rules does not affect the bounds.
+
+The \emph{typed refinement} \(G^h\) uses labels \((X,p)\) for
+realized yield types \(p\). A pair rule annotates each child by its
+type and the parent by the product of the types; unit rules preserve
+type, and letter/empty rules carry the type of their literal. A parse
+of \(G\) has exactly this type annotation, and erasing annotations
+recovers a parse of \(G\). Keep only labels and rules that occur in
+successful derivations. The refinement generates the same language and
+each retained label \((X,p)\) still has every yield of \(X\) of
+type \(p\), since these can be plugged into its successful occurrence.
+For fixed \(s\), the number \(n_h\) of these labels and the number
+\(r_h\) of rules are \(O(\|G\|)\) in binary form.
+
+The \emph{typed thickness} \(\tau_h^{\mathrm{typ}}(G)\) is the maximum
+shortest yield length over realized pairs \((X,p)\). For a target
+\(L\in\mathcal C_s\), retained yields of any one pair share both a
+type and an accepting context, so they have a common distribution.
+A \emph{distribution representative} is any word of the same type
+with that distribution, not necessarily a yield of \(X\). The
+maximum shortest representative length over retained pairs is denoted
+\(\tau_h^{\mathrm{rep}}(G)\); it is at most
+\(\tau_h^{\mathrm{typ}}(G)\). In the opening example, the type-\(1\)
+yield at \(X_n\) can be exponentially longer than its shortest
+representative in an appropriate ambient language (Appendix~\ref{app:worked}).
+
+\section{From distribution representatives to evidence}\label{sec:learn}
+\label{sec:learning-models}
+
+The following word reconstruction is the binary concatenation
+instance of the shared-context method
+\cite[Sections~4 and~6.1]{Yoshinaka2015}. We give the details to make
+the principal upper bound independent of the companion operator.
+
+\begin{definition}[Word reconstruction]\label{def:operator}
+For finite data \(D\), take the words occurring as contiguous
+factors of some datum, including \(\lambda\) if \(D\ne\emptyset\).
+Make one nonterminal \([u]\) for each equivalence class generated by
+pairs \(u,v\) of equal \(h\)-type with \(p u q,p v q\in D\) for some
+\(p,q\). Include \([a]\to a\) for every letter in the factors,
+\([\lambda]\to\lambda\) when available, and
+\([uv]\to[u][v]\) whenever \(u,v,uv\) are factors.
+The initial nonterminals are \([d]\) for \(d\in D\).
+Use a fixed ordering to encode the resulting grammar, denoted
+\(\Wrec(D)\).
+\end{definition}
+
+\begin{proposition}[Soundness and monotonicity]\label{prop:sound}
+If \(D\subseteq L\in\mathcal C_s\), then \(L(\Wrec(D))\subseteq L\).
+If \(D\subseteq D'\) then \(L(\Wrec(D))\subseteq L(\Wrec(D'))\).
+Also \(D\subseteq L(\Wrec(D))\).
+\end{proposition}
+\begin{proof}
+Each merge preserves distribution by substitutability. Replacing
+one factor at a time proves that every word derived at \([u]\) has
+the distribution of \(u\). For an initial class the empty exterior
+accepts its datum, hence all its yields. Increasing the data preserves
+all witnesses and maps old classes and rules to new ones. Finally
+each datum can be built letter by letter (or by the empty rule) using
+only its factors.
+\end{proof}
+
+\begin{theorem}[Characteristic samples]\label{thm:charsample}
+Let \(G\) generate a nonempty \(L\in\mathcal C_s\) using only the
+four rule forms above, and set \(T=\max(1,\tau_h^{\mathrm{rep}}(G))\).
+There is a characteristic sample for \(\Wrec\) with at most
+\(n_h+r_h\) elements and total cost at most
+\((n_h+r_h)(n_h+1)T\).
+\end{theorem}
+\begin{proof}
+Fix a representative \(\omega_x\) for each retained typed label
+\(x\), of length at most \(T\). Follow a shortest dependency path
+from an initial label to \(x\) in \(G^h\), using the actual rule and
+child at every step. It has at most \(n_h-1\) steps. Fill siblings
+with their representatives. The resulting word context \(c_x\)
+accepts every yield of \(x\): with genuine sibling yields this is
+true by construction, and replacing them in turn preserves
+acceptance by distribution equality. The left and right parts of
+\(c_x\) have total length at most \((n_h-1)T\); take the empty
+exterior for an initial label.
+
+Observe \(c_x[\omega_x]\) for each label and, for every rule at \(x\),
+observe \(c_x[w]\), where \(w\) is its right side after inserting
+the children's representatives (or the literal right side).
+All observations lie in \(L\) by distribution equality. In the
+sample, \(w\) and \(\omega_x\) have equal type and the common
+context \(c_x\), so their classes merge. A binary rule is thereby
+simulated by a concatenation rule, a unit rule by equality of
+classes, and a literal rule by its literal. Each initial representative
+is a datum. Every derivation of \(G^h\) therefore has a simulation.
+Soundness and monotonicity now give exact reconstruction from every
+allowed superset. Each rule observation has cost at most
+\((n_h+1)T\), as does every representative observation.
+\end{proof}
+
+\begin{proposition}[A text learner from reconstruction]\label{prop:text-learner}
+There is a TxtEx learner for the nonempty members of \(\mathcal C_s\)
+with a semantic lock of total cost at most the cost of a
+\(\Wrec\)-characteristic sample plus the cost of its cheapest element.
+For fixed \(s\), updates take polynomial time in the total expanded
+size of a text prefix.
+\end{proposition}
+\begin{proof}
+Start with \(\Wrec(\emptyset)\). Reconstruct from all data seen when the
+current grammar rejects a new datum, and once at the first repeated
+datum. Every stored hypothesis is sound and covers the data seen.
+Once all characteristic examples are observed, the next update is
+exact; if a stored hypothesis is proper, a missing word eventually
+forces an update. After the first-repeat update has taken place, an
+exact grammar never changes. Listing the distinct characteristic
+examples and then repeating a cheapest one forces an exact last
+update and is a lock. The factor and witness enumerations for a
+finite sample are polynomial in its expanded size, as are connected
+components, rule enumeration and CFG membership. At most one grammar
+is built per prefix position.
+\end{proof}
+
+\begin{lemma}[Output-fibre exclusion]\label{lem:output-fibre}
+If \(L\in\mathcal C_s\) and both \(L^-=L\cap h^{-1}(F)\) and
+\(L\setminus L^-\) are nonempty for some set \(F\) of output types,
+then \(L^-\in\mathcal C_s\). Every characteristic sample for \(L\) of
+an operator admitting characteristic samples throughout the class,
+and every semantic lock for \(L\) of a TxtEx learner of the class,
+meets \(L\setminus L^-\).
+\end{lemma}
+\begin{proof}
+Keep only initial labels with types in \(F\) in the refinement.
+Equal-typed factors have equal output types in every shared exterior,
+so their equal \(L\)-distributions, when witnessed in \(L^-\),
+restrict equally there. If a characteristic sample for \(L\) avoids
+the difference, its union with one for \(L^-\) requires two different
+outputs. A lock avoiding the difference can be followed by a text
+for \(L^-\), contradicting identification.
+\end{proof}
+
+\begin{proposition}[Exponential ceiling]\label{prop:exp-ceiling}
+For fixed \(s\), a binary/unit/letter/empty display with \(N\)
+nonterminals and \(R\) rules has a characteristic sample for \(\Wrec\)
+and a semantic lock for the learner above of cost
+\(2^{O(N)}\,\mathrm{poly}(N,R)\), if its nonempty language belongs to
+\(\mathcal C_s\).
+\end{proposition}
+\begin{proof}
+At a typed label minimize yield length and then the number of parse
+nodes. A path cannot repeat a label: contraction maintains its type,
+does not increase length and reduces the number of nodes. Thus the
+height is at most \(n_h\), and the binary parse has at most
+\(2^{n_h}-1\) nodes, each contributing at most one letter. Apply
+Theorem~\ref{thm:charsample} with \(\tau_h^{\mathrm{rep}}\le
+\tau_h^{\mathrm{typ}}\) and Proposition~\ref{prop:text-learner}.
+\end{proof}

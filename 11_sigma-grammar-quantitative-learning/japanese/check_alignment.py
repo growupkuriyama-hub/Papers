@@ -7,12 +7,12 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "d04e5733e9e889db02f7ac33c908dddd5cd09601", (
+assert source_blob == "401bb3d5b3a9b0a6ca64de0863033c69771d5d84", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
 
 # Pin split English proof sources as well as the main TeX blob.
-source_inputs = {'typing-unary-en.tex': 'd82cdfd0e2aeee1830eb624492d5b64e75b27fe8', 'typing-lower-en.tex': 'b740b07a633d143550a1e143f710c5e93ad371af', 'typing-upper-en.tex': '1059f7a957d707b11e70b1624dd29f51ee1b4e63', 'typing-diagnostics-en.tex': 'ae7b67b5c22a64c9359ff0cbc2dfaac197ad0d84', 'typing-stable-en.tex': 'c97d7300afb38f1ebca64a895d85eb45aa7a6b65', 'typing-minimum-en.tex': '10838c02e6e598ccc4b6d8e0f0ac1f3f11479c62', 'typing-examples-en.tex': '9dfc4280918f51b4aa1eb0851964a0976f13a832'}
+source_inputs = {'typing-foreground-en.tex': 'd5e9d83b0009b542eaaa71653e692b44e3810dbe', 'typing-motivation-en.tex': '80d9c4c366e7de0b940c5df9089a1c64474a61f2', 'word-learning-en.tex': 'd272e64f8840385203f6369b51923c367717feab', 'typing-lower-en.tex': '8d491ae76d4fbc18cf8632400b8f5a28d2c6dfca', 'typing-upper-en.tex': 'fc2e9cf2992f6b073b7134a4df9017befbebef2e', 'typing-sentinels-en.tex': 'e2450cdd9f82e503d6f5fb9b3deb12a7012533a8', 'typing-sentinel-scales-en.tex': '9d3720c3f991c5c6abfe6f0692156db8995b0ec4', 'typing-slices-en.tex': '18c4c3402fe347fa6048ed8db5bde557189d4a5d', 'typing-minimum-en.tex': '10838c02e6e598ccc4b6d8e0f0ac1f3f11479c62', 'typing-companion-en.tex': 'b685430d12930cf70ca93fd160a90299f5cbcd5f', 'typing-diagnostics-en.tex': 'ae7b67b5c22a64c9359ff0cbc2dfaac197ad0d84', 'typing-examples-en.tex': '9dfc4280918f51b4aa1eb0851964a0976f13a832'}
 for filename, expected in source_inputs.items():
     data = (root.parent / filename).read_bytes()
     actual = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
