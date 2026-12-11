@@ -1,0 +1,107 @@
+\subsection{Block slices and their thickness}\label{sec:fibre-slices}
+
+Choose a common block length \(D\) that is a multiple of the length
+of one positive name of each outside idempotent \(e\), or \(D=1\) if
+none exist. By \textup{(F)}, each such \(e\) has a unique length-\(D\)
+name \(B_e\), and any aligned positive name of \(e\) is a power of
+\(B_e\). This does not assert that every power of the primitive root
+names \(e\).
+
+For fixed literal ends \(p_0,q_0\) of lengths less than \(D\), the
+slice consists of the length-\(D\) block strings of nonempty aligned
+interiors \(v\) with \(p_0v q_0\in L\). A block \(B\) has type \(s(B)\).
+Unique block parsing and substitutability in \(L\) imply
+substitutability in the slice: a common block context gives a common
+raw context with the same fixed ends, and every other block context
+can be checked in the same way. No running group state is used.
+
+At \(a=B_e\), a guarded nonpure factor \(axa\) of blocks has nonunit
+type in \(e\mathsf Se\). Otherwise a positive power of its raw word would
+name \(e\), so every block in the power, hence every block of \(x\),
+would be \(B_e\). For a word starting and ending in \(a\), insert
+the type \(e\) on both sides of its disjoint guarded factors (which
+already start and end in \(e\)). The nonunit threshold gives a type
+in \(eKe\) as soon as there are \(q\) such factors. Thus the hypotheses
+of Lemma~\ref{lem:fibre-sentinels} hold in each slice.
+
+We explain why the auxiliary grammars have polynomial ordinary
+thickness. In the original CFG, a label with some positive yield
+has a dependency path to a rule containing a terminal. Use a
+shortest such path, recording its rules and filling the other
+positions by ordinary shortest yields. No head repeats along
+this path, so the total number of right-hand-side positions used
+is at most \(\|G\|\), and at least one letter remains. This bounds
+the shortest positive yield at the original label by
+\(\|G\|\max(1,\tau_G)\).
+For each binarization label with a positive yield, use a shortest
+positive yield of one original symbol in its segment and shortest
+possibly empty yields for the remaining symbols. The same order
+of bound holds. Now eliminate nullable productions in the binary
+grammar by adding the nonempty omissions of nullable children
+(as unit rules when exactly one child remains). This preserves all
+positive yield languages with linear size growth. Keep the empty
+sentence separately. In the positive grammar, for a literal
+\(y\) of length less than \(D\) add a label \(X_y\) for the nonempty
+words \(v\) such that \(vy\) is an old yield of \(X\), and an option
+\(X\to X_y y\); for \(y=\lambda\) use \(X\) itself. The old language
+does not change.
+
+The split and slice grammars use products with fixed transducers.
+For a slice, delete \(p_0\), emit blocks while storing a buffer
+\(b\), \(|b|<D\), and from an empty buffer switch to deleting \(q_0\).
+A long run (input length \(>4D\)) can enter either during prefix
+deletion or in block mode, and can exit in block mode or during
+suffix deletion. Let \(\alpha\) be the unread part of \(p_0\) for
+prefix entry, or empty for block entry; let \(b\) be the entry
+buffer, empty for prefix entry. Let \(\beta\) be the part of \(q_0\)
+read by a suffix exit, or empty for block exit; let \(b'\) be the
+exit buffer, empty for suffix exit. With these conventions all
+four cases are exactly
+\[
+ w=\alpha u\beta,\qquad
+ u\text{ ends in }b',\qquad
+ |b|+|u|-|b'|\equiv0\pmod D .
+\]
+Indeed the modes cannot reverse, so the initial and final literals
+are forced. The middle consumes \(|b|+|u|\) letters including the
+buffer, and leaves precisely \(b'\); since \(|u|>|b'|\), the literal
+tail condition suffices. There is at least one emitted block. A run
+wholly inside one deletion mode reads fewer than \(D\) letters.
+The suffix split uses the same description with block length one,
+empty \(p_0\), \(q_0=r\), and the same long-input threshold \(4D\).
+
+A product label \((X,\mathrm{entry},\mathrm{exit})\) derives the
+outputs of the corresponding runs on yields of \(X\). Binary rules
+split at a common intermediate state, and a terminal rule traces a
+letter with any adjacent empty mode moves. Induction on a derivation
+gives this characterization, also for unit rules. Nullable elimination
+and trimming retain the nonempty languages. The number of labels and
+rules grows by at most a fixed factor at each product; binarizing the
+suffix options costs at most another fixed factor.
+
+A nonempty output on input of length at most \(4D\) already gives a
+short witness. For a long run at a raw label, mark \(M_0=4D+1\)
+letters, including the entire required literal head and tail.
+Minimize input length, then derivation nodes, subject to retaining
+these marks in order and the length residue, with the marked literal
+ends still at the head and tail.
+On any path the mark sets are nested, so at most \(M_0+1\) different
+sets occur. Repeating a raw label, mark set and length residue
+allows contraction: only unmarked letters are deleted, and the
+literal ends and residue remain. The height is at most
+\(ND(M_0+1)\). There cannot be \(D\) disjoint unmarked subtrees of
+length greater than \(T\). Replace each provisionally by an ordinary
+shortest yield at its label; among the \(D+1\) prefix sums of length
+changes, two agree modulo \(D\), so changing that nonempty interval
+preserves the residue and shortens the yield. At any depth only
+\(M_0\) subtrees can have marks. All maximal short subtrees have
+long parents unless the root is short. Thus input length is at most
+\[
+ [1+2ND(M_0+1)(M_0+D-1)]T .
+\]
+The marked witness stays long and meets the same state test. The
+output length is no larger. This proof applies to the suffix split
+first and then to the slice, using the ordinary thickness of each raw
+input grammar, not the shortest yield of any prescribed raw type.
+
+\input{typing-minimum-en.tex}
