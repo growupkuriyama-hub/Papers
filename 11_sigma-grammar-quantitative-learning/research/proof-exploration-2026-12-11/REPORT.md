@@ -395,39 +395,169 @@ and of the same type as \(w\), giving the same distribution.
 
 #### (a) 現状の構造
 
-未着手。
+非可換な同型の名前から Fine–Wilf を使って原始な (A) とその回転 (B) を作る → 冪等元 (k) の名前を得る → 等長符号に同期核と二つのタグを置く → 共有文脈で因子を比較し、別の出現に交換を移送する → 出力型による一語削除と証拠下界。同期核を除くと、切断を扱う議論のほとんどは「トークンの入った側がブロックの種類を決める」という事実に帰着する。
 
 #### (b) 本質
 
-未着手。
+同期と境界での一意決定は別の性質。同期が要るのは**同じ因子の別の出現**で位相を復元するときで、共有外側にある二つの因子の位相は初めから決まっている。同じ投影が得られた場合は、長さと各ブロックの種類が決まるため交換不要。異なる投影が得られた場合は Lemma 4.1 により両方とも二つ以上のトークンを含み、初めて同期を使う。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **境界ブロックをトークンの属する側で分類する（採用）**。左右で書かれていた四つの非整列ケースは、外側が所有する場合と因子が所有する場合の二つ。同じブロックを両端が切るケースは、投影一致の証明に含める。投影不一致の場合には二トークンがこのケースを排除する。
+2. **符号語単位の comma-free 性だけを引用する（不採用）**。全符号語の出現位相が決まるだけでは、二トークンを含む因子が完全な符号語を一つも含まない場合を扱えない。例えば連続する二ブロックで最初のトークンから二番目のトークンまでの閉区間は二トークンを含むが、両ブロックとも部分的。現行符号の指定核を使えば十分で、外部の一般定理は不要。
+3. **左右どちらか一方のタグをなくす（不採用）**。最初のタグだけでは、左切断からトークンを含んで始まる接尾片が型 (e) の二種類のブロックを区別できない（両方の中身が (A^t)）。同期だけでは任意の切断での再構成を保証しない。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+```latex
+\begin{proof}
+Choose noncommuting \(w_1,w_2\in s^{-1}(e)\) and an integer \(\ell\) with
+\(\ell|w_1|\ge |w_2|+2|w_1|\). Set \(A=w_1^\ell w_2\),
+\(B=w_2w_1^\ell\) and \(d=|A|=|B|\). Both have type \(e\).
+If \(A\) had a proper root of length \(d'\le d/2\), the prefix
+\(w_1^\ell\) would have period \(d'\) and length at least \(|w_1|+d'\).
+Comparing position \(j\) with \(j+d'\) for \(0\le j<|w_1|\) shows
+that \(w_1\) is invariant under adding \(d'\) modulo \(|w_1|\).
+Thus this prefix repeats a word of length \(\gcd(|w_1|,d')\).
+Both \(w_1\) and the root, being prefixes of lengths divisible by that
+period, would be powers of the same word; then so would \(w_2\), on
+deleting the prefix \(w_1^\ell\) of \(A\). Thus \(A\) is primitive,
+and its nontrivial rotation \(B\) is different.
+
+By Lemma~\ref{lem:bad} choose an idempotent \(k\in K\) with
+\(ek=ke=k\) and a positive name \(\Xi\) of \(k\). With \(t=|\Xi|\)
+and \(r=t+8\), encode each logical letter \(\sigma\) as \(C_\sigma\):
+\[
+ \begin{aligned}
+ M&=BA^rB,&
+ (P_{\llf},P_{\lb},P_{\lc})&=(AA,AB,BA),\\
+ C_\sigma&=MP_\sigma J_\sigma P_\sigma,&
+ (J_{\llf},J_{\lb},J_{\lc})&=(A^t,A^t,\Xi^d).
+\end{aligned}
+\]
+Their common length is \(\kappa=(r+6+t)d\), and their types are
+\(e,e,k\), respectively. Place a token at offset \(\kappa_0=|M|+2d\),
+the first position of \(J_\sigma\). Each token carries the logical letter
+\(\sigma\). A block prefix or suffix containing its token identifies the
+block, since it includes, respectively, the first or second tag
+\(P_\sigma\).
+
+\emph{Synchronization.}
+In any concatenation of the blocks, every occurrence of \(A^r\) is a
+designated core of \(M\). An overlap of at least \(d\) letters with
+a designated core compares two rotations of \(A\) on a length-\(d\)
+window. Hence the phases agree by primitivity. A nonzero displacement
+is then at least \(d\) in absolute value and includes the entire adjacent
+\(B\) at that end as an \(A\)-block, a contradiction. If every overlap
+has length less than \(d\), the occurrence fits in a single gap or end
+gap, with at most \(d-1\) letters of each neighboring core. Its length
+is at most \((t+6)d+2(d-1)<rd\), again impossible. A factor with
+two tokens contains the core immediately before the second token;
+in any other occurrence that core is designated at the same offset,
+fixing the factor's phase. Its token list is then invariant: a token
+in a whole block is known, and any remaining token is in a boundary
+prefix or suffix containing that token. In this case the two cuts
+cannot be in the same block.
+
+\emph{Exteriors and lengths.}
+Suppose \(uxv\) and \(uyv\) are coded words. The cuts have common
+residues \(\alpha_1=|u|\bmod\kappa\) and
+\(\alpha_2=-|v|\bmod\kappa\). Thus the token lists of the fixed
+exteriors agree, since every block fragment of an exterior containing
+a token identifies its block. More precisely, the number of tokens
+before a cut \(\pi\) is
+\(\lceil(\pi-\kappa_0)/\kappa\rceil\). A factor
+\([\pi_1,\pi_2)\) containing \(m\) tokens therefore has length
+\[
+ m\kappa+\alpha_2-\alpha_1
+ -\kappa\bigl([\alpha_2>\kappa_0]-[\alpha_1>\kappa_0]\bigr).
+\]
+The brackets are indicators; the left cut includes its token and the
+right cut excludes its token if the cut is at \(\kappa_0\).
+If \(x,y\) have the same token lists, they have equal length and
+aligned intersected blocks. Each such block has its token either in
+the factor (identified by the list) or in an exterior (identified
+by its prefix or suffix there), even if one block contains both cuts.
+Therefore \(x=y\).
+
+\emph{Exchange.}
+Let \(uxv,uyv\) encode words in \(W_n\).
+Write \(x_{\mathrm{tok}},y_{\mathrm{tok}}\) for the token lists.
+Their projected exteriors agree, so the lists have identical partial
+actions by Lemma~\ref{lem:word}. If either list is empty or a power of one
+letter, the lemma says that they agree, and hence \(x=y\).
+Otherwise both contain at least two tokens. In an arbitrary occurrence
+\(u'xv'\) in the language, synchronization gives the original cut
+residues and token list. Replacing \(x\) by \(y\) thus leaves exterior
+alignment unchanged. At each strict cut, consider the fragment on the
+side of the token. If this fragment belongs to the exterior, the
+corresponding block of \(uxv\) and \(uyv\) has the same identity
+because its exterior fragment identifies it. Thus the replacement
+does not change the interior fragment at that cut. If it belongs to
+the factor, the block of \(u'xv'\) is the same as that of \(uxv\)
+because the token-bearing fragment of \(x\) identifies it. Its
+complementary exterior fragment is therefore the one used with \(y\)
+in \(uyv\). An aligned cut has no split block. The strict cuts concern
+distinct blocks because both lists have at least two tokens, so the
+two joins produce a valid concatenation. Exterior tokens are unchanged
+and the intervening list becomes \(y_{\mathrm{tok}}\), which has the
+same partial action from the intervening stack. The new word again
+encodes a word in \(W_n\). Interchanging \(x,y\) proves the converse.
+Hence the coded language \(L_n\) is untyped substitutable.
+
+\emph{Filter and cost.}
+All blocks have type \(e\) or \(k\), with \(k\ne e\) and
+\(ek=ke=k^2=k\). Keeping type \(k\) therefore keeps exactly the
+encodings with a \(\lc\)-token. For \(n\ge 1\) the result \(L_n^-\)
+is nonempty, and the deleted word has length \(\kappa(3\cdot2^n-2)\).
+Lemma~\ref{lem:output-fibre} with \(\Pi=\{k\}\) gives
+typed substitutability of \(L_n^-\) and forces the deleted word into
+every characteristic sample and semantic locking sequence as stated.
+
+For the two targets take starts \(Y_n,Y_n^-\), respectively, with rules
+\[
+\begin{aligned}
+ Y_0&\to C_{\llf},\\
+ Y_i&\to C_{\lb}Y_{i-1}Y_{i-1}C_{\lb}\mid C_{\lc}Y_{i-1}C_{\lc}
+                                         &&(1\le i\le n),\\
+ Y_i^-&\to C_{\lc}Y_{i-1}C_{\lc}            &&(1\le i\le n),\\
+ Y_i^-&\to C_{\lb}Y_{i-1}^-Y_{i-1}C_{\lb}\mid C_{\lb}Y_{i-1}Y_{i-1}^-C_{\lb}
+                                         &&(2\le i\le n).
+\end{aligned}
+\]
+The rules for \(Y_i^-\) express exactly that a \(\lc\)-token occurs:
+the top rule either introduces it or passes the requirement to at
+least one child. Each block has length independent of \(n\), so the
+grammars have size \(O(n)\). For every usable label at level \(i\),
+the all-unary logical word gives a yield of length \(\kappa(2i+1)\);
+for \(Y_i^-\) one has \(i>0\), so that yield contains \(\lc\).
+Thus ordinary thickness is \(O(n)\) for both grammars.
+\end{proof}
+```
 
 #### (e) 検証
 
-未着手。
+- Fine–Wilf の必要な特殊場合は引用でなく、剰余類の巡回で示した。対象は (w_1^\ell) のみ。仮定から (|w_1|+d'\le\ell|w_1|) となる。共通周期が (|w_1|,d') の両方を割り、前者と根はいずれも当該接頭辞に収まるので端数が出ない。
+- 核は (A^r) の一文字目から数える。隣の核までの空白が ((t+6)d) で、端部ならそれ以下。位相の一致に使う窓はちょうど (d) 文字。長さ (rd) のコピーのずれは同じ長さの核の片端からはみ出し、単位 (d) のずれが隣接する (B) を丸ごと読む。
+- トークン個数の天井関数は、切断位置がトークンと一致すればそのトークンを「切断より前」に数えない。これで空因子も境界から境界までの因子も同じ公式になる。ブロックの左片にトークンがない場合は右片にある。二つの切断が同じブロックを割る場合でも、トークンが外にあればその外側の片に対応するタグが含まれる。
+- 交換の二分法で比較しているのは別々のペア。外側所有では旧文脈 (uxv,uyv) の同じ外片、内側所有では (uxv,u'xv') の同じ (x) の片。後者の接合相手は旧文脈中の (uyv) が与える。両方の接合点の順番と長さの位相が保存される。部分作用は始域も保存するので、別の出現の開始スタックでも交換を適用できる。
+- すべての出力型が (e) または (k) であることと \(e\ne k\) が削除一語を保証する。(n\ge1) を用いて削除後の非空性を確保。下界の量化は任意の作用素・学習者のまま。証拠の個数や計算時間については主張しない。
 
 #### (f) 長さ
 
-未着手。
+空白を除く証明環境：7,450 → 5,436 文字。基準 TeX 総量 106,210 文字に対する29頁比例換算では、約 2.03 → 1.48 頁（差 0.55 頁）。共通の遷移表・補題文は差に含めない。No. 4 と合わせて作業コピーに挿入したときは英語版全体が29→28頁、最終ログに警告・未定義参照・ボックス警告なし。原稿ファイルは変更していない。
 
 #### (g) 波及
 
-未着手。
+No. 4 と組み合わせる場合も Lemma 4.1 の主張自体は変えない。上界・付録 C の次数は無影響。日本語版も境界の「トークン側」で揃える。付録 A の 187、640 は変えず、既存の記号検査が要求する \(\kappa,\kappa_0,\pi_1,\pi_2,[\alpha_2>\kappa_0],w_1,w_2,Y_i,\Pi\) は保持。
 
 #### (h) 価値
 
-未着手。
+任意の切断を「左右」でなく「内外」で整頓したので、査読者は必要な同一性の根拠と比較対象のペアを直接確認できる。この交換部分は均一長・トークン同定・二トークン同期を満たす別の符号にも適用でき、具体的な (A,B) の代数条件から独立している。
 
 #### (i) 計算による確認
 
-未着手。
+`python3 p11_pe_lower_check.py 3`。構造の異なる五つの非可換な名前・マーカーの選択で、全ての4ブロック以下の連結を核について検査する。深さ 0, 1, 2 では全ての異なる物理文の共通接頭・接尾辞から、付録 A の符号は許容される全切断、他の四符号は整列位置・トークンの前後・最大外側を検査し、非自明な因子対 をそれぞれの全出現で両方向に交換する。核の走査600件、非自明な共有切断132,512件、物理的な交換414,792件が全て通過し、付録 A の値も保持した。有限検査であり一般証明の代替ではない。
 
 ### No. 4 Lemma 4.1: W_n の因子
 
@@ -917,7 +1047,7 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -932,3 +1062,5 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 - No. 7: 非可換な最小イデアルの区間交換を、右延長と可換する左作用で短く証明。
 
 - No. 11: 負方向を共通証人に統合し、空語用の追加ラベルを要しない等価性の組み立てを作成。
+
+- No. 3: 左右の切断をトークンの内外による二分へ統合。物理コードの交換を有限検査。
