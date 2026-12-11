@@ -26,140 +26,80 @@ already start and end in \(e\)). Lemma~\ref{lem:algebraic}(ii) gives a type
 in \(eKe\) as soon as there are \(q_{\mathsf S}\) such factors. Thus the hypotheses
 of Lemma~\ref{lem:fibre-sentinels} hold in each slice.
 
-\paragraph{Suffix removal.}
-Bring the grammar to the positive form of Section~\ref{sec:model}.
-In the positive grammar, for a literal
-\(y\) of length less than \(\Delta\) add a label \(X_y\) for the nonempty
-words \(w'\) such that \(w'y\) is an old yield of \(X\), and an option
-\(X\to X_y y\); for \(y=\lambda\) use \(X\) itself. The old language
-does not change.
+\paragraph{Block reader and product.}
+Use disjoint states \(\mathsf{pre}_i,\mathsf{blk}(b),\mathsf{suf}_j\),
+where \(i,j\) count consumed letters of \(u_0,v_0\) and
+\(|b|<\Delta\). Prefix and suffix states consume only the next
+literal letter and emit nothing. A block state appends the next
+input letter to its buffer, emitting the resulting block and
+clearing the buffer when its length reaches \(\Delta\).
+The only empty moves are from \(\mathsf{pre}_{|u_0|}\) to
+\(\mathsf{blk}(\lambda)\) and from \(\mathsf{blk}(\lambda)\) to
+\(\mathsf{suf}_0\); neither emits anything. The positive outputs
+from \(\mathsf{pre}_0\) to \(\mathsf{suf}_{|v_0|}\) on words of \(L\)
+are exactly the slice.
 
-\paragraph{States and runs of the block reader.}
-For literals \(u_0,v_0\) and block length \(\Delta'\), use three disjoint
-kinds of states. A prefix state \(\mathsf{pre}_i\) means that \(i\) letters of
-\(u_0\) have been read; a block state \(\mathsf{blk}(b)\) stores a buffer
-\(b\) of length less than \(\Delta'\); a suffix state \(\mathsf{suf}_j\) means that
-\(j\) letters of \(v_0\) have been read. The indices range over
-\(0\le i\le |u_0|\) and \(0\le j\le |v_0|\).
-On a letter, a prefix or suffix state can only read the next
-letter of its literal, advance its index by one, and emit nothing. From \(\mathsf{blk}(b)\), reading
-\(a\) leads to \(\mathsf{blk}(ba)\) with no output if \(|ba|<\Delta'\); if \(|ba|=\Delta'\),
-it emits the single block \(ba\) and returns to \(\mathsf{blk}(\lambda)\).
-There are two transitions with empty input and output:
-\(\mathsf{pre}_{|u_0|}\to \mathsf{blk}(\lambda)\) and \(\mathsf{blk}(\lambda)\to \mathsf{suf}_0\).
-There are no other transitions. A run concatenates the inputs and
-outputs along a path. For inputs in \(L\), the nonempty outputs
-of runs from \(\mathsf{pre}_0\) to \(\mathsf{suf}_{|v_0|}\) with \(\Delta'=\Delta\) form the slice.
-For \(X_y\) use \(\Delta'=1\), \(u_0=\lambda\), and \(v_0=y\):
-a run from \(\mathsf{pre}_0\) to \(\mathsf{suf}_{|y|}\) reads \(w'y\) and emits \(w'\)
-letter by letter.
-
-We will also need runs from an arbitrary entry state to an
-arbitrary exit state. For a long input \(w\), meaning \(|w|>4\Delta\),
-the entry lies in prefix or block mode and the exit lies in block
-or suffix mode. The other cases cannot consume more than \(\Delta-1\)
-letters because neither deletion mode can be revisited.
-If the entry is \(\mathsf{pre}_i\), let \(x_{\rm head}\) be the unread suffix
-of \(u_0\) and let \(b_{\rm in}=\lambda\). If it is \(\mathsf{blk}(b_{\rm in})\), take
-\(x_{\rm head}=\lambda\) and use its buffer \(b_{\rm in}\).
-If the exit is \(\mathsf{suf}_j\), let \(x_{\rm tail}\) be the prefix of
-\(v_0\) of length \(j\) and let \(b_{\rm out}=\lambda\). If it is
-\(\mathsf{blk}(b_{\rm out})\), take \(x_{\rm tail}=\lambda\) and use its buffer \(b_{\rm out}\).
-In all four cases a run between these states exists exactly when
+For input \(w\) of length above \(4\Delta\), a run cannot start
+in suffix mode or end in prefix mode: either case consumes fewer
+than \(\Delta\) letters. At a prefix entry let \(x_{\rm head}\) be the
+unread prefix part, and at a block entry let \(b_{\rm in}\) be its
+buffer. At a suffix exit let \(x_{\rm tail}\) be the consumed suffix
+part, and at a block exit let \(b_{\rm out}\) be its buffer. Put
+\(\lambda\) in each inapplicable field. The run test is
 \[
- w=x_{\rm head}\,x\,x_{\rm tail},\qquad
- x\in\Sigma^*b_{\rm out},\qquad
- |b_{\rm in}|+|x|-|b_{\rm out}|\equiv0\pmod \Delta' .
+ w=x_{\rm head}x x_{\rm tail},\qquad x\in\Sigma^*b_{\rm out},
+ \qquad |b_{\rm in}|+|x|-|b_{\rm out}|\equiv0\pmod\Delta .
 \]
-The literal moves are forced; in block mode the reader splits
-\(b_{\rm in}x\) into whole blocks and the final remainder. Since the
-prescribed literal ends have length less than \(\Delta\), longness
-implies \(|x|>|b_{\rm out}|\) and at least one block is emitted. The
-suffix condition and residue therefore specify exactly the exit
-buffer. A suffix exit requires an empty buffer, so the move to
-\(\mathsf{suf}_0\) is available exactly at the end of the specified block
-part. This proves sufficiency as well as necessity.
+Indeed the prescribed ends match the literal moves, and splitting
+\(b_{\rm in}x\) into whole blocks leaves exactly \(b_{\rm out}\).
+In a suffix exit this remainder is empty, so the empty move
+is available. Conversely all these conditions follow from a run.
+The bounded ends and \(|w|>4\Delta\) ensure a nonempty output.
 
-\paragraph{The product grammar.}
-Write \((X,\iota,\iota')\) for a product label with input nonterminal \(X\)
-and transducer states \(\iota,\iota'\). For a binary rule \(X\to YZ\),
-put \((X,\iota,\iota')\to(Y,\iota,\iota'')(Z,\iota'',\iota')\) for every intermediate state \(\iota''\).
-For a unit rule \(X\to Y\) put \((X,\iota,\iota')\to(Y,\iota,\iota')\).
-For \(X\to a\), put \((X,\iota,\iota')\to w'\) for every run from \(\iota\) to \(\iota'\) with input \(a\) and output \(w'\); such a run may
-include empty moves on either side of the letter. Each \(w'\)
-is one block or empty. By induction on the input derivation,
-each run there yields its output at the product label:
-for a binary rule split the run at the boundary between the two
-child inputs, placing empty moves at the boundary on either
-side of the split. Conversely, induction on a product derivation
-concatenates the child runs at their common state and recovers
-an input derivation at \(X\). Thus the product generates exactly
-the run outputs. The prescribed states above give the initial
-labels for a slice and the labels \(X_y\) for a suffix split.
-Nullable elimination keeps the nonempty yields at each label:
-a binary rule acquires a unit alternative for each nullable child
-that can be omitted. Trimming then removes useless labels.
-The number of states depends only on the typing and \(\Delta\), so
-each product grows the grammar by at most a constant factor.
-Adding and binarizing the finitely many suffix options per
-nonterminal also costs a constant factor.
+Use the positive binary form of the grammar. The product label
+\((X,\iota,\iota')\) denotes run outputs between the indicated states.
+Lift unit rules with the same state pair; lift \(X\to YZ\) to
+\((X,\iota,\iota')\to(Y,\iota,\iota'')(Z,\iota'',\iota')\)
+for every intermediate state. For a terminal rule take the output of
+each run on that letter, allowing empty moves before and after it.
+Induction proves the run semantics: split a run at the child
+boundary, assigning empty moves there to either child, and in the
+other direction concatenate the child runs. Use the whole-run
+endpoints at the initial labels. Give binary rules the unit
+alternatives obtained by omitting a nullable child, then discard
+empty rules and trim. This retains exactly the positive yields.
+The number of reader states depends only on the typing, so the
+product has a constant-factor size increase.
 
-\paragraph{Ordinary thickness of the product.}
-Let \(N\) count the input nonterminals and let \(\bar\tau\ge1\) bound
-the ordinary thickness of the positive binary input grammar. To bound the
-shortest nonempty yield at any label where such a yield exists,
-start with any run with nonempty output at that label. If the input
-has length at most \(4\Delta\), its output has length at most \(4\Delta\) as
-well: at most one block is emitted per input letter. Otherwise,
-in an input derivation mark \(m_0=4\Delta+1\) distinct letters, including
-the required head \(x_{\rm head}\) and the entire tail \(b_{\rm out}x_{\rm tail}\).
-Marking the exit buffer as part of the tail also preserves the literal
-buffer condition when the exit is in block mode. Consider the input
-derivations at the same nonterminal retaining these marked
-occurrences in order, the literal ends at their proper ends, and
-the original input length modulo \(\Delta\). Choose one of least
-length, and then with the fewest derivation nodes. Using modulo
-\(\Delta\) is sufficient also for the suffix split, whose block length
-is one.
+\paragraph{Thickness of the product.}
+Let \(N\) and \(\bar\tau\ge1\) bound the input label count and
+ordinary thickness. A nonempty output witnessed on at most
+\(4\Delta\) input letters has length at most \(4\Delta\).
+On a longer witness mark \(m_0=4\Delta+1\) positions, including
+the whole head and \(b_{\rm out}x_{\rm tail}\).
+Minimize the input length and then the number of nodes for
+derivations of its label retaining the marks, the literal ends
+and the original length modulo \(\Delta\).
 
-On any root-to-leaf path the sets of marks contained in the
-subtrees are nested, so there are at most \(m_0+1\) such sets.
-If two nodes on the path have the same nonterminal, the same set
-of marks and the same yield length modulo \(\Delta\), substitute the
-lower subtree for the upper. All removed letters are unmarked.
-In particular no required head or tail letter is removed or
-displaced from its end. The length residue is preserved, and
-either the word is shorter or the number of nodes decreases.
-Thus every path has at most \(N\Delta(m_0+1)\) nodes.
-
-Call a subtree long if its yield has length greater than \(\bar\tau\).
-There cannot be \(\Delta\) pairwise disjoint long subtrees without
-marks. Otherwise, list \(\Delta\) of them from left to right, and for
-each let \(\ell_i>0\) be the shortening gained by replacing
-it by a shortest yield of its nonterminal. Among the \(\Delta+1\)
-prefix sums of the \(\ell_i\), including zero, two have the
-same residue modulo \(\Delta\). Make the replacements in the
-nonempty interval between them. The literal ends and all
-marks remain, and the length strictly decreases by a multiple
-of \(\Delta\), a contradiction. At one depth there are at most
-\(m_0\) subtrees carrying marks, so at most \(m_0+\Delta-1\) long
-subtrees in total at each depth. A maximal subtree with yield
-length at most \(\bar\tau\) is either the root or a child of a long
-subtree. Every terminal leaf belongs to exactly one such
-maximal subtree, as \(\bar\tau\ge1\). Since a parent has at most two
-children, these maximal subtrees number at most one plus twice
-the number of long nodes. Their yields partition the word, so
-its length is at most
+The mark sets on a path are nested. A repeated triple of
+label, mark set and length residue would allow replacement of the
+upper subtree by the lower. This keeps the marks and the literal
+ends, and improves the minimum without changing the residue.
+Thus each path has at most \(N\Delta(m_0+1)\) nodes.
+At any depth at most \(m_0\) subtrees bear marks. If \(\Delta\)
+unmarked subtrees there have length greater than \(\bar\tau\),
+their prospective shortenings to ordinary shortest yields give
+\(\Delta\) positive savings. Two of the \(\Delta+1\) prefix sums
+agree modulo \(\Delta\). Applying the intervening replacements
+strictly shortens the input while preserving its ends and residue.
+Thus at most \(m_0+\Delta-1\) subtrees per depth exceed
+\(\bar\tau\). The maximal subtrees of length at most \(\bar\tau\)
+partition the input; each is the root or a child of an overlong
+subtree. This gives the bound
 \[
  [1+2N\Delta(m_0+1)(m_0+\Delta-1)]\bar\tau .
 \]
-All marks remain, so the shortened input is still long; the
-literal ends and residue pass the same state test and give a
-nonempty output no longer than that input. The displayed bound
-also covers the short-input case. This argument applies first
-to the suffix split and then to the slice; each uses the
-ordinary thickness of its own input grammar. For the intermediate
-binarization, a suffix option needs a shortest product yield
-and at most \(\Delta-1\) additional letters, so introducing its
-binary right-hand sides raises the maximum of the two
-thicknesses by at most \(\Delta-1\).
+All marks remain, so the long-input state test still gives a
+nonempty output of at most this length. The bound covers the
+short-input case as well.
+
