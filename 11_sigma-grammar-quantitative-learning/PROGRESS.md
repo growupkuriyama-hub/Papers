@@ -1,6 +1,12 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-11 (plain-first abstract and introduction)
+## Current TCS manuscript · 2026-12-11 (what the paper does, stated in §1.2)
+
+- §1.2 now ends with a paragraph answering what the paper does: no new learning algorithm (qualitative theory known from Yoshinaka 2015, which covers MCFG and tree grammars, and TCS #1); the learner is Yoshinaka's restricted to same-type merges, and the lower bounds hold against every learner of the class; the question is how much positive data is needed; the main results concern CFGs, proved by reading words as unary trees in Yoshinaka's framework (no special treatment of the empty word or normal forms), and the same framework carries the question to branching trees (C); MCFG left open.
+- §1.4 opens by pointing back to §1.2 (new label `sec:typing-the-comparisons`). The conclusion adds that whether an analogue of (F) decides MCFG evidence is unknown.
+- Local builds: English 34, Japanese 32 pages, no warnings. No theorem or display changed. Japanese synchronized; `check_alignment.py` re-pinned and PASS. Not submitted.
+
+## Historical TCS manuscript · 2026-12-11 (plain-first abstract and introduction)
 
 - Abstract reordered: question, then the \(s_1\)/\(s_2\) contrast, then the criterion in plain words ("for every type that repeats to itself and around which some change cannot be undone, all words of that type are powers of a single word"), then the semigroup statement. Result C in one sentence; the proof-technique sentence removed.
 - Semigroup notions stated first in plain words, then named, as in TCS #1: typing (§1.2), kernel, syntactic morphism, \(U_1\) as the two-element semilattice that loses information for good (§1.3), fresh identity (§1.4), idempotent / bad idempotent / local monoid / local group / positive fibre and (F) as "powers of a single word" (§1.5), minimal ideal, Rees matrix form, rectangular group, group framed by the sentinel, Simon's factorization forests (§1.5 proof ideas), transformation semigroups (§1.6).
