@@ -563,39 +563,114 @@ No. 4 と組み合わせる場合も Lemma 4.1 の主張自体は変えない。
 
 #### (a) 現状の構造
 
-未着手。
+遷移表は現在のまま。補題は「始点と終点が同じ二つの経路は、到達可能な全スタック上で同じ部分作用を持つ」という主張と、片方が空語または一文字の冪なら両者の文字列まで同じという主張を持つ。前者を受理による代入に使うには、接尾辞の部分作用の単射性が別に必要。完全タスクの始域を特定できることが、異なる開き方を同じ部分作用とみなす根拠。
 
 #### (b) 本質
 
-未着手。
+有限な決定的・逆決定的オートマトン一般では足りない。決定性も逆決定性も固定した文字ラベルに関する性質であり、**異なる**ラベルの経路の部分作用を同一にしない。ここで効くのは、枝が分かれたらどちらも現在の仕事を終えて同じ尾部へ戻らない限り再合流できないこと、さらにその仕事を完了する語が、到達可能なほかのタスクを誤って完了できないこと。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **最初の異なる入力まで共通接頭辞を一度に括り出す（採用）**。片方が他方の真接頭辞で同じ終点なら非空ループとなり、減少量で排除できる。それ以外は分岐した仕事を丸ごと読み、共通の尾部以降だけを帰納する。この段階で両方とも開き記号と葉を含むので、一文字の冪の条件も同時に処理できる。
+2. **可逆性を外部の一般補題として使う（不採用）**。反例として状態 \(0,1,2,3,4\) と、定義される遷移が (0\xrightarrow{b}1\xrightarrow{b}3)、(0\xrightarrow{c}2\xrightarrow{c}3)、(4\xrightarrow{b}0) のみのオートマトンを取る。各文字は部分単射で、グラフには閉路もない。だが (bb,cc) が (0) から (3) を結んでも、\(bb\) は \(4\) を始域に持ち \(cc\) は持たない。従って、構文上の完全仕事の始域を確かめる必要がある。
+3. **逆向きにも同じパーサで読む（保留）**。各 (W_i) の反転閉性は簡単だが、前向きの終点に対応する逆向きのスタックの同定が新たに必要で、直接の逆遷移の説明より短くならない。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+遷移表と \(\mathsf{run}_w\) の定義、補題の主張は保持し、証明環境のみ以下に置換する。
+
+```latex
+\begin{proof}
+Assign weight \(4^i\) to \(X_i\) and weight \(1\) to each closing
+marker. Each transition strictly decreases total stack weight, since
+even a binary opening replaces \(4^i\) by \(2\cdot4^{i-1}+1\).
+For a stack \(X_i Z\), the first passages to \(Z\) are exactly the
+words in \(W_i\): at level zero the task is popped by \(\llf\),
+and an opening at level \(i>0\) is followed by one or two first
+passages for \(X_{i-1}\) and then the matching closing letter.
+This follows by induction on \(i\), since each pushed task must be
+removed before touching the stack below it. In particular the
+language from \(X_n\) to the empty stack is \(W_n\).
+
+Call \(X_{i-1}\bar\lb_i\), \(\bar\lb_i\), and \(\bar\lc_i\) the
+frames at level \(i\). A reachable nonempty stack has a top of
+level \(j\), followed by a frame at each level \(j+1,\ldots,n\)
+in that order. Initially the frame list is empty. An opening at
+level \(j\) installs a frame at level \(j\) below the new top
+\(X_{j-1}\). A pop exposes the first symbol of the next frame,
+if present; in a two-symbol frame the remaining marker is then
+the frame at its original level. This proves the invariant.
+The rule for \(\llf\) is injective by restoring \(X_0\).
+For each of \(\lb,\lc\), an opening can be inverted using the
+level of the new task. A closing pop can be inverted by taking
+the marker of that letter one level below the lowest remaining
+marker subscript, or at level \(n\) if empty. These two kinds of image
+are disjoint: a nonempty frame list begins with a marker or
+with a task followed by a binary marker, whereas the opening
+images begin with two tasks for \(\lb\) and a task followed by a
+unary marker for \(\lc\). Thus every \(\mathsf{run}_w\) is injective
+on its reachable domain.
+
+We next show that each word in \(W_i\) acts on reachable stacks
+exactly by popping top \(X_i\). The positive assertion is the
+first-passage property. For the domain restriction, proceed by
+induction on \(i\); the base is the \(\llf\) rule. At level \(i>0\),
+after its first letter the word must read a whole \(W_{i-1}\)-word,
+which requires top \(X_{i-1}\) by induction. If its first letter
+opens \(X_j\), this forces \(j=i\). If its first letter is instead a
+closing pop, the exposed frame must be \(X_{i-1}\bar\lb_i\).
+The first child pops \(X_{i-1}\); now the binary marker cannot
+read the closing unary letter of the unary word or the second
+\(W_{i-1}\)-word of the binary word. This excludes the pop case.
+
+For two paths with common reachable endpoints, factor off the
+longest common prefix of their input words. If one suffix is
+empty, the other is empty by strict decrease of weight. Otherwise
+their first letters differ, hence they open \(X_i\) in different
+ways on a common stack \(X_i Z\). If both stay strictly above \(Z\),
+their opposite closing markers immediately above \(Z\) prevent
+a common endpoint; if only one reaches \(Z\), its endpoint has
+weight at most that of \(Z\) and the other's has greater weight.
+Thus both have prefixes in \(W_i\) reaching \(Z\), and these
+prefixes have the same partial action by the domain assertion.
+Induction on the sum of the input lengths gives the same partial
+action for the remaining suffixes from \(Z\). Composing the three
+pieces proves equality of the original partial actions, including
+their domains. This differing-letter case requires \(i>0\), so both
+input words contain an opening letter and the leaf letter from their
+complete \(W_i\)-segments. It is impossible if either word is a power
+of a single letter.
+
+Finally, if \(uxv,uyv\in W_n\), \(u\) gives a common reachable start
+for \(x,y\), and injectivity of \(\mathsf{run}_v\) gives a common
+endpoint. Equality of the partial actions then gives
+\(\Dist_{W_n}(x)=\Dist_{W_n}(y)\).
+\end{proof}
+```
 
 #### (e) 検証
 
-未着手。
+- (4^i>2\cdot4^{i-1}+1) は (i\ge1) で成立。閉じ記号の pop と葉の pop は重みを一つ減らす。尾部を一度読んだ経路は、重みが減るため、尾部をまだ保持する経路の終点と一致できない。
+- 一番下ではなく**最初（最低レベル）の枠**が、pop した閉じ記号の添字を復元する。空リストのときは (n)。開きの二種類は同じ入力では比較しない。同じ入力の開きと閉じは先頭二記号で区別できるので、接尾辞 (v) の単射性が従う。
+- 完全タスクを別のレベルから読み始める可能性は、最初の子の始域を帰納的に使って除外する。最初の入力が閉じのケースでは、残った最初のフレームがバイナリ用であるため、次が単項の閉じ記号でも、二番目のタスクでも失敗する。空スタックには最初から遷移がない。
+- 最長共通接頭辞を取り除いた後の異なる最初の入力は、同じ reachable stack から可能なので (X_i) での二択に限られる。両者が初めて同じ尾部に到達した時点から残りを取ると長さ和が厳密に減る。接頭辞・仕事・残りの三つの部分作用を、到達可能スタックの上で合成して結論を得る。比較語が一文字の冪なら、分岐した仕事を丸ごと含むケースに入れない。
+- 任意の外側 ((u',v')) で一方を受理する実行は、もう一方を同じスタックから実行可能で、同じスタックで終える。従って最後の分布等号は、単なる初期の共有外側での等号ではない。
 
 #### (f) 長さ
 
-未着手。
+空白を除く証明環境：3,755 → 3,136 文字。基準 TeX 総量 106,210 文字に対する29頁比例換算では、約 1.03 → 0.86 頁（差 0.17 頁）。共通の遷移表・補題文は差に含めない。No. 3 と合わせて作業コピーに挿入したときは英語版全体が29→28頁、最終ログに警告・未定義参照・ボックス警告なし。原稿ファイルは変更していない。
 
 #### (g) 波及
 
-未着手。
+No. 3 の二トークン同期を使う条件と、投影された文脈への作用の移送に必要な主張は不変。日本語版は同じ最長共通接頭辞の議論へ変更可能。新版で追加した記号はない。付録 C・記号検査に変更不要。
 
 #### (h) 価値
 
-未着手。
+解析器が逆向きにも決定的であることと、「異なる分岐を完了すれば同じ仕事を消費したことになる」性質を区別した。共通接頭辞と完成した仕事をまとめて剥がすので、一文字の冪の処理を一文字ずつの帰納から独立させられる。
 
 #### (i) 計算による確認
 
-未着手。
+`python3 p11_pe_lower_check.py 4`。(n=0,1,2,3) の到達スタックから全ての定義済み経路を列挙。受理集合、単文字作用の部分単射性、(W_i) の正確な始域、同端点経路の全作用の一致を照合し、一文字の冪が二つ以上の語を含む同端点の経路クラスに入らないことを確認する。計算は有限の回帰検査に留まる。 走査数（深さ 0, 1, 2, 3）は、スタック 2 / 7 / 22 / 67、ラベル付き経路 3 / 23 / 185 / 2474、端点ペア 3 / 22 / 144 / 1005。すべて通過。
 
 ### No. 5 Proposition 6.2: 遷移表による判定
 
@@ -1047,7 +1122,7 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -1064,3 +1139,5 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 - No. 11: 負方向を共通証人に統合し、空語用の追加ラベルを要しない等価性の組み立てを作成。
 
 - No. 3: 左右の切断をトークンの内外による二分へ統合。物理コードの交換を有限検査。
+
+- No. 4: 最長共通接頭辞と同じ完全タスクをまとめて除く帰納法。
