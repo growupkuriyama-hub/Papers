@@ -676,39 +676,103 @@ No. 3 の二トークン同期を使う条件と、投影された文脈への�
 
 #### (a) 現状の構造
 
-未着手。
+命題 6.2（`prop:fibre-automaton`）：遷移表で与えた型付けについて、(F) の失敗を「合流可能な対を固定する相異なる等長語」に帰着し、ラベル付き対グラフの SCC で線形時間（対グラフの大きさに対して）判定する。現行証明は、悪い冪等元→対、帰還作用から最小階数冪等元→悪いファイバー、SCC 検査、DAG 到達可能性からの帰着の四段階。
 
 #### (b) 本質
 
-未着手。
+対を固定する作用の冪を取っても対は固定される。したがって、その対が合流可能なら、そのような冪等作用の像で非単射な局所作用が存在する。課題は同じ作用を持つ相異なる二語を同時に作ることで、局所群を選ぶ必要はない。SCC の分岐も、始点までの共通接頭辞を付けなくても、分岐頂点自身を証人対にできる。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **採用：等長ブロックで衝突を強制。** 二種類の同じ長さの帰還語は、固定長に切れば元のブロック列が一意に復元できる。ブロック列の個数が有限半群の大きさを越えれば、同じ作用への衝突が生じ、その共通作用を冪等化する。最小階数選択・サンドイッチを群の中に入れる段取り・群指数をまとめて消せる。
+2. **不採用：一方の帰還語を単独で冪等化し、他方を挿入。** 二つ目の作用は対を固定しても冪等元の像のその他の点を潰せるので、その局所作用が可逆とは限らない。例：4 点で $x$ の作用が恒等、$y$ は $0,1,2$ を固定して $3$ を $2$ に送る。$x$ を何乗しても恒等であり、$y$ の挿入は階数を下げる。現行の最小階数の工夫を残すなら正しいが、候補1はこの障害そのものを回避する。
+3. **追加の強化（主稿には推奨しない）：3 文字固定でも困難。** 出次数 2 以下の DAG を使う（頂点ごとに出辺を列挙し、各選択点で「その辺を取る」か「次の選択点へ」を選ぶ有向鎖に展開すれば、一般の DAG から対数領域で帰着できる）。既存頂点と別に入口 $o$、トラップ、完了を置く。二文字 $a,b$ で第1、第2の出辺を選択し、欠けた出辺はトラップへ、目標は両文字で完了へ。入口では $a$ が自己ループ、$b$ が元の始点へ送る。両文字はトラップと完了を固定し、第3の文字は完了以外を入口へ戻す。到達時は入口と完了の対が $a$ およびリセットで固定され、かつ合流可能。非到達時、完了を含まない対の帰還語にはリセットがなく（対が一旦合流し、あるいは片方が完了に留まるため）、DAG の頂点も帰還できない。残る入口とトラップの対の帰還語は $a^+$ のみ。完了を含む合流可能な対のもう一方は目標に到達できる DAG 頂点で、その頂点にはリセット後の入口から到達できず、リセットなしでは帰還できない。よって同じ判定で NL 困難。新しい主張と符号化の検証を本文に増やすより、長さ優先なら元の入力条件を維持する。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+```latex
+\begin{proof}
+For an idempotent transformation \(e\), restriction to
+\(\operatorname{im}(e)\) faithfully represents \(e\mathsf Se\):
+each \(ete\) first applies \(e\). Since a finite monoid of
+permutations is a group, \(e\) is bad exactly when its image
+contains a mergeable pair. Indeed, any word merging two points
+of the image can be sandwiched by \(e\) to give a nonpermutation
+of the image. If \(x_1,x_2\) are noncommuting names of a bad
+\(e\), then \(x_1x_2\) and \(x_2x_1\) are distinct equal-length
+words fixing such a pair.
+
+Conversely, suppose \(x_1,x_2\) are distinct equal-length return
+words at a mergeable pair. Concatenating \(d\) blocks chosen from
+\(\{x_1,x_2\}\) gives \(2^d\) distinct equal-length return words.
+For \(2^d>|\mathsf S|\), two have the same action. Raising both
+words to the same idempotent power of that action gives distinct
+equal-length names of one idempotent. It is bad because its
+image contains the pair, and its two names cannot commute:
+commuting words of equal length are equal.
+
+Form the graph on ordered state pairs, with edges labelled by
+the letters acting on both components; different labels count
+separately even for parallel edges. Reverse reachability from
+the diagonal finds the mergeable pairs. Two distinct equal-length
+return words give a vertex in their strongly connected component
+with two differently labelled internal edges, by their first
+differing letter. Conversely, from such a vertex, take each of
+the two edges and a return path. The resulting two words begin
+with different letters, so their concatenations in opposite
+orders give distinct equal-length returns. Mergeability is
+constant on each strongly connected component. Thus checking
+for internal branching in mergeable off-diagonal components
+takes \(O(|\mathcal Q|^2|\Sigma|)\) time. Failure is in
+\(\mathsf{NL}\): guess the branching vertex, its two internal
+edges, paths back to that vertex, and a path to the diagonal.
+The paths need not be longer than the number of vertices.
+
+For hardness, reduce reachability from \(i_0\) to \(i_*\) in a
+directed acyclic graph. Add a trap and a done state. Each edge
+letter sends its source along that edge and all other graph
+vertices to the trap. A finish letter sends \(i_*\) to done
+and every other graph vertex to the trap. These letters fix
+trap and done. Two differently named resets send all states
+except done to \(i_0\) and fix done. If the target is reachable,
+the pair consisting of \(i_0\) and done is mergeable and both
+resets fix it. Otherwise no word from \(i_0\) reaches done:
+the part after the last reset, if any, would have to follow a
+graph path to \(i_*\). No pair avoiding done can return by a
+nonempty word: it cannot visit the absorbing done state, a
+reset would merge it, and without a reset a graph vertex
+cannot return by acyclicity. A mergeable pair involving done
+has its other state at a graph vertex that reaches \(i_*\)
+without a reset. Returning to that vertex would require a
+reset and then a path from \(i_0\) to it, contradicting
+nonreachability of \(i_*\). The construction takes logspace.
+The Immerman--Szelepcs\'enyi theorem transfers both membership
+and hardness for failure to the positive test.
+\end{proof}
+```
 
 #### (e) 検証
 
-未着手。
+- 局所作用を像に制限すると、任意の入力点での出力はその $e$ による像で決まる。従って忠実。有限個の全単射は積閉包と有限位数により逆元も含む。像上で対を合流させる語 $y$ は $e\,s(y)\,e$ でも合流させる。逆に非全単射な局所作用は有限像の二点を合流させる。
+- $x_1x_2,x_2x_1$ は $e^2=e$ により同じ冪等作用、非可換性により相異なる。逆向きでは $d$ 個の等長ブロックの境界が共通なので $2^d$ は語の個数。$s$ の値が一致する二つの語を $w,w'$ とし、その作用の冪等指数を $m>0$ とすると、$w^m,(w')^m$ の最初の長さ $|w|=|w'|$ のブロックが異なるため、冪等化後も相異なる。二語はどちらも同じ対を固定するため、その対は冪等元の像にある。等長かつ可換なら連結積の先頭 $|w|$ 文字の比較だけで同じ語になる。
+- 帰還語の途中に出る頂点は出発点と相互到達可能。分岐の逆向きでは同じ SCC の各出辺の終点から始点へ帰還できる。合流可能性は対グラフで対角への到達可能性であり SCC 全体で一定。対角は前方不変なので、選ぶ分岐頂点を非対角とする。
+- DAG 帰着でリセットなしの帰還を排除する際、完了を避けた相異なる二状態のうち少なくとも一方はグラフ頂点（残る補助点は一つのトラップのみ）。完了に合流するには、リセット後からの経路は不可という前段が必要。対角への単純経路および各帰還単純経路の長さは対グラフ頂点数で有界。したがって対・ラベル・カウンタを保持するだけで失敗を NL で検証できる。
 
 #### (f) 長さ
 
-未着手。
+証明環境のみ：空白を除く 3,494 → 2,707 文字。英文 TeX 総計 106,210 文字に対する 29 頁比例で 0.954 → 0.739 頁（約 0.214 頁減）。命題・直後の LG 比較は変更しない。一時コピー上の実ビルドは、基準・No. 5 単独・No. 10 単独・両方採用がいずれも英文29頁。いずれも最終ログに警告・未定義参照・はみ出しなし。原稿への変更は未保存。
 
 #### (g) 波及
 
-未着手。
+LG との対比を述べる直後の段落はそのまま成立。付録 C の次数や学習定理への影響なし。日本語版は「最小階数」の段落を固定長ブロック・鳩の巣原理による説明に置換する。$d$ と $m$ は局所変数で、$m$ は現行の同じ箇所の指数を継承する。チェック対象の $\mathcal Q,x_1,x_2$ を維持する。$\mathsf S_0$ が不要になる。採用時は日英両版更新後に、`check_notation.py` の diagnostics の必須タプルからこの記号だけを外す。
 
 #### (h) 価値
 
-未着手。
+局所群を探さず、有限作用に対して異なる語が衝突することだけで逆向きが通る。SCC 分岐とラベルの違いの関係も、関係する対を分岐頂点に取り直すことで直接説明できる。
 
 #### (i) 計算による確認
 
-未着手。
+`p11-pe-diagnostics.py` は、1–3 状態の 1–3 文字の全遷移表と 4 状態の固定乱数標本を、生成半群の明示列挙と積オートマトンで照合する。また、5 頂点以下の上三角型・出次数 2 以下の DAG の全始点終点で候補3の帰着を検査する。20,926 表（失敗 15,380 表）、悪い冪等元のファイバー 72,728 件、DAG 16,377 組（到達 6,941 組）がすべて一致した。正しさの根拠は上の証明であり、有限検査は対角・平行辺・リセット等の数え落としに対する回帰検査。
 
 ### No. 6 §5.3: ブロックから語へ
 
@@ -1122,7 +1186,7 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -1141,3 +1205,5 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 - No. 3: 左右の切断をトークンの内外による二分へ統合。物理コードの交換を有限検査。
 
 - No. 4: 最長共通接頭辞と同じ完全タスクをまとめて除く帰納法。
+
+- No. 5: 等長帰還語の鳩の巣へ逆向きを圧縮。別案に3文字の困難性。
