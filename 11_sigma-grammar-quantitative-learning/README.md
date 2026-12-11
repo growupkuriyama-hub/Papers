@@ -2,12 +2,14 @@
 
 Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
-- **English (23 pages):** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping `word-learning-en.tex` and the `typing-*-en.tex` inputs beside it.
-- **日本語（21頁）:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
+- **English:** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping `word-learning-en.tex` and the `typing-*-en.tex` inputs beside it.
+- **日本語:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
 - **A.** Failure of commutativity at a bad idempotent forces exponential evidence with the original fixed alphabet.
 - **B.** For every finite semigroup, commutativity of the positive fibres at all bad idempotents exactly characterizes polynomial expanded evidence under the fixed word typing.
 
 The main upper bounds use the paper's word reconstruction and learner; only the companion-operator corollary uses results of arXiv:1409.6247v5. The lower bounds concern arbitrary operators with characteristic samples and TxtEx learners of the whole fixed class. Expanded total cost, cardinality and running time are separate.
+
+- [R1 response](research/referee-r1-2026-12-11/RESPONSE.md), [R2 response](research/referee-r2-2026-12-11/RESPONSE.md), and [notation audit follow-up](research/notation-collisions-2026-12-11/STATUS.md). Theorems 4.2 and 5.2 prove A and B, respectively.
 
 - [Result C and the former shortening theorem: full bilingual source and PDF archive](archive/pre-word-only-2026-12-11/). [Word-only revision and checks](research/word-only-2026-12-11/STATUS.md).
 
