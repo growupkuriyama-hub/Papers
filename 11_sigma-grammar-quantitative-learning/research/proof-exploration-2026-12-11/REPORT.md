@@ -244,39 +244,152 @@ type, so the resulting word represents their full distributions.
 
 #### (a) 現状の構造
 
-未着手。
+§5.2：一意ブロック、スライスの代入可能性、繰返し短縮の仮定、接尾辞除去用／スライス用の二重積、積の厚み。§5.3 の末段落で \(X_y\) を参照する。
 
 #### (b) 本質
 
-未着手。
+非整列末尾 \(y\) を積の局所的な入出力情報で保全し、積の各ラベルで短い正出力を保証すること。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+- **採用:** 接尾辞専用積をなくし、元の \(X\) の出口バッファまたは接尾辞読みの進行度で \(y\) を記憶する。
+- **不採用:** 有理変換での CFL の閉性だけを引用する。この閉性は個々の積ラベルの意味・厚みを与えない。
+- 必ず \(\mathsf{blk}(y)\) から出るとする案にも反例がある。 \(\Delta=3,\ u=\lambda,\ w=aaab,\ v=c\) では \(bc\) が削除接尾辞なので、\(b\) の直前に接尾辞モードに入る必要がある。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+§5.2 は最初の三段落（スライスの定義と繰返し短縮の適用）を保ち、\texttt{Suffix removal} 以下を次で置換する。
+
+~~~latex
+\paragraph{Block reader and product.}
+Use disjoint states \(\mathsf{pre}_i,\mathsf{blk}(b),\mathsf{suf}_j\),
+where \(i,j\) count consumed letters of \(u_0,v_0\) and
+\(|b|<\Delta\). Prefix and suffix states consume only the next
+literal letter and emit nothing. A block state appends the next
+input letter to its buffer, emitting the resulting block and
+clearing the buffer when its length reaches \(\Delta\).
+The only empty moves are from \(\mathsf{pre}_{|u_0|}\) to
+\(\mathsf{blk}(\lambda)\) and from \(\mathsf{blk}(\lambda)\) to
+\(\mathsf{suf}_0\); neither emits anything. The positive outputs
+from \(\mathsf{pre}_0\) to \(\mathsf{suf}_{|v_0|}\) on words of \(L\)
+are exactly the slice.
+
+For input \(w\) of length above \(4\Delta\), a run cannot start
+in suffix mode or end in prefix mode: either case consumes fewer
+than \(\Delta\) letters. At a prefix entry let \(x_{\rm head}\) be the
+unread prefix part, and at a block entry let \(b_{\rm in}\) be its
+buffer. At a suffix exit let \(x_{\rm tail}\) be the consumed suffix
+part, and at a block exit let \(b_{\rm out}\) be its buffer. Put
+\(\lambda\) in each inapplicable field. The run test is
+\[
+ w=x_{\rm head}x x_{\rm tail},\qquad x\in\Sigma^*b_{\rm out},
+ \qquad |b_{\rm in}|+|x|-|b_{\rm out}|\equiv0\pmod\Delta .
+\]
+Indeed the prescribed ends match the literal moves, and splitting
+\(b_{\rm in}x\) into whole blocks leaves exactly \(b_{\rm out}\).
+In a suffix exit this remainder is empty, so the empty move
+is available. Conversely all these conditions follow from a run.
+The bounded ends and \(|w|>4\Delta\) ensure a nonempty output.
+
+Use the positive binary form of the grammar. The product label
+\((X,\iota,\iota')\) denotes run outputs between the indicated states.
+Lift unit rules with the same state pair; lift \(X\to YZ\) to
+\((X,\iota,\iota')\to(Y,\iota,\iota'')(Z,\iota'',\iota')\)
+for every intermediate state. For a terminal rule take the output of
+each run on that letter, allowing empty moves before and after it.
+Induction proves the run semantics: split a run at the child
+boundary, assigning empty moves there to either child, and in the
+other direction concatenate the child runs. Use the whole-run
+endpoints at the initial labels. Give binary rules the unit
+alternatives obtained by omitting a nullable child, then discard
+empty rules and trim. This retains exactly the positive yields.
+The number of reader states depends only on the typing, so the
+product has a constant-factor size increase.
+
+\paragraph{Thickness of the product.}
+Let \(N\) and \(\bar\tau\ge1\) bound the input label count and
+ordinary thickness. A nonempty output witnessed on at most
+\(4\Delta\) input letters has length at most \(4\Delta\).
+On a longer witness mark \(m_0=4\Delta+1\) positions, including
+the whole head and \(b_{\rm out}x_{\rm tail}\).
+Minimize the input length and then the number of nodes for
+derivations of its label retaining the marks, the literal ends
+and the original length modulo \(\Delta\).
+
+The mark sets on a path are nested. A repeated triple of
+label, mark set and length residue would allow replacement of the
+upper subtree by the lower. This keeps the marks and the literal
+ends, and improves the minimum without changing the residue.
+Thus each path has at most \(N\Delta(m_0+1)\) nodes.
+At any depth at most \(m_0\) subtrees bear marks. If \(\Delta\)
+unmarked subtrees there have length greater than \(\bar\tau\),
+their prospective shortenings to ordinary shortest yields give
+\(\Delta\) positive savings. Two of the \(\Delta+1\) prefix sums
+agree modulo \(\Delta\). Applying the intervening replacements
+strictly shortens the input while preserving its ends and residue.
+Thus at most \(m_0+\Delta-1\) subtrees per depth exceed
+\(\bar\tau\). The maximal subtrees of length at most \(\bar\tau\)
+partition the input; each is the root or a child of an overlong
+subtree. This gives the bound
+\[
+ [1+2N\Delta(m_0+1)(m_0+\Delta-1)]\bar\tau .
+\]
+All marks remain, so the long-input state test still gives a
+nonempty output of at most this length. The bound covers the
+short-input case as well.
+~~~
+
+§5.3 の最後の段落を次に置換する（No. 6 とは対象範囲を分離）。
+
+~~~latex
+For a reaching occurrence \(uwv\), split \(w=w'y\) with
+\(|w'|\) divisible by \(\Delta\) and \(|y|<\Delta\). If \(w'\) is
+empty no shortening is needed. Otherwise let \(u_0\) be the
+prefix of \(u\) of length \(|u|\bmod\Delta\), and \(v_0\) the
+suffix of \(yv\) of length \(|yv|\bmod\Delta\).
+Enter the occurrence in \(\mathsf{blk}(\lambda)\). If
+\(|yv|\ge\Delta\), then \(v_0\) lies within \(v\), and the exit is
+\(\mathsf{blk}(y)\). If \(|yv|<\Delta\), then \(v_0=yv\):
+switch to suffix mode after \(w'\) and exit in
+\(\mathsf{suf}_{|y|}\). The empty move at the right boundary
+can be assigned to the occurrence when \(y=\lambda\).
+In both cases the output of the occurrence is exactly the
+block sequence of \(w'\). Its type is outside \(K\) since \(w\)
+has outside type.
+
+Replace this output by a short yield of the same type at the
+indicated product label. Lemma~\ref{lem:augment} keeps the
+result accepted in the same slice context. The restored right
+part spells \(yv\), either by processing \(v\) with the stored
+buffer \(y\) and restoring \(v_0\), or by restoring \(v_0=yv\).
+The restored left part spells \(u\). Thus the new output
+followed by \(y\) spells a short factor accepted in \((u,v)\)
+and of the same type as \(w\), giving the same distribution.
+~~~
 
 #### (e) 検証
 
-未着手。
+1. モードが戻らないため長い入力で除外する二種類の端は正確。出口バッファを文字列条件と合同の双方から特定する。接尾辞への遷移には終了バッファ空が必要で、式はこれを落とさない。
+2. 積ラベルの帰納で二分・単項・終端規則を全て処理。端に割り振った空遷移も終端規則への分配により再現可能。空出力ラベルの消去は正出力を変えない。
+3. 最短導出の縮約は印のある端を保存する。幅の短縮は同一深さの互いに素な領域で行い、正の節約量の和だけ短縮するので干渉しない。最後に端状態の条件を再適用する。
+4. \(|yv|\ge\Delta\) なら \(|yv|- (|yv|\bmod\Delta)\ge\Delta>|y|\)、ゆえに削除する \(v_0\) は全て \(v\) の側。そうでない場合は \(v_0=yv\) なので接尾辞側で \(y\) を読めばよい。
+5. 拡張積文法の短いリテラルに旧入力文法の導出があるとは仮定しない。必要なのはスライスで同じ外側から受理されることだけで、元の文字列の型と共有文脈に戻して分布同値を得る。
 
 #### (f) 長さ
 
-未着手。
+比較対象は §5.2 と §5.3 の復帰段落の合計。変更範囲は 7,579 → 4,526 非空白文字、同じ分母 106,210 文字で約 0.83 頁短縮。変更しない冒頭三段落を含めると約 2.52 → 1.69 頁。コンパイル未実施。
 
 #### (g) 波及
 
-未着手。
+付録 C: 正規化直後 \(N=O(\Gamma)\), \(\bar\tau=O(\Gamma^2)\)、積は一度なのでスライスの \(\Gamma_0=O(\Gamma^3)\)。No. 1 の \(d_s\) を維持する場合、外側と内部の高さ要因を各 \(O(\Gamma)\) 残して代表元 \(O(\Gamma^{3d_s+2})\)、証拠 \(O(\Gamma^{3d_s+4})\)。日本語版では接尾辞分割の削除と出口二分岐を同期。記号検査では削除した \(X_y,\Delta'\) のためだけの規則があれば外し、バッファ \(b\) を保持。
 
 #### (h) 価値
 
-未着手。
+積の個数と多項式の次数がともに減る。短縮前の積ラベルの導出と短縮後の文字列の受理を分けて示し、どこまで旧文法で生成する必要があるかも明確になる。
 
 #### (i) 計算による確認
 
-未着手。
+`check_slices.py` で二文字字母・ブロック長 1–4、合計長 8 以下の 39,906 個の $u,w,v$ 分解（ブロック出口 22,364、接尾辞出口 17,542）を全列挙し、各二種の置換の出力と復元が一致。別に固定シードの入力に対し長入力の状態対 164,512 件で、実際の非決定的 run と端の受理テストが一致。厚みは有限検査でなく上記証明に依る。
 
 ### No. 3 Theorem 4.2: 固定アルファベットの下界
 
@@ -630,10 +743,12 @@ type, so the resulting word represents their full distributions.
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 2、No. 6、No. 7、No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 6、No. 7、No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
 - 初回: 基準と11件の調査枠を登録。
 
 - No. 1: 正の指数に限定した全分布周期と、尺度・交換の圧縮案。有限検査通過。
+
+- No. 2: 出口状態に末尾を保持して文法積を一段に削減。次数を 3d_s+4 に改善。
