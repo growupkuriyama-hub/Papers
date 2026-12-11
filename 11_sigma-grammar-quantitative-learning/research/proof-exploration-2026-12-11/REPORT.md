@@ -597,39 +597,113 @@ The bounded number of paths therefore gives the length bound
 
 #### (a) 現状の構造
 
-未着手。
+補題 `lem:augment` で外側の代表元を長さ `τ₀` 以下のリテラルとして追加し、補題 `lem:contract` で最短の同型導出の高さを制御する。長い部分木はすべて型が最小イデアル `K` 内にある。元の証明は横に並ぶ長い部分木を交互に固定し、各隙間の Rees 群座標への寄与を定義し、旧・新の接頭積の比で連続する短縮箇所を選ぶ。
 
 #### (b) 本質
 
-未着手。
+必要なのは「各隙間の寄与の独立性」を逐一区立てすることではなく、旧・新の二つの接頭積が同じ行と列にあるとき、その差を表す**一つの左作用**が、どんな右側の語を付けても可換すること。最初の固定部分木が共通の行を与え、各切断点直前の固定部分木が旧・新に共通の列を与える。置換それ自体が型を保存する必要はない。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **Rees 行上の左群作用を使い、接頭積そのものを比較する（採用）**。座標差をある元による左乗法として実現すれば、結合律で任意の右側の語との可換性が一度で出る。各隙間に右単位元を入れて座標を計算する必要はない。
+2. **Rees 座標を一切使わず、Green の左右イデアルで書く**。有限最小イデアルの各元が極小右イデアルに属することは、極小右イデアルの任意の左移動が極小であり、それらの和集合が両側イデアルであることから従う。左も対称。共通の右イデアルと一つの極小左イデアルの交叉内の冪等元を \(k\) とすると、交叉は群 \(k\mathsf Sk\) である。同行同列の \(x,y\) に \(xp=k,y=qx\) を取れば、\(\upsilon=yp=qk\) がその群に属し \(\upsilon x=y\)。一意性は右から \(p\) を掛ければ従う。この案も成立するが、現稿が既に Rees 表現を使うため、独立した一般化が必要にならない限り記法を追加するコストが勝る。
+3. **固定部分木を挟まず、任意の隣接する箇所を同じ接頭積比較で扱う**。この推論は不可。たとえば自明群の \(2\times2\) 矩形帯では群座標差は常に自明だが、最後の変更が列を変えれば積全体が変わる。これはアンカーなしの座標比較への反例で、別手法による幅の改善を否定しない。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+命題・ラベルはそのまま。直前の導入段落を含めた差し替え案：
+
+```latex
+We now shorten yields whose types lie in the minimal ideal, using
+short representatives for the outside types. The key is that left
+translation of a group coordinate commutes with every right extension.
+
+\begin{proposition}[Reduction to the outside types]\label{prop:minimum-reduction}
+Fix an onto finite typing and a reduced binary positive word grammar
+for a substitutable language. Suppose every realized type outside
+the minimal ideal has a distribution representative of polynomial
+length at the corresponding label. Then all realized types have
+polynomial-length representatives. No rectangularity hypothesis is
+required.
+\end{proposition}
+\begin{proof}
+Write \(K=I\times H\times J\) in completely simple Rees form
+\cite{Rees1940}. Let \(\upsilon\cdot(i,h,\xi)=(i,\upsilon h,\xi)\) for \(\upsilon\in H\).
+On row \(i\) this action is left multiplication by
+\((i,\upsilon P_{\xi_0 i}^{-1},\xi_0)\) for any \(\xi_0\in J\).
+In particular, for \(x\in K\) and \(p\in\mathsf S^\sharp\),
+\[
+ (\upsilon\cdot x)p=\upsilon\cdot(xp).
+\]
+Indeed, right multiplication preserves the row: an idempotent in
+that row is a left identity for \(x\), hence also for \(xp\),
+and the Rees product shows that it can fix only its own row.
+Dually, left multiplication preserves the column.
+Two elements of the same row and column differ by a unique such
+translation, since their group coordinates determine \(\upsilon\).
+
+Insert the outside representatives as literal alternatives, and
+let \(\tau_0\) bound their lengths and the ordinary shortest yields.
+Fix a shortest yield of a prescribed type in \(K\) at a label in
+the augmented grammar, minimizing nodes among ties. By
+Lemma~\ref{lem:contract}, its height in label nodes is at most
+\(N|\mathsf S|\) for \(N\) labels. Subtrees with yields longer than
+\(\tau_0\) have types in \(K\), since otherwise a literal alternative
+would shorten the yield without changing its type.
+
+Suppose \(2|H|+1\) such subtrees are pairwise incomparable.
+Keep the odd-positioned ones in left-to-right order unchanged.
+In each gap between successive kept subtrees, replace the one
+even-positioned subtree by an ordinary shortest yield. Number the
+kept subtrees from \(0\) to \(|H|\). From the start of the first kept
+yield to the end of kept yield \(m\), denote the old and new product
+by \(k_m\) and \(k'_m\). Both have the row of the first kept
+subtree and the column of kept subtree \(m\). Write
+\(k'_m=\upsilon_m\cdot k_m\).
+There are indices \(i<j\) with \(\upsilon_i=\upsilon_j\). If \(q\) is the type
+of the new intervening segment, then
+\[
+ \upsilon_i\cdot(k_iq)=(\upsilon_i\cdot k_i)q=k'_j=\upsilon_i\cdot k_j.
+\]
+Thus \(k_iq=k_j\). Shortening just the subtrees between these
+two cuts therefore preserves the type of the full yield and
+strictly decreases its length, a contradiction.
+
+There are at most \(2|H|\) long subtrees at each depth. If the root
+is long, the long nodes form a rooted subtree with at most
+\(2|H|N|\mathsf S|\) nodes. A long node is not a literal leaf and
+has at most two short children. These children account for the
+entire yield, so its length is at most
+\(4|H|N|\mathsf S|\tau_0\); a short root already has length at most
+\(\tau_0\). Lemma~\ref{lem:augment} identifies this yield with a
+distribution representative at the original label.
+\end{proof}
+```
 
 #### (e) 検証
 
-未着手。
+- 左作用の式は、Rees 積の先頭の群座標が \(\upsilon P_{\xi_0 i}^{-1}P_{\xi_0 i}h=\upsilon h\) になることから得られる。添字 \(\xi_0\) は共通行のどの列でもよい。\(p=\mathbf 1_\sharp\) の場合も作用式は成り立つ。
+- 行を保存するので、右延長前後で**同じ左乗法元**が同じ左作用を実現し、作用式は結合律そのもの。非可換群を仮定してよく、因子の順序を交換していない。
+- 旧・新の接頭積は、同じ \(K\) 型の先頭・末尾アンカーを含む。列の一致は両者の各切断点での一致であり、異なる切断点で列が同じである必要はない。行・列が一致すると群座標から \(\upsilon_m\) が一意に取れる。
+- \(|H|+1\) 比較に鳩の巣を使う。新旧切断点の間の \(q\) は新語を順に積んだもの。表示式の左作用は逆作用 \(\upsilon_i^{-1}\) を持つので消せる。上の等式に旧接尾部と旧外部を掛ければ完全な型が保存される。
+- 最短導出で選んだ部分木は互いに素で、各短縮が厳密。長い子の親も長いため、短い境界子で語全体を重複なく覆える。リテラルの長さは \(\tau_0\) 以下、分岐数は高々二。空規則のない陽性文法なのでノード型に新しい単位元を数えない。
+- 追加リテラルを元の同型・同分布の語に戻す補題により、結論は元の文法での「同型・同分布」であって単なる短い型の証人ではない。
 
 #### (f) 長さ
 
-未着手。
+共通の小節見出しを除く導入・命題・証明で、空白を除く TeX 文字数 3,444 → 2,811（18.4% 短縮）。入力展開後の英文全体 106,210 字を29頁として 0.94 → 0.77 頁の換算。実コンパイルなし。
 
 #### (g) 波及
 
-未着手。
+付録 C の寄与は従来どおり解析木の高さ由来の \(O(N)\) 一因子だけ。最終次数は変わらない。採用時には日本語版の Rees 計算を左作用に置き換え、節ごとの記号監査で 列添字などを使う箇所は新式を確認する。元のラベルは維持。
 
 #### (h) 価値
 
-未着手。
+最小イデアルでの短縮の理由を、サンドイッチ行列の逐次計算でなく、変更に対する二つの接頭積の差が右延長と可換することとして示せる。有限群上の「安全に区間を交換する」原理が独立して見える。No. 1 の Claim 3 は、両側の固定アンカーがすべて同じ冪等型で、旧寄与がすべて群の単位元の場合に対応する。
 
 #### (i) 計算による確認
 
-未着手。
+`p11-pe-7-check.py`。非自明なサンドイッチ行列 \(P=\left(\begin{smallmatrix}1&1\\1&(012)\end{smallmatrix}\right)\) を持つ \(2\times2\) の \(S_3\)-Rees 半群に単位元を付加。結合律15,625件・左作用式3,600件を全数検査し、各6箇所の短縮を含む5,000件の固定種の例で置換後も積が保存されることを確認した。共通の最終アンカーなしで列が変わる反例も検査した。いずれも有限検査であり、文法定理の証明は(d)による。
 
 ### No. 8 Proposition 3.4: テキスト学習者
 
@@ -793,7 +867,7 @@ The bounded number of paths therefore gives the length bound
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 7、No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 11、No. 3、No. 4、No. 5、No. 10、No. 9、No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -804,3 +878,5 @@ The bounded number of paths therefore gives the length bound
 - No. 2: 出口状態に末尾を保持して文法積を一段に削減。次数を 3d_s+4 に改善。
 
 - No. 6: 接頭型の最終出現へ飛ぶ貪欲分割を証明。因子化森を不要にし、片数を 2|S|+1 に削減。
+
+- No. 7: 非可換な最小イデアルの区間交換を、右延長と可換する左作用で短く証明。
