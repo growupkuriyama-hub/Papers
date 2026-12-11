@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 /-! Uniformity across all literal fringes and all exterior contexts.
 Every cost is a polynomial of the raw label count and ordinary
-thickness with the observer, alphabet, block width and depth fixed. -/
+thickness with the observer, alphabet and block width fixed. -/
 
 namespace P11.FixedTyping.AlignedBlocks
 
@@ -23,10 +23,10 @@ def splitLabelCap (alphabet D N : ℕ) : ℕ :=
 def splitThickness (D N T : ℕ) : ℕ :=
   max (sliceBound 1 D N T) (max T D)
 
-def rawSliceCost (alphabet states r D N T depth : ℕ) : ℕ :=
+def rawSliceCost (alphabet states r D N T : ℕ) : ℕ :=
   let n := splitLabelCap alphabet D N * sliceStateCap alphabet D ^ 2
   let t := sliceBound D D (splitLabelCap alphabet D N) (splitThickness D N T)
-  outsideBound depth n (states+1) (manySentinelCost states r (states+1) n t)
+  outsideBound (outsideRunCoverBound (states+1) r) n (states+1) (manySentinelCost states r (states+1) n t)
 
 private theorem slice_mono (D E : ℕ) {n n' t t' : ℕ} (hn : n≤n') (ht : t≤t') :
     sliceBound D E n t ≤ sliceBound D E n' t' := by
@@ -53,8 +53,8 @@ private theorem sentinel_cost_mono (states r q : ℕ) {n n' t t' : ℕ}
   apply Nat.add_le_add (Nat.mul_le_mul_left _ hp)
   exact Finset.sum_le_sum (fun B _ => rep_cost_mono B hp hu ht hn (Nat.mul_le_mul hn ht))
 
-private theorem outside_cost_mono (depth types : ℕ) {n n' p p' : ℕ} (hn : n≤n')
-    (hp : p≤p') : outsideBound depth n types p ≤ outsideBound depth n' types p' := by
+private theorem outside_cost_mono (pieces types : ℕ) {n n' p p' : ℕ} (hn : n≤n')
+    (hp : p≤p') : outsideBound pieces n types p ≤ outsideBound pieces n' types p' := by
   unfold outsideBound
   gcongr
 
@@ -74,17 +74,15 @@ private theorem split_label_card {D : ℕ} {rem : List A} (hr : rem.length < D)
   have haux : rem.length+1≤D := by omega
   gcongr
 
-theorem slice_rep_bound_of_forests
+theorem slice_rep_bound
     (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
     (sub : PositiveWordSubst G.lang s) (K : MinimalIdeal S)
     (hF : ∀ f, f*f=f → f ∉ K.carrier → CommFibre s f)
     {D T r : ℕ} (hD : 0<D) (hr : 0<r)
     (hpower : ∀ x : S, (↑x : WithOne S)^r*(↑x : WithOne S)^r=(↑x : WithOne S)^r)
     (hnames : ∀ e, e*e=e → ∃ a : Block A D, sliceTyping s hD (letter a)=e)
-    (hT : 1≤T) (hshort : HasShort G T)
-    (depth : ℕ) (forest : ∀ w : List (Block A D), w≠[] →
-      ForestPrefix (extendTyping (sliceTyping s hD)) depth w) :
-    SliceRepBound G s K hD (rawSliceCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T depth) := by
+    (hT : 1≤T) (hshort : HasShort G T) :
+    SliceRepBound G s K hD (rawSliceCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T) := by
   intro pre tail rem hpre htail hrem
   dsimp only
   intro X p hout
@@ -112,7 +110,7 @@ theorem slice_rep_bound_of_forests
   have hsub' : PositiveWordSubst G'.lang s := SuffixAugment.language_eq G rem ▸ sub
   have short' : HasShort G' T' := SuffixAugment.hasShort hrem hT hshort
   obtain ⟨w,hw,he,hl,hd⟩ := aligned_outside_representative s onto hsub' K hF hD
-    (le_refl D) hr hpower hnames hT' short' pre tail hpre htail depth forest X p hout
+    (le_refl D) hr hpower hnames hT' short' pre tail hpre htail X p hout
   refine ⟨w,hw,he,hl.trans ?_,hd⟩
   have hThickness : sliceBound D D (Fintype.card N') T'≤t :=
     slice_mono D D hN' le_rfl
@@ -122,12 +120,12 @@ theorem slice_rep_bound_of_forests
     rw [Nat.card_eq_fintype_card]
     exact Fintype.card_option
   rw [hS,hOS]
-  exact outside_cost_mono depth _ hN (sentinel_cost_mono _ _ _ hN hThickness)
+  exact outside_cost_mono _ _ hN (sentinel_cost_mono _ _ _ hN hThickness)
 
 /-- The main proof's outside-type representative step on the
-positive binary interface. Forest existence remains a premise;
-no local presentation or finite test replaces that theorem. -/
-theorem raw_outside_representative_of_forests
+positive binary interface, with the piece bound constructed
+uniformly in the finite observer. -/
+theorem raw_outside_representative
     (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
     (sub : PositiveWordSubst G.lang s) (K : MinimalIdeal S)
     (hF : ∀ f, f*f=f → f ∉ K.carrier → CommFibre s f)
@@ -135,15 +133,13 @@ theorem raw_outside_representative_of_forests
     (hpower : ∀ x : S, (↑x : WithOne S)^r*(↑x : WithOne S)^r=(↑x : WithOne S)^r)
     (hnames : ∀ e, e*e=e → ∃ a : Block A D, sliceTyping s hD (letter a)=e)
     (hT : 1≤T) (hshort : HasShort G T)
-    (depth : ℕ) (forest : ∀ w : List (Block A D), w≠[] →
-      ForestPrefix (extendTyping (sliceTyping s hD)) depth w)
     {X Y : N} (c : ParseContext G X Y) (hY : Y ∈ G.initial) (p : G.Parse X)
     (hout : ¬liftedIdeal K (extendTyping s (ofList p.yield))) :
     ∃ w : List A, w ≠ [] ∧ extendTyping s (ofList w)=extendTyping s (ofList p.yield) ∧
-      w.length ≤ D*rawSliceCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T depth+D ∧
+      w.length ≤ D*rawSliceCost (Fintype.card A) (Fintype.card S) r D (Fintype.card N) T+D ∧
       WordDist G.lang (ofList p.yield) (ofList w) :=
   raw_outside_of_slice_bound s K hD
-    (slice_rep_bound_of_forests s onto sub K hF hD hr hpower hnames hT hshort depth forest)
+    (slice_rep_bound s onto sub K hF hD hr hpower hnames hT hshort)
     sub c hY p hout
 
 end P11.FixedTyping.AlignedBlocks

@@ -1,11 +1,12 @@
 import P11.AlignedOutsideGuards
 import P11.CFGOutsideYieldBound
+import P11.OutsideRunCover
 import P11.CFGReachableTrim
 import P11.CFGSliceThickness
 
 /-! Assemble the outside-ideal representative bound in a real
-aligned block slice. The only forest input is a uniform bounded
-prefix certificate, as furnished by the paper's cited theorem. -/
+aligned block slice. Bounded pieces come directly from pure
+idempotent fibres and the finite-colour interval argument. -/
 
 namespace P11.FixedTyping.AlignedBlocks
 
@@ -22,9 +23,7 @@ theorem aligned_outside_representative
     (hpower : ∀ x : S, (↑x : WithOne S)^r*(↑x : WithOne S)^r=(↑x : WithOne S)^r)
     (hnames : ∀ e, e*e=e → ∃ a : Block A D, sliceTyping s hD (letter a)=e)
     (hT : 1≤T) (hshort : HasShort G T)
-    (pre tail : List A) (hp : pre.length<E) (ht : tail.length<E)
-    (depth : ℕ) (forest : ∀ w : List (Block A D), w≠[] →
-      ForestPrefix (extendTyping (sliceTyping s hD)) depth w) :
+    (pre tail : List A) (hp : pre.length<E) (ht : tail.length<E) :
     let H := trimReach (sliceGrammar G D pre tail)
     let N₁ := Nat.card (LiveLabel (sliceGrammar G D pre tail))
     let T₁ := sliceBound D E (Fintype.card N) T
@@ -32,7 +31,7 @@ theorem aligned_outside_representative
     let blk := extendTyping (sliceTyping s hD)
     ∀ X (p : H.Parse X), ¬liftedIdeal K (blk (ofList p.yield)) →
       ∃ w : List (Block A D), w≠[] ∧ blk (ofList w)=blk (ofList p.yield) ∧
-        w.length≤outsideBound depth N₁ (Nat.card (WithOne S)) P ∧
+        w.length≤outsideBound (outsideRunCoverBound (Nat.card (WithOne S)) r) N₁ (Nat.card (WithOne S)) P ∧
         WordDist (sliceGrammar G D pre tail).lang (ofList p.yield) (ofList w) := by
   classical
   let Δ := sliceGrammar G D pre tail
@@ -61,16 +60,27 @@ theorem aligned_outside_representative
   dsimp only
   intro X p hOut
   obtain ⟨Y,hY,⟨c⟩⟩ := trimReach_reachable X ⟨p⟩
-  obtain ⟨w,hw,he,hl,hd⟩ := outside_word_representative tab (liftedIdeal_mul K)
-    (pureFibre_of_aligned hD s K hF hnames) (wordSubst_extendTyping hSub)
+  have hPow (a : Block A D) :
+      IsIdempotentElem ((wordValue (extendTyping blk) [a])^r) := by
+    change IsIdempotentElem ((extendTyping blk (of a))^r)
+    have he : extendTyping blk (of a) = (blk (letter a) : WithOne S) :=
+      extendTyping_pos blk (letter a)
+    rw [he]
+    exact hpower (blk (letter a))
+  let pieces := outsideRunCoverBound (Fintype.card (WithOne S)) r
+  have hCover (w : List (Block A D)) (hout : ¬liftedIdeal K (wordValue (extendTyping blk) w)) :
+      Nonempty (PieceCover (OutsideLetter hD s K) w pieces) :=
+    outside_pieceCover_of_pureFibre (extendTyping blk) (liftedIdeal_mul K)
+      (pureFibre_of_aligned hD s K hF hnames) hr hPow w hout
+  obtain ⟨w,hw,he,hl,hd⟩ := outside_word_representative tab (wordSubst_extendTyping hSub)
     (by
       intro a ha
       have h : extendTyping blk (of a)=(blk (letter a) : WithOne S) :=
         extendTyping_pos blk (letter a)
       rw [h,← WithOne.coe_mul,(hg a ha).1])
-    depth forest p hOut c hY
+    pieces hCover p hOut c hY
   refine ⟨w,hw,he,?_,?_⟩
-  · simpa only [Nat.card_eq_fintype_card] using hl
+  · simpa only [Nat.card_eq_fintype_card,pieces] using hl
   · have h := trimReach_lang Δ
     change WordDist Δ.lang (ofList p.yield) (ofList w)
     rwa [← h]

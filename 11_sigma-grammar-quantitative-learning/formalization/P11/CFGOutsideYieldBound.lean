@@ -1,8 +1,7 @@
 import P11.FactorPieceIntervals
 
-/-! Bounded outside-type yields in the extended slice grammar.
-The factorization forest itself is supplied with a uniform height
-bound, and the proof derives the full quantitative consequence. -/
+/-! Bounded outside-type yields in the extended slice grammar from
+any uniform bound on the number of singleton and pure pieces. -/
 
 namespace P11.FixedTyping.BinaryCFG.LiteralExtension
 
@@ -67,40 +66,39 @@ theorem best_length_of_pieceCover (tab : PureTable G s eligible C)
   exact hb'.trans (Nat.mul_le_mul_right _ (Nat.add_le_add_left
     (Nat.mul_le_mul (Nat.mul_le_mul_left 2 hcut) (hb.height_le s)) 1))
 
-def outsideBound (depth labels types pureCost : ℕ) : ℕ :=
-  (1+2*2^depth*(labels*types))*max 1 pureCost
+def outsideBound (pieces labels types pureCost : ℕ) : ℕ :=
+  (1+2*pieces*(labels*types))*max 1 pureCost
 
-/-- Given bounded factorization prefixes, every outside-ideal type
-realized at a label has a short same-type yield in the conservative
-literal extension. The uniform forest existence premise remains
-separate. -/
-theorem exists_short_outside (tab : PureTable G s eligible C) {J : M → Prop} (hJ : IdealPred J)
-    (hF : PureFibre s J eligible)
+/-- A bounded cover for each outside word suffices for all shortest
+outside-type yields in the conservative literal extension. -/
+theorem exists_short_outside (tab : PureTable G s eligible C) {J : M → Prop}
     (hid : ∀ a, eligible a → s (FreeMonoid.of a)*s (FreeMonoid.of a)=s (FreeMonoid.of a))
-    (depth : ℕ) (forest : ∀ w : List A, w≠[] → ForestPrefix s depth w)
+    (pieces : ℕ) (cover : ∀ w : List A, ¬J (wordValue s w) →
+      Nonempty (PieceCover eligible w pieces))
     (p : G.Parse X) (hp : ¬J (s (ofList p.yield))) :
     ∃ q : Deriv G tab.rules X, q.eval s=s (ofList p.yield) ∧
-      q.yield.length≤outsideBound depth (Fintype.card N) (Fintype.card M) C := by
+      q.yield.length≤outsideBound pieces (Fintype.card N) (Fintype.card M) C := by
   obtain ⟨q,hq,hbest⟩ := (Deriv.lift (R:=tab.rules) p).exists_best s
   simp only [Deriv.eval,Deriv.lift_yield] at hq
   have hq' : ¬J (wordValue s q.yield) := by
     change ¬J (s (ofList q.yield))
     rwa [hq]
-  obtain ⟨cov⟩ := forest_piece_cover s hJ hF (forest _ q.yield_ne_nil) hq'
+  obtain ⟨cov⟩ := cover _ hq'
   exact ⟨q,hq,best_length_of_pieceCover tab hid q hbest cov⟩
 
 /-- Type equality alone does not imply distribution equivalence.
 Reachability and typed substitutability supply the common context
 after an actual restoration to the old grammar. -/
 theorem outside_word_representative (tab : PureTable G s eligible C) {J : M → Prop}
-    (hJ : IdealPred J) (hF : PureFibre s J eligible) (hs : WordSubst G.lang s)
+    (hs : WordSubst G.lang s)
     (hid : ∀ a, eligible a → s (FreeMonoid.of a)*s (FreeMonoid.of a)=s (FreeMonoid.of a))
-    (depth : ℕ) (forest : ∀ w : List A, w≠[] → ForestPrefix s depth w)
+    (pieces : ℕ) (cover : ∀ w : List A, ¬J (wordValue s w) →
+      Nonempty (PieceCover eligible w pieces))
     (p : G.Parse X) (hp : ¬J (s (ofList p.yield))) (ct : ParseContext G X Y) (hY : Y ∈ G.initial) :
     ∃ w : List A, w≠[] ∧ s (ofList w)=s (ofList p.yield) ∧
-      w.length≤outsideBound depth (Fintype.card N) (Fintype.card M) C ∧
+      w.length≤outsideBound pieces (Fintype.card N) (Fintype.card M) C ∧
       WordDist G.lang (ofList p.yield) (ofList w) := by
-  obtain ⟨q,he,hl⟩ := exists_short_outside tab hJ hF hid depth forest p hp
+  obtain ⟨q,he,hl⟩ := exists_short_outside tab hid pieces cover p hp
   obtain ⟨r,hd,ht,_⟩ := q.restore s tab.safe
   have htype : s (ofList p.yield)=s (ofList r.yield) := he.symm.trans ht.symm
   have hdist := hs htype ⟨ofList ct.prefixWord,ofList ct.suffixWord,
