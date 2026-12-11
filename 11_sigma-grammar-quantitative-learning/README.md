@@ -6,10 +6,12 @@ Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 - **日本語:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
 - **A.** Failure of commutativity at a bad idempotent forces exponential evidence with the original fixed alphabet.
 - **B.** For every finite semigroup, commutativity of the positive fibres at all bad idempotents exactly characterizes polynomial expanded evidence under the fixed word typing.
+- **C.** The criterion is decidable before learning (polynomial time from a multiplication table; O(|Q|²|Σ|) from automaton letter transitions). At the semigroup level, every onto typing into S has polynomial evidence iff S ∈ LG (Corollary 6.1).
 
 The main upper bounds use the paper's word reconstruction and learner; only the companion-operator corollary uses results of arXiv:1409.6247v5. The lower bounds concern arbitrary operators with characteristic samples and TxtEx learners of the whole fixed class. Expanded total cost, cardinality and running time are separate.
 
-- [R1 response](research/referee-r1-2026-12-11/RESPONSE.md), [R2 response](research/referee-r2-2026-12-11/RESPONSE.md), and [notation audit follow-up](research/notation-collisions-2026-12-11/STATUS.md). Theorems 4.2 and 5.2 prove A and B, respectively.
+- [Significance revision: Result C, semigroup-level corollary, why earlier bounds were polynomial](research/significance-2026-12-11/STATUS.md); [its predecessor](archive/pre-significance-2026-12-11/).
+- [R1 response](research/referee-r1-2026-12-11/RESPONSE.md), [R2 response](research/referee-r2-2026-12-11/RESPONSE.md), and [notation audit follow-up](research/notation-collisions-2026-12-11/STATUS.md). Theorems 4.2 and 5.2 prove A and B, respectively; Section 6 proves C.
 
 - [Result C and the former shortening theorem: full bilingual source and PDF archive](archive/pre-word-only-2026-12-11/). [Word-only revision and checks](research/word-only-2026-12-11/STATUS.md).
 
