@@ -1,6 +1,13 @@
 # PROGRESS
 
-## Current TCS manuscript · 2026-12-11 (TCS #1 dependency confined to Corollary 7.5)
+## Current TCS manuscript · 2026-12-11 (plain-first abstract and introduction)
+
+- Abstract reordered: question, then the \(s_1\)/\(s_2\) contrast, then the criterion in plain words ("for every type that repeats to itself and around which some change cannot be undone, all words of that type are powers of a single word"), then the semigroup statement. Result C in one sentence; the proof-technique sentence removed.
+- Semigroup notions stated first in plain words, then named, as in TCS #1: typing (§1.2), kernel, syntactic morphism, \(U_1\) as the two-element semilattice that loses information for good (§1.3), fresh identity (§1.4), idempotent / bad idempotent / local monoid / local group / positive fibre and (F) as "powers of a single word" (§1.5), minimal ideal, Rees matrix form, rectangular group, group framed by the sentinel, Simon's factorization forests (§1.5 proof ideas), transformation semigroups (§1.6).
+- "Reading the theorem" opens with a rule of thumb and a four-row table (parity, first/last letter, \(s_1\), \(s_2\)).
+- Local builds: English 34, Japanese 32 pages (+1 each), no warnings. No theorem, label, citation or display changed. Japanese synchronized; `check_alignment.py` re-pinned and PASS. [Predecessor commit](archive/pre-plain-first-2026-12-11/). Not submitted.
+
+## Historical TCS manuscript · 2026-12-11 (TCS #1 dependency confined to Corollary 7.5)
 
 - Main Theorem B no longer mentions Corollary 7.5; the statements of the main theorems do not refer to TCS #1.
 - §1.5 "Relation to the companion paper": the doubling family and the one-word comparison come from TCS #1 and are restated and proved here; Corollary 7.5 is the only result that uses results of TCS #1, and the main theorems do not depend on that paper.

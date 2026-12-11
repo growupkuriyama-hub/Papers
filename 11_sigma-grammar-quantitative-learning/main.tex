@@ -42,26 +42,28 @@ Local Groups and Commutative Fibres}
 
 \begin{abstract}
 Distributional learners of context-free languages generalize by
-substituting expressions that share a context. Restricting such
-substitutions to expressions of the same type under a fixed morphism
-into a finite semigroup (a \emph{finite typing}, which plays the role
-of prior knowledge such as agreement features) makes larger classes
-learnable from positive data. We ask when this costs exponentially
-large evidence: when the total length of the sentences in
+substituting expressions that share a context. A \emph{finite typing}
+restricts such substitutions to expressions of the same type: every
+nonempty word receives one of finitely many types, and the type of a
+concatenation depends only on the types of its parts (formally, a
+morphism onto a finite semigroup). Typings play the role of prior
+knowledge such as agreement features and make larger classes learnable
+from positive data. We ask when they cost exponentially large
+evidence, that is, when the total length of the sentences in
 characteristic samples and locking sequences cannot be bounded by a
-polynomial in the grammar size and its ordinary thickness. For every
-fixed word typing we give an exact answer. Evidence is polynomial if
-and only if, at every idempotent \(e\) whose local monoid \(e\mathsf Se\) is
-not a group, all words of type \(e\) commute. The cost therefore
-depends not only on the semigroup but on how the alphabet is mapped
-into it: a typing that records only whether a word contains a marker
-is cheap with one unmarked letter and exponential with two. The lower
-bounds hold against every set-driven operator with characteristic
-samples and every TxtEx learner of the class. For simple context-free
-tree grammars, polynomial evidence that survives adding terminals
-naming existing operations holds exactly for local-group observers.
-The upper bound shortens periodic distribution representatives using
-the minimal ideal and Simon's factorization forests.
+polynomial in the grammar size and its ordinary thickness. A typing
+that records only whether a word contains a marker is cheap when one
+letter is unmarked and exponential when two are. For every fixed word
+typing we give an exact answer: evidence is polynomial if and only if,
+for every type that repeats to itself and around which some change
+cannot be undone, all words of that type are powers of a single word.
+In semigroup terms, at every idempotent \(e\) whose local monoid
+\(e\mathsf Se\) is not a group, the words of type \(e\) commute. The
+lower bounds hold against every set-driven operator with
+characteristic samples and every TxtEx learner of the class. For
+simple context-free tree grammars, polynomial evidence that survives
+adding synonyms of existing operations holds exactly when no such type
+exists, that is, for local-group observers.
 \end{abstract}
 \noindent\textbf{Keywords:}
 Grammatical inference; substitutability; characteristic samples;
@@ -115,18 +117,21 @@ exactly the overgeneralization that agreement forbids.
 \subsection{Typing the comparisons}
 
 The remedy is to compare only expressions that agree in some finite
-respect fixed in advance. A \emph{typing} is a morphism
+respect fixed in advance. A \emph{typing} assigns to every nonempty
+word one of finitely many types, so that the type of a concatenation
+depends only on the types of its parts. Formally it is a morphism
 \(s:\Sigma^+\to \mathsf S\) onto a finite semigroup; equivalently,
 \(s(u)\) is the transformation by which a fixed finite automaton reads
 \(u\). A language is \emph{\(\sim_s\)-substitutable}, where \(\sim_s\)
-is the kernel of \(s\), if nonempty words of the same type that share
+relates words of the same type (the kernel of \(s\)), if nonempty words of the same type that share
 one context share all contexts \cite{KuriyamaTCS1}. A typing that
 records grammatical number separates \emph{dog} from \emph{dogs} but
 can still identify \emph{dog} with \emph{cat}; it plays the role of
 finite prior knowledge of morphosyntactic features. The trivial typing
 gives Clark and Eyraud's condition, typings by windows of first and
 last letters capture the locality behind Yoshinaka's, and every
-regular language is substitutable for its own syntactic morphism. A
+regular language is substitutable for the typing that records how a
+word acts in all contexts of the language (its syntactic morphism). A
 typing is thus an explicit, adjustable bias between no prior knowledge
 and complete knowledge of a regular language. The learner does not
 discover it: \(s\) is fixed for the whole class, not chosen for each
@@ -157,8 +162,11 @@ Evidence must in general exhibit some yield of every nonterminal, and
 with the trivial typing it is polynomial in \(\|G\|\) and \(\tau_G\)
 (Theorem~\ref{thm:charsample}). We ask whether this survives a typing.
 
-The simplest typing into a semigroup that is not a group records the
-presence of a marker. Let \(s_1:\{a,c\}^+\to U_1=\{1,\zeta\}\) record
+Counting markers modulo \(m\) never loses information for good: adding
+markers can reach any count again. The simplest typing that does lose
+information records the presence of a marker, which no extension of a
+word removes; its semigroup \(U_1=\{1,\zeta\}\), the two-element
+semilattice, is not a group. Let \(s_1:\{a,c\}^+\to U_1\) record
 only whether a word contains \(c\) (type \(\zeta\)) or not
 (type \(1\)), and call the letters of type \(1\) \emph{neutral}. Think
 of \(c\) as a negation marker: whether a phrase contains a negation is
@@ -224,9 +232,10 @@ observer} is a deterministic bottom-up finite tree automaton: every
 tree receives a value in a finite set \(A\), each leaf having a value
 and each symbol acting by an operation on \(A\). The typing \(s_1\)
 becomes the observer with values \(\mathbf{1}_{\sharp},1,\zeta\). The
-leaf has value \(\mathbf{1}_{\sharp}\), a fresh identity adjoined as
-the type of the empty word as in \cite{KuriyamaTCS1}, even though
-\(U_1\) already has the identity \(1\); the letter \(c\) sends every
+leaf has value \(\mathbf{1}_{\sharp}\), a new type for the empty word
+that leaves every type unchanged (a fresh identity, adjoined as in
+\cite{KuriyamaTCS1} even though \(U_1\) already has the identity
+\(1\)); the letter \(c\) sends every
 value to \(\zeta\); and \(a\), like \(b\) for \(s_2\), sends
 \(\mathbf{1}_{\sharp}\) to \(1\) and fixes \(1\) and \(\zeta\). Then
 \(w(\bot)\) has value \(s_1(w)\) for every nonempty word \(w\).
@@ -272,17 +281,23 @@ sort (Sections~\ref{sec:model} and~\ref{sec:cftg}).
 
 \subsection{Main results}
 
-An idempotent \(e\) of a finite semigroup \(\mathsf S\) is \emph{bad} if
-the local monoid \(e\mathsf Se\) is not a group, and \(\mathsf S\) is a
-\emph{local group}, \(\mathsf S\in\LG\), if it has no bad idempotent.
-For an onto morphism \(s:\Sigma^+\to \mathsf S\), the \emph{positive
-fibre} at \(e\) is the set of nonempty words of type \(e\). It is
-\emph{commutative} if \(xy=yx\) as words for all \(x,y\) in it,
-equivalently if all its words are powers of one primitive word
-\cite[Prop.~1.3.2]{Lothaire1983}. Write \textup{(F)} for commutativity
-of the positive fibre at every bad idempotent. In the running example
-\(1\) is a bad idempotent of \(U_1\), with fibre \(a^+\) for \(s_1\)
-(commutative) and \(\{a,b\}^+\) for \(s_2\) (not).
+The criterion concerns types at which information can be lost for good.
+Call a type \(e\) \emph{idempotent} if it repeats to itself, \(ee=e\);
+both types of \(U_1\) are idempotent. Such a type is \emph{bad} if
+inserting some word between two words of type \(e\) produces a type
+that no further insertion of this kind brings back to \(e\); in \(U_1\)
+the type \(1\) is bad, since inserting \(c\) between \(c\)-free words
+cannot be undone. Formally, \(e\) is bad if the local monoid
+\(e\mathsf Se\) is not a group, and \(\mathsf S\) is a \emph{local group},
+\(\mathsf S\in\LG\), if it has no bad idempotent, so that every such change
+can be undone. For an onto morphism \(s:\Sigma^+\to \mathsf S\), the
+\emph{positive fibre} at \(e\) is the set of nonempty words of type
+\(e\). Condition \textup{(F)} says that at every bad idempotent all
+these words are powers of a single word; equivalently they commute,
+\(xy=yx\) as words, and we call the fibre \emph{commutative}
+\cite[Prop.~1.3.2]{Lothaire1983}. In the running example the fibre of
+\(1\) is \(a^+\) for \(s_1\), which satisfies \textup{(F)}, and
+\(\{a,b\}^+\) for \(s_2\), which does not.
 
 A typing has \emph{polynomial evidence} if some set-driven operator
 (one whose output depends only on the set of data) having a
@@ -321,17 +336,29 @@ lower bound (Theorem~\ref{thm:extension}).
 \end{maintheorem}
 
 \paragraph{Reading the theorem.}
-Every typing into a local group satisfies \textup{(F)} vacuously and
-has polynomial evidence. Local groups include the finite groups, such
-as parity or counting modulo \(m\), and the locally trivial
-semigroups, such as the window typings behind
-\((k,l)\)-substitutability; hence they include the window-and-group
-typings of the companion paper. Outside \(\LG\) the semigroup alone
-does not decide, as \(s_1\) and \(s_2\) show. A natural vocabulary has
-many neutral words, so a presence feature such as \emph{contains a
-negation} has exponential worst-case evidence, whereas recording the
-parity of the number of markers is a group typing with polynomial
-evidence over every alphabet.
+As a rule of thumb, typings that count, such as parity, or that look
+only at a bounded window of first and last letters are always cheap; a
+typing that records an irreversible feature, such as the presence of a
+marker, is cheap only when the words that leave the feature unchanged
+are all powers of one word.
+\begin{center}
+\begin{tabular}{lll}
+typing & semigroup & evidence\\ \hline
+parity of the number of markers & group \(\mathbb Z/2\mathbb Z\) & polynomial\\
+first and last letter & locally trivial & polynomial\\
+presence of \(c\); neutral letter \(a\) (\(s_1\)) & \(U_1\) & polynomial\\
+presence of \(c\); neutral letters \(a,b\) (\(s_2\)) & \(U_1\) & exponential
+\end{tabular}
+\end{center}
+In semigroup terms, every typing into a local group satisfies
+\textup{(F)} vacuously and has polynomial evidence. Local groups
+include the finite groups, such as parity or counting modulo \(m\), and
+the semigroups of window typings, which are the locally trivial
+semigroups behind \((k,l)\)-substitutability; hence they include the
+window-and-group typings of the companion paper. Outside \(\LG\) the
+semigroup alone does not decide, as \(s_1\) and \(s_2\) show. A natural
+vocabulary has many neutral words, so a presence feature such as
+\emph{contains a negation} has exponential worst-case evidence.
 
 Result C makes the local groups the right boundary once the vocabulary
 may grow. An \emph{alias} is a new terminal interpreted as an existing
@@ -348,19 +375,25 @@ difficulty is to keep the code synchronized when factors are cut
 inside a codeword; comma-free codes \cite{Golomb1958} are a classical
 comparison. For B, every name of a bad idempotent is a power of one
 primitive word, and long powers must be shortened without changing
-their distribution. When the minimal ideal is not a rectangular group,
-one replacement in a gap between anchors may change the type, although
-two may cancel (Appendix~\ref{app:worked}). The many-sentinel lemma
+their distribution. The \emph{minimal ideal} \(K\) is the smallest
+nonempty set of types that a word keeps once one of its factors has a
+type in it; each type in \(K\) has a row, a column and a group value
+(its Rees matrix form). When the group values do not simply multiply
+but are twisted where a column meets a row, that is, when \(K\) is
+not a rectangular group, one replacement in a gap between anchors may
+change the type, although two may cancel (Appendix~\ref{app:worked}). The many-sentinel lemma
 (Lemma~\ref{lem:fibre-sentinels}) therefore installs identical
 idempotent sentinels in the minimal ideal and shortens a consecutive
-interval of gaps whose changes cancel in the local group at the
-sentinel, found by pigeonhole on prefix products. The short words act
+interval of gaps whose changes cancel in the group of types framed by
+the sentinel, found by pigeonhole on prefix products. The short words act
 as superincreasing codes at many scales, and a grammar interchange
 argument shows that only logarithmically many scales are available,
-which forces a polynomial period. Simon's factorization forests reduce
-every type outside the minimal ideal to such pure powers, and
-alternating anchors finish inside it (Section~\ref{sec:minimum}); no
-group-coordinate morphism on the whole semigroup is used. For C,
+which forces a polynomial period. Simon's factorization forests, which
+parse every word with bounded depth into binary splits and runs of
+factors of one idempotent type, reduce every type outside the minimal
+ideal to such pure powers, and alternating anchors finish inside it
+(Section~\ref{sec:minimum}); no homomorphism reading off group values
+on the whole semigroup is used. For C,
 simultaneous changes cancel in local groups, which bounds typed
 thickness (Theorem~\ref{thm:dichotomy}), while aliases reproduce the
 obstruction of A on every non-local-group observer.
@@ -395,7 +428,7 @@ different structural restrictions. Preclones give an algebraic view of
 tree operations \cite{EsikWeil2005}, and Knuutila and Steinby infer
 recognizer quotients \cite{KnuutilaSteinby1994}; here the observer is
 fixed and supplied as input. Work on transformation semigroups
-\cite{FleischerJack} bears on testing the supplied algebra
+(semigroups of maps on a finite set) \cite{FleischerJack} bears on testing the supplied algebra
 (Section~\ref{sec:fibre-check}).
 
 We bound the \emph{total size} of positive data, which Clark and
