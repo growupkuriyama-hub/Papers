@@ -1,5 +1,10 @@
 # PROGRESS
 
+## Readability revision · 2026-12-11
+
+- Both editions now give a six-step proof of periodic shortening and an explicit convergence argument. The proof of the degree estimate is in Appendix B and no proof is deferred to an external supplement.
+- No change to A, B, or the learner's update rule; the archive of C and the formalization are untouched. See the [review response and verification](research/word-readability-2026-12-11/STATUS.md).
+
 ## Current TCS manuscript · 2026-12-11 (word-only evidence classification)
 
 - A and B are the only main results. The [complete former English and Japanese sources and PDFs](archive/pre-word-only-2026-12-11/) preserve result C and its alias proof, the general shortening theorem and all removed preliminaries without edits.
