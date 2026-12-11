@@ -1016,39 +1016,87 @@ distribution representative at the original label.
 
 #### (a) 現状の構造
 
-未着手。
+Theorem 3.3 は、保持された型付きラベルごとの分布代表元から、\(\Wrec\) の特性標本を作る。各ラベルについて到達文脈を選び、代表元を置いた語と各規則の右辺を代表元で置換した語の両方を採る。文脈の共有がマージを保証し、再構成文法が元の規則を模倣する。依存は Definition 2.4 の型付き細分、Definition 3.1 の再構成、Proposition 3.2 の健全性・被覆と単調性。
 
 #### (b) 本質
 
-未着手。
+右辺の語そのものを再構成するだけでは、親の代表元のクラスに接続されない。親の代表元とその右辺が**同じ文脈・同じ型**を共有する証拠が必要。一方、各非初期ラベルの代表元の証拠を、親の規則用の証拠から独立に選ぶ必然性はない。
 
 #### (c) 模索した候補（不採用を含む）
 
-未着手。
+1. **最短経路を森にそろえて証拠を再利用する（採用）。** ラベルごとに独立な最短経路を選ぶ代わりに、すべての初期ラベルから同時に幅優先探索して親規則と子の位置を一つずつ選ぶ。子の到達文脈は親の文脈から定めるため、子の代表元の証拠は親の規則の証拠と文字どおり同じになる。長さを増やさず、独立に必要な代表元の証拠を初期ラベル分だけに減らせる。
+2. **初期ラベルの証拠まで規則の証拠に吸収する（不採用）。** 初期ラベルの代表元をその初期規則の展開と等しく取れば吸収できるが、最短の代表元はそのラベルから導出できるとは限らない。実際 \(S\to X\mid Y,\ X\to x,\ Y\to AA,\ A\to a\) と非空語を一型とする型付けを取ると、\(Y\) の唯一の収量は \(aa\) だが分布代表元には \(x\) を使える。\(Y\) を単独の初期ラベルとしても置くと、最短代表元はその初期規則の展開とは一致しない。この例は他の初期規則の証拠で偶然補えるので、初期ラベルの証拠が常に不可欠という反例ではない。最短代表元を規則の展開に固定するという一般の操作が正当化されない、という障害である。
+3. **型付き細分から再構成文法への写像として言い切る（採用）。** 文法ホモモルフィズムとだけ書くと単項規則が見えなくなる。単項規則はクラス間の遷移ではなく同一クラスの同定として扱い、導出木への帰納を明記する。
 
 #### (d) 推奨案（LaTeX）
 
-未着手。
+定理文の \(N_{\widehat s}+R_{\widehat s}\) を、初期ラベル数 \(N_{\widehat s}^{\mathrm{init}}\) を使って強化する。現行の主張を完全に保ちたい場合には、下の末尾から元の上界が従う旨を残し、定理文を変えなくてもよい。
+
+~~~latex
+\begin{theorem}[Characteristic samples]\label{thm:charsample}
+Let \(G\) generate a nonempty \(L\in\mathcal C_s\) using the four
+rule forms above. Set \(\tau_*=\max(1,\tau_{\widehat s}^{\mathrm{rep}}(G))\)
+and let \(N_{\widehat s}^{\mathrm{init}}\) count the initial
+labels of the retained refinement. There is a characteristic sample
+for \(\Wrec\) with at most \(N_{\widehat s}^{\mathrm{init}}+R_{\widehat s}\)
+words of individual cost at most \((N_{\widehat s}+1)\tau_*\).
+\end{theorem}
+\begin{proof}
+Choose shortest representatives \(\omega_{\widetilde X}\) and a
+shortest-path dependency forest rooted at all initial labels, with
+a rule and child position on each edge. Give roots the empty context
+and form a child's context from its parent's by inserting the rule,
+leaving the chosen child as the hole and filling any sibling with
+its representative. Inductively each context \(\chi_{\widetilde X}\)
+accepts every yield of its label: before replacing a sibling by its
+equivalent representative, the insertion gives a parent yield.
+The depth is at most \(N_{\widehat s}-1\), so each context has
+length at most \((N_{\widehat s}-1)\tau_*\).
+
+Observe the initial representatives and, for each rule at
+\(\widetilde X\), the datum \(\chi_{\widetilde X}[w]\), with \(w\)
+its right side filled by child representatives and \(\chi[w]=uwv\)
+for \(\chi=(u,v)\). Putting genuine
+yields in the rule first and then replacing them by equivalent
+representatives shows that this datum belongs to \(L\). The datum
+\(\chi_{\widetilde X}[\omega_{\widetilde X}]\) is already among
+the observations: at a root it is the initial representative,
+and elsewhere it is the observation of the parent edge's rule.
+Thus \([w]=[\omega_{\widetilde X}]\) by their common type and
+observed context, also in any allowed superset of the sample.
+A binary split of \(w\), a class equality, or a literal production
+simulates each binary, unit, or literal rule, respectively.
+Induction on derivation trees yields coverage, because all root
+classes are initial; soundness gives equality. There is at most
+one observation per root and rule. Each adds at most \(2\tau_*\)
+letters to its context, and even an empty datum costs at most
+\((N_{\widehat s}+1)\tau_*\).
+\end{proof}
+~~~
 
 #### (e) 検証
 
-未着手。
+- 初期を始点とする距離は保持ラベルで有限。距離が一つ小さい親と、その辺の実際の規則・子位置を任意に選べば閉路がなく、根までの長さは最大 \(N_{\widehat s}-1\)。単項規則には兄弟がない。二項規則の両子が同じラベルでも選んだ位置を区別する。
+- 各文脈は真の到達文脈という必要はなく、真正な収量をすべて受理するという帰納不変量でよい。子代表元が元の文法で導出できなくても、定義上の \(\sim_L\) で置換できる。
+- 非初期ラベル \(\widetilde Y\) の参照語は親規則で全ての子を代表元に置いた観測に等しい。これによって、右辺の語と代表元がデータに含まれるのみならず、同じ切り方で観測される。空語は Definition 3.1 によりデータが非空集合なら因子であり、型も \(\widehat s\) の下で保たれる。
+- 導出木の帰納の基底は文字・空規則。二項規則の左右の子代表元は規則語の因子である。単項は同じクラスで帰納の結論を転用するので、新たな単項規則は要らない。各節点で同じ証拠が任意の許容上位データに残るため、定理の量化子を保つ。
+- コストは空語も1と数える。根の代表元は長さ \(\tau_*\) 以下、他の観測も \(N_{\widehat s}+1\) 倍以下。重複を落とす操作でコストが増えない。
 
 #### (f) 長さ
 
-未着手。
+定理文・証明を含め旧 1,827 字（0.50頁換算）→新 1,928 字（0.53頁換算）。ほぼ同じ長さで標本数を強化する。基準版・No. 9 のみ差替えた版・No. 8 との同時差替え版を別ディレクトリで `latexmk -pdf` により検証し、すべて全29頁、未定義参照・警告・ボックス診断なし。
 
 #### (g) 波及
 
-未着手。
+No. 8 の「特性標本＋最安の一例」という上界へそのまま入る。\(N_{\widehat s}^{\mathrm{init}}\le N_{\widehat s}\) なので主定理と付録 C の次数は変わらない。日本語版は証拠の再利用を同じ形で翻訳し、強化を採用するなら対応する表示式・英語ソースのピンを更新。既存の文脈 \(\chi_{\widetilde X}\) と代表元 \(\omega_{\widetilde X}\) を使い、文字衝突検査の既存役割は変えない。
 
 #### (h) 価値
 
-未着手。
+実際の標本構成がグラフ探索と各規則一回に整理される。特に初期記号が一つなら型固定のもとで \(N_{\widehat s}^{\mathrm{init}}\) は定数となり、文法サイズで増える全非初期ラベルの追加観測が不要になる。最短代表元を求めるアルゴリズムや計算量を主張する結果ではない。
 
 #### (i) 計算による確認
 
-未着手。
+`p11-pe-learning-check.py` は五つの有限文法を実行した。重複する子、空規則のみ、空規則と単項規則の併用、真の収量でない代表元を含む。語彙サイズ・証拠数・全上位データ数は \((4,3,2),(3,3,1),(1,1,1),(1,1,1),(2,2,1)\)。6 件の上位データすべてについて型・分布条件と、目標最長語より2文字長いところまでの再構成言語を確認。有限検査は証明の代替ではない。
 
 ### No. 10 Proposition 6.1: 乗積表による判定
 
@@ -1229,7 +1277,7 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 
 ## 5. 未解決の点・確信のもてない点
 
-未着手: No. 9、No. 8。次は指定順の次の証明を点検。
+未着手: No. 8。次は指定順の次の証明を点検。
 
 ## 6. 作業ログ
 
@@ -1252,3 +1300,5 @@ costs are \(O(\Gamma^{4d_s+4})\), where
 - No. 5: 等長帰還語の鳩の巣へ逆向きを圧縮。別案に3文字の困難性。
 
 - No. 10: 最短路木の位相で乗積表の反例長を線形に強化。
+
+- No. 9: 到達文脈を森にそろえ、非初期ラベルの代表元観測を親規則と共用。
