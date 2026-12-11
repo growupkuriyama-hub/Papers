@@ -6,7 +6,7 @@ This is a work in progress, not a certificate for the whole paper.
 The [historical coverage](COVERAGE.md) retains earlier checkpoints.
 
 On the current word-only edition, the highest-level positive CFG result is
-`P11.FixedTyping.AlignedBlocks.all_type_representatives_of_bad_fibres`.
+`P11.FixedTyping.AlignedBlocks.polynomial_representatives_of_bad_fibres`.
 It no longer takes a factorization-forest premise.
 [Run-cover checkpoint](checkpoints/outside-run-cover-2026-12-11.md).
 Numbering in the older implementation notes below refers to those earlier drafts.

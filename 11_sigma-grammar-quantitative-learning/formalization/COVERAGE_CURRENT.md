@@ -20,7 +20,7 @@ archived. Its Lean modules remain buildable.
 | Lemma 3.5 | `lem:output-fibre` | PARTIAL: the two evidence exclusions are checked for the general filtered class; connect the current word CFG filtering and substitutability to that theorem. |
 | Lemma 4.1 | `lem:word` | NOT CHECKED |
 | Theorem 4.2 (A) | `thm:fibre-lower` | NOT CHECKED: fixed-vocabulary synchronization and the required-word construction. |
-| Theorem 5.1 (B) | `thm:fibre-upper` | PARTIAL: the (F) side now has an unconditional all-type representative bound on reduced positive binary CFGs. Arbitrary nullable CFG normalization, the end-to-end positive-evidence bound, and the A-dependent necessity are not covered. |
+| Theorem 5.1 (B) | `thm:fibre-upper` | PARTIAL: the (F) side now has an unconditional polynomial all-type representative bound on reduced positive binary CFGs. Arbitrary nullable CFG normalization, the end-to-end positive-evidence bound, and the A-dependent necessity are not covered. |
 | Lemma 5.2 | `lem:fibre-sentinels` | CHECKED: `P11.FixedTyping.BinaryCFG.many_sentinels`. |
 | Corollary 5.3 | `cor:fibre-isolated` | CHECKED: `P11.FixedTyping.BinaryCFG.isolated_representative`. |
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction`; an intrinsic equivalent proof uses finite ideal stability instead of Rees coordinates. |
@@ -35,7 +35,9 @@ chooses the minimal ideal, a positive exponent and an aligned block width,
 and bounds a representative at every realized typed label of a reduced
 positive binary CFG. The representative has the original type and the
 same full distribution. Parameters for the bound are chosen before the
-grammar. This removes the former bounded-forest-prefix premise; it does
+grammar. `polynomial_representatives_of_bad_fibres` also verifies
+a bound of the form `c * (N + T + 1)^d` with `c,d` independent
+of the grammar; it does not certify the sharper degree in the text. This removes the former bounded-forest-prefix premise; it does
 not formalize the full factorization-forest theorem cited in the paper.
 
 See the [run-cover proof and validation checkpoint](checkpoints/outside-run-cover-2026-12-11.md)

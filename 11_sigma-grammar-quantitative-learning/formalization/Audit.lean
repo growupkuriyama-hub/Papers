@@ -357,3 +357,5 @@ import P11
 #print axioms P11.FixedTyping.exists_idempotent_interval
 #print axioms P11.FixedTyping.BinaryCFG.LiteralExtension.outside_pieceCover_of_pureFibre
 #print axioms P11.FixedTyping.AlignedBlocks.all_type_representatives_of_bad_fibres
+#print axioms P11.FixedTyping.AlignedBlocks.allTypesCost_polynomial
+#print axioms P11.FixedTyping.AlignedBlocks.polynomial_representatives_of_bad_fibres

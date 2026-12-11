@@ -38,6 +38,11 @@ evidence theorem is not asserted. The manuscript is not edited.
    idempotents. The theorem returns an actual word and its type,
    length bound and full-distribution equalities, not just a bound on
    the number of candidate types.
+5. `polynomial_representatives_of_bad_fibres` checks the majorant
+   `c * (N + T + 1)^d`. Closure under sums, products, fixed powers,
+   maxima and observer-bounded finite sums provides the polynomial.
+   Both constants are quantified before the grammar. This does not
+   verify the sharper numerical degree stated in the manuscript.
 
 This is an alternate proof of the partition conclusion needed here,
 not a theorem about factorization forests for arbitrary morphisms.
@@ -55,9 +60,9 @@ the finite-colour argument. The existing nonabelian Rees-matrix smoke
 checks remain in the suite.
 
 Next: (1) nullable and arbitrary CFG normalization with size/thickness
-accounting, (2) formal polynomial domination for the assembled cost,
-(3) exact word-factor reconstruction and transfer to sample/locking
-cost, and (4) the separate fixed-alphabet lower-bound synchronization.
+accounting, (2) exact word-factor reconstruction and transfer to
+sample/locking cost, and (3) the separate fixed-alphabet lower-bound
+synchronization.
 Source, figures and both manuscript PDFs are untouched.
 
 Verified with the pinned toolchain: the full library builds, all 27
