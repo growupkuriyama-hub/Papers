@@ -1,5 +1,11 @@
 # PROGRESS
 
+## Notation and introduction polish · 2026-12-11
+
+- The extension of \(s\) to the empty word is written \(\widehat s:\Sigma^*\to\mathsf S^\sharp\), as in TCS #1, in place of \(h\) (both editions): \(\mathsf{Rec}^{\mathrm{bin}}_{\widehat s}\), \(G^{\widehat s}\), \(n_{\widehat s}\), \(r_{\widehat s}\), \(\tau^{\mathrm{typ}}_{\widehat s}\), \(\tau^{\mathrm{rep}}_{\widehat s}\). No typing is written \(h\).
+- Introduction: no symbol before its definition (typed thickness and the word reconstruction are named in words); the sentence on proof-side sample construction removed; "can require exponential evidence" for two neutral letters; Organization mentions §5.5 (only part using TCS #1) and Appendix B. §2 says positive means nonempty.
+- Local builds: English 24, Japanese 22 pages, no warnings. Japanese synchronized; `check_alignment.py` re-pinned and PASS.
+
 ## Readability revision · 2026-12-11
 
 - Both editions now give a six-step proof of periodic shortening and an explicit convergence argument. The proof of the degree estimate is in Appendix B and no proof is deferred to an external supplement.
