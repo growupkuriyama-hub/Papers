@@ -1,5 +1,9 @@
 # PROGRESS
 
+## Minimal ideal glossed in Lemma 2.1 · 2026-12-11
+
+- Lemma 2.1 now says in parentheses what the minimal ideal is (the smallest nonempty set with \(\mathsf SK\subseteq K\) and \(K\mathsf S\subseteq K\)), why it exists (intersection of all such sets, nonempty because the product of two lies in both), and what it means for words (a factor of type in \(K\) forces the whole word into \(K\)). The proof notes \(e\mathsf Se\subseteq K\) for \(e\in K\). Both editions; `check_alignment.py` re-pinned and PASS.
+
 ## Notation and introduction polish · 2026-12-11
 
 - The extension of \(s\) to the empty word is written \(\widehat s:\Sigma^*\to\mathsf S^\sharp\), as in TCS #1, in place of \(h\) (both editions): \(\mathsf{Rec}^{\mathrm{bin}}_{\widehat s}\), \(G^{\widehat s}\), \(n_{\widehat s}\), \(r_{\widehat s}\), \(\tau^{\mathrm{typ}}_{\widehat s}\), \(\tau^{\mathrm{rep}}_{\widehat s}\). No typing is written \(h\).
