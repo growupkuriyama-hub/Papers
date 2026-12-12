@@ -26,224 +26,159 @@ X_i\ (i>0)&\lc&X_{i-1}\bar\lc_i\\
 \bar\lc_i&\lc&\lambda
 \end{array}
 \]
-For a word \(w\), write \(\mathsf{run}_w\) for the partial map obtained by
-composing its letter transitions in reading order, with
-\(\mathsf{run}_\lambda\) the identity. A stack is reachable if it is
-\(\mathsf{run}_u(X_n)\) for some word \(u\). Two words have the same partial
-action on reachable stacks if their domains there agree and their
-values agree on that domain.
+For a word \(w\), write \(\mathsf{run}_w\) for the partial map on stacks
+obtained by composing its letter transitions in reading order, with
+\(\mathsf{run}_\lambda\) the identity. A stack is \emph{reachable} if it
+equals \(\mathsf{run}_u(X_n)\) for some word \(u\). Two words \(x,y\) have the
+\emph{same partial action} on a set of stacks if, at every stack of the
+set, \(\mathsf{run}_x\) and \(\mathsf{run}_y\) are both undefined or both
+defined and equal. A word is \emph{varied} if it contains two distinct
+letters; the words that are not varied are the empty word and the powers
+of a single letter.
 
 \begin{lemma}[Word factors]\label{lem:word}
-Fix \(n\ge 0\). If \(x,y\) take a reachable stack \(Z_{\mathrm{in}}\) to the same
-stack \(Z_{\mathrm{out}}\), then \(\mathsf{run}_x,\mathsf{run}_y\) have the same partial action
-on reachable stacks. If either word is empty or a power of a single
-letter, then \(x=y\). In particular, for factors \(x,y\), possibly
-empty, sharing a context in \(W_n\),
+Fix \(n\ge 0\). Let \(Z\) be a reachable stack, and let \(x,y\) be words
+with \(\mathsf{run}_x(Z)=\mathsf{run}_y(Z)\), both defined. Then
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \(x\) and \(y\) have the same partial action on reachable stacks;
+\item \(x=y\), or both \(x\) and \(y\) are varied. In particular, if
+one of them is empty or a power of a single letter, then \(x=y\).
+\end{enumerate}
+If \(uxv,uyv\in W_n\) for some words \(u,v\), then \(x\) and \(y\)
+satisfy \textup{(i)} and \textup{(ii)}, and
 \(\Dist_{W_n}(x)=\Dist_{W_n}(y)\).
 \end{lemma}
 
-\begin{proof}
-Assign weight \(4^i\) to \(X_i\) and weight \(1\) to each closing
-marker. Each transition strictly decreases total stack weight, since
-even a binary opening replaces \(4^i\) by \(2\cdot4^{i-1}+1\).
-For a stack \(X_i Z\), the first passages to \(Z\) are exactly the
-words in \(W_i\): at level zero the task is popped by \(\llf\),
-and an opening at level \(i>0\) is followed by one or two first
-passages for \(X_{i-1}\) and then the matching closing letter.
-This follows by induction on \(i\), since each pushed task must be
-removed before touching the stack below it. In particular the
-language from \(X_n\) to the empty stack is \(W_n\).
-
-Call \(X_{i-1}\bar\lb_i\), \(\bar\lb_i\), and \(\bar\lc_i\) the
-frames at level \(i\). A reachable nonempty stack has a top of
-level \(j\), followed by a frame at each level \(j+1,\ldots,n\)
-in that order. Initially the frame list is empty. An opening at
-level \(j\) installs a frame at level \(j\) below the new top
-\(X_{j-1}\). A pop exposes the first symbol of the next frame,
-if present; in a two-symbol frame the remaining marker is then
-the frame at its original level. This proves the invariant.
-The rule for \(\llf\) is injective by restoring \(X_0\).
-For each of \(\lb,\lc\), an opening can be inverted using the
-level of the new task. A closing pop can be inverted by taking
-the marker of that letter one level below the lowest remaining
-marker subscript, or at level \(n\) if empty. These two kinds of image
-are disjoint: a nonempty frame list begins with a marker or
-with a task followed by a binary marker, whereas the opening
-images begin with two tasks for \(\lb\) and a task followed by a
-unary marker for \(\lc\). Thus every \(\mathsf{run}_w\) is injective
-on its reachable domain.
-
-We next show that each word in \(W_i\) acts on reachable stacks
-exactly by popping top \(X_i\). The positive assertion is the
-first-passage property. For the domain restriction, proceed by
-induction on \(i\); the base is the \(\llf\) rule. At level \(i>0\),
-after its first letter the word must read a whole \(W_{i-1}\)-word,
-which requires top \(X_{i-1}\) by induction. If its first letter
-opens \(X_j\), this forces \(j=i\). If its first letter is instead a
-closing pop, the exposed frame must be \(X_{i-1}\bar\lb_i\).
-The first child pops \(X_{i-1}\); now the binary marker cannot
-read the closing unary letter of the unary word or the second
-\(W_{i-1}\)-word of the binary word. This excludes the pop case.
-
-For two paths with common reachable endpoints, factor off the
-longest common prefix of their input words. If one suffix is
-empty, the other is empty by strict decrease of weight. Otherwise
-their first letters differ, hence they open \(X_i\) in different
-ways on a common stack \(X_i Z\). If both stay strictly above \(Z\),
-their opposite closing markers immediately above \(Z\) prevent
-a common endpoint; if only one reaches \(Z\), its endpoint has
-weight at most that of \(Z\) and the other's has greater weight.
-Thus both have prefixes in \(W_i\) reaching \(Z\), and these
-prefixes have the same partial action by the domain assertion.
-Induction on the sum of the input lengths gives the same partial
-action for the remaining suffixes from \(Z\). Composing the three
-pieces proves equality of the original partial actions, including
-their domains. This differing-letter case requires \(i>0\), so both
-input words contain an opening letter and the leaf letter from their
-complete \(W_i\)-segments. It is impossible if either word is a power
-of a single letter.
-
-Finally, if \(uxv,uyv\in W_n\), \(u\) gives a common reachable start
-for \(x,y\), and injectivity of \(\mathsf{run}_v\) gives a common
-endpoint. Equality of the partial actions then gives
-\(\Dist_{W_n}(x)=\Dist_{W_n}(y)\).
-\end{proof}
+The automaton plays the role of the deterministic parser used for the
+bracketed family of \cite[Proposition~6.4]{KuriyamaTCS1}, and the proof
+follows the same three steps. Every transition lowers a weight
+(\(4^i\) for \(X_i\), and \(1\) for each marker). A word of \(W_i\) acts
+exactly by popping a top \(X_i\). Two runs that leave a common stack
+\(X_iZ\) by different letters must both complete words of \(W_i\)
+before they can meet again. The new point is that here an opening
+letter and its closing letter coincide, so a letter no longer
+identifies the move it makes. The letter actions are injective only
+on \emph{well-formed} stacks, in which every task symbol below the top
+is immediately followed by \(\bar\lb\) of the next level, and every
+reachable stack is of this kind. Injectivity turns a shared context
+into a common endpoint. In the branching case each completed word of
+\(W_i\), \(i\ge1\), contains \(\llf\) and an opening letter, which gives
+the alternative in (ii). The complete proof is in
+Appendix~\ref{app:lower}.
 
 \begin{theorem}[Fixed-alphabet lower bound]\label{thm:fibre-lower}
 Let \(s:\Sigma^+\twoheadrightarrow \mathsf S\) be a finite typing.
-If an idempotent \(e\) with \(e\mathsf Se\) not a group has a
-noncommutative fibre \(s^{-1}(e)\), then for every \(n\ge 1\) there
-are finite \(\sim_s\)-substitutable languages \(L_n\) and
-\(L_n^-=L_n\setminus\{w_n\}\) over the same alphabet \(\Sigma\),
-with \(w_n\in L_n\). Each has a grammar with \(O(n)\) rules and
-ordinary thickness \(O(n)\). Every characteristic sample for \(L_n\),
-for any operator admitting characteristic samples throughout the
-corresponding class, and every semantic locking sequence for \(L_n\),
-for any learner identifying that class in the limit, contains \(w_n\).
-Its length is \(\Omega(2^n)\).
+Suppose that an idempotent \(e\) with \(e\mathsf Se\) not a group has
+two words \(w_1,w_2\in s^{-1}(e)\) with \(w_1w_2\ne w_2w_1\). Then there
+is a constant \(\kappa\), depending only on the choices made in the
+proof, such that for every \(n\ge 1\) there are finite
+\(\sim_s\)-substitutable languages \(L_n\) and
+\(L_n^-=L_n\setminus\{w_n\}\) over \(\Sigma\), with \(w_n\in L_n\) and
+\(|w_n|=\kappa(3\cdot2^n-2)\), and the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Both languages have grammars of presentation size at most
+\((5n+1)(2\kappa+3)\) and ordinary thickness at most \((2n+1)\kappa\).
+\item If an operator admits characteristic samples throughout
+\(\mathcal C_s^{\mathrm{cf}}\), every characteristic sample for
+\(L_n\) contains \(w_n\).
+\item If a learner identifies \(\mathcal C_s^{\mathrm{cf}}\) in the
+limit, every semantic locking sequence for \(L_n\) contains \(w_n\).
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Choose noncommuting \(w_1,w_2\in s^{-1}(e)\) and an integer \(\ell\) with
-\(\ell|w_1|\ge |w_2|+2|w_1|\). Set \(A=w_1^\ell w_2\),
-\(B=w_2w_1^\ell\) and \(d=|A|=|B|\). Both have type \(e\).
-If \(A\) had a proper root of length \(d'\le d/2\), the prefix
-\(w_1^\ell\) would have period \(d'\) and length at least \(|w_1|+d'\).
-Comparing position \(j\) with \(j+d'\) for \(0\le j<|w_1|\) shows
-that \(w_1\) is invariant under adding \(d'\) modulo \(|w_1|\).
-Thus this prefix repeats a word of length \(\gcd(|w_1|,d')\); this is
-the case of the theorem of Fine and Wilf \cite{FineWilf1965} needed here.
-Both \(w_1\) and the root, being prefixes of lengths divisible by that
-period, would be powers of the same word; then so would \(w_2\), on
-deleting the prefix \(w_1^\ell\) of \(A\). Thus \(A\) is primitive,
-and its nontrivial rotation \(B\) is different.
-
-By Lemma~\ref{lem:transient} choose an idempotent \(k\in \mathsf S_{\min}\) with
-\(ek=ke=k\) and a word \(\Xi\) of type \(k\). With \(t=|\Xi|\)
-and \(r=t+8\), encode each source letter \(\sigma\) as the codeword
-\(C_\sigma\):
+\emph{Data.}
+By Lemma~\ref{lem:transient}, choose an idempotent
+\(k\in\mathsf S_{\min}\) with \(k\ne e\) and \(ek=ke=k\), and a word
+\(\Xi\in s^{-1}(k)\). Choose \(\ell\ge1\) with
+\(\ell|w_1|\ge|w_2|+2|w_1|\), and put
 \[
- \begin{aligned}
- M&=BA^rB,&
- (P_{\llf},P_{\lb},P_{\lc})&=(AA,AB,BA),\\
- C_\sigma&=MP_\sigma J_\sigma P_\sigma,&
- (J_{\llf},J_{\lb},J_{\lc})&=(A^t,A^t,\Xi^d).
-\end{aligned}
+ A=w_1^\ell w_2,\qquad B=w_2w_1^\ell,\qquad d=|A|=|B|,\qquad
+ t=|\Xi|,\qquad r=t+8 .
 \]
-Let \(L_n\) consist of the words obtained by replacing each source
-letter of a word in \(W_n\) by its codeword. The codewords have common
-length \(\kappa=(r+6+t)d\) and types \(e,e,k\), respectively.
-Mark offset \(\kappa_0=|M|+2d\), the first position of \(J_\sigma\)
-in \(C_\sigma\), with a token recording \(\sigma\). Tokens mark
-positions; they add no letters. A prefix or suffix of a codeword
-containing its token identifies the codeword because it includes,
-respectively, the first or second copy of \(P_\sigma\).
+Both \(A\) and \(B\) have type \(e\), since \(e\) is idempotent.
 
-\emph{Synchronization.}
-In each codeword call the \(A^r\) between the two copies of \(B\)
-in \(M\) its designated occurrence. We show that in a concatenation
-of codewords every occurrence of \(A^r\) is designated. An overlap of
-at least \(d\) letters with a designated occurrence compares two
-rotations of \(A\) on a common substring of length \(d\).
-Since \(A\) is primitive their starting positions agree modulo \(d\).
-If the displacement is nonzero, it is at least \(d\) in absolute
-value. The displaced occurrence then reads the entire adjacent \(B\)
-as a copy of \(A\), a contradiction. If every overlap has length
-less than \(d\), the occurrence lies between consecutive designated
-occurrences or before the first or after the last, except for at most
-\(d-1\) letters from each adjacent designated occurrence. Its length is
-at most \((t+6)d+2(d-1)<rd\), again impossible.
-
-A factor with two tokens contains the designated occurrence before
-the second token. In any other occurrence of that factor, the same
-substring at the same offset must again be designated. This fixes the
-starting position of the factor modulo \(\kappa\). Its token list is
-then invariant: a token in a whole codeword is known, and any remaining
-token is in a boundary prefix or suffix containing that token. In this
-case the two cuts cannot lie in the same codeword.
-
-\emph{Context words and lengths.}
-Suppose \(uxv\) and \(uyv\) belong to \(L_n\). The cuts have common
-residues \(\alpha_1=|u|\bmod\kappa\) and
-\(\alpha_2=-|v|\bmod\kappa\). Thus \(u\) has the same token list in
-both words, as does \(v\), since a codeword fragment at a cut that
-contains its token identifies that codeword. More precisely, the number of tokens
-before a cut \(\pi\) is
-\(\lceil(\pi-\kappa_0)/\kappa\rceil\). A factor
-\([\pi_1,\pi_2)\) containing \(m\) tokens therefore has length
+\emph{The code.}
+Encode the source letters by the codewords
 \[
- m\kappa+\alpha_2-\alpha_1
- -\kappa\bigl([\alpha_2>\kappa_0]-[\alpha_1>\kappa_0]\bigr).
+ C_\sigma=M\,P_\sigma\,J_\sigma\,P_\sigma,\qquad M=BA^rB,\qquad
+ \begin{array}{c|ccc}
+ \sigma&\llf&\lb&\lc\\\hline
+ P_\sigma&AA&AB&BA\\
+ J_\sigma&A^t&A^t&\Xi^d
+ \end{array}
 \]
-The brackets are indicators; the left cut includes its token and the
-right cut excludes its token if the cut is at \(\kappa_0\).
-If \(x,y\) have the same token lists, they have equal length and
-intersect codewords at the same positions. Each such codeword has its
-token either in the factor (identified by the list) or in \(u\) or
-\(v\) (identified by the prefix or suffix there), even if one codeword
-contains both cuts.
-Therefore \(x=y\).
+Each codeword has length \(\kappa=(r+6+t)d\). Let
+\(\operatorname{enc}\) be the morphism \(\sigma\mapsto C_\sigma\), and put
+\(L_n=\operatorname{enc}(W_n)\). The codeword \(C_\sigma\) has type \(e\)
+for \(\sigma\in\{\llf,\lb\}\) and type \(k\) for \(\sigma=\lc\), since
+\(\Xi^d\) has type \(k^d=k\) and \(ek=ke=k\).
+Number positions from \(0\). In an encoded word the \(j\)th codeword
+occupies positions \(j\kappa\) to \((j+1)\kappa-1\). Its \emph{token} is
+the position \(j\kappa+\kappa_0\), where \(\kappa_0=|M|+2d\) is the
+offset of \(J_\sigma\) in \(C_\sigma\); the token is labelled by the
+source letter of that codeword. Tokens are positions, not letters. The
+factor \(A^r\) of \(M\) in each codeword is its \emph{designated block}.
+For a factor \(f\) at a given position of an encoded word,
+\(\operatorname{tok}(f)\) is the list of labels of the tokens it contains.
+If \(\operatorname{enc}(z)=uxv\), then
+\(z=\operatorname{tok}(u)\operatorname{tok}(x)\operatorname{tok}(v)\).
+Lemma~\ref{lem:code} in Appendix~\ref{app:lower} proves three properties
+of the code.
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=*]
+\item \emph{Identification.} \(A\) is primitive and \(A\ne B\). The part
+of a codeword on one side of a cut determines the codeword if it
+contains the token. In particular \(\operatorname{enc}\) is injective.
+\item \emph{Synchronization.} Every occurrence of \(A^r\) in an encoded
+word is a designated block. Hence a factor that contains two tokens
+starts at the same position modulo \(\kappa\), and has the same token
+list, in all of its occurrences in encoded words.
+\item \emph{Exchange.} Let \(\operatorname{enc}(z)=uxv\) and
+\(\operatorname{enc}(z^\circ)=uyv\). Then \(u\) has the same token list
+in both words, and so has \(v\). If
+\(\operatorname{tok}(x)=\operatorname{tok}(y)\), then \(x=y\). If \(x\)
+and \(y\) each contain two tokens and \(\operatorname{enc}(z')=u'xv'\),
+then \(u'yv'\) is the encoding of
+\(\operatorname{tok}(u')\operatorname{tok}(y)\operatorname{tok}(v')\).
+\end{enumerate}
+The first two properties rest on primitivity: a shifted copy of
+\(A^r\) would have to read a neighbouring \(B\) as \(A\). For (C3), the
+token side of each cut fixes the codeword that the replacement must
+complete.
 
-\emph{Exchange.}
-Let \(uxv,uyv\in L_n\). Read their tokens as words in the source
-alphabet and write \(x_{\mathrm{tok}},y_{\mathrm{tok}}\) for the
-two factors' token lists. The lists from \(u\) and \(v\) agree in the
-two readings, so Lemma~\ref{lem:word} gives identical partial actions
-for \(x_{\mathrm{tok}},y_{\mathrm{tok}}\). If either is empty or a power
-of one letter, the lemma gives \(x_{\mathrm{tok}}=y_{\mathrm{tok}}\),
-and hence \(x=y\). Otherwise both contain at least two tokens.
-In an arbitrary occurrence \(u'xv'\in L_n\), synchronization gives the
-original cut residues and token list for \(x\). Replacing \(x\) by \(y\)
-therefore preserves the positions of codeword boundaries in \(u'\) and
-\(v'\) relative to their respective cuts.
-
-At a cut inside a codeword, that codeword is identified by the fragment
-on the side of its token. If the token is on the side of \(u\) or \(v\)
-in the comparison \(uxv,uyv\), that side identifies the same codeword
-in both words; the interior fragment therefore does not change.
-If the token is on the side of \(x\), its fragment identifies the same
-codeword in \(u'xv'\) and \(uxv\). Its complementary fragment is therefore
-exactly the one with which \(y\) was joined in \(uyv\). A cut on a codeword
-boundary splits nothing. The two cuts cannot be inside the same
-codeword because both lists have at least two tokens. Thus both joins
-are valid. The token lists from \(u',v'\) are unchanged, and the
-intervening list \(y_{\mathrm{tok}}\) has the same partial action from
-the intervening stack as \(x_{\mathrm{tok}}\). Hence \(u'yv'\in L_n\).
-Interchanging \(x,y\) proves the converse, so \(L_n\) is substitutable
-without a restriction on types.
+\emph{Substitutability.}
+Let \(uxv,uyv\in L_n\), say \(uxv=\operatorname{enc}(z)\) and
+\(uyv=\operatorname{enc}(z^\circ)\) with \(z,z^\circ\in W_n\). By (C3),
+\(z\) and \(z^\circ\) are \(\operatorname{tok}(x)\) and
+\(\operatorname{tok}(y)\) in a common context. By Lemma~\ref{lem:word},
+either \(\operatorname{tok}(x)=\operatorname{tok}(y)\), and then \(x=y\)
+by (C3), or both lists are varied and
+\(\Dist_{W_n}(\operatorname{tok}(x))=\Dist_{W_n}(\operatorname{tok}(y))\).
+In the latter case \(x\) and \(y\) each contain two tokens. Let
+\(u'xv'=\operatorname{enc}(z')\in L_n\). By (C2), the list of \(x\) is
+still \(\operatorname{tok}(x)\) there, so
+\(z'=\operatorname{tok}(u')\operatorname{tok}(x)\operatorname{tok}(v')\in W_n\).
+Hence \(\operatorname{tok}(u')\operatorname{tok}(y)\operatorname{tok}(v')\in W_n\),
+and by (C3) its encoding is \(u'yv'\), which therefore lies in \(L_n\).
+Exchanging \(x\) and \(y\) gives the converse. Thus
+\(\Dist_{L_n}(x)=\Dist_{L_n}(y)\) whenever these distributions
+intersect: \(L_n\) is substitutable without any restriction on types,
+and in particular \(\sim_s\)-substitutable.
 
 \emph{Filter and cost.}
-All codewords have type \(e\) or \(k\), with \(k\ne e\) and
-\(ek=ke=k^2=k\). Let \(w_n\) be the encoding of the unique word
-of \(W_n\) with no \(\lc\), and set \(L_n^-=L_n\setminus\{w_n\}\).
-The words of \(L_n^-\) are exactly those with a \(\lc\)-token, hence
-exactly those of type \(k\). For \(n\ge 1\) this language is nonempty,
-and \(|w_n|=\kappa(3\cdot2^n-2)\).
-Lemma~\ref{lem:output-fibre} with \(\Pi=\{k\}\) shows that \(L_n^-\)
-is \(\sim_s\)-substitutable and forces \(w_n\) into every characteristic
-sample and semantic locking sequence as stated.
+The type of \(\operatorname{enc}(z)\) for a nonempty source word \(z\) is
+\(k\) if \(z\) contains \(\lc\) and \(e\) otherwise, because
+\(ek=ke=k^2=k\) and \(e^2=e\). Let \(w_n\) be the encoding of the unique
+word of \(W_n\) without \(\lc\). Then \(L_n^-=L_n\cap s^{-1}(k)\), which
+is nonempty for \(n\ge1\), and \(|w_n|=\kappa(3\cdot2^n-2)\). Since
+\(L_n\) is finite and \(\sim_s\)-substitutable, it belongs to
+\(\mathcal C_s^{\mathrm{cf}}\). Lemma~\ref{lem:output-fibre} with
+\(\Pi=\{k\}\) shows that \(L_n^-\in\mathcal C_s^{\mathrm{cf}}\), and it
+gives (ii) and (iii), because \(L_n\setminus L_n^-=\{w_n\}\).
 
-For the two targets take starts \(Y_n,Y_n^-\), respectively, with rules
+\emph{Grammars.}
+Use the start \(Y_n\) for \(L_n\) and \(Y_n^-\) for \(L_n^-\), with
+the rules
 \[
 \begin{aligned}
  Y_0&\to C_{\llf},\\
@@ -254,14 +189,14 @@ For the two targets take starts \(Y_n,Y_n^-\), respectively, with rules
                                          &&(2\le i\le n).
 \end{aligned}
 \]
-The rules for \(Y_i^-\) express exactly that a \(\lc\)-token occurs:
-the top rule either introduces it or passes the requirement to at
-least one child. Codeword length does not depend on \(n\), so the
-presentation size is \(O(n)\). For each nonterminal at level \(i\),
-the word that always chooses the one-child branch gives a yield of
-length \(\kappa(2i+1)\);
-for \(Y_i^-\) one has \(i>0\), so that yield contains \(\lc\).
-Thus ordinary thickness is \(O(n)\) for both grammars.
+By induction on \(i\), \(Y_i\) generates \(\operatorname{enc}(W_i)\), and
+\(Y_i^-\) generates the encodings of the words of \(W_i\) that contain
+\(\lc\): its top rule either introduces \(\lc\) or passes the
+requirement to at least one child. There are \(5n-1\) rules, each with
+at most \(2\kappa+2\) right-hand-side symbols, so the presentation size
+is less than \((5n+1)(2\kappa+3)\). Always choosing the \(\lc\)-rule
+gives every \(Y_i\) and \(Y_i^-\) a yield of length \((2i+1)\kappa\), so
+the ordinary thickness is at most \((2n+1)\kappa\).
 \end{proof}
 
 \paragraph{How large can the worst case be?}

@@ -1,5 +1,9 @@
 # PROGRESS
 
+## Lemma 4.1 and Theorem 4.2: short main text, full proofs in Appendix B · 2026-12-12
+
+- Following the TCS #1 round-1 reports (R1.2, R1.31–R1.33, R2.4, R2.11), §4 now states Lemma 4.1 with the dichotomy "x = y or both varied", explains only how the parser differs from the one for the bracketed family of TCS #1 (Proposition 6.4), and gives Theorem 4.2 with explicit constants (|w_n| = κ(3·2^n−2), size ≤ (5n+1)(2κ+3), thickness ≤ (2n+1)κ) and code properties (C1)–(C3). The complete proofs (Steps 1–7 and Lemma B.1, Claims 1–6) are in the new Appendix B. Primitivity now uses the prefix-comparison argument checked in Lean; Fine–Wilf is no longer cited. No change to the mathematics. Both editions; `check_alignment.py` re-pinned and PASS; local builds EN 28 / JA 27 pages, no warnings. [Status and checks](research/lower-appendix-2026-12-12/STATUS.md), [predecessor](archive/pre-lower-appendix-2026-12-12/).
+
 ## "Why go beyond local groups?" reordered · 2026-12-12
 
 - The paragraph now draws the conclusion where it follows: \(s_1\) and \(s_2\) share \(U_1\), so the multiplication table alone does not decide and the answer depends on the letter assignment. The Brandt sentence is a separate point: (F) does not require a single unmarked letter. Both editions; `check_alignment.py` re-pinned and PASS; local builds EN 25 / JA 24 pages, no warnings.
