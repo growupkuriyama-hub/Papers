@@ -687,3 +687,11 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_sweep
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.zero_flag
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.reset_value
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.first_exit_of_completed
+#print axioms P11.Complexity.WorkTape.TwoTrack.linked_binary_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.link_accepts_cases
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.unique_end
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.counter_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.linked_counter
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.linked_counter_accepts_iff
