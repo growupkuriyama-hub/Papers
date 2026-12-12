@@ -632,3 +632,14 @@ import P11
 #print axioms P11.Complexity.Layered.edgeBit_ordered
 #print axioms P11.Complexity.Layered.emit_eq
 #print axioms P11.Complexity.Layered.emitter_bit_bound
+
+#print axioms P11.Complexity.WorkTape.ordinal_accepts
+#print axioms P11.Complexity.WorkTape.size_bit_bound
+#print axioms P11.Complexity.WorkTape.tapeCodec_bit
+#print axioms P11.Complexity.WorkTape.tapeCodec_write
+#print axioms P11.Complexity.WorkTape.packedOrdinalStep_eq
+#print axioms P11.Complexity.WorkTape.fixed_program_emitter_space
+#print axioms P11.Complexity.WorkTape.composed_emitter_bits
+#print axioms P11.Complexity.WorkTape.accepts_iff_failure
+#print axioms P11.Complexity.WorkTape.not_accepts_iff_counting
+#print axioms P11.Complexity.WorkTape.machine_counting_bits
