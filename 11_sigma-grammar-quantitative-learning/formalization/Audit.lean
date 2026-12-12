@@ -746,3 +746,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.bank_borrow_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_bank_seek
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_absolute_bank_seek
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.chain_bounded
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_lookup
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.matrixAddress_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.read_matrix_bit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_matrix_lookup
