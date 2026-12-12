@@ -1,5 +1,8 @@
 # 02-v3 — CFG typing classification (new paper #2)
 
+> **閉鎖（2026-12-12）。** このディレクトリの論文は投稿しない。主定理 A・B と孤立文字の定理は論文11（[`11_sigma-grammar-quantitative-learning/`](../11_sigma-grammar-quantitative-learning/)）の系 6.1・主定理 B・補題 5.3 に含まれ、強くなっている。論文11にない主定理 C（上界の形）とその依存部分は、[`11_sigma-grammar-quantitative-learning/parked/shape-of-bound-from-02-v3-2026-12-12/`](../11_sigma-grammar-quantitative-learning/parked/shape-of-bound-from-02-v3-2026-12-12/INTEGRATION.md) に写し、論文11へいつでも組み込めるようにした。以下は閉鎖前の記録として残す。
+
+
 **Working title:** *Which Fixed Typings Give Polynomial Characteristic Data? A Classification for Substitutable Context-Free Languages*
 **Author:** Takayuki Kuriyama
 **Status:** submission preparation (2026-11-20). Two AI referee rounds (Astra) addressed; Section 4 rewritten after round 2. Not submitted.

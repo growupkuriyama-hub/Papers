@@ -1,0 +1,917 @@
+% Excerpt of 02-v3-cfg-typing-classification (closed 2026-12-12) for Paper 11.
+% Contents: Preliminaries, Section 3 (bridge), Section 4 (local groups suffice),
+% Section 6 (shape of the bound), Appendix A (local-group coordinates),
+% the quadratic-data part of Appendix D, Appendix E (linear-factor family).
+% Text is verbatim from source/; see INTEGRATION.md before moving anything into Paper 11.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,stmaryrd}
+\numberwithin{equation}{section}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\cf}{\mathrm{cf}}
+\newcommand{\Ccf}[1]{\mathcal C_{#1}^{\cf}}
+\newcommand{\Rec}{\mathsf{Rec}}
+\newcommand{\WitnessSet}{\mathsf{Wit}}
+\newcommand{\NT}[1]{\llbracket #1\rrbracket}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\LG}{\mathbf{LG}}
+\newcommand{\ttyp}{t_{\mathrm{typ}}}
+\newcommand{\eps}{\lambda}
+\newcommand{\trep}{\tau_{\mathrm{rep}}}
+
+\title{Which Fixed Typings Give Polynomial Characteristic Data?\\
+A Classification for Substitutable Context-Free Languages}
+\author{Takayuki Kuriyama\\
+\texttt{growup.kuriyama@gmail.com}}
+\date{}
+
+\begin{document}
+\section{Preliminaries}
+\label{sec:prelim}
+We use the definitions of \cite{kuriyamaCFG} without
+modification.\footnote{Numbers of results of \cite{kuriyamaCFG} refer to its
+arXiv version~5 (arXiv:1409.6247v5).}  Let $\Sigma$ be a finite alphabet,
+$\lambda$ the empty word and $\Sigma^+=\Sigma^*\setminus\{\lambda\}$.  The
+\emph{distribution} of $x$ in $L$ is $\D_L(x)=\{(u,v):uxv\in L\}$, and
+$x\equiv_L y$ means $\D_L(x)=\D_L(y)$; this is a monoid congruence.
+
+\paragraph{Typings.}
+A \emph{typing} is a surjective semigroup morphism
+$s:\Sigma^+\twoheadrightarrow\mathsf S$ onto a finite semigroup, its
+\emph{positive image}.  Its \emph{fresh-identity completion}
+$\widehat s:\Sigma^*\twoheadrightarrow\mathsf S^\sharp=\mathsf S\cup\{1_\sharp\}$
+sends $\lambda$ to a new identity $1_\sharp$.
+Algebraic conditions such as $\mathsf S\in\LG$ are always tested on the positive
+image.  A language $L$ is \emph{$\sim_s$-substitutable} if for all
+$x,y\in\Sigma^+$, $s(x)=s(y)$ and $\D_L(x)\cap\D_L(y)\ne\emptyset$ imply
+$\D_L(x)=\D_L(y)$; $\Ccf{s}$ is the class of
+$\sim_s$-substitutable context-free languages.  For the one-element typing
+$s_0$ this is Clark--Eyraud substitutability, and since a finer typing
+compares fewer pairs, $\Ccf{s_0}\subseteq\Ccf{s}$ for every $s$.  We write
+$s\preceq\varphi$ for a morphism $\varphi$ on $\Sigma^*$ if $\varphi(x)=\varphi(y)$
+implies $\widehat s(x)=\widehat s(y)$.
+
+\paragraph{Samples and operators.}
+A finite $\mathcal F\subseteq L$ is a \emph{characteristic sample} of $L$ for a
+set-driven operator $\mathsf{Op}$ if $\mathcal F\subseteq K\subseteq L$ implies
+$L(\mathsf{Op}(K))=L$ for every finite $K$, and its size is
+$\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)$.
+The operator $\Rec_s$ of \cite[Section~4.1]{kuriyamaCFG} has one nonterminal
+$\NT{x}$ for each nonempty factor $x$ of the sample $K$, binary rules
+$\NT{xy}\to\NT{x}\NT{y}$, unary rules $\NT{x}\to\NT{y}$ when $x,y$ have the
+same type and share a context in $K$, lexical rules and start rules; it is
+sound for every $\sim_s$-substitutable target \cite[Theorem~4.2]{kuriyamaCFG}.
+
+\paragraph{Grammars and thickness.}
+For a CFG $G=(V,\Sigma,P,S)$, $|G|$ is the length of a fixed reasonable encoding,
+polynomially equivalent to the symbol size $\|G\|$ of
+Definition~\ref{def:symbol-size}; $G$ is \emph{reduced} if every nonterminal
+is reachable and productive, and its \emph{thickness} is
+$\tau_G:=\max_{A\in V}\min\{|w|:A\Rightarrow_G^*w\}$, where $w$ may be empty.
+A CFG is in \emph{binary--unit--nullable normal form} (BUNF) if every production
+is $A\to BC$, $A\to B$, $A\to a$ or $A\to\lambda$.  The
+\emph{typed refinement} $\widetilde G$ has symbols $A_\mu$ for
+$\mu\in\mathsf S^\sharp$ recording the yield type, and is trimmed; for each
+retained typed symbol $X$, $\omega(X)$ is a canonical shortest yield and
+$\chi(X)=(u_X,v_X)$ a canonical shortest reaching context; the witness set
+$\WitnessSet(\widetilde G)$ consists of the words $u_X\omega(X)v_X$ and
+$u_Xt_Rv_X$, where $t_R$ is the canonical yield of the right side of a typed
+production $R$ for $X$.  The \emph{typed thickness}
+is $\tau^{\mathrm{typ}}_s(G):=\max(\{1\}\cup\{|\omega(X)|\})$ over the retained
+non-start typed symbols.
+
+We use the following results of \cite{kuriyamaCFG}.
+
+\begin{enumerate}[label=(Q\arabic*),leftmargin=*]
+\item\label{q:exact} \emph{Exact reconstruction} \cite[Theorem~5.3]{kuriyamaCFG}:
+for nonempty $L\in\Ccf{s}$ and any CFG $G$ for $L$, every $K$ with
+$\WitnessSet(\widetilde G)\subseteq K\subseteq L$ satisfies
+$L(\Rec_s(K))=L$.  In particular $\Rec_s$ has a characteristic sample for
+every nonempty member of $\Ccf{s}$.
+\item\label{q:typed-core} \emph{Typed fibers} \cite[Proposition~5.1]{kuriyamaCFG}:
+for every retained typed symbol $A_\mu$ of $\widetilde G$,
+$L_{\widetilde G}(A_\mu)=L_G(A)\cap\widehat s^{-1}(\mu)$.  Hence, for reduced $G$,
+$\tau^{\mathrm{typ}}_s(G)=\max(\{1\}\cup\{\min\{|w|:w\in L_G(A),\
+\widehat s(w)=\mu\}:A\in V,\ \mu\in\widehat s(L_G(A))\})$.
+For a reduced $G$, every $A_\mu$ with $\mu\in\widehat s(L_G(A))$ is retained: an
+annotated successful derivation through an occurrence of $A$ with yield type
+$\mu$ uses it.
+\item\label{q:data} \emph{Data from typed thickness}
+\cite[Lemma~6.2, Corollary~6.3]{kuriyamaCFG}: for a reduced BUNF grammar $G$
+with $N$ nonterminals and productions $P$,
+with $P_{\mathrm{ter}},P_{\mathrm{unit}},P_{\mathrm{bin}}$ its terminal, unit and binary
+productions,
+\[
+ \|\WitnessSet(\widetilde G)\|\le
+ \bigl(N|\mathsf S^\sharp|+|P_{\mathrm{ter}}|+|P_{\mathrm{unit}}||\mathsf S^\sharp|
+ +|P_{\mathrm{bin}}||\mathsf S^\sharp|^2\bigr)
+ \bigl((N|\mathsf S^\sharp|+1)\tau^{\mathrm{typ}}_s(G)+1\bigr),
+\]
+and the canonical reaching contexts have length at most
+$(N|\mathsf S^\sharp|-1)\tau^{\mathrm{typ}}_s(G)$.
+\item\label{q:bunf} \emph{Thickness-preserving normalization}
+\cite[Proposition~7.3]{kuriyamaCFG}: every reduced CFG $G_*$ with nonempty
+language has an equivalent reduced BUNF grammar $G$ with
+$|G|\le q_{\mathrm{size}}(|G_*|)$ and
+$\tau_G\le q_{\mathrm{thick}}(|G_*|,\tau_{G_*}+1)$; by its proof
+\cite[Appendix~A.2]{kuriyamaCFG} one may take $q_{\mathrm{thick}}$ linear in
+$\tau_{G_*}+1$, namely $\tau_G=O(|G_*|(\tau_{G_*}+1))$.
+\item\label{q:linear} \emph{Linear targets} \cite[Theorem~8.3]{kuriyamaCFG}: for
+every fixed $s$, targets in $\Ccf{s}$ represented by linear CFGs have
+characteristic samples for $\Rec_s$ polynomial in the size of the linear
+grammar.
+\end{enumerate}
+
+
+\section{From \texorpdfstring{$\lambda$}{Lambda}-Free Grammars to the Binary Normal Form}
+\label{sec:bridge}
+
+A CFG is \emph{$\lambda$-free} if it has no production $A\to\lambda$; then every
+nonterminal language is contained in $\Sigma^+$.  For a reduced $\lambda$-free grammar
+$H=(V_H,\Sigma,P_H,S)$ and a production $R\in P_H$, let $\theta_H(R)$ be the
+length of a shortest word of $L(H)$ having a derivation that uses $R$, and
+put $\bar\theta_H:=\max\{1,\max_{R}\theta_H(R)\}$ \emph{(rule thickness)}.
+\begin{definition}[Symbol size]
+\label{def:symbol-size}
+For a CFG $G=(V,\Sigma,P,S)$, $\|G\|:=|V|+\sum_{(A\to\alpha)\in P}(1+r_\alpha+|\alpha|)$,
+where $|\alpha|$ is the length of $\alpha$ and $r_\alpha$ the number of
+nonterminal occurrences in it.
+\end{definition}
+
+The \emph{typed rule-thickness parameter} of $H$ is
+\[
+ \ttyp(H,s):=\max_{A\in V_H}\ \max_{\mu\in s(L_H(A))}\
+ \min\{|w|:w\in L_H(A),\ s(w)=\mu\}.
+\]
+
+For $L\in\Ccf{s}$ write $x\equiv_L y$ if $\D_L(x)=\D_L(y)$.
+
+\begin{lemma}[Typed homogeneity]
+\label{lem:homogeneity}
+Let $H$ be a reduced $\lambda$-free CFG with $L(H)=L\cap\Sigma^+$ for some $L\in\Ccf{s}$.
+For every $A\in V_H$, any two words of $L_H(A)$ of the same $s$-type are
+$\equiv_L$-equivalent.
+\end{lemma}
+
+\begin{proof}
+Both occur in every context $(l,r)$ with $S\Rightarrow_H^*lAr$, and such a context
+exists since $H$ is reduced; apply fixed-$s$ substitutability.
+\end{proof}
+
+Accordingly, for $A\in V_H$ and a realized type $\mu\in s(L_H(A))$ let
+$\trep(H;A,\mu)$ be the least length of a word $x\in\Sigma^+$ with $s(x)=\mu$
+and $x\equiv_L y$ for the words $y\in L_H(A)$ of type $\mu$, and let
+$\trep(H,s)$ be the maximum of these numbers \emph{(representative typed
+thickness)}.  Clearly $\trep(H,s)\le\ttyp(H,s)$.  The analogous parameter
+$\tau^{\mathrm{rep}}_s(G)\le\tau^{\mathrm{typ}}_s(G)$ of a reduced BUNF grammar
+$G$ for $L$ is the maximum of $1$ and of the least lengths of nonempty words
+$x$ with $\widehat s(x)=\mu$ and $x\equiv_L\omega(A_\mu)$, over the retained
+nonempty-type symbols $A_\mu$ of $\widetilde G$.
+
+\begin{lemma}[Representative witnesses]
+\label{lem:rep-witness}
+Let $L\in\Ccf{s}$ be nonempty and let $G$ be a reduced BUNF grammar for $L$.
+Then $\Rec_s$ has a characteristic sample for $L$ of encoded size at most the
+bound of \ref{q:data} with $\tau^{\mathrm{typ}}_s(G)$ replaced by
+$\tau^{\mathrm{rep}}_s(G)$.
+\end{lemma}
+
+\begin{proof}
+For every retained nonempty-type symbol $X=A_\mu$ fix a shortest
+$\rho(X)\equiv_L\omega(X)$ of type $\mu$; put $\rho(X):=\lambda$ for empty-type
+$X$.  Repeat the construction of $\WitnessSet(\widetilde G)$
+\cite[\S5.1, eq.~(2)]{kuriyamaCFG} with $\rho$ in place of $\omega$ throughout:
+the reaching context $\chi'(X)=(u'_X,v'_X)$ is read off a shortest path from a typed
+start copy to $X$ in the dependency graph of $\widetilde G$, as in the proof of
+\cite[Lemma~6.2]{kuriyamaCFG}, with every off-path child $Y$ expanded by
+$\rho(Y)$, and
+$t'_R:=u_0\rho(Y_1)u_1\cdots\rho(Y_r)u_r$ for a typed production
+$R:X\to u_0Y_1u_1\cdots Y_ru_r$.  Let $(\bar u_X,\bar v_X)$ be the context read off the same path with $\omega$ in place of
+$\rho$; it is a reaching context of $A$ in $G$.  Since $\equiv_L$ is a
+congruence, $u'_X\equiv_L\bar u_X$, $v'_X\equiv_L\bar v_X$ and $t'_R\equiv_Lt_R$ factor by
+factor.  For nonempty-type $X$, the words $t_R$ and $\omega(X)$ are nonempty yields
+of $A$ in $G$ of the same type $\mu$ \ref{q:typed-core}, and both occur in the reaching context
+$(\bar u_X,\bar v_X)$, so $t_R\equiv_L\omega(X)$ by fixed-$s$ substitutability.  Hence
+$u'_X\rho(X)v'_X\equiv_L\bar u_X\omega(X)\bar v_X$ and $u'_Xt'_Rv'_X\equiv_L\bar u_Xt_R\bar v_X$ lie in $L$, and $\rho(X)$, $t'_R$ are nonempty
+words of type $\mu$ sharing the context $\chi'(X)$.  The proof of
+\cite[Theorem~5.2]{kuriyamaCFG} now goes through verbatim with
+$\widehat X:=\NT{\rho(X)}$: Rule~(U) gives $\widehat X\to\NT{t'_R}$, Rule~(B) splits
+$t'_R$ into its entries, and induction on the children applies.  Soundness
+\cite[Theorem~4.2]{kuriyamaCFG} gives equality.  The size estimate of
+\cite[Lemma~6.2]{kuriyamaCFG} only uses the lengths of the words substituted
+for the typed symbols, now bounded by $\tau^{\mathrm{rep}}_s(G)$.
+The proof of \cite[Theorem~5.2]{kuriyamaCFG} uses $\omega(X)$ only through
+its type, its nonemptiness for nonempty-type $X$, the shared context with
+$t_R$ in $K$, and the identity $\widehat Y_i=\NT{z_j}$ for the entry of a child;
+all four hold for $\rho$.  The start copies have context $(\lambda,\lambda)$, and
+$\rho((S_0)_\mu)\in L$ because $\rho((S_0)_\mu)\equiv_L\omega((S_0)_\mu)\in L$.
+\end{proof}
+
+A CFG is in \emph{$\lambda$-free BUNF} if all its productions have the forms
+$A\to BC$, $A\to B$ and $A\to a$; such a grammar is $\lambda$-free and of rank at most two.
+
+\begin{lemma}[$\lambda$-elimination with thickness control]
+\label{lem:lambda-elimination}
+Let $G=(V,\Sigma,P,S_0)$ be a reduced BUNF grammar with
+$L(G)\cap\Sigma^+\ne\emptyset$, and let $N:=|V|$.  Let
+$V^+:=\{A\in V:L_G(A)\cap\Sigma^+\ne\emptyset\}$ and let $G^+=(V^+,\Sigma,P^+,S_0)$
+have the productions
+\begin{itemize}[leftmargin=*,nosep]
+\item $A\to a$ for $(A\to a)\in P$;
+\item $A\to B$ for $(A\to B)\in P$ with $B\in V^+$;
+\item $A\to BC$ for $(A\to BC)\in P$ with $B,C\in V^+$;
+\item $A\to B$ for $(A\to BC)\in P$ with $B\in V^+$ and $\lambda\in L_G(C)$, and
+$A\to C$ for $(A\to BC)\in P$ with $C\in V^+$ and $\lambda\in L_G(B)$.
+\end{itemize}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $L_{G^+}(A)=L_G(A)\setminus\{\lambda\}$ for every $A\in V^+$;
+\item $G^+$ is reduced and in $\lambda$-free BUNF, with $|P^+|\le3|P|$ and
+$\|G^+\|\le3\|G\|$;
+\item every $A\in V^+$ has a word of length at most $(N-1)\tau_G+1$ in
+$L_{G^+}(A)$, and $\bar\theta_{G^+}\le3N(\tau_G+1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) This is the usual $\lambda$-elimination.  If $A\Rightarrow_{G^+}^*w$, replacing
+each new unit production by its source production and deriving $\lambda$ from
+the deleted child gives $A\Rightarrow_G^*w$, and $w\ne\lambda$ because $G^+$ has no
+$\lambda$-production.  Conversely, induct on a derivation tree $T$ of
+$w\in L_G(A)\setminus\{\lambda\}$: at the root production $A\to BC$, the
+children yield $w=w_Bw_C$; if both are nonempty use $A\to BC$, otherwise the
+empty child is nullable and the other lies in $V^+$, so a new unit production
+applies.  Unit and terminal productions are immediate.
+
+(ii) Every production of $P$ contributes at most three productions, each no
+larger.  Productivity holds by (i).  For reachability, let
+$S_0=A_0,A_1,\ldots,A_m=A\in V^+$ be a chain in $G$ in which $A_{i+1}$ is a
+child in a production for $A_i$.  Each $A_i$ lies in $V^+$, since
+$A_i\Rightarrow_G^*xAy$ for terminal words $x,y$ \textup($G$ is reduced\textup)
+and $A$ derives a nonempty word.  If the production is $A_i\to A_{i+1}C$
+\textup(or symmetrically\textup), either $C\in V^+$ and the production is
+kept, or $L_G(C)=\{\lambda\}$, so $C$ is nullable and $A_i\to A_{i+1}$ is in
+$P^+$.  Unit productions are kept.  Hence $A$ is reachable in $G^+$.
+
+(iii) Let $A\in V^+$ and take a derivation tree of a nonempty word from $A$.
+Fix a leaf labelled by a terminal and the path $\pi$ from the root to its
+parent.  Replace every subtree hanging off $\pi$ by a derivation of a shortest
+word of its root label, of length at most $\tau_G$.  If two nodes of $\pi$ carry
+the same label, graft the subtree of the lower one at the upper one; the
+chosen terminal leaf survives.  The resulting path has at most $N$
+nonterminal nodes, hence at most $N-1$ binary productions with an off-path
+child, and the yield has length at most $(N-1)\tau_G+1$; by (i) it lies in
+$L_{G^+}(A)$.
+
+For rule thickness, let $R\in P^+$ have left side $A$.  As above, a shortest
+path from $S_0$ to an occurrence of $A$ in $G$, with every off-path subtree
+replaced by a shortest derivation, gives $S_0\Rightarrow_G^*uAv$ with
+$|uv|\le(N-1)\tau_G$; by the reachability argument of (ii), the same
+sentential form is derivable in $G^+$ \textup(off-path children with empty
+shortest yield are removed by the new unit productions, the others lie in
+$V^+$\textup).  Applying $R$ and deriving each of its at most two children in
+$V^+$ by a word of length at most $(N-1)\tau_G+1$ gives a word of $L(G^+)$ using
+$R$ of length at most $(N-1)\tau_G+2(N-1)\tau_G+2\le3N(\tau_G+1)$.
+\end{proof}
+
+\begin{lemma}[Transfer of typed thickness]
+\label{lem:typed-transfer}
+In the situation of Lemma~\ref{lem:lambda-elimination},
+$\tau^{\mathrm{typ}}_s(G)\le\max\{1,\ttyp(G^+,s)\}$ for every typing $s$.  If
+$L(G)\in\Ccf{s}$, also $\tau^{\mathrm{rep}}_s(G)\le\max\{1,\trep(G^+,s)\}$.
+\end{lemma}
+
+\begin{proof}
+By \ref{q:typed-core}, $\tau^{\mathrm{typ}}_s(G)$ is the maximum of $1$ and of
+the lengths of shortest words of $L_G(A)$ of a given realized
+$\widehat s$-type $\mu$.  For $\mu=1_\sharp$ the shortest word is $\lambda$.  For
+$\mu\in\mathsf S$ the words of type $\mu$ are nonempty, so $A\in V^+$ and, by
+Lemma~\ref{lem:lambda-elimination}(i), they are exactly the words of
+$L_{G^+}(A)$ of $s$-type $\mu$.  The same identification gives the second
+claim, since $L(G^+)=L(G)\setminus\{\lambda\}$ has the same distributions of
+nonempty factors as $L(G)$.
+\end{proof}
+
+\begin{lemma}[Comparing measures]
+\label{lem:measures}
+For every reduced $\lambda$-free CFG $H$, $\tau_H\le\bar\theta_H$, and $|H|$ and $\|H\|$
+are polynomially equivalent.
+\end{lemma}
+
+\begin{proof}
+For $A\in V_H$ choose a production $R$ for $A$; a shortest word of $L(H)$ using
+$R$ contains, as a factor, a word derived from that occurrence of $A$.  The
+second claim is the convention of Section~\ref{sec:prelim}.
+Lower bounds involving a linear factor are stated with $\|\cdot\|$.
+\end{proof}
+
+\begin{corollary}[Master transfer]
+\label{cor:master}
+Let $s$ be a typing and $q$ a polynomial, nondecreasing in both arguments,
+such that $\trep(H,s)\le q(\|H\|,\bar\theta_H)$ for every reduced CFG $H$ in
+$\lambda$-free BUNF with $L(H)=L\cap\Sigma^+$ for some $L\in\Ccf{s}$.  Then every
+nonempty $L\in\Ccf{s}$ represented by a reduced CFG $G_*$ has a
+characteristic sample for $\Rec_s$ of encoded size polynomial in $|G_*|$ and
+$\tau_{G_*}+1$.  If $q(x,y)\le q_0(x)\,y$ with $q_0$ nondecreasing, every reduced BUNF grammar $G$ with
+$N$ nonterminals and $L(G)\in\Ccf{s}$ satisfies
+$\tau^{\mathrm{rep}}_s(G)\le\max\{1,3N\,q_0(3\|G\|)(\tau_G+1)\}$.
+\end{corollary}
+
+\begin{proof}
+Let $G$ be the BUNF normalization of $G_*$ given by \ref{q:bunf}.  If
+$L=\{\lambda\}$, then $\{\lambda\}$ is a characteristic sample.  Otherwise apply
+Lemma~\ref{lem:lambda-elimination} to obtain $G^+$; it satisfies the
+hypothesis with $L(G^+)=L\setminus\{\lambda\}$, and
+Lemmas~\ref{lem:typed-transfer} and~\ref{lem:lambda-elimination}(ii),(iii) bound
+$\tau^{\mathrm{rep}}_s(G)$ polynomially in $|G|$ and $\tau_G+1$.  Conclude
+with Lemma~\ref{lem:rep-witness} and \ref{q:bunf}.
+\end{proof}
+
+\paragraph{Lower bounds.}
+\begin{proposition}[Rare types force positive data]
+\label{prop:rare-type}
+Let $L\in\Ccf{s}$ and $m\in s(L\cap\Sigma^+)$, and let
+$L^{\setminus m}:=\{w\in L:\widehat s(w)\ne m\}$.  Then
+$L^{\setminus m}\in\Ccf{s}$.  Consequently every characteristic sample of $L$ for $\Rec_s$, and for every
+set-driven operator having characteristic samples for both $L$ and
+$L^{\setminus m}$, contains a word of type $m$, hence has size at least
+$\mu_m(L)+1$, where $\mu_m(L)$ is the length of a shortest word of $L$ of type
+$m$.  If the operator is $\Rec_s$, or has characteristic samples for $L$ and
+for every $L^{\setminus m}$ with $m\in M\subseteq s(L\cap\Sigma^+)$, every
+characteristic sample of $L$ has size at least $\sum_{m\in M}(\mu_m(L)+1)$
+\textup(with $M=s(L\cap\Sigma^+)$ for $\Rec_s$\textup).
+\end{proposition}
+
+\begin{proof}
+For a nonempty factor $x$, $\D_{L^{\setminus m}}(x)=\{(u,v)\in\D_L(x):
+\widehat s(u)s(x)\widehat s(v)\ne m\}$, and the filter depends on $x$ only
+through $s(x)$.  If $s(x)=s(y)$ and $x,y$ share a context in $L^{\setminus m}$,
+they share it in $L$, so $\D_L(x)=\D_L(y)$ and hence
+$\D_{L^{\setminus m}}(x)=\D_{L^{\setminus m}}(y)$; thus $L^{\setminus m}\in\Ccf{s}$.
+Moreover $L^{\setminus m}=L\cap\widehat s^{-1}(\mathsf S^\sharp\setminus\{m\})$ is
+context-free.  If a finite $F\subseteq L^{\setminus m}$ were characteristic for $L$
+under $\Rec_s$, soundness \cite[Theorem~4.2]{kuriyamaCFG} for the target
+$L^{\setminus m}$ would give $L(\Rec_s(F))\subseteq L^{\setminus m}\ne L$.  For an
+operator with a characteristic sample $F'$ for $L^{\setminus m}$, the sample
+$F\cup F'$ lies between both samples and both targets, so the output would be
+both $L$ and $L^{\setminus m}$.  Applying this to every $m\in M$ gives the summed
+bound.  Without characteristic samples for all the $L^{\setminus m}$ the sum can
+fail: for $s(\mathtt a)=1$, $s(\mathtt b)=\zeta$, $L=\{\mathtt a,\mathtt b\}$ and the
+operator $K\mapsto K\cup\{\mathtt b\}$, the sample $\{\mathtt a\}$ is
+characteristic for $L$ and $\emptyset$ for $L^{\setminus1}=\{\mathtt b\}$, while
+$L^{\setminus\zeta}=\{\mathtt a\}$ has no characteristic sample; the size $2$ is
+below the sum $4$.
+\end{proof}
+
+
+\section{Local Groups Suffice}
+\label{sec:lg}
+
+Throughout this section $s(\Sigma^+)=\mathsf S\in\LG$, and we fix, by
+Theorem~\ref{thm:lg-characterization}, $k:=|\mathsf S|$, a maximal subgroup
+$\mathbb G$ of the minimal ideal of $\mathsf S$ with $g:=|\mathbb G|\le|\mathsf S|$, and
+$\nu:\Sigma^{k+1}\to\mathbb G$ with $\widehat s\preceq\varphi_{k,\nu}$.  Put
+\[
+ h:=|\mathsf S^\sharp|=|\mathsf S|+1,\qquad C:=2k+(4k+1)(g-1).
+\]
+Let $G_*=(V,\Sigma,P,S_0)$ be a reduced CFG, $M:=\|G_*\|$ and
+$T:=\max\{1,\tau_{G_*}\}$; recall that $\tau_{G_*}$ allows empty shortest yields.
+For $A\in V$ let $d_A:=\max\{|\alpha|:(A\to\alpha)\in P\}$ and $H:=\sum_{A\in V}d_A$;
+then $H\le\sum_{(A\to\alpha)\in P}|\alpha|\le M$.
+
+For a string $\beta\in(V\cup\Sigma)^*$ we regard derivations from $\beta$ as trees
+whose root is a \emph{pseudo-root} with children $\beta$.  An occurrence of a
+nonterminal in such a tree is \emph{heavy} if its yield is longer than $T$.
+
+\begin{lemma}[Heavy antichains]
+\label{lem:heavy}
+Let $\beta\in(V\cup\Sigma)^*$ and $\mu\in\widehat s(L_{G_*}(\beta))$, and let a
+derivation from $\beta$ of a word $y$ with $\widehat s(y)=\mu$ minimize $|y|$.  Then
+every antichain $Q$ of heavy occurrences has at most $C$ elements.
+\end{lemma}
+
+\begin{proof}
+The yields of the occurrences in $Q$ are disjoint nonempty factors of $y$, so
+$|Q|\le|y|\le2k-1\le C$ if $|y|<2k$.  Let $|y|\ge2k$.  At most $2k$ of these
+factors meet the first or the last $k$ letters of $y$; let $Q_0$ be the others and
+suppose $|Q_0|>(4k+1)(g-1)$.  By Lemma~\ref{lem:buffered} there are $m\ge g$
+members $v_1,\ldots,v_m$ of $Q_0$, listed from left to right, with pairwise
+disjoint enlarged blocks $\mathfrak b_{v_i}$ such that replacing the yield of $v_i$
+inside $\mathfrak b_{v_i}$ by an arbitrary, possibly empty, word keeps the first
+and the last $k$ letters of the block and leaves a word of length at least $2k$.
+For $v_i$ with label $A_i$ let $x_i$ be a shortest word of $L_{G_*}(A_i)$; then
+$|x_i|\le\tau_{G_*}\le T$ is smaller than the length of the yield of $v_i$.
+By Lemma~\ref{lem:blocks}, for every $J\subseteq\{1,\ldots,m\}$ the word $y_J$
+obtained by replacing the yields of the $v_i$, $i\in J$, by the $x_i$ has
+$\widehat s_{k,k}(y_J)=\widehat s_{k,k}(y)$ and
+$\gamma_{k,\nu}(y_J)=z_0\gamma^J_1z_1\cdots\gamma^J_mz_m$ with $z_i$ independent
+of $J$, where $\gamma^J_i:=\gamma_{k,\nu}(\mathfrak b'_{v_i})$ for $i\in J$, with
+$\mathfrak b'_{v_i}$ the block $\mathfrak b_{v_i}$ after the replacement, and
+$\gamma^J_i:=\gamma_{k,\nu}(\mathfrak b_{v_i})$ for $i\notin J$.
+Lemma~\ref{lem:group-interval}, with $g_i:=\gamma_{k,\nu}(\mathfrak b_{v_i})$ and
+$g'_i:=\gamma_{k,\nu}(\mathfrak b'_{v_i})$, gives a nonempty interval $J$ with
+$\gamma_{k,\nu}(y_J)=\gamma_{k,\nu}(y)$, hence $\varphi_{k,\nu}(y_J)=\varphi_{k,\nu}(y)$
+and $\widehat s(y_J)=\mu$.  Since $Q$ is an antichain, $y_J$ is derived from
+$\beta$, and $|y_J|<|y|$, a contradiction.  So $|Q|\le2k+(4k+1)(g-1)=C$.
+\end{proof}
+
+\begin{lemma}[Short typed yields of strings]
+\label{lem:typed-strings}
+For every $\beta\in(V\cup\Sigma)^*$ and every $\mu\in\widehat s(L_{G_*}(\beta))$,
+\[
+ \min\{|y|:\beta\Rightarrow_{G_*}^*y,\ \widehat s(y)=\mu\}\le(|\beta|+ChH)\,T.
+\]
+\end{lemma}
+
+\begin{proof}
+Among derivations from $\beta$ of words of type $\mu$ of least length, choose one
+with the fewest nonterminal occurrences.  Label each occurrence by its
+nonterminal and the $\widehat s$-type of its yield.  If one label occurred twice on
+a path below the pseudo-root, grafting the lower subtree at the upper occurrence
+would keep the type of $y$ (since $\widehat s$ is a morphism), not lengthen $y$, and
+remove occurrences; so each nonterminal $A$ occurs at most $h$ times on every
+such path.  The parent of a heavy occurrence, if it is not the pseudo-root, is
+heavy, so the heavy occurrences form a forest whose leaves form an antichain;
+by Lemma~\ref{lem:heavy} it has at most $C$ leaves, so all heavy occurrences lie
+on at most $C$ paths from the pseudo-root.  Assign to a heavy occurrence using a
+production $A\to\alpha$ the letters it writes directly and the yields of its
+non-heavy children: at most $|\alpha|T\le d_AT$ letters.  Along one path this
+gives at most $\sum_{A\in V}h\,d_AT=hHT$.
+The pseudo-root writes or receives from non-heavy children at most $|\beta|T$
+letters.  Every letter of $y$ is counted, so $|y|\le|\beta|T+ChHT$.
+\end{proof}
+
+\begin{theorem}[Local-group typings]
+\label{thm:lg-sufficiency}
+Suppose $s(\Sigma^+)\in\LG$, and let $h,C$ be as above.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Let $B$ be the reduced BUNF normalization of $G_*$ of
+\cite[Proposition~7.3 and Appendix~A.2]{kuriyamaCFG}.  Every retained typed
+symbol $X$ of $\widetilde B$ satisfies $|\omega(X)|\le(1+Ch)MT$, and its canonical
+reaching context satisfies $|u_X|+|v_X|\le2MT$.
+\item If $L(G_*)\in\Ccf{s}$ is nonempty, then $F:=\WitnessSet(\widetilde B)$ is a
+characteristic sample for $\Rec_s$ with
+\[
+ \|F\|\le2(h+h^2)(5+2Ch)\,\|G_*\|^2\max\{1,\tau_{G_*}\}.
+\]
+\item Every reduced BUNF grammar $G$ with $N$ nonterminals satisfies
+$\tau^{\mathrm{typ}}_s(G)\le(1+2ChN)\max\{1,\tau_G\}$.
+\end{enumerate}
+In particular \cite[Corollary~7.5]{kuriyamaCFG} extends from
+$\mathbf{LI}\vee\mathbf{Grp}$ to $\LG$, with a bound quadratic in symbol size and
+linear in thickness.
+\end{theorem}
+
+\begin{proof}
+(i) $B$ isolates terminals by wrappers $W_a\to a$ and binarizes each long right
+side through fresh auxiliary nonterminals, keeping nullable and unit
+productions.  Every nonterminal $D$ of $B$ is an original nonterminal $A$, with
+$L_B(A)=L_{G_*}(A)$; an auxiliary symbol, whose language is that of a contiguous
+block $\beta$ of one original right side, $|\beta|\le M$; or a wrapper, with the
+single yield $a$.  By \ref{q:typed-core}, $\omega(D_\mu)$ is a shortest word of type
+$\mu$ in $L_B(D)$, so Lemma~\ref{lem:typed-strings} with $\beta=A$, respectively the
+block, and $H\le M$ gives $|\omega(D_\mu)|\le(M+ChM)T$.
+
+For contexts, take a simple path from $S_0$ to an original $A$ in the dependency
+graph of $G_*$ and expand every off-path position of the productions used by a
+shortest yield (at most $T$ letters) or by its terminal.  A step from $D$ adds at
+most $d_DT$ letters and no $D$ repeats, so $A$ has a reaching context of length at
+most $HT\le MT$; it is also one in $B$.  An auxiliary symbol for a block of
+$A\to\alpha$ gets at most $|\alpha|T\le MT$ further letters, and a wrapper is
+handled in the same way; so every symbol $D$ of $B$ has an untyped reaching
+context of length at most $2MT$.  For a retained $D_\mu$, any untyped reaching
+context $(u,v)$ of $D$ is also a typed one: fill the hole with a yield of type
+$\mu$, annotate the completed successful derivation by its yield types, start
+from the typed start copy of the completed word, and leave $D_\mu$ unexpanded.
+Hence $|u_X|+|v_X|\le2MT$.
+
+(ii) A witness is $u_X\omega(X)v_X$ or $u_Xt_Rv_X$, and $t_R$ consists of at
+most two canonical yields or one terminal, so every $w\in F$ has
+$|w|+1\le2MT+2(1+Ch)MT+1\le(5+2Ch)MT$.  The binarization adds at most
+$R:=\sum_{(A\to\alpha)\in P}|\alpha|\le M$ wrappers and at most $R$ auxiliary
+symbols, each with one new production, so $B$ has at most $|V|+2R\le2M$
+nonterminals and $|P|+2R\le2M$ productions.  There are at most $h$ typed copies
+per nonterminal and at most $h^2$ typed productions per production, so
+$|F|\le2(h+h^2)M$.  Multiply; $F$ is characteristic by \ref{q:exact}, since
+$L(B)=L(G_*)$.
+
+(iii) Apply Lemma~\ref{lem:typed-strings} to $G_*:=G$ with $\beta$ a single
+nonterminal; in BUNF $d_A\le2$, so $H\le2N$.
+\end{proof}
+
+The route through Section~\ref{sec:bridge} is not needed for local groups; it
+is used for isolated letters (Corollary~\ref{cor:isolated-data}), whose bound
+concerns representatives rather than yields.
+
+
+\section{The Shape of the Bound}
+\label{sec:shape}
+
+\begin{proposition}[The linear factor is necessary]
+\label{prop:linear-factor}
+Let $\mathtt a,\mathtt d\in\Sigma$ be distinct and let $s$ be any
+typing.  For integers $q\ge k\ge1$ put $M:=2^k$, $W:=M+2q+2$ and
+\[
+ w_i:=\mathtt a^i\mathtt d\,\mathtt a^{M+2(q-i)}\mathtt d\,
+ \mathtt a^i\quad(0\le i\le q),\qquad L_{q,k}:=\{w_0,\ldots,w_q\}.
+\]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Every subset of $L_{q,k}$ belongs to
+$\Ccf{s_0}\subseteq\Ccf{s}$.
+\item For $\Rec_s$ and for every set-driven operator with characteristic
+samples throughout $\Ccf{s}$, the only characteristic sample of $L_{q,k}$ is
+$L_{q,k}$ itself.
+\item $L_{q,k}$ has a reduced $\lambda$-free presentation $G_{q,k}$ of rank two with
+$\|G_{q,k}\|=17q+6k+13\le23(q+1)$ and $\tau_{G_{q,k}}=\bar\theta_{G_{q,k}}=W$.
+Every reduced $\lambda$-free presentation $G$ of $L_{q,k}$ has $\bar\theta_G=W$, and every
+reduced BUNF presentation with $N$ nonterminals and productions $P$ has
+$2N+4|P|\ge q+1$.
+\end{enumerate}
+Consequently every characteristic sample $F$ in~\textup{(ii)} satisfies
+\[
+ \|F\|=(q+1)(W+1)\ \ge\ \tfrac1{23}\,\|G_{q,k}\|\,\bar\theta_{G_{q,k}}
+ \ \ge\ \tfrac1{23}\,\|G_{q,k}\|\,\tau_{G_{q,k}}.
+\]
+\end{proposition}
+
+With $q=k=n$ one has $\|G_{n,n}\|=23n+13$ and $\bar\theta_{G_{n,n}}=2^n+2n+2$;
+with $k$ fixed, $\bar\theta_{G_{q,k}}=\Theta(\|G_{q,k}\|)$.  Every reduced presentation $G$ of
+$L_{q,k}$ satisfies $q+1\le12\|G\|$: its BUNF normalization \ref{q:bunf} has at
+most $2\|G\|$ nonterminals and at most $2\|G\|$ productions, as counted in the
+proof of Theorem~\ref{thm:lg-sufficiency}(ii), which does not use the hypothesis
+on $s$, and (iii) applies to it.  Hence $\|G_{q,k}\|\le23(q+1)\le276\|G\|$: the
+presentations are within a constant factor of the smallest, so the bound is not
+obtained by padding $G$.
+
+The proof is in Appendix~\ref{app:linear}.
+
+\begin{proposition}[Quadratic data for the binary typing]
+\label{prop:binary-quadratic}
+For $m,n\ge1$ let $L_{m,n}\subseteq\{\mathtt a,\mathtt b\}^+$ be the set of all
+concatenations of $2^n$ words from $\{\mathtt a^{2^m},\mathtt b\}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $L_{m,n}\in\Ccf{s_{U,2}}$.
+\item $L_{m,n}$ has a reduced $\lambda$-free presentation $G_{m,n}$ of rank two with $\|G_{m,n}\|=6m+6n+9$ and $\bar\theta_{G_{m,n}}=2^m+2^n-1$.
+\item For $\Rec_{s_{U,2}}$ and for every set-driven operator with characteristic
+samples throughout $\Ccf{s_{U,2}}$, every characteristic sample $F$ of $L_{m,n}$
+has $\|F\|>2^{m+n}$.
+\end{enumerate}
+Consequently, for $m=n$ one has $\|G_{n,n}\|=12n+9$, $\bar\theta_{G_{n,n}}=2^{n+1}-1$
+and $\|F\|>\bar\theta_{G_{n,n}}^{\,2}/4$; in particular, for this typing there is
+no bound of the form $p(\|G\|)\,\bar\theta_G$, nor $p(|G|)(\tau_G+1)$, with $p$ a
+polynomial, in contrast with Theorem~\ref{thm:lg-sufficiency}.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:u1}.  The pure word
+$\mathtt a^{2^{m+n}}$ is the product of the block length and the number of
+blocks, while $\bar\theta_G$ is about their sum, since a shortest sentence using
+the long block fills every other position with $\mathtt b$.  Words containing a
+letter other than $\mathtt a$ and $\mathtt b$ have empty distribution in
+$L_{m,n}$, so the proposition holds verbatim for every typing onto $U_1$ in
+which $\mathtt a$ is the only letter of type $1$ and $\mathtt b$ has type $\zeta$.
+The data for these typings are nevertheless polynomial
+(Corollary~\ref{cor:isolated-data}).
+
+Rank one is different: for linear grammars characteristic data are polynomial
+for every fixed typing \cite[Section~8]{kuriyamaCFG}; the doubling families
+above use binary productions.
+
+
+\appendix
+
+\section{Local-Group Coordinates and Shortening}
+\label{app:lg}
+
+$\LG$ is tested on the positive image $\mathsf S=s(\Sigma^+)$.  The classical
+identity $\LG=\mathbf{Grp}*\mathbf D$ places it within the delay theory
+\cite{Straubing1985,Tilson1987}, and the exclusion of $U_1$ is
+\cite[Proposition~2.3]{AlmeidaEtAl2009}; we give the self-contained form used
+above.  Fix $k\ge1$.  A word is \emph{short} if $|w|<2k$ and \emph{long}
+otherwise.  Let $\widehat s_{k,k}(w):=w$ for short $w$ and
+$\widehat s_{k,k}(w):=\langle\mathrm{pref}_k w,\mathrm{suf}_k w\rangle$ for long $w$;
+this is the completion of the window typing $s_{k,k}$ of
+\cite[Proposition~3.3]{kuriyamaCFG}, a morphism onto a finite monoid.
+
+\begin{definition}[Sliding-factor morphism]
+\label{def:sliding}
+Let $\mathbb G$ be a finite group and $\nu:\Sigma^{k+1}\to\mathbb G$.  For long $w$ let
+$F_1,\ldots,F_{|w|-k}$ be its factors of length $k+1$ in order of their starting
+positions and $\gamma_{k,\nu}(w):=\nu(F_1)\cdots\nu(F_{|w|-k})$; for short $w$
+put $\gamma_{k,\nu}(w):=1_{\mathbb G}$.  Let
+$\varphi_{k,\nu}(w):=(\widehat s_{k,k}(w),\gamma_{k,\nu}(w))$.  The typing $s$ is
+\emph{local-group-determined} if $\widehat s\preceq\varphi_{k,\nu}$ for some
+$k,\mathbb G,\nu$.
+\end{definition}
+
+For $x,y\in\Sigma^k$ let $\Delta_\nu(x,y)$ be the ordered product of $\nu$ over the
+$k$ factors of length $k+1$ of $xy$ that start in $x$.
+
+\begin{lemma}[Sliding-factor maps are morphisms]
+\label{lem:sliding-morphism}
+$\varphi_{k,\nu}(uv)$ is determined by $\varphi_{k,\nu}(u)$ and $\varphi_{k,\nu}(v)$, so
+$\varphi_{k,\nu}$ is a morphism onto a finite monoid.  For long $u,v$,
+$\gamma_{k,\nu}(uv)=\gamma_{k,\nu}(u)\,\Delta_\nu(\mathrm{suf}_ku,\mathrm{pref}_kv)\,\gamma_{k,\nu}(v)$.
+\end{lemma}
+
+\begin{proof}
+For long $u,v$ the factors of length $k+1$ of $uv$ are, in order, those of $u$,
+the $k$ factors starting in the last $k$ positions of $u$, and those of $v$.  If
+$u$ is short and $v$ long, the factors starting in $u$ lie in $u\,\mathrm{pref}_kv$
+and the others are those of $v$; the remaining cases are symmetric or exact.
+\end{proof}
+
+\begin{lemma}[Block decomposition]
+\label{lem:blocks}
+Let $y=x_0\mathfrak b_1x_1\cdots\mathfrak b_mx_m$ and
+$y'=x_0\mathfrak b'_1x_1\cdots\mathfrak b'_mx_m$ with
+$\widehat s_{k,k}(\mathfrak b'_i)=\widehat s_{k,k}(\mathfrak b_i)$ for all $i$.  Then
+$\widehat s_{k,k}(y')=\widehat s_{k,k}(y)$, and if $y$ is long there are
+$z_0,\ldots,z_m\in\mathbb G$, depending only on the $x_i$ and the
+$\widehat s_{k,k}$-types of the $\mathfrak b_i$, with
+$\gamma_{k,\nu}(y)=z_0\gamma_{k,\nu}(\mathfrak b_1)z_1\cdots\gamma_{k,\nu}(\mathfrak b_m)z_m$ and
+the same identity for $y'$ and the $\mathfrak b'_i$.
+\end{lemma}
+
+\begin{proof}
+The first claim holds because $\widehat s_{k,k}$ is a morphism.  A short block
+equals its replacement and can be absorbed into the fixed words, so let all
+blocks be long.  A factor of length $k+1$ either lies inside a block or meets
+each block it touches in at most its first or last $k$ letters; factors of the
+second kind are spelled by the fixed words and the windows of the blocks, so
+they coincide in $y$ and $y'$ and occur in the same order.  Ordered by starting
+position, the factors inside $\mathfrak b_i$ form one run with product
+$\gamma_{k,\nu}(\mathfrak b_i)$; let $z_i$ be the product of the factors between
+consecutive runs.
+\end{proof}
+
+\emph{Pumping.}  Write $x^\omega$ for the idempotent power of an element $x$ of a
+finite semigroup and $E(\mathsf T)$ for the set of idempotents.  For a finite
+semigroup $\mathsf T$, every product of at least $|\mathsf T|$ elements lies in
+$\mathsf T^1E(\mathsf T)\mathsf T^1$ \cite[Lemma~2.2]{AlmeidaEtAl2009}, \cite{Pin1986}:
+either two of its first $|\mathsf T|$ prefix products coincide, $t_i=t_j$ with
+$i<j$, and then $t_i=t_ix^\omega$ for the product $x$ of the factors
+$i+1,\ldots,j$; or these prefix products exhaust $\mathsf T$ and one of them is
+idempotent.
+
+\begin{lemma}[Sliding-factor coordinates]
+\label{lem:rees}
+Suppose every idempotent of $\mathsf S$ lies in its minimal ideal
+$\mathsf K=\mathcal M(\mathbb G;I,\Lambda;\mathsf P)$, and let $k\ge1$ satisfy
+$\mathsf S^k\subseteq\mathsf K$.  There is $\nu:\Sigma^{k+1}\to\mathbb G$ such that every
+long $w$ satisfies
+$s(w)=\bigl(\mathrm{row}(s(\mathrm{pref}_kw)),\,\mathrm{grp}(s(\mathrm{pref}_kw))\,\gamma_{k,\nu}(w),\,
+\mathrm{col}(s(\mathrm{suf}_kw))\bigr)$.
+\end{lemma}
+
+\begin{proof}
+\emph{(1) Coordinates.}  Fix $i_0\in I$; for $j\in\Lambda$ the element
+$r_j:=(i_0,p_{ji_0}^{-1},j)$ is a right identity for the elements of $\mathsf K$ with
+$\Lambda$-coordinate $j$.  For $y\in \mathsf S$ write $r_jy=(i',\gamma',j')$ and
+$\operatorname{act}(j,y):=p_{ji'}\gamma'$; then
+$(i,\gamma,j)y=(i,\gamma\operatorname{act}(j,y),j')$, so right multiplication fixes the
+$I$-coordinate.  Dually, left multiplication fixes the $\Lambda$-coordinate of an
+element of $\mathsf K$: for any $j''\in\Lambda$ the idempotent
+$e':=(i,p_{j''i}^{-1},j'')\in\mathsf K$ satisfies $e'(i,\gamma,j)=(i,\gamma,j)$, so
+$y(i,\gamma,j)=(ye')(i,\gamma,j)$ with $ye'\in\mathsf K$, and the Rees product of two
+elements of $\mathsf K$ has the $\Lambda$-coordinate of its right factor.
+
+\emph{(2) Group coordinate.}  Let $w=a_1\cdots a_m$ with letters $a_t$, $m\ge2k$, and
+$s(a_1\cdots a_k)=(i,\gamma,j_k)$.  For $t\ge k$ the $\Lambda$-coordinate $j_t$
+of $s(a_1\cdots a_t)$ equals that of $s(a_{t-k+1}\cdots a_t)$ by $\mathsf S^k\subseteq\mathsf K$
+and (1).  Put
+$\nu(F):=\operatorname{act}\bigl(\operatorname{col}(s(F[1..k])),s(F[k+1])\bigr)$.  Applying the
+right-action identity for $t=k,\ldots,m-1$ in order gives
+$s(w)=(i,\,\gamma\prod_{t=k}^{m-1}\nu(a_{t-k+1}\cdots a_{t+1}),\,j_m)$, and the
+product is $\gamma_{k,\nu}(w)$.
+\end{proof}
+
+\begin{theorem}[Local-group criteria]
+\label{thm:lg-characterization}
+For a typing $s$ with positive image $\mathsf S$ the following are equivalent:
+\textup{(i)} $\mathsf S\in\LG$; \textup{(ii)} $\mathsf S$ has no subsemigroup isomorphic
+to $U_1$; \textup{(iii)} every idempotent of $\mathsf S$ lies in the minimal ideal
+$\mathsf K$; \textup{(iv)} $s$ is local-group-determined \textup(Definition~\ref{def:sliding}, for
+some $k\ge1$, finite group and labelling\textup).  Moreover, under
+\textup{(iii)} one may take $k=|\mathsf S|$ and $\mathbb G$ a maximal subgroup of $\mathsf K$.
+\end{theorem}
+
+\begin{proof}
+For completeness, we verify the classical equivalences (cf.\
+\cite[Proposition~2.3]{AlmeidaEtAl2009}).  If $\mathsf S\in\LG$
+then $\mathsf S$ cannot contain $U_1=\{e,z\}$, since $z$ would be an idempotent
+distinct from the identity $e$ of the group $e\mathsf Se$.
+Conversely, if some $e\mathsf Se$ is not a group, choose a nonunit $x$ therein;
+$x^\omega\ne e$ (otherwise $x$ is a unit), and
+$\{e,x^\omega\}$ is a copy of $U_1$.  Thus (i) and (ii) are equivalent.
+If (i) holds, choose an idempotent $v\in\mathsf K$.
+For any idempotent $e\in\mathsf S$, the element $eve$ lies in
+$e\mathsf Se\cap\mathsf K$, and invertibility in $e\mathsf Se$ gives
+$e=(eve)(eve)^{-1}\in\mathsf K$.  Conversely, if every idempotent
+$e$ lies in $\mathsf K$, then $e\mathsf Se=e\mathsf Ke$ is a group,
+since $\mathsf K$ is completely simple.  This proves (i)--(iii).
+Moreover, if $E(\mathsf S)\subseteq\mathsf K$ then
+$\mathsf S^k\subseteq\mathsf S^1E(\mathsf S)\mathsf S^1\subseteq\mathsf K$
+for $k=|\mathsf S|$ by pumping, while $\mathsf K=\mathsf K^k\subseteq\mathsf S^k$
+since the completely simple semigroup $\mathsf K$ satisfies $\mathsf K^2=\mathsf K$; hence $\mathsf S^k=\mathsf K$.
+
+(iii)$\Rightarrow$(iv): Lemma~\ref{lem:rees} with
+$k=|\mathsf S|$ (or any $k$ with $\mathsf S^k=\mathsf K$) determines $s(w)$ for $|w|\ge2k$ from
+$\varphi_{k,\nu}(w)$, and $\widehat s_{k,k}$ records shorter words and $\lambda$ exactly;
+so $\widehat s\preceq\varphi_{k,\nu}$.
+
+(iv)$\Rightarrow$(i): $\mathsf S$ is a homomorphic image of $\mathsf T:=\varphi_{k,\nu}(\Sigma^+)$ and
+$\LG$ is closed under homomorphic images, so it suffices that $\mathsf T\in\LG$.
+No short element is idempotent (squaring changes the exactly recorded word or makes
+it long).  Let $e=(\langle p,q\rangle,\gamma_e)$ be idempotent.  By
+Lemma~\ref{lem:sliding-morphism}, every element of $e\mathsf Te$ has window
+$\langle p,q\rangle$, and long elements with this window multiply by
+$(\langle p,q\rangle,\gamma)(\langle p,q\rangle,\gamma')=(\langle p,q\rangle,\gamma\Delta\gamma')$,
+$\Delta:=\Delta_\nu(q,p)$.  This operation makes $\{\langle p,q\rangle\}\times \mathbb G$ a group
+isomorphic to $\mathbb G$ via $\gamma\mapsto\gamma\Delta$, and $e\mathsf Te$ is a finite nonempty
+subsemigroup of it, hence a subgroup.
+Here the group $\mathbb G$ of Lemma~\ref{lem:rees} is the structure group of $\mathsf K$, a maximal subgroup.
+\end{proof}
+
+\begin{lemma}[Buffered owners]
+\label{lem:buffered}
+Let $y$ be a word and let $I_1,\ldots,I_m$ be pairwise disjoint nonempty
+intervals of positions of $y$, none meeting the first or the last $k$ letters.
+There is a set $Q_1$ of at least $m/(4k+1)$ of these intervals and pairwise
+disjoint intervals $\mathfrak b_I\supseteq I$ $(I\in Q_1)$, each containing no other
+interval of $Q_1$, such that for all words $x_I$, possibly empty, the word obtained from
+$\mathfrak b_I$ by replacing $I$ with $x_I$ has length at least $2k$ and the same
+first and last $k$ letters as $\mathfrak b_I$, which itself has length at least
+$2k+1$.
+\end{lemma}
+
+\begin{proof}
+Call two intervals \emph{neighbours} if fewer than $2k$ letters lie between them.
+An interval has at most $2k$ neighbours on each side, since disjoint nonempty
+intervals start at distinct positions.  Choosing intervals greedily and
+discarding their neighbours gives $Q_1$ with $|Q_1|\ge m/(4k+1)$ and with at
+least $2k$ letters between any two members.  Let $\mathfrak b_I$ extend $I$ by $k$
+letters on each side; it stays inside $y$ by the boundary hypothesis, the
+enlargements are disjoint, and the first and last $k$ letters of $\mathfrak b_I$ lie
+outside $I$, so they survive the replacement; the replaced word has length
+$2k+|x_I|\ge2k$, so it is long and has the window of $\mathfrak b_I$.
+\end{proof}
+
+\begin{lemma}[An interval of owners preserving an ordered product]
+\label{lem:group-interval}
+Let $\mathbb G$ be a finite group, $z_0,\ldots,z_m,g_1,\ldots,g_m,g'_1,\ldots,g'_m\in\mathbb G$
+with $m\ge|\mathbb G|$.  There are $0\le i<j\le m$ such that
+\[
+ z_0g_1z_1\cdots g_mz_m=
+ z_0g_1z_1\cdots g_iz_i\;g'_{i+1}z_{i+1}\cdots g'_jz_j\;g_{j+1}z_{j+1}\cdots g_mz_m .
+\]
+\end{lemma}
+
+\begin{proof}
+For $0\le t\le m$ put $O_t:=z_0g_1z_1\cdots g_tz_t$, $R_t:=z_0g'_1z_1\cdots g'_tz_t$ and
+$\pi_t:=R_tO_t^{-1}$.  Among the $m+1>|\mathbb G|$ values two coincide,
+$\pi_i=\pi_j$ with $i<j$.  Writing $O_j=O_iS$ and $R_j=R_iS'$ for the segment
+products $S=g_{i+1}z_{i+1}\cdots g_jz_j$ and $S'=g'_{i+1}z_{i+1}\cdots g'_jz_j$, the
+equality $R_iO_i^{-1}=R_iS'S^{-1}O_i^{-1}$ gives $S'=S$, which is the claim.
+\end{proof}
+
+
+\section{Quadratic Data for the Binary Typing}
+\label{app:u1}
+
+We prove Proposition~\ref{prop:binary-quadratic}.  Put
+$k:=2^m$, $M:=2^n$ and $\psi(w):=|w|_{\mathtt b}+|w|_{\mathtt a}/k$, which is
+additive.  For a word $w$ let $\ell(w)$ and $\varrho(w)$ be the lengths of its
+longest suffix and longest prefix in $\mathtt a^*$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:binary-quadratic}]
+(i) A word of $\Sigma^+$ lies in $L_{m,n}$ iff all its maximal runs of $\mathtt a$
+have length divisible by $k$ and $\psi(w)=M$: such a word factors uniquely into
+blocks $\mathtt a^k$ and $\mathtt b$, and $\psi$ counts the blocks.  Let
+$x,y\in\Sigma^+$ have the same type and let $uxv,uyv\in L_{m,n}$.  By additivity
+$\psi(x)=\psi(y)$.  If $x,y$ are pure, this gives $x=y$.  Otherwise write
+$x=\mathtt a^{\alpha}x'\mathtt a^{\beta}$ with $x'$ beginning and ending with
+$\mathtt b$, and similarly $y=\mathtt a^{\alpha'}y'\mathtt a^{\beta'}$.  The maximal
+$\mathtt a$-runs inside $x'$ and $y'$ are maximal runs of $uxv$ and $uyv$, so their
+lengths are divisible by $k$; the runs through the two ends of $x$ have lengths
+$\ell(u)+\alpha$ and $\beta+\varrho(v)$, so $\alpha\equiv\alpha'$ and
+$\beta\equiv\beta'\pmod k$.  For any context $(p,q)$ the maximal $\mathtt a$-runs of
+$pxq$ are those of $p$ not at its end, a run of length $\ell(p)+\alpha$, the
+runs inside $x'$, a run of length $\beta+\varrho(q)$, and those of $q$ not at its
+start; the same holds for $pyq$ with $\alpha',\beta',y'$.  So the divisibility
+conditions agree, $\psi(pxq)=\psi(pyq)$, and $pxq\in L_{m,n}\iff pyq\in L_{m,n}$.
+Finite languages are context-free.
+
+(ii) Take nonterminals $C_0,\ldots,C_m$, $A_0,\ldots,A_n$, start symbol $A_n$, and the
+rules $C_0\to\mathtt a$, $C_j\to C_{j-1}C_{j-1}$ ($1\le j\le m$),
+$A_0\to C_m\mid\mathtt b$ and $A_i\to A_{i-1}A_{i-1}$ ($1\le i\le n$).  Then
+$L(C_j)=\{\mathtt a^{2^j}\}$, $L(A_0)=\{\mathtt a^k,\mathtt b\}$ and $L(A_i)$ is the
+set of concatenations of $2^i$ words of $L(A_0)$, so $L(A_n)=L_{m,n}$; the grammar
+is $\lambda$-free and reduced.  It has $m+n+2$ nonterminals and rules of sizes $2$, $5$
+($m$ rules), $3$, $2$ and $5$ ($n$ rules) (Definition~\ref{def:symbol-size}),
+which gives $6m+6n+9$.  The shortest sentence using a production
+$R:B\to\alpha$ with nonterminal occurrences $B_1,\ldots,B_q$ has length $\theta_G(R)=o_B+c_R+\sum_jd_{B_j}$, where
+$d_C$ is the length of a shortest yield of $C$, $o_C$ the least number of letters
+around an occurrence of $C$ in a sentence, and $c_R$ the number of terminals
+written by $R$; here
+$d_{A_0}=1$, $d_{A_i}=2^i$, $d_{C_j}=2^j$, $o_{A_i}=M-2^i$, $o_{A_0}=o_{C_m}=M-1$ and
+$o_{C_j}=M-1+k-2^j$.  This gives $\theta_G(R)=M$ for the rules of $A_i$ and for
+$A_0\to\mathtt b$, and $\theta_G(R)=M+k-1$ for $A_0\to C_m$ and the rules of the
+$C_j$; so $\bar\theta_{G_{m,n}}=2^m+2^n-1$.
+
+(iii) The only pure word of $L_{m,n}$ is $\mathtt a^{kM}$, so by
+Proposition~\ref{prop:rare-type} every characteristic sample contains it and
+$\|F\|\ge kM+1>2^{m+n}$.  For $m=n$, $\bar\theta_{G_{n,n}}<2^{n+1}$ gives
+$\bar\theta_{G_{n,n}}^{\,2}/4<4^n<\|F\|$.  A bound $p(\|G\|)\bar\theta_G$ would give
+$4^n\le p(12n+9)\,2^{n+1}$ for all $n$, which fails for every polynomial $p$.  Likewise, since $\tau_{G_{n,n}}\le\bar\theta_{G_{n,n}}<2^{n+1}$
+(Lemma~\ref{lem:measures}) and $|G_{n,n}|$ is polynomial in $\|G_{n,n}\|=12n+9$, a
+bound $p(|G|)(\tau_G+1)$ would give $4^n\le p'(n)\,2^{n+1}$ for a polynomial $p'$.
+\end{proof}
+
+
+\section{The Linear-Factor Family}
+\label{app:linear}
+\begin{proof}[Proof of Proposition~\ref{prop:linear-factor}]
+(i) Let $J\subseteq L_{q,k}$ and $x,y\in\Sigma^+$ with $uxv,uyv\in J$.  For
+the one-element typing $s_0$ we must show $\D_J(x)=\D_J(y)$.  All
+words of $L_{q,k}$ have length $W$, so $|x|=|y|$.  The two occurrences of
+$\mathtt d$ in $w_i$ are at positions $i+1\in[1,q+1]$ and
+$W-i\in[W-q,W]$; these ranges are disjoint since $W-q=M+q+2$, so the
+position of a single occurrence of $\mathtt d$ determines $i$.  If $u$ or $v$
+contains $\mathtt d$, that occurrence has the same position in $uxv$ and in
+$uyv$, hence $uxv=uyv$ and $x=y$.  Otherwise both occurrences of
+$\mathtt d$ lie in $x$; their distance $W-2i-1$ determines $i$, and the
+offset of the first $\mathtt d$ in $x$ determines the position of $x$.  So
+$x$ has exactly one occurrence in the words of $L_{q,k}$, and
+$\D_J(x)=\{(u,v)\}$; likewise $\D_J(y)=\{(u,v)\}$.  Finite
+languages are context-free, and Clark--Eyraud substitutability implies
+fixed-$s$ substitutability for every $s$.
+
+(ii) Let $F$ be a characteristic sample with $w_i\notin F$.  Then
+$F\subseteq L':=L_{q,k}\setminus\{w_i\}$, and $L'\in\Ccf{s}$ by (i).
+Soundness of $\Rec_s$ \cite[Theorem~4.2]{kuriyamaCFG} for the target $L'$ gives
+$L(\Rec_s(F))\subseteq L'\subsetneq L_{q,k}$.  For a class-wide set-driven
+operator, a characteristic sample $F'$ of $L'$ gives a finite
+$F\cup F'\subseteq L'$ on which the output must equal both $L_{q,k}$ and $L'$,
+as in the proof of Proposition~\ref{prop:rare-type}.  Hence $F=L_{q,k}$.
+Conversely, $L_{q,k}$ is characteristic for $\Rec_s$ by \ref{q:exact}.
+
+(iii) Take nonterminals $A_0,\ldots,A_q$, $H_0,\ldots,H_q$, $C_0,\ldots,C_k$,
+start symbol $A_q$ and the rules
+\[
+\begin{array}{lll}
+ A_j\to\mathtt d H_j\mathtt d\ (0\le j\le q), &
+ A_j\to\mathtt a A_{j-1}\mathtt a\ (1\le j\le q), &
+ H_0\to C_k,\\
+ H_j\to\mathtt a H_{j-1}\mathtt a\ (1\le j\le q), &
+ C_0\to\mathtt a, &
+ C_t\to C_{t-1}C_{t-1}\ (1\le t\le k).
+\end{array}
+\]
+By induction, $L(C_t)=\{\mathtt a^{2^t}\}$,
+$L(H_j)=\{\mathtt a^{M+2j}\}$ and
+$L(A_j)=\{\mathtt a^i\mathtt d\,\mathtt a^{M+2(j-i)}\mathtt d\,\mathtt a^i:0\le i\le j\}$, so $L(G_{q,k})=L_{q,k}$; the grammar is
+$\lambda$-free and reduced.  It has $2q+k+3$ nonterminals and, in the order listed,
+$q+1,q,1,q,1,k$ rules of sizes $5,5,3,5,2,5$
+(Definition~\ref{def:symbol-size}), which gives $\|G_{q,k}\|=17q+6k+13$;
+$k\le q$ gives the bound $23(q+1)$.  In a reduced presentation every rule
+occurs in a successful derivation, and all words of $L_{q,k}$ have length
+$W$, so $\bar\theta_G=W$.  By Lemma~\ref{lem:measures}, $\tau_{G_{q,k}}\le W$, and the start symbol has
+only yields of length $W$, so $\tau_{G_{q,k}}=W$.
+Finally let $G$ be a reduced BUNF presentation of $L_{q,k}$ and take the one-element
+typing $s_0$, for which $\mathsf S^\sharp$ has two elements.  By
+\ref{q:exact}, $\WitnessSet(\widetilde G)$ is characteristic for
+$\Rec_{s_0}$; it has at most one word per typed symbol and per
+typed production, hence at most $2N+4|P|$ words \cite[Lemma~6.2]{kuriyamaCFG},
+and by (ii) it has $q+1$ words.
+
+The final estimate follows from (ii), (iii) and $|w_i|=W$.
+\end{proof}
+
+
+\input{references}
+\end{document}
