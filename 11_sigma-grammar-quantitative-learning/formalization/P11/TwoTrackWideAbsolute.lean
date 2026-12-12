@@ -29,7 +29,7 @@ private theorem rewind_head {n : ℕ} (input : Fin n → Bool) (p : Config 2 n) 
       cases hm : move .left i <;> simp only [step,rewindInput,if_pos hs,hx,hm,moveNat,head,Nat.zero_le,le_refl]
   · simp [step,rewindInput,hs,move,moveNat,head]
 
-private theorem rewind_bound {n k : ℕ} (input : Fin n → Bool) (p : Config 2 n)
+theorem rewind_bound {n k : ℕ} (input : Fin n → Bool) (p : Config 2 n)
     (h : head p≤k) (w : List (Fin 1)) : BoundedTrace rewindInput input k p w := by
   induction w generalizing p with
   | nil => exact .nil h
