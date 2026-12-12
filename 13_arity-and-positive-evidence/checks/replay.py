@@ -1,0 +1,178 @@
+"""Finite diagnostics. Use Python 3.10 or later with assertions enabled."""
+from collections import defaultdict
+from itertools import combinations, product
+from pathlib import Path
+from functools import lru_cache
+import re
+
+if not __debug__:
+    raise SystemExit("Enable assertions.")
+
+
+def word_family(n):
+    words = {"l"}
+    for _ in range(n):
+        words = ({"b" + x + y + "B" for x in words for y in words}
+                 | {"c" + x + "C" for x in words})
+    return words
+
+
+def shared_cuts(words):
+    """All common contexts of distinct words. No parser or token information."""
+    def common(x, y):
+        return next((i for i, (a, b) in enumerate(zip(x, y)) if a != b),
+                    min(len(x), len(y)))
+    for x, y in combinations(sorted(words), 2):
+        right = common(x[::-1], y[::-1])
+        for i in range(common(x, y) + 1):
+            for j in range(min(right, min(len(x), len(y)) - i) + 1):
+                yield x[i:len(x)-j], y[i:len(y)-j]
+
+
+def check_sub1(words):
+    @lru_cache(maxsize=4096)
+    def contexts(x):
+        c = set()
+        for w in words:
+            i = w.find(x)
+            while i != -1:
+                c.add((w[:i], w[i+len(x):]))
+                i = w.find(x, i+1)
+        return c
+    total = 0
+    for x, y in shared_cuts(words):
+        assert min(len(x), len(y)) >= 2
+        assert contexts(x) == contexts(y), (x, y)
+        total += 1
+    contexts.cache_clear()
+    return total
+
+
+def check_code():
+    print("Source shared cuts at level 3", check_sub1(word_family(3)))
+    for left, right in [("", ""), ("baaa", "aaab"), ("#ba", "a#")]:
+        h = max(len(left), len(right))//4 + 1
+        r = 2*h+12 if left or right else h+12
+        a, b = "aaab", "baaa"
+        code = {}
+        for s, tag in zip("lbBcC", product((a, b), repeat=3)):
+            t = "".join(tag)
+            mid = "#"*(4*h) if s == "c" else a*h
+            code[s] = b+a*r+b+t+mid+t
+        words = {left+"".join(code[c] for c in w)+right for w in word_family(2)}
+        assert len(words) == 6
+        for w in words:
+            starts = {i for i in range(len(w)) if w.startswith(a*r, i)}
+            step = len(code["l"])
+            assert starts == set(range(len(left)+4, len(w)-len(right), step))
+        unmarked = [x for x in words if "#" not in x[len(left):len(x)-len(right)]]
+        assert len(unmarked) == 1 and len(unmarked[0]) == len(left)+len(right)+10*step
+        print("All encoded shared cuts", repr(left), repr(right), check_sub1(words))
+
+
+def check_actions():
+    """Check transformations directly against the pair graph and the fibre test."""
+    total = failures = 0
+    for n in (2, 3):
+        states = tuple(range(n))
+        actions = list(product(states, repeat=n))
+
+        def mul(x, y):
+            return tuple(y[i] for i in x)
+
+        for letters in product(actions, repeat=2):
+            paths = {}
+            frontier = [(x, s) for x, s in zip(letters, "ab")]
+            for x, w in frontier:
+                if x in paths:
+                    continue
+                paths[x] = w
+                frontier.extend((mul(x, y), w+c) for y, c in zip(letters, "ab"))
+            rank = min(len(set(x)) for x in paths)
+            bad = False
+            for e, w in paths.items():
+                if mul(e, e) != e:
+                    continue
+                lower = [k for k in paths if k != e and mul(k, k) == k
+                         and mul(e, k) == mul(k, e) == k]
+                assert bool(lower) == (len(set(e)) > rank)
+                if not lower:
+                    continue
+                # Enumerate residuals of the language of positive powers of the root.
+                root = next(w[:i] for i in range(1, len(w)+1) if w[:i]*(len(w)//i) == w)
+                todo, seen = [(states, 0)], set()
+                for u, j in todo:
+                    if (u, j) in seen:
+                        continue
+                    seen.add((u, j))
+                    for y, c in zip(letters, "ab"):
+                        v = mul(u, y)
+                        k = (j+1) % len(root) if j >= 0 and c == root[j] else -1
+                        bad |= v == e and k != 0
+                        todo.append((v, k))
+            # Use the full transformation closure for reachability on pairs.
+            branch = False
+            for i, j in combinations(states, 2):
+                if not any(w[i] == w[j] for w in paths):
+                    continue
+                branch |= all(any(w[c[i]] == i and w[c[j]] == j
+                                  for w in [states, *paths]) for c in letters)
+            assert branch == bad
+            total += 1
+            failures += int(bad)
+    print("Binary transformation lists", total, "failing", failures)
+
+
+def check_return():
+    """Check closure inside a triangle for every two-state transformation."""
+    ts = list(product(range(2), repeat=2))
+    def mul(x, y):
+        return tuple(y[i] for i in x)
+    count = 0
+    for e in ts:
+        if mul(e, e) != e:
+            continue
+        for m in range(1, 1 << len(ts)):
+            d = {x for i, x in enumerate(ts) if m & (1 << i)}
+            products = {mul(x, y) for x, y in product(d | {e}, repeat=2)
+                        if x in d or y in d}
+            if not products <= d:
+                continue
+            for y in d:
+                k = mul(mul(e, y), e)
+                k = mul(k, k)
+                assert k in d and mul(k, k) == mul(e, k) == mul(k, e) == k
+                count += 1
+    print("Idempotent returns in closed colour sets", count)
+
+
+def alignment():
+    base = Path(__file__).resolve().parents[1]
+    def source(jp):
+        path = base / "japanese" if jp else base
+        main = path / ("main_JP.tex" if jp else "main.tex")
+        return re.sub(r"\\input\{([^}]+)\}",
+                      lambda m: (path / (m[1]+".tex")).read_text(), main.read_text())
+    a, b = map(source, (False, True))
+    for token in ("label", "bibitem"):
+        seq = lambda s: re.findall(r"\\"+token+r"\{([^}]+)\}", s)
+        assert seq(a) == seq(b) and len(seq(a)) == len(set(seq(a)))
+        print(token, len(seq(a)))
+    def displays(s):
+        raw = re.findall(r"\\\[(.*?)\\\]|\\begin\{equation\}(.*?)\\end\{equation\}", s, re.S)
+        return [re.sub(r"\s+", "", re.sub(r"\\text\{[^}]+\}", "TEXT", x+y)).rstrip(".,").replace(r".\tag", r"\tag")
+                for x, y in raw]
+    assert displays(a) == displays(b), [(x,y) for x,y in zip(displays(a), displays(b)) if x != y]
+    print("Aligned displays", len(displays(a)))
+    for s in (a,b):
+        labels = set(re.findall(r"\\label\{([^}]+)\}", s))
+        assert set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", s)) <= labels
+        assert sorted(re.findall(r"\\begin\{([^}]+)\}", s)) == sorted(
+            re.findall(r"\\end\{([^}]+)\}", s))
+
+
+if __name__ == "__main__":
+    alignment()
+    check_actions()
+    check_return()
+    check_code()

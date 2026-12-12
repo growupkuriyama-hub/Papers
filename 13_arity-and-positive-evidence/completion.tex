@@ -1,0 +1,206 @@
+\section{From bounded spellings to short completions}\label{sec:completion}
+
+Write \(\theta=(s,t)\) in both cases. Assume condition (i) of Theorem~\ref{th:completion}. Take a shortest
+positive completion, with its slot boundaries fixed. For \(a\ge2\)
+apply \(\nf_\theta\) separately to each slot, preserving length,
+acceptance and the constraints. For \(a=1\) leave the word unchanged.
+Call the result \(W\). In the first case every slot has a bounded
+spelling. In the second, every factor of value outside \(I\) has one.
+The constants in these bounded expressions are independent of \(m\).
+
+Split any such spelling into a bounded number of powers \(A^n\)
+and bounded remainders. For a base \(u\) in the expression take
+\(A=u^\lambda\) with \(\lambda=|\theta(\Sigma^+)|!\), and retain
+the fewer than \(\lambda\) remaining copies of \(u\). Thus both
+values of each block are idempotent. We shall rule out long powers
+by obtaining two accepted comparisons in a possibly quite different
+sentence, then transferring that comparison back to \(W\).
+\paragraph{A common height bound.}
+For \(a=1\) put the grammar in positive binary form first, with
+letter, unit and binary concatenation rules. Isolate letters and
+binarize, using fresh symbols within each rule. Size stays linear
+and each new symbol has an ordinary yield of length at most \(T\)
+by expanding a short use of the rule. Write \(N\) for the number
+of nonterminals in the presentation now used.
+
+The pattern is recognized by a nondeterministic automaton on
+\(q=O(m+1)\) states by concatenating the fixed automata and letters.
+Remove epsilon transitions without adding states. Choose a parse
+of \(W\) with the fewest nodes and an accepting run of this automaton.
+At each node record its nonterminal and the entry and exit states
+of the automaton on each of its component intervals.
+
+\begin{lemma}\label{lem:height}
+Each path has at most \(H=Nq^{2f}\) nodes.
+\end{lemma}
+\begin{proof}
+At a repeated record replace the upper subtree by the lower one.
+The automaton paths on the lower components splice into the upper
+intervals, so the resulting positive word still fits the pattern.
+Its length cannot increase. Strict decrease contradicts shortest
+length. In case of equality, the intervening path writes no letters
+and has no siblings, since all components are positive. Its composite
+template packs \(d\) variables in order into \(d\) nonempty outputs
+without letters. This is the identity. We would therefore obtain
+the same \(W\) with fewer nodes, also impossible.
+\end{proof}
+
+\subsection{Two or more holes. Counting the changes of a cut}
+Suppose \(a\ge2\). Use \(b,c,Q_\theta\) from Theorem~\ref{th:test}
+for \(\theta\), and put \(D=c\lambda\).
+Each block has length at most \(D\) and may vary among powers.
+
+Mark all literals and remainders. In a power with \(n\le5\) mark
+everything. In each remaining power, called a \emph{run}, mark the
+first four copies of \(A\) and the last copy. Reserve the first copy
+as the position to which we will move further copies.
+There are at most
+\[
+ M=m(1+6bD)
+\]
+marked letters. Every unmarked interval lies in a single run.
+The marks are positions, independent of the parse.
+
+\begin{lemma}[Moving powers, cf.\ \cite{Comp}]\label{lem:move}
+If \(\theta(A)\) is idempotent and \(A^4\) occurs in a word of \(L\),
+then in every surrounding context
+\[
+ A\,Y\,A^2 \quad\longleftrightarrow\quad A^2\,Y\,A
+ \qquad(Y\in\Sigma^+)
+\]
+preserves membership.
+\end{lemma}
+\begin{proof}
+The pairs \((A,A^2)\) and \((A^2,A)\) have identical types and
+a common accepting context with gap \(A\) in the given occurrence
+of \(A^4\). Apply \(\Sub_2(\theta)\).
+\end{proof}
+Call a node marked if its yield contains a marked position of \(W\).
+There are at most \(MH\) marked nodes, since every output letter
+is written at one node. The root is marked for a positive filling.
+Writing \(r_G\) for the actual maximum rank, there are at most
+\(r_G MH\) maximal unmarked subtrees. Each component of such a subtree
+is a contiguous interval inside one run. A subtree can meet several
+runs, and several of its components can lie in the same run.
+
+\subsection{A traversal and its records}
+
+Fix one maximal unmarked subtree \(\eta\) with \(d\le f\)
+components. Enumerate its leaves in depth-first order for any fixed
+child order. After the first \(j\) leaves, let \(I_j\) consist of the
+maximal subtrees of \(\eta\) all of whose leaves have been visited.
+Take \(I_0=\varnothing\). At the end \(I_j=\{\eta\}\).
+For each \(j\) independently, in the original tree replace the
+subtrees in \(I_j\) by ordinary shortest yields from their own
+nonterminals. Thus the resulting word \(W_j\) is in \(L\). It may
+fail the pattern. No claim about its types is needed.
+
+Let \(U_j\) be the set of original terminal positions covered by
+\(I_j\). These sets increase by inclusion, start empty and end with
+all positions of \(\eta\). We have
+\begin{equation}\label{eq:frontier}
+ |I_j|\le J:=1+r_G H,\qquad
+ |U_{j+1}\setminus U_j|\le HT.
+\end{equation}
+Before the last step each completed maximal subtree is a previous
+sibling on the path to the next leaf. Any newly covered position is
+written at a node completed at that step, hence on the path of the
+newly visited leaf. This proves both bounds, including explicit
+terminals on internal rules.
+
+In component \(i\) of \(\eta\), the changed interval consists of
+inserted pieces interspersed with surviving stretches of the original
+periodic word. The total number of inserted pieces over the components
+is at most \(fJ\), their total length at most \(JT\).
+In each surviving stretch take all complete original copies of its
+block \(A\) between the two end fragments. If there are any, keep
+one and move the rest to the reserved first copy of the same run
+by Lemma~\ref{lem:move}. The other three marked initial copies
+supply a positive gap throughout. Retain both end fragments, or
+the whole stretch if it has no complete copy. Each remaining stretch
+has length at most \(3D\).
+
+Denote by \(R_{ji}\) the resulting residue at component \(i\),
+excluding the material moved to the marked prefix. The residue is
+positive because inserted pieces are positive and a nonempty stretch
+keeps at least one letter. Its length is at most
+\[
+ P=JT+3D(fJ+f).
+\]
+Write \(V_i\) for the original positions of that component and \(p_{ji}\)
+for the total length of the pieces inserted there. Keep the record
+\[
+ \mathcal R_j=
+ \bigl(\nf_\theta(R_{ji}),p_{ji}\bigr)_{i=1}^d .
+ \tag{R}\label{record}
+\]
+There are at most \(C=((JT+1)Q_\theta(P))^f\) records.
+Normalizing the residues preserves acceptance by Theorem~\ref{th:test}.
+For instance, leaving \(A^3,x,A^4,y,A^2\) in one component
+before the moves gives residue \(AxAyA\) and moves six copies.
+The inserted length \(|x|+|y|\) is recorded even if the same
+normalized residue could result from different insertions.
+Every part of the resulting word outside those residues and the
+reserved powers is independent of \(j\).
+
+\begin{lemma}[A repeated record forces equal coverage]\label{lem:equal}
+If \(j<k\) and \(\mathcal R_j=\mathcal R_k\), then \(U_j=U_k\).
+\end{lemma}
+\begin{proof}
+For component \(i\), the number of letters moved at cut \(j\) is
+\[
+ |V_i|-|U_j\cap V_i|+p_{ji}-|R_{ji}|.
+\]
+Equality of records fixes both \(p_{ji}\) and \(|R_{ji}|\) because
+normalization preserves length. The excess moved at \(j\) over
+\(k\) is exactly \(|(U_k\setminus U_j)\cap V_i|\).
+It is nonnegative, and a multiple of the block length in that run.
+
+Suppose \(U_k\ne U_j\). Group these differences by run, taking
+only positive totals. There are \(h\) active runs with
+\(1\le h\le d\le f\). In their left-to-right order let the totals
+be \(\delta_l|A_l|\) for \(1\le l\le h\). If \(a_l\) copies
+were moved to the reserved position of run \(l\) at cut \(k\),
+then \(a_l+\delta_l\) were moved there at cut \(j\).
+In the two normalized accepted words put all common material,
+including \(a_l\) copies at that position, into the context.
+The comparison tuples are
+\[
+ \uu u=(A_l^{1+\delta_l})_{l=1}^h,\qquad
+ \uu v=(A_l)_{l=1}^h.
+\]
+They have the same \(\theta\)-types by idempotence and a common accepting
+context. Its gaps are positive by the marked copies. Hence
+\(\D_L(\uu u)=\D_L(\uu v)\) by \(\Sub_h(\theta)\).
+
+Return to \(W\), before any subtree replacements. Run \(l\)
+contains enough copies to expose \(A_l^{1+\delta_l}\) at its
+beginning, since the difference counts only unmarked positions
+of this run. At least four full copies are left after this factor. Thus the new
+context again has positive gaps. We use the length of the run here,
+with no requirement that the exposed copies be at their old positions.
+Substituting \(\uu v\) now gives a shorter word in \(L\).
+Each deletion is inside a slot and preserves its \(\theta\)-type.
+Thus this word still fits the pattern, a contradiction.
+\end{proof}
+
+\begin{proof}[Conclusion for \(a\ge2\)]
+By Lemma~\ref{lem:equal} the distinct covered sets number at most
+\(C\). Each strict increase adds at most \(HT\) letters by
+\eqref{eq:frontier}. Thus \(\eta\) has total yield length at most
+\(CHT\). Counting the terminals written at marked nodes and then
+the maximal unmarked subtrees gives the explicit bound
+\[
+ |W|\ \le\ MH T+r_G MH\,CHT. \tag{B}\label{bound}
+\]
+All quantities here are polynomial in \(g,T,m\) with \(r_G\le g\).
+The proof made no restriction on how components of different
+completed subtrees interleave.
+\end{proof}
+
+Notice that the potentially unbounded number of slots has disappeared
+from the exponent in the record count. Only the components of one
+subtree are recorded. Two holes suffice for the reduction and the
+movement of powers. The final comparison can need as many holes
+as there are active runs, which is why the theorem assumes all
+arities through \(f\).
