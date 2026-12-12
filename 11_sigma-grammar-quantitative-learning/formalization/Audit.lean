@@ -731,3 +731,12 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.FirstExit_widen
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.first_exit_widenN
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.with_bank_accepts_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.eval_flag
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.other_column
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.copy_destination
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compare_flag
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.add_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.subtract_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.row_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_bank_op
