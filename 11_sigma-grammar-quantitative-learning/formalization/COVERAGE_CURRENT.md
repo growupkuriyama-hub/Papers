@@ -10,6 +10,8 @@ about tree signatures.
 **17 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[bounded-work-tape extension](checkpoints/standard-work-tape-reductions-2026-12-12.md), the
+[clock-layered reachability extension](checkpoints/standard-layered-reachability-2026-12-12.md), the
 [companion operator and evidence checkpoint](checkpoints/companion-evidence-2026-12-12.md), the
 [two-way logspace reduction checkpoint](checkpoints/transition-two-way-logspace-2026-12-12.md), the
 [ordinal DAG-table output checkpoint](checkpoints/transition-dag-table-output-2026-12-12.md), the
@@ -56,7 +58,7 @@ tree manuscript does not count as checked. See the
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction` via intrinsic minimal-ideal stability rather than Rees coordinates. |
 | Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | CHECKED: `localGroup_iff_every_finite_typing_polynomial` transfers the algebraic equivalence to evidence. `exists_onto_typing_without_polynomial_evidence` gives the negative typing on every alphabet of size at least `|S|+1`. |
 | Proposition 6.2 (C, table input) | `prop:fibre-test` | CHECKED: `Cayley.short_failure_certificate` proves the exact `2 * |S|` bound for both positive words. `Cayley.tableDecision_letter_input` verifies the oracle-free table decision, with `Cayley.tableDecision_polynomial` bounding its elementary list/table work by `200 * (|S| + |Sigma| + 2)^5` on duplicate-free input lists. |
-| Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | CHECKED on the paper-local complexity interface: the graph criterion and deterministic `O(|Q|^2 |Σ|)` indexed adjacency procedure are certified. `table_to_dag` and `dag_to_table` give the two uniform reductions between (F) and Boolean-matrix DAG nonreachability; ordinal cell emitters, scans, and explicit logarithmic bit envelopes are checked. The standard NL-completeness theorem for DAG nonreachability is background, not reproved in a Lean Turing-machine library. |
+| Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | CHECKED on the paper-local complexity interface: the graph criterion and deterministic `O(|Q|^2 |Σ|)` indexed adjacency procedure are certified. `table_to_dag` and `dag_to_table` give the two uniform reductions between (F) and Boolean-matrix DAG nonreachability; ordinal cell emitters, scans, and explicit logarithmic bit envelopes are checked. The supplementary bounded-work-tape development verifies the generic machine-to-DAG reduction and inductive counting on packed configuration graphs. The class-level compilation of the counting register procedure into a fixed work-tape program remains outside this check. |
 | Corollary 7.1 | `cor:tcs1-operator` | CHECKED: `Companion.recGrammar` independently represents the literal rules of the companion v5 Section 4.1. Its language agrees with the quotient grammar on every finite dataset, so exactly the same characteristic sets transfer. `fibreCondition_iff_raw_budget` and `fibreCondition_iff_encoded_budget` give both cost conventions, including the universal lower bound; `first_repeat_companion_lock` verifies the supplementary locking observation, not the companion conservative learner. |
 
 Earlier reports and the proof modules for previous editions remain
