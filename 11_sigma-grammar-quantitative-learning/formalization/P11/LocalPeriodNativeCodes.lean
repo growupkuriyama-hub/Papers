@@ -14,7 +14,7 @@ variable {psi : List A} {H : ℕ}
 
 theorem short_return_factor {T : ℕ} (short : ShortChoice G T)
     (alt : Parse G Y) {pre post : List A} (hb : pre.length=base)
-    (hp : p.yield=pre++powerWord a copies++post) (ha : 0<a.length) (hX : X∈G.initial)
+    (hp : p.yield=pre++powerWord a copies++post) (ha : 0<a.length) (env : AcceptingEnvelope G X)
     (q : SitePath psi H v w) (hv : v.replacement alt=psi)
     (hwid : v.hi-v.lo=w.hi-w.lo)
     (s : FreeMonoid A →* WithOne S) (k : S) (hk : s (ofList psi)=(k : WithOne S))
@@ -43,7 +43,7 @@ theorem short_return_factor {T : ℕ} (short : ShortChoice G T)
   · rw [ht,ofList_append,map_mul,hk,q.tail_type s k hk true]
     exact hret
   · simpa only [ofList_append,powerWord_ofList] using FramedSite.recipes_share_context
-      (.add left false (.empty _)) (.add right false (.empty _)) t b rfl he hX
+      (.add left false (.empty _)) (.add right false (.empty _)) t b rfl he env
 
 /-- Any sufficiently large prescribed collection of disjoint, equal
 width and equal replacement sites contains endpoints furnishing a
@@ -56,7 +56,7 @@ theorem exists_short_code [Finite S] (K : MinimalIdeal S) (k : S) (hkK : k∈K.c
     (hRtype : s (ofList psi)*s (ofList a)=s (ofList psi))
     {T : ℕ} (short : ShortChoice G T) (alt : Parse G Y)
     {pre post : List A} (hb : pre.length=base) (hp : p.yield=pre++powerWord a copies++post)
-    (ha : 0<a.length) (hX : X∈G.initial)
+    (ha : 0<a.length) (env : AcceptingEnvelope G X)
     (q : SitePath psi H v w) (hN : (Nat.card K.carrier)^2≤q.len)
     (hψ : ∀ u∈q.vertices, u.replacement alt=psi)
     (hWidth : ∀ u∈q.vertices, ∀ t∈q.vertices, u.hi-u.lo=t.hi-t.lo)
@@ -70,9 +70,9 @@ theorem exists_short_code [Finite S] (K : MinimalIdeal S) (k : S) (hkK : k∈K.c
   have ht := hs r.last_mem_vertices
   have hdis := r.forward hr
   have hw := hWidth u hu t ht
-  obtain ⟨c,hc,htype,hcc⟩ := r.short_return_factor short alt hb hp ha hX (hψ u hu)
+  obtain ⟨c,hc,htype,hcc⟩ := r.short_return_factor short alt hb hp ha env (hψ u hu)
     hw s k hk (hret true)
-  have hOne := FramedSite.single_installations_share_context u t alt hb hp hX ha hdis hw
+  have hOne := FramedSite.single_installations_share_context u t alt hb hp env ha hdis hw
     (hψ u hu) (hψ t ht)
   simp only [powerWord_ofList] at hOne
   have hcom := padded_commutation hL hLtype hRtype hOne g

@@ -398,3 +398,8 @@ import P11.CFGCertifiedRegions
 import P11.LocalPeriodSiteRecipes
 import P11.LocalPeriodSitePath
 import P11.LocalPeriodNativeCodes
+
+import P11.CFGAcceptingEnvelope
+import P11.LocalPeriodSitePositions
+import P11.LocalPeriodSelectedCodes
+import P11.LocalPeriodPermutationContext

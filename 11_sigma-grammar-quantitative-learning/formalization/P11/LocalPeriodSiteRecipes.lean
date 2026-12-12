@@ -93,20 +93,20 @@ theorem aligned_factor (v w : FramedSite p Y a copies base)
 
 theorem recipes_share_context {l r : ℕ} {x y : List A}
     (pre : Recipe p 0 l) (post : Recipe p r p.yield.length)
-    (u v : Recipe p l r) (hu : u.word=x) (hv : v.word=y) (hX : X∈G.initial) :
+    (u v : Recipe p l r) (hu : u.word=x) (hv : v.word=y) (env : AcceptingEnvelope G X) :
     CommonContext G.lang (ofList x) (ofList y) := by
-  have h₁ := ((pre.run u).run post).accepted hX
-  have h₂ := ((pre.run v).run post).accepted hX
-  refine ⟨ofList pre.word,ofList post.word,?_,?_⟩
-  · simpa only [Recipe.word_run,hu,ofList_append] using h₁
-  · simpa only [Recipe.word_run,hv,ofList_append] using h₂
+  have h₁ := env.accepting_recipe ((pre.run u).run post)
+  have h₂ := env.accepting_recipe ((pre.run v).run post)
+  refine ⟨ofList (env.left++pre.word),ofList (post.word++env.right),?_,?_⟩
+  · simpa only [Recipe.word_run,hu,ofList_append,mul_assoc] using h₁
+  · simpa only [Recipe.word_run,hv,ofList_append,mul_assoc] using h₂
 
 /-- Replacing both sites or just the left site gives the literal
 common accepting context needed for the collapse identity. -/
 theorem both_installations_share_context {T : ℕ} (short : ShortChoice G T)
     (v w : FramedSite p Y a copies base) (alt : Parse G Y) {psi : List A}
     {pre post : List A} (hb : pre.length=base) (hp : p.yield=pre++powerWord a copies++post)
-    (hX : X∈G.initial) (ha : 0<a.length) (hdis : v.hi≤w.lo)
+    (env : AcceptingEnvelope G X) (ha : 0<a.length) (hdis : v.hi≤w.lo)
     (hwid : v.hi-v.lo=w.hi-w.lo) (hv : v.replacement alt=psi)
     (hw : w.replacement alt=psi) :
     CommonContext G.lang
@@ -132,7 +132,7 @@ theorem both_installations_share_context {T : ℕ} (short : ShortChoice G T)
   have hy : y.word=psi++powerWord a ((w.lo-v.lo)/a.length) := by
     simp only [y,Recipe.word_run,Recipe.word,hqv,hv,htail,List.append_nil]
   simpa only [ofList_append] using recipes_share_context (.add l false (.empty _))
-    (.add r false (.empty _)) x y hx hy hX
+    (.add r false (.empty _)) x y hx hy env
 
 
 /-- The two physical witnesses prove the collapse for the padded
@@ -142,7 +142,7 @@ theorem padded_collapse_at_sites {M : Type*} [Monoid M]
     (s : FreeMonoid A →* M) (hL : WordSubst G.lang s) {T : ℕ} (short : ShortChoice G T)
     (v w : FramedSite p Y a copies base) (alt : Parse G Y) {psi : List A}
     {pre post : List A} (hb : pre.length=base) (hp : p.yield=pre++powerWord a copies++post)
-    (hX : X∈G.initial) (ha : 0<a.length) (hdis : v.hi≤w.lo)
+    (env : AcceptingEnvelope G X) (ha : 0<a.length) (hdis : v.hi≤w.lo)
     (hwid : v.hi-v.lo=w.hi-w.lo) (hv : v.replacement alt=psi) (hw : w.replacement alt=psi)
     (hLeft : s (ofList a)*s (ofList psi)=s (ofList psi))
     (hRight : s (ofList psi)*s (ofList a)=s (ofList psi))
@@ -150,9 +150,9 @@ theorem padded_collapse_at_sites {M : Type*} [Monoid M]
     let d := (w.lo-v.lo)/a.length
     let z := ofList psi*(ofList a)^((w.lo-v.hi)/a.length)
     WordDist G.lang (z*z) ((ofList a)^d*z) := by
-  have hOne := single_installations_share_context v w alt hb hp hX ha hdis hwid hv hw
+  have hOne := single_installations_share_context v w alt hb hp env ha hdis hwid hv hw
   dsimp only at hOne ⊢
-  have hBoth := both_installations_share_context short v w alt hb hp hX ha hdis hwid hv hw
+  have hBoth := both_installations_share_context short v w alt hb hp env ha hdis hwid hv hw
   simp only [powerWord_ofList] at hOne
   simp only [powerWord_ofList] at hBoth
   have hc := padded_commutation hL hLeft hRight hOne ((w.lo-v.hi)/a.length)

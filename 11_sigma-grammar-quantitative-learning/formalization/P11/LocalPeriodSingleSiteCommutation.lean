@@ -1,5 +1,6 @@
 import P11.LocalPeriodPureGapWords
 import P11.LocalPeriodDistanceCodes
+import P11.CFGAcceptingEnvelope
 
 /-! Actual common contexts for the left and right single-site
 installations. The outside cuts coincide even though the two
@@ -27,7 +28,7 @@ accepting context. -/
 theorem single_installations_share_context
     (v w : FramedSite p Y a copies base) (alt : Parse G Y) {psi : List A}
     {pre post : List A} (hb : pre.length=base) (hp : p.yield=pre++powerWord a copies++post)
-    (hInit : X∈G.initial) (ha : 0<a.length)
+    (env : AcceptingEnvelope G X) (ha : 0<a.length)
     (hdis : v.hi≤w.lo) (hwid : v.hi-v.lo=w.hi-w.lo)
     (hv : v.replacement alt=psi) (hw : w.replacement alt=psi) :
     let d := (w.lo-v.lo)/a.length
@@ -62,11 +63,11 @@ theorem single_installations_share_context
   change slice p.yield v.hi (w.hi-v.hi)++p.yield.drop w.hi=p.yield.drop v.hi at hDrop
   rw [hDiff,hR] at hDrop
   dsimp only
-  refine ⟨ofList (p.yield.take v.lo),ofList (p.yield.drop w.hi),?_,?_⟩
-  · have hV := (v.site.context.plug alt).mem_lang hInit
-    rw [v.replay_spelling hb hp alt,hv,← hDrop] at hV
+  refine ⟨ofList (env.left++p.yield.take v.lo),ofList (p.yield.drop w.hi++env.right),?_,?_⟩
+  · have hV := env.accepts (v.site.context.plug alt)
+    rw [v.replay_spelling hb hp alt,hv,←hDrop] at hV
     simpa only [ofList_append,mul_assoc] using hV
-  · have hW := (w.site.context.plug alt).mem_lang hInit
+  · have hW := env.accepts (w.site.context.plug alt)
     rw [w.replay_spelling hb hp alt,hw,hTake] at hW
     simpa only [ofList_append,mul_assoc] using hW
 

@@ -81,6 +81,7 @@ theorem dense_shared_frames [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq
       g≠[] ∧ xs.length≤g.length*(Fintype.card N*Fintype.card M*a.length) ∧
       g.Pairwise (fun v w => v.hi≤w.lo) ∧
       (∀ v ∈ g, ∃ w ∈ xs, v.width=w.frame.width) ∧
+      (∀ v ∈ g, ∀ w ∈ g, v.width=w.width ∧ v.offset%a.length=w.offset%a.length) ∧
       ∀ v ∈ g, ∀ w ∈ g, ∀ q : Parse G Y, v.replacement q=w.replacement q := by
   obtain ⟨k,hne,hcard⟩ := dense_filter (key s ha) xs hn
   let chosen := xs.filter (fun b => decide (key s ha b=k))
@@ -92,7 +93,7 @@ theorem dense_shared_frames [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq
   let g := chosen.attach.map asFrame
   have hglen : g.length=chosen.length := by simp [g]
   have hgn : g≠[] := fun hh => hne (List.length_eq_zero_iff.mp (hglen.symm.trans (by simp [hh])))
-  refine ⟨k.1,g,hgn,?_,?_,?_,?_⟩
+  refine ⟨k.1,g,hgn,?_,?_,?_,?_,?_⟩
   · rw [hglen]
     simpa only [Fintype.card_prod,Fintype.card_fin,Nat.mul_assoc] using hcard
   · have hg : g.map (fun v => (v.lo,v.hi)) = chosen.map (fun v => (v.frame.lo,v.frame.hi)) := by
@@ -113,6 +114,17 @@ theorem dense_shared_frames [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq
     obtain ⟨v',_,rfl⟩ := List.mem_map.mp hv
     refine ⟨v'.val,(List.mem_filter.mp v'.property).1,?_⟩
     exact relabel_width _ _
+  · intro v hv w hw
+    obtain ⟨v',_,rfl⟩ := List.mem_map.mp hv
+    obtain ⟨w',_,rfl⟩ := List.mem_map.mp hw
+    constructor
+    · apply BatchSite.width_eq_of_typed_key _ hp
+      simp only [asFrame,relabel_type]
+      exact (congrArg (fun t : N×M×Fin a.length => t.2.1) (hkey v')).trans
+        (congrArg (fun t : N×M×Fin a.length => t.2.1) (hkey w')).symm
+    · simp only [asFrame,relabel_offset]
+      exact (congrArg (fun t : N×M×Fin a.length => t.2.2.val) (hkey v')).trans
+        (congrArg (fun t : N×M×Fin a.length => t.2.2.val) (hkey w')).symm
   · intro v hv w hw q
     obtain ⟨v',_,rfl⟩ := List.mem_map.mp hv
     obtain ⟨w',_,rfl⟩ := List.mem_map.mp hw
@@ -178,11 +190,12 @@ theorem aligned_lot_group [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq M
       g≠[] ∧ n≤g.length*(Fintype.card N*Fintype.card M*a.length) ∧
       g.Pairwise (fun v w => v.hi≤w.lo) ∧
       (∀ v ∈ g, J<v.width ∧ v.width≤2*J) ∧
+      (∀ v ∈ g, ∀ w ∈ g, v.width=w.width ∧ v.offset%a.length=w.offset%a.length) ∧
       ∀ v ∈ g, ∀ w ∈ g, ∀ q : Parse G Y, v.replacement q=w.replacement q := by
   obtain ⟨xs,hx,hd,hw⟩ := aligned_lot_packets short p a pre post copies hp ha hfit hJ hsize
   have hne' : xs≠[] := fun h => by simp [h] at hx; omega
-  obtain ⟨Y,g,hne,hcard,hpair,hws,hrep⟩ := Packet.dense_shared_frames s ha hmin xs hne' hd
-  refine ⟨Y,g,hne,hx ▸ hcard,hpair,?_,hrep⟩
+  obtain ⟨Y,g,hne,hcard,hpair,hws,hkey,hrep⟩ := Packet.dense_shared_frames s ha hmin xs hne' hd
+  refine ⟨Y,g,hne,hx ▸ hcard,hpair,?_,hkey,hrep⟩
   intro v hv
   obtain ⟨w,hm,he⟩ := hws v hv
   rw [he]
