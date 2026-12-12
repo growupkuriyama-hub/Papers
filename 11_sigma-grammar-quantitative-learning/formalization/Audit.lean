@@ -666,3 +666,10 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.layout_ordinal_run_iff
 #print axioms P11.Complexity.WorkTape.standard_nonacceptance_iff_layout_run
 #print axioms P11.Complexity.WorkTape.uniform_counting_controller_bits
+
+#print axioms P11.Complexity.IndexedMachine.Live.length_le
+#print axioms P11.Complexity.IndexedMachine.bounded_replay
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.layout_ranked
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.layout_branch_length
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.initialRank_polynomial
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.ordinal_nonreach_iff_short_replay
