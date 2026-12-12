@@ -127,6 +127,41 @@ private theorem first_exit_bounded {c n k : ℕ} (input : Fin n → Bool)
         obtain ⟨v,hv,hr,ht⟩ := ih _ hw hu
         exact ⟨a::v,Nat.succ_le_succ hv,.more he hr,.cons hp ht⟩
 
+/-- The initializer carries no accept instruction, even under
+arbitrary (possibly malformed) tape contents. -/
+theorem promote_no_accept {c : ℕ} (s : Fin 7) (x : InputSymbol) (b : Symbol) (a : Fin c) :
+    (promote c).action s x b a≠.accept := by
+  intro h
+  have hh := no_accept_op s x b
+  change action s x b=.accept at h
+  rw [h] at hh
+  cases hh
+
+/-- Source-level characterization of the first completed length
+frame, for lifting through other fixed tape representations. -/
+theorem promote_first_exit {c n : ℕ} (input : Fin n → Bool) (a : Fin c) :
+    ∃ (z : List (Fin c)) (u : ℕ → Symbol) (w : List Bool),
+      z.length≤n*(2*width n+4)+3 ∧
+      FirstExit (promote c) input done (initial (promote c))
+        (z) (live 6 (⟨n+1,by omega⟩ : Fin (n+2)) 0 u) ∧
+      BoundedTrace (promote c) input (width n+1) (initial (promote c)) z ∧
+      u 0=marker ∧ EndFrame u 1 w ∧ value w=n ∧ w.length=width n := by
+  obtain ⟨f,u,w,hf,hr,hl,hframe,hv,hcan,_⟩ :=
+    source_input_length input (width n) (fits_width n)
+  obtain ⟨hs,he⟩ := pad_choices a hr
+  let p : Config 7 n := initial (promote c)
+  let t := live 6 (⟨n+1,by omega⟩ : Fin (n+2)) 0 u
+  change read (step (promote c) input) p (List.replicate f a)=t at he
+  have he' : atExit done (read (step (promote c) input) p (List.replicate f a))=true := by
+    rw [he]
+    rfl
+  obtain ⟨z,hz,ht,hb⟩ := first_exit_bounded input p _ he' hs
+  rw [he] at ht
+  rw [List.length_replicate] at hz
+  have hw := canonical_exact_width hcan
+  rw [hv] at hw
+  exact ⟨z,u,w,hz.trans hf,ht,hb,hl,hframe,hv,hw⟩
+
 /-- The bounded physical acceptor is exactly the caller run from the
 register containing the actual input length. The initializer itself
 cannot accept, and arbitrary choice sequences cannot change its

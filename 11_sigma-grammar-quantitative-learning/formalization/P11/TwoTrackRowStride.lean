@@ -73,7 +73,7 @@ private def shadowMove : Direction → Direction
   | .right => .right
   | _ => .left
 
-private def retreatMove : Direction → Direction
+def retreatMove : Direction → Direction
   | .left => .left
   | _ => .stay
 

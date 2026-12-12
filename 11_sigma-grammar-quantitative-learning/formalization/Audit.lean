@@ -726,3 +726,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.observe
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.maxIndex_cells
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.compiled_bank_power
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Length.promote_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.FirstExit_widen
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.first_exit_widenN
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.with_bank_accepts_iff
