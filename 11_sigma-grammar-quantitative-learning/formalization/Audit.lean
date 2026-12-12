@@ -558,3 +558,10 @@ import P11
 #print axioms P11.FixedTyping.GeneralCFG.Forest.contract_at
 #print axioms P11.FixedTyping.GeneralCFG.Parse.restoreRepresentatives
 #print axioms P11.FixedTyping.GeneralCFG.adding_representatives
+
+#print axioms P11.FixedTyping.LabelledGraph.branch_iff_short
+#print axioms P11.FixedTyping.LabelledGraph.Generated.failure_iff_short
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.card_state
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.card_label
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.reach_iff_branch
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.reach_iff_failure
