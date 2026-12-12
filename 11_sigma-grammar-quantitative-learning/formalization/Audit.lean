@@ -1114,3 +1114,10 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.selected_sites
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.choose_native_codes
 #print axioms P11.FixedTyping.LocalPeriod.permutations_have_short_exterior
+
+#print axioms P11.FixedTyping.LocalPeriod.accepted_code_family
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.compact_inside_perm
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.actual_compact_count
+#print axioms P11.FixedTyping.LocalPeriod.count_from_code_list
+#print axioms P11.FixedTyping.LocalPeriod.count_from_site_family
+#print axioms P11.FixedTyping.LocalPeriod.no_small_period_bound_from_count_family
