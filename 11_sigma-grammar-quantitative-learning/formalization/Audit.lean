@@ -615,3 +615,14 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.matrix_emit_bits
 #print axioms P11.FixedTyping.LabelledGraph.table_to_dag
 #print axioms P11.FixedTyping.LabelledGraph.dag_to_table
+
+#print axioms P11.FixedTyping.Companion.raw_yield_nil_iff
+#print axioms P11.FixedTyping.Companion.raw_positive_to_companion
+#print axioms P11.FixedTyping.Companion.companion_positive_to_raw
+#print axioms P11.FixedTyping.Companion.companion_epsilon_iff
+#print axioms P11.FixedTyping.Companion.companion_lang
+#print axioms P11.FixedTyping.Companion.characteristic_iff
+#print axioms P11.FixedTyping.Companion.encoded_degree
+#print axioms P11.FixedTyping.Companion.fibreCondition_iff_raw_budget
+#print axioms P11.FixedTyping.Companion.fibreCondition_iff_encoded_budget
+#print axioms P11.FixedTyping.Companion.first_repeat_companion_lock
