@@ -565,3 +565,9 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.DagReduction.card_label
 #print axioms P11.FixedTyping.LabelledGraph.DagReduction.reach_iff_branch
 #print axioms P11.FixedTyping.LabelledGraph.DagReduction.reach_iff_failure
+
+#print axioms P11.GraphDFS.Run.exists_on
+#print axioms P11.GraphDFS.Run.reachable
+#print axioms P11.GraphDFS.Run.cost_bound
+#print axioms P11.FixedTyping.LabelledGraph.reverseMark_spec
+#print axioms P11.FixedTyping.LabelledGraph.reverseMark_cost
