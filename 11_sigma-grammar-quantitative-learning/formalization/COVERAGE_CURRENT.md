@@ -9,16 +9,12 @@ about tree signatures.
 
 **17 of 17 proof-bearing numbered results in the pinned baseline** are
 checked on the stated interfaces. For the later manuscript revision
-`299f3926` (PR #440), the new proof of Lemma 5.1 and the conditional
-arithmetic for the degree-30 bound are checked separately. Its
-arbitrary-cut local-period proof has not yet been fully formalized;
-see the [revised-proof checkpoint](checkpoints/two-track-bit-and-local-period-audit-2026-12-13.md).
-The common minimal-ideal alternative, greedy selection conditional
-on the short-code witnesses, the protected group boundaries and
-the balanced exchange/count interfaces are now also checked. See
-the [current gap-geometry checkpoint](checkpoints/local-period-framed-gap-geometry-2026-12-13.md);
-the actual short-code common contexts and final revised theorem
-are not yet claimed. A partial entry, a definition, or a result from an earlier
+`299f3926` (PR #440), the new simultaneous-return lemma and the complete
+arbitrary-cut local-period argument are now checked. The
+[revised Lemma 5.3 checkpoint](checkpoints/local-period-complete-lemma-5-3-2026-12-13.md)
+gives `local_period_bound_from_lots` and `local_power_representative`.
+The use of this new bound for transient representatives and the uniform
+degree 30 across the whole manuscript is not yet claimed. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
 [unrestricted-work-tape extension](checkpoints/standard-unbounded-logspace-2026-12-12.md), the
 [bounded-work-tape extension](checkpoints/standard-work-tape-reductions-2026-12-12.md), the
@@ -65,7 +61,7 @@ tree manuscript does not count as checked. See the
 | Theorem 4.2 (A) | `thm:fibre-lower` | CHECKED: the same-alphabet two-language witness, literal substitutability through both arbitrary cuts, finite CFGs with linear presentation size and ordinary thickness, singleton output-fibre deletion, and the indispensable word of length at least 2^n for every eligible characteristic sample and semantic locking sequence. See LowerEvidenceWitness.fixed_alphabet_lower_bound, CodeCertificate.grammar_bounds, char_forced and lock_forced. |
 | Lemma 5.1 | `lem:algebraic` | CHECKED: `FibreCondition.idempotent_unique` and `FibreCondition.local_product_mem_minimal`, including the threshold `|S|+1` for an arbitrary local product. |
 | Theorem 5.2 (B) | `thm:fibre-upper` | CHECKED (classification and explicit upper degree): `commutative_fibre_classification` assembles all three clauses. The positive argument controls the original rule-plus-symbol size and thickness for arbitrary finite CFGs and uses the direct word operator and first-repeat learner with the executable membership test. The negative argument refutes any polynomial bound for arbitrary operators, and even the binary representative statistic is exponential for the normalized witness. The explicit manuscript degree is checked by `GeneralCFG.explicit_word_evidence_degree`: `3*d_s+4` in the original size-plus-thickness budget. `GeneralCFG.executable_word_evidence_degree` discharges the membership interface for that degree, and `GeneralCFG.evidence_degree_for_letter_types` uses the executable finite letter-image input. The verified source-level update cost is recorded under Proposition 3.4. |
-| Lemma 5.3 | `lem:fibre-sentinels` | CHECKED: `BinaryCFG.many_sentinels_log` (also `many_sentinels`) and its uniform finite-type parameters; the stated bound `j ≤ c Γ0^{d_s}`, `Γ0 = N+τ̄+2`, is `manySentinelCostLog_degree` (`HasDegree` is exactly `≤ c(n+t+2)^d`). The proof does not require the type map to be onto, and, like the revised Appendix C, does not choose best pure derivations consistently. |
+| Lemma 5.3 | `lem:fibre-sentinels` | REVISED proof CHECKED: `local_period_bound_from_lots` and `local_power_representative`. The original baseline was also CHECKED: `BinaryCFG.many_sentinels_log` (also `many_sentinels`) and its uniform finite-type parameters; the stated bound `j ≤ c Γ0^{d_s}`, `Γ0 = N+τ̄+2`, is `manySentinelCostLog_degree` (`HasDegree` is exactly `≤ c(n+t+2)^d`). The proof does not require the type map to be onto, and, like the revised Appendix C, does not choose best pure derivations consistently. |
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction`. Since 2026-12-13 the manuscript uses the same intrinsic argument (Step 1 = `finite_left_stable`, `common_right_anchor`, `exists_neutral_interval`) and states the same constant `(1+4|K|^2 N|S^♯|)T` as `minimumCost`. The Lean conclusion gives the distribution representative; that it is a yield of `G^+` is in the proof (a `Deriv G R` yield), not in the exported statement. |
 | Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | CHECKED: `localGroup_iff_every_finite_typing_polynomial` transfers the algebraic equivalence to evidence. `exists_onto_typing_without_polynomial_evidence` gives the negative typing on every alphabet of size at least `|S|+1`. |
 | Proposition 6.2 (C, table input) | `prop:fibre-test` | CHECKED: `Cayley.short_failure_certificate` proves the exact `2 * |S|` bound for both positive words. `Cayley.tableDecision_letter_input` verifies the oracle-free table decision, with `Cayley.tableDecision_polynomial` bounding its elementary list/table work by `200 * (|S| + |Sigma| + 2)^5` on duplicate-free input lists. |
