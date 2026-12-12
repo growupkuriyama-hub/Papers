@@ -1053,3 +1053,10 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.padded_commutation
 #print axioms P11.FixedTyping.LocalPeriod.padded_collapse
 #print axioms P11.FixedTyping.LocalPeriod.code_of_neutral_return
+
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_reference_parts
+#print axioms P11.FixedTyping.LocalPeriod.replay_cell_middles
+#print axioms P11.FixedTyping.LocalPeriod.vectorCells_savings
+#print axioms P11.FixedTyping.LocalPeriod.vectorCells_type
+#print axioms P11.FixedTyping.LocalPeriod.exists_short_minimal_cells
+#print axioms P11.FixedTyping.LocalPeriod.exists_power_cell_alternative
