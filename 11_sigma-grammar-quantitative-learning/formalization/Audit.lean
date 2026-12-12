@@ -552,3 +552,9 @@ import P11
 #print axioms P11.FixedTyping.Cayley.checkAlong_spec
 #print axioms P11.FixedTyping.Cayley.tableDecision_letter_input
 #print axioms P11.FixedTyping.Cayley.tableDecision_polynomial
+
+#print axioms P11.FixedTyping.GeneralCFG.Forest.exists_of_parse
+#print axioms P11.FixedTyping.GeneralCFG.Forest.LexBest.noRepeatedKey
+#print axioms P11.FixedTyping.GeneralCFG.Forest.contract_at
+#print axioms P11.FixedTyping.GeneralCFG.Parse.restoreRepresentatives
+#print axioms P11.FixedTyping.GeneralCFG.adding_representatives

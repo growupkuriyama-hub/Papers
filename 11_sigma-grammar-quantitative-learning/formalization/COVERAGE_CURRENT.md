@@ -7,9 +7,10 @@ This edition uses **transient** for a type outside the minimal ideal.
 Result C here concerns **word typings**; it is not the archived result C
 about tree signatures.
 
-**13 of 17 proof-bearing numbered results** are checked on the stated
+**15 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[arbitrary CFG local-lemma checkpoint](checkpoints/general-cfg-local-lemmas-2026-12-12.md), the
 [executable Cayley-table decision checkpoint](checkpoints/cayley-table-decision-2026-12-12.md), the
 [end-to-end learner update cost checkpoint](checkpoints/metered-word-update-2026-12-12.md), the
 [list-work chart checkpoint](checkpoints/list-work-chart-2026-12-12.md), the
@@ -34,8 +35,8 @@ tree manuscript does not count as checked. See the
 | Result | Manuscript label | Status |
 |---|---|---|
 | Lemma 2.2 | `lem:transient` | CHECKED: all four equivalent conditions and the no-return assertion, in `MinimalIdeal.transient_idempotent`. A group corner means that every element of the corner monoid is a unit. |
-| Lemma 2.5 | `lem:contract` | NOT CHECKED on its exact interface; analogous height and no-repeat results are used by the positive CFG upper bound. |
-| Lemma 2.6 | `lem:augment` | NOT CHECKED as a separate statement on this interface; literal-extension preservation is used inside the positive CFG proof. |
+| Lemma 2.5 | `lem:contract` | CHECKED: `GeneralCFG.Forest.contract_at` gives an actual derivation for arbitrary CFG right-hand sides and any admissible type set; `LexBest.noRepeatedKey` applies to every lexicographic minimizer and every branch. |
+| Lemma 2.6 | `lem:augment` | CHECKED: `GeneralCFG.adding_representatives` preserves language and all realized pairs, restoring each new yield to an old yield of exactly its type and full syntactic distribution. This holds for arbitrary CFG right-hand sides. |
 | Proposition 3.2 | `prop:sound` | CHECKED: `DirectWordRec.word_soundness_and_coverage` for the current word-factor CFG and the fresh-identity extension; label finiteness and monotonicity are also checked. This is not an executable reconstruction or time bound. |
 | Theorem 3.3 | `thm:charsample` | CHECKED: `NullableBinaryCFG.characteristic_sample_word` for the direct word operator, including typed refinement, removal of unrealized/unreachable labels, exact representative thickness, parent-rule witness reuse, and both stated bounds. |
 | Proposition 3.4 | `prop:text-learner` | CHECKED: syntactic convergence and cheapest-repeat locking with the executable membership test; the reference list update preserves the same learner and materializes its output grammar. `WordWork.Update.prefix_steps_with_grammar` gives a polynomial work bound in the text-prefix cost, in the specified list/RAM model including symbol-by-symbol word comparisons. This is not a bound on compiler-generated wall-clock time. |
