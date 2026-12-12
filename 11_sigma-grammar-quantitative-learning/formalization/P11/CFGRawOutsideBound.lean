@@ -28,7 +28,7 @@ def rawSliceCost (alphabet states r D N T : ℕ) : ℕ :=
   let t := sliceBound D D (splitLabelCap alphabet D N) (splitThickness D N T)
   outsideBound (outsideRunCoverBound (states+1) r) n (states+1) (manySentinelCost states r (states+1) n t)
 
-private theorem slice_mono (D E : ℕ) {n n' t t' : ℕ} (hn : n≤n') (ht : t≤t') :
+theorem slice_mono (D E : ℕ) {n n' t t' : ℕ} (hn : n≤n') (ht : t≤t') :
     sliceBound D E n t ≤ sliceBound D E n' t' := by
   unfold sliceBound
   gcongr
@@ -41,7 +41,7 @@ private theorem rep_cost_mono (B : ℕ) {P P' U U' T T' N N' E E' : ℕ}
   dsimp only
   gcongr
 
-private theorem sentinel_cost_mono (states r q : ℕ) {n n' t t' : ℕ}
+theorem sentinel_cost_mono (states r q : ℕ) {n n' t t' : ℕ}
     (hn : n≤n') (ht : t≤t') :
     manySentinelCost states r q n t ≤ manySentinelCost states r q n' t' := by
   let U (N T : ℕ) := ((r-1)*N+1)*(N+2)*((2*q+1)*(N+2)*T)
@@ -53,7 +53,7 @@ private theorem sentinel_cost_mono (states r q : ℕ) {n n' t t' : ℕ}
   apply Nat.add_le_add (Nat.mul_le_mul_left _ hp)
   exact Finset.sum_le_sum (fun B _ => rep_cost_mono B hp hu ht hn (Nat.mul_le_mul hn ht))
 
-private theorem outside_cost_mono (pieces types : ℕ) {n n' p p' : ℕ} (hn : n≤n')
+theorem outside_cost_mono (pieces types : ℕ) {n n' p p' : ℕ} (hn : n≤n')
     (hp : p≤p') : outsideBound pieces n types p ≤ outsideBound pieces n' types p' := by
   unfold outsideBound
   gcongr
