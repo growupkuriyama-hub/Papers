@@ -832,3 +832,5 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.graphBlock_replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.graphBlock_return_is_exact
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.accepts_an_outgoing_edge
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.outgoing_edge_iff
