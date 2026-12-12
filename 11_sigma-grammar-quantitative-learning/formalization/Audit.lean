@@ -471,3 +471,12 @@ import P11
 #print axioms P11.FixedTyping.commutative_fibre_classification
 #print axioms P11.FixedTyping.localGroup_iff_every_finite_typing_polynomial
 #print axioms P11.FixedTyping.exists_onto_typing_without_polynomial_evidence
+
+#print axioms P11.FixedTyping.GeneralCFG.PositivePath.short
+#print axioms P11.FixedTyping.GeneralCFG.short_nonempty
+#print axioms P11.FixedTyping.GeneralCFG.short_nonempty_list
+#print axioms P11.FixedTyping.GeneralCFG.binary_positive_hasShort
+#print axioms P11.FixedTyping.GeneralCFG.retained_positive_lang
+#print axioms P11.FixedTyping.GeneralCFG.normalized_size_and_thickness
+#print axioms P11.FixedTyping.GeneralCFG.single_slice_cubic
+#print axioms P11.FixedTyping.NullableBinaryCFG.wordEvidence_degree_add_two

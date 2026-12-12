@@ -58,7 +58,7 @@ private def symbol : A ⊕ N → G.Label
   | .inl a => G.wrapper a
   | .inr X => G.old X
 
-private def spelling : G.Label → List (A ⊕ N)
+def spelling : G.Label → List (A ⊕ N)
   | .inl X => [.inr X]
   | .inr (.inl a) => [.inl a]
   | .inr (.inr r) => r.2.val
@@ -145,7 +145,7 @@ private theorem binary_fork (r : G.RuleName) (x : A ⊕ N) (rs : List (A ⊕ N))
       (G.tail r rs ((List.suffix_cons x rs).trans hs)) :=
   (Finset.mem_filterMap G.forkRule (f_inj := G.forkRule_inj)).mpr ⟨⟨r, ⟨x :: rs, hs⟩⟩, Finset.mem_univ _, rfl⟩
 
-private theorem encode {rs : List (A ⊕ N)} {u : List A} (p : G.Parse rs u) :
+theorem encode {rs : List (A ⊕ N)} {u : List A} (p : G.Parse rs u) :
     ∀ (r : G.RuleName) (hs : rs <:+ r.val.2),
       ∃ q : G.binary.Parse (G.tail r rs hs), q.yield = u := by
   induction p with
@@ -165,7 +165,7 @@ private theorem encode {rs : List (A ⊕ N)} {u : List A} (p : G.Parse rs u) :
     exact ⟨.fork (G.binary_fork r (.inr X) rs hs) (.unit (G.binary_old_unit k) p) q,
       by simp [NullableBinaryCFG.Parse.yield, hp, hq]⟩
 
-private theorem encode_old {X : N} {u : List A} (p : G.Parse [.inr X] u) :
+theorem encode_old {X : N} {u : List A} (p : G.Parse [.inr X] u) :
     ∃ q : G.binary.Parse (G.old X), q.yield = u := by
   cases p with
   | @step _ rhs _ u₁ v h p q =>
@@ -175,7 +175,7 @@ private theorem encode_old {X : N} {u : List A} (p : G.Parse [.inr X] u) :
     exact ⟨.unit (G.binary_old_unit r) p',
       by simp [NullableBinaryCFG.Parse.yield, hp', hv]⟩
 
-private theorem decode {X : G.Label} (p : G.binary.Parse X) :
+theorem decode {X : G.Label} (p : G.binary.Parse X) :
     G.Parse (G.spelling X) p.yield := by
   induction p with
   | empty h =>
@@ -262,7 +262,7 @@ theorem binary_size_bound : G.binaryTable.presentationSize ≤ 8 * G.presentatio
   omega
 
 omit [DecidableEq N] [DecidableEq A] in
-private theorem shorten_list {T : ℕ} (hT : G.HasShort T)
+theorem shorten_list {T : ℕ} (hT : G.HasShort T)
     {rs : List (A ⊕ N)} {w : List A} (p : G.Parse rs w) :
     ∃ v, G.Parse rs v ∧ v.length ≤ rs.length * max 1 T := by
   induction p with
@@ -289,7 +289,7 @@ theorem size_pos (hL : G.lang.Nonempty) : 0 < G.presentationSize := by
     exact (Nat.zero_lt_succ _).trans_le (G.rhs_length_bound ⟨(X, rhs), hr⟩)
 
 omit [DecidableEq N] [DecidableEq A] in
-private theorem singleton_letter_yield {a : A} {w : List A} (p : G.Parse [.inl a] w) :
+theorem singleton_letter_yield {a : A} {w : List A} (p : G.Parse [.inl a] w) :
     w = [a] := by
   cases p with
   | letter h => rw [h.nil_yield]
