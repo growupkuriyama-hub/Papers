@@ -10,6 +10,7 @@ about tree signatures.
 **11 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[word-span membership checkpoint](checkpoints/word-span-chart-2026-12-12.md), the
 [exact upper-degree checkpoint](checkpoints/degree-exact-2026-12-12.md), the
 [one-product representative checkpoint](checkpoints/degree-direct-slice-2026-12-12.md), the
 [explicit-degree normalization checkpoint](checkpoints/degree-normalization-2026-12-12.md), the
@@ -32,7 +33,7 @@ tree manuscript does not count as checked. See the
 | Lemma 2.6 | `lem:augment` | NOT CHECKED as a separate statement on this interface; literal-extension preservation is used inside the positive CFG proof. |
 | Proposition 3.2 | `prop:sound` | CHECKED: `DirectWordRec.word_soundness_and_coverage` for the current word-factor CFG and the fresh-identity extension; label finiteness and monotonicity are also checked. This is not an executable reconstruction or time bound. |
 | Theorem 3.3 | `thm:charsample` | CHECKED: `NullableBinaryCFG.characteristic_sample_word` for the direct word operator, including typed refinement, removal of unrealized/unreachable labels, exact representative thickness, parent-rule witness reuse, and both stated bounds. |
-| Proposition 3.4 | `prop:text-learner` | PARTIAL: `DirectWordRec.wordMachine_txtEx` and `wordMachine_cheapest_lock` check syntactic convergence and the exact cheapest-repeat bound for the current word operator given a correct Boolean membership interface. The executable reconstruction/membership bridge and its polynomial update-time bound are not checked. |
+| Proposition 3.4 | `prop:text-learner` | PARTIAL: `DirectWordRec.wordMachine_txtEx` and `wordMachine_cheapest_lock` check syntactic convergence and the exact cheapest-repeat bound for the current word operator given a correct Boolean membership interface. The executable four-form CFG membership chart is checked. The bridge from the quotient reconstruction to its finite rule table and the update-time bound remain unchecked. |
 | Lemma 3.5 | `lem:output-fibre` | CHECKED: `filterOutput_lang` and `filterOutput_positiveSubst` validate closure on the word grammar. The two exclusions are checked for arbitrary eligible operators/learners, not just `Wrec`. |
 | Lemma 4.1 | `lem:word` | CHECKED: the literal partial parser, inverse on shaped stacks, first passage, complete-task domains, equivalence on every reachable stack for common endpoints, equality when either input is a single-letter power, and contextual substitution. |
 | Theorem 4.2 (A) | `thm:fibre-lower` | CHECKED: the same-alphabet two-language witness, literal substitutability through both arbitrary cuts, finite CFGs with linear presentation size and ordinary thickness, singleton output-fibre deletion, and the indispensable word of length at least 2^n for every eligible characteristic sample and semantic locking sequence. See LowerEvidenceWitness.fixed_alphabet_lower_bound, CodeCertificate.grammar_bounds, char_forced and lock_forced. |
