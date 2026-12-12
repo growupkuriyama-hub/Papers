@@ -346,3 +346,5 @@ import P11.TwoTrackBlankCensusSeed
 import P11.TwoTrackBankPadding
 import P11.TwoTrackBlankComplement
 import P11.TwoTrackConfigurationComplement
+
+import P11.TwoTrackPaddedConfigurations

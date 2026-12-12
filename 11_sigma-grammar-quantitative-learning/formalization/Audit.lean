@@ -974,3 +974,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.blank_complement_space_exact
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.configuration_complement_on_literal_matrix
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.configuration_complement_space
+
+#print axioms P11.Complexity.WorkTape.PowerWord.decode_encode
+#print axioms P11.Complexity.WorkTape.PowerWord.invalid_isolated
+#print axioms P11.Complexity.WorkTape.PowerWord.padded_accepts
+#print axioms P11.Complexity.WorkTape.PowerWord.matrix_slices
+#print axioms P11.Complexity.WorkTape.PowerWord.virtual_read_eq
