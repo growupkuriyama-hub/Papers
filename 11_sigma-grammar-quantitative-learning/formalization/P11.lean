@@ -145,3 +145,5 @@ import P11.LowerEncodedMarkers
 import P11.LowerTokenRecovery
 import P11.LowerTokenLists
 import P11.LowerLogicalExchange
+import P11.LowerPhysicalCuts
+import P11.LowerPhysicalExchange
