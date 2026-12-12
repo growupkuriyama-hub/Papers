@@ -849,3 +849,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.advance_from_arc
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.advance_exact
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.indexed_advance_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.decrement_zero_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.decrement_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.decrement_frame
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.compare_target_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.exact_walk_iff
