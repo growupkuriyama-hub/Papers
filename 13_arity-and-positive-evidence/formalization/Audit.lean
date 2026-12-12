@@ -33,3 +33,10 @@ import P13
 #print axioms P13.bounded_shape_polynomial
 #print axioms P13.bounded_shape_is_regular
 #print axioms P13.uniform_reduction_existence
+#print axioms P13.Search.mem_splits
+#print axioms P13.Search.triples_sound
+#print axioms P13.Search.triples_complete
+#print axioms P13.Search.candidates_sound
+#print axioms P13.Search.candidates_complete
+#print axioms P13.Search.firstMove_sound
+#print axioms P13.Search.firstMove_none_iff
