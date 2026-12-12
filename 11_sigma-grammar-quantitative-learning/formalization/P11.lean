@@ -300,3 +300,5 @@ import P11.TwoTrackStrideBank
 import P11.TwoTrackFramedWalk
 
 import P11.TwoTrackWalkFrame
+
+import P11.TwoTrackSurveyRegisters

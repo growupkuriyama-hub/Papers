@@ -887,3 +887,8 @@ import P11
 
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.pending_walk_bank
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_banks_at_return
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.setup_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.setup_prepares_walk
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.index_decrement
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.total_increment
