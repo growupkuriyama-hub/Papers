@@ -901,3 +901,6 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.scan_count_exact
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.compiled_survey_count_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.count_only_iff_le_layer
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.survey_edge_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.survey_edge_first_return
