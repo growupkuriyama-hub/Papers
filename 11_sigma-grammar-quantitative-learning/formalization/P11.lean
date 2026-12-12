@@ -205,3 +205,4 @@ import P11.TransitionReverseReach
 import P11.DFSComponentStore
 import P11.TransitionLinearDecision
 import P11.TransitionInductiveCounting
+import P11.TransitionConfigurationTable
