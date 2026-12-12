@@ -116,3 +116,10 @@ import P11.CFGRawOutsideBound
 
 import P11.CFGAllTypeRepresentatives
 import P11.CFGRepresentativePolynomial
+
+import P11.TransientIdempotent
+import P11.TransientFibreCondition
+import P11.SemigroupLevelBoundary
+import P11.LabelledPairBranch
+import P11.TransformationFibre
+import P11.PairReturnCollision

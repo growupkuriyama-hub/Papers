@@ -359,3 +359,14 @@ import P11
 #print axioms P11.FixedTyping.AlignedBlocks.all_type_representatives_of_bad_fibres
 #print axioms P11.FixedTyping.AlignedBlocks.allTypesCost_polynomial
 #print axioms P11.FixedTyping.AlignedBlocks.polynomial_representatives_of_bad_fibres
+
+#print axioms P11.FixedTyping.MinimalIdeal.transient_idempotent
+#print axioms P11.FixedTyping.no_return_through_proper_idempotent
+#print axioms P11.FixedTyping.FibreCondition.idempotent_unique
+#print axioms P11.FixedTyping.FibreCondition.local_product_mem_minimal
+#print axioms P11.FixedTyping.exists_onto_typing_not_fibreCondition
+#print axioms P11.FixedTyping.localGroup_iff_every_finite_typing
+#print axioms P11.FixedTyping.LabelledGraph.pair_returns_iff_internalBranch
+#print axioms P11.FixedTyping.ReadingAction.transient_iff_fixed_merge
+#print axioms P11.FixedTyping.ReadingAction.pair_returns_implies_not_fibreCondition
+#print axioms P11.FixedTyping.ReadingAction.fibreCondition_failure_iff_pair_branch
