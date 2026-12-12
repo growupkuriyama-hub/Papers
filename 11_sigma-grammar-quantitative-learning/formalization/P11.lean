@@ -149,3 +149,6 @@ import P11.LowerPhysicalCuts
 import P11.LowerPhysicalExchange
 import P11.LowerWitnessGrammar
 import P11.LowerEvidenceWitness
+
+import P11.GeneralCFG
+import P11.GeneralWordEvidence
