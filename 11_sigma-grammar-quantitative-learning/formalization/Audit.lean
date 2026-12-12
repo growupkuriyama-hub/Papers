@@ -524,3 +524,17 @@ import P11
 #print axioms P11.WordWork.Chart.solve_steps
 #print axioms P11.WordWork.Factors.occurrences_mem
 #print axioms P11.WordWork.Factors.occurrences_bounds
+
+#print axioms P11.WordWork.Factors.compile_unit
+#print axioms P11.WordWork.Factors.compile_bounds
+#print axioms P11.WordWork.Factors.compile_lang
+#print axioms P11.WordWork.Span.combined_mem
+#print axioms P11.WordWork.Span.accept_spec
+#print axioms P11.WordWork.Span.query_spec
+
+#print axioms P11.WordWork.Span.prepare_bounds
+#print axioms P11.WordWork.Update.query_steps
+#print axioms P11.WordWork.Update.tick_correct
+#print axioms P11.WordWork.Update.run_correct
+#print axioms P11.WordWork.Update.tickWithGrammar_lang
+#print axioms P11.WordWork.Update.prefix_steps_with_grammar

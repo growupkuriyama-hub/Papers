@@ -186,3 +186,12 @@ import P11.ExecutableWordObserver
 import P11.WordWork
 import P11.ListWorkChart
 import P11.MeteredWordFactors
+
+import P11.MeteredWordRules
+import P11.MeteredWordLanguage
+import P11.MeteredSpanRules
+import P11.MeteredSpanSemantics
+import P11.MeteredWordQuery
+
+import P11.MeteredSpanBounds
+import P11.MeteredWordUpdate
