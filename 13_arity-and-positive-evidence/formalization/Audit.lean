@@ -17,3 +17,12 @@ import P13
 #print axioms P13.Diagonal.executable_degree30
 #print axioms P13.exists_loop_cut
 #print axioms P13.Observation.exponential_outside_safe
+#print axioms P13.LoopCut.joint_agrees_iff
+#print axioms P13.Elementary.preserves_counts
+#print axioms P13.Reduction.typing
+#print axioms P13.Reduction.distribution
+#print axioms P13.exists_irreducible
+#print axioms P13.irreducible_factor
+#print axioms P13.mismatch_gives_orders
+#print axioms P13.irreducible_triple_periodic
+#print axioms P13.periodic_prefix_decompose
