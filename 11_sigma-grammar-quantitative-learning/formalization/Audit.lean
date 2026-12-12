@@ -511,3 +511,9 @@ import P11
 #print axioms P11.Saturation.chartVisits_bound
 #print axioms P11.FixedTyping.DirectWordRec.updateClauseVisits_bound
 #print axioms P11.FixedTyping.GeneralCFG.executable_word_evidence_degree
+
+#print axioms P11.FixedTyping.DirectWordRec.tableTyping_eq_extend
+#print axioms P11.FixedTyping.DirectWordRec.multiplyLetters_spec
+#print axioms P11.FixedTyping.DirectWordRec.candidateTypeMultiplications
+#print axioms P11.FixedTyping.DirectWordRec.machineFromLetterTypes_eq
+#print axioms P11.FixedTyping.GeneralCFG.evidence_degree_for_letter_types
