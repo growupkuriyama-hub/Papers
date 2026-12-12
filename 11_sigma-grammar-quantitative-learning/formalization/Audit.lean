@@ -834,3 +834,10 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.accepts_an_outgoing_edge
 
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.outgoing_edge_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.AcceptReturn.from_acceptance
+#print axioms P11.Complexity.WorkTape.TwoTrack.AcceptReturn.to_acceptance
+#print axioms P11.Complexity.WorkTape.TwoTrack.AcceptReturn.at_accepting_boundary
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.reaches_arc_boundary
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.outgoing_return_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.returns_chosen_neighbour

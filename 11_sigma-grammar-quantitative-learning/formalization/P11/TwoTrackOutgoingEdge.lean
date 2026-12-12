@@ -80,19 +80,44 @@ private theorem branch_edge {N : ℕ} (A : Fin N → Fin N → Bool) (s t row co
   simp [resume,D,blocks,jump,block,Wide.graphReadState,mapConfig,flagLabel,h]
 
 
-/-- Any actual outgoing neighbour supplies a bounded accepting
-physical choice word for the three-command dispatcher. The bank
-is already prepared with the source index and graph size. -/
-theorem accepts_an_outgoing_edge {N : ℕ} (A : Fin N → Fin N → Bool) (s t row col : Fin N)
+private theorem cross {n k : ℕ} {inp : Fin n → Bool} {p q : Fin 3}
+    {s t u : Config Q n} {as : List (Fin 2)}
+    (hf : FirstExit (D.cmd p) inp (D.exit p) s as t)
+    (hs : BoundedTrace (D.cmd p) inp k s as)
+    (he : resume D inp p t 0=.regular q u) (hb : head u≤k) :
+    BoundedTrace (program D) inp k (mapConfig (pc p) s) (as++[0]) ∧
+    read (step (program D) inp) (mapConfig (pc p) s) (as++[0])=mapConfig (pc q) u := by
+  obtain ⟨hr,ht⟩ := lift_prefix D inp p hf.before hs
+  have hx := returned_step D inp p t 0 hf.at_end
+  rw [he] at hx
+  refine ⟨ht.append ?_,by rw [read_append,hr,read_cons,hx]; rfl⟩
+  rw [hr]
+  apply BoundedTrace.cons
+  · rw [←hr]; exact last_head ht
+  · rw [hx]; exact .nil (by simpa only [Result.lower,head_mapConfig] using hb)
+
+def arcBoundary {N : ℕ} (s t row col : Fin N) (b : ℕ) (u : ℕ → Symbol) :
+    Config (3*Q) (Wide.graphSize s t) :=
+  mapConfig (pc (2 : Fin 3)) (mapConfig (Fin.castLE (fits 2))
+    (show Config (block 2).controls (Wide.graphSize s t) from
+      Wide.graphReadState (C:=C) true (Wide.graphDataAt s t row col) b u))
+
+/-- The physical preacceptance boundary is a reusable state. In
+particular it has the chosen destination still in its live column. -/
+theorem reaches_arc_boundary {N : ℕ} (A : Fin N → Fin N → Bool) (s t row col : Fin N)
     (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
     (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
     (hd : value (column dim ws)=N) (hcap : Wide.graphSize s t<2^ws.length)
     (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
     (hedge : A row col=true) :
-    let input := Wide.graphInput A s t
-    let start := encode (mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape))
-    ∃ v, Within (compile (program D)) input (2*(b+1+C*ws.length)+1) start v ∧
-      read (unboundedStep (compile (program D)) input) start v=none := by
+    let inp := Wide.graphInput A s t
+    let start := mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape)
+    ∃ f ws' w, Rows f (b+1) ws' ∧ ws'.length=ws.length ∧ value (column candidate ws')=col.val ∧
+      (∀ p, p≠candidate → p≠scratch → p≠rowSlot → p≠probe → column p ws'=column p ws) ∧
+      (∀ p, p≤b ∨ b+C*ws.length<p → f p=tape p) ∧
+      BoundedTrace (program D) inp (b+1+C*ws.length) start w ∧
+      read (step (program D) inp) start w=arcBoundary s t row col b f ∧
+      step (program D) inp (arcBoundary s t row col b f) 0=none := by
   let inp := Wide.graphInput A s t
   let k := b+1+C*ws.length
   let j : Fin (value (column dim ws)) := Fin.cast hd.symm col
@@ -136,7 +161,7 @@ theorem accepts_an_outgoing_edge {N : ℕ} (A : Fin N → Fin N → Bool) (s t r
   have hc (c : Fin C) (h₁ : c≠probe) (h₂ : c≠candidate) (h₃ : c≠scratch) :
       column c ws₂=column c ws :=
     (Wide.other_column .copy candidate probe c false ws₁ h₁).trans (hkeep c h₂ h₃)
-  obtain ⟨z,f,ws',_,hz₁,hsz,_,_,_,_⟩ := graphBlock_replay zero rowSlot dim probe
+  obtain ⟨z,f,ws',_,hz₁,hsz,houtRows,hflen,hcols,hff⟩ := graphBlock_replay zero rowSlot dim probe
     (by decide) (by decide) (by decide) (by decide) (by decide) A s t row col i b v ws₂
     (by rw [hc zero (by decide) (by decide) (by decide),hz])
     (by rw [hc rowSlot (by decide) (by decide) (by decide),hr])
@@ -150,9 +175,49 @@ theorem accepts_an_outgoing_edge {N : ℕ} (A : Fin N → Fin N → Bool) (s t r
     (mapConfig (Fin.castLE (fits 2))
       (Wide.graphReadState (C:=C) (A row col) (Wide.graphDataAt s t row col) b f)) ∧
     BoundedTrace (D.cmd 2) inp k (entry 2 i (b+1) v) z at he₂
-  exact (compiled_driver_iff (k:=k) D inp 0 (entry 0 i (b+1) tape)).mpr
-    (.next he₀.1 he₀.2 (branch_select inp i b u)
-      (.next he₁.1 he₁.2 (branch_copy inp i b v)
-        (.final he₂.1 he₂.2 (branch_edge A s t row col b f hedge))))
+  obtain ⟨hs₀,hr₀⟩ := cross he₀.1 he₀.2 (branch_select inp i b u)
+    (show b+1≤k from by dsimp [k]; omega)
+  obtain ⟨hs₁,hr₁⟩ := cross he₁.1 he₁.2 (branch_copy inp i b v)
+    (show b+1≤k from by dsimp [k]; omega)
+  obtain ⟨hr₂,hs₂⟩ := lift_prefix D inp 2 he₂.1.before he₂.2
+  have hswitch := returned_step D inp 2 _ 0 he₂.1.at_end
+  rw [branch_edge A s t row col b f hedge] at hswitch
+  rw [hlen₂] at hff
+  rw [hlen₁] at houtside
+  refine ⟨f,ws',((a++[0])++(d++[0]))++z,houtRows,hflen.trans hlen₂,?_,?_,?_,?_,?_,?_⟩
+  · have hcc := (hcols candidate (by decide) (by decide)).trans
+      (Wide.other_column .copy candidate probe candidate false ws₁ (by decide))
+    exact (congrArg value hcc).trans (hca.trans hj)
+  · intro p h₁ h₂ h₃ h₄
+    exact (hcols p h₃ h₄).trans (hc p h₄ h₁ h₂)
+  · intro p hp
+    exact (hff p hp).trans ((houtside p hp).trans (hframe p hp))
+  · exact (hs₀.append (hr₀.symm ▸ hs₁)).append (by rw [read_append,hr₀,hr₁]; exact hs₂)
+  · rw [read_append,read_append,hr₀,hr₁,hr₂,hedge]
+    rfl
+  · simpa only [arcBoundary,hedge,Result.lower] using hswitch
+
+/-- Any actual outgoing neighbour supplies a bounded accepting
+physical choice word for the three-command dispatcher. -/
+theorem accepts_an_outgoing_edge {N : ℕ} (A : Fin N → Fin N → Bool) (s t row col : Fin N)
+    (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
+    (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
+    (hd : value (column dim ws)=N) (hcap : Wide.graphSize s t<2^ws.length)
+    (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
+    (hedge : A row col=true) :
+    let input := Wide.graphInput A s t
+    let start := encode (mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape))
+    ∃ v, Within (compile (program D)) input (2*(b+1+C*ws.length)+1) start v ∧
+      read (unboundedStep (compile (program D)) input) start v=none := by
+  obtain ⟨f,ws',w,_,_,_,_,_,hsp,hread,hstep⟩ := reaches_arc_boundary A s t row col i b tape ws
+    hz hr hd hcap hl hw hm hedge
+  have h : BoundedTrace (program D) (Wide.graphInput A s t) (b+1+C*ws.length)
+      (mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape)) (w++[0]) :=
+    hsp.append (by
+      rw [hread]
+      apply BoundedTrace.cons
+      · rw [←hread]; exact last_head hsp
+      · rw [hstep]; exact .nil (Nat.zero_le _))
+  exact ⟨expand (w++[0]),h.expand,by rw [read_expand,read_append,hread,read_cons,hstep,read_nil]; rfl⟩
 
 end P11.Complexity.WorkTape.TwoTrack.Outgoing
