@@ -356,3 +356,6 @@ import P11.LocalPeriodDegree
 
 import P11.CFGIntervalMarks
 import P11.LocalPeriodExchange
+
+import P11.CFGIntervalFrontier
+import P11.CFGIntervalReplay
