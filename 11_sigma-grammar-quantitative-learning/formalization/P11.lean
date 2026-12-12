@@ -445,3 +445,13 @@ import P11.TwoTrackDecodedObservations
 import P11.TwoTrackSourceAction
 import P11.TwoTrackRegisterMove
 import P11.TwoTrackActionTable
+
+import P11.TwoTrackRegisterConstant
+
+import P11.TwoTrackPackWriteKeepIndex
+
+import P11.TwoTrackMoveBothAddresses
+
+import P11.TwoTrackApplyLiveInstruction
+
+import P11.TwoTrackSliceArithmetic

@@ -1178,3 +1178,14 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.tableUnpack_pack
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.tabulated_action
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.source_table_replay
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.const_address_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.const_address_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.copy_address_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.stable_patch_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.stable_patch_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.both_moves_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.live_instruction_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.live_instruction_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.live_readback_step
+#print axioms P11.Complexity.WorkTape.PowerWord.carry_prefix_slice
