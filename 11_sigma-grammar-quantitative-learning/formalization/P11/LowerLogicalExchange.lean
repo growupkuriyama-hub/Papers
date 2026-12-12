@@ -20,7 +20,9 @@ theorem source_replacement {a b xi : FreeMonoid A} (ha : Primitive a)
     (hsuf : ∀ i < f, read a b xi u (p+e+i) = read a b xi v (p+e'+i))
     (hfact : ∀ i < e, read a b xi u (p+i) = read a b xi w (q+i)) :
     u = v ∨
-      (p % width a xi = q % width a xi ∧
+      (Varied (tokens (width a xi) (offset a xi) u p e) ∧
+        Varied (tokens (width a xi) (offset a xi) v p e') ∧
+        p % width a xi = q % width a xi ∧
         (q+e) % width a xi = (p+e') % width a xi ∧
         Word n (tokens (width a xi) (offset a xi) w 0 q ++
           tokens (width a xi) (offset a xi) v p e' ++
@@ -51,7 +53,7 @@ theorem source_replacement {a b xi : FreeMonoid A} (ha : Primitive a)
     have hright : p+e ≡ p+e' [MOD k] :=
       LowerCodePositions.same_right_residue (hu.trans (encode_length hl u))
         (hv.trans (encode_length hl v))
-    refine ⟨hr, (hr.add_right e).symm.trans hright, ?_⟩
+    refine ⟨hVar, hVar', hr, (hr.add_right e).symm.trans hright, ?_⟩
     have hT : tokens k o u p e = tokens k o w q e :=
       middle_tokens_agree ha hd hl hne hnU hnW h₀ h₁ hfact
     have hL : Word n (tokens k o w 0 q ++ tokens k o u p e ++ tokens k o w (q+e) g) := by

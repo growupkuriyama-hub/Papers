@@ -436,3 +436,9 @@ import P11
 #print axioms P11.FixedTyping.LowerTokenLists.consecutive_tokens_of_varied
 #print axioms P11.FixedTyping.LowerTokenLists.varied_middle_tokens_invariant
 #print axioms P11.FixedTyping.LowerLogicalExchange.source_replacement
+
+#print axioms P11.FixedTyping.LowerPhysicalCuts.layout_of_two_tokens
+#print axioms P11.FixedTyping.LowerPhysicalCuts.Layout.right_phase_eq
+#print axioms P11.FixedTyping.LowerPhysicalCuts.Layout.glue
+#print axioms P11.FixedTyping.LowerPhysicalExchange.literal_replacement
+#print axioms P11.FixedTyping.LowerPhysicalExchange.encodedLang_substitutable
