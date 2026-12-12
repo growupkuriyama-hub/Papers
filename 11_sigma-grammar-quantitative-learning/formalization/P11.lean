@@ -195,3 +195,5 @@ import P11.MeteredWordQuery
 
 import P11.MeteredSpanBounds
 import P11.MeteredWordUpdate
+
+import P11.CayleyFibreCertificate

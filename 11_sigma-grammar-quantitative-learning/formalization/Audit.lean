@@ -538,3 +538,9 @@ import P11
 #print axioms P11.WordWork.Update.run_correct
 #print axioms P11.WordWork.Update.tickWithGrammar_lang
 #print axioms P11.WordWork.Update.prefix_steps_with_grammar
+
+#print axioms P11.FixedTyping.Cayley.exists_centralizer_root
+#print axioms P11.FixedTyping.Cayley.exists_simple
+#print axioms P11.FixedTyping.Cayley.tests_iff_commutes
+#print axioms P11.FixedTyping.Cayley.short_noncommuting_pair
+#print axioms P11.FixedTyping.Cayley.short_failure_certificate
