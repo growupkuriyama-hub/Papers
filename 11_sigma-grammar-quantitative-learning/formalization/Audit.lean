@@ -486,3 +486,12 @@ import P11
 #print axioms P11.FixedTyping.AlignedBlocks.raw_outside_of_direct_slice_bound
 #print axioms P11.FixedTyping.AlignedBlocks.direct_all_type_representatives_fixed_typing
 #print axioms P11.FixedTyping.AlignedBlocks.directAllTypesCost_polynomial
+
+#print axioms P11.FixedTyping.Grid.padding_log_bound
+#print axioms P11.FixedTyping.Grid.eliminate_eligible_scales_log
+#print axioms P11.FixedTyping.BinaryCFG.many_sentinels_log
+#print axioms P11.FixedTyping.BinaryCFG.manySentinelCostLog_degree
+#print axioms P11.FixedTyping.AlignedBlocks.log_all_type_representatives_fixed_typing
+#print axioms P11.FixedTyping.AlignedBlocks.logAllTypesCost_degree
+#print axioms P11.FixedTyping.GeneralCFG.representative_degree_from_general
+#print axioms P11.FixedTyping.GeneralCFG.explicit_word_evidence_degree
