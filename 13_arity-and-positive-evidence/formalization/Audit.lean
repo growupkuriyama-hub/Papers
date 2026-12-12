@@ -15,3 +15,5 @@ import P13
 #print axioms P13.LoopCut.backward_length
 #print axioms P13.Diagonal.all_tests_classification
 #print axioms P13.Diagonal.executable_degree30
+#print axioms P13.exists_loop_cut
+#print axioms P13.Observation.exponential_outside_safe
