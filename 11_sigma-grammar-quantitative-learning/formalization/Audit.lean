@@ -678,3 +678,12 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.four_steps
 #print axioms P11.Complexity.WorkTape.TwoTrack.compile_accepts_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.bounded_compile_accepts_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.increment_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.decrement_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.increment_wrap_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.decrement_wrap_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_counter
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_sweep
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.zero_flag
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.reset_value
