@@ -9,6 +9,10 @@ On the current word-only edition, the highest-level positive CFG result is
 `P11.FixedTyping.AlignedBlocks.polynomial_representatives_of_bad_fibres`.
 It no longer takes a factorization-forest premise.
 [Run-cover checkpoint](checkpoints/outside-run-cover-2026-12-11.md).
+The [December 12 checkpoint](checkpoints/word-diagnostics-2026-12-12.md)
+checks the transient-idempotent lemma, the two local-product consequences
+of (F), and the algebraic and labelled-pair portions of the word diagnostics.
+The complexity statements are not certified.
 Numbering in the older implementation notes below refers to those earlier drafts.
 
 From this directory with Elan and the pinned Lean toolchain:
@@ -19,6 +23,7 @@ lake build
 lake env lean Audit.lean
 lake env lean FixedTypingSmoke.lean
 lake env lean -DwarningAsError=true CFGOutsideRunSmoke.lean
+lake env lean -DwarningAsError=true WordDiagnosticSmoke.lean
 lake env lean Smoke.lean
 lake env lean TreeSmoke.lean
 lake env lean ReconstructSmoke.lean
