@@ -592,3 +592,9 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Counts.counter_le
 #print axioms P11.FixedTyping.LabelledGraph.Stream.nonreach_iff_counting
 #print axioms P11.FixedTyping.LabelledGraph.Stream.countingRegisters_card
+
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.accepts_iff_stream
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.vertex_bound
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.enabled_iff
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.follows_iff
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.condition_iff_counting
