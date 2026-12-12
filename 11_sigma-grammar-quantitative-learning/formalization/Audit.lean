@@ -1060,3 +1060,13 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.vectorCells_type
 #print axioms P11.FixedTyping.LocalPeriod.exists_short_minimal_cells
 #print axioms P11.FixedTyping.LocalPeriod.exists_power_cell_alternative
+
+#print axioms P11.FixedTyping.LocalPeriod.aligned_slice
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.interior_factor
+#print axioms P11.FixedTyping.LocalPeriod.exists_minimal_framed_alternative
+#print axioms P11.FixedTyping.LocalPeriod.common_minimal_sites_in_lots
+#print axioms P11.FixedTyping.LocalPeriod.signedSums_card
+#print axioms P11.FixedTyping.LocalPeriod.selected_difference_mem
+#print axioms P11.FixedTyping.LocalPeriod.distinct_cons
+#print axioms P11.FixedTyping.LocalPeriod.greedy_sites
+#print axioms P11.FixedTyping.LocalPeriod.choose_distance_codes
