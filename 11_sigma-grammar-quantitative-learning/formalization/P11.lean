@@ -203,3 +203,4 @@ import P11.GeneralCFGRepresentatives
 import P11.TransitionDagReduction
 import P11.TransitionReverseReach
 import P11.DFSComponentStore
+import P11.TransitionLinearDecision
