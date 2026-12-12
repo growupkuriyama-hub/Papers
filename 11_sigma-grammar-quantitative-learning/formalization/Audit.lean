@@ -1129,3 +1129,10 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.local_period_bound_from_lots
 #print axioms P11.FixedTyping.LocalPeriod.representative_of_window_bound
 #print axioms P11.FixedTyping.LocalPeriod.local_power_representative
+
+#print axioms P11.FixedTyping.LocalPeriod.exists_jump_partition
+#print axioms P11.FixedTyping.LocalPeriod.Jump.pure_of_stable
+#print axioms P11.FixedTyping.LocalPeriod.jump_piece_cover
+#print axioms P11.FixedTyping.LocalPeriod.replace_fixed_pieces
+#print axioms P11.FixedTyping.LocalPeriod.corner_power_of_uniform
+#print axioms P11.FixedTyping.LocalPeriod.transient_representative_by_local_period

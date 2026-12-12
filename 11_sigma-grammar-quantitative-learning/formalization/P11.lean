@@ -416,3 +416,7 @@ import P11.LocalPeriodLotBudget
 import P11.LocalPeriodExtendWindow
 import P11.LocalPeriodFromLots
 import P11.LocalPeriodPositiveRepresentative
+
+import P11.LocalPeriodPrefixJumps
+import P11.LocalPeriodPieceReplacement
+import P11.LocalPeriodTransientRepresentative
