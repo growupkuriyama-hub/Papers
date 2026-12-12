@@ -577,3 +577,10 @@ import P11
 #print axioms P11.GraphDFS.two_pass_components
 #print axioms P11.GraphDFS.Blocks.assign_iff
 #print axioms P11.GraphDFS.writes_eq
+
+#print axioms P11.FixedTyping.LabelledGraph.reverseRows_arc
+#print axioms P11.FixedTyping.LabelledGraph.reverseRows_lengths
+#print axioms P11.FixedTyping.LabelledGraph.scanLabels_correct
+#print axioms P11.FixedTyping.LabelledGraph.LinearRun.correct
+#print axioms P11.FixedTyping.LabelledGraph.LinearRun.work_bound
+#print axioms P11.FixedTyping.LabelledGraph.linear_transition_test
