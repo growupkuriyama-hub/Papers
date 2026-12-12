@@ -441,3 +441,7 @@ import P11.TwoTrackOriginalObservations
 import P11.TwoTrackPackedControlDecode
 import P11.TwoTrackTaggedControl
 import P11.TwoTrackDecodedObservations
+
+import P11.TwoTrackSourceAction
+import P11.TwoTrackRegisterMove
+import P11.TwoTrackActionTable
