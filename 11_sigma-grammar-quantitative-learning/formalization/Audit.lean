@@ -937,3 +937,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.returning_boundary_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_return_edge_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_return_target_absent_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.arithmetic_bank_at_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.inclusion_bank_at_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.count_comparison_preserves
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.protected_at_return
