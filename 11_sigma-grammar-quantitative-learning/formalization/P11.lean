@@ -152,3 +152,8 @@ import P11.LowerEvidenceWitness
 
 import P11.GeneralCFG
 import P11.GeneralWordEvidence
+
+import P11.LowerGeneralCFG
+import P11.LowerBinaryRepresentative
+import P11.BinaryRepClassification
+import P11.CommutativeFibreClassification
