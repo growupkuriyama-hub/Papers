@@ -1,4 +1,4 @@
-import P11.TwoTrackBankRun
+import P11.TwoTrackDriverFirstExit
 import P11.TwoTrackWideSeek
 
 /-! Physical repeated addition, with an explicit command loop. This
@@ -42,12 +42,14 @@ private theorem addition_column {C : ℕ} (addend acc : Fin C) (ws : List (Row C
   have he := add_value addend acc false ws
   cases hb : (evaluate .add addend acc false ws).1 <;> simp [Register.bit,hb] at he <;> omega
 
-theorem multiplyAdd_live {C n : ℕ} (zero counter addend acc : Fin C)
+def multiplyDone (p : Fin 3) : Bool := decide (p=2)
+
+theorem multiplyAdd_until {C n : ℕ} (zero counter addend acc : Fin C)
     (hzc : zero≠counter) (hza : zero≠acc) (hca : counter≠acc) (hac : addend≠counter) (haa : addend≠acc)
     (input : Fin n → Bool) (i : Fin (n+2)) (w : List (Row C)) (v : ℕ)
     (hv : value (column counter w)=v) (hz : value (column zero w)=0)
     (hfit : value (column acc w)+v*value (column addend w)<2^w.length) :
-    ∃ u, LiveRun (multiplyAdd zero counter addend acc) input
+    ∃ u, Until (multiplyAdd zero counter addend acc) input multiplyDone
       ⟨0,i,w⟩ (List.replicate (2*v+1) 0) ⟨2,i,u⟩ ∧
       value (column acc u)=value (column acc w)+v*value (column addend w) ∧
       (∀ p, p≠counter → p≠acc → column p u=column p w) := by
@@ -60,7 +62,7 @@ theorem multiplyAdd_live {C n : ℕ} (zero counter addend acc : Fin C)
       change nextLive (multiplyAdd zero counter addend acc) input ⟨0,i,w⟩ 0=_
       simp [nextLive,multiplyAdd,Command.effect,←show q = evaluate .subtract zero counter true w from rfl,hq,move]
     refine ⟨q.2,?_,?_,fun p hp _ => other_column .subtract zero counter p true w hp⟩
-    · exact .cons ht (.nil _)
+    · exact .more rfl ht (.done rfl)
     · rw [Nat.zero_mul,Nat.add_zero,other_column .subtract zero counter acc true w (Ne.symm hca)]
   | succ v ih =>
     let q := evaluate .subtract zero counter true w
@@ -97,12 +99,24 @@ theorem multiplyAdd_live {C n : ℕ} (zero counter addend acc : Fin C)
     obtain ⟨u,hu,hr,ho⟩ := ih z.2 hc₂ hz₂ hn
     refine ⟨u,?_,?_,?_⟩
     · rw [show 2*(v+1)+1=(2*v+1)+1+1 by omega,List.replicate_succ,List.replicate_succ]
-      exact .cons hstep (.cons hstep' hu)
+      exact .more rfl hstep (.more rfl hstep' hu)
     · rw [hr,hsum,ha₂,Nat.succ_mul]
       omega
     · intro p hp₁ hp₂
       exact (ho p hp₁ hp₂).trans ((other_column .add addend acc p false q.2 hp₂).trans
         (other_column .subtract zero counter p true w hp₁))
+
+theorem multiplyAdd_live {C n : ℕ} (zero counter addend acc : Fin C)
+    (hzc : zero≠counter) (hza : zero≠acc) (hca : counter≠acc) (hac : addend≠counter) (haa : addend≠acc)
+    (input : Fin n → Bool) (i : Fin (n+2)) (w : List (Row C)) (v : ℕ)
+    (hv : value (column counter w)=v) (hz : value (column zero w)=0)
+    (hfit : value (column acc w)+v*value (column addend w)<2^w.length) :
+    ∃ u, LiveRun (multiplyAdd zero counter addend acc) input
+      ⟨0,i,w⟩ (List.replicate (2*v+1) 0) ⟨2,i,u⟩ ∧
+      value (column acc u)=value (column acc w)+v*value (column addend w) ∧
+      (∀ p, p≠counter → p≠acc → column p u=column p w) := by
+  obtain ⟨u,hu,hv,hp⟩ := multiplyAdd_until zero counter addend acc hzc hza hca hac haa input i w v hv hz hfit
+  exact ⟨u,hu.live,hv,hp⟩
 
 /-- A fixed physical loop reaches the explicit continuation state 2
 with acc updated to acc+counter*addend. For row-major addressing use

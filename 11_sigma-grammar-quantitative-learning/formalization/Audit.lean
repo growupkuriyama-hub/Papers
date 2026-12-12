@@ -758,3 +758,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.multiplyAdd_live
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_multiply_add
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_matrix_address
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.drive_command_before
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.Until.replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.multiplyAdd_until
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_computed_query
