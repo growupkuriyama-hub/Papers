@@ -362,3 +362,5 @@ import P11.CFGIntervalReplay
 
 import P11.CFGIntervalLots
 import P11.LocalPeriodCutTags
+
+import P11.LocalPeriodBinomial

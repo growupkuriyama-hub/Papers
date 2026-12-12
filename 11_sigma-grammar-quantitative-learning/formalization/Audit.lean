@@ -1018,3 +1018,10 @@ import P11
 #print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.rightTag_fits
 #print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.unboundTag_boundTag
 #print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.compact_record_card
+
+#print axioms P11.FixedTyping.LocalPeriod.term_peak
+#print axioms P11.FixedTyping.LocalPeriod.binomial_peak_sum
+#print axioms P11.FixedTyping.LocalPeriod.binomial_one_step
+#print axioms P11.FixedTyping.LocalPeriod.binomial_from_records
+#print axioms P11.FixedTyping.LocalPeriod.maximal_choice_arithmetic
+#print axioms P11.FixedTyping.LocalPeriod.period_from_counts
