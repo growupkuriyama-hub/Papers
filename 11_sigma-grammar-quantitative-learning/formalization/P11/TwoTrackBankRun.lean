@@ -26,7 +26,7 @@ inductive LiveRun {C K c n : ℕ} (D : Driver C K c) (input : Fin n → Bool) :
   | cons {s t u a w} : nextLive D input s a=some t → LiveRun D input t w u →
       LiveRun D input s (a::w) u
 
-private theorem next_spec {C K c n : ℕ} {D : Driver C K c} {input : Fin n → Bool}
+theorem next_spec {C K c n : ℕ} {D : Driver C K c} {input : Fin n → Bool}
     {s t : Snapshot C K n} {a : Fin c} (h : nextLive D input s a=some t) :
     ∃ d, D.branch s.pc ((D.cmd s.pc).effect s.rows).1 (readInput input s.inputHead) a =
       .next t.pc d ∧ move d s.inputHead=some t.inputHead ∧

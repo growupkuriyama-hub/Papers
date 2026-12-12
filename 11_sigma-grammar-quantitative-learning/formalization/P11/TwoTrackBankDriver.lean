@@ -66,7 +66,7 @@ def driveResume {C K c n : ℕ} (D : Driver C K c) (input : Fin n → Bool)
   | .accept => none
   | .reject => some none
 
-private theorem inside_step {C K c n : ℕ} (D : Driver C K c) (input : Fin n → Bool)
+theorem inside_step {C K c n : ℕ} (D : Driver C K c) (input : Fin n → Bool)
     (p : Fin K) (s : Config (size C) n) (a : Fin c) (hs : atExit (exit (C:=C)) s=false) :
     step (drive D) input (mapConfig (drivePC p) s) a =
       mapConfig (drivePC p) (step (D.cmd p).macro input s a) := by
@@ -112,7 +112,7 @@ theorem drive_switch {C K c n : ℕ} (D : Driver C K c) (input : Fin n → Bool)
     cases hi : move d i <;> simp [hi,moveNat,driveStart,mapConfig,active,drivePC,Command.macro,program,
       Counter.put_same]
 
-private theorem resume_head {C K c n : ℕ} (D : Driver C K c) (input : Fin n → Bool)
+theorem resume_head {C K c n : ℕ} (D : Driver C K c) (input : Fin n → Bool)
     (p : Fin K) (f : Bool) (i : Fin (n+2)) (b : ℕ) (t : ℕ → Symbol) (a : Fin c) :
     head (driveResume D input p f i b t a)≤b+1 := by
   unfold driveResume
