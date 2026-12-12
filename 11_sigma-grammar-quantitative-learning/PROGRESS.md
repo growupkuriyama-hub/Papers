@@ -1,5 +1,9 @@
 # PROGRESS
 
+## BUNF terminology from TCS #1 · 2026-12-12
+
+- "Binary form" is now the binary--unit--nullable normal form (BUNF) of TCS #1 (arXiv v5, Definition 6.1); the Japanese edition uses TCS #1's 二分・単位・空語標準形（BUNF）. The binarization and thickness sentence compares with arXiv v5, Proposition 7.3. "Positive binary form" is now positive BUNF (空語規則のない BUNF); its construction and positive-yield bound stay in the paper, since TCS #1 keeps nullable rules. Uses in §§2, 5, 6, 7 and Appendices A–B renamed in both editions. `check_alignment.py` re-pinned and PASS; local builds EN 25 / JA 24 pages, no warnings.
+
 ## Proof ideas tied to (F) in §1.4 · 2026-12-12
 
 - The Proof ideas paragraph now says where each proof's material comes from: a failure of (F) yields the two noncommuting words of one transient idempotent type used as code pieces in A, and (F) makes every word of such a type a power of one word, whose long powers B shortens. Both editions; `check_alignment.py` re-pinned and PASS; local builds EN 25 / JA 24 pages, no warnings.
