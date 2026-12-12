@@ -721,3 +721,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.four_steps
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.bounded_expand
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.compiled_bank
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.bounded_expandN
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.observe
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.maxIndex_cells
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.compiled_bank_power
