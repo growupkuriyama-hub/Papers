@@ -752,3 +752,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.matrixAddress_value
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.read_matrix_bit
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_matrix_lookup
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.drive_command
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.LiveRun.compiled
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.multiplyAdd_live
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_multiply_add
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_matrix_address
