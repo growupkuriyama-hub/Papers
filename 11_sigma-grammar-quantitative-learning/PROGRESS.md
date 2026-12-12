@@ -1,5 +1,9 @@
 # PROGRESS
 
+## Mod-m sentence in §1.3 · 2026-12-12
+
+- The sentence contrasting counting markers modulo \(m\) with \(U_1\) now says why no information is lost for good (adding further markers returns to any residue) instead of "an operation with an inverse", which suggested removing markers. The next sentence says \(U_1\) is the simplest typing that loses information *for good*, since counting modulo \(m\) also forgets the exact count. Both editions; `check_alignment.py` re-pinned and PASS; local builds EN 25 / JA 24 pages, no warnings.
+
 ## Learnability attributed in §1.2 · 2026-12-11
 
 - §1.2 states, as TCS #1 does, that learnability is known: with the nonempty fibres of \(s\) as sorts, Yoshinaka's framework gives identification in the limit (Yoshinaka 2015, Theorem 1 and Lemma 3), and TCS #1 gives an explicit construction for a given typing. Proposition 3.4 restates this in the form needed for the evidence bounds and is not claimed as new. Both editions; `check_alignment.py` re-pinned and PASS.
