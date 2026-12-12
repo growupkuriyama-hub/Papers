@@ -26,3 +26,10 @@ import P13
 #print axioms P13.mismatch_gives_orders
 #print axioms P13.irreducible_triple_periodic
 #print axioms P13.periodic_prefix_decompose
+#print axioms P13.Scan.scan_step
+#print axioms P13.Scan.aligned_bound
+#print axioms P13.bounded_normal_forms
+#print axioms P13.independent_bounded_shapes
+#print axioms P13.bounded_shape_polynomial
+#print axioms P13.bounded_shape_is_regular
+#print axioms P13.uniform_reduction_existence
