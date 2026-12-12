@@ -517,3 +517,10 @@ import P11
 #print axioms P11.FixedTyping.DirectWordRec.candidateTypeMultiplications
 #print axioms P11.FixedTyping.DirectWordRec.machineFromLetterTypes_eq
 #print axioms P11.FixedTyping.GeneralCFG.evidence_degree_for_letter_types
+
+#print axioms P11.WordWork.eqWord_spec
+#print axioms P11.WordWork.eqWord_steps
+#print axioms P11.WordWork.Chart.solve_spec
+#print axioms P11.WordWork.Chart.solve_steps
+#print axioms P11.WordWork.Factors.occurrences_mem
+#print axioms P11.WordWork.Factors.occurrences_bounds
