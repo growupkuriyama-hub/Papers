@@ -820,3 +820,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.compiled_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.compiled_charged
 #print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.sequential_inverse
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_first_exit_for_stream
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_exact_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.accepted_return_is_vertex
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_any_vertex
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_never_accepts
