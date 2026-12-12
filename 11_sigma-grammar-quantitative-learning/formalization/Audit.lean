@@ -626,3 +626,9 @@ import P11
 #print axioms P11.FixedTyping.Companion.fibreCondition_iff_raw_budget
 #print axioms P11.FixedTyping.Companion.fibreCondition_iff_encoded_budget
 #print axioms P11.FixedTyping.Companion.first_repeat_companion_lock
+
+#print axioms P11.Complexity.Layered.iff_finite
+#print axioms P11.Complexity.Layered.encoded_iff
+#print axioms P11.Complexity.Layered.edgeBit_ordered
+#print axioms P11.Complexity.Layered.emit_eq
+#print axioms P11.Complexity.Layered.emitter_bit_bound

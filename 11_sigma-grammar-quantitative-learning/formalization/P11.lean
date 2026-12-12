@@ -209,3 +209,4 @@ import P11.TransitionConfigurationTable
 import P11.TransitionConfigurationDAG
 import P11.TransitionTwoWayReductions
 import P11.CompanionEvidence
+import P11.LayeredReachability
