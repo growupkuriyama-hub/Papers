@@ -401,3 +401,13 @@ import P11
 #print axioms P11.FixedTyping.NullableBinaryCFG.refinement_rule_count
 #print axioms P11.FixedTyping.NullableBinaryCFG.retained_table_counts
 #print axioms P11.FixedTyping.NullableBinaryCFG.polynomial_word_evidence
+
+#print axioms P11.FixedTyping.LowerSourceParser.undo_next
+#print axioms P11.FixedTyping.LowerSourceParser.run_injective_on_shape
+#print axioms P11.FixedTyping.LowerSourceParser.Word.action_on_shape
+#print axioms P11.FixedTyping.LowerSourceParser.task_progress
+#print axioms P11.FixedTyping.LowerSourceParser.source_language
+#print axioms P11.FixedTyping.LowerSourceParser.common_endpoints
+#print axioms P11.FixedTyping.LowerSourceParser.reachable_word_factors
+#print axioms P11.FixedTyping.LowerSourceParser.substitution
+#print axioms P11.FixedTyping.LowerSourceParser.fullWord_length
