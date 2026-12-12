@@ -1,0 +1,111 @@
+\subsection{Grammars for fixed-length blocks}\label{sec:fibre-slices}
+
+\emph{Blocks.} For each transient idempotent \(e\) choose a word of type
+\(e\), and let \(\Delta\) be the least common multiple of their lengths
+(\(\Delta=1\) if there is none). By \textup{(F)}, the fibre of \(e\) lies
+in the positive powers of a primitive word \(p_e\), so \(|p_e|\) divides
+\(\Delta\) and \(B_e=p_e^{\Delta/|p_e|}\) has type \(e\). Every word of
+type \(e\) whose length is divisible by \(\Delta\) is a power of
+\(B_e\); not every power of \(p_e\) need have type \(e\).
+
+We read the words of \(\Sigma^\Delta\) as letters, called
+\emph{blocks}. A block word \(x\) spells a word \(\overline x\in\Sigma^+\),
+and \(s_\Delta(x)=s(\overline x)\) is the \emph{block typing} (not
+necessarily onto). For words \(u_0,v_0\) shorter than \(\Delta\), the
+\emph{slice} is
+\[
+ L_{u_0,v_0}=\{x\in(\Sigma^\Delta)^+:u_0\overline xv_0\in L\}.
+\]
+
+\emph{Claim 1.} Each slice is \(\sim_{s_\Delta}\)-substitutable. For each
+transient idempotent \(e\), the block \(B_e\) has idempotent type \(e\)
+and satisfies the guard condition of Lemma~\ref{lem:fibre-sentinels}
+with \(q=q_{\mathsf S}\).
+
+\emph{Proof.} If \((U,V)\) accepts block words \(x,y\) of equal type in
+the slice, then \(\overline x\equiv_L\overline y\), since both lie in
+\(L\) in the context \((u_0\overline U,\overline Vv_0)\). Every other
+block context of \(x\) is then a block context of \(y\). Next, a factor
+\(B_exB_e\) with \(x\notin B_e^*\) has a type in \(e\mathsf Se\) that is
+not a unit. Otherwise a positive power of it would have type \(e\), and
+its spelling, of length divisible by \(\Delta\), would be a power of
+\(B_e\); then every block of \(x\) would be \(B_e\). Finally let \(y\)
+begin and end with \(B_e\) and contain \(q=q_{\mathsf S}\) non-overlapping
+such factors \(f_1,\ldots,f_q\). Write \(y=y_0f_1y_1\cdots f_qy_q\). As
+\(y\) begins and ends with \(B_e\), its type is the product of the
+elements \(e\,s_\Delta(y_h)\,e\) (or \(e\) when \(y_h\) is empty) and
+\(s_\Delta(f_h)\) of \(e\mathsf Se\). Lemma~\ref{lem:algebraic}(ii)
+places it in \(e\mathsf S_{\min}e\). \hfill\(\lozenge\)
+
+\emph{The reader.} The slice is the output of a finite transducer on
+\(L\), with disjoint states \(\mathsf{pre}_i\), \(\mathsf{blk}(b)\) and
+\(\mathsf{suf}_j\), where \(i,j\) count consumed letters of \(u_0,v_0\)
+and \(|b|<\Delta\). Prefix and suffix states consume only the next
+letter of \(u_0\) or \(v_0\) and emit nothing. A block state appends the
+next input letter to its buffer, emitting the resulting block and
+clearing the buffer when its length reaches \(\Delta\). The only empty
+moves are from \(\mathsf{pre}_{|u_0|}\) to \(\mathsf{blk}(\lambda)\) and
+from \(\mathsf{blk}(\lambda)\) to \(\mathsf{suf}_0\); neither emits
+anything. The positive outputs from \(\mathsf{pre}_0\) to
+\(\mathsf{suf}_{|v_0|}\) on words of \(L\) are exactly the slice.
+
+For an input \(w\) of length above \(4\Delta\), a run cannot start in
+suffix mode or end in prefix mode, since either consumes fewer than
+\(\Delta\) letters. At a prefix entry let \(x_{\rm head}\) be the unread
+part of \(u_0\), and at a block entry let \(b_{\rm in}\) be its buffer.
+At a suffix exit let \(x_{\rm tail}\) be the consumed part of \(v_0\), and
+at a block exit let \(b_{\rm out}\) be its buffer. Put \(\lambda\) in each
+inapplicable field. A run between given states exists if and only if
+\[
+ w=x_{\rm head}xx_{\rm tail},\qquad x\in\Sigma^*b_{\rm out},
+ \qquad |b_{\rm in}|+|x|-|b_{\rm out}|\equiv0\pmod\Delta ,
+\]
+and then its output is nonempty. Indeed the ends match the literal
+moves, and splitting \(b_{\rm in}x\) into whole blocks leaves exactly
+\(b_{\rm out}\), which is empty at a suffix exit.
+
+\emph{Claim 2 (slice grammars).} Let \(G\) be a positive BUNF grammar for
+\(L\setminus\{\lambda\}\) with \(N\) nonterminals and ordinary thickness
+\(\bar\tau\ge1\), and let \(\mathcal R\) be the set of reader states. Each
+slice has a positive BUNF grammar \(G_\Delta\) with at most
+\(N|\mathcal R|^2\) nonterminals \((X,\iota,\iota')\), each generating
+the positive outputs of runs from \(\iota\) to \(\iota'\) on yields of
+\(X\), and with ordinary thickness at most
+\[
+ [1+2N\Delta(m_0+1)(m_0+\Delta-1)]\bar\tau,\qquad m_0=4\Delta+1 .
+\]
+
+\emph{Proof.} Lift unit rules with the same state pair; lift \(X\to YZ\)
+to \((X,\iota,\iota')\to(Y,\iota,\iota'')(Z,\iota'',\iota')\) for every
+intermediate state; for a letter rule take the output of each run on
+that letter, allowing empty moves before and after it. Induction gives
+the run semantics: split a run at the child boundary, assigning empty
+moves there to either child, and conversely concatenate the child runs.
+Use the whole-run endpoints at the initial nonterminals. Give binary
+rules the unit alternatives obtained by omitting a nullable child, then
+discard empty rules and trim. This keeps exactly the positive outputs.
+
+For the thickness, consider a nonterminal \((X,\iota,\iota')\) with a
+positive output. An output witnessed on at most \(4\Delta\) input letters
+has length at most \(4\Delta\). Otherwise take a witness \(w\) with a derivation at
+\(X\) and mark \(m_0\) of its leaves, including those of
+\(x_{\rm head}\) and of \(b_{\rm out}x_{\rm tail}\). Consider the
+derivations reachable from it by replacing a subtree without marks by
+another derivation of its nonterminal, or a subtree by a descendant with
+the same nonterminal and the same marks, and keep those whose yield has the length of \(w\)
+modulo \(\Delta\). Their yields keep the marked letters, so by the run
+test they are again witnesses. Choose one minimizing the length and then
+the number of nodes. On a path the sets
+of marks below the nodes are nested; a repeated triple of nonterminal,
+mark set and length residue would allow replacing the upper subtree by
+the lower one. So each path has at most \(N\Delta(m_0+1)\) nodes. At one
+depth at most \(m_0\) subtrees contain marks. If \(\Delta\) unmarked
+subtrees there had yields longer than \(\bar\tau\), replacing them by
+shortest yields would give \(\Delta\) positive savings; two of the
+\(\Delta+1\) prefix sums of the savings agree modulo \(\Delta\), and the
+replacements between them would shorten the yield while keeping the
+residue. Hence at most \(m_0+\Delta-1\) subtrees per depth are longer
+than \(\bar\tau\). The maximal subtrees of length at most \(\bar\tau\)
+partition the yield, and each is the root or a child of a longer one.
+This gives the bound, and the output is at most as long as the
+input. \hfill\(\lozenge\)
