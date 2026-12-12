@@ -1,0 +1,1049 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,array,booktabs,xcolor,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-Hole Substitution and the Size of Positive Evidence},pdfauthor={Takayuki Kuriyama}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hole}{\square}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathsf M}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathbb N}
+\newcommand{\uu}[1]{\boldsymbol{#1}}
+\newcommand{\nf}{\nu}
+\newcommand{\len}[1]{\lVert#1\rVert}
+\newcommand{\Sub}{\mathrm{Sub}}
+\newcommand{\repo}[2]{\href{https://github.com/growupkuriyama-hub/Papers/tree/a32caeb2fc7d8faff1059a0de4003ea1af35ecc5/#1}{#2}}
+\title{Two-Hole Substitution and the Size\\of Positive Evidence}
+\author{Takayuki Kuriyama}
+\date{Research manuscript \(\cdot\) 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite typing restricts distributional learning to substitutions
+between expressions of the same type. For context-free languages this
+can force exponentially long positive examples. We prove that for
+every fixed fan-out bound \(f\ge2\), all finite semigroup typings give
+polynomial evidence for multiple context-free languages satisfying
+typed substitutability at arities \(1,\ldots,f\). The parameters are
+grammar size and ordinary thickness of the original presentation.
+At fixed rank the usual learner runs in polynomial time and needs only
+linearly many examples. Without a rank bound a different operator still
+has polynomial evidence.
+
+Two-hole substitution alone gives a common bounded language of test
+words, independent of the target. A length-preserving reduction to
+these words works in every surrounding context. We then prove that
+every feasible sequence of prescribed literals and regular slots from
+a fixed family has a polynomial-length completion. The proof compares
+cuts of an ordinary derivation after moving periodic factors to fixed
+positions. It permits crossing components. The test language also
+gives decidable inclusion and equivalence under the substitutability
+promise.
+\end{abstract}
+
+\section{Introduction}
+
+A learner that has seen \(uxv\) and \(uyv\) may infer that \(x\) and
+\(y\) can be interchanged wherever either occurs. A typing \(s\)
+limits this inference to \(s(x)=s(y)\). If it records the presence
+of a marker, the learner can no longer infer an unmarked phrase
+from a marked one. How long must the examples be to reveal enough
+of the unmarked phrases?
+
+Clark and Eyraud~\cite{CE} studied substitutable context-free languages.
+Yoshinaka~\cite{Y11} extended the inference to tuples of nonempty
+strings occurring in order with nonempty intervening gaps. His
+many-sorted formulation~\cite{Y15} explains why a common construction
+works for quite different grammar formalisms. Choose an object and an
+accepting context for each nonterminal, then exhibit each production
+on the chosen objects. Finite typing refines the sorts. This controls
+the number of witnesses at fixed rank, but a refined sort may first
+appear very far out in a derivation.
+
+The difference already matters for words. Let \(s:\Sigma^+\to\M\)
+be onto a finite semigroup. Call an idempotent \(e\) transient if
+\(eh=he=h\) for some other idempotent \(h\). The classification in
+\cite{P11} says that at fan-out one polynomial evidence holds precisely
+when each transient idempotent fibre consists of pairwise commuting
+words. Failure can force an exponential example even at rank two.
+Across all onto typings, the corresponding semigroups are the local
+groups. Earlier work on tuples~\cite{Kold,Comp} gave upper bounds
+for local groups and asked whether they still form the boundary
+when the learner can compare pairs.
+
+\paragraph{Answer.}
+For every fixed \(f\ge2\), \emph{all} finite semigroups have the
+uniform polynomial property of \cite{Comp}. This includes fan-out
+two and rank two. Here \(f\) bounds the grammar and specifies the
+comparisons required of the target. A context-free presentation used
+with \(f=2\) must also satisfy the two-hole condition on its language.
+Increasing \(f\) strengthens that condition even on the same words.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Required arities and allowed fan-out & Typings giving polynomial evidence\\
+\midrule
+\(1\) & Commutative transient fibres \cite{P11}\\
+\(1,\ldots,f\), fixed \(f\ge2\) & Every fixed finite typing (this paper)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table concerns fixed rank caps at least two. The first row is
+quoted for comparison. The proof for the second row is independent
+of the first.
+
+\paragraph{Two steps.}
+Two different cuts around the same letter give two descriptions
+of one occurrence. A pair of further occurrences lets us move a loop
+in either direction while keeping an untouched copy as a witness.
+In a lexicographically least spelling this forces periodicity between
+the cuts. The resulting bound on the growth of distribution classes
+is uniform even over languages with no grammar.
+
+We then examine a shortest positive word meeting prescribed local
+constraints. During a traversal of its parse, completed subtrees can
+be replaced by short ordinary yields. These replacements can change
+types. We gather the unmodified periodic material into a few powers and
+record the rest by its distribution. A repeated record permits a
+deletion in the \emph{original} constrained word.
+
+The recutting and power transfers of \cite{Comp}, the traversal used
+for locally counting targets in \cite{Skel}, and the separation of
+distribution representatives from typed yields in \cite{P11} are
+antecedents of the proof. We require neither a counting assumption
+on the target nor a periodicity assumption on its types.
+
+\section{Comparisons, presentations and evidence}\label{sec:model}
+
+Fix a nonempty finite alphabet \(\Sigma\) and a morphism
+\(s:\Sigma^+\to\M\) into a finite semigroup. We can take its image
+as codomain. A \(d\)-context is
+\(E=v_0\hole v_1\cdots\hole v_d\), with \(v_i\in\Sigma^*\) and
+\(v_i\ne\eps\) for \(0<i<d\). Its cost in letters is
+\(|E|_0=\sum_i|v_i|\). Write \(E[\uu x]\) for simultaneous filling by
+\(\uu x\in(\Sigma^+)^d\), \(|\uu x|=\sum_i|x_i|\), and
+\(s(\uu x)=(s(x_1),\ldots,s(x_d))\). Put
+\[
+ \D_L(\uu x)=\{E:E[\uu x]\in L\},\qquad
+ \uu x\equiv_{L,s}\uu y\ \Longleftrightarrow\
+ s(\uu x)=s(\uu y)\ \text{and}\ \D_L(\uu x)=\D_L(\uu y).
+\]
+Write \(\Sub_d(s)\) for the languages \(L\subseteq\Sigma^*\)
+for which equal-type tuples sharing an accepting context are
+\(\equiv_{L,s}\)-equivalent. Put
+\(\mathcal S_f(s)=\bigcap_{d=1}^f\Sub_d(s)\).
+Each such comparison is a rectangle completion rule on three positive
+examples. Repetitions among the three are allowed. For words,
+distribution equality is syntactic congruence restricted to positive words.
+
+\paragraph{Presentations.}
+We use the good multiple context-free grammars (MCFGs) of
+\cite{Seki,Y11,Comp}. A nonterminal \(A\) has fan-out \(d_A\)
+and derives tuples of \(d_A\) positive words. The start symbol \(S\)
+has fan-out one. A rule
+\(A\to\rho(B_1,\ldots,B_k)\) of rank \(k\) lists \(d_A\) nonempty
+strings of letters and variables. Each component of each child occurs
+exactly once as a variable. Variables of one child occur in their
+indexed order in the flattened list and no two of that child are
+adjacent within one output string. Rules of rank zero give positive
+tuples of literals. We assume every rule and nonterminal occurs in a
+successful tree. The empty word, if present, is handled by a separate
+bit. All grammar bounds below concern the positive part, with trivial
+cases of empty positive part understood separately.
+
+The size \(g=\len G\) counts nonterminals, rules, child slots,
+letters and variable occurrences, with floor one. The ordinary rule thickness \(T\)
+is the maximum, over rules, of the least length of a successful word
+using that rule, with floor one. Each rule writes at most \(T\)
+letters and every nonterminal has a yield of size at most \(T\).
+For each \(A\), removing an occurrence from such a short tree gives a
+context \(E_A\) of cost at most \(T\) accepting \emph{all} its yields.
+Take \(E_S=\hole\).
+
+These assertions use the geometry of good rules. In a successful
+word, every node occupies disjoint ordered intervals, one per
+component, with positive gaps. Indeed this holds at the root. Within
+one parent interval separation follows from a letter or a positive
+component of a sibling. Across parent intervals the parent gap
+suffices. Incomparable nodes may interleave.
+
+\paragraph{Evidence.}
+An operator maps a finite set \(K\) to a grammar. A finite
+\(F\subseteq L\) is characteristic if the operator generates exactly
+\(L\) for every finite \(F\subseteq K\subseteq L\). Cost is
+\(\len{F}_+=\sum_{w\in F}(1+|w|)\), with the analogous sum for
+sequences. A text lists the members of a nonempty language with
+arbitrary order and repetitions, each member occurring at least
+once. Identification requires eventual stability of the grammar
+itself on every text. A semantic locking sequence forces the correct
+language on itself and every positive extension. We use the thickness
+parameter of \cite[\S4.3]{Y11} and distinguish cardinality, cost and
+computation time throughout.
+
+\begin{theorem}[Polynomial evidence]\label{th:main}
+Fix \(\Sigma,s\) and \(f\ge2\). Let \(G\) range over the above
+presentations of fan-out at most \(f\) for \(L\in\mathcal S_f(s)\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At fixed rank cap \(r\ge1\), the typed tuple operator
+\(\B^{\le r}_{f,s}\) of \cite{Comp} has characteristic samples of
+cardinality \(O_{s,f,r}(g)\) and polynomial cost in \(g,T\).
+The operator and the resulting text learner have polynomial update
+time. Semantic locking has polynomial cost.
+\item A single bounded regular language \(B_s\), independent of \(G\)
+and \(f\), suffices as the source of positive examples. At fixed rank
+a polynomial-time operator achieves the same bounds as in \textup{(i)}
+with samples in \(B_s\).
+\item With no rank cap there is one computable operator with polynomial
+sample cost in \(g,T\), using only examples from \(B_s\) for its
+characteristic samples. Its text learner has polynomial locking cost.
+No polynomial time bound is asserted in this case.
+\end{enumerate}
+\end{theorem}
+Constants may depend on the fixed alphabet. A language is
+\emph{bounded} if contained in \(u_1^*\cdots u_b^*\) for a fixed
+finite list of positive words. The number of such test words up to
+length \(n\) is polynomial in \(n\). The unrestricted-rank conclusion
+concerns total cost, with no separate size-only bound on cardinality.
+
+\begin{example}[A crossing grammar at the boundary]\label{ex:cross}
+Let \(s(w)\) be the set of letters in \(w\), with union as
+multiplication. The idempotent \(\{\mathtt a,\mathtt b\}\) is transient
+over the alphabet below, and its fibre contains the noncommuting
+words \(\mathtt{ab}\) and \(\mathtt{ba}\). Consider
+\[
+ L=\{\mathtt a^n\mathtt b^m\,\#\,\mathtt c^n\mathtt d^m:n,m\ge1\}.
+\]
+A good fan-out-two grammar takes \(X\) to
+\((\mathtt a,\mathtt c)\) or \((\mathtt a x_1,\mathtt c x_2)\)
+on a recursive \(X\) child. Similarly \(Y\) pairs
+\(\mathtt b\) with \(\mathtt d\). The start uses the two children
+\(X,Y\) with crossing template \(x_1 y_1\,\#\,x_2 y_2\).
+This language is not context-free. In the pumping lemma word with
+\(n=m\) equal to the pumping length, the pumped pieces cannot
+together reach both blocks of either matched pair. Pumping changes
+a balance or the unique separator count.
+
+In fact \(L\in\mathcal S_f(s)\) for every \(f\). In a shared
+accepting context both tuples have internally sorted components
+in the order \(\mathtt a<\mathtt b<\#<\mathtt c<\mathtt d\).
+Equal component contents preserve all boundary comparisons
+and the presence of each letter in every context. The sums over
+the components of the two count differences
+\((|w|_{\mathtt a}-|w|_{\mathtt c},|w|_{\mathtt b}-|w|_{\mathtt d})\)
+and of the separator count agree for the two tuples, by subtracting
+the shared context. The constraints therefore transfer together.
+\end{example}
+
+\section{A common bounded language of tests}\label{sec:test}
+
+For words \(x,y\) write \(x\sim_s y\) if they have the same type and
+\[
+ uxv\in L\quad\Longleftrightarrow\quad uyv\in L
+ \qquad(u,v\in\Sigma^*,\ L\in\Sub_2(s)).
+\]
+Keep \(\eps\) in a class by itself. This is an intersection of
+congruences. It quantifies over \emph{all} languages satisfying the
+two-hole condition, without imposing the one-hole condition.
+
+\begin{theorem}[Uniform reduction]\label{th:test}
+There are a bounded regular language \(B_s\) and a polynomial-time
+map \(\nf_s:\Sigma^*\to B_s\) such that \(w\sim_s\nf_s(w)\).
+The map preserves length and every letter count. In particular
+\(\Sigma^*/{\sim_s}\) has polynomial growth in the word generators.
+\end{theorem}
+
+\begin{proof}
+Fix an alphabet order and put \(c=3+|\Sigma||\M|^2\).
+In a word \(z\) of length \(c\), colour each internal letter by
+the letter itself and the types strictly before and after it.
+Two have the same colour. Fix such a pair for each \(z\), giving
+\[
+ z=P a T' a Q=P U a Q=P a V Q,\quad U=aT',\quad V=T'a,
+ \qquad s(P)=s(PU),\quad s(Q)=s(VQ).
+\]
+Here \(P,Q\) are positive, \(T'\) may be empty and \(a\) is a
+letter. Write \(z_i=P U^i a Q\), so \(z=z_1\).
+
+\paragraph{Moving one loop.}
+If some word of \(L\in\Sub_2(s)\) contains \(z\), the tuples
+\((P,VQ)\) and \((PU,Q)\) share a context with gap \(a\).
+Thus in every surrounding context and for every \(Y\ne\eps\),
+\[
+ P\,Y\,VQ\quad\longleftrightarrow\quad PU\,Y\,Q
+ \tag{M}\label{move}
+\]
+preserves membership. In particular, in \(z_1 X z_1\) we may
+obtain either \(z_2 X z_0\) or \(z_0 X z_2\).
+Use \(Y=UaQXPa\) in the forward direction and
+\(Y=aQXPUa\) in the reverse direction, respectively.
+This works even for \(X=\eps\).
+Both changes preserve the total type by the two type equalities
+above, and preserve the multiset of letters.
+
+We use the changes only in the presence of a third disjoint copy of
+\(z\) to the right. Then they preserve \(\sim_s\) unconditionally.
+Indeed if either spelling occurs in an accepted word, the untouched
+copy licenses \eqref{move} in that language, in both directions. If neither
+spelling occurs there is nothing to check. This is why a witness
+outside the two modified copies is useful.
+
+\paragraph{Lexicographic descent.}
+Allow either change on three ordered disjoint copies whenever
+it strictly decreases the word lexicographically. In an irreducible
+word, for any such triple with first two copies \(z X z\), the
+word \(Y_0=aQX\) must be a prefix of the infinite periodic word
+\(U^\omega\). Otherwise the three continuations after the first \(P\)
+start with
+\[
+ Y_0,\qquad UY_0,\qquad UUY_0.
+\]
+At the first mismatch of \(Y_0\) with \(U^\omega\) the first and
+second are ordered in one direction. The same mismatch, shifted
+by \(|U|\), orders the second and third in that direction.
+Consequently one move strictly decreases the middle spelling.
+No comparison reaches past the indicated prefixes.
+
+Scan an irreducible word in aligned blocks of length \(c\).
+At a current block \(z\) with at least three occurrences among
+the remaining blocks, take the penultimate one as the second copy
+and the last as witness. Up to the start of that penultimate copy
+we read \(P U Y_0\), a fixed prefix \(P\) followed by a prefix of
+\(U^\omega\). Resume at the penultimate copy. Otherwise consume
+the current block. Each block word is visited at most three times.
+Each step contributes at most three powers of positive words of
+length at most \(c\), counting a nonempty partial period as a single
+power. The final suffix contributes at most one. Thus with
+\[
+ \mathcal A=\bigcup_{i=1}^c\Sigma^i,\qquad
+ b=9|\Sigma|^c+1,\qquad
+ B_s=\Bigl(\bigcup_{u\in\mathcal A}u^*\Bigr)^b,
+ \quad Q_s(n)=|\mathcal A|^b(n+1)^b
+\]
+all irreducibles lie in \(B_s\), and at most \(Q_s(n)\) words
+of \(B_s\) have length at most \(n\). A product listing all factors
+\(u^*\) in a fixed order, repeated \(b\) times, witnesses boundedness.
+
+\paragraph{Computing one reduction.}
+Irreducibility is tested by trying triples at arbitrary offsets.
+It is inherited by factors. List all irreducibles up to length \(n\)
+starting with \(\eps\), appending each possible letter to each listed
+word below the limit, and keeping the irreducible results. Build, by
+increasing length, a table for appending one letter to an irreducible.
+For a candidate of length \(j\), if reducible, make the first
+decreasing move in a fixed order. Reduce its prefix of length \(j-1\)
+by feeding the prefix through the already computed shorter tables
+starting at \(\eps\). Keep the last letter and repeat. Every
+iteration strictly decreases the whole word and returns to an
+irreducible prefix with one letter appended. There are at most
+\(|\Sigma|Q_s(j-1)\) such words. Thus table construction and a
+left-to-right pass on the input take polynomial time. The result
+\(\nf_s(w)\) uses only allowed moves. We need no confluence.
+\end{proof}
+
+\begin{example}[The role of a spare occurrence]
+For the trivial typing consider \(z=\mathtt{pabaq}\) and choose its
+two internal occurrences of \(\mathtt a\). Then
+\(U=\mathtt{ab}\), \(z_0=\mathtt{paq}\) and
+\(z_2=\mathtt{pababaq}\). For arbitrary \(X,Y\), the words
+\[
+ z X z Y z,\qquad z_0 X z_2 Y z,\qquad z_2 X z_0 Y z
+\]
+have identical distributions in every language satisfying the
+two-hole condition. This instance of \eqref{move} works at the indicated
+length even if we use a larger block length in the theorem.
+The argument does not allow arbitrary permutations of letters.
+\end{example}
+
+\begin{proposition}[One hole does not suffice for a common bounded test]
+For \(|\Sigma|\ge2\), every set of words on which membership determines
+each language in \(\Sub_1(s)\) must contain every positive word.
+\end{proposition}
+\begin{proof}
+The empty language and every singleton satisfy the one-hole condition,
+since deleting a fixed prefix and suffix is unambiguous. Omitting
+\(w\) makes \(\{w\}\) indistinguishable from the empty language.
+In particular a bounded language cannot suffice.
+\end{proof}
+
+Theorem~\ref{th:test} allows a whole collection of languages to
+be compared on the same bounded domain. We return to decision
+problems in Section~\ref{sec:decision}. For the length bound we
+will use the theorem twice, first on the unknown parts of a word
+and later on short words created by a traversal.
+
+\section{Short completions}\label{sec:completion}
+
+A pattern is a sequence of literal letters and independent slots.
+A slot asks for a positive word in a prescribed regular language
+from a fixed finite list. A filling replaces each slot separately.
+There need be no separator between slots. The size \(m\) of a
+pattern counts letters and slots, including repeated occurrences.
+No equality between different slots is imposed.
+
+\begin{theorem}[Completion]\label{th:completion}
+Fix \(f\ge2\), \(s\) and the finite list of regular languages.
+Let \(G\) present the positive part of \(L\in\mathcal S_f(s)\)
+with fan-out at most \(f\). If a pattern of size \(m\) has a positive
+filling in \(L\), it has one of length polynomial in \(g,T,m\).
+The polynomial is uniform in the maximum rank.
+\end{theorem}
+
+Take a fixed finite typing \(t\) refining \(s\) that recognizes
+all the slot languages, by multiplying \(s\) with the transition
+morphisms of their finite automata. Since equality of \(t\)-types
+implies equality of \(s\)-types, \(L\in\mathcal S_f(t)\).
+In what follows use Theorem~\ref{th:test} for \(t\), with constants
+\(b,c\) and polynomial \(Q_t\).
+
+\subsection{Reserving a position for each power}
+
+Take a shortest accepted filling \(W\) and fix its slot boundaries.
+Apply \(\nf_t\) to each slot. This preserves acceptance, length
+and the slot constraints, so we use the resulting word as \(W\).
+Each slot is now a product of at most \(b\) powers. Put
+\(\lambda=|t(\Sigma^+)|!\). In a finite semigroup \(x^\lambda\)
+is idempotent, since the powers enter a cycle by the size of the
+semigroup and the cycle length divides \(\lambda\).
+Write each power as \(A^n\) followed by a remainder of length
+less than \(D=c\lambda\), with \(A=u^\lambda\) and \(|A|\le D\).
+Here \(A\) may vary among powers.
+
+Mark all literals and remainders. In a power with \(n\le5\) mark
+everything. In each remaining power, called a \emph{run}, mark the
+first four copies of \(A\) and the last copy. Reserve the first copy
+as the position to which we will move further copies.
+There are at most
+\[
+ M=m(1+6bD)
+\]
+marked letters. Every unmarked interval lies in a single run.
+The marks are positions, independent of the parse.
+
+\begin{lemma}[Moving powers, cf.\ \cite{Comp}]\label{lem:move}
+If \(t(A)\) is idempotent and \(A^4\) occurs in a word of \(L\),
+then in every surrounding context
+\[
+ A\,Y\,A^2 \quad\longleftrightarrow\quad A^2\,Y\,A
+ \qquad(Y\in\Sigma^+)
+\]
+preserves membership.
+\end{lemma}
+\begin{proof}
+The pairs \((A,A^2)\) and \((A^2,A)\) have identical types and
+a common accepting context with gap \(A\) in the given occurrence
+of \(A^4\). Apply \(\Sub_2(t)\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.64cm,y=.62cm,font=\small]
+\definecolor{ink}{HTML}{21455E}
+\definecolor{lake}{HTML}{D4ECEB}
+\definecolor{sand}{HTML}{F6E1C3}
+\newcommand{\piece}[5]{\filldraw[fill=#4,draw=ink,line width=.4pt]
+ (#1,#3) rectangle (#2,{#3+1}) node[midway,text=ink]{#5};}
+\foreach \y in {0,2.3}{
+\piece{0}{1.3}{\y}{lake}{\(A\)}
+}
+\piece{1.3}{3.9}{2.3}{lake}{\(A^3\)}
+\piece{3.9}{5.7}{2.3}{white}{\(A^3\)}
+\piece{5.7}{7.1}{2.3}{sand}{\(x\)}
+\piece{7.1}{9.7}{2.3}{white}{\(A^4\)}
+\piece{9.7}{11.1}{2.3}{sand}{\(y\)}
+\piece{11.1}{13.1}{2.3}{white}{\(A^2\)}
+\piece{13.1}{14.4}{2.3}{lake}{\(A\)}
+\piece{1.3}{4.9}{0}{lake}{\(A^6\)}
+\piece{4.9}{7.5}{0}{lake}{\(A^3\)}
+\piece{7.5}{8.4}{0}{white}{\(A\)}
+\piece{8.4}{9.8}{0}{sand}{\(x\)}
+\piece{9.8}{10.7}{0}{white}{\(A\)}
+\piece{10.7}{12.1}{0}{sand}{\(y\)}
+\piece{12.1}{13.1}{0}{white}{\(A\)}
+\piece{13.1}{14.4}{0}{lake}{\(A\)}
+\draw[->,ink,thick] (7.2,2.18)--(7.2,1.13);
+\node[right,text=ink] at (7.35,1.66) {move \(2+3+1\) copies};
+\node[above,text=ink] at (1.95,3.4) {marked prefix};
+\node[above,text=ink] at (8.5,3.4) {one changed interval};
+\node[below,text=ink] at (2.45,-.04) {reserved power};
+\node[below,text=ink] at (10.25,-.04) {short residue};
+\end{tikzpicture}
+\caption{One run after subtree replacements. Inserted words \(x,y\)
+stay in order. Whole copies move left by Lemma~\ref{lem:move}.
+For a stretch cut out of phase we additionally leave its two end
+fragments in place. Boxes indicate order, not physical lengths.}
+\label{fig:move}
+\end{figure}
+
+\subsection{A bounded-height parse of the chosen word}
+
+The pattern is recognized by a nondeterministic automaton on
+\(q=O(m+1)\) states by concatenating the fixed automata and letters.
+Remove epsilon transitions without adding states. Choose a parse
+of \(W\) with the fewest nodes and an accepting run of this automaton.
+At each node record its nonterminal and the entry and exit states
+of the automaton on each of its component intervals.
+
+\begin{lemma}\label{lem:height}
+Each path has at most \(H=|V(G)|q^{2f}\) nodes, where \(V(G)\)
+is the nonterminal set.
+\end{lemma}
+\begin{proof}
+At a repeated record replace the upper subtree by the lower one.
+The automaton paths on the lower components splice into the upper
+intervals, so the resulting positive word still fits the pattern.
+Its length cannot increase. Strict decrease contradicts shortest
+length. In case of equality, the intervening path writes no letters
+and has no siblings, since all components are positive. Its composite
+template packs \(d\) variables in order into \(d\) nonempty outputs
+without letters. This is the identity. We would therefore obtain
+the same \(W\) with fewer nodes, also impossible.
+\end{proof}
+
+Call a node marked if its yield contains a marked position of \(W\).
+There are at most \(MH\) marked nodes, since every output letter
+is written at one node. The root is marked for a positive filling.
+Writing \(r_G\) for the actual maximum rank, there are at most
+\(r_G MH\) maximal unmarked subtrees. Each component of such a subtree
+is a contiguous interval inside one run. A subtree can meet several
+runs, and several of its components can lie in the same run.
+
+\subsection{A traversal and its records}
+
+Fix one maximal unmarked subtree \(\eta\) with \(d\le f\)
+components. Enumerate its leaves in depth-first order for any fixed
+child order. After the first \(j\) leaves, let \(I_j\) consist of the
+maximal subtrees of \(\eta\) all of whose leaves have been visited.
+Take \(I_0=\varnothing\). At the end \(I_j=\{\eta\}\).
+For each \(j\) independently, in the original tree replace the
+subtrees in \(I_j\) by ordinary shortest yields from their own
+nonterminals. Thus the resulting word \(W_j\) is in \(L\). It may
+fail the pattern. No claim about its types is needed.
+
+Let \(U_j\) be the set of original terminal positions covered by
+\(I_j\). These sets increase by inclusion, start empty and end with
+all positions of \(\eta\). We have
+\begin{equation}\label{eq:frontier}
+ |I_j|\le J:=1+r_G H,\qquad
+ |U_{j+1}\setminus U_j|\le HT.
+\end{equation}
+Before the last step each completed maximal subtree is a previous
+sibling on the path to the next leaf. Any newly covered position is
+written at a node completed at that step, hence on the path of the
+newly visited leaf. This proves both bounds, including explicit
+terminals on internal rules.
+
+In component \(i\) of \(\eta\), the changed interval consists of
+inserted pieces interspersed with surviving stretches of the original
+periodic word. The total number of inserted pieces over the components
+is at most \(fJ\), their total length at most \(JT\).
+In each surviving stretch take all complete original copies of its
+block \(A\) between the two end fragments. If there are any, keep
+one and move the rest to the reserved first copy of the same run
+by Lemma~\ref{lem:move}. The other three marked initial copies
+supply a positive gap throughout. Retain both end fragments, or
+the whole stretch if it has no complete copy. Each remaining stretch
+has length at most \(3D\).
+
+Denote by \(R_{ji}\) the resulting residue at component \(i\),
+excluding the material moved to the marked prefix. The residue is
+positive because inserted pieces are positive and a nonempty stretch
+keeps at least one letter. Its length is at most
+\[
+ P=JT+3D(fJ+f).
+\]
+Write \(V_i\) for the original positions of that component and \(p_{ji}\)
+for the total length of the pieces inserted there. Keep the record
+\[
+ \mathcal R_j=
+ \bigl(\nf_t(R_{ji}),p_{ji}\bigr)_{i=1}^d .
+ \tag{R}\label{record}
+\]
+There are at most \(C=((JT+1)Q_t(P))^f\) records.
+Normalizing the residues preserves acceptance by Theorem~\ref{th:test}.
+Every part of the resulting word outside those residues and the
+reserved powers is independent of \(j\).
+
+\begin{lemma}[A repeated record forces equal coverage]\label{lem:equal}
+If \(j<k\) and \(\mathcal R_j=\mathcal R_k\), then \(U_j=U_k\).
+\end{lemma}
+\begin{proof}
+For component \(i\), the number of letters moved at cut \(j\) is
+\[
+ |V_i|-|U_j\cap V_i|+p_{ji}-|R_{ji}|.
+\]
+Equality of records fixes both \(p_{ji}\) and \(|R_{ji}|\) because
+normalization preserves length. The excess moved at \(j\) over
+\(k\) is exactly \(|(U_k\setminus U_j)\cap V_i|\).
+It is nonnegative, and a multiple of the block length in that run.
+
+Suppose \(U_k\ne U_j\). Group these differences by run, taking
+only positive totals. There are \(h\) active runs with
+\(1\le h\le d\le f\). In their left-to-right order let the totals
+be \(\delta_l|A_l|\) for \(1\le l\le h\). If \(a_l\) copies
+were moved to the reserved position of run \(l\) at cut \(k\),
+then \(a_l+\delta_l\) were moved there at cut \(j\).
+In the two normalized accepted words put all common material,
+including \(a_l\) copies at that position, into the context.
+The comparison tuples are
+\[
+ \uu u=(A_l^{1+\delta_l})_{l=1}^h,\qquad
+ \uu v=(A_l)_{l=1}^h.
+\]
+They have the same \(t\)-types by idempotence and a common accepting
+context. Its gaps are positive by the marked copies. Hence
+\(\D_L(\uu u)=\D_L(\uu v)\) by \(\Sub_h(t)\).
+
+Return to \(W\), before any subtree replacements. Run \(l\)
+contains enough copies to expose \(A_l^{1+\delta_l}\) at its
+beginning, since the difference counts only unmarked positions
+of this run. At least four full copies are left after this factor. Thus the new
+context again has positive gaps. We use the length of the run here,
+with no requirement that the exposed copies be at their old positions.
+Substituting \(\uu v\) now gives a shorter word in \(L\).
+Each deletion is inside a slot and preserves its \(t\)-type.
+Thus this word still fits the pattern, a contradiction.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:completion}]
+By Lemma~\ref{lem:equal} the distinct covered sets number at most
+\(C\). Each strict increase adds at most \(HT\) letters by
+\eqref{eq:frontier}. Thus \(\eta\) has total yield length at most
+\(CHT\). Counting the terminals written at marked nodes and then
+the maximal unmarked subtrees gives the explicit bound
+\[
+ |W|\ \le\ MH T+r_G MH\,CHT. \tag{B}\label{bound}
+\]
+All quantities here are polynomial in \(g,T,m\) with \(r_G\le g\).
+The proof made no restriction on how components of different
+completed subtrees interleave.
+\end{proof}
+
+Notice that the potentially unbounded number of slots has disappeared
+from the exponent in the record count. Only the components of one
+subtree are recorded. Two holes suffice for the reduction and the
+movement of powers. The final comparison can need as many holes
+as there are active runs, which is why the theorem assumes all
+arities through \(f\).
+
+\section{From completions to learning}\label{sec:learn}
+
+\subsection{The many-sorted argument}
+
+We isolate the part of the proof that uses only Yoshinaka's
+\(\Sigma\)-grammar framework~\cite{Y15}. We use \(\Omega\) for the
+signature to distinguish it from the alphabet. Objects have sorts,
+and operations take specified input sorts to an output sort.
+A rule applies an operation to the objects derived by its children.
+One distinguished sort contains the examples. Contexts take objects
+to examples and include the identity at this sort. We require closure
+under fixing all inputs of an operation but one and composing with
+an output context. A finite typing at each sort is compositional
+if the output type is determined by the operation and input types.
+As above, objects of a sort and type sharing an accepting context
+must have identical distributions in the target.
+
+For an observed sample, allow a nonterminal \([x]\) for each object
+\(x\) observed in a context. Sorts are implicit in the notation.
+Allow starts at examples, links \([x]\to[y]\) between equal-type
+objects sharing an observed context, and decompositions
+\([z]\to p([x_1],\ldots,[x_k])\) when \(z=p(x_1,\ldots,x_k)\)
+is observed. This includes nullary operations. We use signatures
+where the required observations, links and decompositions can be
+enumerated finitely and effectively. In a capped version only
+decompositions within the rank cap are included.
+
+\begin{proposition}[Witness cost in a sorted signature]\label{prop:sorted}
+Annotate every node of every successful derivation by the type of
+its yield. Write \(X\) for a realized nonterminal with its type, and
+\(X\to p(Y_1,\ldots,Y_k)\) for a realized annotated rule.
+For each \(X\) choose an accepting derivation context \(E_X\)
+for the underlying nonterminal, using the identity at starts.
+Choose an object \(x_X\) of the indicated sort and type with
+\(E_X[x_X]\in L\). The observations
+\begin{equation}\label{eq:samples}
+ E_X[x_X],\qquad E_X[p(x_{Y_1},\ldots,x_{Y_k})]
+\end{equation}
+are characteristic for reconstruction including these ranks.
+If context application adds at most \(a\) to size, the operations
+used add at most \(b_0\) to the sum of input sizes and
+\(|x_X|\le u\), the total cost is at most
+\[
+ N_\mathrm{ann}\bigl(1+a+b_0+\max(1,r_G)u\bigr),
+\]
+where \(N_\mathrm{ann}\) counts realized annotated nonterminals and
+rules together. The choices need only solve the indicated context
+completion problems.
+\end{proposition}
+\begin{proof}
+All yields at \(X\) share \(E_X\) with \(x_X\). Distribution
+equivalence is preserved by each operation, by varying its inputs
+one at a time and composing contexts. Hence all observations
+in \eqref{eq:samples} are positive. Conversely every derived object
+at \([z]\) is equivalent to \(z\), by induction using this same
+composition fact and substitutability at links. This proves
+soundness. For completeness each annotated rule is simulated from
+\([x_X]\) by a link to its displayed operation value and a decomposition.
+Induction on the original derivation gives coverage. All witnesses
+persist on larger positive samples. Summing their costs gives the bound.
+\end{proof}
+
+This formulation counts the cost of completing a context in the
+target, leaving the hidden grammar free to derive the completed
+example by any parse. Requiring \(x_X\) itself to be derived at
+\(X\) would change the problem. For arbitrary signatures, finite
+typing alone gives no polynomial bound on completion, as the word
+case of \cite{P11} shows.
+
+\subsection{Application to tuples}
+
+Use sorts \(1,\ldots,f\) of positive tuples, the good templates
+as operations, and sort one for examples. The contexts of
+Section~\ref{sec:model} are closed under fixing the other children,
+by the positive gap property. All such contexts can be realized
+using the template with the indicated literals and a single tuple
+input. Types are applied componentwise. Observed tuples come from
+disjoint ordered intervals with nonempty internal gaps in sample words.
+Each tuple has a constant rule spelling it out. The resulting operator
+is \(\B^{\le r}_{f,s}\), with an extra empty-word rule exactly when
+\(\eps\) is observed. Write \(\B_{f,s}\) for the uncapped version.
+It is finite since every child consumes at least one letter.
+Both operators contain their data and are sound in every
+\(L\in\mathcal S_f(s)\) containing those data.
+
+\begin{corollary}[Internal classes and root types]\label{cor:internal}
+Uniformly in the rank of \(G\), for every realized
+\(X=(A,\uu m)\) the common \(\equiv_{L,s}\)-class of its yields
+has a representative of length at most \(p_{s,f}(g,T)\), for a
+fixed polynomial \(p_{s,f}\). This includes the minimum positive
+length of every realized sentence type.
+\end{corollary}
+\begin{proof}
+Use the pattern \(E_A\) with its slots constrained by
+\(s^{-1}(m_i)\). It is feasible and has size at most \(T+f\).
+Apply Theorem~\ref{th:completion}. The resulting tuple shares
+\(E_A\) with every yield of \(X\) and has the right type.
+At \(S\) the context is the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}\textup{(i)}, sample and time bounds]
+For \(r_G\le r\), a rule has at most \(|\M|^{fr}\) annotations,
+since child types determine the output type. The number of annotated
+nonterminals is at most \(|V(G)||\M|^f\). Proposition~\ref{prop:sorted}
+applies with \(a=b_0=T\) and \(u=p_{s,f}(g,T)\). This gives the
+cardinality and cost bounds, adding one for an observed empty word.
+The operator takes polynomial time for fixed \(f,r\). Enumerate
+tuple occurrences by at most \(2f\) cuts per datum and decompositions
+by at most \(2fr\) further cuts and a bounded number of input
+assignments, leaving the other letters literal. Links use pairs of
+occurrences with identical context and equal types.
+Membership is decided by a finite chart on tuples of substrings of
+the queried word. Close under the rules until no new entry appears.
+The chart has polynomially many entries and a rule uses at most
+\(r\) child entries. Induction on trees gives completeness of this
+test since every component occurs intact in the final word.
+\end{proof}
+
+\begin{example}[A long typed yield with a short representative]
+Let \(s\) record presence of \(\mathtt b\) on \(\{\mathtt a,\mathtt b\}\).
+Use the rules
+\[
+ X_0\to\mathtt a\mid\mathtt b,\qquad
+ X_{i+1}\to X_iX_i\mid\mathtt b\quad(0\le i<n),\qquad
+ S\to X_n\mid Z,\qquad
+ Z\to ZZ\mid\mathtt a\mid\mathtt b.
+\]
+The target is \(\Sigma^+\), so every required rectangle holds.
+All rules have short witnesses of length \(O(n+1)\) by taking
+the short sibling at every step. The sole unmarked yield at \(X_n\)
+has length \(2^n\). Its distribution representative \(\mathtt a\)
+has length one. Even for this target, an argument bounding the
+original grammar's shortest typed yields would fail.
+\end{example}
+
+\subsection{Evidence drawn from the common test language}
+
+For \(K\) finite let \(n_K=\max(\{0\}\cup\{|w|:w\in K\})\).
+Define, for an auxiliary language \(D_0\),
+\[
+ K[D_0]=K\cup
+ \{w\in D_0: |w|\le n_K,\ \nf_s(w)\in K\}.
+\]
+If \(K\subseteq L\in\Sub_2(s)\), the whole expansion lies in \(L\).
+The expansion is monotone in \(K\). For any fixed \(a\),
+\(K[B_s^a]\) can be built in polynomial time by enumerating bounded
+expressions, since the exponents of positive factors are at most
+\(n_K\).
+
+\begin{proof}[Proof of Theorem~\ref{th:main}\textup{(ii)}, sample and time bounds]
+We first arrange for every rule to be either a single letter or a
+template containing only variables. For every maximal positive
+literal block in a template introduce a fresh fan-out-one child
+deriving exactly that block by a binary tree of concatenations and
+letter rules. Single-letter constant rules may stay as they are.
+This preserves goodness, has linear size and does not increase
+ordinary rule thickness, since each old use expands to a use of
+all its new rules. A template with at most \(fr\) variables and
+at most \(f\) outputs has at most \(fr+f\) literal blocks.
+The new rank cap is \(R=\max(2,r+fr+f)\).
+
+Use the witnesses of part \textup{(i)} for this presentation,
+then independently normalize every fixed word of each context
+\(E_A\) and every component of every chosen representative by
+\(\nf_s\). This preserves each witness's membership by the
+one-hole distribution identity of Theorem~\ref{th:test}.
+All context gaps keep their lengths. The same normalized context
+is used in both observations for a link, so the simulation in
+Proposition~\ref{prop:sorted} still applies. Each new witness \(w\)
+is a concatenation of at most \(a=f+1+fR\) members of \(B_s\),
+including possible empty factors. The letter case uses the fact
+that individual letters belong to \(B_s\).
+
+Supply only \(\nf_s(w)\) for every such witness, including
+\(\eps\) if required. Cardinality and cost cannot increase.
+For any positive data \(K\) containing this sample,
+\(K[B_s^a]\) contains every \(w\), since \(\nf_s\) preserves length.
+Thus \(\B^{\le R}_{f,s}(K[B_s^a])\) is exact. Its time and
+membership bounds are polynomial for the fixed parameters.
+The original cap in part \textup{(i)} is unchanged. Only this
+test-language variant uses the enlarged hypothesis cap.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}\textup{(iii)}, sample bound]
+Even without a fixed rank cap, all words of \eqref{eq:samples}
+have length at most
+\(n=2T+\max(1,r_G)p_{s,f}(g,T)\).
+There may be exponentially many annotated rules. Supply instead
+\[
+ F=L\cap B_s\cap\Sigma^{\le n}.
+\]
+Its cost is at most \((n+1)Q_s(n)\). Each required witness \(w\)
+has \(\nf_s(w)\in F\), so \(K[\Sigma^*]\) contains every witness
+whenever \(F\subseteq K\subseteq L\).
+The single operator \(\B_{f,s}(K[\Sigma^*])\) therefore works for
+all ranks. It enumerates a finite set of words up to \(n_K\) and
+does not need the value of \(n\).
+\end{proof}
+
+\begin{proof}[Text learning and locking in Theorem~\ref{th:main}]
+For each operator start at its empty-data grammar. Store the
+distinct data. Rebuild on a rejected example and also on the
+first repeated example, using all stored data, as in \cite{P11}.
+At each step the language contains the data and lies in the target.
+After a characteristic set appears, the next rebuild, if any, is
+exact. Only the first-repeat trigger could then cause one more
+rebuild. If there is no later rebuild, the unchanged grammar
+accepts the entire text. Thus the grammar stabilizes correctly.
+Listing the characteristic set once and repeating its cheapest
+element forces an exact final rebuild, giving the locking bound.
+The set is nonempty for a nonempty target since the empty-data
+grammars generate nothing. At fixed rank the chart and reconstruction
+bounds give polynomial time in the cost of the text prefix.
+\end{proof}
+\subsection{Regular labels on the sorts}
+
+The theorem also permits a separate finite inventory of labels on
+each tuple sort. These labels need not compose under the operations.
+
+\begin{corollary}[Regular tuple labels]\label{cor:labels}
+For each \(1\le d\le f\), fix a finite partition of the words
+\(x_1\#\cdots\#x_d\), \(x_i\in\Sigma^+\), into regular sets,
+where \(\#\notin\Sigma\). Suppose two tuples in the same cell
+sharing a context always have identical distributions. The evidence
+bounds of Theorem~\ref{th:main} hold with a single compiled typing.
+\end{corollary}
+\begin{proof}
+Take the direct product of the transition morphisms of automata
+recognizing all cells and restrict it to positive words over
+\(\Sigma\). Equal component transformations give equal transformations
+on the serialization by inserting the fixed separator transformations.
+Thus equal types imply equal labels on each sort, which suffices for
+the theorem. The operator uses the refined comparisons.
+\end{proof}
+
+\section{Comparison of languages}\label{sec:decision}
+
+A finite part of the target forces the whole target in every
+language satisfying the rectangles. This follows because soundness
+uses only the rectangles, while completeness uses the presentation
+of the target.
+
+\begin{corollary}[A one-sided bound]\label{cor:one}
+For fixed \(s,f\) as in Theorem~\ref{th:main}, there is an effective
+polynomial \(p\) such that for every \(L\) presented as there and
+every \(L'\in\mathcal S_f(s)\),
+\[
+ L\subseteq L'
+ \quad\Longleftrightarrow\quad
+ L\cap B_s\cap\Sigma^{\le p(g,T)}\ \subseteq\ L'.
+\]
+The right language need not have a grammar. At fixed rank and fan-out
+bounds for both grammars, inclusion under the joint promise can be
+decided in polynomial time in their sizes and the left thickness.
+\end{corollary}
+\begin{proof}
+Take \(p\) from the unrestricted-rank proof with \(r_G\le g\)
+and \eqref{bound}. Use \(t=s\) for the fibre constraints.
+An automaton for \(E_A\) with fibre slots can, for instance, use at
+most \(2(T+f+1)+f(|\M|+1)\) states before and after epsilon removal.
+The finite set on the right reconstructs \(L\), and soundness in
+\(L'\) gives inclusion. For the complexity assertion enumerate the
+bounded test words up to this length and use the two membership
+charts. To obtain \(T\), for each rule keep a bit at each nonterminal
+indicating whether the rule was used in that subtree. Compute least
+total lengths by addition of the written letters and child costs,
+minimizing over rules and bit assignments. Shortest trees with
+minimum node count have no repeated nonterminal-bit pair on a path,
+by substitution and additivity. Thus \(2|V(G)|\) rounds by height
+suffice, with polynomial bit lengths even for exponentially long
+yields. Take the maximum of the start costs with bit one.
+\end{proof}
+
+There is a second conclusion when only the two-hole promise is
+available, even if grammar fan-out exceeds two. It uses no thickness
+bound.
+
+\begin{theorem}[Boolean tests under a two-hole promise]\label{th:boolean}
+Given a finite nonempty list of good MCFG presentations with
+languages \(L_i\in\Sub_2(s_i)\) over a common alphabet and supplied
+finite typings \(s_i\), emptiness of any Boolean combination of the
+\(L_i\) is decidable. In particular inclusion and equivalence are
+decidable on this promise.
+\end{theorem}
+\begin{proof}
+Take \(s=\prod_i s_i\) on its image. Each \(L_i\) belongs to
+\(\Sub_2(s)\), so \(\nf_s\) preserves their entire membership vector.
+It suffices to test the Boolean combination on \(B_s\). Treat the
+empty word directly. Expand \(B_s\) into finitely many expressions
+\(u_1^*\cdots u_b^*\) with positive \(u_j\). For each expression and
+each grammar the set
+\[
+ \{(n_1,\ldots,n_b)\in\N^b:
+ u_1^{n_1}\cdots u_b^{n_b}\in L_i\}
+\]
+is effectively semilinear, where \(0\in\N\).
+
+Here are details to account for ambiguous factorizations.
+Use a finite automaton with stages \(1,\ldots,b\), looping at
+stage \(j\) by a path spelling \(u_j\) and emitting a token of
+colour \(j\) on its last letter. Allow forward epsilon skips between
+successive stages. Eliminate these silent moves by incorporating
+them before letter moves and in final states, retaining all output
+choices. Annotate each component of a grammar nonterminal by two
+states. For every template enumerate compatible state paths,
+choosing transitions on its own terminal letters and leaving
+child components as jumps between their annotated endpoints.
+At the root require an accepting path. This finite construction
+captures all and only parses paired with such paths, by induction
+on the tree.
+
+Make an ordinary context-free production for each annotated rule.
+Write its own emitted tokens in any fixed order, followed by its
+annotated children once each. Nondeletion and linearity guarantee
+that the total counts are exactly the counts along the sentence
+path. Thus the required set, apart from the separately treated
+zero vector, is a context-free Parikh image. Apply effective
+Parikh semilinearity~\cite{Parikh} and the Presburger representation
+of semilinear sets~\cite{GS}. Boolean operations and the existence
+test are effective in Presburger arithmetic. The same tuple of
+exponents spells the same word for every grammar, so nonunique
+spellings cause no difficulty.
+\end{proof}
+
+\section{Conclusion}
+
+A typing can impose an exponential cost when the inference rule
+compares individual substrings. With tuple comparisons the geometry
+of the observations changes. Recutting one repeated block bounds
+the number of distinct tests, and moving powers makes a traversal
+of an ordinary derivation informative even after it leaves the
+prescribed types. This resolves the local-group boundary question
+of \cite{Comp} negatively at every fixed fan-out above one.
+
+The bounds have large degrees depending on the typing. Sharp
+dependence on the typing and efficient reconstruction without a
+rank cap remain open here. The Boolean test assumes the supplied
+two-hole promises. It gives no test for whether an arbitrary grammar
+satisfies them. For more general sorted signatures,
+Proposition~\ref{prop:sorted} still applies. The additional structure
+used here is the ability to describe the same object by two different
+cuts and to compare the resulting tuples in new contexts.
+
+\section*{Research transparency}
+The results are theoretical. The accompanying finite checks illustrate
+the constructions and are independent of the proofs. OpenAI ChatGPT
+assisted in developing the arguments, preparing the manuscript and
+checking the proofs. This research draft awaits author review.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{2pt}
+\bibitem{CE}
+A.~Clark and R.~Eyraud.
+Polynomial identification in the limit of substitutable context-free
+languages. \emph{Journal of Machine Learning Research} 8 (2007), 1725--1745.
+\bibitem{Parikh}
+J.~Esparza, P.~Ganty, S.~Kiefer and M.~Luttenberger.
+Parikh's theorem: A simple and direct automaton construction.
+\emph{Information Processing Letters} 111 (2011), 614--619.
+\href{https://arxiv.org/abs/1006.3825}{arXiv:1006.3825}.
+\bibitem{GS}
+S.~Ginsburg and E.~H.~Spanier.
+Semigroups, Presburger formulas, and languages.
+\emph{Pacific Journal of Mathematics} 16 (1966), 285--296.
+\bibitem{Kold}
+T.~Kuriyama.
+The value of finite observation in positive-data learning of multiple
+context-free languages.
+\href{https://arxiv.org/abs/2605.11644v3}{arXiv:2605.11644v3}, 2026.
+\bibitem{Comp}
+T.~Kuriyama.
+\repo{02-v4-fixed-s-mcfg}{Multiple context-free languages under
+fixed finite-semigroup typing}. Research compendium, 2026.
+See the definition of uniform polynomial characteristic-data length,
+the open problem on the boundary at fan-out two, the power transfer lemma
+and Part IV (common-anchor recutting, internal classes and rare types).
+\bibitem{Skel}
+T.~Kuriyama.
+\repo{02-v5-mcfg-regular-skeletons}{Which regular skeletons give
+polynomial characteristic data for multiple context-free languages?}
+Research manuscript, 2026, Section 3.
+\bibitem{P11}
+T.~Kuriyama.
+\repo{11_sigma-grammar-quantitative-learning}{The size of positive
+evidence in typed distributional learning: Local groups and commutative
+fibres}. Research manuscript, 2026.
+The three repository manuscripts are linked at commit
+\texttt{a32caeb2fc7d}.
+\bibitem{Seki}
+H.~Seki, T.~Matsumura, M.~Fujii and T.~Kasami.
+On multiple context-free grammars.
+\emph{Theoretical Computer Science} 88 (1991), 191--229.
+\bibitem{Y11}
+R.~Yoshinaka.
+Efficient learning of multiple context-free languages with
+multidimensional substitutability from positive data.
+\emph{Theoretical Computer Science} 412 (2011), 1821--1831.
+\href{https://doi.org/10.1016/j.tcs.2010.12.058}{doi:10.1016/j.tcs.2010.12.058}.
+\bibitem{Y15}
+R.~Yoshinaka.
+General perspective on distributionally learnable classes.
+In \emph{Proceedings of the 14th Meeting on the Mathematics of Language},
+2015, 87--98.
+\href{https://doi.org/10.3115/v1/W15-2308}{doi:10.3115/v1/W15-2308}.
+\end{thebibliography}
+\end{document}
