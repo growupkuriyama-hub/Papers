@@ -426,3 +426,13 @@ import P11
 #print axioms P11.FixedTyping.LowerTokenRecovery.suffix_recovers_token
 #print axioms P11.FixedTyping.LowerTokenRecovery.code_value
 #print axioms P11.FixedTyping.LowerTokenRecovery.encode_value
+
+#print axioms P11.FixedTyping.LowerTokenLists.aligned_token_value
+#print axioms P11.FixedTyping.LowerTokenLists.token_trace_invariance
+#print axioms P11.FixedTyping.LowerTokenLists.prefix_tokens_agree
+#print axioms P11.FixedTyping.LowerTokenLists.suffix_tokens_agree
+#print axioms P11.FixedTyping.LowerTokenLists.partition_tokens
+#print axioms P11.FixedTyping.LowerTokenLists.equal_middle_tokens_force_source_equality
+#print axioms P11.FixedTyping.LowerTokenLists.consecutive_tokens_of_varied
+#print axioms P11.FixedTyping.LowerTokenLists.varied_middle_tokens_invariant
+#print axioms P11.FixedTyping.LowerLogicalExchange.source_replacement
