@@ -233,3 +233,5 @@ import P11.TwoTrackBankInit
 import P11.TwoTrackBankPower
 
 import P11.TwoTrackBankLink
+
+import P11.TwoTrackWideBank
