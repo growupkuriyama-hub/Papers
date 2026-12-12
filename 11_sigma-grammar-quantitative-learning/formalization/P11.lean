@@ -364,3 +364,8 @@ import P11.CFGIntervalLots
 import P11.LocalPeriodCutTags
 
 import P11.LocalPeriodBinomial
+
+import P11.CFGIndependentMarks
+import P11.CFGTwoMaskReplay
+import P11.LocalPeriodSamePhase
+import P11.LocalPeriodCellType

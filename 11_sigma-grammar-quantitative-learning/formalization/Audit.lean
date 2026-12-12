@@ -1025,3 +1025,17 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.binomial_from_records
 #print axioms P11.FixedTyping.LocalPeriod.maximal_choice_arithmetic
 #print axioms P11.FixedTyping.LocalPeriod.period_from_counts
+
+#print axioms P11.FixedTyping.BinaryCFG.Mark.locate_exact
+#print axioms P11.FixedTyping.BinaryCFG.Mark.merge_locations
+#print axioms P11.FixedTyping.BinaryCFG.Mark.pack_ordered_locations
+#print axioms P11.FixedTyping.BinaryCFG.Plan.replayMixed_yield
+#print axioms P11.FixedTyping.BinaryCFG.BatchSite.same_alternative
+#print axioms P11.FixedTyping.BinaryCFG.BatchSite.width_eq_of_typed_key
+#print axioms P11.FixedTyping.LocalPeriod.powerWord_letter
+#print axioms P11.FixedTyping.LocalPeriod.slice_same_phase
+#print axioms P11.FixedTyping.LocalPeriod.equal_period_frames
+#print axioms P11.FixedTyping.LocalPeriod.extend_in_aligned_lot
+#print axioms P11.FixedTyping.LocalPeriod.selectedCells_spec
+#print axioms P11.FixedTyping.LocalPeriod.repeated_idempotent_cells
+#print axioms P11.FixedTyping.LocalPeriod.shorter_idempotent_in_minimal
