@@ -1,5 +1,7 @@
 # 02-v5-mcfg-regular-skeletons — #2骨格MCFG（方向A）
 
+> **2026-12-13：論文13との関係。** クラス $\mathcal C^{\mathrm{mcf}}_{f,s}$（arity $1\le d\le f$ のすべてでの代入可能性）は論文13と同じであり、論文13の定理 2.2 によれば $f\ge2$ ではすべての型付けで多項式の証拠が得られる。したがって本稿の主定理 A のうち $f\ge2$ の部分は論文13の系になる（論文13の検証待ち）。独自の内容として残るのは、ファンアウト 1 で $\mathrm F_s$ を満たさない型付けに対し、対象側の条件（骨格が $\mathbf L\,\mathbf{ECom}$）で多項式になる部分と、定理 D の限界である。続けるなら、ファンアウト 1 の論文として範囲を絞り直す。
+
 *Which Regular Skeletons Give Polynomial Characteristic Data for Multiple Context-Free Languages?*
 
 - 英語正本：[`main.tex`](main.tex)（[PDF](main.pdf)、草稿 17 頁、2026-11-23）
