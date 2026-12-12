@@ -442,3 +442,15 @@ import P11
 #print axioms P11.FixedTyping.LowerPhysicalCuts.Layout.glue
 #print axioms P11.FixedTyping.LowerPhysicalExchange.literal_replacement
 #print axioms P11.FixedTyping.LowerPhysicalExchange.encodedLang_substitutable
+
+#print axioms P11.FixedTyping.LowerWitnessGrammar.all_lang
+#print axioms P11.FixedTyping.LowerWitnessGrammar.required_lang
+#print axioms P11.FixedTyping.LowerWitnessGrammar.presentation_bound
+#print axioms P11.FixedTyping.LowerWitnessGrammar.thickness_bound
+#print axioms P11.FixedTyping.LowerEvidenceWitness.CodeCertificate.singleton_deletion
+#print axioms P11.FixedTyping.LowerEvidenceWitness.CodeCertificate.grammar_bounds
+#print axioms P11.FixedTyping.LowerEvidenceWitness.CodeCertificate.char_forced
+#print axioms P11.FixedTyping.LowerEvidenceWitness.CodeCertificate.lock_forced
+#print axioms P11.FixedTyping.LowerEvidenceWitness.fixed_alphabet_lower_bound
+#print axioms P11.FixedTyping.LowerEvidenceWitness.failure_of_F_certificate
+#print axioms P11.FixedTyping.LowerEvidenceWitness.CodeCertificate.full_type_representative
