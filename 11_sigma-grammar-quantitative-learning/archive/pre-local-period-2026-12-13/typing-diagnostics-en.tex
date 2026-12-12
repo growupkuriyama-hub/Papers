@@ -1,0 +1,191 @@
+\section{Checking the criterion}\label{sec:fibre-check}
+
+We first record what the finite semigroup alone determines.
+
+\begin{corollary}[The semigroup-level boundary]\label{cor:semigroup-level}
+For a finite semigroup \(\mathsf S\), the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \(\mathsf S\in\LG\);
+\item every onto typing \(s:\Sigma^+\twoheadrightarrow\mathsf S\), over
+every finite alphabet \(\Sigma\), has polynomial evidence.
+\end{enumerate}
+If \(\mathsf S\notin\LG\), every alphabet with at least
+\(|\mathsf S|+1\) letters carries an onto typing into \(\mathsf S\)
+that fails \textup{(F)}.
+\end{corollary}
+\begin{proof}
+If \(\mathsf S\in\LG\), there is no transient idempotent, so every typing
+into \(\mathsf S\) satisfies \textup{(F)} vacuously, and
+Theorem~\ref{thm:fibre-upper} gives polynomial evidence.
+Otherwise let \(e\) be a transient idempotent. Given at least
+\(|\mathsf S|+1\) letters, send \(|\mathsf S|\) of them bijectively
+onto \(\mathsf S\) and every remaining letter to \(e\). The typing is
+onto, and two distinct letters \(a,b\) have type \(e\).
+Since \(ab\ne ba\) as words, \textup{(F)} fails, and
+Theorem~\ref{thm:fibre-upper} denies polynomial evidence.
+\end{proof}
+
+Thus \(\LG\) is the exact boundary at the level of the semigroup,
+and some semigroups outside it admit both outcomes under different letter assignments. For a given
+vocabulary, the condition in A and B can be checked on a
+multiplication table and the images of the letters, without a
+presentation of the infinite word fibres.
+
+\begin{proposition}[Testing the commutative-fibre condition]\label{prop:fibre-test}
+For an onto finite word typing given by a multiplication table and
+letter images, \textup{(F)} is decidable in time polynomial in the
+input size. A negative result can be witnessed by one transient idempotent
+and two noncommuting words of that type, each of length at most \(2|\mathsf S|\).
+\end{proposition}
+\begin{proof}
+The product \(k_*\) of all table elements, in any order, contains
+a factor in \(\mathsf S_{\min}\), so it belongs to \(\mathsf S_{\min}\). Hence
+\(\mathsf S_{\min}=\mathsf S^1 k_*\mathsf S^1\), where \(\mathsf S^1\) adjoins
+an identity to \(\mathsf S\) only if necessary, and the transient
+idempotents are those outside \(\mathsf S_{\min}\) (Definition~\ref{def:fibre-condition}).
+
+In the right Cayley graph on \(\mathsf S^\sharp\), a letter \(a\)
+takes \(p\) to \(ps(a)\), starting at \(\mathbf{1}_{\sharp}\).
+Choose a shortest-path tree from that start; let \(u_p\) be
+the word reaching \(p\) in the tree. For a transient \(e\), let
+\(w_e=u_e\) and compute the shortest word \(v_e\) of which \(w_e\) is a power by testing
+divisors of \(|w_e|\). By the common-power criterion of Definition~\ref{def:fibre-condition}, it suffices to test \(s^{-1}(e)\subseteq v_e^+\).
+
+For this test, retain only vertices from which \(e\) is reachable
+and choose a shortest word \(\eta_p\) from each retained \(p\) to \(e\).
+For each retained edge \(p\xrightarrow{a}q\), test
+\(u_p a \eta_q\in v_e^+\). Every tested word has type \(e\). Its length is at most \(2|\mathsf S|\), since a
+shortest prefix has length at most \(|\mathsf S|\), and each
+edge target belongs to \(\mathsf S\) and has a shortest suffix
+of length at most \(|\mathsf S|-1\).
+If a test fails, its word and \(w_e\) do not commute.
+
+If all tests pass, the tree edge into \(q\) also tests
+\(u_q \eta_q\), since that edge and its prefix can reach \(e\).
+Comparing lengths gives
+\(|u_q|\equiv |u_p|+1\pmod{|v_e|}\), and the letter \(a\)
+in \(u_p a \eta_q\) is the next letter of the repeated root at
+offset \(|u_p|\bmod |v_e|\). Thus every path from the start
+to \(e\) spells an initial segment of the repeated root and
+ends at offset zero (because \(u_e\in v_e^+\)).
+It is nonempty, so it spells a positive power of \(v_e\).
+All searches, table operations and word tests take polynomial
+time, and checking all transient idempotents decides \textup{(F)}.
+\end{proof}
+
+\paragraph{Input by letter transitions.}
+Suppose instead that \(s(a)\) is supplied as the action of \(a\) on
+the state set \(\mathcal Q\) of a complete deterministic automaton;
+\(\mathsf S\) is the semigroup these actions generate. Types record
+the full action on \(\mathcal Q\), regardless of initial or final states.
+We use the transformation graphs on tuples of Fleischer and Jack
+\cite[Section~2]{FleischerJack}, but test a condition on word fibres
+rather than on the abstract semigroup.
+A pair \(i\ne j\) is \emph{mergeable} if some word maps both states to
+the same state. A nonempty word fixing both states is a return word for the pair.
+In this representation \textup{(F)} becomes a reachability condition on
+pairs of states.
+
+\begin{proposition}[Testing from letter transitions]\label{prop:fibre-automaton}
+Condition \textup{(F)} fails exactly when a mergeable pair has two
+distinct equal-length words that fix both its states. Consequently,
+\textup{(F)} can be decided in \(O(|\mathcal Q|^2|\Sigma|)\) time on explicit
+transition lists, and is \(\mathsf{NL}\)-complete under logspace
+reductions when the alphabet is part of the input.
+\end{proposition}
+\begin{proof}
+For an idempotent transformation \(e\), restriction to
+\(\operatorname{im}(e)\) faithfully represents \(e\mathsf Se\):
+each \(ete\) first applies \(e\). Since a finite monoid of
+permutations is a group, \(e\) is transient exactly when its image
+contains a mergeable pair. Indeed, any word merging two points
+of the image can be sandwiched by \(e\) to give a nonpermutation
+of the image. If \(x_1,x_2\) are noncommuting words of the same transient idempotent type \(e\), then \(x_1x_2\) and \(x_2x_1\) are distinct equal-length
+words fixing such a pair.
+
+Conversely, suppose \(x_1,x_2\) are distinct equal-length return
+words at a mergeable pair. Concatenating \(d\) words chosen from
+\(\{x_1,x_2\}\) gives \(2^d\) distinct equal-length return words.
+For \(2^d>|\mathsf S|\), two have the same action. Raising both
+words to the same idempotent power of that action gives distinct
+equal-length words of the same idempotent type. It is transient because its
+image contains the pair, and the two words cannot commute:
+commuting words of equal length are equal.
+
+Form the graph on ordered state pairs, with edges labelled by
+the letters acting on both components; different labels count
+separately even for parallel edges. Reverse reachability from
+the diagonal finds the mergeable pairs. Two distinct equal-length
+return words give a vertex in their strongly connected component
+with two differently labelled internal edges, by their first
+differing letter. Conversely, from such a vertex, take each of
+the two edges and a return path. The resulting two words begin
+with different letters, so their concatenations in opposite
+orders give distinct equal-length returns. Mergeability is
+constant on each strongly connected component. Thus checking
+for internal branching in mergeable off-diagonal components
+takes \(O(|\mathcal Q|^2|\Sigma|)\) time. Failure is in
+\(\mathsf{NL}\): guess the branching vertex, its two internal
+edges, paths back to that vertex, and a path to the diagonal.
+The paths need not be longer than the number of vertices.
+
+For hardness, reduce reachability from \(i_0\) to \(i_*\) in a
+directed acyclic graph. Add a trap and a done state. Each edge
+letter sends its source along that edge and all other graph
+vertices to the trap. A finish letter sends \(i_*\) to done
+and every other graph vertex to the trap. These letters fix
+trap and done. Two differently named resets send all states
+except done to \(i_0\) and fix done. If the target is reachable,
+the pair consisting of \(i_0\) and done is mergeable and both
+resets fix it. Otherwise no word from \(i_0\) reaches done:
+the part after the last reset, if any, would have to follow a
+graph path to \(i_*\). No pair avoiding done can return by a
+nonempty word: it cannot visit the absorbing done state, a
+reset would merge it, and without a reset a graph vertex
+cannot return by acyclicity. A mergeable pair involving done
+has its other state at a graph vertex that reaches \(i_*\)
+without a reset. Returning to that vertex would require a
+reset and then a path from \(i_0\) to it, contradicting
+nonreachability of \(i_*\). The construction takes logspace.
+The Immerman--Szelepcs\'enyi theorem transfers both membership
+and hardness for failure to the positive test.
+\end{proof}
+
+The graph also distinguishes \textup{(F)} from the local-group
+condition. A mergeable pair with even one nonempty return word
+gives a transient idempotent by taking an idempotent power of the return
+action. Conversely, a transient idempotent has a mergeable pair in its
+image, fixed by every word of that idempotent type. Thus
+\(\LG\) forbids cycles through mergeable off-diagonal pairs,
+whereas \textup{(F)} permits such cycles provided their components
+have no internal branching by letter label.
+
+\paragraph{Examples.}
+For \(U_1\), and likewise for a rectangular band with a fresh unit, the
+fibre of the unit is the free positive semigroup on the letters mapped
+to it: the polynomial case has exactly one such letter. For upper triangular matrix
+units with zero on two vertices, both loop fibres must be
+commutative, equivalently there is one letter for each loop:
+a path returning to its vertex cannot traverse the bridge.
+Multiple bridge letters or letters naming zero do not affect
+this criterion.
+
+For a finite Brandt semigroup with zero, each nonzero letter
+labels an edge from its row vertex to its column vertex, with a
+group coordinate. Surjectivity makes the resulting graph strongly
+connected and ensures that every group-coordinate matrix unit is
+represented. In particular the
+fibre of the identity loop at a vertex consists of
+closed paths of group product one. If two outgoing edges at
+one vertex differ as letters, close each along a return path
+and raise its word to the order of its group product. The
+resulting two words in that loop fibre start differently and do
+not commute. Otherwise every vertex has one outgoing edge and
+strong connectivity makes the graph a directed cycle (including
+a one-vertex loop). The identity-loop fibre then consists of
+powers of the unique one-turn word raised to the order of its
+group product. Hence the graph condition is exactly one directed
+cycle with one literal letter per edge. The onto assumption is
+still required; for instance at each vertex the coordinate of the
+one-turn word must generate the vertex group, since every closed
+labelled path there is a power of that one turn.

@@ -1,0 +1,200 @@
+\begin{abstract}
+Distributional learners of context-free languages generalize by
+substituting expressions that share a context. A \emph{finite typing},
+fixed before learning, allows only substitutions between words of the
+same type, where the type of a concatenation depends only on the types
+of its parts (formally, a morphism onto a finite semigroup
+\(\mathsf S\)). Typings encode prior knowledge such as agreement.
+For every typing, the context-free languages substitutable under it
+are known to be identifiable in the limit from positive data. We ask
+how much data a typing costs, measured by the total word length of
+characteristic samples and semantic locking sequences against
+presentation size and ordinary thickness (the maximum length of a
+shortest yield over productive nonterminals). A typing that records
+marker presence has polynomial evidence with one unmarked letter,
+but can require exponentially long evidence with two. An element \(e\) with \(e^2=e\) is \emph{transient} if
+another such element \(f\) satisfies \(ef=fe=f\): a word of type \(e\)
+can be extended to type \(f\) and never back.
+Evidence is polynomial if and only if, at each transient \(e\), all words of type \(e\) are powers of one word.
+Otherwise, over the same alphabet, targets with presentations of size
+and ordinary thickness \(O(n)\) force a word of length
+\(2^{\Omega(n)}\) into the evidence of every operator and learner
+for the class. For a typing given by letter transitions on state set
+\(\mathcal Q\) and alphabet \(\Sigma\), the criterion can be tested in
+\(O(|\mathcal Q|^2|\Sigma|)\) time. Every onto typing into \(\mathsf S\)
+has polynomial evidence exactly when \(\mathsf S\) has no transient
+idempotents, that is, when it is a local group.
+\end{abstract}
+\noindent\textbf{Keywords:}
+Grammatical inference; distributional learning; context-free languages;
+characteristic samples; finite semigroups; local groups
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Learning from distributions}
+
+Can a grammar be learned from example sentences alone? In Gold's
+model of identification in the limit, a learner reads an enumeration
+of the sentences of a target language and must eventually settle on a
+correct grammar. Gold discussed the bearing of the model on
+first-language acquisition, where children are rarely told which
+strings are ungrammatical \cite[Section~4]{Gold1967}.\footnote{Gold's
+original motivation was artificial intelligence
+\cite[p.~447]{Gold1967}.} He showed that no learner identifies all
+regular languages in this way, and Angluin characterized the indexed
+families that can be identified \cite{Angluin1980}. Learning from
+positive data is therefore learning of a restricted class, and the
+question is which restriction is natural.
+
+Distributional learning restricts the class by Harris's principle that
+expressions occurring in the same environments belong to the same
+category \cite[\S~3.4, p.~159]{Harris1954}. For a language \(L\) and a
+string \(x\), let \(\Dist_L(x)\) be the set of contexts \((u,v)\) with
+\(uxv\in L\). Clark and Eyraud call \(L\) \emph{substitutable} if two
+nonempty strings sharing one context share all contexts. Substitutable
+context-free languages are polynomially identifiable in the limit,
+since a learner may merge any two substrings seen in a common context
+\cite{ClarkEyraud2007}. Yoshinaka relaxed the condition to
+\((k,\ell)\)-substitutability, which compares only substrings framed by
+the same \(k\) letters on the left and \(l\) letters on the right
+\cite{Yoshinaka2008}, and recast distributional learning for
+many-sorted signatures, in which words, tuples of words and trees with
+holes are combined by specified operations \cite{Yoshinaka2015};
+Kasprzik and Yoshinaka treated simple context-free tree grammars in
+this way \cite{KasprzikYoshinaka2011}.
+
+For natural language, \emph{unrestricted} substitutability is too strong. In a
+language containing
+\begin{center}
+\emph{I saw the dog},\quad \emph{I saw the dogs},\quad
+\emph{the dog barks},\quad \emph{the dogs bark},
+\end{center}
+the words \emph{dog} and \emph{dogs} share the context
+\((\textit{I saw the},\lambda)\). Substitutability would make them
+share every context, and \emph{the dogs barks} would be a sentence:
+exactly the overgeneralization that agreement forbids.
+
+\subsection{Typing the comparisons}\label{sec:typing-the-comparisons}
+
+The remedy is to compare only expressions that agree in specified finite
+features. A \emph{typing} assigns to every nonempty
+word one of finitely many types, so that the type of a concatenation
+depends only on the types of its parts. Formally it is a morphism
+\(s:\Sigma^+\to \mathsf S\) onto a finite semigroup; equivalently,
+\(s(u)\) is the transformation by which a finite automaton reads
+\(u\). Type information also constrains state merging in automaton
+inference \cite{CosteEtAl2004}; here it is a congruence on factors,
+so a factor has the same type wherever it occurs. We call \(L\) \emph{\(\sim_s\)-substitutable} when
+nonempty words of the same type that share one context share all
+contexts (Section~\ref{sec:model}; see also \cite{KuriyamaTCS1}). A typing that
+records grammatical number separates \emph{dog} from \emph{dogs} but
+can still identify \emph{dog} with \emph{cat}; it plays the role of
+finite prior knowledge of morphosyntactic features. The trivial typing
+gives Clark and Eyraud's condition, typings by windows of first and
+last letters capture the locality behind Yoshinaka's, and every
+regular language is substitutable for the typing that records how a
+word acts in all contexts of the language (its syntactic morphism). A
+typing is thus an explicit, adjustable bias between no prior knowledge
+and complete knowledge of a regular language. The learner does not
+discover it: \(s\) is fixed for the whole class, not chosen for each
+target.
+
+We ask a quantitative question about this bias, not for a new learning
+algorithm. The learner is the shared-context method of
+\cite{Yoshinaka2015} restricted to word concatenation and
+type-compatible merges. From a finite sample \(K\) it takes all factors
+of the data, merges, transitively, two factors of the same type that
+occur in a common context in \(K\), and uses the classes as
+nonterminals, with rules \(\NT{xy}\to\NT{x}\NT{y}\) and \(\NT{a}\to a\) and the
+classes \(\NT{w}\) of the data \(w\in K\) as start symbols
+(Definition~\ref{def:operator}). Its learnability is known: when the
+words of each type are collected into a sort, Yoshinaka's
+framework already gives identification in the limit
+\cite[Theorem~1 and Lemma~3]{Yoshinaka2015}, and \cite{KuriyamaTCS1}
+gives an explicit construction for a given typing. A text learner built
+on this reconstruction identifies every nonempty
+\(\sim_s\)-substitutable context-free language in the limit
+(Proposition~\ref{prop:text-learner}); this restates the known result
+in the form needed for our evidence bounds and is not claimed as new.
+Learnability is therefore not the issue: the problem is to characterize how much positive data the
+supplied typing requires, uniformly over the languages compatible with
+it. Because the typing is chosen before any data are seen, the useful
+answer is a condition on the typing alone, one that can be checked
+when the typing is designed.
+
+\subsection{The price of a typing}\label{sec:price}
+
+We measure how much positive evidence the typing can require. Since only expressions of
+the same type may be merged, a learner may need, for a single
+category, an example of every type in which that category occurs. How
+large must these examples be?
+
+We compare the cost of characteristic samples and semantic locking
+sequences (Definition~\ref{def:poly-evidence}) with the presentation size
+\(|G|\) and ordinary thickness \(\tau_G\) of a grammar. The cost of a set \(K\)
+of words is \(\|K\|=\sum_{w\in K}(|w|+1)\), as in the companion paper:
+it measures total word length rather than the number of examples, a distinction made by Clark and Eyraud
+\cite[Definition~5 and Section~4.2.1]{ClarkEyraud2007}. The lower bounds
+below therefore concern total size only: the targets that force a long
+word still have characteristic samples of \(O(n)\) words
+(Theorem~\ref{thm:charsample}), and nothing is claimed about running
+time. De la Higuera's model of identification in polynomial time and
+data also bounds the total size of characteristic sets by the size of
+the target representation \cite{delaHiguera1997}; we add ordinary
+thickness as a parameter.
+With the trivial typing the evidence is
+polynomial in \(|G|\) and \(\tau_G\)
+(Theorem~\ref{thm:charsample}). We ask whether this survives a typing.
+
+Counting markers modulo \(m\) never loses information for good: adding
+further markers always returns to any residue. The simplest typing that loses
+information \emph{for good} records whether a word contains a marker. Its values form
+the two-element semilattice \(U_1=\{1,\zeta\}\), where \(1\) denotes
+absence and \(\zeta\) denotes presence. The product is given by
+\(1\cdot1=1\), \(1\cdot\zeta=\zeta\cdot1=\zeta\), and
+\(\zeta\cdot\zeta=\zeta\): a concatenation contains a marker if either
+factor does. Since \(\zeta\) has no inverse, \(U_1\) is not a group.
+Let \(s_1:\{a,b,c\}^+\to U_1\) send
+\(a\) to \(1\) and \(b,c\) to \(\zeta\), so that a word has type \(1\)
+exactly when it avoids \(b\) and \(c\). The presence test is a deliberate simplification of
+a feature motivated by negative-polarity licensing: \(c\) may mark
+negation, but the bit does not record its scope or position. The rules
+\[
+ X_0\to a,\qquad X_i\to X_{i-1}X_{i-1}\mid c\qquad(1\le i\le n)
+\]
+have size \(O(n)\), and every \(X_i\) has a one-letter yield, so
+\(\tau_G=1\). Yet the only \(c\)-free yield of \(X_n\) is
+\(a^{2^n}\): the shortest yield of a nonterminal \emph{with a given
+type} is exponential.
+
+For \(s_1\) this cost is only apparent. A word of type \(1\) is a power of
+\(a\) and carries nothing but its length. If a start symbol can expand to \(X_n\), to any letter, or to two copies of itself, the language is \(\{a,b,c\}^+\), in which all nonempty
+words have the same distribution, and \(a\) represents \(a^{2^n}\).
+Result B below gives \(s_1\) polynomial evidence.
+
+A second letter of type \(1\) makes the cost real. Let
+\(s_2:\{a,b,c\}^+\to U_1\) record only the presence of \(c\), so that
+\(a\) and \(b\) have type \(1\),
+and consider the finite
+languages
+\[
+ W_0=\{a\},\qquad W_i=b\,W_{i-1}W_{i-1}\,b\ \cup\ c\,W_{i-1}\,c\qquad(1\le i\le n),
+\]
+adapted from the companion paper \cite{KuriyamaTCS1}
+(Section~\ref{sec:fibre-lower}). They have grammars of presentation size and
+ordinary thickness \(O(n)\), and the unique \(c\)-free word \(w_n\in W_n\) has
+length \(3\cdot2^n-2\). Both \(W_n\) and \(W_n^-=W_n\setminus\{w_n\}\)
+are \(\sim_{s_2}\)-substitutable, and the typing separates \(w_n\) from all other
+words of \(W_n\). So a sample of \(W_n\) that omits \(w_n\) is also a
+sample of \(W_n^-\), and every characteristic sample of \(W_n\) must
+contain \(w_n\) (Lemma~\ref{lem:output-fibre}). Here a word of type \(1\) records the branching structure, not just a length.
+
+Thus \(s_1\) and \(s_2\) have the same alphabet and the same
+semigroup, yet one has polynomial and the other exponential evidence.
+This contrast is the subject of the paper. \emph{Which typings carry
+an intrinsic exponential cost: is it a property of the finite
+semigroup \(\mathsf S\), or of the way words are mapped into
+\(\mathsf S\)? And can it be detected before learning?} We answer it
+for each word typing by showing exactly when long representatives
+cannot be avoided, and we show that the answer can be computed from
+the typing.

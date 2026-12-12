@@ -1,0 +1,210 @@
+\section{The exponential obstruction without new letters}\label{sec:fibre-lower}
+Before encoding over \(\Sigma\), we use the source alphabet
+\(\{\llf,\lb,\lc\}\). The languages over this alphabet are adapted
+from \cite[Proposition~6.4]{KuriyamaTCS1}:
+\[
+ W_0=\{\llf\},\qquad W_i=\lb W_{i-1}W_{i-1}\lb\ \cup\ \lc W_{i-1}\lc\quad(i\ge 1).
+\]
+The unique \(\lc\)-free word in \(W_n\) has length \(3\cdot2^n-2\):
+each new level doubles the preceding length and adds two letters.
+
+\paragraph{A partial pushdown automaton.}
+For a fixed \(n\), the stack alphabet consists of task symbols
+\(X_0,\ldots,X_n\) and closing markers \(\bar\lb_i,\bar\lc_i\)
+for \(1\le i\le n\); the leftmost symbol is the top. The initial
+stack is \(X_n\), and only the empty stack \(\lambda\) is accepting.
+The following transitions replace the top symbol, leaving the tail
+unchanged. All other transitions, including those from an empty stack,
+are undefined. The columns list the top symbol, input letter, and replacement:
+\[
+\begin{array}{c|c|l}
+\text{top}&\text{input}&\text{replacement}\\\hline
+X_0&\llf&\lambda\\
+X_i\ (i>0)&\lb&X_{i-1}X_{i-1}\bar\lb_i\\
+X_i\ (i>0)&\lc&X_{i-1}\bar\lc_i\\
+\bar\lb_i&\lb&\lambda\\
+\bar\lc_i&\lc&\lambda
+\end{array}
+\]
+For a word \(w\), write \(\mathsf{run}_w\) for the partial map on stacks
+obtained by composing its letter transitions in reading order, with
+\(\mathsf{run}_\lambda\) the identity. A stack is \emph{reachable} if it
+equals \(\mathsf{run}_u(X_n)\) for some word \(u\). Two words \(x,y\) have the
+\emph{same partial action} on a set of stacks if, at every stack of the
+set, \(\mathsf{run}_x\) and \(\mathsf{run}_y\) are both undefined or both
+defined and equal. A word is \emph{varied} if it contains two distinct
+letters; the words that are not varied are the empty word and the powers
+of a single letter.
+
+\begin{lemma}[Word factors]\label{lem:word}
+Fix \(n\ge 0\). Let \(Z\) be a reachable stack, and let \(x,y\) be words
+with \(\mathsf{run}_x(Z)=\mathsf{run}_y(Z)\), both defined. Then
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \(x\) and \(y\) have the same partial action on reachable stacks;
+\item \(x=y\), or both \(x\) and \(y\) are varied. In particular, if
+one of them is empty or a power of a single letter, then \(x=y\).
+\end{enumerate}
+If \(uxv,uyv\in W_n\) for some words \(u,v\), then \(x\) and \(y\)
+satisfy \textup{(i)} and \textup{(ii)}, and
+\(\Dist_{W_n}(x)=\Dist_{W_n}(y)\).
+\end{lemma}
+
+The automaton plays the role of the deterministic parser used for the
+bracketed family of \cite[Proposition~6.4]{KuriyamaTCS1}, and the proof
+follows the same three steps. Every transition lowers a weight
+(\(4^i\) for \(X_i\), and \(1\) for each marker). A word of \(W_i\) acts
+exactly by popping a top \(X_i\). Two runs that leave a common stack
+\(X_iZ\) by different letters must both complete words of \(W_i\)
+before they can meet again. The new point is that here an opening
+letter and its closing letter coincide, so a letter no longer
+identifies the move it makes. The letter actions are injective only
+on \emph{well-formed} stacks, in which every task symbol below the top
+is immediately followed by \(\bar\lb\) of the next level, and every
+reachable stack is of this kind. Injectivity turns a shared context
+into a common endpoint. In the branching case each completed word of
+\(W_i\), \(i\ge1\), contains \(\llf\) and an opening letter, which gives
+the alternative in (ii). The complete proof is in
+Appendix~\ref{app:lower}.
+
+\begin{theorem}[Fixed-alphabet lower bound]\label{thm:fibre-lower}
+Let \(s:\Sigma^+\twoheadrightarrow \mathsf S\) be a finite typing.
+Suppose that an idempotent \(e\) with \(e\mathsf Se\) not a group has
+two words \(w_1,w_2\in s^{-1}(e)\) with \(w_1w_2\ne w_2w_1\). Then there
+is a constant \(\kappa\), depending only on the choices made in the
+proof, such that for every \(n\ge 1\) there are finite
+\(\sim_s\)-substitutable languages \(L_n\) and
+\(L_n^-=L_n\setminus\{w_n\}\) over \(\Sigma\), with \(w_n\in L_n\) and
+\(|w_n|=\kappa(3\cdot2^n-2)\), and the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Both languages have grammars of presentation size at most
+\((5n+1)(2\kappa+3)\) and ordinary thickness at most \((2n+1)\kappa\).
+\item If an operator admits characteristic samples throughout
+\(\mathcal C_s^{\mathrm{cf}}\), every characteristic sample for
+\(L_n\) contains \(w_n\).
+\item If a learner identifies \(\mathcal C_s^{\mathrm{cf}}\) in the
+limit, every semantic locking sequence for \(L_n\) contains \(w_n\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Data.}
+By Lemma~\ref{lem:transient}, choose an idempotent
+\(k\in\mathsf S_{\min}\) with \(k\ne e\) and \(ek=ke=k\), and a word
+\(\Xi\in s^{-1}(k)\). Choose \(\ell\ge1\) with
+\(\ell|w_1|\ge|w_2|+2|w_1|\), and put
+\[
+ A=w_1^\ell w_2,\qquad B=w_2w_1^\ell,\qquad d=|A|=|B|,\qquad
+ t=|\Xi|,\qquad r=t+8 .
+\]
+Both \(A\) and \(B\) have type \(e\), since \(e\) is idempotent.
+
+\emph{The code.}
+Encode the source letters by the codewords
+\[
+ C_\sigma=M\,P_\sigma\,J_\sigma\,P_\sigma,\qquad M=BA^rB,\qquad
+ \begin{array}{c|ccc}
+ \sigma&\llf&\lb&\lc\\\hline
+ P_\sigma&AA&AB&BA\\
+ J_\sigma&A^t&A^t&\Xi^d
+ \end{array}
+\]
+Each codeword has length \(\kappa=(r+6+t)d\). Let
+\(\operatorname{enc}\) be the morphism \(\sigma\mapsto C_\sigma\), and put
+\(L_n=\operatorname{enc}(W_n)\). The codeword \(C_\sigma\) has type \(e\)
+for \(\sigma\in\{\llf,\lb\}\) and type \(k\) for \(\sigma=\lc\), since
+\(\Xi^d\) has type \(k^d=k\) and \(ek=ke=k\).
+Number positions from \(0\). In an encoded word the \(j\)th codeword
+occupies positions \(j\kappa\) to \((j+1)\kappa-1\). Its \emph{token} is
+the position \(j\kappa+\kappa_0\), where \(\kappa_0=|M|+2d\) is the
+offset of \(J_\sigma\) in \(C_\sigma\); the token is labelled by the
+source letter of that codeword. Tokens are positions, not letters. The
+factor \(A^r\) of \(M\) in each codeword is its \emph{designated block}.
+For a factor \(f\) at a given position of an encoded word,
+\(\operatorname{tok}(f)\) is the list of labels of the tokens it contains.
+If \(\operatorname{enc}(z)=uxv\), then
+\(z=\operatorname{tok}(u)\operatorname{tok}(x)\operatorname{tok}(v)\).
+Lemma~\ref{lem:code} in Appendix~\ref{app:lower} proves three properties
+of the code.
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=*]
+\item \emph{Identification.} \(A\) is primitive and \(A\ne B\). The part
+of a codeword on one side of a cut determines the codeword if it
+contains the token. In particular \(\operatorname{enc}\) is injective.
+\item \emph{Synchronization.} Every occurrence of \(A^r\) in an encoded
+word is a designated block. Hence a factor that contains two tokens
+starts at the same position modulo \(\kappa\), and has the same token
+list, in all of its occurrences in encoded words.
+\item \emph{Exchange.} Let \(\operatorname{enc}(z)=uxv\) and
+\(\operatorname{enc}(z^\circ)=uyv\). Then \(u\) has the same token list
+in both words, and so has \(v\). If
+\(\operatorname{tok}(x)=\operatorname{tok}(y)\), then \(x=y\). If \(x\)
+and \(y\) each contain two tokens and \(\operatorname{enc}(z')=u'xv'\),
+then \(u'yv'\) is the encoding of
+\(\operatorname{tok}(u')\operatorname{tok}(y)\operatorname{tok}(v')\).
+\end{enumerate}
+The first two properties rest on primitivity: a shifted copy of
+\(A^r\) would have to read a neighbouring \(B\) as \(A\). For (C3), the
+token side of each cut fixes the codeword that the replacement must
+complete.
+
+\emph{Substitutability.}
+Let \(uxv,uyv\in L_n\), say \(uxv=\operatorname{enc}(z)\) and
+\(uyv=\operatorname{enc}(z^\circ)\) with \(z,z^\circ\in W_n\). By (C3),
+\(z\) and \(z^\circ\) are \(\operatorname{tok}(x)\) and
+\(\operatorname{tok}(y)\) in a common context. By Lemma~\ref{lem:word},
+either \(\operatorname{tok}(x)=\operatorname{tok}(y)\), and then \(x=y\)
+by (C3), or both lists are varied and
+\(\Dist_{W_n}(\operatorname{tok}(x))=\Dist_{W_n}(\operatorname{tok}(y))\).
+In the latter case \(x\) and \(y\) each contain two tokens. Let
+\(u'xv'=\operatorname{enc}(z')\in L_n\). By (C2), the list of \(x\) is
+still \(\operatorname{tok}(x)\) there, so
+\(z'=\operatorname{tok}(u')\operatorname{tok}(x)\operatorname{tok}(v')\in W_n\).
+Hence \(\operatorname{tok}(u')\operatorname{tok}(y)\operatorname{tok}(v')\in W_n\),
+and by (C3) its encoding is \(u'yv'\), which therefore lies in \(L_n\).
+Exchanging \(x\) and \(y\) gives the converse. Thus
+\(\Dist_{L_n}(x)=\Dist_{L_n}(y)\) whenever these distributions
+intersect: \(L_n\) is substitutable without any restriction on types,
+and in particular \(\sim_s\)-substitutable.
+
+\emph{Filter and cost.}
+The type of \(\operatorname{enc}(z)\) for a nonempty source word \(z\) is
+\(k\) if \(z\) contains \(\lc\) and \(e\) otherwise, because
+\(ek=ke=k^2=k\) and \(e^2=e\). Let \(w_n\) be the encoding of the unique
+word of \(W_n\) without \(\lc\). Then \(L_n^-=L_n\cap s^{-1}(k)\), which
+is nonempty for \(n\ge1\), and \(|w_n|=\kappa(3\cdot2^n-2)\). Since
+\(L_n\) is finite and \(\sim_s\)-substitutable, it belongs to
+\(\mathcal C_s^{\mathrm{cf}}\). Lemma~\ref{lem:output-fibre} with
+\(\Pi=\{k\}\) shows that \(L_n^-\in\mathcal C_s^{\mathrm{cf}}\), and it
+gives (ii) and (iii), because \(L_n\setminus L_n^-=\{w_n\}\).
+
+\emph{Grammars.}
+Use the start \(Y_n\) for \(L_n\) and \(Y_n^-\) for \(L_n^-\), with
+the rules
+\[
+\begin{aligned}
+ Y_0&\to C_{\llf},\\
+ Y_i&\to C_{\lb}Y_{i-1}Y_{i-1}C_{\lb}\mid C_{\lc}Y_{i-1}C_{\lc}
+                                         &&(1\le i\le n),\\
+ Y_i^-&\to C_{\lc}Y_{i-1}C_{\lc}            &&(1\le i\le n),\\
+ Y_i^-&\to C_{\lb}Y_{i-1}^-Y_{i-1}C_{\lb}\mid C_{\lb}Y_{i-1}Y_{i-1}^-C_{\lb}
+                                         &&(2\le i\le n).
+\end{aligned}
+\]
+By induction on \(i\), \(Y_i\) generates \(\operatorname{enc}(W_i)\), and
+\(Y_i^-\) generates the encodings of the words of \(W_i\) that contain
+\(\lc\): its top rule either introduces \(\lc\) or passes the
+requirement to at least one child. There are \(5n-1\) rules, each with
+at most \(2\kappa+2\) right-hand-side symbols, so the presentation size
+is less than \((5n+1)(2\kappa+3)\). Always choosing the \(\lc\)-rule
+gives every \(Y_i\) and \(Y_i^-\) a yield of length \((2i+1)\kappa\), so
+the ordinary thickness is at most \((2n+1)\kappa\).
+\end{proof}
+
+\paragraph{How large can the worst case be?}
+The example attains the exponential scale of the general upper
+estimate. For a given typing, a BUNF grammar with \(N\) nonterminals and \(R\) rules has
+\(N_s=O(N)\), \(R_s=O(R)\). By Lemma~\ref{lem:contract}, a
+shortest yield of a typed nonterminal has a derivation of height at most
+\(N_s\), hence length at most \(2^{N_s}\).
+For nonempty targets in \(\mathcal C_s^{\mathrm{cf}}\), Theorem~\ref{thm:charsample}
+and Proposition~\ref{prop:text-learner} then bound the evidence
+cost by \(2^{O(N)}\,\mathrm{poly}(N,R)\).

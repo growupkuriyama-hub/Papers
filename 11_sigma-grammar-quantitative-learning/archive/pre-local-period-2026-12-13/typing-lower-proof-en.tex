@@ -1,0 +1,287 @@
+\section{Proofs for Section~\ref{sec:fibre-lower}}\label{app:lower}
+
+\begin{proof}[Proof of Lemma~\ref{lem:word}]
+\emph{Step 1 (weight).}
+Give \(X_i\) the weight \(4^i\) and each closing marker the weight \(1\),
+and let \(\|Z\|\) be the total weight of a stack \(Z\). Every transition
+strictly decreases \(\|Z\|\): a pop deletes a symbol; an opening by
+\(\lb\) replaces \(4^i\) by \(2\cdot4^{i-1}+1<4^i\), and an opening by
+\(\lc\) replaces \(4^i\) by \(4^{i-1}+1<4^i\) \((i\ge1)\). Hence
+\(\|\mathsf{run}_w(Z)\|\le\|Z\|\) whenever it is defined, with strict
+inequality for \(w\ne\lambda\).
+
+\emph{Step 2 (well-formed stacks).}
+For \(1\le i\le n\), a \emph{frame at level \(i\)} is one of the three
+strings \(X_{i-1}\bar\lb_i\), \(\bar\lb_i\), \(\bar\lc_i\). For
+\(0\le j\le n\), let \(\mathcal F_j\) be the set of concatenations
+\(\phi_{j+1}\phi_{j+2}\cdots\phi_n\) with \(\phi_i\) a frame at level
+\(i\); thus \(\mathcal F_n=\{\lambda\}\). A stack is \emph{well-formed}
+if it belongs to \(\mathcal F_j\) or to \(X_j\mathcal F_j\) for some
+\(j\). Let \(\mathcal S\) be the set of well-formed stacks.
+In a well-formed stack, every occurrence of a task symbol \(X_j\)
+other than the top is immediately followed by \(\bar\lb_{j+1}\), and a
+nonempty element of \(\mathcal F_j\) begins with \(X_j\), \(\bar\lb_{j+1}\)
+or \(\bar\lc_{j+1}\).
+
+The set \(\mathcal S\) contains \(X_n\) and is closed under the
+transitions. Indeed, if \(F\in\mathcal F_i\), then
+\(\llf\) maps \(X_0F\) to \(F\) (here \(i=0\)), \(\lb\) maps \(X_iF\)
+to \(X_{i-1}\cdot X_{i-1}\bar\lb_iF\) with
+\(X_{i-1}\bar\lb_iF\in\mathcal F_{i-1}\), and \(\lc\) maps \(X_iF\) to
+\(X_{i-1}\cdot\bar\lc_iF\) with \(\bar\lc_iF\in\mathcal F_{i-1}\)
+\((i\ge1)\). A well-formed stack with a closing marker on top has the
+form \(\bar\sigma_{j+1}F'\) with \(\sigma\in\{\lb,\lc\}\) and
+\(F'\in\mathcal F_{j+1}\), and the pop yields \(F'\). Hence every
+reachable stack is well-formed.
+
+\emph{Step 3 (injectivity).}
+Each letter acts injectively on \(\mathcal S\). For \(\llf\), the
+preimage is recovered by putting \(X_0\) back on top. Let
+\(\sigma\in\{\lb,\lc\}\). On \(\mathcal S\), a \(\sigma\)-transition is
+either an opening, whose image begins with \(X_{i-1}X_{i-1}\bar\lb_i\)
+(for \(\lb\)) or with \(X_{i-1}\bar\lc_i\) (for \(\lc\)), or a pop of
+\(\bar\sigma_{j+1}\), whose image is an element \(F'\) of
+\(\mathcal F_{j+1}\). By Step~2, an element of a set \(\mathcal F_j\)
+neither begins with two task symbols nor has a task symbol followed by
+\(\bar\lc\); so the two kinds of image are disjoint. An opening is
+undone by replacing the displayed prefix with \(X_i\). A pop is undone
+by putting \(\bar\sigma_{j+1}\) back on top, and \(j\) is determined by
+\(F'\): we have \(j+1=n\) if \(F'=\lambda\), and otherwise \(F'\) begins
+with \(X_{j+1}\), \(\bar\lb_{j+2}\) or \(\bar\lc_{j+2}\). Consequently,
+for every word \(w\), \(\mathsf{run}_w\) is injective on the well-formed
+stacks at which it is defined.
+
+\emph{Step 4 (task words).}
+For \(i\le n\), \(w\in W_i\) and an arbitrary stack \(Z'\), we have
+\(\mathsf{run}_w(X_iZ')=Z'\), by induction on \(i\) from the table.
+Conversely, if \(Z\in\mathcal S\) and \(\mathsf{run}_w(Z)\) is defined,
+then \(Z=X_iZ'\) for some \(Z'\). For \(i=0\) this holds because only
+\(X_0\) reads \(\llf\). Let \(i>0\), and write \(w=\sigma w'\sigma\) with
+\(\sigma=\lc\) and \(w'\in W_{i-1}\), or \(w=\sigma w_1w_2\sigma\) with
+\(\sigma=\lb\) and \(w_1,w_2\in W_{i-1}\). The stack
+\(Z_1=\mathsf{run}_\sigma(Z)\) is well-formed, and by induction it has the
+top \(X_{i-1}\), since \(w'\) or \(w_1\) runs on it. If the first letter
+opened a task, then it opened \(X_i\), and \(Z=X_iZ'\). Otherwise it
+popped a marker and exposed a task symbol that was not on top, so by
+Step~2, \(Z_1=X_{i-1}\bar\lb_iT\). After \(w'\) or \(w_1\) the stack
+is \(\bar\lb_iT\). The letter \(\lc\) cannot read \(\bar\lb_i\), and
+\(w_2\) needs the top \(X_{i-1}\) by induction. Either way \(w\) is
+undefined at \(Z\), a contradiction. Thus each word of \(W_i\) acts on
+\(\mathcal S\) exactly by popping a top \(X_i\), and any two words of
+\(W_i\) have the same partial action on \(\mathcal S\).
+
+\emph{Step 5 (first passage).}
+Let \(Z\) be an arbitrary stack and \(\mathsf{run}_w(X_iZ)=Q\). Then
+one of the following holds:
+\begin{enumerate}[label=\textup{(T\arabic*)},start=0,leftmargin=*]
+\item \(w=\lambda\) and \(Q=X_iZ\);
+\item \(w=w'w''\) with \(w'\in W_i\) and \(Q=\mathsf{run}_{w''}(Z)\);
+\item \(i>0\), \(w\) begins with \(\sigma\in\{\lb,\lc\}\), and
+\(Q=P\bar\sigma_iZ\) for some stack \(P\).
+\end{enumerate}
+We argue by induction on \(i\). For \(i=0\), only \(\llf\) reads
+\(X_0\), which gives \textup{(T0)} or \textup{(T1)} with \(w'=\llf\).
+Let \(i>0\) and \(w\ne\lambda\). The first letter is
+\(\sigma\in\{\lb,\lc\}\), since \(\llf\) does not read \(X_i\).
+For \(\sigma=\lc\), the stack becomes \(X_{i-1}\bar\lc_iZ\); apply
+the case \(i-1\) to the rest of \(w\) with base \(\bar\lc_iZ\).
+Cases \textup{(T0)} and \textup{(T2)} there give \textup{(T2)} here.
+In case \textup{(T1)} there, the rest is \(w_1w''\) with
+\(w_1\in W_{i-1}\) and \(Q=\mathsf{run}_{w''}(\bar\lc_iZ)\).
+If \(w''=\lambda\), we have \textup{(T2)} with \(P=\lambda\); otherwise
+\(w''\) begins with the only letter that reads \(\bar\lc_i\), namely
+\(\lc\), and \(w\) begins with \(\lc w_1\lc\in W_i\), which gives
+\textup{(T1)}. For \(\sigma=\lb\), the stack becomes
+\(X_{i-1}X_{i-1}\bar\lb_iZ\); apply the case \(i-1\) with base
+\(X_{i-1}\bar\lb_iZ\) and, in case \textup{(T1)}, once more with base
+\(\bar\lb_iZ\). Each outcome is \textup{(T2)} unless two words of
+\(W_{i-1}\) have been completed and the next letter, necessarily
+\(\lb\), reads \(\bar\lb_i\). Then \(w\) begins with a word of \(W_i\),
+which gives \textup{(T1)}. In \textup{(T1)},
+\(\|Q\|\le\|Z\|\) by Step~1; in \textup{(T2)}, \(\|Q\|>\|Z\|\). Since
+\(\mathsf{run}_{w''}(\lambda)\) is defined only for \(w''=\lambda\),
+the case \(Z=\lambda\), \(i=n\) shows that
+\(\mathsf{run}_w(X_n)=\lambda\) exactly when \(w\in W_n\).
+
+\emph{Step 6 (common endpoints).}
+We prove (i) and (ii) for every \(Z\in\mathcal S\), with (i) on all
+of \(\mathcal S\), by induction on \(|x|+|y|\). Let
+\(Q=\mathsf{run}_x(Z)=\mathsf{run}_y(Z)\).
+\begin{itemize}[leftmargin=*]
+\item If \(x=\lambda\), then \(Q=Z\), so \(y=\lambda\) by Step~1, and
+symmetrically.
+\item If \(x=\sigma x'\) and \(y=\sigma y'\), then
+\(Z'=\mathsf{run}_\sigma(Z)\in\mathcal S\), and the induction hypothesis
+applies to \(x',y'\) at \(Z'\). Since \(\mathsf{run}_\sigma\) maps
+\(\mathcal S\) into \(\mathcal S\), the same partial action of
+\(x',y'\) gives that of \(x,y\). Also, \(x'=y'\) gives \(x=y\), and
+varied \(x',y'\) give varied \(x,y\).
+\item If the first letters differ, both are defined at the top of \(Z\).
+By the table this happens only when the top is \(X_i\) with \(i>0\) and
+the letters are \(\lb\) and \(\lc\); say \(x\) begins with \(\lb\) and
+\(y\) with \(\lc\), and write \(Z=X_iT\), where \(T\in\mathcal S\).
+Apply Step~5 to \(x\) and to \(y\) at \(X_iT\). Neither is in case
+\textup{(T0)}. If both were in case \textup{(T2)}, then
+\(Q=P\bar\lb_iT=P'\bar\lc_iT\), which is impossible because the symbol
+immediately above \(T\) differs. If exactly one were in case
+\textup{(T2)}, Step~5 would give both \(\|Q\|\le\|T\|\) and
+\(\|Q\|>\|T\|\). Hence \(x=x'x''\) and \(y=y'y''\) with
+\(x',y'\in W_i\) and \(\mathsf{run}_{x''}(T)=\mathsf{run}_{y''}(T)=Q\).
+By Step~4, \(x'\) and \(y'\) have the same partial action on
+\(\mathcal S\), with values in \(\mathcal S\). Since \(x',y'\) are
+nonempty, the induction hypothesis applies to \(x'',y''\) at \(T\), and
+composing gives (i). For (ii), \(x'\) and \(y'\) are varied, since
+each contains \(\llf\) and its first letter. Hence so are \(x\) and \(y\).
+\end{itemize}
+Every reachable stack is well-formed by Step~2, so this proves
+(i) and (ii).
+
+\emph{Step 7 (shared contexts).}
+Let \(uxv,uyv\in W_n\). By Step~4,
+\(\mathsf{run}_{uxv}(X_n)=\lambda\), so \(Z=\mathsf{run}_u(X_n)\) is
+defined; it is reachable. The stacks
+\(Q_x=\mathsf{run}_x(Z)\) and \(Q_y=\mathsf{run}_y(Z)\) are defined and
+well-formed, and \(\mathsf{run}_v\) maps both to \(\lambda\). By Step~3,
+\(Q_x=Q_y\), and (i) and (ii) follow. Finally, for any words \(u',v'\),
+the word \(u'xv'\) belongs to \(W_n\) exactly when
+\(Z'=\mathsf{run}_{u'}(X_n)\) is defined and
+\(\mathsf{run}_{v'}(\mathsf{run}_x(Z'))=\lambda\). The stack \(Z'\) is
+reachable, so by (i) the same holds with \(y\) in place of \(x\).
+Hence \(\Dist_{W_n}(x)=\Dist_{W_n}(y)\).
+\end{proof}
+
+The following lemma uses the notation of the proof of
+Theorem~\ref{thm:fibre-lower}. Positions in a word are numbered from
+\(0\), and \([\pi_1,\pi_2)\) denotes the factor occupying positions
+\(\pi_1,\ldots,\pi_2-1\). The \(j\)th codeword of an encoded word
+occupies \([j\kappa,(j+1)\kappa)\), its token is \(j\kappa+\kappa_0\)
+with \(\kappa_0=|M|+2d=(r+4)d\), and its designated block is
+\([j\kappa+d,\,j\kappa+d+rd)\).
+
+\begin{lemma}[Properties of the code]\label{lem:code}
+The code in the proof of Theorem~\ref{thm:fibre-lower} has the
+properties \textup{(C1)}--\textup{(C3)} stated there.
+\end{lemma}
+
+\begin{proof}
+\emph{Claim 1 (blocks).} \(A\) is primitive, and \(A\ne B\).
+Suppose \(A=R^m\) with \(m\ge2\). Then \(2|R|\le d\), and the choice of
+\(\ell\) gives \(2(|w_1|+|R|)\le 2|w_1|+d\le2\ell|w_1|\); thus
+\(|w_1|+|R|\le\ell|w_1|\le d\). The word \(R\) is a
+prefix of \(A\) no longer than \((\ell-1)|w_1|\), so it is a prefix of
+\(w_1^{\ell-1}\), and \(w_1R\) is a prefix of \(w_1^\ell\), hence of \(A\).
+The word \(w_1\) is a prefix of \(A\) no longer than
+\((m-1)|R|\), so it is a prefix of \(R^{m-1}\), and \(Rw_1\) is a prefix
+of \(R^m=A\). These two prefixes have the same length, so
+\(w_1R=Rw_1\). Then \(w_1\) commutes with \(R^m=A=w_1^\ell w_2\), and
+cancelling \(w_1^\ell\) on the left of \(w_1^{\ell+1}w_2=w_1^\ell w_2w_1\)
+gives \(w_1w_2=w_2w_1\), a contradiction. A primitive word differs from
+each of its nontrivial rotations: if \(A=xy=yx\) with \(x,y\) nonempty,
+then \(x\) and \(y\) are powers of one word
+\cite[Prop.~1.3.2]{Lothaire1983}, and \(A\) is a proper power. In
+particular \(A\ne B\). We use this fact in the following form: if, for
+some \(p,q\), the letters \(A[(p+j)\bmod d]\) and \(A[(q+j)\bmod d]\)
+agree for \(0\le j<d\), then \(p\equiv q\pmod d\).
+
+\emph{Claim 2 (identification).} Every prefix of \(C_\sigma\) of length at
+least \(\kappa_0\), and every suffix of length at least \(\kappa-\kappa_0\),
+determines \(\sigma\). Indeed, the prefix contains the first copy of
+\(P_\sigma\), which ends at \(\kappa_0\), and the suffix contains the
+second copy, which occupies the last \(2d\) positions. The three tags
+\(AA,AB,BA\) are distinct because \(A\ne B\) and \(|A|=|B|\). In
+particular, the codewords are distinct, \(\operatorname{enc}\) is injective,
+and the fragment of a codeword that contains its token determines the
+codeword.
+
+\emph{Claim 3 (synchronization).} In every encoded word, every occurrence
+of \(A^r\) is a designated block. Let \([p,p+rd)\) be an occurrence and
+\(j=\lfloor p/\kappa\rfloor\). We first find \(d\) consecutive positions
+that it shares with a designated block \(D\). If \(p\le j\kappa+rd\),
+take \(D\) to be the \(j\)th designated block and the positions starting
+at \(\max(p,j\kappa+d)\); they lie in both intervals because
+\(j\kappa\le p\) and \(r\ge2\). Otherwise
+\(p+rd>j\kappa+2rd\ge(j+1)\kappa+2d\), since \(2rd=\kappa+2d\); so the
+occurrence contains the first \(d\) positions of the \((j+1)\)th
+designated block, which we take as \(D\). Let \(q\) be the start of \(D\). At a shared position \(\pi\), the
+occurrence reads \(A[(\pi-p)\bmod d]\) and \(D\) reads
+\(A[(\pi-q)\bmod d]\). By Claim~1, the displacement \(\delta=p-q\) is a
+multiple of \(d\), and \(|\delta|\le rd-d\) because \(d\) positions are
+shared. If
+\(\delta\ge d\), the occurrence covers the copy of \(B\) that ends
+\(M\) after \(D\), in phase with \(A\), and so reads it as \(A\). If
+\(\delta\le-d\), it does the same with the copy of \(B\) before \(D\).
+Both contradict \(A\ne B\). Thus \(\delta=0\).
+
+\emph{Claim 4 (phase of factors with two tokens).} Let a factor \(x\) occur
+at \([\pi_1,\pi_2)\) in an encoded word and contain at least two tokens.
+Then every occurrence \([\pi_1',\pi_2')\) of \(x\) in any encoded word
+satisfies \(\pi_1'\equiv\pi_1\pmod\kappa\), and \(x\) has the same token
+list in both occurrences. Indeed, \(x\) contains two consecutive tokens
+\(j\kappa+\kappa_0<(j+1)\kappa+\kappa_0\), and hence the designated
+block of codeword \(j+1\), because \(\kappa_0<\kappa\) and
+\(d+rd\le\kappa_0\). The corresponding positions of the other
+occurrence spell \(A^r\), so by Claim~3 they form a designated block
+there as well. Both blocks start at a position congruent to \(d\)
+modulo \(\kappa\), so the two occurrences start with the same residue.
+Consequently, the tokens sit at the same relative positions in both
+occurrences. Each token of \(x\) that is not first in \(x\) has the
+whole codeword prefix up to it inside \(x\). Each token that is not
+last has the whole codeword suffix from it inside \(x\). Since \(x\)
+has at least two tokens, each of its tokens satisfies one of these
+conditions, so Claim~2 gives the same label in both occurrences.
+
+\emph{Claim 5 (counting and common exteriors).}
+For \(0\le\pi\), let \(c(\pi)=\lfloor\pi/\kappa\rfloor+[\pi\bmod\kappa>\kappa_0]\),
+where \([\,\cdot\,]\) is \(1\) for a true and \(0\) for a false condition.
+This is the number of token positions smaller than \(\pi\). A factor
+\([\pi_1,\pi_2)\) therefore contains \(c(\pi_2)-c(\pi_1)\) tokens, and
+with \(\alpha_i=\pi_i\bmod\kappa\),
+\[
+ \pi_2-\pi_1=\kappa\bigl(c(\pi_2)-c(\pi_1)\bigr)+\alpha_2-\alpha_1
+ -\kappa\bigl([\alpha_2>\kappa_0]-[\alpha_1>\kappa_0]\bigr).
+\]
+Now let \(\operatorname{enc}(z)=uxv\) and \(\operatorname{enc}(z^\circ)=uyv\).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Both words have length divisible by \(\kappa\), so in both the two
+cuts have residues \(\alpha_1=|u|\bmod\kappa\) and
+\(\alpha_2\equiv-|v|\pmod\kappa\).
+\item The common word \(u\) has the same token list in both, and so does
+\(v\). A token inside \(u\) has the whole codeword prefix up to it
+inside \(u\), and a token inside \(v\) has the whole codeword suffix
+from it inside \(v\). By (a) these positions are the same in both
+words, so Claim~2 applies.
+\item If \(\operatorname{tok}(x)=\operatorname{tok}(y)\), then \(x=y\).
+By (a) and the length formula, \(|x|=|y|\), so both factors meet the
+same codeword positions. Each codeword they meet has its token in
+\(u\), in the factor, or in \(v\), and receives the same label in both
+words by (b) and the hypothesis. Hence the two words agree on the
+factor.
+\end{enumerate}
+
+\emph{Claim 6 (gluing).}
+Let \(\operatorname{enc}(z)=uxv\), \(\operatorname{enc}(z^\circ)=uyv\) and
+\(\operatorname{enc}(z')=u'xv'\), and suppose that \(x\) and \(y\) each
+contain at least two tokens. Then
+\(u'yv'=\operatorname{enc}\bigl(\operatorname{tok}(u')\operatorname{tok}(y)\operatorname{tok}(v')\bigr)\),
+where each list is read in the word in which the factor was given.
+By Claim~4, \(|u'|\equiv|u|\pmod\kappa\), so both left cuts have the
+residue \(\alpha_1\), and similarly both right cuts have the same
+residue. Consider the left cut. If \(\alpha_1=0\), it lies between
+codewords. Otherwise write \(f_u,f_{u'}\) for the last \(\alpha_1\)
+letters of \(u,u'\), and \(g_x,g_y\) for the first \(\kappa-\alpha_1\)
+letters of \(x,y\). The words \(f_ug_x\), \(f_ug_y\) and \(f_{u'}g_x\)
+are codewords. If \(\alpha_1>\kappa_0\), the token lies in the left
+fragment, and \(f_u\) determines its codeword by Claim~2. Hence
+\(g_x=g_y\), and \(f_{u'}g_y=f_{u'}g_x\) is a codeword whose label is
+read in \(u'\). If \(\alpha_1\le\kappa_0\), the token lies in the right
+fragment, and \(g_x\) determines its codeword. Hence \(f_{u'}=f_u\),
+and \(f_{u'}g_y=f_ug_y\) is a codeword whose label is read in \(y\).
+The right cut is symmetric. In each of the three words, the two cuts lie in different
+codewords, because the factor between them contains two tokens. Therefore \(u'yv'\) is
+the concatenation of the whole codewords of \(u'\), the glued codeword,
+the whole codewords of \(y\), the second glued codeword and the whole
+codewords of \(v'\). Its labels are as stated.
+
+Claims~1 and~2 give (C1), Claims~3 and~4 give (C2), and Claims~5(b),
+5(c) and~6 give (C3).
+\end{proof}
