@@ -16,7 +16,7 @@ NL=coNL development is not a Paper 13 dependency.
 | --- | --- |
 | §2, exposed idempotents and safe ideal | Checked: positivity of the observation context argument, greatest two-sided ideal avoiding exposed idempotents, minimal ideal containment, all-tests equivalence. |
 | §3, one-hole distinction and joint typing | Checked: singleton languages separate distinct literal words, the two-hole promise survives refinement by the product typing, and failure at an exposed idempotent yields exponentially many distinct one-hole spellings of one type. |
-| §3, Uniform reduction, local move (M) | Checked: a third unchanged occurrence licenses both directions of both local rewrites; type and length are preserved. The exact internal-position pigeonhole also supplies a legal cut in every block of manuscript length. The full normalization theorem is not yet checked. |
+| §3, Uniform reduction, local move (M) | Checked: a third unchanged occurrence licenses both directions of both local rewrites; type and length are preserved. The exact internal-position pigeonhole also supplies a legal cut in every block of manuscript length. Length, letter counts, both agreed typings and two-hole distributions extend along any decreasing rewrite sequence. Existence of an irreducible, heredity by factors, and the local periodicity forced at any eligible triple are checked. The global aligned scan yielding the fixed bounded regular language, and the polynomial normalization algorithm, are still open. |
 | Thm 2.2, one-hole diagonal | The Paper 11 qualitative CFG classification and the executable degree-30 characteristic/locking result are transferred with the equivalent all-tests hypothesis. The new degree-29 argument and the exact Paper 13 presentation bounds are not yet certified. |
 | Uniform reduction as a bounded regular codomain, independent test completions, two-hole MCFG evidence, Boolean decisions, and shape of bound | Open in this project. |
 
@@ -36,4 +36,4 @@ The toolchain and mathlib are pinned in `lean-toolchain` and
 directory from the same repository checkout. The audit reports standard
 Lean axioms and rejects `sorryAx`; the smoke tests complement the proofs.
 
-See [the starting checkpoint](checkpoints/01-start.md) and [the two growth interfaces](checkpoints/02-growth.md).
+See [the starting checkpoint](checkpoints/01-start.md) [the two growth interfaces](checkpoints/02-growth.md), and [lexicographic normalization](checkpoints/03-lexicographic.md).
