@@ -175,20 +175,35 @@ of \(B_s\) have length at most \(n\). A product listing all factors
 \(u^*\) in a fixed order, repeated \(b\) times, witnesses boundedness.
 
 \paragraph{Computing one reduction.}
-Irreducibility is tested by trying triples at arbitrary offsets.
-It is inherited by factors. List all irreducibles up to length \(n\)
-starting with \(\eps\), appending each possible letter to each listed
-word below the limit, and keeping the irreducible results. Build, by
-increasing length, a table for appending one letter to an irreducible.
-For a candidate of length \(j\), if reducible, make the first
-decreasing move in a fixed order. Reduce its prefix of length \(j-1\)
-by feeding the prefix through the already computed shorter tables
-starting at \(\eps\). Keep the last letter and repeat. Every
-iteration strictly decreases the whole word and returns to an
-irreducible prefix with one letter appended. There are at most
-\(|\Sigma|Q_s(j-1)\) such words. Thus table construction and a
-left-to-right pass on the input take polynomial time. The result
-\(\nf_s(w)\) uses only allowed moves. We need no confluence.
+Irreducibility of a word of length \(j\) is tested by trying all
+triples of disjoint occurrences at arbitrary offsets, in time
+polynomial in \(j\). It is inherited by factors, since a decreasing
+move inside a factor decreases the whole word. Write \(\mathrm{Irr}_j\)
+for the irreducible words of length \(j\), so
+\(|\mathrm{Irr}_j|\le Q_s(j)\). The algorithm builds, for
+\(j=1,\ldots,n\), a table \(\delta_j:\mathrm{Irr}_{j-1}\times\Sigma\to
+\mathrm{Irr}_j\) with \(\delta_j(r,x)\sim_s rx\).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item List \(\mathrm{Irr}_j\) by appending each letter to each member of
+\(\mathrm{Irr}_{j-1}\) and keeping the irreducible results.
+\item For \(r\in\mathrm{Irr}_{j-1}\) and \(x\in\Sigma\) put \(w=rx\).
+While \(w\) is reducible, replace \(w\) by the result of its first
+decreasing move in a fixed order, then feed the prefix of length
+\(j-1\) of \(w\) letter by letter through
+\(\delta_1,\ldots,\delta_{j-1}\), starting at \(\eps\), and append the
+last letter of \(w\). Output the final \(w\) as \(\delta_j(r,x)\).
+\item On input \(w\), compute \(\nf_s(w)\) by one left-to-right pass
+through the tables.
+\end{enumerate}
+Feeding a word through the tables never increases it
+lexicographically, by induction on the length, since appending a
+letter preserves the order of equal-length words. So every iteration
+of the loop in (2) strictly decreases \(w\), and after it \(w\) is an
+irreducible word of length \(j-1\) followed by a letter. There are
+at most \(|\Sigma|Q_s(j-1)\) such words, so the loop terminates after
+that many iterations. Each table therefore costs polynomial time, and
+so does the pass in (3). The result \(\nf_s(w)\) uses only allowed
+moves. We need no confluence.
 \end{proof}
 
 \begin{example}[The role of a spare occurrence]

@@ -2,13 +2,13 @@
 
 Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 13 December 2026
 
-[English manuscript, 28 pp.](main.pdf) · [English source](main.tex) · [日本語版、27ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
+[English manuscript, 30 pp.](main.pdf) · [English source](main.tex) · [日本語版、28ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
 
 ## What changes at the second hole
 
 One-hole substitution admits every singleton language. Two cuts of a single example can instead give two interchangeable pairs of constituents. The resulting identities force a length-preserving reduction to a common bounded regular language in every target satisfying the two-hole condition.
 
-**Theorem 2.1** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 9.2 makes the test independent of the recognizing morphism.
+**Theorem 2.1** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 9.3 makes the test independent of the recognizing morphism.
 
 **Theorem 2.2** sets the two typings equal and allows all tests. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
 

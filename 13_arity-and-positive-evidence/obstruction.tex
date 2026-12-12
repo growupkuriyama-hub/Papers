@@ -20,7 +20,7 @@ Using distinct closers as in the bracket construction of
 \begin{lemma}\label{lem:source}
 If \(uxv,uyv\in W_n\), allowing empty factors, then \(x,y\)
 have identical distributions in \(W_n\). If different, each has
-length at least two.
+length at least three.
 \end{lemma}
 \begin{proof}
 On stacks, top first, read \(l\) by popping \(X_0\). For \(i>0\)
@@ -131,7 +131,8 @@ and \(L_n^-=L_n\setminus\{w_n\}\), \(n\ge1\), trimming unused rules.
 \end{aligned}
 \]
 The \(Z\) rules require a \(c\) somewhere. The CFG size in rules
-plus right-side symbols is at most \((5n+1)(2\kappa+3)\), and the
+plus right-side symbols is at most \((5n+1)(2\kappa+3)\), so
+\(g=O(n)\) for fixed \(\kappa\), and the
 maximum shortest nonterminal yield is at most \((2n+1)\kappa\)
 by using unary branches.
 For \(L_n\), descend to any requested rule along unary branches,
@@ -159,15 +160,29 @@ Phases are measured from the beginning of the encoded part,
 continuing periodically into the padding. No fictitious token
 lies in either pad. Indeed the left pad is shorter than the
 suffix from a token, and the right pad shorter than the prefix
-before a token. At a left cut in the left pad the copied piece
-up to the next boundary is therefore on the token-free side.
-It is unchanged in the two words with common exterior, since
-the pad is fixed. If instead the third occurrence cuts in the
-pad and the original cut is in a codeword, its phase puts the
-token outside the copied piece there too. The common exterior
-then determines that codeword, again leaving the copied piece
-unchanged. The same argument applies to the right pad. All other
-cuts glue as before. In particular the list argument is unchanged,
+before a token. Hence every phase inside the left pad lies after
+the token phase, and every phase inside the right pad before it.
+
+Consider the left cut of \(x\) in the three known words
+\(uxv,uyv,u'xv'\), and the required word \(u'yv'\). Since \(x\) carries
+two tokens, the cut has the same phase in all four. Let \(G\) and
+\(G'\) be the pieces of \(x\) and \(y\) from the cut to the next
+boundary, which is a codeword boundary or the end of the left pad.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(u\) and \(u'\) both end in the left pad, then \(u=u'\), and
+\(u'yv'=uyv\) up to the right cut.
+\item If \(u\) ends in the left pad and \(u'\) in a codeword, then
+\(G\) and \(G'\) are both the remaining part of the fixed pad, so
+\(G=G'\). The pair formed by the exterior piece of \(u'\) and \(G\)
+is valid by \(u'xv'\), and \(G'=G\) is therefore valid too.
+\item If \(u\) ends in a codeword and \(u'\) in the left pad, the token
+of that codeword lies in the exterior piece, by the phase. That
+piece determines the codeword, so \(G=G'\). In \(u'xv'\) the piece
+\(G\) completes the pad, and so does \(G'\).
+\item If both end in codewords, the gluing above applies unchanged.
+\end{enumerate}
+Right cuts are symmetric, with the right pad. Cuts at boundaries
+need no gluing. In particular the list argument is unchanged,
 since the pads contribute no tokens.
 
 A start rule adding these two fixed strings preserves linear size,

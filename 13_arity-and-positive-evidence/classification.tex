@@ -38,7 +38,9 @@ The tuple program, including the fan-out-two question and power
 transfer, is developed in \cite{Kold,Comp,Skel}. We subsume the
 author's two research manuscripts \cite{P11,P12} and reuse portions
 of their proofs. Appendix~\ref{app:shape} adds three results of the
-closed manuscript \cite{V3} on the shape of the bound at one hole. The classification of independent regular tests, the universal
+closed manuscript \cite{V3} on the shape of the bound at one hole.
+
+The classification of independent regular tests, the universal
 growth criterion linking the two cases, and descent for arbitrary
 one-hole typings are the new steps. We give proofs here, including
 a shorter fixed-alphabet obstruction. The sorted learning argument
@@ -75,7 +77,9 @@ has fan-out one. A rule
 strings of letters and variables. Each component of each child occurs
 exactly once as a variable. Variables of one child occur in their
 indexed order in the flattened list and no two of that child are
-adjacent within one output string. Rules of rank zero give positive
+adjacent within one output string. The last condition is a normal
+form, not a restriction on the languages (Lemma~\ref{lem:nonadjacent}
+below). Rules of rank zero give positive
 tuples of literals. We assume every rule and nonterminal occurs in a
 successful tree. The empty word, if present, is handled by a separate
 bit. All grammar bounds below concern the positive part, with trivial
@@ -111,9 +115,20 @@ sequences. A text lists the members of a nonempty language with
 arbitrary order and repetitions, each member occurring at least
 once. Identification requires eventual stability of the grammar
 itself on every text. A semantic locking sequence forces the correct
-language on itself and every positive extension. We use the thickness
-parameter of \cite[\S4.3]{Y11} and distinguish cardinality, cost and
-computation time throughout.
+language on itself and every positive extension. We distinguish cardinality, cost and computation time
+throughout.
+
+\paragraph{Measures.}
+All grammar bounds are stated in \(g\) and \(T\). The thickness of
+\cite[\S4.3]{Y11} corresponds to the nonterminal parameter \(\tau\),
+and \(\tau\le T\le g(1+\tau)\) converts between the two. Two other
+measures occur for context-free grammars. Section~\ref{sec:learn}
+uses \(|G|\), counting rules and right-side symbols, together with
+\(\tau_G\), the largest least yield length of a nonterminal, the
+empty yield allowed. Appendix~\ref{app:shape} writes \(\len G\) and
+\(T_G\) for \(g\) and \(T\). For trimmed grammars these are
+polynomially related through \(\tau_G\le T_G\) and
+\(|G|\le\len G\le2|G|\).
 
 \paragraph{Independent observation.}
 Fix another morphism \(t:\Sigma^+\twoheadrightarrow\T\) to a finite
@@ -162,8 +177,9 @@ at most \(f\) with \(L\in\mathcal S_a(s)\), the following are equivalent.
 \item \(D_{a,s,t,\mathcal C}(n)\) is polynomially bounded.
 \item Every feasible pattern has a completion of length polynomial in
 \(g,T,m\), uniformly in the rank.
-\item Even when tested only on rank at most two and a single slot,
-each feasible test in \(\mathcal C\) has a sentence of length polynomial in \(g,T\).
+\item The restriction of (iii) to rank at most two and a single
+slot holds. Each feasible test in \(\mathcal C\) has a sentence
+of length polynomial in \(g,T\) on these presentations.
 \end{enumerate}
 In (ii) one can choose length-preserving representatives in a fixed
 bounded regular language in polynomial time. If (i) fails, growth in
@@ -199,6 +215,54 @@ also give degree 29 in the original CFG parameters. At
 hypothesis cap. Requiring the two-hole rectangles is essential
 for this unconditional conclusion. Merely allowing a second
 component in the grammar leaves all the one-hole counterexamples.
+
+For \(a=1\) condition (ii) is a statement about words alone.
+Every singleton satisfies \(\Sub_1(s)\) (Section~\ref{sec:growth}),
+so \(D_{1,s,t,\mathcal C}(n)\) is just the number of positive words of
+length at most \(n\) with \(t\)-value outside \(I\).
+
+\paragraph{Degrees.}
+All polynomials are for fixed \(\Sigma,s,t,\mathcal C,f,a\), and
+their degrees depend on these data. No uniform degree is claimed.
+For \(a\ge2\) the degree of the bound \eqref{bound} in
+Section~\ref{sec:completion} grows linearly in \(bf\). Here
+\(b=9|\Sigma|^c+1\) and \(c=3+|\Sigma||\Theta|^2\) come from
+Theorem~\ref{th:test}, with \(\Theta\) the image of \((s,t)\). Already
+\(|\Sigma|=|\Theta|=2\) gives \(b=18433\). At \(a=1\) with general tests
+the descent of Lemma~\ref{lem:period} is iterated at most \(|\M|\)
+times, and each step multiplies the degree by about ten. An
+explicit small degree is obtained only on the diagonal at
+\(a=f=1\) (Proposition~\ref{prop:degree} and Section~\ref{sec:learn}).
+
+\begin{lemma}[Non-adjacency is a normal form]\label{lem:nonadjacent}
+Drop the non-adjacency requirement from the definition of a rule.
+Every such presentation of fan-out at most \(f\), with size \(g\),
+rank \(r\) and nonterminal parameter \(\tau\), can be converted into an
+equivalent presentation satisfying it. The result has rank at most
+\(r\), size at most \(2^{f-1}g\), the same parameter \(\tau\), and rule
+thickness at most \(2^{f-1}g(1+\tau)\).
+\end{lemma}
+\begin{proof}
+Two variables of one child that are adjacent in an output string
+have consecutive indices, by the order condition. For every
+nonterminal \(B\) of fan-out \(d\) and every partition \(\pi\) of
+\(\{1,\ldots,d\}\) into intervals introduce \(B^\pi\) of fan-out
+\(|\pi|\). It is to derive the tuples of \(B\) with the components
+of each block concatenated. From a rule of \(B\) and such a \(\pi\),
+concatenate its outputs blockwise. Then, for each child \(C\),
+partition its indices into maximal runs of variables adjacent in
+these new outputs, and use \(C^{\pi'}\) for the resulting \(\pi'\),
+with one variable per run. The new rule is good and nonadjacent,
+and has at most the size of the old one. Induction on trees shows
+that \(B^\pi\) derives exactly the blockwise concatenations of the
+tuples of \(B\). Take \(S^{\{\{1\}\}}\) as start and trim. Each rule
+has at most \(2^{f-1}\) copies, which gives the size bound. Merging
+preserves lengths, so \(\tau\) is unchanged. The thickness bound is
+the estimate \(T\le g(1+\tau)\) of this section.
+\end{proof}
+Thus for fixed \(f\) all bounds in \(g,T\) transfer to presentations
+without the non-adjacency condition. In Theorem~\ref{th:main}(a)
+the nonterminals are those of the normalized presentation.
 
 The proof first bounds the diversity of possible spellings,
 then the exponents that can occur in a shortest completion.
