@@ -353,3 +353,6 @@ import P11.TwoTrackSelectRegisterBit
 
 import P11.MinimumSimultaneousReturns
 import P11.LocalPeriodDegree
+
+import P11.CFGIntervalMarks
+import P11.LocalPeriodExchange

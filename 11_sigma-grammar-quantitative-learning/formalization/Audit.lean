@@ -990,3 +990,9 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.period_arithmetic
 #print axioms P11.FixedTyping.LocalPeriod.local_degree_arithmetic
 #print axioms P11.FixedTyping.LocalPeriod.minimal_degree_arithmetic
+
+#print axioms P11.FixedTyping.BinaryCFG.Parse.markedCount_eq_countP
+#print axioms P11.FixedTyping.BinaryCFG.Parse.balanced_marked_subtree
+#print axioms P11.FixedTyping.LocalPeriod.power_test_of_positive_context
+#print axioms P11.FixedTyping.LocalPeriod.add_code
+#print axioms P11.FixedTyping.LocalPeriod.codes_have_total
