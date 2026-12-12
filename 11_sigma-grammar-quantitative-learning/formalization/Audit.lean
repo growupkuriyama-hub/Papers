@@ -844,3 +844,8 @@ import P11
 
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pending_of_boundary
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.every_arc_return_is_neighbour
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.commit_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.advance_from_arc
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.advance_exact
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.indexed_advance_iff
