@@ -707,3 +707,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Register.subtract_value
 #print axioms P11.Complexity.WorkTape.TwoTrack.Register.subtract_borrow_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Register.compiled_register
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Length.canonical_exact_width
+#print axioms P11.Complexity.WorkTape.TwoTrack.Length.grow_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.Length.compiled_input_length
+#print axioms P11.Complexity.WorkTape.TwoTrack.Length.compiled_length_logarithmic
