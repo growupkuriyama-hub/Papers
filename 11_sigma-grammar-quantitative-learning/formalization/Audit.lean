@@ -945,3 +945,9 @@ import P11
 
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.round_prepare_replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.round_prepare_first_return
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.round_check_sound
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.round_check_complete
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.query_decrement
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.round_increment
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.depth_increment
