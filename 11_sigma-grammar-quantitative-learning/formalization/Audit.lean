@@ -855,3 +855,7 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.decrement_frame
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.compare_target_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.exact_walk_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.arith_padded_first
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.arith_site_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.adv_site_iff
