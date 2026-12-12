@@ -807,3 +807,7 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.vertex_borrow_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.vertexRows_other
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_vertex_range_call_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.compiled_vertex_guess_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.canonical_guess
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.compiled_vertex_index_iff
