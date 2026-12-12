@@ -1,5 +1,7 @@
 # 02-v3 の「上界の形」を論文11へ組み込むための保管庫（2026-12-12）
 
+> **2026-12-13：移植済み。** 下の三つの結果（`prop:linear-factor`、`thm:lg-sufficiency`、`prop:binary-quadratic`）と付録 A の局所群の座標は、論文13の付録 A・B（[`13_arity-and-positive-evidence/shape.tex`](../../../13_arity-and-positive-evidence/shape.tex)、日本語版 `japanese/shape.tex`）に移した。論文11には入れない。
+
 `02-v3-cfg-typing-classification` は 2026-12-12 に閉鎖した。定理の多くは論文11に含まれ、しかも強くなっている。ここには、論文11にない成果（02-v3 の主定理 C「上界の形」とその依存部分）を、いつでも論文11に入れられる形で保管する。**まだ論文11には入れていない。**
 
 ## ファイル

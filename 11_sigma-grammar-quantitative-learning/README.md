@@ -1,5 +1,7 @@
 # Paper 11: The Size of Positive Evidence in Typed Distributional Learning: Local Groups and Commutative Fibres
 
+> **原稿は凍結（2026-12-13）。** 論文11の主結果（A・B・C と語作用素への移行）は論文13（[`13_arity-and-positive-evidence/`](../13_arity-and-positive-evidence/)）に包含された。投稿候補は論文13とし、この原稿は単独では投稿しない。Lean の形式化は論文13の一穴部分の裏付けとして継続してよい。
+
 Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
 - **English:** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping `word-learning-en.tex` and the `typing-*-en.tex` inputs beside it.

@@ -1,5 +1,7 @@
 # Two-Hole Substitution and the Size of Positive Evidence
 
+> **原稿は凍結（2026-12-13）。** 定理 2.1、3.1、4.1、6.2 などの結果は論文13（[`13_arity-and-positive-evidence/`](../13_arity-and-positive-evidence/)）に再構成して収録された。投稿候補は論文13とし、この原稿は単独では投稿しない。
+
 Takayuki Kuriyama · Paper 12 · 13 December 2026
 
 [Manuscript (PDF)](main.pdf) · [LaTeX source](main.tex) · [日本語の証明点検記録](AUDIT.ja.md)
