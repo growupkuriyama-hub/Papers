@@ -36,7 +36,7 @@ def selectBitDriver (ctr dst : Fin slots) : Wide.Driver slots 5 1 where
 
 def selectBitStop (p : Fin 5) : Bool := p==3 || p==4
 
-private theorem select_bit_until {n : ℕ} (ctr dst : Fin slots)
+theorem select_bit_until {n : ℕ} (ctr dst : Fin slots)
     (hzc : ev zero≠ctr) (hzd : ev zero≠dst) (hcd : ctr≠dst)
     (inp : Fin n → Bool) (i : Fin (n+2)) (xs : List (Row slots)) (m : ℕ)
     (hz : value (column (ev zero) xs)=0) (hm : value (column ctr xs)=m)

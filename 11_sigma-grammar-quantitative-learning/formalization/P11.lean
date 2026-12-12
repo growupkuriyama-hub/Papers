@@ -427,3 +427,8 @@ import P11.LocalPeriodExecutableEvidenceDegree
 
 import P11.WorkTapePackedArithmeticWrite
 import P11.TwoTrackPackedWriteCommand
+
+import P11.TwoTrackControllerGraft
+import P11.TwoTrackPackedWriteMask
+import P11.TwoTrackVerifiedPackedWrite
+import P11.TwoTrackPatchAddress
