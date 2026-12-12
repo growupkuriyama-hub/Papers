@@ -164,3 +164,10 @@ import P11.WordEvidenceDegree
 
 import P11.CFGDirectSliceFocus
 import P11.CFGDirectRepresentative
+
+import P11.CFGLogScaleArithmetic
+import P11.CFGLogSentinel
+import P11.CFGSentinelExplicitDegree
+import P11.CFGLogTypeRepresentatives
+import P11.CFGLogRepresentativeDegree
+import P11.GeneralExplicitEvidenceDegree
