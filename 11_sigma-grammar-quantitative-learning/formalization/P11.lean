@@ -235,3 +235,5 @@ import P11.TwoTrackBankPower
 import P11.TwoTrackBankLink
 
 import P11.TwoTrackWideBank
+
+import P11.TwoTrackWideAbsolute
