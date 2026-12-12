@@ -963,3 +963,7 @@ import P11
 
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.LayerLoop.loop_sound
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.LayerLoop.loop_complete
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.final_target_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_complement_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.compiled_prepared_complement_iff
