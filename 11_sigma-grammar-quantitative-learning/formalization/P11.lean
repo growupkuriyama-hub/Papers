@@ -381,3 +381,6 @@ import P11.LocalPeriodCellInstall
 
 import P11.LocalPeriodAlignedInterior
 import P11.LocalPeriodSignedSums
+
+import P11.CFGProtectedFringes
+import P11.LocalPeriodBalancedExchange
