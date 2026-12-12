@@ -411,3 +411,18 @@ import P11
 #print axioms P11.FixedTyping.LowerSourceParser.reachable_word_factors
 #print axioms P11.FixedTyping.LowerSourceParser.substitution
 #print axioms P11.FixedTyping.LowerSourceParser.fullWord_length
+
+#print axioms P11.FixedTyping.LowerCodeWords.long_blocks
+#print axioms P11.FixedTyping.LowerCodeWords.rotation_rigid
+#print axioms P11.FixedTyping.LowerCodeWords.phase_rigid
+#print axioms P11.FixedTyping.LowerCodeWords.code_injective
+#print axioms P11.FixedTyping.LowerCodePositions.token_interval_iff
+#print axioms P11.FixedTyping.LowerCodePositions.cut_length
+#print axioms P11.FixedTyping.LowerCodePositions.full_block_overlap
+#print axioms P11.FixedTyping.LowerMarkerSync.marker_start_unique
+#print axioms P11.FixedTyping.LowerEncodedMarkers.actual_marker_start
+#print axioms P11.FixedTyping.LowerEncodedMarkers.equal_factor_start_residue
+#print axioms P11.FixedTyping.LowerTokenRecovery.prefix_recovers_token
+#print axioms P11.FixedTyping.LowerTokenRecovery.suffix_recovers_token
+#print axioms P11.FixedTyping.LowerTokenRecovery.code_value
+#print axioms P11.FixedTyping.LowerTokenRecovery.encode_value
