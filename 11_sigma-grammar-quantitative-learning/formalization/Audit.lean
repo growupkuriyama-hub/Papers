@@ -584,3 +584,11 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.LinearRun.correct
 #print axioms P11.FixedTyping.LabelledGraph.LinearRun.work_bound
 #print axioms P11.FixedTyping.LabelledGraph.linear_transition_test
+
+#print axioms P11.FixedTyping.LabelledGraph.Stream.verifies_failure
+#print axioms P11.FixedTyping.LabelledGraph.Stream.registers_polynomial
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Survey.flag_exact
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Counts.exact
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Counts.counter_le
+#print axioms P11.FixedTyping.LabelledGraph.Stream.nonreach_iff_counting
+#print axioms P11.FixedTyping.LabelledGraph.Stream.countingRegisters_card

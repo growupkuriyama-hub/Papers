@@ -10,6 +10,7 @@ about tree signatures.
 **15 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[streamed certificate and counting checkpoint](checkpoints/transition-stream-counting-2026-12-12.md), the
 [transition-input linear-time checkpoint](checkpoints/transition-linear-time-2026-12-12.md), the
 [transition-input reduction checkpoint](checkpoints/transition-dag-reduction-2026-12-12.md), the
 [arbitrary CFG local-lemma checkpoint](checkpoints/general-cfg-local-lemmas-2026-12-12.md), the
@@ -51,7 +52,7 @@ tree manuscript does not count as checked. See the
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction` via intrinsic minimal-ideal stability rather than Rees coordinates. |
 | Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | CHECKED: `localGroup_iff_every_finite_typing_polynomial` transfers the algebraic equivalence to evidence. `exists_onto_typing_without_polynomial_evidence` gives the negative typing on every alphabet of size at least `|S|+1`. |
 | Proposition 6.2 (C, table input) | `prop:fibre-test` | CHECKED: `Cayley.short_failure_certificate` proves the exact `2 * |S|` bound for both positive words. `Cayley.tableDecision_letter_input` verifies the oracle-free table decision, with `Cayley.tableDecision_polynomial` bounding its elementary list/table work by `200 * (|S| + |Sigma| + 2)^5` on duplicate-free input lists. |
-| Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | PARTIAL: the canonical generated action semigroup, the labelled branching criterion, and the three path witnesses of length at most `|Q|^2-1` are checked. `DagReduction.reach_iff_failure` verifies both directions of the DAG-to-transition-list reduction semantically. The deterministic `O(|Q|^2 |Σ|)` procedure is checked in the indexed adjacency RAM model by `linear_transition_test` (nonempty dimensions). The logspace bound on reduction output and the full complexity-class conclusion remain open. |
+| Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | PARTIAL: the canonical generated action semigroup, the labelled branching criterion, and the three path witnesses of length at most `|Q|^2-1` are checked. `DagReduction.reach_iff_failure` verifies both directions of the DAG-to-transition-list reduction semantically. The deterministic `O(|Q|^2 |Σ|)` procedure is checked in the indexed adjacency RAM model by `linear_transition_test` (nonempty dimensions). The streamed failure-verifier semantics, register bounds, and nonreachability inductive-counting kernel are also checked. The encoded configuration graph, logspace reduction-output bound, and full complexity-class conclusion remain open. |
 | Corollary 7.1 | `cor:tcs1-operator` | NOT CHECKED: optional transfer to the companion operator. |
 
 Earlier reports and the proof modules for previous editions remain
