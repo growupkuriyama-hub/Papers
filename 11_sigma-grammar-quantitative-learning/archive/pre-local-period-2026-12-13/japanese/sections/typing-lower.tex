@@ -1,0 +1,164 @@
+\section{字母を増やさない下界}\label{sec:fibre-lower}
+\(\Sigma\) 上の語に符号化する前の字母を \(\{\llf,\lb,\lc\}\) とする。この字母上で、
+\cite[Proposition~6.4]{KuriyamaTCS1} に基づき、次の言語を定める。
+\[
+ W_0=\{\llf\},\qquad W_i=\lb W_{i-1}W_{i-1}\lb\ \cup\ \lc W_{i-1}\lc\quad(i\ge 1).
+\]
+\(W_n\) で \(\lc\) を含まない語は一つで、長さは \(3\cdot2^n-2\) である。
+レベルを一つ上げるごとに直前の長さを二倍し、両端に二文字を加えるためである。
+
+\paragraph{部分プッシュダウンオートマトン。}
+\(n\) を固定する。スタックの字母はタスク記号 \(X_0,\ldots,X_n\) と
+閉じマーカー \(\bar\lb_i,\bar\lc_i\)（\(1\le i\le n\)）からなり、左端が頂上である。
+初期スタックは \(X_n\) で、空スタック \(\lambda\) のみを受理する。
+次の遷移は頂上の記号だけを置換し、それより下の尾部を変えない。
+表にない遷移と空スタックからの遷移は未定義とする。
+表の三列は順に頂上、入力文字、置換先を示す。
+\[
+\begin{array}{c|c|l}
+\text{top}&\text{input}&\text{replacement}\\\hline
+X_0&\llf&\lambda\\
+X_i\ (i>0)&\lb&X_{i-1}X_{i-1}\bar\lb_i\\
+X_i\ (i>0)&\lc&X_{i-1}\bar\lc_i\\
+\bar\lb_i&\lb&\lambda\\
+\bar\lc_i&\lc&\lambda
+\end{array}
+\]
+語 \(w\) に対し、その各文字の遷移を読み順に合成したスタック上の部分写像を
+\(\mathsf{run}_w\) と書き、\(\mathsf{run}_\lambda\) は恒等写像とする。ある語 \(u\) に対して
+\(\mathsf{run}_u(X_n)\) と書けるスタックを\emph{到達可能}と呼ぶ。二語 \(x,y\) があるスタックの集合上で
+\emph{同じ部分作用}をもつとは、その集合のどのスタックでも \(\mathsf{run}_x\) と \(\mathsf{run}_y\) が
+ともに未定義か、ともに定義されて等しいことをいう。相異なる二文字を含む語を\emph{多様}と呼ぶ。
+多様でない語は、空語と単一文字の冪である。
+
+\begin{lemma}[語の因子]\label{lem:word}
+\(n\ge0\) を固定する。\(Z\) を到達可能なスタックとし、二語 \(x,y\) について
+\(\mathsf{run}_x(Z)=\mathsf{run}_y(Z)\) がともに定義されているとする。このとき次が成り立つ。
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \(x\) と \(y\) は到達可能なスタック上で同じ部分作用をもつ。
+\item \(x=y\) であるか、または \(x\) と \(y\) はどちらも多様である。特に、一方が空語または
+単一文字の冪なら \(x=y\) である。
+\end{enumerate}
+ある語 \(u,v\) について \(uxv,uyv\in W_n\) なら、\(x,y\) は \textup{(i)} と \textup{(ii)} を満たし、
+\(\Dist_{W_n}(x)=\Dist_{W_n}(y)\) である。
+\end{lemma}
+
+このオートマトンは、\cite[Proposition~6.4]{KuriyamaTCS1} の括弧付きの族に用いた決定的な構文解析器の
+役割を果たし、証明も同じ三段階をたどる。どの遷移も重み（\(X_i\) に \(4^i\)、各マーカーに \(1\)）を下げる。
+\(W_i\) の語は、先頭の \(X_i\) をちょうど一つ取り除くように作用する。共通のスタック \(X_iZ\) から
+異なる文字で出発した二つの実行は、再び出会う前にどちらも \(W_i\) の語を完了しなければならない。
+新しい点は、ここでは開きの文字と閉じの文字が同じであり、文字だけでは遷移の種類が分からないことである。
+文字の作用が単射になるのは\emph{整形}スタック、すなわち先頭以外のタスク記号の直後に必ず次のレベルの
+\(\bar\lb\) があるスタックの上だけであり、到達可能なスタックはすべてこの形をしている。
+単射性によって、共有された文脈から共通の終点が得られる。分岐の場合、\(i\ge1\) の \(W_i\) の完了した語は
+\(\llf\) と開きの文字を含むので、(ii) の二者択一が生じる。完全な証明は付録~\ref{app:lower}にある。
+
+\begin{theorem}[固定字母での下界]\label{thm:fibre-lower}
+\(s:\Sigma^+\twoheadrightarrow \mathsf S\) を有限型付けとする。\(e\mathsf Se\) が群でない冪等元 \(e\) に
+\(w_1w_2\ne w_2w_1\) となる二語 \(w_1,w_2\in s^{-1}(e)\) があるとする。このとき、証明中の選択だけに依存する
+定数 \(\kappa\) があって、任意の \(n\ge1\) について、\(\Sigma\) 上の有限の \(\sim_s\)-代入可能な言語
+\(L_n\) と \(L_n^-=L_n\setminus\{w_n\}\) が存在し、\(w_n\in L_n\)、\(|w_n|=\kappa(3\cdot2^n-2)\) であって、
+次が成り立つ。
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item どちらの言語も、表示の大きさが高々 \((5n+1)(2\kappa+3)\)、通常の厚さが高々
+\((2n+1)\kappa\) の文法をもつ。
+\item 作用素が \(\mathcal C_s^{\mathrm{cf}}\) 全体で特性標本をもつなら、\(L_n\) のすべての
+特性標本は \(w_n\) を含む。
+\item 学習器が \(\mathcal C_s^{\mathrm{cf}}\) を極限同定するなら、\(L_n\) のすべての
+意味的ロッキング列は \(w_n\) を含む。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{データ。}
+補題~\ref{lem:transient}により、\(k\ne e\) かつ \(ek=ke=k\) を満たす冪等元 \(k\in\mathsf S_{\min}\) と、
+語 \(\Xi\in s^{-1}(k)\) を選ぶ。\(\ell|w_1|\ge|w_2|+2|w_1|\) を満たす \(\ell\ge1\) を選び、
+\[
+ A=w_1^\ell w_2,\qquad B=w_2w_1^\ell,\qquad d=|A|=|B|,\qquad
+ t=|\Xi|,\qquad r=t+8 .
+\]
+とおく。\(e\) は冪等なので、\(A\) と \(B\) はどちらも型 \(e\) をもつ。
+
+\emph{符号。}
+符号化前の文字を次の符号語で符号化する。
+\[
+ C_\sigma=M\,P_\sigma\,J_\sigma\,P_\sigma,\qquad M=BA^rB,\qquad
+ \begin{array}{c|ccc}
+ \sigma&\llf&\lb&\lc\\\hline
+ P_\sigma&AA&AB&BA\\
+ J_\sigma&A^t&A^t&\Xi^d
+ \end{array}
+\]
+各符号語の長さは \(\kappa=(r+6+t)d\) である。射 \(\sigma\mapsto C_\sigma\) を \(\operatorname{enc}\) とし、
+\(L_n=\operatorname{enc}(W_n)\) とおく。\(\Xi^d\) の型は \(k^d=k\) で \(ek=ke=k\) なので、符号語 \(C_\sigma\) の型は
+\(\sigma\in\{\llf,\lb\}\) なら \(e\)、\(\sigma=\lc\) なら \(k\) である。
+位置は \(0\) から数える。符号化された語の \(j\) 番目の符号語は位置 \(j\kappa\) から \((j+1)\kappa-1\) までを占める。
+その\emph{トークン}は位置 \(j\kappa+\kappa_0\) である。ここで \(\kappa_0=|M|+2d\) は \(C_\sigma\) における
+\(J_\sigma\) のオフセットであり、トークンにはその符号語の符号化前の文字をラベルとして付ける。
+トークンは位置であって文字ではない。各符号語の \(M\) の因子 \(A^r\) をその\emph{所定のブロック}と呼ぶ。
+符号化された語の与えられた位置にある因子 \(f\) について、\(f\) が含むトークンのラベルの列を
+\(\operatorname{tok}(f)\) と書く。\(\operatorname{enc}(z)=uxv\) なら
+\(z=\operatorname{tok}(u)\operatorname{tok}(x)\operatorname{tok}(v)\) である。
+付録~\ref{app:lower}の補題~\ref{lem:code}は、この符号の次の三つの性質を示す。
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=*]
+\item \emph{識別。} \(A\) は原始的で \(A\ne B\) である。切れ目の片側にある符号語の部分は、
+トークンを含めばその符号語を決める。特に \(\operatorname{enc}\) は単射である。
+\item \emph{同期。} 符号化された語の中の \(A^r\) の出現はすべて所定のブロックである。従って、
+二つのトークンを含む因子は、符号化された語のどの出現でも \(\kappa\) を法として同じ位置から始まり、
+同じトークン列をもつ。
+\item \emph{交換。} \(\operatorname{enc}(z)=uxv\)、\(\operatorname{enc}(z^\circ)=uyv\) とする。
+このとき \(u\) のトークン列は両方の語で同じであり、\(v\) についても同様である。
+\(\operatorname{tok}(x)=\operatorname{tok}(y)\) なら \(x=y\) である。\(x\) と \(y\) がそれぞれ
+二つのトークンを含み、\(\operatorname{enc}(z')=u'xv'\) なら、\(u'yv'\) は
+\(\operatorname{tok}(u')\operatorname{tok}(y)\operatorname{tok}(v')\) の符号化である。
+\end{enumerate}
+はじめの二つの性質は原始性に基づく。ずれた \(A^r\) のコピーは、隣の \(B\) を \(A\) として読まなければ
+ならないからである。(C3) では、各切れ目のトークンの側が、置換が補うべき符号語を固定する。
+
+\emph{代入可能性。}
+\(uxv,uyv\in L_n\) とし、\(z,z^\circ\in W_n\) により \(uxv=\operatorname{enc}(z)\)、
+\(uyv=\operatorname{enc}(z^\circ)\) と書く。(C3) により、\(z\) と \(z^\circ\) は
+\(\operatorname{tok}(x)\) と \(\operatorname{tok}(y)\) を共通の文脈に置いたものである。
+補題~\ref{lem:word}により、\(\operatorname{tok}(x)=\operatorname{tok}(y)\) であって (C3) から \(x=y\) となるか、
+または両方の列が多様で \(\Dist_{W_n}(\operatorname{tok}(x))=\Dist_{W_n}(\operatorname{tok}(y))\) となる。
+後者の場合、\(x\) と \(y\) はそれぞれ二つのトークンを含む。\(u'xv'=\operatorname{enc}(z')\in L_n\) とする。
+(C2) により \(x\) のトークン列はそこでも \(\operatorname{tok}(x)\) なので、
+\(z'=\operatorname{tok}(u')\operatorname{tok}(x)\operatorname{tok}(v')\in W_n\) である。
+従って \(\operatorname{tok}(u')\operatorname{tok}(y)\operatorname{tok}(v')\in W_n\) であり、(C3) によりその符号化は
+\(u'yv'\) なので、\(u'yv'\in L_n\) となる。\(x\) と \(y\) を入れ替えれば逆も成り立つ。よって分布が交われば
+\(\Dist_{L_n}(x)=\Dist_{L_n}(y)\) である。すなわち \(L_n\) は型で制限しなくても代入可能であり、
+特に \(\sim_s\)-代入可能である。
+
+\emph{フィルターとコスト。}
+空でない符号化前の語 \(z\) について、\(\operatorname{enc}(z)\) の型は、\(z\) が \(\lc\) を含めば \(k\)、
+含まなければ \(e\) である。\(ek=ke=k^2=k\) かつ \(e^2=e\) だからである。\(W_n\) で \(\lc\) を含まない唯一の
+語の符号化を \(w_n\) とする。このとき \(L_n^-=L_n\cap s^{-1}(k)\) であり、\(n\ge1\) なら空でなく、
+\(|w_n|=\kappa(3\cdot2^n-2)\) である。\(L_n\) は有限かつ \(\sim_s\)-代入可能なので
+\(\mathcal C_s^{\mathrm{cf}}\) に属する。補題~\ref{lem:output-fibre}を \(\Pi=\{k\}\) として適用すると、
+\(L_n^-\in\mathcal C_s^{\mathrm{cf}}\) が分かり、\(L_n\setminus L_n^-=\{w_n\}\) なので (ii) と (iii) が得られる。
+
+\emph{文法。}
+\(L_n\) には開始記号 \(Y_n\)、\(L_n^-\) には開始記号 \(Y_n^-\) を用い、規則を
+\[
+\begin{aligned}
+ Y_0&\to C_{\llf},\\
+ Y_i&\to C_{\lb}Y_{i-1}Y_{i-1}C_{\lb}\mid C_{\lc}Y_{i-1}C_{\lc}
+                                         &&(1\le i\le n),\\
+ Y_i^-&\to C_{\lc}Y_{i-1}C_{\lc}            &&(1\le i\le n),\\
+ Y_i^-&\to C_{\lb}Y_{i-1}^-Y_{i-1}C_{\lb}\mid C_{\lb}Y_{i-1}Y_{i-1}^-C_{\lb}
+                                         &&(2\le i\le n).
+\end{aligned}
+\]
+とする。\(i\) についての帰納法により、\(Y_i\) は \(\operatorname{enc}(W_i)\) を生成し、\(Y_i^-\) は \(\lc\) を含む
+\(W_i\) の語の符号化を生成する。最上位の規則が \(\lc\) を導入するか、少なくとも一つの子に要求を渡すからである。
+規則は \(5n-1\) 個で、それぞれの右辺の記号は高々 \(2\kappa+2\) 個なので、表示の大きさは
+\((5n+1)(2\kappa+3)\) より小さい。常に \(\lc\) の規則を選ぶと、各 \(Y_i\) と \(Y_i^-\) は長さ
+\((2i+1)\kappa\) の生成語をもつので、通常の厚さは高々 \((2n+1)\kappa\) である。
+\end{proof}
+
+\paragraph{最悪の場合の規模。}
+この例は一般の上界と同じ指数の規模に達する。与えられた型付けについて、非終端が \(N\) 個、
+規則が \(R\) 個の BUNF の文法では
+\(N_s=O(N)\)、\(R_s=O(R)\) である。補題~\ref{lem:contract} により、
+型付き非終端記号の最短生成語の導出の高さは高々 \(N_s\) で、生成語長は高々 \(2^{N_s}\) である。空でない \(\mathcal C_s^{\mathrm{cf}}\) の対象に対し、定理~\ref{thm:charsample} と
+命題~\ref{prop:text-learner} により、証拠コストは \(2^{O(N)}\,\mathrm{poly}(N,R)\) で抑えられる。
