@@ -1,5 +1,6 @@
 import P11.SemigroupLevelBoundary
 import P11.WordOutputFibre
+import P11.PolynomialWordEvidence
 import Mathlib.Data.Fintype.Option
 
 namespace P11.FixedTyping.CharacteristicWordSmoke
@@ -74,5 +75,25 @@ example : of () ∉ (G.filterOutput s {1}).lang := by
   change extendTyping t (⟨of (), fun h => Nat.one_ne_zero (congrArg FreeMonoid.length h)⟩ : PosWord Unit).val = 1 at ht
   rw [extendTyping_pos] at ht
   exact WithOne.coe_ne_one ht
+
+/-- An oversized declaration can leave most labels unproductive.
+The retained label count is nevertheless bounded by the original
+rule-table size, not by the number of declared labels. -/
+private def sparse : RuleTable (Fin 32) Unit where
+  initial := {0}
+  empty := {0}
+  letter := {}
+  unit := {(0, 0), (31, 31)}
+  pair := {(0, 0, 0)}
+
+example :
+    letI : Fintype sparse.raw.Retained := Fintype.ofFinite _
+    Fintype.card sparse.raw.Retained ≤ sparse.presentationSize := by
+  letI : Fintype sparse.raw.Retained := Fintype.ofFinite _
+  exact (retained_table_counts sparse).1
+
+example : Fintype.card (G.refinement s).Production ≤
+    Fintype.card G.Production * (Fintype.card (WithOne Bool))^2 :=
+  refinement_rule_count
 
 end P11.FixedTyping.CharacteristicWordSmoke
