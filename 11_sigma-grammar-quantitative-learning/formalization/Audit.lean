@@ -925,3 +925,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.return_only_no_accept
 #print axioms P11.Complexity.WorkTape.TwoTrack.return_only_first_exit_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.blocks_accept_via_return
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.exact_suffix
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.compiled_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_edge_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_target_absent_iff
