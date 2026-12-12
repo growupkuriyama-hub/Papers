@@ -7,9 +7,10 @@ This edition uses **transient** for a type outside the minimal ideal.
 Result C here concerns **word typings**; it is not the archived result C
 about tree signatures.
 
-**7 of 17 proof-bearing numbered results** are checked on the stated
+**8 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[source-parser checkpoint](checkpoints/lower-source-2026-12-12.md), the
 [polynomial-evidence checkpoint](checkpoints/polynomial-word-evidence-2026-12-12.md), the
 [characteristic-sample checkpoint](checkpoints/word-characteristic-2026-12-12.md), the
 [nullable and word-reconstruction checkpoint](checkpoints/nullable-word-2026-12-12.md) and the
@@ -24,8 +25,8 @@ tree manuscript does not count as checked. See the
 | Theorem 3.3 | `thm:charsample` | CHECKED: `NullableBinaryCFG.characteristic_sample_word` for the direct word operator, including typed refinement, removal of unrealized/unreachable labels, exact representative thickness, parent-rule witness reuse, and both stated bounds. |
 | Proposition 3.4 | `prop:text-learner` | PARTIAL: `DirectWordRec.wordMachine_txtEx` and `wordMachine_cheapest_lock` check syntactic convergence and the exact cheapest-repeat bound for the current word operator given a correct Boolean membership interface. The executable reconstruction/membership bridge and its polynomial update-time bound are not checked. |
 | Lemma 3.5 | `lem:output-fibre` | CHECKED: `filterOutput_lang` and `filterOutput_positiveSubst` validate closure on the word grammar. The two exclusions are checked for arbitrary eligible operators/learners, not just `Wrec`. |
-| Lemma 4.1 | `lem:word` | NOT CHECKED: exact partial pushdown action. |
-| Theorem 4.2 (A) | `thm:fibre-lower` | NOT CHECKED: fixed-alphabet synchronization and necessary long word. |
+| Lemma 4.1 | `lem:word` | CHECKED: the literal partial parser, inverse on shaped stacks, first passage, complete-task domains, equivalence on every reachable stack for common endpoints, equality when either input is a single-letter power, and contextual substitution. |
+| Theorem 4.2 (A) | `thm:fibre-lower` | PARTIAL: the unique all-full source word and its exact length 3*2^n-2 are checked, as are the abstract output-fibre exclusions. Physical codeword construction, synchronization, exchange at arbitrary cuts, and the end-to-end fixed-alphabet lower bound are not checked. |
 | Lemma 5.1 | `lem:algebraic` | CHECKED: `FibreCondition.idempotent_unique` and `FibreCondition.local_product_mem_minimal`, including the threshold `|S|+1` for an arbitrary local product. |
 | Theorem 5.2 (B) | `thm:fibre-upper` | PARTIAL: `polynomial_word_evidence` proves (F) gives a uniform polynomial in the original rule-plus-right-hand-side size and ordinary thickness for all four binary rule forms, including empty yields and unreduced tables. It bounds total characteristic-sample cost and semantic locking cost for the first-repeat learner given correct Boolean membership. Arbitrary right-hand-side binarization, the improved degree, the executable learner bound, and necessity are not checked. |
 | Lemma 5.3 | `lem:fibre-sentinels` | CHECKED: `BinaryCFG.many_sentinels` and its uniform finite-type parameters. The proof does not require the type map to be onto. |
