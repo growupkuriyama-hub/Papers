@@ -97,9 +97,41 @@ private theorem output_frame {b : ℕ} {t u v : ℕ → Symbol} {ws ws' : List (
   intro p hp
   exact (hv p (by rwa [hlen])).trans (hu p hp)
 
+def advanceCost (n W : ℕ) : ℕ := arcBoundaryCost n W+4*(C*W)+6
+
 /-- Complete live-state handoff for a genuine requested edge. The
 next call can start one cell right from this return, with its current
 register already set. -/
+theorem advance_from_arc_costed {N : ℕ} (A : Fin N → Fin N → Bool) (s t row col : Fin N)
+    (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
+    (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
+    (hd : value (column dim ws)=N) (hcap : Wide.graphSize s t<2^ws.length)
+    (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
+    (hedge : A row col=true) :
+    let inp := Wide.graphInput A s t
+    ∃ u ws' w f, w.length≤ advanceCost (Wide.graphSize s t) ws.length ∧ FirstExit advance inp advanceExit (advanceStart i b tape) w
+        (mapConfig rightPC (commitReturn f (Wide.graphDataAt s t row col) b u)) ∧
+      BoundedTrace advance inp (b+1+C*ws.length) (advanceStart i b tape) w ∧
+      Rows u (b+1) ws' ∧ ws'.length=ws.length ∧ value (column rowSlot ws')=col.val ∧
+      (∀ p, p≠candidate → p≠scratch → p≠rowSlot → p≠probe → column p ws'=column p ws) ∧
+      (∀ p, p≤b ∨ b+C*ws.length<p → u p=tape p) := by
+  let inp := Wide.graphInput A s t
+  obtain ⟨v,vs,w,hwcost,hv,hlen,hc,hs,houtside,he,hsp⟩ := returns_chosen_neighbour_costed A s t row col i b tape ws
+    hz hr hd hcap hl hw hm hedge
+  have hl' := (houtside b (.inl le_rfl)).trans hl
+  have hm' : v (b+1+C*vs.length)=marker := by rw [hlen,houtside _ (.inr (by omega)),hm]
+  obtain ⟨u,z,hzcost,hnext,hspace,hu,hf⟩ := commit_replay inp (Wide.graphDataAt s t row col) b v vs hl' hv hm'
+  rw [hlen] at hspace
+  obtain ⟨he',hsp'⟩ := he.sequential edgeReturnBlock.source commit edgeReturnBlock.exit
+    (finalExit (Wide.exit (C:=C))) (fun _ => commit.initial) inp 0 hnext hsp hspace
+  rw [hlen] at hzcost
+  refine ⟨u,_,w++0::z,_,?_,he',hsp',hu,(commit_width vs).trans hlen,by rw [commit_current,hc],?_,
+    output_frame hlen houtside hf⟩
+  · simp only [List.length_append,List.length_cons,advanceCost]
+    omega
+  · intro c h₁ h₂ h₃ h₄
+    exact (commit_retains c h₃ vs).trans (hs c h₁ h₂ h₃ h₄)
+
 theorem advance_from_arc {N : ℕ} (A : Fin N → Fin N → Bool) (s t row col : Fin N)
     (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
     (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
@@ -113,20 +145,9 @@ theorem advance_from_arc {N : ℕ} (A : Fin N → Fin N → Bool) (s t row col :
       Rows u (b+1) ws' ∧ ws'.length=ws.length ∧ value (column rowSlot ws')=col.val ∧
       (∀ p, p≠candidate → p≠scratch → p≠rowSlot → p≠probe → column p ws'=column p ws) ∧
       (∀ p, p≤b ∨ b+C*ws.length<p → u p=tape p) := by
-  let inp := Wide.graphInput A s t
-  obtain ⟨v,vs,w,hv,hlen,hc,hs,houtside,he,hsp⟩ := returns_chosen_neighbour A s t row col i b tape ws
-    hz hr hd hcap hl hw hm hedge
-  have hl' := (houtside b (.inl le_rfl)).trans hl
-  have hm' : v (b+1+C*vs.length)=marker := by rw [hlen,houtside _ (.inr (by omega)),hm]
-  obtain ⟨u,z,_,hnext,hspace,hu,hf⟩ := commit_replay inp (Wide.graphDataAt s t row col) b v vs hl' hv hm'
-  rw [hlen] at hspace
-  obtain ⟨he',hsp'⟩ := he.sequential edgeReturnBlock.source commit edgeReturnBlock.exit
-    (finalExit (Wide.exit (C:=C))) (fun _ => commit.initial) inp 0 hnext hsp hspace
-  refine ⟨u,_,_,_,he',hsp',hu,(commit_width vs).trans hlen,by rw [commit_current,hc],?_,
-    output_frame hlen houtside hf⟩
-  intro c h₁ h₂ h₃ h₄
-  exact (commit_retains c h₃ vs).trans (hs c h₁ h₂ h₃ h₄)
-
+  obtain ⟨u,vs,w,f,_,he,ht,hu,hlen,hnum,hc,hframe⟩ :=
+    advance_from_arc_costed A s t row col i b tape ws hz hr hd hcap hl hw hm hedge
+  exact ⟨u,vs,w,f,he,ht,hu,hlen,hnum,hc,hframe⟩
 
 /-- Any successful advance corresponds to an actual edge and returns
 a correctly initialized current register for the next iteration. -/
