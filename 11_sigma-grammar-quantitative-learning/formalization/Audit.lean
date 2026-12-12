@@ -996,3 +996,12 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.power_test_of_positive_context
 #print axioms P11.FixedTyping.LocalPeriod.add_code
 #print axioms P11.FixedTyping.LocalPeriod.codes_have_total
+
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_old
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_yield
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.bounds
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.count
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.filter_between
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.locations_tile
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.between_cuts
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_between_cuts
