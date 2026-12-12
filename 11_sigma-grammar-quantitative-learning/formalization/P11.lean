@@ -432,3 +432,12 @@ import P11.TwoTrackControllerGraft
 import P11.TwoTrackPackedWriteMask
 import P11.TwoTrackVerifiedPackedWrite
 import P11.TwoTrackPatchAddress
+
+import P11.TwoTrackFirstExitLink
+import P11.TwoTrackPackedReadCommand
+import P11.TwoTrackBankControllerReplay
+import P11.TwoTrackLookupObservation
+import P11.TwoTrackOriginalObservations
+import P11.TwoTrackPackedControlDecode
+import P11.TwoTrackTaggedControl
+import P11.TwoTrackDecodedObservations

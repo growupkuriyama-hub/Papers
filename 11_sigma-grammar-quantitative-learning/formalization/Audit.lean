@@ -1157,3 +1157,12 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.addressed_patch_until
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.addressed_patch_replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.addressed_patch_first_return
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.chain_first
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.lookup_observation_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.packed_read_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.ordinal_decoder_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.original_observations_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.original_observations_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.tag
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.decoded_observations_replay
