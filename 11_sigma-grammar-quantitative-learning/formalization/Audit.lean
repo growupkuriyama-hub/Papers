@@ -495,3 +495,7 @@ import P11
 #print axioms P11.FixedTyping.AlignedBlocks.logAllTypesCost_degree
 #print axioms P11.FixedTyping.GeneralCFG.representative_degree_from_general
 #print axioms P11.FixedTyping.GeneralCFG.explicit_word_evidence_degree
+
+#print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.acceptsWord_spec
+#print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.spanClauses_card
+#print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.spanCells_card
