@@ -454,3 +454,9 @@ import P11
 #print axioms P11.FixedTyping.LowerEvidenceWitness.fixed_alphabet_lower_bound
 #print axioms P11.FixedTyping.LowerEvidenceWitness.failure_of_F_certificate
 #print axioms P11.FixedTyping.LowerEvidenceWitness.CodeCertificate.full_type_representative
+
+#print axioms P11.FixedTyping.GeneralCFG.binary_old_yield
+#print axioms P11.FixedTyping.GeneralCFG.binary_lang
+#print axioms P11.FixedTyping.GeneralCFG.binary_size_bound
+#print axioms P11.FixedTyping.GeneralCFG.binary_hasShort
+#print axioms P11.FixedTyping.GeneralCFG.polynomial_general_word_evidence
