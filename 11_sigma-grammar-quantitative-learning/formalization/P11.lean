@@ -312,3 +312,6 @@ import P11.TwoTrackSurveyEdge
 
 import P11.TwoTrackSurveyArithmetic
 import P11.TwoTrackSurveyPredicate
+
+import P11.TwoTrackSurveyObserved
+import P11.TwoTrackSurveyRemember
