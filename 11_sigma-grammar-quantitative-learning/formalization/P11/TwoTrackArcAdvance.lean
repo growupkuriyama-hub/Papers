@@ -151,6 +151,34 @@ theorem advance_from_arc {N : ℕ} (A : Fin N → Fin N → Bool) (s t row col :
 
 /-- Any successful advance corresponds to an actual edge and returns
 a correctly initialized current register for the next iteration. -/
+theorem advance_exact_within {N k : ℕ} (A : Fin N → Fin N → Bool) (s t row : Fin N)
+    (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
+    (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
+    (hd : value (column dim ws)=N) (hcap : Wide.graphSize s t<2^ws.length)
+    (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
+    (hk : b+1+C*ws.length≤k)
+    {w : List (Fin 2)} {v : Config advanceSize (Wide.graphSize s t)}
+    (he : FirstExit advance (Wide.graphInput A s t) advanceExit (advanceStart i b tape) w v)
+    (hs : BoundedTrace advance (Wide.graphInput A s t) k (advanceStart i b tape) w) :
+    ∃ (col : Fin N) (u : ℕ → Symbol) (ws' : List (Row C)) (f : Bool),
+      A row col=true ∧ v=mapConfig rightPC (commitReturn f (Wide.graphDataAt s t row col) b u) ∧
+      Rows u (b+1) ws' ∧ ws'.length=ws.length ∧ value (column rowSlot ws')=col.val ∧
+      (∀ p, p≠candidate → p≠scratch → p≠rowSlot → p≠probe → column p ws'=column p ws) ∧
+      (∀ p, p≤b ∨ b+C*ws.length<p → u p=tape p) := by
+  let inp := Wide.graphInput A s t
+  obtain ⟨r,z,_,_,_,_,rfl,hf,hsp,hnext,_⟩ := he.sequential_inverse edgeReturnBlock.source commit edgeReturnBlock.exit
+    (finalExit (Wide.exit (C:=C))) (fun _ => commit.initial) inp _ _ _ hs
+  obtain ⟨col,t',ws',hcol,hrows,hlen,hnum,hcols,hframe,hr'⟩ :=
+    every_arc_return_is_neighbour_within A s t row i b tape ws hz hr hd hcap hl hw hm hk hf hsp
+  rw [hr'] at hnext
+  have hl' := (hframe b (.inl le_rfl)).trans hl
+  have hm' : t' (b+1+C*ws'.length)=marker := by rw [hlen,hframe _ (.inr (by omega)),hm]
+  obtain ⟨u,rfl,hu,hf⟩ := commit_exact inp (Wide.graphDataAt s t row col) b t' ws' hl' hrows hm' hnext
+  refine ⟨col,u,_,_,hcol,rfl,hu,(commit_width ws').trans hlen,by rw [commit_current,hnum],?_,
+    output_frame hlen hframe hf⟩
+  intro p hp₁ hp₂ hp₃ hp₄
+  exact (commit_retains p hp₃ ws').trans (hcols p hp₁ hp₂ hp₃ hp₄)
+
 theorem advance_exact {N : ℕ} (A : Fin N → Fin N → Bool) (s t row : Fin N)
     (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
     (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
@@ -163,21 +191,8 @@ theorem advance_exact {N : ℕ} (A : Fin N → Fin N → Bool) (s t row : Fin N)
       A row col=true ∧ v=mapConfig rightPC (commitReturn f (Wide.graphDataAt s t row col) b u) ∧
       Rows u (b+1) ws' ∧ ws'.length=ws.length ∧ value (column rowSlot ws')=col.val ∧
       (∀ p, p≠candidate → p≠scratch → p≠rowSlot → p≠probe → column p ws'=column p ws) ∧
-      (∀ p, p≤b ∨ b+C*ws.length<p → u p=tape p) := by
-  let inp := Wide.graphInput A s t
-  obtain ⟨r,z,_,_,_,_,rfl,hf,hsp,hnext,_⟩ := he.sequential_inverse edgeReturnBlock.source commit edgeReturnBlock.exit
-    (finalExit (Wide.exit (C:=C))) (fun _ => commit.initial) inp _ _ _ hs
-  obtain ⟨col,t',ws',hcol,hrows,hlen,hnum,hcols,hframe,hr'⟩ :=
-    every_arc_return_is_neighbour A s t row i b tape ws hz hr hd hcap hl hw hm hf hsp
-  rw [hr'] at hnext
-  have hl' := (hframe b (.inl le_rfl)).trans hl
-  have hm' : t' (b+1+C*ws'.length)=marker := by rw [hlen,hframe _ (.inr (by omega)),hm]
-  obtain ⟨u,rfl,hu,hf⟩ := commit_exact inp (Wide.graphDataAt s t row col) b t' ws' hl' hrows hm' hnext
-  refine ⟨col,u,_,_,hcol,rfl,hu,(commit_width ws').trans hlen,by rw [commit_current,hnum],?_,
-    output_frame hlen hframe hf⟩
-  intro p hp₁ hp₂ hp₃ hp₄
-  exact (commit_retains p hp₃ ws').trans (hcols p hp₁ hp₂ hp₃ hp₄)
-
+      (∀ p, p≤b ∨ b+C*ws.length<p → u p=tape p) :=
+  advance_exact_within A s t row i b tape ws hz hr hd hcap hl hw hm le_rfl he hs
 
 private theorem recover_rows {t : ℕ → Symbol} {j : ℕ} {xs ys : List (Row C)}
     (h : Rows t j xs) (g : Rows t j ys) (hl : xs.length=ys.length) : xs=ys := by

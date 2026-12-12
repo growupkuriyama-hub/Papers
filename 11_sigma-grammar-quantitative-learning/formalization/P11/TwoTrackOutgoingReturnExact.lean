@@ -152,15 +152,16 @@ private theorem bounded_prefix {q c n k : ℕ} {M : Source q c} {input : Fin n �
 /-- Exact live-register and head contract at every successful
 physical return. This is the single-step interface used by a future
 walk loop, not just a recognition result for some outgoing edge. -/
-theorem every_arc_return_is_neighbour {N : ℕ} (A : Fin N → Fin N → Bool) (s t row : Fin N)
+theorem every_arc_return_is_neighbour_within {N k : ℕ} (A : Fin N → Fin N → Bool) (s t row : Fin N)
     (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
     (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
     (hd : value (column dim ws)=N) (hcap : Wide.graphSize s t<2^ws.length)
     (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
+    (hk : b+1+C*ws.length≤k)
     {w : List (Fin 2)} {u : Config (3*Q+1) (Wide.graphSize s t)}
     (he : FirstExit edgeReturnBlock.source (Wide.graphInput A s t) edgeReturnBlock.exit
       (mapConfig leftPC (mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape))) w u)
-    (hs : BoundedTrace edgeReturnBlock.source (Wide.graphInput A s t) (b+1+C*ws.length)
+    (hs : BoundedTrace edgeReturnBlock.source (Wide.graphInput A s t) k
       (mapConfig leftPC (mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape))) w) :
     ∃ (col : Fin N) (f : ℕ → Symbol) (ws' : List (Row C)), A row col=true ∧ Rows f (b+1) ws' ∧ ws'.length=ws.length ∧
       value (column candidate ws')=col.val ∧
@@ -168,7 +169,6 @@ theorem every_arc_return_is_neighbour {N : ℕ} (A : Fin N → Fin N → Bool) (
       (∀ p, p≤b ∨ b+C*ws.length<p → f p=tape p) ∧
       u=some (some (AcceptReturn.returnPC,Wide.graphDataAt s t row col,b,f)) := by
   let inp := Wide.graphInput A s t
-  let k := b+1+C*ws.length
   let p := mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape)
   have hp : p≠none := by simp [p,entry,mapConfig]
   rw [edgeReturnBlock_exit] at he
@@ -194,7 +194,7 @@ theorem every_arc_return_is_neighbour {N : ℕ} (A : Fin N → Fin N → Bool) (
     (Wide.active (Wide.ready candidate false) i (b+1) u)
     (Wide.active (Wide.done (C:=C) e) i b v) d).mpr
     ⟨by rw [show (block 1).exit=Wide.exit (C:=C) from arithmeticBlock_exit copy]; exact hv,
-        by rw [hlen₁] at hsv; exact hsv⟩
+        by rw [hlen₁] at hsv; exact hsv.mono hk⟩
   have hb₁ (q : Fin (block 1).controls) (i : InputSymbol) (t : Symbol) (a d : Fin 2) :
       (block 1).source.action q i t a=(block 1).source.action q i t d := rfl
   obtain ⟨a,hout₁⟩ := after_known hb₁ he₁.1 hrun₁
@@ -218,7 +218,7 @@ theorem every_arc_return_is_neighbour {N : ℕ} (A : Fin N → Fin N → Bool) (
   have he₂ := (padded_block_returns (k:=k) block fits 0 2 jump inp
     (mapConfig leftPC (Wide.originStart (F:=3) i (b+1) v))
     (Wide.graphReadState (C:=C) (A row col) (Wide.graphDataAt s t row col) b f) zs).mpr
-    ⟨hgraph,by rw [hlen₂] at hsz; exact hsz⟩
+    ⟨hgraph,by rw [hlen₂] at hsz; exact hsz.mono hk⟩
   have hb₂ (q : Fin (block 2).controls) (i : InputSymbol) (t : Symbol) (a d : Fin 2) :
       (block 2).source.action q i t a=(block 2).source.action q i t d := rfl
   obtain ⟨a,hfinal⟩ := after_known hb₂ he₂.1 hrun₂
@@ -240,5 +240,22 @@ theorem every_arc_return_is_neighbour {N : ℕ} (A : Fin N → Fin N → Bool) (
     exact (hframe₂ c hc).trans ((houtside c hc).trans (hframe c hc))
   · rw [hU,hout.2]
     rfl
+
+theorem every_arc_return_is_neighbour {N : ℕ} (A : Fin N → Fin N → Bool) (s t row : Fin N)
+    (i : Fin (Wide.graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (ws : List (Row C))
+    (hz : value (column zero ws)=0) (hr : value (column rowSlot ws)=row.val)
+    (hd : value (column dim ws)=N) (hcap : Wide.graphSize s t<2^ws.length)
+    (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
+    {w : List (Fin 2)} {u : Config (3*Q+1) (Wide.graphSize s t)}
+    (he : FirstExit edgeReturnBlock.source (Wide.graphInput A s t) edgeReturnBlock.exit
+      (mapConfig leftPC (mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape))) w u)
+    (hs : BoundedTrace edgeReturnBlock.source (Wide.graphInput A s t) (b+1+C*ws.length)
+      (mapConfig leftPC (mapConfig (pc (0 : Fin 3)) (entry 0 i (b+1) tape))) w) :
+    ∃ (col : Fin N) (f : ℕ → Symbol) (ws' : List (Row C)), A row col=true ∧ Rows f (b+1) ws' ∧ ws'.length=ws.length ∧
+      value (column candidate ws')=col.val ∧
+      (∀ p, p≠candidate → p≠scratch → p≠rowSlot → p≠probe → column p ws'=column p ws) ∧
+      (∀ p, p≤b ∨ b+C*ws.length<p → f p=tape p) ∧
+      u=some (some (AcceptReturn.returnPC,Wide.graphDataAt s t row col,b,f)) :=
+  every_arc_return_is_neighbour_within A s t row i b tape ws hz hr hd hcap hl hw hm le_rfl he hs
 
 end P11.Complexity.WorkTape.TwoTrack.Outgoing
