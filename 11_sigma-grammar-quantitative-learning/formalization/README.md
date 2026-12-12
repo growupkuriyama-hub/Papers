@@ -13,6 +13,9 @@ The [December 12 checkpoint](checkpoints/word-diagnostics-2026-12-12.md)
 checks the transient-idempotent lemma, the two local-product consequences
 of (F), and the algebraic and labelled-pair portions of the word diagnostics.
 The complexity statements are not certified.
+The [nullable and word-reconstruction checkpoint](checkpoints/nullable-word-2026-12-12.md)
+transfers the representative bound to the four binary rule forms, and checks
+soundness and coverage for the direct word-factor grammar.
 Numbering in the older implementation notes below refers to those earlier drafts.
 
 From this directory with Elan and the pinned Lean toolchain:
@@ -24,6 +27,7 @@ lake env lean Audit.lean
 lake env lean FixedTypingSmoke.lean
 lake env lean -DwarningAsError=true CFGOutsideRunSmoke.lean
 lake env lean -DwarningAsError=true WordDiagnosticSmoke.lean
+lake env lean -DwarningAsError=true NullableWordSmoke.lean
 lake env lean Smoke.lean
 lake env lean TreeSmoke.lean
 lake env lean ReconstructSmoke.lean
