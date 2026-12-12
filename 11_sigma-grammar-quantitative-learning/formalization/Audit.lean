@@ -370,3 +370,15 @@ import P11
 #print axioms P11.FixedTyping.ReadingAction.transient_iff_fixed_merge
 #print axioms P11.FixedTyping.ReadingAction.pair_returns_implies_not_fibreCondition
 #print axioms P11.FixedTyping.ReadingAction.fibreCondition_failure_iff_pair_branch
+
+#print axioms P11.FixedTyping.NullableBinaryCFG.positive_yield_iff
+#print axioms P11.FixedTyping.NullableBinaryCFG.positive_dist_iff
+#print axioms P11.FixedTyping.NullableBinaryCFG.Context.toPositive
+#print axioms P11.FixedTyping.NullableBinaryCFG.positive_hasShort
+#print axioms P11.FixedTyping.NullableBinaryCFG.polynomial_representatives
+#print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.nullableTable_spec
+#print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.positiveCFG_eq
+#print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.positiveSize_bound
+#print axioms P11.FixedTyping.DirectWordRec.word_soundness_and_coverage
+#print axioms P11.FixedTyping.DirectWordRec.monotonicity
+#print axioms P11.FixedTyping.DirectWordRec.finite_labels
