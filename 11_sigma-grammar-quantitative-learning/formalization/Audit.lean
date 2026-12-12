@@ -763,3 +763,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.Until.replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.multiplyAdd_until
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_computed_query
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.bounded_compile_from_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.before_not_accepted
+#print axioms P11.Complexity.WorkTape.TwoTrack.compiled_deterministic_call_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.computed_query_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_query_call_iff

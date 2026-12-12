@@ -128,30 +128,43 @@ private theorem bounded_packets {q c n k : ℕ} (m : Source q c) (input : Fin n 
     | [_,_] => simp at hl; omega
     | [_,_,_] => simp at hl; omega
 
-theorem bounded_compile_accepts_iff {q c n : ℕ} (m : Source q c) (input : Fin n → Bool)
-    (k : ℕ) :
-    Accepts (compile m) input (2*k+1) ↔
-      ∃ w, BoundedTrace m input k (initial m) w ∧ read (step m input) (initial m) w=none := by
-  rw [accepts_iff_unbounded_within,←encode_initial]
+/-- Packet extraction is valid from any aligned configuration, not
+only from the blank initial tape. Success on a partial final packet
+is padded in the absorbing accept state. -/
+theorem bounded_compile_from_iff {q c n : ℕ} (m : Source q c) (input : Fin n → Bool)
+    (k : ℕ) (p : Config q n) :
+    (∃ w, Within (compile m) input (2*k+1) (encode p) w ∧
+      read (unboundedStep (compile m) input) (encode p) w=none) ↔
+    (∃ w, BoundedTrace m input k p w ∧ read (step m input) p w=none) := by
   constructor
   · rintro ⟨w,hs,hr⟩
     cases w with
-    | nil => simp [initial,encode,active,read_nil] at hr
+    | nil =>
+      have hp := (encode_accept p).mp hr
+      subst p
+      exact ⟨[],.nil (Nat.zero_le _),rfl⟩
     | cons a w =>
       let z := a::w
       let pad := List.replicate (4-z.length%4) a
       have hl : (z++pad).length=4*(z.length/4+1) := by
         simp only [pad,List.length_append,List.length_replicate]; omega
       have hb := within_append hs (show Within (compile m) input (2*k+1)
-          (read (unboundedStep (compile m) input) (encode (initial m)) z) pad from
-        (show read (unboundedStep (compile m) input) (encode (initial m)) z=none from hr).symm ▸
+          (read (unboundedStep (compile m) input) (encode p) z) pad from
+        (show read (unboundedStep (compile m) input) (encode p) z=none from hr).symm ▸
           within_after_accept pad)
       obtain ⟨v,hv,he⟩ := bounded_packets m input _ _ _ hl hb
       refine ⟨v,hv,(encode_accept _).mp ?_⟩
       rw [←he,read_append]
-      rw [show read (unboundedStep (compile m) input) (encode (initial m)) z=none from hr]
+      rw [show read (unboundedStep (compile m) input) (encode p) z=none from hr]
       exact accept_absorbs m input _
   · rintro ⟨w,hs,hr⟩
     exact ⟨expand w,hs.expand,by rw [read_expand,hr]; rfl⟩
+
+theorem bounded_compile_accepts_iff {q c n : ℕ} (m : Source q c) (input : Fin n → Bool)
+    (k : ℕ) :
+    Accepts (compile m) input (2*k+1) ↔
+      ∃ w, BoundedTrace m input k (initial m) w ∧ read (step m input) (initial m) w=none := by
+  rw [accepts_iff_unbounded_within,←encode_initial]
+  exact bounded_compile_from_iff m input k (initial m)
 
 end P11.Complexity.WorkTape.TwoTrack

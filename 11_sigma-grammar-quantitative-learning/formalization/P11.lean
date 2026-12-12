@@ -243,3 +243,5 @@ import P11.TwoTrackMatrixLookup
 import P11.TwoTrackMatrixAddress
 
 import P11.TwoTrackComputedQuery
+
+import P11.TwoTrackQueryReturn
