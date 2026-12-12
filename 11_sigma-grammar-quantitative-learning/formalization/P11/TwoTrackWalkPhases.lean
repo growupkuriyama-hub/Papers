@@ -41,7 +41,7 @@ theorem site_after_iff {n k : ℕ} (inp : Fin n → Bool) (p : Fin 3) (x : Confi
     | accept => exact .final hr hs he
     | regular q u => rw [he] at h; exact .next hr hs he h
 
-private theorem arithBlind {n : ℕ} (inp : Fin n → Bool) (p : Fin 3)
+theorem arithBlind {n : ℕ} (inp : Fin n → Bool) (p : Fin 3)
     (op : Wide.Command C) (he : walkBlock p=arithmeticBlock op)
     (s : Config walkControlSize n) (a d : Fin 2) :
     step (walkDriver.cmd p) inp s a=step (walkDriver.cmd p) inp s d := by
@@ -139,7 +139,7 @@ theorem adv_handoff {n k : ℕ} (inp : Fin n → Bool) (i : Fin (n+2)) (b : ℕ)
   simp [advPadded,walkDriver,blocks,resume,advanceBlock,commitReturn,Wide.active,mapConfig,rightPC,
     advanceExit,finalExit,Wide.exit,walkBranch,move,moveNat,Continues,SiteAccepts]
 
-private def NoAccept {q c : ℕ} (M : Source q c) : Prop := ∀ p i t a, M.action p i t a≠.accept
+def NoAccept {q c : ℕ} (M : Source q c) : Prop := ∀ p i t a, M.action p i t a≠.accept
 
 private theorem map_not_accept {q r : ℕ} (f : Fin q → Fin r) (op : Op q) (h : op≠.accept) :
     mapOp f op≠.accept := by cases op <;> simp [mapOp] at h ⊢
@@ -164,7 +164,7 @@ private theorem return_noAccept {q c : ℕ} (M : Source q c) : NoAccept (AcceptR
     cases hx : M.action s i t a <;> simp [mapOp,hx]
   · simp
 
-private theorem advance_noAccept : NoAccept advance := by
+theorem advance_noAccept : NoAccept advance := by
   have h₁ : NoAccept Guess.enterRows := by
     intro p i t a
     simp only [Guess.enterRows]
@@ -176,7 +176,7 @@ private theorem advance_noAccept : NoAccept advance := by
   exact link_noAccept (return_noAccept _) (link_noAccept h₁ h₂ Guess.enterExit
     (fun _ => writeCurrent.initial)) edgeReturnBlock.exit (fun _ => commit.initial)
 
-private theorem noAccept_read {q c n : ℕ} (M : Source q c) (hM : NoAccept M) (input : Fin n → Bool)
+theorem noAccept_read {q c n : ℕ} (M : Source q c) (hM : NoAccept M) (input : Fin n → Bool)
     (s : Config q n) (w : List (Fin c)) (hn : s≠none) :
     read (step M input) s w≠none := by
   induction w generalizing s with
