@@ -1,0 +1,198 @@
+\section{How a free pair forces a long sentence}\label{sec:lower}
+
+We prove the contrapositive of (iv) \(\Rightarrow\) (i) and
+simultaneously prepare the necessity argument for evidence. Suppose
+\(a=1\) and \eqref{eq:FC} fails at an exposed idempotent \(e\).
+Take \(k,p,q,C\) as in \eqref{eq:exposed}. We construct a language
+substitutable even with the trivial typing, over the given alphabet.
+
+\subsection{A source with reversible letter actions}
+
+Use five distinct source letters \(l,b,\bar b,c,\bar c\). Put
+\[
+ W_0=\{l\},\qquad W_i=b W_{i-1}W_{i-1}\bar b\ \cup\
+ c W_{i-1}\bar c\quad(i\ge1).
+\]
+The unique word without a \(c\) has length \(3\cdot2^i-2\).
+Using distinct closers as in the bracket construction of
+\cite{KuriyamaTCS1} lets us dispense with levels on closing markers.
+
+\begin{lemma}\label{lem:source}
+If \(uxv,uyv\in W_n\), allowing empty factors, then \(x,y\)
+have identical distributions in \(W_n\). If different, each has
+length at least two.
+\end{lemma}
+\begin{proof}
+On stacks, top first, read \(l\) by popping \(X_0\). For \(i>0\)
+read \(b\) or \(c\) by replacing \(X_i\) with
+\(X_{i-1}X_{i-1}\bar b\) or \(X_{i-1}\bar c\), respectively.
+A closing letter pops just itself. No other moves are defined.
+Each letter acts injectively on its domain on all stacks, since
+an opening can be inverted by reading the level of the new top.
+Each move strictly decreases weight with weights \(4^i\) for
+\(X_i\) and one for a closer.
+
+Starting at \(X_i Z\), the first return to the tail \(Z\) reads
+exactly a member of \(W_i\). Indeed the tasks introduced by the
+first letter must be completed in order before its closer is
+popped, giving the assertion by induction. Conversely any member
+of \(W_i\) acts exactly as the partial operation popping \(X_i\).
+Its first leaf \(l\) after precisely \(i\) openings forces that
+initial level. In particular \(X_n\) to empty accepts \(W_n\).
+
+Two runs from any common stack to any common stack have the same
+partial action everywhere. Prove this, together with the length
+assertion, by induction on their total length. An empty run forces
+both empty by weight. Strip equal first letters by determinism.
+Different first letters require a branching task \(X_i Z\).
+Until both return to \(Z\), they cannot meet. Two unfinished
+runs have different closers immediately above \(Z\), and a
+finished run has weight at most that of \(Z\). Thus both start
+with complete members of \(W_i\) of length at least three, with
+identical partial action. Apply induction to their tails at \(Z\).
+Finally the fixed suffix \(v\) acts injectively, so a shared
+context gives precisely the common endpoints just analyzed.
+\end{proof}
+\subsection{Encoding without new letters}
+
+Choose noncommuting \(x,y\) of value \(e\) and a word \(\Xi\)
+of value \(k\). Put
+\[
+ A=x^j y,\quad B=yx^j,\quad j|x|\ge |y|+2|x|,\quad
+ d=|A|=|B|,\quad h=|\Xi|,\quad r=h+12 .
+\]
+Here \(j\) is a positive integer. We have \(A\ne B\) by the common-root criterion, and \(A\) is primitive.
+If \(A=R^m\), \(m\ge2\), then \(|x|+|R|\le j|x|\).
+Thus \(xR\) and \(Rx\) are both prefixes of \(A\), using
+periods \(|x|\) in its initial stretch and \(|R|\) throughout.
+Then \(x\) commutes with \(A\), hence with \(y\), impossible.
+
+Give the five letters distinct tags \(P_\sigma\in\{A,B\}^3\).
+Use the constant-length code
+\[
+ C_\sigma=BA^rB\,P_\sigma J_\sigma P_\sigma,\quad
+ J_c=\Xi^d,\quad J_\sigma=A^h\ (\sigma\ne c),\qquad
+ \kappa=(r+8+h)d .
+\]
+Call the first position of \(J_\sigma\) a token labelled \(\sigma\).
+A codeword fragment from either end containing the token determines
+the letter, by the tag on that side. The code has value \(k\) at
+\(c\) and \(e\) elsewhere.
+
+\paragraph{Synchronization.}
+Every occurrence of \(A^r\) is a displayed one. Indeed the gap
+between displayed occurrences has length \((8+h)d\), with no
+longer initial or final gap. An occurrence of length \(rd\) must
+overlap a displayed one by at least \(d\) letters, since otherwise
+its length is less than \((10+h)d\). The displacement is a multiple
+of \(d\), since a nontrivial rotation fixing \(A\) would give it
+a period properly dividing \(d\). A nonzero displacement reads a
+neighbouring \(B\) as \(A\), impossible. Thus any factor containing
+two tokens, which contains the displayed block between them, has
+the same phase modulo \(\kappa\) at every occurrence. All its token
+labels are intrinsic, since for each token it contains a determining
+fragment from at least one end.
+
+\paragraph{Gluing.}
+Let \(L_n=\operatorname{enc}(W_n)\) under this morphism and suppose \(uxv,uyv\in L_n\).
+Both cuts have fixed phases, measured from the outside, and both
+exteriors have fixed token lists by the tags. The token lists of
+\(x,y\) thus share a source context. If identical, the entire source
+words agree and \(x=y\). Otherwise each list has at least two
+tokens by Lemma~\ref{lem:source}. In another occurrence \(u'xv'\in L_n\)
+the phases and list of \(x\) are therefore the same. Replacing its
+list by that of \(y\) gives a source word of \(W_n\) by the lemma.
+
+Its encoding is exactly \(u'yv'\). At a cut inside a codeword,
+write its exterior and interior pieces as \(F,G\), in either
+order. The three valid pairs are
+\((F,G),(F,G'),(F',G)\), from the three known words.
+If the token is exterior, \(F\) determines the codeword and
+\(G=G'\). If interior, \(G\) determines it and \(F=F'\).
+Thus the fourth pair fits and takes its label from the token side.
+The cuts affect different codewords since two tokens are inside.
+Boundary cuts require no gluing. Interchanging \(x,y\) gives the
+converse. This proves unrestricted one-hole substitutability.
+
+\subsection{The missing type}
+
+The only word \(w_n\) of value \(e\) in \(L_n\) has length
+\(\kappa(3\cdot2^n-2)\). All others have value \(k\).
+Use starts \(Y_n\) and \(Z_n\), respectively, for \(L_n\)
+and \(L_n^-=L_n\setminus\{w_n\}\), \(n\ge1\), trimming unused rules.
+\[
+\begin{aligned}
+ Y_0&\to C_l,\\
+ Y_i&\to C_b Y_{i-1}Y_{i-1} C_{\bar b}\mid C_c Y_{i-1} C_{\bar c}
+ &&(1\le i\le n),\\
+ Z_i&\to C_c Y_{i-1} C_{\bar c} &&(1\le i\le n),\\
+ Z_i&\to C_b Z_{i-1}Y_{i-1} C_{\bar b}\mid C_b Y_{i-1}Z_{i-1} C_{\bar b}
+ &&(2\le i\le n).
+\end{aligned}
+\]
+The \(Z\) rules require a \(c\) somewhere. The CFG size in rules
+plus right-side symbols is at most \((5n+1)(2\kappa+3)\), and the
+maximum shortest nonterminal yield is at most \((2n+1)\kappa\)
+by using unary branches.
+For \(L_n\), descend to any requested rule along unary branches,
+then use unary branches below its children. This gives \(T=O(n)\).
+For \(L_n^-\) one can likewise ensure \(T=O(n)\) by additionally
+allowing \(Z_i\to C_c Z_{i-1} C_{\bar c}\) for \(i\ge2\).
+These redundant rules preserve language, linear size and rank two.
+
+\paragraph{Fixed exterior words.}
+For the general tests choose words \(P,Q\) of values \(p,q\)
+from \eqref{eq:exposed}, using the empty word for an adjoined
+identity. Then \(P L_n Q\) is still unconditionally one-hole
+substitutable if the code constants are chosen sufficiently large.
+Here are the boundary details, since arbitrary padding need not
+preserve the promise. For instance \(\{a,b\}\) satisfies unrestricted
+one-hole substitution, whereas in \(\{aa,ab\}\) the factors \(a,b\)
+share \(a\hole\) but disagree at \(\hole a\).
+
+Replace \(\Xi\) by a positive power so that
+\(hd>|P|+|Q|\), and increase \(r\) to \(2h+12\). The value \(k\)
+is unchanged. Both outer gaps before and after the designated
+blocks now have length at most \((8+2h)d\). The same overlap
+argument forces every occurrence of \(A^r\) to be designated.
+Phases are measured from the beginning of the encoded part,
+continuing periodically into the padding. No fictitious token
+lies in either pad. Indeed the left pad is shorter than the
+suffix from a token, and the right pad shorter than the prefix
+before a token. At a left cut in the left pad the copied piece
+up to the next boundary is therefore on the token-free side.
+It is unchanged in the two words with common exterior, since
+the pad is fixed. If instead the third occurrence cuts in the
+pad and the original cut is in a codeword, its phase puts the
+token outside the copied piece there too. The common exterior
+then determines that codeword, again leaving the copied piece
+unchanged. The same argument applies to the right pad. All other
+cuts glue as before. In particular the list argument is unchanged,
+since the pads contribute no tokens.
+
+A start rule adding these two fixed strings preserves linear size,
+linear rule thickness and rank at most two. The test \(C\) accepts
+precisely \(P w_n Q\) in this target, by \eqref{eq:exposed}.
+
+
+Thus even with any unrelated \(s\), \(P L_n Q\) defeats the one-slot
+bound. This completes Theorem~\ref{th:completion}.
+
+Binarization retains the root language and linear size and thickness
+on this family, since each introduced segment occurs in a short
+use of its rule. Hence the lower bound for representatives also
+applies to binary grammars with unit and empty rules.
+
+For the full family use the singleton test \(\{e\}\) with no padding.
+For \(s=t\), \(L_n^-\) also satisfies \(\Sub_1(s)\).
+Indeed filtering sentences by their \(s\)-values preserves the
+rectangle implication, since replacements preserve the full value.
+A characteristic set omitting \(w_n\) could be united with one for
+\(L_n^-\), forcing two different outputs on the same input.
+A semantic locking sequence omitting it could be continued by a
+text for \(L_n^-\). Forcing inclusion fails on this very sublanguage,
+and the only representative of the exceptional root type must be
+\(w_n\) by the identity context. This proves all necessities in
+Theorem~\ref{th:main}. Off the diagonal, the smaller language need
+not meet the promise. For trivial \(s\) the evidence is polynomial
+even when the requested \(t\)-value costs exponential length.
