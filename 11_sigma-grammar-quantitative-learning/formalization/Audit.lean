@@ -1147,3 +1147,13 @@ import P11
 #print axioms P11.Complexity.WorkTape.packed_write_arithmetic
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.bitPatch_value
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_bitPatch
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.Until.graft
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.bit_mask_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.bit_mask_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.verified_patch_until
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.verified_patch_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.verified_patch_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.addressed_patch_until
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.addressed_patch_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.addressed_patch_first_return
