@@ -40,3 +40,9 @@ import P13
 #print axioms P13.Search.candidates_complete
 #print axioms P13.Search.firstMove_sound
 #print axioms P13.Search.firstMove_none_iff
+#print axioms P13.selectCut_sound
+#print axioms P13.selectCut_exists
+#print axioms P13.irreducible_bounded_shape
+#print axioms P13.Search.chosen_agrees
+#print axioms P13.Search.selectedMove_sound
+#print axioms P13.Search.selectedMove_none_shape
