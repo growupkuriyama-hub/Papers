@@ -73,7 +73,7 @@ theorem census_arithmetic_first_return {n N b W : ℕ} (inp : Fin n → Bool) (i
   obtain ⟨_,V,_,h',_,hr,hc⟩ := census_arithmetic_replay inp i B op hzero hdim
   exact ⟨V,h.same_result (census_arithmetic_blind inp op) h',hr,hc⟩
 
-private theorem value_eq_word (xs ys : List Bool) (hl : xs.length=ys.length)
+theorem value_eq_word (xs ys : List Bool) (hl : xs.length=ys.length)
     (h : value xs=value ys) : xs=ys := by
   induction xs generalizing ys with
   | nil => simpa using hl.symm

@@ -1166,3 +1166,15 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.original_observations_first_return
 #print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.tag
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.decoded_observations_replay
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.thenDispatch
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.dispatch_inv
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.instructionTag_injective
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.source_action_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.source_action_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.address_arithmetic
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.address_move_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.address_move_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.tableUnpack_pack
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.tabulated_action
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.source_table_replay
