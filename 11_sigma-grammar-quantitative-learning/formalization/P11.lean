@@ -293,3 +293,6 @@ import P11.TwoTrackWalkExact
 import P11.TwoTrackWalkTimed
 
 import P11.TwoTrackBlankWalk
+
+import P11.TwoTrackPreservedStride
+import P11.TwoTrackStrideBank

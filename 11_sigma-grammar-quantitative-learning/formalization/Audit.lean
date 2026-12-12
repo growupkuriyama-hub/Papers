@@ -873,3 +873,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.blank_walk_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.blank_walk_costed_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.blank_binary_space_exact
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.two_steps
+#print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.first_inverse
+#print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.compiled_framed
+#print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.woven_rows
+#print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.split_bank
