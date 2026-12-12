@@ -790,3 +790,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_graph_origin
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_relative_observation
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_graph_lookup
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graphDelta_reach_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.encoded_graph_counting_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_lookup_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_graph_edge_call_iff

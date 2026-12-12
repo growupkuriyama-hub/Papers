@@ -38,7 +38,7 @@ theorem graph_relative_observation {C N : ℕ} (A : Fin N → Fin N → Bool) (s
 the encoded graph, regardless of the current input position. The
 work head starts at the first payload and returns to the left
 delimiter; only the two temporary columns may change. -/
-theorem compiled_graph_lookup {C N : ℕ} (zero counter addend acc : Fin C)
+theorem graph_lookup_replay {C N : ℕ} (zero counter addend acc : Fin C)
     (hzc : zero≠counter) (hza : zero≠acc) (hca : counter≠acc) (hac : addend≠counter) (haa : addend≠acc)
     (A : Fin N → Fin N → Bool) (s t row col : Fin N)
     (i : Fin (graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (w : List (Row C))
@@ -47,14 +47,14 @@ theorem compiled_graph_lookup {C N : ℕ} (zero counter addend acc : Fin C)
     (hcap : graphSize s t<2^w.length)
     (hl : tape b=marker) (hw : Rows tape (b+1) w) (hm : tape (b+1+C*w.length)=marker) :
     let input := graphInput A s t
-    let M := compile (graphLookup zero counter addend acc)
-    let start := encode (mapConfig leftPC (originStart (F:=3) i (b+1) tape))
+    let M := graphLookup zero counter addend acc
+    let start := mapConfig leftPC (originStart (F:=3) i (b+1) tape)
     let strideCost := 4*(C*w.length)+3
     ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (w' : List (Row C)),
-      as.length≤4*(i.val+graphPrefix s t+3+1+(2*row.val+1)*strideCost+1+(graphOffset row col+1)*strideCost) ∧
-      Within M input (2*(b+1+C*w.length)+1) start as ∧
-      read (unboundedStep M input) start as=
-        encode (mapConfig rightPC (relativeQueryObserved (C:=C) (.bit (A row col)) (graphDataAt s t row col) b u)) ∧
+      as.length≤ i.val+graphPrefix s t+3+1+(2*row.val+1)*strideCost+1+(graphOffset row col+1)*strideCost ∧
+      BoundedTrace M input (b+1+C*w.length) start as ∧
+      read (step M input) start as=
+        mapConfig rightPC (relativeQueryObserved (C:=C) (.bit (A row col)) (graphDataAt s t row col) b u) ∧
       Rows u (b+1) w' ∧ w'.length=w.length ∧
       (∀ p, p≠counter → p≠acc → column p w'=column p w) ∧
       (∀ x, x≤b ∨ b+C*w.length<x → u x=tape x) := by
@@ -86,10 +86,40 @@ theorem compiled_graph_lookup {C N : ℕ} (zero counter addend acc : Fin C)
   obtain ⟨htrace,hr⟩ := he.chain_bounded (origin 3) (relativeQuery zero counter addend acc)
     (originExit (F:=3)) resume input (0 : Fin 1) hs (hp.symm ▸ hbs)
   rw [hp,hrb] at hr
-  refine ⟨expand (as++0::bs),u,w',?_,htrace.expand,?_,hw',hlen,hcols,hframe⟩
-  · rw [Counter.expand_length,List.length_append,List.length_cons]
-    omega
-  · rw [read_expand]
-    exact congrArg encode hr
+  refine ⟨as++0::bs,u,w',?_,htrace,hr,hw',hlen,hcols,hframe⟩
+  rw [List.length_append,List.length_cons]
+  omega
+
+/-- With arbitrary live row and column indices, read that edge from
+the encoded graph, regardless of the current input position. The
+work head starts at the first payload and returns to the left
+delimiter; only the two temporary columns may change. -/
+theorem compiled_graph_lookup {C N : ℕ} (zero counter addend acc : Fin C)
+    (hzc : zero≠counter) (hza : zero≠acc) (hca : counter≠acc) (hac : addend≠counter) (haa : addend≠acc)
+    (A : Fin N → Fin N → Bool) (s t row col : Fin N)
+    (i : Fin (graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (w : List (Row C))
+    (hz : value (column zero w)=0) (hc : value (column counter w)=row.val)
+    (hk : value (column addend w)=N) (ha : value (column acc w)=col.val)
+    (hcap : graphSize s t<2^w.length)
+    (hl : tape b=marker) (hw : Rows tape (b+1) w) (hm : tape (b+1+C*w.length)=marker) :
+    let input := graphInput A s t
+    let M := compile (graphLookup zero counter addend acc)
+    let start := encode (mapConfig leftPC (originStart (F:=3) i (b+1) tape))
+    let strideCost := 4*(C*w.length)+3
+    ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (w' : List (Row C)),
+      as.length≤4*(i.val+graphPrefix s t+3+1+(2*row.val+1)*strideCost+1+(graphOffset row col+1)*strideCost) ∧
+      Within M input (2*(b+1+C*w.length)+1) start as ∧
+      read (unboundedStep M input) start as=
+        encode (mapConfig rightPC (relativeQueryObserved (C:=C) (.bit (A row col)) (graphDataAt s t row col) b u)) ∧
+      Rows u (b+1) w' ∧ w'.length=w.length ∧
+      (∀ p, p≠counter → p≠acc → column p w'=column p w) ∧
+      (∀ x, x≤b ∨ b+C*w.length<x → u x=tape x) := by
+  obtain ⟨as,u,w',hf,hs,hr,hu,hlen,hcols,hframe⟩ :=
+    graph_lookup_replay zero counter addend acc hzc hza hca hac haa
+      A s t row col i b tape w hz hc hk ha hcap hl hw hm
+  refine ⟨expand as,u,w',?_,hs.expand,?_,hu,hlen,hcols,hframe⟩
+  · rw [Counter.expand_length]
+    exact Nat.mul_le_mul_left _ hf
+  · rw [read_expand,hr]
 
 end P11.Complexity.WorkTape.TwoTrack.Wide
