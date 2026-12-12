@@ -180,3 +180,5 @@ import P11.ExecutableWordInventory
 import P11.SaturationProbes
 import P11.ExecutableWordVisits
 import P11.ExecutableWordEvidence
+
+import P11.ExecutableWordObserver
