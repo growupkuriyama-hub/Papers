@@ -1136,3 +1136,10 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.replace_fixed_pieces
 #print axioms P11.FixedTyping.LocalPeriod.corner_power_of_uniform
 #print axioms P11.FixedTyping.LocalPeriod.transient_representative_by_local_period
+
+#print axioms P11.FixedTyping.LocalPeriod.transientCost_degree
+#print axioms P11.FixedTyping.LocalPeriod.all_representatives_degree_28
+#print axioms P11.FixedTyping.GeneralCFG.representative_degree_28_from_general
+#print axioms P11.FixedTyping.GeneralCFG.uniform_word_evidence_degree_30
+#print axioms P11.FixedTyping.GeneralCFG.executable_word_evidence_degree_30
+#print axioms P11.FixedTyping.GeneralCFG.evidence_degree_30_for_letter_types
