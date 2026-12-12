@@ -7,8 +7,12 @@ This edition uses **transient** for a type outside the minimal ideal.
 Result C here concerns **word typings**; it is not the archived result C
 about tree signatures.
 
-**17 of 17 proof-bearing numbered results** are checked on the stated
-interfaces. A partial entry, a definition, or a result from an earlier
+**17 of 17 proof-bearing numbered results in the pinned baseline** are
+checked on the stated interfaces. For the later manuscript revision
+`299f3926` (PR #440), the new proof of Lemma 5.1 and the conditional
+arithmetic for the degree-30 bound are checked separately. Its
+arbitrary-cut local-period proof has not yet been fully formalized;
+see the [revised-proof checkpoint](checkpoints/two-track-bit-and-local-period-audit-2026-12-13.md). A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
 [unrestricted-work-tape extension](checkpoints/standard-unbounded-logspace-2026-12-12.md), the
 [bounded-work-tape extension](checkpoints/standard-work-tape-reductions-2026-12-12.md), the
