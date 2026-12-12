@@ -9,7 +9,7 @@ open Scan
 
 variable {A S T : Type*} [Semigroup S] [Semigroup T]
 
-private def fullBlock {c : ℕ} (b : Fin c → A) : Word A := FreeMonoid.ofList (List.ofFn b)
+def fullBlock {c : ℕ} (b : Fin c → A) : Word A := FreeMonoid.ofList (List.ofFn b)
 
 private theorem read_of_take {c : ℕ} (w : List A) (h : c≤w.length) :
     ∃ b : Fin c → A, (fullBlock b).toList=w.take c := by
@@ -47,16 +47,16 @@ def BoundedShape (c b : ℕ) (w : Word A) : Prop :=
 def blockLength (A S : Type*) [Fintype A] [Fintype S] : ℕ :=
   3+Fintype.card A*Fintype.card S^2
 
-private theorem bound_for_cut [Fintype A] [LinearOrder A] (c : ℕ) (hC : 0<c)
-    (cut : (Fin c → A) → LoopCut A) (hZ : ∀ b, fullBlock b=(cut b).z 1)
-    (x : Word A) : ∃ y, Reduction (Set.range cut) x y ∧
-      BoundedShape c (9*Fintype.card A^c+1) y := by
+/-- Any set of elementary cuts covering all full blocks forces
+the same bound for each of its irreducible words. -/
+theorem irreducible_bounded_shape [Fintype A] [LinearOrder A] (c : ℕ) (hC : 0<c)
+    (cut : (Fin c → A) → LoopCut A) (cuts : Set (LoopCut A))
+    (hCut : ∀ b, cut b ∈ cuts) (hZ : ∀ b, fullBlock b=(cut b).z 1)
+    (y : Word A) (hirr : ∀ z, ¬Decreasing cuts y z) :
+    BoundedShape c (9*Fintype.card A^c+1) y := by
   classical
   let B := Fin c → A
-  let cuts : Set (LoopCut A) := Set.range cut
-  have hCut (b : B) : cut b ∈ cuts := ⟨b,rfl⟩
   have hLen (b : B) : (fullBlock b).length=c := List.length_ofFn
-  obtain ⟨y,hxy,hirr⟩ := exists_irreducible cuts x
   obtain ⟨bs,tail,ht,hsp⟩ := aligned_partition c hC y.toList
   rw [FreeMonoid.ofList_toList] at hsp
   have hI : ∀ z, ¬Decreasing cuts (readBlocks fullBlock bs) z :=
@@ -67,7 +67,7 @@ private theorem bound_for_cut [Fintype A] [LinearOrder A] (c : ℕ) (hC : 0<c)
   have hsmall : ps.length≤9*Fintype.card A^c := calc
     _ ≤ 9*Fintype.card B := hl
     _ = _ := congrArg (fun n => 9*n) hcard
-  refine ⟨y,hxy,ps++[(FreeMonoid.ofList tail,1)],?_,?_,?_⟩
+  refine ⟨ps++[(FreeMonoid.ofList tail,1)],?_,?_,?_⟩
   · simpa only [List.length_append,List.length_singleton] using Nat.add_le_add_right hsmall 1
   · intro p hp
     rcases List.mem_append.mp hp with hp | hp
@@ -78,6 +78,14 @@ private theorem bound_for_cut [Fintype A] [LinearOrder A] (c : ℕ) (hC : 0<c)
     simp only [product,List.map_append,List.prod_append,List.map_cons,List.map_nil,
       List.prod_cons,List.prod_nil,pow_one,mul_one] at hP ⊢
     rw [hP]
+
+private theorem bound_for_cut [Fintype A] [LinearOrder A] (c : ℕ) (hC : 0<c)
+    (cut : (Fin c → A) → LoopCut A) (hZ : ∀ b, fullBlock b=(cut b).z 1)
+    (x : Word A) : ∃ y, Reduction (Set.range cut) x y ∧
+      BoundedShape c (9*Fintype.card A^c+1) y := by
+  obtain ⟨y,hxy,hirr⟩ := exists_irreducible (Set.range cut) x
+  exact ⟨y,hxy,irreducible_bounded_shape c hC cut (Set.range cut)
+    (fun b => ⟨b,rfl⟩) hZ y hirr⟩
 
 /-- Fix a cut for each full block. Every irreducible for those cuts has
 the exact manuscript bound 9*|A|^c+1 on the number of power pieces. -/

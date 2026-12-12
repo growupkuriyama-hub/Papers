@@ -1,8 +1,13 @@
 # Paper 13 Lean formalization
 
 Scope: *The Arity of Substitution and the Size of Positive Evidence*,
-[manuscript baseline 0a1467fa](https://github.com/growupkuriyama-hub/Papers/commit/0a1467fa90db4bf1d28349d5b6f35f671b100573).
-This is a separate Lean project. The manuscript and PDFs are unchanged.
+[initial manuscript baseline 0a1467fa](https://github.com/growupkuriyama-hub/Papers/commit/0a1467fa90db4bf1d28349d5b6f35f671b100573).
+This is a separate Lean project. The manuscript and PDFs are unchanged
+by these Lean checkpoints. The subsequent
+[review revision cfbc5a66](https://github.com/growupkuriyama-hub/Papers/commit/cfbc5a66)
+keeps the local rewrite and bound used below and spells out the
+prefix-table algorithm. Its MCFG non-adjacency normalization is not
+yet formalized.
 
 ## Reused proofs and new work
 
@@ -16,7 +21,7 @@ NL=coNL development is not a Paper 13 dependency.
 | --- | --- |
 | §2, exposed idempotents and safe ideal | Checked: positivity of the observation context argument, greatest two-sided ideal avoiding exposed idempotents, minimal ideal containment, all-tests equivalence. |
 | §3, one-hole distinction and joint typing | Checked: singleton languages separate distinct literal words, the two-hole promise survives refinement by the product typing, and failure at an exposed idempotent yields exponentially many distinct one-hole spellings of one type. |
-| §3, Uniform reduction, local move (M) | Checked: a third unchanged occurrence licenses both directions of both local rewrites; type and length are preserved. The exact internal-position pigeonhole also supplies a legal cut in every block of manuscript length. Length, letter counts, both agreed typings and two-hole distributions extend along any decreasing rewrite sequence. Existence of an irreducible, heredity by factors, and the local periodicity forced at any eligible triple are checked. The global aligned scan, the exact regular-expression description, and a polynomial bound on the number of available representative words are also checked. The executable search for one decreasing move is sound and complete for its supplied selector. Constructing the selector and proving the full polynomial-time algorithm are still open. |
+| §3, Uniform reduction, local move (M) | Checked: a third unchanged occurrence licenses both directions of both local rewrites; type and length are preserved. The exact internal-position pigeonhole also supplies a legal cut in every block of manuscript length. Length, letter counts, both agreed typings and two-hole distributions extend along any decreasing rewrite sequence. Existence of an irreducible, heredity by factors, and the local periodicity forced at any eligible triple are checked. The global aligned scan, the exact regular-expression description, and a polynomial bound on the number of available representative words are also checked. The executable selector succeeds on every full block. The single-move oracle is sound, and its failure certifies the bounded shape of the input. The full polynomial-time algorithm is still open. |
 | Thm 2.2, one-hole diagonal | The Paper 11 qualitative CFG classification and the executable degree-30 characteristic/locking result are transferred with the equivalent all-tests hypothesis. The new degree-29 argument and the exact Paper 13 presentation bounds are not yet certified. |
 | Independent test completions, two-hole MCFG evidence, Boolean decisions, and shape of the bound | Open in this project. |
 
@@ -36,4 +41,4 @@ The toolchain and mathlib are pinned in `lean-toolchain` and
 directory from the same repository checkout. The audit reports standard
 Lean axioms and rejects `sorryAx`; the smoke tests complement the proofs.
 
-See [the starting checkpoint](checkpoints/01-start.md) [the two growth interfaces](checkpoints/02-growth.md), [lexicographic normalization](checkpoints/03-lexicographic.md), [the bounded regular codomain](checkpoints/04-bounded-regular.md), and [executable move search](checkpoints/05-move-search.md).
+See [the starting checkpoint](checkpoints/01-start.md) [the two growth interfaces](checkpoints/02-growth.md), [lexicographic normalization](checkpoints/03-lexicographic.md), [the bounded regular codomain](checkpoints/04-bounded-regular.md), [executable move search](checkpoints/05-move-search.md), and [the verified cut selector and move oracle](checkpoints/06-selected-move.md).

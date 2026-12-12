@@ -54,12 +54,15 @@ private theorem colour_collision [Fintype A] [Fintype S]
   · exact Fin.ext he
   · exact (hp j i hr hij.symm).elim
 
+private def cutAt (w : List A) (i j : Interior w) : LoopCut A :=
+  ⟨before w i, pos [charAt w i] (List.cons_ne_nil _ _),
+    FreeMonoid.ofList ((w.take (j.val+1)).drop (i.val+2)), after w j⟩
+
 set_option maxHeartbeats 350000 in
-/-- A block of manuscript length has a valid pair of cuts. -/
-theorem exists_loop_cut [Fintype A] [Fintype S] (s : PosWord A →ₙ* S)
-    (w : List A) (h : 3+Fintype.card A*Fintype.card S^2≤w.length) :
-    ∃ D : LoopCut A, D.anchor.val.length=1 ∧ D.z 1=FreeMonoid.ofList w ∧ D.Agrees s := by
-  obtain ⟨i,j,hij,hc⟩ := colour_collision s w h
+private theorem cutAt_sound (s : PosWord A →ₙ* S) (w : List A) (i j : Interior w)
+    (hij : i.val < j.val) (hc : colour s w i = colour s w j) :
+    (cutAt w i j).anchor.val.length = 1 ∧
+      (cutAt w i j).z 1 = FreeMonoid.ofList w ∧ (cutAt w i j).Agrees s := by
   have hi := i.isLt
   have hj := j.isLt
   let a := charAt w i
@@ -82,26 +85,80 @@ theorem exists_loop_cut [Fintype A] [Fintype S] (s : PosWord A →ₙ* S)
     rw [List.drop_eq_getElem_cons (by omega),hleft] at ht
     change _ ++ charAt w j :: _ = _ at ht
     simpa only [ha,List.singleton_append,List.append_assoc] using ht.symm
-  let D : LoopCut A := ⟨before w i,pos [a] (List.cons_ne_nil _ _),FreeMonoid.ofList mid,after w j⟩
+  let D := cutAt w i j
   have hbefore : D.leftLong = before w j := by
     apply Subtype.ext
     apply FreeMonoid.toList.injective
-    simpa only [D,LoopCut.leftLong,LoopCut.u,before,pos,FreeMonoid.toList_mul,
+    simpa only [D,cutAt,LoopCut.leftLong,LoopCut.u,before,pos,FreeMonoid.toList_mul,
       FreeMonoid.toList_ofList,List.append_assoc] using hleft.symm
   have hafter : D.rightLong = after w i := by
     apply Subtype.ext
     apply FreeMonoid.toList.injective
-    simpa only [D,LoopCut.rightLong,LoopCut.v,after,pos,FreeMonoid.toList_mul,
+    simpa only [D,cutAt,LoopCut.rightLong,LoopCut.v,after,pos,FreeMonoid.toList_mul,
       FreeMonoid.toList_ofList,List.append_assoc] using hright.symm
   have hZ : D.z 1=FreeMonoid.ofList w := by
     apply FreeMonoid.toList.injective
-    simpa only [D,LoopCut.z,LoopCut.u,pow_one,before,after,pos,FreeMonoid.toList_mul,
+    simpa only [D,cutAt,LoopCut.z,LoopCut.u,pow_one,before,after,pos,FreeMonoid.toList_mul,
       FreeMonoid.toList_ofList,List.append_assoc] using hraw.symm
-  refine ⟨D,rfl,hZ,?_⟩
+  refine ⟨rfl,hZ,?_⟩
   constructor
   · rw [hbefore]
     exact congrArg (fun p : A×S×S => p.2.1) hc
   · rw [hafter]
     exact congrArg (fun p : A×S×S => p.2.2) hc
+
+/-- A block of manuscript length has a valid pair of cuts. -/
+theorem exists_loop_cut [Fintype A] [Fintype S] (s : PosWord A →ₙ* S)
+    (w : List A) (h : 3+Fintype.card A*Fintype.card S^2≤w.length) :
+    ∃ D : LoopCut A, D.anchor.val.length=1 ∧ D.z 1=FreeMonoid.ofList w ∧ D.Agrees s := by
+  obtain ⟨i,j,hij,hc⟩ := colour_collision s w h
+  exact ⟨cutAt w i j, cutAt_sound s w i j hij hc⟩
+
+private def orderedPairs (n : ℕ) : List (Fin n × Fin n) :=
+  (List.finRange n).flatMap fun i => (List.finRange n).map fun j => (i,j)
+
+private theorem mem_orderedPairs {n : ℕ} (i j : Fin n) :
+    (i,j) ∈ orderedPairs n := by
+  apply List.mem_flatMap.mpr
+  exact ⟨i, List.mem_finRange i, List.mem_map.mpr ⟨j,List.mem_finRange j,rfl⟩⟩
+
+private def seekPair [DecidableEq A] [DecidableEq S] (s : PosWord A →ₙ* S)
+    (w : List A) : Option (Interior w × Interior w) :=
+  (orderedPairs (w.length-2)).find? fun (i,j) =>
+    decide (i.val < j.val ∧ colour s w i = colour s w j)
+
+/-- Enumerate ordered interior positions and retain the first equal-colour pair. -/
+def selectCut [DecidableEq A] [DecidableEq S] (s : PosWord A →ₙ* S) (w : List A) :
+    Option (LoopCut A) :=
+  (seekPair s w).map fun (i,j) => cutAt w i j
+
+theorem selectCut_sound [DecidableEq A] [DecidableEq S] (s : PosWord A →ₙ* S)
+    {w : List A} {D : LoopCut A} (h : selectCut s w = some D) :
+    D.anchor.val.length = 1 ∧ D.z 1 = FreeMonoid.ofList w ∧ D.Agrees s := by
+  unfold selectCut at h
+  cases hseek : seekPair s w with
+  | none => simp [hseek] at h
+  | some ij =>
+    obtain ⟨i,j⟩ := ij
+    rw [hseek] at h
+    change some (cutAt w i j) = some D at h
+    have hd : cutAt w i j = D := Option.some.inj h
+    subst D
+    unfold seekPair at hseek
+    have hp := (List.find?_eq_some_iff_append.mp hseek).1
+    have hc : i.val < j.val ∧ colour s w i = colour s w j := of_decide_eq_true hp
+    exact cutAt_sound s w i j hc.1 hc.2
+
+theorem selectCut_exists [DecidableEq A] [DecidableEq S] [Fintype A] [Fintype S]
+    (s : PosWord A →ₙ* S) (w : List A) (h : 3+Fintype.card A*Fintype.card S^2≤w.length) :
+    ∃ D, selectCut s w = some D := by
+  obtain ⟨i,j,hij,hc⟩ := colour_collision s w h
+  unfold selectCut
+  cases hseek : seekPair s w with
+  | none =>
+    unfold seekPair at hseek
+    have hb := List.find?_eq_none.mp hseek (i,j) (mem_orderedPairs i j)
+    exact (hb (decide_eq_true ⟨hij,hc⟩)).elim
+  | some ij => exact ⟨_,rfl⟩
 
 end P13
