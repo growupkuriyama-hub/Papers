@@ -1039,3 +1039,17 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.selectedCells_spec
 #print axioms P11.FixedTyping.LocalPeriod.repeated_idempotent_cells
 #print axioms P11.FixedTyping.LocalPeriod.shorter_idempotent_in_minimal
+
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.Tiles.partition
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_parts
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.filter_exact_middle
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.bound_selected_piece
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.replacement_eq
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.replay_spelling
+#print axioms P11.FixedTyping.LocalPeriod.exists_framed_in_lot
+#print axioms P11.FixedTyping.LocalPeriod.Packet.dense_shared_frames
+#print axioms P11.FixedTyping.LocalPeriod.aligned_lot_packets
+#print axioms P11.FixedTyping.LocalPeriod.aligned_lot_group
+#print axioms P11.FixedTyping.LocalPeriod.padded_commutation
+#print axioms P11.FixedTyping.LocalPeriod.padded_collapse
+#print axioms P11.FixedTyping.LocalPeriod.code_of_neutral_return

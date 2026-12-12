@@ -369,3 +369,8 @@ import P11.CFGIndependentMarks
 import P11.CFGTwoMaskReplay
 import P11.LocalPeriodSamePhase
 import P11.LocalPeriodCellType
+
+import P11.CFGFrontierPartitions
+import P11.LocalPeriodFramedSites
+import P11.LocalPeriodSiteGroup
+import P11.LocalPeriodDistanceCodes
