@@ -374,3 +374,7 @@ import P11.CFGFrontierPartitions
 import P11.LocalPeriodFramedSites
 import P11.LocalPeriodSiteGroup
 import P11.LocalPeriodDistanceCodes
+
+import P11.CFGPartBounds
+import P11.LocalPeriodTripleCuts
+import P11.LocalPeriodCellInstall
