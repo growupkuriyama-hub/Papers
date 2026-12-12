@@ -1121,3 +1121,11 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.count_from_code_list
 #print axioms P11.FixedTyping.LocalPeriod.count_from_site_family
 #print axioms P11.FixedTyping.LocalPeriod.no_small_period_bound_from_count_family
+
+#print axioms P11.FixedTyping.BinaryCFG.Parse.exists_typed_shortest_bounded_height
+#print axioms P11.FixedTyping.LocalPeriod.lot_budget
+#print axioms P11.FixedTyping.LocalPeriod.ample_window
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.extendWindow_replacement
+#print axioms P11.FixedTyping.LocalPeriod.local_period_bound_from_lots
+#print axioms P11.FixedTyping.LocalPeriod.representative_of_window_bound
+#print axioms P11.FixedTyping.LocalPeriod.local_power_representative

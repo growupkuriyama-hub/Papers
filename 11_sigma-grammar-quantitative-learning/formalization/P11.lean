@@ -410,3 +410,9 @@ import P11.LocalPeriodActualCount
 import P11.LocalPeriodCountFromCodes
 import P11.LocalPeriodCountFromSites
 import P11.LocalPeriodCountLedger
+
+import P11.CFGTypedExtremality
+import P11.LocalPeriodLotBudget
+import P11.LocalPeriodExtendWindow
+import P11.LocalPeriodFromLots
+import P11.LocalPeriodPositiveRepresentative
