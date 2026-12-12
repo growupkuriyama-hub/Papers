@@ -182,3 +182,7 @@ import P11.ExecutableWordVisits
 import P11.ExecutableWordEvidence
 
 import P11.ExecutableWordObserver
+
+import P11.WordWork
+import P11.ListWorkChart
+import P11.MeteredWordFactors
