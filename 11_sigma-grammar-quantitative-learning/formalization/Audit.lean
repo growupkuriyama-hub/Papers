@@ -460,3 +460,14 @@ import P11
 #print axioms P11.FixedTyping.GeneralCFG.binary_size_bound
 #print axioms P11.FixedTyping.GeneralCFG.binary_hasShort
 #print axioms P11.FixedTyping.GeneralCFG.polynomial_general_word_evidence
+
+#print axioms P11.FixedTyping.LowerWitnessGrammar.general_lang
+#print axioms P11.FixedTyping.LowerWitnessGrammar.general_thickness
+#print axioms P11.FixedTyping.LowerWitnessGrammar.general_size
+#print axioms P11.FixedTyping.LowerEvidenceWitness.CodeCertificate.bin_rep_lower
+#print axioms P11.FixedTyping.LowerEvidenceWitness.not_F_binary_rep_obstruction
+#print axioms P11.FixedTyping.LowerEvidenceWitness.not_F_no_uniform_characteristic
+#print axioms P11.FixedTyping.NullableBinaryCFG.fibreCondition_iff_polynomial_binary_representatives
+#print axioms P11.FixedTyping.commutative_fibre_classification
+#print axioms P11.FixedTyping.localGroup_iff_every_finite_typing_polynomial
+#print axioms P11.FixedTyping.exists_onto_typing_without_polynomial_evidence

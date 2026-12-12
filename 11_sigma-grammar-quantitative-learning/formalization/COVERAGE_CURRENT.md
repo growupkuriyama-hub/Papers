@@ -7,9 +7,10 @@ This edition uses **transient** for a type outside the minimal ideal.
 Result C here concerns **word typings**; it is not the archived result C
 about tree signatures.
 
-**9 of 17 proof-bearing numbered results** are checked on the stated
+**11 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[binary representative and classification checkpoint](checkpoints/binary-rep-classification-2026-12-12.md), the
 [general binarization checkpoint](checkpoints/general-binary-2026-12-12.md), the
 [fixed-alphabet lower-bound checkpoint](checkpoints/lower-witness-2026-12-12.md), the
 [physical-exchange checkpoint](checkpoints/lower-physical-exchange-2026-12-12.md), the
@@ -33,10 +34,10 @@ tree manuscript does not count as checked. See the
 | Lemma 4.1 | `lem:word` | CHECKED: the literal partial parser, inverse on shaped stacks, first passage, complete-task domains, equivalence on every reachable stack for common endpoints, equality when either input is a single-letter power, and contextual substitution. |
 | Theorem 4.2 (A) | `thm:fibre-lower` | CHECKED: the same-alphabet two-language witness, literal substitutability through both arbitrary cuts, finite CFGs with linear presentation size and ordinary thickness, singleton output-fibre deletion, and the indispensable word of length at least 2^n for every eligible characteristic sample and semantic locking sequence. See LowerEvidenceWitness.fixed_alphabet_lower_bound, CodeCertificate.grammar_bounds, char_forced and lock_forced. |
 | Lemma 5.1 | `lem:algebraic` | CHECKED: `FibreCondition.idempotent_unique` and `FibreCondition.local_product_mem_minimal`, including the threshold `|S|+1` for an arbitrary local product. |
-| Theorem 5.2 (B) | `thm:fibre-upper` | PARTIAL: `polynomial_word_evidence` proves (F) gives a uniform polynomial in the original rule-plus-right-hand-side size and ordinary thickness for all four binary rule forms, including empty yields and unreduced tables. It bounds total characteristic-sample cost and semantic locking cost for the first-repeat learner given correct Boolean membership. GeneralCFG.binary_lang, binary_size_bound and binary_hasShort certify arbitrary right-hand-side binarization, and GeneralCFG.polynomial_general_word_evidence extends the bound to all finite CFGs. The improved degree and executable learner bound remain open. Failure of (F) forces exponential evidence via LowerEvidenceWitness.failure_of_F_certificate. The long word is also its only same-type distribution representative; the existing literal witnesses still need to be instantiated in the new normalization model for the binary representative obstruction. |
+| Theorem 5.2 (B) | `thm:fibre-upper` | CHECKED (qualitative classification): `commutative_fibre_classification` assembles all three clauses. The positive argument controls the original rule-plus-symbol size and thickness for arbitrary finite CFGs and uses the direct word operator and first-repeat learner, with Boolean membership specified extensionally. The negative argument refutes any polynomial bound for arbitrary operators, and even the binary representative statistic is exponential for the normalized witness. The sharper manuscript exponent and executable membership/runtime are not checked. |
 | Lemma 5.3 | `lem:fibre-sentinels` | CHECKED: `BinaryCFG.many_sentinels` and its uniform finite-type parameters. The proof does not require the type map to be onto. |
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction` via intrinsic minimal-ideal stability rather than Rees coordinates. |
-| Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | PARTIAL: `localGroup_iff_every_finite_typing` and the `|S|+1` alphabet construction establish the algebraic equivalence with universal (F). Transfer to evidence relies on the still-partial Theorem 5.2. |
+| Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | CHECKED: `localGroup_iff_every_finite_typing_polynomial` transfers the algebraic equivalence to evidence. `exists_onto_typing_without_polynomial_evidence` gives the negative typing on every alphabet of size at least `|S|+1`. |
 | Proposition 6.2 (C, table input) | `prop:fibre-test` | NOT CHECKED: the multiplication-table algorithm and the linear-length negative-certificate bound. |
 | Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | PARTIAL: exact equivalence of failure of (F), the two-return-word test, and internal labelled branching in a mergeable pair component. The \(O(|\mathcal Q|^2|\Sigma|)\) algorithm and `NL`-completeness are not certified. |
 | Corollary 7.1 | `cor:tcs1-operator` | NOT CHECKED: optional transfer to the companion operator. |
