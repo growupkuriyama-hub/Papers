@@ -841,3 +841,6 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.reaches_arc_boundary
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.outgoing_return_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.returns_chosen_neighbour
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pending_of_boundary
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.every_arc_return_is_neighbour
