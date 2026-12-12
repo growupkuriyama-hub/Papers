@@ -1,0 +1,39 @@
+# Paper 13 Lean formalization
+
+Scope: *The Arity of Substitution and the Size of Positive Evidence*,
+[manuscript baseline 0a1467fa](https://github.com/growupkuriyama-hub/Papers/commit/0a1467fa90db4bf1d28349d5b6f35f671b100573).
+This is a separate Lean project. The manuscript and PDFs are unchanged.
+
+## Reused proofs and new work
+
+The in-repository Lake dependency `paper11` refers to the frozen
+Paper 11 proof sources, not to its local build artifacts. This keeps
+one source of truth without restarting Paper 11's verification.
+The import list is selective: the supplementary fixed-tape
+NL=coNL development is not a Paper 13 dependency.
+
+| Manuscript item | Lean status |
+| --- | --- |
+| §2, exposed idempotents and safe ideal | Checked: positivity of the observation context argument, greatest two-sided ideal avoiding exposed idempotents, minimal ideal containment, all-tests equivalence. |
+| §3, one-hole distinction and joint typing | Checked: singleton languages separate distinct literal words, and the two-hole promise survives refinement by the product typing. |
+| §3, Uniform reduction, local move (M) | Checked: a third unchanged occurrence licenses both directions of both local rewrites; type and length are preserved. The full normalization theorem is not yet checked. |
+| Thm 2.2, one-hole diagonal | The Paper 11 qualitative CFG classification and the executable degree-30 characteristic/locking result are transferred with the equivalent all-tests hypothesis. The new degree-29 argument and the exact Paper 13 presentation bounds are not yet certified. |
+| Uniform reduction as a bounded regular codomain, independent test completions, two-hole MCFG evidence, Boolean decisions, and shape of bound | Open in this project. |
+
+No coverage row implies that the surrounding numbered theorem is fully checked.
+
+## Build and audit
+
+From this directory with Lean (Elan) and Git installed:
+
+```sh
+lake exe cache get    # optional mathlib cache for a fresh checkout
+sh check.sh
+```
+
+The toolchain and mathlib are pinned in `lean-toolchain` and
+`lake-manifest.json`. The dependency requires the sibling Paper 11
+directory from the same repository checkout. The audit reports standard
+Lean axioms and rejects `sorryAx`; the smoke tests complement the proofs.
+
+See [the starting checkpoint](checkpoints/01-start.md).
