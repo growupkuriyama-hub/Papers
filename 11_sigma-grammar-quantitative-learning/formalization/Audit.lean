@@ -650,3 +650,11 @@ import P11
 #print axioms P11.Complexity.WorkTape.unbounded_iff_exists_limit
 #print axioms P11.Complexity.WorkTape.standard_nonacceptance_iff_counting
 #print axioms P11.Complexity.WorkTape.uniform_machine_reduction
+
+#print axioms P11.Complexity.IndexedMachine.driver_iff
+#print axioms P11.Complexity.IndexedMachine.run_iff_replay
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.survey_run_iff
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.round_run_iff
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.layer_run_exact
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.nonreach_run_iff
+#print axioms P11.Complexity.WorkTape.not_accepts_iff_machine_run
