@@ -921,3 +921,7 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.remembered_include_complete
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.checked_edge_flag_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.checked_target_false_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.return_only_no_accept
+#print axioms P11.Complexity.WorkTape.TwoTrack.return_only_first_exit_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.blocks_accept_via_return
