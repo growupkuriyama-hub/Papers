@@ -62,4 +62,11 @@ example : ∃ t : PosWord (Fin 3) →ₙ* Bool, Function.Surjective t ∧
     ¬ FibreCondition K t :=
   exists_onto_typing_not_fibreCondition K (e := true) rfl (by intro h; change true = false at h; cases h) (by decide)
 
+-- The same negative instance has a certificate in the actual positive-word type.
+example : ∃ (e : Bool) (x y : PosWord (Fin 3)), e * e = e ∧ e ∉ K.carrier ∧
+    s x = e ∧ s y = e ∧ x.val.length ≤ 2 * Fintype.card Bool ∧
+    y.val.length ≤ 2 * Fintype.card Bool ∧ x.val * y.val ≠ y.val * x.val :=
+  Cayley.short_failure_certificate K s onto
+    ((T.fibreCondition_failure_iff_pair_branch K s onto).mpr branchWitness)
+
 end P11.FixedTyping.WordDiagnosticSmoke

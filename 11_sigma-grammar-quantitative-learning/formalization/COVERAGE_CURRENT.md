@@ -46,7 +46,7 @@ tree manuscript does not count as checked. See the
 | Lemma 5.3 | `lem:fibre-sentinels` | CHECKED: `BinaryCFG.many_sentinels` and its uniform finite-type parameters. The proof does not require the type map to be onto. |
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction` via intrinsic minimal-ideal stability rather than Rees coordinates. |
 | Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | CHECKED: `localGroup_iff_every_finite_typing_polynomial` transfers the algebraic equivalence to evidence. `exists_onto_typing_without_polynomial_evidence` gives the negative typing on every alphabet of size at least `|S|+1`. |
-| Proposition 6.2 (C, table input) | `prop:fibre-test` | NOT CHECKED: the multiplication-table algorithm and the linear-length negative-certificate bound. |
+| Proposition 6.2 (C, table input) | `prop:fibre-test` | PARTIAL: `Cayley.short_failure_certificate` proves the exact `2 * |S|` bound for both positive words and certifies the finite edge/vertex test. Polynomial-time executable table input remains to be checked. |
 | Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | PARTIAL: exact equivalence of failure of (F), the two-return-word test, and internal labelled branching in a mergeable pair component. The \(O(|\mathcal Q|^2|\Sigma|)\) algorithm and `NL`-completeness are not certified. |
 | Corollary 7.1 | `cor:tcs1-operator` | NOT CHECKED: optional transfer to the companion operator. |
 
