@@ -420,3 +420,7 @@ import P11.LocalPeriodPositiveRepresentative
 import P11.LocalPeriodPrefixJumps
 import P11.LocalPeriodPieceReplacement
 import P11.LocalPeriodTransientRepresentative
+
+import P11.LocalPeriodAllTypeDegree
+import P11.LocalPeriodUniformEvidenceDegree
+import P11.LocalPeriodExecutableEvidenceDegree
