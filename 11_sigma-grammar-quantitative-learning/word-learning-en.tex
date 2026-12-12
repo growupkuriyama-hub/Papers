@@ -8,7 +8,7 @@ For \(L\subseteq\Sigma^*\), define
 \[
  \Dist_L(w)=\{(u,v)\in\Sigma^*\times\Sigma^*:uwv\in L\}.
 \]
-A language is \emph{\(\sim_s\)-substitutable} if any two positive
+We say that \((u,v)\) accepts \(w\) in \(L\) if \(uwv\in L\). A language is \emph{\(\sim_s\)-substitutable} if any two positive
 (that is, nonempty) words of the same \(s\)-type whose distributions intersect have equal
 distributions. Equivalently the test uses all words with equal
 \(\widehat s\)-type, since \(\lambda\) is alone in its fibre.
@@ -25,13 +25,12 @@ An idempotent is an element \(e\) with \(e^2=e\); it is \emph{bad} if
 the local monoid \(e\mathsf Se=\{ete:t\in\mathsf S\}\), with identity \(e\),
 is not a group. Write \(\mathsf S\in\LG\) if \(\mathsf S\) has no bad
 idempotent; such a semigroup is called a \emph{local group}.
-For \(p\in\mathsf S\), a \emph{positive name} of \(p\) is a word
-\(w\in\Sigma^+\) with \(s(w)=p\); the set of all its positive names
-is the \emph{positive fibre} \(s^{-1}(p)\).
+The \emph{fibre} \(s^{-1}(p)\) of \(p\in\mathsf S\) is the set of words of
+type \(p\), that is, the words \(w\in\Sigma^+\) with \(s(w)=p\).
 The typing satisfies \textup{(F)} if, for every bad idempotent \(e\),
 any \(x,y\in s^{-1}(e)\) satisfy \(xy=yx\) as words.
-Equivalently each such fibre is contained in the positive powers
-of one primitive word \cite[Prop.~1.3.2]{Lothaire1983}.
+Equivalently the fibre of each bad \(e\) is contained in the positive powers
+of one primitive word (a word that is not a proper power) \cite[Prop.~1.3.2]{Lothaire1983}.
 \end{definition}
 
 The minimal ideal exists: any two nonempty ideals have a nonempty
@@ -58,7 +57,8 @@ then \(e\mathsf Se=eKe\) (since \(e\mathsf Se\subseteq K\) for the ideal
 
 \begin{definition}[Presentation size and polynomial evidence]\label{def:poly-evidence}
 Let \(G\) be a context-free grammar. Write \(\|G\|\) for the
-number of rules plus the number of right-hand-side symbols, and
+number of rules plus the number of right-hand-side symbols (the
+\emph{presentation size}), and
 \(\tau_G\) for the maximum, over productive nonterminals, of the
 length of their shortest yield. We call \(\tau_G\) the \emph{ordinary
 thickness}. The \emph{evidence cost} charges \(\max(1,|w|)\) for a
@@ -90,32 +90,33 @@ target in the class the operator and learner have evidence of the
 respective kinds costing at most \(\varphi(\|G\|,\tau_G)\).
 \end{definition}
 
-We use binary, unit, letter and empty rules. Delete useless rules
-and nonterminals before measuring a grammar used in the proof. Any CFG can
+A grammar is \emph{reduced} if each nonterminal and rule occurs
+in a derivation of a terminal word from an initial nonterminal.
+We discard all others. A grammar is in \emph{binary form} if
+it uses only binary, unit, letter and empty rules.
+Any CFG can
 be brought to this form with linear size growth by sharing letter
 wrappers and binarizing right-hand sides. Each new concatenation
-label yields a concatenation of at most \(\|G\|\) right-hand-side
+nonterminal yields a concatenation of at most \(\|G\|\) right-hand-side
 letters or old yields, so the ordinary thickness of the new grammar
 is at most \(\|G\|\max(1,\tau_G)\). We can use a set of initial
 nonterminals; adding one start with unit rules does not affect the bounds.
 
-For the upper bounds we also use a \emph{positive form}. In the original
-grammar, a label with a positive yield has a dependency path to a rule
+A reduced grammar in binary form with no empty rules is in
+\emph{positive binary form}. To obtain the nonempty sentences, start
+with the original grammar. A nonterminal with a positive yield has a dependency path to a rule
 containing a letter; along a shortest one no head repeats, so filling
 the other positions by ordinary shortest yields bounds its shortest
-positive yield by \(\|G\|\max(1,\tau_G)\). A binarization label gets
+positive yield by \(\|G\|\max(1,\tau_G)\). A binarization nonterminal gets
 the same bound from one positive yield of an original symbol in its
 segment. Then eliminate nullable productions by adding the nonempty
 omissions of nullable children (as unit rules when one child remains)
 and keep the empty sentence apart. This preserves all positive yield
 languages, with linear size growth.
 
-\begin{definition}[Labels, reaching contexts, and typed refinement]\label{def:typed-refinement}
-A grammar \emph{label} is a nonterminal of the grammar under
-consideration (so a nonterminal in a typed grammar is a typed label).
-A derivation is \emph{successful} if it starts at an initial label and
-produces a terminal word. A \emph{reaching context} of \(X\) is a pair
-of terminal words \((u,v)\) for which some initial label derives
+\begin{definition}[Reaching contexts and typed refinement]\label{def:typed-refinement}
+A \emph{reaching context} of \(X\) is a pair
+of terminal words \((u,v)\) for which some initial nonterminal derives
 \(uXv\). A type \(p\in\mathsf S^\sharp\) is \emph{realized at \(X\)} if
 \(X\) derives a terminal word \(w\) with \(\widehat s(w)=p\).
 
@@ -124,21 +125,20 @@ The \emph{typed refinement} \(G^{\widehat s}\) uses nonterminals
 annotates each
 child by its type and the parent by their product; unit rules
 preserve type, and letter and empty rules carry the type of their
-literal. A typed label is initial if its first component is initial.
-A label or rule is \emph{retained} if it occurs in some
-successful derivation of the refinement; other labels and rules
-are discarded.
+literal. A typed nonterminal is initial if its first component is initial.
+A nonterminal or rule is \emph{retained} if it occurs in a derivation
+from an initial nonterminal of the refinement to a terminal word; other nonterminals and rules are discarded.
 \end{definition}
 
-Every successful derivation in \(G\) has a unique type annotation;
+Every derivation of a terminal word from a start of \(G\) has a unique type annotation;
 erasing it recovers the original derivation, so refinement preserves
 the language. A realized pair \((X,p)\) is retained exactly when
 \(X\) has a reaching context. Indeed, any derivation witnessing
 realization can be inserted into a reaching occurrence of \(X\), and
-any successful occurrence supplies a reaching context by deriving
-all material outside it to terminals. In particular, each retained
+an occurrence in a derivation from a start to a terminal word gives
+a reaching context by deriving the surrounding material to terminals. In particular, each retained
 pair still derives every yield of \(X\) of type \(p\).
-For a given \(s\), the number \(N_{\widehat s}\) of these labels and the number
+For a given \(s\), the number \(N_{\widehat s}\) of these nonterminals and the number
 \(R_{\widehat s}\) of rules are \(O(\|G\|)\) in binary form.
 
 For a target \(L\in\mathcal C_s\), retained yields of any one pair
@@ -146,7 +146,7 @@ share both a type and an accepting context, so they are
 \(\sim_L\)-equivalent. A \emph{distribution representative} of the
 pair is any word of the same type in that class, not necessarily a
 yield of \(X\). The maximum shortest representative length over
-retained pairs is denoted \(\tau_{\widehat s}^{\mathrm{rep}}(G)\). It is
+retained pairs is the \emph{representative thickness} \(\tau_{\widehat s}^{\mathrm{rep}}(G)\). It is
 at most the longest shortest yield of a retained pair, and can be
 exponentially smaller (Section~\ref{sec:price}).
 
@@ -156,10 +156,10 @@ exponentially smaller (Section~\ref{sec:price}).
 \(\|G\|\) & Number of rules plus right-hand-side symbols.\\
 \(\tau_G\) & Longest of the shortest yields, ignoring types.\\
 \(\tau_{\widehat s}^{\mathrm{rep}}(G)\) & Longest of the shortest equal-type, equal-distribution
-representatives of retained typed labels.\\
+representatives of retained typed nonterminals.\\
 \(X,Y;\ \widetilde X\) & Nonterminals; a nonterminal of the typed refinement.\\
 \(p,q;\ \Pi\) & Types; a set of types.\\
-\((u,v);\ x,y\) & A pair of exterior words; factors compared in a context.
+\((u,v);\ x,y\) & A context (left and right words); factors compared in a context.
 \end{tabular}
 \end{center}
 
@@ -168,9 +168,9 @@ bounds the height of shortest derivations; the second inserts short
 representatives as literal alternatives.
 
 \begin{lemma}[Contraction]\label{lem:contract}
-Fix a label \(X\) and a set \(\Pi\) of types. Among the derivations at
+Fix a nonterminal \(X\) and a set \(\Pi\) of types. Among the derivations at
 \(X\) whose yield has type in \(\Pi\), take one minimizing the yield
-length and then the number of nodes. No path in it repeats a label
+length and then the number of nodes. No path in it repeats a nonterminal
 together with the type of its yield.
 \end{lemma}
 \begin{proof}
@@ -222,7 +222,7 @@ For every finite \(D\), each datum in \(D\) is generated by \(\Wrec(D)\).
 \end{proposition}
 \begin{proof}
 Each merge preserves \(\sim_L\) by substitutability, so by congruence
-every word derived at \([x]\) is \(\sim_L\)-equivalent to \(x\). For an initial class the empty exterior
+every word derived at \([x]\) is \(\sim_L\)-equivalent to \(x\). For an initial class the empty context
 accepts its datum, hence all its yields. Each datum can be built
 letter by letter (or by the empty rule) using only its factors.
 \end{proof}
@@ -235,18 +235,18 @@ new ones, so every derivation from \(\Wrec(D)\) carries over.
 Let \(G\) generate a nonempty \(L\in\mathcal C_s\) using the four
 rule forms above. Set \(\tau_*=\max(1,\tau_{\widehat s}^{\mathrm{rep}}(G))\)
 and let \(N_{\widehat s}^{\mathrm{init}}\) count the initial
-labels of the retained refinement. There is a characteristic sample
+nonterminals of the retained refinement. There is a characteristic sample
 for \(\Wrec\) with at most \(N_{\widehat s}^{\mathrm{init}}+R_{\widehat s}\)
 words of individual cost at most \((N_{\widehat s}+1)\tau_*\).
 \end{theorem}
 \begin{proof}
 Choose shortest representatives \(\omega_{\widetilde X}\) and a
-shortest-path dependency forest rooted at all initial labels, with
+shortest-path dependency forest rooted at all initial nonterminals, with
 a rule and child position on each edge. Give roots the empty context
 and form a child's context from its parent's by inserting the rule,
 leaving the chosen child as the hole and filling any sibling with
 its representative. Inductively each context \(\chi_{\widetilde X}\)
-accepts every yield of its label: before replacing a sibling by its
+accepts every yield of its nonterminal: before replacing a sibling by its
 equivalent representative, the insertion gives a parent yield.
 The depth is at most \(N_{\widehat s}-1\), so each context has
 length at most \((N_{\widehat s}-1)\tau_*\).
@@ -273,7 +273,7 @@ letters to its context, and even an empty datum costs at most
 
 \begin{proposition}[A text learner from reconstruction]\label{prop:text-learner}
 There is a TxtEx learner for the nonempty members of \(\mathcal C_s\)
-with a semantic lock of total cost at most the cost of a
+with a semantic locking sequence of total cost at most the cost of a
 \(\Wrec\)-characteristic sample plus the cost of its cheapest element.
 For each \(s\), update time is polynomial in the evidence cost of
 the text prefix.
@@ -301,11 +301,11 @@ The sample \(\mathcal F\) is nonempty, since \(\Wrec(\emptyset)\)
 generates the empty language. List its elements once and repeat
 one of minimum cost. This is the first repeat and forces an exact
 rebuild. On every continuation in \(L\) neither test can trigger,
-so this prefix locks even the grammar code at the stated cost.
+so this sequence is a semantic locking sequence at the stated cost; the grammar itself stays fixed.
 
 A prefix \(\sigma\) has at most \(\mathrm{cost}(\sigma)\) observations and
 \(O(\mathrm{cost}(\sigma)^2)\) factor occurrences described by their two cut positions.
-Grouping them by exterior context and type, computing classes and
+Grouping them by context and type, computing classes and
 enumerating literal and binary rules are polynomial in \(\mathrm{cost}(\sigma)\).
 Context-free membership is polynomial, and each step makes at most
 one reconstruction.
@@ -316,15 +316,15 @@ If \(L\in\mathcal C_s\) and both \(L^-=L\cap \widehat s^{-1}(\Pi)\) and
 \(L\setminus L^-\) are nonempty for some set \(\Pi\) of output types,
 then \(L^-\in\mathcal C_s\). Every characteristic sample for \(L\) of
 an operator admitting characteristic samples throughout the class,
-and every semantic lock for \(L\) of a TxtEx learner of the class,
+and every semantic locking sequence for \(L\) of a TxtEx learner of the class,
 meets \(L\setminus L^-\).
 \end{lemma}
 \begin{proof}
-Keep only initial labels with types in \(\Pi\) in the refinement.
-Equal-typed factors have equal output types in every shared exterior,
+Keep only initial nonterminals with types in \(\Pi\) in the refinement.
+Equal-typed factors have equal output types in every shared context,
 so their equal \(L\)-distributions, when witnessed in \(L^-\),
 restrict equally there. If a characteristic sample for \(L\) avoids
 the difference, its union with one for \(L^-\) requires two different
-outputs. A lock avoiding the difference can be followed by a text
+outputs. A semantic locking sequence avoiding the difference can be followed by a text
 for \(L^-\), contradicting identification.
 \end{proof}
