@@ -658,3 +658,11 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.layer_run_exact
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.nonreach_run_iff
 #print axioms P11.Complexity.WorkTape.not_accepts_iff_machine_run
+
+#print axioms P11.Complexity.IndexedMachine.restrict_forget
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.nonreach_safe
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.control_roundtrip
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.controller_bits
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.layout_ordinal_run_iff
+#print axioms P11.Complexity.WorkTape.standard_nonacceptance_iff_layout_run
+#print axioms P11.Complexity.WorkTape.uniform_counting_controller_bits
