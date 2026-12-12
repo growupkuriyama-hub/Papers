@@ -826,3 +826,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Guess.accepted_return_is_vertex
 #print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_any_vertex
 #print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_never_accepts
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_lookup_costed_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.padded_block_returns
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.graphBlock_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.graphBlock_return_is_exact
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.accepts_an_outgoing_edge

@@ -64,6 +64,41 @@ private theorem graph_exit_stable {C n : ℕ} (zero counter addend acc : Fin C) 
   · exact graph_read_state_holds zero counter addend acc input true i b t a
   · exact graph_read_state_holds zero counter addend acc input false i b t a
 
+theorem graph_lookup_costed_first_exit {C N : ℕ} (zero counter addend acc : Fin C)
+    (hzc : zero≠counter) (hza : zero≠acc) (hca : counter≠acc) (hac : addend≠counter) (haa : addend≠acc)
+    (A : Fin N → Fin N → Bool) (s t row col : Fin N)
+    (i : Fin (graphSize s t+2)) (b : ℕ) (tape : ℕ → Symbol) (w : List (Row C))
+    (hz : value (column zero w)=0) (hc : value (column counter w)=row.val)
+    (hk : value (column addend w)=N) (ha : value (column acc w)=col.val)
+    (hcap : graphSize s t<2^w.length) (hl : tape b=marker) (hw : Rows tape (b+1) w)
+    (hm : tape (b+1+C*w.length)=marker) :
+    let input := graphInput A s t
+    let M := graphLookup zero counter addend acc
+    let start := mapConfig leftPC (originStart (F:=3) i (b+1) tape)
+    let scale := 4*(C*w.length)+3
+    ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (w' : List (Row C)),
+      as.length≤ i.val+graphPrefix s t+4+(2*row.val+1)*scale+1+(graphOffset row col+1)*scale ∧
+      FirstExit M input (graphLookupExit (C:=C)) start as
+        (graphReadState (C:=C) (A row col) (graphDataAt s t row col) b u) ∧
+      BoundedTrace M input (b+1+C*w.length) start as ∧
+      Rows u (b+1) w' ∧ w'.length=w.length ∧
+      (∀ p, p≠counter → p≠acc → column p w'=column p w) ∧
+      (∀ x, x≤b ∨ b+C*w.length<x → u x=tape x) := by
+  obtain ⟨as,u,w',hf,hs,hr,hu,hlen,hcols,hframe⟩ := graph_lookup_replay
+    zero counter addend acc hzc hza hca hac haa A s t row col i b tape w hz hc hk ha hcap hl hw hm
+  let p : Config (graphLookupSize C) (graphSize s t) := mapConfig leftPC (originStart (F:=3) i (b+1) tape)
+  let M := graphLookup zero counter addend acc
+  let v := graphReadState (C:=C) (A row col) (graphDataAt s t row col) b u
+  change read (step M (graphInput A s t)) p as=v at hr
+  have hv : atExit (graphLookupExit (C:=C)) (read (step M (graphInput A s t)) p as)=true := by
+    rw [hr]
+    dsimp [v,graphReadState,atExit,graphLookupExit]
+    cases A row col <;> simp
+  obtain ⟨xs,hx,he,hb⟩ := bounded_first_exit_of_completed M (graphInput A s t) graphLookupExit
+    (graph_exit_stable zero counter addend acc (graphInput A s t)) p as hv hs
+  rw [hr] at he
+  exact ⟨xs,u,w',by omega,he,hb,hu,hlen,hcols,hframe⟩
+
 theorem graph_lookup_first_exit {C N : ℕ} (zero counter addend acc : Fin C)
     (hzc : zero≠counter) (hza : zero≠acc) (hca : counter≠acc) (hac : addend≠counter) (haa : addend≠acc)
     (A : Fin N → Fin N → Bool) (s t row col : Fin N)
@@ -82,20 +117,10 @@ theorem graph_lookup_first_exit {C N : ℕ} (zero counter addend acc : Fin C)
       Rows u (b+1) w' ∧ w'.length=w.length ∧
       (∀ p, p≠counter → p≠acc → column p w'=column p w) ∧
       (∀ x, x≤b ∨ b+C*w.length<x → u x=tape x) := by
-  obtain ⟨as,u,w',_,hs,hr,hu,hlen,hcols,hframe⟩ := graph_lookup_replay
+  obtain ⟨as,u,w',_,he,hb,hu,hlen,hcols,hframe⟩ := graph_lookup_costed_first_exit
     zero counter addend acc hzc hza hca hac haa A s t row col i b tape w hz hc hk ha hcap hl hw hm
-  let p : Config (graphLookupSize C) (graphSize s t) := mapConfig leftPC (originStart (F:=3) i (b+1) tape)
-  let M := graphLookup zero counter addend acc
-  let v := graphReadState (C:=C) (A row col) (graphDataAt s t row col) b u
-  change read (step M (graphInput A s t)) p as=v at hr
-  have hv : atExit (graphLookupExit (C:=C)) (read (step M (graphInput A s t)) p as)=true := by
-    rw [hr]
-    dsimp [v,graphReadState,atExit,graphLookupExit]
-    cases A row col <;> simp
-  obtain ⟨xs,_,he,hb⟩ := bounded_first_exit_of_completed M (graphInput A s t) graphLookupExit
-    (graph_exit_stable zero counter addend acc (graphInput A s t)) p as hv hs
-  rw [hr] at he
-  exact ⟨xs,u,w',he,hb,hu,hlen,hcols,hframe⟩
+  exact ⟨as,u,w',he,hb,hu,hlen,hcols,hframe⟩
+
 
 def graphEdgeCall {C r c : ℕ} (zero counter addend acc : Fin C)
     (N : Source r c) (onBit : Bool → Fin r) : Source (graphLookupSize C+r) c :=
