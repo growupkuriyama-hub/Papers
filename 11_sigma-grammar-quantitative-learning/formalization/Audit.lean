@@ -769,3 +769,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.compiled_deterministic_call_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.computed_query_first_exit
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_query_call_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.sequential
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.unary_parameter_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_unary_parameter
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.header_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_header
