@@ -78,16 +78,12 @@ private theorem measure_aux {n : ℕ} (input : Fin n → Bool) (W r : ℕ) (hW :
     rw [Nat.succ_mul]
     omega
 
-/-- Starting in the physical all-zero initial configuration, the
-binary machine produces n in one delimited register. For any W
-with n<2^W, every visited physical cell has index at most 2W+3.
-This includes both delimiters and all partial compiler phases. -/
-theorem compiled_input_length {n : ℕ} (input : Fin n → Bool) (W : ℕ) (hW : n<2^W) :
-    ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (w : List Bool),
-      as.length≤4*(n*(2*W+4)+3) ∧
-      Within (compile program) input (2*(W+1)+1) (unboundedStart (compile program)) as ∧
-      read (unboundedStep (compile program) input) (unboundedStart (compile program)) as =
-        encode (live 6 (⟨n+1,by omega⟩ : Fin (n+2)) 0 u) ∧
+/-- The source work-tape trace, exposed so larger machines can use
+the initializer without decoding a compiled binary trace. -/
+theorem source_input_length {n : ℕ} (input : Fin n → Bool) (W : ℕ) (hW : n<2^W) :
+    ∃ (f : ℕ) (u : ℕ → Symbol) (w : List Bool), f≤n*(2*W+4)+3 ∧
+      Replay input (W+1) f (initial program)
+        (live 6 (⟨n+1,by omega⟩ : Fin (n+2)) 0 u) ∧
       u 0=marker ∧ EndFrame u 1 w ∧ value w=n ∧ Canonical w ∧ w.length≤W := by
   have hi : (1 : Fin (n+2)).val=1 := by
     simp [Fin.val_natCast, Nat.mod_eq_of_lt (show 1<n+2 by omega)]
@@ -100,7 +96,21 @@ theorem compiled_input_length {n : ℕ} (input : Fin n → Bool) (W : ℕ) (hW :
     measure_aux input W n hW 1 startTape [] (by rw [hi]; omega)
       (by rw [hi]; rfl) (.inl rfl) (by simp [startTape,put]) ht
   have h := (boot input (W+1) (by omega)).join hr
-  refine ⟨expand (List.replicate (2+f) 0),u,w,?_,?_,?_,hl,hframe,hv,hcan,hw⟩
+  exact ⟨2+f,u,w,by omega,h,hl,hframe,hv,hcan,hw⟩
+
+/-- Starting in the physical all-zero initial configuration, the
+binary machine produces n in one delimited register. For any W
+with n<2^W, every visited physical cell has index at most 2W+3.
+This includes both delimiters and all partial compiler phases. -/
+theorem compiled_input_length {n : ℕ} (input : Fin n → Bool) (W : ℕ) (hW : n<2^W) :
+    ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (w : List Bool),
+      as.length≤4*(n*(2*W+4)+3) ∧
+      Within (compile program) input (2*(W+1)+1) (unboundedStart (compile program)) as ∧
+      read (unboundedStep (compile program) input) (unboundedStart (compile program)) as =
+        encode (live 6 (⟨n+1,by omega⟩ : Fin (n+2)) 0 u) ∧
+      u 0=marker ∧ EndFrame u 1 w ∧ value w=n ∧ Canonical w ∧ w.length≤W := by
+  obtain ⟨f,u,w,hf,h,hl,hframe,hv,hcan,hw⟩ := source_input_length input W hW
+  refine ⟨expand (List.replicate f 0),u,w,?_,?_,?_,hl,hframe,hv,hcan,hw⟩
   · rw [Counter.expand_length,List.length_replicate]
     omega
   · simpa only [encode_initial] using h.space.expand

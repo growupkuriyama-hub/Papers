@@ -712,3 +712,7 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Length.grow_replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.Length.compiled_input_length
 #print axioms P11.Complexity.WorkTape.TwoTrack.Length.compiled_length_logarithmic
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.link_bounded_accepts_cases
+#print axioms P11.Complexity.WorkTape.TwoTrack.Length.source_input_length
+#print axioms P11.Complexity.WorkTape.TwoTrack.Length.with_length_accepts_iff
