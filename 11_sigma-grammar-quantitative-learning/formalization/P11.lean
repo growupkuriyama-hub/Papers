@@ -129,3 +129,9 @@ import P11.NullableCFGThickness
 import P11.NullableCFGRepresentatives
 import P11.NullableCFGTable
 import P11.DirectWordReconstruction
+import P11.TypedNullableCFG
+import P11.WordDependencyForest
+import P11.WordCharacteristicSample
+import P11.WordRepresentativeEvidence
+import P11.WordLearnerEvidence
+import P11.WordOutputFibre

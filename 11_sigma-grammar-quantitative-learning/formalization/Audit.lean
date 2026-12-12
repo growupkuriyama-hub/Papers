@@ -382,3 +382,17 @@ import P11
 #print axioms P11.FixedTyping.DirectWordRec.word_soundness_and_coverage
 #print axioms P11.FixedTyping.DirectWordRec.monotonicity
 #print axioms P11.FixedTyping.DirectWordRec.finite_labels
+
+#print axioms P11.FixedTyping.NullableBinaryCFG.typed_lang
+#print axioms P11.FixedTyping.NullableBinaryCFG.retained_lang
+#print axioms P11.FixedTyping.NullableBinaryCFG.retained_trail
+#print axioms P11.FixedTyping.NullableBinaryCFG.Forest.reference_reuses
+#print axioms P11.FixedTyping.NullableBinaryCFG.characteristic_sample_word
+#print axioms P11.FixedTyping.NullableBinaryCFG.polynomial_repThickness
+#print axioms P11.FixedTyping.DirectWordRec.wordMachine_txtEx
+#print axioms P11.FixedTyping.DirectWordRec.wordMachine_cheapest_lock
+#print axioms P11.FixedTyping.DirectWordRec.wordMachine_evidence
+#print axioms P11.FixedTyping.NullableBinaryCFG.filterOutput_lang
+#print axioms P11.FixedTyping.NullableBinaryCFG.filterOutput_positiveSubst
+#print axioms P11.FixedTyping.NullableBinaryCFG.fibre_characteristic_exclusion
+#print axioms P11.FixedTyping.NullableBinaryCFG.fibre_lock_exclusion
