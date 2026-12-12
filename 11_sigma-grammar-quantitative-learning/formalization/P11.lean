@@ -359,3 +359,6 @@ import P11.LocalPeriodExchange
 
 import P11.CFGIntervalFrontier
 import P11.CFGIntervalReplay
+
+import P11.CFGIntervalLots
+import P11.LocalPeriodCutTags

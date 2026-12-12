@@ -1005,3 +1005,16 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.CutFrontier.locations_tile
 #print axioms P11.FixedTyping.BinaryCFG.CutFrontier.between_cuts
 #print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_between_cuts
+
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.location_focus
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.exists_large_subtree
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.min_band_subtree
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.exists_band_in_lot
+#print axioms P11.FixedTyping.Interchange.Literal.PaddedSpan.leftTag_sound
+#print axioms P11.FixedTyping.Interchange.Literal.PaddedSpan.rightTag_sound
+#print axioms P11.FixedTyping.Interchange.Literal.PaddedSpan.splice_of_tags
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.Data.exchange_of_tags
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.leftTag_fits
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.rightTag_fits
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.unboundTag_boundTag
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.compact_record_card
