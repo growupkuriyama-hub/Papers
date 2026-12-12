@@ -302,3 +302,6 @@ import P11.TwoTrackFramedWalk
 import P11.TwoTrackWalkFrame
 
 import P11.TwoTrackSurveyRegisters
+
+import P11.TwoTrackSurveyClaim
+import P11.TwoTrackSurveyIncrement
