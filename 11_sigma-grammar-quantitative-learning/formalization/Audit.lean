@@ -884,3 +884,6 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_return_sound
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_return_complete
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_result_aux
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.pending_walk_bank
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_banks_at_return
