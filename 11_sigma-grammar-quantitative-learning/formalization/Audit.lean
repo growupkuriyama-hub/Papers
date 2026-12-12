@@ -1089,3 +1089,8 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.consecutive_site_markers
 #print axioms P11.FixedTyping.BinaryCFG.Layout.gap_between_neighbors
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.actual_gap_between_sites
+
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.aligned_gap_word
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.actual_pure_gap_between_sites
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.equal_aligned_widths
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.single_installations_share_context

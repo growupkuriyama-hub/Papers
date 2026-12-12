@@ -1,6 +1,7 @@
 import P11.LocalPeriodSiteGroup
 import P11.LocalPeriodFringePlan
 import P11.LocalPeriodAdjacentGap
+import P11.LocalPeriodSingleSiteCommutation
 
 open P11.FixedTyping.BinaryCFG
 open P11.FixedTyping.LocalPeriod
@@ -69,3 +70,9 @@ example : ∃ (gap : List (Slot g)),
   obtain ⟨_,_,gap,_,hOld,hNew⟩ := FramedSite.actual_gap_between_sites shortParse
     (pre:=[]) (post:=[]) hd hh hx hy hEnd hStart
   exact ⟨gap,hOld.trans (by decide),hNew⟩
+
+open FreeMonoid
+
+example : CommonContext g.lang (ofList [9,2]*ofList [1,2]) (ofList [1,2]*ofList [9,2]) :=
+  FramedSite.single_installations_share_context a b short (pre:=[]) (post:=[])
+    (by decide) (by decide) (by simp [g]) (by decide) (by decide) (by decide) (by decide) (by decide)

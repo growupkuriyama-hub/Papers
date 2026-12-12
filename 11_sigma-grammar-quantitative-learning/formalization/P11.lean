@@ -388,3 +388,6 @@ import P11.LocalPeriodBalancedExchange
 import P11.LocalPeriodFringePlan
 
 import P11.LocalPeriodAdjacentGap
+
+import P11.LocalPeriodPureGapWords
+import P11.LocalPeriodSingleSiteCommutation
