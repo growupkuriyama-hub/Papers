@@ -249,3 +249,5 @@ import P11.TwoTrackQueryReturn
 import P11.TwoTrackParameterHeader
 
 import P11.TwoTrackBlankHeader
+
+import P11.TwoTrackBlankGraphQuery
