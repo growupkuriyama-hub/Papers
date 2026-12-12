@@ -147,3 +147,5 @@ import P11.LowerTokenLists
 import P11.LowerLogicalExchange
 import P11.LowerPhysicalCuts
 import P11.LowerPhysicalExchange
+import P11.LowerWitnessGrammar
+import P11.LowerEvidenceWitness
