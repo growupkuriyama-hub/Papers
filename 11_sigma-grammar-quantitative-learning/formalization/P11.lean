@@ -348,3 +348,8 @@ import P11.TwoTrackBlankComplement
 import P11.TwoTrackConfigurationComplement
 
 import P11.TwoTrackPaddedConfigurations
+import P11.TwoTrackRegisterShift
+import P11.TwoTrackSelectRegisterBit
+
+import P11.MinimumSimultaneousReturns
+import P11.LocalPeriodDegree

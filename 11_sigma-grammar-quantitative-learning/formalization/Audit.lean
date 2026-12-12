@@ -980,3 +980,13 @@ import P11
 #print axioms P11.Complexity.WorkTape.PowerWord.padded_accepts
 #print axioms P11.Complexity.WorkTape.PowerWord.matrix_slices
 #print axioms P11.Complexity.WorkTape.PowerWord.virtual_read_eq
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.shift_physical_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.select_bit_first_return
+
+#print axioms P11.FixedTyping.MinimumAnchorSplice.simultaneous_returns
+#print axioms P11.FixedTyping.MinimumAnchorSplice.simultaneous_anchor_returns
+#print axioms P11.FixedTyping.LocalPeriod.geometric_ratio
+#print axioms P11.FixedTyping.LocalPeriod.period_arithmetic
+#print axioms P11.FixedTyping.LocalPeriod.local_degree_arithmetic
+#print axioms P11.FixedTyping.LocalPeriod.minimal_degree_arithmetic
