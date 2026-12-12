@@ -101,7 +101,7 @@ theorem returned_step {K Q F c n : ℕ} (D : Driver K Q F c) (input : Fin n → 
       cases hi : move di i <;> cases hj : moveNat dj j <;>
         simp [hi,hj,Result.lower,mapConfig,pc,Counter.put_same]
 
-private theorem lift_prefix {K Q F c n k : ℕ} (D : Driver K Q F c) (input : Fin n → Bool)
+theorem lift_prefix {K Q F c n k : ℕ} (D : Driver K Q F c) (input : Fin n → Bool)
     (p : Fin K) {s t : Config Q n} {w : List (Fin c)}
     (h : BeforeExit (D.cmd p) input (D.exit p) s w t)
     (hs : BoundedTrace (D.cmd p) input k s w) :
@@ -170,7 +170,7 @@ private theorem extract {K Q F c n k : ℕ} (D : Driver K Q F c) (input : Fin n 
         | accept => exact .final (.done hx) (.nil hk) he
         | reject => rw [he,Result.lower,read_reject] at hh; cases hh
 
-private theorem last_head {q c n k : ℕ} {M : Source q c} {input : Fin n → Bool}
+theorem last_head {q c n k : ℕ} {M : Source q c} {input : Fin n → Bool}
     {s : Config q n} {w : List (Fin c)} (h : BoundedTrace M input k s w) :
     head (read (step M input) s w)≤k := by
   induction h with

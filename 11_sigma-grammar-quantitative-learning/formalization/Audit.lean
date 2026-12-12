@@ -816,3 +816,7 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pad_bounded_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pad_first
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pad_first_inverse
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.compiled_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.compiled_charged
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.sequential_inverse

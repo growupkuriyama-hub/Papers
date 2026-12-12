@@ -265,3 +265,6 @@ import P11.TwoTrackVertexGuess
 
 import P11.TwoTrackCommandLoop
 import P11.TwoTrackCommandPad
+
+import P11.TwoTrackCommandRefinement
+import P11.TwoTrackSequenceInverse
