@@ -942,3 +942,6 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.inclusion_bank_at_return
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.count_comparison_preserves
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.protected_at_return
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.round_prepare_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.round_prepare_first_return
