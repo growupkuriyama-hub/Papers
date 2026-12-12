@@ -700,3 +700,10 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_seek_out_of_range
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.rewind_first_exit
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_absolute_seek
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Register.copy_right
+#print axioms P11.Complexity.WorkTape.TwoTrack.Register.compare_flag
+#print axioms P11.Complexity.WorkTape.TwoTrack.Register.add_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Register.subtract_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Register.subtract_borrow_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Register.compiled_register
