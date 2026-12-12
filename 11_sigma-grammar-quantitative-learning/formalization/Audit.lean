@@ -955,3 +955,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.Round.round_return_sound
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.Round.round_return_complete
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.Round.round_next_total
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.layer_step_sound
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.layer_step_complete
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.guard_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.guard_first_return
