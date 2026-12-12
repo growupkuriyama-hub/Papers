@@ -1143,3 +1143,7 @@ import P11
 #print axioms P11.FixedTyping.GeneralCFG.uniform_word_evidence_degree_30
 #print axioms P11.FixedTyping.GeneralCFG.executable_word_evidence_degree_30
 #print axioms P11.FixedTyping.GeneralCFG.evidence_degree_30_for_letter_types
+
+#print axioms P11.Complexity.WorkTape.packed_write_arithmetic
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.bitPatch_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_bitPatch

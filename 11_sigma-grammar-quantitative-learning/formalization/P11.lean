@@ -424,3 +424,6 @@ import P11.LocalPeriodTransientRepresentative
 import P11.LocalPeriodAllTypeDegree
 import P11.LocalPeriodUniformEvidenceDegree
 import P11.LocalPeriodExecutableEvidenceDegree
+
+import P11.WorkTapePackedArithmeticWrite
+import P11.TwoTrackPackedWriteCommand
