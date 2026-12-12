@@ -394,3 +394,7 @@ import P11.LocalPeriodSingleSiteCommutation
 
 import P11.CFGCertifiedTiles
 import P11.CFGCertifiedRegions
+
+import P11.LocalPeriodSiteRecipes
+import P11.LocalPeriodSitePath
+import P11.LocalPeriodNativeCodes

@@ -1100,3 +1100,11 @@ import P11
 #print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_witnessed_tiles
 #print axioms P11.FixedTyping.BinaryCFG.CutFrontier.Region.exists_short
 #print axioms P11.FixedTyping.BinaryCFG.CutFrontier.Recipe.accepted
+
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.replacement_recipe
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.both_installations_share_context
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.padded_collapse_at_sites
+#print axioms P11.FixedTyping.LocalPeriod.SitePath.exists_from_list
+#print axioms P11.FixedTyping.LocalPeriod.SitePath.exists_returning_slice
+#print axioms P11.FixedTyping.LocalPeriod.SitePath.short_return_factor
+#print axioms P11.FixedTyping.LocalPeriod.SitePath.exists_short_code
