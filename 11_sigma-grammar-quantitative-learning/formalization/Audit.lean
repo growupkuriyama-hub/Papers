@@ -879,3 +879,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.compiled_framed
 #print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.woven_rows
 #print axioms P11.Complexity.WorkTape.TwoTrack.PreservedStride.split_bank
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.virtual_walk_exact
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_return_sound
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_return_complete
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.framed_result_aux

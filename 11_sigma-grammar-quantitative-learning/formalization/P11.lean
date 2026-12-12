@@ -296,3 +296,5 @@ import P11.TwoTrackBlankWalk
 
 import P11.TwoTrackPreservedStride
 import P11.TwoTrackStrideBank
+
+import P11.TwoTrackFramedWalk
