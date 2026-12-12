@@ -544,3 +544,11 @@ import P11
 #print axioms P11.FixedTyping.Cayley.tests_iff_commutes
 #print axioms P11.FixedTyping.Cayley.short_noncommuting_pair
 #print axioms P11.FixedTyping.Cayley.short_failure_certificate
+#print axioms P11.FixedTyping.Cayley.settle_sound
+#print axioms P11.FixedTyping.Cayley.settle_complete
+#print axioms P11.FixedTyping.Cayley.settle_steps
+#print axioms P11.FixedTyping.Cayley.tableProduct_in_minimal
+#print axioms P11.FixedTyping.Cayley.belongsToPrincipal_spec
+#print axioms P11.FixedTyping.Cayley.checkAlong_spec
+#print axioms P11.FixedTyping.Cayley.tableDecision_letter_input
+#print axioms P11.FixedTyping.Cayley.tableDecision_polynomial

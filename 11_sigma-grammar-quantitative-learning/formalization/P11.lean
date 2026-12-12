@@ -197,3 +197,4 @@ import P11.MeteredSpanBounds
 import P11.MeteredWordUpdate
 
 import P11.CayleyFibreCertificate
+import P11.CayleyTableDecision
