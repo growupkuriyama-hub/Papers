@@ -1094,3 +1094,9 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.actual_pure_gap_between_sites
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.equal_aligned_widths
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.single_installations_share_context
+
+#print axioms P11.FixedTyping.BinaryCFG.Mark.replayAt_full
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.locations_witnessed
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.replay_witnessed_tiles
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.Region.exists_short
+#print axioms P11.FixedTyping.BinaryCFG.CutFrontier.Recipe.accepted

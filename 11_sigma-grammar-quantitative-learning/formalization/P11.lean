@@ -391,3 +391,6 @@ import P11.LocalPeriodAdjacentGap
 
 import P11.LocalPeriodPureGapWords
 import P11.LocalPeriodSingleSiteCommutation
+
+import P11.CFGCertifiedTiles
+import P11.CFGCertifiedRegions
