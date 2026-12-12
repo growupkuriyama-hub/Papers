@@ -775,3 +775,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_unary_parameter
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.header_first_exit
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_header
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.position_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.spread_rows
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.boot_header_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_blank_header
