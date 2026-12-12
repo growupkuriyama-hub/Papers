@@ -1084,3 +1084,8 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.protect_group
 #print axioms P11.FixedTyping.LocalPeriod.FramedSite.protect_group_boundaries
 #print axioms P11.FixedTyping.LocalPeriod.layout_gap_slice
+
+#print axioms P11.FixedTyping.BinaryCFG.Mark.locations_adjacent
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.consecutive_site_markers
+#print axioms P11.FixedTyping.BinaryCFG.Layout.gap_between_neighbors
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.actual_gap_between_sites
