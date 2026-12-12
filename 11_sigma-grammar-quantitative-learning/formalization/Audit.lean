@@ -716,3 +716,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.link_bounded_accepts_cases
 #print axioms P11.Complexity.WorkTape.TwoTrack.Length.source_input_length
 #print axioms P11.Complexity.WorkTape.TwoTrack.Length.with_length_accepts_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.spread_put
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.four_steps
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.bounded_expand
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.compiled_bank
