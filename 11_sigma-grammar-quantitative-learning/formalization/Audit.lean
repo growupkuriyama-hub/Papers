@@ -606,3 +606,12 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.failure_iff_dag_reach
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Config.edge_acyclic
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Config.condition_iff_dag_nonreach
+
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.seek_spec
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.config_emit_bits
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.ordinal_reduces
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.select_matrix
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.emitMatrixAt_cell
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.matrix_emit_bits
+#print axioms P11.FixedTyping.LabelledGraph.table_to_dag
+#print axioms P11.FixedTyping.LabelledGraph.dag_to_table

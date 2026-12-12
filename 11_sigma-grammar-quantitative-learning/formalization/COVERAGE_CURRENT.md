@@ -7,9 +7,10 @@ This edition uses **transient** for a type outside the minimal ideal.
 Result C here concerns **word typings**; it is not the archived result C
 about tree signatures.
 
-**15 of 17 proof-bearing numbered results** are checked on the stated
+**16 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[two-way logspace reduction checkpoint](checkpoints/transition-two-way-logspace-2026-12-12.md), the
 [ordinal DAG-table output checkpoint](checkpoints/transition-dag-table-output-2026-12-12.md), the
 [configuration graph checkpoint](checkpoints/transition-configurations-2026-12-12.md), the
 [streamed certificate and counting checkpoint](checkpoints/transition-stream-counting-2026-12-12.md), the
@@ -54,7 +55,7 @@ tree manuscript does not count as checked. See the
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction` via intrinsic minimal-ideal stability rather than Rees coordinates. |
 | Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | CHECKED: `localGroup_iff_every_finite_typing_polynomial` transfers the algebraic equivalence to evidence. `exists_onto_typing_without_polynomial_evidence` gives the negative typing on every alphabet of size at least `|S|+1`. |
 | Proposition 6.2 (C, table input) | `prop:fibre-test` | CHECKED: `Cayley.short_failure_certificate` proves the exact `2 * |S|` bound for both positive words. `Cayley.tableDecision_letter_input` verifies the oracle-free table decision, with `Cayley.tableDecision_polynomial` bounding its elementary list/table work by `200 * (|S| + |Sigma| + 2)^5` on duplicate-free input lists. |
-| Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | PARTIAL: the canonical generated action semigroup, the labelled branching criterion, and the three path witnesses of length at most `|Q|^2-1` are checked. `DagReduction.reach_iff_failure` verifies both directions of the DAG-to-transition-list reduction semantically. The deterministic `O(|Q|^2 |Σ|)` procedure is checked in the indexed adjacency RAM model by `linear_transition_test` (nonempty dimensions). The streamed failure-verifier semantics, register bounds, and nonreachability inductive-counting kernel are also checked. The finite configuration graph and its local edge test are now checked, and inductive counting on that graph is equivalent to satisfaction of (F). The DAG-to-table hardness emission and its bit envelope are checked; the forward configuration graph is acyclic. The remaining pieces are the forward graph ordinal emitter and the complexity-class interface. |
+| Proposition 6.3 (C, transition input) | `prop:fibre-automaton` | CHECKED on the paper-local complexity interface: the graph criterion and deterministic `O(|Q|^2 |Σ|)` indexed adjacency procedure are certified. `table_to_dag` and `dag_to_table` give the two uniform reductions between (F) and Boolean-matrix DAG nonreachability; ordinal cell emitters, scans, and explicit logarithmic bit envelopes are checked. The standard NL-completeness theorem for DAG nonreachability is background, not reproved in a Lean Turing-machine library. |
 | Corollary 7.1 | `cor:tcs1-operator` | NOT CHECKED: optional transfer to the companion operator. |
 
 Earlier reports and the proof modules for previous editions remain
