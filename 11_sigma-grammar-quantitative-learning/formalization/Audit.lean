@@ -571,3 +571,9 @@ import P11
 #print axioms P11.GraphDFS.Run.cost_bound
 #print axioms P11.FixedTyping.LabelledGraph.reverseMark_spec
 #print axioms P11.FixedTyping.LabelledGraph.reverseMark_cost
+
+#print axioms P11.GraphDFS.Run.cross_component_order
+#print axioms P11.GraphDFS.Run.component_blocks
+#print axioms P11.GraphDFS.two_pass_components
+#print axioms P11.GraphDFS.Blocks.assign_iff
+#print axioms P11.GraphDFS.writes_eq
