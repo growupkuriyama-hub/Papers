@@ -1,5 +1,6 @@
 import P11.LocalPeriodSiteGroup
 import P11.LocalPeriodFringePlan
+import P11.LocalPeriodAdjacentGap
 
 open P11.FixedTyping.BinaryCFG
 open P11.FixedTyping.LocalPeriod
@@ -46,3 +47,25 @@ example :
   refine ⟨m,⟨x,hx,?_⟩,⟨z,hz,?_⟩⟩
   · exact hl.trans (by decide)
   · exact hr.trans (by decide)
+
+private def p6 : Parse g () := .fork trivial block whole
+private def c₁ : ParseContext g () () := .left (Z := ()) trivial (.left trivial .hole l₂) whole
+private def c₃ : ParseContext g () () :=
+  .right (V := ()) trivial block (.right (V := ()) trivial block (.left trivial .hole l₂))
+private def a₁ : FramedSite p6 () [1,2] 3 0 :=
+  ⟨⟨l₁,c₁,rfl⟩,by decide,by decide⟩
+private def a₃ : FramedSite p6 () [1,2] 3 0 :=
+  ⟨⟨l₁,c₃,rfl⟩,by decide,by decide⟩
+private def shortParse : ShortChoice g 1 := fun _ => ⟨short,Nat.le_refl 1⟩
+
+example : ∃ (gap : List (Slot g)),
+    Layout.oldGap gap=[1,2] ∧ (Layout.gapWord gap true).length≤2*p6.height*1 := by
+  have hd : ([a₁,a₃] : List (FramedSite p6 () [1,2] 3 0)).Pairwise (fun i j => i.hi≤j.lo) := by
+    decide
+  obtain ⟨m,_,_,hh,hb⟩ := FramedSite.protect_group_boundaries (p:=p6) (pre:=[]) (post:=[])
+    (by decide) (by decide) short [a₁,a₃] (by simp) hd
+  obtain ⟨x,hx,hEnd⟩ := (hb a₁ List.mem_cons_self).2
+  obtain ⟨y,hy,hStart⟩ := (hb a₃ (by simp)).1
+  obtain ⟨_,_,gap,_,hOld,hNew⟩ := FramedSite.actual_gap_between_sites shortParse
+    (pre:=[]) (post:=[]) hd hh hx hy hEnd hStart
+  exact ⟨gap,hOld.trans (by decide),hNew⟩

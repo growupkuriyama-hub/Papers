@@ -386,3 +386,5 @@ import P11.CFGProtectedFringes
 import P11.LocalPeriodBalancedExchange
 
 import P11.LocalPeriodFringePlan
+
+import P11.LocalPeriodAdjacentGap
