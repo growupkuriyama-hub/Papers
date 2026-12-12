@@ -1078,3 +1078,9 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.equal_totals_of_exchange
 #print axioms P11.FixedTyping.LocalPeriod.exchange_mask_eq
 #print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.compact_counting_reduction
+
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.fringe_position
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.protect
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.protect_group
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.protect_group_boundaries
+#print axioms P11.FixedTyping.LocalPeriod.layout_gap_slice
