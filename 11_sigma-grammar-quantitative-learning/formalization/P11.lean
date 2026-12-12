@@ -309,3 +309,6 @@ import P11.TwoTrackSurveyIncrement
 import P11.TwoTrackOrdinalSurvey
 
 import P11.TwoTrackSurveyEdge
+
+import P11.TwoTrackSurveyArithmetic
+import P11.TwoTrackSurveyPredicate

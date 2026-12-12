@@ -904,3 +904,12 @@ import P11
 
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.survey_edge_replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.survey_edge_first_return
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.census_arithmetic_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.census_arithmetic_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.census_equality_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.census_equality_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.census_set_found_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.census_set_found_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.query_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.query_first_return
