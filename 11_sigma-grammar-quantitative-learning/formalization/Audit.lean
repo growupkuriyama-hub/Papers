@@ -598,3 +598,11 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Config.enabled_iff
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Config.follows_iff
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Config.condition_iff_counting
+
+#print axioms P11.FixedTyping.LabelledGraph.exists_branch_rename
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.cell_refines
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.emit_read_local
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.emit_register_bits
+#print axioms P11.FixedTyping.LabelledGraph.DagReduction.Table.failure_iff_dag_reach
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.edge_acyclic
+#print axioms P11.FixedTyping.LabelledGraph.Stream.Config.condition_iff_dag_nonreach
