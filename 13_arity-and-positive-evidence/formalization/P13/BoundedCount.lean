@@ -14,11 +14,10 @@ variable {A : Type*}
 
 abbrev ShortWord (A : Type*) (c : ℕ) := {w : Word A // w.length≤c}
 
-instance [Finite A] (c : ℕ) : Finite (ShortWord A c) := by
-  classical
-  letI : Fintype A := Fintype.ofFinite A
-  let pack (x : ShortWord A c) (i : Fin c) : Option A := x.val.toList[i.val]?
-  apply Finite.of_injective pack
+private def pack {c : ℕ} (x : ShortWord A c) (i : Fin c) : Option A :=
+  x.val.toList[i.val]?
+
+private theorem pack_injective (c : ℕ) : Function.Injective (pack (A:=A) (c:=c)) := by
   intro x y he
   apply Subtype.ext
   apply FreeMonoid.toList.injective
@@ -29,6 +28,11 @@ instance [Finite A] (c : ℕ) : Finite (ShortWord A c) := by
   · have hx : x.val.toList.length ≤ i := x.property.trans (Nat.le_of_not_gt hi)
     have hy : y.val.toList.length ≤ i := y.property.trans (Nat.le_of_not_gt hi)
     rw [List.getElem?_eq_none hx,List.getElem?_eq_none hy]
+
+instance [Finite A] (c : ℕ) : Finite (ShortWord A c) := by
+  classical
+  letI : Fintype A := Fintype.ofFinite A
+  exact Finite.of_injective _ (pack_injective (A:=A) c)
 
 private theorem piece_length_le {ps : List (Piece A)} {p : Piece A} (h : p ∈ ps) :
     (p.1^p.2).length ≤ (product ps).length := by
@@ -106,12 +110,12 @@ private theorem representation {c n b : ℕ} {w : Word A}
 /-- For fixed c and b the number of words of length at most n in the
 bounded shape is at most K*(n+1)^b. The constant depends only on the
 finite alphabet and the two fixed bounds. -/
-theorem bounded_shape_polynomial [Finite A] (c b : ℕ) :
-    ∃ K : ℕ, ∀ n : ℕ, ({w : Word A | w.length≤n ∧ BoundedShape c b w}).ncard ≤ K*(n+1)^b := by
+private theorem bounded_shape_card [Fintype A] (c b n : ℕ) :
+    letI : Fintype (ShortWord A c) := Fintype.ofFinite _
+    ({w : Word A | w.length≤n ∧ BoundedShape c b w}).ncard ≤
+      Fintype.card (ShortWord A c)^b*(n+1)^b := by
   classical
   letI : Fintype (ShortWord A c) := Fintype.ofFinite _
-  refine ⟨Fintype.card (ShortWord A c)^b,?_⟩
-  intro n
   let C := {w : Word A | w.length≤n ∧ BoundedShape c b w}
   let U : Set (Fin b → Digit A c n) := Set.univ
   have hU : U.Finite := Set.toFinite U
@@ -123,5 +127,24 @@ theorem bounded_shape_polynomial [Finite A] (c b : ℕ) :
     _ ≤ (emit '' U).ncard := Set.ncard_le_ncard hs (hU.image _)
     _ ≤ U.ncard := Set.ncard_image_le hU
     _ = _ := by simp [U,Set.ncard_univ,Nat.card_eq_fintype_card,Fintype.card_fun,Fintype.card_prod,mul_pow]
+
+/-- A computable constant for the number of states used by finite-fuel
+normalization: a short base is encoded by its c padded letters. -/
+theorem bounded_shape_explicit [Fintype A] (c b n : ℕ) :
+    ({w : Word A | w.length≤n ∧ BoundedShape c b w}).ncard ≤
+      ((Fintype.card A+1)^c)^b*(n+1)^b := by
+  classical
+  letI : Fintype (ShortWord A c) := Fintype.ofFinite _
+  have hc : Fintype.card (ShortWord A c) ≤ (Fintype.card A+1)^c := by
+    have hh := Fintype.card_le_of_injective _ (pack_injective (A:=A) c)
+    simpa only [Fintype.card_fun,Fintype.card_fin,Fintype.card_option] using hh
+  exact (bounded_shape_card (A:=A) c b n).trans
+    (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hc _))
+
+theorem bounded_shape_polynomial [Finite A] (c b : ℕ) :
+    ∃ K : ℕ, ∀ n : ℕ, ({w : Word A | w.length≤n ∧ BoundedShape c b w}).ncard ≤ K*(n+1)^b := by
+  classical
+  letI : Fintype A := Fintype.ofFinite _
+  exact ⟨((Fintype.card A+1)^c)^b, bounded_shape_explicit c b⟩
 
 end P13

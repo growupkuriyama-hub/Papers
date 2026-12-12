@@ -46,3 +46,7 @@ import P13
 #print axioms P13.Search.chosen_agrees
 #print axioms P13.Search.selectedMove_sound
 #print axioms P13.Search.selectedMove_none_shape
+#print axioms P13.bounded_shape_explicit
+#print axioms P13.Reduction.put_in_context
+#print axioms P13.Decreasing.then_prefix_reduction
+#print axioms P13.Search.entryStates_card
