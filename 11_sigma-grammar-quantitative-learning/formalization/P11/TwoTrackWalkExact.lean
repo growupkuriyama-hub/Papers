@@ -49,11 +49,11 @@ private theorem exact_zero {N : ℕ} (A : Fin N → Fin N → Bool) (row goal : 
 
 /-- The budget and the target are read from live work registers. They
 are not part of the machine's finite control. -/
-theorem countdown_exact_walk {N : ℕ} (A : Fin N → Fin N → Bool) (s t goal : Fin N) (b bound : ℕ)
+theorem countdown_exact_walk_within {N : ℕ} (A : Fin N → Fin N → Bool) (s t goal : Fin N) (b bound : ℕ)
     (remaining : ℕ) (row : Fin N) (i : Fin (Wide.graphSize s t+2))
     (tape : ℕ → Symbol) (ws : List (Row C))
     (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
-    (hk : b+1+C*ws.length=bound) (hcap : Wide.graphSize s t<2^ws.length)
+    (hk : b+1+C*ws.length≤bound) (hcap : Wide.graphSize s t<2^ws.length)
     (hz : value (column zero ws)=0) (hN : value (column dim ws)=N)
     (hrow : value (column rowSlot ws)=row.val) (hgoal : value (column target ws)=goal.val)
     (hfuel : value (column fuel ws)=remaining) :
@@ -61,18 +61,18 @@ theorem countdown_exact_walk {N : ℕ} (A : Fin N → Fin N → Bool) (s t goal 
   let inp := Wide.graphInput (Wide.graphArc A) s t
   induction remaining generalizing row i tape ws with
   | zero =>
-    obtain ⟨u,hrows,hframe,he⟩ := decrement_site_exact inp i b tape ws hl hw hm hk.le
+    obtain ⟨u,hrows,hframe,he⟩ := decrement_site_exact inp i b tape ws hl hw hm hk
     have hf := (decrement_zero_iff ws hz).mpr hfuel
     simp only [hf,if_pos rfl] at he
     let vs := (decrement.effect ws).2
     have hl' := (hframe b (.inl le_rfl)).trans hl
     have hwidth : vs.length=ws.length := after_decrement_width ws
     have hright : u (b+1+C*vs.length)=marker := by rw [hwidth,hframe _ (.inr (by omega)),hm]
-    have hh := compare_site_exact inp i b u vs hl' hrows hright (by rw [hwidth,hk])
+    have hh := compare_site_exact (k:=bound) inp i b u vs hl' hrows hright (by rwa [hwidth])
     rw [decrement_frame ws rowSlot (by decide),decrement_frame ws target (by decide),hrow,hgoal] at hh
     exact he.trans (hh.trans ((Fin.val_inj).trans (exact_zero A row goal).symm))
   | succ m ih =>
-    obtain ⟨u,hrows,hframe,he⟩ := decrement_site_exact inp i b tape ws hl hw hm hk.le
+    obtain ⟨u,hrows,hframe,he⟩ := decrement_site_exact inp i b tape ws hl hw hm hk
     have hf : (decrement.effect ws).1=false := by
       cases h : (decrement.effect ws).1
       · rfl
@@ -84,7 +84,7 @@ theorem countdown_exact_walk {N : ℕ} (A : Fin N → Fin N → Bool) (s t goal 
     have hwidth : vs.length=ws.length := after_decrement_width ws
     have hright : u (b+1+C*vs.length)=marker := by rw [hwidth,hframe _ (.inr (by omega)),hm]
     have hcap' : Wide.graphSize s t<2^vs.length := by rwa [hwidth]
-    have hb' : b+1+C*vs.length=bound := by rwa [hwidth]
+    have hb' : b+1+C*vs.length≤bound := by rwa [hwidth]
     have hz' : value (column zero vs)=0 :=
       (congrArg value (decrement_frame ws zero (by decide))).trans hz
     have hN' : value (column dim vs)=N :=
@@ -116,9 +116,8 @@ theorem countdown_exact_walk {N : ℕ} (A : Fin N → Fin N → Bool) (s t goal 
     rw [adv_site_iff]
     constructor
     · rintro ⟨y,w,a,h,hs,hresume⟩
-      rw [←hb'] at hs
       obtain ⟨j,v,rv,f,hbit,rfl,hrows',hlen,hn,hkeep,houtside⟩ :=
-        advance_exact (Wide.graphArc A) s t row i b u vs hz' hr' hN' hcap' hl' hrows hright h hs
+        advance_exact_within (Wide.graphArc A) s t row i b u vs hz' hr' hN' hcap' hl' hrows hright hb' h hs
       have hwalk := (recur j v rv hrows' hlen hn hkeep houtside).mp
         ((adv_handoff inp (Wide.graphDataAt s t row j) b v f a).mp hresume)
       exact .step ((Wide.graphArc_iff A row j).mp hbit) hwalk
@@ -128,9 +127,20 @@ theorem countdown_exact_walk {N : ℕ} (A : Fin N → Fin N → Bool) (s t goal 
         obtain ⟨v,rv,w,f,h,hs,hrows',hlen,hn,hkeep,houtside⟩ :=
           advance_from_arc (Wide.graphArc A) s t row j i b u vs hz' hr' hN' hcap' hl' hrows hright
             ((Wide.graphArc_iff A row j).mpr harc)
-        rw [hb'] at hs
-        exact ⟨_,w,0,h,hs,(adv_handoff inp (Wide.graphDataAt s t row j) b v f 0).mpr
+        exact ⟨_,w,0,h,hs.mono hb',(adv_handoff inp (Wide.graphDataAt s t row j) b v f 0).mpr
           ((recur j v rv hrows' hlen hn hkeep houtside).mpr hwalk)⟩
+
+theorem countdown_exact_walk {N : ℕ} (A : Fin N → Fin N → Bool) (s t goal : Fin N) (b bound : ℕ)
+    (remaining : ℕ) (row : Fin N) (i : Fin (Wide.graphSize s t+2))
+    (tape : ℕ → Symbol) (ws : List (Row C))
+    (hl : tape b=marker) (hw : Rows tape (b+1) ws) (hm : tape (b+1+C*ws.length)=marker)
+    (hk : b+1+C*ws.length=bound) (hcap : Wide.graphSize s t<2^ws.length)
+    (hz : value (column zero ws)=0) (hN : value (column dim ws)=N)
+    (hrow : value (column rowSlot ws)=row.val) (hgoal : value (column target ws)=goal.val)
+    (hfuel : value (column fuel ws)=remaining) :
+    SiteAccepts (Wide.graphInput (Wide.graphArc A) s t) bound 0 i b tape ↔ ExactWalk A goal remaining row :=
+  countdown_exact_walk_within A s t goal b bound remaining row i tape ws hl hw hm hk.le hcap hz hN
+    hrow hgoal hfuel
 
 /-- Complete acceptance equivalence for the actual fixed binary
 controller and a prepared explicit graph bank. This is not the

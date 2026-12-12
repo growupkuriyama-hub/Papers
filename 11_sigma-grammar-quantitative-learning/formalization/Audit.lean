@@ -868,3 +868,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.advance_from_arc_costed
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.countdown_costed
 #print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.compiled_walk_time
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.walk_boot_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.blank_walk_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.blank_walk_costed_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Outgoing.blank_binary_space_exact
