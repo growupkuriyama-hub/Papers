@@ -270,3 +270,6 @@ import P11.TwoTrackCommandRefinement
 import P11.TwoTrackSequenceInverse
 
 import P11.TwoTrackVertexReturn
+
+import P11.TwoTrackCommandBlocks
+import P11.TwoTrackOutgoingEdge
