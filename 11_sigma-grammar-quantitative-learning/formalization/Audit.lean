@@ -930,3 +930,10 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.compiled_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_edge_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_target_absent_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.boundary_extract
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.returned_boundary_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.BoundaryRun.invariant
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.returning_boundary_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_return_edge_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_return_target_absent_iff
