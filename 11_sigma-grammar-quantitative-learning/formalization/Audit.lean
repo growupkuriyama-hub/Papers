@@ -643,3 +643,10 @@ import P11
 #print axioms P11.Complexity.WorkTape.accepts_iff_failure
 #print axioms P11.Complexity.WorkTape.not_accepts_iff_counting
 #print axioms P11.Complexity.WorkTape.machine_counting_bits
+
+#print axioms P11.Complexity.WorkTape.truncate_step
+#print axioms P11.Complexity.WorkTape.finite_accepting_replay
+#print axioms P11.Complexity.WorkTape.accepts_iff_unbounded_within
+#print axioms P11.Complexity.WorkTape.unbounded_iff_exists_limit
+#print axioms P11.Complexity.WorkTape.standard_nonacceptance_iff_counting
+#print axioms P11.Complexity.WorkTape.uniform_machine_reduction

@@ -211,3 +211,4 @@ import P11.TransitionTwoWayReductions
 import P11.CompanionEvidence
 import P11.LayeredReachability
 import P11.WorkTapeCounting
+import P11.WorkTapeStandardConnection
