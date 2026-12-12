@@ -12,7 +12,13 @@ checked on the stated interfaces. For the later manuscript revision
 `299f3926` (PR #440), the new proof of Lemma 5.1 and the conditional
 arithmetic for the degree-30 bound are checked separately. Its
 arbitrary-cut local-period proof has not yet been fully formalized;
-see the [revised-proof checkpoint](checkpoints/two-track-bit-and-local-period-audit-2026-12-13.md). A partial entry, a definition, or a result from an earlier
+see the [revised-proof checkpoint](checkpoints/two-track-bit-and-local-period-audit-2026-12-13.md).
+The common minimal-ideal alternative, greedy selection conditional
+on the short-code witnesses, the protected group boundaries and
+the balanced exchange/count interfaces are now also checked. See
+the [current gap-geometry checkpoint](checkpoints/local-period-framed-gap-geometry-2026-12-13.md);
+the actual short-code common contexts and final revised theorem
+are not yet claimed. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
 [unrestricted-work-tape extension](checkpoints/standard-unbounded-logspace-2026-12-12.md), the
 [bounded-work-tape extension](checkpoints/standard-work-tape-reductions-2026-12-12.md), the

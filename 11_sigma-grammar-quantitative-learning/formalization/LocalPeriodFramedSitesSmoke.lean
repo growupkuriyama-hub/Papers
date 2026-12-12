@@ -1,4 +1,5 @@
 import P11.LocalPeriodSiteGroup
+import P11.LocalPeriodFringePlan
 
 open P11.FixedTyping.BinaryCFG
 open P11.FixedTyping.LocalPeriod
@@ -33,3 +34,15 @@ example : (firstPath.plug short).yield=[9,2,1,2] ∧ (secondPath.plug short).yie
 example : (secondPath.plug short).yield =
     whole.yield.take b.lo ++ b.replacement short ++ whole.yield.drop b.hi :=
   b.replay_spelling (pre:=[]) (post:=[]) (by decide) (by decide) short
+
+example :
+    ∃ m : Mark g whole, (∃ x ∈ m.locations 0, x.1=0) ∧
+      ∃ z ∈ m.locations 0, z.1+z.width=4 := by
+  obtain ⟨m,_,_,_,hb⟩ := FramedSite.protect_group_boundaries
+    (p:=whole) (pre:=[]) (post:=[]) (by decide) (by decide) short [a,b]
+    (by simp) (by decide)
+  obtain ⟨x,hx,hl⟩ := (hb a List.mem_cons_self).1
+  obtain ⟨z,hz,hr⟩ := (hb b (by simp)).2
+  refine ⟨m,⟨x,hx,?_⟩,⟨z,hz,?_⟩⟩
+  · exact hl.trans (by decide)
+  · exact hr.trans (by decide)
