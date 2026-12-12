@@ -811,3 +811,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Guess.compiled_vertex_guess_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Guess.canonical_guess
 #print axioms P11.Complexity.WorkTape.TwoTrack.Guess.compiled_vertex_index_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.compiled_driver_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pad_bounded_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pad_first
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.pad_first_inverse
