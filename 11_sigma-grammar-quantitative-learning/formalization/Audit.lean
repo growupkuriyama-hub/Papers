@@ -795,3 +795,9 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.encoded_graph_counting_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_lookup_first_exit
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_graph_edge_call_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.first_exit_for_stream
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.compiled_for_stream
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.exact_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.realizes_value
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.never_accepts
