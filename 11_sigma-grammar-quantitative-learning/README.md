@@ -4,8 +4,8 @@ Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
 - **English:** [PDF](main.pdf), [TeX](main.tex). Run `latexmk -pdf main.tex` here, keeping `word-learning-en.tex` and the `typing-*-en.tex` inputs beside it.
 - **日本語:** [PDF](japanese/main_JP.pdf)、[TeX](japanese/main_JP.tex)、[ビルド方法](japanese/README.md)。英日で定理・表示数式・参照・文献を同期済み。
-- **A.** Failure of commutativity at a bad idempotent forces exponential evidence with the original fixed alphabet.
-- **B.** For every finite semigroup, commutativity of the positive fibres at all bad idempotents exactly characterizes polynomial expanded evidence under the fixed word typing.
+- **A.** Failure of commutativity at an unmarked idempotent forces exponential evidence with the original fixed alphabet.
+- **B.** For every finite semigroup, commutativity of the positive fibres at all unmarked idempotents exactly characterizes polynomial expanded evidence under the fixed word typing.
 - **C.** The criterion is decidable before learning (polynomial time from a multiplication table; O(|Q|²|Σ|) from automaton letter transitions). At the semigroup level, every onto typing into S has polynomial evidence iff S ∈ LG (Corollary 6.1).
 
 The main upper bounds use the paper's word reconstruction and learner; only the companion-operator corollary uses results of arXiv:1409.6247v5. The lower bounds concern arbitrary operators with characteristic samples and TxtEx learners of the whole fixed class. Expanded total cost, cardinality and running time are separate.
