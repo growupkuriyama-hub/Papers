@@ -785,3 +785,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_fields
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_read_data
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_blank_graph_query
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.origin_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_graph_origin
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_relative_observation
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_graph_lookup
