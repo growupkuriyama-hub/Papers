@@ -378,3 +378,6 @@ import P11.LocalPeriodDistanceCodes
 import P11.CFGPartBounds
 import P11.LocalPeriodTripleCuts
 import P11.LocalPeriodCellInstall
+
+import P11.LocalPeriodAlignedInterior
+import P11.LocalPeriodSignedSums
