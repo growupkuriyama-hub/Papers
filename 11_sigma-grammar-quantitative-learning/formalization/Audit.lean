@@ -673,3 +673,8 @@ import P11
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.layout_branch_length
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.initialRank_polynomial
 #print axioms P11.FixedTyping.LabelledGraph.Stream.Machine.ordinal_nonreach_iff_short_replay
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.pack_put
+#print axioms P11.Complexity.WorkTape.TwoTrack.four_steps
+#print axioms P11.Complexity.WorkTape.TwoTrack.compile_accepts_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.bounded_compile_accepts_iff

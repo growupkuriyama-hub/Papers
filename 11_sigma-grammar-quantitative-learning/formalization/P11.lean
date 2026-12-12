@@ -216,3 +216,5 @@ import P11.WorkTapeStandardConnection
 import P11.CountingWorkTapeMachine
 import P11.CountingUniformController
 import P11.CountingMachineTime
+
+import P11.TwoTrackSpace
