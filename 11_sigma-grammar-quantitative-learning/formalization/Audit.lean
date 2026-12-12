@@ -913,3 +913,11 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.census_set_found_first_return
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.query_replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.query_first_return
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.observed_include_sound
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.observed_include_complete
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.flag_control_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.remembered_include_sound
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.remembered_include_complete
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.checked_edge_flag_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.checked_target_false_iff
