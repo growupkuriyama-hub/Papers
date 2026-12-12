@@ -12,8 +12,8 @@ We say that \((u,v)\) accepts \(w\) in \(L\) if \(uwv\in L\). A language is \emp
 (that is, nonempty) words of the same \(s\)-type whose distributions intersect have equal
 distributions. Equivalently the test uses all words with equal
 \(\widehat s\)-type, since \(\lambda\) is alone in its fibre.
-Write \(\mathcal C_s\) for the context-free languages satisfying this
-condition, and \(x\sim_L y\) when \(\Dist_L(x)=\Dist_L(y)\). This is a
+Write \(\mathcal C_s^{\mathrm{cf}}\) for the context-free languages satisfying this
+condition, and \(x\equiv_L y\) when \(\Dist_L(x)=\Dist_L(y)\). This is a
 congruence: extending both words on either side merely moves letters
 into the context.
 
@@ -60,14 +60,18 @@ unit is the identity, so \(f=e\).
 \end{proof}
 
 \begin{definition}[Presentation size and polynomial evidence]\label{def:poly-evidence}
-Let \(G\) be a context-free grammar. Write \(\|G\|\) for the
+Let \(G\) be a context-free grammar. Write \(|G|\) for the
 number of rules plus the number of right-hand-side symbols (the
-\emph{presentation size}), and
+\emph{presentation size}; the companion paper uses an encoded length,
+which is polynomially equivalent), and
 \(\tau_G\) for the maximum, over productive nonterminals, of the
 length of their shortest yield. We call \(\tau_G\) the \emph{ordinary
-thickness}. The \emph{evidence cost} charges \(\max(1,|w|)\) for a
-word \(w\), once per element of a set or once per position of a
-sequence. This is a length measure, not a count of examples.
+thickness}. As in the companion paper, a finite set \(K\) of words has
+size \(\|K\|=\sum_{w\in K}(|w|+1)\), and a finite sequence
+\(\sigma=(w_1,\ldots,w_m)\) has size \(\|\sigma\|=\sum_{i}(|w_i|+1)\).
+We call this the \emph{evidence cost}; for a characteristic sample
+\(\mathcal F\), the companion paper calls \(\|\mathcal F\|\) its
+characteristic data. This is a length measure, not a count of examples.
 A \emph{set-driven operator} maps a finite set of words \(K\) to a
 hypothesis grammar; it does not use the order or multiplicity
 of observations. A finite \(\mathcal F\subseteq L\) is
@@ -76,7 +80,7 @@ grammar for \(L\) on every finite \(K\) with
 \(\mathcal F\subseteq K\subseteq L\).
 A \emph{text} for a nonempty \(L\) is an infinite sequence with range
 \(L\). A \emph{text learner} maps finite prefixes of texts to grammars.
-It \emph{TxtEx-identifies} a class if, on every text for a target in the
+It \emph{identifies} a class \emph{in the limit} if, on every text for a target in the
 class, its outputs eventually stabilize at one grammar for that target.
 A finite sequence from \(L\) is a \emph{semantic locking sequence}
 \cite{BlumBlum1975} if the learner outputs a grammar generating \(L\)
@@ -86,10 +90,10 @@ languages must be \(L\).
 
 The typing has \emph{polynomial evidence} if there exist a
 set-driven operator having characteristic samples throughout
-\(\mathcal C_s\), a learner TxtEx-identifying its nonempty languages,
+\(\mathcal C_s^{\mathrm{cf}}\), a learner identifying its nonempty languages in the limit,
 and a polynomial \(\varphi\) such that for each grammar \(G\) of a nonempty
 target in the class the operator and learner have evidence of the
-respective kinds costing at most \(\varphi(\|G\|,\tau_G)\).
+respective kinds costing at most \(\varphi(|G|,\tau_G)\).
 \end{definition}
 
 A grammar is \emph{reduced} if each nonterminal and rule occurs
@@ -99,9 +103,9 @@ it uses only binary, unit, letter and empty rules.
 Any CFG can
 be brought to this form with linear size growth by sharing letter
 wrappers and binarizing right-hand sides. Each new concatenation
-nonterminal yields a concatenation of at most \(\|G\|\) right-hand-side
+nonterminal yields a concatenation of at most \(|G|\) right-hand-side
 letters or old yields, so the ordinary thickness of the new grammar
-is at most \(\|G\|\max(1,\tau_G)\). We can use a set of initial
+is at most \(|G|\max(1,\tau_G)\). We can use a set of initial
 nonterminals; adding one start with unit rules does not affect the bounds.
 
 A reduced grammar in binary form with no empty rules is in
@@ -109,7 +113,7 @@ A reduced grammar in binary form with no empty rules is in
 with the original grammar. A nonterminal with a positive yield has a dependency path to a rule
 containing a letter; along a shortest one no head repeats, so filling
 the other positions by ordinary shortest yields bounds its shortest
-positive yield by \(\|G\|\max(1,\tau_G)\). A binarization nonterminal gets
+positive yield by \(|G|\max(1,\tau_G)\). A binarization nonterminal gets
 the same bound from one positive yield of an original symbol in its
 segment. Then eliminate nullable productions by adding the nonempty
 omissions of nullable children (as unit rules when one child remains)
@@ -122,7 +126,7 @@ of terminal words \((u,v)\) for which some initial nonterminal derives
 \(uXv\). A type \(p\in\mathsf S^\sharp\) is \emph{realized at \(X\)} if
 \(X\) derives a terminal word \(w\) with \(\widehat s(w)=p\).
 
-The \emph{typed refinement} \(G^{\widehat s}\) uses nonterminals
+The \emph{typed refinement} \(\widetilde G\) uses nonterminals
 \(\widetilde X=(X,p)\) with \(p\) realized at \(X\). A binary rule
 annotates each
 child by its type and the parent by their product; unit rules
@@ -140,24 +144,24 @@ realization can be inserted into a reaching occurrence of \(X\), and
 an occurrence in a derivation from a start to a terminal word gives
 a reaching context by deriving the surrounding material to terminals. In particular, each retained
 pair still derives every yield of \(X\) of type \(p\).
-For a given \(s\), the number \(N_{\widehat s}\) of these nonterminals and the number
-\(R_{\widehat s}\) of rules are \(O(\|G\|)\) in binary form.
+For a given \(s\), the number \(N_s\) of these nonterminals and the number
+\(R_s\) of rules are \(O(|G|)\) in binary form.
 
-For a target \(L\in\mathcal C_s\), retained yields of any one pair
+For a target \(L\in\mathcal C_s^{\mathrm{cf}}\), retained yields of any one pair
 share both a type and an accepting context, so they are
-\(\sim_L\)-equivalent. A \emph{distribution representative} of the
+\(\equiv_L\)-equivalent. A \emph{distribution representative} of the
 pair is any word of the same type in that class, not necessarily a
 yield of \(X\). The maximum shortest representative length over
-retained pairs is the \emph{representative thickness} \(\tau_{\widehat s}^{\mathrm{rep}}(G)\). It is
+retained pairs is the \emph{representative thickness} \(\tau_s^{\mathrm{rep}}(G)\). It is
 at most the longest shortest yield of a retained pair, and can be
 exponentially smaller (Section~\ref{sec:price}).
 
 \paragraph{Notation for the size bounds.}
 \begin{center}\small
 \begin{tabular}{@{}l@{\quad}p{.73\linewidth}@{}}
-\(\|G\|\) & Number of rules plus right-hand-side symbols.\\
+\(|G|\) & Number of rules plus right-hand-side symbols.\\
 \(\tau_G\) & Longest of the shortest yields, ignoring types.\\
-\(\tau_{\widehat s}^{\mathrm{rep}}(G)\) & Longest of the shortest equal-type, equal-distribution
+\(\tau_s^{\mathrm{rep}}(G)\) & Longest of the shortest equal-type, equal-distribution
 representatives of retained typed nonterminals.\\
 \(X,Y;\ \widetilde X\) & Nonterminals; a nonterminal of the typed refinement.\\
 \(p,q;\ \Pi\) & Types; a set of types.\\
@@ -182,17 +186,17 @@ nodes.
 \end{proof}
 
 \begin{lemma}[Adding representatives]\label{lem:augment}
-Let a reduced grammar \(G\) generate \(L\in\mathcal C_s\), and add
+Let a reduced grammar \(G\) generate \(L\in\mathcal C_s^{\mathrm{cf}}\), and add
 literal rules \(X\to\omega\), each with \(\omega\) a positive
 distribution representative of a retained pair \((X,p)\). The new
 grammar generates \(L\), realizes the same pairs, and each of its
-yields at \(Y\) of type \(q\) is \(\sim_L\)-equivalent to a yield of
+yields at \(Y\) of type \(q\) is \(\equiv_L\)-equivalent to a yield of
 \(Y\) in \(G\) of type \(q\).
 \end{lemma}
 \begin{proof}
 Restore each new leaf \(\omega\) to an old yield of its pair. These
 disjoint substitutions preserve types at every node and, as
-\(\sim_L\) is a congruence, the \(\sim_L\)-class of every yield. An
+\(\equiv_L\) is a congruence, the \(\equiv_L\)-class of every yield. An
 initial yield is thus equivalent to a sentence of \(L\), which the
 empty context accepts.
 \end{proof}
@@ -208,23 +212,23 @@ the principal upper bound independent of the companion operator.
 \begin{definition}[Word reconstruction]\label{def:operator}
 For finite data \(K\), take the words occurring as contiguous
 factors of some datum, including \(\lambda\) if \(K\ne\emptyset\).
-Make one nonterminal \([x]\) for each equivalence class generated by
+Make one nonterminal \(\NT{x}\) for each equivalence class generated by
 pairs \(x,y\) of equal \(\widehat s\)-type with \(uxv,uyv\in K\)
-for some context \((u,v)\). Include \([a]\to a\) for every letter in the factors,
-\([\lambda]\to\lambda\) when available, and
-\([xy]\to[x][y]\) whenever \(x,y,xy\) are factors.
-The initial nonterminals are \([w]\) for \(w\in K\).
+for some context \((u,v)\). Include \(\NT{a}\to a\) for every letter in the factors,
+\(\NT{\lambda}\to\lambda\) when available, and
+\(\NT{xy}\to\NT{x}\NT{y}\) whenever \(x,y,xy\) are factors.
+The initial nonterminals are \(\NT{w}\) for \(w\in K\).
 Use a fixed ordering to encode the resulting grammar, denoted
 \(\Wrec(K)\).
 \end{definition}
 
 \begin{proposition}[Soundness and coverage]\label{prop:sound}
-If \(K\subseteq L\in\mathcal C_s\), then \(L(\Wrec(K))\subseteq L\).
+If \(K\subseteq L\in\mathcal C_s^{\mathrm{cf}}\), then \(L(\Wrec(K))\subseteq L\).
 For every finite \(K\), each datum in \(K\) is generated by \(\Wrec(K)\).
 \end{proposition}
 \begin{proof}
-Each merge preserves \(\sim_L\) by substitutability, so by congruence
-every word derived at \([x]\) is \(\sim_L\)-equivalent to \(x\). For an initial class the empty context
+Each merge preserves \(\equiv_L\) by substitutability, so by congruence
+every word derived at \(\NT{x}\) is \(\equiv_L\)-equivalent to \(x\). For an initial class the empty context
 accepts its datum, hence all its yields. Each datum can be built
 letter by letter (or by the empty rule) using only its factors.
 \end{proof}
@@ -234,12 +238,12 @@ each old witness is still present and old classes and rules map to
 new ones, so every derivation from \(\Wrec(K)\) carries over.
 
 \begin{theorem}[Characteristic samples]\label{thm:charsample}
-Let \(G\) generate a nonempty \(L\in\mathcal C_s\) using the four
-rule forms above. Set \(\tau_*=\max(1,\tau_{\widehat s}^{\mathrm{rep}}(G))\)
-and let \(N_{\widehat s}^{\mathrm{init}}\) count the initial
+Let \(G\) generate a nonempty \(L\in\mathcal C_s^{\mathrm{cf}}\) using the four
+rule forms above. Set \(\tau_*=\max(1,\tau_s^{\mathrm{rep}}(G))\)
+and let \(N_s^{\mathrm{init}}\) count the initial
 nonterminals of the retained refinement. There is a characteristic sample
-for \(\Wrec\) with at most \(N_{\widehat s}^{\mathrm{init}}+R_{\widehat s}\)
-words of individual cost at most \((N_{\widehat s}+1)\tau_*\).
+for \(\Wrec\) with at most \(N_s^{\mathrm{init}}+R_s\)
+words of length at most \((N_s+1)\tau_*\).
 \end{theorem}
 \begin{proof}
 Choose shortest representatives \(\omega_{\widetilde X}\) and a
@@ -250,8 +254,8 @@ leaving the chosen child as the hole and filling any sibling with
 its representative. Inductively each context \(\chi_{\widetilde X}\)
 accepts every yield of its nonterminal: before replacing a sibling by its
 equivalent representative, the insertion gives a parent yield.
-The depth is at most \(N_{\widehat s}-1\), so each context has
-length at most \((N_{\widehat s}-1)\tau_*\).
+The depth is at most \(N_s-1\), so each context has
+length at most \((N_s-1)\tau_*\).
 
 Observe the initial representatives and, for each rule at
 \(\widetilde X\), the datum \(\chi_{\widetilde X}[w]\), with \(w\)
@@ -262,19 +266,18 @@ representatives shows that this datum belongs to \(L\). The datum
 \(\chi_{\widetilde X}[\omega_{\widetilde X}]\) is already among
 the observations: at a root it is the initial representative,
 and elsewhere it is the observation of the parent edge's rule.
-Thus \([w]=[\omega_{\widetilde X}]\) by their common type and
+Thus \(\NT{w}=\NT{\omega_{\widetilde X}}\) by their common type and
 observed context, also in any allowed superset of the sample.
 A binary split of \(w\), a class equality, or a literal production
 simulates each binary, unit, or literal rule, respectively.
 Induction on derivation trees yields coverage, because all root
 classes are initial; soundness gives equality. There is at most
 one observation per root and rule. Each adds at most \(2\tau_*\)
-letters to its context, and even an empty datum costs at most
-\((N_{\widehat s}+1)\tau_*\).
+letters to its context.
 \end{proof}
 
 \begin{proposition}[A text learner from reconstruction]\label{prop:text-learner}
-There is a TxtEx learner for the nonempty members of \(\mathcal C_s\)
+There is a learner identifying the nonempty members of \(\mathcal C_s^{\mathrm{cf}}\) in the limit,
 with a semantic locking sequence whose total cost is at most that of a
 characteristic sample for \(\Wrec\) plus the cost of its cheapest element.
 For each \(s\), update time is polynomial in the evidence cost of
@@ -305,20 +308,20 @@ one of minimum cost. This is the first repeat and forces an exact
 rebuild. On every continuation in \(L\) neither test can trigger,
 so this sequence is a semantic locking sequence at the stated cost; the grammar itself stays fixed.
 
-A prefix \(\sigma\) has at most \(\mathrm{cost}(\sigma)\) observations and
-\(O(\mathrm{cost}(\sigma)^2)\) factor occurrences described by their two cut positions.
+A prefix \(\sigma\) has at most \(\|\sigma\|\) observations and
+\(O(\|\sigma\|^2)\) factor occurrences described by their two cut positions.
 Grouping them by context and type, computing classes and
-enumerating literal and binary rules are polynomial in \(\mathrm{cost}(\sigma)\).
+enumerating literal and binary rules are polynomial in \(\|\sigma\|\).
 Context-free membership is polynomial, and each step makes at most
 one reconstruction.
 \end{proof}
 
 \begin{lemma}[Output-fibre exclusion]\label{lem:output-fibre}
-If \(L\in\mathcal C_s\) and both \(L^-=L\cap \widehat s^{-1}(\Pi)\) and
+If \(L\in\mathcal C_s^{\mathrm{cf}}\) and both \(L^-=L\cap \widehat s^{-1}(\Pi)\) and
 \(L\setminus L^-\) are nonempty for some set \(\Pi\) of output types,
-then \(L^-\in\mathcal C_s\). Every characteristic sample for \(L\) of
+then \(L^-\in\mathcal C_s^{\mathrm{cf}}\). Every characteristic sample for \(L\) of
 an operator admitting characteristic samples throughout the class,
-and every semantic locking sequence for \(L\) of a TxtEx learner of the class,
+and every semantic locking sequence for \(L\) of a learner identifying the class in the limit,
 meets \(L\setminus L^-\).
 \end{lemma}
 \begin{proof}

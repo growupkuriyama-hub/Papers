@@ -7,12 +7,12 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 source = (root.parent / "main.tex").read_bytes()
 source_blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
-assert source_blob == "459e5328c2ef9d806ed00b877cf45d33e6833343", (
+assert source_blob == "e7a7a6fad30d2cf07d988711b3a2368756cdbc48", (
     "English source has changed; resynchronize the translation or check out its pinned source"
 )
 
 # Pin split English proof sources as well as the main TeX blob.
-source_inputs = {'typing-foreground-en.tex': '91450701599025eb6f5f53a835cbe90cf28fbdeb', 'typing-motivation-en.tex': '116f0c303011ff86cc3178e985267c24727e4cdf', 'word-learning-en.tex': '7f8c4c76cd82b04579bd908b5b9aa0da9cebbea0', 'typing-lower-en.tex': 'a9bb6de7a23c2e90ae8e382d2e6f6000e43ab12e', 'typing-upper-en.tex': 'e6e94afa23c20d2edff90277aa2e0d99693b32fe', 'typing-diagnostics-en.tex': '260b6c06d22598834fd9e250f97227186ea25f34', 'typing-companion-en.tex': '1a15a09176d5c33b6f32b5c995610d8e22dea931', 'typing-examples-en.tex': '76ee3485827ca37d03753147bc1a73ad8bc89f6b', 'typing-sentinels-proof-en.tex': '306dcbfbcef37a8590eb8a6f97ac1f72036c06dc', 'typing-degree-en.tex': '819c0c162f8e8a32eda9048c60fe7e43f67a5229', 'typing-sentinels-en.tex': '4cb96a3c88bf1540ad2ae363e2d225fd8fea3e57', 'typing-slices-en.tex': 'c2689e72690f2040610fc4f0644650fc5b5a892d', 'typing-minimum-en.tex': 'b73de12931899f4db16c7bebf94e48fc4951f017'}
+source_inputs = {'typing-foreground-en.tex': '53e5601661dedc3ad5b6b0000118564db0973a54', 'typing-motivation-en.tex': '4d497bef529cc803270c8edddfa3df3f006a8b38', 'word-learning-en.tex': 'dc6d8e866726127f396cc37f5d331c0d8b5eb2c9', 'typing-lower-en.tex': 'af139f17a3ae4740c594939b05a5e35ae9b9500c', 'typing-upper-en.tex': 'f6eb354b6464efae2f4a955ef2d563345cef08f1', 'typing-diagnostics-en.tex': '260b6c06d22598834fd9e250f97227186ea25f34', 'typing-companion-en.tex': '375df31e8b500ca1e45879efde6a8d8746f17496', 'typing-examples-en.tex': '76ee3485827ca37d03753147bc1a73ad8bc89f6b', 'typing-sentinels-proof-en.tex': 'a287c696748ae7145428cb05a3ee5fec960974ce', 'typing-degree-en.tex': '5b6efce23d76623fbf3d81d833f7a4394d19b741', 'typing-sentinels-en.tex': '0caa2d6748b4034f1ec19b97418bc69e88541466', 'typing-slices-en.tex': 'c2689e72690f2040610fc4f0644650fc5b5a892d', 'typing-minimum-en.tex': 'bcaff57250f7b77c3cd621c792037975a1918d7d'}
 for filename, expected in source_inputs.items():
     data = (root.parent / filename).read_bytes()
     actual = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
