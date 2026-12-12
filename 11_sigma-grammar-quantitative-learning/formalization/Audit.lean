@@ -695,3 +695,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.counter_first_exit
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.linked_counter
 #print axioms P11.Complexity.WorkTape.TwoTrack.Counter.linked_counter_accepts_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_seek
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_seek_out_of_range
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.rewind_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Counter.compiled_absolute_seek
