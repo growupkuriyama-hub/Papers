@@ -499,3 +499,15 @@ import P11
 #print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.acceptsWord_spec
 #print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.spanClauses_card
 #print axioms P11.FixedTyping.NullableBinaryCFG.RuleTable.spanCells_card
+
+#print axioms P11.FixedTyping.DirectWordRec.observations_spec
+#print axioms P11.FixedTyping.DirectWordRec.related_spec
+#print axioms P11.FixedTyping.DirectWordRec.wordTable_yield_iff_of_equiv
+#print axioms P11.FixedTyping.DirectWordRec.wordTable_lang
+#print axioms P11.FixedTyping.DirectWordRec.accepts_spec
+#print axioms P11.FixedTyping.DirectWordRec.executableMachine_txtEx
+#print axioms P11.FixedTyping.DirectWordRec.executableMachine_cheapest_lock
+#print axioms P11.FixedTyping.DirectWordRec.wordMembership_inventory
+#print axioms P11.Saturation.chartVisits_bound
+#print axioms P11.FixedTyping.DirectWordRec.updateClauseVisits_bound
+#print axioms P11.FixedTyping.GeneralCFG.executable_word_evidence_degree

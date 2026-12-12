@@ -173,3 +173,10 @@ import P11.CFGLogRepresentativeDegree
 import P11.GeneralExplicitEvidenceDegree
 
 import P11.NullableWordChart
+
+import P11.WordReconstructionTable
+import P11.ExecutableWordLearner
+import P11.ExecutableWordInventory
+import P11.SaturationProbes
+import P11.ExecutableWordVisits
+import P11.ExecutableWordEvidence
