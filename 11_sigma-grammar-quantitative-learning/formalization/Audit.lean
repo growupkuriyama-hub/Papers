@@ -480,3 +480,9 @@ import P11
 #print axioms P11.FixedTyping.GeneralCFG.normalized_size_and_thickness
 #print axioms P11.FixedTyping.GeneralCFG.single_slice_cubic
 #print axioms P11.FixedTyping.NullableBinaryCFG.wordEvidence_degree_add_two
+
+#print axioms P11.FixedTyping.AlignedBlocks.short_run_from_empty_buffer_silent
+#print axioms P11.FixedTyping.AlignedBlocks.aligned_focus_with_remainder
+#print axioms P11.FixedTyping.AlignedBlocks.raw_outside_of_direct_slice_bound
+#print axioms P11.FixedTyping.AlignedBlocks.direct_all_type_representatives_fixed_typing
+#print axioms P11.FixedTyping.AlignedBlocks.directAllTypesCost_polynomial

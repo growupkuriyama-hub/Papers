@@ -1,4 +1,4 @@
-import P11.CFGAllTypeRepresentatives
+import P11.CFGDirectRepresentative
 
 /-! A uniform polynomial majorant for the assembled representative
 length. All grammar-independent parameters and loop ranges are held
@@ -121,6 +121,22 @@ theorem allTypesCost_polynomial (alphabet states r D idealSize : ℕ) :
     (pb_mul (pb_const (4*idealSize^2)) (pb_mul pb_labels (pb_const (states+1)))))
     (pb_max pb_thickness (pb_add (pb_mul (pb_const D) (pb_raw_slice alphabet states r D)) (pb_const D)))
 
+private theorem pb_direct_slice (alphabet states r D : ℕ) :
+    PolynomialBound (fun n t => directSliceCost alphabet states r D n t) := by
+  have hSliceN := pb_mul pb_labels (pb_const ((sliceStateCap alphabet D)^2))
+  have hSliceT := pb_slice D D pb_labels pb_thickness
+  have hPieces := pb_const (2 * outsideRunCoverBound (states+1) r)
+  exact pb_mul (pb_add (pb_const 1) (pb_mul hPieces (pb_mul hSliceN (pb_const (states+1)))))
+    (pb_max (pb_const 1) (pb_sentinels states r (states+1) hSliceN hSliceT))
+
+/-- The coarser polynomial certificate now follows the one-product
+route. The exact sentinel degree from the appendix is not asserted. -/
+theorem directAllTypesCost_polynomial (alphabet states r D idealSize : ℕ) :
+    PolynomialBound (fun N T => directAllTypesCost alphabet states r D N T idealSize) :=
+  pb_mul (pb_add (pb_const 1)
+    (pb_mul (pb_const (4*idealSize^2)) (pb_mul pb_labels (pb_const (states+1)))))
+    (pb_max pb_thickness (pb_add (pb_mul (pb_const D) (pb_direct_slice alphabet states r D)) (pb_const D)))
+
 open FreeMonoid
 
 /-- A single polynomial bound chosen before the positive binary
@@ -136,8 +152,8 @@ theorem polynomial_representatives_of_bad_fibres {A S : Type*} [Fintype A]
       ∃ w : List A, w≠[] ∧ w.length≤c*(Fintype.card N+T+1)^d ∧
         extendTyping s (ofList w)=extendTyping s (ofList p.yield) ∧
         WordDist G.lang (ofList p.yield) (ofList w) := by
-  obtain ⟨K,r,D,_,_,hrep⟩ := all_type_representatives_of_bad_fibres s onto hF
-  obtain ⟨c,d,hpoly⟩ := allTypesCost_polynomial (Fintype.card A) (Fintype.card S) r D (Nat.card K.carrier)
+  obtain ⟨K,r,D,_,_,hrep⟩ := direct_all_type_representatives_of_bad_fibres s onto hF
+  obtain ⟨c,d,hpoly⟩ := directAllTypesCost_polynomial (Fintype.card A) (Fintype.card S) r D (Nat.card K.carrier)
   refine ⟨c,d,?_⟩
   intro N _ G hSub hRed T hT hShort X p
   obtain ⟨w,hw,hlen,hval,hdist⟩ := hrep G hSub hRed T hT hShort p

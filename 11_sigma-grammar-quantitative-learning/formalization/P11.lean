@@ -161,3 +161,6 @@ import P11.CommutativeFibreClassification
 import P11.GeneralPositiveThickness
 import P11.NormalizedSliceDegree
 import P11.WordEvidenceDegree
+
+import P11.CFGDirectSliceFocus
+import P11.CFGDirectRepresentative
