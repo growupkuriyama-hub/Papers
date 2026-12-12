@@ -780,3 +780,8 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.spread_rows
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.boot_header_first_exit
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_blank_header
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.relative_query_replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_fields
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.graph_read_data
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_blank_graph_query
