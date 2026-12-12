@@ -75,4 +75,4 @@ open FreeMonoid
 
 example : CommonContext g.lang (ofList [9,2]*ofList [1,2]) (ofList [1,2]*ofList [9,2]) :=
   FramedSite.single_installations_share_context a b short (pre:=[]) (post:=[])
-    (by decide) (by decide) (by simp [g]) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (AcceptingEnvelope.initial (by simp [g])) (by decide) (by decide) (by decide) (by decide) (by decide)

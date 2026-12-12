@@ -285,12 +285,14 @@ theorem common_minimal_sites_in_lots
       g.Pairwise (fun v w => v.hi≤w.lo) ∧
       s psi∈K.carrier ∧ s psi*s psi=s psi ∧ e*s psi=s psi ∧ s psi*e=s psi ∧
       (∀ v ∈ g, v.replacement alt=psi.val.toList) ∧
+      (∀ v ∈ g, ∀ w ∈ g, v.width=w.width ∧ v.offset%a.length=w.offset%a.length) ∧
+      (∀ v ∈ g, psi.val.length<v.paddedLeft+v.width+v.paddedRight) ∧
       m.locations 0=(g.map FramedSite.site).map (BatchSite.location alt 0) ∧
       ∀ pick : ℕ → Bool, ∃ q : Parse G X,
         q.yield=(m.compile short).layout.mixedWord (fun _ => false) pick 0 := by
   letI : Fintype (WithOne S) := inferInstanceAs (Fintype (Option S))
   letI : DecidableEq (WithOne S) := inferInstanceAs (DecidableEq (Option S))
-  obtain ⟨Y,g,hg,hcard,hpair,hW,hrep⟩ :=
+  obtain ⟨Y,g,hg,hcard,hpair,hW,hkey,hrep⟩ :=
     aligned_lot_group short (extendTyping s) p a pre post copies hp hBest ha hn hfit hJ hsize
   obtain ⟨v,hv⟩ := List.exists_mem_of_ne_nil g hg
   have hheight := site_subheight v.site.context v.site.before
@@ -307,7 +309,14 @@ theorem common_minimal_sites_in_lots
   have hne : g.map FramedSite.site≠[] := by
     cases g <;> simp_all
   obtain ⟨m,hm,_,hReplay⟩ := BatchSite.same_alternative alt 0 (g.map FramedSite.site) hne hgroup short
-  exact ⟨Y,g,alt,psi,m,hg,hcard,hpair,hK,hId,hLeft,hRight,
-    fun w hw => (hrep w hw v hv alt).trans hAbs,hm,fun pick => hReplay _ pick⟩
+  refine ⟨Y,g,alt,psi,m,hg,hcard,hpair,hK,hId,hLeft,hRight,
+    fun w hw => (hrep w hw v hv alt).trans hAbs,hkey,?_,hm,fun pick => hReplay _ pick⟩
+  intro w hw
+  obtain ⟨hWidth,hPhase⟩ := hkey w hw v hv
+  have hLeft' : w.paddedLeft=v.paddedLeft := hPhase
+  have hRight' : w.paddedRight=v.paddedRight := by
+    unfold FramedSite.paddedRight
+    rw [hWidth,padRight_same_phase hPhase]
+  rwa [hWidth,hLeft',hRight']
 
 end P11.FixedTyping.LocalPeriod

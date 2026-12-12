@@ -1108,3 +1108,9 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.SitePath.exists_returning_slice
 #print axioms P11.FixedTyping.LocalPeriod.SitePath.short_return_factor
 #print axioms P11.FixedTyping.LocalPeriod.SitePath.exists_short_code
+
+#print axioms P11.FixedTyping.BinaryCFG.AcceptingEnvelope.exists_short
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.least_sites
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.selected_sites
+#print axioms P11.FixedTyping.LocalPeriod.FramedSite.choose_native_codes
+#print axioms P11.FixedTyping.LocalPeriod.permutations_have_short_exterior
