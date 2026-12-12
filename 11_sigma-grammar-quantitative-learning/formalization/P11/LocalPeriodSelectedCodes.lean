@@ -47,12 +47,12 @@ theorem choose_native_codes (K : MinimalIdeal S) (k : S) (hkK : k∈K.carrier)
     (hSize : 2≤xs.length) (hU : ∀ v∈xs, v.endCopy≤U) (hH : (2*p.height+1)*T≤H)
     (mass : ∀ j<m, (Nat.card K.carrier)^2*(1+2*3^j)<xs.length) :
     ∃ (v w : FramedSite p Y a copies base) (D g : ℕ) (codes : List (ℕ×List A)),
-      (v,w)∈orderedPairs xs ∧ D=w.startCopy-v.startCopy ∧ 0<D ∧ g≤D ∧
+      (v,w)∈orderedPairs xs ∧ D=w.startCopy-v.startCopy ∧ g=(w.lo-v.hi)/a.length ∧ 0<D ∧ g≤D ∧
       (xs.length-1)*D<U ∧
       let z := ofList psi*(ofList a)^g
       WordDist G.lang (z*z) ((ofList a)^D*z) ∧ codes.length=m ∧
       DistinctSums (codes.map (fun c => c.1+D)) ∧
-      ∀ c∈codes, D≤c.1 ∧ c.1<U ∧
+      ∀ c∈codes, D≤c.1 ∧ c.1<U ∧ 0<c.2.length ∧
         c.2.length≤psi.length+(Nat.card K.carrier)^2*(H+psi.length)+g*a.length ∧
         WordDist G.lang (ofList c.2) ((ofList a)^c.1*z) ∧
         WordDist G.lang (z*(ofList a)^c.1) ((ofList a)^c.1*z) := by
@@ -73,7 +73,7 @@ theorem choose_native_codes (K : MinimalIdeal S) (k : S) (hkK : k∈K.carrier)
     rw [distance_eq _ _ ha,←hD] at hc
     exact hc
   let valid (c : ℕ×List A) : Prop :=
-    D≤c.1 ∧ c.1<U ∧ c.2.length≤psi.length+M*(H+psi.length)+g*a.length ∧
+    D≤c.1 ∧ c.1<U ∧ 0<c.2.length ∧ c.2.length≤psi.length+M*(H+psi.length)+g*a.length ∧
       WordDist G.lang (ofList c.2) ((ofList a)^c.1*z) ∧
       WordDist G.lang (z*(ofList a)^c.1) ((ofList a)^c.1*z)
   have hOracle (chosen : List ℤ) (hLen : chosen.length=M+1)
@@ -87,7 +87,7 @@ theorem choose_native_codes (K : MinimalIdeal S) (k : S) (hkK : k∈K.carrier)
     obtain ⟨last,q,hVert,hQLen⟩ := SitePath.exists_from_list short alt hb hp y ys hDis
       (fun u hu => hψ u (hSub u hu).1) hH
     have hQLen' : q.len=M := by rw [hQLen]; simp only [List.length_cons,hLen] at hy; omega
-    obtain ⟨u,hu,t,ht,hut,c,hcLen,hcomm⟩ :=
+    obtain ⟨u,hu,t,ht,hut,c,hcPos,hcLen,hcomm⟩ :=
       q.exists_short_code K k hkK s hL hk hLtype hRtype short alt hb hp ha env
         (by rw [hQLen']) (fun u hu => hψ u (hSub u (hVert ▸ hu)).1)
         (fun u hu t ht => hWidth u (hSub u (hVert ▸ hu)).1 t (hSub t (hVert ▸ ht)).1) g
@@ -105,7 +105,7 @@ theorem choose_native_codes (K : MinimalIdeal S) (k : S) (hkK : k∈K.carrier)
     have hComm := single_installations_share_context u t alt hb hp env ha hut
       (hWidth u hu₁ t ht₁) (hψ u hu₁) (hψ t ht₁)
     simp only [powerWord_ofList,distance_eq _ _ ha] at hComm hcomm
-    refine ⟨(t.startCopy-u.startCopy,c),⟨h1,by omega,by simpa only [hQLen'] using hcLen,
+    refine ⟨(t.startCopy-u.startCopy,c),⟨h1,by omega,hcPos,by simpa only [hQLen'] using hcLen,
       hcomm,padded_commutation hL hLtype hRtype hComm g⟩,?_⟩
     rcases pair_of_distinct_mem hu₂ ht₂ hInt.ne with h | h
     · refine ⟨_,_,h,?_⟩
@@ -118,6 +118,6 @@ theorem choose_native_codes (K : MinimalIdeal S) (k : S) (hkK : k∈K.carrier)
       omega
   obtain ⟨codes,hcLen,hvalid,hDistinct⟩ := choose_distance_codes valid (fun c => c.1+D)
     (points xs) (D : ℤ) M m (by simpa only [points_card xs ha hpair,M] using mass) hOracle
-  exact ⟨v,w,D,g,codes,hvw,hD,hDpos,gD,hSpan,hCollapse,hcLen,hDistinct,hvalid⟩
+  exact ⟨v,w,D,g,codes,hvw,hD,rfl,hDpos,gD,hSpan,hCollapse,hcLen,hDistinct,hvalid⟩
 
 end P11.FixedTyping.LocalPeriod.FramedSite

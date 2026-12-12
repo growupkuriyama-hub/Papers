@@ -403,3 +403,10 @@ import P11.CFGAcceptingEnvelope
 import P11.LocalPeriodSitePositions
 import P11.LocalPeriodSelectedCodes
 import P11.LocalPeriodPermutationContext
+
+import P11.LocalPeriodAcceptedCodeFamily
+import P11.LocalPeriodRecordRigidity
+import P11.LocalPeriodActualCount
+import P11.LocalPeriodCountFromCodes
+import P11.LocalPeriodCountFromSites
+import P11.LocalPeriodCountLedger

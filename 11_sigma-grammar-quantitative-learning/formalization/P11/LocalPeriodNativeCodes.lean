@@ -62,7 +62,7 @@ theorem exists_short_code [Finite S] (K : MinimalIdeal S) (k : S) (hkK : k∈K.c
     (hWidth : ∀ u∈q.vertices, ∀ t∈q.vertices, u.hi-u.lo=t.hi-t.lo)
     (g : ℕ) :
     ∃ u∈q.vertices, ∃ t∈q.vertices, u.hi≤t.lo ∧ ∃ code : List A,
-      code.length≤psi.length+q.len*(H+psi.length)+g*a.length ∧
+      0<code.length ∧ code.length≤psi.length+q.len*(H+psi.length)+g*a.length ∧
       WordDist G.lang (ofList code)
         ((ofList a)^((t.lo-u.lo)/a.length)*(ofList psi*(ofList a)^g)) := by
   obtain ⟨u,t,r,hr,hrLen,hs,hret⟩ := q.exists_returning_slice K k hkK s hN
@@ -76,7 +76,14 @@ theorem exists_short_code [Finite S] (K : MinimalIdeal S) (k : S) (hkK : k∈K.c
     (hψ u hu) (hψ t ht)
   simp only [powerWord_ofList] at hOne
   have hcom := padded_commutation hL hLtype hRtype hOne g
-  refine ⟨u,hu,t,ht,hdis,c++powerWord a g,?_,?_⟩
+  have hPos : 0<c.length := by
+    refine List.length_pos_iff.mpr ?_
+    intro hz
+    rw [hz,ofList_nil,map_one,hk] at htype
+    exact WithOne.one_ne_coe htype
+  refine ⟨u,hu,t,ht,hdis,c++powerWord a g,?_,?_,?_⟩
+  · simp only [List.length_append]
+    omega
   · rw [List.length_append,powerWord_length]
     exact Nat.add_le_add_right (hc.trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ hrLen) _)) _
   · simpa only [ofList_append,powerWord_ofList] using code_of_neutral_return hL hRtype htype hcc hcom
