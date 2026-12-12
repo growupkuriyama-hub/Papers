@@ -967,3 +967,10 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.final_target_first_return
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.prepared_complement_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.compiled_prepared_complement_iff
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.blank_seed_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.bank_pad_first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.blank_complement_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.blank_complement_space_exact
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.configuration_complement_on_literal_matrix
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.Flagged.configuration_complement_space
