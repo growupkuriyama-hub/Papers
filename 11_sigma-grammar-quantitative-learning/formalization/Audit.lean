@@ -897,3 +897,7 @@ import P11
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.claim_bank_at_return
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.include_return_sound
 #print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.include_return_complete
+
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.scan_count_exact
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.compiled_survey_count_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SurveyTape.count_only_iff_le_layer
