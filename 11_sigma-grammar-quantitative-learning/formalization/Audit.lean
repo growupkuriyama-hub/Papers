@@ -396,3 +396,8 @@ import P11
 #print axioms P11.FixedTyping.NullableBinaryCFG.filterOutput_positiveSubst
 #print axioms P11.FixedTyping.NullableBinaryCFG.fibre_characteristic_exclusion
 #print axioms P11.FixedTyping.NullableBinaryCFG.fibre_lock_exclusion
+
+#print axioms P11.FixedTyping.NullableBinaryCFG.Production.withChildTypes_injective
+#print axioms P11.FixedTyping.NullableBinaryCFG.refinement_rule_count
+#print axioms P11.FixedTyping.NullableBinaryCFG.retained_table_counts
+#print axioms P11.FixedTyping.NullableBinaryCFG.polynomial_word_evidence

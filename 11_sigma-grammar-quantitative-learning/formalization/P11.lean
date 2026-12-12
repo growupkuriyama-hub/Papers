@@ -135,3 +135,5 @@ import P11.WordCharacteristicSample
 import P11.WordRepresentativeEvidence
 import P11.WordLearnerEvidence
 import P11.WordOutputFibre
+import P11.RetainedWordSize
+import P11.PolynomialWordEvidence

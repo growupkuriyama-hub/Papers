@@ -10,6 +10,7 @@ about tree signatures.
 **7 of 17 proof-bearing numbered results** are checked on the stated
 interfaces. A partial entry, a definition, or a result from an earlier
 tree manuscript does not count as checked. See the
+[polynomial-evidence checkpoint](checkpoints/polynomial-word-evidence-2026-12-12.md), the
 [characteristic-sample checkpoint](checkpoints/word-characteristic-2026-12-12.md), the
 [nullable and word-reconstruction checkpoint](checkpoints/nullable-word-2026-12-12.md) and the
 [diagnostic checkpoint](checkpoints/word-diagnostics-2026-12-12.md).
@@ -26,7 +27,7 @@ tree manuscript does not count as checked. See the
 | Lemma 4.1 | `lem:word` | NOT CHECKED: exact partial pushdown action. |
 | Theorem 4.2 (A) | `thm:fibre-lower` | NOT CHECKED: fixed-alphabet synchronization and necessary long word. |
 | Lemma 5.1 | `lem:algebraic` | CHECKED: `FibreCondition.idempotent_unique` and `FibreCondition.local_product_mem_minimal`, including the threshold `|S|+1` for an arbitrary local product. |
-| Theorem 5.2 (B) | `thm:fibre-upper` | PARTIAL: the (F) representative bound now includes all four binary rule forms, including empty rules and empty yields, via `NullableBinaryCFG.polynomial_representatives`. The conversion computes nullability, preserves positive yields at every label, and accounts for the rule-plus-right-hand-side size and ordinary thickness. Binarization of arbitrary right-hand sides, the improved degree, the exact typing-dependent production-count/base-size transfer, executable learner bound, and necessity are not checked. Characteristic samples and total evidence bounds in terms of retained counts and representative thickness are checked. |
+| Theorem 5.2 (B) | `thm:fibre-upper` | PARTIAL: `polynomial_word_evidence` proves (F) gives a uniform polynomial in the original rule-plus-right-hand-side size and ordinary thickness for all four binary rule forms, including empty yields and unreduced tables. It bounds total characteristic-sample cost and semantic locking cost for the first-repeat learner given correct Boolean membership. Arbitrary right-hand-side binarization, the improved degree, the executable learner bound, and necessity are not checked. |
 | Lemma 5.3 | `lem:fibre-sentinels` | CHECKED: `BinaryCFG.many_sentinels` and its uniform finite-type parameters. The proof does not require the type map to be onto. |
 | Proposition 5.4 | `prop:minimum-reduction` | CHECKED: `BinaryCFG.LiteralExtension.minimum_reduction` via intrinsic minimal-ideal stability rather than Rees coordinates. |
 | Corollary 6.1 (C, semigroup side) | `cor:semigroup-level` | PARTIAL: `localGroup_iff_every_finite_typing` and the `|S|+1` alphabet construction establish the algebraic equivalence with universal (F). Transfer to evidence relies on the still-partial Theorem 5.2. |
