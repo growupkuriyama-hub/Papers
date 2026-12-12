@@ -1,5 +1,9 @@
 # PROGRESS
 
+## Local periods and a uniform degree · 2026-12-13
+
+Section 5 and Appendices C–D now give a direct interval proof. Lemma 5.1 supplies simultaneous group returns for both short codes and the width bound. Lemma 5.3 bounds the smaller of a repetition length and its distribution period in any interval of an extremal typed parse. The two evidence costs have degree at most 30 independently of the fixed typing. [Proof audit and scope of the existing Lean checks](research/local-period-2026-12-13/STATUS.md) · [previous edition](archive/pre-local-period-2026-12-13/).
+
 ## Lemma 5.3 and Proposition 5.4 made explicit · 2026-12-13
 
 - Following the TCS #1 round-1 reports (R1.29, R1.13 and E.1 for explicit statements and complete arguments; R1.2, R1.32, R2.4 and R2.9 against length and fragmentation), Lemma 5.3 now states \(a^j\equiv w\) with \(j\le c\,\Gamma_0^{d_s}\) and defines the guard condition by non-overlapping occurrences. Proposition 5.4 now states the bound \((1+4|K|^2N|\mathsf S^\sharp|)T\) for a yield of the augmented grammar and proves it with the intrinsic argument of the Lean proof instead of Rees coordinates (numbering unchanged). Appendix C is split into Claims 1–7 and fills the gaps found in a line-by-line check: no consistent choice of best pure derivations is needed, \(m\ge3\), nonempty distributions in the distance closure, the gap-node count, \(V'>\delta_0\) and \(|V'-V_*|<Q\) in the exchange, and the record count. No change to the mathematics or to the degree. Both editions; `check_alignment.py` re-pinned and PASS; local builds EN 28 / JA 27 pages, no warnings. [Decision and checks](research/revise-5.3-5.4-2026-12-13/DECISION.md), [line-by-line review](research/revise-5.3-5.4-2026-12-13/PROPOSAL.md), [predecessor sources](research/revise-5.3-5.4-2026-12-13/before/).

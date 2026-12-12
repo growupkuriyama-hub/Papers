@@ -10,6 +10,7 @@ Takayuki Kuriyama. TCS manuscript for author review; not submitted.
 
 The main upper bounds use the paper's word reconstruction and learner; only the companion-operator corollary uses results of arXiv:1409.6247v5. The lower bounds concern arbitrary operators with characteristic samples and TxtEx learners of the whole fixed class. Expanded total cost, cardinality and running time are separate.
 
+- [Local period proof and verification](research/local-period-2026-12-13/STATUS.md) · [previous bilingual edition](archive/pre-local-period-2026-12-13/). The new proof gives a common degree of 30 for the two evidence costs. The existing Lean development remains pinned to its earlier proof. The new lemmas and degree have not been formalized here.
 - [Significance revision: Result C, semigroup-level corollary, why earlier bounds were polynomial](research/significance-2026-12-11/STATUS.md); [its predecessor](archive/pre-significance-2026-12-11/).
 - [R1 response](research/referee-r1-2026-12-11/RESPONSE.md), [R2 response](research/referee-r2-2026-12-11/RESPONSE.md), and [notation audit follow-up](research/notation-collisions-2026-12-11/STATUS.md). Theorems 4.2 and 5.2 prove A and B, respectively; Section 6 proves C.
 
