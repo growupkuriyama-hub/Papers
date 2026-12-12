@@ -1070,3 +1070,11 @@ import P11
 #print axioms P11.FixedTyping.LocalPeriod.distinct_cons
 #print axioms P11.FixedTyping.LocalPeriod.greedy_sites
 #print axioms P11.FixedTyping.LocalPeriod.choose_distance_codes
+
+#print axioms P11.FixedTyping.BinaryCFG.Mark.terminal_at_position
+#print axioms P11.FixedTyping.BinaryCFG.Mark.exists_unchanged_leaf
+#print axioms P11.FixedTyping.BinaryCFG.Mark.protect_positions
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.exists_three_way_cut
+#print axioms P11.FixedTyping.LocalPeriod.equal_totals_of_exchange
+#print axioms P11.FixedTyping.LocalPeriod.exchange_mask_eq
+#print axioms P11.FixedTyping.Interchange.Literal.GrammarCut.compact_counting_reduction
