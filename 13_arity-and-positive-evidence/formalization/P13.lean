@@ -63,3 +63,5 @@ import P13.ExchangeAC
 import P13.GuardedGroupBound
 import P13.GuardedInnerWord
 import P13.LocalPeriodBound
+import P13.GroupedWidthBlocks
+import P13.OrderedRamsey

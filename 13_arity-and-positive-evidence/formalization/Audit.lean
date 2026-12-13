@@ -387,3 +387,17 @@ import P13
 #print axioms P13.OneHole.levelGamma_mono
 #print axioms P13.OneHole.local_period_bound
 #print axioms P13.OneHole.local_period_cutoff
+#print axioms P13.Observation.coe_positivePow
+#print axioms P13.Observation.factorial_idempotent
+#print axioms P13.Observation.unexposed_absorbed_change
+#print axioms P13.Observation.guarded_alternating_type
+#print axioms P13.Observation.factorial_alternating_safe
+#print axioms P13.OneHole.ordered_stars
+#print axioms P13.OneHole.ordered_homogeneous
+#print axioms P13.OneHole.ShortChain.replay_length_le
+#print axioms P13.OneHole.ShortChain.replay_length_lt
+#print axioms P13.OneHole.ShortChain.replay_type_odd
+#print axioms P13.OneHole.shortening_from_safe_chain
+#print axioms P13.OneHole.ShortBlock.joined_before
+#print axioms P13.OneHole.ShortBlock.joined_after
+#print axioms P13.OneHole.ShortBlock.joined_colours
