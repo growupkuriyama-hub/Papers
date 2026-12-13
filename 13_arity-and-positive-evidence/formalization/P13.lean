@@ -268,3 +268,11 @@ import P13.NativeLearnerCoverage
 import P13.NativeTestSoundness
 
 import P13.NativeLearnerExecution
+
+import P13.NativeLearnerSound
+
+import P13.NativeLearnerValid
+
+import P13.NativeReducedInventory
+
+import P13.NativeRuleReplay
