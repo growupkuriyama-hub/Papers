@@ -14,12 +14,15 @@ keep their names. It is not a cross-project import or a linked checkout.
 The fixed-tape NL=coNL supplement is not in this snapshot.
 See [provenance and integrity](snapshots/README.md).
 
-The previous checkpoints certify the safe ideal and an observation
-obstruction, the earlier three-occurrence uniform reduction and its
-bounded shape, and a transferred one-hole diagonal result with degree
-30. None of those alone certifies the revised two-occurrence scan,
-the degree-eight evidence bound, or the MCFG and independent-test
-theorems in the current manuscript.
+The current proof verifies the two-occurrence metered reduction, the
+sharp diagonal CFG bounds of Appendix C, and the original padded
+five-token lower construction through the rank-two literal CFG
+interface. The observation class statistic and its regular
+representatives are covered. The good-MCFG presentation bridge for
+the lower family and remaining theorem statements are tracked
+separately in [COVERAGE.md](COVERAGE.md).
+See [the current independent-test checkpoint](checkpoints/60-independent-classes-and-cfg-boundary.md).
+
 
 ## Build and audit
 
