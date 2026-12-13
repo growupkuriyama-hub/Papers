@@ -298,3 +298,12 @@ import P13
 #print axioms P13.OneHole.guarded_blocks
 #print axioms P13.OneHole.guarded_four
 #print axioms P13.OneHole.middle_sites_bound
+#print axioms P13.OneHole.outer_triple
+#print axioms P13.OneHole.fibre_le_middle
+#print axioms P13.OneHole.bound_from_middle
+#print axioms P13.OneHole.displayed_interval
+#print axioms P13.OneHole.middle_sites_bound_of_excluded
+#print axioms P13.OneHole.DisplayWitness.hits
+#print axioms P13.OneHole.exchange_bound
+#print axioms P13.OneHole.shift_integer_sites
+#print axioms P13.OneHole.sites_span
