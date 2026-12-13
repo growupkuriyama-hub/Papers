@@ -160,36 +160,38 @@ case \(t=s\) with all tests.
 \subsection{Main results}
 
 \begin{enumerate}[label=\textbf{\Alph*.}]
+\item \textbf{Evidence} (Theorem~\ref{th:main}).
+Characteristic samples, semantic locking sequences, short
+distribution representatives and finite sets forcing inclusion are
+all polynomial in \(g,T\) if and only if \(\holes\ge2\) or the words
+acting as one transient idempotent of \(s\) commute. On the hard side a single exponentially
+long sentence is unavoidable for every operator and learner, already
+for CFGs of rank two. On the polynomial side fixed rank gives samples
+of cardinality \(O(g)\) and polynomial update time.
 \item \textbf{Independent observation} (Theorem~\ref{th:completion}).
-For MCFGs of fan-out \(f\le\holes\), every feasible request has a
-sentence of polynomial length if and only if \(\holes\ge2\) or a
-commutation condition \eqref{eq:FC} holds. At one hole the condition
+The same boundary governs requests for sentences passing regular tests
+unrelated to the substitution typing. At one hole the condition
 concerns only the tests. The words in the fibre of an idempotent
 must commute whenever replacing that idempotent by a smaller one can
 make a passing test fail. The condition does
 not depend on \(s\), nor on the automaton recognizing the tests
 (Corollary~\ref{cor:intrinsic}). The same condition governs the
 simultaneous filling of arbitrarily many slots.
-\item \textbf{Evidence} (Theorem~\ref{th:main}). Take \(t=s\).
-Characteristic samples, semantic locking sequences, short
-distribution representatives and finite sets forcing inclusion are
-all polynomial if and only if \(\holes\ge2\) or the fibres of the transient
-idempotents of \(s\) commute. On the hard side a single exponentially
-long sentence is unavoidable for every operator and learner, already
-for CFGs of rank two. On the polynomial side fixed rank gives samples
-of cardinality \(O(g)\) and polynomial update time, and at one hole
-the cost has degree 8 in size plus thickness.
 \item \textbf{The two-hole promise alone} (Theorems~\ref{th:test}
 and~\ref{th:boolean}). It yields a uniform length-preserving reduction
 of all words into a bounded regular language. For MCFGs with given
 typings it also makes inclusion, equivalence and every Boolean test
 decidable under the promise.
 \item \textbf{The shape of the bound at one hole}
-(Appendix~\ref{app:shape}). Local-group typings need samples quadratic
-in size and linear in thickness, a factor \(g(G)\,T_G/23\) is
-necessary for every typing, and a two-element semilattice typing on the
-polynomial side needs the square of the thickness.
+(Appendices~\ref{app:shape} and~\ref{app:degree}). On the diagonal the
+sample cost has degree 8 in size plus thickness. Local-group typings
+need samples quadratic in size and linear in thickness, a factor
+\(g(G)\,T_G/23\) is necessary for every typing, and a two-element
+semilattice typing on the polynomial side needs the square of the
+thickness. For independent tests no degree works across typings.
 \end{enumerate}
+The classification in A and B is proved in the main text. The
+appendices refine its polynomial side and are not used in its proof.
 
 \paragraph{Relation to~\cite{KuriyamaTCS1}.}
 That paper gave the word operator \(\mathsf{Rec}_s\), proved polynomial
@@ -203,32 +205,42 @@ and the descent for arbitrary one-hole typings are new. All proofs
 are given here.
 
 \paragraph{Proof ideas.}
-Fix a type. Two fillings are either interchangeable or have disjoint
-sets of accepting contexts. In particular, if each filling occurs
-where it cannot be shortened, an accepting context determines its
-length. We use this in both directions. Two holes allow a single
-word to certify interchangeability by two different cuts. This
-bounds the number of spellings (Section~\ref{sec:growth}), so we
-can count the lengths by counting short contexts
-(Section~\ref{sec:completion}). With one hole, cancellation prevents
-such a change of cut. On the periodic parts forced by the tests,
-we count lengths by cutting a binary parse instead
-(Section~\ref{sec:period}). A binary code reverses the
-argument when diversity is exponential (Section~\ref{sec:lower}).
-Finally a single witness construction transfers completion to learning
-(Section~\ref{sec:learn}).
+Everything rests on one observation (Lemma~\ref{lem:onecontext}).
+At a fixed type, two fillings sharing an accepting context are
+interchangeable. So if fillings of different lengths are
+inequivalent, an accepting context determines the length of its
+filling, and lengths can be bounded by counting contexts. The
+number of holes decides how the contexts can be counted. Two
+holes allow a single word to certify, by two different cuts, that
+a loop moves across any intervening word. This bounds the number
+of spellings of all words in all targets at once
+(Section~\ref{sec:growth}), and a shortest completion is then
+short because few contexts remain (Section~\ref{sec:completion}).
+With one hole, cancellation prevents such a change of cut. On the
+periodic parts forced by the tests we count the ways of cutting a
+binary parse instead, combining an exchange lemma for grammars with
+a pigeonhole on types (Section~\ref{sec:period}). A binary code
+reverses the argument when diversity is exponential
+(Section~\ref{sec:lower}). Finally a single witness construction
+transfers completion to learning (Section~\ref{sec:learn}).
+Section~\ref{sec:roadmap} lists these steps as modules that can be
+checked separately.
 
 \paragraph{Organization.}
-Section~\ref{sec:model} gives the definitions and states the two
-classification theorems. Sections~\ref{sec:growth}--\ref{sec:period}
+Section~\ref{sec:model} gives the definitions, states the two
+classification theorems and lists the modules of the proof.
+Sections~\ref{sec:growth}--\ref{sec:period}
 prove the upper bounds, Section~\ref{sec:lower} the lower bounds and
 Section~\ref{sec:learn} the transfer to learning.
 Section~\ref{sec:decision} compares languages and
 Section~\ref{sec:diagnostics} reads the boundary from the input.
-Appendix~\ref{app:shape} refines the one-hole bound and
-Appendix~\ref{app:lg} gives the local-group coordinates.
+Appendix~\ref{app:shape} refines the one-hole bound,
+Appendix~\ref{app:lg} gives the local-group coordinates and
+Appendix~\ref{app:degree} computes the explicit degrees.
 
-\section{The classification}\label{sec:model}
+\section{Definitions and the two theorems}\label{sec:model}
+
+\subsection{Contexts and the promise}
 
 Fix a nonempty finite alphabet \(\Sigma\) and, as
 in~\cite{KuriyamaTCS1}, a surjective morphism
@@ -249,18 +261,36 @@ for which equal-type tuples sharing an accepting context are
 \(\mathcal S_f(s)=\bigcap_{d=1}^f\Sub_d(s)\).
 Thus \(\Sub_1(s)\) is the class \(\mathsf{RS}_s\) of~\cite{KuriyamaTCS1},
 and its context-free members form \(\Ccf{s}\).
-At a fixed type the nonempty distributions are disjoint or
-identical. Thus an accepting context determines the distribution
-of its filling. In particular, if the map \(\uu x\mapsto E[\uu x]\)
-takes two such tuples to the same word, observing that one word
-forces the tuples to be interchangeable. With one hole the map
-is injective by cancellation. With two holes such collisions
-will move loops even across an arbitrary intervening word.
-The general rule completes a rectangle from three positive examples,
-allowing repetitions. For words, distribution equality is syntactic
-congruence restricted to positive words.
+For words, distribution equality is syntactic congruence restricted
+to positive words.
 
-\paragraph{Presentations.}
+The whole paper uses the definition of \(\Sub_d(s)\) through the
+following reformulation.
+\begin{lemma}[One context, one class]\label{lem:onecontext}
+Let \(L\in\Sub_d(s)\) and let \(\mathcal X\) be a set of \(d\)-tuples of one
+type whose members are pairwise \(\equiv_{L,s}\)-inequivalent. Then every
+\(d\)-context accepts at most one member of \(\mathcal X\). In particular,
+if members of different total length are always inequivalent, an
+accepting context determines the total length of its filling.
+\end{lemma}
+\begin{proof}
+Two members accepted by one context have equal type and share an
+accepting context, so they are equivalent by the definition of
+\(\Sub_d(s)\), hence equal.
+\end{proof}
+Equivalently, for tuples of one type, three accepted corners
+\(E[\uu x],E[\uu y],E'[\uu x]\) of a rectangle force the fourth
+\(E'[\uu y]\), repetitions allowed. We use the lemma in both directions. Upper bounds count contexts
+to bound lengths (Sections~\ref{sec:completion}
+and~\ref{sec:period}). Lower bounds and the reduction of
+Section~\ref{sec:growth} use the converse: if the map
+\(\uu x\mapsto E[\uu x]\) takes two tuples of equal type to the same
+accepted word, that one word forces them to be interchangeable. With
+one hole this map is injective by cancellation. With two holes such
+collisions will move loops even across an arbitrary intervening word.
+
+\subsection{Presentations and measures}
+
 We use the good multiple context-free grammars (MCFGs) of
 \cite{Seki,Y11}. A nonterminal \(A\) has fan-out \(d_A\)
 and derives tuples of \(d_A\) positive words. Write \(V(G)\) for the nonterminal set. The start symbol \(S_0\)
@@ -298,134 +328,28 @@ one parent interval separation follows from a letter or a positive
 component of a sibling. Across parent intervals the parent gap
 suffices. Incomparable nodes may interleave.
 
-\paragraph{Evidence.}
-An operator maps a finite set \(K\) to a grammar. A finite
-\(\mathcal F\subseteq L\) is characteristic if the operator generates exactly
-\(L\) for every finite \(\mathcal F\subseteq K\subseteq L\). Cost is
-\(\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)\), with the analogous sum for
-sequences. A text lists the members of a nonempty language with
-arbitrary order and repetitions, each member occurring at least
-once. Identification requires eventual stability of the grammar
-itself on every text. A semantic locking sequence forces the correct
-language on itself and every positive extension. We distinguish cardinality, cost and computation time
-throughout.
-
 \paragraph{Measures.}
-All grammar bounds are stated in \(g\) and \(T\). The thickness of
-\cite[\S4.3]{Y11} corresponds to the nonterminal parameter \(\tau\),
-and \(\tau\le T\le g(1+\tau)\) converts between the two. Two other
-measures occur for context-free grammars. Section~\ref{sec:learn}
-uses \(|G|\), counting rules and right-side symbols, together with
-\(\tau_G\), the largest least yield length of a nonterminal, the
-empty yield allowed. It and Appendix~\ref{app:shape} write \(T_G\)
-for \(T\), again with empty yields allowed. For trimmed grammars these are
-polynomially related through \(\tau_G\le T_G\) and
-\(|G|\le g(G)\le2|G|\).
+All grammar bounds in the theorems are stated in \(g\) and \(T\). The
+thickness of \cite[\S4.3]{Y11} corresponds to the nonterminal parameter
+\(\tau\), and \(\tau\le T\le g(1+\tau)\) converts between the two.
+Table~\ref{tab:measures} lists the other quantities that occur in the
+proofs. Only \(g\) and \(T\) appear in the theorems.
 
-\paragraph{Independent observation.}
-Fix another morphism \(t:\Sigma^+\twoheadrightarrow\T\) to a finite
-semigroup. A pattern of size \(m\) is a sequence of \(m\) letters or
-slots. Each slot is filled independently by a positive word with
-\(t\)-value in a prescribed subset of \(\T\). Slots can be adjacent.
-A completion is a positive filling belonging to \(L\). A finite list of regular languages is recognized by the product of
-their transition morphisms. Accordingly fix a family
-\(\mathcal C\subseteq 2^{\T}\) of permitted slot tests.
-Each slot must use one of these tests. The full family permits every subset, in particular exact values.
-
-Write \(K_t\) for the minimal nonempty two-sided ideal of \(\T\),
-which exists since the product of two ideals lies in their intersection.
-Values outside \(K_t\) are called transient. For idempotents use
-the partial order \(k\le e\) defined by \(ke=ek=k\). Call \(e\)
-\emph{exposed} by the tests if for some idempotent \(k<e\),
-some \(C\in\mathcal C\) and some \(p,q\in\T^\sharp\), where \(\T^\sharp\) adjoins a fresh identity as in~\cite{KuriyamaTCS1},
-\begin{equation}\label{eq:exposed}
- peq\in C,\qquad pkq\notin C .
-\end{equation}
-The direction matters. A shorter word is disallowed only if a
-successful test can become unsuccessful. Define the ideal
-\[
- I=\{x\in\T:\T^\sharp x\T^\sharp\text{ contains no exposed idempotent}\}.
-\]
-It is the largest ideal disjoint from the exposed idempotents,
-by inclusion of principal ideals. Our two conditions are
-\begin{equation}\tag{\(\mathrm F_{\mathcal C}\)}\label{eq:FC}
- t(x)=t(y)=e,\quad e\text{ exposed}\quad\Longrightarrow\quad xy=yx .
-\end{equation}
-\begin{equation}\tag{\(\mathrm F_t\)}\label{eq:F}
- t(x)=t(y)=e=e^2\notin K_t\quad\Longrightarrow\quad xy=yx .
-\end{equation}
-For the full family these coincide, as shown below.
-Fix a comparison bound \(\holes\ge1\). Identify equal-length positive words
-with equal \(s,t\)-values if they have the same one-hole distribution
-in \emph{every} \(L\in\mathcal S_{\holes}(s)\). This is a congruence.
-Let \(D_{\holes,s,t,\mathcal C}(n)\) count the classes of words with \(t\)-value outside \(I\)
-of length at most \(n\). This quantity has no grammar parameter.
-
-\begin{theorem}[Independent observation]\label{th:completion}
-Fix \(\Sigma,s,t,\mathcal C\) and \(1\le f\le\holes\). For presentations of fan-out
-at most \(f\) with \(L\in\mathcal S_{\holes}(s)\), the following are equivalent.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item \(\holes\ge2\) or \eqref{eq:FC} holds.
-\item \(D_{\holes,s,t,\mathcal C}(n)\) is polynomially bounded.
-\item Every feasible pattern has a completion of length polynomial in
-\(g,T,m\), uniformly in the rank.
-\item The restriction of (iii) to rank at most two and a single
-slot holds. Each feasible test in \(\mathcal C\) has a sentence
-of length polynomial in \(g,T\) on these presentations.
-\end{enumerate}
-In (ii) one can choose length-preserving representatives in a fixed
-bounded regular language in polynomial time. If (i) fails, growth in
-(ii) is exponential, and (iv) fails with \(g,T=O(n)\) and a unique
-sentence of length \(\Omega(2^n)\) passing one fixed test.
-\end{theorem}
-\begin{theorem}[Evidence]\label{th:main}
-Take \(t=s\) and all tests. Each of the following uniform polynomial bounds in \(g,T\) is equivalent to the condition \(\holes\ge2\) or \(\mathrm F_s\).
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item Every nonterminal and realized component type vector has a
-representative of polynomial length for the typed distribution of its yields.
-\item Some single computable reconstruction operator for the class
-has characteristic samples of polynomial cost.
-\item Some text learner identifying the nonempty targets has
-semantic locking sequences of polynomial cost.
-\item Each target has a finite subset of polynomial cost forcing
-inclusion of the whole target in any member of \(\mathcal S_{\holes}(s)\)
-containing that subset.
-\end{enumerate}
-When the condition holds, at fixed rank samples of cardinality \(O(g)\) and polynomial update
-time suffice. Without a rank cap the cost bounds still hold.
-On failure every successful operator and learner needs the same
-exponentially long word on the hard family, already at rank two.
-\end{theorem}
-In (a) a representative need only be equivalent to those yields
-under \(\equiv_{L,s}\). All yields of that type share \(E_A\).
-In (b) and (c) one operator or learner must work on the whole
-class, with a possibly different sample or sequence for each presentation.
-The hypotheses need not themselves satisfy the promise. Time is
-measured in the size of the data seen so far. At \(\holes=f=1\) we
-also give degree 8 in the original CFG parameters. At
-\(\holes=f=2\), rank two, every fixed typing works, with the original
-hypothesis cap. Requiring the two-hole rectangles is essential
-for this unconditional conclusion. Merely allowing a second
-component in the grammar leaves all the one-hole counterexamples.
-
-For \(\holes=1\) condition (ii) is a statement about words alone.
-Every singleton satisfies \(\Sub_1(s)\) (Section~\ref{sec:growth}),
-so \(D_{1,s,t,\mathcal C}(n)\) is just the number of positive words of
-length at most \(n\) with \(t\)-value outside \(I\).
-
-\paragraph{Degrees.}
-Fix \(\Sigma,s,t,\mathcal C,f,\holes\). For several holes put
-\(\Theta=\theta(\Sigma^+)\), \(\theta=(s,t)\),
-\(c=3+|\Sigma||\Theta|^2\) and \(k_\theta=|\Sigma|^c\).
-Theorem~\ref{th:test} uses at most \(3k_\theta+1\) factors per word
-but only \(k_\theta\) free exponents. For \(|\Sigma|=|\Theta|=2\)
-the two numbers are \(6145\) and \(2048\). Thus the record count
-in \eqref{bound} has degree at most \(f k_\theta\) in \(HT\).
-At one hole the degree grows at most linearly in the number of distinct
-image sizes in the right action (Lemma~\ref{lem:period}). This growth
-is necessary for independent tests (Corollary~\ref{cor:radix}).
-For evidence on the diagonal one step suffices
-(Proposition~\ref{prop:degree} and Section~\ref{sec:learn}).
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lp{0.56\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Introduced\\
+\midrule
+\(g,\ T\) & size; least length of a sentence using a rule, maximized over rules & \S\ref{sec:model}\\
+\(\tau\) & largest least total yield length of a nonterminal; \(\tau\le T\le g(1+\tau)\) & \S\ref{sec:model}\\
+\(r_G\) & largest rank of a rule of \(G\) & \S\ref{sec:completion}\\
+\(N,\ H\) & nonterminals of the binary or annotated form; height bound for shortest parses & \S\ref{sec:completion}\\
+\(|G|,\ \tau_G,\ T_G\) & CFG measures allowing empty yields: rules plus right-side symbols, least yields, rule thickness & \S\ref{sec:learn}\\
+\bottomrule
+\end{tabular}
+\caption{Grammar measures. For trimmed grammars \(\tau_G\le T_G\) and \(|G|\le g(G)\le2|G|\).}\label{tab:measures}
+\end{table}
 
 \begin{lemma}[Non-adjacency is a normal form]\label{lem:nonadjacent}
 Drop the non-adjacency requirement from the definition of a rule.
@@ -456,3 +380,161 @@ the estimate \(T\le g(1+\tau)\) of this section.
 Thus for fixed \(f\) all bounds in \(g,T\) transfer to presentations
 without the non-adjacency condition. In Theorem~\ref{th:main}(a)
 the nonterminals are those of the normalized presentation.
+
+\subsection{Evidence}
+
+An operator maps a finite set \(K\) to a grammar. A finite
+\(\mathcal F\subseteq L\) is characteristic if the operator generates exactly
+\(L\) for every finite \(\mathcal F\subseteq K\subseteq L\). Cost is
+\(\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)\), with the analogous sum for
+sequences. A text lists the members of a nonempty language with
+arbitrary order and repetitions, each member occurring at least
+once. Identification requires eventual stability of the grammar
+itself on every text. A semantic locking sequence forces the correct
+language on itself and every positive extension. We distinguish cardinality, cost and computation time
+throughout.
+
+For a typing \(t:\Sigma^+\twoheadrightarrow\T\) write \(K_t\) for the
+minimal nonempty two-sided ideal of \(\T\), which exists since the
+product of two ideals lies in their intersection. Values outside
+\(K_t\) are called transient. The condition deciding the one-hole case is
+\begin{equation}\tag{\(\mathrm F_t\)}\label{eq:F}
+ t(x)=t(y)=e=e^2\notin K_t\quad\Longrightarrow\quad xy=yx .
+\end{equation}
+Two words commute precisely when they are powers of one
+word~\cite{Lothaire1983}. So \eqref{eq:F} says that the words of each
+transient idempotent type are the positive powers of a single primitive
+word that depends on the type. In Section~\ref{sec:intro}
+the unmarked value \(1\) of \(\mathsf U_1\) is a transient idempotent.
+Over \(\{\mathtt a,\#\}\) its fibre is \(\mathtt a^+\) and
+\(\mathrm F_s\) holds. With the unmarked brackets it fails.
+
+\begin{theorem}[Evidence]\label{th:main}
+Take \(t=s\) and all tests. Each of the following uniform polynomial bounds in \(g,T\) is equivalent to the condition \(\holes\ge2\) or \(\mathrm F_s\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every nonterminal and realized component type vector has a
+representative of polynomial length for the typed distribution of its yields.
+\item Some single computable reconstruction operator for the class
+has characteristic samples of polynomial cost.
+\item Some text learner identifying the nonempty targets has
+semantic locking sequences of polynomial cost.
+\item Each target has a finite subset of polynomial cost forcing
+inclusion of the whole target in any member of \(\mathcal S_{\holes}(s)\)
+containing that subset.
+\end{enumerate}
+When the condition holds, at fixed rank samples of cardinality \(O(g)\) and polynomial update
+time suffice. Without a rank cap the cost bounds still hold.
+On failure every successful operator and learner needs the same
+exponentially long word on the hard family, already at rank two.
+\end{theorem}
+In (a) a representative need only be equivalent to those yields
+under \(\equiv_{L,s}\). All yields of that type share \(E_A\).
+In (b) and (c) one operator or learner must work on the whole
+class, with a possibly different sample or sequence for each presentation.
+The hypotheses need not themselves satisfy the promise. Time is
+measured in the size of the data seen so far. At \(\holes=f=1\) the
+cost has degree 8 in the original CFG parameters
+(Appendix~\ref{app:degree}). At
+\(\holes=f=2\), rank two, every fixed typing works, with the original
+hypothesis cap. Requiring the two-hole rectangles is essential
+for this unconditional conclusion. Merely allowing a second
+component in the grammar leaves all the one-hole counterexamples.
+
+\subsection{Independent observation}
+
+Fix another morphism \(t:\Sigma^+\twoheadrightarrow\T\) to a finite
+semigroup. A pattern of size \(m\) is a sequence of \(m\) letters or
+slots. Each slot is filled independently by a positive word with
+\(t\)-value in a prescribed subset of \(\T\). Slots can be adjacent.
+A completion is a positive filling belonging to \(L\). A finite list of regular languages is recognized by the product of
+their transition morphisms. Accordingly fix a family
+\(\mathcal C\subseteq 2^{\T}\) of permitted slot tests.
+Each slot must use one of these tests. The full family permits every subset, in particular exact values.
+
+For idempotents use
+the partial order \(k\le e\) defined by \(ke=ek=k\). Call \(e\)
+\emph{exposed} by the tests if for some idempotent \(k<e\),
+some \(C\in\mathcal C\) and some \(p,q\in\T^\sharp\), where \(\T^\sharp\) adjoins a fresh identity as in~\cite{KuriyamaTCS1},
+\begin{equation}\label{eq:exposed}
+ peq\in C,\qquad pkq\notin C .
+\end{equation}
+The direction matters. A shorter word is disallowed only if a
+successful test can become unsuccessful. Define the ideal
+\[
+ I=\{x\in\T:\T^\sharp x\T^\sharp\text{ contains no exposed idempotent}\}.
+\]
+It is the largest ideal disjoint from the exposed idempotents,
+by inclusion of principal ideals. The condition for independent tests is
+\begin{equation}\tag{\(\mathrm F_{\mathcal C}\)}\label{eq:FC}
+ t(x)=t(y)=e,\quad e\text{ exposed}\quad\Longrightarrow\quad xy=yx .
+\end{equation}
+For the full family the exposed idempotents are exactly the transient
+ones, so \eqref{eq:FC} is \eqref{eq:F} (Lemma~\ref{lem:restricted}).
+Fix a comparison bound \(\holes\ge1\). Identify equal-length positive words
+with equal \(s,t\)-values if they have the same one-hole distribution
+in \emph{every} \(L\in\mathcal S_{\holes}(s)\). This is a congruence.
+Let \(D_{\holes,s,t,\mathcal C}(n)\) count the classes of words with \(t\)-value outside \(I\)
+of length at most \(n\). This quantity has no grammar parameter.
+
+\begin{theorem}[Independent observation]\label{th:completion}
+Fix \(\Sigma,s,t,\mathcal C\) and \(1\le f\le\holes\). For presentations of fan-out
+at most \(f\) with \(L\in\mathcal S_{\holes}(s)\), the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\holes\ge2\) or \eqref{eq:FC} holds.
+\item \(D_{\holes,s,t,\mathcal C}(n)\) is polynomially bounded.
+\item Every feasible pattern has a completion of length polynomial in
+\(g,T,m\), uniformly in the rank.
+\item The restriction of (iii) to rank at most two and a single
+slot holds. Each feasible test in \(\mathcal C\) has a sentence
+of length polynomial in \(g,T\) on these presentations.
+\end{enumerate}
+In (ii) one can choose length-preserving representatives in a fixed
+bounded regular language in polynomial time. If (i) fails, growth in
+(ii) is exponential, and (iv) fails with \(g,T=O(n)\) and a unique
+sentence of length \(\Omega(2^n)\) passing one fixed test.
+\end{theorem}
+
+For \(\holes=1\) condition (ii) is a statement about words alone.
+Every singleton satisfies \(\Sub_1(s)\) (Section~\ref{sec:growth}),
+so \(D_{1,s,t,\mathcal C}(n)\) is just the number of positive words of
+length at most \(n\) with \(t\)-value outside \(I\).
+Theorem~\ref{th:main} is the case \(t=s\) with all tests, combined
+with a transfer from completions to learning (Section~\ref{sec:learn}).
+
+\subsection{The modules of the proof}\label{sec:roadmap}
+
+Table~\ref{tab:modules} splits the proofs of Theorems~\ref{th:main}
+and~\ref{th:completion} into modules. Each module has a self-contained
+statement. Its proof uses only the earlier modules listed with it and
+the cited literature. Modules M3, M6, M7 and M9 involve at most one of
+the two notions of grammar and substitutability, and M7 involves neither.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lp{0.42\textwidth}p{0.22\textwidth}p{0.2\textwidth}@{}}
+\toprule
+& Statement & Uses & Kind\\
+\midrule
+M1 & Lemma~\ref{lem:onecontext}: one context, one class & definition & --\\
+M2 & Lemmas~\ref{lem:path}--\ref{lem:restricted}: transient words, the ideal \(I\) & \cite{Lothaire1983} & finite semigroups\\
+M3 & Theorem~\ref{th:test}: uniform reduction at two holes & M1 & words\\
+M4 & Lemma~\ref{lem:height}: annotated parses of bounded height & \cite{Seki} & MCFG\\
+M5 & Lemmas~\ref{lem:move}--\ref{lem:equal} and \eqref{bound}: completions at two holes & M1, M3, M4 & counting\\
+M6 & Lemma~\ref{lem:crossing}: crossing exchange & \cite{ORW} & CFG trees only\\
+M7 & Lemma~\ref{lem:return}: returns at constant image size & -- & transformations only\\
+M8 & Lemma~\ref{lem:period}: local period & M1, M6, M7 & combination\\
+M9 & Lemma~\ref{lem:width}: width inside the ideal & \cite{Simon1990,Kufleitner2008} & Ramsey type\\
+M10 & Lemma~\ref{lem:decomp}: completions at one hole & M2, M4, M8, M9 & combination\\
+M11 & Lemmas~\ref{lem:source}--\ref{lem:encoded} and~\ref{lem:delete}: hard family & M2 & construction\\
+M12 & Proposition~\ref{prop:sorted}, Section~\ref{sec:learn}: transfer to learning & M1, M3, Theorem~\ref{th:completion}, \cite{Y15} & learning\\
+\bottomrule
+\end{tabular}
+\caption{Modules of the classification. Sections~\ref{sec:decision}--\ref{sec:diagnostics} and the appendices use them but are not used by them.}\label{tab:modules}
+\end{table}
+
+The routes through the table are short. Theorem~\ref{th:completion}
+at \(\holes\ge2\) uses M1, M3, M4 and M5. At \(\holes=1\) it uses M1,
+M2, M4 and M6--M10. Its necessity uses M2 and M11.
+Theorem~\ref{th:main} adds M12 to the upper bounds and
+Lemma~\ref{lem:delete} to the lower bounds. Explicit degrees
+(Appendix~\ref{app:degree}) are not needed for the classification.

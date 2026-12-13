@@ -1,11 +1,18 @@
 \section{From bounded spellings to short completions}\label{sec:completion}
 
+This section proves (i) \(\Rightarrow\) (iii) of
+Theorem~\ref{th:completion} for \(\holes\ge2\) and prepares the case
+\(\holes=1\), which is finished in Section~\ref{sec:period}. The common
+preparation (module M4) is a parse of bounded height and the following
+consequence of Lemma~\ref{lem:onecontext}.
+
 Write \(\theta=(s,t)\) in both cases. Assume condition (i) of Theorem~\ref{th:completion}. Take a shortest
 positive completion, with its slot boundaries fixed. For \(\holes\ge2\)
 apply \(\nf_\theta\) separately to each slot, preserving length,
 acceptance and the constraints. For \(\holes=1\) leave the word unchanged.
 Call the result \(W\). In the first case every slot has a bounded
-spelling. In the second, every factor of value outside \(I\) has one.
+spelling. In the second, every factor of value outside \(I\) has one,
+by Lemma~\ref{lem:restricted}(c).
 The constants in these bounded expressions are independent of \(m\).
 
 Split any such spelling into a bounded number of powers \(A^n\)
@@ -16,16 +23,19 @@ values of each block are idempotent. We shall rule out long powers
 by obtaining two accepted comparisons in a possibly quite different
 sentence, then transferring that comparison back to \(W\).
 
-\paragraph{What a context determines.}
-For a family of fillings of one type and arity at most \(\holes\), let the weight be the total length.
-If fillings of different weights are inequivalent, a context
-accepts at most one weight, by substitutability. Thus any record
-that determines an accepting context determines the weight.
-The context need not pass the original tests. In particular this
-applies to fillings cut from a shortest completion, with each
-component inside a slot and with the joint type fixed: exchanging
-a heavier filling for a lighter one would preserve every slot
-test. The cuts need not be the same in the two occurrences.
+\begin{lemma}[What a context determines]\label{lem:weight}
+Let \(\uu u,\uu v\) be tuples of arity at most \(\holes\) and equal
+\(\theta\)-type that occur in \(W\) as fillings of contexts, with each
+component inside one slot. The two occurrences may be cut differently.
+If \(\uu u,\uu v\) share an accepting context, possibly one failing the
+original tests, then \(|\uu u|=|\uu v|\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:onecontext} the tuples are \(\equiv_{L,s}\)-equivalent.
+If, say, \(\uu u\) were heavier, replacing it by \(\uu v\) at its
+occurrence in \(W\) would keep the word in \(L\) and the \(t\)-value of
+every slot, giving a shorter completion.
+\end{proof}
 
 \paragraph{A common height bound.}
 For \(\holes=1\) put the grammar in positive binary form first, with
@@ -71,8 +81,17 @@ the same \(W\) with fewer nodes, also impossible.
 
 Suppose \(\holes\ge2\). Use \(b,c,Q_\theta\) from Theorem~\ref{th:test}
 for \(\theta\), and put \(D=c\varpi\). Each block \(A\) has length
-at most \(D\). We will use the same two cuts as in \eqref{move},
-now with a whole block as the gap.
+at most \(D\).
+
+\paragraph{Idea.}
+A subtree that contains no marked letter can be long only through
+long powers. We shrink such a subtree one node at a time
+(Lemma~\ref{lem:savings}). The savings run through at least \(n/T\)
+values. After any stage, two holes let us collect all copies of
+each power at its head (Lemma~\ref{lem:move}), so a bounded record
+remains, and the record determines the saving
+(Lemma~\ref{lem:equal}). Hence \(n\) is at most \(T\) times the number
+of records.
 
 \begin{lemma}[Moving powers]\label{lem:move}
 If \(\theta(A)\) is idempotent and \(A^4\) occurs in a word of \(L\),
@@ -107,30 +126,44 @@ List the distinct runs it meets in order, with blocks
 \(A_1,\ldots,A_h\), where \(1\le h\le d\). Several components may
 lie in the same run.
 
-\paragraph{A sequence of small savings.}
 Fix one shortest ordinary yield at each nonterminal, of total
-length \(\tau(v)\) at node \(v\). Visit \(\eta\) in postorder,
-finishing each child before starting the next. At each visit reset
-the entire current subtree to its fixed yield. The children have
-already been reset, so the length saved at this visit is
+length \(\tau(v)\) at node \(v\). To \emph{reset} a node is to
+replace its subtree by the fixed yield.
+\begin{lemma}[Postorder savings]\label{lem:savings}
+Visit \(\eta\) in postorder, finishing each child before starting the
+next, and reset the current node at each visit.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every intermediate word belongs to \(L\), even if it fails the
+tests, and the length saved at the visit of \(v\) is
 \begin{equation}\label{eq:frontier}
  0\le t_v+\sum_{u\prec v}\tau(u)-\tau(v)\le T ,
 \end{equation}
-where \(u\prec v\) ranges over the children and \(t_v\) counts the letters written by the rule. The lower bound follows from minimality and the upper bound from a short use of the
-rule. Every intermediate word belongs to \(L\), even if it fails
-the tests. Starting at length \(n\) inside \(\eta\) and ending at
-\(\tau(\eta)\le T\), we see at least \(n/T\) distinct total savings,
-including zero. In particular the largest saving at most \(k\) falls short of \(k\) by less than \(T\) for every integer \(0\le k<n\).
-
-At any stage only the maximal visited subtrees matter. Just before
-a visit these are the children of the next node and the earlier
-siblings along its path. Each parent contributes at most \(T\)
-inserted letters by the short use of its rule, as in \eqref{eq:frontier}.
-Thus at most \(HT\) letters have been inserted in total, also at
-the end when only the root of \(\eta\) remains reset.
+where \(u\prec v\) ranges over the children and \(t_v\) counts the letters written by the rule.
+\item The total saving takes at least \(n/T\) distinct values,
+including zero. More precisely, for every integer \(0\le k<n\) the
+largest total saving at most \(k\) exceeds \(k-T\).
+\item At every stage at most \(HT\) letters of fixed yields have been
+inserted into \(\eta\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Resetting keeps a successful tree. The children of \(v\) have
+already been reset, so the saving is as displayed. The lower bound
+follows from minimality of \(\tau(v)\) and the upper bound from a
+short use of the rule, which contains \(t_v\) letters and a yield of
+each child.
+(b) The total saving starts at zero and ends at
+\(n-\tau(\eta)\ge n-T\), in steps of at most \(T\).
+(c) Just before a visit the reset part consists of the maximal
+visited subtrees, namely the children of the next node and the
+earlier siblings along its path. Each parent on this path of at most
+\(H\) nodes contributes at most \(T\) letters by the short use of its
+rule, as in \eqref{eq:frontier}. This also holds at the end, when only
+the root of \(\eta\) remains reset.
+\end{proof}
 
 \paragraph{Collecting the surviving copies.}
-The inserted pieces are positive, so there are at most \(HT\)
+Consider any stage. The inserted pieces are positive, so there are at most \(HT\)
 of them. They leave at most \(HT+d\) stretches of the original
 runs in the \(d\) components, even if siblings interleave.
 In each stretch keep the end fragments and
@@ -169,7 +202,7 @@ of the same context. Their joint types agree by idempotence.
 Each filling also occurs in \(W\), at the heads of these runs:
 the moved copies all came from unmarked positions of their own
 run, leaving at least four copies there. Thus the gaps are positive.
-By the context argument above with \(h\le f\), the record fixes
+By Lemma~\ref{lem:weight} with \(h\le f\), the record fixes
 the total length of the filling. It fixes the rest of the
 sentence too, hence the saving, since gathering and reduction
 preserve length. Only total length matters: for equal block
@@ -183,8 +216,9 @@ the covered length minus the inserted length.
 \end{proof}
 
 \begin{proof}[Conclusion for \(\holes\ge2\)]
-Counting the distinct savings by Lemma~\ref{lem:equal} gives
-\(n\le T C_{\mathrm{rec}}\). Counting the letters written at
+The stages of Lemma~\ref{lem:savings} give at least \(n/T\) distinct
+savings, and by Lemma~\ref{lem:equal} distinct savings have distinct
+records. Hence \(n\le T C_{\mathrm{rec}}\). Counting the letters written at
 marked nodes and the yields of the maximal unmarked subtrees gives
 \[
  |W|\le M_{\mathrm{mk}}H T(1+r_G C_{\mathrm{rec}}). \tag{B}\label{bound}

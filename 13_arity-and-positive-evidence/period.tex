@@ -1,12 +1,20 @@
 \section{One hole. Decreasing the image size}\label{sec:period}
 
-Now \(\holes=f=1\). Again an accepting context will determine a length.
+Now \(\holes=f=1\). This section proves (i) \(\Rightarrow\) (iii) of
+Theorem~\ref{th:completion} at one hole. Again an accepting context will determine a length.
 Here the short words left by a cut need not have polynomially
 many spellings. We shall count the cuts of a parse instead.
 For \(s(A)=e=e^2\), write \(\equiv\) for \(\equiv_{L,s}\) and put
 \[
  \rho_L(A)=\min\{d>0:A\equiv A^{1+d}\},\qquad \min\varnothing=\infty .
 \]
+The section has four independent ingredients. Lemma~\ref{lem:crossing}
+concerns grammars alone (module M6), Lemma~\ref{lem:return} concerns
+transformations alone (M7), and Lemma~\ref{lem:width} is a Ramsey
+argument (M9). Lemma~\ref{lem:period} combines the first two to bound
+the exponent of a power by the period \(\rho_L(A)\) (M8), and
+Lemma~\ref{lem:decomp} cuts a slot into such powers (M10).
+
 The key is to split one interval at two different points. We
 shall write the two left parts first and then the two right
 parts, so the matching pairs cross. In a binary parse one
@@ -92,42 +100,70 @@ image sizes in \(\M\) at most \(i(e)\). Then
  R=\min(\nu,\rho_L(A))=O_{s,A}\bigl((N^2P^2)^\ell\bigr).
 \]
 \end{lemma}
-\begin{proof}
-No context accepts two of \(A,\ldots,A^R\). Otherwise, for exponents
-\(j<k\), move \(A^{j-1}\) into the context. Substitution gives
-\(A\equiv A^{1+k-j}\), contrary to \(0<k-j<R\le\rho_L(A)\).
 
-Measure aligned intervals in \(A^R\) in copies of \(A\), and words in
-letters. A change replaces disjoint whole subtrees inside an interval
-by arbitrary derivations from their respective labels. It preserves
-grammatical acceptance. All intervals refer to the original tree.
-Changes in disjoint intervals are independent. In particular any
+\paragraph{Idea.}
+Suppose \(R\) is large. We find many disjoint places, called sites,
+inside \(A^R\) where one and the same short word \(z\) can be
+installed. Lemma~\ref{lem:return} finds, among any few sites, three
+whose two intervals both act like \(z\) itself. Writing two left
+intervals and then two right intervals gives the crossing pattern of
+Lemma~\ref{lem:crossing}, which bounds the number of sites. Hence \(R\)
+is small. The argument needs the image size of the installed word to
+stay constant along the prefixes. If it drops, we obtain a shorter word
+of smaller image size and repeat, at most \(\ell\) times.
+
+\begin{proof}
+\emph{Conventions.} Measure aligned intervals in \(A^R\) in copies of
+\(A\), and words in letters. Let \(b=|A|\). A \emph{change} on an
+interval replaces disjoint whole subtrees inside the interval by
+arbitrary derivations from their respective labels. It preserves
+grammatical acceptance. All intervals refer to the original tree, and
+changes in disjoint intervals are independent. In particular any
 interval inside the given subtree can be reduced to at most
 \(H_0=(2h+1)\tau\) letters. Its maximal whole subtrees cover it, with
-at most one per parent crossing either cut, or just the root.
-Use shortest yields on this cover, taken inside the node in question
+at most one per parent crossing either cut, or just the root. Use
+shortest yields on this cover, taken inside the node in question
 even along unit chains. Changes here need neither pass the tests nor
 decrease length.
 
-\paragraph{The step.}
-Put \(r=2|\M|+1\). Suppose every window of \(B\ge2\) copies contains a nonempty aligned
-interval changeable to a word of at most \(cP\) letters whose type has
-image size at most \(d\). We claim that the same holds with
+\emph{Claim 0. No context accepts two of \(A,\ldots,A^R\).}
+Otherwise, for exponents \(j<k\), move \(A^{j-1}\) into the context.
+Lemma~\ref{lem:onecontext} gives \(A\equiv A^{1+k-j}\), contrary to
+\(0<k-j<R\le\rho_L(A)\).
+
+\emph{The induction.} Put \(r=2|\M|+1\). Say that \(\Pi(B,c,d)\) holds if
+every window of \(B\ge2\) consecutive copies in \(A^R\) contains a
+nonempty aligned interval changeable to a word of at most \(cP\)
+letters whose type has image size at most \(d\). The step claims that
+\(\Pi(B,c,d)\) implies the same property for windows of \(B'\) copies,
+words of at most \(c'P\) letters and image size below \(d\), where
 \begin{equation}\label{eq:descent}
  B'=\lceil C N^2P^2B\rceil,\qquad c'=r(c+4|A|+3),\qquad
  \text{image size}\ <d ,
 \end{equation}
-for sufficiently large \(C=C(s,A,c)\).
+for sufficiently large \(C=C(s,A,c)\), whenever \(B'\le R\).
 The original span can grow by a polynomial factor. The length of
-the new word grows only by a constant factor. Starting with
-\(B=2,c=|A|,d=i(e)\), keep one copy unchanged. Apply the step at
-successively smaller image sizes. After \(\ell\) steps no such window
-can exist. This proves the estimate once we verify the step.
+the new word grows only by a constant factor.
+\(\Pi(2,|A|,i(e))\) holds: keep one copy unchanged. Let \(B_0=2\) and let
+\(B_{j+1}\) be obtained from \(B_j\) by \eqref{eq:descent}. If
+\(B_\ell\le R\), then \(\ell\) steps give a nonempty word whose image
+size is below every image size in \(\M\), which is absurd.
+Hence \(R<B_\ell\). The constants
+\(c\) stay bounded in terms of \(s,A\), so
+\(R=O_{s,A}((N^2P^2)^\ell)\). It remains to prove the step.
 
-\paragraph{Many places for one word.}
-Fix a \(B'\)-window and suppose the claimed decrease is impossible.
-Use its last \(U=\lfloor B'/3\rfloor\) copies, setting aside two at
-each end. Let \(b=|A|\). In the forest covering the remaining
+Fix a \(B'\)-window and suppose that it contains no nonempty aligned
+interval changeable to a word of at most \(c'P\) letters and image size
+below \(d\). We derive a contradiction in four claims.
+
+\emph{Claim 1. There are \(n=\Omega_{s,A}(U/(NB))\) disjoint sites,
+where \(U=\lfloor B'/3\rfloor\), and a word \(z\) with}
+\[
+ |z|\le cP+2H_0+4b,\qquad x=s(z)=exe,\qquad i(x)\le d ,
+\]
+\emph{that can be installed at any set of them independently.}
+Use the last \(U\) copies of the window, setting aside two at
+each end. In the forest covering the remaining
 \(U-4\) copies count the binary nodes with yield length at least
 \(b(B+2)\). If there are \(a\) such nodes, stopping below this
 threshold and suppressing unary nodes gives at most \(a+2h+1\)
@@ -140,49 +176,50 @@ Within a group all nodes have equal yield length. Grafting a
 shorter yield in place of a longer one would delete a positive
 multiple of \(b\) letters, since the two ends agree in phase.
 This would replace \(A^R\) by a smaller positive power in the same
-context. Thus the nodes are incomparable, since each branches. In the largest group keep alternate nodes in word order.
+context, contrary to Claim~0. Thus the nodes are incomparable, since each branches. In the largest group keep alternate nodes in word order.
 The skipped yield has at least \(4b\) letters and each end grew
-by less than \(2b\), so the \(n=\Omega_{s,A}(U/(NB))\) sites are disjoint.
+by less than \(2b\), so the \(n\) sites are disjoint.
 
 In just one of these nodes take \(B\) whole copies and make the
-assumed change on an interval in them. Reduce both flanks inside
-the node by their covers. Including the unchanged ends gives a
-site word \(z\) with
-\[
- |z|\le cP+2H_0+4b,\qquad x=s(z)=exe,\qquad i(x)\le d .
-\]
-The last inequality follows because the changed word is a factor.
-The same \(z\) can be installed independently at any of the sites:
+change given by \(\Pi(B,c,d)\) on an interval in them. Reduce both flanks inside
+the node by their covers. Including the unchanged ends gives the
+site word \(z\). Its type has the form \(exe\) because \(z\) begins and
+ends with an unchanged copy, and \(i(x)\le d\) because the changed word
+is a factor. The same \(z\) can be installed independently at any of the sites:
 graft the modified node at the common label. The rounding fragments
 agree and the extra copies are unchanged.
 
-\paragraph{Two splits.}
-Choose any \(r\) sites in order. Install \(z\) there and reduce
+\emph{Claim 2. Among any \(r\) sites in order there are three, the
+first, a middle and the last, such that the two words from the first
+through the middle and from the middle through the last both have
+type \(x\).}
+Install \(z\) at the \(r\) sites and reduce
 the intervening gaps by their covers. Write \(\sigma_l\) for the
 type of \(z\) followed by gap \(l\). Each prefix ending at a chosen
 site has at most \(r(|z|+H_0)\le c'P\) letters and type
 \(p_j=\sigma_1\cdots\sigma_{j-1}x\). It is a change on an aligned
-interval of the window. Hence \(d\le i(p_j)\le i(x)\le d\).
-Lemma~\ref{lem:return} gives three sites such that the two words
-from the first through the middle and from the middle through the
-last both have type \(x\).
+interval of the window. Hence \(d\le i(p_j)\le i(x)\le d\), by the
+assumption on the window. Lemma~\ref{lem:return} gives the three sites.
 
-Some fixed outer pair admits \(M=\Omega_s(n)\) middle sites.
-Indeed every \(r\)-set contains such a triple, so at least
-\(\binom n3/\binom r3\) triples work, with at most \(\binom n2\)
-outer pairs. Choose \(C\) large enough that \(n\ge r\).
-Measure distances between starts in copies. Write \(D\) for the
-outer distance and \(x_i\) for the distance to middle site \(i\).
-The two words for this triple overlap in \(z\). Write them as
-\(X_i z,Y_i z\), where both pieces start with \(z\). Then
+\emph{Claim 3. Some fixed outer pair admits \(M=\Omega_s(n)\) middle
+sites. With \(D\) the outer distance and \(x_i\) the distance to middle
+site \(i\), measured between starts in copies, the two words of
+Claim~2 can be written \(X_i z\) and \(Y_i z\) with}
 \[
  X_i z\equiv A^{x_i}z,\qquad Y_i z\equiv A^{D-x_i}z .
 \]
-Indeed changing only the last site of each interval gives the
-right side in the same accepting context and \(ex=x\).
+Every \(r\)-set of sites contains a triple as in Claim~2, so at least
+\(\binom n3/\binom r3\) triples work, with at most \(\binom n2\)
+outer pairs. Choose \(C\) large enough that \(n\ge r\). The two words
+for a triple overlap in \(z\), so they have the stated form, where both
+pieces start with \(z\). For the identities, change only the last site
+of each interval. This gives the right side in the same accepting
+context, and both sides have type \(x\) since \(ex=x\).
 
-Apply these identities from left to right, leaving the initial \(z\)
-of the next piece in place. Thus
+\emph{Claim 4. The words \(X_iX_jY_iY_jz\) satisfy the hypotheses of
+Lemma~\ref{lem:crossing} for one fixed exterior.}
+Apply the identities of Claim~3 from left to right, leaving the
+initial \(z\) of the next piece in place. Thus
 \[
  X_iX_jY_iY_jz\equiv A^{2D}z .
 \]
@@ -192,15 +229,17 @@ inside the given subtree by their covers and reach its root by
 a simple dependency path with shortest siblings. This costs at most
 \(2H_0+N\tau\) exterior letters. Changing just one index changes the
 exponent by a nonzero difference of two \(x_i\)'s, keeping it in
-\((D,3D)\) with \(3D\le R\). Acceptance would contradict the opening
-observation with the final \(z\) in the context.
-Lemma~\ref{lem:crossing} with that fixed exterior gives
+\((D,3D)\) with \(3D\le R\). Acceptance would contradict Claim~0
+with the final \(z\) in the context.
+
+\emph{Conclusion.} Lemma~\ref{lem:crossing} with that fixed exterior gives
 \[
  \Omega_{s,A}(U/(NB))\le M\le 3N(\Lambda+1)^2
  =O_{s,A,c}(NP^2),
 \]
 since \(\Lambda\le 4c'P+|z|+2H_0+N\tau\).
-This contradicts the choice of \(C\) and proves the step.
+As \(U/(NB)\) grows like \(CNP^2\), this contradicts the choice of \(C\)
+and proves the step.
 \end{proof}
 
 \subsection{Cutting a slot into powers and short words}
@@ -237,113 +276,46 @@ Some node then has more than \(2m\) children. Its first \(2m+1\)
 children supply the blocks of common idempotent value.
 \end{proof}
 
-\paragraph{One decomposition for both estimates.}
-Let the interval in Lemma~\ref{lem:width} lie in a subtree of
-height \(h\). Repeatedly cut off the shortest prefix longer
-than \(H_0=(2h+1)\tau\) of value in \(I\), stopping when none
+\begin{lemma}[One decomposition]\label{lem:decomp}
+Assume \eqref{eq:FC}. Let an interval as in Lemma~\ref{lem:width} lie
+in a subtree of height \(h\), and put \(H_0=(2h+1)\tau\). Then the
+interval consists of \(O_{s,t}(1)\) powers \(A^\nu\) of fixed blocks
+with idempotent values under \(s\) and \(t\), and \(O_{s,t}(H_0)\) further
+letters. Replacing an exponent \(\nu\) by its positive residue modulo
+\(\rho_L(A)\), or keeping it for infinite period, preserves the
+distribution and the test value. The resulting exponent is at most
+\(R=\min(\nu,\rho_L(A))\).
+\end{lemma}
+\begin{proof}
+Repeatedly cut off the shortest prefix longer
+than \(H_0\) of value in \(I\), stopping when none
 exists. Each removed prefix can be strictly shortened by the
 cover in Lemma~\ref{lem:period}. Thus there are only constantly
-many cuts. Before its last letter each removed prefix either
+many cuts, by Lemma~\ref{lem:width}. Before its last letter each removed prefix either
 has length \(H_0\) or has value outside \(I\), by the choice
 of the cut. The final suffix likewise is short or has value
 outside \(I\).
 
-Under \eqref{eq:FC}, split the outside factors into powers
-and remainders as in Section~\ref{sec:completion}. Apart from
+Split the factors of value outside \(I\) into powers
+and remainders as in Section~\ref{sec:completion}, using
+Lemma~\ref{lem:restricted}(c). Apart from
 \(O_{s,t}(H_0)\) letters we now have constantly many powers \(A^\nu\)
 of fixed blocks. In each keep the positive residue of \(\nu\)
 modulo \(\rho_L(A)\), keeping all copies for infinite period.
-The resulting exponent is at most \(R=\min(\nu,\rho_L(A))\).
 This preserves distribution by congruence and the test value by
 idempotence. All powers are estimated in the original tree.
+\end{proof}
 
 \begin{proof}[Completion for \(\holes=1\)]
-Each slot of \(W\) satisfies the hypothesis by shortest length.
+Each slot of \(W\) satisfies the hypothesis of Lemma~\ref{lem:width} by shortest length.
 Use \(h\le H\), \(\tau=T\). No residue reduction can decrease
-length, so Lemma~\ref{lem:period} bounds each slot polynomially.
+length, so each exponent equals its \(R\), and Lemma~\ref{lem:period} bounds each slot polynomially.
 With \(\ell_s\) distinct image sizes in all, \(N=O(g)\) and
 \(H=O_{s,t}(g(m+1)^2)\), the \(m\) entries together cost
 \(O_{s,t}(m[g^4(m+1)^4T^2]^{\ell_s})\) letters.
 \end{proof}
 
-\subsection{The degree on the diagonal}
-
-For polynomiality alone, apply Lemma~\ref{lem:period} to each
-power in the decomposition below. To get a small degree we use the two splits just
-once, with a word whose image has minimum size.
-\begin{proposition}[The diagonal estimate]\label{prop:degree}
-Let \(L\in\Sub_1(s)\). When \(s=t\) satisfies \eqref{eq:F}, in a positive binary CFG for \(L\)
-every realized nonterminal type has a distribution representative
-of length
-\[
- O_s\bigl(N^4\tau^3\bigr).
-\]
-\end{proposition}
-\begin{proof}
-At the given nonterminal minimize length at the specified type,
-then nodes. No path repeats a nonterminal together with its
-yield type, since contracting the repetition would keep the type.
-So the height \(h\) is at most \(N|\M|\). The tree lies in a
-successful tree, as the type is realized. Apply the same
-decomposition to this whole yield with the exact type test from the
-full family. Here \(K_s\subseteq I\), and \eqref{eq:F} gives
-\eqref{eq:FC}. It remains to bound \(R=\min(\nu,\rho_L(A))\) for each
-power \(A^\nu\), with \(e=s(A)\), \(b=|A|\) and \(H_0=(2h+1)\tau\).
-
-Put \(P=(2h+1+N)\tau=O_s(N\tau)\). We can assume \(R\) exceeds
-a sufficiently large constant times \(N^2\tau P^2\), seeking a
-contradiction. Use the site count in Lemma~\ref{lem:period} in
-the last \(U=\lfloor R/3\rfloor\) copies with \(B=2\tau\).
-It gives \(n=\Omega_{s,A}(U/(N\tau))\) disjoint sites of a
-common length \(L_0\) in copies. Replace the node at each by the
-same shortest yield. With the padded ends this gives a common
-word \(z\), strictly shorter than \(bL_0\), of type \(x=exe\).
-
-\paragraph{Collecting changes.}
-Let \(p\) be the least distance between site starts. Then
-\(L_0\le p\le U/(n-1)=O_{s,A}(N\tau)\).
-For \emph{every} such distance \(d\), changing just the first
-or just the second site of the pair gives \(z A^d\equiv A^d z\).
-Indeed both types are \(x\) and the context is the same.
-Thus \(w=zA^{p-L_0}\) also commutes modulo \(\equiv\) with \(A^d\).
-
-Put \(m=|\M|!\), \(Z=w^m\) and \(k=x^m\le e\).
-If \(k=e\), changing any \(m\) sites shortens the typed yield
-without changing its type, impossible. If \(k\) is transient,
-\(Z,ZA\) of type \(k\) commute by \eqref{eq:F}, so \(ZA=AZ\)
-by cancellation. Commuting positive words are powers of one
-word~\cite{Lothaire1983}. Taking a common power gives \(k=e\)
-again, since both are idempotent. Hence \(k\in K_s\).
-
-Group the sites in consecutive batches of \(m+2\), dropping any
-remainder. In each use the middle \(m\) starts, with successive
-distances \(d_1,\ldots,d_{m-1}\). Take the interval from \(p\)
-copies before the first used start to \(p\) copies after the last
-used start. The two unused sites ensure disjointness. Keep the
-shorter half of the intervals, each of length
-\(O_s(U/n)=O_{s,A}(N\tau)\) copies. Changing all \(m\) sites gives
-\[
- A^p w A^{d_1-p} w\cdots A^{d_{m-1}-p} w
- \equiv A^u Z,\qquad u=p+\sum_j(d_j-p).
-\]
-Indeed \(A^p w^j A^{d-p}\equiv w^j A^d\equiv A^d w^j\).
-The original interval was \(A^u A^{mp}\).
-
-\paragraph{Two splits with these intervals.}
-Use the final \(mp\) copies of each retained interval as a site.
-The change to \(Z\) requires protecting the preceding \(u\) copies.
-Reduce only the gaps \emph{between whole intervals} by their covers,
-then use the displayed equivalence within each changed interval.
-Each gap before a new site now includes its \(A^u\), still costing
-\(O_{s,A}(P)\) letters. In a comparison starting at a site, put
-this prefix into the context on both sides. It is identical even
-when only the ending interval is changed. Thus all comparisons in
-the two splits of Lemma~\ref{lem:period} hold with \(Z\) in place
-of \(z\). The last prefix lies within the \(2D\) preceding copies,
-since even the preceding site starts before this prefix.
-All prefix images have minimum size because they end in \(Z\).
-Hence \(\Omega_{s,A}(U/(N\tau))\le O_{s,A}(NP^2)\), a contradiction.
-Summing the resulting bounds \(R=O_{s,A}(N^2\tau P^2)\) and
-the \(O_s(H_0)\) other letters proves the claim. The representative
-need not be derived at the nonterminal.
-\end{proof}
+For polynomiality alone, Lemma~\ref{lem:period} is applied to each
+power in Lemma~\ref{lem:decomp}. Appendix~\ref{app:degree} uses the
+two splits only once, with a word whose image has minimum size, to
+obtain a small degree on the diagonal.
