@@ -39,27 +39,33 @@ yield of the right side of a typed production \(R\) for \(X\).
 The typed thickness \(\ttyp_s(G)\) is the maximum of \(1\) and the
 lengths \(|\omega(X)|\) over retained non-start typed symbols.
 
-We use the following results of~\cite{KuriyamaTCS1}.
+Here is how the four facts from \cite{KuriyamaTCS1} used below
+follow in our notation.
 \begin{enumerate}[label=(Q\arabic*)]
-\item\label{q:exact} \emph{Exact reconstruction}
-\cite[Theorem~5.3]{KuriyamaTCS1}: for nonempty \(L\in\Ccf{s}\) and any
-CFG \(G\) for \(L\), every \(K\) with
-\(\WitnessSet(\widetilde G)\subseteq K\subseteq L\) satisfies
-\(L(\mathsf{Rec}_s(K))=L\). The operator \(\mathsf{Rec}_s\) is sound for
-every target in \(\Ccf{s}\) \cite[Theorem~4.2]{KuriyamaTCS1}.
-\item\label{q:typed-core} \emph{Typed fibres}
-\cite[Proposition~5.1]{KuriyamaTCS1}: for every retained \(A_\mu\),
-\(L_{\widetilde G}(A_\mu)=L_G(A)\cap\widehat s^{-1}(\mu)\). For reduced
-\(G\) every \(A_\mu\) with \(\mu\in\widehat s(L_G(A))\) is retained.
-\item\label{q:data} \emph{Data from typed thickness}
-\cite[Lemma~6.2, Corollary~6.3]{KuriyamaTCS1}: \(\WitnessSet(\widetilde G)\)
-has at most one word per retained typed symbol and per typed
-production.
-\item\label{q:bunf} \emph{Normalization}
-\cite[Proposition~7.3, Appendix~A.2]{KuriyamaTCS1}: a reduced CFG
-\(G_*\) with nonempty language has an equivalent reduced BUNF
-grammar, obtained by isolating letters through wrappers \(W_a\to a\)
-and binarizing long right sides through fresh symbols.
+\item\label{q:exact} For nonempty \(L\in\Ccf{s}\), take any CFG for
+\(L\), trimming it and using BUNF as in~\ref{q:bunf}. Then \(\WitnessSet(\widetilde G)\) is characteristic
+for \(\mathsf{Rec}_s\), which is sound on every such target
+\cite[Theorems~4.2 and 5.3]{KuriyamaTCS1}.
+Use Proposition~\ref{prop:sorted} with the canonical yields as
+names. In a positive derivation discard empty children: a binary
+split with one empty child becomes the identity on the other.
+The right-side witness is unchanged. All-empty subtrees contribute
+no positive rules, and the empty sentence, when present, is its
+own start witness.
+\item\label{q:typed-core} Annotating and forgetting yield types gives
+\(L_{\widetilde G}(A_\mu)=L_G(A)\cap\widehat s^{-1}(\mu)\)
+at retained symbols \cite[Proposition~5.1]{KuriyamaTCS1}. In a
+reduced grammar any yield can fill a reaching context, so every
+realized type is retained.
+\item\label{q:data} By construction there is at most one witness per
+retained typed symbol and per typed rule
+\cite[Lemma~6.2 and Corollary~6.3]{KuriyamaTCS1}.
+\item\label{q:bunf} Any reduced CFG with nonempty language admits
+the BUNF presentation above \cite[Proposition~7.3]{KuriyamaTCS1}.
+Isolate letters with wrappers \(W_a\to a\) and binarize long rules
+as in Section~\ref{sec:learn}, retaining empty rules. Expanding or
+contracting the new segments preserves yields and every new rule
+occurs in an expanded successful tree.
 \end{enumerate}
 
 \begin{lemma}[Deleting one type]\label{lem:sh-rare}
@@ -167,15 +173,15 @@ and by (ii) it has \(q+1\) words.
 
 \subsection{Local groups give a quadratic bound}
 
-Recall that \(\mathsf S\in\LG\) if every local monoid \(e\mathsf Se\)
-is a group. By Theorem~\ref{th:sh-lgchar} this holds exactly when every
-idempotent lies in the minimal ideal, so \(\mathrm F_s\) holds
-vacuously. Throughout this subsection \(\mathsf S\in\LG\), and we fix,
-by Theorem~\ref{th:sh-lgchar}, \(k=|\mathsf S|\), a maximal subgroup
-\(\mathsf H\) of the minimal ideal with \(c=|\mathsf H|\le|\mathsf S|\),
-and \(\nu:\Sigma^{k+1}\to\mathsf H\) with
-\(\widehat s\preceq\varphi_{k,\nu}\). Here \(\widehat s\preceq\varphi\)
-means that \(\varphi(x)=\varphi(y)\) implies \(\widehat s(x)=\widehat s(y)\). Put
+Assume \(\mathsf S\in\LG\). By Section~\ref{sec:growth} all
+idempotents are in the minimal ideal, so \(\mathrm F_s\) holds.
+Every word of length at least \(k=|\mathsf S|\) acts with minimum
+image size: among its first \(k\) positive prefix products either
+an idempotent occurs or a product repeats, in which case inserting
+an idempotent power of the intervening product changes nothing.
+Fix an idempotent \(e\) in the minimal ideal. The group \(\mathsf H=e\mathsf S e\)
+is maximal since any subgroup with identity \(e\) lies in it.
+Put \(c=|\mathsf H|\) and
 \[
  h=|\mathsf S^\sharp|=|\mathsf S|+1,\qquad C=2k+(4k+1)(c-1).
 \]
@@ -194,29 +200,26 @@ and let a derivation from \(\beta\) of a word \(y\) with
 occurrences has at most \(C\) elements.
 \end{lemma}
 \begin{proof}
-The yields of an antichain \(Q\) are disjoint nonempty factors of
-\(y\), so \(|Q|\le|y|\le2k-1\le C\) if \(|y|<2k\). Let \(|y|\ge2k\). At most
-\(2k\) of these factors meet the first or last \(k\) letters of \(y\).
-Let \(Q_0\) be the others and suppose \(|Q_0|>(4k+1)(c-1)\). By
-Lemma~\ref{lem:sh-buffered} there are \(m\ge c\) members
-\(v_1,\ldots,v_m\) of \(Q_0\), from left to right, with pairwise
-disjoint enlarged blocks \(\mathfrak b_{v_i}\). Replacing the yield of
-\(v_i\) inside \(\mathfrak b_{v_i}\) by any word keeps the first and
-last \(k\) letters of the block and leaves a word of length at least
-\(2k\). For \(v_i\) with label \(A_i\) let \(x_i\) be a shortest word of
-\(L_{G_*}(A_i)\). Then \(|x_i|\le\bar\tau\) is smaller than the length of
-the yield of \(v_i\). By Lemma~\ref{lem:sh-blocks}, for
-\(J\subseteq\{1,\ldots,m\}\) the word \(y_J\) obtained by replacing the
-yields of \(v_i\), \(i\in J\), by \(x_i\) has
-\(\widehat s_{k,k}(y_J)=\widehat s_{k,k}(y)\) and
-\(\gamma_{k,\nu}(y_J)=z_0\gamma^J_1z_1\cdots\gamma^J_mz_m\) with \(z_i\)
-independent of \(J\). Here \(\gamma^J_i\) is \(\gamma_{k,\nu}\) of the
-block \(\mathfrak b_{v_i}\) after the replacement for \(i\in J\), and
-before it otherwise. Lemma~\ref{lem:sh-interval} gives a nonempty
-interval \(J\) with \(\gamma_{k,\nu}(y_J)=\gamma_{k,\nu}(y)\). Hence
-\(\varphi_{k,\nu}(y_J)=\varphi_{k,\nu}(y)\) and \(\widehat s(y_J)=\mu\).
-Since \(Q\) is an antichain, \(y_J\) is derived from \(\beta\), and
-\(|y_J|<|y|\), a contradiction.
+The yields of a heavy antichain are disjoint. Shortest yields
+shorten them independently, as in Lemma~\ref{lem:width}, here
+possibly to \(\eps\). Suppose
+there are more than \(C\). Discard the first and last \(k\)
+factors. Among the rest take the first and then every \((k+1)\)st,
+stopping at \(c\) choices. This is possible since
+\((4k+1)(c-1)\ge(k+1)(c-1)\). Before, between and after the
+chosen factors there are at least \(k\) unchanged letters.
+
+Let \(y_i\) use shortest yields at just the first \(i\) choices.
+Two of the \(c+1\) products \(e s(y_i)e\) agree, say for \(i<j\).
+Write the words as \(pGxD,pGx'D\), with \(G,D\) the unchanged
+gaps immediately before choice \(i+1\) and after choice \(j\),
+absorbing the common tail into \(D\).
+By Lemma~\ref{lem:path}, \(e\widehat s(p)s(G)\) has the full
+image of \(s(G)\), and \(e\) is injective on the image of
+\(s(D)\): neither image can shrink. Hence
+\(s(GxD)=s(Gx'D)\). Restore the original prefix before \(G\).
+This shortens just choices \(i+1,\ldots,j\) without changing
+the type, contradicting minimality.
 \end{proof}
 
 \begin{lemma}[Short typed yields of strings]\label{lem:sh-strings}
@@ -383,7 +386,7 @@ polynomial in \(12n+9\), the same holds for \(p(|G|)(\tau_G+1)\).
 The identity \(\LG=\mathbf{Grp}*\mathbf D\) places \(\LG\) within the
 delay theory \cite{Straubing1985,Tilson1987}, and the exclusion of
 \(\mathsf U_1\) is \cite[Proposition~2.3]{AlmeidaEtAl2009}. We give the
-self-contained form used above. Fix \(k\ge1\). A word is \emph{short}
+coordinate description independently of the size estimate. Fix \(k\ge1\). A word is \emph{short}
 if \(|w|<2k\) and \emph{long} otherwise. Let
 \(\widehat s_{k,k}(w)=w\) for short \(w\) and
 \(\widehat s_{k,k}(w)=\langle\mathrm{pref}_kw,\mathrm{suf}_kw\rangle\) for long
@@ -523,13 +526,11 @@ at least \(2k\) with the same first and last \(k\) letters as
 \(\mathfrak b_I\).
 \end{lemma}
 \begin{proof}
-Call two intervals neighbours if fewer than \(2k\) letters lie between
-them. An interval has at most \(2k\) neighbours on each side. Choosing
-greedily and discarding neighbours gives \(Q_1\) with at least \(2k\)
-letters between members. Let \(\mathfrak b_I\) extend \(I\) by \(k\)
-letters on each side. It stays inside \(y\) by the boundary hypothesis,
-the enlargements are disjoint, and their first and last \(k\) letters
-lie outside \(I\).
+In left-to-right order keep the first interval and then skip
+\(2k\) intervals after each one kept. This retains at least
+\(m/(2k+1)\) and leaves at least \(2k\) letters between them.
+Extend each by \(k\) letters on either side. The extensions
+are disjoint and their ends survive every replacement.
 \end{proof}
 
 \begin{lemma}[An interval preserving an ordered product]\label{lem:sh-interval}
@@ -540,8 +541,8 @@ Let \(\mathsf H\) be a finite group and
 \(z_0g_1z_1\cdots g_mz_m\) does not change the product.
 \end{lemma}
 \begin{proof}
-Let \(O_t\) and \(R_t\) be the prefix products up to \(z_t\) without
-and with the replacements, and \(\pi_t=R_tO_t^{-1}\). Two of the
-\(m+1\) values coincide, \(\pi_i=\pi_j\), \(i<j\). With \(O_j=O_iS\) and
-\(R_j=R_iS'\) for the segment products, this gives \(S'=S\).
+As in Lemma~\ref{lem:sh-heavy}, compare the products after
+the first \(t\) replacements for \(0\le t\le m\).
+Two agree, at \(i<j\). Cancel their common prefix through \(z_i\)
+and restore the original prefix.
 \end{proof}

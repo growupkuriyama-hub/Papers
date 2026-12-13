@@ -15,6 +15,18 @@ the fewer than \(\varpi\) remaining copies of \(u\). Thus both
 values of each block are idempotent. We shall rule out long powers
 by obtaining two accepted comparisons in a possibly quite different
 sentence, then transferring that comparison back to \(W\).
+
+\paragraph{What a context determines.}
+For a family of fillings of one type and arity at most \(\holes\), let the weight be the total length.
+If fillings of different weights are inequivalent, a context
+accepts at most one weight, by substitutability. Thus any record
+that determines an accepting context determines the weight.
+The context need not pass the original tests. In particular this
+applies to fillings cut from a shortest completion, with each
+component inside a slot and with the joint type fixed: exchanging
+a heavier filling for a lighter one would preserve every slot
+test. The cuts need not be the same in the two occurrences.
+
 \paragraph{A common height bound.}
 For \(\holes=1\) put the grammar in positive binary form first, with
 letter, unit and binary concatenation rules. Isolate letters and
@@ -25,18 +37,27 @@ of nonterminals in the presentation now used.
 
 The pattern is recognized by a nondeterministic automaton on
 \(q=O(m+1)\) states by concatenating the fixed automata and letters.
-Remove epsilon transitions without adding states. Choose a parse
-of \(W\) with the fewest nodes and an accepting run of this automaton.
-At each node record its nonterminal and the entry and exit states
-of the automaton on each of its component intervals.
+Remove epsilon transitions without adding states.
 
+We use the following construction also for membership and Boolean
+tests. Annotate each component by its entry and exit states. In
+each rule follow a path between the states on each output, choosing
+transitions on written letters and jumping between the annotated
+states of each child component. Require acceptance at the root.
+These finite local choices describe exactly parses with accepting
+runs: restrict a run to the component intervals, or splice the
+child paths into the jumps from the leaves up. A token emitted
+on a transition is counted at just the node writing its letter,
+since each component is used once.
+
+Choose a parse of \(W\) with fewest nodes and annotate it by
+an accepting run.
 \begin{lemma}\label{lem:height}
 Each path has at most \(H=Nq^{2f}\) nodes.
 \end{lemma}
 \begin{proof}
-At a repeated record replace the upper subtree by the lower one.
-The automaton paths on the lower components splice into the upper
-intervals, so the resulting positive word still fits the pattern.
+At a repeated annotated nonterminal replace the upper subtree
+by the lower one. The new word still fits the pattern.
 Its length cannot increase. Strict decrease contradicts shortest
 length. In case of equality, the intervening path writes no letters
 and has no siblings, since all components are positive. Its composite
@@ -85,41 +106,36 @@ List the distinct runs it meets in order, with blocks
 \(A_1,\ldots,A_h\), where \(1\le h\le d\). Several components may
 lie in the same run.
 
-\paragraph{A single path.}
-Replace up to \(J=1+r_G H\) pairwise incomparable subtrees in
-\(\eta\) by ordinary shortest yields of their root nonterminals.
-Allow \(\eta\) itself and the empty selection. The whole word
-remains in \(L\), though it may fail the tests. Call the decrease
-in length the saving. Savings add because every component is
-used once. For each integer \(0\le k<n\) some selection
-has saving \(\Delta_k\) with
+\paragraph{Cutting the tree.}
+Fix shortest ordinary yields at all nonterminals. Replacing
+disjoint subtrees by these yields preserves acceptance but may
+lose the tests. Charge a node \(v\) with children \(u\prec v\)
+and \(t_v\) written letters the excess over the ordinary minimum
+\(\tau(v)\) when using its rule with shortest children:
+\[
+ w(v)=t_v+\sum_{u\prec v}\tau(u)-\tau(v)\in[0,T].
+\]
+The upper bound follows from a short successful use of the rule.
+Summing over a subtree cancels all internal minima. The sum is
+exactly the length saved by replacing that subtree, since each
+input is used once.
+
+Read the nodes of \(\eta\) in postorder, children before parent,
+finishing each child before starting the next. Each prefix is a
+union of at most \(J=1+r_GH\) maximal whole subtrees: before the
+next node these are its children and earlier siblings along its
+path, and at the end just \(\eta\). Replacing these subtrees saves
+the prefix sum. The sums go from zero to \(n-\tau(\eta)\)
+in steps at most \(T\). Thus for each integer \(0\le k<n\) the
+largest sum \(\Delta_k\) not exceeding \(k\) satisfies
 \begin{equation}\label{eq:frontier}
  0\le k-\Delta_k<T .
 \end{equation}
-
-Indeed start at \(\eta\) with budget \(k\). If the whole subtree
-saves at most the budget, take it and stop. Otherwise take children in
-order, deducting their savings, until the first that does not
-fit. Descend into that child with the remaining budget, ignoring
-later siblings. Repeat until all children fit. We take only
-siblings along one path, within the limit \(J\).
-
-To check the error, write \(\ell(v)\) for the original length
-at a node and \(\tau(v)\) for its ordinary minimum. The saving
-\(\Delta(v)=\ell(v)-\tau(v)\) satisfies
-\[
- 0\le \Delta(v)-\sum_{u\prec v}\Delta(u)
- =t_v+\sum_{u\prec v}\tau(u)-\tau(v)\le T ,
-\]
-where \(u\prec v\) denotes a child of \(v\) and \(t_v\) counts the letters of the rule. Indeed using
-shortest children realizes the rule at cost at most \(T\), by
-a short successful use of it. At the last node in the descent the incoming
-budget is less than \(\Delta(v)\), so after taking all children less
-than \(T\) remains. This includes a leaf. If we took \(\eta\)
-itself, the remainder is less than \(\tau(\eta)\le T\).
+Indeed even after the final step the remaining distance to
+\(n\) is at most \(T\).
 
 \paragraph{Collecting the surviving copies.}
-For any allowed selection, the changed components of \(\eta\)
+For any such selection, the changed components of \(\eta\)
 contain at most \(fJ\) inserted pieces of total length at most
 \(JT\). Between and around them are at most \(fJ+d\) stretches of
 the original runs. In each stretch keep the end fragments and
@@ -156,19 +172,16 @@ Thus two selections with this record give two fillings
  \uu u=(A_l^{1+p_l})_{l=1}^h,\qquad
  \uu v=(A_l^{1+q_l})_{l=1}^h
 \]
-of the same context. They have equal types by idempotence and
-therefore equal distributions by \(\Sub_h(\theta)\).
-
-If the savings differ, so do the total lengths of the fillings,
-since moving and reducing preserve length. Say \(|\uu u|>|\uu v|\).
-Expose \(\uu u\) at the beginnings of these runs in the original
-\(W\). It fits because all \(p_l\) copies came from unmarked
-positions in that very run. At least four copies remain in each run, so the gaps are positive. Substitute
-\(\uu v\). The sentence stays in \(L\) and each slot retains its
-type, yet the sentence is shorter. This contradicts minimality.
-The direction is decided by total length alone. For example,
-with equal block lengths, replacing \((A^4,B)\) by \((A,B^2)\)
-shortens the sentence even though the second power grows.
+of the same context. Their joint types agree by idempotence.
+Each filling also occurs in \(W\), at the heads of these runs:
+the moved copies all came from unmarked positions of their own
+run, leaving at least four copies there. Thus the gaps are positive.
+By the context argument above with \(h\le f\), the record fixes
+the total length of the filling. It fixes the rest of the
+sentence too, hence the saving, since gathering and reduction
+preserve length. Only total length matters: for equal block
+lengths \((A^4,B)\) can be shortened to \((A,B^2)\) even though
+the second power grows.
 
 In particular, if one selection covers a subset of the original
 positions covered by the other and their total inserted lengths
