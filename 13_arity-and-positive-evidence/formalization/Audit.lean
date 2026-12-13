@@ -376,3 +376,14 @@ import P13
 #print axioms P13.OneHole.ParseContext.focus_height_le
 #print axioms P13.OneHole.GuardedFrame.inner_grid
 #print axioms P13.OneHole.GuardedFrame.short_word
+#print axioms P13.OneHole.CopyChange.weaken
+#print axioms P13.OneHole.CopyChange.floor_of_super
+#print axioms P13.OneHole.short_word_display_budget
+#print axioms P13.OneHole.window_counts
+#print axioms P13.OneHole.window_drop
+#print axioms P13.OneHole.CopyChange.min_rank
+#print axioms P13.OneHole.aligned_one_copy
+#print axioms P13.OneHole.max_window_rank
+#print axioms P13.OneHole.levelGamma_mono
+#print axioms P13.OneHole.local_period_bound
+#print axioms P13.OneHole.local_period_cutoff

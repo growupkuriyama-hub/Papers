@@ -62,3 +62,4 @@ import P13.WindowRank
 import P13.ExchangeAC
 import P13.GuardedGroupBound
 import P13.GuardedInnerWord
+import P13.LocalPeriodBound
