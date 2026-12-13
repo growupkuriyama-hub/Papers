@@ -271,3 +271,8 @@ import P13
 #print axioms P13.MCFG.Tree.weight_by_marks
 #print axioms P13.Completion.completionRecords_mono
 #print axioms P13.Completion.completion_length_bound
+#print axioms P13.Completion.SlotNFA.accepts_iff_realizes
+#print axioms P13.Completion.SlotNFA.card_state
+#print axioms P13.Completion.shortest_parse_height
+#print axioms P13.Completion.shortest_multi_completion_bound
+#print axioms P13.Completion.exists_multi_completion_bound
