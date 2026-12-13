@@ -190,3 +190,13 @@ import P13
 #print axioms P13.MCFG.TreeFrame.cut_all
 #print axioms P13.MCFG.TreeFrame.cut_all_words
 #print axioms P13.MCFG.TreeFrame.cut_all_marked_words
+#print axioms P13.Completion.MarkedPiece.expand_word
+#print axioms P13.Completion.exists_uniform_joint
+#print axioms P13.Completion.split_bounded_power
+#print axioms P13.Completion.refine_shape
+#print axioms P13.Completion.expand_pieces_marks
+#print axioms P13.Completion.marked_realizes
+#print axioms P13.Completion.marked_normalization
+#print axioms P13.Completion.marked_shortest
+#print axioms P13.Completion.expand_marked_word
+#print axioms P13.Completion.expand_marked_count
