@@ -36,11 +36,13 @@ def postorder():
             seen.add(v)
             front = {u for u in seen if not u or u[:-1] not in seen}
             assert len(front) <= 1+height*rank
+            assert sum(data[u][1] for u in front) <= height*T
             actual = sum(data[u][1] for u in front)+sum(
                 x[0] for u, x in data.items() if u not in seen)
             sums.append(sums[-1]+cost-least)
             assert n-actual == sums[-1]
             cuts += 1
+        assert len(set(sums))*T >= n
         for t in range(n):
             assert 0 <= t-max(x for x in sums if x <= t) < T
             targets += 1
