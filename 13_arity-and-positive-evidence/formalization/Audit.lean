@@ -631,3 +631,14 @@ import P13
 #print axioms P13.MCFG.Successful.trim_size
 #print axioms P13.Lower.TestCode.deletedNative_admitted
 #print axioms P13.Lower.diagonal_required_word
+#print axioms P13.MCFG.TreeFrame.frame_holes_in_order
+#print axioms P13.MCFG.TreeFrame.frame_tape_separated
+#print axioms P13.MCFG.TreeFrame.context_of_separated
+#print axioms P13.MCFG.TreeFrame.root_context
+#print axioms P13.MCFG.Uses.locate_frame
+#print axioms P13.MCFG.actual_short_exterior
+#print axioms P13.Completion.internalPattern_realizes
+#print axioms P13.Completion.internalPattern_length
+#print axioms P13.Completion.internal_representative_of_exterior
+#print axioms P13.Completion.short_internal_classes
+#print axioms P13.Completion.short_root_types
