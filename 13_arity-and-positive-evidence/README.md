@@ -2,7 +2,7 @@
 
 Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 13 December 2026
 
-[English manuscript, 31 pp.](main.pdf) · [English source](main.tex) · [日本語版、30ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
+[English manuscript, 30 pp.](main.pdf) · [English source](main.tex) · [日本語版、29ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
 
 ## What changes at the second hole
 

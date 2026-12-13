@@ -50,24 +50,29 @@ def check_sub1(words):
 
 def check_code():
     print("Source shared cuts at level 3", check_sub1(word_family(3)))
-    for left, right in [("", ""), ("baaa", "aaab"), ("#ba", "a#")]:
-        h = max(len(left), len(right))//4 + 1
-        r = 2*h+12 if left or right else h+12
-        a, b = "aaab", "baaa"
+    for x, y, left, right in [("aaa", "b", "", ""),
+                              ("aaa", "b", "baaa", "aaab"),
+                              ("aaa", "b", "#ba", "a#"),
+                              ("a", "bab", "abab", "bab"),
+                              ("aab", "a", "abaa", "aaa")]:
+        a, b = x+y, y+x
+        d = len(a)
+        h = (len(left)+len(right))//d + 1
+        r = 2*h+12
         code = {}
         for s, tag in zip("lbBcC", product((a, b), repeat=3)):
             t = "".join(tag)
-            mid = "#"*(4*h) if s == "c" else a*h
+            mid = "#"*(d*h) if s == "c" else a*h
             code[s] = b+a*r+b+t+mid+t
         words = {left+"".join(code[c] for c in w)+right for w in word_family(2)}
         assert len(words) == 6
         for w in words:
-            starts = {i for i in range(len(w)) if w.startswith(a*r, i)}
+            starts = {i for i in range(len(w)) if w.startswith(a*r+b, i)}
             step = len(code["l"])
-            assert starts == set(range(len(left)+4, len(w)-len(right), step))
+            assert starts == set(range(len(left)+d, len(w)-len(right), step))
         unmarked = [x for x in words if "#" not in x[len(left):len(x)-len(right)]]
         assert len(unmarked) == 1 and len(unmarked[0]) == len(left)+len(right)+10*step
-        print("All encoded shared cuts", repr(left), repr(right), check_sub1(words))
+        print("All encoded shared cuts", a, b, repr(left), repr(right), check_sub1(words))
 
 
 def check_actions():
@@ -146,6 +151,66 @@ def check_return():
     print("Idempotent returns in closed colour sets", count)
 
 
+def check_four():
+    """Try every interval with two marks, including cuts in the exteriors."""
+    words = ("", "a", "bb", "aba", "baaa")
+    store = {}
+    cases = swaps = 0
+    for ds in product(range(1, 5), repeat=4):
+        total = sum(ds)
+        pieces = ["p"*(total % 3), *(words[x] for x in ds), "s"*(total % 4)]
+        full = "".join(pieces)
+        edges = [sum(map(len, pieces[:j])) for j in range(7)]
+        marks = edges[1:5]
+
+        def cut(k):
+            if k in edges:
+                return ("edge", edges.index(k))
+            j = max(t for t, z in enumerate(edges) if z < k)
+            return (j, k-edges[j])
+
+        for a in range(len(full)):
+            for b in range(a+1, len(full)+1):
+                inside = [j for j, pos in enumerate(marks) if a <= pos < b]
+                if len(inside) != 2:
+                    continue
+                cases += 1
+                i, j = inside
+                opp = (i+2) % 4
+                assert a <= marks[i] and edges[i+2] <= b
+                assert edges[opp+2] <= a or b <= marks[opp]
+                key = total, i, ds[i-1], ds[j], cut(a), cut(b)
+                prev = store.setdefault(key, [])
+                for val, fragment in prev:
+                    altered = ds[:i]+(val,)+ds[i+1:]
+                    assert full[:a]+fragment+full[b:] == (
+                        pieces[0]+"".join(words[t] for t in altered)+pieces[-1])
+                    assert sum(altered)-total == val-ds[i]
+                    swaps += 1
+                prev.append((ds[i], full[a:b]))
+    print("Four words, two-mark intervals and matching exchanges", cases, swaps)
+
+
+def check_sandwich():
+    from math import factorial
+    count = 0
+    for n in (2, 3):
+        ts = list(product(range(n), repeat=n))
+        def mul(x, y):
+            return tuple(y[i] for i in x)
+        for e, y in product(ts, repeat=2):
+            if mul(e, e) != e:
+                continue
+            k, v, m = tuple(range(n)), mul(mul(e, y), e), factorial(len(ts))
+            while m:
+                if m % 2:
+                    k = mul(k, v)
+                v, m = mul(v, v), m//2
+            assert k == mul(k, k) == mul(k, e) == mul(e, k)
+            count += 1
+    print("Sandwich powers on two and three states", count)
+
+
 def alignment():
     base = Path(__file__).resolve().parents[1]
     def source(jp):
@@ -174,5 +239,7 @@ def alignment():
 if __name__ == "__main__":
     alignment()
     check_actions()
-    check_return()
+    check_return()  # original proof, retained for comparison
+    check_sandwich()
+    check_four()
     check_code()
