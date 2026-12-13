@@ -13,7 +13,7 @@ hypotheses, conclusion and measures, with a named audit entry.
 | --- | --- | --- | --- |
 | 2.1 | `lem:onecontext`: One context, one class | Complete | `P13.TupleContext.one_context_one_class`, `context_determines_length`, and `rectangle` hold for every arity. The condition and actual filling agree with the earlier APIs at arities one and two. Audited in `Audit.lean`. |
 | 2.2 | `lem:nonadjacent`: Non-adjacency is a normal form | Open | No theorem at the current manuscript scope has been mapped. |
-| 2.3 | `th:main`: Evidence | Partial | `P13.Diagonal` transfers a qualitative one-hole comparison and the older degree 30 only. All-hole MCFG and the current exact size and cost bounds remain. |
+| 2.3 | `th:main`: Evidence | Partial | The one-hole word learner on arbitrary CFGs now has the current sharp upper bound under (F), with actual length-plus-one sample and semantic-lock costs `O_s(g^5*T_G^3)`, and coverage of (F) through the older one-hole qualitative comparison. The several-hole MCFG operator, full necessity, and remaining claims are separate. |
 | 2.4 | `th:completion`: Independent observation | Partial | Observation ideal and one-hole free-pair obstruction are available. The several-hole direction (i)→(iii) is checked for positive good presentations: a uniform explicit polynomial bound applies to any feasible pattern, even adjacent slots, with arbitrary independent tests. See `exists_multi_completion_bound`. The one-hole direction (i)→(iii) is checked for positive binary CFGs and already binary nullable CFGs, with an explicit polynomial bound from the real annotated height and all actual slot lengths. General-presentation normalization and the full classification remain separate. |
 | 3.1 | `lem:path`: Path commutativity | Open | No theorem at the current manuscript scope has been mapped. |
 | 3.2 | `lem:idem`: Idempotents | Partial | `P13.Observation` checks exposed/all-tests and the safe ideal; audit the complete four-part statement. |
@@ -36,7 +36,7 @@ hypotheses, conclusion and measures, with a named audit entry.
 | 6.2 | `lem:boundary`: Recognizing a boundary | Partial | Paper 11 coding components are available; match the current unmarked/marked token conventions. |
 | 6.3 | `lem:encoded`: Recovering whole subtrees | Partial | Existing code recovery is for the prior typed CFG argument. Match current cut and type assumptions. |
 | 6.4 | `lem:delete`: Deleting one type | Partial | An earlier typing-fibre deletion proof is available; the current arbitrary-test statement is not certified. |
-| 7.1 | `prop:sorted`: Witness cost in a sorted signature | Open | No theorem at the current manuscript scope has been mapped. |
+| 7.1 | `prop:sorted`: Witness cost in a sorted signature | Partial | `ShortExterior.characteristic` checks the uncompressed binary word case on actual short exteriors, with reference, rule and start data counted explicitly. Arbitrary many-sorted operators and compressed observation remain. |
 | 7.2 | `cor:internal`: Internal classes and root types | Open | No theorem at the current manuscript scope has been mapped. |
 | 7.3 | `prop:ordinary`: The ordinary operator | Partial | Prior CFG learner infrastructure is available. General sorted and tuple cases not integrated. |
 | 7.5 | `prop:reduced`: Reduced tests | Open | No theorem at the current manuscript scope has been mapped. |
@@ -57,7 +57,7 @@ hypotheses, conclusion and measures, with a named audit entry.
 | B.1 | `lem:sh-sliding`: Sliding-factor maps are morphisms | Open | No theorem at the current manuscript scope has been mapped. |
 | B.2 | `lem:sh-rees`: Sliding-factor coordinates | Open | No theorem at the current manuscript scope has been mapped. |
 | B.3 | `th:sh-lgchar`: Local-group criteria | Open | No theorem at the current manuscript scope has been mapped. |
-| C.1 | `prop:degree`: The diagonal estimate | Partial | `diagonal_power_bound` now checks the complete one-decrease power estimate from the actual grammar/typed-minimal parse, selecting an actual collected minimum-ideal word and applying exchange to the retained virtual sites end to end. Remaining: decomposition of the whole yield, simultaneous positive residue replacement and the final representative/evidence bounds. |
+| C.1 | `prop:degree`: The diagonal estimate | Complete | `diagonal_representative_bound` gives a representative of the specified type and distribution of length at most `C*N^4*T^3` for every realized type in a positive binary CFG. `diagonal_degree_eight` and `diagonal_degree_eleven` also verify the appendix consequences for actual characteristic samples and semantic locks on arbitrary CFGs, with precisely distinguished rule-use and ordinary thickness. |
 
 ## Numbered examples
 
