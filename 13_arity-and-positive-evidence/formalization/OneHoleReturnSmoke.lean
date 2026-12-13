@@ -1,5 +1,5 @@
 import P13.ImageReturn
-import P13.CrossingCut
+import P13.CrossingAlignment
 import P11.LowerCodeWords
 import P13.OneHolePowers
 
@@ -47,9 +47,12 @@ open P11.FixedTyping.BinaryCFG
 private def allRules : BinaryCFG Unit Char :=
   ⟨Set.univ,fun _ _ => True,fun _ _ => True,fun _ _ _ => True⟩
 
+private def leaf (a : Char) : Parse allRules () := .leaf (a:=a) trivial
+
+private def fork (a b : Parse allRules ()) : Parse allRules () := .fork trivial a b
+
 private def fourLetters : Parse allRules () :=
-  .fork trivial (.fork trivial (.leaf (a:='a') trivial) (.leaf (a:='b') trivial))
-    (.fork trivial (.leaf (a:='c') trivial) (.leaf (a:='d') trivial))
+  fork (fork (leaf 'a') (leaf 'b')) (fork (leaf 'c') (leaf 'd'))
 
 private def fourOffsets : Finset ℕ := {0,1,2,3}
 
@@ -61,3 +64,9 @@ example : ∃ (Y : Unit) (q : Parse allRules Y) (C : ParseContext allRules Y ())
   have hs : i=0 ∨ i=1 ∨ i=2 ∨ i=3 := by simpa [fourOffsets] using hi
   change i<4
   omega
+
+-- With four separators at 0,2,4,6 the window [1,5) meets just the
+-- middle pair. It includes an incomplete left neighbor.
+example : (1≤0 ∧ 2<1+4 ∧ 1+4≤4) ∨ (0<1 ∧ 1≤2 ∧ 4<1+4 ∧ 1+4≤6) ∨
+    (2<1 ∧ 1≤4 ∧ 6<1+4) :=
+  P13.Crossing.consecutive_pair (a:=0) (b:=2) (c:=4) (d:=6) (l:=1) (r:=4) (by decide) (by decide) (by decide) (by decide)

@@ -284,3 +284,7 @@ import P13
 #print axioms P13.OneHole.distinct_powers_of_le_period
 #print axioms P13.Crossing.four_mark_cut
 #print axioms P13.Crossing.bound_from_crossing_records
+#print axioms P13.Crossing.consecutive_pair
+#print axioms P13.Crossing.split_by_neighbors
+#print axioms P13.Crossing.cut_from_bounds
+#print axioms P13.Crossing.Cut.graft

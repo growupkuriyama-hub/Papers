@@ -38,3 +38,10 @@ and the right prefix exactly. With the other index fixed, the two
 neighbor words agree. Graft via the actual ParseContext, use the
 forbidden single-index change, and conclude full record injectivity.
 Then apply 5.1, 5.2 and 5.3 to the exchange and local-period arguments.
+
+Follow-up: `CrossingAlignment.lean` proves the three possible
+consecutive pairs, reconstructs all three literal pieces of the cut
+by their lengths, and carries out a typed graft for equal labels,
+offsets and literal neighbors. The remaining connection is to
+instantiate the three layouts for the crossing family and use the
+forbidden replacements to conclude injectivity.
