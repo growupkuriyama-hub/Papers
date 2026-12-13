@@ -318,3 +318,14 @@ import P13
 #print axioms P13.OneHole.width_le_of_period_graft
 #print axioms P13.OneHole.cut_in_power
 #print axioms P13.OneHole.cut_width_eq
+#print axioms P13.OneHole.wide_forks_in_interval
+#print axioms P13.OneHole.largest_key_group
+#print axioms P13.OneHole.alternate_count
+#print axioms P13.OneHole.alternate_has_buffer
+#print axioms P13.OneHole.buffered_site_group
+#print axioms P13.OneHole.site_inside_padded_window
+#print axioms P13.OneHole.sites_disjoint_of_buffer
+#print axioms P13.OneHole.site_same_width
+#print axioms P13.OneHole.select_padded_sites
+#print axioms P13.OneHole.paddedReplacement_eq
+#print axioms P13.OneHole.replay_padded_group
