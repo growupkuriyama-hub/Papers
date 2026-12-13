@@ -347,3 +347,16 @@ import P13
 #print axioms P13.OneHole.GuardedFrame.replacement_from_source
 #print axioms P13.OneHole.exact_multi_site_replay
 #print axioms P13.OneHole.sites_with_literal_replay
+#print axioms P13.OneHole.ParseChange.derives
+#print axioms P13.OneHole.ParseChange.short_interval
+#print axioms P13.OneHole.ParseChange.result_split
+#print axioms P13.OneHole.ParseChange.factor_mem_shared
+#print axioms P13.OneHole.ParseChange.factor_short
+#print axioms P13.OneHole.Reaching.repeated_shorter
+#print axioms P13.OneHole.Reaching.simple_short_context
+#print axioms P13.OneHole.ParseChange.factor_append
+#print axioms P13.OneHole.ParseChange.short_outer_context
+#print axioms P13.OneHole.unchanged_aligned_power
+#print axioms P13.OneHole.WindowChange.exists_min_rank
+#print axioms P13.OneHole.GuardedFrame.short_context_before_guarded
+#print axioms P13.OneHole.exchange_ac
