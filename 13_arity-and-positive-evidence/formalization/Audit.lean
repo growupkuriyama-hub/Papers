@@ -127,3 +127,11 @@ import P13
 #print axioms P13.MCFG.Savings.levels_card
 #print axioms P13.MCFG.Savings.length_le_count_mul
 #print axioms P13.MCFG.Savings.greatest_level
+#print axioms P13.MCFG.ResetVisit.lift
+#print axioms P13.MCFG.ResetWalk.map_frame
+#print axioms P13.MCFG.ResetWalk.sum_balance
+#print axioms P13.MCFG.ResetWalk.level_attained
+#print axioms P13.MCFG.actual_postorder
+#print axioms P13.MCFG.postorder_savings
+#print axioms P13.MCFG.ATree.height_le_annotation_bound
+#print axioms P13.MCFG.Overlay.in_positive_language
