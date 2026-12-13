@@ -9,7 +9,7 @@ def rhs : List (Unit ⊕ Bool) := [.inr true, .inr true]
 def exRule : Shape Unit Bool (fun _ => 1) false := shape false rhs (by decide)
 
 example : exRule.rank = 2 := rfl
-example : exRule.child 0 = exRule.child 1 := rfl
+example : exRule.child (show Fin exRule.rank from (0 : Fin 2)) = exRule.child (show Fin exRule.rank from (1 : Fin 2)) := rfl
 example : ((readVars (exRule.template.body 0)).map fun v => v.1.val) = [0,1] := rfl
 
 #check @FanOne.ruleTable_exact
