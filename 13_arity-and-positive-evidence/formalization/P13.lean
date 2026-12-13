@@ -196,3 +196,11 @@ import P13.MCFGSuccessfulRules
 import P13.MCFGTrimCounted
 
 import P13.DiagonalEvidenceNecessity
+
+import P13.FrameHoleOrder
+
+import P13.FrameContexts
+
+import P13.InternalPattern
+
+import P13.InternalClasses
