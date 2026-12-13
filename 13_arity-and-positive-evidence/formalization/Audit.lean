@@ -239,3 +239,13 @@ import P13
 #print axioms P13.Completion.SegmentsTape.event_ids
 #print axioms P13.Completion.foldSchedule_word
 #print axioms P13.Completion.SegmentsTape.common_schedule
+#print axioms P13.Completion.exists_stageLayout
+#print axioms P13.Completion.StageLayout.stage_exists
+#print axioms P13.Completion.StageLayout.stage_occurrence
+#print axioms P13.Completion.SegmentsTape.original_component_ids
+#print axioms P13.Completion.SegmentsTape.selected_ok
+#print axioms P13.Completion.StageLayout.fourth_factor
+#print axioms P13.Completion.global_record_comparison
+#print axioms P13.Completion.records_for_unmarked_subtree
+#print axioms P13.Completion.AlignedReset.same_weight
+#print axioms P13.Completion.unmarked_subtree_bound
