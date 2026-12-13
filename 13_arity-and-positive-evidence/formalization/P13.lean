@@ -12,3 +12,4 @@ import P13.PowerTransfer
 import P13.CollectScan
 import P13.CollectShape
 import P13.TupleContext
+import P13.CollectSharpRegular

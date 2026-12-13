@@ -72,3 +72,8 @@ import P13
 #print axioms P13.TupleContext.rectangle
 #print axioms P13.TupleContext.subAt_one_iff
 #print axioms P13.TupleContext.subAt_two_iff
+#print axioms P13.Collect.one_power_card
+#print axioms P13.Collect.scan_one_power
+#print axioms P13.Collect.normalize_one_power
+#print axioms P13.Collect.one_power_regular
+#print axioms P13.Collect.normalize_sharp_growth

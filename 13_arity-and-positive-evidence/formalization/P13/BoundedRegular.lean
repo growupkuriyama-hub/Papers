@@ -10,11 +10,11 @@ open Scan
 
 variable {A : Type*}
 
-private def literal : List A → RegularExpression A
+def literal : List A → RegularExpression A
   | [] => 1
   | a::as => RegularExpression.char a * literal as
 
-private theorem literal_matches (w : List A) :
+theorem literal_matches (w : List A) :
     (literal w).matches' = ({w} : Language A) := by
   induction w with
   | nil => exact Language.one_def
@@ -41,7 +41,7 @@ private theorem singleton_pow_match (w : Word A) (n : ℕ) (x : List A) :
       refine ⟨w.toList,rfl,(w^n).toList,(ih _).mpr rfl,?_⟩
       simpa only [pow_succ',FreeMonoid.toList_mul] using h.symm
 
-private theorem literal_star (b : Word A) (w : List A) :
+theorem literal_star (b : Word A) (w : List A) :
     w ∈ (literal b.toList).star.matches' ↔ ∃ n, w=(b^n).toList := by
   rw [RegularExpression.matches'_star,literal_matches,Language.kstar_eq_iSup_pow,Language.mem_iSup]
   exact exists_congr (fun n => singleton_pow_match b n w)
