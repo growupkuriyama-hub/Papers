@@ -339,3 +339,11 @@ import P13
 #print axioms P13.OneHole.local_period_of_strict_descent
 #print axioms P13.OneHole.descentMultiplier_positive
 #print axioms P13.OneHole.level_budget_contradiction
+#print axioms P13.OneHole.render_layout
+#print axioms P13.OneHole.slice_chain
+#print axioms P13.OneHole.render_padded
+#print axioms P13.OneHole.render_padded_root
+#print axioms P13.OneHole.renderLocated_eq_edits
+#print axioms P13.OneHole.GuardedFrame.replacement_from_source
+#print axioms P13.OneHole.exact_multi_site_replay
+#print axioms P13.OneHole.sites_with_literal_replay
