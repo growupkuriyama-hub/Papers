@@ -77,3 +77,11 @@ import P13
 #print axioms P13.Collect.normalize_one_power
 #print axioms P13.Collect.one_power_regular
 #print axioms P13.Collect.normalize_sharp_growth
+#print axioms P13.Collect.meteredCore_fst
+#print axioms P13.Collect.metered_scan_le
+#print axioms P13.Collect.finite_cut_allowance
+#print axioms P13.Collect.normalizeMetered_le
+#print axioms P13.Collect.normalizeMetered_fst
+#print axioms P13.Collect.quotient_one_power_card
+#print axioms P13.Collect.one_power_fixed_product
+#print axioms P13.Collect.uniform_reduction_metered
