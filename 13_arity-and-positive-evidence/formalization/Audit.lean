@@ -100,3 +100,13 @@ import P13
 #print axioms P13.MCFG.Tree.node_weight
 #print axioms P13.MCFG.Tree.annotated_iff_runs
 #print axioms P13.MCFG.annotation_card
+#print axioms P13.MCFG.pure_unary_fanout
+#print axioms P13.MCFG.pure_unary_preserves_tuple
+#print axioms P13.MCFG.Tree.weight_positive
+#print axioms P13.MCFG.Tree.child_weight_le
+#print axioms P13.MCFG.Tree.child_nodes_lt
+#print axioms P13.MCFG.Tree.equal_child_forces_pure_unary
+#print axioms P13.MCFG.Tree.equal_child_preserves_tuple
+#print axioms P13.MCFG.ATree.forget_annotated
+#print axioms P13.MCFG.ATree.exists_of_annotation
+#print axioms P13.MCFG.ATree.exists_of_runs
