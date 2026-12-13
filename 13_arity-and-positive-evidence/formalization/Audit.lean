@@ -259,3 +259,8 @@ import P13
 #print axioms P13.Completion.ProtectedAt.in_word
 #print axioms P13.Completion.markedTreeNodes_bounded
 #print axioms P13.Completion.markedTreeNodes_root
+#print axioms P13.MCFG.Tree.originTape_node_eq
+#print axioms P13.MCFG.TreeFrame.taggedTape_erases
+#print axioms P13.MCFG.TreeFrame.taggedTape_spells
+#print axioms P13.MCFG.TreeFrame.avoids_mark_of_unmarked
+#print axioms P13.Completion.outside_marked_bound
