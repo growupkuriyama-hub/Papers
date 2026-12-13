@@ -208,3 +208,11 @@ import P13
 #print axioms P13.Completion.split_marked_tape_protected
 #print axioms P13.Completion.mem_markSet
 #print axioms P13.Completion.markSet_card
+#print axioms P13.Completion.OpenPiece.tail_copies
+#print axioms P13.Completion.OpenPiece.spell
+#print axioms P13.Completion.OpenSegments.spell
+#print axioms P13.Completion.OpenSegments.valid
+#print axioms P13.Completion.OpenSegments.followed
+#print axioms P13.Completion.decoded_positive
+#print axioms P13.Completion.context_of_ordered
+#print axioms P13.Completion.OpenSegments.checked_occurrence
