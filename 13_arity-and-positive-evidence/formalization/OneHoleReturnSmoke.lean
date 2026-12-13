@@ -78,11 +78,11 @@ private def yOne (_ : Fin 1) : List Char := ['b']
 
 example : 1≤3*Fintype.card Unit*(4+1)^2 := by
   apply P13.Crossing.crossing_bound (G:=allRules) (m:=1) (Λ:=4) [] [] xOne yOne
-  · intro i; decide
-  · intro i; decide
+  · intro i; change ['a']≠[]; decide
+  · intro i; change ['b']≠[]; decide
   · intro i j
     exact (fork (fork (leaf 'a') (leaf 'a')) (fork (leaf 'b') (leaf 'b'))).mem_lang (by trivial)
-  · intro i j; decide
+  · intro i j; change 4≤4; decide
   · intro i j i' hne; exact (hne (Subsingleton.elim _ _)).elim
   · intro i j j' hne; exact (hne (Subsingleton.elim _ _)).elim
   · intro i j i' hne; exact (hne (Subsingleton.elim _ _)).elim
