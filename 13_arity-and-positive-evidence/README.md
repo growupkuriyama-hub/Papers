@@ -17,7 +17,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 | One hole, CFG | Exact commutative-fibre criterion. Degree 23 in the sum of CFG size, ordinary nonterminal thickness and two on the polynomial side. Fixed-alphabet exponential lower bound otherwise. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
-| One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(\lVert G\rVert^2\max\{1,\tau_G\})$. Every typing: a factor $\lVert G\rVert T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
+| One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(g(G)^2\max\{1,\tau_G\})$. Every typing: a factor $g(G)\,T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
 | Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
 
 The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-quantitative-learning/) and [Paper 12](../12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review. No formal verification or submission is claimed.

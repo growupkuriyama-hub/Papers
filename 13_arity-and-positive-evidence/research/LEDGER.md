@@ -105,3 +105,14 @@
 ## 2026-12-13　要旨を TCS #1 の査読者1・2の視点で改訂（Claude）
 
 [査読記録](abstract-review-tcs1-referees-2026-12-13.ja.md)。TCS-D-26-00494 の第1回査読（R1.1–R1.37、R2.1–R2.11）から査読者像を再構成し、旧要旨を点検した。口語的な書き出し、未定義語、作用素・学習者の量化の欠落、「多項式」の次数、二穴条件がクラスを強く制限することの未記載、既知（固定型付けでの同定可能性）と新規の区別を直した。英日の要旨を差し替え、「binary semilattice／二値の半束」を本文と README で「two-element semilattice／二元の半束」に統一。定理文と証明は不変。両版を再ビルドし replay は一致。
+
+## 2026-12-13　記号を TCS #1 に統一、AI 使用宣言を TCS #1 型に（Claude）
+
+著者の指示で、TCS #1（TCS-D-26-00494R1）と共通する記号を英日両版でそろえた。定理の内容は不変。
+
+- 型付けの終域 \(\mathsf M\) → \(\mathsf S\)（全射 \(s:\Sigma^+\twoheadrightarrow\mathsf S\)）。空語 \(\varepsilon\) → \(\lambda\)（第4節の整数 \(\lambda=|\theta(\Sigma^+)|!\) は \(\varpi\) に改名）。単位元の添加 \(\mathsf T^1,\mathsf S^1\) → \(\mathsf T^\sharp,\mathsf S^\sharp\)。
+- 特性標本 \(F\) → \(\mathcal F\)、費用 \(\lVert F\rVert_+\) → \(\lVert\mathcal F\rVert=\sum(|w|+1)\)、\(\lVert K\rVert_+\) → \(\lVert K\rVert\)。これに伴い文法サイズ \(\lVert G\rVert\) を \(g(G)\)（略して \(g\)）とした。
+- 開始記号 \(S\) → \(S_0\)。仮説の名前 \([x]\) → \(\llbracket x\rrbracket\)。有限群 \(\mathbb G\) → \(\mathsf H\)。
+- TCS #1 の \(\sim_s=\ker s\) と衝突していた二穴の合同 \(\sim_s\)（第3節）を \(\simeq_s\) に改名。\(\Sub_1(s)\) が TCS #1 の \(\mathsf{RS}_s\) であることを第2節に明記。
+- 「Research transparency／研究上の開示」を TCS #1 と同じ「Declaration of generative AI and AI-assisted technologies in the manuscript preparation process」に差し替え、ChatGPT、Claude（Claude Opus 5.5）、Astra 6.3 を記載。
+- 両版を再ビルドし、replay（ラベル・数式の英日照合を含む）は一致。
