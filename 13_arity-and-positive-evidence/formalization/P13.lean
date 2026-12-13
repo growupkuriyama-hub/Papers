@@ -68,3 +68,8 @@ import P13.OrderedRamsey
 import P13.GreedySafeCuts
 import P13.OneHoleSlotBound
 import P13.NullableOneHoleCompletion
+import P13.DiagonalSpacing
+import P13.DiagonalCollect
+import P13.DiagonalTypedHeight
+import P13.DiagonalShortBatches
+import P13.DiagonalCount

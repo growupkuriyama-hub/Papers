@@ -457,3 +457,17 @@ import P13
 #print axioms P13.OneHole.BinaryRunProduct.shorter_annotated_parse
 #print axioms P13.Completion.exists_one_completion_bound
 #print axioms P13.Completion.nullable_one_completion_bound
+#print axioms P13.OneHole.DistChange.factor_shared
+#print axioms P13.OneHole.DistChange.short_context
+#print axioms P13.OneHole.DistChange.append
+#print axioms P13.OneHole.proper_collected_type_minimal
+#print axioms P13.OneHole.no_same_type_shorter_factor
+#print axioms P13.OneHole.collected_type_of_strict_graft
+#print axioms P13.OneHole.display_minimum_rank
+#print axioms P13.OneHole.guarded_site_commutes
+#print axioms P13.OneHole.collect_shift
+#print axioms P13.OneHole.collect_batch
+#print axioms P13.OneHole.DiagonalTypedHeight.shortest_typed_parse
+#print axioms P13.OneHole.disjoint_width_sum
+#print axioms P13.OneHole.retain_short_half
+#print axioms P13.OneHole.diagonal_count_bound
