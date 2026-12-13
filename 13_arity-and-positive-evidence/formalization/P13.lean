@@ -256,3 +256,15 @@ import P13.TupleRuleTests
 import P13.OrdinaryTuplePool
 
 import P13.ReducedTupleSearch
+
+import P13.TupleTestCatalogue
+
+import P13.NativeLearnerLabels
+
+import P13.NativeLearnerTable
+
+import P13.NativeLearnerCoverage
+
+import P13.NativeTestSoundness
+
+import P13.NativeLearnerExecution

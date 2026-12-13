@@ -700,3 +700,15 @@ import P13
 #print axioms P13.MCFG.TupleLearning.Candidates.names_count
 #print axioms P13.MCFG.TupleLearning.Candidates.ordinary_pass_enumerated
 #print axioms P13.MCFG.TupleLearning.Candidates.reduced_pass_enumerated
+#print axioms P13.MCFG.TupleLearning.Candidates.catalogue_complete
+#print axioms P13.MCFG.TupleLearning.Candidates.catalogue_sound
+#print axioms P13.MCFG.TupleLearning.NativeLearner.testedRule
+#print axioms P13.MCFG.TupleLearning.NativeLearner.compiled
+#print axioms P13.MCFG.TupleLearning.NativeLearner.literal_mem
+#print axioms P13.MCFG.TupleLearning.NativeLearner.positive_data_covered
+#print axioms P13.MCFG.TupleLearning.NativeLearner.syntax_rank
+#print axioms P13.MCFG.TupleLearning.NativeLearner.typed_equiv_iff_signature
+#print axioms P13.MCFG.TupleLearning.NativeLearner.tested_names_equiv
+#print axioms P13.MCFG.TupleLearning.NativeLearner.same_language_under_used_names
+#print axioms P13.MCFG.TupleLearning.NativeLearner.ordinaryAccepts_correct
+#print axioms P13.MCFG.TupleLearning.NativeLearner.reducedAccepts_correct
