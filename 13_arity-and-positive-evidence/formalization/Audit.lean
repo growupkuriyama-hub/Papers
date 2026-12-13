@@ -165,3 +165,12 @@ import P13
 #print axioms P13.MCFG.Record.Candidate.copies_disjoint
 #print axioms P13.MCFG.Record.Candidate.movable_le
 #print axioms P13.MCFG.Record.Candidate.gathered_head_occurs
+#print axioms P13.MCFG.Record.Clip.cell_raw
+#print axioms P13.MCFG.Record.Clip.cell_kept
+#print axioms P13.MCFG.Record.Clip.cell_moved
+#print axioms P13.MCFG.Record.gather_cells
+#print axioms P13.MCFG.Record.RunRow.gather
+#print axioms P13.MCFG.Record.gather_sections
+#print axioms P13.MCFG.Record.RunFrame.fill
+#print axioms P13.MCFG.Record.RunStage.gather
+#print axioms P13.MCFG.Record.RunStage.equal_record_equal_raw_length
