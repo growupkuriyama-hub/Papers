@@ -110,3 +110,11 @@ import P13
 #print axioms P13.MCFG.ATree.forget_annotated
 #print axioms P13.MCFG.ATree.exists_of_annotation
 #print axioms P13.MCFG.ATree.exists_of_runs
+#print axioms P13.MCFG.ATree.replace_weight_lt
+#print axioms P13.MCFG.ATree.replace_nodes_lt
+#print axioms P13.MCFG.ATree.replace_eval_eq
+#print axioms P13.MCFG.ATree.node_child_comparison
+#print axioms P13.MCFG.ATree.Route.find_subtree
+#print axioms P13.MCFG.ATree.Route.repeated_improves
+#print axioms P13.MCFG.ATree.Route.length_le_annotation_bound
+#print axioms P13.MCFG.ATree.exists_annotated_height_bound
