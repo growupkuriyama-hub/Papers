@@ -118,3 +118,12 @@ import P13
 #print axioms P13.MCFG.ATree.Route.repeated_improves
 #print axioms P13.MCFG.ATree.Route.length_le_annotation_bound
 #print axioms P13.MCFG.ATree.exists_annotated_height_bound
+#print axioms P13.MCFG.ShortPlan.exists_of_productive
+#print axioms P13.MCFG.Uses.local_weight_le
+#print axioms P13.MCFG.ShortPlan.τ_le_thickness
+#print axioms P13.MCFG.ShortPlan.debit_le_thickness
+#print axioms P13.MCFG.TreeFrame.plug_balance
+#print axioms P13.MCFG.TreeFrame.reset_saves
+#print axioms P13.MCFG.Savings.levels_card
+#print axioms P13.MCFG.Savings.length_le_count_mul
+#print axioms P13.MCFG.Savings.greatest_level
