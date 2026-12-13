@@ -67,6 +67,19 @@ inductive Overlay (G : Grammar A N) : N → Type (max u v)
   | node {X : N} (r : Shape A N G.fan X) (hr : r∈G.rules X)
       (kids : (i : Fin r.rank) → Overlay G (r.child i)) : Overlay G X
 
+/-- Paired original and reset frontier. A fixed overlay only stores
+the nonterminal; this witness retains the exact original subtree
+which it replaced, including all old component words. -/
+inductive Overlay.Aligned (G : Grammar A N) :
+    {X : N} → Tree G X → Overlay G X → Type (max u v)
+  | untouched {X : N} (t : Tree G X) : Aligned G t (.original t)
+  | replaced {X : N} (t : Tree G X) : Aligned G t (.fixed X)
+  | branch {X : N} {r : Shape A N G.fan X} {hr : r∈G.rules X}
+      {ks : (j : Fin r.rank) → Tree G (r.child j)}
+      {os : (j : Fin r.rank) → Overlay G (r.child j)}
+      (children : ∀ j, Aligned G (ks j) (os j)) :
+    Aligned G (Tree.node r hr ks) (Overlay.node r hr os)
+
 namespace Overlay
 
 variable {G : Grammar A N}
@@ -220,6 +233,23 @@ private theorem parent_mass_bound {X : N} (P : ShortPlan G) (r : Shape A N G.fan
       simp
     _ ≤ _ := by unfold ShortPlan.ruleWeight; rw [List.sum_ofFn]; omega
 
+private def aligned_parent {X : N} (P : ShortPlan G) (r : Shape A N G.fan X)
+    (hr : r∈G.rules X) (ks : (i : Fin r.rank) → Tree G (r.child i))
+    (done : Finset (Fin r.rank)) (i : Fin r.rank) {o : Overlay G (r.child i)}
+    (h : Overlay.Aligned G (ks i) o) :
+    Overlay.Aligned G (Tree.node r hr ks)
+      (Overlay.node r hr (Function.update (early P r ks done) i o)) := by
+  refine .branch fun j => ?_
+  by_cases hj : j=i
+  · subst j
+    rw [Function.update_self]
+    exact h
+  · rw [Function.update_of_ne hj]
+    unfold early
+    split
+    · exact .replaced _
+    · exact .untouched _
+
 /-- Exact debit schedule of the original tree: concatenate the
 children's schedules in index order, then debit the parent. -/
 def ShortPlan.debits (P : ShortPlan G) : {X : N} → Tree G X → List ℕ
@@ -232,18 +262,20 @@ private theorem process_children {X start : N} {T : ℕ} (P : ShortPlan G)
     (sub : ∀ i, ∃ os : List (Overlay G (r.child i)×ℕ),
       ResetWalk P (r.child i) (ks i) os (P.tree (r.child i)) ∧
       (∀ z∈os, z.1.mass P ≤ (ks i).height*T) ∧ os.length=(ks i).nodes ∧
-      os.map Prod.snd=P.debits (ks i))
+      os.map Prod.snd=P.debits (ks i) ∧
+      (∀ z∈os, Nonempty (Overlay.Aligned G (ks i) z.1)))
     (todo : List (Fin r.rank)) (done : Finset (Fin r.rank))
     (unique : todo.Nodup) (ready : ∀ i∈todo, i∉done) :
     ∃ trace : List (Overlay G X×ℕ),
       ResetWalk P X (partly P r hr ks done) trace (partly P r hr ks (done ∪ todo.toFinset)) ∧
       (∀ z∈trace, z.1.mass P ≤ (Tree.node r hr ks).height*T) ∧
       trace.length=(todo.map fun i => (ks i).nodes).sum ∧
-      trace.map Prod.snd=(todo.map fun i => P.debits (ks i)).flatten := by
+      trace.map Prod.snd=(todo.map fun i => P.debits (ks i)).flatten ∧
+      (∀ z∈trace, Nonempty (Overlay.Aligned G (Tree.node r hr ks) z.1)) := by
   classical
   induction todo generalizing done with
   | nil => simp only [List.toFinset_nil,Finset.union_empty,List.map_nil,List.sum_nil]
-           exact ⟨[],.nil _,by simp,rfl,rfl⟩
+           exact ⟨[],.nil _,by simp,rfl,rfl,by simp⟩
   | cons i todo ih =>
     have hReady : i∉done := ready i List.mem_cons_self
     have hu := List.nodup_cons.mp unique
@@ -251,8 +283,8 @@ private theorem process_children {X start : N} {T : ℕ} (P : ShortPlan G)
       have hne : j≠i := fun h => hu.1 (h ▸ hj)
       exact fun h => (ready j (List.mem_cons_of_mem _ hj))
         ((Finset.mem_insert.mp h).resolve_left hne)
-    obtain ⟨rest,hRest,hBoundRest,hLenRest,hDebitsRest⟩ := ih (insert i done) hu.2 htReady
-    obtain ⟨first,hFirst,hBoundFirst,hLenFirst,hDebitsFirst⟩ := sub i
+    obtain ⟨rest,hRest,hBoundRest,hLenRest,hDebitsRest,hAlignRest⟩ := ih (insert i done) hu.2 htReady
+    obtain ⟨first,hFirst,hBoundFirst,hLenFirst,hDebitsFirst,hAlignFirst⟩ := sub i
     let os := early P r ks done
     let E : TreeFrame G X (r.child i) :=
       .node r hr (fun j => (os j).material P) i (.hole _)
@@ -282,7 +314,7 @@ private theorem process_children {X start : N} {T : ℕ} (P : ShortPlan G)
       simp only [List.toFinset_cons,Finset.mem_union,Finset.mem_insert]
       tauto
     rw [hSet] at hRest
-    refine ⟨first.map (fun z => (liftChild z.1,z.2)) ++ rest,hf.append hRest,?_,?_,?_⟩
+    refine ⟨first.map (fun z => (liftChild z.1,z.2)) ++ rest,hf.append hRest,?_,?_,?_,?_⟩
     · intro z hz
       rcases List.mem_append.mp hz with hz | hz
       · obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hz
@@ -297,20 +329,27 @@ private theorem process_children {X start : N} {T : ℕ} (P : ShortPlan G)
     · rw [List.map_append,List.map_map,List.map_cons,List.flatten_cons]
       change first.map Prod.snd ++ rest.map Prod.snd = _
       rw [hDebitsFirst,hDebitsRest]
+    · intro z hz
+      rcases List.mem_append.mp hz with hz | hz
+      · obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hz
+        obtain ⟨h⟩ := hAlignFirst w hw
+        exact ⟨aligned_parent P r hr ks done i h⟩
+      · exact hAlignRest z hz
 
 /-- Visit all children in index order, then visit their parent.
 Each internal visit is instantiated as a reset inside a real
 ordinary tree context. The trace contains no fictitious step at
 a child boundary. -/
-theorem actual_postorder {X start : N} {T : ℕ} (P : ShortPlan G)
+theorem actual_postorder_aligned {X start : N} {T : ℕ} (P : ShortPlan G)
     (hT : ThicknessLE G start T) (t : Tree G X) :
     ∃ os : List (Overlay G X × ℕ), ResetWalk P X t os (P.tree X) ∧
       (∀ z∈os, z.1.mass P ≤ t.height*T) ∧ os.length=t.nodes ∧
-      os.map Prod.snd=P.debits t := by
+      os.map Prod.snd=P.debits t ∧
+      (∀ z∈os, Nonempty (Overlay.Aligned G t z.1)) := by
   classical
   induction t with
   | node r hr ks ih =>
-    obtain ⟨os,hWalk,hFront,hCnt,hDebits⟩ :=
+    obtain ⟨os,hWalk,hFront,hCnt,hDebits,hAlign⟩ :=
       process_children P hT r hr ks ih (List.finRange r.rank) ∅
         (List.nodup_finRange _) (by simp)
     have hs : partly P r hr ks ∅=Tree.node r hr ks := by
@@ -324,7 +363,7 @@ theorem actual_postorder {X start : N} {T : ℕ} (P : ShortPlan G)
       .atNode (.hole _) r hr
     have hEnd : ResetWalk P _ (P.resetChildren r hr)
         [(Overlay.fixed _,P.debit r)] (P.tree _) := .cons rootStep (.nil _)
-    refine ⟨os++_,hWalk.append hEnd,?_,?_,?_⟩
+    refine ⟨os++_,hWalk.append hEnd,?_,?_,?_,?_⟩
     · intro z hz
       rcases List.mem_append.mp hz with hz | hz
       · exact hFront z hz
@@ -335,6 +374,20 @@ theorem actual_postorder {X start : N} {T : ℕ} (P : ShortPlan G)
       rw [List.ofFn_eq_map,Nat.add_comm]
     · simp only [List.map_append,List.map_cons,List.map_nil,hDebits,ShortPlan.debits]
       rw [List.ofFn_eq_map]
+
+    · intro z hz
+      rcases List.mem_append.mp hz with hz | hz
+      · exact hAlign z hz
+      · rw [List.mem_singleton.mp hz]
+        exact ⟨.replaced _⟩
+
+theorem actual_postorder {X start : N} {T : ℕ} (P : ShortPlan G)
+    (hT : ThicknessLE G start T) (t : Tree G X) :
+    ∃ os : List (Overlay G X × ℕ), ResetWalk P X t os (P.tree X) ∧
+      (∀ z∈os, z.1.mass P ≤ t.height*T) ∧ os.length=t.nodes ∧
+      os.map Prod.snd=P.debits t := by
+  obtain ⟨os,hw,hb,hl,hd,_⟩ := actual_postorder_aligned P hT t
+  exact ⟨os,hw,hb,hl,hd⟩
 
 theorem ResetWalk.level_attained {P : ShortPlan G} {X : N} {a b : Tree G X}
     {ps : List (Overlay G X×ℕ)} (h : ResetWalk P X a ps b) (base x : ℕ) :
