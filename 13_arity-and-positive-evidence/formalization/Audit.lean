@@ -724,3 +724,14 @@ import P13
 #print axioms P13.MCFG.TupleLearning.NativeLearner.uncapped_reduced_sound
 #print axioms P13.MCFG.TupleLearning.NativeLearner.replay_test
 #print axioms P13.MCFG.TupleLearning.NativeLearner.replay_start
+#print axioms P13.MCFG.TupleLearning.NativeLearner.castRule_eval
+#print axioms P13.MCFG.TupleLearning.NativeLearner.targetOperation_eval
+#print axioms P13.MCFG.TupleLearning.NativeLearner.realized_card
+#print axioms P13.MCFG.TupleLearning.NativeLearner.realized_total_card
+#print axioms P13.MCFG.TupleLearning.NativeLearner.targetNames_exists
+#print axioms P13.MCFG.TupleLearning.NativeLearner.shortName_equiv
+#print axioms P13.MCFG.TupleLearning.NativeLearner.target_rule_witness
+#print axioms P13.MCFG.TupleLearning.NativeLearner.replay_whole_tree
+#print axioms P13.MCFG.TupleLearning.NativeLearner.sentenceName_mem
+#print axioms P13.MCFG.TupleLearning.NativeLearner.replay_target_language
+#print axioms P13.MCFG.TupleLearning.NativeLearner.ordinary_target_inclusion
