@@ -1,4 +1,4 @@
-import P13.CollectShape
+import P13.CollectSharpRegular
 
 open P13 P11.FixedTyping
 
@@ -24,3 +24,8 @@ example (w : Word Bool) : BoundedShape 5 97 (Collect.normalize blind w) := by
   change BoundedShape (blockLength Bool Unit)
     (3*Fintype.card Bool^blockLength Bool Unit+1) (Collect.normalize blind w)
   exact Collect.normalize_shape blind w
+
+example (w : Word Bool) : Collect.OnePowerShape 5 32 (Collect.normalize blind w) := by
+  change Collect.OnePowerShape (blockLength Bool Unit)
+    (Fintype.card Bool^blockLength Bool Unit) (Collect.normalize blind w)
+  exact Collect.normalize_one_power blind w
