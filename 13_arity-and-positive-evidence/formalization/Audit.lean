@@ -288,3 +288,6 @@ import P13
 #print axioms P13.Crossing.split_by_neighbors
 #print axioms P13.Crossing.cut_from_bounds
 #print axioms P13.Crossing.Cut.graft
+#print axioms P13.Crossing.layout_word
+#print axioms P13.Crossing.crossed_has_cut
+#print axioms P13.Crossing.crossing_bound
