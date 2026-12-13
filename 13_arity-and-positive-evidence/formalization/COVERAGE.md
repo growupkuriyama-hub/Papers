@@ -57,7 +57,7 @@ hypotheses, conclusion and measures, with a named audit entry.
 | B.1 | `lem:sh-sliding`: Sliding-factor maps are morphisms | Open | No theorem at the current manuscript scope has been mapped. |
 | B.2 | `lem:sh-rees`: Sliding-factor coordinates | Open | No theorem at the current manuscript scope has been mapped. |
 | B.3 | `th:sh-lgchar`: Local-group criteria | Open | No theorem at the current manuscript scope has been mapped. |
-| C.1 | `prop:degree`: The diagonal estimate | Partial | The current proof has its exact typed-height bound, shared-context commutations from the actual guarded sites, minimum-ideal and collecting algebra, half-retention estimate, semantic edits and the final numerical estimate. Constructing and comparing the retained batches and applying exchange remain. The older degree-30 result is not the current degree-8 claim. |
+| C.1 | `prop:degree`: The diagonal estimate | Partial | The current proof has its exact typed-height bound, shared-context commutations from the actual guarded sites, minimum-ideal and collecting algebra, half-retention estimate, semantic edits and the final numerical estimate. The actual source group, least gap, complete buffered batches, literal guarded replay, virtual display and individual exchange hypotheses (b) and (c) are now available. Selecting the final subgroups, choosing the actual collected minimum-ideal word, and applying exchange end to end remain. The older degree-30 result is not the current degree-8 claim. |
 
 ## Numbered examples
 

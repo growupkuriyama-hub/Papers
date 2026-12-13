@@ -73,3 +73,8 @@ import P13.DiagonalCollect
 import P13.DiagonalTypedHeight
 import P13.DiagonalShortBatches
 import P13.DiagonalCount
+import P13.DiagonalBatchSelection
+import P13.DiagonalBatchLength
+import P13.DiagonalBatchContext
+import P13.VirtualBatchPlan
+import P13.DiagonalMinGap
