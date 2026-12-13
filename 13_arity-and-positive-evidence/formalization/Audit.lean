@@ -360,3 +360,12 @@ import P13
 #print axioms P13.OneHole.WindowChange.exists_min_rank
 #print axioms P13.OneHole.GuardedFrame.short_context_before_guarded
 #print axioms P13.OneHole.exchange_ac
+#print axioms P13.OneHole.DisplayPlan.segment
+#print axioms P13.OneHole.DisplayPlan.subgaps_take_drop
+#print axioms P13.OneHole.DisplayPlan.prefix_change
+#print axioms P13.OneHole.ParseChange.factor_mem_in_context
+#print axioms P13.OneHole.display_witness_from_plan
+#print axioms P13.OneHole.displayed_len_bound
+#print axioms P13.OneHole.plan_of_guarded_group
+#print axioms P13.OneHole.ranked_guarded_display
+#print axioms P13.OneHole.guarded_group_bound
