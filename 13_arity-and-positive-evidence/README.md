@@ -2,7 +2,7 @@
 
 Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 13 December 2026
 
-[English manuscript, 30 pp.](main.pdf) · [English source](main.tex) · [日本語版、28ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
+[English manuscript, 30 pp.](main.pdf) · [English source](main.tex) · [日本語版、29ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
 
 ## What changes at the second hole
 
@@ -16,7 +16,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 | --- | --- |
 | One hole, CFG | Exact commutative-fibre criterion. Degree 23 in the sum of CFG size, ordinary nonterminal thickness and two on the polynomial side. Fixed-alphabet exponential lower bound otherwise. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
-| No rank bound in the tuple case | A computable operator with polynomial sample cost. Its expansion can take exponential time. |
+| No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
 | One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(\lVert G\rVert^2\max\{1,\tau_G\})$. Every typing: a factor $\lVert G\rVert T_G/23$ is necessary. Binary semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
 | Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
 
@@ -35,6 +35,8 @@ python3 checks/multi.py > /tmp/paper13-multi.txt
 diff -u checks/multi.txt /tmp/paper13-multi.txt
 python3 checks/period.py > /tmp/paper13-period.txt
 diff -u checks/period.txt /tmp/paper13-period.txt
+python3 checks/learning.py > /tmp/paper13-learning.txt
+diff -u checks/learning.txt /tmp/paper13-learning.txt
 ```
 
 The Japanese audit records the additional replay of the original two-hole checks. The tests complement the proofs and cover selected finite instances only.
