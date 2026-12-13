@@ -1,0 +1,11 @@
+# Open mathematical problems (B)
+
+1. **Crossing conjecture.** Under precisely Lemma 5.1's hypotheses, is M<=C N(Λ+1) for an absolute C? Existing proof has two independent cut offsets. A6 gives fixed-N M=Ω(Λ), and a collision of a one-sided record, not a quadratic lower bound. In the restricted case of fixed nonterminal yield length and equal piece lengths a single offset suffices. Seek a different record or a construction with M/ (NΛ) unbounded. If linear crossing holds, A3 gives U=O_s(N² B(B+H0+Nτ))=O_s(N⁴τ²); evidence O_s(g⁵T²), or O_s(Γ⁹). These are conditional only.
+
+2. **General one-stage period.** For arbitrary fixed s and independent regular t,C satisfying F_C, can the J-depth descent in A5/A7 be replaced by a single threshold of fixed degree independent of |S|? A5 supplies a direct algebraic cancellation lemma once J-minimal values are frequent. A7 reduces the site-count factor by using accepting-run annotations. In a local group B=1 suffices, but arbitrary s can have strict J-descents. P(J) is monotone, not a morphism, as the explicit C2 example shows. Need a parse-compatible bounded-size algebra or a combinatorial argument producing enough sites with globally J-minimal values, without recursive threshold inflation.
+
+3. **Multi-hole normal form.** Can K=|Σ|^(3+|Σ||S|²) keys be replaced by poly(|Σ|,|S|) while retaining length, s-type, equivalence in every S_2(s) language and effective polynomial-time normalization for fixed s? A4 lowers exponent count from 3K+1 to K, not the exponential dependence of K. C3 disproves sufficiency of colored letter counts alone. A successful approach must retain a bounded exceptional skeleton or stronger invariant.
+
+4. **Quantitative structure / Appendix B.4.** The LG=Grp*D delay result alone has not been shown to imply the manuscript's explicit k=|S| and maximal subgroup. Keep B.4 unless an exact original theorem provides both. No new simplification of Appendix A's sharp lower bound or precise local-group estimate has been shown.
+
+5. **Independent verification.** Review A3/A5/A7 at the level of original tree intervals, particularly padding, comparison with A^d z, J-minimality in P(J), and typed/automaton antichain. Test English/Japanese consistency, then implement only verified replacements on a separate branch. Full manuscript build and Lean verification not performed in this session.
