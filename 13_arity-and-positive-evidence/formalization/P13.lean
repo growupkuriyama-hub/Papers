@@ -46,3 +46,6 @@ import P13.OneHolePowers
 import P13.CrossingCut
 import P13.CrossingAlignment
 import P13.CrossingFamily
+import P13.ExchangeTriples
+import P13.ExchangeIncidence
+import P13.ExchangeCrossing
