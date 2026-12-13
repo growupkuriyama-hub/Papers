@@ -276,3 +276,11 @@ import P13
 #print axioms P13.Completion.shortest_parse_height
 #print axioms P13.Completion.shortest_multi_completion_bound
 #print axioms P13.Completion.exists_multi_completion_bound
+#print axioms P13.ImageReturn.anchored_append_return
+#print axioms P13.ImageReturn.returns_at_constant_image
+#print axioms P13.ImageReturn.minimal_image_le
+#print axioms P13.ImageReturn.returns_in_minimal_ideal
+#print axioms P13.OneHole.belowPeriod_iff
+#print axioms P13.OneHole.distinct_powers_of_le_period
+#print axioms P13.Crossing.four_mark_cut
+#print axioms P13.Crossing.bound_from_crossing_records
