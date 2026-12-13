@@ -30,7 +30,9 @@ theorem select_padded_sites [Fintype N] [DecidableEq N]
     ∃ ys : List (WideFork p (b*(B+2))),
       (∀ w∈ys, K*b≤w.lotLo pre.length b ∧ w.lotLo pre.length b < w.start-pre.length ∧
         w.stop-pre.length < w.lotHi pre.length b ∧ w.lotHi pre.length b≤(K+U)*b ∧
-        w.lotLo pre.length b % b = 0 ∧ w.lotHi pre.length b % b = 0) ∧
+        w.lotLo pre.length b % b = 0 ∧ w.lotHi pre.length b % b = 0 ∧
+        pre.length≤w.start ∧ 2*b≤w.start-pre.length ∧
+        w.stop-pre.length+2*b≤R*b) ∧
       (∀ u∈ys, ∀ v∈ys, u.label=v.label ∧ u.width=v.width ∧
         (u.start-pre.length)%b=(v.start-pre.length)%b ∧
         u.lotHi pre.length b-u.lotLo pre.length b=v.lotHi pre.length b-v.lotLo pre.length b) ∧
@@ -73,7 +75,8 @@ theorem select_padded_sites [Fintype N] [DecidableEq N]
     have hM := hMargin w hw
     obtain ⟨h1,h2,h3,h4⟩ := site_inside_padded_window hb
       (Nat.sub_le_sub_right (Nat.le_add_right _ _) _) hM.1 hM.2
-    exact ⟨h1,h2,h3,h4,siteLo_aligned hb,siteHi_aligned hb⟩
+    exact ⟨h1,h2,h3,h4,siteLo_aligned hb,siteHi_aligned hb,hStart.trans (hInside w hw).1,
+      hh w hw,hM.2.trans (Nat.mul_le_mul_right _ hFit)⟩
   · intro u hu v hv
     obtain ⟨hl,hw,hs,_⟩ := hEq u hu v hv
     refine ⟨hl,hw,hs,?_⟩

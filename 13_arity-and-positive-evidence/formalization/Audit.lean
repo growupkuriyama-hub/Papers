@@ -329,3 +329,13 @@ import P13
 #print axioms P13.OneHole.select_padded_sites
 #print axioms P13.OneHole.paddedReplacement_eq
 #print axioms P13.OneHole.replay_padded_group
+#print axioms P13.OneHole.GuardedFrame.left_copy
+#print axioms P13.OneHole.GuardedFrame.right_copy
+#print axioms P13.OneHole.GuardedFrame.single_spelling
+#print axioms P13.OneHole.WideFork.guarded
+#print axioms P13.OneHole.select_guarded_frames
+#print axioms P13.OneHole.imageRank_mem
+#print axioms P13.OneHole.stop_at_image_count
+#print axioms P13.OneHole.local_period_of_strict_descent
+#print axioms P13.OneHole.descentMultiplier_positive
+#print axioms P13.OneHole.level_budget_contradiction
