@@ -45,21 +45,12 @@ without letters. This is the identity. We would therefore obtain
 the same \(W\) with fewer nodes, also impossible.
 \end{proof}
 
-\subsection{Two or more holes. Counting the changes of a cut}
-Suppose \(a\ge2\). Use \(b,c,Q_\theta\) from Theorem~\ref{th:test}
-for \(\theta\), and put \(D=c\lambda\).
-Each block has length at most \(D\) and may vary among powers.
+\subsection{Two or more holes. How many lengths can one subtree realize?}
 
-Mark all literals and remainders. In a power with \(n\le5\) mark
-everything. In each remaining power, called a \emph{run}, mark the
-first four copies of \(A\) and the last copy. Reserve the first copy
-as the position to which we will move further copies.
-There are at most
-\[
- M_{\mathrm{mk}}=m(1+6bD)
-\]
-marked letters. Every unmarked interval lies in a single run.
-The marks are positions, independent of the parse.
+Suppose \(a\ge2\). Use \(b,c,Q_\theta\) from Theorem~\ref{th:test}
+for \(\theta\), and put \(D=c\lambda\). Each block \(A\) has length
+at most \(D\). We will use the same two cuts as in \eqref{move},
+now with a whole block as the gap.
 
 \begin{lemma}[Moving powers, cf.\ \cite{Comp}]\label{lem:move}
 If \(\theta(A)\) is idempotent and \(A^4\) occurs in a word of \(L\),
@@ -71,144 +62,130 @@ then in every surrounding context
 preserves membership.
 \end{lemma}
 \begin{proof}
-The pairs \((A,A^2)\) and \((A^2,A)\) have identical types and
-a common accepting context with gap \(A\) in the given occurrence
-of \(A^4\). Apply \(\Sub_2(\theta)\).
+Cut \(A^4\) as \(A\mid A\mid A^2\) and \(A^2\mid A\mid A\).
+The outside pairs have equal types and share the middle gap,
+so \(\Sub_2(\theta)\) applies.
 \end{proof}
-Call a node marked if its yield contains a marked position of \(W\).
-There are at most \(M_{\mathrm{mk}}H\) marked nodes, since every output letter
-is written at one node. The root is marked for a positive filling.
-Writing \(r_G\) for the actual maximum rank, there are at most
-\(r_G M_{\mathrm{mk}}H\) maximal unmarked subtrees. Each component of such a subtree
-is a contiguous interval inside one run. A subtree can meet several
-runs, and several of its components can lie in the same run.
 
-\subsection{A traversal and its records}
-
-Fix one maximal unmarked subtree \(\eta\) with \(d\le f\)
-components. Enumerate its leaves in depth-first order for any fixed
-child order. After the first \(j\) leaves, let \(I_j\) consist of the
-maximal subtrees of \(\eta\) all of whose leaves have been visited.
-Take \(I_0=\varnothing\). At the end \(I_j=\{\eta\}\).
-For each \(j\) independently, in the original tree replace the
-subtrees in \(I_j\) by ordinary shortest yields from their own
-nonterminals. Thus the resulting word \(W_j\) is in \(L\). It may
-fail the pattern. No claim about its types is needed.
-
-Let \(U_j\) be the set of original terminal positions covered by
-\(I_j\). These sets increase by inclusion, start empty and end with
-all positions of \(\eta\). We have
-\begin{equation}\label{eq:frontier}
- |I_j|\le J:=1+r_G H,\qquad
- |U_{j+1}\setminus U_j|\le HT.
-\end{equation}
-Before the last step each completed maximal subtree is a previous
-sibling on the path to the next leaf. Any newly covered position is
-written at a node completed at that step, hence on the path of the
-newly visited leaf. This proves both bounds, including explicit
-terminals on internal rules.
-
-In component \(i\) of \(\eta\), the changed interval consists of
-inserted pieces interspersed with surviving stretches of the original
-periodic word. The total number of inserted pieces over the components
-is at most \(fJ\), their total length at most \(JT\).
-In each surviving stretch take all complete original copies of its
-block \(A\) between the two end fragments. If there are any, keep
-one and move the rest to the reserved first copy of the same run
-by Lemma~\ref{lem:move}. The other three marked initial copies
-supply a positive gap throughout. Retain both end fragments, or
-the whole stretch if it has no complete copy. Each remaining stretch
-has length at most \(3D\).
-
-Denote by \(R_{ji}\) the resulting residue at component \(i\),
-excluding the material moved to the marked prefix. The residue is
-positive because inserted pieces are positive and a nonempty stretch
-keeps at least one letter. Its length is at most
+Mark the literals and remainders in \(W\), and in each power
+\(A^n\) mark the first four and the last copy, or everything if
+\(n\le5\). Call powers with \(n>5\) runs. The first copy of each
+run will receive further copies. There are at most
 \[
- P=JT+3D(fJ+f).
+ M_{\mathrm{mk}}=m(1+6bD)
 \]
-Write \(V_i\) for the original positions of that component and \(p_{ji}\)
-for the total length of the pieces inserted there. Keep the record
+marked letters. At most \(M_{\mathrm{mk}}H\) nodes contain a mark
+in their yields, including the root. Thus at most
+\(r_G M_{\mathrm{mk}}H\) maximal unmarked subtrees hang from
+these nodes, where \(r_G\) is the actual maximum rank.
+
+Fix such a subtree \(\eta\) of total yield length \(n\).
+Each of its \(d\le f\) components lies inside one run.
+List the distinct runs it meets in order, with blocks
+\(A_1,\ldots,A_h\), where \(1\le h\le d\). Several components may
+lie in the same run.
+
+\paragraph{A single path.}
+Replace up to \(J=1+r_G H\) pairwise incomparable subtrees in
+\(\eta\) by ordinary shortest yields of their root nonterminals.
+Allow \(\eta\) itself and the empty selection. The whole word
+remains in \(L\), though it may fail the tests. Call the decrease
+in length the saving. Savings add because every component is
+used once. For each integer \(0\le k<n\) some selection
+has saving \(\Delta_k\) with
+\begin{equation}\label{eq:frontier}
+ 0\le k-\Delta_k<T .
+\end{equation}
+
+Indeed start at \(\eta\) with budget \(k\). If the whole subtree
+saves at most the budget, take it and stop. Otherwise take children in
+order, deducting their savings, until the first that does not
+fit. Descend into that child with the remaining budget, ignoring
+later siblings. Repeat until all children fit. We take only
+siblings along one path, within the limit \(J\).
+
+To check the error, write \(\ell(v)\) for the original length
+at a node and \(\tau(v)\) for its ordinary minimum. The saving
+\(\Delta(v)=\ell(v)-\tau(v)\) satisfies
 \[
- \mathcal R_j=
- \bigl(\nf_\theta(R_{ji}),p_{ji}\bigr)_{i=1}^d .
+ 0\le \Delta(v)-\sum_{u\prec v}\Delta(u)
+ =t_v+\sum_{u\prec v}\tau(u)-\tau(v)\le T ,
+\]
+where \(u\prec v\) denotes a child of \(v\) and \(t_v\) counts the letters of the rule. Indeed using
+shortest children realizes the rule at cost at most \(T\), by
+a short successful use of it. At the last node in the descent the incoming
+budget is less than \(\Delta(v)\), so after taking all children less
+than \(T\) remains. This includes a leaf. If we took \(\eta\)
+itself, the remainder is less than \(\tau(\eta)\le T\).
+
+\paragraph{Collecting the surviving copies.}
+For any allowed selection, the changed components of \(\eta\)
+contain at most \(fJ\) inserted pieces of total length at most
+\(JT\). Between and around them are at most \(fJ+d\) stretches of
+the original runs. In each stretch keep the end fragments and
+one full original copy if present. Move all other full copies
+to the first copy of their run by Lemma~\ref{lem:move}. The next
+three marked copies ensure a positive gap. We may use the
+lemma throughout since the original \(W\) contains \(A^4\). Each stretch now has
+length at most \(3D\), including when it had no full copy.
+This count uses only the number of pieces, regardless of how
+different subtrees interleave.
+
+Let \(R_i\) be what remains in component \(i\). It is positive
+since each inserted piece and each nonempty stretch stays positive,
+and has length at most \(P=JT+3D(fJ+f)\). Apply Theorem~\ref{th:test}
+to each residue and keep only
+\[
+ \mathcal R=(\nf_\theta(R_1),\ldots,\nf_\theta(R_d)).
  \tag{R}\label{record}
 \]
-There are at most \(C_{\mathrm{rec}}=((JT+1)Q_\theta(P))^f\) records.
-Normalizing the residues preserves acceptance by Theorem~\ref{th:test}.
-For instance, leaving \(A^3,x,A^4,y,A^2\) in one component
-before the moves gives residue \(AxAyA\) and moves six copies.
-The inserted length \(|x|+|y|\) is recorded even if the same
-normalized residue could result from different insertions.
-Every part of the resulting word outside those residues and the
-reserved powers is independent of \(j\).
-In detail, the cut changes only positions of \(\eta\), which is
-unmarked, so outside the components of \(\eta\) the word \(W_j\)
-agrees with \(W\). Each component of \(\eta\) lies inside one run.
-It is replaced by its residue, and the copies moved out of it are
-added at the reserved first copy of that run. Hence the word after
-the moves and the normalization is determined by the residues
-\(\nf_\theta(R_{ji})\), placed at the positions of the components of
-\(\eta\), together with the numbers of copies at the reserved positions.
+There are at most \(C_{\mathrm{rec}}=Q_\theta(P)^f\) such tuples.
 
-\begin{lemma}[A repeated record forces equal coverage]\label{lem:equal}
-If \(j<k\) and \(\mathcal R_j=\mathcal R_k\), then \(U_j=U_k\).
+\begin{lemma}[The residues determine the saving]\label{lem:equal}
+Any two selections giving the same \(\mathcal R\) save the same
+total length.
 \end{lemma}
 \begin{proof}
-For component \(i\), the number of letters moved at cut \(j\) is
+In the resulting accepted word remove the first copy of each
+of the \(h\) runs together with all copies moved to it. The
+remaining context is determined by \(\mathcal R\). Indeed outside
+the removed powers and the \(d\) recorded words everything is
+unchanged, and the marked copies keep the gaps positive.
+Thus two selections with this record give two fillings
 \[
- |V_i|-|U_j\cap V_i|+p_{ji}-|R_{ji}|.
+ \uu u=(A_l^{1+p_l})_{l=1}^h,\qquad
+ \uu v=(A_l^{1+q_l})_{l=1}^h
 \]
-Equality of records fixes both \(p_{ji}\) and \(|R_{ji}|\) because
-normalization preserves length. The excess moved at \(j\) over
-\(k\) is exactly \(|(U_k\setminus U_j)\cap V_i|\).
-It is nonnegative, and a multiple of the block length in that run.
+of the same context. They have equal types by idempotence and
+therefore equal distributions by \(\Sub_h(\theta)\).
 
-Suppose \(U_k\ne U_j\). Group these differences by run, taking
-only positive totals. There are \(h\) active runs with
-\(1\le h\le d\le f\). In their left-to-right order let the totals
-be \(\delta_l|A_l|\) for \(1\le l\le h\). If \(a_l\) copies
-were moved to the reserved position of run \(l\) at cut \(k\),
-then \(a_l+\delta_l\) were moved there at cut \(j\).
-In the two normalized accepted words put all common material,
-including \(a_l\) copies at that position, into the context.
-The comparison tuples are
-\[
- \uu u=(A_l^{1+\delta_l})_{l=1}^h,\qquad
- \uu v=(A_l)_{l=1}^h.
-\]
-They have the same \(\theta\)-types by idempotence and a common accepting
-context. Its gaps are positive by the marked copies. Hence
-\(\D_L(\uu u)=\D_L(\uu v)\) by \(\Sub_h(\theta)\).
+If the savings differ, so do the total lengths of the fillings,
+since moving and reducing preserve length. Say \(|\uu u|>|\uu v|\).
+Expose \(\uu u\) at the beginnings of these runs in the original
+\(W\). It fits because all \(p_l\) copies came from unmarked
+positions in that very run. At least four copies remain in each run, so the gaps are positive. Substitute
+\(\uu v\). The sentence stays in \(L\) and each slot retains its
+type, yet the sentence is shorter. This contradicts minimality.
+The direction is decided by total length alone. For example,
+with equal block lengths, replacing \((A^4,B)\) by \((A,B^2)\)
+shortens the sentence even though the second power grows.
 
-Return to \(W\), before any subtree replacements. Run \(l\)
-contains enough copies to expose \(A_l^{1+\delta_l}\) at its
-beginning, since the difference counts only unmarked positions
-of this run. At least four full copies are left after this factor. Thus the new
-context again has positive gaps. We use the length of the run here,
-with no requirement that the exposed copies be at their old positions.
-Substituting \(\uu v\) now gives a shorter word in \(L\).
-Each deletion is inside a slot and preserves its \(\theta\)-type.
-Thus this word still fits the pattern, a contradiction.
+In particular, if one selection covers a subset of the original
+positions covered by the other and their total inserted lengths
+agree, equal records force equal coverage. Indeed the saving is
+the covered length minus the inserted length.
 \end{proof}
 
 \begin{proof}[Conclusion for \(a\ge2\)]
-By Lemma~\ref{lem:equal} the distinct covered sets number at most
-\(C_{\mathrm{rec}}\). Each strict increase adds at most \(HT\) letters by
-\eqref{eq:frontier}. Thus \(\eta\) has total yield length at most
-\(C_{\mathrm{rec}}HT\). Counting the terminals written at marked nodes and then
-the maximal unmarked subtrees gives the explicit bound
+Each saving accounts for at most \(T\) integers \(k\) by
+\eqref{eq:frontier}. Lemma~\ref{lem:equal} therefore gives
+\(n\le T C_{\mathrm{rec}}\). Counting the letters written at
+marked nodes and the yields of the maximal unmarked subtrees gives
 \[
- |W|\ \le\ M_{\mathrm{mk}}H T+r_G M_{\mathrm{mk}}H\,C_{\mathrm{rec}}HT. \tag{B}\label{bound}
+ |W|\le M_{\mathrm{mk}}H T(1+r_G C_{\mathrm{rec}}). \tag{B}\label{bound}
 \]
-All quantities here are polynomial in \(g,T,m\) with \(r_G\le g\).
-The proof made no restriction on how components of different
-completed subtrees interleave.
+This is polynomial in \(g,T,m\), since \(r_G\le g\).
+Only \(d\le f\) words enter the record, however many slots are
+requested. Two holes suffice to move the copies. The comparison
+of the collected powers uses \(h\le f\) holes.
 \end{proof}
-
-Notice that the potentially unbounded number of slots has disappeared
-from the exponent in the record count. Only the components of one
-subtree are recorded. Two holes suffice for the reduction and the
-movement of powers. The final comparison can need as many holes
-as there are active runs, which is why the theorem assumes all
-arities through \(f\).
