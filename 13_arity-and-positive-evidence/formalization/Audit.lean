@@ -135,3 +135,14 @@ import P13
 #print axioms P13.MCFG.postorder_savings
 #print axioms P13.MCFG.ATree.height_le_annotation_bound
 #print axioms P13.MCFG.Overlay.in_positive_language
+#print axioms P13.MCFG.Record.positivePower_type
+#print axioms P13.MCFG.Record.Layout.fill_mirrors
+#print axioms P13.MCFG.Record.normalResidue_mirror
+#print axioms P13.MCFG.Record.equal_records_equal_length
+#print axioms P13.MCFG.Record.equal_records_equal_savings
+#print axioms P13.MCFG.Record.equal_saved_length_equal_cover
+#print axioms P13.MCFG.Record.collect_copies
+#print axioms P13.MCFG.Record.head_has_margin
+#print axioms P13.MCFG.Record.gather_donors
+#print axioms P13.MCFG.Record.gather_preserves_length
+#print axioms P13.MCFG.Record.count_from_records
