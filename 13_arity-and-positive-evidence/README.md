@@ -33,6 +33,8 @@ python3 checks/replay.py > /tmp/paper13-replay.txt
 diff -u checks/replay.txt /tmp/paper13-replay.txt
 python3 checks/multi.py > /tmp/paper13-multi.txt
 diff -u checks/multi.txt /tmp/paper13-multi.txt
+python3 checks/period.py > /tmp/paper13-period.txt
+diff -u checks/period.txt /tmp/paper13-period.txt
 ```
 
 The Japanese audit records the additional replay of the original two-hole checks. The tests complement the proofs and cover selected finite instances only.

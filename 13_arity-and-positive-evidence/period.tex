@@ -6,11 +6,10 @@ For \(s(A)=e=e^2\), write \(\equiv\) for \(\equiv_{L,s}\) and put
 \[
  \rho_L(A)=\min\{d>0:A\equiv A^{1+d}\},\qquad \min\varnothing=\infty .
 \]
-The idea is to shorten gaps between many interchangeable sites.
-If this produces a new idempotent strictly below the old one,
-we descend. Otherwise we can encode distances in short words.
-If a subtree exchange changes just one of four words, the change
-in its distance bounds the period.
+The key is to split one interval at two different points. We
+shall write the two left parts first and then the two right
+parts, so the matching pairs cross. In a binary parse one
+part can then be exchanged without its partner.
 
 The following lemma does not assume \(\mathrm F_s\), minimality
 of the chosen derivation or any observation condition.
@@ -24,158 +23,136 @@ of height \(h\) in a successful tree, then
 for fixed \(s,A\).
 \end{lemma}
 \begin{proof}
-Measure aligned intervals inside \(A^R\) in copies of \(A\),
-and word lengths in letters. Put \(b=|A|\).
-If a context accepts both \(A^iz\) and \(A^jz\), \(1\le i<j\),
-move \(A^{i-1}\) and \(z\) into the context. Equal types and
-one-hole substitution give \(\rho_L(A)\le j-i\), hence \(R\le j-i\).
+Count aligned intervals in \(A^R\) in copies of \(A\), and word
+lengths in letters. Put \(b=|A|\). In any one accepting context
+there is at most one possible exponent among \(A,\ldots,A^R\).
+Indeed for \(i<j\) move \(A^{i-1}\) into the context. By equal
+types and one-hole substitution \(A\equiv A^{1+j-i}\), impossible
+since \(0<j-i<R\).
 
-\paragraph{Options in the original tree.}
-An interval of the given subtree is covered exactly by at most
-\(2h+1\) maximal whole subtrees. Except for the root each has a
-parent straddling one of two cuts, at most one such child per parent.
-Replacing the covering subtrees by ordinary shortest yields reduces
-the interval to at most \(H_0=(2h+1)\tau\) letters without increasing
-length. Disjoint intervals can be treated independently. Shorten
-both exteriors and use a simple dependency path to the given subtree
-root with shortest siblings. This provides a context of length
-at most \(2H_0+N\tau\) for any changes inside the interval.
+Inside an interval we may change disjoint whole subtrees to other
+derivations from their respective nonterminals, without increasing
+total length. All changes refer to the original parse and may
+include doing nothing. Disjoint intervals are independent.
+In particular any interval in the given subtree can be shortened
+to at most \(H_0=(2h+1)\tau\) letters. Its maximal whole subtrees
+cover it and number at most \(2h+1\), since apart from the root
+each has a parent crossing one of the two cuts, at most one
+such child per parent. Use shortest yields for this cover.
 
-An aligned nonempty interval admits an \emph{option} \(k\le e\)
-if replacing some disjoint whole subtrees inside it, each by an
-arbitrary derivation from the same nonterminal, gives it
-idempotent type \(k\) without increasing its length. All options
-refer to the original parse. No change gives option \(e\).
-Since only whole subtrees are replaced, the resulting word
-remains in \(L\).
-Let the height of an idempotent be the number of elements on a
-longest strictly descending chain starting at it.
-
-\paragraph{The induction.}
-Suppose every window of \(B\) copies in \(A^R\) contains an aligned
-interval admitting an option of height at most \(j\).
-Initially take \(B=1\) and \(j\) the height of \(e\). We show that
-any window of length \(L_0\) containing no option of height less than
-\(j\) satisfies
+\paragraph{One descent step.}
+Suppose in each aligned interval of \(B\) copies we have chosen
+a change to some idempotent type \(k\le e\), possibly different
+in different intervals. Put
 \begin{equation}\label{eq:descent}
- L_0=O_{s,A}\bigl(NP^4\bigr),\qquad
- P=N(h+1)(B+2)+H_0+N\tau .
+ F=(2h+1)(B+2),\qquad P=NF+H_0+N\tau,\qquad U=\lceil CNP^4\rceil .
 \end{equation}
-Taking the next \(B\) strictly above this bound gives the hypothesis
-with \(j-1\). In at most \(|\M|\) steps there can be no such window,
-since height zero is impossible. The composition is polynomial.
+For a sufficiently large constant \(C\) depending only on \(s,A\),
+every interval of \(3U\) copies can be changed to an idempotent
+strictly below one of the chosen types inside it.
+This suffices. Start at \(B=1\) with unchanged copies of type \(e\)
+and take \(3U\) as the next \(B\) each time. After \(|\M|\) steps
+such an interval cannot exist, since it would give that many strict
+decreases. This bounds \(R\) by a fixed composition of polynomials.
 
-\paragraph{Repeated sites.}
-Fix the window in \eqref{eq:descent}. Every prefix of \(U\ge C_0P\)
-copies has at least \(U/(C_0P)\) disjoint sites of a common span
-\(\ell\) copies, independently replaceable by one word \(\Psi\)
-of length at most \(b\ell\) and idempotent type \(k\le e\) of
-height \(j\). Here \(C_0\) is a sufficiently large fixed constant.
-Indeed divide the prefix into lots of \((2h+1)(B+2)\) copies,
-ignoring the remainder. In the cover of each lot choose a subtree
-of length at least \(b(B+2)\) and extend it out to the nearest
-aligned boundaries in the lot. Group by nonterminal and the
-number of letters added at each end. There are at most \(Nb^2\)
-groups. The largest has the required size by the choice of \(P\).
+\paragraph{Many places for the same word.}
+Fix an interval of \(3U\) copies. In its last \(U\) copies take
+successive lots of \(F\) copies, ignoring any remainder. By the
+cover bound each lot contains a whole subtree of length at least
+\(b(B+2)\). Choose one and extend its interval outwards to the
+nearest copy boundaries. Call this a site. Group sites by the
+nonterminal, subtree length and numbers of letters added on the
+left and right. There are at most \(N(bF)b^2=O_A(P)\) groups.
+Since \(F\le P\), one group has \(n=\Omega_A(U/P^2)\) sites.
 
-Within a group the added fragments agree and the spans are equal.
-Indeed, if the spans differed, replacing one subtree by the other
-would give two positive powers of \(A\) in the same accepting
-context. Both exponents are at most \(R\), so their positive
-difference would be less than \(R\), contradicting the opening test.
-Each chosen subtree contains \(B\) full copies. In one of them take an
-option of height at most \(j\), hence exactly \(j\) by the window
-hypothesis. The remaining whole copies preserve its type since
-\(ek=ke=k\).
-Reuse this modified subtree derivation at all sites in the group,
-with the common boundary fragments. This proves the assertion.
+Inside one such subtree take the chosen change on \(B\) complete
+copies. The resulting site has type \(k\), since the remaining
+copies act by \(ek=ke=k\). The same modified derivation works
+at every site in the group, with identical boundary fragments.
+We can thus put the same word \(z\) of type \(k\) and length at
+most \(bF\) at any of these sites independently.
 
-\paragraph{Four words suffice.}
-It remains to bound the length \(L_0\) of the window. Set
-\(U=\lfloor L_0/10\rfloor\). We may assume \(U/P\) exceeds any
-required constant depending only on \(s,A\), since otherwise
-\eqref{eq:descent} holds already. Use the sites in this prefix.
-We will represent many distances by short words, then show that
-a parse of just four such words reveals their distances from
-a small amount of information.
+\paragraph{Two halves with the same type.}
+Colour each forward edge between sites by the type of the
+intervening gap after shortening it by the cover bound. Use
+one extra colour for an empty gap. We need only a path of one
+colour. With \(q\) colours, more than \(l^q\) ordered points
+suffice for a path of \(l\) edges. Indeed record at each point
+the longest path ending there in each colour, counting edges.
+The edge between any two points forces an increase in its
+own coordinate, so the records are distinct. Without such a path
+there would be only \(l^q\) possible records.
 
-Let \(D\) be the least distance between starts. Extend every site
-to the right to width \(D\), using the replacement
-\(z=\Psi A^{D-\ell}\). This is possible since
-\(\ell\le D\le U/(n-1)\le 2C_0P\), where \(n\) is the number of
-sites. The extended sites stay disjoint within the window, and
-two are adjacent. For any start distance \(d>0\), changing just
-the left site or just the right gives factors of the same type
-\(k\) in the same context. At adjacent sites we can also change
-both. Hence
+Put \(m=|\M|!\) and \(r=(2m)^{|\M|+1}+1\). From any \(r\) sites
+take such a path of \(2m\) edges, of colour \(y\).
+Put \(z\) at the selected sites and shorten only the gaps between
+successive selected sites. From the first site through the middle
+site, and from the middle through the last, the two words each
+have length at most \((m+1)bF+mH_0\) and type
 \[
- zA^d\equiv A^dz,\qquad z^2\equiv A^Dz .
+ p=(kyk)^m,\qquad p^2=p\le k
 \]
+(take \(y=1\) for an empty gap). If \(p<k\), keep just the changes
+in the first half. Unchanged copies on either side preserve \(p\)
+since \(p\le e\). This gives the required descent.
 
-\paragraph{How many distances have short representatives?}
-We use the elementary finite Ramsey principle. For fixed \(q,m\),
-enough ordered points with pairs coloured in \(q\) colours give
-\(m\) points with all pairs alike. Repeatedly select the least
-point and retain a largest outgoing colour class of later points.
-Each step leaves at least \((n-1)/q\) of \(n\) points, so we can
-make \(qm\) selections with a point to spare. Take \(m\) selections
-with the same outgoing colour.
+If no descent is possible, every \(r\)-set
+contains a triple of sites giving two such short words of type
+\(k\). Some fixed outer pair works with \(M=\Omega_s(n)\)
+different middle sites. Indeed each triple belongs to
+\(\binom{n-3}{r-3}\) of the \(\binom nr\) sets, so at least
+\(\binom n3/\binom r3\) triples work, with at most \(\binom n2\)
+outer pairs. We take \(C\) large enough that \(n\ge r\).
 
-Let \(r\) suffice for three points and \(|\M|\) colours. Choose
-any \(r\) sites, insert \(z\) at each and shorten the intervening
-gaps. Colour a pair by the type of the changed factor from the
-start of the first through the end of the second. Colours multiply
-along triples since the doubly counted middle site has idempotent
-type \(k\). A monochromatic triangle gives \(p^2=p\le k\), the
-inequality following from the two end sites. The factor realizes
-an option in the window by disjoint changes of nonincreasing total
-length. Thus \(p=k\), since \(p<k\) would have height below \(j\).
-Keeping only changes within this pair gives a word of length at
-most \(r(bD+H_0)\) sharing a context with \(A^dz\), obtained by
-changing just the last site. The two words are equivalent.
-
-Choose one such representative \(w_d\equiv A^dz\) for each
-distance so obtained, and let \(Q\) count these distances. Start
-with all sites, repeatedly keeping one and discarding it and all
-sites at one of the \(Q\) distances from it. Each step removes
-at most \(1+2Q\) sites and fewer than \(r\) sites can be kept.
-Thus \(U/(C_0P)\le n\le(r-1)(1+2Q)\), so \(Q=\Omega(U/P)\).
-
-\paragraph{What the parse determines.}
-For every ordered choice of four distances, repetitions allowed,
-the two identities give
+\paragraph{Crossing two splits.}
+Measure distances between starts. Let \(D\) be the fixed outer
+distance and \(x_i\) the distance to middle site \(i\) from the
+left. For each \(i\) fix two short words as above, writing
+them as \(X_i z,Y_i z\). They overlap in the middle \(z\),
+and \(X_i,Y_i\) themselves both start with \(z\). Then
 \[
- w_{d_1}w_{d_2}w_{d_3}w_{d_4}\equiv A^{S+3D}z,\qquad
- S=d_1+d_2+d_3+d_4 .
+ X_i z\equiv A^{x_i}z,\qquad Y_i z\equiv A^{D-x_i}z .
 \]
-For each sum \(S\) fix a context of length \(O(P)\) accepting
-this product. Indeed, starting at the first site, take \(S+4D\)
-copies and change that site to \(z\). This fits since
-\(U+S+4D\le9U\le L_0\). Shorten both exteriors as above and
-commute \(z\) to the right. This context accepts no product of
-another sum, since two sums differ by at most \(4U<R\) and the
-opening period test applies.
+Indeed in each half, changing only its last site gives the right
+side in the same accepting context with the same type. Keep the
+exterior unchanged for this comparison.
 
-For each choice fix a parse and mark the first letter of each word.
-A minimal subtree containing at least two marks contains exactly
-two, say \(i,i+1\), by binarity. Word \(i\) lies wholly inside,
-and the opposite word \(i+2\) (cyclically) wholly outside.
-Indeed only the preceding word and word \(i+1\) can be cut.
-For example, marks 3 and 4 put word 3 inside and word 1 outside.
-
-Record \(S,i\), the root nonterminal of this subtree, the distances
-of words \(i-1,i+1\) (cyclically), and the two cut positions.
-Each cut takes \(O(P)\) choices, specified by the piece and
-offset in the sentence of six pieces including the two exteriors
-(use the boundary number at a junction). Equal records give
-identical exteriors and the same two recorded words. Swapping
-subtrees therefore changes only word \(i\), preserving acceptance.
-Its distance must stay the same by the sum test. The sum now
-determines the opposite distance too. The record is therefore injective, giving
+Thus any sequence of the pieces \(X_i,Y_i\) followed by \(z\)
+reduces from left to right. Each step leaves the initial \(z\)
+of the next piece in place. In particular
 \[
- Q^4\le O(U N Q^2 P^2),\qquad Q=\Omega(U/P).
+ X_i X_j Y_i Y_j z\equiv A^{2D}z \qquad (1\le i,j\le M).
 \]
-Cancelling gives \(U=O(NP^4)\). Since \(L_0<10(U+1)\), this proves \eqref{eq:descent}.
+One context accepts all these words. At the right outer site
+put \(z\) and retain \(2D\le2U\) preceding copies. Shorten the
+two exteriors in the given subtree and reach its root by a simple
+dependency path with shortest siblings, giving context length at
+most \(2H_0+N\tau\). Changing the index of just one of the
+four pieces now precludes acceptance. The exponent changes by a
+nonzero difference of two \(x_i\)'s and remains between \(1\)
+and \(3D\le3U\le R\). Acceptance would contradict the opening test
+with the final \(z\) included in the context.
+
+For each of the \(M^2\) pairs choose a parse and mark the first
+letters of the four pieces. A minimal subtree containing two or
+more marks contains exactly two by binarity. It contains the
+whole piece at the first of these marks and misses its partner
+two places away. For marks \(1,2\), \(2,3\), \(3,4\) the inside
+piece and its absent partner are respectively
+\((X_i,Y_i),(X_j,Y_j),(Y_i,X_i)\).
+
+Record which case, the \emph{other} index, the root nonterminal
+of this subtree and the numbers of letters it takes to the left
+and right of the inside piece. Those extra letters are fixed by
+the record, since they can only come from the other pair or the
+fixed surroundings. Each count has \(O_{s,A}(P)\) choices by the length bounds. Equal
+records allow exchange of the subtrees, changing only the inside
+piece. Its index must therefore agree too. Hence
+\[
+ M^2\le O_{s,A}(MNP^2),\qquad M=\Omega_{s,A}(U/P^2).
+\]
+This forces \(U=O_{s,A}(NP^4)\), impossible for sufficiently large
+\(C\). The descent step follows.
 \end{proof}
 \subsection{Finishing a slot and retaining the degree bound}
 
@@ -195,13 +172,13 @@ Given sufficiently many disjoint intervals, each independently
 strictly shortenable, put a cut just before each. Colour each
 pair of cuts by the original value of the intervening factor
 and its value after shortening all designated intervals in it.
-Put \(m=|\T|!\). By the finite Ramsey principle in
-Lemma~\ref{lem:period} take \(3m+1\) cuts with all pairs of one
-colour \((e,y)\). Joining two consecutive factors gives \(e^2=e\).
-
-Group the \(3m\) successive factors between the chosen cuts in
-threes and shorten only the middle one of each three. Every
-factor contains at least the designated interval at its left end.
+Put \(m=|\T|!\). By the path argument in Lemma~\ref{lem:period}
+choose cuts giving \(m(2m+1)\) consecutive factors all of the
+same colour \((x,y)\). Divide these factors into \(m\) groups
+of \(2m+1\). In each group shorten just the middle factor, which
+contains at least the designated interval at its left end.
+The \(m\) factors on either side have product \(e=x^m=e^2\),
+as does the original stretch of \(m(2m+1)\) factors.
 Thus we strictly shorten the whole stretch, changing its value
 from \(e\) to
 \[
@@ -247,7 +224,7 @@ At the given nonterminal minimize length at the specified type,
 then nodes. Every subtree is extremal in this sense. Height is
 at most \(N|\M|\) by contraction of repeated typed nonterminals.
 For each power considered in a transient yield we can go directly
-to height one in the proof of Lemma~\ref{lem:period}.
+to minimal idempotents in the proof of Lemma~\ref{lem:period}.
 
 Indeed let \(B\) cover a constant number of consecutive intervals
 of \(H_0+1\) copies each, enough for the observation in the proof of Lemma~\ref{lem:width}. The cover strictly shortens each interval. Hence in every
@@ -260,7 +237,9 @@ of one word~\cite{Lothaire1983}, so their idempotent images agree
 by taking a common multiple of the exponents. This contradicts
 \(k\ne e\). Thus \(k\) is minimal.
 
-One application of \eqref{eq:descent} at \(j=1\) suffices.
+Thus each such window can be changed to a minimal idempotent
+by leaving the surrounding copies unchanged. One descent step
+\eqref{eq:descent} is impossible, so \(R<3U\).
 Since \(h=O_s(N)\) and \(B=O_s(N\tau)\), the parameter \(P\)
 there is \(O_s(N^3\tau)\). Reduce each exponent to a positive residue at most \(R\), leaving it unchanged if already
 small. This preserves both distribution and type and bounds the length of the chosen
