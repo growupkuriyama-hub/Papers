@@ -188,3 +188,11 @@ import P13.CountedMCFGSize
 import P13.CompletionPolynomial
 
 import P13.IndependentCompletionClassification
+
+import P13.DiagonalHardPair
+
+import P13.MCFGSuccessfulRules
+
+import P13.MCFGTrimCounted
+
+import P13.DiagonalEvidenceNecessity
