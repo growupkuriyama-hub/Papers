@@ -184,3 +184,9 @@ import P13
 #print axioms P13.MCFG.TreeFrame.mem_root_tape
 #print axioms P13.MCFG.TreeFrame.render_tapeSpan
 #print axioms P13.MCFG.TreeFrame.root_spans
+#print axioms P13.MCFG.TreeFrame.AvoidsMark.before
+#print axioms P13.MCFG.TreeFrame.AvoidsMark.after
+#print axioms P13.MCFG.TreeFrame.safeCut_split
+#print axioms P13.MCFG.TreeFrame.cut_all
+#print axioms P13.MCFG.TreeFrame.cut_all_words
+#print axioms P13.MCFG.TreeFrame.cut_all_marked_words
