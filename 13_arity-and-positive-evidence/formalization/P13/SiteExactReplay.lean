@@ -112,7 +112,7 @@ variable {S : Type*} [Semigroup S]
 /-- Paper 13 Lemma 5.5 with the stronger counting inequality and
 exact literal simultaneous replay, including the empty selection. -/
 theorem sites_with_literal_replay [Fintype N] [DecidableEq N]
-    (p : Parse G X) (hX : X∈G.initial)
+    (p : Parse G X) {W : N} (outer : ParseContext G X W) (hW : W∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -132,7 +132,7 @@ theorem sites_with_literal_replay [Fintype N] [DecidableEq N]
         ∀ pick : ℕ→Bool, ∃ q : Parse G X,
           q.yield=renderEdits p.yield pick (gs.map fun g => (g.padding alt).raw.pad p.yield g.lo g.hi) 0 0 := by
   obtain ⟨Y,gs,hLoc,hEq,hDis,hSize,_⟩ :=
-    select_guarded_frames p hX a s hSub idem hR pre post hWord short K U B hFit hU hB
+    select_guarded_frames p outer hW a s hSub idem hR pre post hWord short K U B hFit hU hB
   refine ⟨Y,gs,hLoc,hEq,hDis,hSize,?_⟩
   intro alt
   by_cases h : gs=[]

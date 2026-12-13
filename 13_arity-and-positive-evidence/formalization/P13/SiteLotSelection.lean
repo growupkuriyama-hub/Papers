@@ -10,7 +10,7 @@ open P11.FixedTyping P11.FixedTyping.BinaryCFG P11.FixedTyping.LocalPeriod
 
 variable {A N S : Type*} {G : BinaryCFG N A} [Semigroup S]
 
-private theorem widths_at_matching_labels {X : N} (p : Parse G X) (hX : X∈G.initial)
+private theorem widths_at_matching_labels {X : N} (p : Parse G X) {W : N} (outer : ParseContext G X W) (hW : W∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -44,7 +44,7 @@ private theorem widths_at_matching_labels {X : N} (p : Parse G X) (hX : X∈G.in
       (hE : (i+u'.yield.length)%a.val.length=(j+v'.yield.length)%a.val.length) :
       u'.yield.length=v'.yield.length := by
     cases hh
-    exact cut_width_eq p hX a s hSub idem hR pre post hWord C D u' v' hc hd i j hoC hoD
+    exact cut_width_eq p outer hW a s hSub idem hR pre post hWord C D u' v' hc hd i j hoC hoD
       hi hj hStart hE
   exact injection u.ctx v.ctx u.focus v.focus u.original v.original hLabel hOffC hOffD hInsideC hInsideD hEnds
 
@@ -52,7 +52,7 @@ private theorem widths_at_matching_labels {X : N} (p : Parse G X) (hX : X∈G.in
 alternate entries gives a buffer of J letters and loses a factor
 at most two in the exact node count. -/
 theorem buffered_site_group [Fintype N] [DecidableEq N]
-    {X : N} (p : Parse G X) (hX : X∈G.initial)
+    {X : N} (p : Parse G X) {W : N} (outer : ParseContext G X W) (hW : W∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -92,7 +92,7 @@ theorem buffered_site_group [Fintype N] [DecidableEq N]
     have hlab := congrArg (fun x : N×Fin a.val.length×Fin a.val.length => x.1) hkey
     have hS := congrArg (fun x : N×Fin a.val.length×Fin a.val.length => x.2.1.val) hkey
     have hE := congrArg (fun x : N×Fin a.val.length×Fin a.val.length => x.2.2.val) hkey
-    exact ⟨hlab,widths_at_matching_labels p hX a s hSub idem hR pre post hWord u v hlab
+    exact ⟨hlab,widths_at_matching_labels p outer hW a s hSub idem hR pre post hWord u v hlab
       (hEach u hu) (hEach v hv) hS hE,hS,hE⟩
   have hOrdered : xs.Pairwise (fun x y => x.stop≤y.start) := by
     apply List.pairwise_iff_getElem.mpr
