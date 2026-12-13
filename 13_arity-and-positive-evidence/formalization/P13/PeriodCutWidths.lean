@@ -38,7 +38,7 @@ theorem cut_in_power {X Y : N} (C : ParseContext G Y X) (p : Parse G Y)
 
 variable {S : Type*} [Semigroup S]
 
-theorem cut_width_le {X Y : N} (p : Parse G X) (hX : X∈G.initial)
+theorem cut_width_le {X Y : N} (p : Parse G X) {W : N} (outer : ParseContext G X W) (hW : W∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -53,19 +53,21 @@ theorem cut_width_le {X Y : N} (p : Parse G X) (hX : X∈G.initial)
   obtain ⟨hL,_,hR'⟩ := cut_in_power C u pre post a.val.toList hwC hOffC hSpanC
   have hwD : (D.plug v).yield=pre++powerWord a.val.toList R++post := by rw [hD,hWord]
   obtain ⟨_,hV,_⟩ := cut_in_power D v pre post a.val.toList hwD hOffD hSpanD
-  have ho := p.mem_lang hX
+  have ho := outer.plug_mem_lang hW p
   rw [hWord,FreeMonoid.ofList_append,FreeMonoid.ofList_append,powerWord_ofList,FreeMonoid.ofList_toList] at ho
   have hv : 0<v.yield.length := List.length_pos_iff.mpr v.yield_ne_nil
-  apply width_le_of_period_graft s a hSub idem hR hv hSpanC hSpanD hPhase hEnds _ _ ho
-  have hg := C.plug_mem_lang hX v
-  rw [hL,hV,hR'] at hg
-  simpa only [FreeMonoid.ofList_append,mul_assoc] using hg
+  apply width_le_of_period_graft s a hSub idem hR hv hSpanC hSpanD hPhase hEnds
+    (FreeMonoid.ofList (outer.prefixWord++pre)) (FreeMonoid.ofList (post++outer.suffixWord))
+  · simpa only [FreeMonoid.ofList_append,mul_assoc] using ho
+  · have hg := outer.plug_mem_lang hW (C.plug v)
+    rw [C.plug_yield,hL,hV,hR'] at hg
+    simpa only [FreeMonoid.ofList_append,mul_assoc] using hg
 
 
 /-- Two occurrences of the same label and two boundary phases in
 the original power have the same width. The legal graft is used
 in both directions. -/
-theorem cut_width_eq {X Y : N} (p : Parse G X) (hX : X∈G.initial)
+theorem cut_width_eq {X Y : N} (p : Parse G X) {W : N} (outer : ParseContext G X W) (hW : W∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -77,9 +79,9 @@ theorem cut_width_eq {X Y : N} (p : Parse G X) (hX : X∈G.initial)
     (hEnds : (i+u.yield.length)%a.val.length=(j+v.yield.length)%a.val.length) :
     u.yield.length=v.yield.length :=
   le_antisymm
-    (cut_width_le p hX a s hSub idem hR pre post hWord C D u v hC hD i j
+    (cut_width_le p outer hW a s hSub idem hR pre post hWord C D u v hC hD i j
       hOffC hOffD hSpanC hSpanD hPhase hEnds)
-    (cut_width_le p hX a s hSub idem hR pre post hWord D C v u hD hC j i
+    (cut_width_le p outer hW a s hSub idem hR pre post hWord D C v u hD hC j i
       hOffD hOffC hSpanD hSpanC hPhase.symm hEnds.symm)
 
 end P13.OneHole

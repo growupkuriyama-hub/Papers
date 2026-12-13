@@ -61,3 +61,4 @@ import P13.SiteExactReplay
 import P13.WindowRank
 import P13.ExchangeAC
 import P13.GuardedGroupBound
+import P13.GuardedInnerWord

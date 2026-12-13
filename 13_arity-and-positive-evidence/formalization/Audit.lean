@@ -369,3 +369,10 @@ import P13
 #print axioms P13.OneHole.plan_of_guarded_group
 #print axioms P13.OneHole.ranked_guarded_display
 #print axioms P13.OneHole.guarded_group_bound
+#print axioms P13.OneHole.ParseContext.prefix_add_focus_le
+#print axioms P13.OneHole.ParseContext.inner_graft
+#print axioms P13.OneHole.ParseChange.restrict_to_context
+#print axioms P13.OneHole.ParseChange.local_alt
+#print axioms P13.OneHole.ParseContext.focus_height_le
+#print axioms P13.OneHole.GuardedFrame.inner_grid
+#print axioms P13.OneHole.GuardedFrame.short_word

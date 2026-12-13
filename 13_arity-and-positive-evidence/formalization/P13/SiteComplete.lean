@@ -10,7 +10,7 @@ open P11.FixedTyping P11.FixedTyping.BinaryCFG P11.FixedTyping.LocalPeriod
 variable {A N S : Type*} {G : BinaryCFG N A} [Semigroup S]
 
 theorem select_guarded_frames [Fintype N] [DecidableEq N]
-    {X : N} (p : Parse G X) (hX : X∈G.initial)
+    {X : N} (p : Parse G X) {W : N} (outer : ParseContext G X W) (hW : W∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -36,7 +36,7 @@ theorem select_guarded_frames [Fintype N] [DecidableEq N]
   let b := a.val.length
   have hb : 0<b := Nat.pos_of_ne_zero (FreeMonoid.length_eq_zero.not.mpr a.property)
   obtain ⟨ys,hMargin,hKey,hDisj,hCount⟩ :=
-    select_padded_sites p hX a s hSub idem hR pre post hWord short K U B hFit hU hB
+    select_padded_sites p outer hW a s hSub idem hR pre post hWord short K U B hFit hU hB
   have hLabels : ∃ Y, ∀ w∈ys, w.label=Y := by
     by_cases hn : ys=[]
     · refine ⟨X,?_⟩

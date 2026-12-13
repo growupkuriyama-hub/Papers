@@ -20,7 +20,7 @@ def WideFork.lotHi {X : N} {p : Parse G X} {J : ℕ} (base b : ℕ) (w : WideFor
 running the simultaneous-replacement operation. The product
 inequality is stronger than the displayed fractional bound. -/
 theorem select_padded_sites [Fintype N] [DecidableEq N]
-    {X : N} (p : Parse G X) (hX : X∈G.initial)
+    {X : N} (p : Parse G X) {W : N} (outer : ParseContext G X W) (hW : W∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -59,7 +59,7 @@ theorem select_padded_sites [Fintype N] [DecidableEq N]
     rw [Nat.add_sub_add_left,←Nat.sub_mul]
     congr 1
     omega
-  obtain ⟨ys,hInside,hEq,hPairs,hC⟩ := buffered_site_group p hX a s hSub idem hR pre post hWord
+  obtain ⟨ys,hInside,hEq,hPairs,hC⟩ := buffered_site_group p outer hW a s hSub idem hR pre post hWord
     l r J T short hJ hStart hEnd hOrd
   have hMargin (w : WideFork p J) (hw : w∈ys) :
       K*b+2*b≤w.start-pre.length ∧ w.stop-pre.length+2*b≤(K+U)*b := by
