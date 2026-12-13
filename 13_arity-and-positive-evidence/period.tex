@@ -12,6 +12,52 @@ shall write the two left parts first and then the two right
 parts, so the matching pairs cross. In a binary parse one
 part can then be exchanged without its partner.
 
+The comparison at the end of the next proof concerns grammars alone.
+It is a marked variant of the interchange lemma of Ogden, Ross and
+Winklmann~\cite{ORW}, where the exchanged subtrees share their position
+and length instead of a record.
+
+\begin{lemma}[Crossing]\label{lem:crossing}
+Let \(G\) be a positive binary CFG with \(N\) nonterminals, let
+\(\lambda,\varrho\in\Sigma^*\) and let \(X_i,Y_i\in\Sigma^+\) for
+\(1\le i\le M\). Suppose that every word
+\[
+ w_{ij}=\lambda X_iX_jY_iY_j\varrho\qquad(1\le i,j\le M)
+\]
+belongs to \(L(G)\) and has length at most \(\Lambda\), while changing the
+index of exactly one of the first three pieces, as in
+\(\lambda X_{i'}X_jY_iY_j\varrho\), \(\lambda X_iX_{j'}Y_iY_j\varrho\) or
+\(\lambda X_iX_jY_{i'}Y_j\varrho\) with \(i'\ne i\) and \(j'\ne j\), gives a
+word outside \(L(G)\). Then \(M\le3N(\Lambda+1)^2\).
+\end{lemma}
+\begin{proof}
+For each pair \((i,j)\) fix a successful tree of \(w_{ij}\) and mark the
+first letters of the four pieces, in order \(1,2,3,4\). Every node derives
+a nonempty factor. Choose a node \(v\) minimal among those whose yield
+contains at least two marks. It is not a leaf, nor a unit node, whose
+child would contain the same marks. Its two children contain at most one
+mark each, so the yield of \(v\) contains exactly two consecutive marks
+\(p,p+1\) with \(p\in\{1,2,3\}\). It contains the whole piece starting at
+mark \(p\), called inside, and no letter of its partner, the piece with the
+same index two places away: for \(p\le2\) the yield ends before mark
+\(p+2\), and for \(p=3\) it begins after mark \(2\).
+
+The letters of the yield to the left of the inside piece form a suffix of
+\(\lambda\), \(X_i\) or \(X_j\) for \(p=1,2,3\), and those to its right a
+prefix of \(X_j\), \(Y_i\) or \(Y_j\varrho\). Record \(p\), the label of
+\(v\), the numbers of these left and right letters, and the other index,
+namely \(j\) for \(p\in\{1,3\}\) and \(i\) for \(p=2\). The record
+determines the letters around the inside piece.
+
+Let \((i,j)\) and \((i',j')\) have the same record. Grafting the subtree at
+\(v\) of the tree of \(w_{i'j'}\) into the tree of \(w_{ij}\) gives a
+successful tree whose word differs from \(w_{ij}\) only in the index of the
+inside piece. For \(p=1\), say, \(j=j'\) and the word is
+\(\lambda X_{i'}X_jY_iY_j\varrho\in L(G)\), whence \(i'=i\). The cases
+\(p=2,3\) are the same. So the record determines \((i,j)\), and there are
+at most \(3NM(\Lambda+1)^2\) records. Hence \(M^2\le3NM(\Lambda+1)^2\).
+\end{proof}
+
 The following lemma does not assume \(\mathrm F_s\), minimality
 of the chosen derivation or any observation condition.
 
@@ -49,7 +95,7 @@ Suppose every aligned subinterval of \(B\) copies can realize a minimal
 member of \(E(J)\), not necessarily the same one. We claim
 that \(J\) has fewer than \(3U\) copies, where
 \begin{equation}\label{eq:descent}
- F=(2h+1)(B+2),\qquad P=NF+H_0+N\tau,\qquad U=\lceil CNP^4\rceil .
+ F=(2h+1)(B+2),\qquad Q=F+H_0+N\tau,\qquad U=\lceil CN^2FQ^2\rceil .
 \end{equation}
 Here \(B\) is a positive integer and \(C\) is sufficiently large depending only on \(s,A\).
 This proves the lemma by induction on \(|E(J)|\). For size one
@@ -68,34 +114,34 @@ there are at least \(B\) whole copies. Change \(B\) consecutive ones to realize 
 
 Group the sites by \(k\), the root nonterminal and the two rounding
 lengths. There are at most \(|\M|Nb^2\) groups. In the largest,
-with \(n=\Omega_{s,A}(U/P)\) sites, take a shortest resulting site
+with \(n\ge\lfloor U/F\rfloor/(|\M|Nb^2)=\Omega_{s,A}(U/(NF))\) sites, take a shortest resulting site
 word \(z\). We may install it at every site of the group independently:
 the two boundary fragments are identical and the modified subtree
 can be grafted at the common nonterminal. No site grows, and
 \(|z|\le bF\).
 
 \paragraph{Two halves with the same type.}
-Colour each forward edge between sites by the type of the
-intervening gap after shortening it by the cover bound. Use
-one extra colour for an empty gap. We need only a path of one
-colour. With \(q\) colours, more than \(l^q\) ordered points
-suffice for a path of \(l\) edges. Indeed record at each point
-the longest path ending there in each colour, counting edges.
-The edge between any two points forces an increase in its
-own coordinate, so the records are distinct. Without such a path
-there would be only \(l^q\) possible records.
-
-Put \(m=|\M|!\) and \(r=(2m)^{|\M|+1}+1\). From any \(r\) sites
-take such a path of \(2m\) edges, of colour \(y\).
-Put \(z\) at the selected sites and shorten only the gaps between
-successive selected sites. From the first site through the middle
-site, and from the middle through the last, the two words each
-have length at most \((m+1)bF+mH_0\) and type
-\[
- p=(kyk)^m,\qquad p^2=p\le k
-\]
-(take \(y=1_\sharp\) for an empty gap). Each half is a change on an aligned
-interval in \(J\), so \(p\in E(J)\). Minimality gives \(p=k\).
+A factorization tree of a word over a finite semigroup splits each
+factor of length at least two into two factors, or into at least three
+factors with one idempotent value~\cite{Simon1990}. Every word has one of
+height at most \(3|\M|-1\)~\cite[Theorem~1]{Kufleitner2008}. Put
+\(H=3|\M|-1\) and \(r=2^H+2\). Let \(q_1<\cdots<q_r\) be any \(r\) sites
+of the group. Put \(z\) at each of them and shorten the gap between each
+two consecutive ones by the cover bound; other sites stay inside the gaps.
+Let \(\sigma_l\) be the type of the word formed by \(z\) at \(q_l\) and
+the shortened gap after it (\(1\le l<r\)). These changes act on disjoint
+subtrees, so the word from \(q_a\) through the site \(q_b\) has type
+\(\sigma_a\cdots\sigma_{b-1}k\). A factorization tree of
+\(\sigma_1\cdots\sigma_{r-1}\) of height at most \(H\) has more than
+\(2^H\) leaves, hence a node with at least three children, all of one
+idempotent value \(f\). Its first two children give sites
+\(q_a<q_b<q_c\) with
+\(\sigma_a\cdots\sigma_{b-1}=\sigma_b\cdots\sigma_{c-1}=f\).
+Every \(\sigma_l\) begins with the type \(k\) of \(z\), so \(kf=f\), and
+\(p=fk\) satisfies \(p^2=p\le k\). The two halves, from \(q_a\) through
+\(q_b\) and from \(q_b\) through \(q_c\), have type \(p\) and length at
+most \(r(bF+H_0)\). Each is a change on an aligned interval in \(J\), so
+\(p\in E(J)\). Minimality gives \(p=k\).
 
 Thus every \(r\)-set contains a triple with two such short halves.
 Some fixed outer pair works with \(M=\Omega_s(n)\)
@@ -133,26 +179,15 @@ nonzero difference of two \(x_i\)'s and remains between \(1\)
 and \(3D\le3U\le R\). Acceptance would contradict the opening test
 with the final \(z\) included in the context.
 
-For each of the \(M^2\) pairs choose a parse and mark the first
-letters of the four pieces. A minimal subtree containing two or
-more marks contains exactly two by binarity. It contains the
-whole piece at the first of these marks and misses its partner
-two places away. For marks \(1,2\), \(2,3\), \(3,4\) the inside
-piece and its absent partner are respectively
-\((X_i,Y_i),(X_j,Y_j),(Y_i,X_i)\).
-
-Record which case, the \emph{other} index, the root nonterminal
-of this subtree and the numbers of letters it takes to the left
-and right of the inside piece. Those extra letters are fixed by
-the record, since they can only come from the other pair or the
-fixed surroundings. Each count has \(O_{s,A}(P)\) choices by the length bounds. Equal
-records allow exchange of the subtrees, changing only the inside
-piece. Its index must therefore agree too. Hence
-\[
- M^2\le O_{s,A}(MNP^2),\qquad M=\Omega_{s,A}(U/P).
-\]
-This forces \(U=O_{s,A}(NP^3)\), impossible for sufficiently large
-\(C\). This proves the claim.
+Lemma~\ref{lem:crossing}, applied with \(\lambda\) the shortened left
+exterior and \(\varrho\) the word \(z\) followed by the shortened right
+exterior, gives \(M\le3N(\Lambda+1)^2\) for the largest length
+\(\Lambda\) of these words. All four pieces have length at most
+\(r(bF+H_0)\), so
+\(\Lambda\le4r(bF+H_0)+bF+2H_0+N\tau=O_{s,A}(Q)\). Together with
+\(M=\Omega_{s,A}(n)=\Omega_{s,A}(U/(NF))\) this forces
+\(U=O_{s,A}(N^2FQ^2)\), impossible for sufficiently large \(C\). This
+proves the claim.
 \end{proof}
 
 \subsection{Cutting a slot into powers and short words}
@@ -167,27 +202,30 @@ only on \(|\T|\). This includes any antichain of subtrees of such
 values longer than the ordinary minima bound \(\tau\), in particular for values in \(K_t\subseteq I\).
 \end{lemma}
 \begin{proof}
-We use an observation that will also handle the diagonal case.
-Given sufficiently many disjoint intervals, each independently
-strictly shortenable, put a cut just before each. Colour each
-pair of cuts by the original value of the intervening factor
-and its value after shortening all designated intervals in it.
-Put \(m=|\T|!\). By the path argument in Lemma~\ref{lem:period}
-choose cuts giving \(m(2m+1)\) consecutive factors all of the
-same colour \((x,y)\). Divide these factors into \(m\) groups
-of \(2m+1\). In each group shorten just the middle factor, which
-contains at least the designated interval at its left end.
-The \(m\) factors on either side have product \(e=x^m=e^2\),
-as does the original stretch of \(m(2m+1)\) factors.
-Thus we strictly shorten the whole stretch, changing its value
-from \(e\) to
+We use an observation that will also handle the diagonal case. Put
+\(m=|\T|!\) and \(H=3|\T|^2-1\), and suppose there are more than
+\((2m)^H+1\) disjoint intervals, each independently strictly
+shortenable. Put a cut just before each. Each factor between consecutive
+cuts begins with one of these designated intervals, and the shortenings
+act on disjoint subtrees. Map each such factor to the pair in
+\(\T\times\T\) of its value and its value after shortening its designated
+interval. For any choice of designated intervals to shorten, the values
+of all stretches between cuts are then products of these pairs, taking
+the first or second component. By~\cite[Theorem~1]{Kufleitner2008} the
+word of these pairs has a factorization tree of height at most \(H\).
+Some node has at least \(2m+1\) children, since otherwise the tree would
+have at most \((2m)^H\) leaves. These children are consecutive blocks
+\(\beta_1,\ldots,\beta_{2m+1}\) of factors, all with one idempotent value
+\((e,f)\). Shorten the designated intervals in
+\(\beta_2,\beta_4,\ldots,\beta_{2m}\) only. The stretch
+\(\beta_1\cdots\beta_{2m+1}\) becomes strictly shorter, and its value
+changes from \(e\) to
 \[
- k=(eye)^m,\qquad k^2=k\le e .
+ efef\cdots fe=(efe)^m=k,\qquad k^2=k\le e .
 \]
-Use the factors in the statement as designated intervals. Each
-original factor between cuts contains one of them, so \(e\in I\).
-As \(e\) is not exposed, the test still passes with the same
-exteriors, a contradiction.
+Use the factors in the statement as designated intervals. Each block
+contains one of them, so \(e\in I\). As \(e\) is not exposed, the test
+still passes with the same exteriors, a contradiction.
 \end{proof}
 
 \paragraph{One decomposition for both estimates.}
@@ -221,7 +259,7 @@ Let \(L\in\Sub_1(s)\). When \(s=t\) satisfies \eqref{eq:F}, in a positive binary
 every realized nonterminal type has a distribution representative
 of length
 \[
- O_s\bigl(NP^4\bigr),\qquad P=N^3\tau .
+ O_s\bigl(N^8\tau^3\bigr).
 \]
 \end{proposition}
 \begin{proof}
@@ -245,8 +283,8 @@ by taking a common multiple of the exponents. This contradicts
 
 Consequently each such window realizes a minimal member of
 \(E(A^R)\) whenever it lies there. Thus \(R<3U\) by the claim.
-As \(h=O_s(N)\) and \(B=O_s(N\tau)\), the parameter \(P\) in
-\eqref{eq:descent} is \(O_s(N^3\tau)\). Summing the boundedly
+As \(h=O_s(N)\) and \(B=O_s(N\tau)\), both \(F\) and \(Q\) in
+\eqref{eq:descent} are \(O_s(N^2\tau)\), so \(U=O_s(N^8\tau^3)\). Summing the boundedly
 many reduced powers and the \(O_s(H_0)\) remaining letters gives
 the stated bound. The representative need not be derived at
 the nonterminal.
