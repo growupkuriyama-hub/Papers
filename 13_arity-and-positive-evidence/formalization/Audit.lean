@@ -63,3 +63,7 @@ import P13
 #print axioms P13.Collect.step_correct
 #print axioms P13.Collect.scan_correct
 #print axioms P13.Collect.normalize_sound
+#print axioms P13.Collect.keys_card
+#print axioms P13.Collect.scan_shape
+#print axioms P13.Collect.normalize_shape
+#print axioms P13.Collect.normalize_regular

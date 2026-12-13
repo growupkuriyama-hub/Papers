@@ -1,4 +1,4 @@
-import P13.CollectScan
+import P13.CollectShape
 
 open P13 P11.FixedTyping
 
@@ -19,3 +19,8 @@ example : (Collect.normalize blind 1).toList = [] := by decide
 
 example (w : Word Bool) : (Collect.normalize blind w).length = w.length :=
   (Collect.normalize_sound blind w).length_eq.symm
+
+example (w : Word Bool) : BoundedShape 5 97 (Collect.normalize blind w) := by
+  change BoundedShape (blockLength Bool Unit)
+    (3*Fintype.card Bool^blockLength Bool Unit+1) (Collect.normalize blind w)
+  exact Collect.normalize_shape blind w
