@@ -91,3 +91,12 @@ import P13
 #print axioms P13.Completion.passes_of_same_type
 #print axioms P13.Completion.Occurrence.replacement_realizes
 #print axioms P13.Completion.context_determines_weight
+#print axioms P13.MCFG.sum_rule_weight
+#print axioms P13.MCFG.Path.split
+#print axioms P13.MCFG.LocalRun.splice
+#print axioms P13.MCFG.Trace.keys
+#print axioms P13.MCFG.Trace.child_path
+#print axioms P13.MCFG.Rule.annotation_iff
+#print axioms P13.MCFG.Tree.node_weight
+#print axioms P13.MCFG.Tree.annotated_iff_runs
+#print axioms P13.MCFG.annotation_card
