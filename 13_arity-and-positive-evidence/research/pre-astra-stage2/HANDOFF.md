@@ -1,0 +1,18 @@
+# Astra 6.3 handoff — 2026-12-13
+
+Base main dff2b1ee634c0a212b3230f5709038fcd89c91ac; preceding mathematical commit 799ef1f5f235361b8a40a249338f6f4b5e16e4d4. Work branch 13/pre-astra-stage2-2026-12-13. Do not merge or edit other papers. Recheck main before integrating.
+
+## Read first
+
+AUDIT.md: independently reconstructs degree15 and the targeted §5/§8.2 proofs. PROOF.tex: full alternative proof of degree12 in Gamma and degree9 in g+T. PROOF.md indexes all results. Check the exact main definitions before adopting. Research files are not included in main.tex.
+
+## Recommended mathematical order
+
+1. Re-audit A3 in PROOF.tex, especially the independent original subtree replacements and two-copy margins. Starting with a shortest typed tree with fewest nodes, there are Ω(U/B) large nodes in the forest over the last U copies of A^R. The key is grouping by the ORIGINAL typed nonterminal, not modified type alone; each such group is an antichain. Select every third, shorten and pad to site type x in eK_se. Green stability then yields q_ab H x and equal prefix products give two halves of type x, no forest required here. This proves U=O_s(N^5 tau^3). A2 is a simpler fallback if a defect is found. A1 positive shortest yield <= original rule thickness is independent of A2/A3.
+2. Crossing conjecture: prove or disprove M<=C N(Λ+1) under the exact existing lemma hypotheses, with variable lengths and fixed exterior. Fixed-N example in FAILED.md gives M=Ω(Λ) and invalidates naive one-sided record, but is not quadratic. If linear crossing holds, A3 becomes representative O(N^4 tau²), cost O(g^5 T²), O(Gamma^9). Do not use same-length interchange without addressing cut positions. Try a new parse separator argument; all successful words can coincide, so counting distinct accepted words is not sufficient.
+3. General observations: read GREEN-CANCELLATION.md and GENERAL-ANTICHAIN.md. P(J)={length-nonincreasing attainable values in eSe}. Minimal J-classes suffice; no idempotent needed. The map P is not multiplicative: S->BC|b, B,C->a, a->1,b->0 gives P(a)={1} separately and P(aa)={1,0} on the original aa tree. Need a uniform single-stage site supply for globally J-minimal values, or another approach. Current Green-depth recursion already replaces the factorization step. A7 uses original automaton boundary annotations for antichains, not changed observation acceptance. Local-group s gives B=1; arbitrary s remains open.
+4. Multi-hole: actual images have one exponent per distinct key, so C_s(n+1)^K rather than exponent 3K+1; frontier insertion total O(HT) by charging parents. Seek poly(|S|,|Σ|) variable blocks, not merely a better constant in K. Trivial typing and singleton pabq versus pbaq disprove colored letter counts alone.
+5. Preserve all theorem quantifiers, rank claims, lower bounds, appendices and old Lean assets. B.4 exact quantitative k=|S| is not established by an abstract delay theorem citation alone. Do not replace it with a weaker result.
+6. Integrate only after independent proof check: keep English and Japanese aligned, abstract, intro, theorem summaries, README and audit table in sync. Run actual Paper13 English/Japanese builds (PR #481 CI alone is insufficient) and relevant checks. The present session did not perform these builds or a full Lean verification.
+
+Classification: A1–A7 (completed mathematical arguments, with conditional crossing propagation explicitly separated), S for effective reduction in audited Theorem 8.2, C for explicit failed routes, B for the remaining conjectures. None is claimed to be externally refereed or novel in the literature without a novelty search.
