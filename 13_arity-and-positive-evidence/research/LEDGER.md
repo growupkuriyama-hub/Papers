@@ -116,3 +116,7 @@
 - TCS #1 の \(\sim_s=\ker s\) と衝突していた二穴の合同 \(\sim_s\)（第3節）を \(\simeq_s\) に改名。\(\Sub_1(s)\) が TCS #1 の \(\mathsf{RS}_s\) であることを第2節に明記。
 - 「Research transparency／研究上の開示」を TCS #1 と同じ「Declaration of generative AI and AI-assisted technologies in the manuscript preparation process」に差し替え、ChatGPT、Claude（Claude Opus 5.5）、Astra 6.3 を記載。
 - 両版を再ビルドし、replay（ラベル・数式の英日照合を含む）は一致。
+
+## 2026-12-13　表題部の日付表記を削除（Claude）
+
+著者の指示で、英日両版の表題部から「Research manuscript · 13 December 2026／研究原稿・2026年12月13日」を削除した（`\date{}`）。両版を再ビルドし、replay は一致。
