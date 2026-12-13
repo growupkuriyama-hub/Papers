@@ -31,7 +31,7 @@ the corresponding guarded powers. The shared contexts may differ. -/
 theorem active_triple [Fintype S] (s : PosWord A →ₙ* S) (L : Set (Word A))
     (hSub : SubOne L s) (a z : PosWord A) (idem : s a*s a=s a)
     (haz : s a*s z=s z) (gaps : List (Word A)) (pos : ℕ → ℕ)
-    (hInc : StrictMono pos) (hLen : 2*Fintype.card S≤gaps.length)
+    (hInc : ∀ i j, i<j → j≤gaps.length → pos i<pos j) (hLen : 2*Fintype.card S≤gaps.length)
     (hImg : ∀ j≤gaps.length,
       (ImageReturn.image (extendTyping s (displayed z.val (gaps.take j)))).ncard =
         (ImageReturn.image (s z : WithOne S)).ncard)
@@ -55,7 +55,7 @@ theorem active_triple [Fintype S] (s : PosWord A →ₙ* S) (L : Set (Word A))
   have hi (u v : ℕ) (huv : u<v) (hv : v≤gaps.length)
       (he : ImageReturn.anchor (S:=S) (s z) ((gs.take v).drop u)=s z) :
       WordDist L (displayed z.val ((gaps.take v).drop u)) (a.val^(pos v-pos u)*z.val) := by
-    have hD : 0<pos v-pos u := Nat.sub_pos_of_lt (hInc huv)
+    have hD : 0<pos v-pos u := Nat.sub_pos_of_lt (hInc u v huv hv)
     have he' : extendTyping s (displayed z.val ((gaps.take v).drop u))=(s z : WithOne S) := by
       rw [displayed_type,List.map_drop,List.map_take]
       exact congrArg (fun g : S => (g : WithOne S)) he
