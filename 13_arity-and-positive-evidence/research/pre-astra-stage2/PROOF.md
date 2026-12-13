@@ -26,3 +26,20 @@ and all its children are nullable. Replace their off-path
 children by empty yields and the children of \(r\) by shortest
 yields. The resulting positive yield has length \(m(r)\le T\).
 \end{proof}
+
+
+## 完成した証明の索引
+
+The conditional propagation in A1 has now been independently reconstructed in AUDIT.md. The stronger estimates below are mathematical proofs, not formally verified or externally reviewed.
+
+- A2 [SITE-SIZE.md](SITE-SIZE.md): separate the site supply and site length. Representative O_s(N^6 tau^3); cost O_s(g^7 T^3) and O_s(Gamma^13).
+- A3 [IDEAL-ANTICHAIN.md](IDEAL-ANTICHAIN.md): count all large nodes and take a typed antichain, then use the minimum ideal. Representative O_s(N^5 tau^3); cost O_s(g^6 T^3) and O_s(Gamma^12).
+- A4 [MULTIHOLE.md](MULTIHOLE.md): count actual images and charge inserted length by rule rather than individual child.
+- A5 [GREEN-CANCELLATION.md](GREEN-CANCELLATION.md): use Green stability and a direct cancellation lemma instead of the factorization forest in the two-halves argument; induction on Green depth instead of attainable-idempotent cardinality.
+- A6 [FAILED.md](FAILED.md): linear crossing lower bound and explicit obstruction to the one-sided record.
+- A7 [GENERAL-ANTICHAIN.md](GENERAL-ANTICHAIN.md): automaton-annotated antichain improves general descent; one-stage estimate for local-group s as special case.
+- [PROOF.tex](PROOF.tex): full LaTeX replacement proof of the normalization, Green two-halves lemma, and strongest diagonal estimate, using existing manuscript width and crossing lemmas. Research-only, not input by main.
+
+Final cost table:
+original §5.4 N^8 tau^3 -> A2 N^6 tau^3 -> A3 N^5 tau^3.
+Original grammar positive minima tau<=T by A1, and O_s(g) typed rules and symbols. Contexts O(gT). Thus A3 cost O_s(g^6 T^3) with total degree 9 in g+T. Independently, N=O(Gamma), tau=O(Gamma^2) gives O_s(Gamma^12). No replacement of the existing main claims until further review.
