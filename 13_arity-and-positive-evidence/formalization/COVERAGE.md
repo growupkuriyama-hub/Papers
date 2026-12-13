@@ -18,10 +18,10 @@ hypotheses, conclusion and measures, with a named audit entry.
 | 3.1 | `lem:path`: Path commutativity | Open | No theorem at the current manuscript scope has been mapped. |
 | 3.2 | `lem:idem`: Idempotents | Partial | `P13.Observation` checks exposed/all-tests and the safe ideal; audit the complete four-part statement. |
 | 3.3 | `lem:restricted`: Restricted tests | Partial | `P13.Observation.exponential_outside_safe` gives the free-pair obstruction. The bounded regular expression outside the safe ideal in (c) and remaining directions need the current statement. |
-| 3.5 | `th:test`: Uniform reduction | Partial | Legacy three-occurrence reduction verifies preservation and a weaker shape. The current two-occurrence scan, exact growth bound and cost need separate certification. |
+| 3.5 | `th:test`: Uniform reduction | Partial | Legacy three-occurrence reduction verifies preservation and a weaker shape. The current two-occurrence switch is checked in `P13.LoopCut.transfer_power` (all positive exponents; both directions; typing, length and counts). The scan, exact growth bound and cost remain. |
 | 4.1 | `lem:weight`: What a context determines | Open | No theorem at the current manuscript scope has been mapped. |
 | 4.2 | `lem:height`: Annotated height | Open | No theorem at the current manuscript scope has been mapped. |
-| 4.3 | `lem:move`: Moving powers | Open | Specialize the two-hole switch to a positive anchor in an idempotent fibre. |
+| 4.3 | `lem:move`: Moving powers | Complete | `P13.move_idempotent_powers`: any positive word of idempotent type with a fourth power occurring in the language licenses the two-hole switch across every positive gap and in every exterior. Checked in `Audit.lean`. |
 | 4.4 | `lem:savings`: Postorder savings | Open | No theorem at the current manuscript scope has been mapped. |
 | 4.5 | `lem:equal`: The residues determine the saving | Open | No theorem at the current manuscript scope has been mapped. |
 | 5.1 | `lem:crossing`: Crossing | Open | No theorem at the current manuscript scope has been mapped. |
