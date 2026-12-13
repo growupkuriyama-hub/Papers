@@ -1,4 +1,4 @@
-import P13.MCFGOriginFrame
+import P13.CompletionLength
 
 open P13 P13.MCFG P11.FixedTyping
 
@@ -58,3 +58,16 @@ private def selected : TreeFrame g .start .pair :=
 -- left child addressed by this frame.
 example : P13.MCFG.TreeFrame.AvoidsMark (kids 0).eval 2 (selected.tape 0) :=
   selected.avoids_mark_of_unmarked (kids 0) 0 ({2} : Finset ℕ) (by decide) 2 (by decide)
+
+-- The child charges are disjoint even though the component yields
+-- are interleaved. A repeated mark in the left child still pays once.
+private def allMarked := markedAddresses row ({1,2,5} : Finset ℕ)
+private def oneMarked := markedAddresses row ({2} : Finset ℕ)
+
+example : (markedBelow allMarked []).card=3 := by decide
+example : (markedBelow allMarked [0]).card=1 := by decide
+example : (markedBelow oneMarked [0]).card=0 := by decide
+example : 1 + (∑ j : Fin 2, (markedBelow allMarked ([]++[j.val])).card) ≤
+    (markedBelow allMarked []).card :=
+  markedBelow_children allMarked [] 2 (by decide)
+example : (kids 0).height ≤ (selected.plug (kids 0)).height := selected.height_le_plug _
