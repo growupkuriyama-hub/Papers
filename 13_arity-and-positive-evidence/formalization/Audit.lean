@@ -228,3 +228,14 @@ import P13
 #print axioms P13.Completion.normalizedCode_eq_iff
 #print axioms P13.Completion.length_headIds_eq
 #print axioms P13.Completion.touched_count_le
+#print axioms P13.Completion.PieceTape.spells_original
+#print axioms P13.Completion.group_segments
+#print axioms P13.Completion.group_marked_tape
+#print axioms P13.Completion.SegmentsTape.selected_count
+#print axioms P13.Completion.SegmentsTape.selected_le
+#print axioms P13.Completion.SegmentsTape.selected_pos
+#print axioms P13.Completion.SegmentsTape.catalogue_occurs
+#print axioms P13.Completion.SegmentsTape.flat_events
+#print axioms P13.Completion.SegmentsTape.event_ids
+#print axioms P13.Completion.foldSchedule_word
+#print axioms P13.Completion.SegmentsTape.common_schedule
