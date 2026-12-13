@@ -9,8 +9,8 @@ For \(s(A)=e=e^2\), write \(\equiv\) for \(\equiv_{L,s}\) and put
 The idea is to shorten gaps between many interchangeable sites.
 If this produces a new idempotent strictly below the old one,
 we descend. Otherwise we can encode distances in short words.
-Too many independent distances would give a binary parse in
-which exchanging two subtrees witnesses a small period.
+If a subtree exchange changes just one of four words, the change
+in its distance bounds the period.
 
 The following lemma does not assume \(\mathrm F_s\), minimality
 of the chosen derivation or any observation condition.
@@ -24,21 +24,6 @@ of height \(h\) in a successful tree, then
 for fixed \(s,A\).
 \end{lemma}
 \begin{proof}
-\emph{Plan.} The proof has seven steps. (1) Two accepted
-exponents sharing a context bound \(\rho_L(A)\) by their difference.
-(2) Options record the idempotents reachable by shortening inside
-an aligned interval. (3) An induction on the height of the
-available options reduces everything to a bound \eqref{eq:descent}
-for windows without lower options. (4) In such a window many
-disjoint sites admit one common replacement \(\Psi\). (5) Pairs of
-sites give words, called codes, whose values add like distances.
-(6) A Ramsey argument shows that every code value of a pair of
-chosen sites is realized by a short word. (7) Codes with distinct
-subset sums are concatenated in all orders, and exchanging
-subtrees between the resulting parses bounds the number of codes
-by step (1). The constants \(C_0,C_1\) depend only on \(s,A\), and
-\(n_0=r(|\M|)\) is the Ramsey number of step (6).
-
 Measure aligned intervals inside \(A^R\) in copies of \(A\),
 and word lengths in letters. Put \(b=|A|\).
 If a context accepts both \(A^iz\) and \(A^jz\), \(1\le i<j\),
@@ -59,8 +44,7 @@ at most \(2H_0+N\tau\) for any changes inside the interval.
 An aligned nonempty interval admits an \emph{option} \(k\le e\)
 if replacing some disjoint whole subtrees inside it, each by an
 arbitrary derivation from the same nonterminal, gives it
-idempotent type \(k\) without increasing its length. Ordinary
-shortest yields are one admissible choice. All options
+idempotent type \(k\) without increasing its length. All options
 refer to the original parse. No change gives option \(e\).
 Since only whole subtrees are replaced, the resulting word
 remains in \(L\).
@@ -75,7 +59,7 @@ any window of length \(L_0\) containing no option of height less than
 \(j\) satisfies
 \begin{equation}\label{eq:descent}
  L_0=O_{s,A}\bigl(P(NP^2)^2\bigr),\qquad
- P=N(h+1)(B+2)^2+H_0+N\tau .
+ P=N(h+1)(B+2)+H_0+N\tau .
 \end{equation}
 Taking the next \(B\) strictly above this bound gives the hypothesis
 with \(j-1\). In at most \(|\M|\) steps there can be no such window,
@@ -87,126 +71,117 @@ copies has at least \(U/(C_0P)\) disjoint sites of a common span
 \(\ell\) copies, independently replaceable by one word \(\Psi\)
 of length at most \(b\ell\) and idempotent type \(k\le e\) of
 height \(j\). Here \(C_0\) is a sufficiently large fixed constant.
-Indeed, put \(J=b(B+2)\). In each full lot of
-\((2h+1)J+1\) copies, the cover gives a whole subtree longer than
-\(J\). Take a minimal one, of length at most \(2J\), and extend it
-out to the nearest aligned boundaries in the lot. Group by
-nonterminal, subtree length and starting offset modulo \(b\).
-There are at most \(2NJb\) groups. The largest has the required
-size by the choice of \(P\). Its boundary fragments agree.
-One selected subtree contains \(B\) full copies, so there is an
-option inside it, necessarily of height \(j\) when chosen of
-height at most \(j\). The remaining whole copies preserve its type.
+Indeed divide the prefix into lots of \((2h+1)(B+2)\) copies,
+ignoring the remainder. In the cover of each lot choose a subtree
+of length at least \(b(B+2)\) and extend it out to the nearest
+aligned boundaries in the lot. Group by nonterminal and the
+number of letters added at each end. There are at most \(Nb^2\)
+groups. The largest has the required size by the choice of \(P\).
+
+Within a group the added fragments agree and the spans are equal.
+Indeed, if the spans differed, replacing one subtree by the other
+would give two positive powers of \(A\) in the same accepting
+context. Both exponents are at most \(R\), so their positive
+difference would be less than \(R\), contradicting the opening test.
+Each chosen subtree contains \(B\) full copies. In one of them take an
+option of height at most \(j\), hence exactly \(j\) by the window
+hypothesis. The remaining whole copies preserve its type since
+\(ek=ke=k\).
 Reuse this modified subtree derivation at all sites in the group,
 with the common boundary fragments. This proves the assertion.
 
-\paragraph{Adding distances.}
-Call the disjoint intervals just obtained sites. Suppose their
-number \(n\) is at least two. The least positive distance \(D\) between
-their starts satisfies \(\ell\le D\le U/(n-1)\le 2C_0P\). Put
-\(z=\Psi A^{D-\ell}\). For every start distance \(d>0\), replacing
-only the left or only the right site gives
-\(\Psi A^d\equiv A^d\Psi\), since these factors have type \(k\)
-and share a context. Replacing both at distance \(D\), or only the
-left one, gives \(\Psi A^{D-\ell}\Psi\equiv\Psi A^D\). Thus
+\paragraph{Four words suffice.}
+It remains to bound the length \(L_0\) of the window. Set
+\(U=\lfloor L_0/10\rfloor\). We may assume \(U/P\) exceeds any
+required constant depending only on \(s,A\), since otherwise
+\eqref{eq:descent} holds already. Use the sites in this prefix.
+We will represent many distances by short words, then show that
+a parse of just four such words reveals their distances from
+a small amount of information.
+
+Let \(D\) be the least distance between starts. Extend every site
+to the right to width \(D\), using the replacement
+\(z=\Psi A^{D-\ell}\). This is possible since
+\(\ell\le D\le U/(n-1)\le 2C_0P\), where \(n\) is the number of
+sites. The extended sites stay disjoint within the window, and
+two are adjacent. For any start distance \(d>0\), changing just
+the left site or just the right gives factors of the same type
+\(k\) in the same context. At adjacent sites we can also change
+both. Hence
 \[
  zA^d\equiv A^dz,\qquad z^2\equiv A^Dz .
 \]
-For a start distance \(d\), call a word equivalent to \(A^d z\) a code of value \(d+D\).
-In any order, codes of total value \(V\) concatenate to a word
-equivalent to \(A^{V-D}z\), by these two identities.
 
-\paragraph{An idempotent return.}
-For \(q\) colours let \(r(q)=(q+1)^{q+2}\). Any colouring of
-ordered pairs \(i<j\) on that many ordered points has a monochromatic
-triangle. Repeatedly select the least point and keep a largest
-outgoing colour class among the rest. After \(q+1\) selections
-a point remains, and two selected colours agree. Use those two
-points and the remaining point.
+\paragraph{How many distances have short representatives?}
+We use the elementary finite Ramsey principle. For fixed \(q,m\),
+enough ordered points with pairs coloured in \(q\) colours give
+\(m\) points with all pairs alike. Repeatedly select the least
+point and retain a largest outgoing colour class of later points.
+Each step leaves at least \((n-1)/q\) of \(n\) points, so we can
+make \(qm\) selections with a point to spare. Take \(m\) selections
+with the same outgoing colour.
 
-Among any \(n_0=r(|\M|)\) sites we can obtain a code of length
-\(O(P)\) for one pair at distance \(d\). Insert \(\Psi\) at
-the selected sites and shorten every intervening gap as above.
-Colour each pair by the type of the resulting factor from its
-first site through its last, inclusive. Colours compose along
-triples because the repeated middle site has idempotent type \(k\).
-A monochromatic triangle therefore gives an idempotent \(p\)
-with \(kp=pk=p\). This factor is an option in the window. Indeed
-all changes involved use disjoint subtrees inside its original
-aligned span and none increases total length. Thus \(p=k\),
-since \(p<k\) would have height below \(j\).
-Use only the changes within this pair. The short factor, of length
-at most \(n_0b\ell+n_0H_0\), shares a context with \(\Psi A^d\)
-obtained by changing only the first site. Append \(A^{D-\ell}\)
-and use commutation to obtain the code of value \(d+D\).
+Let \(r\) suffice for three points and \(|\M|\) colours. Choose
+any \(r\) sites, insert \(z\) at each and shorten the intervening
+gaps. Colour a pair by the type of the changed factor from the
+start of the first through the end of the second. Colours multiply
+along triples since the doubly counted middle site has idempotent
+type \(k\). A monochromatic triangle gives \(p^2=p\le k\), the
+inequality following from the two end sites. The factor realizes
+an option in the window by disjoint changes of nonincreasing total
+length. Thus \(p=k\), since \(p<k\) would have height below \(j\).
+Keeping only changes within this pair gives a word of length at
+most \(r(bD+H_0)\) sharing a context with \(A^dz\), obtained by
+changing just the last site. The two words are equivalent.
 
+Choose one such representative \(w_d\equiv A^dz\) for each
+distance so obtained, and let \(Q\) count these distances. Start
+with all sites, repeatedly keeping one and discarding it and all
+sites at one of the \(Q\) distances from it. Each step removes
+at most \(1+2Q\) sites and fewer than \(r\) sites can be kept.
+Thus \(U/(C_0P)\le n\le(r-1)(1+2Q)\), so \(Q=\Omega(U/P)\).
 
-\paragraph{Choosing the distances.}
-Let \(m=3u\) for an integer \(u\ge2\), and suppose
+\paragraph{What the parse determines.}
+For every ordered choice of four distances, repetitions allowed,
+the two identities give
 \[
- L_0\ge C_1 m P\,3^m
+ w_{d_1}w_{d_2}w_{d_3}w_{d_4}\equiv A^{S+3D}z,\qquad
+ S=d_1+d_2+d_3+d_4 .
 \]
-for a sufficiently large fixed \(C_1\). Use the preceding construction
-with \(U=\lfloor L_0/(4m)\rfloor\). We can obtain \(m\) codes whose
-values have distinct subset sums. Indeed, after \(j<m\) choices
-avoid the at most \(3^j\) signed sums with coefficients in
-\(\{-1,0,1\}\). Greedily select \(n_0\) sites with every pair value
-\(d+D\) outside this set. Each site chosen rules out at most
-\(1+2\cdot3^j\) starts, including itself, and \(U/(C_0P)\) exceeds
-\(n_0(1+2\cdot3^j)\) by choice of \(C_1\). The preceding paragraph
-supplies the next code. Avoiding signed sums preserves distinctness.
+For each sum \(S\) fix a context of length \(O(P)\) accepting
+this product. Indeed, starting at the first site, take \(S+4D\)
+copies and change that site to \(z\). This fits since
+\(U+S+4D\le9U\le L_0\). Shorten both exteriors as above and
+commute \(z\) to the right. This context accepts no product of
+another sum, since two sums differ by at most \(4U<R\) and the
+opening period test applies.
 
-Their total value \(V\) is at most \(2mU\le L_0/2\), since
-\(D,d\le U\). At the first site insert \(\Psi\) and retain the
-interval originally spanning \(V\) copies from its start. It fits
-since \(U+V\le L_0\), and now reads \(zA^{V-D}\equiv A^{V-D}z\).
-Here \(V-D\) is a sum of start distances and copies of \(D\).
-Shortening the exteriors in the original tree, independently of
-the insertion, gives a single context of length \(O(P)\)
-accepting every permutation of the codes.
+For each choice fix a parse and mark the first letter of each word.
+A minimal subtree containing at least two marks contains exactly
+two, say \(i,i+1\), by binarity. Word \(i\) lies wholly inside,
+and the opposite word \(i+2\) (cyclically) wholly outside.
+Indeed only the preceding word and word \(i+1\) can be cut.
+For example, marks 3 and 4 put word 3 inside and word 1 outside.
 
-\paragraph{Exchanging subtrees.}
-For each of the \(m!\) orders take a parse of the resulting sentence,
-marking the first letter of each code. While more than \(2u\) marks
-remain, descend to a child with most marks. The final node has
-between \(u\) and \(2u\) marks. Record its nonterminal and its two cuts.
-For a cut strictly inside a code record the code index and offset,
-for a cut in the fixed exterior its side and offset, and for a code
-boundary its ordinal among the boundaries. Give boundaries priority
-at the two junctions. There are \(O(Nm^2P^2)\) records.
-
-For two equal records, swapping the subtrees preserves acceptance
-and replaces just the wholly enclosed codes, since partial codes
-and exterior fragments match. If the two sets of enclosed indices
-differ, their sums differ, so the new total \(V'\) satisfies
-\(0<|V'-V|\le V<L_0\le R\). Both totals exceed \(D\), since a node with at most \(2u\)
-marks leaves at least one code intact outside it (at most one of the
-\(u\) or more outside marks belongs to a code cut on the left). The swapped list may repeat or omit indices, but the product
-identity for codes holds with repetitions. The initial test applied to \(A^{V-D}z\) and
-\(A^{V'-D}z\) rules this out. Hence the record fixes the set.
-Its size \(a\) is between \(u-1\) and \(2u\), since only the right
-cut can remove a marked code from that set. The set is consecutive
-in the order, giving at most \(a!(m-a+1)!\) orders per record.
-Consequently
+Record \(S,i\), the root nonterminal of this subtree, the distances
+of words \(i-1,i+1\) (cyclically), and the two cut positions.
+Each cut takes \(O(P)\) choices, specified by the piece and
+offset in the sentence of six pieces including the two exteriors
+(use the boundary number at a junction). Equal records give
+identical exteriors and the same two recorded words. Swapping
+subtrees therefore changes only word \(i\), preserving acceptance.
+Its distance must stay the same by the sum test. The sum now
+determines the opposite distance too. The record is therefore injective, giving
 \[
- \tfrac13\binom{3u}{u}\le\binom{3u}{u-1}
- \le O(m^3NP^2).
+ Q^4\le O(U N Q^2 P^2),\qquad Q=\Omega(U/P).
 \]
-The first inequality uses \(u/(2u+1)\ge1/3\), and the second
-follows by counting all orders and using
-\(\binom{m}{a}\ge\binom{3u}{u-1}\).
-
-Take the largest eligible \(u\), with \(L_0=O(P)\) if none exists.
-The largest term of \((1+1/2)^{3u}\) is
-\(\binom{3u}{u}2^{-u}\), so \((27/4)^u=O(u^4 NP^2)\).
-Maximality gives \(L_0=O(Pu\,27^u)\). Since
-\(u^9(16/27)^u\) is bounded, squaring the bound on \((27/4)^u\)
-gives \(L_0=O(P(NP^2)^2)\), proving \eqref{eq:descent}.
+Cancelling gives \(U=O(NP^4)\), which implies \eqref{eq:descent}.
 \end{proof}
 \subsection{Finishing a slot and retaining the degree bound}
 
 \begin{lemma}[Width inside the ideal]\label{lem:width}
-Consider an interval of a binary parse satisfying a test \(C\).
+Let \(\tau\) bound ordinary shortest yields. Consider an interval
+of a binary parse whose yield on that interval passes a test \(C\).
 Suppose no selection of disjoint whole subtrees inside it can
 be replaced by ordinary shortest yields so as to shorten it while
 passing the same test. Among subtrees in the interval longer than
@@ -215,23 +190,27 @@ bounded solely by \(|\T|\). For a test of equality to the original
 value this applies in particular to \(K_t\).
 \end{lemma}
 \begin{proof}
-Order such an antichain from left to right. Put a cut just before
-each subtree. For each pair of cuts colour the intervening factor
-by its original value \(x\) and the set \(D\) of values obtainable
-by shortening a nonempty selection of the listed subtrees in
-that factor. Then \(x\in I\) by the ideal property and \(D\ne
-\varnothing\). There are at most \(|\T|2^{|\T|}\) colours.
+We use an observation that will also handle the diagonal case.
+Given sufficiently many disjoint intervals, each independently
+strictly shortenable, put a cut just before each. Colour each
+pair of cuts by the original value of the intervening factor
+and its value after shortening all designated intervals in it.
+Put \(m=|\T|!\). By the finite Ramsey principle in
+Lemma~\ref{lem:period} take \(3m+1\) cuts with all pairs of one
+colour \((e,y)\). Joining two consecutive factors gives \(e^2=e\).
 
-In a monochromatic triangle, with colour \((e,D)\), concatenating
-the two adjacent factors gives
+Group the \(3m\) successive factors between the chosen cuts in
+threes and shorten only the middle one of each three. Every
+factor contains at least the designated interval at its left end.
+Thus we strictly shorten the whole stretch, changing its value
+from \(e\) to
 \[
- e^2=e,\qquad eD\cup De\cup DD\subseteq D.
+ k=(eye)^m,\qquad k^2=k\le e .
 \]
-For \(y\in D\) an idempotent power \(k\) of \(eye\) lies in \(D\)
-and satisfies \(k\le e\). Thus a strictly shorter realization
-of \(k\) actually exists in the factor. As \(e\in I\) is not
-exposed, the surrounding test still passes, a contradiction.
-The triangle bound of Lemma~\ref{lem:period} finishes the proof.
+Now use the subtrees of the antichain as designated intervals,
+replacing them by ordinary shortest yields. By the ideal property
+\(e\in I\), so it is not exposed. Restoring the exteriors, the
+same test still passes, a contradiction.
 \end{proof}
 
 \begin{proof}[Completion for \(a=1\)]
@@ -270,25 +249,20 @@ at most \(N|\M|\) by contraction of repeated typed nonterminals.
 For each power considered in a transient yield we can go directly
 to height one in the proof of Lemma~\ref{lem:period}.
 
-Indeed take \(B=|\M|!\,|\M|(H_0+3)\) and divide a window into
-cells of \(H_0+3\) copies. In each, shorten the interior while
-keeping both end copies. This strictly shortens the cell, and
-its new type \(p\) satisfies \(ep=pe=p\). Choose \(|\M|!\) cells
-with the same proposed type and change only those. The new
-window word \(y\) has idempotent type \(k=p^{|\M|!}\le e\).
-If \(k\) is transient, \(y\) and \(yA\) commute by \eqref{eq:F}.
-Cancelling shows \(yA=Ay\). Commuting positive words are powers
-of the same word~\cite{Lothaire1983}, so their idempotent images
-\(s(y),s(A)\) coincide by taking a common multiple of the
-exponents. The shortening would preserve the specified type,
-contrary to extremality. Thus \(k\) is minimal.
+Indeed let \(B\) cover a constant number of consecutive intervals
+of \(H_0+1\) copies each, enough for the observation in the proof of Lemma~\ref{lem:width}. The cover strictly shortens each interval. Hence in every
+window of \(B=O_s(H_0)\) copies some aligned stretch strictly
+shortens from type \(e\) to an idempotent \(k\le e\). Extremality
+excludes \(k=e\). If \(k\) were transient, the shortened word \(y\)
+and \(yA\), both of type \(k\), would commute by \eqref{eq:F}.
+Cancelling gives \(yA=Ay\). Commuting positive words are powers
+of one word~\cite{Lothaire1983}, so their idempotent images agree
+by taking a common multiple of the exponents. This contradicts
+\(k\ne e\). Thus \(k\) is minimal.
 
-In the sites argument group by nonterminal, original type and
-offset. Lengths coincide in each group by extremality, so there
-are only \(O_s(N)\) groups for each of our fixed blocks. A lot
-uses \(O_s(N^2\tau)\) copies. Thus \(P=N^3\tau\) suffices in
-\eqref{eq:descent}, with just one step. Reduce each exponent to
-a positive residue at most \(R\), leaving it unchanged if already
+One application of \eqref{eq:descent} at \(j=1\) suffices.
+Since \(h=O_s(N)\) and \(B=O_s(N\tau)\), the parameter \(P\)
+there is \(O_s(N^3\tau)\). Reduce each exponent to a positive residue at most \(R\), leaving it unchanged if already
 small. This preserves both distribution and type and bounds the length of the chosen
 transient representatives by \(O_s(P(NP^2)^2)\).
 

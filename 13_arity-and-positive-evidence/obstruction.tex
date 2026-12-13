@@ -6,7 +6,7 @@ simultaneously prepare the necessity argument for evidence. Suppose
 Take \(k,p,q,C\) as in \eqref{eq:exposed}. We construct a language
 substitutable even with the trivial typing, over the given alphabet.
 
-\subsection{A source with reversible letter actions}
+\subsection{Where two trees differ}
 
 Use five distinct source letters \(l,b,\bar b,c,\bar c\). Put
 \[
@@ -14,8 +14,8 @@ Use five distinct source letters \(l,b,\bar b,c,\bar c\). Put
  c W_{i-1}\bar c\quad(i\ge1).
 \]
 The unique word without a \(c\) has length \(3\cdot2^i-2\).
-Using distinct closers as in the bracket construction of
-\cite{KuriyamaTCS1} lets us dispense with levels on closing markers.
+As in the bracket construction of \cite{KuriyamaTCS1}, the
+closing letter tells us which branch was taken.
 
 \begin{lemma}\label{lem:source}
 If \(uxv,uyv\in W_n\), allowing empty factors, then \(x,y\)
@@ -23,96 +23,81 @@ have identical distributions in \(W_n\). If different, each has
 length at least three.
 \end{lemma}
 \begin{proof}
-On stacks, top first, read \(l\) by popping \(X_0\). For \(i>0\)
-read \(b\) or \(c\) by replacing \(X_i\) with
-\(X_{i-1}X_{i-1}\bar b\) or \(X_{i-1}\bar c\), respectively.
-A closing letter pops just itself. No other moves are defined.
-Each letter acts injectively on its domain on all stacks, since
-an opening can be inverted by reading the level of the new top.
-Each move strictly decreases weight with weights \(4^i\) for
-\(X_i\) and one for a closer.
+Every occurrence of a member of \(W_i\) in a member of \(W_n\)
+is a whole subtree of level \(i\). Indeed \(l\) is a leaf, and
+an opening letter starts a subtree ending at its matching closer.
+The number of openings before its first leaf gives its level.
+Thus at every occurrence we may replace it by any member of \(W_i\).
 
-Starting at \(X_i Z\), the first return to the tail \(Z\) reads
-exactly a member of \(W_i\). Indeed the tasks introduced by the
-first letter must be completed in order before its closer is
-popped, giving the assertion by induction. Conversely any member
-of \(W_i\) acts exactly as the partial operation popping \(X_i\).
-Its first leaf \(l\) after precisely \(i\) openings forces that
-initial level. In particular \(X_n\) to empty accepts \(W_n\).
-
-Two runs from any common stack to any common stack have the same
-partial action everywhere. Prove this, together with the length
-assertion, by induction on their total length. An empty run forces
-both empty by weight. Strip equal first letters by determinism.
-Different first letters require a branching task \(X_i Z\).
-Until both return to \(Z\), they cannot meet. Two unfinished
-runs have different closers immediately above \(Z\), and a
-finished run has weight at most that of \(Z\). Thus both start
-with complete members of \(W_i\) of length at least three, with
-identical partial action. Apply induction to their tails at \(Z\).
-Finally the fixed suffix \(v\) acts injectively, so a shared
-context gives precisely the common endpoints just analyzed.
+Compare two trees from the root. At equal branches compare
+corresponding children, and at different branches stop and pair
+the two entire subtrees. This partitions the differences into
+disjoint pairs at equal levels, separated by identical strings.
+In each pair both the first and the last letters differ.
+Thus the common prefix \(u\) ends before the first pair and the
+common suffix \(v\) starts after the last. If there is a difference,
+each of \(x,y\) contains at least one whole branching subtree,
+of length at least three. In any occurrence of \(x\) perform
+the paired replacements to obtain \(y\), and conversely.
 \end{proof}
-\subsection{Encoding without new letters}
 
-Choose noncommuting \(x,y\) of value \(e\) and a word \(\Xi\)
-of value \(k\). Put
+\subsection{Keeping the same replacements over the given alphabet}
+
+Choose words \(P,Q\) of values \(p,q\) from \eqref{eq:exposed},
+using the empty word for an adjoined identity. We treat these
+fixed exteriors in the construction itself. Choose noncommuting
+\(x_0,y_0\) of value \(e\). Set
 \[
- A=x^j y,\quad B=yx^j,\quad j|x|\ge |y|+2|x|,\quad
- d=|A|=|B|,\quad h=|\Xi|,\quad r=h+12 .
+ A=x_0y_0,\quad B=y_0x_0,\quad d=|A|=|B|,\quad
+ h=|\Xi|,\quad r=2h+12 ,
 \]
-Here \(j\) is a positive integer. We have \(A\ne B\) by the common-root criterion, and \(A\) is primitive.
-If \(A=R^m\), \(m\ge2\), then \(|x|+|R|\le j|x|\).
-Thus \(xR\) and \(Rx\) are both prefixes of \(A\), using
-periods \(|x|\) in its initial stretch and \(|R|\) throughout.
-Then \(x\) commutes with \(A\), hence with \(y\), impossible.
-
-Give the five letters distinct tags \(P_\sigma\in\{A,B\}^3\).
-Use the constant-length code
+where \(\Xi\) has value \(k\) and \(hd>|P|+|Q|\). We can take
+a positive power since \(k\) is idempotent. Give the five letters
+distinct tags \(P_\sigma\in\{A,B\}^3\) and use the code
 \[
  C_\sigma=BA^rB\,P_\sigma J_\sigma P_\sigma,\quad
  J_c=\Xi^d,\quad J_\sigma=A^h\ (\sigma\ne c),\qquad
  \kappa=(r+8+h)d .
 \]
-Call the first position of \(J_\sigma\) a token labelled \(\sigma\).
-A codeword fragment from either end containing the token determines
-the letter, by the tag on that side. The code has value \(k\) at
-\(c\) and \(e\) elsewhere.
+All codewords have length \(\kappa\) and value \(e\) except
+that the value at \(c\) is \(k\). Write \(L_n=\operatorname{enc}(W_n)\).
 
-\paragraph{Synchronization.}
-Every occurrence of \(A^r\) is a displayed one. Indeed the gap
-between displayed occurrences has length \((8+h)d\), with no
-longer initial or final gap. An occurrence of length \(rd\) must
-overlap a displayed one by at least \(d\) letters, since otherwise
-its length is less than \((10+h)d\). The displacement is a multiple
-of \(d\), since a nontrivial rotation fixing \(A\) would give it
-a period properly dividing \(d\). A nonzero displacement reads a
-neighbouring \(B\) as \(A\), impossible. Thus any factor containing
-two tokens, which contains the displayed block between them, has
-the same phase modulo \(\kappa\) at every occurrence. All its token
-labels are intrinsic, since for each token it contains a determining
-fragment from at least one end.
+\paragraph{Recognizing a boundary.}
+In \(P L_n Q\) every occurrence of \(A^rB\) is a displayed one.
+The gaps between displayed runs \(A^r\), including the two outer
+gaps, have length at most \((8+2h)d\). Thus any run of length
+\(rd\) as above overlaps a displayed run in at least \(d\) letters.
+From those \(d\) letters the two periodic continuations to the
+right agree. The actual text first departs from each continuation
+at the first mismatch of \(B\) with \(A\), at the same offset after
+their respective runs. The departures must coincide, so the
+runs end together. This uses only \(A\ne B\).
 
-\paragraph{Gluing.}
-Let \(L_n=\operatorname{enc}(W_n)\) under this morphism and suppose \(uxv,uyv\in L_n\).
-Both cuts have fixed phases, measured from the outside, and both
-exteriors have fixed token lists by the tags. The token lists of
-\(x,y\) thus share a source context. If identical, the entire source
-words agree and \(x=y\). Otherwise each list has at least two
-tokens by Lemma~\ref{lem:source}. In another occurrence \(u'xv'\in L_n\)
-the phases and list of \(x\) are therefore the same. Replacing its
-list by that of \(y\) gives a source word of \(W_n\) by the lemma.
+\paragraph{Recovering the whole subtrees.}
+Take \(uxv,uyv\in P L_n Q\) with \(x\ne y\). Compare their source
+trees as in Lemma~\ref{lem:source}. Consider the stretch from the
+first differing letter on the left to the first differing letter
+on the right, comparing from the two ends. It begins in the first tag of
+the first differing opening and ends in the last tag of the last
+differing closer. Hence the mismatches occur in this order and the
+stretch lies inside \(x\) and correspondingly inside \(y\). It contains a complete child codeword
+between them, and hence a marker \(A^rB\).
 
-Its encoding is exactly \(u'yv'\). At a cut inside a codeword,
-write its exterior and interior pieces as \(F,G\), in either
-order. The three valid pairs are
-\((F,G),(F,G'),(F',G)\), from the three known words.
-If the token is exterior, \(F\) determines the codeword and
-\(G=G'\). If interior, \(G\) determines it and \(F=F'\).
-Thus the fourth pair fits and takes its label from the token side.
-The cuts affect different codewords since two tokens are inside.
-Boundary cuts require no gluing. Interchanging \(x,y\) gives the
-converse. This proves unrestricted one-hole substitutability.
+At any other occurrence of \(x\) that marker fixes the alignment
+modulo \(\kappa\). The visible suffix of the opening and prefix
+of the closer each exceed \(hd\) letters, so neither can be
+a fragment of the padding. Indeed the pads occupy less than
+one codeword on the respective sides of the aligned boundaries.
+The suffix contains the last tag and the prefix the first tag.
+They therefore determine the two entire codewords, including
+any missing ends. All intervening codewords are visible.
+
+Consequently the same disjoint source subtrees occur here too.
+Replace them by their partners. The omitted ends agree with the
+partners by the choice of the first and last mismatches, so the
+result replaces exactly \(x\) by \(y\) in the new context. Reversing
+the roles proves unrestricted one-hole substitutability, including
+when \(P=Q=\eps\).
 
 \subsection{The missing type}
 
@@ -141,51 +126,7 @@ For \(L_n^-\) one can likewise ensure \(T=O(n)\) by additionally
 allowing \(Z_i\to C_c Z_{i-1} C_{\bar c}\) for \(i\ge2\).
 These redundant rules preserve language, linear size and rank two.
 
-\paragraph{Fixed exterior words.}
-For the general tests choose words \(P,Q\) of values \(p,q\)
-from \eqref{eq:exposed}, using the empty word for an adjoined
-identity. Then \(P L_n Q\) is still unconditionally one-hole
-substitutable if the code constants are chosen sufficiently large.
-Here are the boundary details, since arbitrary padding need not
-preserve the promise. For instance \(\{a,b\}\) satisfies unrestricted
-one-hole substitution, whereas in \(\{aa,ab\}\) the factors \(a,b\)
-share \(a\hole\) but disagree at \(\hole a\).
-
-Replace \(\Xi\) by a positive power so that
-\(hd>|P|+|Q|\), and increase \(r\) to \(2h+12\). The value \(k\)
-is unchanged. Both outer gaps before and after the designated
-blocks now have length at most \((8+2h)d\). The same overlap
-argument forces every occurrence of \(A^r\) to be designated.
-Phases are measured from the beginning of the encoded part,
-continuing periodically into the padding. No fictitious token
-lies in either pad. Indeed the left pad is shorter than the
-suffix from a token, and the right pad shorter than the prefix
-before a token. Hence every phase inside the left pad lies after
-the token phase, and every phase inside the right pad before it.
-
-Consider the left cut of \(x\) in the three known words
-\(uxv,uyv,u'xv'\), and the required word \(u'yv'\). Since \(x\) carries
-two tokens, the cut has the same phase in all four. Let \(G\) and
-\(G'\) be the pieces of \(x\) and \(y\) from the cut to the next
-boundary, which is a codeword boundary or the end of the left pad.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item If \(u\) and \(u'\) both end in the left pad, then \(u=u'\), and
-\(u'yv'=uyv\) up to the right cut.
-\item If \(u\) ends in the left pad and \(u'\) in a codeword, then
-\(G\) and \(G'\) are both the remaining part of the fixed pad, so
-\(G=G'\). The pair formed by the exterior piece of \(u'\) and \(G\)
-is valid by \(u'xv'\), and \(G'=G\) is therefore valid too.
-\item If \(u\) ends in a codeword and \(u'\) in the left pad, the token
-of that codeword lies in the exterior piece, by the phase. That
-piece determines the codeword, so \(G=G'\). In \(u'xv'\) the piece
-\(G\) completes the pad, and so does \(G'\).
-\item If both end in codewords, the gluing above applies unchanged.
-\end{enumerate}
-Right cuts are symmetric, with the right pad. Cuts at boundaries
-need no gluing. In particular the list argument is unchanged,
-since the pads contribute no tokens.
-
-A start rule adding these two fixed strings preserves linear size,
+A start rule adding the fixed strings \(P,Q\) preserves linear size,
 linear rule thickness and rank at most two. The test \(C\) accepts
 precisely \(P w_n Q\) in this target, by \eqref{eq:exposed}.
 
