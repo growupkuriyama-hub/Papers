@@ -50,3 +50,5 @@ import P13.ExchangeTriples
 import P13.ExchangeIncidence
 import P13.ExchangeCrossing
 import P13.ExchangeComplete
+import P13.WideForkCount
+import P13.PeriodCutWidths

@@ -307,3 +307,14 @@ import P13
 #print axioms P13.OneHole.exchange_bound
 #print axioms P13.OneHole.shift_integer_sites
 #print axioms P13.OneHole.sites_span
+#print axioms P13.OneHole.short_pieces_of_fork_count
+#print axioms P13.OneHole.forest_width_lt
+#print axioms P13.OneHole.wideForks_count
+#print axioms P13.OneHole.wideForks_pairwise
+#print axioms P13.OneHole.equal_width_selection_disjoint
+#print axioms P13.OneHole.interval_wide_fork_count
+#print axioms P13.OneHole.drop_whole_periods
+#print axioms P13.OneHole.replace_same_phase_slice
+#print axioms P13.OneHole.width_le_of_period_graft
+#print axioms P13.OneHole.cut_in_power
+#print axioms P13.OneHole.cut_width_eq
