@@ -2,7 +2,7 @@
 
 `P13/CollectShape.lean` uses the distinct-key invariant, not an
 assumption about the expanded blocks. Each key is a word of length
-`c=3+|A||S|^2` and the ordered key list injects into `Fin c → A`.
+`c=3+|A||S|^2` and the positions of distinct keys inject into `Fin c → A`.
 So there are at most `k=|A|^c` entries. Each renders from three factors
 `P, U^(i+1), aQ`; the residual suffix gives one more factor.
 All bases have length at most `c`. This checks exactly the

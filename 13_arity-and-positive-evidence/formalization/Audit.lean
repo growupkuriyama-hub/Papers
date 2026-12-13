@@ -67,3 +67,8 @@ import P13
 #print axioms P13.Collect.scan_shape
 #print axioms P13.Collect.normalize_shape
 #print axioms P13.Collect.normalize_regular
+#print axioms P13.TupleContext.one_context_one_class
+#print axioms P13.TupleContext.context_determines_length
+#print axioms P13.TupleContext.rectangle
+#print axioms P13.TupleContext.subAt_one_iff
+#print axioms P13.TupleContext.subAt_two_iff
