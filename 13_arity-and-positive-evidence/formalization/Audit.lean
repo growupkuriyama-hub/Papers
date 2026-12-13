@@ -146,3 +146,13 @@ import P13
 #print axioms P13.MCFG.Record.gather_donors
 #print axioms P13.MCFG.Record.gather_preserves_length
 #print axioms P13.MCFG.Record.count_from_records
+#print axioms P13.MCFG.actual_postorder_aligned
+#print axioms P13.MCFG.Overlay.Aligned.render_original
+#print axioms P13.MCFG.Overlay.Aligned.render_material
+#print axioms P13.MCFG.Overlay.Aligned.compile_mass
+#print axioms P13.MCFG.Span.positions_nonoverlap
+#print axioms P13.MCFG.Overlay.Aligned.original_intervals
+#print axioms P13.MCFG.Overlay.Aligned.revised_intervals
+#print axioms P13.MCFG.Chunk.render_group
+#print axioms P13.MCFG.Overlay.Aligned.old_stretches_le
+#print axioms P13.MCFG.Overlay.Aligned.packed_residue_bound
