@@ -222,3 +222,9 @@ import P13
 #print axioms P13.Completion.RunTapePlan.head_fits
 #print axioms P13.Completion.RunTapePlan.residue_for
 #print axioms P13.Completion.RunTapePlan.collects
+#print axioms P13.Completion.Retained.one_value
+#print axioms P13.Completion.retained_tuple
+#print axioms P13.Completion.bounded_retained_tuple
+#print axioms P13.Completion.normalizedCode_eq_iff
+#print axioms P13.Completion.length_headIds_eq
+#print axioms P13.Completion.touched_count_le

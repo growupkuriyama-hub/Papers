@@ -34,3 +34,4 @@ import P13.CompletionMarkedSlots
 import P13.CompletionRunBoundaries
 import P13.CompletionOrderedHeads
 import P13.CompletionRunTapePlan
+import P13.CompletionResidueTuple
