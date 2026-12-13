@@ -228,3 +228,15 @@ import P13.TupleLearningReduction
 import P13.FiniteRuleChart
 
 import P13.BoundedWordEnumeration
+
+import P13.MCFGSubstring
+
+import P13.MCFGChartEntries
+
+import P13.MCFGQueryChart
+
+import P13.MCFGChartBounds
+
+import P13.TupleCandidateBudget
+
+import P13.TupleCandidateDomain
