@@ -1,4 +1,4 @@
-import P13.CollectSharpRegular
+import P13.UniformReduction
 
 open P13 P11.FixedTyping
 
@@ -29,3 +29,9 @@ example (w : Word Bool) : Collect.OnePowerShape 5 32 (Collect.normalize blind w)
   change Collect.OnePowerShape (blockLength Bool Unit)
     (Fintype.card Bool^blockLength Bool Unit) (Collect.normalize blind w)
   exact Collect.normalize_one_power blind w
+
+example : (Collect.normalizeMetered blind 100 (key*key)).1.toList =
+    [false,true,false,true,false,true,false,false,true,false] := by decide
+
+example : (Collect.normalizeMetered blind 100 (key*key)).2 ≤
+    10*(10 + Collect.stepConstant 5 32 100)+7*10+12*32+2 := by decide
