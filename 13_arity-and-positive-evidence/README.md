@@ -4,20 +4,20 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 13 December 2026
 
 [English manuscript](main.pdf) · [English source](main.tex) · [日本語版PDF](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md) · [数学的圧縮の第二段階](research/compression-stage2-2026-12-13.ja.md) · [前哨戦2の吟味と統合](research/pre-astra-integration-2026-12-13.ja.md)
 
-[数学的圧縮と次数8の検証](research/astra-2026-12-13/REPORT.ja.md) · [Previous proofs](research/archive/astra-eb9ad8fc/)
+[数学的圧縮と次数8の検証](research/astra-2026-12-13/REPORT.ja.md) · [認知的圧縮の報告](research/cognitive-2026-12-13/REPORT.ja.md) · [Previous proofs](research/archive/cognitive-7ca8033/)
 
 ## What changes at the second hole
 
 One-hole substitution admits every singleton language. Two cuts of a single example can instead give two interchangeable pairs of constituents. The resulting identities force a length-preserving reduction to a common bounded regular language in every target satisfying the two-hole condition.
 
-**Theorem 2.1** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 9.3 makes the test independent of the recognizing morphism.
+**Theorem 2.3** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
 
-**Theorem 2.2** sets the two typings equal and allows all tests. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
+**Theorem 2.4** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 9.3 makes the test independent of the recognizing morphism.
 
 | Scope | Result |
 | --- | --- |
-| One hole, CFG | Exact commutative-fibre criterion. On the polynomial side the sample cost is $O_s(g^5T^3)$ in CFG size $g$ and rule thickness $T$, degree 8, and degree 11 in the sum of size, nonterminal thickness and two (representatives $O_s(g^4T^3)$). Fixed-alphabet exponential lower bound otherwise. |
-| Independent tests, one hole | Lemma 5.3 gives degree linear in the number of image sizes. Corollary A.7 shows this dependence is necessary up to constants, even with a two-valued test. |
+| One hole, CFG | Exact commutative-fibre criterion. On the polynomial side (Appendix C) the sample cost is $O_s(g^5T^3)$ in CFG size $g$ and rule thickness $T$, degree 8, and degree 11 in the sum of size, nonterminal thickness and two (representatives $O_s(g^4T^3)$). Fixed-alphabet exponential lower bound otherwise. |
+| Independent tests, one hole | Lemma 5.3 gives degree linear in the number of image sizes (Appendix C). Corollary A.7 shows this dependence is necessary up to constants, even with a two-valued test. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
 | One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(g(G)^2\max\{1,\tau_G\})$. Every typing: a factor $g(G)\,T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
@@ -25,9 +25,16 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-quantitative-learning/) and [Paper 12](../12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review. No formal verification or submission is claimed.
 
-## How to check the upper bounds
+## How to check the proofs
 
-For the classification, read the common setup in §4 and then the relevant case. For several holes the postorder argument ends at (B). For one hole, Lemmas 5.1–5.4 and the decomposition in §5.2 suffice. The explicit forest height is needed only for the numerical width threshold. To check the sharper degree, read §5.3 with the two splits in Lemma 5.3 and the conversion in §7.3. Appendix A.7 tests the limits of the general estimate. The decision procedure in §8.2 uses the run annotations of §4 and does not depend on the period proof.
+Section 2.5 splits the proofs of Theorems 2.3 and 2.4 into twelve modules (Table 2), each with its own statement, inputs and literature. Lemma 2.1 (one context, one class) is used throughout.
+
+- **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, then Lemmas 4.3–4.5 and the bound (B).
+- **One hole:** Lemmas 3.1–3.3, Lemma 4.2, then Lemmas 5.1–5.5. Lemma 5.1 concerns CFG trees only and Lemma 5.2 transformations only. Lemma 5.3 is split into Claims 0–4.
+- **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
+- **Learning:** Proposition 7.1 and Corollary 7.2. Table 3 lists the operators.
+
+Appendix C (explicit degrees, including degree 8 on the diagonal) is not used by the classification. The decision procedure in §8.2 uses the run annotations of §4 and does not depend on the period proof.
 
 ## Reproduction
 
@@ -50,6 +57,7 @@ python3 -I checks/returns.py > /tmp/paper13-returns.txt
 diff -u checks/returns.txt /tmp/paper13-returns.txt
 python3 -I checks/compression.py > /tmp/paper13-compression.txt
 diff -u checks/compression.txt /tmp/paper13-compression.txt
+python3 -I research/cognitive-2026-12-13/metrics.py ../01_fixed-h-cfg/main.tex main.tex
 ```
 
 The Japanese audit records the additional replay of the original two-hole checks. The tests complement the proofs and cover selected finite instances only.
