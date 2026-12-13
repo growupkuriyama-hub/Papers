@@ -2,7 +2,7 @@
 
 Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 13 December 2026
 
-[English manuscript, 30 pp.](main.pdf) · [English source](main.tex) · [日本語版、29ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
+[English manuscript, 30 pp.](main.pdf) · [English source](main.tex) · [日本語版、28ページ](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
 
 ## What changes at the second hole
 
@@ -31,6 +31,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 (cd japanese && latexmk -xelatex -interaction=nonstopmode -halt-on-error main_JP.tex)
 python3 checks/replay.py > /tmp/paper13-replay.txt
 diff -u checks/replay.txt /tmp/paper13-replay.txt
+python3 checks/multi.py > /tmp/paper13-multi.txt
+diff -u checks/multi.txt /tmp/paper13-multi.txt
 ```
 
 The Japanese audit records the additional replay of the original two-hole checks. The tests complement the proofs and cover selected finite instances only.

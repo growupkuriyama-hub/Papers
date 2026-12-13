@@ -104,120 +104,86 @@ The map preserves length and every letter count. In particular
 \end{theorem}
 
 \begin{proof}
-Fix an alphabet order and put \(c=3+|\Sigma||\M|^2\).
-In a word \(z\) of length \(c\), colour each internal letter by
-the letter itself and the types strictly before and after it.
-Two have the same colour. Fix such a pair for each \(z\), giving
+Put \(c=3+|\Sigma||\M|^2\). In any word \(z\) of length \(c\),
+colour each internal letter by the letter itself and the types
+strictly before and after it. Two have the same colour. For
+each \(z\) fix the first such pair in order of positions, giving
 \[
  z=P a T' a Q=P U a Q=P a V Q,\quad U=aT',\quad V=T'a,
  \qquad s(P)=s(PU),\quad s(Q)=s(VQ).
 \]
 Here \(P,Q\) are positive, \(T'\) may be empty and \(a\) is a
-letter. Write \(z_i=P U^i a Q\), so \(z=z_1\).
+letter. In particular \(Ua=aV\). Write \(z_i=P U^i a Q\), so \(z=z_1\).
 
-\paragraph{Moving one loop.}
-If some word of \(L\in\Sub_2(s)\) contains \(z\), the tuples
-\((P,VQ)\) and \((PU,Q)\) share a context with gap \(a\).
-Thus in every surrounding context and for every \(Y\ne\eps\),
+\paragraph{The same cut works at every exponent.}
+Suppose some word of \(L\in\Sub_2(s)\) contains \(z_j\), \(j\ge1\).
+With \(G=U^{j-1}a\) we have
+\[
+ z_j=P\,G\,VQ=PU\,G\,Q .
+\]
+Thus \((P,VQ)\) and \((PU,Q)\) have equal types and share an
+accepting context with positive gap \(G\). In any surrounding
+context and for any \(Y\ne\eps\),
 \[
  P\,Y\,VQ\quad\longleftrightarrow\quad PU\,Y\,Q
  \tag{M}\label{move}
 \]
-preserves membership. In particular, in \(z_1 X z_1\) we may
-obtain either \(z_2 X z_0\) or \(z_0 X z_2\).
-Use \(Y=UaQXPa\) in the forward direction and
-\(Y=aQXPUa\) in the reverse direction, respectively.
-This works even for \(X=\eps\).
-Both changes preserve the total type by the two type equalities
-above, and preserve the multiset of letters.
-
-We use the changes only in the presence of a third disjoint copy of
-\(z\) to the right. Then they preserve \(\sim_s\) unconditionally.
-Indeed if either spelling occurs in an accepted word, the untouched
-copy licenses \eqref{move} in that language, in both directions. If neither
-spelling occurs there is nothing to check. This is why a witness
-outside the two modified copies is useful.
-
-\paragraph{Lexicographic descent.}
-Allow either change on three ordered disjoint copies whenever
-it strictly decreases the word lexicographically. In an irreducible
-word, for any such triple with first two copies \(z X z\), the
-word \(Y_0=aQX\) must be a prefix of the infinite periodic word
-\(U^\omega\). Otherwise the three continuations after the first \(P\)
-start with
+preserves membership. In particular, for \(i\ge1\) and arbitrary
+\(X\), including \(\eps\),
 \[
- Y_0,\qquad UY_0,\qquad UUY_0.
+ z_i X z_1\ \sim_s\ z_{i+1} X z_0 .
 \]
-At the first mismatch of \(Y_0\) with \(U^\omega\) the first and
-second are ordered in one direction. The same mismatch, shifted
-by \(|U|\), orders the second and third in that direction.
-Consequently one move strictly decreases the middle spelling.
-No comparison reaches past the indicated prefixes.
+Indeed take \(Y=U^i a Q X P a\). If the left side occurs in an
+accepted word, \(z_i\) licenses \eqref{move}. If the right side
+does, \(z_{i+1}\) licenses the reverse move. This proves both
+directions for every \(L\). The two type equalities preserve the
+whole type, and \(U,V\) have the same letter counts.
 
-Scan an irreducible word in aligned blocks of length \(c\).
-At a current block \(z\) with at least three occurrences among
-the remaining blocks, take the penultimate one as the second copy
-and the last as witness. Up to the start of that penultimate copy
-we read \(P U Y_0\), a fixed prefix \(P\) followed by a prefix of
-\(U^\omega\). Resume at the penultimate copy. Otherwise consume
-the current block. Each block word is visited at most three times.
-Each step contributes at most three powers of positive words of
-length at most \(c\), counting a nonempty partial period as a single
-power. The final suffix contributes at most one. Thus with
+\paragraph{Collecting loops at the first occurrence.}
+Maintain a list of blocks followed by an unprocessed suffix.
+Initially the list is empty. While the suffix has at least \(c\)
+letters, read its first \(c\) letters as \(z=z_1\).
+\begin{itemize}
+\item If \(z\) has no entry, remove this block from the suffix
+and append it to the list with key \(z\) and exponent one.
+\item Otherwise the entry with key \(z\) currently reads \(z_i\).
+Increase its exponent by one and replace the initial \(z_1\)
+of the suffix by \(z_0\). The intervening list entries form
+\(X\) in the displayed equivalence.
+\end{itemize}
+Always read the new suffix from its beginning. In particular
+\(z_0\) can participate in the next block. Each step shortens
+the suffix by at least one letter and preserves the whole word
+up to \(\sim_s\) and letter counts. Even copying the whole word
+at each step takes polynomial time. Output the list in order
+followed by the remaining suffix. This defines \(\nf_s\).
+
+There are at most \(|\Sigma|^c\) entries. Each is the product
+of three powers \(P,U^i,aQ\) with bases of length at most \(c\).
+The suffix needs at most one more. Thus we may take
 \[
  \mathcal A=\bigcup_{i=1}^c\Sigma^i,\qquad
- b=9|\Sigma|^c+1,\qquad
+ b=3|\Sigma|^c+1,\qquad
  B_s=\Bigl(\bigcup_{u\in\mathcal A}u^*\Bigr)^b,
- \quad Q_s(n)=|\mathcal A|^b(n+1)^b
+ \quad Q_s(n)=|\mathcal A|^b(n+1)^b .
 \]
-all irreducibles lie in \(B_s\), and at most \(Q_s(n)\) words
-of \(B_s\) have length at most \(n\). A product listing all factors
-\(u^*\) in a fixed order, repeated \(b\) times, witnesses boundedness.
-
-\paragraph{Computing one reduction.}
-Irreducibility of a word of length \(j\) is tested by trying all
-triples of disjoint occurrences at arbitrary offsets, in time
-polynomial in \(j\). It is inherited by factors, since a decreasing
-move inside a factor decreases the whole word. Write \(\mathrm{Irr}_j\)
-for the irreducible words of length \(j\), so
-\(|\mathrm{Irr}_j|\le Q_s(j)\). The algorithm builds, for
-\(j=1,\ldots,n\), a table \(\delta_j:\mathrm{Irr}_{j-1}\times\Sigma\to
-\mathrm{Irr}_j\) with \(\delta_j(r,x)\sim_s rx\).
-\begin{enumerate}[label=\textup{(\arabic*)}]
-\item List \(\mathrm{Irr}_j\) by appending each letter to each member of
-\(\mathrm{Irr}_{j-1}\) and keeping the irreducible results.
-\item For \(r\in\mathrm{Irr}_{j-1}\) and \(x\in\Sigma\) put \(w=rx\).
-While \(w\) is reducible, replace \(w\) by the result of its first
-decreasing move in a fixed order, then feed the prefix of length
-\(j-1\) of \(w\) letter by letter through
-\(\delta_1,\ldots,\delta_{j-1}\), starting at \(\eps\), and append the
-last letter of \(w\). Output the final \(w\) as \(\delta_j(r,x)\).
-\item On input \(w\), compute \(\nf_s(w)\) by one left-to-right pass
-through the tables.
-\end{enumerate}
-Feeding a word through the tables never increases it
-lexicographically, by induction on the length, since appending a
-letter preserves the order of equal-length words. So every iteration
-of the loop in (2) strictly decreases \(w\), and after it \(w\) is an
-irreducible word of length \(j-1\) followed by a letter. There are
-at most \(|\Sigma|Q_s(j-1)\) such words, so the loop terminates after
-that many iterations. Each table therefore costs polynomial time, and
-so does the pass in (3). The result \(\nf_s(w)\) uses only allowed
-moves. We need no confluence.
+Listing all stars in a fixed order and repeating the list \(b\)
+times witnesses boundedness. Choosing the bases and exponents
+bounds the number of words of length at most \(n\) by \(Q_s(n)\).
 \end{proof}
 
-\begin{example}[The role of a spare occurrence]
-For the trivial typing consider \(z=\mathtt{pabaq}\) and choose its
-two internal occurrences of \(\mathtt a\). Then
-\(U=\mathtt{ab}\), \(z_0=\mathtt{paq}\) and
-\(z_2=\mathtt{pababaq}\). For arbitrary \(X,Y\), the words
+\begin{example}[Two occurrences suffice]
+For the trivial typing take \(z=\mathtt{pabaq}\) with the two
+internal occurrences of \(\mathtt a\). Then \(U=\mathtt{ab}\).
+In every surrounding context we may change
 \[
- z X z Y z,\qquad z_0 X z_2 Y z,\qquad z_2 X z_0 Y z
+ \mathtt{pabaq}\,X\,\mathtt{pabaq}
+ \quad\longleftrightarrow\quad
+ \mathtt{pababaq}\,X\,\mathtt{paq}.
 \]
-have identical distributions in every language satisfying the
-two-hole condition. This instance of \eqref{move} works at the indicated
-length even if we use a larger block length in the theorem.
-The argument does not allow arbitrary permutations of letters.
+On the left the gap witnessing \eqref{move} is \(\mathtt a\),
+on the right it is \(\mathtt{aba}\). The two cuts work at this
+length even when the uniform choice of \(c\) is larger.
 \end{example}
 
 \paragraph{The universal count.}
