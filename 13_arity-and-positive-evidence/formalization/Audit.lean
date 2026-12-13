@@ -85,3 +85,9 @@ import P13
 #print axioms P13.Collect.quotient_one_power_card
 #print axioms P13.Collect.one_power_fixed_product
 #print axioms P13.Collect.uniform_reduction_metered
+#print axioms P13.TupleContext.length_fill
+#print axioms P13.Completion.tokens_spell_fill
+#print axioms P13.Completion.spelling_type
+#print axioms P13.Completion.passes_of_same_type
+#print axioms P13.Completion.Occurrence.replacement_realizes
+#print axioms P13.Completion.context_determines_weight
