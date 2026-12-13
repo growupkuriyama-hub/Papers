@@ -56,3 +56,10 @@ import P13
 #print axioms P13.LoopCut.transfer_power_length
 #print axioms P13.LoopCut.transfer_power_counts
 #print axioms P13.move_idempotent_powers
+#print axioms P13.Collect.bump_some
+#print axioms P13.Collect.bump_none
+#print axioms P13.Collect.step_exists
+#print axioms P13.Collect.step_tail_lt
+#print axioms P13.Collect.step_correct
+#print axioms P13.Collect.scan_correct
+#print axioms P13.Collect.normalize_sound
