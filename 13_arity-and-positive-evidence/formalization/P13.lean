@@ -204,3 +204,13 @@ import P13.FrameContexts
 import P13.InternalPattern
 
 import P13.InternalClasses
+
+import P13.OperatorTexts
+
+import P13.SortedLearningLaw
+
+import P13.SortedReconstruction
+
+import P13.SortedWitnessCost
+
+import P13.SortedSelectedTests

@@ -642,3 +642,16 @@ import P13
 #print axioms P13.Completion.internal_representative_of_exterior
 #print axioms P13.Completion.short_internal_classes
 #print axioms P13.Completion.short_root_types
+#print axioms P13.SortedLearning.Signature.equiv_apply
+#print axioms P13.SortedLearning.Signature.Test.sound
+#print axioms P13.SortedLearning.FromTests.sound
+#print axioms P13.SortedLearning.test_language_sound
+#print axioms P13.SortedLearning.Grammar.rule_names_equiv
+#print axioms P13.SortedLearning.Grammar.witnesses_characteristic
+#print axioms P13.SortedLearning.Grammar.witness_count
+#print axioms P13.SortedLearning.Grammar.witness_length_cost
+#print axioms P13.SortedLearning.Grammar.selected_characteristic
+#print axioms P13.OperatorTexts.forces_inclusion
+#print axioms P13.OperatorTexts.char_sample_iff
+#print axioms P13.OperatorTexts.identifies
+#print axioms P13.OperatorTexts.cheapest_repeat
