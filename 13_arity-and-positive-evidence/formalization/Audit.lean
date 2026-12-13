@@ -216,3 +216,9 @@ import P13
 #print axioms P13.Completion.decoded_positive
 #print axioms P13.Completion.context_of_ordered
 #print axioms P13.Completion.OpenSegments.checked_occurrence
+#print axioms P13.Completion.run_tape_plan
+#print axioms P13.Completion.SpanFilling.fromAligned
+#print axioms P13.Completion.interior_tape_plan
+#print axioms P13.Completion.RunTapePlan.head_fits
+#print axioms P13.Completion.RunTapePlan.residue_for
+#print axioms P13.Completion.RunTapePlan.collects
