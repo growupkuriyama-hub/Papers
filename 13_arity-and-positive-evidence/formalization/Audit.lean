@@ -179,3 +179,8 @@ import P13
 #print axioms P13.MCFG.Chunk.DonorBand.spell_join
 #print axioms P13.MCFG.Chunk.DonorBand.gathered_head
 #print axioms P13.MCFG.Chunk.exact_plan_for_spans
+#print axioms P13.MCFG.TreeFrame.tape_spells
+#print axioms P13.MCFG.TreeFrame.tape_one
+#print axioms P13.MCFG.TreeFrame.mem_root_tape
+#print axioms P13.MCFG.TreeFrame.render_tapeSpan
+#print axioms P13.MCFG.TreeFrame.root_spans
