@@ -552,3 +552,15 @@ import P13
 #print axioms P13.Lower.TestCode.passing_unique
 #print axioms P13.Lower.TestCode.exceptional_length
 #print axioms P13.Lower.TestCode.passing_exponential
+#print axioms P13.Lower.source_band
+#print axioms P13.Lower.shifted_band_fits
+#print axioms P13.Lower.word_code_read
+#print axioms P13.Lower.clipped_band_injective
+#print axioms P13.Lower.common_prefix_stops
+#print axioms P13.Lower.common_suffix_stops
+#print axioms P13.Lower.destination_band
+#print axioms P13.Lower.recover_destination_band
+#print axioms P13.Lower.transport_word_splice
+#print axioms P13.Lower.padded_literal_replacement
+#print axioms P13.Lower.padded_substitutable
+#print axioms P13.Lower.TestCode.subOne_target
