@@ -94,3 +94,19 @@ import P13.DiagonalFamilyExchange
 import P13.DiagonalFamilyBudget
 
 import P13.DiagonalPowerBound
+
+import P13.DiagonalRepresentative
+
+import P13.ShortExteriorEvidence
+
+import P13.ShortExteriorLearner
+
+import P13.NormalShortExterior
+
+import P13.DiagonalNormalizedReps
+
+import P13.DiagonalNormalizedEvidence
+
+import P13.OriginalRuleThickness
+
+import P13.DiagonalDegreeEight
