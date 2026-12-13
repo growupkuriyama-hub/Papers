@@ -50,3 +50,9 @@ import P13
 #print axioms P13.Reduction.put_in_context
 #print axioms P13.Decreasing.then_prefix_reduction
 #print axioms P13.Search.entryStates_card
+#print axioms P13.LoopCut.move_from_power
+#print axioms P13.LoopCut.transfer_power
+#print axioms P13.LoopCut.transfer_power_type
+#print axioms P13.LoopCut.transfer_power_length
+#print axioms P13.LoopCut.transfer_power_counts
+#print axioms P13.move_idempotent_powers
