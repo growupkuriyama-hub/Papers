@@ -240,3 +240,19 @@ import P13.MCFGChartBounds
 import P13.TupleCandidateBudget
 
 import P13.TupleCandidateDomain
+
+import P13.TemplateValidation
+
+import P13.TemplateEnumeration
+
+import P13.TemplateLiteralBlocks
+
+import P13.BlockTemplateSearch
+
+import P13.MCFGTemplateEquality
+
+import P13.TupleRuleTests
+
+import P13.OrdinaryTuplePool
+
+import P13.ReducedTupleSearch
