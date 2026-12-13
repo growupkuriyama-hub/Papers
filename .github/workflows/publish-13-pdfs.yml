@@ -1,0 +1,114 @@
+name: Publish 13 (The Arity of Substitution and the Size of Positive Evidence) PDFs to fixed URLs
+
+# Builds the English and Japanese PDFs of paper 13 and commits them to fixed
+# paths on main whenever their sources change:
+#   13_arity-and-positive-evidence/main.pdf               (pdfLaTeX, from main.tex and the section files)
+#   13_arity-and-positive-evidence/japanese/main_JP.pdf   (XeLaTeX, from japanese/*.tex)
+# Commits made here use GITHUB_TOKEN, which does not trigger further workflow
+# runs, and they touch only the PDFs, so there is no loop.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "13_arity-and-positive-evidence/*.tex"
+      - "13_arity-and-positive-evidence/japanese/*.tex"
+      - "13_arity-and-positive-evidence/checks/replay.*"
+      - ".github/workflows/publish-13-pdfs.yml"
+  schedule:
+    - cron: "53 18 * * *"   # daily at 03:53 JST, as a safety net
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stable-paper-pdf-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Decide which PDFs are out of date
+        id: stale
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=13_arity-and-positive-evidence
+          wf=.github/workflows/publish-13-pdfs.yml
+          check() {  # $1 pdf, rest sources -> prints true if the PDF must be rebuilt
+            local pdf_path=$1 src pdf; shift
+            src=$(git log -1 --format=%ct -- "$@" "$wf")
+            pdf=$(git log -1 --format=%ct -- "$pdf_path" || true)
+            if [ "${{ github.event_name }}" != "schedule" ] || [ ! -f "$pdf_path" ] || [ -z "$pdf" ] || [ "$pdf" -lt "$src" ]; then
+              echo true
+            else
+              echo false
+            fi
+          }
+          echo "en=$(check "$d/main.pdf" $d/*.tex)" >> "$GITHUB_OUTPUT"
+          echo "jp=$(check "$d/japanese/main_JP.pdf" $d/japanese/*.tex)" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      - name: Check finite replay and English/Japanese alignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 13_arity-and-positive-evidence
+          python3 -I checks/replay.py > /tmp/paper13-replay.txt
+          diff -u checks/replay.txt /tmp/paper13-replay.txt
+
+      - name: Compile English PDF (pdfLaTeX)
+        if: steps.stale.outputs.en == 'true'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: 13_arity-and-positive-evidence
+          root_file: main.tex
+          texlive_version: 2026
+
+      - name: Compile Japanese PDF (XeLaTeX, Noto Serif CJK JP)
+        if: steps.stale.outputs.jp == 'true'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: 13_arity-and-positive-evidence/japanese
+          root_file: main_JP.tex
+          texlive_version: 2026
+          os: debian
+          extra_system_packages: "fonts-noto-cjk"
+          latexmk_use_xelatex: true
+
+      - name: Verify PDFs and report page counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pdf in 13_arity-and-positive-evidence/main.pdf 13_arity-and-positive-evidence/japanese/main_JP.pdf; do
+            test -s "$pdf"
+            test "$(head -c 4 "$pdf")" = "%PDF"
+            pages=$( (command -v pdfinfo >/dev/null && pdfinfo "$pdf" | awk '/^Pages:/{print $2}') || echo "?")
+            echo "Verified $pdf ($(wc -c < "$pdf") bytes, about $pages pages)"
+            echo "- \`$pdf\`: about $pages pages" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Commit PDFs to fixed URLs
+        if: steps.stale.outputs.en == 'true' || steps.stale.outputs.jp == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- 13_arity-and-positive-evidence/main.pdf 13_arity-and-positive-evidence/japanese/main_JP.pdf
+          if git diff --cached --quiet; then
+            echo "Both PDFs already match the current sources."
+            exit 0
+          fi
+          git commit -m "Refresh 13 (The Arity of Substitution and the Size of Positive Evidence) PDFs from sources [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
