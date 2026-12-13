@@ -2,7 +2,7 @@
 
 Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 13 December 2026
 
-[English manuscript](main.pdf) · [English source](main.tex) · [日本語版PDF](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md)
+[English manuscript](main.pdf) · [English source](main.tex) · [日本語版PDF](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md) · [数学的圧縮の第二段階](research/compression-stage2-2026-12-13.ja.md)
 
 ## What changes at the second hole
 
@@ -14,7 +14,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 | Scope | Result |
 | --- | --- |
-| One hole, CFG | Exact commutative-fibre criterion. Degree 22 in the sum of CFG size, ordinary nonterminal thickness and two on the polynomial side. Fixed-alphabet exponential lower bound otherwise. |
+| One hole, CFG | Exact commutative-fibre criterion. Degree 15 in the sum of CFG size, ordinary nonterminal thickness and two on the polynomial side (representatives: degree 14). Fixed-alphabet exponential lower bound otherwise. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
 | One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(g(G)^2\max\{1,\tau_G\})$. Every typing: a factor $g(G)\,T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
