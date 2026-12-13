@@ -1,0 +1,304 @@
+\section{From completions to learning}\label{sec:learn}
+
+\subsection{The many-sorted argument}
+
+We isolate the part of the proof that uses only Yoshinaka's
+\(\Sigma\)-grammar framework~\cite{Y15}. We use \(\Omega\) for the
+signature to distinguish it from the alphabet. Objects have sorts,
+and operations take specified input sorts to an output sort.
+A rule applies an operation to the objects derived by its children.
+One distinguished sort contains the examples. Contexts take objects
+to examples and include the identity at this sort. We require closure
+under fixing all inputs of an operation but one and composing with
+an output context. A finite typing at each sort is compositional
+if the output type is determined by the operation and input types.
+As above, objects of a sort and type sharing an accepting context
+must have identical distributions in the target.
+
+For an observed sample, allow a nonterminal \([x]\) for each object
+\(x\) observed in a context. Sorts are implicit in the notation.
+Allow starts at examples, links \([x]\to[y]\) between equal-type
+objects sharing an observed context, and decompositions
+\([z]\to p([x_1],\ldots,[x_k])\) when \(z=p(x_1,\ldots,x_k)\)
+is observed. This includes nullary operations. We use signatures
+where the required observations, links and decompositions can be
+enumerated finitely and effectively. In a capped version only
+decompositions within the rank cap are included.
+
+We assume that decomposing an observed value also exposes
+each input in the induced context. Take the operator to include
+only the indicated starts, links and observed decompositions.
+\begin{proposition}[Witness cost in a sorted signature]\label{prop:sorted}
+Annotate every node of every successful derivation by the type of
+its yield. Write \(X\) for a realized nonterminal with its type, and
+\(X\to p(Y_1,\ldots,Y_k)\) for a realized annotated rule.
+For each \(X\) choose an accepting derivation context \(E_X\)
+for the underlying nonterminal, using the identity at starts.
+Choose an object \(x_X\) of the indicated sort and type with
+\(E_X[x_X]\in L\). The observations
+\begin{equation}\label{eq:samples}
+ E_X[x_X],\qquad E_X[p(x_{Y_1},\ldots,x_{Y_k})]
+\end{equation}
+are characteristic for reconstruction including these ranks.
+If context application adds at most \(a_0\) to size, the operations
+used add at most \(b_0\) to the sum of input sizes and
+\(|x_X|\le u\), the total cost is at most
+\[
+ N_\mathrm{ann}\bigl(1+a_0+b_0+\max(1,r_G)u\bigr),
+\]
+where \(N_\mathrm{ann}\) counts realized annotated nonterminals and
+rules together. The choices need only solve the indicated context
+completion problems.
+\end{proposition}
+\begin{proof}
+All yields at \(X\) share \(E_X\) with \(x_X\). Distribution
+equivalence is preserved by each operation, by varying its inputs
+one at a time and composing contexts. Hence all observations
+in \eqref{eq:samples} are positive. Conversely every derived object
+at \([z]\) is equivalent to \(z\), by induction using this same
+composition fact and substitutability at links. This proves
+soundness. For completeness each annotated rule is simulated from
+\([x_X]\) by a link to its displayed operation value and a decomposition.
+Induction on the original derivation gives coverage. All witnesses
+persist on larger positive samples. Summing their costs gives the bound.
+\end{proof}
+
+This formulation counts the cost of completing a context in the
+target, leaving the hidden grammar free to derive the completed
+example by any parse. Requiring \(x_X\) itself to be derived at
+\(X\) would change the problem. For arbitrary signatures, finite
+typing alone gives no polynomial bound on completion, as the word
+case of \cite{P11} shows.
+
+\subsection{Application to tuples}
+
+Use sorts \(1,\ldots,f\) of positive tuples, the good templates
+as operations, and sort one for examples. The contexts of
+Section~\ref{sec:model} are closed under fixing the other children,
+by the positive gap property. All such contexts can be realized
+using the template with the indicated literals and a single tuple
+input. Types are applied componentwise. Observed tuples come from
+disjoint ordered intervals with nonempty internal gaps in sample words.
+Each tuple has a constant rule spelling it out. The resulting operator
+is \(\B^{\le r}_{f,s}\), with an extra empty-word rule exactly when
+\(\eps\) is observed. Write \(\B_{f,s}\) for the uncapped version.
+It is finite since every child consumes at least one letter.
+Both operators contain their data and are sound in every
+\(L\in\mathcal S_f(s)\) containing those data.
+
+For the remainder of the upper bound assume condition (i) of
+Theorem~\ref{th:completion} with \(t=s\) and full tests, and \(L\in\mathcal S_a(s)\).
+\begin{corollary}[Internal classes and root types]\label{cor:internal}
+Uniformly in the rank of \(G\), for every realized
+\(X=(A,\uu m)\) the common \(\equiv_{L,s}\)-class of its yields
+has a representative of length at most \(p_{s,f,a}(g,T)\), for a
+fixed polynomial \(p_{s,f,a}\). This includes the minimum positive
+length of every realized sentence type.
+\end{corollary}
+\begin{proof}
+Use the pattern \(E_A\) with its slots constrained by
+\(s^{-1}(m_i)\). It is feasible and has size at most \(T+f\).
+Apply Theorem~\ref{th:completion}. The resulting tuple shares
+\(E_A\) with every yield of \(X\) and has the right type.
+At \(S\) the context is the identity.
+\end{proof}
+
+\paragraph{Fixed rank.}
+For \(r_G\le r\), a rule has at most \(|\M|^{fr}\) annotations,
+since child types determine the output type. The number of annotated
+nonterminals is at most \(|V(G)||\M|^f\). Proposition~\ref{prop:sorted}
+applies with \(a_0=b_0=T\) and \(u=p_{s,f,a}(g,T)\). This gives the
+cardinality and cost bounds, adding one for an observed empty word.
+The operator takes polynomial time for fixed \(f,r\). Enumerate
+tuple occurrences by at most \(2f\) cuts per datum and decompositions
+by at most \(2fr\) further cuts and a bounded number of input
+assignments, leaving the other letters literal. Links use pairs of
+occurrences with identical context and equal types.
+Membership is decided by a finite chart on tuples of substrings of
+the queried word. Close under the rules until no new entry appears.
+The chart has polynomially many entries and a rule uses at most
+\(r\) child entries. Induction on trees gives completeness of this
+test since every component occurs intact in the final word.
+
+\begin{example}[A long typed yield with a short representative]
+Let \(s\) record presence of \(\mathtt b\) on \(\{\mathtt a,\mathtt b\}\).
+Use the rules
+\[
+ X_0\to\mathtt a\mid\mathtt b,\qquad
+ X_{i+1}\to X_iX_i\mid\mathtt b\quad(0\le i<n),\qquad
+ S\to X_n\mid Z,\qquad
+ Z\to ZZ\mid\mathtt a\mid\mathtt b.
+\]
+The target is \(\Sigma^+\), so every required rectangle holds.
+All rules have short witnesses of length \(O(n+1)\) by taking
+the short sibling at every step. The sole unmarked yield at \(X_n\)
+has length \(2^n\). Its distribution representative \(\mathtt a\)
+has length one. Even for this target, an argument bounding the
+original grammar's shortest typed yields would fail.
+\end{example}
+
+\subsection{The word operators and the original thickness}
+
+For \(f=1\) the binary positive presentation uses just letters,
+units and concatenation. In \(\mathsf{Rec}_s\) of
+\cite[Section 4.1]{KuriyamaTCS1} every observed positive factor
+is named. Every positive split gives a binary rule, every observed
+letter a lexical rule, every equal-type shared context a unit link,
+and each datum a start alternative, with \(\eps\) separate.
+These rules suffice for \eqref{eq:samples}, including the
+identity decomposition for a unit rule (use no step). The binary
+operator of \cite{P11} collapses the symmetric links to classes
+and allows the empty factor with a fresh identity type. Collapsing
+links preserves the language by mutual reachability. Empty children
+only duplicate a factor with an empty sibling, and the empty
+class derives only \(\eps\). This proves the same witness bound
+for both operators. In particular at \(a=1\) even an uncapped
+CFG admits a polynomial-time operator on the polynomial side.
+
+For an arbitrary CFG write \(|G|\) for rules plus right-side
+symbols and \(\tau_G\) for the maximum ordinary minimum yield
+length over productive nonterminals. Trim and, for each nonterminal
+capable of positive output, follow a simple dependency path to a
+rule writing a letter. Fill all other positions by shortest
+ordinary yields. This bounds the shortest positive yield by
+\(|G|\max(1,\tau_G)\). Isolate letters and binarize. For a new
+segment use a positive yield at one position and ordinary shortest
+yields elsewhere. Thus with \(\Gamma=|G|+\tau_G+2\) all these
+positive minima are \(O(\Gamma^2)\). Remove empty productions,
+adding all nonempty omissions of nullable children, and trim.
+Induction erasing or reinserting empty subtrees preserves all
+positive yields at retained symbols. The number of rules and
+symbols stays \(O(\Gamma)\). Empty yield classes in the original
+binary form are singletons under the fresh type. A positive pair
+in a reduced original grammar remains reachable, since the chosen
+positive constituent makes its whole sentence positive.
+
+For \(s=t\) satisfying \eqref{eq:F}, Proposition~\ref{prop:degree}
+gives \(P=O(\Gamma^5)\) and representative length
+\(O_s(N^2P^4)=O_s(\Gamma^{22})\). Reaching contexts cost \(O(\Gamma^3)\) by
+simple paths. There are \(O_s(\Gamma)\) witnesses, each of length
+\(O_s(\Gamma^{22})\), so \(O_s(\Gamma^{23})\) suffices, including
+one extra repetition below. This improves the degree 30 of
+\cite{P11}. For any typing the same construction
+using shortest actual typed yields costs at most
+\(2^{O_s(|G|)}\mathrm{poly}(\Gamma)\) by the typed height bound
+and binary branching. The exponential scale is attained in
+Section~\ref{sec:lower}.
+
+\paragraph{The shape of the bound.}
+Appendix~\ref{app:shape} refines this picture at one hole. For
+local-group typings the sample cost is
+\(O(\len G^2\max\{1,\tau_G\})\) (Theorem~\ref{th:sh-lg}). For every
+typing a factor \(\len G\,T_G/23\) is necessary, on finite targets whose
+presentations are within a constant factor of the smallest
+(Proposition~\ref{prop:sh-linear}). A binary semilattice typing
+satisfying \eqref{eq:F} admits no bound linear in the thickness, since
+its samples exceed \(T_G^2/4\) (Proposition~\ref{prop:sh-binary}). So the
+degree on the polynomial side depends on the typing.
+
+At any fan-out and rank at most one, minimize yield length at a given type, then node count. The resulting derivations are paths without repeated annotated nonterminals.
+They have polynomial length even without the criterion, by
+additivity. The same witness argument applies. Thus the hard
+side requires rank two.
+
+\subsection{Evidence drawn from the common test language}
+
+Assume \(a\ge2\).
+For \(K\) finite let \(n_K=\max(\{0\}\cup\{|w|:w\in K\})\).
+Define, for an auxiliary language \(D_0\),
+\[
+ K[D_0]=K\cup
+ \{w\in D_0: |w|\le n_K,\ \nf_s(w)\in K\}.
+\]
+If \(K\subseteq L\in\Sub_2(s)\), the whole expansion lies in \(L\).
+The expansion is monotone in \(K\). For any fixed \(v\),
+\(K[B_s^v]\) can be built in polynomial time by enumerating bounded
+expressions, since the exponents of positive factors are at most
+\(n_K\).
+
+\paragraph{Sparse samples at fixed rank.}
+We first arrange for every rule to be either a single letter or a
+template containing only variables. For every maximal positive
+literal block in a template introduce a fresh fan-out-one child
+deriving exactly that block by a binary tree of concatenations and
+letter rules. Single-letter constant rules may stay as they are.
+This preserves goodness, has linear size and does not increase
+ordinary rule thickness, since each old use expands to a use of
+all its new rules. A template with at most \(fr\) variables and
+at most \(f\) outputs has at most \(fr+f\) literal blocks.
+The new rank cap is \(R=\max(2,r+fr+f)\).
+
+Use the witnesses of the fixed-rank construction for this presentation,
+then independently normalize every fixed word of each context
+\(E_A\) and every component of every chosen representative by
+\(\nf_s\). This preserves each witness's membership by the
+one-hole distribution identity of Theorem~\ref{th:test}.
+All context gaps keep their lengths. The same normalized context
+is used in both observations for a link, so the simulation in
+Proposition~\ref{prop:sorted} still applies. Each new witness \(w\)
+is a concatenation of at most \(v=f+1+fR\) members of \(B_s\),
+including possible empty factors. The letter case uses the fact
+that individual letters belong to \(B_s\).
+
+Supply only \(\nf_s(w)\) for every such witness, including
+\(\eps\) if required. Cardinality and cost cannot increase.
+For any positive data \(K\) containing this sample,
+\(K[B_s^v]\) contains every \(w\), since \(\nf_s\) preserves length.
+Thus \(\B^{\le R}_{f,s}(K[B_s^v])\) is exact. Its time and
+membership bounds are polynomial for the fixed parameters.
+Only this variant uses the enlarged hypothesis cap.
+
+\paragraph{Unrestricted rank.}
+Even without a fixed rank cap, all words of \eqref{eq:samples}
+have length at most
+\(n=2T+\max(1,r_G)p_{s,f,a}(g,T)\).
+There may be exponentially many annotated rules. Supply instead
+\[
+ F=L\cap B_s\cap\Sigma^{\le n}.
+\]
+Its cost is at most \((n+1)Q_s(n)\). Each required witness \(w\)
+has \(\nf_s(w)\in F\), so \(K[\Sigma^*]\) contains every witness
+whenever \(F\subseteq K\subseteq L\).
+The single operator \(\B_{f,s}(K[\Sigma^*])\) therefore works for
+all ranks. It enumerates a finite set of words up to \(n_K\) and
+does not need the value of \(n\).
+
+\paragraph{Forcing and text learning.}
+For all these operators soundness holds in every promised
+superlanguage of the data. Thus any characteristic sample from
+these constructions also forces inclusion. This argument includes
+the binary operator for \(a=1\).
+For each operator start at its empty-data grammar.
+Use fixed encodings for the hypotheses. Store the
+distinct data. Rebuild on a rejected example and also on the
+first repeated example, using all stored data, as in \cite{P11}.
+At each step the language contains the data and lies in the target.
+After a characteristic set appears, the next rebuild, if any, is
+exact. Only the first-repeat trigger could then cause one more
+rebuild. If there is no later rebuild, the unchanged grammar
+accepts the entire text. Thus the grammar stabilizes correctly.
+Listing the characteristic set once and repeating its cheapest
+element forces an exact final rebuild, giving the locking bound.
+The set is nonempty for a nonempty target since the empty-data
+grammars generate nothing. At fixed rank the chart and reconstruction
+bounds give polynomial time in the cost of the text prefix.
+\subsection{Regular labels on the sorts}
+
+The theorem also permits a separate finite inventory of labels on
+each tuple sort. These labels need not compose under the operations.
+
+\begin{corollary}[Regular tuple labels]\label{cor:labels}
+For \(a\ge2\) and each \(1\le d\le a\), fix a finite partition of the words
+\(x_1\#\cdots\#x_d\), \(x_i\in\Sigma^+\), into regular sets,
+where \(\#\notin\Sigma\). Suppose two tuples in the same cell
+sharing a context always have identical distributions. The evidence
+bounds of Theorem~\ref{th:main} hold with a single compiled typing.
+\end{corollary}
+\begin{proof}
+Take the direct product of the transition morphisms of automata
+recognizing all cells and restrict it to positive words over
+\(\Sigma\). Equal component transformations give equal transformations
+on the serialization by inserting the fixed separator transformations.
+Thus equal types imply equal labels on each sort, which suffices for
+the theorem. The operator uses the refined comparisons.
+\end{proof}
