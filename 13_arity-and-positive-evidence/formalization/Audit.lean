@@ -712,3 +712,15 @@ import P13
 #print axioms P13.MCFG.TupleLearning.NativeLearner.same_language_under_used_names
 #print axioms P13.MCFG.TupleLearning.NativeLearner.ordinaryAccepts_correct
 #print axioms P13.MCFG.TupleLearning.NativeLearner.reducedAccepts_correct
+#print axioms P13.MCFG.TupleLearning.NativeLearner.rule_invariant
+#print axioms P13.MCFG.TupleLearning.NativeLearner.trees_invariant
+#print axioms P13.MCFG.TupleLearning.NativeLearner.native_sound
+#print axioms P13.MCFG.TupleLearning.NativeLearner.ordinary_covers
+#print axioms P13.MCFG.TupleLearning.NativeLearner.ordinary_comparison_sound
+#print axioms P13.MCFG.TupleLearning.NativeLearner.reduced_covers
+#print axioms P13.MCFG.TupleLearning.NativeLearner.reduced_comparison_sound
+#print axioms P13.MCFG.TupleLearning.NativeLearner.inventory_exact
+#print axioms P13.MCFG.TupleLearning.NativeLearner.uncapped_reduced_covers
+#print axioms P13.MCFG.TupleLearning.NativeLearner.uncapped_reduced_sound
+#print axioms P13.MCFG.TupleLearning.NativeLearner.replay_test
+#print axioms P13.MCFG.TupleLearning.NativeLearner.replay_start
