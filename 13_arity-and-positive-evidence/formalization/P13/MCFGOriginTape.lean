@@ -20,6 +20,17 @@ def Tree.originTape : {X : N} → Tree G X → List ℕ → Fin (G.fan X) → Li
   | _, .node r _ kids, root, i =>
     originRow root (fun j k => (kids j).originTape (root++[j.val]) k) (r.template.body i)
 
+/-- Unfold the provenance tape at one actual production. -/
+theorem Tree.originTape_node_eq {X : N} (r : Shape A N G.fan X) (hr : r∈G.rules X)
+    (ks : ∀ j, Tree G (r.child j)) (base : List ℕ) (i : Fin (G.fan X)) :
+    (Tree.node r hr ks).originTape base i=(r.template.body i).flatMap (fun z => match z with
+      | .inl c => [(c,base)]
+      | .inr v => (ks v.1).originTape (base++[v.1.val]) v.2) := by
+  rw [Tree.originTape,originRow]
+  congr 1
+  funext z
+  cases z <;> rfl
+
 private theorem originRow_erases {r : ℕ} {ar : Fin r → ℕ} (root : List ℕ)
     (src : ∀ i, Fin (ar i) → List (OriginLetter A))
     (ys : (i : Fin r) → Tuple A (ar i))
