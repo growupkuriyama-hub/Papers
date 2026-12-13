@@ -1,0 +1,81 @@
+# Coverage of the provisional final Paper 13 manuscript
+
+Fixed source: [`eba36a2d71f91c1d87789194d2d67562c5e8165f`](https://github.com/growupkuriyama-hub/Papers/tree/eba36a2d71f91c1d87789194d2d67562c5e8165f/13_arity-and-positive-evidence).
+The proof target does not drift when other work lands on `main`. The rows
+below include every numbered theorem, lemma, proposition and corollary;
+numbered examples are separated below. **Partial** means a reusable
+result or proof component, not formal certification of the row.
+**Open** means no current statement has been mapped yet. A row can be
+marked **Complete** only when its Lean theorem matches the printed
+hypotheses, conclusion and measures, with a named audit entry.
+
+| Number | TeX label and result | Status | Correspondence / next gap |
+| --- | --- | --- | --- |
+| 2.1 | `lem:onecontext`: One context, one class | Partial | `P13.SubOne`, `P13.SubTwo` and `P13.subTwo_joint` cover one/two holes. General tuple/context and test interfaces remain. |
+| 2.2 | `lem:nonadjacent`: Non-adjacency is a normal form | Open | No theorem at the current manuscript scope has been mapped. |
+| 2.3 | `th:main`: Evidence | Partial | `P13.Diagonal` transfers a qualitative one-hole comparison and the older degree 30 only. All-hole MCFG and the current exact size and cost bounds remain. |
+| 2.4 | `th:completion`: Independent observation | Partial | Observation ideal and one-hole free-pair obstruction are available. The several-slot completion theorem is not checked. |
+| 3.1 | `lem:path`: Path commutativity | Open | No theorem at the current manuscript scope has been mapped. |
+| 3.2 | `lem:idem`: Idempotents | Partial | `P13.Observation` checks exposed/all-tests and the safe ideal; audit the complete four-part statement. |
+| 3.3 | `lem:restricted`: Restricted tests | Partial | `P13.Observation.exponential_outside_safe` gives the free-pair obstruction. The bounded regular expression outside the safe ideal in (c) and remaining directions need the current statement. |
+| 3.5 | `th:test`: Uniform reduction | Partial | Legacy three-occurrence reduction verifies preservation and a weaker shape. The current two-occurrence scan, exact growth bound and cost need separate certification. |
+| 4.1 | `lem:weight`: What a context determines | Open | No theorem at the current manuscript scope has been mapped. |
+| 4.2 | `lem:height`: Annotated height | Open | No theorem at the current manuscript scope has been mapped. |
+| 4.3 | `lem:move`: Moving powers | Open | Specialize the two-hole switch to a positive anchor in an idempotent fibre. |
+| 4.4 | `lem:savings`: Postorder savings | Open | No theorem at the current manuscript scope has been mapped. |
+| 4.5 | `lem:equal`: The residues determine the saving | Open | No theorem at the current manuscript scope has been mapped. |
+| 5.1 | `lem:crossing`: Crossing | Open | No theorem at the current manuscript scope has been mapped. |
+| 5.2 | `lem:return`: Returns at constant image size | Partial | The snapshot contains local-period infrastructure, not yet an exact correspondence to the current return lemma. |
+| 5.3 | `lem:powers`: Distinct powers | Open | No theorem at the current manuscript scope has been mapped. |
+| 5.4 | `lem:exchange`: Exchange | Open | No theorem at the current manuscript scope has been mapped. |
+| 5.5 | `lem:sites`: Sites | Open | No theorem at the current manuscript scope has been mapped. |
+| 5.6 | `lem:period`: Local period | Partial | Paper 11 period facts are local dependencies; the current descending-image argument is not certified. |
+| 5.7 | `lem:width`: Width inside the ideal | Open | No theorem at the current manuscript scope has been mapped. |
+| 5.8 | `lem:decomp`: One decomposition | Open | No theorem at the current manuscript scope has been mapped. |
+| 6.1 | `lem:source`: Untyped source substitutions | Partial | Paper 11 encoded trees are available. Check untyped source exchange for the exact current family. |
+| 6.2 | `lem:boundary`: Recognizing a boundary | Partial | Paper 11 coding components are available; match the current unmarked/marked token conventions. |
+| 6.3 | `lem:encoded`: Recovering whole subtrees | Partial | Existing code recovery is for the prior typed CFG argument. Match current cut and type assumptions. |
+| 6.4 | `lem:delete`: Deleting one type | Partial | An earlier typing-fibre deletion proof is available; the current arbitrary-test statement is not certified. |
+| 7.1 | `prop:sorted`: Witness cost in a sorted signature | Open | No theorem at the current manuscript scope has been mapped. |
+| 7.2 | `cor:internal`: Internal classes and root types | Open | No theorem at the current manuscript scope has been mapped. |
+| 7.3 | `prop:ordinary`: The ordinary operator | Partial | Prior CFG learner infrastructure is available. General sorted and tuple cases not integrated. |
+| 7.5 | `prop:reduced`: Reduced tests | Open | No theorem at the current manuscript scope has been mapped. |
+| 7.6 | `lem:texts`: From operators to learners | Partial | Prior CFG evidence-to-locking bridge is available. The current general statements are not integrated. |
+| 7.7 | `cor:labels`: Regular tuple labels | Open | No theorem at the current manuscript scope has been mapped. |
+| 8.1 | `cor:one`: A one-sided bound | Open | No theorem at the current manuscript scope has been mapped. |
+| 8.2 | `th:boolean`: Boolean tests under a two-hole promise | Open | No theorem at the current manuscript scope has been mapped. |
+| 9.1 | `prop:graph`: Automaton-input criterion | Partial | Vendor closure was selected for the Paper 13 proofs, not the old diagnostic/tape package. Audit the current pair graph criterion and import only what is needed. |
+| 9.2 | `prop:certificates`: Short certificates from a table | Open | No theorem at the current manuscript scope has been mapped. |
+| 9.3 | `cor:intrinsic`: A test of regular languages | Open | No theorem at the current manuscript scope has been mapped. |
+| A.1 | `lem:sh-rare`: Deleting one type | Open | No theorem at the current manuscript scope has been mapped. |
+| A.2 | `prop:sh-linear`: Linear factor | Open | No theorem at the current manuscript scope has been mapped. |
+| A.3 | `lem:sh-heavy`: Heavy antichains | Open | No theorem at the current manuscript scope has been mapped. |
+| A.4 | `lem:sh-strings`: Short typed yields of strings | Open | No theorem at the current manuscript scope has been mapped. |
+| A.5 | `th:sh-lg`: Local-group typings | Open | No theorem at the current manuscript scope has been mapped. |
+| A.6 | `prop:sh-binary`: Quadratic data for a two-element semilattice typing | Open | No theorem at the current manuscript scope has been mapped. |
+| A.7 | `cor:radix`: No uniform degree for independent tests | Open | No theorem at the current manuscript scope has been mapped. |
+| B.1 | `lem:sh-sliding`: Sliding-factor maps are morphisms | Open | No theorem at the current manuscript scope has been mapped. |
+| B.2 | `lem:sh-rees`: Sliding-factor coordinates | Open | No theorem at the current manuscript scope has been mapped. |
+| B.3 | `th:sh-lgchar`: Local-group criteria | Open | No theorem at the current manuscript scope has been mapped. |
+| C.1 | `prop:degree`: The diagonal estimate | Open | No theorem at the current manuscript scope has been mapped. |
+
+## Numbered examples
+
+3.4 (The direction of a test); 3.6 (Two occurrences suffice); 3.7 (Crossing components); 7.4 (A long typed yield with a short representative). Examples are not included in the theorem count.
+Convert the mathematically substantive claims into tests/theorems when
+formalizing the supporting sections (especially the non-CFL crossing example).
+
+## Work order
+
+1. Match the current Theorem 3.5: transfer a loop with two occurrences,
+   executable left-to-right collecting scan, distinct keys, suffix
+   termination, one free exponent per key, and a counted implementation.
+2. Build the MCFG model and checked product with a finite observer.
+   Connect the height, reset and equal-record lemmas to multi-slot
+   completions rather than treating them as assumptions.
+3. Complete the current one-hole image-size descent and the
+   independent-test obstruction. Attach the resulting bounds to the
+   constructive learning and Boolean decisions.
+4. Complete the appendix bounds, including the diagonal estimate
+   `O_s(g^5 T^3)` (degree eight in `g+T`, not the prior degree 30),
+   and check each final statement and build/audit all modules.
