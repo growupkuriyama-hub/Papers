@@ -291,3 +291,10 @@ import P13
 #print axioms P13.Crossing.layout_word
 #print axioms P13.Crossing.crossed_has_cut
 #print axioms P13.Crossing.crossing_bound
+#print axioms P13.OneHole.displayed_type
+#print axioms P13.OneHole.active_triple
+#print axioms P13.OneHole.active_triple_count
+#print axioms P13.OneHole.bound_by_outer_fibres
+#print axioms P13.OneHole.guarded_blocks
+#print axioms P13.OneHole.guarded_four
+#print axioms P13.OneHole.middle_sites_bound
