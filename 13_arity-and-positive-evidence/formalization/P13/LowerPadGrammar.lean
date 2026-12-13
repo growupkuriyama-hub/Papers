@@ -218,4 +218,27 @@ theorem grammar_rank {P Q : Word A} {start : N} {k : ℕ}
   · obtain ⟨old,hMem,rfl⟩ := Finset.mem_image.mp hOld
     simpa only [liftSym,rhsRank_map] using hRank old hMem
 
+theorem grammar_positive_rhs {P Q : Word A} {start : N}
+    (h : ∀ r∈G.rules, r.2≠[]) : ∀ r∈(grammar G P Q start).rules, r.2≠[] := by
+  classical
+  intro r hR
+  rcases Finset.mem_insert.mp hR with hNew|hOld
+  · rw [hNew]
+    simp [startRhs]
+  · obtain ⟨r,hMem,rfl⟩ := Finset.mem_image.mp hOld
+    exact fun he => h _ hMem (List.map_eq_nil_iff.mp he)
+
+theorem grammar_each_head {P Q : Word A} {start : N}
+    (h : ∀ X, ∃ rhs, (X,rhs)∈G.rules) :
+    ∀ X, ∃ rhs, (X,rhs)∈(grammar G P Q start).rules := by
+  classical
+  intro X
+  cases X with
+  | inl x =>
+    cases x
+    exact ⟨startRhs P Q start,Finset.mem_insert_self _ _⟩
+  | inr X =>
+    obtain ⟨r,hr⟩ := h X
+    exact ⟨r.map liftSym,Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨_,hr,rfl⟩)⟩
+
 end P13.Lower.PadGrammar

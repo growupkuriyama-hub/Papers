@@ -587,3 +587,15 @@ import P13
 #print axioms P13.Observation.restricted_identity_representatives
 #print axioms P13.Observation.restricted_joint_representatives
 #print axioms P13.Completion.general_one_completion_bound
+#print axioms P13.MCFG.FanOne.shape_ordered
+#print axioms P13.MCFG.FanOne.shape_nonadjacent
+#print axioms P13.MCFG.FanOne.lang_eq
+#print axioms P13.MCFG.FanOne.uses_tree
+#print axioms P13.MCFG.FanOne.thickness
+#print axioms P13.MCFG.FanOne.ruleTable_exact
+#print axioms P13.MCFG.FanOne.presentationSize_le
+#print axioms P13.MCFG.FanOne.grammar_rank
+#print axioms P13.Lower.WitnessGrammar.depth_lang
+#print axioms P13.Lower.WitnessGrammar.depth_rule_thickness
+#print axioms P13.Lower.independent_test_good_mcfg_family
+#print axioms P13.Lower.good_mcfg_rankTwo_oneSlot_implies_fibreCondition
