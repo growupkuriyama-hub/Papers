@@ -264,3 +264,10 @@ import P13
 #print axioms P13.MCFG.TreeFrame.taggedTape_spells
 #print axioms P13.MCFG.TreeFrame.avoids_mark_of_unmarked
 #print axioms P13.Completion.outside_marked_bound
+#print axioms P13.MCFG.TreeFrame.comp_address
+#print axioms P13.MCFG.TreeFrame.height_le_plug
+#print axioms P13.MCFG.TreeFrame.intoChild_plug
+#print axioms P13.MCFG.markedBelow_children
+#print axioms P13.MCFG.Tree.weight_by_marks
+#print axioms P13.Completion.completionRecords_mono
+#print axioms P13.Completion.completion_length_bound
