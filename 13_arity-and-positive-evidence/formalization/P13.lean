@@ -176,3 +176,15 @@ import P13.FanOneSize
 import P13.LowerFiniteDepthGrammar
 
 import P13.IndependentGoodMCFGLowerBound
+
+import P13.FanOneProjection
+
+import P13.FanOneProjectionParse
+
+import P13.FanOneProjectionLift
+
+import P13.CountedMCFGSize
+
+import P13.CompletionPolynomial
+
+import P13.IndependentCompletionClassification
