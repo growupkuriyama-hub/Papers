@@ -140,6 +140,18 @@ Apply Theorem~\ref{th:completion}. The resulting tuple shares
 \(E_A\) with every yield of \(X\) and has the right type.
 At \(S_0\) the context is the identity.
 \end{proof}
+\begin{proposition}[The ordinary operator]\label{prop:ordinary}
+Assume \(\holes\ge2\) or \(\mathrm F_s\), and fix a cap \(r\ge1\). For every
+finite \(K\subseteq L'\in\mathcal S_{\holes}(s)\) the hypothesis \(H_K\) of
+\(\B^{\le r}_{f,s}\) satisfies \(K\subseteq L(H_K)\subseteq L'\). Every target with a
+presentation of rank at most \(r\) has a characteristic sample of \(O(g)\)
+words and cost polynomial in \(g,T\). For fixed \(f,r\) the hypothesis and
+its membership tests take time polynomial in the size of the data.
+\end{proposition}
+\begin{proof}
+The constant rules give \(K\subseteq L(H_K)\), and
+Proposition~\ref{prop:sorted} gives \(L(H_K)\subseteq L'\).
+
 \paragraph{Counting examples.}
 Use \(E_X=E_A\) and the names just obtained. Each rule writes
 at most \(T\) letters and \(|E_A|_0\le T\), so take \(a_0=b_0=T\).
@@ -147,10 +159,7 @@ At fixed rank \(r_G\le r\), each nonterminal has at most
 \(|\M|^f\) annotations and each rule at most \(|\M|^{fr}\),
 since input types determine the output type. Thus \(N_\mathrm{ann}=O(g)\).
 Proposition~\ref{prop:sorted} gives linear cardinality and polynomial
-cost, allowing one more datum for \(\eps\). At rank at most one
-this works for every typing. A shortest typed derivation with
-fewest nodes is a path without repeated annotated nonterminals,
-so its length is at most \(|V(G)||\M|^f T\) by additivity.
+cost, allowing one more datum for \(\eps\).
 
 \paragraph{Construction and membership.}
 Put \(D=1+\|K\|\). There are \(O_f(D^{2f+1})\) occurrences
@@ -174,6 +183,11 @@ directly. Each productive pass marks a
 new entry. We test the full query at a start. The marks are exactly the derivable entries, by
 induction on insertions and on tree height respectively. This
 handles unit cycles in polynomial time at fixed \(f,r\).
+\end{proof}
+At rank at most one the counting works for every typing. A shortest
+typed derivation with fewest nodes is a path without repeated
+annotated nonterminals, so its length is at most \(|V(G)||\M|^f T\) by
+additivity.
 
 \begin{example}[A long typed yield with a short representative]
 Let \(s\) record presence of \(\mathtt b\) on \(\{\mathtt a,\mathtt b\}\).
@@ -269,6 +283,21 @@ constants, so even data outside \(B_s\) are covered. This gives
 one rule test for both finite and unrestricted rank. It never
 asks for a parse of a reduced sentence.
 
+\begin{proposition}[Reduced tests]\label{prop:reduced}
+Assume \(\holes\ge2\). With a cap \(R\) or without one, the operator just
+described satisfies \(K\subseteq L(H_K)\subseteq L'\) for every finite
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\). Every target with a presentation of
+size \(g\), thickness \(T\) and rank \(r\) has a characteristic sample
+\(\mathcal F\subseteq L\cap B_s\) of cost polynomial in \(g,T\), for the
+uncapped operator and for every cap \(R\ge\max(2,r+fr+f)\). At fixed rank
+it has \(O(g)\) words. With a fixed cap the operator runs in polynomial
+time, and without a cap it is computable.
+\end{proposition}
+\begin{proof}
+The start constants give \(K\subseteq L(H_K)\). Proposition~\ref{prop:sorted}
+gives \(L(H_K)\subseteq L'\), because \(c=\nf_s\) preserves membership in every
+promised language by Theorem~\ref{th:test}.
+
 \paragraph{Why the tests suffice.}
 In the proof only, give each maximal nonempty literal block
 of a template its own fan-out-one child spelling it by binary
@@ -320,37 +349,58 @@ Without a cap simply try \(k\le l\) by positivity. This is a single
 computable operator independent of the grammar and its rank.
 Enumeration can take exponential time. The chart still terminates.
 Neither version needs \(g,T,n\) or the hidden rank \(r'\).
+\end{proof}
 
-\paragraph{Forcing and learning on texts.}
-Write \(H_K\) for any of these hypotheses and \(\mathcal F\) for its
-corresponding sample.
-We have proved
+\subsection{Forcing and learning on texts}\label{sec:texts}
+
+The last step from operators to learners is standard. We state it once
+for all the operators above.
+
+\begin{lemma}[From operators to learners]\label{lem:texts}
+Let an operator map each finite \(K\) to a grammar \(H_K\), computably
+in \(K\), such that \(K\subseteq L(H_K)\subseteq L'\) whenever
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\). Let \(\mathcal F\) be a characteristic
+sample for a target \(L\in\mathcal S_{\holes}(s)\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\mathcal F\) forces inclusion: \(L\subseteq L'\) for every
+\(L'\in\mathcal S_{\holes}(s)\) containing \(\mathcal F\).
+\item Consider the learner that starts with a grammar for the empty
+language, stores the distinct data, and recomputes \(H_K\) on all stored
+data \(K\) after each datum outside its current hypothesis and after the
+first repetition in the text. If \(L\ne\varnothing\), it identifies \(L\) on
+every text, and \(\mathcal F\) listed once and followed by a repetition of
+its cheapest member is a semantic locking sequence of cost
+\(\|\mathcal F\|+\min_{w\in\mathcal F}(1+|w|)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have
 \[
  K\subseteq L(H_K)\subseteq L'\quad
  (K\subseteq L'\in\mathcal S_{\holes}(s)),\qquad
  L\subseteq L(H_K)\quad(\mathcal F\subseteq K).
 \]
-Taking \(K=\mathcal F\) proves forcing, even without a grammar for \(L'\).
-For \(\mathcal F\subseteq K\subseteq L\) we have exact reconstruction.
+(i) Take \(K=\mathcal F\). This needs no grammar for \(L'\).
+(ii) The empty language lies in \(\mathcal S_{\holes}(s)\), so
+\(L(H_\varnothing)=\varnothing\), and \(\mathcal F\ne\varnothing\) when \(L\ne\varnothing\).
+The hypothesis always covers the prefix read so far and stays inside
+\(L\). Once \(\mathcal F\) has appeared, the next recomputation uses some
+\(\mathcal F\subseteq K\subseteq L\) and is exact. After that no datum is
+rejected, and only a pending first repetition can cause one more
+recomputation, which is exact again. If no recomputation follows, the
+unchanged grammar covers the entire text. So the grammar itself
+stabilizes on a correct one. Listing \(\mathcal F\) once and then repeating
+its cheapest member forces an exact recomputation and exhausts the
+repetition trigger. No later datum of \(L\) changes the grammar.
+\end{proof}
 
-Start with the empty-data grammar. Store distinct data and
-rebuild deterministically on all stored data after a rejection
-or the first repetition in the text. The hypothesis
-always covers the prefix and stays inside the target. Once
-\(\mathcal F\) has appeared, the next rebuild is exact. Only a pending
-first repetition can then cause one more rebuild. If no rebuild
-follows, the unchanged grammar covers the entire text. Thus its
-encoding stabilizes correctly. For a nonempty target \(\mathcal F\ne\varnothing\)
-since the empty-data grammar generates nothing. List \(\mathcal F\) once
-and repeat its cheapest member. This forces an exact rebuild and
-exhausts the repeat trigger, giving a semantic lock at cost
-\(\|\mathcal F\|+\min_{w\in\mathcal F}(1+|w|)\). At fixed cap the grammar size, membership time
-and rebuilding time are polynomial in prefix cost. For an empty
-target the empty sample suffices and no text is required.
-The cap in a fixed-rank time bound is chosen before learning.
-At unrestricted rank use the binary learner for \(\holes=1\) and
-the uncapped reduced tests for \(\holes\ge2\).
-Together with Section~\ref{sec:lower} this proves Theorem~\ref{th:main}.
+For the operators of Propositions~\ref{prop:ordinary}
+and~\ref{prop:reduced}, and for \(\mathsf{Rec}_s\), at a fixed cap the
+grammar size, membership time and recomputation time are polynomial in
+the cost of the prefix. For an empty target the empty sample suffices
+and no text is required. The cap in a fixed-rank time bound is chosen
+before learning. At unrestricted rank use the binary learner for
+\(\holes=1\) and the uncapped reduced tests for \(\holes\ge2\).
 
 \subsection{Regular labels on the sorts}
 
@@ -375,3 +425,32 @@ whose short representative works for the entire label there by
 the common context. The product is fixed before learning, so no
 bound depends on the data through the label automata.
 \end{proof}
+
+\subsection{Proof of Theorem~\ref{th:main}}\label{sec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Here \(t=s\) and all tests are allowed, so \eqref{eq:FC} is \eqref{eq:F}
+by Lemma~\ref{lem:restricted}(b).
+
+\emph{Sufficiency.} Assume \(\holes\ge2\) or \(\mathrm F_s\). Then (a) is
+Corollary~\ref{cor:internal}. For (b), use \(\mathsf{Rec}_s\) on the binary
+normalization when \(\holes=1\) (Section~\ref{sec:wordops}) and the uncapped
+reduced tests when \(\holes\ge2\) (Proposition~\ref{prop:reduced}). Both are
+computable and need no rank bound. Lemma~\ref{lem:texts} turns these
+samples into the locking sequences of (c) and the forcing sets of (d).
+At fixed rank, Propositions~\ref{prop:ordinary} and~\ref{prop:reduced}
+give \(O(g)\) examples and polynomial update time.
+
+\emph{Necessity.} Suppose \(\holes=1\) and \(\mathrm F_s\) fails. Take the family
+\(L_n\) of Section~\ref{sec:lower} with the test \(\{e\}\) and no padding.
+It has rank two and \(g,T=O(n)\), and its only word of type \(e\) is \(w_n\),
+of length \(\Omega(2^n)\). By Lemma~\ref{lem:delete} with \(m=e\), every
+characteristic sample of a successful operator and every semantic
+locking sequence of a successful learner contains \(w_n\), which refutes
+(b) and (c). A forcing set without \(w_n\) lies in
+\(L_n^-=L_n^{\setminus e}\in\Sub_1(s)\), which does not contain \(L_n\), which
+refutes (d). A representative for the root type \(e\) shares the identity
+context with \(w_n\), so it is a word of \(L_n\) of type \(e\), namely \(w_n\),
+which refutes (a).
+\end{proof}
+

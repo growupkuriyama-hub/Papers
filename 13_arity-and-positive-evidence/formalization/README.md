@@ -27,6 +27,10 @@ NL=coNL development is not a Paper 13 dependency.
 
 No coverage row implies that the surrounding numbered theorem is fully checked.
 
+## Current manuscript numbering (14 December 2026)
+
+The table above uses the section and theorem numbers of the manuscript at the time of each checkpoint. The Lean sources are unchanged. In the current manuscript the rows correspond to the following items: exposed idempotents and the ideal $I$ are defined in §2.4 and treated in Lemma 3.3; the one-hole distinction and the exponential spellings are §3.1 and Lemma 3.3(d); the uniform reduction is Theorem 3.5; the former Theorem 2.2 (evidence) is Theorem 2.3, and the former Theorem 2.1 (independent observation) is Theorem 2.4. The Lean development supplements the written proofs and does not replace any of them.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
