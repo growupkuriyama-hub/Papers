@@ -84,9 +84,9 @@ then in every surrounding context
 preserves membership.
 \end{lemma}
 \begin{proof}
-Cut \(A^4\) as \(A\mid A\mid A^2\) and \(A^2\mid A\mid A\).
-The outside pairs have equal types and share the middle gap,
-so \(\Sub_2(\theta)\) applies.
+This is \eqref{move} with \(P=U=V=Q=A\) and the middle
+letter replaced by the word \(A\). The two cuts of \(A^4\) share
+the positive gap \(A\).
 \end{proof}
 
 Mark the literals and remainders in \(W\), and in each power
@@ -107,50 +107,42 @@ List the distinct runs it meets in order, with blocks
 \(A_1,\ldots,A_h\), where \(1\le h\le d\). Several components may
 lie in the same run.
 
-\paragraph{Cutting the tree.}
-Fix shortest ordinary yields at all nonterminals. Replacing
-disjoint subtrees by these yields preserves acceptance but may
-lose the tests. Charge a node \(v\) with children \(u\prec v\)
-and \(t_v\) written letters the excess over the ordinary minimum
-\(\tau(v)\) when using its rule with shortest children:
-\[
- w(v)=t_v+\sum_{u\prec v}\tau(u)-\tau(v)\in[0,T].
-\]
-The upper bound follows from a short successful use of the rule.
-Summing over a subtree cancels all internal minima. The sum is
-exactly the length saved by replacing that subtree, since each
-input is used once.
-
-Read the nodes of \(\eta\) in postorder, children before parent,
-finishing each child before starting the next. Each prefix is a
-union of at most \(J=1+r_GH\) maximal whole subtrees: before the
-next node these are its children and earlier siblings along its
-path, and at the end just \(\eta\). Replacing these subtrees saves
-the prefix sum. The sums go from zero to \(n-\tau(\eta)\)
-in steps at most \(T\). Thus for each integer \(0\le k<n\) the
-largest sum \(\Delta_k\) not exceeding \(k\) satisfies
+\paragraph{A sequence of small savings.}
+Fix one shortest ordinary yield at each nonterminal, of total
+length \(\tau(v)\) at node \(v\). Visit \(\eta\) in postorder,
+finishing each child before starting the next. At each visit reset
+the entire current subtree to its fixed yield. The children have
+already been reset, so the length saved at this visit is
 \begin{equation}\label{eq:frontier}
- 0\le k-\Delta_k<T .
+ 0\le t_v+\sum_{u\prec v}\tau(u)-\tau(v)\le T ,
 \end{equation}
-Indeed even after the final step the remaining distance to
-\(n\) is at most \(T\).
+where \(u\prec v\) ranges over the children and \(t_v\) counts the letters written by the rule. The lower bound follows from minimality and the upper bound from a short use of the
+rule. Every intermediate word belongs to \(L\), even if it fails
+the tests. Starting at length \(n\) inside \(\eta\) and ending at
+\(\tau(\eta)\le T\), we see at least \(n/T\) distinct total savings,
+including zero. In particular the largest saving at most \(k\) falls short of \(k\) by less than \(T\) for every integer \(0\le k<n\).
+
+At any stage only the maximal visited subtrees matter. Just before
+a visit these are the children of the next node and the earlier
+siblings along its path. Each parent contributes at most \(T\)
+inserted letters by the short use of its rule, as in \eqref{eq:frontier}.
+Thus at most \(HT\) letters have been inserted in total, also at
+the end when only the root of \(\eta\) remains reset.
 
 \paragraph{Collecting the surviving copies.}
-For any such selection, the changed components of \(\eta\)
-contain at most \(fJ\) inserted pieces of total length at most
-\(JT\). Between and around them are at most \(fJ+d\) stretches of
-the original runs. In each stretch keep the end fragments and
+The inserted pieces are positive, so there are at most \(HT\)
+of them. They leave at most \(HT+d\) stretches of the original
+runs in the \(d\) components, even if siblings interleave.
+In each stretch keep the end fragments and
 one full original copy if present. Move all other full copies
 to the first copy of their run by Lemma~\ref{lem:move}. The next
-three marked copies ensure a positive gap. We may use the
+three marked copies ensure a positive gap. We can use the
 lemma throughout since the original \(W\) contains \(A^4\). Each stretch now has
 length at most \(3D\), including when it had no full copy.
-This count uses only the number of pieces, regardless of how
-different subtrees interleave.
 
 Let \(R_i\) be what remains in component \(i\). It is positive
 since each inserted piece and each nonempty stretch stays positive,
-and has length at most \(P=JT+3D(fJ+f)\). Apply Theorem~\ref{th:test}
+and has length at most \(P=HT+3D(HT+f)\). Apply Theorem~\ref{th:test}
 to each residue and keep only
 \[
  \mathcal R=(\nf_\theta(R_1),\ldots,\nf_\theta(R_d)).
@@ -159,11 +151,11 @@ to each residue and keep only
 There are at most \(C_{\mathrm{rec}}=Q_\theta(P)^f\) such tuples.
 
 \begin{lemma}[The residues determine the saving]\label{lem:equal}
-Any two selections giving the same \(\mathcal R\) save the same
+Any two selections of disjoint subtrees of \(\eta\) to reset giving the same \(\mathcal R\) save the same
 total length.
 \end{lemma}
 \begin{proof}
-In the resulting accepted word remove the first copy of each
+Replace the residues by their recorded words, preserving membership. In the resulting word remove the first copy of each
 of the \(h\) runs together with all copies moved to it. The
 remaining context is determined by \(\mathcal R\). Indeed outside
 the removed powers and the \(d\) recorded words everything is
@@ -191,8 +183,7 @@ the covered length minus the inserted length.
 \end{proof}
 
 \begin{proof}[Conclusion for \(\holes\ge2\)]
-Each saving accounts for at most \(T\) integers \(k\) by
-\eqref{eq:frontier}. Lemma~\ref{lem:equal} therefore gives
+Counting the distinct savings by Lemma~\ref{lem:equal} gives
 \(n\le T C_{\mathrm{rec}}\). Counting the letters written at
 marked nodes and the yields of the maximal unmarked subtrees gives
 \[

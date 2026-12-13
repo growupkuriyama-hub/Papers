@@ -167,10 +167,10 @@ and by (ii) it has \(q+1\) words.
 
 Assume \(\mathsf S\in\LG\). By Section~\ref{sec:growth} all
 idempotents are in the minimal ideal, so \(\mathrm F_s\) holds.
-Every word of length at least \(k=|\mathsf S|\) acts with minimum
-image size: among its first \(k\) positive prefix products either
-an idempotent occurs or a product repeats, in which case inserting
-an idempotent power of the intervening product changes nothing.
+For \(k=|\mathsf S|\) we have \(\mathsf S^k=K_s\)
+by the proof of~\cite[Proposition~2.3, p.~1434]{AlmeidaEtAl2009}.
+Thus every word of length at least \(k\) acts with minimum
+image size by Lemma~\ref{lem:path}.
 Fix an idempotent \(e\) in the minimal ideal. The group \(\mathsf H=e\mathsf S e\)
 is maximal since any subgroup with identity \(e\) lies in it.
 Put \(c=|\mathsf H|\) and
@@ -329,26 +329,24 @@ proposition holds for every typing onto \(\mathsf U_1\) in which
 \cite[Section~8]{KuriyamaTCS1}.
 
 \begin{proof}
-Put \(k=2^m\), \(M=2^n\) and \(\psi(w)=|w|_{\mathtt b}+|w|_{\mathtt a}/k\),
-which is additive. Let \(\ell(w)\) and \(\varrho(w)\) be the lengths
-of the longest suffix and prefix of \(w\) in \(\mathtt a^*\).
+(i) We use a general observation. Give letters positive integer
+weights totally ordered by divisibility. Type a word by its maximum
+letter weight and weigh it by the sum. Fix a total and require the
+weight before each letter to be divisible by that letter's weight.
+The resulting language is one-hole substitutable for this typing.
 
-(i) A positive word lies in \(L_{m,n}\) iff all its maximal runs of
-\(\mathtt a\) have length divisible by \(k\) and \(\psi(w)=M\). Let
-\(x,y\) have the same type and \(uxv,uyv\in L_{m,n}\). Then
-\(\psi(x)=\psi(y)\). If \(x,y\) are pure, \(x=y\). Otherwise write
-\(x=\mathtt a^\alpha x'\mathtt a^\beta\) with \(x'\) beginning and ending
-with \(\mathtt b\), and similarly
-\(y=\mathtt a^{\alpha'}y'\mathtt a^{\beta'}\). The maximal \(\mathtt a\)-runs
-inside \(x'\) and \(y'\) are maximal in \(uxv\) and \(uyv\), so their
-lengths are divisible by \(k\). The runs through the ends of \(x\) have
-lengths \(\ell(u)+\alpha\) and \(\beta+\varrho(v)\), so
-\(\alpha\equiv\alpha'\) and \(\beta\equiv\beta'\pmod k\). For any context
-\((p,q)\) the maximal runs of \(pxq\) are those of \(p\) not at its end,
-one of length \(\ell(p)+\alpha\), those inside \(x'\), one of length
-\(\beta+\varrho(q)\) and those of \(q\) not at its start, and similarly for
-\(pyq\). So the divisibility conditions agree,
-\(\psi(pxq)=\psi(pyq)\), and \(pxq\in L_{m,n}\iff pyq\in L_{m,n}\).
+Indeed for an occurring factor of type \(w\), its internal conditions
+amount to one residue modulo \(w\) for the weight preceding the factor.
+A letter of weight \(w\) fixes the residue, all other weights divide
+\(w\), and an actual occurrence shows consistency. Two factors of
+the same type in a common accepting context have the same residue
+and the same total weight. Interchanging them in any context thus
+preserves the conditions inside and after the factor.
+
+Take \(k=2^m\), \(M=2^n\), weights \(1,k\) on \(\mathtt a,\mathtt b\)
+and total \(kM\). Cutting at the multiples of \(k\) gives exactly
+\(M\) blocks \(\mathtt a^k\) or \(\mathtt b\), hence \(L_{m,n}\).
+The maximum typing is \(s_{U,2}\) up to renaming.
 
 (ii) Take \(C_0,\ldots,C_m\), \(A_0,\ldots,A_n\), start symbol \(A_n\), and
 \(C_0\to\mathtt a\), \(C_j\to C_{j-1}C_{j-1}\), \(A_0\to C_m\mid\mathtt b\),
@@ -373,6 +371,37 @@ bound \(p(g(G))T_G\) would give \(4^n\le p(12n+9)\,2^{n+1}\) for all
 polynomial in \(12n+9\), the same holds for \(p(|G|)(\tau_G+1)\).
 \end{proof}
 
+\begin{corollary}[No uniform degree for independent tests]\label{cor:radix}
+For each \(d\ge2\) there are a fixed \(d\)-element substitution
+typing and a fixed two-valued test satisfying \eqref{eq:FC} for which
+rank-two CFGs of size \(O(dn)\) and thickness \(T\le d\,2^n\)
+have a unique passing word of length \(2^{dn}\), for \(n\ge1\).
+\end{corollary}
+\begin{proof}
+Put \(K=2^n\). Give \(a_0,\ldots,a_{d-1}\) weights
+\(K^0,\ldots,K^{d-1}\) and prescribe total \(K^d\).
+Part (i) of the preceding proof gives one-hole substitutability
+for the fixed typing by maximum index. Test for \(a_0^+\) by recording
+whether any other letter occurs. Only the value with fibre \(a_0^+\)
+is exposed.
+
+Use \(B_0\to a_0\), \(B_i\to B_{i-1}^K\) for \(1\le i\le d\),
+and \(B_i\to a_i\) for \(1\le i<d\), starting at \(B_d\).
+Unless an aligned interval of weight \(K^i\) is a single \(a_i\),
+each letter weight divides \(K^{i-1}\), so no letter straddles a
+multiple of \(K^{i-1}\). Cutting there proves the description
+by induction. Implement each power by \(n\) binary doublings.
+To use a specified rule descend into one block at each higher level
+and use single letters for the others. Each level costs at most
+\(K\) letters, including the level of any intermediate doubling.
+Only \(a_0^{K^d}\) passes.
+\end{proof}
+The right action of this chain has \(d\) image sizes. Thus the linear
+order of growth of the degree in Lemma~\ref{lem:period} is necessary.
+Indeed this pure word has a derivation of height \(O(dn)\) and
+\(\rho_L(a_0)=\infty\). For \(d>2\) the test and substitution typings
+differ.
+
 \section{Local-group coordinates}\label{app:lg}
 
 The identity \(\LG=\mathbf{Grp}*\mathbf D\) places \(\LG\) within the
@@ -391,7 +420,7 @@ in order of their starting positions, and put
 \(\gamma_{k,\nu}(w)=\nu(F_1)\cdots\nu(F_{|w|-k})\). For short \(w\) put
 \(\gamma_{k,\nu}(w)=1_{\mathsf H}\). Let
 \(\varphi_{k,\nu}(w)=(\widehat s_{k,k}(w),\gamma_{k,\nu}(w))\). The typing
-\(s\) is \emph{local-group-determined} if \(\widehat s\preceq\varphi_{k,\nu}\)
+\(s\) is \emph{local-group-determined} if \(\widehat s\preceq\varphi_{k,\nu}\) (the latter determines the former)
 for some \(k,\mathsf H,\nu\). For \(x,y\in\Sigma^k\) let
 \(\Delta_\nu(x,y)\) be the ordered product of \(\nu\) over the \(k\)
 factors of length \(k+1\) of \(xy\) that start in \(x\).
@@ -409,14 +438,10 @@ starting in \(u\) lie in \(u\,\mathrm{pref}_kv\) and the others are those
 of \(v\). The remaining cases are symmetric or exact.
 \end{proof}
 
-\emph{Pumping.} Write \(x^\omega\) for the idempotent power of \(x\) and
-\(E(\mathsf T)\) for the idempotents of a finite semigroup \(\mathsf T\).
-Every product of at least \(|\mathsf T|\) elements lies in
-\(\mathsf T^\sharp E(\mathsf T)\mathsf T^\sharp\) \cite[Lemma~2.2]{AlmeidaEtAl2009},
-\cite{Pin1986}. Either two of the first \(|\mathsf T|\) prefix products
-coincide, \(t_i=t_j\) with \(i<j\), and \(t_i=t_ix^\omega\) for the product
-\(x\) of the factors \(i+1,\ldots,j\), or these prefix products exhaust
-\(\mathsf T\) and one of them is idempotent.
+The minimal ideal of a finite semigroup admits Rees matrix
+coordinates~\cite[Ch.~V, Proposition~4.37 and Theorem~3.33]{Pin2025}.
+We take a maximal subgroup as the group and write multiplication as
+\((i,g,j)(i',g',j')=(i,g p_{ji'}g',j')\).
 
 \begin{lemma}[Sliding-factor coordinates]\label{lem:sh-rees}
 Suppose every idempotent of \(\mathsf S\) lies in its minimal ideal
@@ -456,18 +481,12 @@ idempotent of \(\mathsf S\) lies in the minimal ideal \(\mathsf K\);
 take \(k=|\mathsf S|\) and \(\mathsf H\) a maximal subgroup of \(\mathsf K\).
 \end{theorem}
 \begin{proof}
-If \(\mathsf S\in\LG\), it cannot contain \(\mathsf U_1=\{e,z\}\), since
-\(z\) would be an idempotent distinct from the identity \(e\) of the
-group \(e\mathsf Se\). Conversely, if some \(e\mathsf Se\) is not a group,
-choose a nonunit \(x\) in it. Then \(x^\omega\ne e\), and \(\{e,x^\omega\}\)
-is a copy of \(\mathsf U_1\). If (i) holds, choose an idempotent
-\(v\in\mathsf K\). For any idempotent \(e\), \(eve\in e\mathsf Se\cap\mathsf K\),
-and invertibility gives \(e=(eve)(eve)^{-1}\in\mathsf K\). Conversely, if
-every idempotent lies in \(\mathsf K\), then \(e\mathsf Se=e\mathsf Ke\) is a
-group. If \(E(\mathsf S)\subseteq\mathsf K\), then
-\(\mathsf S^k\subseteq\mathsf S^\sharp E(\mathsf S)\mathsf S^\sharp\subseteq\mathsf K\)
-for \(k=|\mathsf S|\) by pumping, while \(\mathsf K=\mathsf K^k\subseteq\mathsf S^k\);
-hence \(\mathsf S^k=\mathsf K\).
+The equivalence of (i) and (ii) is~\cite[Proposition~2.3]{AlmeidaEtAl2009}.
+The idempotent criterion in Section~\ref{sec:growth} gives (i)
+\(\Leftrightarrow\)(iii). The proof of the cited proposition uses the identity
+\(\mathsf T^{|\mathsf T|}=\mathsf T E(\mathsf T)\mathsf T\) for finite
+semigroups, with \(E\) the set of idempotents (Lemma 2.2 there), to give
+\(\mathsf S^k=\mathsf K\) for \(k=|\mathsf S|\).
 
 (iii)\(\Rightarrow\)(iv): Lemma~\ref{lem:sh-rees} with \(k=|\mathsf S|\)
 determines \(s(w)\) for \(|w|\ge2k\) from \(\varphi_{k,\nu}(w)\), and
