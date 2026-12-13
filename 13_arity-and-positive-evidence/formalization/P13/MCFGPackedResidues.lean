@@ -22,7 +22,7 @@ theorem IsFactor.trans {u v w : Word A} (h : IsFactor u v) (g : IsFactor v w) :
 
 namespace Chunk
 
-private def NoEmptyOld (cs : List (Chunk A)) : Prop :=
+def NoEmptyOld (cs : List (Chunk A)) : Prop :=
   ∀ w, Chunk.original w∈cs → w≠[]
 
 private theorem prepend_no_empty (a : A) {cs : List (Chunk A)} (h : NoEmptyOld cs) :
@@ -46,7 +46,7 @@ private theorem prepend_no_empty (a : A) {cs : List (Chunk A)} (h : NoEmptyOld c
       · simp
       · exact h w (List.mem_cons_of_mem _ hw)
 
-private theorem group_no_empty (xs : List (Span A)) : NoEmptyOld (group xs) := by
+theorem group_no_empty (xs : List (Span A)) : NoEmptyOld (group xs) := by
   induction xs with
   | nil => simp [NoEmptyOld,group]
   | cons z zs ih =>

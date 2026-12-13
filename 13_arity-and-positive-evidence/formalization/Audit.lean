@@ -174,3 +174,8 @@ import P13
 #print axioms P13.MCFG.Record.RunFrame.fill
 #print axioms P13.MCFG.Record.RunStage.gather
 #print axioms P13.MCFG.Record.RunStage.equal_record_equal_raw_length
+#print axioms P13.MCFG.Chunk.exists_exact_plan
+#print axioms P13.MCFG.Chunk.DonorBand.join
+#print axioms P13.MCFG.Chunk.DonorBand.spell_join
+#print axioms P13.MCFG.Chunk.DonorBand.gathered_head
+#print axioms P13.MCFG.Chunk.exact_plan_for_spans
