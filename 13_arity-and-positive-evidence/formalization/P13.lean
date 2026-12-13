@@ -142,3 +142,25 @@ import P13.LowerDestinationBand
 import P13.LowerWordSplice
 
 import P13.LowerPaddedSubstitution
+
+import P13.LowerFiveGrammar
+
+import P13.LowerFiveGeneralCFG
+
+import P13.OriginalRuleUseTools
+
+import P13.LowerGrammarRank
+
+import P13.LowerAllGrammar
+
+import P13.LowerAllRuleThickness
+
+import P13.LowerPadGrammar
+
+import P13.LowerExponentialDominates
+
+import P13.IndependentTestLowerBound
+
+import P13.IndependentClassGrowth
+
+import P13.GeneralOneHoleCompletion
