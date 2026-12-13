@@ -170,3 +170,14 @@
 - **引用による簡素化**：補題5.2の「Two halves」と補題5.3の証明を Kufleitner (2008) 定理1で書き直し、色別最長路の補題を削除。定理8.2 の証明を Ginsburg–Spanier (1964)、Seki et al. 定理3.9(3)、Vijay-Shanker–Weir–Joshi 第4.2節で書き直した。
 - **付録B**：未使用の補題 B.2・B.5・B.6 を本文から外し、英日を `research/archive/appendix-B-unused-lemmas-01300fd/` に保存。
 - 参考文献を 17→22 件（ORW、Simon 1990、Kufleitner 2008、Ginsburg–Spanier 1964、Vijay-Shanker–Weir–Joshi 1987）。英語版 31→31 頁、日本語版 29→30 頁。
+
+## 2026-12-13　前哨戦2の吟味と統合、次数9（Claude）
+
+基準 main `dff2b1e`。ChatGPT の研究枝 `13/pre-astra-stage2-2026-12-13`（`2cf951c`）を吟味し、検証できた結果を本文に統合した。研究ファイル `research/pre-astra-stage2/` もそのまま取り込んだ。詳細は [研究報告](pre-astra-integration-2026-12-13.ja.md)、監査は [AUDIT 第10項](../AUDIT.ja.md)。
+
+- **第7.3節**：正の最短産出が元の規則の厚み $T_G$ 以下であることを示し（旧 $2|G|\max(1,\tau_G)$）、評価を $|G|$ と $T_G$ で述べた。代表 $O_s(|G|^5T_G^3)$、総費用 $O_s(|G|^6T_G^3)$（次数9）、$\Gamma$ では $O_s(\Gamma^{12})$。要旨・第2節・README を 15→9 に更新。
+- **補題5.2**：部位を極小の節点から取り、長さを $2b(B+3)$ 未満にした。$Q=B+H_0+N\tau$。
+- **補題5.4（新設）**：最小イデアルの元への回帰。像の大きさの議論で証明し、Green 関係を使わない。
+- **命題5.5（旧5.4）**：型付き反鎖と最小イデアルの部位による新証明で $O_s(N^8\tau^3)$ を $O_s(N^5\tau^3)$ に改善。
+- **因子化木の高さ**：Kufleitner (2008) の印刷された証明が示す $3|\mathsf S|$ に弱めた（定数のみ）。
+- 旧ソースを `research/archive/pre-astra-integration-dff2b1e/` に保存。有限検査 `checks/returns.py` を追加。英語版 31→32 頁、日本語版 30→31 頁。
