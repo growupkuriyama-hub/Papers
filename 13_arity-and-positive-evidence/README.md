@@ -4,7 +4,7 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 14 December 2026
 
 [English manuscript](main.pdf) · [English source](main.tex) · [日本語版PDF](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md) · [数学的圧縮の第二段階](research/compression-stage2-2026-12-13.ja.md) · [前哨戦2の吟味と統合](research/pre-astra-integration-2026-12-13.ja.md)
 
-[数学的圧縮と次数8の検証](research/astra-2026-12-13/REPORT.ja.md) · [認知的圧縮の報告](research/cognitive-2026-12-13/REPORT.ja.md) · [第二段階の報告](research/stage2-2026-12-14/REPORT.ja.md) · [Previous proofs](research/archive/stage2-4837bd2/)
+[数学的圧縮と次数8の検証](research/astra-2026-12-13/REPORT.ja.md) · [認知的圧縮の報告](research/cognitive-2026-12-13/REPORT.ja.md) · [第二段階の報告](research/stage2-2026-12-14/REPORT.ja.md) · [第三段階の報告](research/stage3-2026-12-14/REPORT.ja.md) · [Previous proofs](research/archive/stage3-5c28bdc/)
 
 ## What changes at the second hole
 
@@ -30,7 +30,7 @@ The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-
 Section 2.5 splits the proofs of Theorems 2.3 and 2.4 into fourteen modules (Table 2), each with its own statement, inputs and literature. Lemma 2.1 (one context, one class) is used throughout. Section 6.4 assembles the proof of Theorem 2.4 and Section 7.7 that of Theorem 2.3.
 
 - **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, then Lemmas 4.3–4.5 and the bound (B).
-- **One hole:** Lemmas 3.1–3.3 and 4.2, then Section 5. Lemma 5.1 concerns CFG trees only, Lemma 5.2 transformations only, and the exchange Lemma 5.4 words only. Lemma 5.5 finds the sites. The local period (Lemma 5.6) and the diagonal estimate (Proposition C.1) each check the three hypotheses of Lemma 5.4. Lemmas 5.7–5.8 finish the completion.
+- **One hole:** Lemmas 3.1–3.3 and 4.2, then Section 5. Lemma 5.1 concerns CFG trees only, Lemma 5.2 transformations only, and the exchange Lemma 5.4 words only. Lemma 5.5 finds the sites. The local period (Lemma 5.6) shows that a sequence of image sizes strictly decreases; it and the diagonal estimate (Proposition C.1) each check the three hypotheses of Lemma 5.4. Lemmas 5.7–5.8 finish the completion.
 - **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
 - **Learning:** Propositions 7.1, 7.3 and 7.5, Corollary 7.2 and Lemma 7.6. Table 3 lists the operators.
 
