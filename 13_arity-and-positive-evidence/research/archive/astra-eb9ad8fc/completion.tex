@@ -1,0 +1,205 @@
+\section{From bounded spellings to short completions}\label{sec:completion}
+
+Write \(\theta=(s,t)\) in both cases. Assume condition (i) of Theorem~\ref{th:completion}. Take a shortest
+positive completion, with its slot boundaries fixed. For \(\holes\ge2\)
+apply \(\nf_\theta\) separately to each slot, preserving length,
+acceptance and the constraints. For \(\holes=1\) leave the word unchanged.
+Call the result \(W\). In the first case every slot has a bounded
+spelling. In the second, every factor of value outside \(I\) has one.
+The constants in these bounded expressions are independent of \(m\).
+
+Split any such spelling into a bounded number of powers \(A^n\)
+and bounded remainders. For a base \(u\) in the expression take
+\(A=u^\varpi\) with \(\varpi=|\theta(\Sigma^+)|!\), and retain
+the fewer than \(\varpi\) remaining copies of \(u\). Thus both
+values of each block are idempotent. We shall rule out long powers
+by obtaining two accepted comparisons in a possibly quite different
+sentence, then transferring that comparison back to \(W\).
+
+\paragraph{What a context determines.}
+For a family of fillings of one type and arity at most \(\holes\), let the weight be the total length.
+If fillings of different weights are inequivalent, a context
+accepts at most one weight, by substitutability. Thus any record
+that determines an accepting context determines the weight.
+The context need not pass the original tests. In particular this
+applies to fillings cut from a shortest completion, with each
+component inside a slot and with the joint type fixed: exchanging
+a heavier filling for a lighter one would preserve every slot
+test. The cuts need not be the same in the two occurrences.
+
+\paragraph{A common height bound.}
+For \(\holes=1\) put the grammar in positive binary form first, with
+letter, unit and binary concatenation rules. Isolate letters and
+binarize, using fresh symbols within each rule. Size stays linear
+and each new symbol has an ordinary yield of length at most \(T\)
+by expanding a short use of the rule. Write \(N\) for the number
+of nonterminals in the presentation now used.
+
+The pattern is recognized by a nondeterministic automaton on
+\(q=O(m+1)\) states by concatenating the fixed automata and letters.
+Remove epsilon transitions without adding states.
+
+We use the following construction also for membership
+tests. It adapts the construction of~\cite[Theorem~3.9(3)]{Seki} to
+nondeterministic automata without epsilon transitions. Annotate each component by its entry and exit states. In
+each rule follow a path between the states on each output, choosing
+transitions on written letters and jumping between the annotated
+states of each child component. Require acceptance at the root.
+These finite local choices describe exactly parses with accepting
+runs: restrict a run to the component intervals, or splice the
+child paths into the jumps from the leaves up. A token emitted
+on a transition is counted at just the node writing its letter,
+since each component is used once.
+
+Choose a parse of \(W\) with fewest nodes and annotate it by
+an accepting run.
+\begin{lemma}\label{lem:height}
+Each path has at most \(H=Nq^{2f}\) nodes.
+\end{lemma}
+\begin{proof}
+At a repeated annotated nonterminal replace the upper subtree
+by the lower one. The new word still fits the pattern.
+Its length cannot increase. Strict decrease contradicts shortest
+length. In case of equality, the intervening path writes no letters
+and has no siblings, since all components are positive. Its composite
+template packs \(d\) variables in order into \(d\) nonempty outputs
+without letters. This is the identity. We would therefore obtain
+the same \(W\) with fewer nodes, also impossible.
+\end{proof}
+
+\subsection{Two or more holes. How many lengths can one subtree realize?}
+
+Suppose \(\holes\ge2\). Use \(b,c,Q_\theta\) from Theorem~\ref{th:test}
+for \(\theta\), and put \(D=c\varpi\). Each block \(A\) has length
+at most \(D\). We will use the same two cuts as in \eqref{move},
+now with a whole block as the gap.
+
+\begin{lemma}[Moving powers]\label{lem:move}
+If \(\theta(A)\) is idempotent and \(A^4\) occurs in a word of \(L\),
+then in every surrounding context
+\[
+ A\,Y\,A^2 \quad\longleftrightarrow\quad A^2\,Y\,A
+ \qquad(Y\in\Sigma^+)
+\]
+preserves membership.
+\end{lemma}
+\begin{proof}
+Cut \(A^4\) as \(A\mid A\mid A^2\) and \(A^2\mid A\mid A\).
+The outside pairs have equal types and share the middle gap,
+so \(\Sub_2(\theta)\) applies.
+\end{proof}
+
+Mark the literals and remainders in \(W\), and in each power
+\(A^n\) mark the first four and the last copy, or everything if
+\(n\le5\). Call powers with \(n>5\) runs. The first copy of each
+run will receive further copies. There are at most
+\[
+ M_{\mathrm{mk}}=m(1+6bD)
+\]
+marked letters. At most \(M_{\mathrm{mk}}H\) nodes contain a mark
+in their yields, including the root. Thus at most
+\(r_G M_{\mathrm{mk}}H\) maximal unmarked subtrees hang from
+these nodes, where \(r_G\) is the actual maximum rank.
+
+Fix such a subtree \(\eta\) of total yield length \(n\).
+Each of its \(d\le f\) components lies inside one run.
+List the distinct runs it meets in order, with blocks
+\(A_1,\ldots,A_h\), where \(1\le h\le d\). Several components may
+lie in the same run.
+
+\paragraph{Cutting the tree.}
+Fix shortest ordinary yields at all nonterminals. Replacing
+disjoint subtrees by these yields preserves acceptance but may
+lose the tests. Charge a node \(v\) with children \(u\prec v\)
+and \(t_v\) written letters the excess over the ordinary minimum
+\(\tau(v)\) when using its rule with shortest children:
+\[
+ w(v)=t_v+\sum_{u\prec v}\tau(u)-\tau(v)\in[0,T].
+\]
+The upper bound follows from a short successful use of the rule.
+Summing over a subtree cancels all internal minima. The sum is
+exactly the length saved by replacing that subtree, since each
+input is used once.
+
+Read the nodes of \(\eta\) in postorder, children before parent,
+finishing each child before starting the next. Each prefix is a
+union of at most \(J=1+r_GH\) maximal whole subtrees: before the
+next node these are its children and earlier siblings along its
+path, and at the end just \(\eta\). Replacing these subtrees saves
+the prefix sum. The sums go from zero to \(n-\tau(\eta)\)
+in steps at most \(T\). Thus for each integer \(0\le k<n\) the
+largest sum \(\Delta_k\) not exceeding \(k\) satisfies
+\begin{equation}\label{eq:frontier}
+ 0\le k-\Delta_k<T .
+\end{equation}
+Indeed even after the final step the remaining distance to
+\(n\) is at most \(T\).
+
+\paragraph{Collecting the surviving copies.}
+For any such selection, the changed components of \(\eta\)
+contain at most \(fJ\) inserted pieces of total length at most
+\(JT\). Between and around them are at most \(fJ+d\) stretches of
+the original runs. In each stretch keep the end fragments and
+one full original copy if present. Move all other full copies
+to the first copy of their run by Lemma~\ref{lem:move}. The next
+three marked copies ensure a positive gap. We may use the
+lemma throughout since the original \(W\) contains \(A^4\). Each stretch now has
+length at most \(3D\), including when it had no full copy.
+This count uses only the number of pieces, regardless of how
+different subtrees interleave.
+
+Let \(R_i\) be what remains in component \(i\). It is positive
+since each inserted piece and each nonempty stretch stays positive,
+and has length at most \(P=JT+3D(fJ+f)\). Apply Theorem~\ref{th:test}
+to each residue and keep only
+\[
+ \mathcal R=(\nf_\theta(R_1),\ldots,\nf_\theta(R_d)).
+ \tag{R}\label{record}
+\]
+There are at most \(C_{\mathrm{rec}}=Q_\theta(P)^f\) such tuples.
+
+\begin{lemma}[The residues determine the saving]\label{lem:equal}
+Any two selections giving the same \(\mathcal R\) save the same
+total length.
+\end{lemma}
+\begin{proof}
+In the resulting accepted word remove the first copy of each
+of the \(h\) runs together with all copies moved to it. The
+remaining context is determined by \(\mathcal R\). Indeed outside
+the removed powers and the \(d\) recorded words everything is
+unchanged, and the marked copies keep the gaps positive.
+Thus two selections with this record give two fillings
+\[
+ \uu u=(A_l^{1+p_l})_{l=1}^h,\qquad
+ \uu v=(A_l^{1+q_l})_{l=1}^h
+\]
+of the same context. Their joint types agree by idempotence.
+Each filling also occurs in \(W\), at the heads of these runs:
+the moved copies all came from unmarked positions of their own
+run, leaving at least four copies there. Thus the gaps are positive.
+By the context argument above with \(h\le f\), the record fixes
+the total length of the filling. It fixes the rest of the
+sentence too, hence the saving, since gathering and reduction
+preserve length. Only total length matters: for equal block
+lengths \((A^4,B)\) can be shortened to \((A,B^2)\) even though
+the second power grows.
+
+In particular, if one selection covers a subset of the original
+positions covered by the other and their total inserted lengths
+agree, equal records force equal coverage. Indeed the saving is
+the covered length minus the inserted length.
+\end{proof}
+
+\begin{proof}[Conclusion for \(\holes\ge2\)]
+Each saving accounts for at most \(T\) integers \(k\) by
+\eqref{eq:frontier}. Lemma~\ref{lem:equal} therefore gives
+\(n\le T C_{\mathrm{rec}}\). Counting the letters written at
+marked nodes and the yields of the maximal unmarked subtrees gives
+\[
+ |W|\le M_{\mathrm{mk}}H T(1+r_G C_{\mathrm{rec}}). \tag{B}\label{bound}
+\]
+This is polynomial in \(g,T,m\), since \(r_G\le g\).
+Only \(d\le f\) words enter the record, however many slots are
+requested. Two holes suffice to move the copies. The comparison
+of the collected powers uses \(h\le f\) holes.
+\end{proof}
