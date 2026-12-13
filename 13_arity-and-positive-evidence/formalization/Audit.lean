@@ -156,3 +156,12 @@ import P13
 #print axioms P13.MCFG.Chunk.render_group
 #print axioms P13.MCFG.Overlay.Aligned.old_stretches_le
 #print axioms P13.MCFG.Overlay.Aligned.packed_residue_bound
+#print axioms P13.MCFG.Record.clip_exists
+#print axioms P13.MCFG.Record.Clip.within
+#print axioms P13.MCFG.Record.Clip.kept_length
+#print axioms P13.MCFG.Record.Clip.kept_nonempty
+#print axioms P13.MCFG.Chunk.group_clip
+#print axioms P13.MCFG.Overlay.Aligned.exists_packed_residues
+#print axioms P13.MCFG.Record.Candidate.copies_disjoint
+#print axioms P13.MCFG.Record.Candidate.movable_le
+#print axioms P13.MCFG.Record.Candidate.gathered_head_occurs
