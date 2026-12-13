@@ -1,4 +1,4 @@
-"""Finite diagnostic for Lemma 5.4 (returns in the minimal ideal), Paper 13.
+"""Finite diagnostic for Lemma 5.2 (minimal ideal case), Paper 13.
 
 Not a proof. For random transformation semigroups on up to four points,
 take x in the minimal ideal, random w_l in S with identity, sigma_l = x w_l,
