@@ -1,3 +1,4 @@
+import P13.LowerPaddedSubstitution
 import P13.LowerTestWitness
 import P13.DeleteOutputType
 import P13.LowerFiveSource
@@ -29,3 +30,7 @@ example : ((code a b xi Source.reduced).length)=58 := by decide
 -- Padding multipliers may be identities; the construction handles both.
 #check @P13.Lower.testCode_exists
 #check @P13.Lower.TestCode.passing_exponential
+
+#check @P13.Lower.transport_word_splice
+#check @P13.Lower.padded_substitutable
+#check @P13.Lower.TestCode.subOne_target

@@ -126,3 +126,19 @@ import P13.LowerFiveSource
 import P13.LowerTagRecovery
 
 import P13.LowerTestWitness
+
+import P13.LowerSourceDifference
+
+import P13.LowerAlignedBand
+
+import P13.LowerClippedBand
+
+import P13.LowerBandCuts
+
+import P13.LowerPaddedCoordinates
+
+import P13.LowerDestinationBand
+
+import P13.LowerWordSplice
+
+import P13.LowerPaddedSubstitution
