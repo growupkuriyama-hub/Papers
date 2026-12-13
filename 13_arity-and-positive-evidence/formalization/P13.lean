@@ -214,3 +214,17 @@ import P13.SortedReconstruction
 import P13.SortedWitnessCost
 
 import P13.SortedSelectedTests
+
+import P13.ContextTemplates
+
+import P13.TupleInducedContext
+
+import P13.TupleLearningSignature
+
+import P13.ReducedContextNames
+
+import P13.TupleLearningReduction
+
+import P13.FiniteRuleChart
+
+import P13.BoundedWordEnumeration
