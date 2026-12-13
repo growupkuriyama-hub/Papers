@@ -249,3 +249,13 @@ import P13
 #print axioms P13.Completion.records_for_unmarked_subtree
 #print axioms P13.Completion.AlignedReset.same_weight
 #print axioms P13.Completion.unmarked_subtree_bound
+#print axioms P13.MCFG.Tree.originTape_erases
+#print axioms P13.MCFG.Tree.originTape_address
+#print axioms P13.MCFG.Tree.ValidAddress.depth
+#print axioms P13.MCFG.Tree.ValidAddress.take
+#print axioms P13.MCFG.Tree.markedAddresses_card
+#print axioms P13.MCFG.Tree.markedAddresses_valid
+#print axioms P13.MCFG.root_marked_of_looked_up
+#print axioms P13.Completion.ProtectedAt.in_word
+#print axioms P13.Completion.markedTreeNodes_bounded
+#print axioms P13.Completion.markedTreeNodes_root
