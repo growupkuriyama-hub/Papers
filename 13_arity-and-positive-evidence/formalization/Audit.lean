@@ -200,3 +200,11 @@ import P13
 #print axioms P13.Completion.marked_shortest
 #print axioms P13.Completion.expand_marked_word
 #print axioms P13.Completion.expand_marked_count
+#print axioms P13.Completion.Guarded.append
+#print axioms P13.Completion.MarkedPiece.guarded
+#print axioms P13.Completion.expanded_guarded
+#print axioms P13.Completion.split_marked_tape
+#print axioms P13.Completion.RunRows.protected
+#print axioms P13.Completion.split_marked_tape_protected
+#print axioms P13.Completion.mem_markSet
+#print axioms P13.Completion.markSet_card
