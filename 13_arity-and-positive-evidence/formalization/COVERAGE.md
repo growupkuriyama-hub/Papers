@@ -11,7 +11,7 @@ hypotheses, conclusion and measures, with a named audit entry.
 
 | Number | TeX label and result | Status | Correspondence / next gap |
 | --- | --- | --- | --- |
-| 2.1 | `lem:onecontext`: One context, one class | Partial | `P13.SubOne`, `P13.SubTwo` and `P13.subTwo_joint` cover one/two holes. General tuple/context and test interfaces remain. |
+| 2.1 | `lem:onecontext`: One context, one class | Complete | `P13.TupleContext.one_context_one_class`, `context_determines_length`, and `rectangle` hold for every arity. The condition and actual filling agree with the earlier APIs at arities one and two. Audited in `Audit.lean`. |
 | 2.2 | `lem:nonadjacent`: Non-adjacency is a normal form | Open | No theorem at the current manuscript scope has been mapped. |
 | 2.3 | `th:main`: Evidence | Partial | `P13.Diagonal` transfers a qualitative one-hole comparison and the older degree 30 only. All-hole MCFG and the current exact size and cost bounds remain. |
 | 2.4 | `th:completion`: Independent observation | Partial | Observation ideal and one-hole free-pair obstruction are available. The several-slot completion theorem is not checked. |
