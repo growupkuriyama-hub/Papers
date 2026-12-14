@@ -2472,3 +2472,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.literal_writer_bounded_witness
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_fallback_target_rejects
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_fallback_writer_exact
+
+-- Checkpoint 207: physical length-error dispatch into fixed rejecting output.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.linked_writer_accepting_binary
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_length_writes_fallback
