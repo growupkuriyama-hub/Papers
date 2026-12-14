@@ -538,3 +538,11 @@ import P13.PhysicalLengthBank
 import P13.PhysicalPackRank
 
 import P13.PhysicalInitHandoff
+
+import P13.PhysicalDispatchOutcomes
+
+import P13.PhysicalObservedDispatch
+
+import P13.PhysicalWideHeads
+
+import P13.ExchangeAsymptotic

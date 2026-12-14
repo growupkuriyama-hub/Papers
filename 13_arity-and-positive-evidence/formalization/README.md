@@ -43,8 +43,10 @@ work-bit update through the two recorded head moves. [Checkpoint 106](checkpoint
 adds exact source-head boundary exits and a blank-start initializer for
 an ALU-compatible input-length bank. [Checkpoint 107](checkpoints/107-callable-bank-and-rank.md)
 checks the first return at register entry and an exact physical mixed-radix
-repacker. Populating the remaining fields, virtual input, and physical
-inductive counting remain open.
+repacker. [Checkpoint 108](checkpoints/108-physical-observed-dispatch.md)
+connects the two actual source-tape observations to instruction selection,
+and records an Exchange edge case in the later manuscript. The physical
+successor, virtual input, and counting controller remain under construction.
 
 
 ## Build and audit
