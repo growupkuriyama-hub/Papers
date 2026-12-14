@@ -254,6 +254,9 @@ combinatorial pumping contradiction.
 [Checkpoint 194](checkpoints/194-quantitative-forms.md) connects the quantitative
 clauses to the actual fixed-rank update and length-preserving representative procedure.
 
+[Checkpoint 195](checkpoints/195-source-validation-spec.md) precisely characterizes canonical
+DFA encodings by an executable functional validator; physical validation is not yet linked.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
