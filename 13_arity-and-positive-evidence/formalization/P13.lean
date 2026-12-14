@@ -628,3 +628,4 @@ import P13.PhysicalCounting.DiagnosticGuardedShape
 import P13.PhysicalCounting.DiagnosticGuardedTest
 import P13.PhysicalCounting.DiagnosticPositiveDimensions
 import P13.PhysicalCounting.DiagnosticPositiveGuardedTest
+import P13.PhysicalCounting.DiagnosticBitLength

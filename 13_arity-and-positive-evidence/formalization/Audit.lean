@@ -2141,3 +2141,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.positive_guarded_rejects_zero_dimension
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.positive_guarded_rejects_bad_length
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.positive_guarded_canonical_test
+
+-- Checkpoint 158: exact prepared-bank bit length.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bit_length_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bit_length_first
