@@ -564,3 +564,6 @@ import P13.PhysicalAlphabetScan
 -- Prepared diagnostic guard dispatch and serial arithmetic calls.
 import P13.PhysicalEdgeGuards
 import P13.PhysicalDivisionSchedule
+
+-- Diagnostic ordinal decoding and physical branch selection.
+import P13.PhysicalRunningGuardDispatch
