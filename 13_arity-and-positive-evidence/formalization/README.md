@@ -29,7 +29,11 @@ the printed empty-target caveat are tracked in [COVERAGE.md](COVERAGE.md).
 The automaton diagnostic now has explicit indexed membership and
 positive-hardness constructions with logarithmic register bounds. The
 forest cutoff is bridged to the cited height theorem, and nested positional
-covers are checked. See [checkpoint 96](checkpoints/96-indexed-diagnostics.md).
+covers are checked. The regular-label compiler computes the exact
+positive transition image. An original-input symbol can also be
+read by a concrete binary tape routine with a prepared address; the
+outer physical controller remains open. See
+[checkpoint 97](checkpoints/97-effective-labels-and-source-seek.md).
 
 
 ## Build and audit

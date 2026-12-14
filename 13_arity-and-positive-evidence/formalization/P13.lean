@@ -490,3 +490,9 @@ import P13.CompletionActualCovers
 import P13.ShortWidthForestCut
 
 import P13.IndexedDiagnosticMembership
+
+import P13.ForestHeightBridge
+
+import P13.EffectiveLabelImage
+
+import P13.PhysicalSourceRead
