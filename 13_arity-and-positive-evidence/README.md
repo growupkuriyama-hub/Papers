@@ -6,7 +6,7 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 14 December 2026
 
 [数学的圧縮と次数8の検証](research/astra-2026-12-13/REPORT.ja.md) · [認知的圧縮の報告](research/cognitive-2026-12-13/REPORT.ja.md) · [第二段階の報告](research/stage2-2026-12-14/REPORT.ja.md) · [第三段階の報告](research/stage3-2026-12-14/REPORT.ja.md) · [Previous proofs](research/archive/stage3-5c28bdc/)
 
-[Proof simplifications and Lean comparison](research/proof-integration-dec14/README.md) · [Previous manuscript and formalization](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
+[Proof simplifications and Lean comparison](research/proof-integration-dec14/README.md) · [査読負担削減・第四段階](research/stage4-2026-12-14/REPORT.ja.md) · [Previous manuscript and formalization](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
 
 ## What changes at the second hole
 
@@ -14,7 +14,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 **Theorem 2.3** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
 
-**Theorem 2.4** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 9.3 makes the test independent of the recognizing morphism.
+**Theorem 2.4** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 9.4 makes the test independent of the recognizing morphism. Proposition 2.5 collects the quantitative refinements of both theorems (fixed-rank cardinality and time, exponential growth on failure), which the classification itself does not need.
 
 | Scope | Result |
 | --- | --- |
@@ -34,9 +34,9 @@ Section 2.5 splits the proofs of Theorems 2.3 and 2.4 into fourteen modules (Tab
 - **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, then Lemmas 4.3–4.5 and the bound (B).
 - **One hole:** Lemmas 3.1–3.3 and 4.2, then Section 5. Lemma 5.1 concerns CFG trees only, Lemma 5.2 transformations only, and the exchange Lemma 5.4 words only. Lemma 5.5 finds the sites. The comparison immediately after Lemma 5.5 verifies the exchange conditions shared by Lemma 5.6 and Proposition C.1. Only the lower bound on prefix image sizes is specific to each application. Lemma 5.6 removes one possible image size per scale. Lemmas 5.7–5.8 finish the completion.
 - **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
-- **Learning:** Propositions 7.1, 7.3 and 7.5, Corollary 7.2 and Lemma 7.6. Table 3 lists the operators.
+- **Learning:** Definition 7.1, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.6 and 7.9. Corollary 7.8 (fixed cap) is needed only for Proposition 2.5(a). Table 3 lists the operators.
 
-Appendix C (explicit degrees, including degree 8 on the diagonal) is not used by the classification. The decision procedure in §8.2 uses the run annotations of §4 and does not depend on the period proof.
+Appendix C (explicit degrees, including degree 8 on the diagonal) is not used by the classification. Table 4 lists the orders used in its proof. The decision procedure in §8.2 uses the run annotations of §4 and does not depend on the period proof.
 
 ## Reproduction
 
