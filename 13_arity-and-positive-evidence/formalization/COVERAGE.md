@@ -1,6 +1,11 @@
 # Coverage of the current Paper 13 manuscript
 
-Current target: [`b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence) (Stage 5, PR #707; checked PDFs at `86e3a18a`).
+Current manuscript: [`44a86c4a`](https://github.com/growupkuriyama-hub/Papers/tree/44a86c4a/13_arity-and-positive-evidence);
+bilingual PDFs refreshed at `a401557f`. Proof baseline: Stage 5
+[`b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence)
+(PR #707). The degree and period changes in PR #723 preserve the audited
+statements; checkpoint 237 verifies the newly printed consecutive-batch
+calculation separately from the previous replay proof.
 The preceding bilingual trim repair entered in `500d92db` (PR #703).
 For the Stage-5 proof changes, see [checkpoint 221](checkpoints/221-stage5-telescoping-rule-cost.md).
 A verified earlier proof is not presented as validation of a new algorithm.

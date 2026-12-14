@@ -2631,3 +2631,6 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.certified_ordinal_payload
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.ordinal_payload
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_payload_cycle_first
+#print axioms P13.OneHole.Stage5.consecutive_collect
+#print axioms P13.OneHole.Stage5.consecutive_batch_type
+#print axioms P13.OneHole.Stage5.consecutive_batch_exact_debit
