@@ -268,6 +268,35 @@ theorem footer_field_no_exit_without_separator {C N : ℕ} (zero dst : Fin C) (h
   rintro ⟨as,u,hExit⟩
   exact rejected_before_exit_forbids_return hFail rfl hExit
 
+theorem footer_rightmost_span {N : ℕ} (x : Fin N→Bool) (len : ℕ) (hInput : len≤N)
+    (h : ∃ j : Fin N, j.val<len ∧ x j=false) :
+    ∃ sep count, sep+count=len ∧ UnaryInputSpan x sep count := by
+  classical
+  obtain ⟨j,hLt,hRead⟩ := h
+  let Z := (Finset.range len).filter (fun k => streamBit x k=false)
+  have hZ : Z.Nonempty := ⟨j.val,Finset.mem_filter.mpr
+    ⟨Finset.mem_range.mpr hLt,by simpa [streamBit,j.isLt] using hRead⟩⟩
+  let p := Z.max' hZ
+  have hP : p∈Z := Finset.max'_mem _ _
+  obtain ⟨hp,hm⟩ := Finset.mem_filter.mp hP
+  have hpl := Finset.mem_range.mp hp
+  let sep := p+1
+  let count := len-sep
+  have hSize : sep+count=len := by dsimp [sep,count]; omega
+  have hSpan : UnaryInputSpan x sep count := by
+    refine ⟨by dsimp [sep]; omega,by omega,?_,?_⟩
+    · change x ⟨p,by omega⟩=false
+      simpa [streamBit,show p<N by omega] using hm
+    · intro k hk hu hkN
+      by_contra hf
+      have hbit : x ⟨k-1,hkN⟩=false := by cases he : x ⟨k-1,hkN⟩ <;> simp [he] at hf ⊢
+      have hMem : k-1∈Z := Finset.mem_filter.mpr
+        ⟨Finset.mem_range.mpr (by omega),by simpa [streamBit,hkN] using hbit⟩
+      have hLe : k-1≤p := Finset.le_max' _ _ hMem
+      dsimp [sep] at hk
+      omega
+  exact ⟨sep,count,hSize,hSpan⟩
+
 /-- On arbitrary input from a ready bank, this unary field returns
 exactly when there is a preceding zero. No well-shaped footer is
 assumed in either direction. -/
@@ -290,33 +319,38 @@ theorem footer_field_return_iff_separator {C N : ℕ} (zero dst : Fin C) (hDisti
     exact (footer_field_no_exit_without_separator zero dst hDistinct x len work hInput
       hOne t ws hl hData hr hZero hFit) h
   · rintro ⟨j,hLt,hRead⟩
-    let Z := (Finset.range len).filter (fun k => streamBit x k=false)
-    have hZ : Z.Nonempty := ⟨j.val,Finset.mem_filter.mpr
-      ⟨Finset.mem_range.mpr hLt,by simpa [streamBit,j.isLt] using hRead⟩⟩
-    let p := Z.max' hZ
-    have hP : p∈Z := Finset.max'_mem _ _
-    obtain ⟨hp,hm⟩ := Finset.mem_filter.mp hP
-    have hpl := Finset.mem_range.mp hp
-    let sep := p+1
-    let count := len-sep
-    have hSize : sep+count=len := by dsimp [sep,count]; omega
-    have hSpan : UnaryInputSpan x sep count := by
-      refine ⟨by dsimp [sep]; omega,by omega,?_,?_⟩
-      · change x ⟨p,by omega⟩=false
-        simpa [streamBit,show p<N by omega] using hm
-      · intro k hk hu hkN
-        by_contra hf
-        have hbit : x ⟨k-1,hkN⟩=false := by cases he : x ⟨k-1,hkN⟩ <;> simp [he] at hf ⊢
-        have hMem : k-1∈Z := Finset.mem_filter.mpr
-          ⟨Finset.mem_range.mpr (by omega),by simpa [streamBit,hkN] using hbit⟩
-        have hLe : k-1≤p := Finset.le_max' _ _ hMem
-        dsimp [sep] at hk
-        omega
+    obtain ⟨sep,count,hSize,hSpan⟩ := footer_rightmost_span x len hInput ⟨j,hLt,hRead⟩
     obtain ⟨u,zs,as,_,_,_,_,_,_,_,hExit,_⟩ := footer_field_first zero dst hDistinct
-      x sep count work hSpan t ws hl hData hr hZero (by dsimp [count]; omega)
+      x sep count work hSpan t ws hl hData hr hZero (by omega)
     have hEq : (⟨sep+count+1,by omega⟩ : Fin (N+2))=⟨len+1,by omega⟩ :=
       Fin.ext (by change sep+count+1=len+1; rw [hSize])
     rw [hEq] at hExit
     exact ⟨as,_,hExit⟩
+
+/-- Any return is the same rightmost-separator return, including
+the original counter frame. This does not assume a syntactic footer. -/
+theorem footer_field_return_frame {C N : ℕ} (zero dst : Fin C) (hDistinct : zero≠dst)
+    (x : Fin N→Bool) (len work : ℕ) (hInput : len≤N)
+    (t : ℕ→Symbol) (ws : List (Row C))
+    (hl : t work=marker) (hData : Rows t (work+1) ws) (hr : t (work+1+C*ws.length)=marker)
+    (hZero : value (column zero ws)=0) (hFit : value (column dst ws)+len<2^ws.length)
+    {as : List (Fin 1)} {v : Config (FooterRoundControls C) N}
+    (h : FirstExit (footerField zero dst) x (footerFieldStop C)
+      (bankAt (footerField zero dst).initial (⟨len+1,by omega⟩ : Fin (N+2)) work t) as v) :
+    ∃ (sep count : ℕ) (u : ℕ→Symbol) (zs : List (Row C)),
+      ∃ hSpan : UnaryInputSpan x sep count, sep+count=len ∧
+      v=mapConfig leftPC (bankAt 3 (⟨sep,by have := hSpan.fits; omega⟩ : Fin (N+2)) work u) ∧
+      Rows u (work+1) zs ∧ zs.length=ws.length ∧ u work=marker ∧ u (work+1+C*ws.length)=marker ∧
+      value (column dst zs)=value (column dst ws)+count ∧
+      (∀ c,c≠dst→column c zs=column c ws) := by
+  obtain ⟨sep,count,hSum,hSpan⟩ := footer_rightmost_span x len hInput
+    ((footer_field_return_iff_separator zero dst hDistinct x len work hInput t ws hl hData hr hZero hFit).mp
+      ⟨as,v,h⟩)
+  obtain ⟨u,zs,bs,_,hRows,hLen,hL,hR,hC,hKeep,hExit,_⟩ := footer_field_first zero dst hDistinct
+    x sep count work hSpan t ws hl hData hr hZero (by omega)
+  have hi : (⟨sep+count+1,by omega⟩ : Fin (N+2))=⟨len+1,by omega⟩ :=
+    Fin.ext (by change sep+count+1=len+1; rw [hSum])
+  rw [hi] at hExit
+  exact ⟨sep,count,u,zs,hSpan,hSum,h.unique_end hExit,hRows,hLen,hL,hR,hC,hKeep⟩
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
