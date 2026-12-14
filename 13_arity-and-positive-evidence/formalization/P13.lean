@@ -625,3 +625,4 @@ import P13.PhysicalCounting.DiagnosticFooterValidation
 import P13.PhysicalCounting.DiagnosticCellRange
 import P13.PhysicalCounting.DiagnosticFooterSyntax
 import P13.PhysicalCounting.DiagnosticGuardedShape
+import P13.PhysicalCounting.DiagnosticGuardedTest

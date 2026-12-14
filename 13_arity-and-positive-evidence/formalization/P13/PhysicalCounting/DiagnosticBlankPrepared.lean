@@ -17,7 +17,7 @@ def blankPreparePhase := blankShapePhase.thenDo (bankPlan prepareBankPlan)
 abbrev blankPrepare := blankPreparePhase.source
 abbrev blankPrepareExit := blankPreparePhase.exit
 
-private theorem shape_registers (ws : List (Row 128)) (n m w input : ℕ)
+theorem shape_registers (ws : List (Row 128)) (n m w input : ℕ)
     (hs : value (column strideCol ws)=m*w) (hp : value (column payloadLenCol ws)=n*(m*w))
     (hw : value (column initW ws)=w) (hm : value (column initM ws)=m)
     (hn : value (column initN ws)=n) (ht : value (column totalCol ws)=n*(m*w)+(n+m+w+3))

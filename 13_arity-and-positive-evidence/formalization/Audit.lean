@@ -2124,3 +2124,10 @@ import P13
 -- Checkpoint 154: the shape bit really gates a physical continuation.
 #print axioms P11.Complexity.WorkTape.TwoTrack.compiled_guarded_call_iff
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_blank_shape_guarded
+
+-- Checkpoint 155: the actual counting program, behind the shape gate.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.shape_registers
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.numeric_ready_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.diagnostic_suffix_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.guarded_footer_rejects_bad_length
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.guarded_footer_canonical_test
