@@ -37,35 +37,43 @@ theorem local_period_bound (p : Parse G X) (C : ParseContext G X Z) (hZ : Z∈G.
   have hM : 0<M := descentMultiplier_positive _ _ _
   have hc : 0<c := Nat.mul_pos (Nat.mul_pos hM (pow_pos hn _)) (pow_pos hP _)
   have hγ := levelGamma_mono (b:=b) hr
-  have ranks (t : ℕ) (h : scale c t≤R) :
-      ∃ d ∈ possibleImageRanks (s a),
-        (∀ k, k+scale c t≤R → ∃ v : CopyChange p pre.length b k (scale c t) (γ t*P),
-          v.val.imageRank s≤d) ∧
-        (∃ k, k+scale c t≤R ∧ ∀ v : CopyChange p pre.length b k (scale c t) (γ t*P),
-          d≤v.val.imageRank s) := by
-    have hB : 0<scale c t := Nat.mul_pos (by decide) (pow_pos hc _)
-    have hb : b≤γ t := hγ (Nat.zero_le _)
-    have hp : γ t≤γ t*P := by simpa only [Nat.mul_one] using Nat.mul_le_mul_left (γ t) hP
-    exact max_window_rank a s pre post hWord h hB (hb.trans hp)
-  choose d hd using ranks
-  let δ (t : ℕ) : ℕ := if h : scale c t≤R then d t h else 0
-  apply local_period_of_strict_descent (e:=s a) hc δ
-  · intro t _ ht
-    simpa only [δ,dif_pos ht] using (hd t ht).1
-  · intro t ht hNext
-    have hPrev := (scale_mono hc (Nat.le_succ t)).trans hNext
-    obtain ⟨k,hk,hMin⟩ := (hd (t+1) hNext).2.2
-    simp only [δ,dif_pos hPrev,dif_pos hNext]
-    by_contra hLe
-    have h2 : 2≤scale c t := by simpa only [scale_zero] using scale_mono hc (Nat.zero_le t)
-    have hBig : k+M*n^2*P^2*scale c t≤R := by rwa [scale_succ] at hk
-    exact window_drop p C hZ a s hSub idem hR pre post hWord short hT
-      k (scale c t) (γ t) (γ ℓ) (d t hPrev) h2 (hγ (Nat.succ_le_of_lt ht))
-      (hd t hPrev).2.1 hBig (by
-        intro v
-        have hEq : scale c (t+1)=M*n^2*P^2*scale c t := scale_succ c t
-        rw [hEq] at hMin
-        exact (Nat.le_of_not_gt hLe).trans (hMin v))
+  let ranks := possibleImageRanks (s a)
+  let d := ranks.orderEmbOfFin (show ranks.card=ℓ from rfl)
+  have index (y : ℕ) (hy : y∈ranks) : ∃ j, d j=y := by
+    change y∈Set.range d
+    rw [show Set.range d=(ranks : Set ℕ) from ranks.range_orderEmbOfFin rfl]
+    exact hy
+  -- After t rounds only the bottom ℓ-t entries of the fixed list remain.
+  have reach (t : ℕ) (ht : t≤ℓ) (k : ℕ) (hk : k+scale c t≤R) :
+      ∃ v : CopyChange p pre.length b k (scale c t) (γ t*P),
+        ∃ j : Fin ℓ, v.val.imageRank s=d j ∧ j.val+t<ℓ := by
+    induction t generalizing k with
+    | zero =>
+      have hp : b≤b*P := by simpa using Nat.mul_le_mul_left b hP
+      obtain ⟨w,hw⟩ := aligned_one_copy a s pre post hWord hk
+        (by rw [scale_zero]; decide) hp
+      obtain ⟨j,hj⟩ := index _ (imageRank_mem (s a) (s a) le_rfl)
+      exact ⟨w,j,hw.trans hj.symm,j.isLt⟩
+    | succ t ih =>
+      let u : Fin ℓ := ⟨ℓ-1-t,by omega⟩
+      have small (i : ℕ) (hi : i+scale c t≤R) :
+          ∃ v : CopyChange p pre.length b i (scale c t) (γ t*P), v.val.imageRank s≤d u := by
+        obtain ⟨v,j,hj,h⟩ := ih (by omega) i hi
+        exact ⟨v,hj.trans_le (d.monotone (show j.val≤ℓ-1-t by omega))⟩
+      have h2 : 2≤scale c t := by simpa only [scale_zero] using scale_mono hc (Nat.zero_le t)
+      rw [scale_succ] at hk ⊢
+      have drop := window_drop p C hZ a s hSub idem hR pre post hWord short hT
+        k (scale c t) (γ t) (γ ℓ) (d u) h2 (hγ ht) small hk
+      obtain ⟨v,hv⟩ := not_forall.mp drop
+      have lt := Nat.lt_of_not_ge hv
+      have top := (Finset.mem_filter.mp (ranks.orderEmbOfFin_mem rfl u)).2
+      obtain ⟨j,hj⟩ := index _ (imageRank_mem (s a) (s v.val.word) (lt.le.trans top))
+      have hju : j.val<ℓ-1-t := d.lt_iff_lt.mp (hj.trans_lt lt)
+      exact ⟨v,j,hj.symm,by omega⟩
+  apply Nat.lt_of_not_ge
+  intro fit
+  obtain ⟨_,j,_,hj⟩ := reach ℓ le_rfl 0 (by rw [Nat.zero_add]; exact fit)
+  omega
 
 
 /-- At the manuscript's cutoff R=min(ν,ρ), the remaining copies
