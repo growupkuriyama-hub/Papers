@@ -26,10 +26,10 @@ def cellLookup {C : ℕ} (sel : Fin 4↪Fin C) (zero addr scratch : Fin C) : Sou
 def cellLookupExit {C : ℕ} : Fin (CellLookupSize C)→Bool :=
   secondExit (secondExit (nodeExit blockDone))
 
-theorem physical_cell_lookup_first {C n m w : ℕ} (sel : Fin 4↪Fin C) (zero addr scratch : Fin C)
+theorem physical_prefix_cell_lookup_first {C N n m w : ℕ} (sel : Fin 4↪Fin C) (zero addr scratch : Fin C)
     (hZS : zero≠scratch) (separate : ∀ p,scratch≠sel p)
-    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (p : Fin n) (a : Fin m)
-    (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (x : Fin N→Bool) (e : DensePrefix x w d) (p : Fin n) (a : Fin m)
+    (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (hZ : value (column zero ws)=0) (hAddress : value (column addr ws)=(p.val*m+a.val)*w+1)
     (hZero : value (column (sel 0) ws)=0)
     (hCount : value (column (sel 1) ws)=w) (hOne : value (column (sel 2) ws)=1)
@@ -38,10 +38,9 @@ theorem physical_cell_lookup_first {C n m w : ℕ} (sel : Fin 4↪Fin C) (zero a
     let pos := (p.val*m+a.val)*w
     let bound := b+1+C*ws.length
     let W := 4*(C*ws.length)+3
-    let x := raw h d
     let M := cellLookup sel zero addr scratch
     let start := mapConfig leftPC (lookupStart addr i (b+1) t)
-    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (N+2)),
       as.length≤4*(C*ws.length)+i.val+7+(pos+2)*W+3+(3*w+1)*W ∧
       BoundedTrace M x bound start as ∧
       FirstExit M x cellLookupExit start as
@@ -52,9 +51,8 @@ theorem physical_cell_lookup_first {C n m w : ℕ} (sel : Fin 4↪Fin C) (zero a
       u b=marker ∧ u (b+1+C*ws.length)=marker ∧ j.val=pos+w+1 := by
   let pos := (p.val*m+a.val)*w
   let cap := b+1+C*ws.length
-  let x := raw h d
-  have hP : pos+w≤n*(m*w) := transition_cell_end p a
-  let dest : Fin (n*(m*w)+2) := ⟨pos+1,by omega⟩
+  have hP : pos+w≤N := (transition_cell_end p a).trans e.size
+  let dest : Fin (N+2) := ⟨pos+1,by omega⟩
   obtain ⟨as,t₁,u₁,hS,hTrace,hExit,hRows,hLen,hKeep,hOut⟩ :=
     lookup_first zero addr scratch hZS x dest i b t ws hZ hAddress hl hw hr
   have hZ' := (hOut b (.inl le_rfl)).trans hl
@@ -62,7 +60,7 @@ theorem physical_cell_lookup_first {C n m w : ℕ} (sel : Fin 4↪Fin C) (zero a
   have hKeep' (k : Fin 4) : value (column (sel k) u₁)=value (column (sel k) ws) :=
     congrArg value (hKeep _ (Ne.symm (separate k)))
   obtain ⟨bs,u,out,j,hT,hTailS,hTailE,hRows',hLen',hValue,hSaved,hSaved0,hLeftOut,hRightOut,hJ⟩ :=
-    transition_cell_physical_first sel h d p a dest b t₁ u₁ rfl
+    dense_prefix_cell_first sel h d x e p a dest b t₁ u₁ rfl
       ((hKeep' 0).trans hZero) ((hKeep' 1).trans hCount) ((hKeep' 2).trans hOne)
       ((hKeep' 3).trans hAcc) (hLen.symm ▸ hFit) hZ' hRows hR'
   rw [hLen] at hT hTailS hRightOut
@@ -90,5 +88,32 @@ theorem physical_cell_lookup_first {C n m w : ℕ} (sel : Fin 4↪Fin C) (zero a
     (3*w+1)*(4*(C*ws.length)+3)
   change as.length≤4*(C*ws.length)+i.val+7+(pos+2)*(4*(C*ws.length)+3) at hS
   omega
+
+theorem physical_cell_lookup_first {C n m w : ℕ} (sel : Fin 4↪Fin C) (zero addr scratch : Fin C)
+    (hZS : zero≠scratch) (separate : ∀ p,scratch≠sel p)
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (p : Fin n) (a : Fin m)
+    (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hZ : value (column zero ws)=0) (hAddress : value (column addr ws)=(p.val*m+a.val)*w+1)
+    (hZero : value (column (sel 0) ws)=0)
+    (hCount : value (column (sel 1) ws)=w) (hOne : value (column (sel 2) ws)=1)
+    (hAcc : value (column (sel 3) ws)=0) (hFit : w<ws.length)
+    (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    let pos := (p.val*m+a.val)*w
+    let bound := b+1+C*ws.length
+    let W := 4*(C*ws.length)+3
+    let x := raw h d
+    let M := cellLookup sel zero addr scratch
+    let start := mapConfig leftPC (lookupStart addr i (b+1) t)
+    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+      as.length≤4*(C*ws.length)+i.val+7+(pos+2)*W+3+(3*w+1)*W ∧
+      BoundedTrace M x bound start as ∧
+      FirstExit M x cellLookupExit start as
+        (mapConfig rightPC (mapConfig rightPC (driveStart (liftDriver sel blockDriver) 3 j (b+1) u))) ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ value (column (sel 3) out)=(d p a).val ∧
+      (∀ r,r≠scratch → r∉Set.range sel→column r out=column r ws) ∧
+      column (sel 0) out=column (sel 0) ws ∧
+      u b=marker ∧ u (b+1+C*ws.length)=marker ∧ j.val=pos+w+1 := by
+  exact physical_prefix_cell_lookup_first sel zero addr scratch hZS separate h d (raw h d) (raw_dense_prefix h d)
+    p a i b t ws hZ hAddress hZero hCount hOne hAcc hFit hl hw hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

@@ -123,8 +123,10 @@ joins the blank workspace to three actual dimension scans. [Checkpoint 139](chec
 connects actual multiplication and comparison to the blank-start reader,
 checking the payload-length identity. [Checkpoint 140](checkpoints/140-blank-prepared-numeric-bank.md)
 sets every numeric register of the prepared verifier from the blank
-start on well-shaped positive tables. The payload reader handoff and
-arbitrary malformed-input checks are still open.
+start on well-shaped positive tables. [Checkpoint 141](checkpoints/141-physical-payload-prefix.md)
+allows a real cell query on that prefix without treating the footer
+as table data. The rest of the oracle and counting handoff, and
+arbitrary malformed-input checks, are still open.
 
 
 ## Build and audit
