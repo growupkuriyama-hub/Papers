@@ -58,9 +58,12 @@ mixed-radix field inversion for diagnostic vertex ordinals.
 [Checkpoint 113](checkpoints/113-physical-edge-guards.md) expresses
 all structural edge guards as fixed nondestructive physical tests on
 prepared fields. It also verifies a reusable composition rule for
-aligned bank calls and serial divisions. Raw diagnostic unpacking,
-combined edge dispatch on a single tape, and physical counting
-are separate remaining steps.
+aligned bank calls and serial divisions. [Checkpoint 114](checkpoints/114-raw-diagnostic-pair-decode.md)
+adds actual unpacking for two running diagnostic ordinals on the same
+tape and a physical guard tree that dispatches the running-to-running
+case to a supplied leaf routine. Combining that dispatch with the
+concrete leaf implementations and handling reserved-code cases in
+one full physical oracle, then outer counting, remain open.
 
 
 ## Build and audit

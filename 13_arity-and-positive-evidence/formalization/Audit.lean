@@ -1575,3 +1575,27 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.AlignedSchedule.replay
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.division_call_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_division_schedule
+
+-- Checkpoint 114: raw ordinal fields and conditional physical calls.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.div_values_lift
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.division_schedule_lift
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_schedule_valid
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_division_model
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.digit_tape_debit_bound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_model_debit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_unpack_physical
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_diagnostic_unpack
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.aligned_subtract_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_ordinal_kind
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_diagnostic_running_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.field_ordinal_decode
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_running_pair_decode
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.branch_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.guard_tag_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.conditional_guard_call
+#print axioms P13.Diagnostics.Indexed.TransitionTape.decoded_field_register
+#print axioms P13.Diagnostics.Indexed.TransitionTape.decoded_ports_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.zero_fuel_ignores_predecessor
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.GuardTree.correct
+#print axioms P13.Diagnostics.Indexed.TransitionTape.running_guards_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.running_guard_dispatch
