@@ -32,7 +32,17 @@ Context-free grammars (CFGs) are exactly the MCFGs of fan-out one.
 With fan-out two, a nonterminal can derive the pairs
 \((\mathtt a^n,\mathtt c^n)\) and another the pairs
 \((\mathtt b^m,\mathtt d^m)\). Interleaving their components gives the
-cross-serial language
+cross-serial language\footnote{This abstracts the Swiss German
+subordinate clauses of \cite{Shieber85}, such as \emph{\dots\ mer
+d'chind em Hans es huus l\"ond h\"alfe aastriiche} (`\dots\ we let the
+children help Hans paint the house'), in which the noun phrases and
+the verbs governing their cases cross in the same order:
+\(\mathtt a\) stands for accusative noun phrases (\emph{d'chind}),
+\(\mathtt b\) for dative ones (\emph{em Hans}), \(\mathtt c\) for verbs
+taking the accusative (\emph{l\"ond}) and \(\mathtt d\) for verbs taking
+the dative (\emph{h\"alfe}). Intersecting with a regular language and
+applying a morphism leaves \(\mathtt a^n\mathtt b^m\mathtt c^n\mathtt d^m\);
+the separator \(\#\) marks the boundary between noun phrases and verbs.}
 \[
  \{\mathtt a^n\mathtt b^m\#\mathtt c^n\mathtt d^m:n,m\ge1\},
 \]
@@ -287,48 +297,119 @@ collisions will move loops even across an arbitrary intervening word.
 \subsection{Presentations and measures}
 
 We use the good multiple context-free grammars (MCFGs) of
-\cite{Seki,Y11}. A nonterminal \(A\) has fan-out \(d_A\)
-and derives tuples of \(d_A\) positive words. Write \(V(G)\) for the nonterminal set. The start symbol \(S_0\)
-has fan-out one. A rule
-\(A\to\rho(B_1,\ldots,B_k)\) of rank \(k\) lists \(d_A\) nonempty
-strings of letters and variables. Each component of each child occurs
-exactly once as a variable. Variables of one child occur in their
-indexed order in the flattened list and no two of that child are
-adjacent within one output string. The last condition is a normal
-form, not a restriction on the languages (Lemma~\ref{lem:nonadjacent}
-below). Rules of rank zero give positive
-tuples of literals. We assume every rule and nonterminal occurs in a
-successful tree. The empty word, if present, is handled by a separate
-bit. All grammar bounds below concern the positive part, with trivial
-cases of empty positive part understood separately.
+\cite{Seki,Y11}, in the following form.
 
-The size \(|G|\) counts nonterminals, rules, child slots,
-letters and variable occurrences, with floor one. The ordinary rule thickness \(T\)
-is the maximum, over rules, of the least length of a successful word
-using that rule, with floor one. Each rule writes at most \(T\)
-letters and every nonterminal has a yield of size at most \(T\).
-For each \(A\), removing an occurrence from such a short tree gives a
-context \(E_A\) of cost at most \(T\) accepting \emph{all} its yields.
-Take \(E_{S_0}=\hole\). If \(\tau\) denotes the maximum of shortest
-total yield lengths at nonterminals, then
-\(\tau\le T\le |G|(1+\tau)\). To use a given rule, follow a simple
-dependency path to its head, apply the rule, and fill all other
-positions by ordinary shortest yields. The selected rules have
-distinct heads, so their letters and child slots together cost at most \(|G|\).
+\begin{definition}[Good MCFGs]\label{def:mcfg}
+An MCFG \(G=(V,\Sigma,P,S_0)\) consists of a finite set \(V=V(G)\) of
+nonterminals, each \(A\in V\) with a fan-out \(d_A\ge1\), a start
+symbol \(S_0\in V\) with \(d_{S_0}=1\), and a finite set \(P\) of rules
+\[
+ A\to\rho(B_1,\ldots,B_k),\qquad \rho=(\rho_1,\ldots,\rho_{d_A}),\quad
+ \rho_j\in(\Sigma\cup X_\rho)^+,
+\]
+of rank \(k\ge0\), where \(B_1,\ldots,B_k\in V\) and
+\(X_\rho=\{x_{i,j}:1\le i\le k,\ 1\le j\le d_{B_i}\}\). The rule is
+\emph{good} if
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+\item\label{g:linear} every variable of \(X_\rho\) occurs exactly once in \(\rho_1\rho_2\cdots\rho_{d_A}\);
+\item\label{g:order} for each \(i\), the variables \(x_{i,1},\ldots,x_{i,d_{B_i}}\) occur in this order in \(\rho_1\rho_2\cdots\rho_{d_A}\);
+\item\label{g:nonadj} no \(\rho_j\) contains a factor \(x_{i,j'}x_{i,j''}\) with the same \(i\).
+\end{enumerate}
+The yields \(L_G(A)\subseteq(\Sigma^+)^{d_A}\) are the least sets
+such that \(\rho[\uu u_1,\ldots,\uu u_k]\in L_G(A)\) whenever
+\(A\to\rho(B_1,\ldots,B_k)\) is a rule and \(\uu u_i\in L_G(B_i)\);
+here \(\rho[\uu u_1,\ldots,\uu u_k]\) replaces each \(x_{i,j}\) by
+the \(j\)-th component of \(\uu u_i\). A derivation tree records the
+rules used, and a \emph{successful} tree is one whose root is
+labelled by a rule of \(S_0\); its yield is a word of
+\(L(G)=L_G(S_0)\subseteq\Sigma^+\). We call \(G\) good if all its
+rules are good, and trim if every rule occurs in a successful tree.
+A \emph{presentation} of a language \(L\) is a good trim MCFG \(G\)
+with \(L(G)=L\setminus\{\eps\}\) together with one bit recording
+whether \(\eps\in L\). CFGs are the MCFGs of fan-out one.
+\end{definition}
 
-These assertions use the geometry of good rules. In a successful
-word, every node occupies disjoint ordered intervals, one per
-component, with positive gaps. Indeed this holds at the root. Within
-one parent interval separation follows from a letter or a positive
-component of a sibling. Across parent intervals the parent gap
-suffices. Incomparable nodes may interleave.
+Condition~\ref{g:nonadj} is a normal form, not a restriction on the
+languages (Lemma~\ref{lem:nonadjacent} below). All grammar bounds
+below concern \(L\setminus\{\eps\}\); the case \(L\subseteq\{\eps\}\)
+is trivial and excluded.
+
+\begin{definition}[Size and thickness]\label{def:measures}
+For an MCFG \(G=(V,\Sigma,P,S_0)\) put
+\[
+ |G|=\max\Bigl(1,\ |V|+\sum_{A\to\rho(B_1,\ldots,B_k)\in P}\bigl(1+k+|\rho_1\cdots\rho_{d_A}|\bigr)\Bigr),
+\]
+counting nonterminals, rules, child slots, letters and variable
+occurrences. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
+\(\pi\in P\) let \(W_\pi\subseteq L(G)\) be the set of words with a
+successful tree using \(\pi\). The \emph{nonterminal parameter} and
+the \emph{rule thickness} are
+\[
+ \tau=\max_{A\in V}\min_{\uu u\in L_G(A)}|\uu u|,\qquad
+ T=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in W_\pi}|w|\Bigr).
+\]
+\end{definition}
+
+\begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
+Let \(G\) be a good trim MCFG with \(L(G)\ne\varnothing\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item In a successful tree for \(w\), a node labelled by a rule of \(A\)
+occupies \(d_A\) pairwise disjoint intervals of positions of \(w\),
+one per component and ordered as the components, and any two
+consecutive intervals are separated by at least one position.
+\item Every rule writes at most \(T\) letters, and
+\(\tau\le T\le|G|(1+\tau)\). This part does not use~\ref{g:nonadj}.
+\item For each \(A\in V\) there is a \(d_A\)-context \(E_A\) with
+\(|E_A|_0\le T\) and \(E_A[\uu u]\in L(G)\) for every
+\(\uu u\in L_G(A)\), and \(E_{S_0}=\hole\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By induction from the root, which occupies the single interval
+of \(w\). Let a node with rule \(A\to\rho(B_1,\ldots,B_k)\) occupy
+intervals \(I_1,\ldots,I_{d_A}\) as stated, \(I_j\) spelling \(\rho_j\)
+with its variables replaced. By~\ref{g:linear} distinct variables
+are spelled at disjoint subintervals, and by~\ref{g:order} the
+components of the \(i\)-th child appear in order. Two consecutive
+components of that child lie either in different \(I_j\), and are then
+separated by the gap between those intervals, or in the same
+\(\rho_j\); there~\ref{g:nonadj} puts a letter or a variable of
+another child between them, and that variable spells a nonempty word.
+
+(b) Let \(\pi\) be a rule and \(w\) a shortest word with a successful
+tree using \(\pi\), so \(|w|\le T\). The letters written by \(\pi\) occupy
+distinct positions of \(w\), so there are at most \(T\) of them. The
+head \(A\) of \(\pi\) labels a node of this tree, whose components
+occupy disjoint parts of \(w\); hence \(A\) has a yield of total length
+at most \(T\), and \(\tau\le T\). For \(T\le|G|(1+\tau)\), let
+\(\pi\) have head \(A\). As \(G\) is trim, there are rules
+\(\pi_1,\ldots,\pi_\ell\), \(\ell\ge0\), such that \(\pi_h\) has head
+\(A_{h-1}\) and a child \(A_h\), where \(A_0=S_0\), \(A_\ell=A\) and
+\(A_0,\ldots,A_\ell\) are pairwise distinct (a simple path in the
+dependency graph). Apply
+\(\pi_1,\ldots,\pi_\ell\) and then \(\pi\), and fill every other child slot
+by a shortest yield. The rules \(\pi_1,\ldots,\pi_\ell,\pi\) are pairwise
+distinct, since their heads are. Each contributes its letters and at
+most \(\tau\) letters per filled child slot, so the word has length at
+most \(\sum(\text{letters}+\tau\cdot\text{child slots})\le|G|(1+\tau)\).
+None of this uses~\ref{g:nonadj}.
+
+(c) Let \(\pi\) be a rule with head \(A\) and \(w\) as in (b). Remove the
+subtree at a node of this tree labelled by \(\pi\). By (a) its yield
+\(\uu u_0\) occupies \(d_A\) ordered intervals with nonempty gaps, so
+replacing them by holes gives a \(d_A\)-context \(E_A\) with
+\(E_A[\uu u_0]=w\) and \(|E_A|_0=|w|-|\uu u_0|\le T\). Replacing the
+removed subtree by any derivation tree of \(\uu u\in L_G(A)\) gives a
+successful tree with yield \(E_A[\uu u]\), because yields are
+computed from the yields of subtrees. For \(A=S_0\) take the root.
+\end{proof}
 
 \paragraph{Measures.}
 All grammar bounds in the theorems are stated in the size \(|G|\),
-written as in \cite{KuriyamaTCS1}, and the rule thickness \(T\). The thickness \(\tau_G\) of \cite{KuriyamaTCS1}
-and \cite[\S4.3]{Y11} is the nonterminal parameter \(\tau\). The rule
-thickness \(T\) is a different measure, and \(\tau\le T\le |G|(1+\tau)\)
-converts between the two.
+written as in \cite{KuriyamaTCS1}, and the rule thickness \(T\). The
+thickness \(\tau_G\) of \cite{KuriyamaTCS1} and \cite[\S4.3]{Y11} is the
+nonterminal parameter \(\tau\). The rule thickness \(T\) is a different
+measure, and Lemma~\ref{lem:geometry}(b) converts between the two.
 Table~\ref{tab:measures} lists the other quantities that occur in the
 proofs. Only \(|G|\) and \(T\) appear in the theorems.
 
@@ -372,7 +453,7 @@ that \(B^\pi\) derives exactly the blockwise concatenations of the
 tuples of \(B\). Take \(S_0^{\{\{1\}\}}\) as start and trim. Each rule
 has at most \(2^{f-1}\) copies, which gives the size bound. Merging
 preserves lengths, so \(\tau\) is unchanged. The thickness bound is
-the estimate \(T\le |G|(1+\tau)\) of this section.
+Lemma~\ref{lem:geometry}(b), which does not use non-adjacency.
 \end{proof}
 Thus for fixed \(f\) all bounds in \(|G|,T\) transfer to presentations
 without the non-adjacency condition. In Theorem~\ref{th:main}(a)
