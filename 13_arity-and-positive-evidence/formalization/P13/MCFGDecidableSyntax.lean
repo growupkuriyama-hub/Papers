@@ -28,7 +28,7 @@ theorem Shape.syntax_injective : Function.Injective (Shape.syntax : Shape A N F 
   cases ht
   rfl
 
-instance shapeDecidableEq : DecidableEq (Shape A N F X) :=
+instance shapeSyntaxDecidableEq : DecidableEq (Shape A N F X) :=
   fun r s => decidable_of_iff (r.syntax=s.syntax) Shape.syntax_injective.eq_iff
 
 end P13.MCFG
