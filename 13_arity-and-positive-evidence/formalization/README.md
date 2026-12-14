@@ -50,8 +50,13 @@ one real prepared source successor and protected target-field comparisons.
 [Checkpoint 110](checkpoints/110-ordinal-decode-wide-bit.md) verifies active
 and terminal ordinal decoding and observation on a selected sub-bank.
 [Checkpoint 111](checkpoints/111-physical-table-cell-and-pair.md) adds the
-literal table-cell query and a reusable physical pair transition. Full
-virtual edges and physical counting remain open.
+literal table-cell query and a reusable physical pair transition.
+[Checkpoint 112](checkpoints/112-physical-alphabet-scan.md) adds an
+actual bounded binary-tape scan of the concrete pair-transition predicate
+over all remaining letters, together with exact mathematical
+mixed-radix field inversion for diagnostic vertex ordinals. Physical
+unpacking and structural guards for arbitrary virtual vertices, and
+outer physical counting, remain open.
 
 
 ## Build and audit
