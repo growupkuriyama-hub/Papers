@@ -2190,3 +2190,7 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.fenced_guest_exact
 #print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.compile_all_prefixes
 #print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.fenced_binary_all_prefixes
+
+-- Checkpoint 165: physically find, install and return from the fence.
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.install_fence_first
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.install_packed_bank_fence

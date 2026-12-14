@@ -185,7 +185,9 @@ proves exact bounded acceptance on every raw input, including missing
 separators, and a polynomial accepting-witness bound.
 [Checkpoint 164](checkpoints/164-physical-work-fence.md) verifies
 physical truncation at an installed fence on all binary prefixes.
-Installation from blank and physical emitted output remain.
+[Checkpoint 165](checkpoints/165-physical-fence-installation.md)
+installs it at the actual right boundary of a packed bank, restoring
+both heads. The blank allocator linkage and physical output remain.
 
 
 ## Build and audit
