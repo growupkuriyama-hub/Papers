@@ -47,13 +47,13 @@ hypotheses, conclusion and measures, with a named audit entry.
 | 9.1 | `prop:graph`: Automaton-input criterion | Exact pair test, linear debit and DAG reductions verified | `transition_test` gives the explicit 400card(Q)^2card(A) operation bound. The reductions have stream/register accounting; a complete standard-machine NL=coNL bridge is not claimed. |
 | 9.2 | `prop:certificates`: Short certificates from a table | Complete | `multiplication_table_test` gives the finite polynomial table procedure, and `table_failure_short` gives the exact two-word length bound. |
 | 9.3 | `cor:intrinsic`: A test of regular languages | Complete | `recognizing_morphism_invariant`, `separate_tests` and `restrictedDecision_correct` cover invariance, separate tests and decidability for supplied finite acceptance columns. |
-| A.1 | `lem:sh-rare`: Deleting one type | Open | No theorem at the current manuscript scope has been mapped. |
-| A.2 | `prop:sh-linear`: Linear factor | Open | No theorem at the current manuscript scope has been mapped. |
+| A.1 | `lem:sh-rare`: Deleting one type | Complete | `filtered_cfg_exact` constructs a finite ordinary CFG preserving exactly the undeleted words, including epsilon. `filtered_cfg_substitutable` preserves the promise; `rec_must_see` and `both_characteristic_must_see` check the two characteristic-sample hypotheses. No nonempty deletion assumption is used for samples. |
+| A.2 | `prop:sh-linear`: Linear factor | Complete | `all_subsets_substitutable` and `every_subset_cfg` verify all subsets. `abstract_every_word` and `native_every_word` require the entire language; the six actual rule families have the stated rank, reachability, exact size, language and both exact thicknesses. `every_reduced_thickness`, `bunf_size_lower`, and `linear_factor_cost` give the declared lower bounds. |
 | A.3 | `lem:sh-heavy`: Heavy antichains | Open | No theorem at the current manuscript scope has been mapped. |
 | A.4 | `lem:sh-strings`: Short typed yields of strings | Open | No theorem at the current manuscript scope has been mapped. |
 | A.5 | `th:sh-lg`: Local-group typings | Open | No theorem at the current manuscript scope has been mapped. |
-| A.6 | `prop:sh-binary`: Quadratic data for a two-element semilattice typing | Open | No theorem at the current manuscript scope has been mapped. |
-| A.7 | `cor:radix`: No uniform degree for independent tests | Open | No theorem at the current manuscript scope has been mapped. |
+| A.6 | `prop:sh-binary`: Quadratic data for a two-element semilattice typing | Partial | The general divisibility-chain alignment and one-hole interchange are verified by `weighted_substitution`. The concrete two-weight block grammar, exact marked thickness and quadratic witness remain. |
+| A.7 | `cor:radix`: No uniform degree for independent tests | Partial | `weighted_substitution` verifies the general arithmetic typing principle. The radix grammar, marked-thickness estimate and unique passing word remain. |
 | B.1 | `lem:sh-sliding`: Sliding-factor maps are morphisms | Open | No theorem at the current manuscript scope has been mapped. |
 | B.2 | `lem:sh-rees`: Sliding-factor coordinates | Open | No theorem at the current manuscript scope has been mapped. |
 | B.3 | `th:sh-lgchar`: Local-group criteria | Open | No theorem at the current manuscript scope has been mapped. |
