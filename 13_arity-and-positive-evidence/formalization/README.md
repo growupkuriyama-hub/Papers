@@ -37,9 +37,10 @@ physical controller remains open. See
 [checkpoint 98](checkpoints/98-bounded-table-bit-queries.md) and
 [checkpoint 101](checkpoints/101-exact-width-cutoff.md), which independently
 verifies the exact stated forest-based numerical cutoff for every
-finite type semigroup. [Checkpoint 103](checkpoints/103-linked-physical-work-bit.md)
-checks a linked work-bit command on the physical bank; the complete
-transition and inductive-counting controller remain open.
+finite type semigroup. [Checkpoint 104](checkpoints/104-physical-bit-update-and-control.md)
+checks a linked work-bit read/write, source control dispatch and
+recorded head motion; the complete transition and
+inductive-counting controller remain open.
 
 
 ## Build and audit
