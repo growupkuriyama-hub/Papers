@@ -682,3 +682,6 @@ import P13.PhysicalCounting.FleischerJackRawSourceFields
 import P13.PhysicalCounting.FleischerJackRawSourceSyntax
 import P13.PhysicalCounting.FleischerJackSourceShapeValues
 import P13.PhysicalCounting.FleischerJackRawSourceShape
+import P13.PhysicalCounting.FleischerJackSourceTotal
+import P13.PhysicalCounting.FleischerJackSourceLengthCompare
+import P13.PhysicalCounting.FleischerJackBlankShapeDecision

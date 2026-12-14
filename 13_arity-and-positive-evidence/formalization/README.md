@@ -272,6 +272,9 @@ source payload lengths in a bounded physical bank while keeping the start and di
 [Checkpoint 200](checkpoints/200-linked-raw-source-shape.md) links the arithmetic to
 the actual blank-start source header and preserves its payload position and initialized frame.
 
+[Checkpoint 201](checkpoints/201-physical-source-length-verdict.md) physically compares
+the full expected raw length with the input length, for both passing and failing payload shapes.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
