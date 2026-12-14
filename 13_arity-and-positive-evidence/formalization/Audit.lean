@@ -2599,3 +2599,5 @@ import P13
 #print axioms P13.AppendixRees.Stage5.ratio_prefix
 #print axioms P13.AppendixRees.Stage5.ratio_factor_at_step
 #print axioms P13.AppendixRees.Stage5.ratio_product
+#print axioms P13.AppendixHeavy.Stage5.buffered_interval_group
+#print axioms P13.AppendixHeavy.Stage5.marked_antichain_group
