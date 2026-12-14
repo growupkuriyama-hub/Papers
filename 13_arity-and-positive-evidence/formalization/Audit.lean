@@ -2719,3 +2719,5 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_packed_active_first
 #print axioms P13.Diagnostics.ReachabilityDFA.active_unpack_first
 #print axioms P13.Diagnostics.ReachabilityDFA.active_record_compare_first
+#print axioms P13.Diagnostics.ReachabilityDFA.LocalCallerFrame.trans
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_physical_graph_query_first

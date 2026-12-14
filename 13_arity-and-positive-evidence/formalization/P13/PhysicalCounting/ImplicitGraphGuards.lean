@@ -13,11 +13,19 @@ open TwoTrack.Counter (marker value)
 open DiagnosticColumns
 
 structure ImplicitBitResult {N : ℕ} (Q : AlignedRoutine) (x : Fin N→Bool)
-    (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128)) (f : Bool) : Prop where
+    (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128)) (f : Bool)
+    (K : Fin 128→Prop := GraphCellStable) : Prop where
   trace : ∃ u out d, AlignedRun Q x i (b+1) (b+1+128*ws.length) d t u ∧
     Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
     bankNumbers out fjFinalColumn=(if f then 1 else 0) ∧
-    ∀ k,GraphCellStable k → bankNumbers out k=bankNumbers ws k
+    ∀ k,K k → bankNumbers out k=bankNumbers ws k
+
+theorem ImplicitBitResult.weaken {N : ℕ} {Q : AlignedRoutine} {x : Fin N→Bool} {i : Fin (N+2)}
+    {b : ℕ} {t : ℕ→Symbol} {ws : List (Row 128)} {f : Bool} {G K : Fin 128→Prop}
+    (h : ImplicitBitResult Q x i b t ws f G) (hk : ∀ j,K j→G j) :
+    ImplicitBitResult Q x i b t ws f K := by
+  obtain ⟨u,out,d,hRun,hRows,hLen,hL,hR,hBit,hKeep⟩ := h.trace
+  exact ⟨u,out,d,hRun,hRows,hLen,hL,hR,hBit,fun j hj => hKeep j (hk j hj)⟩
 
 theorem implicit_constant_first {N : ℕ} (f : Bool) (x : Fin N→Bool) (i : Fin (N+2))
     (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
@@ -39,12 +47,12 @@ private theorem select_equality (ws : List (Row 128)) (a b : Fin 128) :
       decide (bankNumbers ws a=bankNumbers ws b) := by
   simp [registerTest,bankNumbers]
 
-theorem implicit_guard_first {N : ℕ} {A : Type} (T : GuardTree 128 A)
+theorem implicit_guard_first {N : ℕ} {A : Type} {K : Fin 128→Prop} (T : GuardTree 128 A)
     (jobs : A→AlignedRoutine) (f : Bool) (x : Fin N→Bool) (i : Fin (N+2)) (b : ℕ)
     (t : ℕ→Symbol) (ws : List (Row 128))
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker)
-    (hJob : ImplicitBitResult (jobs (T.select ws)) x i b t ws f) :
-    ImplicitBitResult (T.calls initZero jobs) x i b t ws f := by
+    (hJob : ImplicitBitResult (jobs (T.select ws)) x i b t ws f K) :
+    ImplicitBitResult (T.calls initZero jobs) x i b t ws f K := by
   obtain ⟨u,out,d,hA,hData,hN,hLeft,hRight,hBit,hKeep⟩ := hJob.trace
   exact ⟨u,out,_,GuardTree.correct_one_trace T initZero jobs (fun _ => d) x i b t u ws hL hRows hR hA,
     hData,hN,hLeft,hRight,hBit,hKeep⟩
@@ -122,20 +130,21 @@ set_option maxHeartbeats 1400000 in
 /-- Only a non-idle pair at consecutive layers needs the machine's
 local-step operation. This is a physical call interface, not an
 assumption of an oracle for the full graph. -/
-theorem implicit_transition_first {N : ℕ} (localTest : AlignedRoutine)
+theorem implicit_transition_first {N : ℕ} {K : Fin 128→Prop} (localTest : AlignedRoutine)
     (x : Fin N→Bool) (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
     (s p z : ℕ) (edge : Bool) (hs : 0<s) (hp : p<s*s)
     (hCard : bankNumbers ws initN=s*s) (hSize : bankNumbers ws implicitStateCount=s)
     (hP : bankNumbers ws fjReadState=p) (hZ : bankNumbers ws fjReadLetter=z)
     (h0 : bankNumbers ws initZero=0) (h1 : bankNumbers ws fjDivOneCol=1)
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker)
+    (hK : ∀ j,K j→GraphCellStable j)
     (hLocal : z/s=p/s+1 → p%s≠z%s → ∀ u out,
       Rows u (b+1) out → u b=marker → u (b+1+128*out.length)=marker →
       bankNumbers out implicitSourceState=p%s → bankNumbers out implicitTargetState=z%s →
       (∀ k,GraphCellStable k → bankNumbers out k=bankNumbers ws k) →
-      ImplicitBitResult localTest x i b u out edge) :
+      ImplicitBitResult localTest x i b u out edge K) :
     ImplicitBitResult (implicitTransition localTest) x i b t ws
-      (decide (z/s=p/s+1) && (decide (p%s=z%s) || edge)) := by
+      (decide (z/s=p/s+1) && (decide (p%s=z%s) || edge)) K := by
   obtain ⟨v,a,d,hDec,hData,hLen,hLeft,hRight,hNext,hTarget,hSrc,hDst,hKeep⟩ :=
     implicit_decode_first x i b t ws s p z hs hp hCard hSize hP hZ h0 h1 hL hRows hR
   have hR' : v (b+1+128*a.length)=marker := by rwa [hLen]
@@ -145,10 +154,10 @@ theorem implicit_transition_first {N : ℕ} (localTest : AlignedRoutine)
       if z/s=p/s+1 then if p%s=z%s then some true else none else some false := by
     simp only [implicitTransitionSelector,GuardTree.select,select_equality,hNext,hTarget,hSrc,hDst,
       decide_eq_true_eq]
-  have hConst (c : Bool) : ImplicitBitResult (constantGraphQuery c) x i b v a c :=
-    implicit_constant_first c x i b v a ((hKeep initZero (by decide)).trans h0)
-      ((hKeep fjDivOneCol (by decide)).trans h1) hLeft hData hR'
-  have hJob : ImplicitBitResult (jobs (implicitTransitionSelector.select a)) x i b v a f := by
+  have hConst (c : Bool) : ImplicitBitResult (constantGraphQuery c) x i b v a c K :=
+    (implicit_constant_first c x i b v a ((hKeep initZero (by decide)).trans h0)
+      ((hKeep fjDivOneCol (by decide)).trans h1) hLeft hData hR').weaken hK
+  have hJob : ImplicitBitResult (jobs (implicitTransitionSelector.select a)) x i b v a f K := by
     rw [hSelect]
     by_cases ha : z/s=p/s+1
     · by_cases hb : p%s=z%s
@@ -159,7 +168,7 @@ theorem implicit_transition_first {N : ℕ} (localTest : AlignedRoutine)
     (implicit_guard_first implicitTransitionSelector jobs f x i b v a hLeft hData hR' hJob).trace
   rw [hLen] at hRun hOutR
   exact ⟨u,out,_,hDec.then hRun,hOut,hOutLen.trans hLen,hOutL,hOutR,hF,
-    fun k hk => (hFrame k hk).trans (hKeep k hk)⟩
+    fun k hk => (hFrame k hk).trans (hKeep k (hK k hk))⟩
 
 /-- Exact final-flag output for the virtual graph, independently of the
 original input contents and regardless of the unused target field. -/
@@ -197,7 +206,7 @@ theorem implicit_graph_transition_first {q c N k : ℕ} (M : Program q c) (x : F
   have hp := p.isLt.trans_le (le_of_eq (clocked_width_square q N k))
   refine implicit_transition_first localTest x 0 b t ws (P11.Complexity.WorkTape.size q N k) p.val z.val
     (packedArcBit M x (stateOf p) (stateOf z)) (by unfold P11.Complexity.WorkTape.size; omega) hp
-    (hN.trans (clocked_width_square q N k)) hSize hP hZ h0 h1 hL hRows hR ?_
+    (hN.trans (clocked_width_square q N k)) hSize hP hZ h0 h1 hL hRows hR (fun _ h => h) ?_
   intro _ hn u out hData hLeft hRight hSrc hDst hFrame
   exact hLocal (fun h => hn (congrArg Fin.val h)) u out hData hLeft hRight hSrc hDst hFrame
 

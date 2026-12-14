@@ -34,9 +34,9 @@ theorem observed_bit_choice_first {q c N k : ℕ} (M : Program q c) (x : Fin N�
     (z : Fin (P11.Complexity.WorkTape.size q N k)) (hBank : OriginalActiveBank ws s I J w z.val)
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
     FixedChoicePost (observedBitChoice M s (readInput x I)) x i b t ws
-      (fun ys => OriginalActiveBank ys s I J w z.val)
+      (fun ys => OriginalActiveBank ys s I J w z.val ∧ LocalCallerFrame ws ys)
       (packedArcBit M x (activeRank s I J w) z) := by
-  obtain ⟨tA,a,d,hA,hDataA,hLenA,hLA,hRA,hOrig,hBit⟩ :=
+  obtain ⟨tA,a,d,hA,hDataA,hLenA,hLA,hRA,hOrig,hBit,hKeepA⟩ :=
     prepare_local_choice_first x i b t ws s I J w z.val hBank hL hRows hR
   obtain ⟨as,tB,cB,_,hS,hE,hDataB,hLenB,_,hWord,hKeep,hFrame⟩ :=
     wide_bit_first localWordCols x i b tA a J.val hBit.lowZero hBit.bitAddress hBit.maskSeed hBit.quotientZero
@@ -66,7 +66,8 @@ theorem observed_bit_choice_first {q c N k : ℕ} (M : Program q c) (x : Fin N�
   have hLen' := hLenB.trans hLenA
   rw [hLenA] at hAll
   rw [hLen'] at hRight
-  exact ⟨u,out,_,hA.then hAll,hData,hLen.trans hLen',hLeft,hRight,hVal,hOut⟩
+  exact ⟨u,out,_,hA.then hAll,hData,hLen.trans hLen',hLeft,hRight,hVal,
+    ⟨hOut.1,(hKeepA.trans (fun j hj _ => congrArg value (hKeep j (high_not_word j hj)))).trans hOut.2⟩⟩
 
 abbrev originalObservationScratch : Fin 128 := 29
 
@@ -92,7 +93,7 @@ theorem observed_input_choice_first {q c N k : ℕ} (M : Program q c) (x : Fin N
     (z : Fin (P11.Complexity.WorkTape.size q N k)) (hBank : OriginalActiveBank ws s I J w z.val)
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
     FixedChoicePost (observedInputChoice M s) x 0 b t ws
-      (fun ys => OriginalActiveBank ys s I J w z.val)
+      (fun ys => OriginalActiveBank ys s I J w z.val ∧ LocalCallerFrame ws ys)
       (packedArcBit M x (activeRank s I J w) z) := by
   obtain ⟨tA,a,as,_,hS,hE,hDataA,hLenA,hLA,hRA,hKeep⟩ :=
     tagged_observation_first initZero savedLocalInput originalObservationScratch
@@ -109,7 +110,11 @@ theorem observed_input_choice_first {q c N k : ℕ} (M : Program q c) (x : Fin N
       x 0 (b+1) (b+1+128*ws.length) d tA u := by
     simpa only [tagged_observation_tag,input_choice_menu_get] using hB
   exact ⟨u,out,_,tagged_routine_switch_first _ _ _ _ x 0 (b+1) t tA u _ as d hE hS hRun,
-    hData,hLen.trans hLenA,hLeft,hRight,hVal,hOut⟩
+    hData,hLen.trans hLenA,hLeft,hRight,hVal,
+    ⟨hOut.1,LocalCallerFrame.trans (fun j hj _ => congrArg value (hKeep j (by
+      intro e
+      rw [e] at hj
+      exact (by decide : ¬44≤originalObservationScratch.val) hj))) hOut.2⟩⟩
 
 abbrev savedLocalControl : Fin 128 := 27
 abbrev originalControlScratch : Fin 128 := 30
@@ -143,7 +148,7 @@ theorem observed_control_choice_first {q c N k : ℕ} (M : Program q c) (x : Fin
     (hControl : bankNumbers ws savedLocalControl=s.val)
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
     FixedChoicePost (observedControlChoice M hq) x 0 b t ws
-      (fun ys => OriginalActiveBank ys s I J w z.val)
+      (fun ys => OriginalActiveBank ys s I J w z.val ∧ LocalCallerFrame ws ys)
       (packedArcBit M x (activeRank s I J w) z) := by
   obtain ⟨tA,a,as,_,hE,hS,hDataA,hLenA,hLA,hRA,hKeep⟩ :=
     control_read_first hq initZero savedLocalControl originalControlScratch (by decide)
@@ -160,6 +165,10 @@ theorem observed_control_choice_first {q c N k : ℕ} (M : Program q c) (x : Fin
       x 0 (b+1) (b+1+128*ws.length) d tA u := by
     simpa only [control_choice_menu_get] using hB
   exact ⟨u,out,_,tagged_routine_switch_first _ _ _ _ x 0 (b+1) t tA u _ as d hE hS hRun,
-    hData,hLen.trans hLenA,hLeft,hRight,hVal,hOut⟩
+    hData,hLen.trans hLenA,hLeft,hRight,hVal,
+    ⟨hOut.1,LocalCallerFrame.trans (fun j hj _ => congrArg value (hKeep j (by
+      intro e
+      rw [e] at hj
+      exact (by decide : ¬44≤originalControlScratch.val) hj))) hOut.2⟩⟩
 
 end P13.Diagnostics.ReachabilityDFA

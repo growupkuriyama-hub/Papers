@@ -49,7 +49,7 @@ theorem active_unpack_first {q N k : ℕ} (x : Fin N→Bool) (i : Fin (N+2)) (b 
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
     ∃ u out d, AlignedRun activeUnpack x i (b+1) (b+1+128*ws.length) d t u ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
-      OriginalActiveBank out s I J w z ∧ bankNumbers out savedLocalControl=s.val := by
+      OriginalActiveBank out s I J w z ∧ bankNumbers out savedLocalControl=s.val ∧ LocalCallerFrame ws out := by
   have hFit : 2<2^ws.length := by
     have h := column_value_fits implicitSourceState ws
     change bankNumbers ws implicitSourceState<2^ws.length at h
@@ -94,11 +94,18 @@ theorem active_unpack_first {q N k : ℕ} (x : Fin N→Bool) (i : Fin (N+2)) (b 
         j≠savedLocalControl ∧ j≠activeUnpackScratch) : bankNumbers out j=bankNumbers ws j :=
     (congrArg value (hKeep j h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2)).trans
       (valKeep j ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩)
-  exact ⟨u,out,_,hA.then hB,hData,hLen.trans hLenA,hLeft,hRight,
+  refine ⟨u,out,_,hA.then hB,hData,hLen.trans hLenA,hLeft,hRight,
     ⟨hInput,hWork,hWord,(keep _ (by decide)).trans hIn.zero,(keep _ (by decide)).trans hIn.one,
       (keep _ (by decide)).trans hIn.inputRadix,(keep _ (by decide)).trans hIn.workRadix,
       (keep _ (by decide)).trans hIn.tapeRadix,(keep _ (by decide)).trans hIn.configurationCount,
-      (keep _ (by decide)).trans hIn.target⟩,hControl⟩
+      (keep _ (by decide)).trans hIn.target⟩,hControl,?_⟩
+  intro j hj _
+  have hi (a : Fin 128) (ha : a.val<44) : j≠a := by
+    intro e
+    rw [e] at hj
+    omega
+  exact keep j ⟨hi _ (by decide),hi _ (by decide),hi _ (by decide),
+    hi _ (by decide),hi _ (by decide),hi _ (by decide)⟩
 
 theorem active_record_compare_first {q c N k : ℕ} (M : Program q c) (x : Fin N→Bool)
     (hq : 0<q) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
@@ -107,12 +114,12 @@ theorem active_record_compare_first {q c N k : ℕ} (M : Program q c) (x : Fin N
     (hIn : ActiveQueryInput ws q N k (activeRank s I J w).val z.val)
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
     FixedChoicePost (activeRecordCompare M hq) x 0 b t ws
-      (fun ys => OriginalActiveBank ys s I J w z.val) (packedArcBit M x (activeRank s I J w) z) := by
-  obtain ⟨tA,a,d,hA,hDataA,hLenA,hLA,hRA,hOrig,hControl⟩ :=
+      (fun ys => OriginalActiveBank ys s I J w z.val ∧ LocalCallerFrame ws ys) (packedArcBit M x (activeRank s I J w) z) := by
+  obtain ⟨tA,a,d,hA,hDataA,hLenA,hLA,hRA,hOrig,hControl,hFrame⟩ :=
     active_unpack_first x 0 b t ws s I J w z.val hIn hL hRows hR
   obtain ⟨u,out,db,hB,hData,hLen,hLeft,hRight,hVal,hOut⟩ :=
     observed_control_choice_first M x hq b tA a s I J w z hOrig hControl hLA hDataA (by rwa [hLenA])
   rw [hLenA] at hB hRight
-  exact ⟨u,out,_,hA.then hB,hData,hLen.trans hLenA,hLeft,hRight,hVal,hOut⟩
+  refine ⟨u,out,_,hA.then hB,hData,hLen.trans hLenA,hLeft,hRight,hVal,⟨hOut.1,hFrame.trans hOut.2⟩⟩
 
 end P13.Diagnostics.ReachabilityDFA
