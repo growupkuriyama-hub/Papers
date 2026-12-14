@@ -2744,3 +2744,13 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.next_return_good
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.wide_recorded_next_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.sim_execute_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.read_control_call_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.read_raw_call_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.read_work_call_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.writer_tick_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.writer_cycle_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.writer_replay_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.pack_cut_trace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.total_writer_prepared_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.replay_reset_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.feed_virtual_first

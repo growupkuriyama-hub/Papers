@@ -57,6 +57,9 @@ implements the protected equality, bit latch and exact update on tape.
 implements the four-way input tag, including both end markers.
 [Checkpoint 259](checkpoints/259-protected-physical-instructions.md)
 connects the exact physical update of either saved machine.
+[Checkpoint 260](checkpoints/260-exact-physical-virtual-input-feeder.md)
+connects upstream reset and exact repeated execution to the virtual
+input observation while leaving the downstream state intact.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.

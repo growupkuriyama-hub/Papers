@@ -170,6 +170,9 @@ remaining standard complexity premises.
    The original tape receives no copy of the virtual output.
    Checkpoint 259 implements a known instruction in either
    protected bank, with both work and input boundary failures.
+   Checkpoint 260 connects actual upstream observations, exact ticks,
+   the full reset/replay loop, and the final virtual read. The
+   downstream control, space and blank startup remain to be linked.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 
