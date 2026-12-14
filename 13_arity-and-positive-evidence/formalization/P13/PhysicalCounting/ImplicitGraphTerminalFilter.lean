@@ -41,14 +41,15 @@ def activeSourceJob (Q : AlignedRoutine) (active : Bool) : AlignedRoutine :=
 def activeSourceFilter (Q : AlignedRoutine) :=
   activeSourceSelector.calls initZero (activeSourceJob Q)
 
-theorem active_source_first {q c N k : ℕ} (M : Program q c) (x : Fin N→Bool)
+theorem active_source_first {q c N k : ℕ} {K : Fin 128→Prop} (M : Program q c) (x : Fin N→Bool)
     (p z : Fin (P11.Complexity.WorkTape.size q N k)) (hne : p≠z)
     (Q : AlignedRoutine) (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
     (h0 : bankNumbers ws initZero=0) (h1 : bankNumbers ws fjDivOneCol=1)
     (hp : bankNumbers ws implicitSourceState=p.val)
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker)
-    (hActive : 2≤p.val → ImplicitBitResult Q x i b t ws (packedArcBit M x p z)) :
-    ImplicitBitResult (activeSourceFilter Q) x i b t ws (packedArcBit M x p z) := by
+    (hK : ∀ j,K j→GraphCellStable j)
+    (hActive : 2≤p.val → ImplicitBitResult Q x i b t ws (packedArcBit M x p z) K) :
+    ImplicitBitResult (activeSourceFilter Q) x i b t ws (packedArcBit M x p z) K := by
   apply implicit_guard_first activeSourceSelector (activeSourceJob Q) _ x i b t ws hL hRows hR
   by_cases h : 2≤p.val
   · have hZ : p.val≠0 := by omega
@@ -59,7 +60,7 @@ theorem active_source_first {q c N k : ℕ} (M : Program q c) (x : Fin N→Bool)
     have hArc := packed_terminal_no_nonidle M x p z (by omega) hne
     rw [hArc]
     have hv : ∀ k,value (column k ws)=bankNumbers ws k := fun _ => rfl
-    have const := implicit_constant_first false x i b t ws h0 h1 hL hRows hR
+    have const := (implicit_constant_first false x i b t ws h0 h1 hL hRows hR).weaken hK
     rcases ht with ht|ht <;>
       simpa [activeSourceSelector,GuardTree.select,registerTest,hv,h0,h1,hp,ht,activeSourceJob] using const
 
