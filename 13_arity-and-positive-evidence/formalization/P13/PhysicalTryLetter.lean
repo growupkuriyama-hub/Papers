@@ -47,6 +47,24 @@ def tryLetterEmpty {C n : ℕ} (i : Fin (n+2)) (b : ℕ) (t : ℕ→Symbol) : Co
 def tryLetterEnd {C n : ℕ} (f g : Bool) (i : Fin (n+2)) (b : ℕ) (t : ℕ→Symbol) :
     Config (TryLetterSize C) n := mapConfig rightPC (mapConfig rightPC (pairMatchEnd f g i b t))
 
+theorem try_letter_empty_framed {C n : ℕ} (e : Fin CellWorkSize↪Fin C) (saved r s : Fin C)
+    (x : Fin n→Bool) (i : Fin (n+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hZ : value (column (e 0) ws)=0) (hCount : value (column (e 9) ws)=0)
+    (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)),
+      as.length≤4*(C*ws.length)+4 ∧
+      BoundedTrace (tryLetter e saved r s) x (b+1+C*ws.length) (tryLetterStart i b t) as ∧
+      FirstExit (tryLetter e saved r s) x tryLetterExit (tryLetterStart i b t) as (tryLetterEmpty i b u) ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧
+      (∀ k,k∉Set.range e → column k out=column k ws) ∧ u b=marker ∧ u (b+1+C*ws.length)=marker := by
+  obtain ⟨as,u,out,hT,hS,hE,hRows,hLen,_,hKeep,hL,hR⟩ :=
+    scan_arm_first (e 0) (e 9) x i b t ws hZ hl hw hr
+  simp only [hCount,decide_true] at hE
+  rw [show armExit (C:=C)=(fun p => armReady p || armEmpty p) from funext arm_exit_split] at hE
+  obtain ⟨he,hs⟩ := outcome_left_replay (scanArm (e 0) (e 9)) (tryTail e saved r s) armReady armEmpty
+    (secondExit pairMatchExit) (fun _ => (tryTail e saved r s).initial) x hE hS (arm_outcome_flag true i b u).2
+  exact ⟨as,u,out,hT,hs,he,hRows,hLen,(fun k hk => hKeep k (fun he => hk ⟨9,he.symm⟩)),hL,hR⟩
+
 theorem try_letter_empty_first {C n : ℕ} (e : Fin CellWorkSize↪Fin C) (saved r s : Fin C)
     (x : Fin n→Bool) (i : Fin (n+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (hZ : value (column (e 0) ws)=0) (hCount : value (column (e 9) ws)=0)
@@ -54,12 +72,9 @@ theorem try_letter_empty_first {C n : ℕ} (e : Fin CellWorkSize↪Fin C) (saved
     ∃ (as : List (Fin 1)) (u : ℕ→Symbol),as.length≤4*(C*ws.length)+4 ∧
       BoundedTrace (tryLetter e saved r s) x (b+1+C*ws.length) (tryLetterStart i b t) as ∧
       FirstExit (tryLetter e saved r s) x tryLetterExit (tryLetterStart i b t) as (tryLetterEmpty i b u) := by
-  obtain ⟨as,u,out,hT,hS,hE,_,_,_,_,_,_⟩ := scan_arm_first (e 0) (e 9) x i b t ws hZ hl hw hr
-  simp only [hCount,decide_true] at hE
-  rw [show armExit (C:=C)=(fun p => armReady p || armEmpty p) from funext arm_exit_split] at hE
-  obtain ⟨he,hs⟩ := outcome_left_replay (scanArm (e 0) (e 9)) (tryTail e saved r s) armReady armEmpty
-    (secondExit pairMatchExit) (fun _ => (tryTail e saved r s).initial) x hE hS (arm_outcome_flag true i b u).2
-  exact ⟨as,u,hT,hs,he⟩
+  obtain ⟨as,u,_,hT,hS,hE,_,_,_,_,_⟩ :=
+    try_letter_empty_framed e saved r s x i b t ws hZ hCount hl hw hr
+  exact ⟨as,u,hT,hS,hE⟩
 
 private theorem restore_first {C n : ℕ} (e : Fin CellWorkSize↪Fin C) (saved : Fin C) (x : Fin n→Bool)
     (i : Fin (n+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C))

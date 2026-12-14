@@ -1,6 +1,7 @@
 import P13.PhysicalTryLetter
 import P13.PhysicalLoopExit
 import P13.PhysicalDecodeOrdinal
+import P13.PhysicalSerial
 
 /-! The deterministic alphabet scan used by the diagnostic
 configuration graph. Each iteration computes the actual table-pair
@@ -89,7 +90,15 @@ private theorem cell_debit_le {C rows w p q a b i j u v : ℕ}
     6*W+1+((2*b+1)*W+1+((2*v+1)*W+1+(4*(C*rows)+j+7+(q+2)*W+3+(3*w+1)*W)))
   omega
 
-theorem alphabet_scan_physical_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (saved r s : Fin C)
+def tryEmptyPC {C : ℕ} : Fin (TryLetterSize C) :=
+  leftPC (q:=ScanArmSize C) (r:=TryTailSize C)
+    (rightPC (q:=2) (r:=Wide.size C) ((Wide.codec C).symm (done true)))
+
+def tryResultPC {C : ℕ} (f g : Bool) : Fin (TryLetterSize C) :=
+  rightPC (q:=ScanArmSize C) (r:=TryTailSize C)
+    (rightPC (q:=TryRestoreSize C) (r:=PairMatchSize C) (pairMatchReturnPC f g))
+
+theorem alphabet_scan_physical_framed {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (saved r s : Fin C)
     (hSaved : saved∉Set.range e) (hROut : r∉Set.range e) (hSOut : s∉Set.range e)
     (h : n≤2^w) (d : Fin n→Fin m→Fin n) (p q U V : Fin n)
     (remaining : ℕ) (hRemain : remaining≤m) (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol)
@@ -101,11 +110,14 @@ theorem alphabet_scan_physical_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin
     (hR : value (column r ws)=U.val) (hS : value (column s ws)=V.val)
     (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
     (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
-    ∃ (as : List (Fin 1)) (z : Config (TryLetterSize C) (n*(m*w))),
+    ∃ (as : List (Fin 1)) (pc : Fin (TryLetterSize C)) (j : Fin (n*(m*w)+2))
+      (u : ℕ→Symbol) (out : List (Row C)),
       as.length≤(remaining+1)*(scanStepDebit C ws.length n m w+1) ∧
       BoundedTrace (alphabetScan e saved r s) (raw h d) (b+1+C*ws.length) (tryLetterStart i b t) as ∧
-      FirstExit (alphabetScan e saved r s) (raw h d) scanStop (tryLetterStart i b t) as z ∧
-      scanResult z=seek (fun a => decide (pairStep d (p,q) a=(U,V))) remaining := by
+      FirstExit (alphabetScan e saved r s) (raw h d) scanStop (tryLetterStart i b t) as (alignedAt pc j b u) ∧
+      scanResult (alignedAt pc j b u)=seek (fun a => decide (pairStep d (p,q) a=(U,V))) remaining ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ (∀ k,k∉Set.range e → column k out=column k ws) ∧
+      u b=marker ∧ u (b+1+C*ws.length)=marker := by
   let x := raw h d
   let N := n*(m*w)
   let test := fun a : Fin m => decide (pairStep d (p,q) a=(U,V))
@@ -113,11 +125,11 @@ theorem alphabet_scan_physical_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin
   have splitExit : tryLetterExit (C:=C)=(fun p => scanAgain p || scanStop p) := funext scan_exit_split
   induction remaining generalizing i t ws with
   | zero =>
-    obtain ⟨as,u,hTime,hBound,hRun⟩ := try_letter_empty_first e saved r s x i b t ws hZ hCnt hl hw hr
+    obtain ⟨as,u,out,hTime,hBound,hRun,hRows,hLen,hKeep,hLeft,hRight⟩ := try_letter_empty_framed e saved r s x i b t ws hZ hCnt hl hw hr
     rw [splitExit] at hRun
     have ⟨_,hStop,hResult⟩ := scan_empty_return (C:=C) i b u
     obtain ⟨hE,hS⟩ := looping_finish M scanAgain scanStop x hRun hBound hStop
-    refine ⟨as,_,?_,hS,hE,hResult⟩
+    refine ⟨as,tryEmptyPC,i,u,out,?_,hS,hE,hResult,hRows,hLen,hKeep,hLeft,hRight⟩
     have hCost : 4*(C*ws.length)+4≤scanStepDebit C ws.length n m w+1 := by
       unfold scanStepDebit
       dsimp only
@@ -155,9 +167,10 @@ theorem alphabet_scan_physical_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin
     by_cases hTest : test a=true
     · have hStop' : atExit scanStop (tryLetterEnd f g j b u)=true := hStop.trans (hGoal.trans hTest)
       obtain ⟨hE,hS⟩ := looping_finish M scanAgain scanStop x hRun hBound hStop'
-      refine ⟨as,_,?_,hS,hE,?_⟩
+      refine ⟨as,tryResultPC f g,j,u,out,?_,hS,hE,?_,hRows,hLen,hKeep,hLeft,hRight⟩
       · exact hT.trans ((Nat.le_succ _).trans (Nat.le_mul_of_pos_left _ (by omega)))
-      · rw [hResult,hGoal,hEq,hTest]
+      · change scanResult (tryLetterEnd f g j b u)=_
+        rw [hResult,hGoal,hEq,hTest]
         rfl
     · have hTest' : test a=false := Bool.eq_false_of_not_eq_true hTest
       have hMiss : (f || g)=true := by
@@ -165,7 +178,7 @@ theorem alphabet_scan_physical_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin
         cases hc : f || g <;> simp [hc] at h ⊢
       have hAgain' := hAgain.trans hMiss
       have hStop' := hStop.trans (hGoal.trans hTest')
-      obtain ⟨bs,z,hBT,hBS,hBE,hOut⟩ := ih (by omega) j u out
+      obtain ⟨bs,pc,k,tOut,rows,hBT,hBS,hBE,hOut,hRowsOut,hRowsLen,hKeepOut,hL,hR'⟩ := ih (by omega) j u out
         ((congrArg value hZero).trans hZ) hCount
         ((congrArg value (hKeep saved hSaved)).trans hP)
         ((congrArg value (hInside 11 (by decide) (by decide) (by decide) (by decide))).trans hW)
@@ -175,14 +188,38 @@ theorem alphabet_scan_physical_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin
         ((congrArg value (hKeep r hROut)).trans hR)
         ((congrArg value (hKeep s hSOut)).trans hS)
         (hLen.symm ▸ hFit) (hLen.symm ▸ hCap) hLeft hRows (by rw [hLen]; exact hRight)
-      rw [hLen] at hBT hBS
+      rw [hLen] at hBT hBS hRowsLen hR'
       have hRestart := scan_restart e saved r s f g j b u
       obtain ⟨hE,hS⟩ := looping_iteration M scanAgain scanStop x (0 : Fin 1) hRun hBound
         hAgain' hStop' (hRestart.symm ▸ hBE) (hRestart.symm ▸ hBS)
-      refine ⟨as++0::bs,z,?_,hS,hE,?_⟩
+      refine ⟨as++0::bs,pc,k,tOut,rows,?_,hS,hE,?_,hRowsOut,hRowsLen,?_,hL,hR'⟩
       · rw [List.length_append,List.length_cons,Nat.succ_mul]
         omega
       · rw [hEq,hTest']
         exact hOut
+      · intro p hp
+        exact (hKeepOut p hp).trans (hKeep p hp)
+
+theorem alphabet_scan_physical_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (saved r s : Fin C)
+    (hSaved : saved∉Set.range e) (hROut : r∉Set.range e) (hSOut : s∉Set.range e)
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (p q U V : Fin n)
+    (remaining : ℕ) (hRemain : remaining≤m) (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol)
+    (ws : List (Row C))
+    (hWpos : 0<w) (hZ : value (column (e 0) ws)=0) (hCnt : value (column (e 9) ws)=remaining)
+    (hP : value (column saved ws)=p.val) (hW : value (column (e 11) ws)=w)
+    (hOne : value (column (e 12) ws)=1) (hQ : value (column (e 13) ws)=q.val)
+    (hStride : value (column (e 5) ws)=m*w)
+    (hR : value (column r ws)=U.val) (hS : value (column s ws)=V.val)
+    (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
+    (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    ∃ (as : List (Fin 1)) (z : Config (TryLetterSize C) (n*(m*w))),
+      as.length≤(remaining+1)*(scanStepDebit C ws.length n m w+1) ∧
+      BoundedTrace (alphabetScan e saved r s) (raw h d) (b+1+C*ws.length) (tryLetterStart i b t) as ∧
+      FirstExit (alphabetScan e saved r s) (raw h d) scanStop (tryLetterStart i b t) as z ∧
+      scanResult z=seek (fun a => decide (pairStep d (p,q) a=(U,V))) remaining := by
+  obtain ⟨as,pc,j,u,_,hT,hS,hE,hAnswer,_,_,_,_,_⟩ :=
+    alphabet_scan_physical_framed e saved r s hSaved hROut hSOut h d p q U V remaining hRemain i b t ws
+      hWpos hZ hCnt hP hW hOne hQ hStride hR hS hFit hCap hl hw hr
+  exact ⟨as,alignedAt pc j b u,hT,hS,hE,hAnswer⟩
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

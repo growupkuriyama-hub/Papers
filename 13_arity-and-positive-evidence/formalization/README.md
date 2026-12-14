@@ -61,9 +61,12 @@ prepared fields. It also verifies a reusable composition rule for
 aligned bank calls and serial divisions. [Checkpoint 114](checkpoints/114-raw-diagnostic-pair-decode.md)
 adds actual unpacking for two running diagnostic ordinals on the same
 tape and a physical guard tree that dispatches the running-to-running
-case to a supplied leaf routine. Combining that dispatch with the
-concrete leaf implementations and handling reserved-code cases in
-one full physical oracle, then outer counting, remain open.
+case to a supplied leaf routine. [Checkpoint 115](checkpoints/115-raw-running-edge-oracle.md)
+joins those pieces into an actual running-to-running edge oracle
+on raw ordinals. It publishes its answer to a caller register and
+returns both heads to their callable positions. Reserved start and
+accept cases have a physical guard route but are not yet joined
+into the raw oracle. Outer physical counting also remains open.
 
 
 ## Build and audit
