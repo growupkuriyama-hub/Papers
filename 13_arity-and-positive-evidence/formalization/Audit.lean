@@ -2240,3 +2240,7 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.extract_output_packets
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.binary_output_accepts_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.replay_writer_first_exit
+
+-- Checkpoint 172: one actual prepared addressed bit is emitted.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_write_work_bit_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.binary_write_work_bit
