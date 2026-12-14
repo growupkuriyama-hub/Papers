@@ -87,6 +87,55 @@ theorem parse_table_footer_canonical {x : List Bool} {d : TableFooter}
         rw [List.reverse_reverse,←peel_unary_decompose h3,←peel_unary_decompose h2,
           ←peel_unary_decompose h1,List.reverse_reverse]
 
+theorem peel_unary_none_iff_no_separator (w : List Bool) :
+    peelUnary w=none ↔ w.count false=0 := by
+  induction w with
+  | nil => simp [peelUnary]
+  | cons bit ws ih =>
+    cases bit with
+    | false => simp [peelUnary]
+    | true =>
+      cases h : peelUnary ws <;> simp [peelUnary,h] at ih ⊢ <;> tauto
+
+theorem peel_unary_consumes_separator {w r : List Bool} {k : ℕ}
+    (h : peelUnary w=some (k,r)) : w.count false=r.count false+1 := by
+  rw [peel_unary_decompose h]
+  have hz : (List.replicate k true).count false=0 := by
+    clear h
+    induction k with
+    | zero => rfl
+    | succ k ih => simp [List.replicate_succ,ih]
+  simp [unaryFromRight,List.count_append,hz]
+
+/-- The syntax check only needs three zero separators; sizes and
+cell validity are separate tests after the syntactic split. -/
+theorem parse_footer_some_iff_three_separators (x : List Bool) :
+    (parseTableFooter x).isSome=true ↔ 3≤x.count false := by
+  have hRev : x.reverse.count false=x.count false := List.count_reverse
+  cases h1 : peelUnary x.reverse with
+  | none =>
+    have hz := (peel_unary_none_iff_no_separator x.reverse).mp h1
+    simp [parseTableFooter,h1,←hRev,hz]
+  | some a =>
+    obtain ⟨w,r⟩ := a
+    have hA := peel_unary_consumes_separator h1
+    cases h2 : peelUnary r with
+    | none =>
+      have hz := (peel_unary_none_iff_no_separator r).mp h2
+      simp [parseTableFooter,h1,h2,←hRev,hA,hz]
+    | some b =>
+      obtain ⟨m,s⟩ := b
+      have hB := peel_unary_consumes_separator h2
+      cases h3 : peelUnary s with
+      | none =>
+        have hz := (peel_unary_none_iff_no_separator s).mp h3
+        simp [parseTableFooter,h1,h2,h3,←hRev,hA,hB,hz]
+      | some c =>
+        obtain ⟨n,t⟩ := c
+        have hC := peel_unary_consumes_separator h3
+        simp [parseTableFooter,h1,h2,h3]
+        omega
+
 def ValidFooter (d : TableFooter) : Prop :=
   0<d.states ∧ 0<d.alphabet ∧ 0<d.bits ∧
     d.payload.length=d.states*(d.alphabet*d.bits) ∧

@@ -136,4 +136,187 @@ theorem footer_field_first {C N : ℕ} (zero dst : Fin C) (hDistinct : zero≠ds
       omega
     · exact fun c h => (hKeep' c h).trans (hKeep c h)
 
+/-- Advance across a successful loop iteration even when the next
+iteration rejects. The endpoint is not misclassified as an exit. -/
+private theorem looping_before_iteration {q c n : ℕ} (M : Source q c) (again stop : Fin q→Bool)
+    (x : Fin n→Bool) {p u z : Config q n} {as bs : List (Fin c)} (a : Fin c)
+    (h : FirstExit M x (fun p => again p || stop p) p as u)
+    (hu : atExit again u=true) (hz : atExit stop u=false)
+    (hNext : BeforeExit (looping M again) x stop (restartAt M u) bs z) :
+    BeforeExit (looping M again) x stop p (as++a::bs) z := by
+  induction h with
+  | @done p _ =>
+    refine .cons hz ?_
+    rwa [looping_restart_step M again x p a hu]
+  | @more p a' ws u hp _ ih =>
+    have hh := Bool.or_eq_false_iff.mp ((atExit_disj again stop p).symm.trans hp)
+    refine .cons hh.2 ?_
+    rw [looping_step_before M again x p a' hh.1]
+    exact ih hu hz hNext
+
+private theorem footer_no_bit_reject {C N : ℕ} (zero dst : Fin C) (x : Fin N→Bool)
+    (work : ℕ) (t : ℕ→Symbol) :
+    BeforeExit (footerField zero dst) x (footerFieldStop C)
+      (bankAt (footerField zero dst).initial (1 : Fin (N+2)) work t) [0,0] (some none) := by
+  let P := footerFieldRound zero dst
+  let p : Config (FooterRoundControls C) N := mapConfig leftPC (bankAt 0 1 work t)
+  let u : Config (FooterRoundControls C) N := mapConfig leftPC (bankAt 1 0 work t)
+  have hA : atExit (footerFieldAgain C) p=false := rfl
+  have hB : atExit (footerFieldAgain C) u=false := rfl
+  have hOp₁ : TwoTrack.step readLeftCell x (bankAt 0 1 work t) 0=bankAt 1 0 work t := by
+    simp [TwoTrack.step,readLeftCell,bankAt,move,moveNat,Counter.put_same]
+  have hOp₂ : TwoTrack.step readLeftCell x (bankAt 1 0 work t) 0=some none := by
+    simp [TwoTrack.step,readLeftCell,bankAt,readInput]
+  have hP₁ : TwoTrack.step (footerField zero dst) x p 0=u := by
+    rw [footerField,looping_step_before P _ x p 0 hA]
+    change TwoTrack.step P x (mapConfig leftPC (bankAt 0 1 work t)) 0=_
+    change TwoTrack.step (link readLeftCell (footerIncrement zero dst) leftCellOne
+      (fun _ => (footerIncrement zero dst).initial)) x (mapConfig leftPC (bankAt 0 1 work t)) 0=_
+    rw [link_first_step _ _ _ _ _ _ _ (by rfl),hOp₁]
+  have hP₂ : TwoTrack.step (footerField zero dst) x u 0=some none := by
+    rw [footerField,looping_step_before P _ x u 0 hB]
+    change TwoTrack.step P x (mapConfig leftPC (bankAt 1 0 work t)) 0=_
+    change TwoTrack.step (link readLeftCell (footerIncrement zero dst) leftCellOne
+      (fun _ => (footerIncrement zero dst).initial)) x (mapConfig leftPC (bankAt 1 0 work t)) 0=_
+    rw [link_first_step _ _ _ _ _ _ _ (by rfl),hOp₂]
+    rfl
+  change BeforeExit (footerField zero dst) x (footerFieldStop C) p [0,0] (some none)
+  refine .cons rfl ?_
+  rw [hP₁]
+  refine .cons rfl ?_
+  rw [hP₂]
+  exact .nil _
+
+/-- The physical unary scan that reaches the input's left marker
+without finding a separator really rejects, rather than returning
+a zero-length field or reusing an earlier separator. -/
+theorem footer_field_missing_separator {C N : ℕ} (zero dst : Fin C) (hDistinct : zero≠dst)
+    (x : Fin N→Bool) (len work : ℕ) (hInput : len≤N)
+    (allOne : ∀ (j : Fin N), j.val<len → x j=true)
+    (t : ℕ→Symbol) (ws : List (Row C))
+    (hl : t work=marker) (hData : Rows t (work+1) ws) (hr : t (work+1+C*ws.length)=marker)
+    (hZero : value (column zero ws)=0) (hFit : value (column dst ws)+len<2^ws.length) :
+    ∃ as, BeforeExit (footerField zero dst) x (footerFieldStop C)
+      (bankAt (footerField zero dst).initial (⟨len+1,by omega⟩ : Fin (N+2)) work t)
+      as (some none) := by
+  induction len generalizing t ws with
+  | zero => exact ⟨[0,0],footer_no_bit_reject zero dst x work t⟩
+  | succ len ih =>
+    let P := footerFieldRound zero dst
+    let R := footerIncrement zero dst
+    let f := fun (_ : Fin 4) => R.initial
+    let next : Fin (N+2) := ⟨len+1,by omega⟩
+    have hRead : readInput x next=.bit true := by
+      have hv : x ⟨len,by omega⟩=true := allOne _ (by simp)
+      change readInput x (⟨len+1,by omega⟩ : Fin (N+2))=_
+      simp [readInput,hv,show len+1≤N by omega]
+    obtain ⟨hCell,hCellB⟩ := actual_left_bit x (len+1) (by omega) work t true hRead
+    obtain ⟨v,zs,steps,_,hRows,hLen,hL,hEnd,hInc,hKeep,hE,hB⟩ :=
+      footer_increment_first zero dst x next work t ws hl hData hr hZero (by omega)
+    have h1 : atExit leftCellOne (bankAt 2 next work t)=true := rfl
+    have h2 : atExit leftCellZero (bankAt 2 next work t)=false := rfl
+    have hResume : resumeConfig f (bankAt 2 next work t)=bankAt R.initial next work t := rfl
+    obtain ⟨hRound,_⟩ := outcome_link_replay (B:=work+1+C*ws.length) readLeftCell R leftCellOne leftCellZero
+      (secondExit (Wide.exit (C:=C))) f x (0 : Fin 1) hCell
+      (hCellB.mono (by omega)) h1 h2 (hResume.symm ▸ hE) (hResume.symm ▸ hB)
+    rw [footer_round_outcomes] at hRound
+    let endP := mapConfig (rightPC (q:=4)) (mapConfig (rightPC (q:=2))
+      (Wide.active (Wide.done (C:=C) false) next work v))
+    have hAgain : atExit (footerFieldAgain C) endP=true := by
+      simp only [endP,footerFieldAgain,exit_right_exact]
+      simp [Wide.active,Wide.exit,atExit]
+    have hNotStop : atExit (footerFieldStop C) endP=false := by
+      simp only [endP,footerFieldStop,outcome_right]
+      rfl
+    have hNextZero := (congrArg value (hKeep zero hDistinct)).trans hZero
+    obtain ⟨rest,hRest⟩ := ih (by omega) (fun j hj => allOne j (by omega)) v zs
+      hL hRows (by rwa [hLen]) hNextZero (by rw [hInc,hLen]; omega)
+    have hRest' : BeforeExit (looping P (footerFieldAgain C)) x (footerFieldStop C)
+        (restartAt P endP) rest (some none) := hRest
+    exact ⟨_,looping_before_iteration P (footerFieldAgain C) (footerFieldStop C) x
+      (0 : Fin 1) hRound hAgain hNotStop hRest'⟩
+
+private theorem first_exit_not_rejection {q c N : ℕ} {M : Source q c} {x : Fin N→Bool}
+    {stop : Fin q→Bool} {p u : Config q N} {as : List (Fin c)}
+    (h : FirstExit M x stop p as u) : p≠some none := by
+  induction h with
+  | done h => intro he; subst_vars; cases h
+  | more _ _ ih => intro he; subst_vars; exact ih rfl
+
+private theorem rejected_before_exit_forbids_return {q N : ℕ} {M : Source q 1}
+    {x : Fin N→Bool} {stop : Fin q→Bool} {p u z : Config q N} {as bs : List (Fin 1)}
+    (hFail : BeforeExit M x stop p bs z) (hz : z=some none) (h : FirstExit M x stop p as u) : False := by
+  induction hFail generalizing as u with
+  | nil => exact first_exit_not_rejection h hz
+  | @cons p a bs z hn _ ih =>
+    cases h with
+    | done he => rw [he] at hn; cases hn
+    | @more _ a' as u _ hNext =>
+      rw [Subsingleton.elim a' a] at hNext
+      exact ih hz hNext
+
+theorem footer_field_no_exit_without_separator {C N : ℕ} (zero dst : Fin C) (hDistinct : zero≠dst)
+    (x : Fin N→Bool) (len work : ℕ) (hInput : len≤N)
+    (allOne : ∀ (j : Fin N), j.val<len → x j=true)
+    (t : ℕ→Symbol) (ws : List (Row C))
+    (hl : t work=marker) (hData : Rows t (work+1) ws) (hr : t (work+1+C*ws.length)=marker)
+    (hZero : value (column zero ws)=0) (hFit : value (column dst ws)+len<2^ws.length) :
+    ¬∃ as u, FirstExit (footerField zero dst) x (footerFieldStop C)
+      (bankAt (footerField zero dst).initial (⟨len+1,by omega⟩ : Fin (N+2)) work t) as u := by
+  obtain ⟨bs,hFail⟩ := footer_field_missing_separator zero dst hDistinct x len work hInput
+    allOne t ws hl hData hr hZero hFit
+  rintro ⟨as,u,hExit⟩
+  exact rejected_before_exit_forbids_return hFail rfl hExit
+
+/-- On arbitrary input from a ready bank, this unary field returns
+exactly when there is a preceding zero. No well-shaped footer is
+assumed in either direction. -/
+theorem footer_field_return_iff_separator {C N : ℕ} (zero dst : Fin C) (hDistinct : zero≠dst)
+    (x : Fin N→Bool) (len work : ℕ) (hInput : len≤N)
+    (t : ℕ→Symbol) (ws : List (Row C))
+    (hl : t work=marker) (hData : Rows t (work+1) ws) (hr : t (work+1+C*ws.length)=marker)
+    (hZero : value (column zero ws)=0) (hFit : value (column dst ws)+len<2^ws.length) :
+    (∃ as u, FirstExit (footerField zero dst) x (footerFieldStop C)
+      (bankAt (footerField zero dst).initial (⟨len+1,by omega⟩ : Fin (N+2)) work t) as u) ↔
+      ∃ j : Fin N, j.val<len ∧ x j=false := by
+  classical
+  constructor
+  · intro h
+    by_contra hx
+    have hOne (j : Fin N) (hj : j.val<len) : x j=true := by
+      cases he : x j
+      · exact (hx ⟨j,hj,he⟩).elim
+      · rfl
+    exact (footer_field_no_exit_without_separator zero dst hDistinct x len work hInput
+      hOne t ws hl hData hr hZero hFit) h
+  · rintro ⟨j,hLt,hRead⟩
+    let Z := (Finset.range len).filter (fun k => streamBit x k=false)
+    have hZ : Z.Nonempty := ⟨j.val,Finset.mem_filter.mpr
+      ⟨Finset.mem_range.mpr hLt,by simpa [streamBit,j.isLt] using hRead⟩⟩
+    let p := Z.max' hZ
+    have hP : p∈Z := Finset.max'_mem _ _
+    obtain ⟨hp,hm⟩ := Finset.mem_filter.mp hP
+    have hpl := Finset.mem_range.mp hp
+    let sep := p+1
+    let count := len-sep
+    have hSize : sep+count=len := by dsimp [sep,count]; omega
+    have hSpan : UnaryInputSpan x sep count := by
+      refine ⟨by dsimp [sep]; omega,by omega,?_,?_⟩
+      · change x ⟨p,by omega⟩=false
+        simpa [streamBit,show p<N by omega] using hm
+      · intro k hk hu hkN
+        by_contra hf
+        have hbit : x ⟨k-1,hkN⟩=false := by cases he : x ⟨k-1,hkN⟩ <;> simp [he] at hf ⊢
+        have hMem : k-1∈Z := Finset.mem_filter.mpr
+          ⟨Finset.mem_range.mpr (by omega),by simpa [streamBit,hkN] using hbit⟩
+        have hLe : k-1≤p := Finset.le_max' _ _ hMem
+        dsimp [sep] at hk
+        omega
+    obtain ⟨u,zs,as,_,_,_,_,_,_,_,hExit,_⟩ := footer_field_first zero dst hDistinct
+      x sep count work hSpan t ws hl hData hr hZero (by dsimp [count]; omega)
+    have hEq : (⟨sep+count+1,by omega⟩ : Fin (N+2))=⟨len+1,by omega⟩ :=
+      Fin.ext (by change sep+count+1=len+1; rw [hSize])
+    rw [hEq] at hExit
+    exact ⟨as,_,hExit⟩
+
 end P13.Diagnostics.Indexed.PhysicalAdapter

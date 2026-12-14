@@ -20,3 +20,14 @@ private def checkField : Bool :=
       (t 5==payload true) && (t 3==payload true) && (t 0==marker) && (t 7==marker)
   | _ => false
 #guard checkField
+
+private def rejectsWithoutSeparator : Bool :=
+  let M := footerField (0 : Fin 3) (1 : Fin 3)
+  let x : Fin 2→Bool := fun _ => true
+  match read (TwoTrack.step M x) (bankAt M.initial 3 0 smallTape) (List.replicate 100 0) with
+  | some none => true
+  | _ => false
+
+#guard rejectsWithoutSeparator
+#guard !(parseTableFooter [false,true,false,true]).isSome
+#guard (parseTableFooter [false,false,true,false]).isSome
