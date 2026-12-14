@@ -458,3 +458,7 @@ import P13.AppendixHeavyBound
 import P13.AppendixBinaryReach
 
 import P13.AppendixContextEvidence
+
+import P13.AppendixLGSample
+
+import P13.IntervalMergeNumbering
