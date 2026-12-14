@@ -17,6 +17,12 @@ writer or a reproof of the cited complexity theorems.
 actual logarithmic-space verifier and total DFA-emptiness reduction to the
 printed complexity result, isolating the standard external premises.
 
+[Checkpoint 238](checkpoints/238-short-changes-and-actual-replay.md)
+checks the shared image comparison on actual parses and the revised
+consecutive-diagonal replay, debit and shorter-half selection. The
+current bilingual source is at `ed4ea097`; the final diagonal caller
+still uses the earlier verified batching route.
+
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
