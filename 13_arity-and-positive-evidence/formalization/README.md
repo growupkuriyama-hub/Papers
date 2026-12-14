@@ -35,9 +35,9 @@ routine. For explicit transition tables, the physical reader computes
 both address products and preserves the other registers. The outer
 physical controller remains open. See
 [checkpoint 98](checkpoints/98-bounded-table-bit-queries.md) and
-[checkpoint 99](checkpoints/99-factorization-forest-structure.md),
-which verifies the group forest and the semigroup forest's underlying
-Green-class and cut-decomposition structure.
+[checkpoint 100](checkpoints/100-independent-width.md), which
+proves the exact stated numerical cutoff without a cited theorem
+for type semigroups of size at least five.
 
 
 ## Build and audit

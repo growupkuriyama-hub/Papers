@@ -502,3 +502,5 @@ import P13.PhysicalTableAddress
 import P13.TransitionEdgeReads
 
 import P13.ForestRepeatedCuts
+
+import P13.ForestSmallWidth
