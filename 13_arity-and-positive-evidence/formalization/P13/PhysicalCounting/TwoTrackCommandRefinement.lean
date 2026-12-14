@@ -93,7 +93,7 @@ private theorem Call.replay {K Q F c n k : ℕ} {D : Driver K Q F c} {input : Fi
     · rw [hx]; exact .nil hk
   · rw [read_append,hr,read_cons,hx,read_nil]
 
-private theorem Refines.charged_replay {X A : Type*} {K Q F c n k : ℕ}
+theorem Refines.charged_replay {X A : Type*} {K Q F c n k : ℕ}
     {D : Driver K Q F c} {input : Fin n → Bool} {code : Code X A Unit} {charge : X → ℕ}
     (R : Refines D input k code charge) {x : X} {p : Fin K} {s : Config Q n} {m : ℕ}
     (hs : R.state x p s) (h : Charged code charge x m) :

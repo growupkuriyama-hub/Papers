@@ -1,4 +1,4 @@
-import P13.PhysicalCounting.OracleWalkRefinement
+import P13.PhysicalCounting.OracleWalkReturnBank
 
 open P11.Complexity.WorkTape
 open P11.FixedTyping.LabelledGraph
@@ -77,5 +77,24 @@ private def edgeBit := P11.FixedTyping.LabelledGraph.Stream.Config.ordinalEdge (
 #guard (adjacencyStep edgeBit ⟨4,by decide⟩ ⟨0,by decide⟩).val == 0
 #guard (adjacencyStep edgeBit ⟨2,by decide⟩ ⟨0,by decide⟩).val == 2
 #check @compiled_oracle_countdown_walk
+
+private def runReturn (t : ℕ→Symbol) (p : Config (4*L.control+1) 1) (fuel : ℕ) :
+    Option Bool :=
+  match p,fuel with
+  | none,_ => none
+  | some none,_ => some false
+  | some (some (pc,i,j,u)),k+1 =>
+    if AcceptReturn.exit pc then
+      some (i.val==0 && j==0 && (List.range 188).all (fun a => u a==t a))
+    else runReturn t (TwoTrack.step (returningOracleWalk L) input p 0) k
+  | _,0 => none
+
+private def returnVerdict (g : ℕ) : Option Bool :=
+  let t := fixture 2 0 g
+  runReturn t (returningOracleWalkAt L 0 t) 5000
+
+#guard returnVerdict 2 == some true
+#guard returnVerdict 0 == some false
+#check @compiled_returning_walk
 
 end CountdownWalkRegression

@@ -76,7 +76,11 @@ nondeterministic caller continuation.
 the entire prepared countdown walk on the compiled binary tape.
 It gives equivalence for arbitrary low-level choices and charges a
 successful witness by three local calls per move and two final tests.
-The survey and round loops and blank initialization remain open.
+[Checkpoint 119](checkpoints/119-returning-walk.md) exposes a callable
+return instead of a global accept, keeps the actual final bank and head
+positions available to a caller, and gives a charged binary return trace.
+The caller-register frame, survey and round loops, and blank
+initialization remain open.
 
 
 ## Build and audit
