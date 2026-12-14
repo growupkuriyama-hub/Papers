@@ -2559,3 +2559,10 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.blank_graph_fields_first
 #print axioms P13.Diagnostics.ReachabilityDFA.addressed_graph_bit_first
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_query_first
+#print axioms P13.MCFG.Stage5.tree_weight_telescope
+#print axioms P13.MCFG.Stage5.DependencyPath.frame_telescope
+#print axioms P13.MCFG.Stage5.DependencyPath.short_simplify
+#print axioms P13.MCFG.Stage5.marked_path_cost_le
+#print axioms P13.MCFG.Stage5.marked_path_realize
+#print axioms P13.MCFG.Stage5.marked_minimum_iff_path
+#print axioms P13.MCFG.Stage5.marked_bit_iff_weighted_path

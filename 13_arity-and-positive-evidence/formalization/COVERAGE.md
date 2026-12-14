@@ -1,10 +1,9 @@
 # Coverage of the current Paper 13 manuscript
 
-Current target: [`500d92db`](https://github.com/growupkuriyama-hub/Papers/tree/500d92db/13_arity-and-positive-evidence) (PR #703).
-Both TeX editions now require successful use of rules and every declared
-nonterminal. Lemma 2.4 matches the formal hypotheses. The no-loss
-pruning claim and the unchanged shortest-nonterminal parameter in
-Lemma 2.5 are also checked.
+Current target: [`b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence) (Stage 5, PR #707; checked PDFs at `86e3a18a`).
+The preceding bilingual trim repair entered in `500d92db` (PR #703).
+For the Stage-5 proof changes, see [checkpoint 221](checkpoints/221-stage5-telescoping-rule-cost.md).
+A verified earlier proof is not presented as validation of a new algorithm.
 PR #652 added the numbered presentation and measure definitions and
 the geometry lemma (source `a1da0fe8`), followed by an explanatory
 footnote (`86e202a2`). Section 9's proposition is unchanged.
@@ -30,7 +29,7 @@ hypotheses, conclusion and measures, with a named audit entry.
 | Number | TeX label and result | Status | Correspondence / next gap |
 | --- | --- | --- | --- |
 | 2.1 | `lem:onecontext`: One context, one class | Complete | `P13.TupleContext.one_context_one_class`, `context_determines_length`, and `rectangle` hold for every arity. The condition and actual filling agree with the earlier APIs at arities one and two. Audited in `Audit.lean`. |
-| 2.4 | `lem:geometry`: Geometry and short witnesses | Complete on revised main; historical rule-only trim refuted | `addressed_node_intervals` gives exact disjoint positions, gaps and literal factors. `corrected_geometry_short_witnesses` gives the exact least positive rule thickness, both inequalities, the per-rule letter bound and common contexts (the root is the single hole). The numerical bound does not require goodness or non-adjacency; see `exact_geometry_thickness`. The new trim convention is justified by `prune_only_unused` and `geometry_after_pruning`. |
+| 2.4 | `lem:geometry`: Geometry and short witnesses | Complete on revised main; historical rule-only trim refuted | `addressed_node_intervals` gives exact disjoint positions, gaps and literal factors. `corrected_geometry_short_witnesses` gives the exact least positive rule thickness, both inequalities, the per-rule letter bound and common contexts (the root is the single hole). The numerical bound does not require goodness or non-adjacency; see `exact_geometry_thickness`. The new trim convention is justified by `prune_only_unused` and `geometry_after_pruning`. The Stage-5 telescoping and exact minimum-excess path identities are checked in checkpoint 221, including zero-weight cycles. |
 | 2.5 | `lem:nonadjacent`: Non-adjacency is a normal form | Complete | `nonadjacency_normal_form` compiles actual native rules, simulates both tree directions with interval projections, and trims by successful uses. It preserves the positive language and exact maximum shortest-nonterminal yield, bounds rank and fan-out, and proves `g_new <= 2^(f-1)*g` and the printed thickness bound on the same counted grammar. |
 | 2.6 | `th:main`: Evidence | Four uniform equivalences and concrete capped operator/query bounds verified | `evidence_boundary` proves all four iff statements on the printed grammar-size and thickness measures, with the actual compiler/learner on the positive side and the same long word on the rank-two failing family. The finite table counts are explicit. Native query assembly and saturation from an explicit roster now have polynomial work bounds for fixed caps (checkpoint 91); The concrete ordinary/reduced operators now have complete construction and membership budgets from raw data at fixed caps (checkpoint 94). The one-hole executable update, with explicit grammar output, is also metered. The ordinary/reduced exact first-repeat prefix drivers carry the full evidence-prefix bounds (checkpoint 95). |
 | 2.7 | `th:completion`: Independent observation | Complete | `independent_observation_classification` proves all four equivalent assertions on the same exactly counted good-MCFG model, with a uniform rank-independent polynomial; `independent_observation_failure` verifies exponential class growth and the unique long completion on the linear-size, linear-thickness rank-two family. `restricted_identity_representatives` and `restricted_joint_representatives` verify the fixed bounded regular covers and the identity / metered representatives. |
@@ -121,9 +120,11 @@ Numbered examples are tracked separately from theorem counts.
    physical write-only reduction are verified from blank tape for
    arbitrary raw inputs. Checkpoint 216 includes malformed syntax and
    numeric fields, exact literal target polarity, all-branch logarithmic
-   space, and a polynomial output witness. The cited standard facts
-   about DFA nonemptiness and transfer of hardness by \(\mathsf{NL} = \mathsf{coNL}\)
-   are not reproved in this package.
+   space, and a polynomial output witness. In Stage 5 the hardness
+   proof directly reduces DFA emptiness (not nonemptiness followed by
+   a polarity change); the physical reduction has this polarity.
+   The classical completeness of DFA emptiness and the cited
+   closure theorem \(\mathsf{NL}=\mathsf{coNL}\) are not reproved here.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 
@@ -131,3 +132,9 @@ Numbered examples are tracked separately from theorem counts.
    trim separate from the revised statement checked against PR #703.
    The revisions to Definition 2.2 and Lemmas 2.4–2.5 were checked in
    the English and Japanese sources; the formalization did not edit them.
+
+4. Section 8.1's earlier marked-bit computation remains verified.
+   The Stage-5 implementation must compute the unmarked minima and a
+   single dependency-distance table, then reuse them for every marked
+   rule. Checkpoint 221 verifies the exact mathematical bridge to
+   the older implementation, not the new batch computation yet.

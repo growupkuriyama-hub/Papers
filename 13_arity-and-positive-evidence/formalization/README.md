@@ -1,10 +1,10 @@
 # Paper 13 Lean formalization
 
-The target is the [current manuscript at `500d92db`](https://github.com/growupkuriyama-hub/Papers/tree/500d92db/13_arity-and-positive-evidence).
-The geometry lemma and its measures are numbered in the current source.
-The abstract amendment (`2f621d07`) and size-notation revision
-(`777d73eb`) follow the Stage-4 proof target `606e14b5`. See the
-coverage note for the size convention; Proposition 9.2 is unchanged.
+The target is the [Stage-5 manuscript at `b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence).
+The bilingual Stage-5 revision retains the numbered results and
+changes some proofs and the rule-thickness algorithm. See
+[checkpoint 221](checkpoints/221-stage5-telescoping-rule-cost.md)
+for the exact scope and the new verified distance formula.
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
@@ -34,8 +34,8 @@ are also metered. The empty target has a verified zero-cost sample
 and no infinite text ([checkpoint 151](checkpoints/151-empty-target-convention.md)).
 The binary target and the total physical reduction on every raw source
 input are verified; see [checkpoint 216](checkpoints/216-totalized-physical-raw-source-reduction.md).
-Standard DFA nonemptiness hardness and the cited complexity-class
-transfer remain external. Example 3.7 no longer assumes the CFL
+Standard DFA emptiness completeness and the cited general
+closure under complement remain external. Example 3.7 no longer assumes the CFL
 pumping lemma: see [checkpoint 218](checkpoints/218-cfl-pumping-and-crossing-separation.md). Exact
 statement coverage is tracked in [COVERAGE.md](COVERAGE.md). The
 revised trim convention in PR #703 matches the verified hypotheses of
