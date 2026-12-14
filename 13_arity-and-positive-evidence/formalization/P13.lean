@@ -380,3 +380,27 @@ import P13.ParikhLinearCoefficients
 import P13.ParikhCFGBridge
 
 import P13.BooleanExponentParikh
+
+import P13.ParikhCarry
+
+import P13.ParikhDigitVectors
+
+import P13.ParikhVectorCarry
+
+import P13.BooleanFiniteReach
+
+import P13.ParikhProjectedCarry
+
+import P13.BooleanDeterminize
+
+import P13.BooleanEffectiveCover
+
+import P13.ParikhRosterBuild
+
+import P13.BooleanRoster
+
+import P13.BooleanNonzeroVectors
+
+import P13.BooleanDecision
+
+import P13.BooleanDecisionCorollaries
