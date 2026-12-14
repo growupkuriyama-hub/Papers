@@ -1599,3 +1599,25 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.GuardTree.correct
 #print axioms P13.Diagnostics.Indexed.TransitionTape.running_guards_exact
 #print axioms P13.Diagnostics.Indexed.TransitionTape.running_guard_dispatch
+
+-- Checkpoint 115: caller-aligned physical queries and a raw running edge.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.try_letter_empty_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.alphabet_scan_physical_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.query_heads_return
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.publish_flag_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bool_query_return
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.letter_oracle_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.retreat_one_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.scan_oracle_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.copy_routine_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepare_copy_destination
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parameter_copy_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepared_table_oracle
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.saturated_predecessor_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.answer_constant_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_running_edge_first
+#print axioms P13.Diagnostics.Indexed.TransitionTape.kind_guards_select
+#print axioms P13.Diagnostics.Indexed.TransitionTape.kind_guards_ordinal
+#print axioms P13.Diagnostics.Indexed.TransitionTape.no_edge_when_kind_denies
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.running_guard_debit_le
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_running_raw_edge_first

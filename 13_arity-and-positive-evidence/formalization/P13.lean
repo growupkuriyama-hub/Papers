@@ -567,3 +567,7 @@ import P13.PhysicalDivisionSchedule
 
 -- Diagnostic ordinal decoding and physical branch selection.
 import P13.PhysicalRunningGuardDispatch
+
+-- Actual physical edge jobs and the running-to-running raw oracle.
+import P13.PhysicalRunningEdgeFromRaw
+import P13.PhysicalDiagnosticKinds

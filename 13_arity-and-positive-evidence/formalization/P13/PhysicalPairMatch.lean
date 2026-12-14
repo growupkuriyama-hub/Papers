@@ -37,6 +37,11 @@ def pairMatchConfigResult {C n : ℕ} (p : Config (PairMatchSize C) n) : Bool :=
   | some (some (s,_,_,_)) => pairMatchResult s
   | _ => false
 
+def pairMatchReturnPC {C : ℕ} (f g : Bool) : Fin (PairMatchSize C) :=
+  rightPC (q:=WidePairCellSize C) (r:=HeadEqualSize C)
+    (rightPC (q:=Wide.size C) (r:=2*CompareTailSize C)
+      (framePC (finTwoEquiv.symm f) (rightPC (q:=2) (r:=Wide.size C) ((Wide.codec C).symm (done g)))))
+
 theorem pair_match_return {C n : ℕ} (f g : Bool) (i : Fin (n+2)) (b : ℕ) (t : ℕ→Symbol) :
     pairMatchConfigResult (pairMatchEnd (C:=C) f g i b t)= !(f || g) := by
   simp only [pairMatchConfigResult,pairMatchEnd,compareHeadOutcome,mapConfig,pairMatchResult,rightPC,
