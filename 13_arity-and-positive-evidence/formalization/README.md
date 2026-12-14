@@ -18,11 +18,13 @@ The four evidence equivalences (Theorem 2.3) and the independent-test
 classification (Theorem 2.4) are formalized for the actual counted good
 MCFG presentations. The unrestricted one-hole word learner and the
 unrestricted two-hole reduced learner have the stated polynomial evidence
-bounds. Theorem 3.5 and the sharp one-hole diagonal bound of Appendix C
-are also checked. The additional fixed-cap runtime, Boolean decision,
-diagnostics, normal-form lemma and remaining appendices are tracked
-explicitly in [COVERAGE.md](COVERAGE.md).
-See [checkpoint 76](checkpoints/76-evidence-equivalences.md).
+bounds. Theorem 3.5, the full nonadjacency normalization (Lemma 2.2),
+the Boolean decision (Theorem 8.2), and all numbered appendix results
+are checked. The executable native membership query now has a
+polynomial work bound at fixed fan-out and rank with an explicit
+numbered rule roster. The remaining whole-compiler runtime and the
+standard-machine diagnostic link are tracked in [COVERAGE.md](COVERAGE.md).
+See [checkpoint 91](checkpoints/91-metered-membership.md).
 
 
 ## Build and audit

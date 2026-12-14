@@ -468,3 +468,5 @@ import P13.IntervalMergeNormalForm
 import P13.MeteredDependentEnumeration
 
 import P13.MeteredQuerySpelling
+
+import P13.MeteredNativeMembership
