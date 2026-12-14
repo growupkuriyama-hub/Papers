@@ -1516,3 +1516,14 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_field_agreement
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compare_head_flag_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compare_head_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bank_division_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unpack_fields_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.strip_rank_offset_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unpack_active_rank_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.packed_ordinal_kind
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.rank_kind_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.active_ordinal_case
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.terminal_ordinal_case
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compile_named_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_bit_math_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_bit_first
