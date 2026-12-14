@@ -2504,3 +2504,11 @@ import P13
 -- Checkpoint 213: raw source invalid-transition output through the real sweep.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_sweep_prepare_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wrong_cells_raw_source_writes_fallback
+
+-- Checkpoint 214: serial physical length/domain gate output.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_range_check_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.retreat_source_writer_output
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_range_good_output
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.checked_domain_writer_output
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wrong_domain_on_domain_router
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_on_domain_router

@@ -311,6 +311,9 @@ blank-start shape loader to the wrong-width, bad-start and empty-alphabet writer
 [Checkpoint 213](checkpoints/213-blank-raw-bad-cell-output.md) routes a raw illegal
 transition through the actual initialized transition sweep to the fixed negative output.
 
+[Checkpoint 214](checkpoints/214-serial-physical-source-domain-router.md) serializes
+length, start and alphabet into a single physical writer that also emits the canonical target.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
