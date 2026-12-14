@@ -2328,3 +2328,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_size_safe
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_size_values
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_dimension_bank_first
+
+-- Checkpoint 186: exact selected cell by real guards and actual source reads.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_pack_aligned_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_advance_selected_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cell_interpret_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_route_ready
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_guarded_cell_first
