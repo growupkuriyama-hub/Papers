@@ -753,3 +753,5 @@ import P13.PhysicalCounting.WideWorkPatch
 import P13.PhysicalCounting.WideNextAction
 import P13.PhysicalCounting.WidePackConfiguration
 import P13.PhysicalCounting.ImplicitChosenInstruction
+import P13.PhysicalCounting.ImplicitActiveChoices
+import P13.PhysicalCounting.FiniteRoutineSwitch
