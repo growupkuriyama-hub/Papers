@@ -2611,3 +2611,5 @@ import P13
 #print axioms P13.AppendixSliding.values_congr_of_coordinates
 #print axioms P13.AppendixForest.Forest.short_typed_yield
 #print axioms P13.AppendixSliding.four_local_group_criteria
+#print axioms P13.OneHole.local_power_in_slot
+#print axioms P13.OneHole.shortest_slot_bound
