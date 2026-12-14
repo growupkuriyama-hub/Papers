@@ -101,8 +101,10 @@ adds the actual round dispatcher and verifies its reset and survey call.
 the entire prepared round returning the next layer cardinality, given
 the exact previous one. [Checkpoint 130](checkpoints/130-universal-counting-round-return.md)
 recovers the exact count, aligned return and caller frame on every bounded
-return. The outer layer loop, successful-witness time accounting and blank
-initialization remain open.
+return. [Checkpoint 131](checkpoints/131-fixed-prepared-depth-loop.md)
+verifies the entire fixed compiled verifier on a prepared tape, including
+the sink check and equivalence to the table condition. Whole-witness time
+accounting and blank initialization remain open.
 
 
 ## Build and audit
