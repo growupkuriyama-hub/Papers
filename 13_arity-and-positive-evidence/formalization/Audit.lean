@@ -2490,3 +2490,9 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_width_writes_fallback
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_range_writes_fallback
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_cell_writes_fallback
+
+-- Checkpoint 211: both output arms of the fixed physical shape router.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fallback_verdict_good_trace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.writer_call_accept_virtual
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_length_route_writes_target
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.deterministic_binary_output_to_virtual
