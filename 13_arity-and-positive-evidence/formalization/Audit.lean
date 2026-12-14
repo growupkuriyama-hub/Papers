@@ -2641,3 +2641,11 @@ import P13
 #print axioms P13.OneHole.Stage5.literal_consecutive_replay
 #print axioms P13.OneHole.Stage5.consecutive_replay_certificate
 #print axioms P13.OneHole.Stage5.retain_consecutive_half
+#print axioms P13.OneHole.Stage5.consecutive_actual_batch
+#print axioms P13.OneHole.Stage5.consecutive_minimal_rank
+#print axioms P13.OneHole.Stage5.consecutive_family_exchange
+#print axioms P13.OneHole.old_batch_count_le_consecutive
+#print axioms P13.OneHole.diagonal_power_bound
+#print axioms P13.OneHole.diagonal_representative_bound
+#print axioms P13.OneHole.diagonal_degree_eight
+#print axioms P13.OneHole.diagonal_degree_eleven
