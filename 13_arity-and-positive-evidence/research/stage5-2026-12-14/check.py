@@ -90,3 +90,54 @@ for N, h, tau, B in product(range(1, 9), range(12), range(1, 9), range(2, 45)):
     m = 8*N*N*budget**2
     assert 4*(m*B-4) >= (m+4*(2*h+1))*(B+2)
 print("5.6 site lower bound at C=8:", 8*12*8*43)
+
+# The letters of a rule contribute their count. Test length recurrences
+# independently of the particular linear, nondeleting templates.
+from math import inf
+
+
+def marked(n, rules, marked_id):
+    # Exact tracking of the presence/absence of one marked rule.
+    cost = [[inf, inf] for _ in range(n)]
+    for _ in range(2*n):
+        new = [[inf, inf] for _ in range(n)]
+        for i, (a, t, children) in enumerate(rules):
+            for bits in product(range(2), repeat=len(children)):
+                flag = int(i == marked_id or any(bits))
+                value = t + sum(cost[b][k] for b, k in zip(children, bits))
+                new[a][flag] = min(new[a][flag], value)
+        if cost == new:
+            break
+        cost = new
+    return cost[0][1]
+
+
+def via_excess(n, rules):
+    mu = [inf]*n
+    for _ in range(n):
+        mu = [min(t+sum(mu[b] for b in ch) for a, t, ch in rules if a == u)
+              for u in range(n)]
+    delta = [t+sum(mu[b] for b in ch)-mu[a] for a, t, ch in rules]
+    assert min(delta) >= 0
+    dist = [0]+[inf]*(n-1)
+    for _ in range(n-1):
+        for (a, t, ch), weight in zip(rules, delta):
+            for b in ch:
+                dist[b] = min(dist[b], dist[a]+weight)
+    return [mu[0]+dist[a]+d for (a, _, _), d in zip(rules, delta)]
+
+
+examples = total = 0
+for n, nullable in product(range(1, 7), (False, True)):
+    for trial in range(30):
+        rules = [(i, rng.randrange(int(not nullable), 6), ()) for i in range(n)]
+        rules += [(i, 0, ((i+1) % n,)) for i in range(n)]
+        rules += [(n-1, 0, (0, 0))]
+        rules += [(rng.randrange(n), rng.randrange(5),
+                   tuple(rng.randrange(n) for _ in range(rng.randrange(1, 4))))
+                  for _ in range(n)]
+        rules = list(dict.fromkeys(rules))
+        assert via_excess(n, rules) == [marked(n, rules, i) for i in range(len(rules))]
+        examples += 1
+        total += len(rules)
+print("2.4/8.1 marked vs. excess, grammars and individual minima:", examples, total)
