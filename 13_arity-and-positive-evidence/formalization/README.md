@@ -206,6 +206,8 @@ executes the actual indexed bit read and writes precisely that bit.
 reads all four DFA source fields via a true blank-start allocator.
 [Checkpoint 174](checkpoints/174-fleischer-jack-addressed-reads.md)
 combines the physical source-address plan with the literal reads.
+[Checkpoint 175](checkpoints/175-physical-unary-footer.md)
+streams one unary footer field on the physical write-only machine.
 The full generating loop is still open.
 
 
