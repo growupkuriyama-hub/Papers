@@ -26,9 +26,11 @@ def graphSinkGuard : List (RegisterTest 128) := [(fjReadState,initN,true)]
 def graphChoose (mode : DfaRecord) :=
   conditionalCall initZero graphBitGuard (graphCellCopy (graphTrueSource mode))
     (graphCellCopy (graphFalseSource mode))
-def graphCell (mode : DfaRecord) :=
+def graphCellWith (mode : DfaRecord) (query : AlignedRoutine) :=
   conditionalCall initZero graphSinkGuard (graphCellCopy (graphFalseSource mode))
-    ((graphQuery mode).thenCall (graphChoose mode))
+    (query.thenCall (graphChoose mode))
+
+def graphCell (mode : DfaRecord) := graphCellWith mode (graphQuery mode)
 
 def graphCellResult {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n→Bool)
     (target : Fin n) (p : Fin (n+1)) (a : Fin n) : ℕ :=
@@ -42,6 +44,27 @@ def GraphCellStable (k : Fin 128) : Prop :=
 instance (k : Fin 128) : Decidable (GraphCellStable k) := by
   unfold GraphCellStable DfaReadTemp
   infer_instance
+
+def GraphQueryContract {N n : ℕ} (Q : AlignedRoutine) (x : Fin N→Bool)
+    (mode : DfaRecord) (e : Fin n→Fin n→Bool) (target : Fin n) : Prop :=
+  ∀ (p a : Fin n) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128)),
+    bankNumbers ws initN=n → bankNumbers ws initM=n → bankNumbers ws initW=1 →
+    bankNumbers ws fjReadState=p.val → bankNumbers ws fjReadLetter=a.val →
+    bankNumbers ws initZero=0 → bankNumbers ws fjDivOneCol=1 →
+    N<2^ws.length → t b=marker → Rows t (b+1) ws → t (b+1+128*ws.length)=marker →
+    ∃ u out debit, AlignedRun Q x 0 (b+1) (b+1+128*ws.length) debit t u ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
+      bankNumbers out fjFinalColumn=(if graphRecordBit mode e target p a then 1 else 0) ∧
+      ∀ k, GraphCellStable k → bankNumbers out k=bankNumbers ws k
+
+theorem explicit_graph_query_contract {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n→Bool)
+    (start target : Fin n) :
+    GraphQueryContract (graphQuery mode) (listInput (encodeGraph e start target)) mode e target := by
+  intro p a b t ws hN hM hW hRow hCol hZ hOne hFit hL hRows hR
+  obtain ⟨u,out,debit,hRun,hData,hLen,hLeft,hRight,hBit,hKeep⟩ :=
+    graph_query_first mode e start target p a b t ws hN hM hW hRow hCol hZ hOne hFit hL hRows hR
+  exact ⟨u,out,debit,hRun,hData,hLen,hLeft,hRight,hBit,fun k hk => hKeep k hk.2.1 hk.2.2.1 hk.2.2.2⟩
+
 
 theorem graph_cell_copy_first {N : ℕ} (x : Fin N→Bool) (i : Fin (N+2)) (b : ℕ)
     (t : ℕ→Symbol) (ws : List (Row 128)) (src : Fin 128)
@@ -82,20 +105,19 @@ theorem graph_choose_first {N : ℕ} (mode : DfaRecord) (f : Bool) (x : Fin N→
 set_option maxHeartbeats 2000000 in
 /-- Both selected source classes implement the exact numeric cell
 with the usual aligned input head and a protected caller frame. -/
-theorem graph_selected_cell_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n→Bool)
-    (start target : Fin n) (p : Fin (n+1)) (a : Fin n)
+theorem graph_selected_cell_from_query {N n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n→Bool)
+    (Q : AlignedRoutine) (x : Fin N→Bool) (target : Fin n)
+    (query : GraphQueryContract Q x mode e target) (p : Fin (n+1)) (a : Fin n)
     (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
     (hN : bankNumbers ws initN=n) (hM : bankNumbers ws initM=n) (hW : bankNumbers ws initW=1)
     (hRow : bankNumbers ws fjReadState=p.val) (hCol : bankNumbers ws fjReadLetter=a.val)
     (hZ : bankNumbers ws initZero=0) (hOne : bankNumbers ws fjDivOneCol=1)
-    (hFit : (encodeGraph e start target).length<2^ws.length)
+    (hFit : N<2^ws.length)
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
-    let x := listInput (encodeGraph e start target)
-    ∃ u out debit, AlignedRun (graphCell mode) x 0 (b+1) (b+1+128*ws.length) debit t u ∧
+    ∃ u out debit, AlignedRun (graphCellWith mode Q) x 0 (b+1) (b+1+128*ws.length) debit t u ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
       bankNumbers out fjCellColumn=graphCellResult mode e target p a ∧
       ∀ k,GraphCellStable k → bankNumbers out k=bankNumbers ws k := by
-  let x := listInput (encodeGraph e start target)
   let cap := b+1+128*ws.length
   have hGuard : graphSinkGuard.all (registerTest ws)=decide (p.val=n) := by
     have h : ∀ k,value (column k ws)=bankNumbers ws k := fun _ => rfl
@@ -104,9 +126,9 @@ theorem graph_selected_cell_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin 
   · let q : Fin n := ⟨p.val,hp⟩
     let f := graphRecordBit mode e target q a
     obtain ⟨tA,wA,d,hQA,hDataA,hLenA,hLA,hRA,hF,hKeepA⟩ :=
-      graph_query_first mode e start target q a b t ws hN hM hW hRow hCol hZ hOne hFit hL hRows hR
+      query q a b t ws hN hM hW hRow hCol hZ hOne hFit hL hRows hR
     have keep (k : Fin 128) (hk : GraphCellStable k) : bankNumbers wA k=bankNumbers ws k :=
-      hKeepA k hk.2.1 hk.2.2.1 hk.2.2.2
+      hKeepA k hk
     have hz := (keep initZero (by decide)).trans hZ
     obtain ⟨u,out,d',hCh,hData,hLen,hLB,hRB,hC,hKeepB⟩ :=
       graph_choose_first mode f x 0 b tA wA hz hF hLA hDataA (by rwa [hLenA])
@@ -114,7 +136,7 @@ theorem graph_selected_cell_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin 
     have hOff : graphSinkGuard.all (registerTest ws)=false := by
       rw [hGuard]; exact decide_eq_false (by omega)
     have hSel : AlignedRun (selectedRoutine (graphCellCopy (graphFalseSource mode))
-        ((graphQuery mode).thenCall (graphChoose mode)) (graphSinkGuard.all (registerTest ws)))
+        (Q.thenCall (graphChoose mode)) (graphSinkGuard.all (registerTest ws)))
         x 0 (b+1) cap (d+d'+1) t u := by
       rw [hOff]
       simpa only [Nat.add_right_comm] using hQA.then hCh
@@ -146,7 +168,7 @@ theorem graph_selected_cell_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin 
     obtain ⟨u,out,d,hA,hData,hLen,hLA,hRA,hC,hKeep⟩ :=
       graph_cell_copy_first x 0 b t ws (graphFalseSource mode) hL hRows hR
     have hSel : AlignedRun (selectedRoutine (graphCellCopy (graphFalseSource mode))
-        ((graphQuery mode).thenCall (graphChoose mode)) (graphSinkGuard.all (registerTest ws)))
+        (Q.thenCall (graphChoose mode)) (graphSinkGuard.all (registerTest ws)))
         x 0 (b+1) cap d t u := by
       rw [hOn]
       exact hA
@@ -164,16 +186,65 @@ theorem graph_selected_cell_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin 
     · simpa [graphFalseSource,graphCellResult,step,hp,sink] using hN
 
 
+theorem graph_selected_cell_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n→Bool)
+    (start target : Fin n) (p : Fin (n+1)) (a : Fin n)
+    (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
+    (hN : bankNumbers ws initN=n) (hM : bankNumbers ws initM=n) (hW : bankNumbers ws initW=1)
+    (hRow : bankNumbers ws fjReadState=p.val) (hCol : bankNumbers ws fjReadLetter=a.val)
+    (hZ : bankNumbers ws initZero=0) (hOne : bankNumbers ws fjDivOneCol=1)
+    (hFit : (encodeGraph e start target).length<2^ws.length)
+    (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
+    let x := listInput (encodeGraph e start target)
+    ∃ u out debit, AlignedRun (graphCell mode) x 0 (b+1) (b+1+128*ws.length) debit t u ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
+      bankNumbers out fjCellColumn=graphCellResult mode e target p a ∧
+      ∀ k,GraphCellStable k → bankNumbers out k=bankNumbers ws k  :=
+  graph_selected_cell_from_query mode e (graphQuery mode) (listInput (encodeGraph e start target))
+    target (explicit_graph_query_contract mode e start target) p a b t ws
+    hN hM hW hRow hCol hZ hOne hFit hL hRows hR
+
+
 open TwoTrack.WriteOnlyOutput
 
-def graphSelectedBitWriter (mode : DfaRecord) :=
-  linkWriter (graphCell mode).silentWriter fjEmitReady (graphCell mode).stop
-    (fun _ => fjEmitReady.machine.initial)
-def graphSelectedBitExit (mode : DfaRecord) :
-    Fin (virtualControls (graphSelectedBitWriter mode).machine)→Bool := secondExit fjEmitReadyExit
+def graphSelectedBitWriterWith (mode : DfaRecord) (Q : AlignedRoutine) :=
+  let C := graphCellWith mode Q
+  linkWriter C.silentWriter fjEmitReady C.stop (fun _ => fjEmitReady.machine.initial)
+def graphSelectedBitExitWith (mode : DfaRecord) (Q : AlignedRoutine) :
+    Fin (virtualControls (graphSelectedBitWriterWith mode Q).machine)→Bool := secondExit fjEmitReadyExit
+
+def graphSelectedBitWriter (mode : DfaRecord) := graphSelectedBitWriterWith mode (graphQuery mode)
+def graphSelectedBitExit (mode : DfaRecord) := graphSelectedBitExitWith mode (graphQuery mode)
 
 /-- Emit one chosen bit of the true numeric result: the destination
 state, a sink code, or a Boolean final flag. -/
+theorem graph_selected_bit_from_query {N n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n→Bool)
+    (Q : AlignedRoutine) (x : Fin N→Bool) (target : Fin n)
+    (query : GraphQueryContract Q x mode e target) (p : Fin (n+1)) (a : Fin n)
+    (b j : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
+    (hN : bankNumbers ws initN=n) (hM : bankNumbers ws initM=n) (hW : bankNumbers ws initW=1)
+    (hRow : bankNumbers ws fjReadState=p.val) (hCol : bankNumbers ws fjReadLetter=a.val)
+    (hZ : bankNumbers ws initZero=0) (hOne : bankNumbers ws fjDivOneCol=1)
+    (hBit : bankNumbers ws fjBitRemainderCol=j) (hBitFit : j<ws.length)
+    (hFit : N<2^ws.length)
+    (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
+    ∃ u out debit pc, WriterCall (graphSelectedBitWriterWith mode Q) x (graphSelectedBitExitWith mode Q)
+      (b+1+128*ws.length) debit (alignedAt (graphSelectedBitWriterWith mode Q).machine.initial 0 (b+1) t)
+      (alignedAt pc 0 (b+1) u) [(graphCellResult mode e target p a).testBit j] ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
+      ∀ k,GraphCellStable k → FjBitStable k → bankNumbers out k=bankNumbers ws k := by
+  obtain ⟨tA,wA,da,hA,hDataA,hLenA,hLA,hRA,hCell,hKeepA⟩ :=
+    graph_selected_cell_from_query mode e Q x target query p a b t ws hN hM hW hRow hCol hZ hOne hFit hL hRows hR
+  obtain ⟨u,out,db,pc,hB,hDataB,hLenB,hLB,hRB,hKeepB⟩ :=
+    fj_emit_bit_first x 0 b tA wA j ((hKeepA _ (by decide)).trans hZ)
+      ((hKeepA _ (by decide)).trans hOne) ((hKeepA _ (by decide)).trans hBit)
+      (by rwa [hLenA]) hLA hDataA (by rwa [hLenA])
+  rw [hLenA,hCell] at hB
+  rw [hLenA] at hRB
+  obtain ⟨_,hSilent⟩ := hA.silent_call
+  have hOut := WriterCall.link (resume:=fun _ => fjEmitReady.machine.initial) 0 hSilent hB
+  exact ⟨u,out,_,rightPC pc,hOut,hDataB,hLenB.trans hLenA,hLB,hRB,
+    fun k hk hkb => (hKeepB k hkb).trans (hKeepA k hk)⟩
+
 theorem graph_selected_bit_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n→Bool)
     (start target : Fin n) (p : Fin (n+1)) (a : Fin n)
     (b j : ℕ) (t : ℕ→Symbol) (ws : List (Row 128))
@@ -188,19 +259,9 @@ theorem graph_selected_bit_first {n : ℕ} (mode : DfaRecord) (e : Fin n→Fin n
       (b+1+128*ws.length) debit (alignedAt (graphSelectedBitWriter mode).machine.initial 0 (b+1) t)
       (alignedAt pc 0 (b+1) u) [(graphCellResult mode e target p a).testBit j] ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
-      ∀ k,GraphCellStable k → FjBitStable k → bankNumbers out k=bankNumbers ws k := by
-  let x := listInput (encodeGraph e start target)
-  obtain ⟨tA,wA,da,hA,hDataA,hLenA,hLA,hRA,hCell,hKeepA⟩ :=
-    graph_selected_cell_first mode e start target p a b t ws hN hM hW hRow hCol hZ hOne hFit hL hRows hR
-  obtain ⟨u,out,db,pc,hB,hDataB,hLenB,hLB,hRB,hKeepB⟩ :=
-    fj_emit_bit_first x 0 b tA wA j ((hKeepA _ (by decide)).trans hZ)
-      ((hKeepA _ (by decide)).trans hOne) ((hKeepA _ (by decide)).trans hBit)
-      (by rwa [hLenA]) hLA hDataA (by rwa [hLenA])
-  rw [hLenA,hCell] at hB
-  rw [hLenA] at hRB
-  obtain ⟨_,hSilent⟩ := hA.silent_call
-  have hOut := WriterCall.link (resume:=fun _ => fjEmitReady.machine.initial) 0 hSilent hB
-  exact ⟨u,out,_,rightPC pc,hOut,hDataB,hLenB.trans hLenA,hLB,hRB,
-    fun k hk hkb => (hKeepB k hkb).trans (hKeepA k hk)⟩
+      ∀ k,GraphCellStable k → FjBitStable k → bankNumbers out k=bankNumbers ws k  :=
+  graph_selected_bit_from_query mode e (graphQuery mode) (listInput (encodeGraph e start target))
+    target (explicit_graph_query_contract mode e start target) p a b j t ws
+    hN hM hW hRow hCol hZ hOne hBit hBitFit hFit hL hRows hR
 
 end P13.Diagnostics.ReachabilityDFA

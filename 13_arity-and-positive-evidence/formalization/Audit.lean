@@ -2657,3 +2657,12 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_prepared_writer_first
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_blank_writer_first
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_standard_writer_on_canonical
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_selected_cell_from_query
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_selected_bit_from_query
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_payload_bit_from_query
+#print axioms P13.Diagnostics.ReachabilityDFA.query_graph_stream_contract
+#print axioms P13.Diagnostics.ReachabilityDFA.query_prepared_graph_payload_contract
+#print axioms P13.Diagnostics.ReachabilityDFA.query_prepared_graph_specializes
+#print axioms P13.Diagnostics.ReachabilityDFA.singleton_graph_query_contract
+#print axioms P13.Diagnostics.ReachabilityDFA.attach_graph_footer
+#print axioms P13.Diagnostics.ReachabilityDFA.query_prepared_graph_writer_contract
