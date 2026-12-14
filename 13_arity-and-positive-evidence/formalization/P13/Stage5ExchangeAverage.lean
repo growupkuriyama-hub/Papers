@@ -1,5 +1,5 @@
 import P13.ExchangeFibre
-import P13.DiagonalBatchRank
+import Mathlib.Data.Fintype.Prod
 
 /-! The Stage-5 exchange proof chooses an actual endpoint pair by
 averaging. The lower bound is integer and cross-multiplied; no
