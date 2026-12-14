@@ -358,3 +358,25 @@ import P13.MCFGMaterializedProduct
 import P13.BooleanExponents
 
 import P13.BooleanExponentCFG
+
+import P13.ParikhBinaryFrames
+
+import P13.ParikhSmallCut
+
+import P13.ParikhPumpWitness
+
+import P13.ParikhBoundedTrees
+
+import P13.ParikhBoundedFrames
+
+import P13.ParikhFirstAppearances
+
+import P13.ParikhLinearHistory
+
+import P13.ParikhFiniteLinear
+
+import P13.ParikhLinearCoefficients
+
+import P13.ParikhCFGBridge
+
+import P13.BooleanExponentParikh
