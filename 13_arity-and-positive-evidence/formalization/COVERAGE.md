@@ -164,6 +164,8 @@ remaining standard complexity premises.
    their preimages. Membership remains directly verified. Checkpoint 256
    verifies the one-bit replay cursor, both end markers and the affine
    log-space budget for replay and either downstream machine.
+   Checkpoint 257 verifies the guarded physical cursor update; the
+   physical writer replay and the two downstream links remain open.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 
