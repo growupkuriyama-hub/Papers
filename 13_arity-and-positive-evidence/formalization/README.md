@@ -161,7 +161,9 @@ on arbitrary input. [Checkpoint 153](checkpoints/153-blank-footer-syntax.md)
 connects all three fields and proves exact syntax recognition from
 a blank tape. [Checkpoint 154](checkpoints/154-physical-shape-guarded-handoff.md)
 checks the physical shape guard at the continuation boundary.
-Dimension and whole-payload range integration remain.
+[Checkpoint 155](checkpoints/155-shape-gated-full-diagnostic.md)
+places that guard in front of the actual counting program. Dimension
+and whole-payload range integration remain.
 
 
 ## Build and audit
