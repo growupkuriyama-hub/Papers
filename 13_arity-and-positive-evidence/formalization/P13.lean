@@ -766,3 +766,7 @@ import P13.PhysicalCounting.VirtualCursorRead
 import P13.PhysicalCounting.VirtualMachineInstruction
 import P13.PhysicalCounting.VirtualInputFeeder
 import P13.PhysicalCounting.VirtualPreparedClosure
+import P13.PhysicalCounting.VirtualBlankBase
+import P13.PhysicalCounting.VirtualBootLink
+import P13.PhysicalCounting.VirtualBlankFinish
+import P13.PhysicalCounting.VirtualFullClosure

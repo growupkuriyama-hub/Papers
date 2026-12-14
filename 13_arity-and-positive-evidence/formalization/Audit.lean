@@ -2765,3 +2765,15 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.composed_protocol
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.prepared_composition
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.packed_writes_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.down_limit_bounds
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.allocation_ok
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.affine_plan
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.blank_virtual_base_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.attach_source_contract
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.install_virtual_limit_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.composed_boot_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.composed_space_bound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.composed_binary_contract
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.deterministic_logspace_compose
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.logspace_recognizer_preimage
+#print axioms P13.Diagnostics.ReachabilityDFA.proposition_9_2

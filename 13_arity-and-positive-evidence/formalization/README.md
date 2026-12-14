@@ -1,6 +1,12 @@
 # Paper 13 Lean formalization
 
 The current target is the [bilingual manuscript at `423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence). The Stage-5 proof baseline is `b0f324b9`.
+
+[Checkpoint 262](checkpoints/262-unconditional-proposition-9-2.md)
+closes the last standard-model dependency. The named theorem
+`P13.Diagnostics.ReachabilityDFA.proposition_9_2` has no
+composition, preimage or DFA-hardness premises. See [COVERAGE.md](COVERAGE.md)
+for the complete statement and proof correspondence.
 The bilingual Stage-5 revision retains the numbered results and
 changes some proofs and the rule-thickness algorithm. See
 [checkpoint 221](checkpoints/221-stage5-telescoping-rule-cost.md)
@@ -46,8 +52,8 @@ physical update with both overrun branches, and exact successor encoding.
 the actual implicit record query. [Checkpoint 255](checkpoints/255-blank-implicit-graph-nonacceptance-compiler.md)
 links the complete DFA payload and footer to the blank-start writer on
 the original input. The physical nonacceptance compiler is verified;
-only the virtual-input composition and preimage simulations still
-stand between Proposition 9.2 and its independent standard closure.
+at that checkpoint the virtual-input composition and preimage
+simulations remained. Both are now verified at checkpoint 262.
 [Checkpoint 256](checkpoints/256-virtual-input-cursor-capacity.md)
 verifies the exact cursor, prefix capacity, and downstream space bound
 for replaying a deterministic output without saving it.
