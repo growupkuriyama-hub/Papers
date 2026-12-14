@@ -1,0 +1,19 @@
+import KuriyamaMathlib.Paper09.MarkedPresentation
+import KuriyamaMathlib.Paper09.TotalKernelLength
+import KuriyamaMathlib.Families.SingletonKernels
+import KuriyamaMathlib.Families.FrameCFG
+
+/-! Independent axiom audit of modules already compiled in run 46222942360.
+New enumeration and presentation work must not block these checks. -/
+#print axioms KuriyamaMathlib.BracketedDoubling.Tree.locate_slot
+#print axioms KuriyamaMathlib.BracketedDoubling.fullLanguage_replace
+#print axioms KuriyamaMathlib.BracketedDoubling.fullLanguage_singleton_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.clean_singleton_deleted_closure
+#print axioms KuriyamaMathlib.BracketedDoubling.marked_singleton_deleted_closure
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_frame_presentation
+#print axioms KuriyamaMathlib.general_kernel_production_budget
+#print axioms KuriyamaMathlib.general_kernel_total_length
+#print axioms KuriyamaMathlib.deleted_kernel_total_length
+#print axioms KuriyamaMathlib.deleted_typed_kernel_total_length
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_initial_language
+#print axioms KuriyamaMathlib.BracketedDoubling.frameRules_singleton_frame

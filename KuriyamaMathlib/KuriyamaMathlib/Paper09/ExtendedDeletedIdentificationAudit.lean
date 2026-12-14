@@ -1,0 +1,8 @@
+import KuriyamaMathlib.Learning.ExtendedDeletedIdentification
+
+#print axioms KuriyamaMathlib.full_sample_factor_coverage
+#print axioms KuriyamaMathlib.queryRepresentative_of_global_min
+#print axioms KuriyamaMathlib.uses_mono
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_deleted_full_reset_coverage
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_deleted_stable_identifies
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_deleted_identifies

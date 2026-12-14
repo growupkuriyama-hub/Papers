@@ -1,0 +1,131 @@
+import KuriyamaMathlib.Families.WeakFCPPositiveTyped
+import KuriyamaMathlib.Families.WeakFCPPositiveNullableClaim
+import KuriyamaMathlib.Families.WeakFCPPositiveMirrorFrames
+import KuriyamaMathlib.Families.WeakFCPPositiveWeakFrames
+import KuriyamaMathlib.Families.WeakFCPPositiveQFFrames
+import KuriyamaMathlib.Families.WeakFCPPositiveBlockFrames
+import KuriyamaMathlib.Distribution.NonemptyRefinement
+import KuriyamaMathlib.Families.WeakFCPPositiveUFrame
+import KuriyamaMathlib.Families.WeakFCPPositivePercentFrames
+import KuriyamaMathlib.Families.WeakFCPPositiveExact
+import KuriyamaMathlib.Families.WeakFCPPositiveS23
+import KuriyamaMathlib.Families.WeakFCPPositiveS45
+import KuriyamaMathlib.Families.WeakFCPPositiveF
+import KuriyamaMathlib.Families.WeakFCPPositiveQ
+import KuriyamaMathlib.Families.WeakFCPPositiveU
+import KuriyamaMathlib.Families.WeakFCPPositiveBlocks
+import KuriyamaMathlib.Families.WeakFCPPositiveMirror
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positiveRules_finite
+#print axioms KuriyamaMathlib.WeakFCPWitness.positiveFrames_card
+#print axioms KuriyamaMathlib.WeakFCPWitness.positiveYield_initial
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_wrap_mem
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_mirror_generate
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S1_yield
+
+#print axioms KuriyamaMathlib.uniform_wrap_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_H_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_E_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_C_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_J_yield
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_T_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_left_base
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_right_base
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_complete
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.binary_first_crossing
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_Q_sound
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_Q_yield
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_F_complete
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_F_yield
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_complete
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_yield
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_surplus_prefix
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_hash_prefix
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_complete
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_complete
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_exact_yield
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_grammar_language
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.percent_suffix_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S45_closed
+#print axioms KuriyamaMathlib.WeakFCPWitness.T_frame_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_T_frame_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.U_frame_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_U_frame_identity
+#print axioms KuriyamaMathlib.strong_frame_nonemptyPart
+#print axioms KuriyamaMathlib.weak_frame_nonemptyPart
+#print axioms KuriyamaMathlib.frames_nonemptyPart_of_epsilon
+#print axioms KuriyamaMathlib.nonemptyPart_eq_of_not_nullable
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.cde_final_L23
+#print axioms KuriyamaMathlib.WeakFCPWitness.hash_protected_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.a_hash_cde_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.b_hash_cde_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_H_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_E_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_C_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_J_frame_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.cd_suffix_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.binary_de_suffix_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.firstGE_at_hash
+#print axioms KuriyamaMathlib.WeakFCPWitness.firstLE_at_hash
+#print axioms KuriyamaMathlib.WeakFCPWitness.Q_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.F_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_Q_frame_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_F_frame_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.opposite_binary_completion
+#print axioms KuriyamaMathlib.WeakFCPWitness.L2_counts_cd
+#print axioms KuriyamaMathlib.WeakFCPWitness.L3_diagonal_of_counts_cd
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_exemplars
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_exemplars
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_frame_mirror_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.J0_context_stable
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_J0_subset_closure
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_union_subset_closure
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_closure_upper
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_closure_upper
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.protected_hash_prefix
+#print axioms KuriyamaMathlib.WeakFCPWitness.protected_run_first_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.L23_probe_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.L5_probe_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_nonempty_frame_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_nonempty_frame_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.S2_frames_nonempty
+#print axioms KuriyamaMathlib.WeakFCPWitness.S3_frames_nonempty
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S2_closure_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S3_closure_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.same_binary_mirror_cut
+#print axioms KuriyamaMathlib.WeakFCPWitness.S1_frames_iff
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S1_exemplars
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_S1_closure_identity
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.coarseRefinement
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_nonempty_closure
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_coarse_category
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_coarse_typed
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_nonmonotone
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.strong_exemplars_closed
+#print axioms KuriyamaMathlib.WeakFCPWitness.positive_all_closure_identity
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_untyped
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_coarse_typed_of_ge_two
+#print axioms KuriyamaMathlib.WeakFCPWitness.weakFCP_nonmonotone_full

@@ -1,0 +1,5 @@
+import KuriyamaMathlib.Learning.PrimalRealRoot
+
+#print axioms KuriyamaMathlib.BracketedDoubling.deletion_bound_positive
+#print axioms KuriyamaMathlib.BracketedDoubling.primal_real_root_of_sharp
+#print axioms KuriyamaMathlib.BracketedDoubling.primal_convergence_real_root

@@ -1,0 +1,6 @@
+import KuriyamaMathlib.Learning.ExtendedFiniteConvergence
+
+#print axioms KuriyamaMathlib.finiteSample_eventually_constant
+#print axioms KuriyamaMathlib.extended_finite_run_stabilizes
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_deleted_run_stabilizes
+#print axioms KuriyamaMathlib.BracketedDoubling.extended_run_additional_long

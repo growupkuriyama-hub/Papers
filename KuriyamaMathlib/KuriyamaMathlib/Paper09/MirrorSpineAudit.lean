@@ -1,0 +1,6 @@
+import KuriyamaMathlib.Families.WeakFCPMirrorSpine
+
+#print axioms KuriyamaMathlib.rhs_weight_bound_of_restricted_invariant
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_rule_prefix_bound
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_spine_bounded
+#print axioms KuriyamaMathlib.WeakFCPWitness.mirror_word_left_pump

@@ -1,0 +1,8 @@
+import KuriyamaMathlib.Families.WeakFCPBoundedDiagonal
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.middleProjection_diag
+#print axioms KuriyamaMathlib.WeakFCPWitness.category_middle_ordered
+#print axioms KuriyamaMathlib.WeakFCPWitness.pump_piece_single_middle
+#print axioms KuriyamaMathlib.WeakFCPWitness.category_counts
+#print axioms KuriyamaMathlib.WeakFCPWitness.no_middle_pump
+#print axioms KuriyamaMathlib.WeakFCPWitness.category_diagonal_bound

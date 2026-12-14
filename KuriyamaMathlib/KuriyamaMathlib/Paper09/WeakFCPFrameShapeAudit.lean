@@ -1,0 +1,7 @@
+import KuriyamaMathlib.Families.WeakFCPFrameShape
+
+#print axioms KuriyamaMathlib.WeakFCPWitness.eraseHash_reverse_V0
+#print axioms KuriyamaMathlib.WeakFCPWitness.dollar_word_shape
+#print axioms KuriyamaMathlib.WeakFCPWitness.separator_split
+#print axioms KuriyamaMathlib.WeakFCPWitness.tail_drop_V0_prefix
+#print axioms KuriyamaMathlib.WeakFCPWitness.dollar_yield_frame_shape

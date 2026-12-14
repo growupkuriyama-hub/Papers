@@ -1,0 +1,16 @@
+import KuriyamaMathlib.Paper09.ExactPresentations
+import KuriyamaMathlib.Paper09.DualityClasses
+import KuriyamaMathlib.Paper09.MarkedNodeBound
+
+/-! Independent audit of the completed presentation and positive duality
+statements, before the new frame lower bound is checked. -/
+#print axioms KuriyamaMathlib.BracketedDoubling.frameGrammar_presentation
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_total_upper
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_semigroup_strong_one_kernel
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_kernel_length_attained
+#print axioms KuriyamaMathlib.BracketedDoubling.markedGrammar_untyped_kernel_spp
+#print axioms KuriyamaMathlib.observation_duality_classes
+#print axioms KuriyamaMathlib.ruleFiberConsistent_iff_syntactic
+#print axioms KuriyamaMathlib.allowed_yield
+#print axioms KuriyamaMathlib.allowedRules_finite
+#print axioms KuriyamaMathlib.BracketedDoubling.marked_node_context_bound
