@@ -1,4 +1,4 @@
-import P13.AppendixReesSliding
+import P13.Stage5ReesRatio
 import P13.AppendixIdealEntry
 import P11.PositiveTyping
 import P11.GuardedBlocks
@@ -71,7 +71,7 @@ theorem values_congr_of_coordinates {k : ℕ} {K : MinimalIdeal S}
     have hG := rawProduct_congr h
     have hEq : P13.AppendixRees.coordinates R (positiveValue s d) k hK u hU =
         P13.AppendixRees.coordinates R (positiveValue s d) k hK v hV := by
-      have hFormula w hw := P13.AppendixRees.coordinates_formula R (positiveValue s d) k hK
+      have hFormula w hw := P13.AppendixRees.Stage5.ratio_action_product R (positiveValue s d) k hK
         (positiveValue_append s d) hk i₀ j₀ w hw
       rw [hFormula u hU,hFormula v hV,hG,
         P13.AppendixRees.coordinates_congr R (positiveValue s d) k hK hP _ _,
