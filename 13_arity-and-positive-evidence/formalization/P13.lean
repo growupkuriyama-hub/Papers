@@ -300,3 +300,11 @@ import P13.NativeCappedCounts
 import P13.BooleanBlockAutomaton
 
 import P13.RegularTupleRefinement
+
+import P13.UnbranchedPathCover
+
+import P13.RestrictedTestDecision
+
+import P13.ObservationIdempotents
+
+import P13.NativeGrammarCharge
