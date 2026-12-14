@@ -42,16 +42,16 @@ theorem walk_selection_distinct {C n m b w width : ℕ} (L : OracleWalkLayout C)
   have hd : [L.current,L.guess,L.rangeScratch,L.fuel].Nodup := geom.distinct
   intro he; simp [he] at hd
 
-theorem walk_choose_call_sound_framed {C n m w b width : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
-    (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+theorem walk_choose_call_sound_framed_on {C n m w b width N : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
+    (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n) (x : Fin N→Bool)
     (g p : WalkV n m b) (f : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (bank : WalkBank L n m b w width (.choose g p f) ws)
     (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
-    (r : Result 4 L.control (n*(m*w))) (cost : ℕ)
-    (hCall : Call (oracleWalkDriver L) (raw geom.stateFits d) (origin+1+C*width) 1
+    (r : Result 4 L.control N) (cost : ℕ)
+    (hCall : Call (oracleWalkDriver L) x (origin+1+C*width) 1
       (oracleWalkAt L 1 origin t) r cost) :
     r=.reject ∨ ∃ a : WalkV n m b,
-      walkStepRel (width:=width) L origin (oracleWalkCode d (.choose g p f) a) r ∧
+      walkStepRelOn (w:=w) (width:=width) L origin (oracleWalkCode d (.choose g p f) a) r ∧
       (match r with
       | .regular _ cfg => ∃ t' zs, bankTape cfg=some t' ∧ Rows t' (origin+1) zs ∧
           zs.length=width ∧ WalkKeeps L ws zs
@@ -60,7 +60,7 @@ theorem walk_choose_call_sound_framed {C n m w b width : ℕ} (L : OracleWalkLay
   obtain ⟨hsg,hst,hgt⟩ := walk_selection_distinct L geom
   have hN := bank.fixed (L.vertexCount,vertexWidth n m b) (by simp [OracleWalkLayout.constants])
   have hRight : t (origin+1+C*ws.length)=marker := by rwa [bank.length]
-  have ha := selection_report_sound L.vertexCount L.guess L.rangeScratch (raw geom.stateFits d) origin
+  have ha := selection_report_sound L.vertexCount L.guess L.rangeScratch x origin
     t ws hst hsg hgt hl hw hRight hE hB
   rcases ha with ⟨u,hv,hFlag⟩ | ⟨a,u,zs,hv,hFlag,hRows,hLen,hValue,hFrame,hTape⟩
   · rw [hv,select_return_aligned,walk_resume_report L 1 _ 0 _ _ hFlag] at hR
@@ -75,10 +75,42 @@ theorem walk_choose_call_sound_framed {C n m w b width : ℕ} (L : OracleWalkLay
       intro j _ hSafe
       exact hFrame j (fun he => hSafe (by simp [OracleWalkLayout.mutables,he]))
         (fun he => hSafe (by simp [OracleWalkLayout.mutables,he]))
-    change oracleWalkState (w:=w) (width:=width) L origin (.move g p a' f) 2 (oracleWalkAt L 2 origin u)
+    change oracleWalkStateOn (N:=N) (w:=w) (width:=width) L origin (.move g p a' f) 2 (oracleWalkAt L 2 origin u)
     refine ⟨u,zs,rfl,rfl,hBank,(hTape _ (.inl le_rfl)).trans hl,hRows,?_⟩
     rw [←bank.length]
     exact (hTape _ (.inr (by omega))).trans hRight
+
+theorem walk_choose_call_sound_framed {C n m w b width : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
+    (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (g p : WalkV n m b) (f : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (bank : WalkBank L n m b w width (.choose g p f) ws)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
+    (r : Result 4 L.control (n*(m*w))) (cost : ℕ)
+    (hCall : Call (oracleWalkDriver L) (raw geom.stateFits d) (origin+1+C*width) 1
+      (oracleWalkAt L 1 origin t) r cost) :
+    r=.reject ∨ ∃ a : WalkV n m b,
+      walkStepRel (width:=width) L origin (oracleWalkCode d (.choose g p f) a) r ∧
+      (match r with
+      | .regular _ cfg => ∃ t' zs, bankTape cfg=some t' ∧ Rows t' (origin+1) zs ∧
+          zs.length=width ∧ WalkKeeps L ws zs
+      | _ => True) := by
+  rcases walk_choose_call_sound_framed_on L origin geom d (raw geom.stateFits d) g p f t ws bank hl hw hr r cost hCall with he | ⟨a,ha,hFrame⟩
+  · exact .inl he
+  · exact .inr ⟨a,ha,by cases r <;> exact hFrame⟩
+
+theorem walk_choose_call_sound_on {C n m w b width N : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
+    (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n) (x : Fin N→Bool)
+    (g p : WalkV n m b) (f : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (bank : WalkBank L n m b w width (.choose g p f) ws)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
+    (r : Result 4 L.control N) (cost : ℕ)
+    (hCall : Call (oracleWalkDriver L) x (origin+1+C*width) 1
+      (oracleWalkAt L 1 origin t) r cost) :
+    r=.reject ∨ ∃ a : WalkV n m b,
+      walkStepRelOn (w:=w) (width:=width) L origin (oracleWalkCode d (.choose g p f) a) r := by
+  rcases walk_choose_call_sound_framed_on L origin geom d x g p f t ws bank hl hw hr r cost hCall with h|⟨a,h,_⟩
+  · exact .inl h
+  · exact .inr ⟨a,h⟩
 
 theorem walk_choose_call_sound {C n m w b width : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
     (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
@@ -89,10 +121,31 @@ theorem walk_choose_call_sound {C n m w b width : ℕ} (L : OracleWalkLayout C) 
     (hCall : Call (oracleWalkDriver L) (raw geom.stateFits d) (origin+1+C*width) 1
       (oracleWalkAt L 1 origin t) r cost) :
     r=.reject ∨ ∃ a : WalkV n m b,
-      walkStepRel (width:=width) L origin (oracleWalkCode d (.choose g p f) a) r := by
-  rcases walk_choose_call_sound_framed L origin geom d g p f t ws bank hl hw hr r cost hCall with h|⟨a,h,_⟩
-  · exact .inl h
-  · exact .inr ⟨a,h⟩
+      walkStepRel (width:=width) L origin (oracleWalkCode d (.choose g p f) a) r :=
+  walk_choose_call_sound_on L origin geom d (raw geom.stateFits d) g p f t ws bank hl hw hr r cost hCall
+
+theorem walk_choose_call_complete_on {C n m w b width N : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
+    (geom : OracleWalkGeometry L n m b w width) (x : Fin N→Bool)
+    (g p a : WalkV n m b) (f : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (bank : WalkBank L n m b w width (.choose g p f) ws)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    ∃ u cost, Call (oracleWalkDriver L) x (origin+1+C*width) 1
+        (oracleWalkAt L 1 origin t) (.regular 2 (oracleWalkAt L 2 origin u)) cost ∧
+      cost≤walkSiteDebit (w:=w) L width (.choose g p f) ∧
+      oracleWalkStateOn (N:=N) (w:=w) (width:=width) L origin (.move g p a f) 2 (oracleWalkAt L 2 origin u) := by
+  obtain ⟨hsg,hst,hgt⟩ := walk_selection_distinct L geom
+  have hN := bank.fixed (L.vertexCount,vertexWidth n m b) (by simp [OracleWalkLayout.constants])
+  have hRight : t (origin+1+C*ws.length)=marker := by rwa [bank.length]
+  let a' : Fin (value (column L.vertexCount ws)) := a.cast hN.symm
+  obtain ⟨u,zs,hRep,hRows,hLen,hValue,hFrame,hTape⟩ :=
+    selection_report_complete L.vertexCount L.guess L.rangeScratch x origin t ws
+      hst hsg hgt hl hw hRight (by rw [bank.length]) a'
+  have hBank := walk_choose_preserve L geom g p a f ws zs bank hLen hValue hFrame
+  rw [bank.length] at hRep
+  obtain ⟨cost,hCost,hCall⟩ := report_makes_call L 1 x _ origin t 1 _ u _ hRep
+  refine ⟨u,cost,hCall,hCost,⟨u,zs,rfl,rfl,hBank,(hTape _ (.inl le_rfl)).trans hl,hRows,?_⟩⟩
+  rw [←bank.length]
+  exact (hTape _ (.inr (by omega))).trans hRight
 
 theorem walk_choose_call_complete {C n m w b width : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
     (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
@@ -102,19 +155,7 @@ theorem walk_choose_call_complete {C n m w b width : ℕ} (L : OracleWalkLayout 
     ∃ u cost, Call (oracleWalkDriver L) (raw geom.stateFits d) (origin+1+C*width) 1
         (oracleWalkAt L 1 origin t) (.regular 2 (oracleWalkAt L 2 origin u)) cost ∧
       cost≤walkSiteDebit (w:=w) L width (.choose g p f) ∧
-      oracleWalkState (w:=w) (width:=width) L origin (.move g p a f) 2 (oracleWalkAt L 2 origin u) := by
-  obtain ⟨hsg,hst,hgt⟩ := walk_selection_distinct L geom
-  have hN := bank.fixed (L.vertexCount,vertexWidth n m b) (by simp [OracleWalkLayout.constants])
-  have hRight : t (origin+1+C*ws.length)=marker := by rwa [bank.length]
-  let a' : Fin (value (column L.vertexCount ws)) := a.cast hN.symm
-  obtain ⟨u,zs,hRep,hRows,hLen,hValue,hFrame,hTape⟩ :=
-    selection_report_complete L.vertexCount L.guess L.rangeScratch (raw geom.stateFits d) origin t ws
-      hst hsg hgt hl hw hRight (by rw [bank.length]) a'
-  have hBank := walk_choose_preserve L geom g p a f ws zs bank hLen hValue hFrame
-  rw [bank.length] at hRep
-  obtain ⟨cost,hCost,hCall⟩ := report_makes_call L 1 (raw geom.stateFits d) _ origin t 1 _ u _ hRep
-  refine ⟨u,cost,hCall,hCost,⟨u,zs,rfl,rfl,hBank,(hTape _ (.inl le_rfl)).trans hl,hRows,?_⟩⟩
-  rw [←bank.length]
-  exact (hTape _ (.inr (by omega))).trans hRight
+      oracleWalkState (w:=w) (width:=width) L origin (.move g p a f) 2 (oracleWalkAt L 2 origin u) :=
+  walk_choose_call_complete_on L origin geom (raw geom.stateFits d) g p a f t ws bank hl hw hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

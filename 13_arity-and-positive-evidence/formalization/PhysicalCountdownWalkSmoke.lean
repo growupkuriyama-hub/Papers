@@ -48,14 +48,15 @@ private def fixture (p f g q : ℕ) : Symbol :=
   else if q<187 then payload ((cell p f g ((q-1)%62)).testBit ((q-1)/62))
   else blank
 
-private def flatten {q : ℕ} (p : UnboundedState q 1) : UnboundedState q 1 :=
+private def flatten {q N : ℕ} (p : UnboundedState q N) : UnboundedState q N :=
   match p with
   | some (some (pc,i,j,t)) =>
     let a := (List.range 376).toArray.map t
     some (some (pc,i,j,fun k => a[k]?.getD false))
   | _ => p
 
-private def run (p : UnboundedState (controlSize (4*L.control)) 1) (fuel : ℕ) : Option Bool :=
+private def run {N : ℕ} (x : Fin N→Bool)
+    (p : UnboundedState (controlSize (4*L.control)) N) (fuel : ℕ) : Option Bool :=
   match p,fuel with
   | none,_ => some true
   | some none,_ => some false
@@ -63,19 +64,33 @@ private def run (p : UnboundedState (controlSize (4*L.control)) 1) (fuel : ℕ) 
   | some (some (_,_,j,_)),k+1 =>
     if j>375 then none
     else
-      let z := unboundedStep (compile prog) input p 0
-      run (if k%128=0 then flatten z else z) k
+      let z := unboundedStep (compile prog) x p 0
+      run x (if k%128=0 then flatten z else z) k
 
 private def verdict (p f g : ℕ) : Option Bool :=
   let t := fixture p f g
   let s := encode (alignedAt prog.initial (n:=1) 0 1 t)
-  run s 10000
+  run input s 10000
 
 #guard verdict 2 0 2 == some true
 #guard verdict 2 0 0 == some false
 private def edgeBit := P11.FixedTyping.LabelledGraph.Stream.Config.ordinalEdge (b:=0) (fun (_ : Fin 1) (_ : Fin 1) => 0)
 #guard (adjacencyStep edgeBit ⟨4,by decide⟩ ⟨0,by decide⟩).val == 0
 #guard (adjacencyStep edgeBit ⟨2,by decide⟩ ⟨0,by decide⟩).val == 2
+-- The payload is a single zero; a zero delimiter and a one now follow it.
+private def prefixInput : Fin 3→Bool := fun i => decide (i.val=2)
+
+private def prefixVerdict (p f g : ℕ) : Option Bool :=
+  let t := fixture p f g
+  let s := encode (alignedAt prog.initial (n:=3) 0 1 t)
+  run prefixInput s 100000
+
+#guard prefixVerdict 2 0 2 == some true
+#guard prefixVerdict 2 0 0 == some false
+
+#check @compiled_oracle_countdown_walk_on
+#check @compiled_returning_walk_framed_on
+
 #check @compiled_oracle_countdown_walk
 
 private def runReturn (t : ℕ→Symbol) (p : Config (4*L.control+1) 1) (fuel : ℕ) :
