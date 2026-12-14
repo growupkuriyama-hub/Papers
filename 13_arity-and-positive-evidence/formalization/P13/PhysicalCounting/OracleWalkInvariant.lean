@@ -87,12 +87,16 @@ structure WalkBank {C v : ℕ} (L : OracleWalkLayout C) (n m b w width : ℕ)
   fuel : value (column L.fuel ws)=s.fuel
   extra : s.extra L ws
 
-def oracleWalkState {C n m w b width : ℕ} (L : OracleWalkLayout C) (origin : ℕ) :
-    WalkSite (Fin (vertexWidth n m b))→Fin 4→Config L.control (n*(m*w))→Prop :=
+def oracleWalkStateOn {C n m w b width N : ℕ} (L : OracleWalkLayout C) (origin : ℕ) :
+    WalkSite (Fin (vertexWidth n m b))→Fin 4→Config L.control N→Prop :=
   fun s p cfg => ∃ (t : ℕ→Symbol) (ws : List (Row C)),
     p=s.site ∧ cfg=oracleWalkAt L p origin t ∧
     WalkBank L n m b w width s ws ∧ t origin=marker ∧
     Rows t (origin+1) ws ∧ t (origin+1+C*width)=marker
+
+abbrev oracleWalkState {C n m w b width : ℕ} (L : OracleWalkLayout C) (origin : ℕ) :
+    WalkSite (Fin (vertexWidth n m b))→Fin 4→Config L.control (n*(m*w))→Prop :=
+  oracleWalkStateOn (w:=w) (width:=width) L origin
 
 theorem seed_ready_old {C n m b w width : ℕ} {L : OracleWalkLayout C}
     (geom : OracleWalkGeometry L n m b w width) (ws : List (Row C))

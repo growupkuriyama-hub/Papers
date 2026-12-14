@@ -1,6 +1,9 @@
 # Paper 13 Lean formalization
 
-The target is the [current manuscript at `606e14b5`](https://github.com/growupkuriyama-hub/Papers/tree/606e14b5/13_arity-and-positive-evidence).
+The target is the [current manuscript at `777d73eb`](https://github.com/growupkuriyama-hub/Papers/tree/777d73eb/13_arity-and-positive-evidence).
+The abstract amendment (`2f621d07`) and the size-notation revision
+(`777d73eb`) follow the Stage-4 proof target `606e14b5`. See the
+coverage note for the size convention; Proposition 9.2 is unchanged.
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
@@ -131,8 +134,13 @@ verifies the actual callable one-letter comparison and full alphabet
 scan on the prefix, retaining the original cost bound and head returns.
 [Checkpoint 143](checkpoints/143-physical-prefix-edge-and-rewind.md)
 verifies the entire local binary edge query on that actual input and
-joins the blank-start initializer to a physical rewind. The complete
-counting loop on the footer tape is not yet connected.
+joins the blank-start initializer to a physical rewind.
+[Checkpoint 144](checkpoints/144-prefix-countdown-tick.md) checks one
+physical countdown tick on that same input.
+[Checkpoint 145](checkpoints/145-prefix-returning-walk.md) verifies the
+whole bounded returning walk on the prefix, including the preserved
+caller columns and the survey-call contract. The outer survey and
+counting loop on the footer tape are not yet connected.
 
 
 ## Build and audit

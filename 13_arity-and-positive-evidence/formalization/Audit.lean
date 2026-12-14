@@ -2028,3 +2028,20 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_walk_selected_move
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_seeded_walk_move
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_countdown_tick
+
+-- Checkpoint 145: refinement and reentrant return on the same physical prefix tape.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.oracleWalkStateOn
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_count_report_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_finish_report_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_tick_report_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_choose_call_sound_framed_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_choose_call_complete_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.oracleWalkRefinementOn
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_oracle_countdown_walk_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_call_preserves_columns_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_sound_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_complete_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_preserves_columns_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_returning_walk_framed_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_walk_block_sound_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_walk_block_report_on
