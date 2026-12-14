@@ -496,3 +496,7 @@ import P13.ForestHeightBridge
 import P13.EffectiveLabelImage
 
 import P13.PhysicalSourceRead
+
+import P13.PhysicalTableAddress
+
+import P13.TransitionEdgeReads

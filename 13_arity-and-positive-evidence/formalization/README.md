@@ -30,10 +30,11 @@ The automaton diagnostic now has explicit indexed membership and
 positive-hardness constructions with logarithmic register bounds. The
 forest cutoff is bridged to the cited height theorem, and nested positional
 covers are checked. The regular-label compiler computes the exact
-positive transition image. An original-input symbol can also be
-read by a concrete binary tape routine with a prepared address; the
-outer physical controller remains open. See
-[checkpoint 97](checkpoints/97-effective-labels-and-source-seek.md).
+positive transition image. An original-input symbol can also be read by a concrete binary tape
+routine. For explicit transition tables, the physical reader computes
+both address products and preserves the other registers. The outer
+physical controller remains open. See
+[checkpoint 98](checkpoints/98-bounded-table-bit-queries.md).
 
 
 ## Build and audit
