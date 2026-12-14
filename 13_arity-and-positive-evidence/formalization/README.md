@@ -34,15 +34,20 @@ records the complete 219-file regression inventory and the 2,468-check
 axiom audit of the proof package through checkpoint 242.
 [Checkpoints 244–246](checkpoints/246-implicit-header-and-input-observation.md)
 add physical powers, clock/state guards and unpacking, protected header
-arithmetic, and an exact lookup of the original input symbol. The full
-implicit-edge reader and independent standard complexity closure remain open.
+arithmetic, and an exact lookup of the original input symbol. These
+were intermediate results leading to the completed implicit compiler below.
 [Checkpoint 247](checkpoints/247-blank-implicit-graph-preparation.md)
 completes the actual blank-start allocation, radix and header computation
 for an arbitrary fixed source program, without an encoded graph input.
 [Checkpoints 248–249](checkpoints/249-wide-source-step-and-repacking.md)
 verify terminal rejection, protected state and bit operations, a chosen
 physical update with both overrun branches, and exact successor encoding.
-The fixed-choice local graph query must still be assembled.
+[Checkpoint 254](checkpoints/254-complete-physical-graph-record.md) closes
+the actual implicit record query. [Checkpoint 255](checkpoints/255-blank-implicit-graph-nonacceptance-compiler.md)
+links the complete DFA payload and footer to the blank-start writer on
+the original input. The physical nonacceptance compiler is verified;
+only the virtual-input composition and preimage simulations still
+stand between Proposition 9.2 and its independent standard closure.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.

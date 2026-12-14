@@ -12,7 +12,7 @@ open TwoTrack TwoTrack.Wide
 open TwoTrack.Counter (marker value)
 open DiagnosticColumns
 
-abbrev implicitStateCount : Fin 128 := 126
+abbrev implicitStateCount : Fin 128 := 80
 abbrev implicitSourceState : Fin 128 := fjReadIndex
 abbrev implicitTargetState : Fin 128 := fjReadPosition
 abbrev implicitNextLayer : Fin 128 := fjReadOne

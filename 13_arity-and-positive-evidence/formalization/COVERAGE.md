@@ -149,24 +149,19 @@ remaining standard complexity premises.
    transition/flag payload, unary footer and blank initialization. The
    resulting canonical explicit-graph-to-DFA writer runs on binary
    tape with an all-prefix logarithmic space bound, unique successful
-   output and a polynomial witness. Compiling implicit configuration
-   graph input and proving standard completeness and logspace
-   composition independently remain open. Checkpoint 241 factors out
-   the exact protected record query and checks the prepared payload
-   and footer with any implementation of that contract, narrowing the
-   implicit-graph work to the reader and source preparation. Checkpoint 242
-   gives the exact numeric record and raw-codec nonacceptance specification
-   for that reader. Checkpoints 244–246 connect its power, clock guards,
-   active-configuration fields, prepared header and one original-input
-   lookup to actual tape execution. Checkpoint 247 completes blank-start
-   allocation and the exact graph writer bank. The non-idle instruction
-   check and whole output-loop integration are still open. Checkpoints
-   248–249 verify its individual physical instructions and successor
-   re-encoding, and isolate a smaller standard closure route via preimages.
-   Membership is
-   verified directly and does not need a complement-closure premise.
-   The actual fixed recognizer and transducer, together with a reusable
-   global bound for exact deterministic output, are checked in that checkpoint.
+   output and a polynomial witness. Checkpoints 241–254 replace the
+   literal graph by the exact physical query from the original input
+   and the source machine's packed state and local instructions.
+   Checkpoint 255 connects blank preparation, the guarded physical
+   query, both complete payload loops and the footer, preserving the
+   configuration metadata at every ordinal. The theorem
+   `nonacceptance_to_dfa_emptiness` is a total deterministic standard
+   logspace transduction for the complement of every fixed logspace
+   recognizer, with no encoded intermediate graph. The new closure
+   theorem `proposition_9_2_of_virtual_input` has only two explicit
+   standard-model premises: composition of deterministic
+   transductions and preservation of logspace recognition under
+   their preimages. Membership remains directly verified.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 

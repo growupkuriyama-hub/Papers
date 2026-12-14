@@ -2721,3 +2721,11 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.active_record_compare_first
 #print axioms P13.Diagnostics.ReachabilityDFA.LocalCallerFrame.trans
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_physical_graph_query_first
+#print axioms P13.Diagnostics.ReachabilityDFA.physical_graph_query_with_metadata
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_selected_bit_with_metadata
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_payload_bit_first
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_payload_stream
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_prepared_graph_writer_first
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_blank_writer_first
+#print axioms P13.Diagnostics.ReachabilityDFA.nonacceptance_to_dfa_emptiness
+#print axioms P13.Diagnostics.ReachabilityDFA.proposition_9_2_of_virtual_input
