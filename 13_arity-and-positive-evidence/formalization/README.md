@@ -119,9 +119,10 @@ input-dependent width, at a temporary fenced exit. [Checkpoint 137](checkpoints/
 restores a clean aligned bank from the blank start and specifies
 the validated dimension footer, leaving payload addresses unchanged.
 [Checkpoint 138](checkpoints/138-physical-blank-start-footer-read.md)
-joins the blank workspace to three actual dimension scans. Shape
-validation, remaining register initialization, and the payload
-reader handoff are still separate obligations.
+joins the blank workspace to three actual dimension scans. [Checkpoint 139](checkpoints/139-physical-table-length-arithmetic.md)
+connects actual multiplication and comparison to the blank-start reader,
+checking the payload-length identity. Other validity checks, remaining
+register initialization and the payload reader handoff are still open.
 
 
 ## Build and audit

@@ -1966,3 +1966,15 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_keeps_bit
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.read_footer_fields
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_footer_fields_first
+
+-- Checkpoint 139: physical table-length arithmetic and blank-start shape check.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.aligned_product_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.copy_aligned_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.staged_product_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_products_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.exact_sum_value
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.sum_plan_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.counter_value_unique
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.shape_check_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_arithmetic_fits
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_shape_first
