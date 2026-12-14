@@ -462,3 +462,9 @@ import P13.AppendixContextEvidence
 import P13.AppendixLGSample
 
 import P13.IntervalMergeNumbering
+
+import P13.IntervalMergeNormalForm
+
+import P13.MeteredDependentEnumeration
+
+import P13.MeteredQuerySpelling
