@@ -123,8 +123,11 @@ Numbered examples are tracked separately from theorem counts.
    space, and a polynomial output witness. In Stage 5 the hardness
    proof directly reduces DFA emptiness (not nonemptiness followed by
    a polarity change); the physical reduction has this polarity.
-   The classical completeness of DFA emptiness and the cited
-   closure theorem \(\mathsf{NL}=\mathsf{coNL}\) are not reproved here.
+   The first-stage graph-to-DFA prepared physical output bit and
+   exact canonical format are checked in checkpoint 232. Its complete
+   streaming loop and blank-start writer remain open. The classical
+   completeness of DFA emptiness and the cited closure theorem
+   \(\mathsf{NL}=\mathsf{coNL}\) are not reproved here.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 
@@ -136,5 +139,6 @@ Numbered examples are tracked separately from theorem counts.
 4. Corollary 8.1's Stage-5 shared excess calculation, actual one-sided
    implementation, chart and preparation debit, and size of every
    finite weight are verified in checkpoints 222–223. The
-   revised local-period proof is checked in checkpoint 224. Other
-   newly rewritten proof routes are tracked separately.
+   revised local-period, exchange, diagonal batch and appendix
+   proofs are checked and connected to their downstream uses in
+   checkpoints 224–231; statement-specific details are in the table.

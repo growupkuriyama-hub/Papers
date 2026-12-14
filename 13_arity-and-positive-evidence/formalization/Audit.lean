@@ -2613,3 +2613,8 @@ import P13
 #print axioms P13.AppendixSliding.four_local_group_criteria
 #print axioms P13.OneHole.local_power_in_slot
 #print axioms P13.OneHole.shortest_slot_bound
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_dimension_first
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_dfa_encoding_exact
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_selected_cell_first
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_decode_first
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_payload_bit_first

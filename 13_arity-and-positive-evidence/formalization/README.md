@@ -5,6 +5,14 @@ The bilingual Stage-5 revision retains the numbered results and
 changes some proofs and the rule-thickness algorithm. See
 [checkpoint 221](checkpoints/221-stage5-telescoping-rule-cost.md)
 for the exact scope and the new verified distance formula.
+The shared executable comparison and its metering are checked in
+[checkpoint 223](checkpoints/223-stage5-shared-excesses-and-budget.md).
+The revised exchange, ordered batch, nested-window, and appendix proofs
+are connected to the downstream evidence results in checkpoints 228–231.
+[Checkpoint 232](checkpoints/232-prepared-graph-dfa-bit.md) checks the
+prepared physical graph-to-DFA output bit; it is not yet a full first-stage
+writer or a reproof of the cited complexity theorems.
+
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
