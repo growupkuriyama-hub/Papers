@@ -1527,3 +1527,15 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compile_named_exit
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_bit_math_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_bit_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.input_block_numeric
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.block_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.block_preserves_zero
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.input_block_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.transition_cell_block
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.transition_cell_physical_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_cell_lookup_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.indexed_cell_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.copy_plan_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.runCopies_column
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.repeat_cell_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_pair_step_first
