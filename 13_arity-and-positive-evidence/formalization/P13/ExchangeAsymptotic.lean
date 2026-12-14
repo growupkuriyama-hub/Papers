@@ -24,6 +24,24 @@ theorem exchange_uniform_envelope (n r N U V : ℕ)
         (Nat.mul_le_mul_left _ (by omega))
     _ = (r+225*r.choose 3)*(1+N*W^2) := by ring
 
+/-- The corrected manuscript's envelope, with an explicit coefficient
+and no restriction on either allowance. Its grammar has a start symbol. -/
+theorem exchange_corrected_envelope (n r N U V : ℕ) (hN : 0<N)
+    (h : n≤r+9*r.choose 3*N*(5*U+V+1)^2) :
+    n≤(r+225*r.choose 3)*N*(U+V+1)^2 := by
+  let W := U+V+1
+  have hW : 5*U+V+1≤5*W := by dsimp [W]; omega
+  have hSq : (5*U+V+1)^2≤(5*W)^2 := Nat.pow_le_pow_left hW _
+  have hScale : 0<N*W^2 := Nat.mul_pos hN (Nat.pow_pos (by dsimp [W]; omega))
+  calc
+    n ≤ r+9*r.choose 3*N*(5*U+V+1)^2 := h
+    _ ≤ r+9*r.choose 3*N*(5*W)^2 :=
+      Nat.add_le_add_left (Nat.mul_le_mul_left _ hSq) _
+    _ = r+225*r.choose 3*(N*W^2) := by ring
+    _ ≤ r*(N*W^2)+225*r.choose 3*(N*W^2) :=
+      Nat.add_le_add_right (Nat.le_mul_of_pos_right _ hScale) _
+    _ = (r+225*r.choose 3)*N*W^2 := by ring
+
 theorem exchange_positive_envelope (n r N U V : ℕ) (hN : 0<N) (hUV : 0<U+V)
     (h : n≤r+9*r.choose 3*N*(5*U+V+1)^2) :
     n≤(r+324*r.choose 3)*N*(U+V)^2 := by

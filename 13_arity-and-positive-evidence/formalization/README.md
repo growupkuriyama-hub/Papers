@@ -1,6 +1,8 @@
 # Paper 13 Lean formalization
 
-The target is the [provisional final manuscript at `eba36a2d`](https://github.com/growupkuriyama-hub/Papers/tree/eba36a2d71f91c1d87789194d2d67562c5e8165f/13_arity-and-positive-evidence).
+The target is the [current manuscript at `0649b246`](https://github.com/growupkuriyama-hub/Papers/tree/0649b2461faf76a8b07223b7508ae507ec160596/13_arity-and-positive-evidence).
+Earlier checkpoints used the provisional source at `eba36a2d`; the
+automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
 [COVERAGE.md](COVERAGE.md) for current theorem numbers, verified
 components, and exact statements still open.
@@ -79,8 +81,10 @@ successful witness by three local calls per move and two final tests.
 [Checkpoint 119](checkpoints/119-returning-walk.md) exposes a callable
 return instead of a global accept, keeps the actual final bank and head
 positions available to a caller, and gives a charged binary return trace.
-The caller-register frame, survey and round loops, and blank
-initialization remain open.
+[Checkpoint 120](checkpoints/120-survey-blocks.md) composes the
+caller-register frame over any successful returning walk, packages
+it as a survey block, and verifies exact survey counter arithmetic.
+The survey and round loops and blank initialization remain open.
 
 
 ## Build and audit

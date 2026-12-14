@@ -109,6 +109,23 @@ theorem transient_iff_merge_in_image [Fintype Q] [Finite S] (T : ReadingAction S
       exact hNe (Finset.injOn_of_card_image_eq hEq hp hq hY)
     exact (not_lt_of_ge hCard) hStrict
 
+/-- The minimum-image lemma stated separately in the revised Paper 13,
+for an arbitrary faithful action on a finite set. -/
+theorem minimal_ideal_iff_minimum_image [Fintype Q] [Finite S]
+    (T : ReadingAction S Q) (K : MinimalIdeal S) (x : S) :
+    x∈K.carrier ↔ ∀ y : S,
+      (imagePoints T (x : WithOne S)).card≤(imagePoints T (y : WithOne S)).card := by
+  constructor
+  · exact fun hx => ideal_image_le T K hx
+  · intro h
+    by_contra hOutside
+    obtain ⟨p,q,hp,hq,hNe,y,hEq⟩ := (transient_iff_merge_in_image T K x).mp hOutside
+    have hImage := h (x*y)
+    classical
+    rw [WithOne.coe_mul,imagePoints_mul] at hImage
+    exact hNe (Finset.injOn_of_card_image_eq
+      (le_antisymm Finset.card_image_le hImage) hp hq hEq)
+
 def StaysMergeable (step : Q→A→Q) (p : Q×Q) (w : List A) : Prop :=
   ∀ a b, w=a++b → Mergeable step (read (pairStep step) p a)
 
