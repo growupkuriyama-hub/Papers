@@ -2484,3 +2484,9 @@ import P13
 
 -- Checkpoint 209: retained source bank and the real writer callback.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_source_validated_header_call
+
+-- Checkpoint 210: physical negative writer from the prepared numeric verdicts.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fallback_verdict_bad_trace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_width_writes_fallback
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_range_writes_fallback
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_cell_writes_fallback
