@@ -232,7 +232,9 @@ physically prepares the output dimensions, width and reset guards.
 selects, queries and packs the exact output cell by physical runs.
 [Checkpoint 187](checkpoints/187-physical-complete-payload-bit.md)
 runs the complete physical one-bit payload subroutine on an initialized bank.
-The full payload-generating loop and blank-start connection remain open.
+[Checkpoint 188](checkpoints/188-physical-payload-loop.md)
+streams the complete prepared matrix payload with real physical restarts.
+The footer and blank-start connection remain open.
 
 
 ## Build and audit
