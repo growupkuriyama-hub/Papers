@@ -48,7 +48,7 @@ hypotheses, conclusion and measures, with a named audit entry.
 | 5.3 | `lem:powers`: Distinct powers | Complete | `distinct_powers_of_le_period` checks any two indices in (1,\ldots,R), with `period` the least positive distributional return or infinity. It uses only one-hole substitution at the equal idempotent type. |
 | 5.4 | `lem:exchange`: Exchange | Complete | `exchange_bound` combines actual displayed intervals, an injective map from outer-pair fibres to middle sites, and guarded crossing. Exactly the three paper hypotheses and numerical coefficient; integer coordinates can be shifted without changing any spacing (`shift_integer_sites`, `sites_span`). |
 | 5.5 | `lem:sites`: Sites | Complete | `sites_with_literal_replay` gives the selected labelled and disjoint aligned sites with extra copies, the exact product count implying the displayed lower bound, and the actual simultaneous word with the same padded replacement on every chosen site. |
-| 5.6 | `lem:period`: Local period | Complete | `local_period_cutoff` proves the manuscript cutoff for an arbitrary subtree in a successful parse. It attains the window minima and level maxima, proves strict descent with the actual guarded changes and exchange, and gives an explicit bound of the stated order with the actual number of image sizes. |
+| 5.6 | `lem:period`: Local period | Complete | `local_period_cutoff` proves the manuscript cutoff for an arbitrary subtree in a successful parse. It attains the window minima and level maxima, proves strict descent with the actual guarded changes and exchange, and gives an explicit bound of the stated order with the actual number of image sizes. Stage-5 nested-window route: `single_nested_step` selects one actual inner window, and `local_period_nested_cutoff` verifies the same explicit threshold without a universal small-window hypothesis. |
 | 5.7 | `lem:width`: Width inside the ideal | Complete, including the exact numerical cutoff | `safe_width_bound` verifies the primary ordered-Ramsey implication and actual strict shortening. `safe_width_printed_cutoff` also verifies the stated number `(2*|T|!)^(3*|T|²)` for every finite type semigroup, independently of the cited general height theorem. The proof uses a compact forest of height five per positive pair and a corner-specific exponent, with the factor-three group forest for the small group case. |
 | 5.8 | `lem:decomp`: One decomposition | Complete | `slot_decomposition` gives a uniformly bounded list of fixed jointly idempotent powers and length-bounded fringes in the unchanged original slot. `replace_slot_power` gives the positive residue, preserving both distribution and test. `shortest_slot_bound` also proves the polynomial bound for a single shortest slot with the actual count of image ranks. |
 | 6.1 | `lem:source`: Untyped source substitutions | Complete | `P13.Lower.SourceParser.source_substitution` checks the actual five-letter family with arbitrary empty/positive cuts, identical distributions, and the length-three bound for both distinct factors. |
@@ -135,6 +135,6 @@ Numbered examples are tracked separately from theorem counts.
 
 4. Corollary 8.1's Stage-5 shared excess calculation, actual one-sided
    implementation, chart and preparation debit, and size of every
-   finite weight are verified in checkpoints 222–223. The revised
-   local-period proof and other newly rewritten proof routes are
-   tracked separately from the previously verified statements.
+   finite weight are verified in checkpoints 222–223. The
+   revised local-period proof is checked in checkpoint 224. Other
+   newly rewritten proof routes are tracked separately.
