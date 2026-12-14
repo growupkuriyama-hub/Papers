@@ -220,6 +220,8 @@ physically packs each selected output-cell code.
 proves the exact generic first-exit writer iteration contract.
 [Checkpoint 181](checkpoints/181-physical-payload-index.md)
 decodes the row, label and bit of each payload address on tape.
+[Checkpoint 182](checkpoints/182-physical-source-job-fields.md)
+reads the source-state and source-letter/layer fields by tape operations.
 Runtime dispatch and the full payload-generating loop are still open.
 
 

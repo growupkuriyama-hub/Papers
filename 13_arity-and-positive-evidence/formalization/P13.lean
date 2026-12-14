@@ -656,3 +656,4 @@ import P13.PhysicalFooterWriter
 import P13.PhysicalCounting.FleischerJackPackCell
 import P13.PhysicalWriterLoop
 import P13.PhysicalCounting.FleischerJackPayloadIndex
+import P13.PhysicalCounting.FleischerJackJobFields
