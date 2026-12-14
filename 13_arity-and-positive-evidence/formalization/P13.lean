@@ -716,3 +716,6 @@ import P13.CFLPumping
 import P13.PhysicalCounting.ReachabilityDFA
 import P13.PhysicalCounting.ReachabilityGraphRead
 import P13.Stage5RuleDistances
+import P13.Stage5UnmarkedMinima
+import P13.Stage5DependencyChart
+import P13.Stage5BatchThickness

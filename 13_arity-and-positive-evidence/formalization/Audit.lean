@@ -2566,3 +2566,15 @@ import P13
 #print axioms P13.MCFG.Stage5.marked_path_realize
 #print axioms P13.MCFG.Stage5.marked_minimum_iff_path
 #print axioms P13.MCFG.Stage5.marked_bit_iff_weighted_path
+#print axioms P13.MCFG.Stage5.plain_lift
+#print axioms P13.MCFG.Stage5.plain_restore
+#print axioms P13.MCFG.Stage5.unmarked_minima_exact
+#print axioms P13.MCFG.Stage5.dependencyTable_exact
+#print axioms P13.MCFG.Stage5.lift_dependency_path
+#print axioms P13.MCFG.Stage5.restore_dependency_path
+#print axioms P13.MCFG.Stage5.dependency_distances_iff
+#print axioms P13.MCFG.Stage5.batchCost_iff
+#print axioms P13.MCFG.Stage5.batch_thickness_iff
+#print axioms P13.MCFG.Stage5.batch_thickness_eq_marked
+#print axioms P13.Comparison.stage5_inclusion_agrees
+#print axioms P13.Comparison.stage5_inclusion_correct
