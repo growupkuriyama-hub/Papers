@@ -23,9 +23,10 @@ the Boolean decision (Theorem 8.2), and all numbered appendix results
 are checked. The executable native membership query now has a
 polynomial work bound at fixed fan-out and rank with an explicit
 numbered rule roster. The fixed-cap ordinary and reduced operators also have verified
-construction and membership budgets from raw data. The remaining
-inclusion and standard-machine diagnostic links are tracked in
-[COVERAGE.md](COVERAGE.md). See [checkpoint 94](checkpoints/94-fixed-cap-operators.md).
+construction and membership budgets from raw data. The complete one-sided comparison and first-repeat prefix update
+are also metered. The remaining standard-machine diagnostic link and
+the printed empty-target caveat are tracked in [COVERAGE.md](COVERAGE.md).
+See [checkpoint 95](checkpoints/95-computed-inclusion-and-prefix.md).
 
 
 ## Build and audit
