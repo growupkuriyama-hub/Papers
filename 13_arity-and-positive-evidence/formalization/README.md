@@ -314,6 +314,9 @@ transition through the actual initialized transition sweep to the fixed negative
 [Checkpoint 214](checkpoints/214-serial-physical-source-domain-router.md) serializes
 length, start and alphabet into a single physical writer that also emits the canonical target.
 
+[Checkpoint 215](checkpoints/215-one-physical-writer-for-all-parsed-sources.md) adds
+exact width and the transition scan to the same fixed physical writer, covering every parsed source.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
