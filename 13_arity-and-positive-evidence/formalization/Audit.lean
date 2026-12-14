@@ -2666,3 +2666,11 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.singleton_graph_query_contract
 #print axioms P13.Diagnostics.ReachabilityDFA.attach_graph_footer
 #print axioms P13.Diagnostics.ReachabilityDFA.query_prepared_graph_writer_contract
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_layer_nat
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_state_nat
+#print axioms P13.Diagnostics.ReachabilityDFA.dag_transition_single_observation
+#print axioms P13.Diagnostics.ReachabilityDFA.dag_last_rank
+#print axioms P13.Diagnostics.ReachabilityDFA.dag_final_direct_test
+#print axioms P13.Diagnostics.ReachabilityDFA.raw_standard_dfa_emptiness
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_header_fit
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_logarithmic_bank
