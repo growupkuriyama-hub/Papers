@@ -47,7 +47,9 @@ repacker. [Checkpoint 108](checkpoints/108-physical-observed-dispatch.md)
 connects the two actual source-tape observations to instruction selection,
 and records an Exchange edge case in the later manuscript. [Checkpoint 109](checkpoints/109-real-prepared-source-successor.md) verifies
 one real prepared source successor and protected target-field comparisons.
-The raw ordinal setup, virtual input, and counting controller remain open.
+[Checkpoint 110](checkpoints/110-ordinal-decode-wide-bit.md) verifies active
+and terminal ordinal decoding and observation on a selected sub-bank.
+Joining the decoder and successor, virtual input, and counting remain open.
 
 
 ## Build and audit

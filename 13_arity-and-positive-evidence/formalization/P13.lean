@@ -550,3 +550,7 @@ import P13.ExchangeAsymptotic
 import P13.PhysicalTerminalSuccessor
 
 import P13.PhysicalHeadEquality
+
+import P13.PhysicalDecodeOrdinal
+
+import P13.PhysicalWideBit
