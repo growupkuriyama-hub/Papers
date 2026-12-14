@@ -110,7 +110,9 @@ and whole-machine closure remain open. [Checkpoint 133](checkpoints/133-stage4-a
 maps the stage-4 numbering and verifies the new Fleischer–Jack DFA table
 reduction used in Proposition 9.2. [Checkpoint 134](checkpoints/134-positive-binary-and-blank-prefix.md)
 verifies Lemma 7.6 on the final positive trimmed grammar and connects the
-blank input length program to a fixed zero-padding block.
+blank input length program to a fixed zero-padding block. [Checkpoint 135](checkpoints/135-physical-fence-and-original-row-mark.md)
+verifies the bounded append across a scratch fence and the actual
+mark-one-row scan, which form the two variable-padding subroutines.
 
 
 ## Build and audit
