@@ -2729,3 +2729,10 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_blank_writer_first
 #print axioms P13.Diagnostics.ReachabilityDFA.nonacceptance_to_dfa_emptiness
 #print axioms P13.Diagnostics.ReachabilityDFA.proposition_9_2_of_virtual_input
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.fold_cursor_matches
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.fold_cursor_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.cursor_input_of_matches
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.size_lt_replayCapacity
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.deterministic_total_output
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.prefix_cursor_capacity
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.transducer_feeder_capacity
