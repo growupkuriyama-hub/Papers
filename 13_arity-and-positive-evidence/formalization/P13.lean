@@ -667,3 +667,4 @@ import P13.PhysicalCounting.FleischerJackExecuteCell
 import P13.PhysicalCounting.FleischerJackPayloadBit
 import P13.PhysicalCounting.FleischerJackPayloadLoop
 import P13.PhysicalCounting.FleischerJackBlankEmitter
+import P13.PhysicalCounting.FleischerJackReductionClosed
