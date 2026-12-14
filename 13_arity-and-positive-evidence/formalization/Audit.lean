@@ -2412,3 +2412,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_validator_accepts_dfa
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_validator_decodes_dfa
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_validator_exact_language
+
+-- Checkpoint 196: marker direction, the literal two-block transfer and short rule witnesses.
+#print axioms P13.Examples.Marker.direction_changes_one_hole_growth
+#print axioms P13.Examples.TwoOccurrences.literal_transfer
+#print axioms P13.Examples.ShortRepresentative.unmarked_line_exact
+#print axioms P13.Examples.ShortRepresentative.every_rule_short_witness
+#print axioms P13.Examples.ShortRepresentative.positive_target_all_rectangles
+#print axioms P13.Examples.ShortRepresentative.shortest_unmarked_yield_and_rep
+#print axioms P13.Examples.ShortRepresentative.representative_has_same_type

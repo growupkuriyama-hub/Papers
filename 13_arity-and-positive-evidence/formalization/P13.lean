@@ -676,3 +676,5 @@ import P13.CrossingPumping
 
 import P13.QuantitativeForms
 import P13.PhysicalCounting.FleischerJackSourceValidation
+import P13.BasicManuscriptExamples
+import P13.ShortRepresentativeExample
