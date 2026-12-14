@@ -2476,3 +2476,8 @@ import P13
 -- Checkpoint 207: physical length-error dispatch into fixed rejecting output.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.linked_writer_accepting_binary
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_length_writes_fallback
+
+-- Checkpoint 208: canonical physical continuation from a retained header bank.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_header_prepare_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_header_emitter_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_header_writer_binary_exact

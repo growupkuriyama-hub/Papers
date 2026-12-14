@@ -293,6 +293,9 @@ write-only constant negative target for the malformed-input branch.
 [Checkpoint 207](checkpoints/207-physical-wrong-length-output-routing.md) routes a real
 wrong-length verdict to that fixed output from the blank source machine.
 
+[Checkpoint 208](checkpoints/208-physical-canonical-writer-continuation.md) runs the
+canonical table writer directly from a prepared header bank without repeating allocation.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
