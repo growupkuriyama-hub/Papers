@@ -29,6 +29,10 @@ current bilingual source is at `ed4ea097`.
 connects that route to the diagonal representative and evidence bounds,
 without changing the external complexity dependency of Proposition 9.2.
 
+[Checkpoint 243](checkpoints/243-full-verification-baseline.md)
+records the complete 219-file regression inventory and the 2,468-check
+axiom audit of the current proof package.
+
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
