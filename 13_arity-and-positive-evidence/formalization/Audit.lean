@@ -2628,3 +2628,6 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.proposition_9_2_relative
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.deterministic_accept_small
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.deterministic_accept_polynomial
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.certified_ordinal_payload
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.ordinal_payload
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_payload_cycle_first

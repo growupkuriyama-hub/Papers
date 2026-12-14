@@ -132,7 +132,9 @@ Numbered examples are tracked separately from theorem counts.
    exact canonical format are checked in checkpoint 232. Its complete
    streaming loop and blank-start writer remain open. Checkpoint 233
    verifies the metered physical stream given a local first-return
-   contract, with the concrete graph continuation still to be connected. Checkpoint 234 verifies the actual graph ordinal increment and silent two-mode end test as a separate aligned first-return call. The classical
+   contract. Checkpoint 236 verifies one concrete graph cycle from bit emission
+   through increment and its two-mode exit, as well as abstract iteration with
+   or without a numerical meter. The concrete all-bit loop is still open. The classical
    completeness of DFA emptiness and closure under logspace reduction
    composition remain explicit premises in checkpoint 235. Membership is
    verified directly and does not need a complement-closure premise.
