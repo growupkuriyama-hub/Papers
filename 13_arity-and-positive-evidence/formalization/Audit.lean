@@ -1456,3 +1456,16 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_column_probe
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bitMath_replay
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_bank_bit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.probe_first_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bank_bit_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.patch_resume_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_bank_read_write
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.valid_control_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.invalid_control_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compile_control_decode
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.actionTag_roundtrip
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_source_dispatch
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.frameFirstExit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiledFrame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.head_move_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_head_move

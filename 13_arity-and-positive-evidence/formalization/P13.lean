@@ -518,3 +518,13 @@ import P13.PackedOrdinalStep
 import P13.PhysicalTableRead.TwoTrackPackedWriteCommand
 
 import P13.PhysicalBankBit
+
+import P13.PhysicalBankReadWrite
+
+import P13.PhysicalControlOrdinal
+
+import P13.PhysicalSourceDispatch
+
+import P13.PhysicalControlFrames
+
+import P13.PhysicalHeadMove
