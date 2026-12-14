@@ -1,7 +1,7 @@
 import P13.MeteredCompiledQuery
 import P13.MeteredReducedRows
 
-open P13.MCFG P13.MCFG.TupleLearning
+open P13 P13.MCFG P13.MCFG.TupleLearning
 open P13.MCFG.TupleLearning.NativeLearner.Metered
 open P13.MCFG.TupleLearning.Candidates.Metered
 open P11.FixedTyping
