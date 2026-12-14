@@ -2182,3 +2182,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_raw_short_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_represented_footer
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_fleischer_jack_input
+
+-- Checkpoint 164: physical truncation with an installed fence.
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.fence_step
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.fenced_all_traces
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.fenced_trace_accepts_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.fenced_guest_exact
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.compile_all_prefixes
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.fenced_binary_all_prefixes

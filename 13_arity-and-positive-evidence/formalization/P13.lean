@@ -637,3 +637,4 @@ import P13.PhysicalCounting.DiagnosticCellSweep
 import P13.PhysicalCounting.DiagnosticCellGate
 import P13.PhysicalCounting.DiagnosticTableValidated
 import P13.PhysicalCounting.DiagnosticRawValidated
+import P13.PhysicalSpaceFence
