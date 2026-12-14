@@ -21,7 +21,7 @@ theorem walk_report_not_choose {C n m w b width : ℕ} (L : OracleWalkLayout C) 
     (bank : WalkBank L n m b w width s ws)
     (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
     (hn : s.site≠1) :
-    Nonempty (WalkDetReport (width:=width) L origin geom.stateFits d s t) := by
+    Nonempty (WalkDetReport (width:=width) L origin geom.stateFits d s t ws) := by
   cases s with
   | count g p k =>
     exact walk_count_report L origin geom.stateFits d g p k t ws bank hl hRows hr

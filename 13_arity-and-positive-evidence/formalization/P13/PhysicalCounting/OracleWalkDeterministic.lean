@@ -1,4 +1,5 @@
 import P13.PhysicalCounting.OracleWalkSelection
+import P13.PhysicalCounting.OracleWalkFrameTools
 
 /-! The fuel guard, final comparison and legal selected tick each
 have one exact physical report. The report carries the successor
@@ -37,10 +38,14 @@ def walkSiteDebit {C n m w b : ℕ} (L : OracleWalkLayout C) (width : ℕ)
   | .move .. => walkTickDebit L n m b w width+1
 
 structure WalkDetReport {C n m w b width : ℕ} (L : OracleWalkLayout C) (origin : ℕ)
-    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (s : WalkSite (WalkV n m b)) (t : ℕ→Symbol) where
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (s : WalkSite (WalkV n m b)) (t : ℕ→Symbol) (ws : List (Row C)) where
   flag : Fin 2
   head : ℕ
   tape : ℕ→Symbol
+  rows : List (Row C)
+  payload : Rows tape (origin+1) rows
+  rowLength : rows.length=width
+  keeps : WalkKeeps L ws rows
   report : Block.Report (L.block s.site) (raw h d) (origin+1+C*width) origin t flag head tape
     (walkSiteDebit (w:=w) L width s)
   blind : ∀ cfg a a', TwoTrack.step (L.block s.site).source (raw h d) cfg a=
@@ -56,14 +61,14 @@ theorem walk_count_report {C n m w b width : ℕ} (L : OracleWalkLayout C) (orig
     (h : n≤2^w) (d : Fin n→Fin m→Fin n) (g p : WalkV n m b) (k : ℕ)
     (t : ℕ→Symbol) (ws : List (Row C)) (bank : WalkBank L n m b w width (.count g p k) ws)
     (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
-    Nonempty (WalkDetReport (width:=width) L origin h d (.count g p k) t) := by
+    Nonempty (WalkDetReport (width:=width) L origin h d (.count g p k) t ws) := by
   have hz := constant_get L ws bank.fixed L.edge.zero 0 (by simp [OracleWalkLayout.constants])
   have hFuel : value (column L.fuel ws)=k := bank.fuel
   have hw := bank.length
   have hbr := compare_report L.edge.zero L.fuel (raw h d) origin t ws hl hRows
     (by simpa only [hw] using hr) (by rw [hw])
   rw [hw,hz,hFuel] at hbr
-  refine ⟨⟨flagLabel (decide (0≠k)),origin,t,hbr,?_ ,?_⟩⟩
+  refine ⟨⟨flagLabel (decide (0≠k)),origin,t,ws,hRows,hw,.refl L ws,hbr,?_ ,?_⟩⟩
   · exact compare_block_blind L.edge.zero L.fuel (raw h d)
   · intro a
     cases k with
@@ -78,14 +83,14 @@ theorem walk_finish_report {C n m w b width : ℕ} (L : OracleWalkLayout C) (ori
     (h : n≤2^w) (d : Fin n→Fin m→Fin n) (g p : WalkV n m b)
     (t : ℕ→Symbol) (ws : List (Row C)) (bank : WalkBank L n m b w width (.finish g p) ws)
     (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
-    Nonempty (WalkDetReport (width:=width) L origin h d (.finish g p) t) := by
+    Nonempty (WalkDetReport (width:=width) L origin h d (.finish g p) t ws) := by
   have hc : value (column L.current ws)=p.val := bank.current
   have hg : value (column L.goal ws)=g.val := bank.goal
   have hw := bank.length
   have hbr := compare_report L.current L.goal (raw h d) origin t ws hl hRows
     (by simpa only [hw] using hr) (by rw [hw])
   rw [hw,hc,hg] at hbr
-  refine ⟨⟨flagLabel (decide (p.val≠g.val)),origin,t,hbr,?_ ,?_⟩⟩
+  refine ⟨⟨flagLabel (decide (p.val≠g.val)),origin,t,ws,hRows,hw,.refl L ws,hbr,?_ ,?_⟩⟩
   · exact compare_block_blind L.current L.goal (raw h d)
   · intro a
     by_cases he : p=g
@@ -100,7 +105,7 @@ theorem walk_tick_report {C n m w b width : ℕ} (L : OracleWalkLayout C) (origi
     (d : Fin n→Fin m→Fin n) (g p a : WalkV n m b) (k : ℕ)
     (t : ℕ→Symbol) (ws : List (Row C)) (bank : WalkBank L n m b w width (.move g p a (k+1)) ws)
     (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
-    Nonempty (WalkDetReport (width:=width) L origin geom.stateFits d (.move g p a (k+1)) t) := by
+    Nonempty (WalkDetReport (width:=width) L origin geom.stateFits d (.move g p a (k+1)) t ws) := by
   have hW := bank.length
   have hCur : value (column L.current ws)=p.val := bank.current
   have hGuess : value (column L.guess ws)=a.val := bank.extra.2
@@ -135,7 +140,12 @@ theorem walk_tick_report {C n m w b width : ℕ} (L : OracleWalkLayout C) (origi
       geom.widthPos (by rw [hW]; exact geom.widthFits) (by rw [hW]; exact geom.tableFits)
       hl hRows (by rwa [hW])
   rw [hW] at hRun hLen hR
-  refine ⟨⟨0,origin+1,u,tick_report L (raw geom.stateFits d) origin t u _ hRun,tick_block_blind L _,?_⟩⟩
+  have hFrame : WalkKeeps L ws out := by
+    intro j hSafe hStable
+    exact hKeep j hSafe
+      (fun he => hStable (by simp [OracleWalkLayout.mutables,he]))
+      (fun he => hStable (by simp [OracleWalkLayout.mutables,he]))
+  refine ⟨⟨0,origin+1,u,out,hOut,hLen,hFrame,tick_report L (raw geom.stateFits d) origin t u _ hRun,tick_block_blind L _,?_⟩⟩
   intro _
   change oracleWalkState L origin (.count g (adjacencyStep (ordinalEdge d) p a) k) 0 (oracleWalkAt L 0 origin u)
   refine ⟨u,out,rfl,rfl,⟨hLen,?_,hVal,?_,?_,trivial⟩,hL,hOut,hR⟩

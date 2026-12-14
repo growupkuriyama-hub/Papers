@@ -1712,3 +1712,28 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.oracle_walk_pending_bank
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_bank
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_returning_walk
+
+-- Checkpoint 120: framed returns and survey command primitives.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.WalkKeeps.trans
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.same_rows
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.reported_tape
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_choose_call_sound_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_state_with_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.walk_call_preserves_columns
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.oracle_walk_pending_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_preserves_columns
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_returning_walk_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.arithmetic_bank_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.arithmetic_blind
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_increase_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_decrease_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_increment_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_decrement_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_never_halts_directly
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_walk_block_no_direct
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_walk_block_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_walk_block_report
+
+-- Main 3171d862: exact compatibility with the repaired Exchange envelope.
+#print axioms P13.OneHole.exchange_corrected_envelope
+#print axioms P13.Diagnostics.minimal_ideal_iff_minimum_image
