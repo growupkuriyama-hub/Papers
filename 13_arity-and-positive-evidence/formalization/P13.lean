@@ -679,3 +679,4 @@ import P13.PhysicalCounting.FleischerJackSourceValidation
 import P13.BasicManuscriptExamples
 import P13.ShortRepresentativeExample
 import P13.PhysicalCounting.FleischerJackRawSourceFields
+import P13.PhysicalCounting.FleischerJackRawSourceSyntax
