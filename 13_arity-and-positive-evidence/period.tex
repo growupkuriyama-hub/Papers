@@ -13,10 +13,9 @@ shall write the two left parts first and then the two right
 parts, so the matching pairs cross. In a binary parse one
 part can then be exchanged without its partner.
 
-The comparison at the end of the next proof concerns grammars alone.
-It is a marked variant of the interchange lemma of Ogden, Ross and
-Winklmann~\cite{ORW}, where the exchanged subtrees share their position
-and length instead of a record.
+We need a marked variant of the interchange lemma
+of Ogden, Ross and Winklmann~\cite[p.~412]{ORW}. Their words
+have equal length. Here we align the cuts relative to one piece.
 
 \begin{lemma}[Crossing]\label{lem:crossing}
 Let \(G\) be a positive binary CFG with \(N\) nonterminals, let
@@ -32,31 +31,20 @@ index of exactly one of the first three pieces, as in
 word outside \(L(G)\). Then \(M\le3N(\Lambda+1)^2\).
 \end{lemma}
 \begin{proof}
-For each pair \((i,j)\) fix a successful tree of \(w_{ij}\) and mark the
-first letters of the four pieces, in order \(1,2,3,4\). Every node derives
-a nonempty factor. Choose a node \(v\) minimal among those whose yield
-contains at least two marks. It is not a leaf, nor a unit node, whose
-child would contain the same marks. Its two children contain at most one
-mark each, so the yield of \(v\) contains exactly two consecutive marks
-\(p,p+1\) with \(p\in\{1,2,3\}\). It contains the whole piece starting at
-mark \(p\), called inside, and no letter of its partner, the piece with the
-same index two places away: for \(p\le2\) the yield ends before mark
-\(p+2\), and for \(p=3\) it begins after mark \(2\).
+In a successful tree for each indexed pair mark the first
+letter of each piece. A lowest node covering at least two marks
+must branch, with one mark in each child. Its two consecutive
+marks \(p,p+1\) enclose the entire piece \(p\). On either side the
+node covers only a fringe of the neighbouring piece, allowing
+\(u_0\) on the left and \(Y_jv_0\) on the right at the extremes.
+In particular it misses the partner of \(p\) two places away.
 
-The letters of the yield to the left of the inside piece form a suffix of
-\(u_0\), \(X_i\) or \(X_j\) for \(p=1,2,3\), and those to its right a
-prefix of \(X_j\), \(Y_i\) or \(Y_jv_0\). Record \(p\), the label of
-\(v\), the numbers of these left and right letters, and the other index,
-namely \(j\) for \(p\in\{1,3\}\) and \(i\) for \(p=2\). The record
-determines the letters around the inside piece.
-
-Let \((i,j)\) and \((i',j')\) have the same record. Grafting the subtree at
-\(v\) of the tree of \(w_{i'j'}\) into the tree of \(w_{ij}\) gives a
-successful tree whose word differs from \(w_{ij}\) only in the index of the
-inside piece. For \(p=1\), say, \(j=j'\) and the word is
-\(u_0 X_{i'}X_jY_iY_jv_0\in L(G)\), whence \(i'=i\). The cases
-\(p=2,3\) are the same. So the record determines \((i,j)\), and there are
-at most \(3NM(\Lambda+1)^2\) records. Hence \(M^2\le3NM(\Lambda+1)^2\).
+Record \(p\), the node label, both fringe lengths and the
+\emph{other} index (\(i\) for \(p=2\), \(j\) otherwise).
+This fixes both fringes, as the indices alternate. Equal records
+allow a subtree graft changing only piece \(p\), so its index
+must agree too. Counting the records gives
+\(M^2\le3NM(\Lambda+1)^2\).
 \end{proof}
 
 \subsection{Distinct powers, exchanges and sites}
@@ -116,32 +104,25 @@ through its \(k\)-th displayed \(z\) shares an accepting context with
 Then \(n=O_s\bigl(N(\Lambda_0+\Lambda_1+1)^2\bigr)\), with a constant depending only on \(|\M|\).
 \end{lemma}
 \begin{proof}
-Assume \(n>r\) and put \(m=|\M|\). For \(i<j\) draw \(i\to j\) if
-some word \(X\) beginning with \(z\), of length at most \(\Lambda_0\),
-satisfies \(Xz\equiv A^{q_j-q_i}z\).
-
-\emph{Finding an arrow.} Any \(m+1\) sites contain an arrow.
-Extend them to \(r\) sites and use one display from (b). Two of the
-original \(m+1\) sites have the same prefix type, counting through
-their displayed \(z\). By the equal-pair argument in the proof of
-Lemma~\ref{lem:return}, the factor from the first through the second
-of these occurrences has type \(x\). Write it as \(Xz\). By (b)
-it shares an accepting context with \(A^{q_j-q_i}z\), also of type
-\(x\) since \(ex=x\). Lemma~\ref{lem:onecontext} gives the arrow.
-
-\emph{Choosing the endpoints.} Scan from the left, keeping a site
-unless it receives an arrow from a kept site. Independently scan
-from the right, keeping a site unless it sends an arrow to a site
-kept in this scan. Neither set contains an arrow, so each has at
-most \(m\) sites. Every site \(b\) missed by both scans lies on
-\(a\to b\to c\) with \(a\) kept on the left and \(c\) on the right.
-
-Fix such endpoints and list all their middle sites \(b_1,\ldots,b_M\).
-Put \(D=q_c-q_a\), \(x_i=q_{b_i}-q_a\in(0,D)\). The two arrows give
+Assume \(n\ge r\). Call \(a<b<c\) good if there are words
+\(X,Y\) beginning with \(z\), each of length at most \(\Lambda_0\), with
 \[
- X_i z\equiv A^{x_i}z,\qquad Y_i z\equiv A^{D-x_i}z .
+ Xz\equiv A^{q_b-q_a}z,\qquad Yz\equiv A^{q_c-q_b}z .
 \]
-The witnesses may come from different displays. All begin with \(z\).
+Every \(r\)-set contains a good triple. Indeed apply
+Lemma~\ref{lem:return} to (b), with \(w_l=\widehat s(g_l)\)
+(using the fresh identity for an empty gap). The two factors
+between the three selected sites, including both end copies of \(z\),
+have type \(x\). The corresponding powers followed by \(z\) in (b) also have type \(x\)
+since \(ex=x\), so Lemma~\ref{lem:onecontext} gives both identities.
+
+Choose a uniform \(r\)-set and then a uniform triple in it.
+The triple is uniform among all triples by symmetry and is good
+with probability at least \(1/\binom r3\). Dividing the resulting
+count by \(\binom n2\), some endpoints \(a,c\) admit
+\(M\ge(n-2)/(3\binom r3)\) good middles \(b_i\).
+Use witnesses \(X_i,Y_i\) for these triples and put
+\(D=q_c-q_a,\ x_i=q_{b_i}-q_a\in(0,D)\).
 
 \emph{Crossing.} Apply these identities from left to right, leaving
 the initial \(z\) of the next piece in place. Thus
@@ -155,12 +136,7 @@ three pieces changes the exponent by a nonzero difference of two
 \(x_i\)'s and keeps it in \((D,3D)\). By (a), applied to the context
 \(u_0\hole zv_0\), the changed word lies outside \(L\).
 Lemma~\ref{lem:crossing} gives \(M\le3N(\Lambda+1)^2\).
-There are at most \(m^2\) endpoint pairs. Since \(m^2\le3\binom r3\),
-\[
- n\le 2m+3m^2N(\Lambda+1)^2\le r+9\binom r3 N(\Lambda+1)^2 .
-\]
-The last bound also holds for \(n\le r\). It suffices since \(N\ge1\) and
-\(\Lambda+1\le5(\Lambda_0+\Lambda_1+1)\).
+Thus \(n\le r+9\binom r3 N(\Lambda+1)^2\), also valid for \(n<r\).
 \end{proof}
 
 \paragraph{Changes and covers.}
@@ -266,48 +242,41 @@ image sizes in \(\M\) at most \(i(e)\). Then
 \end{lemma}
 
 \begin{proof}
-List the possible image sizes at most \(i(e)\) as
-\(d_1<\cdots<d_\ell=i(e)\). At each scale we shall rule out
-one more entry at the top of this list. Put \(r=2|\M|+1\) and
+Suppose \(R\ge B_\ell\), where \(b=|A|,\ r=2|\M|+1\) and
 \begin{equation}\label{eq:descent}
- B_0=2,\quad \gamma_0=|A|,\qquad B_{t+1}=\lceil C N^2P^2B_t\rceil,\quad \gamma_{t+1}=r(\gamma_t+4|A|+3),
+ B_0=2,\quad \gamma_0=b,\qquad B_{t+1}=3CN^2P^2B_t,\quad \gamma_{t+1}=r(\gamma_t+4b+3).
 \end{equation}
-where \(C=C(s,A)\) will be chosen large enough. For \(t\le\ell\),
-\(\gamma_t\) is bounded in terms of \(s,A\) alone.
+Here \(C\) is a large integer depending only on \(s,A\).
+Choose nested windows \(J_\ell\supset\cdots\supset J_0\) of
+\(B_\ell,\ldots,B_0\) copies, starting anywhere in \(A^R\).
+Inside \(J_{t+1}\) use Lemma~\ref{lem:sites} with \(B=B_t\),
+\(U=CN^2P^2B_t\). Take \(J_t\) inside one selected node:
+its yield contains \(B_t\) whole copies. At every step we have
+\(n\ge CNP^2/(8b^2)\) sites for large \(C\), since \(B_t\ge2\)
+and \(2h+1\le P\).
 
-We prove by induction on \(t=0,\ldots,\ell\) that in every window of
-\(B_t\) copies in \(A^R\) a change on a nonempty aligned interval
-gives a word of length at most \(\gamma_t P\) whose type has image
-size among the first \(\ell-t\) entries. At \(t=0\) leave one copy
-unchanged. At \(t=\ell\) the list is empty, so no such window exists
-and \(R<B_\ell=O_{s,A}((N^2P^2)^\ell)\).
+Let \(d_t\) be the minimum image size attainable by changing
+a nonempty aligned interval in \(J_t\) to at most \(\gamma_t P\)
+letters. One unchanged copy suffices for feasibility.
+Thus \(i(e)\ge d_0\ge\cdots\ge d_\ell\), since both windows
+and budgets increase. With only \(\ell\) possible sizes,
+\(d_t=d_{t+1}\) for some \(t\).
 
-For the induction step put \(d=d_{\ell-t}\), \(B=B_t\),
-\(\gamma=\gamma_t\), \(B'=B_{t+1}\), \(\gamma'=\gamma_{t+1}\).
-If the next assertion fails, some window of \(B'\) copies admits
-no change on a nonempty aligned interval to a word of at most
-\(\gamma'P\) letters and image size less than \(d\).
-Put \(U=\lfloor B'/3\rfloor\). Lemma~\ref{lem:sites} gives \(n\)
-sites in the last \(U\) copies of the window. In just one of their nodes
-take \(B\) whole copies and change an interval in them to a word of
-at most \(\gamma P\) letters and image size at most \(d\), by induction. Reduce both flanks inside the node by their covers.
-This is a derivation from \(X\). Let \(z\) be the resulting site word.
-Then
+Use a minimizing change in \(J_t\) and reduce both flanks inside
+its selected node by covers. Replay the resulting derivation at
+the sites in \(J_{t+1}\). The common site word \(z\) contains the
+minimizing word and has an unchanged copy at either end, so
 \[
- |z|\le \gamma P+2H_0+4b,\qquad x=s(z)=exe,\qquad i(x)\le d .
+ |z|\le\gamma_t P+2H_0+4b,\qquad x=s(z)=exe,\qquad i(x)\le d_t .
 \]
-Indeed \(z\) begins and ends with an unchanged copy, and the changed
-word is a factor of \(z\). Use the comparison above on the last
-\(3U\) copies of the window, with \(u_i=W=0\) and
-\(\Lambda_0=\gamma'P\ge r(|z|+H_0)\). Each displayed prefix ending
-at a site is literally obtained by a change on a nonempty aligned
-interval in the window. Its image size is therefore at least
-\(d\ge i(x)\), as required.
-
-Lemma~\ref{lem:exchange} gives \(n=O_{s,A}(NP^2)\), as \(H_0,N\tau\le P\).
-Lemma~\ref{lem:sites} gives \(n=\Omega_{A}(U/(NB))\), since \(U\) is large
-compared with \(hB\le PB\). As \(U/(NB)\) grows like \(CNP^2\), this
-contradicts the upper bound for sufficiently large \(C\).
+Use the preceding comparison with \(u_i=W=0\) and
+\(\Lambda_0=\gamma_{t+1}P\ge r(|z|+H_0)\).
+Every displayed prefix through a site is itself a change in
+\(J_{t+1}\) within this budget, hence has image size at least
+\(d_{t+1}=d_t\ge i(x)\). Lemma~\ref{lem:exchange} now gives
+\(n=O_{s,A}(NP^2)\), independently of \(C\) since \(\gamma_\ell\)
+is fixed. This contradicts the site count for large \(C\).
+Thus \(R<B_\ell\), as required.
 \end{proof}
 
 \subsection{Cutting a slot into powers and short words}
