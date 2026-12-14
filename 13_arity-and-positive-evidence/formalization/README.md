@@ -200,7 +200,9 @@ gives exact numerical input addresses, emitted cell values and the
 complete encoded output schedule.
 [Checkpoint 171](checkpoints/171-physical-write-only-output.md) verifies
 the compiled write-only output channel, including partial packets.
-The specific generating controller is still open.
+[Checkpoint 172](checkpoints/172-physical-addressed-bit-output.md)
+executes the actual indexed bit read and writes precisely that bit.
+The full generating loop is still open.
 
 
 ## Build and audit
