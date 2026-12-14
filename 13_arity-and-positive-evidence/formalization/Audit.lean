@@ -2312,3 +2312,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.guard_unchanged_tape
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.conditional_call_same_tape
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.GuardTree.correct_one_trace
+
+-- Checkpoint 184: source DFA calls return both physical heads to the common caller.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.marker_entry_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.aligned_bank_phase_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_final_reader_bit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_final_query_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_transition_query_first
