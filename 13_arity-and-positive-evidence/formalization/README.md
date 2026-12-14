@@ -1,6 +1,6 @@
 # Paper 13 Lean formalization
 
-The target is the [Stage-5 manuscript at `b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence).
+The current target is the [bilingual manuscript at `423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence). The Stage-5 proof baseline is `b0f324b9`.
 The bilingual Stage-5 revision retains the numbered results and
 changes some proofs and the rule-thickness algorithm. See
 [checkpoint 221](checkpoints/221-stage5-telescoping-rule-cost.md)
@@ -24,14 +24,18 @@ printed complexity result, isolating the standard external premises.
 [Checkpoint 238](checkpoints/238-short-changes-and-actual-replay.md)
 checks the shared image comparison on actual parses and the revised
 consecutive-diagonal replay, debit and shorter-half selection. The
-current bilingual source is at `ed4ea097`.
+proof checkpoint uses the bilingual source at `ed4ea097`.
 [Checkpoint 239](checkpoints/239-diagonal-consecutive-closure.md)
 connects that route to the diagonal representative and evidence bounds,
 without changing the external complexity dependency of Proposition 9.2.
 
 [Checkpoint 243](checkpoints/243-full-verification-baseline.md)
 records the complete 219-file regression inventory and the 2,468-check
-axiom audit of the current proof package.
+axiom audit of the proof package through checkpoint 242.
+[Checkpoints 244–246](checkpoints/246-implicit-header-and-input-observation.md)
+add physical powers, clock/state guards and unpacking, protected header
+arithmetic, and an exact lookup of the original input symbol. The full
+implicit-edge reader and independent standard complexity closure remain open.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.

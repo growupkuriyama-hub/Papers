@@ -2681,3 +2681,7 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_final_first
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_transition_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_packed_active_first
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_start_ordinal
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_header_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.tagged_observation_tag
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.tagged_observation_first
