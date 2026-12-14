@@ -60,7 +60,7 @@ private theorem length_width_le_linear (N : ℕ) : Length.width N≤N+1 := by
 
 def configurationCoefficient (a b q : ℕ) : ℕ := q*(2*((a+b)*2^(a+b)))+2
 
-private theorem finite_configuration_polynomial (q N K a b : ℕ)
+theorem finite_configuration_polynomial (q N K a b : ℕ)
     (hK : K+1=a*Length.width N+b) :
     P11.Complexity.WorkTape.size q N K ≤
       configurationCoefficient a b q * (N+1)^(1+1+a) := by

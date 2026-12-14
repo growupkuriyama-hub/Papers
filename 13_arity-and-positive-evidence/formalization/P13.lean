@@ -641,3 +641,4 @@ import P13.PhysicalSpaceFence
 import P13.PhysicalFenceInstall
 import P13.PhysicalOpenGuest
 import P13.PhysicalForcedPrefix
+import P13.PhysicalCounting.DiagnosticStandardMachine

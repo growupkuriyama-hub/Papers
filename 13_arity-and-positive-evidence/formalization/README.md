@@ -190,6 +190,10 @@ installs it at the actual right boundary of a packed bank, restoring
 both heads. [Checkpoint 166](checkpoints/166-open-allocator-and-forced-prefix.md)
 verifies compiled first exit on the open track and the deterministic
 prefix interface for finishing the blank-start linkage.
+[Checkpoint 167](checkpoints/167-blank-standard-diagnostic-machine.md)
+connects the parts into one fixed unrestricted binary diagnostic,
+with exact acceptance and a logarithmic bound on every prefix.
+The physical output transducer remains.
 
 
 ## Build and audit
