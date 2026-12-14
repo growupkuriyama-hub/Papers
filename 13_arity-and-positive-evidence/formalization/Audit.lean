@@ -2355,3 +2355,15 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_workspace_bounds
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_blank_prepare_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_blank_emitter_first
+
+-- Checkpoint 190: actual standard binary source and target agree on canonical DFA reductions.
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.accept_binary
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.deterministic_within_all
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.deterministic_success_output_unique
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.deterministic_short_output
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_standard_emitter_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_standard_emitter_space
+#print axioms P13.Diagnostics.FleischerJack.final_start_internal_branch
+#print axioms P13.Diagnostics.FleischerJack.table_condition_iff_empty_nonempty_alphabet
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_emitted_target_polarity
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_physical_reduction_on_dfa

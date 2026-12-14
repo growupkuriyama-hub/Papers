@@ -236,7 +236,9 @@ runs the complete physical one-bit payload subroutine on an initialized bank.
 streams the complete prepared matrix payload with real physical restarts.
 [Checkpoint 189](checkpoints/189-physical-blank-table-output.md)
 computes the full table plus footer from a genuinely blank tape on canonical DFA inputs.
-Final acceptance, the standard binary resource closure and final polarity still remain.
+[Checkpoint 190](checkpoints/190-standard-physical-fj-reduction.md) closes the actual binary
+source, resources and target polarity on canonical DFA encodings
+with nonempty alphabet, including an accepting initial state.
 
 
 ## Build and audit
