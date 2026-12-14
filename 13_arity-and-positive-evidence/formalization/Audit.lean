@@ -2210,3 +2210,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_polynomial_witness
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_fleischer_jack
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_delayed_fleischer_jack
+
+-- Checkpoint 168: literal DFA source encoding and its two physical reads.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_source_layout
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_source_length
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_transition_prefix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_final_cell
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_final_physical_read
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_transition_physical_read

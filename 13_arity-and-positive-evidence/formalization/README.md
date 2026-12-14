@@ -193,7 +193,9 @@ prefix interface for finishing the blank-start linkage.
 [Checkpoint 167](checkpoints/167-blank-standard-diagnostic-machine.md)
 connects the parts into one fixed unrestricted binary diagnostic,
 with exact acceptance and a logarithmic bound on every prefix.
-The physical output transducer remains.
+[Checkpoint 168](checkpoints/168-fleischer-jack-source-reads.md)
+checks the two physical read calls on one concrete DFA encoding.
+The address preparation and streamed physical output remain.
 
 
 ## Build and audit
