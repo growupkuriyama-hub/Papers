@@ -110,8 +110,10 @@ typed yield, short equivalent representative, and every rule witnessed
 in at most \(n+2\) letters). Example 3.7 is checked by checkpoint 193:
 the native good grammar, its exact language, the transient noncommuting
 fibre, typed substitution at every arity and the failure of the CFL
-pumping conclusion. The standard pumping lemma is external. Numbered
-examples are tracked separately from theorem counts.
+pumping conclusion. Checkpoint 218
+then proves the full pumping conclusion for finite CFGs and derives
+`crossing_not_generated_by_cfg`; no external pumping lemma is needed.
+Numbered examples are tracked separately from theorem counts.
 
 ## Remaining work
 
@@ -119,8 +121,9 @@ examples are tracked separately from theorem counts.
    physical write-only reduction are verified from blank tape for
    arbitrary raw inputs. Checkpoint 216 includes malformed syntax and
    numeric fields, exact literal target polarity, all-branch logarithmic
-   space, and a polynomial output witness. Only the standard source
-   complexity theorem cited in the manuscript is external to this proof.
+   space, and a polynomial output witness. The cited standard facts
+   about DFA nonemptiness and transfer of hardness by \(\mathsf{NL} = \mathsf{coNL}\)
+   are not reproved in this package.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 

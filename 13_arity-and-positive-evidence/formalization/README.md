@@ -34,7 +34,9 @@ are also metered. The empty target has a verified zero-cost sample
 and no infinite text ([checkpoint 151](checkpoints/151-empty-target-convention.md)).
 The binary target and the total physical reduction on every raw source
 input are verified; see [checkpoint 216](checkpoints/216-totalized-physical-raw-source-reduction.md).
-The cited standard source complexity theorem remains external. Exact
+Standard DFA nonemptiness hardness and the cited complexity-class
+transfer remain external. Example 3.7 no longer assumes the CFL
+pumping lemma: see [checkpoint 218](checkpoints/218-cfl-pumping-and-crossing-separation.md). Exact
 statement coverage is tracked in [COVERAGE.md](COVERAGE.md). The
 revised trim convention in PR #703 matches the verified hypotheses of
 Lemma 2.4. [Checkpoint 217](checkpoints/217-exact-geometry-after-pruning.md)

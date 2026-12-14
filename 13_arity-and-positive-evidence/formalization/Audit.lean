@@ -2536,3 +2536,10 @@ import P13
 #print axioms P13.MCFG.Geometry.label_trim_iff_productive
 #print axioms P13.MCFG.Geometry.geometry_after_pruning
 #print axioms P13.MCFG.Geometry.corrected_geometry_short_witnesses
+#print axioms P13.CFGPumping.frame_yield
+#print axioms P13.CFGPumping.yield_le_exp_height
+#print axioms P13.CFGPumping.literal_small_cut
+#print axioms P13.CFGPumping.iterate_yield
+#print axioms P13.CFGPumping.nullable_binary_pumping
+#print axioms P13.CFGPumping.finite_cfg_pumping
+#print axioms P13.CFGPumping.crossing_not_generated_by_cfg
