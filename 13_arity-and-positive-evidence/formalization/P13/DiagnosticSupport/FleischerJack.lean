@@ -538,4 +538,131 @@ theorem delayed_table_condition_iff_empty {n m : ℕ} (d : Fin n→Fin m→Fin n
   (table_condition_iff_empty _ _ _ (delayed_start_nonfinal f)).trans
     (not_congr (delayed_accepts_iff d q₀ f))
 
+
+/-- The finite branch label, in the numeric registers of the physical
+emitter. Only advance and reset expose an input-state address. -/
+inductive NumericJob where
+  | dead
+  | reset (state : ℕ)
+  | advance (state letter nextLayer : ℕ)
+  deriving DecidableEq
+
+def CellRead.numeric {n m : ℕ} : CellRead n m→NumericJob
+  | .dead => .dead
+  | .reset q => .reset q.val
+  | .advance q a k => .advance q.val a.val k.val
+
+def numericJob (n m p a : ℕ) : NumericJob :=
+  if p=0 then .dead else
+  let q := (p-1)/n
+  let k := (p-1)%n
+  if m*n≤a then .reset q
+  else if k=a%n ∧ k+1<n then .advance q (a/n) (k+1)
+  else .dead
+
+private theorem vertex_none_val (n : ℕ) : ((vertexCode n).symm none).val=0 := by
+  change ((finSuccEquiv (n*n)).symm none).val=0
+  rw [finSuccEquiv_symm_none]
+  rfl
+
+private theorem vertex_some_val {n : ℕ} (q k : Fin n) :
+    ((vertexCode n).symm (some (q,k))).val=n*q.val+k.val+1 := by
+  change ((finSuccEquiv (n*n)).symm (some (finProdFinEquiv (q,k)))).val=_
+  rw [finSuccEquiv_symm_some,Fin.val_succ]
+  change k.val+n*q.val+1=n*q.val+k.val+1
+  omega
+
+private theorem label_left_val {n m : ℕ} (a : Fin m) (k : Fin n) :
+    ((labelCode n m).symm (.inl (a,k))).val=n*a.val+k.val := by
+  change (finSumFinEquiv (.inl (finProdFinEquiv (a,k)) : Fin (m*n) ⊕ Fin 2)).val=_
+  rw [finSumFinEquiv_apply_left]
+  change k.val+n*a.val=n*a.val+k.val
+  omega
+
+private theorem label_right_val {n m : ℕ} (b : Bool) :
+    m*n≤((labelCode n m).symm (.inr b)).val := by
+  change m*n≤(finSumFinEquiv (.inr (finTwoEquiv.symm b) : Fin (m*n) ⊕ Fin 2)).val
+  rw [finSumFinEquiv_apply_right]
+  change m*n≤m*n+(finTwoEquiv.symm b).val
+  omega
+
+/-- The literal ordinal layout of the printed construction uses zero
+for dead, and `1+n*q+k` for a live vertex. Division and remainder by
+`n` recover its two fields. The last two labels are resets. -/
+theorem numeric_job_exact {n m : ℕ} (p : Fin (n*n+1)) (a : Fin (m*n+2)) :
+    numericJob n m p.val a.val=(cellRead p a).numeric := by
+  have hP := (vertexCode n).symm_apply_apply p
+  have hA := (labelCode n m).symm_apply_apply a
+  unfold cellRead
+  cases hp : vertexCode n p with
+  | none =>
+    rw [hp] at hP
+    have hP' : p.val=0 := (congrArg Fin.val hP).symm.trans (vertex_none_val n)
+    simp [numericJob,hP',CellRead.numeric]
+  | some qk =>
+    obtain ⟨q,k⟩ := qk
+    rw [hp] at hP
+    have hP' : p.val=n*q.val+k.val+1 := (congrArg Fin.val hP).symm.trans (vertex_some_val q k)
+    have hn := Nat.zero_lt_of_lt q.isLt
+    have hp0 : p.val≠0 := by omega
+    have hOff : p.val-1=n*q.val+k.val := by omega
+    have hQ : (p.val-1)/n=q.val := by
+      rw [hOff,Nat.mul_add_div hn,Nat.div_eq_of_lt k.isLt,Nat.add_zero]
+    have hK : (p.val-1)%n=k.val := by rw [hOff,Nat.mul_add_mod,Nat.mod_eq_of_lt k.isLt]
+    cases ha : labelCode n m a with
+    | inr b =>
+      rw [ha] at hA
+      have hReset : m*n≤a.val := (congrArg Fin.val hA) ▸ label_right_val (n:=n) (m:=m) b
+      simp [numericJob,hp0,hQ,hReset,CellRead.numeric]
+    | inl aj =>
+      obtain ⟨l,j⟩ := aj
+      rw [ha] at hA
+      have hA' : a.val=n*l.val+j.val := (congrArg Fin.val hA).symm.trans (label_left_val l j)
+      have hAOff : a.val<m*n := by
+        rw [hA',Nat.mul_comm n l.val]
+        calc
+          _ < l.val*n+n := Nat.add_lt_add_left j.isLt _
+          _ = (l.val+1)*n := by rw [Nat.add_mul,Nat.one_mul]
+          _ ≤ _ := Nat.mul_le_mul_right _ (Nat.succ_le_of_lt l.isLt)
+      have hAmod : a.val%n=j.val := by rw [hA',Nat.mul_add_mod,Nat.mod_eq_of_lt j.isLt]
+      have hAdiv : a.val/n=l.val := by rw [hA',Nat.mul_add_div hn,Nat.div_eq_of_lt j.isLt,Nat.add_zero]
+      have hCase : (k.val=j.val ∧ k.val+1<n) ↔ (k=j ∧ k.val+1<n) :=
+        and_congr (⟨Fin.ext,congrArg Fin.val⟩) Iff.rfl
+      simp only [numericJob,if_neg hp0,hQ,hK,if_neg (Nat.not_le.mpr hAOff),hAmod,hAdiv,hCase]
+      split
+      · rfl
+      · rfl
+
+def numericFinal {n : ℕ} (final : Fin n→Bool) (q : ℕ) : Bool :=
+  if h : q<n then final ⟨q,h⟩ else false
+
+def numericStep {n m : ℕ} (d : Fin n→Fin m→Fin n) (q a : ℕ) : ℕ :=
+  if hq : q<n then if ha : a<m then (d ⟨q,hq⟩ ⟨a,ha⟩).val else 0 else 0
+
+def NumericJob.result (n q₀ : ℕ) (step : ℕ→ℕ→ℕ) (final : ℕ→Bool) : NumericJob→ℕ
+  | .dead => 0
+  | .reset q => if final q then n*q₀+1 else 0
+  | .advance q a k => if final q then 0 else n*step q a+k+1
+
+theorem numeric_cell_value {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n)
+    (final : Fin n→Bool) (p : Fin (n*n+1)) (a : Fin (m*n+2)) :
+    (numericJob n m p.val a.val).result n q₀.val (numericStep d) (numericFinal final) =
+      (table d q₀ final p a).val := by
+  have hT : ((vertexCode n).symm ((cellRead p a).run d q₀ final)).val=(table d q₀ final p a).val := by
+    rw [←table_cell_read,Equiv.symm_apply_apply]
+  rw [numeric_job_exact,←hT]
+  cases h : cellRead p a with
+  | dead => exact (vertex_none_val n).symm
+  | reset q =>
+    have hF : numericFinal final q.val=final q := by simp [numericFinal,q.isLt]
+    cases hf : final q
+    · simp only [CellRead.numeric,NumericJob.result,CellRead.run,hF,hf,Bool.false_eq_true,if_false,vertex_none_val]
+    · simp only [CellRead.numeric,NumericJob.result,CellRead.run,hF,hf,if_true,initial,vertex_some_val,Nat.add_zero]
+  | advance q a k =>
+    have hF : numericFinal final q.val=final q := by simp [numericFinal,q.isLt]
+    have hD : numericStep d q.val a.val=(d q a).val := by simp [numericStep,q.isLt,a.isLt]
+    cases hf : final q
+    · simp only [CellRead.numeric,NumericJob.result,CellRead.run,hF,hD,hf,Bool.false_eq_true,if_false,vertex_some_val]
+    · simp only [CellRead.numeric,NumericJob.result,CellRead.run,hF,hf,if_true,vertex_none_val]
+
 end P13.Diagnostics.FleischerJack
