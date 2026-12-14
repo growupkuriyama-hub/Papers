@@ -1,6 +1,6 @@
 # Coverage of the current Paper 13 manuscript
 
-Current manuscript: [`a85f0ab6`](https://github.com/growupkuriyama-hub/Papers/tree/a85f0ab6/13_arity-and-positive-evidence),
+Current manuscript: [`423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence), PDFs refreshed at `c1190168`,
 with only introductory and reference edits since `ed4ea097`. Proof baseline: Stage 5
 [`b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence)
 (PR #707). The degree and period changes in PR #723 preserve the audited
@@ -145,7 +145,9 @@ Numbered examples are tracked separately from theorem counts.
    composition independently remain open. Checkpoint 241 factors out
    the exact protected record query and checks the prepared payload
    and footer with any implementation of that contract, narrowing the
-   implicit-graph work to the reader and source preparation. Membership is
+   implicit-graph work to the reader and source preparation. Checkpoint 242
+   gives the exact numeric record and raw-codec nonacceptance specification
+   for that reader, not its execution on a physical tape. Membership is
    verified directly and does not need a complement-closure premise.
    The actual fixed recognizer and transducer, together with a reusable
    global bound for exact deterministic output, are checked in that checkpoint.
