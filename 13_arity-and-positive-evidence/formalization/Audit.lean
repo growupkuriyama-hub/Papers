@@ -1445,3 +1445,14 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.rankTick_overrun
 #print axioms P11.Complexity.WorkTape.packed_write_arithmetic
 #print axioms P11.Complexity.WorkTape.TwoTrack.Wide.compiled_bitPatch
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.evaluate_lift_project
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.lift_nextLive
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.lift_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_lift_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.linked_first_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.division_until_embedded
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mask_until_embedded
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.column_probe_trace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_column_probe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bitMath_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_bank_bit
