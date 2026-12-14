@@ -2,6 +2,12 @@
 
 2026年12月13日　TCS #2 候補　[英語版](../main.pdf)・[日本語版](../japanese/main_JP.pdf)・[再監査記録](../AUDIT.ja.md)
 
+## 2026年12月14日　証明簡約の統合
+
+[検証記録と再検査手順](proof-integration-dec14/README.md)・[変更前の原稿と形式化](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
+
+第4節を記録と差への単射に変更。第5節では交換に必要な両端を左右から選び、像の大きさを固定リストで帰納する。補題5.5直後の比較を補題5.6と命題C.1で共有した。付録Cでは同じ構文木変更について長さ、型、分布を同時に追う。以下の過去の記録の節番号と証明方針はそれぞれ当時の版に対応する。
+
 ## 基準版
 
 基準は [main の 42a720a7e2d1](https://github.com/growupkuriyama-hub/Papers/tree/42a720a7e2d105460376bb7565f565de48c60c2f)。以下の値は基準版の Git オブジェクトである。以後の並行する形式化作業はそのまま取り込む。

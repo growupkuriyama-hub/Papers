@@ -1,3 +1,4 @@
+import P13.GuardedGroupBound
 import P13.DiagonalRetainedFamily
 import P13.VirtualExchangeWitness
 import Mathlib.Data.List.OfFn
@@ -99,13 +100,24 @@ theorem count (g : RetainedFamily p a z pre U n d m W) (K : MinimalIdeal S) (s :
     let Λ := siteQuota S*(z.val.length+(2*p.height+1)*T+W*a.val.length)
     let E := 2*((2*p.height+1)*T)+Fintype.card N*T
     n≤siteQuota S+9*(siteQuota S).choose 3*Fintype.card N*(5*Λ+E+1)^2 := by
-  refine exchange_bound s hSub a z idem haz g.point (g.point_strict hd hm) U _ _
-    (fun i j => ?_) (fun t u ht htu hu => ?_) (fun f => g.display K s hz hd hm hUR hWord C hInit short f)
-    (fun i j h => g.context_before hUR hWord C hInit short i j h)
-  · have hi := g.point_range i
-    have hj := g.point_range j
-    omega
-  · exact distinct_powers_of_le_period s a hSub idem hR ht htu (hu.trans hUR)
+  refine shifted_sites s hSub a z idem haz C hInit hR pre post hWord
+    (K:=0) (U:=U) (W:=W) (Λ:=siteQuota S*(z.val.length+(2*p.height+1)*T+W*a.val.length))
+    (by simpa using hUR) short (WordDist G.lang) (fun _ => .refl _) (fun h => h)
+    (fun h h' => (h.append_right _).trans (h'.append_left _))
+    (fun i => (g.batch i).start) (fun i => (g.batch i).stop) (fun i => (g.batch i).code.front)
+    ?_ g.disjoint ?_ le_rfl ?_
+  · intro i
+    have h := (g.batch i).stop_eq
+    have hp := Nat.mul_pos hm hd
+    unfold VirtualBatch.point at h
+    exact ⟨by simpa using g.lo i,by dsimp; omega,by simpa using g.hi i,
+      (g.batch i).front_in_width.trans (g.width i)⟩
+  · intro i
+    let b := (g.batch i).code
+    exact ⟨b.code.actual,by rw [←b.shape]; exact b.code.dist⟩
+  · intro i j _ gs _ _
+    rw [displayed_type]
+    exact ImageReturn.minimal_image_le K hz _
 
 end RetainedFamily
 end P13.OneHole

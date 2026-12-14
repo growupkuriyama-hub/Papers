@@ -13,6 +13,7 @@ variable {X Z : N} {p : Parse G X}
 namespace DiagonalSites
 variable {a : PosWord A} {pre post : List A} {R U : ℕ} (g : DiagonalSites p a pre R U)
 
+set_option maxHeartbeats 1400000 in
 omit [Fintype S] in
 theorem actual_batch (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
     (idem : s a*s a=s a) (hWord : p.yield=pre++powerWord a.val.toList R++post)
@@ -28,9 +29,12 @@ theorem actual_batch (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
       ∃ c : ParseChange p (pre.length+v.start*a.val.length) (pre.length+v.stop*a.val.length),
         c.factor.length<(v.stop-v.start)*a.val.length ∧
         extendTyping s (FreeMonoid.ofList c.factor)=extendTyping s code := by
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
+  let m := n+1
+  change 0<m at hm
+  change j<g.frames.length/(m+2) at hJ
   let q := g.atPos
   let first := j*(m+2)+1
-  let n := m-1
   let w := g.z.val*a.val^(d-g.width)
   let code := w^m
   have hN : 0<g.frames.length := by
@@ -47,7 +51,7 @@ theorem actual_batch (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
     rw [Nat.succ_mul] at h
     omega
   have hAt (k : ℕ) (hk : k≤n) : first+k<g.frames.length := by
-    dsimp only [first,n] at hk ⊢
+    unfold first; have : n+1=m := rfl
     omega
   have hFrames (k : ℕ) (hk : k≤n) :
       (atFrame (first+k)).lo=pre.length+q (first+k)*a.val.length ∧
@@ -59,7 +63,7 @@ theorem actual_batch (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
     have hQ : q (first+k)=g.q i := dif_pos (hAt k hk)
     rw [hF,hQ]
     refine ⟨g.hLeft i,g.hRight i,g.hWord i,?_⟩
-    have h1 := (hInside (1+k) (by omega) (by dsimp only [n] at hk; omega)).2
+    have h1 := (hInside (1+k) (by omega) (by unfold m; omega)).2
     have h2 := hHi
     let i' : Fin g.frames.length := ⟨j*(m+2)+m+1,hEnd⟩
     have hh : q (j*(m+2)+m+1)=g.q i' := dif_pos hEnd
@@ -72,74 +76,98 @@ theorem actual_batch (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
     omega
   have hCon (k : ℕ) (hk : k<n) : q (first+k)+d≤q (first+(k+1)) := by
     simpa only [Nat.add_assoc] using hGap (first+k) (by have := hAt (k+1) (by omega); omega)
-  have hComm (D : ℕ) (hD : D=d ∨ D∈batchDistances q first n) :
+  have commute (x y : Fin g.frames.length) (h : x<y) :
+      WordDist G.lang (w*a.val^(g.q y-g.q x)) (a.val^(g.q y-g.q x)*w) :=
+    g.padded_distance_commutes s hSub idem hWord hUR outer hZ short (d-g.width) x y h
+  have hBase : WordDist G.lang (w*a.val^d) (a.val^d*w) := by
+    obtain ⟨x,y,hxy,he⟩ := hGet
+    exact he ▸ commute x y hxy
+  have hComm (k : ℕ) (hk : k<n) :
+      let D := q (first+(k+1))-q (first+k)
       WordDist G.lang (w*a.val^D) (a.val^D*w) := by
-    rcases hD with he | hD
-    · obtain ⟨i,j,hij,h⟩ := hGet
-      rw [he,←h]
-      exact g.padded_distance_commutes s hSub idem hWord hUR outer hZ short (d-g.width) i j hij
-    · obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hD
-      obtain ⟨v,hv,he⟩ := List.mem_range'.mp hk
-      simp only [Nat.one_mul] at he
-      subst k
-      let i : Fin g.frames.length := ⟨first+v,hAt v hv.le⟩
-      let j : Fin g.frames.length := ⟨first+v+1,by have := hAt (v+1) (by omega); omega⟩
-      have hx : q (first+v)=g.q i := dif_pos i.isLt
-      have hy : q (first+v+1)=g.q j := dif_pos j.isLt
-      rw [hx,hy]
-      exact g.padded_distance_commutes s hSub idem hWord hUR outer hZ short (d-g.width) i j
-        (Nat.lt_succ_self _)
-  obtain ⟨c,hc⟩ := literal_batch_replay a g.z.val hWord atFrame q g.alt hw hStart hFrames hCon
-  obtain ⟨bc⟩ := batch_code a g.z.val hWord atFrame q g.alt hw hStart hFrames hCon hComm
+    let x : Fin g.frames.length := ⟨first+k,hAt k hk.le⟩
+    let y : Fin g.frames.length := ⟨first+(k+1),hAt _ hk⟩
+    have hx : q (first+k)=g.q x := dif_pos x.isLt
+    have hy : q (first+(k+1))=g.q y := dif_pos y.isLt
+    dsimp only
+    rw [hx,hy]
+    exact commute x y (show x.val<y.val by dsimp [x,y]; omega)
+  have shortW : w.length<d*a.val.length := by
+    unfold w
+    rw [FreeMonoid.length_mul,word_length_pow]
+    rw [show d*a.val.length=g.width*a.val.length+(d-g.width)*a.val.length by
+      rw [←Nat.add_mul,Nat.add_sub_of_le hw]]
+    exact Nat.add_lt_add_right g.hShort _
+  let atFirst : Fin g.frames.length := ⟨first,by simpa only [Nat.add_zero] using hAt 0 (Nat.zero_le _)⟩
+  have hPad := g.padding (i:=atFirst) s idem
+  have hAbs : extendTyping s a.val*extendTyping s w=extendTyping s w := by
+    unfold w
+    rw [map_mul,←mul_assoc,extendTyping_pos,extendTyping_pos,←WithOne.coe_mul,hPad.1]
   let l := q first-d
-  let r := q (first+n)+d
-  have hn : n+1=m := by dsimp only [n]; omega
-  have hEnd' : first+n=j*(m+2)+m := by dsimp only [first,n]; omega
-  have hSpan' : l≤r := by
-    have h1 : d≤q first := hStart
-    have h2 := accumulated_spacing q hGap (i:=first) n (hAt n le_rfl)
-    dsimp only [l,r]
-    omega
-  let v : VirtualBatch p a pre d (n+1) (w^(n+1)) :=
-    ⟨l,r,hSpan',bc⟩
-  let castBatch {u v : ℕ} (hh : u=v) : VirtualBatch p a pre d u (w^u) → VirtualBatch p a pre d v (w^v) :=
-    fun x => cast (congrArg (fun k => VirtualBatch p a pre d k (w^k)) hh) x
-  have cast_coords {u v : ℕ} (hh : u=v) (x : VirtualBatch p a pre d u (w^u)) :
-      (castBatch hh x).start=x.start ∧ (castBatch hh x).stop=x.stop := by
-    cases hh
-    exact ⟨rfl,rfl⟩
-  let v' : VirtualBatch p a pre d m code := castBatch hn v
-  have hv : v'.start=l ∧ v'.stop=r := cast_coords hn v
-  refine ⟨v',hv.1,hv.2.trans (by unfold r batchHi; rw [hEnd']),?_⟩
-  have hCasta : pre.length+l*a.val.length=pre.length+v'.start*a.val.length :=
-    congrArg (fun k => pre.length+k*a.val.length) hv.1.symm
-  have hCastb : pre.length+r*a.val.length=pre.length+v'.stop*a.val.length :=
-    congrArg (fun k => pre.length+k*a.val.length) hv.2.symm
-  have cast_factor {a a' b b' : ℕ} (ha : a=a') (hb : b=b') (c : ParseChange p a b) :
-      (ha ▸ hb ▸ c : ParseChange p a' b').factor=c.factor := by cases ha; cases hb; rfl
-  let change' : ParseChange p (pre.length+v'.start*a.val.length) (pre.length+v'.stop*a.val.length) :=
-    hCasta ▸ hCastb ▸ c
-  have hLit : change'.factor=c.factor := cast_factor hCasta hCastb c
-  refine ⟨change',?_,?_⟩
-  · have hShort := collected_batch_strict a.val g.z.val hw g.hShort (batchDistances q first n)
-    have hLen : (batchDistances q first n).length=n := by simp [batchDistances]
-    rw [hLen] at hShort
-    have hSpan : d+((batchDistances q first n).map (·-d)).sum+(n+1)*d=r-l := by
-      have h := batch_length_identity q first d n hCon
-      dsimp only [r,l]
-      rw [Nat.add_mul,Nat.one_mul]
-      omega
-    rw [hSpan,←hc] at hShort
-    rw [hLit,hv.1,hv.2]
-    exact hShort
-  · let atFirst : Fin g.frames.length := ⟨first,by simpa only [Nat.add_zero] using hAt 0 (Nat.zero_le _)⟩
-    have hPad := g.padding (i:=atFirst) s idem
-    have hAbs : extendTyping s a.val*extendTyping s w=extendTyping s w := by
-      change extendTyping s a.val*extendTyping s (g.z.val*a.val^(d-g.width))=_
-      rw [map_mul,←mul_assoc,extendTyping_pos,extendTyping_pos,←WithOne.coe_mul,hPad.1]
-    rw [hLit,hc,collected_batch_type (extendTyping s) _ _ _ _ hAbs]
-    simp only [batchDistances,List.length_map,List.length_range',w,code,map_pow]
-    rw [hn]
+  let r (k : ℕ) := q (first+k)+d
+  -- One literal witness, with its independent type, shortening and semantic form.
+  have run (k : ℕ) (hk : k≤n) :
+      ∃ u : ℕ, ∃ c : ParseChange p (pre.length+l*a.val.length) (pre.length+r k*a.val.length),
+        d≤u ∧ r k=l+u+(k+1)*d ∧
+        (FreeMonoid.ofList c.factor).length<(r k-l)*a.val.length ∧
+        extendTyping s (FreeMonoid.ofList c.factor)=extendTyping s (w^(k+1)) ∧
+        WordDist G.lang (FreeMonoid.ofList c.factor) (a.val^u*w^(k+1)) := by
+    induction k with
+    | zero =>
+      obtain ⟨hL,hR,hZ',hFit⟩ := hFrames 0 hk
+      obtain ⟨site,hS⟩ := guard_end_with_old_copies a g.z.val hWord (atFrame (first+0))
+        g.alt hZ' hw hFit hL hR
+      have he : l+d=q (first+0) := Nat.sub_add_cancel hStart
+      have lo : pre.length+l*a.val.length≤(atFrame (first+0)).lo := by
+        rw [hL]
+        exact Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.sub_le _ _)) _
+      have hi : (atFrame (first+0)).lo≤pre.length+r 0*a.val.length := by
+        rw [hL]
+        exact Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.le_add_right _ _)) _
+      let old := ParseChange.unchanged p (pre.length+l*a.val.length) (atFrame (first+0)).lo
+      have ho : old.factor=powerWord a.val.toList d := by
+        have h := unchanged_aligned_power p pre a.val.toList post R l d hWord (by rw [he]; omega)
+        rw [he] at h
+        unfold old
+        rw [hL]
+        exact h
+      refine ⟨d,old.append site lo hi,le_rfl,by rw [Nat.one_mul,he],?_⟩
+      simp only [ParseChange.factor_append,FreeMonoid.ofList_append,ho,powerWord_ofList,
+        FreeMonoid.ofList_toList,hS,pow_one]
+      change (a.val^d*w).length<_ ∧ extendTyping s (a.val^d*w)=_ ∧ WordDist _ _ _
+      refine ⟨?_,?_,.refl _⟩
+      · rw [FreeMonoid.length_mul,word_length_pow,show r 0-l=d+d by unfold r; omega,Nat.add_mul]
+        exact Nat.add_lt_add_left shortW _
+      · rw [map_mul,map_pow,absorbed_pow_left hAbs, Nat.zero_add,pow_one]
+    | succ k ih =>
+      obtain ⟨u,c,hu,span,len,ty,dist⟩ := ih (by omega)
+      obtain ⟨hL,hR,hZ',hFit⟩ := hFrames (k+1) hk
+      have gap := hCon k hk
+      have le := Nat.add_le_add_left (Nat.mul_le_mul_right a.val.length
+        (show l≤r k by omega)) pre.length
+      obtain ⟨e,he⟩ := extend_between_guards a g.z.val hWord (atFrame (first+(k+1)))
+        g.alt hZ' hw gap hFit hL hR le c
+      let D := q (first+(k+1))-q (first+k)
+      have hD : d≤D := by unfold D; omega
+      have step : r (k+1)=r k+(D-d)+d := by unfold r D; omega
+      refine ⟨u+(D-d),e,by omega,by rw [step,Nat.succ_mul]; omega,?_⟩
+      rw [he]
+      change (FreeMonoid.ofList c.factor*a.val^(D-d)*w).length<_ ∧
+        extendTyping s (FreeMonoid.ofList c.factor*a.val^(D-d)*w)=_ ∧ WordDist _ _ _
+      refine ⟨?_,?_,((dist.append_right _).append_right _).trans
+        (collect_shift a.val w hu hD hBase (hComm k hk))⟩
+      · rw [FreeMonoid.length_mul,FreeMonoid.length_mul,word_length_pow,
+          show r (k+1)-l=r k-l+(D-d)+d by omega,Nat.add_mul (r k-l+(D-d)) d a.val.length,
+          Nat.add_mul (r k-l) (D-d) a.val.length]
+        exact Nat.add_lt_add (Nat.add_lt_add_right len _) shortW
+      · rw [map_mul,map_mul,ty,map_pow (extendTyping s) a.val,mul_assoc,
+          absorbed_pow_left hAbs, pow_succ w (k+1),map_mul _ (w^(k+1)) w]
+  obtain ⟨u,c,_,span,len,ty,dist⟩ := run n le_rfl
+  let v : VirtualBatch p a pre d m code :=
+    ⟨l,r n,by omega,⟨u,⟨c,a.val^u*code,dist⟩,rfl,by unfold m; omega⟩⟩
+  refine ⟨v,rfl,?_,c,len,ty⟩
+  change q (first+n)+d=q (j*(m+2)+m)+d
+  rw [show first+n=j*(m+2)+m by unfold first m; omega]
 
 end DiagonalSites
 end P13.OneHole

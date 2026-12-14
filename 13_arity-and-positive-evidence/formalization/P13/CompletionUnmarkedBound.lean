@@ -60,30 +60,38 @@ theorem unmarked_subtree_bound {start X : N} {orig : Tree G X}
   obtain ⟨r,hr⟩ := records_for_unmarked_subtree F h plan ps s t D M upper hTwo hAr
     hSub hMin hOK isOrig avoids
   obtain ⟨os,hWalk,hFront,_,_,hAlign⟩ := actual_postorder_aligned plan hT orig
-  let ls := Savings.levels 0 (os.map Prod.snd)
-  let levels := ls.toFinset
-  have stages (a : ↑levels) : ∃ z : AlignedReset orig plan M,
-      a.val+(z.overlay.material plan).weight=orig.weight := by
-    have ha : a.val∈ls := List.mem_toFinset.mp a.property
-    rcases (hWalk.level_attained 0 a.val).mp ha with h0 | ⟨z,hz,hw⟩
-    · refine ⟨⟨.original orig,.untouched orig,by rw [Overlay.mass]; exact Nat.zero_le _⟩,?_⟩
-      rw [h0,Nat.zero_add]
-      rfl
+  have hSum : (os.map Prod.snd).sum + plan.τ X=orig.weight := by
+    simpa only [ShortPlan.τ,Nat.add_comm] using hWalk.sum_balance.symm
+  -- Encode each integer by the actual record just before it and the offset.
+  have encode (i : Fin orig.weight) : ∃ z : AlignedReset orig plan M, ∃ u : Fin thick,
+      i.val+(z.overlay.material plan).weight=orig.weight+u.val := by
+    obtain ⟨x,hx,lo,hi⟩ := Savings.find_level (os.map Prod.snd) (hWalk.debits_le hT)
+      (plan.τ_le_thickness hT X) (Nat.zero_le i.val) (by rw [Nat.zero_add,hSum]; exact i.isLt)
+    let u : Fin thick := ⟨i.val-x,by omega⟩
+    rcases (hWalk.level_attained 0 x).mp hx with h0 | ⟨z,hz,hw⟩
+    · refine ⟨⟨.original orig,.untouched orig,by rw [Overlay.mass]; exact Nat.zero_le _⟩,u,?_⟩
+      change i.val+orig.weight=orig.weight+(i.val-x)
+      omega
     · obtain ⟨hz'⟩ := hAlign z hz
-      exact ⟨⟨z.1,hz',(hFront z hz).trans (Nat.mul_le_mul_right thick hHeight)⟩,
-        by simpa only [Nat.zero_add] using hw⟩
-  choose z hz using stages
-  have hCount : orig.weight≤levels.card*thick := by
-    have hSum : (os.map Prod.snd).sum + plan.τ X=orig.weight := by
-      simpa only [ShortPlan.τ,Nat.add_comm] using hWalk.sum_balance.symm
-    rw [←hSum]
-    exact Savings.length_le_count_mul _ (hWalk.debits_le hT) (plan.τ_le_thickness hT X)
-  apply count_from_records levels (fun i => r (z i)) _ hCount
-  intro a b he
-  have he' := AlignedReset.same_weight F h (hr (z a) (z b) he)
-  have ha := hz a
-  have hb := hz b
-  omega
+      refine ⟨⟨z.1,hz',(hFront z hz).trans (Nat.mul_le_mul_right thick hHeight)⟩,u,?_⟩
+      change i.val+(z.1.material plan).weight=orig.weight+(i.val-x)
+      omega
+  choose z u hu using encode
+  let c := blockLength A (S×T)
+  let k := Fintype.card A^c
+  let p := M+3*D*(M+G.fan X)
+  letI : Fintype (ResidueCode A c k p) := Fintype.ofFinite _
+  have inj : Function.Injective (fun i => (r (z i),u i)) := by
+    intro i j e
+    have hw := AlignedReset.same_weight F h (hr (z i) (z j) (congrArg Prod.fst e))
+    have he : u i=u j := congrArg Prod.snd e
+    have h₁ := hu i
+    have h₂ := hu j
+    omega
+  have hh := Fintype.card_le_of_injective _ inj
+  rw [Fintype.card_fin,Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,Fintype.card_fin,
+    ←Nat.card_eq_fintype_card] at hh
+  exact hh.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (residue_code_count c k p) _))
 
 end
 end P13.Completion
