@@ -2512,3 +2512,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.checked_domain_writer_output
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wrong_domain_on_domain_router
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_on_domain_router
+
+-- Checkpoint 215: one serial write-only program over all syntactically parsed inputs.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_domain_writer_on_parse
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_width_writer_on_parse
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_cell_writer_on_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_on_parsed_serial_writer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.invalid_numeric_on_parsed_serial_writer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parsed_serial_writer_output
