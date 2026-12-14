@@ -296,6 +296,9 @@ wrong-length verdict to that fixed output from the blank source machine.
 [Checkpoint 208](checkpoints/208-physical-canonical-writer-continuation.md) runs the
 canonical table writer directly from a prepared header bank without repeating allocation.
 
+[Checkpoint 209](checkpoints/209-validated-header-to-canonical-call.md) verifies that
+the actual validator calls the canonical writer on its correctly preserved header bank.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:

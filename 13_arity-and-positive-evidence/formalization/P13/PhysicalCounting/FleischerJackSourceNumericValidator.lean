@@ -14,6 +14,9 @@ open DiagnosticColumns
 def sourceNumericThen {r : ℕ} (K : Source r 2) :=
   advanceThen (sourceDomainThen (retreatThen (sourceWidthThen (sweepFooterThen K))))
 
+def SourceNumericTemp (k : Fin 128) : Prop :=
+  WidthTemporary k ∨ k=sourceFlagUnit ∨ k=productScratch
+
 theorem source_count_fits {N W n m : ℕ} (hn : n≤N) (hm : m≤N) (hW : 2*Length.width N≤W) :
     n*m<2^W := by
   have hFit := Length.fits_width N
@@ -38,6 +41,7 @@ theorem source_numeric_then_frame {r : ℕ} (K : Source r 2)
     let x := listInput raw
     ∃ (u : ℕ→Symbol) (zs : List (Row 128)) (j : Fin (raw.length+2)),
       Rows u (b+1) zs ∧ zs.length=ws.length ∧ u b=marker ∧ u cap=marker ∧
+      (∀ k,¬SourceNumericTemp k → bankNumbers zs k=bankNumbers ws k) ∧
       (ValidSourceFields F → j.val=F.table.states*(F.table.alphabet*F.table.bits)+1) ∧
       (BankAccepts (sourceNumericThen K) x cap i b t ↔
         ValidSourceFields F ∧ BankAccepts K x cap j b u) := by
@@ -98,19 +102,23 @@ theorem source_numeric_then_frame {r : ℕ} (K : Source r 2)
         rw [hLenV,hLenU,hLen]
         unfold diagnosticRegisterWidth
         omega
-      obtain ⟨z,zs,j,hDataZ,hLenZ,hLZ,hRZ,_,hJ,hS⟩ :=
+      obtain ⟨z,zs,j,hDataZ,hLenZ,hLZ,hRZ,hKeepZ,hJ,hS⟩ :=
         raw_source_sweep_continuation K hp hShape hDomain.2 i b v vs hLV hDataV
           (by rw [hLenV,hLenU]; exact hRV) hZV hTemps hNV hMV hWV' hCount hFitV
       rw [hLenV,hLenU] at hRZ hS
-      refine ⟨z,zs,j,hDataZ,hLenZ.trans (hLenV.trans hLenU),hLZ,hRZ,fun h => hJ h.2.2.2.2,?_⟩
+      have hFrame (k : Fin 128) (hk : ¬SourceNumericTemp k) : bankNumbers zs k=bankNumbers ws k := by
+        simp only [SourceNumericTemp,not_or] at hk
+        have hScratch : k≠widthScratch := fun he => hk.1 (.inr (.inr (.inr (.inr he))))
+        exact (hKeepZ k hk.2.2).trans ((hKeepV k hk.1 hk.2.1).trans (congrArg value (hKeep k hScratch)))
+      refine ⟨z,zs,j,hDataZ,hLenZ.trans (hLenV.trans hLenU),hLZ,hRZ,hFrame,fun h => hJ h.2.2.2.2,?_⟩
       exact (hBefore.trans (and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl hS)))).trans
         ⟨fun h => ⟨⟨h.2.1,h.1,h.2.2.1,hShape,h.2.2.2.1⟩,h.2.2.2.2⟩,
           fun h => ⟨h.1.2.1,h.1.1,h.1.2.2.1,h.1.2.2.2.2,h.2⟩⟩
     · have hV : ¬ValidSourceFields F := fun h => hCanonical h.2.2.1
-      exact ⟨t,ws,i,hRows,rfl,hL,hR,fun h => (hV h).elim,
+      exact ⟨t,ws,i,hRows,rfl,hL,hR,(fun _ _ => rfl),fun h => (hV h).elim,
         ⟨fun h => (hCanonical (hBefore.mp h).2.2.1).elim,fun h => (hV h.1).elim⟩⟩
   · have hV : ¬ValidSourceFields F := fun h => hDomain ⟨h.2.1,h.1⟩
-    exact ⟨t,ws,i,hRows,rfl,hL,hR,fun h => (hV h).elim,
+    exact ⟨t,ws,i,hRows,rfl,hL,hR,(fun _ _ => rfl),fun h => (hV h).elim,
       ⟨fun h => (hDomain ⟨(hDR.mp h).1,(hDR.mp h).2.1⟩).elim,fun h => (hV h.1).elim⟩⟩
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
