@@ -260,6 +260,9 @@ DFA encodings by an executable functional validator; physical validation is not 
 [Checkpoint 196](checkpoints/196-numbered-examples.md) verifies the remaining numbered
 examples: test direction, two occurrences, and short rule witnesses with one long typed yield.
 
+[Checkpoint 197](checkpoints/197-physical-raw-source-header.md) links the actual blank-start
+source header loader to the raw parser, even when parsed fields are numerically invalid.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
