@@ -22,9 +22,10 @@ bounds. Theorem 3.5, the full nonadjacency normalization (Lemma 2.2),
 the Boolean decision (Theorem 8.2), and all numbered appendix results
 are checked. The executable native membership query now has a
 polynomial work bound at fixed fan-out and rank with an explicit
-numbered rule roster. The remaining whole-compiler runtime and the
-standard-machine diagnostic link are tracked in [COVERAGE.md](COVERAGE.md).
-See [checkpoint 91](checkpoints/91-metered-membership.md).
+numbered rule roster. The fixed-cap ordinary and reduced operators also have verified
+construction and membership budgets from raw data. The remaining
+inclusion and standard-machine diagnostic links are tracked in
+[COVERAGE.md](COVERAGE.md). See [checkpoint 94](checkpoints/94-fixed-cap-operators.md).
 
 
 ## Build and audit
