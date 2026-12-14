@@ -2367,3 +2367,18 @@ import P13
 #print axioms P13.Diagnostics.FleischerJack.table_condition_iff_empty_nonempty_alphabet
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_emitted_target_polarity
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_physical_reduction_on_dfa
+
+-- Checkpoint 191: all three geometry claims under label trim, with exact root tape positions.
+#print axioms P13.MCFG.Geometry.rule_letters_le_use
+#print axioms P13.MCFG.Geometry.rule_letters_le_thickness
+#print axioms P13.MCFG.Geometry.label_trim_uses_all
+#print axioms P13.MCFG.Geometry.rootHole_length
+#print axioms P13.MCFG.Geometry.rootHole_fills
+#print axioms P13.MCFG.Geometry.short_common_contexts
+#print axioms P13.TupleContext.slot_offset_succ
+#print axioms P13.TupleContext.slot_position_exact
+#print axioms P13.TupleContext.slots_strictly_separated
+#print axioms P13.MCFG.Geometry.frame_exact_tape
+#print axioms P13.MCFG.Geometry.locate_address
+#print axioms P13.MCFG.Geometry.frame_intervals
+#print axioms P13.MCFG.Geometry.addressed_node_intervals

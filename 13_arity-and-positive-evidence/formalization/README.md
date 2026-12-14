@@ -241,6 +241,10 @@ source, resources and target polarity on canonical DFA encodings
 with nonempty alphabet, including an accepting initial state.
 
 
+[Checkpoint 191](checkpoints/191-geometry-of-addressed-nodes.md)
+verifies the new interval geometry, rule letter cost and common contexts
+under the required label productivity, recording the printed trim gap.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
