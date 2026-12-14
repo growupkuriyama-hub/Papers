@@ -2448,3 +2448,8 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_domain_then_frame
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_transition_cells_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_sweep_continuation
+
+-- Checkpoint 203: physical canonical width, including the one-state floor.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_width_floor_at_row_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_canonical_width_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_width_then_frame

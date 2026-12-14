@@ -278,6 +278,9 @@ the full expected raw length with the input length, for both passing and failing
 [Checkpoint 202](checkpoints/202-physical-source-range-checks.md) verifies the source
 domain guard and the physical sweep of the transition prefix, excluding the final flags.
 
+[Checkpoint 203](checkpoints/203-physical-exact-source-width.md) checks the exact
+source bit width, including the one-state floor, and restores the cell sweep scratch columns.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
