@@ -210,6 +210,8 @@ combines the physical source-address plan with the literal reads.
 streams one unary footer field on the physical write-only machine.
 [Checkpoint 176](checkpoints/176-physical-stream-handoffs.md)
 puts the streamed word and exact first exit on the same physical trace.
+[Checkpoint 177](checkpoints/177-physical-linked-writers.md)
+links two first-exit writers with no output at the switch.
 The full generating loop is still open.
 
 
