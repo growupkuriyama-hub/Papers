@@ -729,3 +729,6 @@ import P13.Stage5HeavyGroup
 import P13.PhysicalCounting.ReachabilityGraphPayload
 import P13.PhysicalCounting.MeteredOrdinalPayload
 import P13.PhysicalCounting.ReachabilityGraphStreamGuard
+
+import P13.Proposition92Core
+import P13.PhysicalCounting.DeterministicWriterDebit
