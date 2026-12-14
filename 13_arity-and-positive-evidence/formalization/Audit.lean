@@ -1875,3 +1875,18 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_post_shape
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_return_sound
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_return_complete
+
+-- Checkpoint 131: complete physical depth loop from a prepared tape.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.CountingLayerLayout.block_fits
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.layer_round_call_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.layer_round_call_complete
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.layer_advance_reports
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.layer_final_site_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.layer_final_prepared_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_counting_layer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prepared_layer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prepared_automaton_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.walkGeometry
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.layerGeometry
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.numeric_layer_entry
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fixed_prepared_test
