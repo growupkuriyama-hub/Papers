@@ -108,7 +108,9 @@ proves a polynomial shortest accepting witness bound on the actual
 binary tape and verifies one step of bank widening. Blank initialization
 and whole-machine closure remain open. [Checkpoint 133](checkpoints/133-stage4-alignment-and-fleischer-jack.md)
 maps the stage-4 numbering and verifies the new Fleischer–Jack DFA table
-reduction used in Proposition 9.2.
+reduction used in Proposition 9.2. [Checkpoint 134](checkpoints/134-positive-binary-and-blank-prefix.md)
+verifies Lemma 7.6 on the final positive trimmed grammar and connects the
+blank input length program to a fixed zero-padding block.
 
 
 ## Build and audit
