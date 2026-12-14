@@ -23,11 +23,13 @@ def unaryOutputEvent (p : Fin 4) (f : Bool) : Option Bool :=
 
 def unaryWriter {C : ℕ} (zero cnt : Fin C) := driverWriter (unaryOutputDriver zero cnt) unaryOutputEvent
 
+def unaryOutputStop (p : Fin 4) : Bool := decide (p=3)
+
 private theorem unary_emit_rest {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt)
     (x : Fin N→Bool) (i : Fin (N+2)) (ws : List (Row C)) (num : ℕ)
     (hz : value (column zero ws)=0) (hCnt : value (column cnt ws)=num) :
     let D := unaryOutputDriver zero cnt
-    ∃ out, LiveRun D x ⟨1,i,ws⟩ (List.replicate (num+2) 0) ⟨3,i,out⟩ ∧
+    ∃ out, Until D x unaryOutputStop ⟨1,i,ws⟩ (List.replicate (num+2) 0) ⟨3,i,out⟩ ∧
       logicalDriverOutput D unaryOutputEvent x ⟨1,i,ws⟩ (List.replicate (num+2) 0) =
         List.replicate num true ∧
       value (column cnt out)=0 ∧ ∀ k,k≠cnt → column k out=column k ws := by
@@ -50,7 +52,7 @@ private theorem unary_emit_rest {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt)
         ((unaryOutputEvent 2 (evaluate .copy zero cnt false q.2).1).toList++[])=[]
       rw [hQ]
       rfl
-    exact ⟨u,.cons h1 (.cons h2 (.nil _)),hl,hZero,
+    exact ⟨u,.more (by rfl) h1 (.more (by rfl) h2 (.done (by rfl))),hl,hZero,
       fun k hk => (other_column .copy zero cnt k false q.2 hk).trans (other_column .subtract zero cnt k true ws hk)⟩
   | succ num ih =>
     let q := evaluate .subtract zero cnt true ws
@@ -64,18 +66,18 @@ private theorem unary_emit_rest {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt)
       simp [nextLive,D,unaryOutputDriver,Command.effect,decreaseCommand,move,hQ]
       rfl
     obtain ⟨u,hRun,hWrite,hCnt',hKeep⟩ := ih q.2 hZero hNum
-    refine ⟨u,.cons h1 hRun,?_,hCnt',fun k hk => (hKeep k hk).trans (other_column .subtract zero cnt k true ws hk)⟩
+    refine ⟨u,.more (by rfl) h1 hRun,?_,hCnt',fun k hk => (hKeep k hk).trans (other_column .subtract zero cnt k true ws hk)⟩
     rw [show num+1+2=(num+2)+1 by omega,List.replicate_succ,logicalDriverOutput,h1]
     change ((unaryOutputEvent 1 q.1).toList++
       logicalDriverOutput D unaryOutputEvent x ⟨1,i,q.2⟩ (List.replicate (num+2) 0))=_
     rw [show q.1=false from hQ,hWrite]
     rfl
 
-theorem unary_emit_live {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt) (x : Fin N→Bool)
+theorem unary_emit_until {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt) (x : Fin N→Bool)
     (i : Fin (N+2)) (ws : List (Row C)) (num : ℕ)
     (hz : value (column zero ws)=0) (hCnt : value (column cnt ws)=num) :
     let D := unaryOutputDriver zero cnt
-    ∃ out, LiveRun D x ⟨0,i,ws⟩ (List.replicate (num+3) 0) ⟨3,i,out⟩ ∧
+    ∃ out, Until D x unaryOutputStop ⟨0,i,ws⟩ (List.replicate (num+3) 0) ⟨3,i,out⟩ ∧
       logicalDriverOutput D unaryOutputEvent x ⟨0,i,ws⟩ (List.replicate (num+3) 0) =
         false::List.replicate num true ∧
       value (column cnt out)=0 ∧ ∀ k,k≠cnt → column k out=column k ws := by
@@ -90,11 +92,45 @@ theorem unary_emit_live {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt) (x : Fi
   obtain ⟨u,hRun,hw,hu,hKeep⟩ :=
     unary_emit_rest zero cnt hn x i q num ((congrArg value (hQ zero)).trans hz)
       ((congrArg value (hQ cnt)).trans hCnt)
-  refine ⟨u,.cons h0 hRun,?_,hu,fun k hk => (hKeep k hk).trans (hQ k)⟩
+  refine ⟨u,.more (by rfl) h0 hRun,?_,hu,fun k hk => (hKeep k hk).trans (hQ k)⟩
   rw [show num+3=(num+2)+1 by omega,List.replicate_succ,logicalDriverOutput,h0]
   change (some false).toList ++ logicalDriverOutput D unaryOutputEvent x ⟨1,i,q⟩ (List.replicate (num+2) 0)=_
   rw [hw]
   rfl
+
+theorem unary_emit_live {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt) (x : Fin N→Bool)
+    (i : Fin (N+2)) (ws : List (Row C)) (num : ℕ)
+    (hz : value (column zero ws)=0) (hCnt : value (column cnt ws)=num) :
+    let D := unaryOutputDriver zero cnt
+    ∃ out, LiveRun D x ⟨0,i,ws⟩ (List.replicate (num+3) 0) ⟨3,i,out⟩ ∧
+      logicalDriverOutput D unaryOutputEvent x ⟨0,i,ws⟩ (List.replicate (num+3) 0) =
+        false::List.replicate num true ∧
+      value (column cnt out)=0 ∧ ∀ k,k≠cnt → column k out=column k ws := by
+  obtain ⟨out,h,hO,hZero,hKeep⟩ := unary_emit_until zero cnt hn x i ws num hz hCnt
+  exact ⟨out,h.live,hO,hZero,hKeep⟩
+
+theorem physical_unary_field_first {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt)
+    (x : Fin N→Bool) (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (num : ℕ)
+    (hz : value (column zero ws)=0) (hCnt : value (column cnt ws)=num)
+    (hl : t b=marker) (hRows : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    let W := unaryWriter zero cnt
+    let D := unaryOutputDriver zero cnt
+    let start := driveStart D 0 i (b+1) t
+    let cap := b+1+C*ws.length
+    ∃ as u out, as.length≤(num+3)*(4*(C*ws.length)+3) ∧
+      BoundedTrace W.machine x cap start as ∧
+      FirstExit W.machine x (nodeExit unaryOutputStop) start as (driveStart D 3 i (b+1) u) ∧
+      emission (TwoTrack.step W.machine x) (W.outputAt x) start as=false::List.replicate num true ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ value (column cnt out)=0 ∧
+      (∀ k,k≠cnt → column k out=column k ws) ∧ u b=marker ∧ u cap=marker := by
+  obtain ⟨out,hRun,hO,hZero,hKeep⟩ := unary_emit_until zero cnt hn x i ws num hz hCnt
+  obtain ⟨as,u,hT,hB,hFirst,hOut,hR,hFrame⟩ :=
+    replay_until_writer (unaryOutputDriver zero cnt) unaryOutputEvent hRun b t hl hRows hr
+  rw [hO] at hOut
+  rw [List.length_replicate] at hT
+  have hLast : b+C*ws.length<b+1+C*ws.length := by omega
+  exact ⟨as,u,out,hT,hB,hFirst,hOut,hR,hRun.live.width,hZero,hKeep,
+    (hFrame b (.inl le_rfl)).trans hl,(hFrame (b+1+C*ws.length) (.inr hLast)).trans hr⟩
 
 theorem physical_unary_field_output {C N : ℕ} (zero cnt : Fin C) (hn : zero≠cnt)
     (x : Fin N→Bool) (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (num : ℕ)
