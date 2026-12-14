@@ -174,8 +174,11 @@ width gate. [Checkpoint 159](checkpoints/159-prepared-footer-width-gate.md)
 checks both width inequalities on a positive prepared bank, including
 a genuine rejecting arm.
 [Checkpoint 160](checkpoints/160-blank-footer-width-validation.md)
-places both width bounds in the full blank-start diagnostic. Whole-payload
-cell-range validation and arbitrary malformed-input rejection remain.
+places both width bounds in the full blank-start diagnostic.
+[Checkpoint 161](checkpoints/161-streaming-cell-range-sweep.md)
+checks the physical loop scanning all literal cells in order, with no
+per-cell seek. Its blank-start linkage and arbitrary malformed-input
+rejection remain.
 
 
 ## Build and audit

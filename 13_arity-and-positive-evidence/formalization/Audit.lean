@@ -2160,3 +2160,8 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_rejects_invalid_width
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_rejects_bad_length
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_rejects_zero_dimension
+
+-- Checkpoint 161: the real streaming cell-range loop.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.cells_from_succ
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_cells_from_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_cell_sweep_first

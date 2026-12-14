@@ -633,3 +633,4 @@ import P13.PhysicalCounting.DiagnosticWidthBank
 import P13.PhysicalCounting.DiagnosticClosedInterval
 import P13.PhysicalCounting.DiagnosticWidthGate
 import P13.PhysicalCounting.DiagnosticWidthGuardedTest
+import P13.PhysicalCounting.DiagnosticCellSweep
