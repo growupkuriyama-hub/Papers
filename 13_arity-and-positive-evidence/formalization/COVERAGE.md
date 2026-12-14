@@ -125,7 +125,9 @@ Numbered examples are tracked separately from theorem counts.
    a polarity change); the physical reduction has this polarity.
    The first-stage graph-to-DFA prepared physical output bit and
    exact canonical format are checked in checkpoint 232. Its complete
-   streaming loop and blank-start writer remain open. The classical
+   streaming loop and blank-start writer remain open. Checkpoint 233
+   verifies the metered physical stream given a local first-return
+   contract, with the concrete graph continuation still to be connected. The classical
    completeness of DFA emptiness and the cited closure theorem
    \(\mathsf{NL}=\mathsf{coNL}\) are not reproved here.
 2. Keep the historical counterexample to the fixed source's unamended

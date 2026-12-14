@@ -2618,3 +2618,4 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_selected_cell_first
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_decode_first
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_payload_bit_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.metered_ordinal_payload
