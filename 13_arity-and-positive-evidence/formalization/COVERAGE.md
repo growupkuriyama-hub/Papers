@@ -67,9 +67,9 @@ formalizing the supporting sections (especially the non-CFL crossing example).
 
 ## Remaining work
 
-1. Charge the ordinary/reduced compiler from input samples, including
-   name generation, aggregate candidate validation, relabeling, and
-   rule-list deduplication. Connect it to the measured native query.
+1. Instantiate the metered compiler/query interface (checkpoint 93)
+   with explicit fixed-cap ordinary and reduced roster budgets from
+   the respective input inventories, including bounded-name generation.
 2. Compose the bound with the one-sided inclusion decision (8.1).
 3. Complete the standard-machine NL/coNL diagnostic link where required.
 4. Preserve the documented empty-target exception to the printed
