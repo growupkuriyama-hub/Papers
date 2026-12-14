@@ -129,6 +129,10 @@ as table data. The rest of the oracle and counting handoff, and
 arbitrary malformed-input checks, are still open. [Checkpoint 142](checkpoints/142-physical-prefix-alphabet-scan.md)
 verifies the actual callable one-letter comparison and full alphabet
 scan on the prefix, retaining the original cost bound and head returns.
+[Checkpoint 143](checkpoints/143-physical-prefix-edge-and-rewind.md)
+verifies the entire local binary edge query on that actual input and
+joins the blank-start initializer to a physical rewind. The complete
+counting loop on the footer tape is not yet connected.
 
 
 ## Build and audit

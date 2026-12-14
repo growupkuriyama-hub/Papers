@@ -2013,3 +2013,13 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bool_query_return_at
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.letter_oracle_prefix_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.scan_oracle_prefix_first
+
+-- Checkpoint 143: full local edge call and blank input rewind.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepared_prefix_table_oracle
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_running_prefix_edge_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_running_prefix_edge_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_entry_prefix_edge_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_edge_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prefix_edge_oracle
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prefix_edge_then
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_rewind_first

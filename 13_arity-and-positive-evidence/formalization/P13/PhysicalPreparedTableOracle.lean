@@ -61,15 +61,15 @@ def TableQueryLayout.hasInput {C n m : ℕ} (P : TableQueryLayout C) (mode : Que
   value (column P.right ws)=q.val ∧ value (column P.goalL ws)=U.val ∧
   value (column P.goalR ws)=V.val
 
-theorem prepared_table_oracle {C n m w : ℕ} (P : TableQueryLayout C)
+theorem prepared_prefix_table_oracle {C inputN n m w : ℕ} (P : TableQueryLayout C)
     (hProtect : ∀ k∈P.sources,k∉Set.range P.e)
-    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (p q U V : Fin n) (mode : QueryMode m)
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (x : Fin inputN→Bool) (table : DensePrefix x w d) (p q U V : Fin n) (mode : QueryMode m)
     (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (hWpos : 0<w)
     (hData : P.hasInput mode w p q U V ws)
     (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
     (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
     let scan := match mode with | .all => true | .one _ => false
-    ∃ u out, AlignedRun (preparedTableOracle P scan) (raw h d) 0 (b+1) (b+1+C*ws.length)
+    ∃ u out, AlignedRun (preparedTableOracle P scan) x 0 (b+1) (b+1+C*ws.length)
       (P.plan.length*(4*(C*ws.length)+3)+1+mode.debit C ws.length n w p.val q.val) t u ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧
       value (column P.output out)=(if mode.answer d p q U V then 1 else 0) ∧
@@ -102,13 +102,13 @@ theorem prepared_table_oracle {C n m w : ℕ} (P : TableQueryLayout C)
   have hV := (congrArg value (hKeep P.goalR hGR)).trans hv
   have hZ := (congrArg value (hKeep P.zero hZero)).trans hz
   have hO := (congrArg value (hKeep P.one hOne)).trans ho
-  obtain ⟨s,hCopyRun,hMid,hL,hR⟩ := copy_routine_first P.zero P.plan (raw h d) 0 b t ws hl hw hr
+  obtain ⟨s,hCopyRun,hMid,hL,hR⟩ := copy_routine_first P.zero P.plan x 0 b t ws hl hw hr
   have hLen : mid.length=ws.length := runCopies_length _ _
   have hR' : s (b+1+C*mid.length)=marker := by rw [hLen]; exact hR
   cases mode with
   | one a =>
     obtain ⟨u,out,hRun,hOut,hN,hVal,hFrame,hLu,hRu⟩ :=
-      letter_oracle_first P.e P.goalL P.goalR P.zero P.one P.output hGL hGR hZero hOne h d p q U V a
+      letter_oracle_prefix_first P.e P.goalL P.goalR P.zero P.one P.output hGL hGR hZero hOne h d x table p q U V a
         b s mid hWpos hz' hf' hp' hw' ho' hq' hs' hU hV hZ hO
         (hLen.symm ▸ hFit) (hLen.symm ▸ hCap) hL hMid hR'
     rw [hLen] at hRun hN hRu
@@ -117,11 +117,27 @@ theorem prepared_table_oracle {C n m w : ℕ} (P : TableQueryLayout C)
     · exact fun k hk ho => (hFrame k hk ho).trans (hKeep k hk)
   | all =>
     obtain ⟨u,out,hRun,hOut,hN,hVal,hFrame,hLu,hRu⟩ :=
-      scan_oracle_first P.e P.left P.goalL P.goalR P.zero P.one P.output hLeft hGL hGR hZero hOne
-        h d p q U V b s mid hWpos hz' hf' hP hw' ho' hq' hs' hU hV hZ hO
+      scan_oracle_prefix_first P.e P.left P.goalL P.goalR P.zero P.one P.output hLeft hGL hGR hZero hOne
+        h d x table p q U V b s mid hWpos hz' hf' hP hw' ho' hq' hs' hU hV hZ hO
         (hLen.symm ▸ hFit) (hLen.symm ▸ hCap) hL hMid hR'
     rw [hLen] at hRun hN hRu
     exact ⟨u,out,hCopyRun.then hRun,hOut,hN,hVal,
       (fun k hk ho => (hFrame k hk ho).trans (hKeep k hk)),hLu,hRu⟩
+
+theorem prepared_table_oracle {C n m w : ℕ} (P : TableQueryLayout C)
+    (hProtect : ∀ k∈P.sources,k∉Set.range P.e)
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (p q U V : Fin n) (mode : QueryMode m)
+    (b : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (hWpos : 0<w)
+    (hData : P.hasInput mode w p q U V ws)
+    (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
+    (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    let scan := match mode with | .all => true | .one _ => false
+    ∃ u out, AlignedRun (preparedTableOracle P scan) (raw h d) 0 (b+1) (b+1+C*ws.length)
+      (P.plan.length*(4*(C*ws.length)+3)+1+mode.debit C ws.length n w p.val q.val) t u ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧
+      value (column P.output out)=(if mode.answer d p q U V then 1 else 0) ∧
+      (∀ k,k∉Set.range P.e → k≠P.output → column k out=column k ws) ∧
+      u b=marker ∧ u (b+1+C*ws.length)=marker := by
+  exact prepared_prefix_table_oracle P hProtect h d (raw h d) (raw_dense_prefix h d) p q U V mode b t ws hWpos hData hFit hCap hl hw hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
