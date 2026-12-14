@@ -746,3 +746,7 @@ import P13.PhysicalCounting.WidePackedConfiguration
 import P13.PhysicalCounting.ImplicitGraphHeader
 import P13.PhysicalCounting.ImplicitGraphObservation
 import P13.PhysicalCounting.ImplicitGraphPrepare
+import P13.PhysicalCounting.ImplicitGraphHardnessClosure
+import P13.PhysicalCounting.ImplicitGraphTerminalFilter
+import P13.PhysicalCounting.ImplicitControlRead
+import P13.PhysicalCounting.WideWorkPatch

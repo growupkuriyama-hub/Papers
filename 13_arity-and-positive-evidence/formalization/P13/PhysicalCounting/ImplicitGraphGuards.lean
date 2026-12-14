@@ -39,7 +39,7 @@ private theorem select_equality (ws : List (Row 128)) (a b : Fin 128) :
       decide (bankNumbers ws a=bankNumbers ws b) := by
   simp [registerTest,bankNumbers]
 
-private theorem implicit_guard_first {N : ℕ} {A : Type} (T : GuardTree 128 A)
+theorem implicit_guard_first {N : ℕ} {A : Type} (T : GuardTree 128 A)
     (jobs : A→AlignedRoutine) (f : Bool) (x : Fin N→Bool) (i : Fin (N+2)) (b : ℕ)
     (t : ℕ→Symbol) (ws : List (Row 128))
     (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker)
