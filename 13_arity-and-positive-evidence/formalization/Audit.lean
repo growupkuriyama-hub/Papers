@@ -2437,3 +2437,9 @@ import P13
 -- Checkpoint 200: blank header followed by physical payload arithmetic.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_fields_le_raw_length
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_shape_first
+
+-- Checkpoint 201: literal-versus-expected source length on the physical tape.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_length_bank_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.aligned_compare_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_length_decision_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_length_decision_first
