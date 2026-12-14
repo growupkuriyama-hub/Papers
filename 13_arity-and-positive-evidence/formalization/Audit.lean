@@ -2693,3 +2693,10 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_radices_first
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_header_arity_first
 #print axioms P13.Diagnostics.ReachabilityDFA.blank_implicit_prepare_first
+#print axioms P13.Diagnostics.ReachabilityDFA.packed_terminal_no_nonidle
+#print axioms P13.Diagnostics.ReachabilityDFA.active_source_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.control_read_tag
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.control_read_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_work_patch_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_emptiness_hard_of_nonacceptance_compiler
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.proposition_9_2_of_nonacceptance_compiler
