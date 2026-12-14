@@ -38,6 +38,21 @@ Section 2.5 splits the proofs of Theorems 2.3 and 2.4 into fourteen modules (Tab
 
 Appendix C (explicit degrees, including degree 8 on the diagonal) is not used by the classification. Table 4 lists the orders used in its proof. The decision procedure in §8.2 uses the run annotations of §4 and does not depend on the period proof.
 
+## Source layout / 現行 TeX と研究資料の区別
+
+Only the following two independent source sets are used for the current manuscript:
+
+| Edition | Entry point | Included files (relative to its directory) |
+| --- | --- | --- |
+| English | [main.tex](main.tex) | `classification.tex`, `growth.tex`, `completion.tex`, `period.tex`, `obstruction.tex`, `learning.tex`, `comparison.tex`, `shape.tex`, `degree.tex`, `references.tex` |
+| Japanese | [japanese/main_JP.tex](japanese/main_JP.tex) | The same ten section filenames, under `japanese/`. |
+
+- [research/archive/](research/archive/): historical manuscript snapshots and unused proof fragments; not part of either current build.
+- [research/pre-astra-stage2/PROOF.tex](research/pre-astra-stage2/PROOF.tex): research-only alternative proof, preserved alongside its supporting reports; not an input to the current manuscript.
+- `formalization/` and `checks/`: separate Lean and finite-check sources; not TeX manuscript inputs.
+
+現行原稿の編集対象は英語版・日本語版の上記各11ファイルです。旧稿や代替証明は研究履歴として保持し、現行原稿には混ぜません。投稿用ソースを準備するときは対象言語版の11個の TeX を選び、`research/` を同梱する必要はありません。
+
 ## Reproduction
 
 Use TeX Live with Latin Modern for English and Noto Serif CJK JP for Japanese. The finite checks require Python 3.10 or later and use the standard library.
