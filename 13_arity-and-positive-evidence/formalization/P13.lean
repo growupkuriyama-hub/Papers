@@ -454,3 +454,7 @@ import P13.AppendixSlidingTyping
 import P13.AppendixSlidingIdempotents
 
 import P13.AppendixHeavyBound
+
+import P13.AppendixBinaryReach
+
+import P13.AppendixContextEvidence
