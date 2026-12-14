@@ -172,7 +172,10 @@ remaining standard complexity premises.
    protected bank, with both work and input boundary failures.
    Checkpoint 260 connects actual upstream observations, exact ticks,
    the full reset/replay loop, and the final virtual read. The
-   downstream control, space and blank startup remain to be linked.
+   downstream control and all-prefix space are linked in checkpoint 261.
+   The prepared machine has exact acceptance and exact successful
+   output, for deterministic or nondeterministic downstream input.
+   Blank startup and the final standard-model translation remain.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 

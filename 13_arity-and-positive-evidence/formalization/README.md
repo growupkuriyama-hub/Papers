@@ -60,6 +60,9 @@ connects the exact physical update of either saved machine.
 [Checkpoint 260](checkpoints/260-exact-physical-virtual-input-feeder.md)
 connects upstream reset and exact repeated execution to the virtual
 input observation while leaving the downstream state intact.
+[Checkpoint 261](checkpoints/261-verified-prepared-composition.md)
+verifies the full downstream protocol on that prepared bank,
+including acceptance, exact output, and the bound on every prefix.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.

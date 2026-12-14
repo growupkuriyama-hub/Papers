@@ -765,3 +765,4 @@ import P13.PhysicalCounting.VirtualCursorCell
 import P13.PhysicalCounting.VirtualCursorRead
 import P13.PhysicalCounting.VirtualMachineInstruction
 import P13.PhysicalCounting.VirtualInputFeeder
+import P13.PhysicalCounting.VirtualPreparedClosure
