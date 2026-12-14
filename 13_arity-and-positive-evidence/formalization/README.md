@@ -144,7 +144,10 @@ caller columns and the survey-call contract.
 both modes of the flagged ordinal survey on that input.
 [Checkpoint 147](checkpoints/147-prefix-counting-depth-loop.md)
 verifies every prepared round and the final sink test on that input.
-The complete blank handoff and general input validation remain open.
+[Checkpoint 148](checkpoints/148-blank-footer-diagnostic.md) links
+blank start to that verifier on the same input and proves a polynomial
+accepting witness for canonical tables. Arbitrary malformed-input
+rejection and the physical output transducer remain open.
 
 
 ## Build and audit
