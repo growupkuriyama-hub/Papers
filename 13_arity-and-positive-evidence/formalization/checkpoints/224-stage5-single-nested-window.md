@@ -19,7 +19,6 @@ Both minima are attained. In the upward order, the outer minimum is
 strictly smaller than the inner minimum because equality is excluded
 by the replay lemma. There cannot be (ell) strict steps among
 the (ell) possible image sizes. `local_period_nested_cutoff` uses
-(R=min(
-u,ho_L(A))) and verifies the same explicit threshold as
+`R=min(nu,rho_L(A))` and verifies the same explicit threshold as
 the legacy proof. No theorem about every smaller window is an
 assumption of this route. It does not edit the manuscript.

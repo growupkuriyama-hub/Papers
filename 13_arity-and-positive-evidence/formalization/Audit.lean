@@ -2592,3 +2592,6 @@ import P13
 #print axioms P13.OneHole.Stage5.single_nested_step
 #print axioms P13.OneHole.Stage5.local_period_nested
 #print axioms P13.OneHole.Stage5.local_period_nested_cutoff
+#print axioms P13.OneHole.Stage5.endpoint_average
+#print axioms P13.OneHole.Stage5.collected_batch_ordered
+#print axioms P13.OneHole.Stage5.ordered_batch_change
