@@ -1,6 +1,6 @@
 import P11.TextLearner
 
-/-! The abstract transfer in Lemma 7.6. Both stabilization and locking
+/-! The abstract transfer in Lemma 7.9. Both stabilization and locking
 are at the actual grammar output, not just equality of descriptions
 up to some unspecified semantics. -/
 namespace P13.OperatorTexts
@@ -26,6 +26,32 @@ def Valid (family : Set (Set W)) : Prop :=
 
 def Characteristic (L : Set W) (F : Finset W) : Prop :=
   (F : Set W)⊆L ∧ ∀ K : Finset W, F⊆K → (K : Set W)⊆L → lang (op K)=L
+
+omit [DecidableEq W] in
+theorem operator_empty_language {family : Set (Set W)}
+    (hV : Valid op lang family) (hEmpty : ∅∈family) :
+    lang (op ∅)=∅ :=
+  Set.Subset.antisymm (hV ∅ ∅ hEmpty (by simp)).2 (Set.empty_subset _)
+
+omit [DecidableEq W] in
+theorem empty_target_characteristic {family : Set (Set W)}
+    (hV : Valid op lang family) (hEmpty : ∅∈family) :
+    Characteristic op lang ∅ ∅ := by
+  refine ⟨by simp,?_⟩
+  intro K _ h
+  have hK : K=∅ := Finset.not_nonempty_iff_eq_empty.mp (fun ⟨w,hw⟩ => h hw)
+  rw [hK]
+  exact operator_empty_language op lang hV hEmpty
+
+theorem empty_target_initial_exact {family : Set (Set W)}
+    (hV : Valid op lang family) (hEmpty : ∅∈family) :
+    lang (hypothesis op lang accept correct [])=∅ :=
+  operator_empty_language op lang hV hEmpty
+
+omit [DecidableEq W] in
+theorem empty_target_has_no_text : ¬∃ t : ℕ→W, IsText (∅ : Set W) t := by
+  rintro ⟨t,ht⟩
+  exact (ht (t 0)).mpr ⟨0,rfl⟩
 
 omit [DecidableEq W] in
 theorem forces_inclusion {family : Set (Set W)} {L : Set W} {F : Finset W}
@@ -107,8 +133,7 @@ theorem cheapest_repeat {family : Set (Set W)} {L : Set W} {F : Finset W}
     by_contra he
     have h0 : F=∅ := Finset.not_nonempty_iff_eq_empty.mp he
     have hEL := hF.2 ∅ (by rw [h0]) (by simp)
-    exact hL.ne_empty (hEL.symm.trans (Set.Subset.antisymm
-      (hV ∅ ∅ hEmpty (by simp)).2 (Set.empty_subset _)))
+    exact hL.ne_empty (hEL.symm.trans (operator_empty_language op lang hV hEmpty))
   obtain ⟨a,ha,hMin⟩ := Finset.exists_min_image F cost hN
   exact ⟨a,ha,hMin,canonical_lock op lang accept correct hF ha,by simp [Finset.sum_toList]⟩
 

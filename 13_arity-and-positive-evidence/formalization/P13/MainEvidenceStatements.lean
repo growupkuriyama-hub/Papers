@@ -58,6 +58,18 @@ def ForceBound (s : PosWord A →ₙ* S) (f h : ℕ) : Prop :=
       (F : Set (Word A))⊆withEmpty G.lang e ∧ cost F≤c*(G.g+T+1)^d ∧
       ∀ Q : Set (Word A), SubUpTo s Q h → (F : Set (Word A))⊆Q → withEmpty G.lang e⊆Q
 
+omit [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S] in
+theorem empty_target_zero_evidence (op : Operator A) (s : PosWord A →ₙ* S) (h : ℕ)
+    (hV : op.valid s h) :
+    OperatorTexts.Characteristic op.build op.lang ∅ ∅ ∧ cost (∅ : Finset (Word A))=0 ∧
+      ¬∃ t : ℕ→Word A, IsText ∅ t := by
+  have hEmpty : (∅ : Set (Word A))∈{L : Set (Word A) | SubUpTo s L h} := by
+    intro d _ _ x y _ hs
+    obtain ⟨E,hE,_⟩ := hs
+    exact (show False from hE).elim
+  exact ⟨OperatorTexts.empty_target_characteristic _ _ hV hEmpty,by simp [cost],
+    OperatorTexts.empty_target_has_no_text⟩
+
 omit [Fintype S] in
 theorem rec_op (s : PosWord A →ₙ* S) :
     ∃ op : Operator A, op.valid s 1 ∧
