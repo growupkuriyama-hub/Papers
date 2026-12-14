@@ -226,6 +226,8 @@ reads the source-state and source-letter/layer fields by tape operations.
 routes the exact source job on the bank and preserves the whole tape at the guard.
 [Checkpoint 184](checkpoints/184-physical-reentrant-source-reads.md)
 turns both source DFA reads into re-entrant aligned calls.
+[Checkpoint 185](checkpoints/185-physical-output-dimensions.md)
+physically prepares the output dimensions, width and reset guards.
 Linking the guarded cell writer and the payload-generating loop remains open.
 
 
