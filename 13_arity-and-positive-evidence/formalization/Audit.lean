@@ -1905,3 +1905,17 @@ import P13
 #print axioms P13.Diagnostics.FleischerJack.branch_iff_accepted
 #print axioms P13.Diagnostics.FleischerJack.table_condition_iff_empty
 #print axioms P13.Diagnostics.FleischerJack.accepted_alias_idempotent
+
+-- Checkpoint 134: the binary form and actual blank-to-fixed-padding prefix.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.sweep_bank_right
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.sweep_bank_left
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.rows_no_marker
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fixed_pad_at_right
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fixed_pad_aligned
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.left_one_step
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_padded_first
+#print axioms P13.OriginalThickness.Live.trim_language
+#print axioms P13.OriginalThickness.Live.trim_live
+#print axioms P13.OriginalThickness.Live.occurs_in_positive_sentence
+#print axioms P13.OriginalThickness.Live.trim_short
+#print axioms P13.OriginalThickness.positive_binary_form
