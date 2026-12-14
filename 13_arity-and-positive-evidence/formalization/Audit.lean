@@ -2391,3 +2391,14 @@ import P13
 #print axioms P13.MCFG.Geometry.forget_tree_uses
 #print axioms P13.MCFG.Geometry.pruned_thickness_iff
 #print axioms P13.MCFG.Geometry.prune_only_unused
+
+-- Checkpoint 193: actual good crossing grammar, all arities of support typing, and pumping obstruction.
+#print axioms P13.Examples.Crossing.membership_counts
+#print axioms P13.Examples.Crossing.content_typing_onto
+#print axioms P13.Examples.Crossing.minimal_contents
+#print axioms P13.Examples.Crossing.crossing_bad_fibre
+#print axioms P13.Examples.Crossing.crossing_substitution
+#print axioms P13.Examples.Crossing.grammar_good
+#print axioms P13.Examples.Crossing.crossing_grammar_exact
+#print axioms P13.Examples.Crossing.short_window_cannot_reach_matched_blocks
+#print axioms P13.Examples.Crossing.crossing_not_pumping_down

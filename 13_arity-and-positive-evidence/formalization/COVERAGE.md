@@ -101,8 +101,11 @@ This comparison does not recertify unrelated later edits.
 ## Numbered examples
 
 3.4 (The direction of a test); 3.6 (Two occurrences suffice); 3.7 (Crossing components); 7.4 (A long typed yield with a short representative). Examples are not included in the theorem count.
-Convert the mathematically substantive claims into tests/theorems when
-formalizing the supporting sections (especially the non-CFL crossing example).
+Example 3.7 is now checked by checkpoint 193: the native good grammar,
+its exact language, the transient noncommuting fibre, typed substitution
+at every arity and the failure of the CFL pumping conclusion. The
+standard pumping lemma is external; the other examples are not
+included in the numbered theorem count.
 
 ## Remaining work
 

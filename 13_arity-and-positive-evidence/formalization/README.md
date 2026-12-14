@@ -247,6 +247,10 @@ under the required label productivity, recording the printed trim gap.
 [Checkpoint 192](checkpoints/192-exact-pruning-for-geometry.md) provides an
 exact pruning remedy, with language and rule thickness preserved.
 
+[Checkpoint 193](checkpoints/193-crossing-components-example.md)
+checks the crossing grammar, its all-arity support typing, and the
+combinatorial pumping contradiction.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
