@@ -263,6 +263,9 @@ examples: test direction, two occurrences, and short rule witnesses with one lon
 [Checkpoint 197](checkpoints/197-physical-raw-source-header.md) links the actual blank-start
 source header loader to the raw parser, even when parsed fields are numerically invalid.
 
+[Checkpoint 198](checkpoints/198-exact-physical-raw-source-syntax.md) proves the converse: any
+actual four-field return needs four distinct input zeros, so malformed syntax cannot return.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:

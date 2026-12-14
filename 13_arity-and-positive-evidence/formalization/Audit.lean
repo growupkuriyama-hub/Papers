@@ -2425,3 +2425,7 @@ import P13
 -- Checkpoint 197: actual blank-start raw four-field source header.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_source_some_iff_four_separators
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_parsed_source_fields_first
+
+-- Checkpoint 198: four actual separators are necessary and sufficient.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_return_requires_four_zeros
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_returns_iff_parses
