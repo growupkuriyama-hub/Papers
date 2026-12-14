@@ -452,3 +452,5 @@ import P13.AppendixRadixSummary
 import P13.AppendixSlidingTyping
 
 import P13.AppendixSlidingIdempotents
+
+import P13.AppendixHeavyBound
