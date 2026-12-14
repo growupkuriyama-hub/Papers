@@ -195,7 +195,9 @@ connects the parts into one fixed unrestricted binary diagnostic,
 with exact acceptance and a logarithmic bound on every prefix.
 [Checkpoint 168](checkpoints/168-fleischer-jack-source-reads.md)
 checks the two physical read calls on one concrete DFA encoding.
-The address preparation and streamed physical output remain.
+[Checkpoint 170](checkpoints/170-fleischer-jack-numeric-stream.md)
+gives exact numerical input addresses, emitted cell values and the
+complete encoded output schedule. Executing it physically remains.
 
 
 ## Build and audit

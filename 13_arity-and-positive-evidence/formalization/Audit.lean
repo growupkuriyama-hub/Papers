@@ -2225,3 +2225,10 @@ import P13
 #print axioms P13.MCFG.PrintedTrimGap.label_trim_productive
 #print axioms P13.MCFG.PrintedTrimGap.label_and_rule_trim_bound
 #print axioms P13.MCFG.PrintedTrimGap.label_trim_parameter_le_thickness
+
+-- Checkpoint 170: exact numeric cell address and complete encoded stream.
+#print axioms P13.Diagnostics.FleischerJack.numeric_job_exact
+#print axioms P13.Diagnostics.FleischerJack.numeric_cell_value
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_numeric_bit_at
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_numeric_encoding_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_output_address_envelope
