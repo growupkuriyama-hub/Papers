@@ -2289,3 +2289,8 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cell_plan_value
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cell_plan_frame
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_fj_pack_cell_first
+
+-- Checkpoint 180: write-only first-exit loops retain the exact stream.
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.looping_writer_prefix
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.loop_finish
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.loop_more

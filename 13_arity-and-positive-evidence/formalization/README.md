@@ -216,6 +216,8 @@ links two first-exit writers with no output at the switch.
 streams all three arbitrary footer fields on one prepared bank.
 [Checkpoint 179](checkpoints/179-physical-pack-output-cell.md)
 physically packs each selected output-cell code.
+[Checkpoint 180](checkpoints/180-physical-write-only-restart.md)
+proves the exact generic first-exit writer iteration contract.
 Runtime dispatch and the full payload-generating loop are still open.
 
 
