@@ -168,8 +168,9 @@ places that guard in front of the actual counting program.
 checks the real three-column positivity test on an aligned bank.
 [Checkpoint 157](checkpoints/157-positive-shape-gated-full-diagnostic.md)
 puts those three checks in the actual diagnostic, preserving its
-correctness on represented tables. Width and whole-payload range
-validation remain.
+correctness on represented tables. [Checkpoint 158](checkpoints/158-prepared-bank-bit-length.md)
+checks an actual prepared-register bit-length routine for use in the
+width gate. That gate and whole-payload range validation remain.
 
 
 ## Build and audit
