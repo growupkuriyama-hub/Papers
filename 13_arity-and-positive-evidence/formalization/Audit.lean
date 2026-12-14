@@ -2382,3 +2382,12 @@ import P13
 #print axioms P13.MCFG.Geometry.locate_address
 #print axioms P13.MCFG.Geometry.frame_intervals
 #print axioms P13.MCFG.Geometry.addressed_node_intervals
+
+-- Checkpoint 192: repair the printed trim hypothesis by exact grammar pruning.
+#print axioms P13.MCFG.Geometry.live_label_iff_has_rule
+#print axioms P13.MCFG.Geometry.pruned_rule_trim
+#print axioms P13.MCFG.Geometry.pruned_label_trim
+#print axioms P13.MCFG.Geometry.forget_tree_eval
+#print axioms P13.MCFG.Geometry.forget_tree_uses
+#print axioms P13.MCFG.Geometry.pruned_thickness_iff
+#print axioms P13.MCFG.Geometry.prune_only_unused

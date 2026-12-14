@@ -670,3 +670,4 @@ import P13.PhysicalCounting.FleischerJackBlankEmitter
 import P13.PhysicalCounting.FleischerJackReductionClosed
 import P13.GeometryShortWitnesses
 import P13.GeometryIntervals
+import P13.GeometryPruning

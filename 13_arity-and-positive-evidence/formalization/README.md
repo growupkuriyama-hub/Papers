@@ -244,6 +244,8 @@ with nonempty alphabet, including an accepting initial state.
 [Checkpoint 191](checkpoints/191-geometry-of-addressed-nodes.md)
 verifies the new interval geometry, rule letter cost and common contexts
 under the required label productivity, recording the printed trim gap.
+[Checkpoint 192](checkpoints/192-exact-pruning-for-geometry.md) provides an
+exact pruning remedy, with language and rule thickness preserved.
 
 ## Build and audit
 
