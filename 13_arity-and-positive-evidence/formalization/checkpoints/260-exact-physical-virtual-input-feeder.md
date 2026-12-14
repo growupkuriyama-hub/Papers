@@ -18,11 +18,11 @@ feeder is now an exact finite program on a prepared physical bank.
   returns the exact one of four input symbols and keeps the entire
   downstream bank intact. No actual list of output bits is kept.
 - Standalone build, ten named axiom checks without sorryAx, and all
-  211 frozen hashes passed. The proof-level smoke test instantiates
-  the whole physical feeder for a concrete writer that emits on its
-  accepting step; the stronger long-running native tests are not
-  counted as passed in this checkpoint. Earlier native tests cover
-  the physical cursor, markers and instruction components.
+  211 frozen hashes passed. The long-running native tests finished
+  in checkpoint 261. The final full regression run at checkpoint
+  263 found and corrected an explicit zero-bound proof in the
+  concrete proof smoke fixture. The verified feeder theorem and the
+  native tests were unchanged.
 
 Still open: full downstream closure. A downstream packet must use
 the feeder and the original choice, emit only its own optional bit,

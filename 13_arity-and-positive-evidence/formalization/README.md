@@ -7,6 +7,9 @@ closes the last standard-model dependency. The named theorem
 `P13.Diagnostics.ReachabilityDFA.proposition_9_2` has no
 composition, preimage or DFA-hardness premises. See [COVERAGE.md](COVERAGE.md)
 for the complete statement and proof correspondence.
+[Checkpoint 263](checkpoints/263-final-bilingual-lean-verification.md)
+records the fresh standalone build, 245 passing smoke files,
+and all 2,571 named axiom checks.
 The bilingual Stage-5 revision retains the numbered results and
 changes some proofs and the rule-thickness algorithm. See
 [checkpoint 221](checkpoints/221-stage5-telescoping-rule-cost.md)

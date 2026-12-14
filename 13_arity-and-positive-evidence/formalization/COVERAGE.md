@@ -129,12 +129,11 @@ Numbered examples are tracked separately from theorem counts.
 
 ## Verification baseline
 
-[Checkpoint 243](checkpoints/243-full-verification-baseline.md)
-records the whole root build, the complete current list of 219 passed
-smoke files (baseline run plus current additions and affected rechecks),
-2,468 named axiom checks without `sorryAx`, and all 211 snapshot hashes.
-This is a build/regression result, not an unconditional proof of the
-remaining standard complexity premises.
+[Checkpoint 263](checkpoints/263-final-bilingual-lean-verification.md)
+records the final fresh standalone build, 245 passed smoke files,
+all 2,571 named axiom checks without `sorryAx`, and all 211 frozen
+snapshot hashes. The earlier partial-package result remains in
+[checkpoint 243](checkpoints/243-full-verification-baseline.md).
 
 ## Closure and historical boundaries
 

@@ -18,8 +18,8 @@ private theorem space_after_accept (as : List (Fin 1)) :
 private theorem writer_space (as : List (Fin 1)) :
     Within tinyWriter.machine emptyInput 0 (unboundedStart tinyWriter.machine) as := by
   cases as with
-  | nil => exact .nil (by decide)
-  | cons a as => exact .cons (by decide) (space_after_accept as)
+  | nil => exact .nil (show (0:ℕ)<1 by decide)
+  | cons a as => exact .cons (show (0:ℕ)<1 by decide) (space_after_accept as)
 
 example {b W : ℕ} (t : ℕ→Symbol) (ws : List (Wide.Row 128)) (i : Fin 3)
     (hReady : Ready b W t ws) (hMeta : FeederFields 0 0 ws)
@@ -29,7 +29,9 @@ example {b W : ℕ} (t : ℕ→Symbol) (ws : List (Wide.Row 128)) (i : Fin 3)
       bankNumbers out observedVirtualSymbol=(Counter.symbolPC (readInput (listInput [true]) i)).val ∧
       bankNumbers out replayCursor.count=1 ∧
       ∀ j,FeederKeeps j → bankNumbers out j=bankNumbers ws j) :=
-  feed_virtual_first (slope:=0) (shift:=0) tinyWriter emptyInput t ws [true] i hReady hMeta hHead
-    hFit hCap hSize writer_space [0] rfl rfl
+  feed_virtual_first (slope:=0) (shift:=0) tinyWriter emptyInput t ws [true] i hReady
+    (by simpa only [Nat.zero_mul,Nat.zero_add] using hMeta) hHead
+    (by simpa only [Nat.zero_mul,Nat.zero_add] using hFit) hCap hSize
+    (by simpa only [Nat.zero_mul,Nat.zero_add] using writer_space) [0] rfl rfl
 
 #check @feed_virtual_first
