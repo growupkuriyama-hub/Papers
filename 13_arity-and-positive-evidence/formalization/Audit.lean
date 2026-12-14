@@ -2543,3 +2543,12 @@ import P13
 #print axioms P13.CFGPumping.nullable_binary_pumping
 #print axioms P13.CFGPumping.finite_cfg_pumping
 #print axioms P13.CFGPumping.crossing_not_generated_by_cfg
+#print axioms P13.Diagnostics.ReachabilityDFA.live_injective
+#print axioms P13.Diagnostics.ReachabilityDFA.sink_ne_live
+#print axioms P13.Diagnostics.ReachabilityDFA.step_sink
+#print axioms P13.Diagnostics.ReachabilityDFA.step_live
+#print axioms P13.Diagnostics.ReachabilityDFA.read_sink
+#print axioms P13.Diagnostics.ReachabilityDFA.read_implies_path
+#print axioms P13.Diagnostics.ReachabilityDFA.path_has_read
+#print axioms P13.Diagnostics.ReachabilityDFA.accepts_iff_reach
+#print axioms P13.Diagnostics.ReachabilityDFA.canonical_graph_output_exact
