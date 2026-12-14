@@ -1469,3 +1469,9 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiledFrame
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.head_move_until
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_head_move
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.rows_payload
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.enter_bank_trace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_enter_next_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.both_heads_valid_trace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bank_read_write_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prepared_active_tick
