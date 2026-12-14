@@ -197,7 +197,10 @@ with exact acceptance and a logarithmic bound on every prefix.
 checks the two physical read calls on one concrete DFA encoding.
 [Checkpoint 170](checkpoints/170-fleischer-jack-numeric-stream.md)
 gives exact numerical input addresses, emitted cell values and the
-complete encoded output schedule. Executing it physically remains.
+complete encoded output schedule.
+[Checkpoint 171](checkpoints/171-physical-write-only-output.md) verifies
+the compiled write-only output channel, including partial packets.
+The specific generating controller is still open.
 
 
 ## Build and audit
