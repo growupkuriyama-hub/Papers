@@ -476,3 +476,7 @@ import P13.MeteredReducedRows
 import P13.MeteredPassingNames
 
 import P13.MeteredCompiledQuery
+
+import P13.MeteredFixedOperators
+
+import P13.MeteredOneHoleOperator
