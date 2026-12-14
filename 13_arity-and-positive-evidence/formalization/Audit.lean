@@ -1649,3 +1649,27 @@ import P13
 #print axioms P13.Diagnostics.Indexed.counting_code_one_request
 #print axioms P13.Diagnostics.Indexed.layout_one_request
 #print axioms P13.Diagnostics.Indexed.membership_step_only_one
+
+-- Checkpoint 117: nondeterministic register selection and physical walk calls.
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.first_exit_for_stream
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.exact_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.compiled_vertex_index_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_first_exit_for_stream
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_exact_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_any_vertex
+#print axioms P11.Complexity.WorkTape.TwoTrack.Guess.select_never_accepts
+#print axioms P11.Complexity.WorkTape.TwoTrack.Wide.vertex_range_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.compiled_deterministic_call_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.FirstExit.sequential_inverse
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.sound
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.complete
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.compiled_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.compiled_charged
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_raw_edge_then
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.follow_visited_edge_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_walk_selected_move
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_seed_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.seed_raw_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.seed_raw_pair_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_seeded_walk_move
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_countdown_tick

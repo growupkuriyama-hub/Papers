@@ -576,3 +576,12 @@ import P13.PhysicalDiagnosticKinds
 import P13.PhysicalRawEdgeBinary
 import P13.PhysicalChoiceAdapter
 import P13.IndexedCountingRequests
+
+-- Local physical calls for the outer counting controller.
+import P13.PhysicalCounting.OracleSeededWalk
+import P13.PhysicalCounting.OracleContinuation
+import P13.PhysicalCounting.TwoTrackVertexReturn
+import P13.PhysicalCounting.TwoTrackCommandPad
+import P13.PhysicalCounting.TwoTrackCommandBoundary
+import P13.PhysicalCounting.TwoTrackCommandRefinement
+import P13.PhysicalCounting.OracleCountdownTick
