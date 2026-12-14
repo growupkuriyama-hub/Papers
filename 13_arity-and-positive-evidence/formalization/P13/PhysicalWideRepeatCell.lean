@@ -49,8 +49,8 @@ def wideRepeatCellEnd {C n : ℕ} (e : Fin CellWorkSize↪Fin C) (i : Fin (n+2))
   mapConfig rightPC (mapConfig rightPC (mapConfig rightPC (mapConfig rightPC
     (mapConfig rightPC (driveStart (liftDriver (wideCellRegisters e) blockDriver) 3 i (b+1) t)))))
 
-theorem wide_repeat_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C)
-    (h : n≤2^w) (d : Fin n → Fin m → Fin n) (p : Fin n) (a : Fin m) (i : Fin (n*(m*w)+2)) (b : ℕ)
+theorem wide_repeat_prefix_first {C N n m w : ℕ} (e : Fin CellWorkSize↪Fin C)
+    (h : n≤2^w) (d : Fin n → Fin m → Fin n) (x : Fin N→Bool) (table : DensePrefix x w d) (p : Fin n) (a : Fin m) (i : Fin (N+2)) (b : ℕ)
     (t : ℕ → Symbol) (ws : List (Row C))
     (hWpos : 0<w) (hZ : value (column (e 0) ws)=0)
     (hA : value (column (e 9) ws)=a.val) (hP : value (column (e 10) ws)=p.val)
@@ -61,18 +61,17 @@ theorem wide_repeat_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C)
     let W := 4*(C*ws.length)+3
     let pos := (p.val*m+a.val)*w
     let cap := b+1+C*ws.length
-    ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+    ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (out : List (Row C)) (j : Fin (N+2)),
       as.length≤6*W+1+
         ((2*a.val+1)*W+1+((2*p.val+1)*W+1+(4*(C*ws.length)+i.val+7+(pos+2)*W+3+(3*w+1)*W))) ∧
-      BoundedTrace (wideRepeatCell e) (raw h d) cap (wideRepeatCellStart e i b t) as ∧
-      FirstExit (wideRepeatCell e) (raw h d) wideRepeatCellExit (wideRepeatCellStart e i b t) as
+      BoundedTrace (wideRepeatCell e) x cap (wideRepeatCellStart e i b t) as ∧
+      FirstExit (wideRepeatCell e) x wideRepeatCellExit (wideRepeatCellStart e i b t) as
         (wideRepeatCellEnd e j b u) ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧ value (column (e 8) out)=(d p a).val ∧
       (∀ r : Fin CellWorkSize,9≤r.val → column (e r) out=column (e r) ws) ∧
       (∀ r : Fin C,r∉Set.range e → column r out=column r ws) ∧
       column (e 0) out=column (e 0) ws ∧ column (e 5) out=column (e 5) ws ∧
       u b=marker ∧ u cap=marker ∧ j.val=pos+w+1 := by
-  let x := raw h d
   let prep := runCopies (wideCellSetupPlan e) ws
   obtain ⟨as,t₁,hTime,hPrep,hPrepE,hRows,hFrame⟩ :=
     copy_plan_first (e 0) (wideCellSetupPlan e) x i b t ws hl hw hr
@@ -85,7 +84,7 @@ theorem wide_repeat_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C)
   have hV (r s : Fin CellWorkSize) (h : copyOrigin cellSetupPlan r=s) :
       value (column (e r) prep)=value (column (e s) ws) := congrArg value (hCol r s h)
   obtain ⟨bs,u,out,j,hB,hS,hE,hR,hL,hResult,hKeep,hZero,hLeftOut,hRightOut,hJ⟩ :=
-    wide_indexed_cell_first e h d p a i b t₁ prep hWpos
+    wide_indexed_prefix_first e h d x table p a i b t₁ prep hWpos
       ((hV 0 0 (by decide)).trans hZ) ((hV 1 9 (by decide)).trans hA)
       ((hV 2 11 (by decide)).trans hW) ((hV 3 12 (by decide)).trans hOne)
       ((hV 4 10 (by decide)).trans hP) ((hV 5 5 (by decide)).trans hStride)
@@ -128,5 +127,30 @@ theorem wide_repeat_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C)
   simp only [List.length_append,List.length_cons]
   change as.length≤6*(4*(C*ws.length)+3) at hTime
   omega
+
+theorem wide_repeat_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C)
+    (h : n≤2^w) (d : Fin n → Fin m → Fin n) (p : Fin n) (a : Fin m) (i : Fin (n*(m*w)+2)) (b : ℕ)
+    (t : ℕ → Symbol) (ws : List (Row C))
+    (hWpos : 0<w) (hZ : value (column (e 0) ws)=0)
+    (hA : value (column (e 9) ws)=a.val) (hP : value (column (e 10) ws)=p.val)
+    (hW : value (column (e 11) ws)=w) (hOne : value (column (e 12) ws)=1)
+    (hStride : value (column (e 5) ws)=m*w)
+    (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
+    (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    let W := 4*(C*ws.length)+3
+    let pos := (p.val*m+a.val)*w
+    let cap := b+1+C*ws.length
+    ∃ (as : List (Fin 1)) (u : ℕ → Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+      as.length≤6*W+1+
+        ((2*a.val+1)*W+1+((2*p.val+1)*W+1+(4*(C*ws.length)+i.val+7+(pos+2)*W+3+(3*w+1)*W))) ∧
+      BoundedTrace (wideRepeatCell e) (raw h d) cap (wideRepeatCellStart e i b t) as ∧
+      FirstExit (wideRepeatCell e) (raw h d) wideRepeatCellExit (wideRepeatCellStart e i b t) as
+        (wideRepeatCellEnd e j b u) ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ value (column (e 8) out)=(d p a).val ∧
+      (∀ r : Fin CellWorkSize,9≤r.val → column (e r) out=column (e r) ws) ∧
+      (∀ r : Fin C,r∉Set.range e → column r out=column r ws) ∧
+      column (e 0) out=column (e 0) ws ∧ column (e 5) out=column (e 5) ws ∧
+      u b=marker ∧ u cap=marker ∧ j.val=pos+w+1 := by
+  exact wide_repeat_prefix_first e h d (raw h d) (raw_dense_prefix h d) p a i b t ws hWpos hZ hA hP hW hOne hStride hFit hCap hl hw hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

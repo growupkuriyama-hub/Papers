@@ -126,7 +126,9 @@ sets every numeric register of the prepared verifier from the blank
 start on well-shaped positive tables. [Checkpoint 141](checkpoints/141-physical-payload-prefix.md)
 allows a real cell query on that prefix without treating the footer
 as table data. The rest of the oracle and counting handoff, and
-arbitrary malformed-input checks, are still open.
+arbitrary malformed-input checks, are still open. [Checkpoint 142](checkpoints/142-physical-prefix-alphabet-scan.md)
+verifies the actual callable one-letter comparison and full alphabet
+scan on the prefix, retaining the original cost bound and head returns.
 
 
 ## Build and audit

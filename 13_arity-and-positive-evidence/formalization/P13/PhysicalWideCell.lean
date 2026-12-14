@@ -63,8 +63,8 @@ private theorem wide_cell_multiply_first {C n : ℕ} (e : Fin CellWorkSize↪Fin
   exact ⟨as,u,out,hTime,hBound,hExit,hRows,hRun.live.width,hValue,hKeep,
     (hFrame b (.inl le_rfl)).trans hl,(hFrame _ (.inr (by omega))).trans hr⟩
 
-theorem wide_indexed_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
-    (p : Fin n) (a : Fin m) (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol)
+theorem wide_indexed_prefix_first {C N n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (table : DensePrefix x w d) (p : Fin n) (a : Fin m) (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol)
     (ws : List (Row C))
     (hWpos : 0<w) (hZ : value (column (e 0) ws)=0)
     (hA : value (column (e 1) ws)=a.val) (hW : value (column (e 2) ws)=w) (hAddr : value (column (e 3) ws)=1)
@@ -76,17 +76,16 @@ theorem wide_indexed_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (
     let pos := (p.val*m+a.val)*w
     let cap := b+1+C*ws.length
     let start := mapConfig leftPC (driveStart (wideCellInner e) 0 i (b+1) t)
-    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (N+2)),
       as.length≤(2*a.val+1)*W+1+((2*p.val+1)*W+1+
         (4*(C*ws.length)+i.val+7+(pos+2)*W+3+(3*w+1)*W)) ∧
-      BoundedTrace (wideIndexedCell e) (raw h d) cap start as ∧
-      FirstExit (wideIndexedCell e) (raw h d) wideIndexedCellExit start as
+      BoundedTrace (wideIndexedCell e) x cap start as ∧
+      FirstExit (wideIndexedCell e) x wideIndexedCellExit start as
         (mapConfig rightPC (mapConfig rightPC
           (mapConfig rightPC (mapConfig rightPC (driveStart (liftDriver (wideCellRegisters e) blockDriver) 3 j (b+1) u))))) ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧ value (column (e 8) out)=(d p a).val ∧
       (∀ r,r≠e 1 → r≠e 3 → r≠e 4 → r≠e 6 → r∉Set.range (wideCellRegisters e) → column r out=column r ws) ∧
       column (e 0) out=column (e 0) ws ∧ u b=marker ∧ u cap=marker ∧ j.val=pos+w+1 := by
-  let x := raw h d
   let pos := (p.val*m+a.val)*w
   have hend : pos+w≤n*(m*w) := transition_cell_end p a
   have hp : 1+a.val*w≤pos+1 := by
@@ -117,8 +116,8 @@ theorem wide_indexed_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (
   have hAt (j : Fin C) (h₁ : j≠e 1) (h₃ : j≠e 3) (h₄ : j≠e 4) :
       value (column j u₂)=value (column j ws) := congrArg value (hKeep j h₁ h₃ h₄)
   obtain ⟨cs,u,out,j,hTime₃,hT₃,hE₃,hRows₃,hL₃,hResult,hSaved,hZeroLive,hLeftOut,hRightOut,hJ⟩ :=
-    physical_cell_lookup_first (wideCellRegisters e) (e 0) (e 3) (e 6)
-      (wideCell_ne e 0 6 (by decide)) (fun p => wideCell_ne e 6 (cellRegisters p) ((by decide : ∀ j : Fin 4, (6 : Fin CellWorkSize)≠cellRegisters j) p)) h d p a i b t₂ u₂
+    physical_prefix_cell_lookup_first (wideCellRegisters e) (e 0) (e 3) (e 6)
+      (wideCell_ne e 0 6 (by decide)) (fun p => wideCell_ne e 6 (cellRegisters p) ((by decide : ∀ j : Fin 4, (6 : Fin CellWorkSize)≠cellRegisters j) p)) h d x table p a i b t₂ u₂
       ((hAt (e 0) (wideCell_ne e 0 1 (by decide)) (wideCell_ne e 0 3 (by decide)) (wideCell_ne e 0 4 (by decide))).trans hZ) hValue₂
       ((hAt (e 0) (wideCell_ne e 0 1 (by decide)) (wideCell_ne e 0 3 (by decide)) (wideCell_ne e 0 4 (by decide))).trans hZ)
       ((hAt (e 2) (wideCell_ne e 2 1 (by decide)) (wideCell_ne e 2 3 (by decide)) (wideCell_ne e 2 4 (by decide))).trans hW)
@@ -148,5 +147,31 @@ theorem wide_indexed_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (
     hZeroLive.trans (hKeep (e 0) (wideCell_ne e 0 1 (by decide)) (wideCell_ne e 0 3 (by decide)) (wideCell_ne e 0 4 (by decide))),hLeftOut,hRightOut,hJ⟩
   simp only [List.length_append,List.length_cons]
   omega
+
+theorem wide_indexed_cell_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
+    (p : Fin n) (a : Fin m) (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol)
+    (ws : List (Row C))
+    (hWpos : 0<w) (hZ : value (column (e 0) ws)=0)
+    (hA : value (column (e 1) ws)=a.val) (hW : value (column (e 2) ws)=w) (hAddr : value (column (e 3) ws)=1)
+    (hP : value (column (e 4) ws)=p.val) (hStride : value (column (e 5) ws)=m*w)
+    (hOne : value (column (e 7) ws)=1) (hAcc : value (column (e 8) ws)=0) (hFit : w<ws.length)
+    (hCap : n*(m*w)<2^ws.length)
+    (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    let W := 4*(C*ws.length)+3
+    let pos := (p.val*m+a.val)*w
+    let cap := b+1+C*ws.length
+    let start := mapConfig leftPC (driveStart (wideCellInner e) 0 i (b+1) t)
+    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+      as.length≤(2*a.val+1)*W+1+((2*p.val+1)*W+1+
+        (4*(C*ws.length)+i.val+7+(pos+2)*W+3+(3*w+1)*W)) ∧
+      BoundedTrace (wideIndexedCell e) (raw h d) cap start as ∧
+      FirstExit (wideIndexedCell e) (raw h d) wideIndexedCellExit start as
+        (mapConfig rightPC (mapConfig rightPC
+          (mapConfig rightPC (mapConfig rightPC (driveStart (liftDriver (wideCellRegisters e) blockDriver) 3 j (b+1) u))))) ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ value (column (e 8) out)=(d p a).val ∧
+      (∀ r,r≠e 1 → r≠e 3 → r≠e 4 → r≠e 6 → r∉Set.range (wideCellRegisters e) → column r out=column r ws) ∧
+      column (e 0) out=column (e 0) ws ∧ u b=marker ∧ u cap=marker ∧ j.val=pos+w+1 := by
+  exact wide_indexed_prefix_first e h d (raw h d) (raw_dense_prefix h d) p a i b t ws
+    hWpos hZ hA hW hAddr hP hStride hOne hAcc hFit hCap hl hw hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

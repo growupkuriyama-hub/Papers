@@ -29,8 +29,8 @@ def wideCellDebit (C rows w pos a p i : ℕ) : ℕ :=
   let W := 4*(C*rows)+3
   6*W+1+((2*a+1)*W+1+((2*p+1)*W+1+(4*(C*rows)+i+7+(pos+2)*W+3+(3*w+1)*W)))
 
-theorem wide_pair_step_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
-    (p q : Fin n) (a : Fin m) (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol)
+theorem wide_pair_prefix_first {C N n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h : n≤2^w) (d : Fin n→Fin m→Fin n) (x : Fin N→Bool) (table : DensePrefix x w d)
+    (p q : Fin n) (a : Fin m) (i : Fin (N+2)) (b : ℕ) (t : ℕ→Symbol)
     (ws : List (Row C))
     (hWpos : 0<w) (hZ : value (column (e 0) ws)=0)
     (hA : value (column (e 9) ws)=a.val) (hP : value (column (e 10) ws)=p.val)
@@ -42,12 +42,12 @@ theorem wide_pair_step_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h :
     let posQ := (q.val*m+a.val)*w
     let cap := b+1+C*ws.length
     let start := mapConfig leftPC (wideRepeatCellStart e i b t)
-    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (N+2)),
       as.length≤wideCellDebit C ws.length w posP a.val p.val i.val+1+
         (2*(4*(C*ws.length)+3)+1+
           wideCellDebit C ws.length w posQ a.val q.val (posP+w+1)) ∧
-      BoundedTrace (widePairCell e) (raw h d) cap start as ∧
-      FirstExit (widePairCell e) (raw h d) widePairExit start as
+      BoundedTrace (widePairCell e) x cap start as ∧
+      FirstExit (widePairCell e) x widePairExit start as
         (mapConfig rightPC (mapConfig rightPC (wideRepeatCellEnd e j b u))) ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧
       value (column (e 14) out)=(d p a).val ∧ value (column (e 8) out)=(d q a).val ∧
@@ -55,9 +55,8 @@ theorem wide_pair_step_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h :
       (∀ r : Fin C,r∉Set.range e → column r out=column r ws) ∧
       (∀ r : Fin CellWorkSize,9≤r.val → r≠10 → r≠14 → column (e r) out=column (e r) ws) ∧
       column (e 0) out=column (e 0) ws ∧ column (e 5) out=column (e 5) ws ∧ u b=marker ∧ u cap=marker ∧ j.val=posQ+w+1 := by
-  let x := raw h d
   obtain ⟨as,t₁,u₁,j₁,hA₁,hS₁,hE₁,hRows₁,hL₁,hV₁,hKeep₁,hOutside₁,hZero₁,hStride₁,hLeft₁,hRight₁,hJ₁⟩ :=
-    wide_repeat_cell_first e h d p a i b t ws hWpos hZ hA hP hW hOne hStride hFit hCap hl hw hr
+    wide_repeat_prefix_first e h d x table p a i b t ws hWpos hZ hA hP hW hOne hStride hFit hCap hl hw hr
   have hRight₁' : t₁ (b+1+C*u₁.length)=marker := by rw [hL₁]; exact hRight₁
   let middle := runCopies (wideStorePlan e) u₁
   obtain ⟨bs,t₂,hA₂,hS₂,hE₂,hRows₂,hOut₂⟩ :=
@@ -77,7 +76,7 @@ theorem wide_pair_step_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h :
       value (column (e r) middle)=value (column (e s) ws) :=
     (hMid r s h).trans (congrArg value (hKeep₁ s hs))
   obtain ⟨cs,u,out,j,hA₃,hS₃,hE₃,hRows₃,hL₃,hV₃,hKeep₃,hOutside₃,hZero₃,hStride₃,hLeftOut,hRightOut,hJ⟩ :=
-    wide_repeat_cell_first e h d q a j₁ b t₂ middle hWpos
+    wide_repeat_prefix_first e h d x table q a j₁ b t₂ middle hWpos
       ((hMid 0 0 (by decide)).trans ((congrArg value hZero₁).trans hZ))
       ((hValue₂ 9 9 (by decide) (by decide)).trans hA)
       ((hValue₂ 10 13 (by decide) (by decide)).trans hQ)
@@ -131,5 +130,33 @@ theorem wide_pair_step_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h :
   simp only [List.length_append,List.length_cons,wideCellDebit]
   change bs.length≤2*(4*(C*ws.length)+3) at hA₂
   omega
+
+theorem wide_pair_step_first {C n m w : ℕ} (e : Fin CellWorkSize↪Fin C) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
+    (p q : Fin n) (a : Fin m) (i : Fin (n*(m*w)+2)) (b : ℕ) (t : ℕ→Symbol)
+    (ws : List (Row C))
+    (hWpos : 0<w) (hZ : value (column (e 0) ws)=0)
+    (hA : value (column (e 9) ws)=a.val) (hP : value (column (e 10) ws)=p.val)
+    (hW : value (column (e 11) ws)=w) (hOne : value (column (e 12) ws)=1)
+    (hQ : value (column (e 13) ws)=q.val) (hStride : value (column (e 5) ws)=m*w)
+    (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
+    (hl : t b=marker) (hw : Rows t (b+1) ws) (hr : t (b+1+C*ws.length)=marker) :
+    let posP := (p.val*m+a.val)*w
+    let posQ := (q.val*m+a.val)*w
+    let cap := b+1+C*ws.length
+    let start := mapConfig leftPC (wideRepeatCellStart e i b t)
+    ∃ (as : List (Fin 1)) (u : ℕ→Symbol) (out : List (Row C)) (j : Fin (n*(m*w)+2)),
+      as.length≤wideCellDebit C ws.length w posP a.val p.val i.val+1+
+        (2*(4*(C*ws.length)+3)+1+
+          wideCellDebit C ws.length w posQ a.val q.val (posP+w+1)) ∧
+      BoundedTrace (widePairCell e) (raw h d) cap start as ∧
+      FirstExit (widePairCell e) (raw h d) widePairExit start as
+        (mapConfig rightPC (mapConfig rightPC (wideRepeatCellEnd e j b u))) ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧
+      value (column (e 14) out)=(d p a).val ∧ value (column (e 8) out)=(d q a).val ∧
+      column (e 15) out=column (e 15) ws ∧
+      (∀ r : Fin C,r∉Set.range e → column r out=column r ws) ∧
+      (∀ r : Fin CellWorkSize,9≤r.val → r≠10 → r≠14 → column (e r) out=column (e r) ws) ∧
+      column (e 0) out=column (e 0) ws ∧ column (e 5) out=column (e 5) ws ∧ u b=marker ∧ u cap=marker ∧ j.val=posQ+w+1 := by
+  exact wide_pair_prefix_first e h d (raw h d) (raw_dense_prefix h d) p q a i b t ws hWpos hZ hA hP hW hOne hQ hStride hFit hCap hl hw hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

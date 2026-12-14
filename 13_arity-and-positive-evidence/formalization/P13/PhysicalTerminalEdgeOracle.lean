@@ -12,12 +12,6 @@ open P13.Diagnostics.Indexed.TransitionTape
 open TwoTrack TwoTrack.Wide
 open TwoTrack.Counter (value marker)
 
-theorem AlignedRun.weaken_debit {n k K b cap : ℕ} {A : AlignedRoutine}
-    {x : Fin n→Bool} {i : Fin (n+2)} {u v : ℕ→Symbol}
-    (h : AlignedRun A x i b cap k u v) (hk : k≤K) : AlignedRun A x i b cap K u v := by
-  obtain ⟨pc,as,hT,hS,hE⟩ := h.trace
-  exact ⟨⟨pc,as,hT.trans hk,hS,hE⟩⟩
-
 def OutsideEdgeWork {C : ℕ} (L : RunningEdgeLayout C) (k : Fin C) : Prop :=
   k∉Set.range L.left ∧ k∉Set.range L.right ∧ k∉Set.range L.e ∧ k≠L.prev ∧ k≠L.output
 
