@@ -54,9 +54,13 @@ literal table-cell query and a reusable physical pair transition.
 [Checkpoint 112](checkpoints/112-physical-alphabet-scan.md) adds an
 actual bounded binary-tape scan of the concrete pair-transition predicate
 over all remaining letters, together with exact mathematical
-mixed-radix field inversion for diagnostic vertex ordinals. Physical
-unpacking and structural guards for arbitrary virtual vertices, and
-outer physical counting, remain open.
+mixed-radix field inversion for diagnostic vertex ordinals.
+[Checkpoint 113](checkpoints/113-physical-edge-guards.md) expresses
+all structural edge guards as fixed nondestructive physical tests on
+prepared fields. It also verifies a reusable composition rule for
+aligned bank calls and serial divisions. Raw diagnostic unpacking,
+combined edge dispatch on a single tape, and physical counting
+are separate remaining steps.
 
 
 ## Build and audit
