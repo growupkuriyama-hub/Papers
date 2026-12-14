@@ -39,6 +39,10 @@ implicit-edge reader and independent standard complexity closure remain open.
 [Checkpoint 247](checkpoints/247-blank-implicit-graph-preparation.md)
 completes the actual blank-start allocation, radix and header computation
 for an arbitrary fixed source program, without an encoded graph input.
+[Checkpoints 248–249](checkpoints/249-wide-source-step-and-repacking.md)
+verify terminal rejection, protected state and bit operations, a chosen
+physical update with both overrun branches, and exact successor encoding.
+The fixed-choice local graph query must still be assembled.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.

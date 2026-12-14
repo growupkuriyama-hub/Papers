@@ -2700,3 +2700,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_work_patch_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_emptiness_hard_of_nonacceptance_compiler
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.proposition_9_2_of_nonacceptance_compiler
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_next_action_good
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_next_action_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_horner_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_pack_configuration_first

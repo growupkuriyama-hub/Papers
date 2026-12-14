@@ -160,7 +160,10 @@ remaining standard complexity premises.
    active-configuration fields, prepared header and one original-input
    lookup to actual tape execution. Checkpoint 247 completes blank-start
    allocation and the exact graph writer bank. The non-idle instruction
-   check and whole output-loop integration are still open. Membership is
+   check and whole output-loop integration are still open. Checkpoints
+   248–249 verify its individual physical instructions and successor
+   re-encoding, and isolate a smaller standard closure route via preimages.
+   Membership is
    verified directly and does not need a complement-closure premise.
    The actual fixed recognizer and transducer, together with a reusable
    global bound for exact deterministic output, are checked in that checkpoint.
