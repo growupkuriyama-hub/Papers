@@ -1,4 +1,5 @@
 import P13.PhysicalCounting.FlaggedSurveyResultBit
+import P13.PhysicalCounting.FlaggedScanFrame
 
 /-! The flagged scan's outer counter controls preserve an arbitrary
 postcondition on the final returned configuration. -/
@@ -41,7 +42,7 @@ theorem flagged_count_guard {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
   · simp [he,flagLabel,flaggedReportedResult,flaggedSurveyBranch]
   · simp [he,Ne.symm he,flagLabel,flaggedReportedResult,flaggedSurveyBranch]
 
-theorem flagged_count_decrement {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
+theorem flagged_count_decrement_framed {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
     (d : Fin n→Fin m→Fin n) (geom : FlaggedScanGeometry L n m b w width)
     (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (source target : WalkV n m b) (depth expected rem cnt : ℕ) (bit : Bool)
@@ -51,7 +52,7 @@ theorem flagged_count_decrement {C n m b w width : ℕ} (L : FlaggedSurveyLayout
     let x := raw geom.scan.base.walk.stateFits d
     let cap := origin+1+C*width
     ∃ u zs, FlaggedScanBank L w width source target depth expected rem cnt bit zs ∧
-      Rows u (origin+1) zs ∧ u origin=marker ∧ u cap=marker ∧
+      Rows u (origin+1) zs ∧ u origin=marker ∧ u cap=marker ∧ SurveyKeeps L ws zs ∧
       (FlaggedPost L x cap 1 origin t P ↔ FlaggedPost L x cap 0 origin u P ∨ FlaggedPost L x cap 2 origin u P) := by
   let x := raw geom.scan.base.walk.stateFits d
   let cap := origin+1+C*width
@@ -61,7 +62,7 @@ theorem flagged_count_decrement {C n m b w width : ℕ} (L : FlaggedSurveyLayout
       (by rw [bank.scan.remainingReady]; omega) hl hRows (by rwa [bank.scan.widthReady])
   have bank' := bank.decrement geom hLen hDec hKeep
   rw [bank.scan.widthReady] at hRep hRight
-  refine ⟨u,zs,bank',hData,hLeft,hRight,?_⟩
+  refine ⟨u,zs,bank',hData,hLeft,hRight,.of_remaining_update hKeep,?_⟩
   obtain ⟨pc,as,hE,hB,hRet,_⟩ := hRep
   have hStep (last : Config (12*L.control) (n*(m*w))) :
       FlaggedPending L x cap last 1 origin t ↔
@@ -84,7 +85,23 @@ theorem flagged_count_decrement {C n m b w width : ℕ} (L : FlaggedSurveyLayout
     · exact ⟨last,hn,(hStep last).mpr (.inl h),hP⟩
     · exact ⟨last,hn,(hStep last).mpr (.inr h),hP⟩
 
-theorem flagged_count_increment {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
+theorem flagged_count_decrement {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
+    (d : Fin n→Fin m→Fin n) (geom : FlaggedScanGeometry L n m b w width)
+    (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (source target : WalkV n m b) (depth expected rem cnt : ℕ) (bit : Bool)
+    (bank : FlaggedScanBank L w width source target depth expected (rem+1) cnt bit ws)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
+    (P : Config (12*L.control+1) (n*(m*w))→Prop) :
+    let x := raw geom.scan.base.walk.stateFits d
+    let cap := origin+1+C*width
+    ∃ u zs, FlaggedScanBank L w width source target depth expected rem cnt bit zs ∧
+      Rows u (origin+1) zs ∧ u origin=marker ∧ u cap=marker ∧
+      (FlaggedPost L x cap 1 origin t P ↔ FlaggedPost L x cap 0 origin u P ∨ FlaggedPost L x cap 2 origin u P) := by
+  obtain ⟨u,zs,hBank,hData,hLeft,hRight,_,h⟩ :=
+    flagged_count_decrement_framed L d geom origin t ws source target depth expected rem cnt bit bank hl hRows hr P
+  exact ⟨u,zs,hBank,hData,hLeft,hRight,h⟩
+
+theorem flagged_count_increment_framed {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
     (d : Fin n→Fin m→Fin n) (geom : FlaggedScanGeometry L n m b w width)
     (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (source target : WalkV n m b) (depth expected rem cnt : ℕ) (bit : Bool)
@@ -95,7 +112,7 @@ theorem flagged_count_increment {C n m b w width : ℕ} (L : FlaggedSurveyLayout
     let x := raw geom.scan.base.walk.stateFits d
     let cap := origin+1+C*width
     ∃ u zs, FlaggedScanBank L w width source target depth expected rem (cnt+1) bit zs ∧
-      Rows u (origin+1) zs ∧ u origin=marker ∧ u cap=marker ∧
+      Rows u (origin+1) zs ∧ u origin=marker ∧ u cap=marker ∧ SurveyKeeps L ws zs ∧
       (FlaggedPost L x cap 10 origin t P ↔ FlaggedPost L x cap 0 origin u P) := by
   let x := raw geom.scan.base.walk.stateFits d
   let cap := origin+1+C*width
@@ -109,7 +126,24 @@ theorem flagged_count_increment {C n m b w width : ℕ} (L : FlaggedSurveyLayout
       (by rwa [bank.scan.widthReady])
   have bank' := bank.increment geom hCap hLen hInc hKeep
   rw [bank.scan.widthReady] at hRep hRight
-  refine ⟨u,zs,bank',hData,hLeft,hRight,flagged_post_congr L x cap 10 0 origin t u P (fun last =>
+  refine ⟨u,zs,bank',hData,hLeft,hRight,.of_count_update hKeep,flagged_post_congr L x cap 10 0 origin t u P (fun last =>
     flagged_pending_next_iff L x 10 0 origin cap _ t u 0 last hRep (arithmetic_blind _ x) (fun _ => rfl))⟩
+
+theorem flagged_count_increment {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
+    (d : Fin n→Fin m→Fin n) (geom : FlaggedScanGeometry L n m b w width)
+    (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (source target : WalkV n m b) (depth expected rem cnt : ℕ) (bit : Bool)
+    (bank : FlaggedScanBank L w width source target depth expected rem cnt bit ws)
+    (hCap : rem+cnt+1≤vertexWidth n m b)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
+    (P : Config (12*L.control+1) (n*(m*w))→Prop) :
+    let x := raw geom.scan.base.walk.stateFits d
+    let cap := origin+1+C*width
+    ∃ u zs, FlaggedScanBank L w width source target depth expected rem (cnt+1) bit zs ∧
+      Rows u (origin+1) zs ∧ u origin=marker ∧ u cap=marker ∧
+      (FlaggedPost L x cap 10 origin t P ↔ FlaggedPost L x cap 0 origin u P) := by
+  obtain ⟨u,zs,hBank,hData,hLeft,hRight,_,h⟩ :=
+    flagged_count_increment_framed L d geom origin t ws source target depth expected rem cnt bit bank hCap hl hRows hr P
+  exact ⟨u,zs,hBank,hData,hLeft,hRight,h⟩
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
