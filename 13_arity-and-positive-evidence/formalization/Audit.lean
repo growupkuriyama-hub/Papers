@@ -2342,3 +2342,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_emit_bit_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.FjPayloadRegisters.transport
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_bit_first
+
+-- Checkpoint 188: the physical writer emits the whole payload in order.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cycle_exit_partition
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_cycle_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_tail_eq
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_loop_suffix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_loop_first
