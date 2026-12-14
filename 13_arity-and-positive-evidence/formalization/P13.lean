@@ -638,3 +638,4 @@ import P13.PhysicalCounting.DiagnosticCellGate
 import P13.PhysicalCounting.DiagnosticTableValidated
 import P13.PhysicalCounting.DiagnosticRawValidated
 import P13.PhysicalSpaceFence
+import P13.PhysicalFenceInstall
