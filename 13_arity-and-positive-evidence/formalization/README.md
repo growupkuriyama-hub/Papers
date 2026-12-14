@@ -208,6 +208,8 @@ reads all four DFA source fields via a true blank-start allocator.
 combines the physical source-address plan with the literal reads.
 [Checkpoint 175](checkpoints/175-physical-unary-footer.md)
 streams one unary footer field on the physical write-only machine.
+[Checkpoint 176](checkpoints/176-physical-stream-handoffs.md)
+puts the streamed word and exact first exit on the same physical trace.
 The full generating loop is still open.
 
 

@@ -2265,3 +2265,9 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.replay_live_writer
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unary_emit_live
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_unary_field_output
+
+-- Checkpoint 176: the exact streamed word and first exit use the same trace.
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.driver_live_emit_before
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.replay_until_writer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unary_emit_until
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_unary_field_first
