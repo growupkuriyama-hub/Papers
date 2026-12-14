@@ -2277,3 +2277,9 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.linked_emission
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.linked_writer_first
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.linked_writer_bounded_binary
+
+-- Checkpoint 178: all three arbitrary unary output fields on a shared bank.
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.link
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.binary
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unary_writer_call
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_writer_call
