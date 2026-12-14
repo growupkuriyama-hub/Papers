@@ -2335,3 +2335,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cell_interpret_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_route_ready
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_guarded_cell_first
+
+-- Checkpoint 187: complete physical output-bit iteration on a prepared bank.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.silent_emission
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.AlignedRun.silent_call
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_emit_bit_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.FjPayloadRegisters.transport
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_bit_first
