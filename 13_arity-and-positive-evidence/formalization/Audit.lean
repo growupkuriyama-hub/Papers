@@ -2232,3 +2232,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_numeric_bit_at
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_numeric_encoding_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_output_address_envelope
+
+-- Checkpoint 171: write-only channel and binary packet compilation.
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.emission_append
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.emit_packet
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.emit_expand
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.extract_output_packets
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.binary_output_accepts_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.replay_writer_first_exit
