@@ -187,7 +187,9 @@ separators, and a polynomial accepting-witness bound.
 physical truncation at an installed fence on all binary prefixes.
 [Checkpoint 165](checkpoints/165-physical-fence-installation.md)
 installs it at the actual right boundary of a packed bank, restoring
-both heads. The blank allocator linkage and physical output remain.
+both heads. [Checkpoint 166](checkpoints/166-open-allocator-and-forced-prefix.md)
+verifies compiled first exit on the open track and the deterministic
+prefix interface for finishing the blank-start linkage.
 
 
 ## Build and audit
