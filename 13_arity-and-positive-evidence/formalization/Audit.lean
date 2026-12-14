@@ -2105,3 +2105,9 @@ import P13
 #print axioms P13.OperatorTexts.empty_target_initial_exact
 #print axioms P13.OperatorTexts.empty_target_has_no_text
 #print axioms P13.MainEvidence.empty_target_zero_evidence
+
+-- Checkpoint 152: physical unary syntax is total on a ready bank.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_field_missing_separator
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_field_no_exit_without_separator
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_field_return_iff_separator
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_footer_some_iff_three_separators

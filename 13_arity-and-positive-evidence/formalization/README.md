@@ -155,6 +155,9 @@ verdict and the real strict range comparison for a selected cell.
 [Checkpoint 150](checkpoints/150-fleischer-jack-emitted-bits.md)
 checks local bits of the printed reduction, its register and output
 length bounds, and the bounded-work-tape acceptance bridge.
+[Checkpoint 152](checkpoints/152-footer-field-syntax.md) verifies
+that an individual physical unary field rejects a missing separator
+on arbitrary input. The three-field closure is still separate.
 
 
 ## Build and audit
