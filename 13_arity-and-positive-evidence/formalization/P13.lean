@@ -741,3 +741,5 @@ import P13.PhysicalCounting.ReachabilityGraphWriter
 import P13.PhysicalCounting.ReachabilityGraphQueryFooter
 import P13.PhysicalCounting.ImplicitGraphRecordSpec
 import P13.PhysicalCounting.RegisterPowerTwo
+import P13.PhysicalCounting.ImplicitGraphGuards
+import P13.PhysicalCounting.WidePackedConfiguration
