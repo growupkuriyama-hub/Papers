@@ -290,6 +290,9 @@ the same raw validator as an unrestricted binary recognizer with all-branch loga
 [Checkpoint 206](checkpoints/206-physical-negative-fallback-writer.md) builds the actual
 write-only constant negative target for the malformed-input branch.
 
+[Checkpoint 207](checkpoints/207-physical-wrong-length-output-routing.md) routes a real
+wrong-length verdict to that fixed output from the blank source machine.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
