@@ -1,7 +1,8 @@
 # Paper 13 Lean formalization
 
-The target is the [current manuscript at `777d73eb`](https://github.com/growupkuriyama-hub/Papers/tree/777d73eb/13_arity-and-positive-evidence).
-The abstract amendment (`2f621d07`) and the size-notation revision
+The target is the [current manuscript at `d87cc0a5`](https://github.com/growupkuriyama-hub/Papers/tree/d87cc0a5/13_arity-and-positive-evidence).
+The latest source clarifies the relationship to TCS #1 without changing
+any numbered claim. The abstract amendment (`2f621d07`) and the size-notation revision
 (`777d73eb`) follow the Stage-4 proof target `606e14b5`. See the
 coverage note for the size convention; Proposition 9.2 is unchanged.
 Earlier checkpoints used the provisional source at `eba36a2d`; the
@@ -162,8 +163,11 @@ connects all three fields and proves exact syntax recognition from
 a blank tape. [Checkpoint 154](checkpoints/154-physical-shape-guarded-handoff.md)
 checks the physical shape guard at the continuation boundary.
 [Checkpoint 155](checkpoints/155-shape-gated-full-diagnostic.md)
-places that guard in front of the actual counting program. Dimension
-and whole-payload range integration remain.
+places that guard in front of the actual counting program.
+[Checkpoint 156](checkpoints/156-physical-positive-dimensions.md)
+checks the real three-column positivity test on an aligned bank.
+Integrating that gate, dimension width and the whole-payload range
+check remains.
 
 
 ## Build and audit
