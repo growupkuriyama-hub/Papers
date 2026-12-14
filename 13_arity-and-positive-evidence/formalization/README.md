@@ -49,7 +49,9 @@ and records an Exchange edge case in the later manuscript. [Checkpoint 109](chec
 one real prepared source successor and protected target-field comparisons.
 [Checkpoint 110](checkpoints/110-ordinal-decode-wide-bit.md) verifies active
 and terminal ordinal decoding and observation on a selected sub-bank.
-Joining the decoder and successor, virtual input, and counting remain open.
+[Checkpoint 111](checkpoints/111-physical-table-cell-and-pair.md) adds the
+literal table-cell query and a reusable physical pair transition. Full
+virtual edges and physical counting remain open.
 
 
 ## Build and audit
