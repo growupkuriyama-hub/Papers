@@ -302,6 +302,9 @@ the actual validator calls the canonical writer on its correctly preserved heade
 [Checkpoint 210](checkpoints/210-prepared-numeric-fallback-writers.md) routes prepared
 width, strict range and transition-sweep failures to the actual fixed negative output.
 
+[Checkpoint 211](checkpoints/211-canonical-stream-through-physical-router.md) gives the
+exact canonical and wrong-length output paths of the same real binary shape router.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
