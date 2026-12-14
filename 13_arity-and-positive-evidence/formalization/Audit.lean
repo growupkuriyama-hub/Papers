@@ -2258,3 +2258,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_read_position_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_addressed_final_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_addressed_transition_first
+
+-- Checkpoint 175: driver-boundary output and one real binary unary writer.
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.macro_silent_until_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.driver_live_emit
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.replay_live_writer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unary_emit_live
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_unary_field_output
