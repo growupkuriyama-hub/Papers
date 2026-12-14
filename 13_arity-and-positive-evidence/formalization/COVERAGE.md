@@ -14,6 +14,8 @@ a reusable proof component, not formal certification of the row.
 marked **Complete** only when its Lean theorem matches the printed
 hypotheses, conclusion and measures, with a named audit entry.
 
+**Section 2 renumbering (14 December, later).** Section 2.2 now states Definition 2.2 `def:mcfg` (good MCFGs, conditions (G1)–(G3), presentations), Definition 2.3 `def:measures` (size, nonterminal parameter, rule thickness) and Lemma 2.4 `lem:geometry` (interval geometry, \(\tau\le T\le|G|(1+\tau)\), contexts \(E_A\)), formerly prose. Hence `lem:nonadjacent` is 2.5, `th:main` 2.6, `th:completion` 2.7 and `prop:sharper` 2.8; the statements are unchanged.
+
 **Size notation (14 December, after the stage-4 target).** The manuscript now writes the size \(g(G)\) as \(|G|\), as in TCS #1, with the same definition. In Section 7.3 and Appendix C the CFG size \(|G|\) is now this count instead of rules plus right-side symbols; the two differ by at most a factor of two, and the upper bounds stated there are monotone in the size. The rule thickness \(T\) and all numbering are unchanged.
 
 **Stage-4 alignment.** Revision `606e14b5` (PR #613; PDFs rebuilt at `90f96a8e`) moves the quantitative clauses to Proposition 2.5, numbers the rule test and the positive binary normalization, and splits the fixed-cap corollary from the no-cap operator. Proposition 9.2 keeps its statement but replaces the manuscript's hardness reduction by Fleischer–Jack's DFA construction. The older verified graph reduction is retained as an alternative.
