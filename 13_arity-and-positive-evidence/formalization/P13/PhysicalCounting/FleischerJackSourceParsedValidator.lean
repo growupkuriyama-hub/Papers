@@ -27,6 +27,11 @@ theorem raw_source_validator_on_parse {r : ℕ} (K : Source r 2)
     ∃ (u : ℕ→Symbol) (zs : List (Row 128)) (j : Fin (raw.length+2)),
       Rows u 128 zs ∧ zs.length=diagnosticRegisterWidth (Length.width raw.length) ∧
       u diagnosticOrigin=marker ∧ u cap=marker ∧
+      bankNumbers zs initStartState=B.start ∧ bankNumbers zs initW=B.table.bits ∧
+      bankNumbers zs initM=B.table.alphabet ∧ bankNumbers zs initN=B.table.states ∧
+      (∀ k,¬SourceShapeTemp k → ¬SourceLengthTemp k → ¬SourceNumericTemp k →
+        k≠initStartState → k≠initW → k≠initM → k≠initN →
+        bankNumbers zs k=if k.val=0 then raw.length else 0) ∧
       (ValidSourceFields B → j.val=B.table.states*(B.table.alphabet*B.table.bits)+1) ∧
       (RawSourcePreparedAccepts (rawSourceValidatorThen K) raw ↔
         ValidSourceFields B ∧ BankAccepts K x cap j diagnosticOrigin u) := by
@@ -57,14 +62,20 @@ theorem raw_source_validator_on_parse {r : ℕ} (K : Source r 2)
   · have hz : bankNumbers ws initZero=0 := hKeep initZero
       (by unfold SourceShapeTemp; decide) (by unfold SourceLengthTemp; decide)
       (by decide) (by decide) (by decide) (by decide)
-    obtain ⟨u,zs,k,hData',hLen',hL',hR',hPos,hNumeric⟩ :=
+    obtain ⟨u,zs,k,hData',hLen',hL',hR',hFrame,hPos,hNumeric⟩ :=
       source_numeric_then_frame K h hShape j diagnosticOrigin t ws hL hData
         (by rwa [hLen]) hz hQ hN hM hW hLen
     rw [hLen] at hR' hNumeric
-    exact ⟨u,zs,k,hData',hLen'.trans hLen,hL',hR',hPos,
-      hStart.trans ((and_iff_right hShape).trans hNumeric)⟩
+    refine ⟨u,zs,k,hData',hLen'.trans hLen,hL',hR',
+      (hFrame _ (by unfold SourceNumericTemp WidthTemporary; decide)).trans hQ,
+      (hFrame _ (by unfold SourceNumericTemp WidthTemporary; decide)).trans hW,
+      (hFrame _ (by unfold SourceNumericTemp WidthTemporary; decide)).trans hM,
+      (hFrame _ (by unfold SourceNumericTemp WidthTemporary; decide)).trans hN,
+      ?_,hPos,hStart.trans ((and_iff_right hShape).trans hNumeric)⟩
+    exact fun k hs hl hn hq hw hm hN => (hFrame k hn).trans (hKeep k hs hl hq hw hm hN)
   · have hInvalid : ¬ValidSourceFields B := fun hV => hShape hV.2.2.2.1
-    exact ⟨t,ws,j,hData,hLen,hL,hR,fun hV => (hInvalid hV).elim,
+    exact ⟨t,ws,j,hData,hLen,hL,hR,hQ,hW,hM,hN,
+      (fun k hs hl _ hq hw hm hn => hKeep k hs hl hq hw hm hn),fun hV => (hInvalid hV).elim,
       ⟨fun he => (hShape (hStart.mp he).1).elim,fun he => (hInvalid he.1).elim⟩⟩
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

@@ -26,7 +26,7 @@ theorem raw_source_validator_accepts_exact (raw : List Bool) :
     have hNo := raw_source_validator_rejects_missing sourceAcceptVerdict hp
     simpa [validateSourceFields,hp,rawSourceValidator] using hNo
   | some B =>
-    obtain ⟨u,ws,j,_,_,_,_,_,hAccept⟩ := raw_source_validator_on_parse sourceAcceptVerdict hp
+    obtain ⟨u,ws,j,_,_,_,_,_,_,_,_,_,_,hAccept⟩ := raw_source_validator_on_parse sourceAcceptVerdict hp
     have hCap : diagnosticOrigin≤128+128*diagnosticRegisterWidth (Length.width raw.length) := by
       unfold diagnosticOrigin
       omega

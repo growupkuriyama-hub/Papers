@@ -2481,3 +2481,6 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_header_prepare_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_header_emitter_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_header_writer_binary_exact
+
+-- Checkpoint 209: retained source bank and the real writer callback.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_source_validated_header_call
