@@ -9,6 +9,8 @@ a reusable proof component, not formal certification of the row.
 marked **Complete** only when its Lean theorem matches the printed
 hypotheses, conclusion and measures, with a named audit entry.
 
+**Size notation (14 December, after the stage-4 target).** The manuscript now writes the size \(g(G)\) as \(|G|\), as in TCS #1, with the same definition. In Section 7.3 and Appendix C the CFG size \(|G|\) is now this count instead of rules plus right-side symbols; the two differ by at most a factor of two, and the upper bounds stated there are monotone in the size. The rule thickness \(T\) and all numbering are unchanged.
+
 **Stage-4 alignment.** Revision `606e14b5` (PR #613; PDFs rebuilt at `90f96a8e`) moves the quantitative clauses to Proposition 2.5, numbers the rule test and the positive binary normalization, and splits the fixed-cap corollary from the no-cap operator. Proposition 9.2 keeps its statement but replaces the manuscript's hardness reduction by Fleischer–Jack's DFA construction. The older verified graph reduction is retained as an alternative.
 
 | Number | TeX label and result | Status | Correspondence / next gap |
