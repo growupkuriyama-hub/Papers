@@ -1890,3 +1890,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.layerGeometry
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.numeric_layer_entry
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fixed_prepared_test
+
+-- Checkpoint 132: finite configuration witness bound and physical bank extension.
+#print axioms P11.Complexity.WorkTape.shorten_within_accept
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.prepared_cap_arithmetic
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.physical_prepared_polynomial_card
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.short_fixed_prepared_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.row_emission
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.append_zero_counter_row
