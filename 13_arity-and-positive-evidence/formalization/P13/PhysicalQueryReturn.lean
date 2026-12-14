@@ -98,7 +98,13 @@ def boolQueryCall {q C : ℕ} (M : Source q 1) (stop code : Fin q→Bool)
   code := link M (frameSource (reportBool zero one dst) (0 : Fin 2)) stop (boolResume code zero one dst)
   stop := secondExit (frameExit (fun _ => publishFlagExit (C:=C)))
 
-theorem bool_query_return {q C n : ℕ} (M : Source q 1) (stop code : Fin q→Bool)
+theorem AlignedRun.weaken_debit {n k K b cap : ℕ} {A : AlignedRoutine}
+    {x : Fin n→Bool} {i : Fin (n+2)} {u v : ℕ→Symbol}
+    (h : AlignedRun A x i b cap k u v) (hk : k≤K) : AlignedRun A x i b cap K u v := by
+  obtain ⟨pc,as,hT,hS,hE⟩ := h.trace
+  exact ⟨⟨pc,as,hT.trans hk,hS,hE⟩⟩
+
+theorem bool_query_return_at {q C n : ℕ} (M : Source q 1) (stop code : Fin q→Bool)
     (zero one dst : Fin C) (x : Fin n→Bool) (b budget : ℕ) (t u : ℕ→Symbol)
     (ws : List (Row C)) (pc : Fin q) (i : Fin (n+2)) (as : List (Fin 1))
     (hTime : as.length≤budget)
@@ -107,7 +113,7 @@ theorem bool_query_return {q C n : ℕ} (M : Source q 1) (stop code : Fin q→Bo
     (hZ : value (column zero ws)=0) (hO : value (column one ws)=1)
     (hl : u b=marker) (hRows : Rows u (b+1) ws) (hr : u (b+1+C*ws.length)=marker) :
     ∃ z out, AlignedRun (boolQueryCall M stop code zero one dst) x 0 (b+1) (b+1+C*ws.length)
-      (budget+1+(n+5+1+(4*(C*ws.length)+3))) t z ∧ Rows z (b+1) out ∧ out.length=ws.length ∧
+      (budget+1+(i.val+4+(4*(C*ws.length)+3))) t z ∧ Rows z (b+1) out ∧ out.length=ws.length ∧
       value (column dst out)=(if code pc then 1 else 0) ∧
       (∀ k,k≠dst → column k out=column k ws) ∧ z b=marker ∧ z (b+1+C*ws.length)=marker := by
   let flag := finTwoEquiv.symm (code pc)
@@ -137,9 +143,24 @@ theorem bool_query_return {q C n : ℕ} (M : Source q 1) (stop code : Fin q→Bo
     ((D.cmd (Fin.last 1)).macro (c:=1)).initial)))
   refine ⟨z,out,⟨⟨endPC,as++0::bs,?_,hAll,hAllE⟩⟩,hOut,hLen,?_,hKeep,hL,hR⟩
   · rw [List.length_append,List.length_cons]
-    have := i.isLt
     omega
   · rw [hDst]
     by_cases hpc : code pc <;> simp [src,hpc,hZ,hO]
+
+theorem bool_query_return {q C n : ℕ} (M : Source q 1) (stop code : Fin q→Bool)
+    (zero one dst : Fin C) (x : Fin n→Bool) (b budget : ℕ) (t u : ℕ→Symbol)
+    (ws : List (Row C)) (pc : Fin q) (i : Fin (n+2)) (as : List (Fin 1))
+    (hTime : as.length≤budget)
+    (hS : BoundedTrace M x (b+1+C*ws.length) (alignedAt M.initial 0 (b+1) t) as)
+    (hE : FirstExit M x stop (alignedAt M.initial 0 (b+1) t) as (alignedAt pc i b u))
+    (hZ : value (column zero ws)=0) (hO : value (column one ws)=1)
+    (hl : u b=marker) (hRows : Rows u (b+1) ws) (hr : u (b+1+C*ws.length)=marker) :
+    ∃ z out, AlignedRun (boolQueryCall M stop code zero one dst) x 0 (b+1) (b+1+C*ws.length)
+      (budget+1+(n+5+1+(4*(C*ws.length)+3))) t z ∧ Rows z (b+1) out ∧ out.length=ws.length ∧
+      value (column dst out)=(if code pc then 1 else 0) ∧
+      (∀ k,k≠dst → column k out=column k ws) ∧ z b=marker ∧ z (b+1+C*ws.length)=marker := by
+  obtain ⟨z,out,hRun,hOut,hLen,hAns,hKeep,hL,hR⟩ :=
+    bool_query_return_at M stop code zero one dst x b budget t u ws pc i as hTime hS hE hZ hO hl hRows hr
+  exact ⟨z,out,hRun.weaken_debit (by have := i.isLt; omega),hOut,hLen,hAns,hKeep,hL,hR⟩
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

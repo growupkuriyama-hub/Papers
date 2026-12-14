@@ -2002,3 +2002,14 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_cell_lookup_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_dense_prefix
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_cell_lookup_first
+
+-- Checkpoint 142: callable pair comparison and complete scans on the real table prefix.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_indexed_prefix_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_repeat_prefix_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_pair_prefix_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.pair_match_prefix_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.try_letter_prefix_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.alphabet_scan_prefix_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bool_query_return_at
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.letter_oracle_prefix_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.scan_oracle_prefix_first
