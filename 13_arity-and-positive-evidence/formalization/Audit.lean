@@ -1898,3 +1898,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.short_fixed_prepared_test
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.row_emission
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.append_zero_counter_row
+
+-- Checkpoint 133: the stage-4 DFA reduction for Proposition 9.2.
+#print axioms P13.Diagnostics.FleischerJack.empty_every_square
+#print axioms P13.Diagnostics.FleischerJack.accepted_internal_branch
+#print axioms P13.Diagnostics.FleischerJack.branch_iff_accepted
+#print axioms P13.Diagnostics.FleischerJack.table_condition_iff_empty
+#print axioms P13.Diagnostics.FleischerJack.accepted_alias_idempotent

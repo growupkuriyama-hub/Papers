@@ -1,6 +1,6 @@
 # Paper 13 Lean formalization
 
-The target is the [current manuscript at `0649b246`](https://github.com/growupkuriyama-hub/Papers/tree/0649b2461faf76a8b07223b7508ae507ec160596/13_arity-and-positive-evidence).
+The target is the [current manuscript at `606e14b5`](https://github.com/growupkuriyama-hub/Papers/tree/606e14b5/13_arity-and-positive-evidence).
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
@@ -106,7 +106,9 @@ verifies the entire fixed compiled verifier on a prepared tape, including
 the sink check and equivalence to the table condition. [Checkpoint 132](checkpoints/132-short-physical-witness-and-zero-row.md)
 proves a polynomial shortest accepting witness bound on the actual
 binary tape and verifies one step of bank widening. Blank initialization
-and whole-machine closure remain open.
+and whole-machine closure remain open. [Checkpoint 133](checkpoints/133-stage4-alignment-and-fleischer-jack.md)
+maps the stage-4 numbering and verifies the new Fleischer–Jack DFA table
+reduction used in Proposition 9.2.
 
 
 ## Build and audit
