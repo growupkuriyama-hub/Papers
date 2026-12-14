@@ -2098,3 +2098,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fleischer_jack_footer_length_le
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.bounded_canonical_table_test
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.delayed_fleischer_jack_bounded_test
+
+-- Checkpoint 151: the empty target needs no infinite text.
+#print axioms P13.OperatorTexts.operator_empty_language
+#print axioms P13.OperatorTexts.empty_target_characteristic
+#print axioms P13.OperatorTexts.empty_target_initial_exact
+#print axioms P13.OperatorTexts.empty_target_has_no_text
+#print axioms P13.MainEvidence.empty_target_zero_evidence
