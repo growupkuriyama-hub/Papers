@@ -2601,3 +2601,6 @@ import P13
 #print axioms P13.AppendixRees.Stage5.ratio_product
 #print axioms P13.AppendixHeavy.Stage5.buffered_interval_group
 #print axioms P13.AppendixHeavy.Stage5.marked_antichain_group
+#print axioms P13.OneHole.DiagonalSites.actual_batch
+#print axioms P13.OneHole.DiagonalSites.actual_batch_rank
+#print axioms P13.OneHole.diagonal_representative_bound

@@ -1,6 +1,5 @@
 import P13.DiagonalBatchLength
 import P13.DiagonalBatchTypes
-import P13.DiagonalBatchRank
 
 /-! The ordered product in Appendix C, Step 4. Its factors are
 actual grafts in left-to-right order. The gap difference is only
