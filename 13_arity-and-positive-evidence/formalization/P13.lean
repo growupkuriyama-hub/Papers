@@ -430,3 +430,19 @@ import P13.AppendixLinearThickness
 import P13.AppendixLinearSummary
 
 import P13.AppendixWeightedAlignment
+
+import P13.AppendixAlignedBlocks
+
+import P13.GeneralRuleCostPotential
+
+import P13.AppendixBinaryAligned
+
+import P13.AppendixBinaryGrammar
+
+import P13.AppendixBinaryGrammarComplete
+
+import P13.AppendixBinaryThickness
+
+import P13.AppendixBinarySummary
+
+import P13.AppendixRadixAligned
