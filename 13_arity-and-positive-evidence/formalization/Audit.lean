@@ -1941,3 +1941,17 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.grow_loop_finished
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_fence_bank_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_grow_first
+
+-- Checkpoint 137: ready blank-start workspace and the validated footer specification.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unfence_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.value_column_zero_extension
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.erase_column_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.tidy_bank_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_workspace_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.peel_unary_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.peel_unary_decompose
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_table_footer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.encode_table_footer_prefix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_table_footer_canonical
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.decode_table_footer_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.valid_footer_fits

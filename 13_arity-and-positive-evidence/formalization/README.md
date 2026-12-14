@@ -115,7 +115,9 @@ verifies the bounded append across a scratch fence and the actual
 mark-one-row scan, which form the two variable-padding subroutines.
 [Checkpoint 136](checkpoints/136-input-dependent-blank-width.md)
 joins them into a single blank-start machine with exactly the
-input-dependent width, at a temporary fenced exit.
+input-dependent width, at a temporary fenced exit. [Checkpoint 137](checkpoints/137-aligned-blank-workspace-and-footer-format.md)
+restores a clean aligned bank from the blank start and specifies
+the validated dimension footer, leaving payload addresses unchanged.
 
 
 ## Build and audit

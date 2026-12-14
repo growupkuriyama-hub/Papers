@@ -612,3 +612,5 @@ import P13.PhysicalCounting.DiagnosticBlankPrefix
 import P13.PositiveBinaryForm
 import P13.PhysicalCounting.DiagnosticMarkInvariant
 import P13.PhysicalCounting.DiagnosticBlankGrow
+import P13.PhysicalCounting.DiagnosticBlankWorkspace
+import P13.PhysicalCounting.DiagnosticTableFooter
