@@ -1,7 +1,7 @@
 \section{From completions to learning}\label{sec:learn}
 
 This section proves the upper bounds of Theorem~\ref{th:main}
-(module M12). Proposition~\ref{prop:sorted} turns short names into
+(module M14). Proposition~\ref{prop:sorted} turns short names into
 characteristic samples for any operator built from one rule test.
 Corollary~\ref{cor:internal} obtains short names from
 Theorem~\ref{th:completion}. The remaining subsections instantiate the
@@ -41,6 +41,7 @@ accepting context have equal distributions. Equality of type and distribution
 is preserved by operations. Vary one input at a time in any output
 context and use the induced input context.
 
+\begin{definition}[Rule-test operator]\label{def:ruletest}
 Let \(c\) preserve size and membership of examples in every
 promised language. Initially take \(c\) to be the identity.
 On data \(K\), use objects \(x\) as names \(\NT{x}\), with sorts
@@ -57,6 +58,7 @@ as data grow. A rule may also be implemented
 as a link \(\NT{x}\to\NT{z}\) followed by the displayed decomposition
 at \(\NT{z}\). Both steps pass the test, using the identity for
 the link and then \(x=z\). Nullary operations are allowed.
+\end{definition}
 
 \begin{proposition}[Witness cost in a sorted signature]\label{prop:sorted}
 Annotate successful derivations by yield types. For each realized
@@ -215,11 +217,19 @@ links and starts at data. An identity decomposition needs no step.
 Splitting into letters covers all positive data. The preceding
 time bounds apply with \(f=1,r=2\).
 
-\paragraph{One marked letter.}
 For an arbitrary CFG let \(|G|\) count rules and right-side symbols
 and let \(\tau_G\) bound ordinary shortest productive yields, allowing
 zero. Let \(T_G\) be the largest, over rules, of the least length of
-a sentence derived with that rule, with floor one. Trim, isolate
+a sentence derived with that rule, with floor one.
+
+\begin{lemma}[A binary form with short positive yields]\label{lem:binary}
+Every CFG \(G\) has a binary CFG with \(O(|G|)\) nonterminals, no
+empty right side and the same positive sentences, in which every
+symbol occurs in a positive sentence and has a positive yield of
+length at most \(T_G\).
+\end{lemma}
+\begin{proof}
+Trim, isolate
 letters and binarize with fresh symbols for segments of old right
 sides. Every new rule is used when a derivation using the
 corresponding old rule is expanded, so the same quantity for the
@@ -243,8 +253,10 @@ productive symbol with positive output in the trimmed grammar
 before omission still occurs in a positive sentence by using
 that output. The empty type, if needed, has the sole representative
 \(\eps\). Binary rules have at most four variants, so size stays linear.
+\end{proof}
 
-We now have \(N=O(|G|)\) nonterminals and \(\tau\le T_G\). Under
+By Lemma~\ref{lem:binary} we have \(N=O(|G|)\) nonterminals and
+\(\tau\le T_G\). Under
 \(\mathrm F_s\), Corollary~\ref{cor:internal} applied to this binary
 grammar gives names of length polynomial in \(|G|\) and \(T_G\).
 These representatives complete the reaching contexts by equivalence.
@@ -284,14 +296,12 @@ one rule test for both finite and unrestricted rank. It never
 asks for a parse of a reduced sentence.
 
 \begin{proposition}[Reduced tests]\label{prop:reduced}
-Assume \(\holes\ge2\). With a cap \(R\) or without one, the operator just
-described satisfies \(K\subseteq L(H_K)\subseteq L'\) for every finite
+Assume \(\holes\ge2\) and use no cap. The operator just described
+satisfies \(K\subseteq L(H_K)\subseteq L'\) for every finite
 \(K\subseteq L'\in\mathcal S_{\holes}(s)\). Every target with a presentation of
-size \(g\), thickness \(T\) and rank \(r\) has a characteristic sample
-\(\mathcal F\subseteq L\cap B_s\) of cost polynomial in \(g,T\), for the
-uncapped operator and for every cap \(R\ge\max(2,r+fr+f)\). At fixed rank
-it has \(O(g)\) words. With a fixed cap the operator runs in polynomial
-time, and without a cap it is computable.
+size \(g\) and thickness \(T\) has a characteristic sample
+\(\mathcal F\subseteq L\cap B_s\) of cost polynomial in \(g,T\). The operator
+is computable.
 \end{proposition}
 \begin{proof}
 The start constants give \(K\subseteq L(H_K)\). Proposition~\ref{prop:sorted}
@@ -303,9 +313,7 @@ In the proof only, give each maximal nonempty literal block
 of a template its own fan-out-one child spelling it by binary
 concatenations of letters. Retain single-letter rules. This
 preserves goodness, costs linear size and does not increase \(T\):
-each old use includes all its new rules. At cap \(r\) there are
-at most \(fr+f\) blocks per rule, so the sparse version uses
-\(R=\max(2,r+fr+f)\). The ordinary operator keeps cap \(r\).
+each old use includes all its new rules.
 
 Apply Corollary~\ref{cor:internal} to this presentation. Reduce
 each fixed word of \(E_A\) and each component of \(x_X\) separately.
@@ -330,8 +338,7 @@ including the possible empty datum,
  |\mathcal F|\le\min\{N_\mathrm{ann}+1,Q_s(n)\},\qquad
  \|\mathcal F\|\le (n+1)|\mathcal F|.
 \]
-At fixed rank use the first count, giving \(O(g)\) examples.
-Without a cap use the second, even if annotations are exponentially
+Use the second count, even if annotations are exponentially
 numerous. This gives polynomial cost with no linear cardinality
 claim. The whole intersection also suffices by persistence.
 
@@ -342,13 +349,30 @@ preserves length and templates use every input exactly once.
 Enumerate \(B_s\) up to \(l\) by its fixed bounded expressions,
 with exponents at most \(l\). For rank \(k\) a candidate chooses
 at most \(f+1+f+fk\) words for the context, left side and inputs.
-At fixed cap \(R\) the number of variable templates is constant.
-There are \(O_{f,R}(Q_s(l)^{2f+1+fR})\) candidates, each test
-taking polynomial time. Starts use one test.
-Without a cap simply try \(k\le l\) by positivity. This is a single
+Simply try \(k\le l\) by positivity. This is a single
 computable operator independent of the grammar and its rank.
 Enumeration can take exponential time. The chart still terminates.
-Neither version needs \(g,T,n\) or the hidden rank \(r'\).
+The operator needs neither \(g,T,n\) nor the hidden rank \(r'\).
+\end{proof}
+
+\begin{corollary}[Reduced tests at a fixed cap]\label{cor:cap}
+Assume \(\holes\ge2\). With a cap \(R\) the same operator satisfies
+\(K\subseteq L(H_K)\subseteq L'\) for every finite
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\). For a target with a presentation
+of rank \(r\), the sample \(\mathcal F\) of Proposition~\ref{prop:reduced}
+is characteristic for every cap \(R\ge\max(2,r+fr+f)\). At fixed rank
+it has \(O(g)\) words, and with a fixed cap the operator runs in
+polynomial time.
+\end{corollary}
+\begin{proof}
+Soundness follows as in Proposition~\ref{prop:reduced}. In its proof,
+at rank \(r\) there are at most \(fr+f\) blocks per rule, so the sparse
+presentation has rank at most \(R=\max(2,r+fr+f)\) and its rules pass
+the capped tests. The ordinary operator keeps cap \(r\). At fixed rank
+the first count gives \(O(g)\) examples. At fixed cap \(R\) the number
+of variable templates is constant. There are
+\(O_{f,R}(Q_s(l)^{2f+1+fR})\) candidates, each test taking polynomial
+time. Starts use one test.
 \end{proof}
 
 \subsection{Forcing and learning on texts}\label{sec:texts}
@@ -394,8 +418,8 @@ its cheapest member forces an exact recomputation and exhausts the
 repetition trigger. No later datum of \(L\) changes the grammar.
 \end{proof}
 
-For the operators of Propositions~\ref{prop:ordinary}
-and~\ref{prop:reduced}, and for \(\mathsf{Rec}_s\), at a fixed cap the
+For the operators of Proposition~\ref{prop:ordinary},
+Corollary~\ref{cor:cap} and \(\mathsf{Rec}_s\), at a fixed cap the
 grammar size, membership time and recomputation time are polynomial in
 the cost of the prefix. For an empty target the empty sample suffices
 and no text is required. The cap in a fixed-rank time bound is chosen
@@ -428,7 +452,7 @@ bound depends on the data through the label automata.
 
 \subsection{Proof of Theorem~\ref{th:main}}\label{sec:proof-main}
 
-\begin{proof}[Proof of Theorem~\ref{th:main}]
+\begin{proof}[Proof of Theorem~\ref{th:main} and Proposition~\ref{prop:sharper}(a)]
 Here \(t=s\) and all tests are allowed, so \eqref{eq:FC} is \eqref{eq:F}
 by Lemma~\ref{lem:restricted}(b).
 
@@ -438,7 +462,7 @@ normalization when \(\holes=1\) (Section~\ref{sec:wordops}) and the uncapped
 reduced tests when \(\holes\ge2\) (Proposition~\ref{prop:reduced}). Both are
 computable and need no rank bound. Lemma~\ref{lem:texts} turns these
 samples into the locking sequences of (c) and the forcing sets of (d).
-At fixed rank, Propositions~\ref{prop:ordinary} and~\ref{prop:reduced}
+At fixed rank, Proposition~\ref{prop:ordinary} and Corollary~\ref{cor:cap}
 give \(O(g)\) examples and polynomial update time.
 
 \emph{Necessity.} Suppose \(\holes=1\) and \(\mathrm F_s\) fails. Take the family

@@ -9,6 +9,8 @@ a reusable proof component, not formal certification of the row.
 marked **Complete** only when its Lean theorem matches the printed
 hypotheses, conclusion and measures, with a named audit entry.
 
+**Renumbering note (14 December, review-burden stage 4).** In the current manuscript the rows below keep their TeX labels, but Section 7 numbers have shifted: `prop:sorted` 7.2, `cor:internal` 7.3, `prop:ordinary` 7.4, `prop:reduced` 7.7, `lem:texts` 7.9, `cor:labels` 7.10. New numbered items not yet mapped: Proposition 2.5 `prop:sharper` (the quantitative clauses formerly at the end of Theorems 2.3 and 2.4, unchanged in wording), Definition 7.1 `def:ruletest` (the rule test, unchanged text), Lemma 7.6 `lem:binary` (the binary normalization formerly in the prose of Section 7.3) and Corollary 7.8 `cor:cap` (the fixed-cap clauses formerly in Proposition 7.5). The NL-hardness proof of Proposition 9.2 now reduces DFA nonemptiness through Fleischer and Jack, Lemma 4.9; its statement is unchanged.
+
 | Number | TeX label and result | Status | Correspondence / next gap |
 | --- | --- | --- | --- |
 | 2.1 | `lem:onecontext`: One context, one class | Complete | `P13.TupleContext.one_context_one_class`, `context_determines_length`, and `rectangle` hold for every arity. The condition and actual filling agree with the earlier APIs at arities one and two. Audited in `Audit.lean`. |
