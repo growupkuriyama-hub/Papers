@@ -1807,3 +1807,16 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.full_flagged_scan_post
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_scan_at_exact_count
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_first_return_exact_count
+
+-- Checkpoint 125: outer column footprint and metered first-return witnesses.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyKeeps.trans
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyKeeps.of_walk
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyKeeps.of_remaining_update
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyKeeps.of_count_update
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyKeeps.of_hit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyKeeps.seed
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.MeteredPending.boundary_trace
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.MeteredPending.first_return
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.MeteredPending.compiled_return
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.metered_report_next
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.metered_report_final

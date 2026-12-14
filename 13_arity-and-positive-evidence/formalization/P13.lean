@@ -597,3 +597,5 @@ import P13.PhysicalCounting.FlaggedSurveyHitTransfer
 import P13.PhysicalCounting.ReturnContinuation
 import P13.PhysicalCounting.FlaggedSurveyFinalReturn
 import P13.PhysicalCounting.FlaggedSurveyExact
+import P13.PhysicalCounting.FlaggedScanFrame
+import P13.PhysicalCounting.MeteredBlockReport
