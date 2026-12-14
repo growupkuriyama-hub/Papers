@@ -2595,3 +2595,7 @@ import P13
 #print axioms P13.OneHole.Stage5.endpoint_average
 #print axioms P13.OneHole.Stage5.collected_batch_ordered
 #print axioms P13.OneHole.Stage5.ordered_batch_change
+#print axioms P13.AppendixRees.Stage5.common_left_ratio
+#print axioms P13.AppendixRees.Stage5.ratio_prefix
+#print axioms P13.AppendixRees.Stage5.ratio_factor_at_step
+#print axioms P13.AppendixRees.Stage5.ratio_product
