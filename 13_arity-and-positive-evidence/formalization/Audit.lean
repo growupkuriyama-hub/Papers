@@ -1790,3 +1790,20 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_pending_hit_transfer
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_post_is_first_return
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_final_return_iff
+
+-- Checkpoint 124: exact whole flagged ordinal scan on the prepared bank.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_pending_hit_transfer_uniform
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.FlaggedScanBank.decrement
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.FlaggedScanBank.increment
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.FlaggedScanBank.after_hit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.at_return_bit_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_scan_base
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_post_congr
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_count_guard
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_count_decrement
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_count_increment
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_seed_post
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_walk_post_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.full_flagged_scan_post
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_scan_at_exact_count
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_first_return_exact_count

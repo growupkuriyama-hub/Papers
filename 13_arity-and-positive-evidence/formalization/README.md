@@ -91,8 +91,10 @@ It verifies a claimed count, not yet the exact layer size.
 local hit tests, the conditional flag store, and the exact transfer
 to the continuing scan. [Checkpoint 123](checkpoints/123-flagged-return-bank.md)
 keeps the actual final tape in the continuation and verifies the final
-nondestructive count check and return. Whole-scan flag correctness, the
-counting rounds and blank initialization remain open.
+nondestructive count check and return. [Checkpoint 124](checkpoints/124-complete-flagged-scan.md)
+verifies the whole prepared flagged scan, with an exact physical return
+bit from a certified prior layer count. The outer counting rounds,
+successful-witness time accounting and blank initialization remain open.
 
 
 ## Build and audit
