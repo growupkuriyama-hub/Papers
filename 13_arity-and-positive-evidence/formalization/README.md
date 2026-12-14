@@ -287,6 +287,9 @@ acceptance language of the bound-limited physical source validator on arbitrary 
 [Checkpoint 205](checkpoints/205-unrestricted-physical-source-validator.md) implements
 the same raw validator as an unrestricted binary recognizer with all-branch logarithmic space.
 
+[Checkpoint 206](checkpoints/206-physical-negative-fallback-writer.md) builds the actual
+write-only constant negative target for the malformed-input branch.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:

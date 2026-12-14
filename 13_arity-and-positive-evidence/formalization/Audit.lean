@@ -2467,3 +2467,8 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_raw_source_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_raw_source_space_logarithmic
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_raw_source_polynomial_witness
+
+-- Checkpoint 206: actual finite output of the fixed negative fallback.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.literal_writer_bounded_witness
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_fallback_target_rejects
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.malformed_fallback_writer_exact
