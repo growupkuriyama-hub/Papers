@@ -278,3 +278,5 @@ import P13.NativeReducedInventory
 import P13.NativeRuleReplay
 
 import P13.NativeTargetOrdinary
+
+import P13.NativeOrdinaryCharacter
