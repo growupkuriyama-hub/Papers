@@ -2131,3 +2131,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.diagnostic_suffix_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.guarded_footer_rejects_bad_length
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.guarded_footer_canonical_test
+
+-- Checkpoint 156: the three actual positivity tests.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.positive_column_then_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.positive_dimensions_then_iff
