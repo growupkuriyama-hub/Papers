@@ -13,7 +13,9 @@ are connected to the downstream evidence results in checkpoints 228–231.
 checks the actual canonical graph-to-DFA writer from a blank binary
 tape, extending the prepared output bit of checkpoint 232. The
 implicit configuration-graph input and general logspace composition
-are not certified by that result.
+are not certified by that result. [Checkpoint 241](checkpoints/241-graph-query-interface.md)
+checks the complete prepared writer with a supplied, verified graph
+reader, without requiring a physically materialized adjacency table.
 
 [Checkpoint 235](checkpoints/235-paper-specific-proposition-9-2.md) connects the
 actual logarithmic-space verifier and total DFA-emptiness reduction to the

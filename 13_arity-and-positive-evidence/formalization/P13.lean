@@ -738,3 +738,4 @@ import P13.Stage5ConsecutiveReplay
 import P13.Stage5ConsecutiveSelection
 
 import P13.PhysicalCounting.ReachabilityGraphWriter
+import P13.PhysicalCounting.ReachabilityGraphQueryFooter
