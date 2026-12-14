@@ -709,3 +709,5 @@ import P13.PhysicalCounting.FleischerJackRawDomainWriterGeneric
 import P13.PhysicalCounting.FleischerJackWidthWriterGeneric
 import P13.PhysicalCounting.FleischerJackCellWriterGeneric
 import P13.PhysicalCounting.FleischerJackParsedSerialWriter
+import P13.PhysicalCounting.FleischerJackDelimiterScan
+import P13.PhysicalCounting.FleischerJackTotalRawWriter

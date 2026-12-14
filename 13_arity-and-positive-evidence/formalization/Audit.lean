@@ -2520,3 +2520,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_on_parsed_serial_writer
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.invalid_numeric_on_parsed_serial_writer
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parsed_serial_writer_output
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_delimiter_suffix_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_delimiter_scan_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.syntax_good_writer_rewind
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_when_missing
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_when_parsed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_when_invalid
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_when_canonical
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_dfa_writer_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_dfa_reduction_all_raw
