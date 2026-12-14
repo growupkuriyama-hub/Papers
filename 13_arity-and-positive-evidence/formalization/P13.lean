@@ -617,3 +617,4 @@ import P13.PhysicalCounting.DiagnosticTableFooter
 import P13.PhysicalCounting.DiagnosticBlankFooter
 import P13.PhysicalCounting.DiagnosticBlankShape
 import P13.PhysicalCounting.DiagnosticBlankPrepared
+import P13.PhysicalCounting.DiagnosticPayloadPrefix

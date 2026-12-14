@@ -1994,3 +1994,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepare_bank_values
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepared_bank_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_prepared_bank_first
+
+-- Checkpoint 141: a wider physical tape can contain the table as a prefix.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DensePrefix.cell
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_dense_prefix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dense_prefix_cell_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_cell_lookup_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_dense_prefix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_cell_lookup_first
