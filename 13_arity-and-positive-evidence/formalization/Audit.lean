@@ -2300,3 +2300,8 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_decoded_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_decoded_frame
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_fj_payload_index_first
+
+-- Checkpoint 182: exact physical decoding of source state/layer and input-letter/layer.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_div_safe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_div_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_fields_first
