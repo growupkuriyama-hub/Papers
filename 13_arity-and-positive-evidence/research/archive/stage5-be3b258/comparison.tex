@@ -1,0 +1,220 @@
+\section{Comparison of languages}\label{sec:decision}
+
+A finite part of the target forces the whole target in every
+language satisfying the rectangles. This follows because soundness
+uses only the rectangles, while completeness uses the presentation
+of the target.
+
+\begin{corollary}[A one-sided bound]\label{cor:one}
+For fixed \(s,f,\holes\) with \(\holes\ge2\) as in Theorem~\ref{th:main}, there is an effective
+polynomial \(p\) such that for every \(L\) presented as there and
+every \(L'\in\mathcal S_{\holes}(s)\),
+\[
+ L\subseteq L'
+ \quad\Longleftrightarrow\quad
+ L\cap B_s\cap\Sigma^{\le p(|G|,T)}\ \subseteq\ L'.
+\]
+The right language need not have a grammar. At fixed rank and fan-out
+bounds for both grammars, inclusion under the joint promise can be
+decided in polynomial time in their sizes and the left thickness.
+\end{corollary}
+\begin{proof}
+Take \(p\) from the unrestricted-rank proof with \(r_G\le |G|\)
+and \eqref{bound}. Use \(t=s\) for the fibre constraints.
+An automaton for \(E_A\) with fibre slots can, for instance, use at
+most \(2(T+f+1)+f(|\M|+1)\) states before and after epsilon removal.
+The finite set on the right reconstructs \(L\), and soundness in
+\(L'\) gives inclusion. For the complexity assertion enumerate the
+bounded test words up to this length and use the two membership
+charts. To obtain \(T\), for each rule keep a bit at each nonterminal
+indicating whether the rule was used in that subtree. Compute least
+total lengths by addition of the written letters and child costs,
+minimizing over rules and bit assignments. Shortest trees with
+minimum node count have no repeated nonterminal-bit pair on a path,
+by substitution and additivity. Thus \(2|V(G)|\) rounds by height
+suffice, with polynomial bit lengths even for exponentially long
+yields. Take the maximum of the start costs with bit one.
+\end{proof}
+
+There is a second conclusion when only the two-hole promise is
+available, even if grammar fan-out exceeds two. It uses no thickness
+bound.
+
+\begin{theorem}[Boolean tests under a two-hole promise]\label{th:boolean}
+Given a finite nonempty list of good MCFG presentations with
+languages \(L_i\in\Sub_2(s_i)\) over a common alphabet and supplied
+finite typings \(s_i\), emptiness of any Boolean combination of the
+\(L_i\) is decidable. In particular inclusion and equivalence are
+decidable on this promise.
+\end{theorem}
+\begin{proof}
+Take \(s=\prod_i s_i\) on its image. Each \(L_i\) belongs to \(\Sub_2(s)\),
+so \(\nf_s\) preserves their entire membership vector. It suffices to test
+the Boolean combination on \(B_s\). Treat the empty word directly.
+Cover \(B_s\) by the finitely many products \(u_1^*\cdots u_b^*\)
+from Theorem~\ref{th:test}, with \(u_j\) positive. Testing this
+superset is equally sufficient since every word in it is a valid
+candidate. For each product and grammar the set
+\[
+ E_i=\{(n_1,\ldots,n_b)\in\N^b:
+ u_1^{n_1}\cdots u_b^{n_b}\in L_i\}
+\]
+is effectively semilinear, where \(0\in\N\). The same tuple of exponents
+spells the same word for every grammar, so nonunique spellings cause no
+difficulty. Semilinear sets are the sets definable in Presburger
+arithmetic~\cite[Theorems~1.2 and 1.3]{GS}, so Boolean operations and the existence test are
+effective.
+
+As in the exponent coding of~\cite[Lemma~2.6]{GS64}, count
+completed blocks. Use the run annotations of
+Section~\ref{sec:completion}. A finite automaton reads successive
+blocks \(u_j\) in nondeterministically chosen nondecreasing index
+order, emitting a token \(j\) on the last letter of each block.
+It accepts only at block boundaries. Thus all factorizations
+are available, with no empty transitions. Keep parallel edges with different emissions distinct. For every annotated rule
+make a CFG production listing its child symbols followed by the
+tokens on its own letters. The derivation trees agree and each
+letter is used exactly once, so token counts add as in
+\cite[Section~4.2]{VWJ}. The Parikh image of this CFG gives precisely
+the nonzero vectors of \(E_i\) and is effective~\cite{Parikh}.
+Add the zero vector exactly when \(\eps\in L_i\).
+\end{proof}
+
+\section{Reading the boundary from the input}\label{sec:diagnostics}
+
+A finite semigroup is a local group if each local monoid at
+an idempotent is a group. Equivalently there is no transient
+idempotent. Thus in the one-hole case all onto letter assignments
+over all alphabets have polynomial evidence precisely for local
+groups. Otherwise map one letter to each element and a second
+letter to a transient idempotent. The two letters in that fibre
+do not commute. With \(\holes\ge2\) the semigroup restriction disappears.
+
+Represent \(t\) faithfully by transformations of a finite set \(Q\),
+as in Section~\ref{sec:onehole}. A pair of distinct states is
+\emph{mergeable} if a word maps both to the same state. Keep the
+ordered mergeable pairs and the letter edges between them.
+\begin{lemma}\label{lem:path}
+A positive word is transient precisely when it labels a path in
+this graph. Condition \eqref{eq:F} holds precisely when no vertex
+has two internal letter edges in its strongly connected component.
+In that case all transient words lie in a fixed bounded regular
+language.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:minimal} a word is transient precisely when its
+image is not of minimum size. A larger image contains a pair merged
+by a minimum transformation, and a minimum image has no mergeable
+pair. Take preimages of the pair. They stay distinct and mergeable
+all along the path. The reverse implication follows from the endpoint.
+
+For an idempotent \(e\), all image points are fixed. Failure of
+\eqref{eq:F} gives two distinct equal-length returns \(xy,yx\) at a
+mergeable pair in its image, hence internal branching at the first
+different letter. Conversely two internal edges give return words
+starting differently. Concatenating in opposite orders gives
+distinct equal-length returns. Form more than \(|\T|\) distinct
+equal-length returns from these two blocks. Two have the same
+action. Raising both to the common power \(|\T|!\) gives distinct
+equal-length words of the same idempotent type, still fixing the
+pair, hence transient. They cannot commute.
+
+Without branching each component is a directed cycle or an isolated
+vertex internally. A path visits a component once, traversing full
+turns and a bounded remainder before exiting. There are finitely many
+choices of entry, exit and connecting edges. Their expressions form
+a finite union of bounded products, itself bounded by concatenating
+the lists of stars. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:graph}
+Given letter transformations on \(Q\), the test of \eqref{eq:F}
+takes \(O(|Q|^2|\Sigma|)\) time and is \(\mathsf{NL}\)-complete
+under logspace reductions with alphabet part of the input.
+\end{proposition}
+\begin{proof}
+Use the pair graph of Lemma~\ref{lem:path}, cf.\ \cite{FleischerJack}.
+Reverse reachability from the diagonal finds mergeable pairs,
+and one strongly connected component computation finds branching.
+Parallel edges with different labels count separately.
+Failure is in \(\mathsf{NL}\) by guessing a vertex, two different
+letters, paths back and a path to the diagonal, each path of length
+at most \(|Q|^2\).
+
+For hardness, reduce nonemptiness of deterministic automata, which
+is \(\mathsf{NL}\)-complete~\cite[p.~10]{JLL}. Apply the logspace
+transducer of~\cite[Lemma~4.9]{FleischerJack} and give its letter \(b\)
+a second name \(b'\). If the language is empty, every square in the
+generated semigroup is its zero, so the zero is the only idempotent
+and \eqref{eq:F} holds vacuously. Otherwise the proof there gives a
+word \(u\) such that \(ub\) acts as an idempotent with a larger image
+than the zero. By Lemma~\ref{lem:minimal} it is transient. The words
+\(ub\) and \(ub'\) lie in its fibre and do not commute.
+The Immerman--Szelepcs\'enyi theorem~\cite{Immerman} transfers both membership
+and hardness for failure to the positive test.
+\end{proof}
+\begin{proposition}[Short certificates from a table]\label{prop:certificates}
+Given the multiplication table of \(\T\) and the letter values,
+condition \eqref{eq:F} can be tested in polynomial time. If it
+fails, some transient idempotent has two noncommuting words in its
+fibre, each of length at most \(2|\T|\).
+\end{proposition}
+\begin{proof}
+Use the faithful action on \(\T\) with a fresh identity.
+For each transient idempotent \(e\), take shortest paths \(u_p\)
+to states \(p\) from the identity in a breadth-first tree, and
+shortest suffixes \(v_p\) to \(e\) wherever possible. Let \(z\)
+be the primitive root of \(u_e\). Test every edge
+\(p\xrightarrow{b}q\) on a path to \(e\) for \(u_p b v_q\in z^+\).
+Failure gives the pair \(u_e,u_p b v_q\) of the stated lengths
+since \(|v_q|<|\T|\). Otherwise the tree edge into \(q\) also gives
+\(u_q v_q\in z^+\). Hence \(|u_q|\equiv |u_p|+1\bmod |z|\)
+and \(b\) is the required next letter of \(z^\omega\).
+Every path to \(e\) then spells a positive power of \(z\),
+so the fibre of \(e\) is commutative.
+\end{proof}
+
+\begin{corollary}[A test of regular languages]\label{cor:intrinsic}
+For a fixed finite list of regular slot languages the truth of
+\eqref{eq:FC} is independent of the simultaneous recognizing
+morphism (with the corresponding acceptance sets). It is decidable,
+and holds for the list if and only if it holds for each language
+separately, even if different morphisms are used.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:completion} with \(\holes=f=1\) and any one
+fixed \(s\). Condition (iv) refers only to the slot languages,
+and takes a maximum over finitely many one-test bounds. For
+decidability form the transition semigroup, enumerate
+\eqref{eq:exposed}, and apply the preceding word test just to
+the exposed idempotents.
+\end{proof}
+Thus asking for a short witness in a fixed regular language is
+a strictly weaker requirement than demanding short witnesses of every
+state transformation used to recognize it. Example~\ref{ex:direction}
+already separates the two requirements.
+
+\section{Conclusion}
+
+A one-hole context cancels its two fixed ends. Even the class of
+singleton languages can therefore retain an entire binary history
+in a transient fibre. Two holes admit two different cuts of a
+single example. The resulting identity limits the number of
+distinguishable spellings in every target at once. Shortest
+completions then limit their exponents by transferring comparisons
+back to the original slots. This explains why the dividing line
+belongs to the allowed substitutions and why, on the one-hole
+side, the observation typing alone locates it.
+
+The result concerns fixed parameters and promised targets.
+It neither decides the promise nor gives a uniform small degree
+as the typing varies in the tuple case. The unrestricted-rank
+tuple operator can enumerate exponentially many candidates.
+These distinctions matter even when the number of examples is small.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this manuscript, the author used OpenAI's
+ChatGPT, Anthropic's Claude (Claude Opus 5.5) and Astra 6.3 to assist
+with language editing, manuscript organization and the development
+and checking of proofs and counterexamples. The new arguments in
+this revision await the author's review.
