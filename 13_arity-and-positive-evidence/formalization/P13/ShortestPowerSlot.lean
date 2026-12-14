@@ -1,5 +1,5 @@
 import P13.OneHoleDecomposition
-import P13.LocalPeriodBound
+import P13.Stage5NestedWindow
 
 /-! In a distributionally shortest tested slot, a residue
 replacement cannot decrease length. Thus its actual recorded
@@ -47,7 +47,7 @@ theorem local_power_in_slot {X Z : N} (p : Parse G X) (C : ParseContext G X Z) (
     rw [FreeMonoid.ofList_append,FreeMonoid.ofList_append,hW,hPow,
       FreeMonoid.ofList_toList,FreeMonoid.ofList_toList]
     simp only [mul_assoc]
-  exact local_period_bound p C hZ a s hSub hS (power_inside_shortest t u v a hT hn hMin)
+  exact Stage5.local_period_nested p C hZ a s hSub hS (power_inside_shortest t u v a hT hn hMin)
     (pre*u).toList (v*post).toList hEq short hτ
 
 end P13.OneHole
