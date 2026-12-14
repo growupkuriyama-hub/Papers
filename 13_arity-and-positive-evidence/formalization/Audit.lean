@@ -2704,3 +2704,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_next_action_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_horner_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_pack_configuration_first
+#print axioms P13.Diagnostics.ReachabilityDFA.candidate_compare_first
+#print axioms P13.Diagnostics.ReachabilityDFA.active_candidate_compare_first
+#print axioms P13.Diagnostics.ReachabilityDFA.selected_next_compare_first
+#print axioms P13.Diagnostics.ReachabilityDFA.chosen_instruction_compare_first

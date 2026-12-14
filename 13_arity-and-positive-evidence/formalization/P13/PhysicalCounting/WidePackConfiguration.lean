@@ -49,7 +49,7 @@ theorem wide_pack_configuration_first {C q N k : ℕ}
     ∃ u out d, AlignedRun (widePackConfiguration L) x i (b+1) (b+1+C*ws.length) d t u ∧
       Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+C*ws.length)=marker ∧
       value (column (L 7) out)=(activeRank s I J word).val ∧
-      ∀ p,p∉Set.range L→column p out=column p ws := by
+      ∀ p,p≠L 1 → p≠L 3 → p≠L 5 → p≠L 7 → column p out=column p ws := by
   let a := I.val+s.val*(N+2)
   let c := J.val+a*(k+1)
   have hRank : word.val+2+c*2^(k+1)=(activeRank s I J word).val := by
@@ -92,8 +92,7 @@ theorem wide_pack_configuration_first {C q N k : ℕ}
   rw [hKeepB' (7 : Fin 8) (by decide) (by decide) (by decide),
     hKeepB' (6 : Fin 8) (by decide) (by decide) (by decide),h6,h7,hc,hRank] at hVal
   refine ⟨u,out,_,hA.then (hB.then hC),hData,hLenC.trans hLen,hLeft,hRight,hVal,?_⟩
-  intro p hp
-  have h (j : Fin 8) : p≠L j := fun e => hp ⟨j,e.symm⟩
-  exact (hKeepC _ (h _) (h _)).trans ((hKeepB _ (h _) (h _)).trans (hKeepA _ (h _) (h _)))
+  intro p h₁ h₃ h₅ h₇
+  exact (hKeepC _ h₅ h₇).trans ((hKeepB _ h₃ h₅).trans (hKeepA _ h₁ h₃))
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
