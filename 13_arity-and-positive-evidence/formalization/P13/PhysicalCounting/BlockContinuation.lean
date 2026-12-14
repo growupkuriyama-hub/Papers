@@ -24,7 +24,7 @@ theorem continue_after_call {K Q F c n : ℕ} (D : Driver K Q F c) (x : Fin n→
   | reject => exact hCont.elim
   | regular q u => exact .next hE hB hRet hCont
 
-private theorem before_accept_padded {q Q c n : ℕ} (fits : q≤Q) (M : Source q c)
+theorem before_accept_padded {q Q c n : ℕ} (fits : q≤Q) (M : Source q c)
     (x : Fin n→Bool) (exit : Fin q→Bool) (s : Config q n) (as : List (Fin c))
     (h : BeforeExit (pad fits M) x (padExit exit) (mapConfig (Fin.castLE fits) s) as none) :
     BeforeExit M x exit s as none := by

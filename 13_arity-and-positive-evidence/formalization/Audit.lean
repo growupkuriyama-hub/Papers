@@ -1782,3 +1782,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_hit_transfer
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Pending.replay
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.first_return_postcondition
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.before_accept_padded
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.pending_block_after_first_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.pending_deterministic_block_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_pending_site_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_pending_next_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_pending_hit_transfer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_post_is_first_return
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_final_return_iff
