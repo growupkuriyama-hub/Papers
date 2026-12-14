@@ -159,7 +159,9 @@ length bounds, and the bounded-work-tape acceptance bridge.
 that an individual physical unary field rejects a missing separator
 on arbitrary input. [Checkpoint 153](checkpoints/153-blank-footer-syntax.md)
 connects all three fields and proves exact syntax recognition from
-a blank tape. Dimension and whole-payload range integration remain.
+a blank tape. [Checkpoint 154](checkpoints/154-physical-shape-guarded-handoff.md)
+checks the physical shape guard at the continuation boundary.
+Dimension and whole-payload range integration remain.
 
 
 ## Build and audit
