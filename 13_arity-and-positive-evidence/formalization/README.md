@@ -308,6 +308,9 @@ exact canonical and wrong-length output paths of the same real binary shape rout
 [Checkpoint 212](checkpoints/212-blank-raw-numeric-fallback-output.md) links the real
 blank-start shape loader to the wrong-width, bad-start and empty-alphabet writers.
 
+[Checkpoint 213](checkpoints/213-blank-raw-bad-cell-output.md) routes a raw illegal
+transition through the actual initialized transition sweep to the fixed negative output.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
