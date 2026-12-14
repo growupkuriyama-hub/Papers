@@ -2754,3 +2754,14 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.total_writer_prepared_replay
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.replay_reset_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.feed_virtual_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.down_packet_first
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.all_prefix_bounded
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Protocol.space
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Protocol.sound
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Protocol.replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.compile_all_prefixes
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.lift_local_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.schedule_run_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.composed_protocol
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.prepared_composition
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.packed_writes_exact
