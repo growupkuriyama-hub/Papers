@@ -2402,3 +2402,7 @@ import P13
 #print axioms P13.Examples.Crossing.crossing_grammar_exact
 #print axioms P13.Examples.Crossing.short_window_cannot_reach_matched_blocks
 #print axioms P13.Examples.Crossing.crossing_not_pumping_down
+
+-- Checkpoint 194: the two quantitative upper clauses share the actual algorithms.
+#print axioms P13.Observation.quantitative_representatives
+#print axioms P13.MainEvidence.quantitative_fixed_rank
