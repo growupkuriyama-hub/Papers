@@ -68,8 +68,13 @@ returns both heads to their callable positions. [Checkpoint 116](checkpoints/116
 adds the reserved start and accept cases to one prepared raw edge
 oracle and gives a direct bounded binary-tape proof of the result.
 Each abstract counting-controller step asks at most one such query.
-Initialization and the actual outer physical counting controller
-are still open.
+[Checkpoint 117](checkpoints/117-counting-local-physical-calls.md)
+connects the oracle to protected counting registers, a selected
+walk move with an exact positive-fuel decrement, and arbitrary
+nondeterministic caller continuation.
+Exact finite-control register selection and local dispatcher
+refinement support are imported inside Paper 13. The actual
+countdown/survey/round loop and blank input initialization remain open.
 
 
 ## Build and audit
