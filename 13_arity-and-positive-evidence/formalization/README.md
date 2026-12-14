@@ -26,7 +26,10 @@ numbered rule roster. The fixed-cap ordinary and reduced operators also have ver
 construction and membership budgets from raw data. The complete one-sided comparison and first-repeat prefix update
 are also metered. The remaining standard-machine diagnostic link and
 the printed empty-target caveat are tracked in [COVERAGE.md](COVERAGE.md).
-See [checkpoint 95](checkpoints/95-computed-inclusion-and-prefix.md).
+The automaton diagnostic now has explicit indexed membership and
+positive-hardness constructions with logarithmic register bounds. The
+forest cutoff is bridged to the cited height theorem, and nested positional
+covers are checked. See [checkpoint 96](checkpoints/96-indexed-diagnostics.md).
 
 
 ## Build and audit

@@ -484,3 +484,9 @@ import P13.MeteredOneHoleOperator
 import P13.MeteredOneSidedComplete
 
 import P13.MeteredPrefixOperators
+
+import P13.CompletionActualCovers
+
+import P13.ShortWidthForestCut
+
+import P13.IndexedDiagnosticMembership
