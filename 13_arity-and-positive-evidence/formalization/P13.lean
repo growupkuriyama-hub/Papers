@@ -639,3 +639,5 @@ import P13.PhysicalCounting.DiagnosticTableValidated
 import P13.PhysicalCounting.DiagnosticRawValidated
 import P13.PhysicalSpaceFence
 import P13.PhysicalFenceInstall
+import P13.PhysicalOpenGuest
+import P13.PhysicalForcedPrefix

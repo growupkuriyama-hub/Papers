@@ -2194,3 +2194,10 @@ import P13
 -- Checkpoint 165: physically find, install and return from the fence.
 #print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.install_fence_first
 #print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.install_packed_bank_fence
+
+-- Checkpoint 166: the open allocator and its forced physical prefix.
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.open_guest_step
+#print axioms P11.Complexity.WorkTape.TwoTrack.SpaceFence.open_compiled_first_exit
+#print axioms P11.Complexity.WorkTape.TwoTrack.ForcedBefore.link_left
+#print axioms P11.Complexity.WorkTape.TwoTrack.ForcedBefore.accepts_iff
+#print axioms P11.Complexity.WorkTape.TwoTrack.link_deterministic_all_traces
