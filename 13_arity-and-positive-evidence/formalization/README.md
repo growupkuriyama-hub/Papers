@@ -151,6 +151,9 @@ rejection and the physical output transducer remain open.
 [Checkpoint 149](checkpoints/149-footer-validation-components.md)
 checks the exact representation predicate, the real blank-start shape
 verdict and the real strict range comparison for a selected cell.
+[Checkpoint 150](checkpoints/150-fleischer-jack-emitted-bits.md)
+checks local bits of the printed reduction, its register and output
+length bounds, and the bounded-work-tape acceptance bridge.
 
 
 ## Build and audit

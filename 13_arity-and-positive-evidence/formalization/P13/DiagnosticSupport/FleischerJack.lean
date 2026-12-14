@@ -1,4 +1,5 @@
 import P13.DiagnosticSupport.TransitionTwoWayReductions
+import Mathlib.Tactic.Ring
 
 /-! The layered DFA construction of Fleischer--Jack, Lemma 4.9,
 with two distinct labels for its reset. Counters use zero-based
@@ -355,5 +356,186 @@ theorem accepted_alias_idempotent {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ 
     change ((u++[a])++(u++[b])).getLast?=((u++[b])++(u++[a])).getLast? at ht
     simp only [List.append_assoc,List.getLast?_append,List.getLast?_singleton,Option.some_or] at ht
     exact (by simp [a,b] : a≠b) (Option.some.inj ht).symm
+
+
+/-- Decode the output address before reading any input records.
+The layer check is determined by the address. -/
+inductive CellRead (n m : ℕ)
+  | dead
+  | reset (q : Fin n)
+  | advance (q : Fin n) (a : Fin m) (nextLayer : Fin n)
+  deriving DecidableEq
+
+def cellRead {n m : ℕ} (p : Fin (n*n+1)) (a : Fin (m*n+2)) : CellRead n m :=
+  match vertexCode n p,labelCode n m a with
+  | none,_ => .dead
+  | some (q,_),.inr _ => .reset q
+  | some (q,k),.inl (letter,j) =>
+    if h : k=j ∧ k.val+1<n then .advance q letter ⟨k.val+1,h.2⟩ else .dead
+
+def CellRead.run {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n)
+    (final : Fin n→Bool) : CellRead n m→Vertex n
+  | .dead => none
+  | .reset q => if final q then initial q₀ else none
+  | .advance q a k => if final q then none else some (d q a,k)
+
+theorem table_cell_read {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n)
+    (final : Fin n→Bool) (p : Fin (n*n+1)) (a : Fin (m*n+2)) :
+    vertexCode n (table d q₀ final p a)=(cellRead p a).run d q₀ final := by
+  rw [table,Equiv.apply_symm_apply]
+  unfold cellRead
+  cases vertexCode n p with
+  | none => rfl
+  | some qk =>
+    obtain ⟨q,k⟩ := qk
+    cases labelCode n m a with
+    | inr b => rfl
+    | inl aj =>
+      obtain ⟨a,j⟩ := aj
+      by_cases h : k=j ∧ k.val+1<n
+      · have h1 := h.1
+        have h2 := h.2
+        subst j
+        cases hf : final q <;> simp [h2,hf,transition,CellRead.run]
+      · have hn : ¬ (k=j ∧ k.val+1<n ∧ final q=false) := fun u => h ⟨u.1,u.2.1⟩
+        simp [h,hn,transition,CellRead.run]
+
+/-- Each emitted entry is independent of all input records not
+selected by its address, including both alias labels. -/
+theorem table_cell_local {n m : ℕ} (d d' : Fin n→Fin m→Fin n) (q₀ : Fin n)
+    (final final' : Fin n→Bool) (p : Fin (n*n+1)) (a : Fin (m*n+2))
+    (h : match cellRead p a with
+      | .dead => True
+      | .reset q => final q=final' q
+      | .advance q a _ => final q=final' q ∧ (final q=false → d q a=d' q a)) :
+    table d q₀ final p a=table d' q₀ final' p a := by
+  apply (vertexCode n).injective
+  rw [table_cell_read,table_cell_read]
+  cases he : cellRead p a with
+  | dead => rfl
+  | reset q => rw [he] at h; simp [CellRead.run,h]
+  | advance q letter k =>
+    rw [he] at h
+    have hf := h.1
+    cases hb : final q with
+    | false => simp [CellRead.run,hb,←hf,h.2 hb]
+    | true => simp [CellRead.run,hb,←hf]
+
+def emitAt {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n)
+    (final : Fin n→Bool) (i : Fin ((n*n+1)*(m*n+2))) : Fin (n*n+1) :=
+  let pa := finProdFinEquiv.symm i
+  (vertexCode n).symm ((cellRead pa.1 pa.2).run d q₀ final)
+
+theorem emit_at_cell {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n)
+    (final : Fin n→Bool) (p : Fin (n*n+1)) (a : Fin (m*n+2)) :
+    emitAt d q₀ final (finProdFinEquiv (p,a))=table d q₀ final p a := by
+  unfold emitAt
+  simp only [Equiv.symm_apply_apply]
+  apply (vertexCode n).injective
+  simpa only [Equiv.apply_symm_apply] using (table_cell_read d q₀ final p a).symm
+
+/-- One row-major output cursor, decoded state/layer fields and the
+fixed number of input and output registers. The complete table is
+not a working-memory register. -/
+abbrev EmissionRegisters (n m : ℕ) :=
+  Fin ((n*n+1)*(m*n+2)) × (Fin 6→Fin (n+1)) × (Fin 3→Fin (m+2)) × Fin 8
+
+theorem emission_registers_le (n m : ℕ) :
+    Fintype.card (EmissionRegisters n m)≤8*(n+m+2)^13 := by
+  let B := n+m+2
+  have hn : n+1≤B := by dsimp [B]; omega
+  have hm : m+2≤B := by dsimp [B]; omega
+  have h1 : n*n+1≤B^2 := by
+    have h : n*n+1≤(n+1)*(n+1) := by
+      simp only [Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one]
+      omega
+    simpa only [pow_two] using h.trans (Nat.mul_le_mul hn hn)
+  have h2 : m*n+2≤B^2 := by
+    have h : m*n+2≤(m+2)*(n+1) := by
+      simp only [Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one]
+      omega
+    simpa only [pow_two] using h.trans (Nat.mul_le_mul hm hn)
+  simp only [EmissionRegisters,Fintype.card_prod,Fintype.card_fin,Fintype.card_fun]
+  calc
+    _ ≤ (B^2*B^2)*(B^6*(B^3*8)) :=
+      Nat.mul_le_mul (Nat.mul_le_mul h1 h2)
+        (Nat.mul_le_mul (Nat.pow_le_pow_left hn 6) (Nat.mul_le_mul_right 8 (Nat.pow_le_pow_left hm 3)))
+    _ = _ := by change (B^2*B^2)*(B^6*(B^3*8))=8*B^13; ring
+
+theorem emission_register_bits (n m b : ℕ) (h : n+m+2≤2^b) :
+    Fintype.card (EmissionRegisters n m)≤2^(13*b+3) := by
+  refine (emission_registers_le n m).trans ?_
+  calc
+    _ ≤ 8*(2^b)^13 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h _)
+    _ = _ := by rw [← pow_mul,mul_comm b 13,pow_add]; ring
+
+/-! The nonfinal-start requirement does not restrict the source of
+the reduction. Add one nonfinal start and a neutral letter. -/
+private def delayedStep {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n) :
+    Option (Fin n)→Option (Fin m)→Option (Fin n)
+  | none,_ => some q₀
+  | some q,none => some q
+  | some q,some a => some (d q a)
+
+private theorem delayed_live {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ q : Fin n)
+    (w : List (Option (Fin m))) :
+    read (delayedStep d q₀) (some q) w=some (read d q (w.filterMap id)) := by
+  induction w generalizing q with
+  | nil => rfl
+  | cons a w ih =>
+    cases a with
+    | none => exact ih q
+    | some a => exact ih (d q a)
+
+def delayedTable {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n) :
+    Fin (n+1)→Fin (m+1)→Fin (n+1) :=
+  fun p a => (finSuccEquiv n).symm (delayedStep d q₀ (finSuccEquiv n p) (finSuccEquiv m a))
+
+def delayedStart (n : ℕ) : Fin (n+1) := (finSuccEquiv n).symm none
+
+def delayedFinal {n : ℕ} (f : Fin n→Bool) (p : Fin (n+1)) : Bool :=
+  ((finSuccEquiv n) p).elim false f
+
+@[simp] theorem delayed_start_nonfinal {n : ℕ} (f : Fin n→Bool) :
+    delayedFinal f (delayedStart n)=false := by simp [delayedFinal,delayedStart]
+
+theorem delayed_accepts_iff {n m : ℕ} (d : Fin n→Fin m→Fin n) (q₀ : Fin n) (f : Fin n→Bool) :
+    accepted (delayedTable d q₀) (delayedStart n) (delayedFinal f) ↔ accepted d q₀ f := by
+  let e := finSuccEquiv n
+  let E := finSuccEquiv m
+  have hRead := map_read_equiv e E (delayedStep d q₀) (delayedTable d q₀)
+    (fun p a => e.apply_symm_apply _) (delayedStart n)
+  have hs : e (delayedStart n)=none := e.apply_symm_apply _
+  constructor
+  · rintro ⟨w,hw⟩
+    change (e (read (delayedTable d q₀) (delayedStart n) w)).elim false f=true at hw
+    rw [hRead,hs] at hw
+    cases w with
+    | nil => cases hw
+    | cons a w =>
+      change (read (delayedStep d q₀) (some q₀) (w.map E)).elim false f=true at hw
+      rw [delayed_live] at hw
+      exact ⟨(w.map E).filterMap id,hw⟩
+  · rintro ⟨w,hw⟩
+    let encoded := (E.symm none)::w.map (fun a => E.symm (some a))
+    refine ⟨encoded,?_⟩
+    change (e (read (delayedTable d q₀) (delayedStart n) encoded)).elim false f=true
+    rw [hRead,hs]
+    change (read (delayedStep d q₀) (some q₀) ((w.map (fun a => E.symm (some a))).map E)).elim false f=true
+    rw [delayed_live,List.map_map]
+    have hMap : (E ∘ (fun a : Fin m => E.symm (some a)))=some :=
+      funext fun a => E.apply_symm_apply _
+    rw [hMap]
+    have hRecover (ws : List (Fin m)) : (ws.map some).filterMap id=ws := by
+      induction ws with
+      | nil => rfl
+      | cons a ws ih => simp [ih]
+    rwa [hRecover]
+
+theorem delayed_table_condition_iff_empty {n m : ℕ} (d : Fin n→Fin m→Fin n)
+    (q₀ : Fin n) (f : Fin n→Bool) :
+    TableCondition (table (delayedTable d q₀) (delayedStart n) (delayedFinal f)) ↔ ¬accepted d q₀ f :=
+  (table_condition_iff_empty _ _ _ (delayed_start_nonfinal f)).trans
+    (not_congr (delayed_accepts_iff d q₀ f))
 
 end P13.Diagnostics.FleischerJack
