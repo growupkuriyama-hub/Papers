@@ -52,8 +52,8 @@ hypotheses, conclusion and measures, with a named audit entry.
 | A.3 | `lem:sh-heavy`: Heavy antichains | Open | No theorem at the current manuscript scope has been mapped. |
 | A.4 | `lem:sh-strings`: Short typed yields of strings | Open | No theorem at the current manuscript scope has been mapped. |
 | A.5 | `th:sh-lg`: Local-group typings | Open | No theorem at the current manuscript scope has been mapped. |
-| A.6 | `prop:sh-binary`: Quadratic data for a two-element semilattice typing | Partial | The general divisibility-chain alignment and one-hole interchange are verified by `weighted_substitution`. The concrete two-weight block grammar, exact marked thickness and quadratic witness remain. |
-| A.7 | `cor:radix`: No uniform degree for independent tests | Partial | `weighted_substitution` verifies the general arithmetic typing principle. The radix grammar, marked-thickness estimate and unique passing word remain. |
+| A.6 | `prop:sh-binary`: Quadratic data for a two-element semilattice typing | Complete | The aligned two-weight language has the exact block form, verified substitutability and the fixed commuting-fibre condition. The stated positive rank-two CFG has exact size and marked thickness; every rule has the required short witness, and the unmarked one forces the exact lower thickness. The only unmarked word is indispensable for both sample conventions. The quadratic estimate and both failures of size-polynomial times linear thickness are audited. |
+| A.7 | `cor:radix`: No uniform degree for independent tests | Partial | `promised`, the two surjections and `restricted_condition` verify exactly the two fixed typings. `pure_mem` and `unique_passing` verify the unique passing word and exact length. The concrete radix grammar and its marked-thickness estimate remain. |
 | B.1 | `lem:sh-sliding`: Sliding-factor maps are morphisms | Open | No theorem at the current manuscript scope has been mapped. |
 | B.2 | `lem:sh-rees`: Sliding-factor coordinates | Open | No theorem at the current manuscript scope has been mapped. |
 | B.3 | `th:sh-lgchar`: Local-group criteria | Open | No theorem at the current manuscript scope has been mapped. |
