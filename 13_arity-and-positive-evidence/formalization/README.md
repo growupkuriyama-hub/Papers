@@ -32,7 +32,10 @@ numbered rule roster. The fixed-cap ordinary and reduced operators also have ver
 construction and membership budgets from raw data. The complete one-sided comparison and first-repeat prefix update
 are also metered. The empty target has a verified zero-cost sample
 and no infinite text ([checkpoint 151](checkpoints/151-empty-target-convention.md)).
-Remaining standard-machine work is tracked in [COVERAGE.md](COVERAGE.md).
+The binary target and the total physical reduction on every raw source
+input are verified; see [checkpoint 216](checkpoints/216-totalized-physical-raw-source-reduction.md).
+The cited standard source complexity theorem remains external. Exact
+statement coverage is tracked in [COVERAGE.md](COVERAGE.md).
 The automaton diagnostic now has explicit indexed membership and
 positive-hardness constructions with logarithmic register bounds. The
 forest cutoff is bridged to the cited height theorem, and nested positional
@@ -313,6 +316,9 @@ transition through the actual initialized transition sweep to the fixed negative
 
 [Checkpoint 214](checkpoints/214-serial-physical-source-domain-router.md) serializes
 length, start and alphabet into a single physical writer that also emits the canonical target.
+
+[Checkpoint 215](checkpoints/215-one-physical-writer-for-all-parsed-sources.md) adds
+exact width and the transition scan to the same fixed physical writer, covering every parsed source.
 
 ## Build and audit
 

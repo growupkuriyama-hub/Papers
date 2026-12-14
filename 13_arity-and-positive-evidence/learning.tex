@@ -148,7 +148,7 @@ finite \(K\subseteq L'\in\mathcal S_{\holes}(s)\) the hypothesis \(H_K\) of
 \(\B^{\le r}_{f,s}\) satisfies \(K\subseteq L(H_K)\subseteq L'\). Every target with a
 presentation of rank at most \(r\) has a characteristic sample of \(O(|G|)\)
 words and cost polynomial in \(|G|,T\). For fixed \(f,r\) the hypothesis and
-its membership tests take time polynomial in the size of the data.
+its membership tests take time polynomial in the size of the data (including the query for membership).
 \end{proposition}
 \begin{proof}
 The constant rules give \(K\subseteq L(H_K)\), and
@@ -172,19 +172,15 @@ to children for fixed \(f,r\). Check order and non-adjacency and
 leave the remaining letters literal. All checks and rule encodings
 take polynomial space and time per candidate.
 
-For membership use the path spelling the query of length \(l\)
-as the automaton in Section~\ref{sec:completion}. With \(v\)
-nonterminals there are at most \(v(l+1)^{2f}\) annotated entries.
-Merge intervals spelling the same substring, since
-the substring alone determines which subtrees can fill an
-interval. Starting with constants, try each rule on tuples of
-marked child entries, at most the table size to the power \(r\)
-choices per rule per pass. Compute the output by concatenation
-and mark its entry if all components are substrings, checking
-directly. Each productive pass marks a
-new entry. We test the full query at a start. The marks are exactly the derivable entries, by
-induction on insertions and on tree height respectively. This
-handles unit cycles in polynomial time at fixed \(f,r\).
+For membership intersect with the path spelling the positive
+query of length \(l\), using Section~\ref{sec:completion}.
+There are at most \((l+1)^{2f(r+1)}\) endpoint assignments per
+rule, including its head. Each is checked by scanning the rule,
+since the path is deterministic. Test productivity from the
+bottom up, marking a head when all its children are marked.
+The least fixed point handles unit cycles and takes at most
+\(v(l+1)^{2f}\) productive passes for \(v\) nonterminals.
+Accept exactly when a start spanning the path is marked.
 \end{proof}
 At rank at most one the counting works for every typing. A shortest
 typed derivation with fewest nodes is a path without repeated
