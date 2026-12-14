@@ -2708,3 +2708,8 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.active_candidate_compare_first
 #print axioms P13.Diagnostics.ReachabilityDFA.selected_next_compare_first
 #print axioms P13.Diagnostics.ReachabilityDFA.chosen_instruction_compare_first
+#print axioms P13.Diagnostics.ReachabilityDFA.fixed_choice_scan_first
+#print axioms P13.Diagnostics.ReachabilityDFA.prepare_local_choice_first
+#print axioms P13.Diagnostics.ReachabilityDFA.active_choice_compare_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.finite_switch_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.tagged_routine_switch_first
