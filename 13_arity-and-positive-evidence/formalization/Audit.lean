@@ -2433,3 +2433,7 @@ import P13
 -- Checkpoint 199: actual arithmetic of transition prefix and full source payload.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_shape_fits
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_shape_bank_first
+
+-- Checkpoint 200: blank header followed by physical payload arithmetic.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_fields_le_raw_length
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_shape_first

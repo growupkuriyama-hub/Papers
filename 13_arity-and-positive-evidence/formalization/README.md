@@ -269,6 +269,9 @@ actual four-field return needs four distinct input zeros, so malformed syntax ca
 [Checkpoint 199](checkpoints/199-physical-source-payload-arithmetic.md) computes both
 source payload lengths in a bounded physical bank while keeping the start and dimensions.
 
+[Checkpoint 200](checkpoints/200-linked-raw-source-shape.md) links the arithmetic to
+the actual blank-start source header and preserves its payload position and initialized frame.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
