@@ -623,3 +623,4 @@ import P13.PhysicalCounting.DiagnosticFleischerJackInput
 import P13.PhysicalCounting.DiagnosticShapeGate
 import P13.PhysicalCounting.DiagnosticFooterValidation
 import P13.PhysicalCounting.DiagnosticCellRange
+import P13.PhysicalCounting.DiagnosticFooterSyntax

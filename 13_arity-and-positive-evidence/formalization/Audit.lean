@@ -2111,3 +2111,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_field_no_exit_without_separator
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_field_return_iff_separator
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_footer_some_iff_three_separators
+
+-- Checkpoint 153: sound and complete physical syntax from a blank tape.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.right_first_exit_inv
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.linked_first_exit_inv
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_rightmost_span
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_field_return_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.three_footer_return_requires_three_zeros
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.three_footer_returns_iff_three_zeros
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_footer_returns_iff_three_zeros

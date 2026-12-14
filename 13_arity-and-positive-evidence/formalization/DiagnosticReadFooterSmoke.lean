@@ -1,4 +1,5 @@
 import P13.PhysicalCounting.DiagnosticBlankFooter
+import P13.PhysicalCounting.DiagnosticFooterSyntax
 
 open P11.FixedTyping.LabelledGraph
 open P11.Complexity.WorkTape
@@ -31,3 +32,4 @@ private def rejectsWithoutSeparator : Bool :=
 #guard rejectsWithoutSeparator
 #guard !(parseTableFooter [false,true,false,true]).isSome
 #guard (parseTableFooter [false,false,true,false]).isSome
+#check @blank_footer_returns_iff_three_zeros
