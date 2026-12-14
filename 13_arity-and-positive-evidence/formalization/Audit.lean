@@ -2135,3 +2135,9 @@ import P13
 -- Checkpoint 156: the three actual positivity tests.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.positive_column_then_iff
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.positive_dimensions_then_iff
+
+-- Checkpoint 157: the actual full program now gates length and positivity.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.positive_diagnostic_suffix_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.positive_guarded_rejects_zero_dimension
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.positive_guarded_rejects_bad_length
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.positive_guarded_canonical_test
