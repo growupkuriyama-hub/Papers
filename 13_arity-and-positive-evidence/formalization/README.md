@@ -177,8 +177,10 @@ a genuine rejecting arm.
 places both width bounds in the full blank-start diagnostic.
 [Checkpoint 161](checkpoints/161-streaming-cell-range-sweep.md)
 checks the physical loop scanning all literal cells in order, with no
-per-cell seek. Its blank-start linkage and arbitrary malformed-input
-rejection remain.
+per-cell seek. [Checkpoint 162](checkpoints/162-blank-footer-cell-validation.md)
+connects it to the blank-start verifier: its bounded acceptance is
+exact on every delimited input without any promise on cell values.
+The whole-program missing-separator case is still open.
 
 
 ## Build and audit

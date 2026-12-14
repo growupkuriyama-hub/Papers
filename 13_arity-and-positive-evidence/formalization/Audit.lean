@@ -2165,3 +2165,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.cells_from_succ
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_cells_from_iff
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_cell_sweep_first
+
+-- Checkpoint 162: the full payload scan gates the actual blank-start diagnostic.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.guarded_footer_then_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.sweep_footer_then_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_exact_valid_header
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_accepts_implies_header
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_rejects_bad_cell

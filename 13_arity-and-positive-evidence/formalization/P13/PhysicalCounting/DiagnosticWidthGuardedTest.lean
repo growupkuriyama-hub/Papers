@@ -145,7 +145,10 @@ theorem positive_width_rejects_zero_bank {N r : ℕ} (K : Source r 2) (x : Fin N
 def widthDiagnosticSuffix := positiveWidthThen diagnosticSuffix
 def widthGuardedFooterMachine := blankShapeThen widthDiagnosticSuffix widthDiagnosticSuffix.initial
 
-theorem width_guarded_footer_frame (F : TableFooter)
+def blankWidthThen {r : ℕ} (K : Source r 2) :=
+  blankShapeThen (positiveWidthThen K) (positiveWidthThen K).initial
+
+theorem guarded_footer_then_frame {r : ℕ} (K : Source r 2) (F : TableFooter)
     (hn : 0<F.states) (hm : 0<F.alphabet) (hw : 0<F.bits)
     (hShape : F.payload.length=F.states*(F.alphabet*F.bits)) :
     let N := (encodeTableFooter F).length
@@ -154,16 +157,16 @@ theorem width_guarded_footer_frame (F : TableFooter)
     let i : Fin (N+2) := ⟨sepStates F,by have := footer_length F; unfold sepWidth sepAlphabet at *; omega⟩
     ∃ u zs, Rows u 128 zs ∧ zs.length=diagnosticRegisterWidth ell ∧ u diagnosticOrigin=marker ∧ u cap=marker ∧
       bankNumbers zs=shapeNumbers F.states F.alphabet F.bits N (bankNumbers zs productScratch) ∧
-      (Accepts widthGuardedFooterMachine (footerInput F) (preparedCap N) ↔
+      (Accepts (blankWidthThen K) (footerInput F) (preparedCap N) ↔
         (Length.width (F.states-1)≤F.bits ∧ F.bits≤Length.width F.payload.length+1) ∧
-        BankAccepts diagnosticSuffix (footerInput F) cap i diagnosticOrigin u) := by
+        BankAccepts K (footerInput F) cap i diagnosticOrigin u) := by
   let N := (encodeTableFooter F).length
   let ell := Length.width N
   let cap := 128+128*diagnosticRegisterWidth ell
   let b := diagnosticOrigin
   let i : Fin (N+2) := ⟨sepStates F,by have := footer_length F; unfold sepWidth sepAlphabet at *; omega⟩
   obtain ⟨t,ws,hLen,hData,hL,hR,hOther,hN,hM,hW,hS,hPayload,hTotal,hGate⟩ :=
-    compiled_blank_shape_guarded widthDiagnosticSuffix widthDiagnosticSuffix.initial F
+    compiled_blank_shape_guarded (positiveWidthThen K) (positiveWidthThen K).initial F
   have hZ := hOther initZero (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
   have hRest (k : Fin 128) (hk : WidthTemporary k) : bankNumbers ws k=0 := by
     rcases hk with hk|hk|hk|hk|hk <;> subst k <;>
@@ -179,17 +182,17 @@ theorem width_guarded_footer_frame (F : TableFooter)
     rw [hLen]; unfold diagnosticRegisterWidth; omega
   have hCapEq : b+1+128*ws.length=cap := by rw [hLen]; rfl
   obtain ⟨u,zs,hu,zLen,hLu,hRu,hKeep,hPos⟩ :=
-    positive_width_then_frame diagnosticSuffix (footerInput F) i b t ws hL hData (by rwa [hCapEq])
+    positive_width_then_frame K (footerInput F) i b t ws hL hData (by rwa [hCapEq])
       hZ hRest
       (by change 0<value (column initN ws); rwa [hN])
       (by change 0<value (column initM ws); rwa [hM])
       (by change 0<value (column initW ws); rwa [hW])
       (by change Length.width (value (column initN ws)-1)<ws.length; rw [hN]; exact hNWidth.trans_lt hWide)
       (by change Length.width (value (column payloadLenCol ws))<ws.length; rw [hPayload,←hShape]; exact hPayWidth.trans_lt hWide)
-  change BankAccepts widthDiagnosticSuffix (footerInput F) (b+1+128*ws.length) i b t ↔
+  change BankAccepts (positiveWidthThen K) (footerInput F) (b+1+128*ws.length) i b t ↔
       (Length.width (value (column initN ws)-1)≤value (column initW ws) ∧
        value (column initW ws)≤Length.width (value (column payloadLenCol ws))+1) ∧
-      BankAccepts diagnosticSuffix (footerInput F) (b+1+128*ws.length) i b u at hPos
+      BankAccepts K (footerInput F) (b+1+128*ws.length) i b u at hPos
   rw [hCapEq,hN,hW,hPayload,←hShape] at hPos
   have hOther' : ∀ c,c≠productScratch → c≠totalCol → c≠strideCol → c≠payloadLenCol →
       c≠initN → c≠initM → c≠initW → value (column c zs)=if c.val=0 then N else 0 := by
@@ -201,6 +204,20 @@ theorem width_guarded_footer_frame (F : TableFooter)
     ((hKeep initN (by decide)).trans hN) ((hKeep totalCol (by decide)).trans hTotal) hOther'
   exact ⟨u,zs,hu,zLen.trans hLen,hLu,by rw [hCapEq] at hRu; exact hRu,hNums,
     (accepts_iff_unbounded_within _ _ _).trans (hGate.trans ((and_iff_right hShape).trans hPos))⟩
+
+theorem width_guarded_footer_frame (F : TableFooter)
+    (hn : 0<F.states) (hm : 0<F.alphabet) (hw : 0<F.bits)
+    (hShape : F.payload.length=F.states*(F.alphabet*F.bits)) :
+    let N := (encodeTableFooter F).length
+    let ell := Length.width N
+    let cap := 128+128*diagnosticRegisterWidth ell
+    let i : Fin (N+2) := ⟨sepStates F,by have := footer_length F; unfold sepWidth sepAlphabet at *; omega⟩
+    ∃ u zs, Rows u 128 zs ∧ zs.length=diagnosticRegisterWidth ell ∧ u diagnosticOrigin=marker ∧ u cap=marker ∧
+      bankNumbers zs=shapeNumbers F.states F.alphabet F.bits N (bankNumbers zs productScratch) ∧
+      (Accepts widthGuardedFooterMachine (footerInput F) (preparedCap N) ↔
+        (Length.width (F.states-1)≤F.bits ∧ F.bits≤Length.width F.payload.length+1) ∧
+        BankAccepts diagnosticSuffix (footerInput F) cap i diagnosticOrigin u)  :=
+  guarded_footer_then_frame diagnosticSuffix F hn hm hw hShape
 
 theorem width_guarded_canonical_test (F : TableFooter) (hv : ValidFooter F)
     (d : Fin F.states→Fin F.alphabet→Fin F.states) (hx : DensePrefix (footerInput F) F.bits d) :
