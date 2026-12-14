@@ -36,6 +36,9 @@ axiom audit of the proof package through checkpoint 242.
 add physical powers, clock/state guards and unpacking, protected header
 arithmetic, and an exact lookup of the original input symbol. The full
 implicit-edge reader and independent standard complexity closure remain open.
+[Checkpoint 247](checkpoints/247-blank-implicit-graph-preparation.md)
+completes the actual blank-start allocation, radix and header computation
+for an arbitrary fixed source program, without an encoded graph input.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.

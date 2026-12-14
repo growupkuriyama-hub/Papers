@@ -2685,3 +2685,11 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_header_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.tagged_observation_tag
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.tagged_observation_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.set_bank_constant_safe
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_allocate_fits
+#print axioms P13.Diagnostics.ReachabilityDFA.blank_implicit_bank_first
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_metadata_plan
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_radix_power_first
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_radices_first
+#print axioms P13.Diagnostics.ReachabilityDFA.implicit_header_arity_first
+#print axioms P13.Diagnostics.ReachabilityDFA.blank_implicit_prepare_first

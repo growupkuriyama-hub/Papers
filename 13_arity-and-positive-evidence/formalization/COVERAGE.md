@@ -158,8 +158,9 @@ remaining standard complexity premises.
    gives the exact numeric record and raw-codec nonacceptance specification
    for that reader. Checkpoints 244–246 connect its power, clock guards,
    active-configuration fields, prepared header and one original-input
-   lookup to actual tape execution. The non-idle instruction check
-   and blank-start input-radix preparation are still open. Membership is
+   lookup to actual tape execution. Checkpoint 247 completes blank-start
+   allocation and the exact graph writer bank. The non-idle instruction
+   check and whole output-loop integration are still open. Membership is
    verified directly and does not need a complement-closure premise.
    The actual fixed recognizer and transducer, together with a reusable
    global bound for exact deterministic output, are checked in that checkpoint.
