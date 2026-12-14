@@ -212,7 +212,9 @@ streams one unary footer field on the physical write-only machine.
 puts the streamed word and exact first exit on the same physical trace.
 [Checkpoint 177](checkpoints/177-physical-linked-writers.md)
 links two first-exit writers with no output at the switch.
-The full generating loop is still open.
+[Checkpoint 178](checkpoints/178-physical-three-field-footer.md)
+streams all three arbitrary footer fields on one prepared bank.
+The full payload-generating loop is still open.
 
 
 ## Build and audit
