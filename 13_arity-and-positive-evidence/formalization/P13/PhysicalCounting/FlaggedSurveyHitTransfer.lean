@@ -1,0 +1,97 @@
+import P13.PhysicalCounting.FlaggedSurveyAcceptance
+
+/-! Compose the hit probe and conditional store on an actual accepting
+branch. No nondeterministic choice is hidden in these deterministic
+sites, including the move that returns at a different work head. -/
+namespace P13.Diagnostics.Indexed.PhysicalAdapter
+open P11.Complexity.WorkTape
+open P11.FixedTyping.LabelledGraph.Stream.Config
+open P13.Diagnostics.Indexed.TransitionTape
+open TwoTrack TwoTrack.Wide
+open TwoTrack.Counter (value marker)
+open TwoTrack.CommandLoop
+
+abbrev FlaggedAt {C n : ℕ} (L : FlaggedSurveyLayout C) (x : Fin n→Bool)
+    (cap : ℕ) (p : Fin 12) (b : ℕ) (t : ℕ→Symbol) : Prop :=
+  AcceptRun (flaggedSurveyDriver L) x cap p (flaggedSurveyAt L p b t)
+
+theorem flagged_deterministic_next_iff {C n : ℕ} (L : FlaggedSurveyLayout C)
+    (x : Fin n→Bool) (p q : Fin 12) (b cap cost : ℕ) (t u : ℕ→Symbol) (f : Fin 2)
+    (hRep : Block.Report (L.block p) x cap b t f (flaggedExitHead p b) u cost)
+    (hBlind : ∀ s a d, TwoTrack.step (L.block p).source x s a=TwoTrack.step (L.block p).source x s d)
+    (hNext : ∀ a, flaggedReportedResult (n:=n) L p f a b u=.regular q (flaggedSurveyAt L q b u)) :
+    FlaggedAt L x cap p b t ↔ FlaggedAt L x cap q b u := by
+  dsimp only [FlaggedAt]
+  rw [flagged_deterministic_site_iff L x p b cap cost t u f hRep hBlind]
+  simp only [hNext,ContinueCall]
+  exact ⟨fun ⟨_,h⟩ => h,fun h => ⟨0,h⟩⟩
+
+theorem flagged_hit_transfer {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
+    (geom : OracleWalkGeometry L.scan.walk n m b w width) (d : Fin n→Fin m→Fin n)
+    (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (old : Bool)
+    (bank : WalkBank L.scan.walk n m b w width (.finish g g) ws)
+    (hTarget : value (column L.target ws)=q.val)
+    (hOld : value (column L.flag ws)=(if old then 1 else 0))
+    (hFlag : OutsideEdgeWork L.scan.walk.edge L.flag ∧ L.flag∉L.scan.walk.mutables)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    let x := raw geom.stateFits d
+    let cap := origin+1+C*width
+    let hit := surveyProbeTest L.mode (ordinalEdge d) g q
+    ∃ z zs, Rows z (origin+1) zs ∧ zs.length=width ∧
+      z origin=marker ∧ z cap=marker ∧
+      value (column L.flag zs)=(if old || hit then 1 else 0) ∧
+      (∀ k,OutsideEdgeWork L.scan.walk.edge k → k∉L.scan.walk.mutables →
+        k≠L.flag → column k zs=column k ws) ∧
+      (FlaggedAt L x cap 6 origin t ↔ FlaggedAt L x cap 10 origin z) := by
+  let x := raw geom.stateFits d
+  let cap := origin+1+C*width
+  let hit := surveyProbeTest L.mode (ordinalEdge (b:=b) d) g q
+  obtain ⟨u,v,out,f,hCopy,hMove,hCompare,hData,hN,hLeft,hRight,hFrame⟩ :=
+    flagged_survey_probe_reports L geom d g q origin t ws bank hTarget hl hw hr
+  have hToCmp : FlaggedAt L x cap 6 origin t ↔ FlaggedAt L x cap 8 origin v := by
+    cases hm : L.mode with
+    | matchingVertex =>
+      rw [hm] at hMove
+      subst v
+      exact flagged_deterministic_next_iff L x 6 8 origin cap _ t u f hCopy
+        (arithmetic_blind _ x) (fun a => by simp [flaggedReportedResult,flaggedSurveyBranch,hm])
+    | stutteringNeighbour =>
+      rw [hm] at hMove
+      have h1 := flagged_deterministic_next_iff L x 6 7 origin cap _ t u f hCopy
+        (arithmetic_blind _ x) (fun a => by simp [flaggedReportedResult,flaggedSurveyBranch,hm])
+      have h2 := flagged_deterministic_next_iff L x 7 8 origin cap _ u v 0 hMove
+        (survey_aligned_block_blind _ x) (fun _ => rfl)
+      exact h1.trans h2
+  have hOldOut := (congrArg value (hFrame L.flag hFlag.1 hFlag.2)).trans hOld
+  have hOnePair : (L.scan.walk.edge.one,1)∈L.scan.walk.constants n m b w := by simp [OracleWalkLayout.constants]
+  have hOneSafe := geom.constantsSafe _ hOnePair
+  have hOne := (congrArg value (hFrame L.scan.walk.edge.one hOneSafe.1 hOneSafe.2)).trans
+      (bank.fixed _ hOnePair)
+  have hStore := flagged_survey_store_bit L x origin v out old hit hOne hOldOut hLeft hData (by rwa [hN])
+  obtain ⟨z,zs,hSet,hRows,hLen,hValue,hKeep,hL,hEnd⟩ := hStore
+  rw [hN] at hLen hEnd hSet
+  refine ⟨z,zs,hRows,hLen,hL,hEnd,hValue,fun k hk hm hn => (hKeep k hn).trans (hFrame k hk hm),?_⟩
+  cases he : hit with
+  | false =>
+    have hEqual : z=v := by simpa only [he,Bool.false_eq_true,if_false] using hSet
+    subst z
+    have hh : flagLabel (!(surveyProbeTest L.mode (ordinalEdge (b:=b) d) g q))=1 := by
+      change flagLabel (!hit)=1
+      rw [he]; rfl
+    rw [hh] at hCompare
+    exact hToCmp.trans (flagged_deterministic_next_iff L x 8 10 origin cap _ v v 1 hCompare
+      (compare_block_blind _ _ x) (fun _ => rfl))
+  | true =>
+    have hh : flagLabel (!(surveyProbeTest L.mode (ordinalEdge (b:=b) d) g q))=0 := by
+      change flagLabel (!hit)=0
+      rw [he]; rfl
+    rw [hh] at hCompare
+    obtain ⟨f,hSet⟩ : ∃ f, Block.Report (L.block 9) x cap origin v f origin z (4*(C*width)+3) := by
+      simpa only [he,if_true] using hSet
+    have h1 := flagged_deterministic_next_iff L x 8 9 origin cap _ v v 0 hCompare
+      (compare_block_blind _ _ x) (fun _ => rfl)
+    have h2 := flagged_deterministic_next_iff L x 9 10 origin cap _ v z f hSet
+      (arithmetic_blind _ x) (fun _ => rfl)
+    exact hToCmp.trans (h1.trans h2)
+
+end P13.Diagnostics.Indexed.PhysicalAdapter

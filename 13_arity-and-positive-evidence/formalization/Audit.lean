@@ -1761,3 +1761,24 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_count_survey
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_count_only_survey
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.count_only_survey_iff_le_layer
+
+-- Checkpoint 122: actual hit-probe, target load and conditional flag blocks.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.adjacency_matches_candidate
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_aligned_block_blind
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_aligned_block_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_round_probe_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_load_candidate
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_final_match_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_set_hit_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.FlaggedSurveyLayout.block_fits
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_survey_probe_reports
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_survey_store_bit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.continue_after_call
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.accept_block_after_first_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.accept_deterministic_block_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_resume_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_deterministic_site_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_deterministic_next_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_hit_transfer
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Pending.replay
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.first_return_postcondition
