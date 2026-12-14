@@ -2421,3 +2421,7 @@ import P13
 #print axioms P13.Examples.ShortRepresentative.positive_target_all_rectangles
 #print axioms P13.Examples.ShortRepresentative.shortest_unmarked_yield_and_rep
 #print axioms P13.Examples.ShortRepresentative.representative_has_same_type
+
+-- Checkpoint 197: actual blank-start raw four-field source header.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_source_some_iff_four_separators
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_parsed_source_fields_first
