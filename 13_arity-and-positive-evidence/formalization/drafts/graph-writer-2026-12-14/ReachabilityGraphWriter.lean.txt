@@ -1,0 +1,217 @@
+import P13.PhysicalCounting.ReachabilityGraphLoop
+import P13.PhysicalCounting.FleischerJackStandardEmitter
+import Mathlib.Data.List.OfFn
+
+/-! The graph-to-DFA writer from a physically blank tape. It reads
+the adjacency matrix, emits canonical DFA cells and final flags,
+then emits the four unary fields. The output is never stored on
+the work tape. -/
+namespace P13.Diagnostics.ReachabilityDFA
+open P11.Complexity.WorkTape P11.FixedTyping.LabelledGraph
+open P13.Diagnostics.Indexed.PhysicalAdapter
+open TwoTrack TwoTrack.Wide TwoTrack.WriteOnlyOutput
+open TwoTrack.Counter (marker value)
+open DiagnosticColumns
+set_option maxRecDepth 16384
+
+def graphPreparedPayload := linkWriter (graphPayloadLoop .transition) (graphPayloadLoop .finalFlag)
+  (graphCycleDone .transition) (fun _ => (graphPayloadLoop .finalFlag).machine.initial)
+def graphPreparedPayloadExit :
+    Fin (virtualControls graphPreparedPayload.machine)→Bool := secondExit (graphCycleDone .finalFlag)
+
+def graphStartWriter := unaryWriter initZero initStartState
+def graphPreparedFooter := linkWriter fjPreparedFooter graphStartWriter (footerExit (C:=128))
+  (fun _ => graphStartWriter.machine.initial)
+def graphPreparedFooterExit :
+    Fin (virtualControls graphPreparedFooter.machine)→Bool := secondExit (nodeExit unaryOutputStop)
+
+def graphPreparedWriter := linkWriter graphPreparedPayload graphPreparedFooter graphPreparedPayloadExit
+  (fun _ => graphPreparedFooter.machine.initial)
+def graphPreparedWriterExit :
+    Fin (virtualControls graphPreparedWriter.machine)→Bool := secondExit graphPreparedFooterExit
+
+theorem graphPreparedPayload_first {n : ℕ} (e : Fin n→Fin n→Bool) (start target : Fin n)
+    (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128)) (hBank : GraphPayloadBank ws n start.val 0)
+    (hW : graphDfaWidth n<ws.length) (hFit : (encodeGraph e start target).length<2^ws.length)
+    (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
+    let x := listInput (encodeGraph e start target)
+    ∃ u out debit pc, WriterCall graphPreparedPayload x graphPreparedPayloadExit
+      (b+1+128*ws.length) debit (alignedAt graphPreparedPayload.machine.initial 0 (b+1) t)
+      (alignedAt pc 0 (b+1) u) (List.ofFn fun j : Fin (graphDfaBits n) => graphDfaDigit e target j.val) ∧
+      Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+128*ws.length)=marker ∧
+      GraphPayloadBank out n start.val (graphDfaBits n) := by
+  let x := listInput (encodeGraph e start target)
+  have hw : 0<graphDfaWidth n := lt_of_lt_of_le Nat.zero_lt_one (le_max_left ..)
+  have hc : 0<graphDfaCells n :=
+    Nat.mul_pos (by omega) (Nat.mul_pos (Nat.zero_lt_of_lt start.isLt) hw)
+  have hNum := Nat.sub_add_cancel (show 1≤graphDfaCells n from hc)
+  obtain ⟨tA,wA,da,pcA,hA,hDataA,hLenA,hLA,hRA,hBankA⟩ :=
+    graph_payload_loop_suffix .transition e start target (graphDfaCells n-1) 0 b t ws hBank (by decide)
+      (by change 0+(graphDfaCells n-1+1)=graphDfaCells n; omega)
+      hW hFit hL hRows hR
+  obtain ⟨u,out,db,pc,hB,hDataB,hLenB,hLB,hRB,hBankB⟩ :=
+    graph_payload_loop_suffix .finalFlag e start target n (graphDfaCells n) b tA wA hBankA le_rfl rfl
+      (by rwa [hLenA]) (by rwa [hLenA]) hLA hDataA (by rwa [hLenA])
+  rw [hLenA] at hB hRB
+  rw [hNum] at hA
+  have hJoin := WriterCall.link (resume:=fun _ => (graphPayloadLoop .finalFlag).machine.initial) 0 hA hB
+  have hOut : fjPayloadTail (graphDfaDigit e target) 0 (graphDfaCells n) ++
+      fjPayloadTail (graphDfaDigit e target) (graphDfaCells n) (n+1) =
+      (List.ofFn fun j : Fin (graphDfaBits n) => graphDfaDigit e target j.val) := by
+    rw [fj_payload_tail_eq,fj_payload_tail_eq]
+    unfold graphDfaBits
+    rw [List.ofFn_add]
+    rfl
+  rw [hOut] at hJoin
+  exact ⟨u,out,_,rightPC pc,hJoin,hDataB,hLenB.trans hLenA,hLB,hRB,hBankB⟩
+
+theorem graph_prepared_writer_first {n : ℕ} (e : Fin n→Fin n→Bool) (start target : Fin n)
+    (b : ℕ) (t : ℕ→Symbol) (ws : List (Row 128)) (hBank : GraphPayloadBank ws n start.val 0)
+    (hW : graphDfaWidth n<ws.length) (hFit : (encodeGraph e start target).length<2^ws.length)
+    (hL : t b=marker) (hRows : Rows t (b+1) ws) (hR : t (b+1+128*ws.length)=marker) :
+    let x := listInput (encodeGraph e start target)
+    ∃ u debit pc, WriterCall graphPreparedWriter x graphPreparedWriterExit
+      (b+1+128*ws.length) debit (alignedAt graphPreparedWriter.machine.initial 0 (b+1) t)
+      (alignedAt pc 0 (b+1) u) (encodeDfaSource (step e) (live start) (final target)) := by
+  let x := listInput (encodeGraph e start target)
+  obtain ⟨tA,wA,da,pcA,hA,hDataA,hLenA,hLA,hRA,hBankA⟩ :=
+    graphPreparedPayload_first e start target b t ws hBank hW hFit hL hRows hR
+  obtain ⟨tB,wB,hB,hDataB,hLenB,_,_,_,hKeepB,hLB,hRB⟩ :=
+    footer_writer_call initZero fjFooterStates fjFooterLabels fjOutWidthCol
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+      x 0 b tA wA (n+1) n (graphDfaWidth n) hBankA.zero hBankA.outputStates
+      hBankA.outputLabels hBankA.outputWidth hLA hDataA (by rwa [hLenA])
+  have hZ : value (column initZero wB)=0 := (congrArg value
+    (hKeepB initZero (by decide) (by decide) (by decide))).trans hBankA.zero
+  have hS : value (column initStartState wB)=start.val := (congrArg value
+    (hKeepB initStartState (by decide) (by decide) (by decide))).trans hBankA.startState
+  obtain ⟨u,out,hC,_,_,_,_,_,_⟩ :=
+    unary_writer_call initZero initStartState (by decide) x 0 b tB wB start.val hZ hS
+      hLB hDataB (by rwa [hLenB])
+  rw [hLenB,hLenA] at hC
+  rw [hLenA] at hB
+  have hFooter := WriterCall.link (resume:=fun _ => graphStartWriter.machine.initial) 0 hB hC
+  have hOut := WriterCall.link (resume:=fun _ => graphPreparedFooter.machine.initial) 0 hA hFooter
+  refine ⟨u,_,_,?_⟩
+  simpa only [unaryText,List.append_assoc,←List.append_assoc] using
+    (graph_dfa_encoding_exact e start target ▸ hOut)
+
+def graphSourceDimensions := link blankDfaSource graphDimensionBank.source blankDfaSourceExit
+  (fun _ => graphDimensionBank.source.initial)
+def graphSourceDimensionsExit : Fin (virtualControls graphSourceDimensions)→Bool := secondExit graphDimensionBank.exit
+def graphBlankPrepare := link graphSourceDimensions normalizeQueryHeads graphSourceDimensionsExit
+  (fun _ => normalizeQueryHeads.initial)
+def graphBlankPrepareExit : Fin (virtualControls graphBlankPrepare)→Bool := secondExit queryHeadsExit
+def graphSilentPrep : SourceWriter (virtualControls graphBlankPrepare) 1 :=
+  ⟨graphBlankPrepare,fun _ _ _ _ => none⟩
+def graphBlankWriter := linkWriter graphSilentPrep graphPreparedWriter graphBlankPrepareExit
+  (fun _ => graphPreparedWriter.machine.initial)
+def graphBlankWriterExit : Fin (virtualControls graphBlankWriter.machine)→Bool := secondExit graphPreparedWriterExit
+
+set_option maxHeartbeats 1800000 in
+theorem graph_blank_prepare_first {n : ℕ} (e : Fin n→Fin n→Bool) (start target : Fin n) :
+    let N := (encodeGraph e start target).length
+    let W := diagnosticRegisterWidth (Length.width N)
+    let x := listInput (encodeGraph e start target)
+    let cap := 128+128*W
+    ∃ t ws as, Rows t 128 ws ∧ ws.length=W ∧ t diagnosticOrigin=marker ∧ t cap=marker ∧
+      GraphPayloadBank ws n start.val 0 ∧
+      FirstExit graphBlankPrepare x graphBlankPrepareExit (TwoTrack.initial graphBlankPrepare) as
+        (mapConfig rightPC (mapConfig rightPC (advanceAt (Fin.last 1) 0 128 t))) ∧
+      BoundedTrace graphBlankPrepare x cap (TwoTrack.initial graphBlankPrepare) as := by
+  let N := (encodeGraph e start target).length
+  let W := diagnosticRegisterWidth (Length.width N)
+  let x := listInput (encodeGraph e start target)
+  let cap := 128+128*W
+  let b := diagnosticOrigin
+  have hn : 0<n := Nat.zero_lt_of_lt start.isLt
+  have hN : n≤N := by dsimp only [N]; rw [encode_graph_length]; omega
+  obtain ⟨hW,hFit⟩ := graph_output_fit n N hn hN
+  obtain ⟨tA,wA,as,pA,j,hDataA,hLenA,hLA,hRA,hS,hOne,hM,hNo,_,hKeepA,hEA,hBA⟩ :=
+    blank_graph_fields_first e start target
+  have hz : bankNumbers wA initZero=0 := hKeepA initZero (by decide) (by decide) (by decide) (by decide)
+  have ho : bankNumbers wA fjOutputOrdinal=0 := hKeepA fjOutputOrdinal (by decide) (by decide) (by decide) (by decide)
+  obtain ⟨tB,wB,bs,pB,hDataB,hLenB,hLB,hRB,hStates,hLabels,hWidth,hDiv,hStride,hTrans,hTotal,hKeepB,hEB,hBB⟩ :=
+    graph_dimension_first x j b tA wA n hn hNo hz (by rwa [hLenA]) (by rwa [hLenA]) hLA hDataA (by rwa [hLenA])
+  have hBank : GraphPayloadBank wB n start.val 0 :=
+    ⟨(hKeepB _ (by decide)).trans hNo,(hKeepB _ (by decide)).trans hM,
+     (hKeepB _ (by decide)).trans hOne,(hKeepB _ (by decide)).trans hS,
+     (hKeepB _ (by decide)).trans hz,hDiv,hStates,hLabels,hWidth,hStride,hTrans,hTotal,
+     (hKeepB _ (by decide)).trans ho⟩
+  rw [hLenA] at hBB hRB
+  have hA := linked_first_exit blankDfaSource graphDimensionBank.source blankDfaSourceExit graphDimensionBank.exit
+    (fun _ => graphDimensionBank.source.initial) x (0 : Fin 1) hEA hEB
+  obtain ⟨hAB,_⟩ := hEA.chain_bounded blankDfaSource graphDimensionBank.source blankDfaSourceExit
+    (fun _ => graphDimensionBank.source.initial) x (0 : Fin 1) hBA hBB
+  have hb : b+1≤cap := by change 128≤128+128*W; omega
+  obtain ⟨cs,_,hCS,hCE⟩ := query_heads_return x j b tB hb
+  have hMid : resumeConfig (fun (_ : Fin (virtualControls graphSourceDimensions)) => normalizeQueryHeads.initial)
+      (mapConfig rightPC (bankAt pB j b tB))=mapConfig leftPC (Counter.rewindConfig 0 j b tB) := rfl
+  have hE := linked_first_exit graphSourceDimensions normalizeQueryHeads graphSourceDimensionsExit queryHeadsExit
+    (fun _ => normalizeQueryHeads.initial) x (0 : Fin 1) hA (hMid.symm ▸ hCE)
+  obtain ⟨hB,_⟩ := hA.chain_bounded graphSourceDimensions normalizeQueryHeads graphSourceDimensionsExit
+    (fun _ => normalizeQueryHeads.initial) x (0 : Fin 1) hAB (hMid.symm ▸ hCS)
+  exact ⟨tB,wB,_,hDataB,hLenB.trans hLenA,hLB,hRB,hBank,hE,hB⟩
+
+theorem graph_blank_writer_first {n : ℕ} (e : Fin n→Fin n→Bool) (start target : Fin n) :
+    let N := (encodeGraph e start target).length
+    let cap := 128+128*diagnosticRegisterWidth (Length.width N)
+    let x := listInput (encodeGraph e start target)
+    ∃ u pc debit, WriterCall graphBlankWriter x graphBlankWriterExit cap debit
+      (TwoTrack.initial graphBlankWriter.machine) (alignedAt pc 0 128 u)
+      (encodeDfaSource (step e) (live start) (final target)) := by
+  let N := (encodeGraph e start target).length
+  let cap := 128+128*diagnosticRegisterWidth (Length.width N)
+  let x := listInput (encodeGraph e start target)
+  obtain ⟨t,ws,as,hRows,hLen,hL,hR,hBank,hE,hB⟩ := graph_blank_prepare_first e start target
+  have hSize : n≤N := by dsimp only [N]; rw [encode_graph_length]; omega
+  have hW := (graph_output_fit n N (Nat.zero_lt_of_lt start.isLt) hSize).1
+  have hFit : N<2^ws.length := by
+    rw [hLen]
+    exact (Length.fits_width N).trans_le (Nat.pow_le_pow_right (by decide)
+      (by unfold diagnosticRegisterWidth; omega))
+  let pc : Fin (virtualControls graphBlankPrepare) := rightPC (rightPC (Fin.last 1))
+  have hPre : WriterCall graphSilentPrep x graphBlankPrepareExit cap as.length
+      (TwoTrack.initial graphBlankPrepare) (alignedAt pc 0 128 t) [] :=
+    ⟨⟨as,le_rfl,hE,hB,silent_emission graphSilentPrep x _ as (fun _ _ _ _ => rfl)⟩⟩
+  obtain ⟨u,d,pc',hTail⟩ := graph_prepared_writer_first e start target diagnosticOrigin t ws hBank
+    (by rwa [hLen]) hFit hL hRows (by rwa [hLen])
+  rw [hLen] at hTail
+  have hJoin := WriterCall.link (resume:=fun _ => graphPreparedWriter.machine.initial) 0 hPre hTail
+  exact ⟨u,rightPC pc',_,by simpa using hJoin⟩
+
+def graphStandardWriter := compileWriter (acceptWriter graphBlankWriter graphBlankWriterExit)
+abbrev graphStandardControl := controlSize (virtualControls graphBlankWriter.machine+1)
+
+theorem graph_standard_writer_on_canonical {n : ℕ} (e : Fin n→Fin n→Bool) (start target : Fin n) :
+    let N := (encodeGraph e start target).length
+    let x := listInput (encodeGraph e start target)
+    let M := graphStandardWriter
+    let init := unboundedStart M.machine
+    let cap := preparedCap N
+    let out := encodeDfaSource (step e) (live start) (final target)
+    (∀ bs, Within M.machine x cap init bs ∧
+      (P11.FixedTyping.LabelledGraph.read (unboundedStep M.machine x) init bs=none →
+        emission (unboundedStep M.machine x) (M.outputAt x) init bs=out)) ∧
+    cap+1≤2304*inputBits N+5890 ∧
+    ∃ as, as.length+1≤configurationCoefficient 2304 5890 graphStandardControl*(N+1)^(1+1+2304) ∧
+      P11.FixedTyping.LabelledGraph.read (unboundedStep M.machine x) init as=none ∧
+      emission (unboundedStep M.machine x) (M.outputAt x) init as=out := by
+  let N := (encodeGraph e start target).length
+  let x := listInput (encodeGraph e start target)
+  let U := acceptWriter graphBlankWriter graphBlankWriterExit
+  obtain ⟨u,pc,d,hRun⟩ := graph_blank_writer_first e start target
+  obtain ⟨as,_,hB,hAccept,hWord⟩ := WriterCall.accept_binary 0 hRun
+  have hStart : mapConfig (leftPC (r:=1)) (TwoTrack.initial (n:=N) graphBlankWriter.machine)=
+      TwoTrack.initial U.machine := rfl
+  have hCap : 2*(128+128*diagnosticRegisterWidth (Length.width N))+1=preparedCap N := rfl
+  rw [hStart,encode_initial] at hB hAccept hWord
+  rw [hCap] at hB
+  obtain ⟨bs,hLen,_,hRead,hOutput⟩ := deterministic_short_output graphStandardWriter x hB hAccept hWord
+  refine ⟨?_,fj_standard_emitter_space _,bs,hLen.trans (physical_prepared_polynomial_card _ _),hRead,hOutput⟩
+  intro cs
+  refine ⟨deterministic_within_all _ _ hB hAccept cs,?_⟩
+  intro hSuccess
+  exact (deterministic_success_output_unique graphStandardWriter x _ cs as hSuccess hAccept).trans hWord
+
+end P13.Diagnostics.ReachabilityDFA
