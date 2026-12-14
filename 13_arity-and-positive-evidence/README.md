@@ -22,7 +22,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 | Independent tests, one hole | Lemma 5.6 gives degree linear in the number of image sizes (Appendix C). Corollary A.7 shows this dependence is necessary up to constants, even with a two-valued test. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
-| One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(|G|^2\max\{1,\tau_G\})$. Every typing: a factor $|G|\,T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
+| One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(|G|^2\max\{1,\tau_G\})$. Every typing over at least two letters: a factor $|G|\,T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
 | Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
 
 The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-quantitative-learning/) and [Paper 12](../12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review. The linked Lean audit covers selected declarations. No claim of complete formalization or submission is made.
@@ -32,7 +32,7 @@ The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-
 Section 2.5 splits the proofs of Theorems 2.6 and 2.7 into fourteen modules (Table 2), each with its own statement, inputs and literature. Lemma 2.1 (one context, one class) is used throughout. Section 6.4 assembles the proof of Theorem 2.7 and Section 7.7 that of Theorem 2.6.
 
 - **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, then Lemmas 4.3–4.5 and the bound (B).
-- **One hole:** Lemmas 3.1–3.3 and 4.2, then Section 5. Lemma 5.1 concerns CFG trees only, Lemma 5.2 transformations only, and the exchange Lemma 5.4 words only. Lemma 5.5 finds the sites. The comparison immediately after Lemma 5.5 verifies the exchange conditions shared by Lemma 5.6 and Proposition C.1. Only the lower bound on prefix image sizes is specific to each application. Lemma 5.6 removes one possible image size per scale. Lemmas 5.7–5.8 finish the completion.
+- **One hole:** Lemmas 3.1–3.3 and 4.2, then Section 5. Lemma 5.1 concerns CFG trees only, Lemma 5.2 transformations only, and the exchange Lemma 5.4 words only. Lemma 5.5 finds the sites. The comparison immediately after Lemma 5.5 verifies the exchange conditions shared by Lemma 5.6 and Proposition C.1. Only the lower bound on prefix image sizes is specific to each application. Lemma 5.6 compares minimum image sizes on one nested chain and applies exchange at a repeated minimum. Lemmas 5.7–5.8 finish the completion.
 - **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
 - **Learning:** Definition 7.1, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.6 and 7.9. Corollary 7.8 (fixed cap) is needed only for Proposition 2.8(a). Table 3 lists the operators.
 
