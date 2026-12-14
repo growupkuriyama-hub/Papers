@@ -320,3 +320,19 @@ import P13.MeteredChartKernel
 import P13.MeteredNativeQuery
 
 import P13.BooleanDecoratedRuns
+
+import P13.WeightedDerivationTable
+
+import P13.WeightedNoRepeatedLabel
+
+import P13.WeightedCostBits
+
+import P13.MeteredWeightTable
+
+import P13.MarkedThicknessRules
+
+import P13.MarkedThicknessForward
+
+import P13.MarkedThicknessExact
+
+import P13.OneSidedComputedThickness
