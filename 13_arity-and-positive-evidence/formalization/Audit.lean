@@ -1504,3 +1504,15 @@ import P13
 #print axioms P13.OneHole.exchange_uniform_envelope
 #print axioms P13.OneHole.exchange_positive_envelope
 #print axioms P13.OneHole.single_site_vacuity
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.observed_update_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.successor_link_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.packed_next_outcome
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepared_live_successor
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_terminal_successor
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.equal_bits_of_equal_value
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.register_equal_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.activeRank_eq_fields
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.target_digits_eq
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_field_agreement
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compare_head_flag_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compare_head_first

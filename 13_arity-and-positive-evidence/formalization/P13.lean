@@ -546,3 +546,7 @@ import P13.PhysicalObservedDispatch
 import P13.PhysicalWideHeads
 
 import P13.ExchangeAsymptotic
+
+import P13.PhysicalTerminalSuccessor
+
+import P13.PhysicalHeadEquality
