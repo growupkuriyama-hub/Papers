@@ -2201,3 +2201,12 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.ForcedBefore.link_left
 #print axioms P11.Complexity.WorkTape.TwoTrack.ForcedBefore.accepts_iff
 #print axioms P11.Complexity.WorkTape.TwoTrack.link_deterministic_all_traces
+
+-- Checkpoint 167: exact unrestricted standard machine, all prefixes.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_all_branches
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_iff_capped
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_space_logarithmic
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_polynomial_witness
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_fleischer_jack
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_diagnostic_delayed_fleischer_jack
