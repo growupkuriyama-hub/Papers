@@ -222,7 +222,9 @@ proves the exact generic first-exit writer iteration contract.
 decodes the row, label and bit of each payload address on tape.
 [Checkpoint 182](checkpoints/182-physical-source-job-fields.md)
 reads the source-state and source-letter/layer fields by tape operations.
-Runtime dispatch and the full payload-generating loop are still open.
+[Checkpoint 183](checkpoints/183-physical-source-job-routing.md)
+routes the exact source job on the bank and preserves the whole tape at the guard.
+Linking the selected source reads and the payload-generating loop remains open.
 
 
 ## Build and audit

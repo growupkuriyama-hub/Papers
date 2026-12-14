@@ -2305,3 +2305,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_div_safe
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_div_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_fields_first
+
+-- Checkpoint 183: physical source-job routing and exact nondestructive guard return.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_route_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_job_route_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.guard_unchanged_tape
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.conditional_call_same_tape
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.GuardTree.correct_one_trace
