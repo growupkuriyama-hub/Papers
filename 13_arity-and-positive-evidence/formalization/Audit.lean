@@ -2578,3 +2578,13 @@ import P13
 #print axioms P13.MCFG.Stage5.batch_thickness_eq_marked
 #print axioms P13.Comparison.stage5_inclusion_agrees
 #print axioms P13.Comparison.stage5_inclusion_correct
+#print axioms P13.MCFG.Stage5.excess_row_mem
+#print axioms P13.MCFG.Stage5.cached_dependencies_exact
+#print axioms P13.MCFG.Stage5.cached_maximum_exact
+#print axioms P13.MCFG.Stage5.metered_batch_exact
+#print axioms P13.MCFG.Stage5.metered_batch_charge
+#print axioms P13.MCFG.Stage5.unmarked_chart_cell_bits
+#print axioms P13.MCFG.Stage5.computed_excess_bits
+#print axioms P13.MCFG.Stage5.dependency_chart_cell_bits
+#print axioms P13.MCFG.Stage5.marked_lookup_bits
+#print axioms P13.Comparison.stage5_shared_inclusion_eq
