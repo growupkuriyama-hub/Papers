@@ -690,3 +690,7 @@ import P13.PhysicalCounting.FleischerJackSourceDomain
 import P13.PhysicalCounting.FleischerJackWidthAtLeastOne
 import P13.PhysicalCounting.FleischerJackCanonicalWidth
 import P13.PhysicalCounting.FleischerJackSourceWidthGate
+import P13.PhysicalCounting.FleischerJackSourceNumericValidator
+import P13.PhysicalCounting.FleischerJackSourceParsedValidator
+import P13.PhysicalCounting.FleischerJackSourceMissingSyntax
+import P13.PhysicalCounting.FleischerJackSourceValidatorExact
