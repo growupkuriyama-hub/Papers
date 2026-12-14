@@ -11,15 +11,14 @@ open TwoTrack TwoTrack.Wide
 open TwoTrack.Counter (value marker)
 open TwoTrack.CommandLoop
 
-theorem flagged_pending_hit_transfer_uniform {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
-    (geom : OracleWalkGeometry L.scan.walk n m b w width) (d : Fin n→Fin m→Fin n)
+theorem flagged_pending_hit_transfer_uniform_on {C n m b w width N : ℕ} (L : FlaggedSurveyLayout C)
+    (geom : OracleWalkGeometry L.scan.walk n m b w width) (d : Fin n→Fin m→Fin n) (x : Fin N→Bool) (hx : DensePrefix x w d)
     (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (old : Bool)
     (bank : WalkBank L.scan.walk n m b w width (.finish g g) ws)
     (hTarget : value (column L.target ws)=q.val)
     (hOld : value (column L.flag ws)=(if old then 1 else 0))
     (hFlag : OutsideEdgeWork L.scan.walk.edge L.flag ∧ L.flag∉L.scan.walk.mutables)
     (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
-    let x := raw geom.stateFits d
     let cap := origin+1+C*width
     let hit := surveyProbeTest L.mode (ordinalEdge d) g q
     ∃ z zs, Rows z (origin+1) zs ∧ zs.length=width ∧
@@ -28,12 +27,11 @@ theorem flagged_pending_hit_transfer_uniform {C n m b w width : ℕ} (L : Flagge
       (∀ k,OutsideEdgeWork L.scan.walk.edge k → k∉L.scan.walk.mutables →
         k≠L.flag → column k zs=column k ws) ∧
       (∀ last, FlaggedPending L x cap last 6 origin t ↔ FlaggedPending L x cap last 10 origin z) := by
-  let x := raw geom.stateFits d
   let cap := origin+1+C*width
   let hit := surveyProbeTest L.mode (ordinalEdge (b:=b) d) g q
   obtain ⟨u,v,out,f,hCopy,hMove,hCompare,hData,hN,hLeft,hRight,hFrame⟩ :=
-    flagged_survey_probe_reports L geom d g q origin t ws bank hTarget hl hw hr
-  have hToCmp (last : Config (12*L.control) (n*(m*w))) :
+    flagged_survey_probe_reports_on L geom d x hx g q origin t ws bank hTarget hl hw hr
+  have hToCmp (last : Config (12*L.control) N) :
       FlaggedPending L x cap last 6 origin t ↔ FlaggedPending L x cap last 8 origin v := by
     cases hm : L.mode with
     | matchingVertex =>
@@ -81,6 +79,26 @@ theorem flagged_pending_hit_transfer_uniform {C n m b w width : ℕ} (L : Flagge
       (arithmetic_blind _ x) (fun _ => rfl)
     exact (hToCmp last).trans (h1.trans h2)
 
+
+theorem flagged_pending_hit_transfer_uniform {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
+    (geom : OracleWalkGeometry L.scan.walk n m b w width) (d : Fin n→Fin m→Fin n)
+    (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (old : Bool)
+    (bank : WalkBank L.scan.walk n m b w width (.finish g g) ws)
+    (hTarget : value (column L.target ws)=q.val)
+    (hOld : value (column L.flag ws)=(if old then 1 else 0))
+    (hFlag : OutsideEdgeWork L.scan.walk.edge L.flag ∧ L.flag∉L.scan.walk.mutables)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    let x := raw geom.stateFits d
+    let cap := origin+1+C*width
+    let hit := surveyProbeTest L.mode (ordinalEdge d) g q
+    ∃ z zs, Rows z (origin+1) zs ∧ zs.length=width ∧
+      z origin=marker ∧ z cap=marker ∧
+      value (column L.flag zs)=(if old || hit then 1 else 0) ∧
+      (∀ k,OutsideEdgeWork L.scan.walk.edge k → k∉L.scan.walk.mutables →
+        k≠L.flag → column k zs=column k ws) ∧
+      (∀ last, FlaggedPending L x cap last 6 origin t ↔ FlaggedPending L x cap last 10 origin z) :=
+  flagged_pending_hit_transfer_uniform_on L geom d (raw geom.stateFits d) (raw_dense_prefix geom.stateFits d)
+    g q origin t ws old bank hTarget hOld hFlag hl hw hr
 
 theorem flagged_pending_hit_transfer {C n m b w width : ℕ} (L : FlaggedSurveyLayout C)
     (geom : OracleWalkGeometry L.scan.walk n m b w width) (d : Fin n→Fin m→Fin n)
