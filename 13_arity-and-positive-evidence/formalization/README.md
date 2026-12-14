@@ -96,9 +96,11 @@ verifies the whole prepared flagged scan, with an exact physical return
 bit from a certified prior layer count. [Checkpoint 126](checkpoints/126-universal-outer-survey-frame.md)
 also verifies the outer register frame and valid bit encoding for
 every bounded successful return. [Checkpoint 127](checkpoints/127-physical-round-callback.md)
-adds the actual round dispatcher and verifies its reset and survey
-call. Whole-round induction, successful-witness time accounting and
-blank initialization remain open.
+adds the actual round dispatcher and verifies its reset and survey call.
+[Checkpoint 129](checkpoints/129-full-prepared-counting-round.md) verifies
+the entire prepared round returning the next layer cardinality, given
+the exact previous one. The outer layer loop, successful-witness time
+accounting and blank initialization remain open.
 
 
 ## Build and audit

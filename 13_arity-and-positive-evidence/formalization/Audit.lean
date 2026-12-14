@@ -1852,3 +1852,17 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_reset_pending
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_pending_iff
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_selected_target_iff
+
+-- Checkpoint 129: exact full prepared counting round.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_tally_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_decrement_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_zero_return
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_positive_guard
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_post_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_selected_target_post_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_return_count_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_counting_round
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_predecessor_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_full_count_eq
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_full_counting_round
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_first_return_exact
