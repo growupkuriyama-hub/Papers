@@ -1,6 +1,6 @@
 # Coverage of the current Paper 13 manuscript
 
-Current manuscript: [`423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence), PDFs refreshed at `c1190168`,
+Current manuscript: [`423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence), PDFs refreshed at `eb465df1`,
 with only introductory and reference edits since `ed4ea097`. Proof baseline: Stage 5
 [`b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence)
 (PR #707). The degree and period changes in PR #723 preserve the audited
@@ -126,6 +126,15 @@ pumping conclusion. Checkpoint 218
 then proves the full pumping conclusion for finite CFGs and derives
 `crossing_not_generated_by_cfg`; no external pumping lemma is needed.
 Numbered examples are tracked separately from theorem counts.
+
+## Verification baseline
+
+[Checkpoint 243](checkpoints/243-full-verification-baseline.md)
+records the whole root build, the complete current list of 219 passed
+smoke files (baseline run plus current additions and affected rechecks),
+2,468 named axiom checks without `sorryAx`, and all 211 snapshot hashes.
+This is a build/regression result, not an unconditional proof of the
+remaining standard complexity premises.
 
 ## Remaining work
 
