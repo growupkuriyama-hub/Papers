@@ -281,6 +281,9 @@ domain guard and the physical sweep of the transition prefix, excluding the fina
 [Checkpoint 203](checkpoints/203-physical-exact-source-width.md) checks the exact
 source bit width, including the one-state floor, and restores the cell sweep scratch columns.
 
+[Checkpoint 204](checkpoints/204-exact-binary-source-validator.md) proves the exact
+acceptance language of the bound-limited physical source validator on arbitrary raw bit strings.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:

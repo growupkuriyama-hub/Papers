@@ -2453,3 +2453,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_width_floor_at_row_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_canonical_width_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_width_then_frame
+
+-- Checkpoint 204: the compiled bounded binary recognizer on all raw source bytes.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_numeric_then_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_validator_on_parse
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_read_cannot_accept
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_validator_rejects_missing
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_validator_accepts_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_validator_binary_exact
