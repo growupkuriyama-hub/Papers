@@ -323,7 +323,8 @@ the \(j\)-th component of \(\uu u_i\). A derivation tree records the
 rules used, and a \emph{successful} tree is one whose root is
 labelled by a rule of \(S_0\); its yield is a word of
 \(L(G)=L_G(S_0)\subseteq\Sigma^+\). We call \(G\) good if all its
-rules are good, and trim if every rule occurs in a successful tree.
+rules are good, and trim if every rule and every declared nonterminal
+occur in successful trees (a nonterminal occurs as the head of a node).
 A \emph{presentation} of a language \(L\) is a good trim MCFG \(G\)
 with \(L(G)=L\setminus\{\eps\}\) together with one bit recording
 whether \(\eps\in L\). CFGs are the MCFGs of fan-out one.
@@ -332,10 +333,16 @@ whether \(\eps\in L\). CFGs are the MCFGs of fan-out one.
 Condition~\ref{g:nonadj} is a normal form, not a restriction on the
 languages (Lemma~\ref{lem:nonadjacent} below). All grammar bounds
 below concern \(L\setminus\{\eps\}\); the case \(L\subseteq\{\eps\}\)
-is trivial and excluded.
+is trivial and excluded. This trim convention loses no generality:
+if every rule occurs in a successful tree and the positive language is
+nonempty, delete the declared nonterminals that never occur in such a
+tree. No rule is deleted, since each of its heads and children occurs
+in a successful tree using it. The successful trees and their marked
+rule uses are unchanged, so the language and rule thickness below are
+unchanged and the size cannot increase.
 
 \begin{definition}[Size and thickness]\label{def:measures}
-For an MCFG \(G=(V,\Sigma,P,S_0)\) put
+For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with nonempty language put
 \[
  |G|=\max\Bigl(1,\ |V|+\sum_{A\to\rho(B_1,\ldots,B_k)\in P}\bigl(1+k+|\rho_1\cdots\rho_{d_A}|\bigr)\Bigr),
 \]
@@ -381,7 +388,8 @@ tree using \(\pi\), so \(|w|\le T\). The letters written by \(\pi\) occupy
 distinct positions of \(w\), so there are at most \(T\) of them. The
 head \(A\) of \(\pi\) labels a node of this tree, whose components
 occupy disjoint parts of \(w\); hence \(A\) has a yield of total length
-at most \(T\), and \(\tau\le T\). For \(T\le|G|(1+\tau)\), let
+at most \(T\). Every declared nonterminal heads such a rule by trimness,
+so \(\tau\le T\). For \(T\le|G|(1+\tau)\), let
 \(\pi\) have head \(A\). As \(G\) is trim, there are rules
 \(\pi_1,\ldots,\pi_\ell\), \(\ell\ge0\), such that \(\pi_h\) has head
 \(A_{h-1}\) and a child \(A_h\), where \(A_0=S_0\), \(A_\ell=A\) and
@@ -452,7 +460,12 @@ and has at most the size of the old one. Induction on trees shows
 that \(B^\pi\) derives exactly the blockwise concatenations of the
 tuples of \(B\). Take \(S_0^{\{\{1\}\}}\) as start and trim. Each rule
 has at most \(2^{f-1}\) copies, which gives the size bound. Merging
-preserves lengths, so \(\tau\) is unchanged. The thickness bound is
+preserves total lengths, so every retained copy of \(B\) has the same
+shortest total yield length as \(B\). Indeed, any derivation of a
+retained label can be grafted into a successful tree containing it,
+so trimming does not remove any of its yields. Each original
+nonterminal occurs in a successful tree, which lifts to a successful
+tree containing at least one of its copies. Thus \(\tau\) is unchanged. The thickness bound is
 Lemma~\ref{lem:geometry}(b), which does not use non-adjacency.
 \end{proof}
 Thus for fixed \(f\) all bounds in \(|G|,T\) transfer to presentations
