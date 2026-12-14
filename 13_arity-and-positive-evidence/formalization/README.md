@@ -230,7 +230,9 @@ turns both source DFA reads into re-entrant aligned calls.
 physically prepares the output dimensions, width and reset guards.
 [Checkpoint 186](checkpoints/186-physical-guarded-cell-execution.md)
 selects, queries and packs the exact output cell by physical runs.
-Linking the bit writer and the payload-generating loop remains open.
+[Checkpoint 187](checkpoints/187-physical-complete-payload-bit.md)
+runs the complete physical one-bit payload subroutine on an initialized bank.
+The full payload-generating loop and blank-start connection remain open.
 
 
 ## Build and audit
