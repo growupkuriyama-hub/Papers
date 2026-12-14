@@ -1475,3 +1475,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.both_heads_valid_trace
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bank_read_write_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prepared_active_tick
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.outcome_left_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.outcome_link_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.checked_heads_trace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_checked_active_tick
+#print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.compiled_bank_power
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.lengthRows_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_blank_length_bank
