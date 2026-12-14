@@ -234,7 +234,9 @@ selects, queries and packs the exact output cell by physical runs.
 runs the complete physical one-bit payload subroutine on an initialized bank.
 [Checkpoint 188](checkpoints/188-physical-payload-loop.md)
 streams the complete prepared matrix payload with real physical restarts.
-The footer and blank-start connection remain open.
+[Checkpoint 189](checkpoints/189-physical-blank-table-output.md)
+computes the full table plus footer from a genuinely blank tape on canonical DFA inputs.
+Final acceptance, the standard binary resource closure and final polarity still remain.
 
 
 ## Build and audit

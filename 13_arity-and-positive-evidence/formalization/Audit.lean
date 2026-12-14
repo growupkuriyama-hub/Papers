@@ -2349,3 +2349,9 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_tail_eq
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_loop_suffix
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_loop_first
+
+-- Checkpoint 189: the entire literal reduction table from a blank tape.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_prepared_emitter_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_workspace_bounds
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_blank_prepare_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_blank_emitter_first
