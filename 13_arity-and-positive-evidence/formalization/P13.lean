@@ -668,3 +668,5 @@ import P13.PhysicalCounting.FleischerJackPayloadBit
 import P13.PhysicalCounting.FleischerJackPayloadLoop
 import P13.PhysicalCounting.FleischerJackBlankEmitter
 import P13.PhysicalCounting.FleischerJackReductionClosed
+import P13.GeometryShortWitnesses
+import P13.GeometryIntervals
