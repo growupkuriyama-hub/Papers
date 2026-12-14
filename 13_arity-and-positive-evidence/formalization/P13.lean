@@ -763,3 +763,4 @@ import P13.PhysicalCounting.ImplicitGraphWriter
 import P13.PhysicalCounting.VirtualInputSpec
 import P13.PhysicalCounting.VirtualCursorCell
 import P13.PhysicalCounting.VirtualCursorRead
+import P13.PhysicalCounting.VirtualMachineInstruction
