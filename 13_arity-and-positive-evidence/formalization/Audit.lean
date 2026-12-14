@@ -2151,3 +2151,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_bank_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.interval_bounded_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.checked_width_then_iff
+
+-- Checkpoint 160: shape, positivity and width in the actual blank-start program.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.clear_width_effect
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.positive_width_then_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_footer_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_canonical_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_rejects_invalid_width
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_rejects_bad_length
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_guarded_rejects_zero_dimension

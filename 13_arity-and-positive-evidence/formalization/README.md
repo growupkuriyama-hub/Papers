@@ -172,8 +172,10 @@ correctness on represented tables. [Checkpoint 158](checkpoints/158-prepared-ban
 checks an actual prepared-register bit-length routine for use in the
 width gate. [Checkpoint 159](checkpoints/159-prepared-footer-width-gate.md)
 checks both width inequalities on a positive prepared bank, including
-a genuine rejecting arm. The blank-start linkage and whole-payload
-range validation remain.
+a genuine rejecting arm.
+[Checkpoint 160](checkpoints/160-blank-footer-width-validation.md)
+places both width bounds in the full blank-start diagnostic. Whole-payload
+cell-range validation and arbitrary malformed-input rejection remain.
 
 
 ## Build and audit
