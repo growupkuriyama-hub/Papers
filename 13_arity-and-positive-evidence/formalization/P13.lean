@@ -448,3 +448,7 @@ import P13.AppendixBinarySummary
 import P13.AppendixRadixAligned
 
 import P13.AppendixRadixSummary
+
+import P13.AppendixSlidingTyping
+
+import P13.AppendixSlidingIdempotents
