@@ -2145,3 +2145,9 @@ import P13
 -- Checkpoint 158: exact prepared-bank bit length.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bit_length_until
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bit_length_first
+
+-- Checkpoint 159: exact physical width interval and guard.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bit_length_phase_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.width_bank_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.interval_bounded_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.checked_width_then_iff

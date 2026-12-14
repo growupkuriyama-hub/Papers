@@ -629,3 +629,6 @@ import P13.PhysicalCounting.DiagnosticGuardedTest
 import P13.PhysicalCounting.DiagnosticPositiveDimensions
 import P13.PhysicalCounting.DiagnosticPositiveGuardedTest
 import P13.PhysicalCounting.DiagnosticBitLength
+import P13.PhysicalCounting.DiagnosticWidthBank
+import P13.PhysicalCounting.DiagnosticClosedInterval
+import P13.PhysicalCounting.DiagnosticWidthGate

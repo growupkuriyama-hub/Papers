@@ -170,7 +170,10 @@ checks the real three-column positivity test on an aligned bank.
 puts those three checks in the actual diagnostic, preserving its
 correctness on represented tables. [Checkpoint 158](checkpoints/158-prepared-bank-bit-length.md)
 checks an actual prepared-register bit-length routine for use in the
-width gate. That gate and whole-payload range validation remain.
+width gate. [Checkpoint 159](checkpoints/159-prepared-footer-width-gate.md)
+checks both width inequalities on a positive prepared bank, including
+a genuine rejecting arm. The blank-start linkage and whole-payload
+range validation remain.
 
 
 ## Build and audit
