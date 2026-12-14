@@ -2588,3 +2588,7 @@ import P13
 #print axioms P13.MCFG.Stage5.dependency_chart_cell_bits
 #print axioms P13.MCFG.Stage5.marked_lookup_bits
 #print axioms P13.Comparison.stage5_shared_inclusion_eq
+#print axioms P13.OneHole.Stage5.guarded_contains_site
+#print axioms P13.OneHole.Stage5.single_nested_step
+#print axioms P13.OneHole.Stage5.local_period_nested
+#print axioms P13.OneHole.Stage5.local_period_nested_cutoff
