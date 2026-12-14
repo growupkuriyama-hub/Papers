@@ -251,6 +251,9 @@ exact pruning remedy, with language and rule thickness preserved.
 checks the crossing grammar, its all-arity support typing, and the
 combinatorial pumping contradiction.
 
+[Checkpoint 194](checkpoints/194-quantitative-forms.md) connects the quantitative
+clauses to the actual fixed-rank update and length-preserving representative procedure.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
