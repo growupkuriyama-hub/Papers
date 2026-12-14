@@ -585,3 +585,8 @@ import P13.PhysicalCounting.TwoTrackCommandPad
 import P13.PhysicalCounting.TwoTrackCommandBoundary
 import P13.PhysicalCounting.TwoTrackCommandRefinement
 import P13.PhysicalCounting.OracleCountdownTick
+
+-- Exact compiled countdown loop, including arbitrary binary choices.
+import P13.PhysicalCounting.OracleWalkMeter
+
+import P13.PhysicalCounting.OracleWalkReturnBank
