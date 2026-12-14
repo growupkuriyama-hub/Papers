@@ -2737,3 +2737,6 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.prefix_cursor_capacity
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.transducer_feeder_capacity
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.cursor_action_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.load_constant_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.cursor_symbol_code_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.cursor_symbol_code_correct

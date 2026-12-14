@@ -166,6 +166,8 @@ remaining standard complexity premises.
    log-space budget for replay and either downstream machine.
    Checkpoint 257 verifies the guarded physical cursor update; the
    physical writer replay and the two downstream links remain open.
+   Checkpoint 258 verifies the corresponding physical symbol tag.
+   The original tape receives no copy of the virtual output.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 
