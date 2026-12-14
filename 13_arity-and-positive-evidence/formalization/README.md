@@ -218,6 +218,8 @@ streams all three arbitrary footer fields on one prepared bank.
 physically packs each selected output-cell code.
 [Checkpoint 180](checkpoints/180-physical-write-only-restart.md)
 proves the exact generic first-exit writer iteration contract.
+[Checkpoint 181](checkpoints/181-physical-payload-index.md)
+decodes the row, label and bit of each payload address on tape.
 Runtime dispatch and the full payload-generating loop are still open.
 
 

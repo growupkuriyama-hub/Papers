@@ -2294,3 +2294,9 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.looping_writer_prefix
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.loop_finish
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.loop_more
+
+-- Checkpoint 181: two physical divisions decode real output-bit addresses.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_plan_safe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_decoded_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_decoded_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_fj_payload_index_first
