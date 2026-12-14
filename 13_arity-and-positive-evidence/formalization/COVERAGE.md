@@ -161,7 +161,9 @@ remaining standard complexity premises.
    theorem `proposition_9_2_of_virtual_input` has only two explicit
    standard-model premises: composition of deterministic
    transductions and preservation of logspace recognition under
-   their preimages. Membership remains directly verified.
+   their preimages. Membership remains directly verified. Checkpoint 256
+   verifies the one-bit replay cursor, both end markers and the affine
+   log-space budget for replay and either downstream machine.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 

@@ -759,3 +759,5 @@ import P13.PhysicalCounting.ImplicitLocalObserve
 import P13.PhysicalCounting.ImplicitActiveRecord
 import P13.PhysicalCounting.ImplicitPhysicalGraphQuery
 import P13.PhysicalCounting.ImplicitGraphWriter
+
+import P13.PhysicalCounting.VirtualInputSpec

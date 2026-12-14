@@ -48,6 +48,9 @@ links the complete DFA payload and footer to the blank-start writer on
 the original input. The physical nonacceptance compiler is verified;
 only the virtual-input composition and preimage simulations still
 stand between Proposition 9.2 and its independent standard closure.
+[Checkpoint 256](checkpoints/256-virtual-input-cursor-capacity.md)
+verifies the exact cursor, prefix capacity, and downstream space bound
+for replaying a deterministic output without saving it.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
