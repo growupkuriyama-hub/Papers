@@ -2271,3 +2271,9 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.replay_until_writer
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unary_emit_until
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_unary_field_first
+
+-- Checkpoint 177: the handoff is silent and the two exact outputs concatenate.
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.right_emission
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.linked_emission
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.linked_writer_first
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.linked_writer_bounded_binary

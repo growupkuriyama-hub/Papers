@@ -651,3 +651,4 @@ import P13.PhysicalCounting.FleischerJackSourceInit
 import P13.PhysicalCounting.FleischerJackAddressedFinal
 import P13.PhysicalCounting.FleischerJackAddressedTransition
 import P13.PhysicalUnaryWriter
+import P13.PhysicalWriterLink
