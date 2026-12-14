@@ -118,6 +118,10 @@ joins them into a single blank-start machine with exactly the
 input-dependent width, at a temporary fenced exit. [Checkpoint 137](checkpoints/137-aligned-blank-workspace-and-footer-format.md)
 restores a clean aligned bank from the blank start and specifies
 the validated dimension footer, leaving payload addresses unchanged.
+[Checkpoint 138](checkpoints/138-physical-blank-start-footer-read.md)
+joins the blank workspace to three actual dimension scans. Shape
+validation, remaining register initialization, and the payload
+reader handoff are still separate obligations.
 
 
 ## Build and audit
