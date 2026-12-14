@@ -148,6 +148,9 @@ verifies every prepared round and the final sink test on that input.
 blank start to that verifier on the same input and proves a polynomial
 accepting witness for canonical tables. Arbitrary malformed-input
 rejection and the physical output transducer remain open.
+[Checkpoint 149](checkpoints/149-footer-validation-components.md)
+checks the exact representation predicate, the real blank-start shape
+verdict and the real strict range comparison for a selected cell.
 
 
 ## Build and audit
