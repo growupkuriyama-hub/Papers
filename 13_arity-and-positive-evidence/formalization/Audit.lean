@@ -1866,3 +1866,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_full_count_eq
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_full_counting_round
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_first_return_exact
+
+-- Checkpoint 130: every bounded round return has the same bank contract.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.RoundKeeps.target_write
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.RoundKeeps.count_write
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.RoundKeeps.survey
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_post_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_post_shape
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_return_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_return_complete

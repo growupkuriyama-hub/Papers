@@ -99,8 +99,10 @@ every bounded successful return. [Checkpoint 127](checkpoints/127-physical-round
 adds the actual round dispatcher and verifies its reset and survey call.
 [Checkpoint 129](checkpoints/129-full-prepared-counting-round.md) verifies
 the entire prepared round returning the next layer cardinality, given
-the exact previous one. The outer layer loop, successful-witness time
-accounting and blank initialization remain open.
+the exact previous one. [Checkpoint 130](checkpoints/130-universal-counting-round-return.md)
+recovers the exact count, aligned return and caller frame on every bounded
+return. The outer layer loop, successful-witness time accounting and blank
+initialization remain open.
 
 
 ## Build and audit
