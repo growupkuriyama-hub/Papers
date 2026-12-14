@@ -2319,3 +2319,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_final_reader_bit
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_final_query_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_transition_query_first
+
+-- Checkpoint 185: prepare exact reduction dimensions, width, and guard constants on tape.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_width_square
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_dimensions_plan_safe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_dimensions_plan_values
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_dimensions_plan_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_size_safe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_payload_size_values
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_dimension_bank_first
