@@ -571,3 +571,8 @@ import P13.PhysicalRunningGuardDispatch
 -- Actual physical edge jobs and the running-to-running raw oracle.
 import P13.PhysicalRunningEdgeFromRaw
 import P13.PhysicalDiagnosticKinds
+
+-- Full physical virtual edge and a one-query continuation for counting.
+import P13.PhysicalRawEdgeBinary
+import P13.PhysicalChoiceAdapter
+import P13.IndexedCountingRequests

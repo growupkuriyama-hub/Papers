@@ -1621,3 +1621,31 @@ import P13
 #print axioms P13.Diagnostics.Indexed.TransitionTape.no_edge_when_kind_denies
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.running_guard_debit_le
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_running_raw_edge_first
+
+-- Checkpoint 116: complete prepared virtual edges and one-query factoring.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_running_raw_edge_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.GuardTree.correct_selected
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.CallerEdgeAnswer.rebase
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.field_tests_local
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.begin_guard_on_decoded
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.accept_guard_on_decoded
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_entry_edge_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_finish_edge_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fields_rank_codec
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.decoded_raw_ready
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.kind_entry_fields
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.kind_finish_fields
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.kind_inner_fields
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_raw_edge_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.letter_debit_le_scan
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.ordinal_debit_le
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_edge_debit_le
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.table_dimensions_bound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_numeric_capacity
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_raw_edge_oracle
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.binary_call_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.binary_call_exact_return
+#print axioms P13.Diagnostics.Indexed.scan_code_one_request
+#print axioms P13.Diagnostics.Indexed.counting_code_one_request
+#print axioms P13.Diagnostics.Indexed.layout_one_request
+#print axioms P13.Diagnostics.Indexed.membership_step_only_one

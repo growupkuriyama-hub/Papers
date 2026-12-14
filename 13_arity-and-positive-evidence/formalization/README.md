@@ -64,9 +64,12 @@ tape and a physical guard tree that dispatches the running-to-running
 case to a supplied leaf routine. [Checkpoint 115](checkpoints/115-raw-running-edge-oracle.md)
 joins those pieces into an actual running-to-running edge oracle
 on raw ordinals. It publishes its answer to a caller register and
-returns both heads to their callable positions. Reserved start and
-accept cases have a physical guard route but are not yet joined
-into the raw oracle. Outer physical counting also remains open.
+returns both heads to their callable positions. [Checkpoint 116](checkpoints/116-complete-prepared-edge-oracle.md)
+adds the reserved start and accept cases to one prepared raw edge
+oracle and gives a direct bounded binary-tape proof of the result.
+Each abstract counting-controller step asks at most one such query.
+Initialization and the actual outer physical counting controller
+are still open.
 
 
 ## Build and audit
