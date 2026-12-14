@@ -1930,3 +1930,14 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mark_spends_one
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mark_preserves_column
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mark_one_rows
+
+-- Checkpoint 136: input-dependent bank widening from blank.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fixed_retreat_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.write_current_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.plant_fence_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.scan_from_delimiter
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.grow_iteration_stop
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.grow_round_marked
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.grow_loop_finished
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_fence_bank_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_grow_first

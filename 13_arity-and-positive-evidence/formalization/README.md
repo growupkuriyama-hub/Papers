@@ -113,6 +113,9 @@ verifies Lemma 7.6 on the final positive trimmed grammar and connects the
 blank input length program to a fixed zero-padding block. [Checkpoint 135](checkpoints/135-physical-fence-and-original-row-mark.md)
 verifies the bounded append across a scratch fence and the actual
 mark-one-row scan, which form the two variable-padding subroutines.
+[Checkpoint 136](checkpoints/136-input-dependent-blank-width.md)
+joins them into a single blank-start machine with exactly the
+input-dependent width, at a temporary fenced exit.
 
 
 ## Build and audit
