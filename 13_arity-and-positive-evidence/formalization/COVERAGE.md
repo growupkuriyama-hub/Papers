@@ -80,7 +80,7 @@ reconciliation; their previous checked statements are not retracted. Checkpoints
 | 8.1 | `cor:one`: A one-sided bound | Complete | `one_sided_semantic` needs no right grammar. `oneSidedFull` additionally computes the minimum left thickness from a numbered rule roster, enumerates the bounded cover, and charges the two actual membership charts. `marked_intermediate_bits` preserves the separate polynomial cost-width bound. This gives the stated polynomial runtime at fixed ranks and fan-outs. Stage 5 uses the new verified `stage5_inclusion_correct`, with an unmarked chart and a single source-distance chart; checkpoint 223 verifies the explicit shared-roster debit and bit envelope. |
 | 8.2 | `th:boolean`: Boolean tests under a two-hole promise | Complete | `boolean_decision_exact` verifies the full computable decision for finite good presentations supplied with their finite alphabet/nonterminal lists. Positive bounded blocks and finite normalization rosters are constructed; every joint exponent set is effectively semilinear. Finite synchronized carry machines implement the Boolean existence test, with actual zero-padding acceptance and a separate empty-word bit. `boolean_empty_exact`, `inclusion_decision`, and `equivalence_decision` verify the stated applications. No complexity or general Presburger theorem is claimed. |
 | 9.1 | `lem:path`: Path commutativity | Complete | `transient_iff_path`, `fibreCondition_failure_iff_pair_branch`, and `transient_bounded_regular` give the full criterion and fixed bounded cover for a faithful finite action. |
-| 9.2 | `prop:graph`: Automaton-input criterion | Paper-specific proof checked; standard completeness and composition premises explicit | `transition_test` decides the literal pair-graph condition with an operation bound of `400·card(Q)^2·card(A)` in the transition table operation model. The fixed binary recognizer implements count-by-layer nonreachability with an exact input encoding and logarithmic space on every prefix. Checkpoint 216 verifies the total physical DFA-emptiness-to-typing writer, including all malformed raw sources. `proposition_9_2_core` packages these two paper-specific complexity obligations; `proposition_9_2_relative` derives completeness from the standard premises stated as hypotheses, not Lean axioms. Checkpoint 240 adds a complete physical canonical explicit-graph to DFA writer on a blank binary tape. The independent standard completeness and general composition premises are not yet proved. See Remaining work below. |
+| 9.2 | `prop:graph`: Automaton-input criterion | Complete on the fixed binary work-tape model | `transition_test` decides the literal pair-graph condition with the explicit bound `400·card(Q)^2·card(A)` in the transition-table operation model. The real raw binary recognizer has logarithmic space on every prefix. The DFA-to-typing writer is total, including malformed encodings; the independent nonacceptance-to-DFA writer reads the original input. The full theorem `P13.Diagnostics.ReachabilityDFA.proposition_9_2` proves NL-completeness without a premise for DFA hardness, deterministic reduction composition, recognition under preimages, or NL=coNL. Checkpoint 262 supplies all derived links. |
 | 9.3 | `prop:certificates`: Short certificates from a table | Complete | `multiplication_table_test` gives the finite polynomial table procedure, and `table_failure_short` gives the exact two-word length bound. |
 | 9.4 | `cor:intrinsic`: A test of regular languages | Complete | `recognizing_morphism_invariant`, `separate_tests` and `restrictedDecision_correct` cover invariance, separate tests and decidability for supplied finite acceptance columns. |
 | A.1 | `lem:sh-rare`: Deleting one type | Complete | `filtered_cfg_exact` constructs a finite ordinary CFG preserving exactly the undeleted words, including epsilon. `filtered_cfg_substitutable` preserves the promise; `rec_must_see` and `both_characteristic_must_see` check the two characteristic-sample hypotheses. No nonempty deletion assumption is used for samples. |
@@ -136,57 +136,17 @@ smoke files (baseline run plus current additions and affected rechecks),
 This is a build/regression result, not an unconditional proof of the
 remaining standard complexity premises.
 
-## Remaining work
+## Closure and historical boundaries
 
-1. For Proposition 9.2, the fixed binary diagnostic and the entire
-   physical write-only reduction are verified from blank tape for
-   arbitrary raw inputs. Checkpoint 216 includes malformed syntax and
-   numeric fields, exact literal target polarity, all-branch logarithmic
-   space, and a polynomial output witness. In Stage 5 the hardness
-   proof directly reduces DFA emptiness (not nonemptiness followed by
-   a polarity change); the physical reduction has this polarity.
-   Checkpoint 240 connects the concrete all-bit loop, canonical
-   transition/flag payload, unary footer and blank initialization. The
-   resulting canonical explicit-graph-to-DFA writer runs on binary
-   tape with an all-prefix logarithmic space bound, unique successful
-   output and a polynomial witness. Checkpoints 241–254 replace the
-   literal graph by the exact physical query from the original input
-   and the source machine's packed state and local instructions.
-   Checkpoint 255 connects blank preparation, the guarded physical
-   query, both complete payload loops and the footer, preserving the
-   configuration metadata at every ordinal. The theorem
-   `nonacceptance_to_dfa_emptiness` is a total deterministic standard
-   logspace transduction for the complement of every fixed logspace
-   recognizer, with no encoded intermediate graph. The new closure
-   theorem `proposition_9_2_of_virtual_input` has only two explicit
-   standard-model premises: composition of deterministic
-   transductions and preservation of logspace recognition under
-   their preimages. Membership remains directly verified. Checkpoint 256
-   verifies the one-bit replay cursor, both end markers and the affine
-   log-space budget for replay and either downstream machine.
-   Checkpoint 257 verifies the guarded physical cursor update; the
-   physical writer replay and the two downstream links remain open.
-   Checkpoint 258 verifies the corresponding physical symbol tag.
-   The original tape receives no copy of the virtual output.
-   Checkpoint 259 implements a known instruction in either
-   protected bank, with both work and input boundary failures.
-   Checkpoint 260 connects actual upstream observations, exact ticks,
-   the full reset/replay loop, and the final virtual read. The
-   downstream control and all-prefix space are linked in checkpoint 261.
-   The prepared machine has exact acceptance and exact successful
-   output, for deterministic or nondeterministic downstream input.
-   Blank startup and the final standard-model translation remain.
-2. Keep the historical counterexample to the fixed source's unamended
-   Lemma 6.4 separate from the corrected, verified statement on main.
-
-3. Keep the historical counterexample to Lemma 2.4 with rule-only
-   trim separate from the revised statement checked against PR #703.
-   The revisions to Definition 2.2 and Lemmas 2.4–2.5 were checked in
-   the English and Japanese sources; the formalization did not edit them.
-
-4. Corollary 8.1's Stage-5 shared excess calculation, actual one-sided
-   implementation, chart and preparation debit, and size of every
-   finite weight are verified in checkpoints 222–223. The
-   revised local-period, exchange, diagonal batch and appendix
-   proofs are checked and connected to their downstream uses in
-   checkpoints 224–231; statement-specific details are in the table.
+- The final standard-model proof is [checkpoint 262](checkpoints/262-unconditional-proposition-9-2.md).
+  The earlier conditional theorem names are retained to document the
+  dependency split, not used with any extra assumptions. The true
+  binary postcondition concerns the explicit codec fixed in the
+  formalization. The finite table time claim separately uses its
+  declared transition-table operation model.
+- The rule-only trim counterexample to the earlier Lemma 2.4 and the
+  empty-deletion counterexample to the earlier Lemma 6.4 remain as
+  historical checks. They do not apply to the corrected statements.
+- The shared comparison and finite weight bound for 8.1, and the
+  revised local-period, exchange, diagonal batch and appendix
+  proofs are connected to the downstream results as recorded above.
