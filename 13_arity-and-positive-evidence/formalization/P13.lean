@@ -560,3 +560,7 @@ import P13.PhysicalPairStep
 import P13.MixedRadixFields
 
 import P13.PhysicalAlphabetScan
+
+-- Prepared diagnostic guard dispatch and serial arithmetic calls.
+import P13.PhysicalEdgeGuards
+import P13.PhysicalDivisionSchedule

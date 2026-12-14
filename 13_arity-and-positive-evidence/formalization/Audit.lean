@@ -1555,3 +1555,23 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.try_letter_empty_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.try_letter_valid_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.alphabet_scan_physical_first
+
+-- Checkpoint 113: structural guard jobs and division schedules.
+#print axioms P13.Diagnostics.Indexed.TransitionTape.edge_job_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.edge_job_debit
+#print axioms P13.Diagnostics.Indexed.TransitionTape.ordinal_edge_job_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.test_fields_on_bank
+#print axioms P13.Diagnostics.Indexed.TransitionTape.begin_guard_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.accept_guard_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.ticket_guard_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.read_guard_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.first_guard_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.second_guard_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.guard_first
+#print axioms P13.Diagnostics.Indexed.TransitionTape.guarded_edge_job_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.guarded_ordinal_edge_exact
+#print axioms P13.Diagnostics.Indexed.TransitionTape.physical_field_guard_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.AlignedRun.then
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.AlignedSchedule.replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.division_call_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_division_schedule
