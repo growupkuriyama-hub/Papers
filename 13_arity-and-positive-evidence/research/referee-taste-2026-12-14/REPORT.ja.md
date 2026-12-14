@@ -110,3 +110,29 @@ R1.32 は正規化を「folklore」と呼び、引用で済ませることを求
 ## 5　次の作業の提案
 
 A・B・C・D・E・F は機械的に行え、数学的な危険が小さい。まずこの6項目を一つの枝で行う。そのあと英日の照合（`checks/replay.py`）と47主張の主張文の照合をする。G は Seki の定理3.10 の前提を確かめてから行う。H は著者の判断を待つ。
+
+## 6　実施結果（2026-12-14、著者の指示による）
+
+A〜F を英日両版に反映した。G と H は実施していない。変更前のソースは [archive/referee-taste-bdcbd71](../archive/referee-taste-bdcbd71/) に保存した。計測は [metrics-after.txt](metrics-after.txt)。
+
+| 項目 | 実施内容 |
+|---|---|
+| A | \(\lambda,\varrho\to u_0,v_0\)（補題 Crossing・Exchange）、Exchange (c) の上界 \(E\to\Lambda_1\)、\(\nf_s\) を \(\operatorname{nf}_s\) に（冪の指数 \(\nu\) と分離）、補題 Width の \(m\to\varpi_t\)、第6節の \(h,r\to\xi,R_0\)、第4.1節の \(P\to\Lambda\) |
+| B | 補題 Exchange の結論を \(O_s(N(\Lambda_0+\Lambda_1)^2)\) に。明示的な不等式は証明の最終行に残した |
+| C | 補題 Path（対グラフ）を第9節へ移し、第3.1節には補題3.1（最小イデアル）と階乗冪の一文だけを残した。補題 Idem(c) を付録Bの定理の証明へ移した。補題 Equal の未参照の段落を削除 |
+| D | 補題 Width の証明を因子化木の議論一本に |
+| E | 第6節の文字を \(\mathtt a,\lfloor,\rfloor,\lceil,\rceil\) に揃え、TCS #1 命題6.4(i)・(iv) との関係を明記 |
+| F | 序論の Organization 段落を Proof ideas に一文で統合。第5節冒頭の補題一覧の段落を削除 |
+
+**実施しなかったもの。**
+
+- C-4（例 Crossing components の非文脈自由性を引用にする）：本稿の文献表に適切な文献がなく、Ginsburg–Spanier (1966) の該当定理の番号を確認していないため。
+- 符号化後の長い語 \(w_n\) の \(w_n^*\) への改名：TCS #1 の \(w_n^*\) は符号化前の語にあたり、同じ記号にするとかえって紛らわしいため。
+- 補題 Sites の \(B,U,L_0\) と第5節の \(P\) などの局所的な記号：節の中で閉じており、付録Cも参照するため。
+
+**検証。**
+
+- 英語版38頁、日本語版36頁。未解決参照なし、箱のはみ出しなし。
+- `checks/replay.py`：英日のラベル87件（補題3.1の分で+1）・文献22件・独立行数式59件が一致。保存出力 `replay.txt` を更新した。他の6検査（multi, period, learning, cuts, returns, compression）の出力は保存出力と一致。
+- 主張は47→48件。主張文の変化は補題 Crossing・Boundary（改名のみ）、Exchange（O 記法、明示式は証明に保持）、Idem（(c) を付録Bへ移動）と新設の補題3.1だけで、英日とも同じ。
+- 第1〜7節のソースの語数は 15,242 → 14,787（−455）。

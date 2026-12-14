@@ -10,6 +10,7 @@ if not __debug__:
 
 
 def word_family(n):
+    # Section 6 family W_n; l, b, B, c, C stand for a, ⌊, ⌋, ⌈, ⌉.
     words = {"l"}
     for _ in range(n):
         words = ({"b" + x + y + "B" for x in words for y in words}
