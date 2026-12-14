@@ -2552,3 +2552,10 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.path_has_read
 #print axioms P13.Diagnostics.ReachabilityDFA.accepts_iff_reach
 #print axioms P13.Diagnostics.ReachabilityDFA.canonical_graph_output_exact
+#print axioms P13.Diagnostics.ReachabilityDFA.encode_graph_layout
+#print axioms P13.Diagnostics.ReachabilityDFA.encode_graph_length
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_edge_address
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_record_bit
+#print axioms P13.Diagnostics.ReachabilityDFA.blank_graph_fields_first
+#print axioms P13.Diagnostics.ReachabilityDFA.addressed_graph_bit_first
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_query_first
