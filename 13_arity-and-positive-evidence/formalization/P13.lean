@@ -280,3 +280,9 @@ import P13.NativeRuleReplay
 import P13.NativeTargetOrdinary
 
 import P13.NativeOrdinaryCharacter
+
+import P13.NativeReducedCharacter
+
+import P13.SparseLiteralTags
+
+import P13.SparseBlockGrammar
