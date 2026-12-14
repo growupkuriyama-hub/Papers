@@ -72,6 +72,23 @@ theorem numeric_layer_entry {n m w W : ℕ} (d : Fin n→Fin m→Fin n)
 def fixedProgram := program (countingLayerDriver layerLayout)
 def fixedMachine := compile fixedProgram
 
+theorem fixed_prepared_test_on {n m w ell N : ℕ} (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
+    (hn : 0<n) (hm : 0<m) (hw : 0<w) (hs : n≤2^w) (hwEll : w≤ell+1)
+    (hInput : n*(m*w)<2^ell)
+    (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row size))
+    (hLen : ws.length=diagnosticRegisterWidth ell) (hVals : initialValues n m w ws)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws)
+    (hr : t (origin+1+size*diagnosticRegisterWidth ell)=marker) :
+    let start := encode (mapConfig (pc (0 : Fin 13)) (countingLayerAt layerLayout 0 origin t))
+    (∃ as, Within fixedMachine x (2*(origin+1+size*diagnosticRegisterWidth ell)+1) start as ∧
+      read (unboundedStep fixedMachine x) start as=none) ↔ TableCondition d := by
+  have hW : w<diagnosticRegisterWidth ell := by unfold diagnosticRegisterWidth; omega
+  obtain ⟨hV,hT⟩ := diagnostic_numeric_capacity hn hm hw hInput
+  have geom := layerGeometry hs hw hW hT hV
+  exact compiled_prepared_automaton_test_on layerLayout geom d x hx hn hm origin t ws
+    (numeric_layer_entry d ws hLen hVals) hl hRows hr
+
 theorem fixed_prepared_test {n m w ell : ℕ} (d : Fin n→Fin m→Fin n)
     (hn : 0<n) (hm : 0<m) (hw : 0<w) (hs : n≤2^w) (hwEll : w≤ell+1)
     (hInput : n*(m*w)<2^ell)
@@ -82,11 +99,8 @@ theorem fixed_prepared_test {n m w ell : ℕ} (d : Fin n→Fin m→Fin n)
     let x := raw hs d
     let start := encode (mapConfig (pc (0 : Fin 13)) (countingLayerAt layerLayout 0 origin t))
     (∃ as, Within fixedMachine x (2*(origin+1+size*diagnosticRegisterWidth ell)+1) start as ∧
-      read (unboundedStep fixedMachine x) start as=none) ↔ TableCondition d := by
-  have hW : w<diagnosticRegisterWidth ell := by unfold diagnosticRegisterWidth; omega
-  obtain ⟨hV,hT⟩ := diagnostic_numeric_capacity hn hm hw hInput
-  have geom := layerGeometry hs hw hW hT hV
-  exact compiled_prepared_automaton_test layerLayout geom d hn hm origin t ws
-    (numeric_layer_entry d ws hLen hVals) hl hRows hr
+      read (unboundedStep fixedMachine x) start as=none) ↔ TableCondition d :=
+  fixed_prepared_test_on d (raw hs d) (raw_dense_prefix hs d)
+    hn hm hw hs hwEll hInput origin t ws hLen hVals hl hRows hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns

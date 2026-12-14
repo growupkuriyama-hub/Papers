@@ -45,6 +45,47 @@ structure RoundReturnBank {C : ℕ} (L : CountingRoundLayout C)
   keeps : RoundKeeps L base ws
   exhausted : value (column L.survey.target ws)=0
 
+theorem round_survey_post_sound_on {C n m b w width N : ℕ} (L : CountingRoundLayout C)
+    (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
+    (source target : WalkV n m b) (depth origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (bank : FlaggedScanBank L.survey w width source target depth
+      (layer (adjacencyStep (ordinalEdge d)) source depth).card (vertexWidth n m b) 0 false ws)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
+    (Post : Config (8*L.control+1) N→Prop)
+    (h : RoundPost L x (origin+1+C*width) 5 origin t Post) :
+    let cap := origin+1+C*width
+    ∃ (bit : Bool), ∃ u zs, Rows u (origin+1) zs ∧ zs.length=width ∧ u origin=marker ∧ u cap=marker ∧
+      value (column L.survey.flag zs)=(if bit then 1 else 0) ∧ SurveyKeeps L.survey ws zs ∧
+      RoundPost L x cap 6 origin u Post := by
+  let cap := origin+1+C*width
+  have hNo (as : List (Fin 2)) (h : BeforeExit (L.block 5).source x (L.block 5).exit
+      (blockAt (L.block 5).source origin t) as none) : False := by
+    have hR := h.replay
+    change read (TwoTrack.step (returningFlaggedSurvey L.survey) x)
+      (blockAt (surveyReturnBlock L.survey).source origin t) as=none at hR
+    have hNever (s : Config (12*L.survey.control+1) N) (hs : s≠none) :
+        read (TwoTrack.step (returningFlaggedSurvey L.survey) x) s as≠none := by
+      clear h hR
+      induction as generalizing s with
+      | nil => exact hs
+      | cons a as ih => exact ih _ (returning_never_halts_directly _ x s a hs)
+    exact hNever _ (by intro h; cases h) hR
+  have hBlock (last : Config (8*L.control) N) := pending_block_after_first_exit L.block L.block_fits 0 5 countingRoundBranch x cap
+    (blockAt (L.block 5).source origin t) last hNo
+  have hFlag : (L.block 5).returned AcceptReturn.returnPC=some 1 := by
+    change (if AcceptReturn.exit AcceptReturn.returnPC then some (1 : Fin 2) else none)=some 1
+    simp [AcceptReturn.exit,AcceptReturn.returnPC,rightPC]
+  obtain ⟨last,hn,h,hPost⟩ := h
+  obtain ⟨v,as,a,hE,hB,hC⟩ := (hBlock last).mp h
+  obtain ⟨bit,⟨u,zs,rfl,hN,hData,hL,hR,hVal,hKeep⟩,_⟩ :=
+    round_survey_call_sound_on L geom d x hx source target depth origin t ws bank hl hRows hr v as hE hB
+  change ContinuePending (countingRoundDriver L) x cap last 5 _
+    (resume (countingRoundDriver L) x 5
+      (mapConfig (Fin.castLE (L.block_fits 5)) (alignedAt AcceptReturn.returnPC 0 origin u)) a) at hC
+  rw [round_resume_report L 5 AcceptReturn.returnPC 1 a origin u x hFlag] at hC
+  exact ⟨bit,u,zs,hData,hN,hL,hR,hVal,hKeep,⟨last,hn,hC,hPost⟩⟩
+
 theorem round_survey_post_sound {C n m b w width : ℕ} (L : CountingRoundLayout C)
     (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
     (source target : WalkV n m b) (depth origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
@@ -57,38 +98,13 @@ theorem round_survey_post_sound {C n m b w width : ℕ} (L : CountingRoundLayout
     let cap := origin+1+C*width
     ∃ (bit : Bool), ∃ u zs, Rows u (origin+1) zs ∧ zs.length=width ∧ u origin=marker ∧ u cap=marker ∧
       value (column L.survey.flag zs)=(if bit then 1 else 0) ∧ SurveyKeeps L.survey ws zs ∧
-      RoundPost L x cap 6 origin u Post := by
-  let x := raw geom.survey.scan.base.walk.stateFits d
-  let cap := origin+1+C*width
-  have hNo (as : List (Fin 2)) (h : BeforeExit (L.block 5).source x (L.block 5).exit
-      (blockAt (L.block 5).source origin t) as none) : False := by
-    have hR := h.replay
-    change read (TwoTrack.step (returningFlaggedSurvey L.survey) x)
-      (blockAt (surveyReturnBlock L.survey).source origin t) as=none at hR
-    have hNever (s : Config (12*L.survey.control+1) (n*(m*w))) (hs : s≠none) :
-        read (TwoTrack.step (returningFlaggedSurvey L.survey) x) s as≠none := by
-      clear h hR
-      induction as generalizing s with
-      | nil => exact hs
-      | cons a as ih => exact ih _ (returning_never_halts_directly _ x s a hs)
-    exact hNever _ (by intro h; cases h) hR
-  have hBlock (last : Config (8*L.control) (n*(m*w))) := pending_block_after_first_exit L.block L.block_fits 0 5 countingRoundBranch x cap
-    (blockAt (L.block 5).source origin t) last hNo
-  have hFlag : (L.block 5).returned AcceptReturn.returnPC=some 1 := by
-    change (if AcceptReturn.exit AcceptReturn.returnPC then some (1 : Fin 2) else none)=some 1
-    simp [AcceptReturn.exit,AcceptReturn.returnPC,rightPC]
-  obtain ⟨last,hn,h,hPost⟩ := h
-  obtain ⟨v,as,a,hE,hB,hC⟩ := (hBlock last).mp h
-  obtain ⟨bit,⟨u,zs,rfl,hN,hData,hL,hR,hVal,hKeep⟩,_⟩ :=
-    round_survey_call_sound L geom d source target depth origin t ws bank hl hRows hr v as hE hB
-  change ContinuePending (countingRoundDriver L) x cap last 5 _
-    (resume (countingRoundDriver L) x 5
-      (mapConfig (Fin.castLE (L.block_fits 5)) (alignedAt AcceptReturn.returnPC 0 origin u)) a) at hC
-  rw [round_resume_report L 5 AcceptReturn.returnPC 1 a origin u x hFlag] at hC
-  exact ⟨bit,u,zs,hData,hN,hL,hR,hVal,hKeep,⟨last,hn,hC,hPost⟩⟩
+      RoundPost L x cap 6 origin u Post :=
+  round_survey_post_sound_on L geom d (raw geom.survey.scan.base.walk.stateFits d) (raw_dense_prefix geom.survey.scan.base.walk.stateFits d)
+    source target depth origin t ws bank hl hRows hr Post h
 
-theorem physical_round_post_shape {C n m b w width : ℕ} (L : CountingRoundLayout C)
+theorem physical_round_post_shape_on {C n m b w width N : ℕ} (L : CountingRoundLayout C)
     (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
     (source : WalkV n m b) (depth rem cnt origin : ℕ) (t : ℕ→Symbol) (ws base : List (Row C))
     (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
     (hSource : value (column L.survey.scan.source ws)=source.val)
@@ -98,10 +114,9 @@ theorem physical_round_post_shape {C n m b w width : ℕ} (L : CountingRoundLayo
     (hCap : rem+cnt≤vertexWidth n m b)
     (hFrame : RoundKeeps L base ws)
     (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
-    (P : Config (8*L.control+1) (n*(m*w))→Prop)
-    (h : RoundPost L (raw geom.survey.scan.base.walk.stateFits d) (origin+1+C*width) 0 origin t P) :
+    (P : Config (8*L.control+1) N→Prop)
+    (h : RoundPost L x (origin+1+C*width) 0 origin t P) :
     ∃ u zs, RoundReturnBank L origin width base u zs ∧ P (alignedAt AcceptReturn.returnPC 0 origin u) := by
-  let x := raw geom.survey.scan.base.walk.stateFits d
   let cap := origin+1+C*width
   let z := L.survey.scan.walk.edge.zero
   let Q : Prop := ∃ u zs, RoundReturnBank L origin width base u zs ∧ P (alignedAt AcceptReturn.returnPC 0 origin u)
@@ -179,14 +194,57 @@ theorem physical_round_post_shape {C n m b w width : ℕ} (L : CountingRoundLayo
       · exact hRY
       · exact h60'.mp hR
     obtain ⟨v,vs,bank,hKeepV,hDataV,hLV,hRV,hReset⟩ :=
-      round_reset_pending L geom d source target depth origin u us hLenU hStatU
+      round_reset_pending_on L geom d x source target depth origin u us hLenU hStatU
         (by rw [hKeepU _ hST,hSource]) hSel (by rw [hKeepU _ hDT,hDepth])
         (by rw [hKeepU _ hPT,hPrior]) hLU hDataU hRU
     have h25 := round_post_congr L x cap 2 5 origin u v P hReset
     obtain ⟨bit,r,rs,hDataR,hLenR,hLR,hRR,hFlag,hKeepR,hR⟩ :=
-      round_survey_post_sound L geom d source target depth origin v vs bank hLV hDataV hRV
+      round_survey_post_sound_on L geom d x hx source target depth origin v vs bank hLV hDataV hRV
         P (h25.mp (h12'.mp (h01.mp h)))
     exact hNext bit r rs hDataR hLenR hLR hRR hFlag (hKeepV.trans hKeepR) hR
+
+theorem physical_round_post_shape {C n m b w width : ℕ} (L : CountingRoundLayout C)
+    (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (source : WalkV n m b) (depth rem cnt origin : ℕ) (t : ℕ→Symbol) (ws base : List (Row C))
+    (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
+    (hSource : value (column L.survey.scan.source ws)=source.val)
+    (hDepth : value (column L.survey.scan.depth ws)=depth)
+    (hPrior : value (column L.survey.scan.expected ws)=(layer (adjacencyStep (ordinalEdge d)) source depth).card)
+    (hRem : value (column L.survey.target ws)=rem) (hCount : value (column L.nextCount ws)=cnt)
+    (hCap : rem+cnt≤vertexWidth n m b)
+    (hFrame : RoundKeeps L base ws)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
+    (P : Config (8*L.control+1) (n*(m*w))→Prop)
+    (h : RoundPost L (raw geom.survey.scan.base.walk.stateFits d) (origin+1+C*width) 0 origin t P) :
+    ∃ u zs, RoundReturnBank L origin width base u zs ∧ P (alignedAt AcceptReturn.returnPC 0 origin u) :=
+  physical_round_post_shape_on L geom d (raw geom.survey.scan.base.walk.stateFits d) (raw_dense_prefix geom.survey.scan.base.walk.stateFits d)
+    source depth rem cnt origin t ws base hLen hFixed hSource hDepth hPrior hRem hCount hCap hFrame hl hRows hr P h
+
+theorem physical_round_return_sound_on {C n m b w width N : ℕ} (L : CountingRoundLayout C)
+    (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
+    (source : WalkV n m b) (depth origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
+    (hSource : value (column L.survey.scan.source ws)=source.val)
+    (hDepth : value (column L.survey.scan.depth ws)=depth)
+    (hPrior : value (column L.survey.scan.expected ws)=(layer (adjacencyStep (ordinalEdge d)) source depth).card)
+    (hRem : value (column L.survey.target ws)=vertexWidth n m b) (hCount : value (column L.nextCount ws)=0)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker)
+    (v : Config (8*L.control+1) N) (as : List (Fin 2))
+    (hE : FirstExit (returningCountingRound L) x AcceptReturn.exit
+      (mapConfig leftPC (mapConfig (pc (0 : Fin 8)) (countingRoundAt L 0 origin t))) as v)
+    (hB : BoundedTrace (returningCountingRound L) x (origin+1+C*width)
+      (mapConfig leftPC (mapConfig (pc (0 : Fin 8)) (countingRoundAt L 0 origin t))) as) :
+    ∃ u zs, v=alignedAt AcceptReturn.returnPC 0 origin u ∧ RoundReturnBank L origin width ws u zs ∧
+      value (column L.nextCount zs)=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card := by
+  let cap := origin+1+C*width
+  have h := first_return_postcondition (cap:=cap) (countingRoundDriver L) x 0
+    (countingRoundAt L 0 origin t) (by intro hx; cases hx) (fun r => v=r)
+  obtain ⟨u,zs,hBank,hV⟩ := physical_round_post_shape_on L geom d x hx source depth (vertexWidth n m b) 0 origin t ws ws
+    hLen hFixed hSource hDepth hPrior hRem hCount (by simp) (.refl L ws) hl hRows hr _ (h.mp ⟨v,as,hE,hB,rfl⟩)
+  have he := physical_round_first_return_exact_on L geom d x hx source depth (value (column L.nextCount zs)) origin t ws
+    hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr
+  exact ⟨u,zs,hV,hBank,he.mp ⟨v,as,hE,hB,⟨u,zs,hV,hBank.rowsLength,hBank.payload,rfl⟩⟩⟩
 
 theorem physical_round_return_sound {C n m b w width : ℕ} (L : CountingRoundLayout C)
     (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
@@ -203,16 +261,31 @@ theorem physical_round_return_sound {C n m b w width : ℕ} (L : CountingRoundLa
     (hB : BoundedTrace (returningCountingRound L) (raw geom.survey.scan.base.walk.stateFits d) (origin+1+C*width)
       (mapConfig leftPC (mapConfig (pc (0 : Fin 8)) (countingRoundAt L 0 origin t))) as) :
     ∃ u zs, v=alignedAt AcceptReturn.returnPC 0 origin u ∧ RoundReturnBank L origin width ws u zs ∧
+      value (column L.nextCount zs)=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card :=
+  physical_round_return_sound_on L geom d (raw geom.survey.scan.base.walk.stateFits d) (raw_dense_prefix geom.survey.scan.base.walk.stateFits d)
+    source depth origin t ws hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr v as hE hB
+
+theorem physical_round_return_complete_on {C n m b w width N : ℕ} (L : CountingRoundLayout C)
+    (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
+    (source : WalkV n m b) (depth origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
+    (hSource : value (column L.survey.scan.source ws)=source.val)
+    (hDepth : value (column L.survey.scan.depth ws)=depth)
+    (hPrior : value (column L.survey.scan.expected ws)=(layer (adjacencyStep (ordinalEdge d)) source depth).card)
+    (hRem : value (column L.survey.target ws)=vertexWidth n m b) (hCount : value (column L.nextCount ws)=0)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    let cap := origin+1+C*width
+    let start := mapConfig leftPC (mapConfig (pc (0 : Fin 8)) (countingRoundAt L 0 origin t))
+    ∃ (u : ℕ→Symbol) (zs : List (Row C)) (as : List (Fin 2)),
+      FirstExit (returningCountingRound L) x AcceptReturn.exit start as (alignedAt AcceptReturn.returnPC 0 origin u) ∧
+      BoundedTrace (returningCountingRound L) x cap start as ∧ RoundReturnBank L origin width ws u zs ∧
       value (column L.nextCount zs)=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card := by
-  let x := raw geom.survey.scan.base.walk.stateFits d
-  let cap := origin+1+C*width
-  have h := first_return_postcondition (cap:=cap) (countingRoundDriver L) x 0
-    (countingRoundAt L 0 origin t) (by intro hx; cases hx) (fun r => v=r)
-  obtain ⟨u,zs,hBank,hV⟩ := physical_round_post_shape L geom d source depth (vertexWidth n m b) 0 origin t ws ws
-    hLen hFixed hSource hDepth hPrior hRem hCount (by simp) (.refl L ws) hl hRows hr _ (h.mp ⟨v,as,hE,hB,rfl⟩)
-  have he := physical_round_first_return_exact L geom d source depth (value (column L.nextCount zs)) origin t ws
-    hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr
-  exact ⟨u,zs,hV,hBank,he.mp ⟨v,as,hE,hB,⟨u,zs,hV,hBank.rowsLength,hBank.payload,rfl⟩⟩⟩
+  obtain ⟨v,as,hE,hB,_⟩ := (physical_round_first_return_exact_on L geom d x hx source depth _ origin t ws
+    hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr).mpr rfl
+  obtain ⟨u,zs,rfl,hBank,hV⟩ := physical_round_return_sound_on L geom d x hx source depth origin t ws
+    hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr v as hE hB
+  exact ⟨u,zs,as,hE,hB,hBank,hV⟩
 
 theorem physical_round_return_complete {C n m b w width : ℕ} (L : CountingRoundLayout C)
     (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
@@ -229,11 +302,8 @@ theorem physical_round_return_complete {C n m b w width : ℕ} (L : CountingRoun
     ∃ (u : ℕ→Symbol) (zs : List (Row C)) (as : List (Fin 2)),
       FirstExit (returningCountingRound L) x AcceptReturn.exit start as (alignedAt AcceptReturn.returnPC 0 origin u) ∧
       BoundedTrace (returningCountingRound L) x cap start as ∧ RoundReturnBank L origin width ws u zs ∧
-      value (column L.nextCount zs)=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card := by
-  obtain ⟨v,as,hE,hB,_⟩ := (physical_round_first_return_exact L geom d source depth _ origin t ws
-    hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr).mpr rfl
-  obtain ⟨u,zs,rfl,hBank,hV⟩ := physical_round_return_sound L geom d source depth origin t ws
-    hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr v as hE hB
-  exact ⟨u,zs,as,hE,hB,hBank,hV⟩
+      value (column L.nextCount zs)=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card :=
+  physical_round_return_complete_on L geom d (raw geom.survey.scan.base.walk.stateFits d) (raw_dense_prefix geom.survey.scan.base.walk.stateFits d)
+    source depth origin t ws hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

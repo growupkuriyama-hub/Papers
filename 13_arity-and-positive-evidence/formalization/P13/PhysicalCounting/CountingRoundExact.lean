@@ -37,8 +37,9 @@ theorem round_return_count_iff {C n : ℕ} (L : CountingRoundLayout C)
   · intro h
     exact ⟨t,ws,rfl,hLen,hRows,h.symm⟩
 
-theorem physical_counting_round {C n m b w width : ℕ} (L : CountingRoundLayout C)
+theorem physical_counting_round_on {C n m b w width N : ℕ} (L : CountingRoundLayout C)
     (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
     (source : WalkV n m b) (depth rem cnt result origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
     (hSource : value (column L.survey.scan.source ws)=source.val)
@@ -50,17 +51,15 @@ theorem physical_counting_round {C n m b w width : ℕ} (L : CountingRoundLayout
     let e := ordinalEdge (b:=b) d
     let yes := fun target => @decide (∃ g∈layer (adjacencyStep e) source depth,stutteringEdge e g target=true)
       (Classical.propDecidable _)
-    let x := raw geom.survey.scan.base.walk.stateFits d
     RoundPost L x (origin+1+C*width) 0 origin t (RoundReturnedCount L origin width result) ↔
       result=cnt+(down (ordinalVertex source) rem).countP yes := by
   classical
   let e := ordinalEdge (b:=b) d
   let yes := fun target => @decide (∃ g∈layer (adjacencyStep e) source depth,stutteringEdge e g target=true)
     (Classical.propDecidable _)
-  let x := raw geom.survey.scan.base.walk.stateFits d
   let cap := origin+1+C*width
   let z := L.survey.scan.walk.edge.zero
-  let P : Config (8*L.control+1) (n*(m*w))→Prop := RoundReturnedCount L origin width result
+  let P : Config (8*L.control+1) N→Prop := RoundReturnedCount L origin width result
   change RoundPost L x cap 0 origin t P ↔ result=cnt+(down (ordinalVertex source) rem).countP yes
   have hzPair : (z,0)∈L.survey.scan.walk.constants n m b w := by simp [OracleWalkLayout.constants,z]
   have hST : L.survey.scan.source≠L.survey.target := fun h => geom.survey.targetOutside (by
@@ -81,7 +80,7 @@ theorem physical_counting_round {C n m b w width : ℕ} (L : CountingRoundLayout
     have h := round_zero_return L x origin t ws hz hRem hl hRows (by rwa [hLen]) P
     rw [hLen] at h
     rw [h]
-    have hh := round_return_count_iff (n:=n*(m*w)) L origin width result t ws hLen hRows
+    have hh := round_return_count_iff (n:=N) L origin width result t ws hLen hRows
     simpa only [hCount,down,List.countP_nil,Nat.add_zero] using hh
   | succ rem ih =>
     let target : WalkV n m b := ⟨rem,by omega⟩
@@ -137,7 +136,7 @@ theorem physical_counting_round {C n m b w width : ℕ} (L : CountingRoundLayout
       · exact hLY
       · exact hDataY
       · exact hRY
-    have hSelected := round_selected_target_post_iff L geom d source target depth origin u us hLenU hStatU
+    have hSelected := round_selected_target_post_iff_on L geom d x hx source target depth origin u us hLenU hStatU
       (by rw [hKeepU _ hST,hSource]) hSel (by rw [hKeepU _ hDT,hDepth]) (by rw [hKeepU _ hPT,hPrior])
       hLU hDataU hRU P Q hNext
     dsimp only at hSelected
@@ -154,6 +153,25 @@ theorem physical_counting_round {C n m b w width : ℕ} (L : CountingRoundLayout
       refine ⟨yes target,hy,?_⟩
       unfold Q
       omega
+
+theorem physical_counting_round {C n m b w width : ℕ} (L : CountingRoundLayout C)
+    (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (source : WalkV n m b) (depth rem cnt result origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
+    (hSource : value (column L.survey.scan.source ws)=source.val)
+    (hDepth : value (column L.survey.scan.depth ws)=depth)
+    (hPrior : value (column L.survey.scan.expected ws)=(layer (adjacencyStep (ordinalEdge d)) source depth).card)
+    (hRem : value (column L.survey.target ws)=rem) (hCount : value (column L.nextCount ws)=cnt)
+    (hCap : rem+cnt≤vertexWidth n m b)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    let e := ordinalEdge (b:=b) d
+    let yes := fun target => @decide (∃ g∈layer (adjacencyStep e) source depth,stutteringEdge e g target=true)
+      (Classical.propDecidable _)
+    let x := raw geom.survey.scan.base.walk.stateFits d
+    RoundPost L x (origin+1+C*width) 0 origin t (RoundReturnedCount L origin width result) ↔
+      result=cnt+(down (ordinalVertex source) rem).countP yes :=
+  physical_counting_round_on L geom d (raw geom.survey.scan.base.walk.stateFits d) (raw_dense_prefix geom.survey.scan.base.walk.stateFits d)
+    source depth rem cnt result origin t ws hLen hFixed hSource hDepth hPrior hRem hCount hCap hl hRows hr
 
 theorem round_predecessor_exact {v : ℕ} (e : Fin v→Fin v→Bool) (s q : Fin v) (depth : ℕ) :
     (∃ g∈layer (adjacencyStep e) s depth,stutteringEdge e g q=true) ↔
@@ -178,6 +196,24 @@ theorem round_full_count_eq {v : ℕ} (e : Fin v→Fin v→Bool) (s : Fin v) (de
   simp only [List.mem_toFinset,List.mem_filter,ordinal_mem,true_and,decide_eq_true_eq]
   exact round_predecessor_exact e s q depth
 
+theorem physical_full_counting_round_on {C n m b w width N : ℕ} (L : CountingRoundLayout C)
+    (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
+    (source : WalkV n m b) (depth result origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
+    (hSource : value (column L.survey.scan.source ws)=source.val)
+    (hDepth : value (column L.survey.scan.depth ws)=depth)
+    (hPrior : value (column L.survey.scan.expected ws)=(layer (adjacencyStep (ordinalEdge d)) source depth).card)
+    (hRem : value (column L.survey.target ws)=vertexWidth n m b) (hCount : value (column L.nextCount ws)=0)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    RoundPost L x (origin+1+C*width) 0 origin t
+        (RoundReturnedCount L origin width result) ↔
+      result=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card := by
+  have h := physical_counting_round_on L geom d x hx source depth (vertexWidth n m b) 0 result origin t ws hLen hFixed
+    hSource hDepth hPrior hRem hCount (by simp) hl hRows hr
+  dsimp only at h
+  simpa only [Nat.zero_add,round_full_count_eq] using h
+
 theorem physical_full_counting_round {C n m b w width : ℕ} (L : CountingRoundLayout C)
     (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
     (source : WalkV n m b) (depth result origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
@@ -189,11 +225,31 @@ theorem physical_full_counting_round {C n m b w width : ℕ} (L : CountingRoundL
     (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
     RoundPost L (raw geom.survey.scan.base.walk.stateFits d) (origin+1+C*width) 0 origin t
         (RoundReturnedCount L origin width result) ↔
+      result=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card :=
+  physical_full_counting_round_on L geom d (raw geom.survey.scan.base.walk.stateFits d) (raw_dense_prefix geom.survey.scan.base.walk.stateFits d)
+    source depth result origin t ws hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr
+
+theorem physical_round_first_return_exact_on {C n m b w width N : ℕ} (L : CountingRoundLayout C)
+    (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool) (hx : DensePrefix x w d)
+    (source : WalkV n m b) (depth result origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hLen : ws.length=width) (hFixed : L.survey.scan.walk.fixedBank n m b w ws)
+    (hSource : value (column L.survey.scan.source ws)=source.val)
+    (hDepth : value (column L.survey.scan.depth ws)=depth)
+    (hPrior : value (column L.survey.scan.expected ws)=(layer (adjacencyStep (ordinalEdge d)) source depth).card)
+    (hRem : value (column L.survey.target ws)=vertexWidth n m b) (hCount : value (column L.nextCount ws)=0)
+    (hl : t origin=marker) (hRows : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    let cap := origin+1+C*width
+    let s := mapConfig leftPC (mapConfig (pc (0 : Fin 8)) (countingRoundAt L 0 origin t))
+    (∃ v as, FirstExit (returningCountingRound L) x AcceptReturn.exit s as v ∧
+      BoundedTrace (returningCountingRound L) x cap s as ∧ RoundReturnedCount L origin width result v) ↔
       result=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card := by
-  have h := physical_counting_round L geom d source depth (vertexWidth n m b) 0 result origin t ws hLen hFixed
-    hSource hDepth hPrior hRem hCount (by simp) hl hRows hr
-  dsimp only at h
-  simpa only [Nat.zero_add,round_full_count_eq] using h
+  dsimp only
+  refine (first_return_postcondition (cap:=origin+1+C*width) (countingRoundDriver L)
+    x 0 (countingRoundAt L 0 origin t)
+    (by intro h; cases h) (RoundReturnedCount L origin width result)).trans ?_
+  exact physical_full_counting_round_on L geom d x hx source depth result origin t ws hLen hFixed
+    hSource hDepth hPrior hRem hCount hl hRows hr
 
 theorem physical_round_first_return_exact {C n m b w width : ℕ} (L : CountingRoundLayout C)
     (geom : CountingRoundGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
@@ -209,12 +265,8 @@ theorem physical_round_first_return_exact {C n m b w width : ℕ} (L : CountingR
     let s := mapConfig leftPC (mapConfig (pc (0 : Fin 8)) (countingRoundAt L 0 origin t))
     (∃ v as, FirstExit (returningCountingRound L) x AcceptReturn.exit s as v ∧
       BoundedTrace (returningCountingRound L) x cap s as ∧ RoundReturnedCount L origin width result v) ↔
-      result=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card := by
-  dsimp only
-  refine (first_return_postcondition (cap:=origin+1+C*width) (countingRoundDriver L)
-    (raw geom.survey.scan.base.walk.stateFits d) 0 (countingRoundAt L 0 origin t)
-    (by intro h; cases h) (RoundReturnedCount L origin width result)).trans ?_
-  exact physical_full_counting_round L geom d source depth result origin t ws hLen hFixed
-    hSource hDepth hPrior hRem hCount hl hRows hr
+      result=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card :=
+  physical_round_first_return_exact_on L geom d (raw geom.survey.scan.base.walk.stateFits d) (raw_dense_prefix geom.survey.scan.base.walk.stateFits d)
+    source depth result origin t ws hLen hFixed hSource hDepth hPrior hRem hCount hl hRows hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

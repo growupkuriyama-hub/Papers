@@ -141,8 +141,10 @@ physical countdown tick on that same input.
 whole bounded returning walk on the prefix, including the preserved
 caller columns and the survey-call contract.
 [Checkpoint 146](checkpoints/146-prefix-flagged-survey.md) connects
-both modes of the flagged ordinal survey on that input. The full
-layer loop on footer input and the blank handoff remain open.
+both modes of the flagged ordinal survey on that input.
+[Checkpoint 147](checkpoints/147-prefix-counting-depth-loop.md)
+verifies every prepared round and the final sink test on that input.
+The complete blank handoff and general input validation remain open.
 
 
 ## Build and audit
