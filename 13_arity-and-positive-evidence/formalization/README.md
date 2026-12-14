@@ -51,6 +51,8 @@ stand between Proposition 9.2 and its independent standard closure.
 [Checkpoint 256](checkpoints/256-virtual-input-cursor-capacity.md)
 verifies the exact cursor, prefix capacity, and downstream space bound
 for replaying a deterministic output without saving it.
+[Checkpoint 257](checkpoints/257-physical-virtual-cursor-cell.md)
+implements the protected equality, bit latch and exact update on tape.
 
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
