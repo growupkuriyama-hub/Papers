@@ -1700,3 +1700,15 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_oracle_countdown_walk
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.oracle_walk_charged
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_oracle_countdown_walk_charged
+
+-- Checkpoint 119: callable returns from the exact prepared walk.
+#print axioms P11.Complexity.WorkTape.TwoTrack.AcceptReturn.step_entry
+#print axioms P11.Complexity.WorkTape.TwoTrack.AcceptReturn.from_acceptance
+#print axioms P11.Complexity.WorkTape.TwoTrack.AcceptReturn.to_acceptance
+#print axioms P11.Complexity.WorkTape.TwoTrack.AcceptReturn.at_accepting_boundary
+#print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.Refines.charged_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_complete
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.oracle_walk_pending_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.returning_walk_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_returning_walk
