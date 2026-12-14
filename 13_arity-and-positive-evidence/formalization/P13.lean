@@ -308,3 +308,15 @@ import P13.RestrictedTestDecision
 import P13.ObservationIdempotents
 
 import P13.NativeGrammarCharge
+
+import P13.MCFGAlphabetWeight
+
+import P13.MCFGParikhShadow
+
+import P13.RegularTupleDFAs
+
+import P13.MeteredChartKernel
+
+import P13.MeteredNativeQuery
+
+import P13.BooleanDecoratedRuns
