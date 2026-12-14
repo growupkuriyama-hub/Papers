@@ -62,6 +62,21 @@ def blankShapeExit (extra pad : ℕ) :
       (((2+(shapeCopies.length+1)*Wide.size 128)+(shapeTerms.length+1)*Wide.size 128)+Wide.size 128))→Bool :=
   secondExit shapeExit
 
+abbrev BankNumbers := Fin 128 → ℕ
+
+def bankNumbers (ws : List (Row 128)) : BankNumbers := fun k => value (column k ws)
+
+def shapeNumbers (n m w input scratch : ℕ) : BankNumbers := fun k => match k.val with
+  | 0 => input
+  | 49 => w
+  | 50 => m
+  | 51 => m*w
+  | 53 => n
+  | 72 => scratch
+  | 73 => n*(m*w)
+  | 74 => n*(m*w)+(n+m+w+3)
+  | _ => 0
+
 set_option maxHeartbeats 1100000 in
 theorem blank_shape_first (d : TableFooter) (extra pad : ℕ) (hExtra : 0<extra) (hPad : 2≤pad) :
     let n := (encodeTableFooter d).length
@@ -75,6 +90,9 @@ theorem blank_shape_first (d : TableFooter) (extra pad : ℕ) (hExtra : 0<extra)
       ws.length=width ∧ Rows u 128 ws ∧ u diagnosticOrigin=marker ∧ u cap=marker ∧
       value (column strideCol ws)=d.alphabet*d.bits ∧ value (column payloadLenCol ws)=d.states*(d.alphabet*d.bits) ∧
       value (column initW ws)=d.bits ∧ value (column initM ws)=d.alphabet ∧ value (column initN ws)=d.states ∧
+      (∀ c,c≠productScratch → c≠totalCol → c≠strideCol → c≠payloadLenCol →
+        c≠initN → c≠initM → c≠initW → value (column c ws)=if c.val=0 then n else 0) ∧
+      value (column totalCol ws)=d.states*(d.alphabet*d.bits)+(d.states+d.alphabet+d.bits+3) ∧
       FirstExit (blankShapeCheck extra pad) x (blankShapeExit extra pad) (initial (blankShapeCheck extra pad))
         as (mapConfig rightPC (mapConfig rightPC (Wide.active (Wide.done bad) e diagnosticOrigin u))) ∧
       BoundedTrace (blankShapeCheck extra pad) x cap (initial (blankShapeCheck extra pad)) as := by
@@ -112,7 +130,7 @@ theorem blank_shape_first (d : TableFooter) (extra pad : ℕ) (hExtra : 0<extra)
   have hpM : column initM ws₁=column initM ws := hKeep₁ initM (by decide) (by decide) (by decide)
   have hpN : column initN ws₁=column initN ws := hKeep₁ initN (by decide) (by decide) (by decide)
   have hp0 : column (0 : Fin 128) ws₁=column 0 ws := hKeep₁ 0 (by decide) (by decide) (by decide)
-  obtain ⟨bad,u,out,cs,hFlag,_,hCE,hCB,hOut,hLen₂,hLeft,hRight,hKeep₂⟩ :=
+  obtain ⟨bad,u,out,cs,hFlag,hTotal,hCE,hCB,hOut,hLen₂,hLeft,hRight,hKeep₂⟩ :=
     shape_check_first x e b t₁ ws₁ hL₁ hR₁ (by rwa [hTail]) hZ₁
       (by rwa [hTail,hPay₁,hpN,hpM,hpW,hN,hM,hW])
   rw [hTail] at hCB hRight
@@ -129,11 +147,15 @@ theorem blank_shape_first (d : TableFooter) (extra pad : ℕ) (hExtra : 0<extra)
     shapeExit g x (0 : Fin 1) hP (hEntry.symm ▸ hCE)
   obtain ⟨hAllB,_⟩ := hP.chain_bounded (blankShapeProducts extra pad) shapeCheck (secondExit footerProductsExit)
     g x (0 : Fin 1) hPS (hEntry.symm ▸ hCB)
-  refine ⟨bad,u,out, (as++0::bs)++0::cs,hShape,hLen₂.trans hTail,hOut,hLeft,hRight,?_,?_,?_,?_,?_,hAll,hAllB⟩
+  refine ⟨bad,u,out, (as++0::bs)++0::cs,hShape,hLen₂.trans hTail,hOut,hLeft,hRight,?_,?_,?_,?_,?_,?_,?_,hAll,hAllB⟩
   · rw [hKeep₂ strideCol (by decide),hS]
   · rw [hKeep₂ payloadLenCol (by decide),hPay₁]
   · rw [hKeep₂ initW (by decide),hpW,hW]
   · rw [hKeep₂ initM (by decide),hpM,hM]
   · rw [hKeep₂ initN (by decide),hpN,hN]
+  · intro c hc ht hs hp hn hm hw
+    rw [hKeep₂ c ht,hKeep₁ c hs hp hc,hOther c hw hm hn]
+  · rw [hPay₁,hpN,hpM,hpW,hN,hM,hW] at hTotal
+    exact hTotal
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

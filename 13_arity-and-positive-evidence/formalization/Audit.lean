@@ -1978,3 +1978,19 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.shape_check_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_arithmetic_fits
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_shape_first
+
+-- Checkpoint 140: fully prepared numerical bank on a shaped table input.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.BankPhase.Realizes.thenDo
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.copy_phase
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.increment_phase
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.decrement_phase
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.clean_product_phase
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.BankInstruction.run
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.bank_plan_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_vertex_number
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_start_ordinal
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.diagnostic_sink_ordinal
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepare_bank_safe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepare_bank_values
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.prepared_bank_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_prepared_bank_first
