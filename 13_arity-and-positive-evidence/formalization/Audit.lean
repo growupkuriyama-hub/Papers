@@ -2283,3 +2283,9 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.binary
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unary_writer_call
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_writer_call
+
+-- Checkpoint 179: physically pack each selected output-cell case.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cell_plan_safe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cell_plan_value
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fj_cell_plan_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_fj_pack_cell_first

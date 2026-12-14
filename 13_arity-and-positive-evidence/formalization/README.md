@@ -214,7 +214,9 @@ puts the streamed word and exact first exit on the same physical trace.
 links two first-exit writers with no output at the switch.
 [Checkpoint 178](checkpoints/178-physical-three-field-footer.md)
 streams all three arbitrary footer fields on one prepared bank.
-The full payload-generating loop is still open.
+[Checkpoint 179](checkpoints/179-physical-pack-output-cell.md)
+physically packs each selected output-cell code.
+Runtime dispatch and the full payload-generating loop are still open.
 
 
 ## Build and audit
