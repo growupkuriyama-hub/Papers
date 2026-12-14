@@ -2173,3 +2173,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_accepts_implies_header
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_rejects_bad_cell
+
+-- Checkpoint 163: exact capped acceptance on all raw inputs.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_footer_read_cannot_accept
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_footer_rejects_missing_separators
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.three_physical_zeros_imply_count
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_raw_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_raw_short_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_represented_footer
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validated_fleischer_jack_input
