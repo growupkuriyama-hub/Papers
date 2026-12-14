@@ -121,8 +121,10 @@ the validated dimension footer, leaving payload addresses unchanged.
 [Checkpoint 138](checkpoints/138-physical-blank-start-footer-read.md)
 joins the blank workspace to three actual dimension scans. [Checkpoint 139](checkpoints/139-physical-table-length-arithmetic.md)
 connects actual multiplication and comparison to the blank-start reader,
-checking the payload-length identity. Other validity checks, remaining
-register initialization and the payload reader handoff are still open.
+checking the payload-length identity. [Checkpoint 140](checkpoints/140-blank-prepared-numeric-bank.md)
+sets every numeric register of the prepared verifier from the blank
+start on well-shaped positive tables. The payload reader handoff and
+arbitrary malformed-input checks are still open.
 
 
 ## Build and audit
