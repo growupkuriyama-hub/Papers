@@ -1919,3 +1919,14 @@ import P13
 #print axioms P13.OriginalThickness.Live.occurs_in_positive_sentence
 #print axioms P13.OriginalThickness.Live.trim_short
 #print axioms P13.OriginalThickness.positive_binary_form
+
+-- Checkpoint 135: walk over the scratch fence and consume original row tags.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.padding_preserves_prefix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fenced_pad_aligned
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.scan_original_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mark_one_length
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.first_untagged_none_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.first_untagged_lt
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mark_spends_one
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mark_preserves_column
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.mark_one_rows
