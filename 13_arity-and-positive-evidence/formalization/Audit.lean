@@ -2529,3 +2529,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_when_canonical
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_dfa_writer_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.totalized_dfa_reduction_all_raw
+#print axioms P13.MCFG.Geometry.positive_thickness_mono
+#print axioms P13.MCFG.Geometry.exact_geometry_thickness
+#print axioms P13.MCFG.Geometry.pruned_positive_thickness_iff
+#print axioms P13.MCFG.Geometry.label_trim_iff_has_all_heads
+#print axioms P13.MCFG.Geometry.label_trim_iff_productive
+#print axioms P13.MCFG.Geometry.geometry_after_pruning
+#print axioms P13.MCFG.Geometry.corrected_geometry_short_witnesses

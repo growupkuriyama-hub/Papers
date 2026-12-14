@@ -1,8 +1,8 @@
 # Paper 13 Lean formalization
 
-The target is the [current manuscript at `d87cc0a5`](https://github.com/growupkuriyama-hub/Papers/tree/d87cc0a5/13_arity-and-positive-evidence).
-The latest source clarifies the relationship to TCS #1 without changing
-any numbered claim. The abstract amendment (`2f621d07`) and the size-notation revision
+The target is the [current manuscript at `500d92db`](https://github.com/growupkuriyama-hub/Papers/tree/500d92db/13_arity-and-positive-evidence).
+The geometry lemma and its measures are numbered in the current source.
+The abstract amendment (`2f621d07`) and size-notation revision
 (`777d73eb`) follow the Stage-4 proof target `606e14b5`. See the
 coverage note for the size convention; Proposition 9.2 is unchanged.
 Earlier checkpoints used the provisional source at `eba36a2d`; the
@@ -20,11 +20,11 @@ keep their names. It is not a cross-project import or a linked checkout.
 The fixed-tape NL=coNL supplement is not in this snapshot.
 See [provenance and integrity](snapshots/README.md).
 
-The four evidence equivalences (Theorem 2.3) and the independent-test
-classification (Theorem 2.4) are formalized for the actual counted good
+The four evidence equivalences (Theorem 2.6) and the independent-test
+classification (Theorem 2.7) are formalized for the actual counted good
 MCFG presentations. The unrestricted one-hole word learner and the
 unrestricted two-hole reduced learner have the stated polynomial evidence
-bounds. Theorem 3.5, the full nonadjacency normalization (Lemma 2.2),
+bounds. Theorem 3.5, the full nonadjacency normalization (Lemma 2.5),
 the Boolean decision (Theorem 8.2), and all numbered appendix results
 are checked. The executable native membership query now has a
 polynomial work bound at fixed fan-out and rank with an explicit
@@ -35,7 +35,10 @@ and no infinite text ([checkpoint 151](checkpoints/151-empty-target-convention.m
 The binary target and the total physical reduction on every raw source
 input are verified; see [checkpoint 216](checkpoints/216-totalized-physical-raw-source-reduction.md).
 The cited standard source complexity theorem remains external. Exact
-statement coverage is tracked in [COVERAGE.md](COVERAGE.md).
+statement coverage is tracked in [COVERAGE.md](COVERAGE.md). The
+revised trim convention in PR #703 matches the verified hypotheses of
+Lemma 2.4. [Checkpoint 217](checkpoints/217-exact-geometry-after-pruning.md)
+checks exact rule thickness and preservation under pruning.
 The automaton diagnostic now has explicit indexed membership and
 positive-hardness constructions with logarithmic register bounds. The
 forest cutoff is bridged to the cited height theorem, and nested positional
