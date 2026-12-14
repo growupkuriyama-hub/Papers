@@ -2055,3 +2055,15 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_framed_first_return_exact_count_on
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_framed_on
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_exact_on
+
+-- Checkpoint 147: the round, depth loop and sink test on a literal prefix input.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_call_sound_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_call_complete_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_first_return_exact_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_return_sound_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_round_return_complete_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.layer_advance_reports_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.layer_final_site_iff_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_counting_layer_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prepared_automaton_test_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fixed_prepared_test_on

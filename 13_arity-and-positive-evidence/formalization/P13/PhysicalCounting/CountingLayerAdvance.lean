@@ -68,13 +68,13 @@ private theorem layer_write_distinct {C n m b w width : ℕ} (L : CountingLayerL
   exact ⟨nd.2.1.1,Ne.symm nd.1.1,nd.2.1.2.1,nd.2.1.2.2,Ne.symm nd.1.2.1,
     nd.2.2.1.1,nd.2.2.1.2,nd.1.2.2.1,nd.1.2.2.2,nd.2.2.2⟩
 
-theorem layer_advance_reports {C n m b w width : ℕ} (L : CountingLayerLayout C)
+theorem layer_advance_reports_on {C n m b w width N : ℕ} (L : CountingLayerLayout C)
     (G : CountingLayerGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (x : Fin N→Bool)
     (source sink : WalkV n m b) (depth fuel origin : ℕ) (u : ℕ→Symbol)
     (ws zs : List (Row C)) (bank : LayerBank L w width d source sink depth (fuel+1) ws)
     (post : RoundReturnBank L.round origin width ws u zs)
     (hNext : value (column L.round.nextCount zs)=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card) :
-    let x := raw G.round.survey.scan.base.walk.stateFits d
     let cap := origin+1+C*width
     let K := 4*(C*width)+3
     ∃ u₁ u₂ u₃ u₄ u₅ rows f₁ f₄ f₅,
@@ -84,7 +84,6 @@ theorem layer_advance_reports {C n m b w width : ℕ} (L : CountingLayerLayout C
       Block.Report (L.block 5) x cap origin u₃ f₄ origin u₄ K ∧
       Block.Report (L.block 6) x cap origin u₄ f₅ origin u₅ K ∧
       AlignedBank origin width u₅ rows ∧ LayerBank L w width d source sink (depth+1) fuel rows := by
-  let x := raw G.round.survey.scan.base.walk.stateFits d
   let R := L.round
   let S := R.survey.scan
   let z := S.walk.edge.zero
@@ -139,5 +138,24 @@ theorem layer_advance_reports {C n m b w width : ℕ} (L : CountingLayerLayout C
   · rw [hV₅,e₄ z (avoid z hZKeep).2.2.2.1,e₃ z (avoid z hZKeep).1,hz₂]
   · have := bank.span
     omega
+
+theorem layer_advance_reports {C n m b w width : ℕ} (L : CountingLayerLayout C)
+    (G : CountingLayerGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (source sink : WalkV n m b) (depth fuel origin : ℕ) (u : ℕ→Symbol)
+    (ws zs : List (Row C)) (bank : LayerBank L w width d source sink depth (fuel+1) ws)
+    (post : RoundReturnBank L.round origin width ws u zs)
+    (hNext : value (column L.round.nextCount zs)=(layer (adjacencyStep (ordinalEdge d)) source (depth+1)).card) :
+    let x := raw G.round.survey.scan.base.walk.stateFits d
+    let cap := origin+1+C*width
+    let K := 4*(C*width)+3
+    ∃ u₁ u₂ u₃ u₄ u₅ rows f₁ f₄ f₅,
+      Block.Report (L.block 2) x cap origin u f₁ origin u₁ K ∧
+      Block.Report (L.block 3) x cap origin u₁ 0 origin u₂ K ∧
+      Block.Report (L.block 4) x cap origin u₂ 0 origin u₃ K ∧
+      Block.Report (L.block 5) x cap origin u₃ f₄ origin u₄ K ∧
+      Block.Report (L.block 6) x cap origin u₄ f₅ origin u₅ K ∧
+      AlignedBank origin width u₅ rows ∧ LayerBank L w width d source sink (depth+1) fuel rows :=
+  layer_advance_reports_on L G d (raw G.round.survey.scan.base.walk.stateFits d)
+    source sink depth fuel origin u ws zs bank post hNext
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
