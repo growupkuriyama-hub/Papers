@@ -127,7 +127,7 @@ Numbered examples are tracked separately from theorem counts.
    exact canonical format are checked in checkpoint 232. Its complete
    streaming loop and blank-start writer remain open. Checkpoint 233
    verifies the metered physical stream given a local first-return
-   contract, with the concrete graph continuation still to be connected. The classical
+   contract, with the concrete graph continuation still to be connected. Checkpoint 234 verifies the actual graph ordinal increment and silent two-mode end test as a separate aligned first-return call. The classical
    completeness of DFA emptiness and the cited closure theorem
    \(\mathsf{NL}=\mathsf{coNL}\) are not reproved here.
 2. Keep the historical counterexample to the fixed source's unamended
