@@ -2649,3 +2649,11 @@ import P13
 #print axioms P13.OneHole.diagonal_representative_bound
 #print axioms P13.OneHole.diagonal_degree_eight
 #print axioms P13.OneHole.diagonal_degree_eleven
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_stream_cycle_iterate
+#print axioms P13.Diagnostics.ReachabilityDFA.prepared_graph_stream_contract
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_dfa_digit_two_pieces
+#print axioms P13.Diagnostics.ReachabilityDFA.prepared_graph_payload_contract
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_blank_prepare_first
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_prepared_writer_first
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_blank_writer_first
+#print axioms P13.Diagnostics.ReachabilityDFA.graph_standard_writer_on_canonical
