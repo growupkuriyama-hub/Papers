@@ -2461,3 +2461,9 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_validator_rejects_missing
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_validator_accepts_exact
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_validator_binary_exact
+
+-- Checkpoint 205: unrestricted raw source validation and all-branch resources.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_raw_source_all_branches
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_raw_source_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_raw_source_space_logarithmic
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.standard_raw_source_polynomial_witness
