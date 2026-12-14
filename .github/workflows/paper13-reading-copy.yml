@@ -1,0 +1,31 @@
+name: Build Paper 13 Japanese reading copy
+on:
+  push:
+    branches: ['13/intro-regular-tests-2026-12-15']
+    paths:
+      - '.github/workflows/paper13-reading-copy.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: 13_arity-and-positive-evidence/japanese
+          root_file: main_JP.tex
+          texlive_version: 2026
+          os: debian
+          extra_system_packages: fonts-noto-cjk
+          latexmk_use_xelatex: true
+      - name: Save verified reading copy to this branch only
+        run: |
+          set -euo pipefail
+          p=13_arity-and-positive-evidence/japanese/main_JP.pdf
+          test "$(head -c 4 "$p")" = "%PDF"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$p"
+          git diff --cached --quiet || git commit -m "Build Japanese reading copy [skip ci]"
+          git push origin HEAD:refs/heads/13/intro-regular-tests-2026-12-15
