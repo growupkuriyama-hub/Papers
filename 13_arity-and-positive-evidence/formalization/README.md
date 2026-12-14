@@ -14,14 +14,15 @@ keep their names. It is not a cross-project import or a linked checkout.
 The fixed-tape NL=coNL supplement is not in this snapshot.
 See [provenance and integrity](snapshots/README.md).
 
-The current proof verifies the two-occurrence metered reduction, the
-sharp diagonal CFG bounds of Appendix C, and the original padded
-five-token lower construction through the rank-two literal CFG
-interface. The observation class statistic and its regular
-representatives are covered. The good-MCFG presentation bridge for
-the lower family and remaining theorem statements are tracked
-separately in [COVERAGE.md](COVERAGE.md).
-See [the current independent-test checkpoint](checkpoints/60-independent-classes-and-cfg-boundary.md).
+The four evidence equivalences (Theorem 2.3) and the independent-test
+classification (Theorem 2.4) are formalized for the actual counted good
+MCFG presentations. The unrestricted one-hole word learner and the
+unrestricted two-hole reduced learner have the stated polynomial evidence
+bounds. Theorem 3.5 and the sharp one-hole diagonal bound of Appendix C
+are also checked. The additional fixed-cap runtime, Boolean decision,
+diagnostics, normal-form lemma and remaining appendices are tracked
+explicitly in [COVERAGE.md](COVERAGE.md).
+See [checkpoint 76](checkpoints/76-evidence-equivalences.md).
 
 
 ## Build and audit
