@@ -286,3 +286,7 @@ import P13.NativeReducedCharacter
 import P13.SparseLiteralTags
 
 import P13.SparseBlockGrammar
+
+import P13.SparseCountedBounds
+
+import P13.SparseOldReplay
