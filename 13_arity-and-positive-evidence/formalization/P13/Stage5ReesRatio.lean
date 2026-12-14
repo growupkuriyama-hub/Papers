@@ -154,4 +154,48 @@ theorem ratio_product (hm : Multiplicative v) (hk : 0<k) (i₀ : I) (j₀ : J)
       simp only [rawProduct,windows_short hlen.le,List.map_nil,List.prod_nil,mul_one]
       rw [coordinates_congr R v k hK hpre _ hw,coordinates_congr R v k hK hsuf _ hw]
 
+
+theorem ratio_factor_eq_action (hm : Multiplicative v) (hk : 0<k) (i₀ : I)
+    (F : List A) :
+    ratioFactor R v k hK F = factor R v k hK i₀ F := by
+  unfold ratioFactor factor
+  by_cases h : k+1≤F.length
+  · rw [dif_pos h,dif_pos h]
+    let u := F.take k
+    let t := F.drop k
+    have hu : k≤u.length := length_prefix k ((Nat.le_succ _).trans h)
+    have hu' : u≠[] := by intro he; simp [he] at hu; omega
+    have ht' : t≠[] := by
+      intro he
+      have hh : (F.drop k).length=F.length-k := List.length_drop
+      change t.length=F.length-k at hh
+      simp only [he,List.length_nil] at hh
+      omega
+    let p := coordinates R v k hK u hu
+    have hp : R.val p = v u := R.val_coord ..
+    have he : F=u++t := (List.take_append_drop ..).symm
+    have hv : v F=v u*v t := by rw [he,hm hu' ht']
+    have hsub : (⟨v F,hK F ((Nat.le_succ _).trans h)⟩ : {x : S // x∈K.carrier}) =
+        ⟨R.val p*v t,K.mul_mem_right (R.pack p).property⟩ := Subtype.ext (hv.trans (congrArg (·*v t) hp.symm))
+    have hP : coordinates R v k hK F ((Nat.le_succ _).trans h) =
+        (p.1,p.2.1*(R.rightAction i₀ p.2.2 (v t)).1,(R.rightAction i₀ p.2.2 (v t)).2) :=
+      (congrArg R.pack.symm hsub).trans (unpack_right R i₀ p (v t))
+    rw [hP]
+    change p.2.1⁻¹*(p.2.1*(R.rightAction i₀ p.2.2 (v t)).1)=_
+    rw [←mul_assoc,inv_mul_cancel,one_mul]
+  · rw [dif_neg h,dif_neg h]
+
+/-- The literal ratio proof supplies the same coordinate formula
+already consumed by the sliding-typing construction. -/
+theorem ratio_action_product (hm : Multiplicative v) (hk : 0<k) (i₀ : I) (j₀ : J)
+    (w : List A) (hw : k≤w.length) :
+    coordinates R v k hK w hw =
+      ((coordinates R v k hK (w.take k) (length_prefix k hw)).1,
+       (coordinates R v k hK (w.take k) (length_prefix k hw)).2.1 *
+         rawProduct k (factor R v k hK i₀) w,
+       (coordinates R v k hK (suffix k w) (length_last k hw)).2.2) := by
+  rw [←show ratioFactor R v k hK = factor R v k hK i₀ from
+    funext (ratio_factor_eq_action R v k hK hm hk i₀)]
+  exact ratio_product R v k hK hm hk i₀ j₀ w hw
+
 end P13.AppendixRees.Stage5

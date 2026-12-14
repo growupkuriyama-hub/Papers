@@ -1,4 +1,5 @@
 import P13.AppendixHeavyPaths
+import P13.Stage5HeavyGroup
 import Mathlib.Data.Fintype.Prod
 
 /-! Lemma A.4: exact additive accounting over the heavy-leaf paths.
@@ -107,7 +108,7 @@ theorem optimal_short [Fintype N] [Fintype S] [DecidableEq S] (s : PosWord A →
   obtain ⟨xs,hV,hOld,hCount⟩ := leaves_certificate s hShort f
   have hc : (heavyPaths s τ f).length≤constant S e := by
     rw [←hCount]
-    apply marked_antichain_bound G s hAll he heK hV
+    apply P13.AppendixHeavy.Stage5.marked_antichain_group G s hAll he heK hV
     rw [hOld]
     intro w hW heq
     obtain ⟨g,rfl⟩ := exists_of_parse hW
