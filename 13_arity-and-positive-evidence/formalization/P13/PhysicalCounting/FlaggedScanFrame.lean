@@ -1,4 +1,4 @@
-import P13.PhysicalCounting.FlaggedSurveyExact
+import P13.PhysicalCounting.FlaggedSurveyBank
 
 /-! Read-only register footprint for embedding a completed survey
 in a counting round. These columns exclude the three writeable

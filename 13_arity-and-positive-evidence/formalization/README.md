@@ -93,8 +93,10 @@ to the continuing scan. [Checkpoint 123](checkpoints/123-flagged-return-bank.md)
 keeps the actual final tape in the continuation and verifies the final
 nondestructive count check and return. [Checkpoint 124](checkpoints/124-complete-flagged-scan.md)
 verifies the whole prepared flagged scan, with an exact physical return
-bit from a certified prior layer count. The outer counting rounds,
-successful-witness time accounting and blank initialization remain open.
+bit from a certified prior layer count. [Checkpoint 126](checkpoints/126-universal-outer-survey-frame.md)
+also verifies the outer register frame and valid bit encoding for
+every bounded successful return. The outer rounds, successful-witness
+time accounting and blank initialization remain open.
 
 
 ## Build and audit

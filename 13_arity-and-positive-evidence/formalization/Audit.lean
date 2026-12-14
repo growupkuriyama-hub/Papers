@@ -1820,3 +1820,17 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.CommandLoop.MeteredPending.compiled_return
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.metered_report_next
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.metered_report_final
+
+-- Checkpoint 126: universal outer frame of the flagged return.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_count_decrement_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_count_increment_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_seed_post_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_walk_post_iff_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.at_return_framed_bit_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_framed_base
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.full_flagged_framed_scan_post
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_framed_first_return_exact_count
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_walk_post_sound_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_scan_post_frame_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_framed
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_exact
