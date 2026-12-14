@@ -224,7 +224,9 @@ decodes the row, label and bit of each payload address on tape.
 reads the source-state and source-letter/layer fields by tape operations.
 [Checkpoint 183](checkpoints/183-physical-source-job-routing.md)
 routes the exact source job on the bank and preserves the whole tape at the guard.
-Linking the selected source reads and the payload-generating loop remains open.
+[Checkpoint 184](checkpoints/184-physical-reentrant-source-reads.md)
+turns both source DFA reads into re-entrant aligned calls.
+Linking the guarded cell writer and the payload-generating loop remains open.
 
 
 ## Build and audit
