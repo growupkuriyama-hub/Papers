@@ -9,9 +9,11 @@ The shared executable comparison and its metering are checked in
 [checkpoint 223](checkpoints/223-stage5-shared-excesses-and-budget.md).
 The revised exchange, ordered batch, nested-window, and appendix proofs
 are connected to the downstream evidence results in checkpoints 228–231.
-[Checkpoint 232](checkpoints/232-prepared-graph-dfa-bit.md) checks the
-prepared physical graph-to-DFA output bit; it is not yet a full first-stage
-writer or a reproof of the cited complexity theorems.
+[Checkpoint 240](checkpoints/240-physical-graph-dfa-writer.md)
+checks the actual canonical graph-to-DFA writer from a blank binary
+tape, extending the prepared output bit of checkpoint 232. The
+implicit configuration-graph input and general logspace composition
+are not certified by that result.
 
 [Checkpoint 235](checkpoints/235-paper-specific-proposition-9-2.md) connects the
 actual logarithmic-space verifier and total DFA-emptiness reduction to the

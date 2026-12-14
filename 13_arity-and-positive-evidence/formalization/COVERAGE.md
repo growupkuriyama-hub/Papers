@@ -1,7 +1,7 @@
 # Coverage of the current Paper 13 manuscript
 
-Current manuscript: [`ed4ea097`](https://github.com/growupkuriyama-hub/Papers/tree/ed4ea097/13_arity-and-positive-evidence);
-bilingual PDFs refreshed at `e71f91d5`. Proof baseline: Stage 5
+Current manuscript: [`f40b35a7`](https://github.com/growupkuriyama-hub/Papers/tree/f40b35a7/13_arity-and-positive-evidence),
+with only introductory and reference edits since `ed4ea097`. Proof baseline: Stage 5
 [`b0f324b9`](https://github.com/growupkuriyama-hub/Papers/tree/b0f324b9/13_arity-and-positive-evidence)
 (PR #707). The degree and period changes in PR #723 preserve the audited
 statements; checkpoint 237 verifies the newly printed consecutive-batch
@@ -80,7 +80,7 @@ reconciliation; their previous checked statements are not retracted. Checkpoints
 | 8.1 | `cor:one`: A one-sided bound | Complete | `one_sided_semantic` needs no right grammar. `oneSidedFull` additionally computes the minimum left thickness from a numbered rule roster, enumerates the bounded cover, and charges the two actual membership charts. `marked_intermediate_bits` preserves the separate polynomial cost-width bound. This gives the stated polynomial runtime at fixed ranks and fan-outs. Stage 5 uses the new verified `stage5_inclusion_correct`, with an unmarked chart and a single source-distance chart; checkpoint 223 verifies the explicit shared-roster debit and bit envelope. |
 | 8.2 | `th:boolean`: Boolean tests under a two-hole promise | Complete | `boolean_decision_exact` verifies the full computable decision for finite good presentations supplied with their finite alphabet/nonterminal lists. Positive bounded blocks and finite normalization rosters are constructed; every joint exponent set is effectively semilinear. Finite synchronized carry machines implement the Boolean existence test, with actual zero-padding acceptance and a separate empty-word bit. `boolean_empty_exact`, `inclusion_decision`, and `equivalence_decision` verify the stated applications. No complexity or general Presburger theorem is claimed. |
 | 9.1 | `lem:path`: Path commutativity | Complete | `transient_iff_path`, `fibreCondition_failure_iff_pair_branch`, and `transient_bounded_regular` give the full criterion and fixed bounded cover for a faithful finite action. |
-| 9.2 | `prop:graph`: Automaton-input criterion | Paper-specific proof checked; standard completeness and composition premises explicit | `transition_test` decides the literal pair-graph condition with an operation bound of `400·card(Q)^2·card(A)` in the transition table operation model. The fixed binary recognizer implements count-by-layer nonreachability with an exact input encoding and logarithmic space on every prefix. Checkpoint 216 verifies the total physical DFA-emptiness-to-typing writer, including all malformed raw sources. `proposition_9_2_core` packages these two paper-specific complexity obligations; `proposition_9_2_relative` derives completeness from the standard premises stated as hypotheses, not Lean axioms. The optional independent reproof of those premises is not yet complete. See Remaining work below. |
+| 9.2 | `prop:graph`: Automaton-input criterion | Paper-specific proof checked; standard completeness and composition premises explicit | `transition_test` decides the literal pair-graph condition with an operation bound of `400·card(Q)^2·card(A)` in the transition table operation model. The fixed binary recognizer implements count-by-layer nonreachability with an exact input encoding and logarithmic space on every prefix. Checkpoint 216 verifies the total physical DFA-emptiness-to-typing writer, including all malformed raw sources. `proposition_9_2_core` packages these two paper-specific complexity obligations; `proposition_9_2_relative` derives completeness from the standard premises stated as hypotheses, not Lean axioms. Checkpoint 240 adds a complete physical canonical explicit-graph to DFA writer on a blank binary tape. The independent standard completeness and general composition premises are not yet proved. See Remaining work below. |
 | 9.3 | `prop:certificates`: Short certificates from a table | Complete | `multiplication_table_test` gives the finite polynomial table procedure, and `table_failure_short` gives the exact two-word length bound. |
 | 9.4 | `cor:intrinsic`: A test of regular languages | Complete | `recognizing_morphism_invariant`, `separate_tests` and `restrictedDecision_correct` cover invariance, separate tests and decidability for supplied finite acceptance columns. |
 | A.1 | `lem:sh-rare`: Deleting one type | Complete | `filtered_cfg_exact` constructs a finite ordinary CFG preserving exactly the undeleted words, including epsilon. `filtered_cfg_substitutable` preserves the promise; `rec_must_see` and `both_characteristic_must_see` check the two characteristic-sample hypotheses. No nonempty deletion assumption is used for samples. |
@@ -136,15 +136,13 @@ Numbered examples are tracked separately from theorem counts.
    space, and a polynomial output witness. In Stage 5 the hardness
    proof directly reduces DFA emptiness (not nonemptiness followed by
    a polarity change); the physical reduction has this polarity.
-   The first-stage graph-to-DFA prepared physical output bit and
-   exact canonical format are checked in checkpoint 232. Its complete
-   streaming loop and blank-start writer remain open. Checkpoint 233
-   verifies the metered physical stream given a local first-return
-   contract. Checkpoint 236 verifies one concrete graph cycle from bit emission
-   through increment and its two-mode exit, as well as abstract iteration with
-   or without a numerical meter. The concrete all-bit loop is still open. The classical
-   completeness of DFA emptiness and closure under logspace reduction
-   composition remain explicit premises in checkpoint 235. Membership is
+   Checkpoint 240 connects the concrete all-bit loop, canonical
+   transition/flag payload, unary footer and blank initialization. The
+   resulting canonical explicit-graph-to-DFA writer runs on binary
+   tape with an all-prefix logarithmic space bound, unique successful
+   output and a polynomial witness. Compiling implicit configuration
+   graph input and proving standard completeness and logspace
+   composition independently remain open. Membership is
    verified directly and does not need a complement-closure premise.
    The actual fixed recognizer and transducer, together with a reusable
    global bound for exact deterministic output, are checked in that checkpoint.
