@@ -2120,3 +2120,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.three_footer_return_requires_three_zeros
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.three_footer_returns_iff_three_zeros
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_footer_returns_iff_three_zeros
+
+-- Checkpoint 154: the shape bit really gates a physical continuation.
+#print axioms P11.Complexity.WorkTape.TwoTrack.compiled_guarded_call_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_blank_shape_guarded
