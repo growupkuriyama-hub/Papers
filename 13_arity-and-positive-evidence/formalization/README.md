@@ -166,8 +166,10 @@ checks the physical shape guard at the continuation boundary.
 places that guard in front of the actual counting program.
 [Checkpoint 156](checkpoints/156-physical-positive-dimensions.md)
 checks the real three-column positivity test on an aligned bank.
-Integrating that gate, dimension width and the whole-payload range
-check remains.
+[Checkpoint 157](checkpoints/157-positive-shape-gated-full-diagnostic.md)
+puts those three checks in the actual diagnostic, preserving its
+correctness on represented tables. Width and whole-payload range
+validation remain.
 
 
 ## Build and audit
