@@ -2218,3 +2218,10 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_final_cell
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_final_physical_read
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_transition_physical_read
+
+-- Checkpoint 169: audit the new printed meaning of trim.
+#print axioms P13.MCFG.PrintedTrimGap.rule_trim_does_not_imply_productive
+#print axioms P13.MCFG.PrintedTrimGap.no_short_plan
+#print axioms P13.MCFG.PrintedTrimGap.label_trim_productive
+#print axioms P13.MCFG.PrintedTrimGap.label_and_rule_trim_bound
+#print axioms P13.MCFG.PrintedTrimGap.label_trim_parameter_le_thickness
