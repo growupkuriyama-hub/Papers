@@ -1834,3 +1834,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_scan_post_frame_sound
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_framed
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_exact
+
+-- Checkpoint 127: concrete round control and its framed exact survey call.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_return_block_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_return_block_start
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.CountingRoundLayout.block_fits
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_call_sound
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_call_complete
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_reset_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_reset_reports
