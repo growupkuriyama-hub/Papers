@@ -2500,3 +2500,7 @@ import P13
 -- Checkpoint 212: physical wrong-width and domain failure output from blank.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wrong_width_raw_source_writes_fallback
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.failed_raw_domain_writes_fallback
+
+-- Checkpoint 213: raw source invalid-transition output through the real sweep.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_sweep_prepare_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wrong_cells_raw_source_writes_fallback
