@@ -2740,3 +2740,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.load_constant_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.cursor_symbol_code_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.cursor_symbol_code_correct
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.replay_slots_disjoint
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.next_return_good
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.wide_recorded_next_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.VirtualInput.sim_execute_first

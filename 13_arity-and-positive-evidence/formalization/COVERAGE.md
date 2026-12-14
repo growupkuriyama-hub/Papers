@@ -168,6 +168,8 @@ remaining standard complexity premises.
    physical writer replay and the two downstream links remain open.
    Checkpoint 258 verifies the corresponding physical symbol tag.
    The original tape receives no copy of the virtual output.
+   Checkpoint 259 implements a known instruction in either
+   protected bank, with both work and input boundary failures.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
 
