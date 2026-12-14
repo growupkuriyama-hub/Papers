@@ -2443,3 +2443,8 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.aligned_compare_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_length_decision_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_length_decision_first
+
+-- Checkpoint 202: physical input-domain and transition-range gates.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_domain_then_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_transition_cells_exact
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_source_sweep_continuation

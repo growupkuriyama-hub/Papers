@@ -275,6 +275,9 @@ the actual blank-start source header and preserves its payload position and init
 [Checkpoint 201](checkpoints/201-physical-source-length-verdict.md) physically compares
 the full expected raw length with the input length, for both passing and failing payload shapes.
 
+[Checkpoint 202](checkpoints/202-physical-source-range-checks.md) verifies the source
+domain guard and the physical sweep of the transition prefix, excluding the final flags.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:

@@ -685,3 +685,5 @@ import P13.PhysicalCounting.FleischerJackRawSourceShape
 import P13.PhysicalCounting.FleischerJackSourceTotal
 import P13.PhysicalCounting.FleischerJackSourceLengthCompare
 import P13.PhysicalCounting.FleischerJackBlankShapeDecision
+import P13.PhysicalCounting.FleischerJackRawTransitionSweep
+import P13.PhysicalCounting.FleischerJackSourceDomain
