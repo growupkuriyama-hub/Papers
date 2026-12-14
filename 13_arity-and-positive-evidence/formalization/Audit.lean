@@ -2406,3 +2406,9 @@ import P13
 -- Checkpoint 194: the two quantitative upper clauses share the actual algorithms.
 #print axioms P13.Observation.quantitative_representatives
 #print axioms P13.MainEvidence.quantitative_fixed_rank
+
+-- Checkpoint 195: exact pure validation of the source representation.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_source_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_validator_accepts_dfa
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_validator_decodes_dfa
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_validator_exact_language
