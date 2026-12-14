@@ -504,3 +504,5 @@ import P13.TransitionEdgeReads
 import P13.ForestRepeatedCuts
 
 import P13.ForestSmallWidth
+
+import P13.ForestWidthExact

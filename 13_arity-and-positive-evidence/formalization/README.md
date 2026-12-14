@@ -35,9 +35,9 @@ routine. For explicit transition tables, the physical reader computes
 both address products and preserves the other registers. The outer
 physical controller remains open. See
 [checkpoint 98](checkpoints/98-bounded-table-bit-queries.md) and
-[checkpoint 100](checkpoints/100-independent-width.md), which
-proves the exact stated numerical cutoff without a cited theorem
-for type semigroups of size at least five.
+[checkpoint 101](checkpoints/101-exact-width-cutoff.md), which independently
+verifies the exact stated forest-based numerical cutoff for every
+finite type semigroup.
 
 
 ## Build and audit

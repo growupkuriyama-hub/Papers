@@ -1417,3 +1417,14 @@ import P13
 #print axioms P13.OneHole.safe_width_by_small_power
 #print axioms P13.OneHole.safe_width_for_large_types
 #print axioms P13.OneHole.no_designated_change_single_type
+#print axioms P13.OneHole.ForestGreen.singleton_colour_middle
+#print axioms P13.OneHole.ForestGreen.oneJ_forest_four
+#print axioms P13.OneHole.ForestGreen.finite_forest_allowed_five
+#print axioms P13.OneHole.ForestCut.finite_pair_forest_five
+#print axioms P13.Observation.repeat_bounded_exponent
+#print axioms P13.Observation.cyclic_or_short_corner_power
+#print axioms P13.OneHole.ShorteningTape.chain_with_exponent_cap
+#print axioms P13.OneHole.safe_width_for_compatible_group
+#print axioms P13.OneHole.safe_width_cap
+#print axioms P13.OneHole.small_non_group_cutoff
+#print axioms P13.OneHole.safe_width_printed_cutoff
