@@ -2086,3 +2086,15 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validate_footer_table_iff
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_blank_shape_test
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_cell_range_first
+
+-- Checkpoint 150: local emitted bits, finite register bound, and bounded-work-tape bridge.
+#print axioms P13.Diagnostics.FleischerJack.table_cell_read
+#print axioms P13.Diagnostics.FleischerJack.table_cell_local
+#print axioms P13.Diagnostics.FleischerJack.emit_at_cell
+#print axioms P13.Diagnostics.FleischerJack.emission_register_bits
+#print axioms P13.Diagnostics.FleischerJack.delayed_accepts_iff
+#print axioms P13.Diagnostics.FleischerJack.delayed_table_condition_iff_empty
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fleischer_jack_payload_bit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fleischer_jack_footer_length_le
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.bounded_canonical_table_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.delayed_fleischer_jack_bounded_test
