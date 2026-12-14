@@ -480,3 +480,7 @@ import P13.MeteredCompiledQuery
 import P13.MeteredFixedOperators
 
 import P13.MeteredOneHoleOperator
+
+import P13.MeteredOneSidedComplete
+
+import P13.MeteredPrefixOperators
