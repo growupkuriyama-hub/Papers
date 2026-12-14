@@ -72,7 +72,7 @@ theorem wide_packed_active_first {C q N k : ℕ} (L : Fin 10↪Fin C)
       Rows u (b+1) out ∧ out.length=ws.length ∧ u b=marker ∧ u (b+1+C*ws.length)=marker ∧
       value (column (L 2) out)=word.val ∧ value (column (L 6) out)=J.val ∧
       value (column (L 7) out)=I.val ∧ value (column (L 8) out)=p.val ∧
-      ∀ a,a∉Set.range L→column a out=column a ws := by
+      ∀ a,a≠L 2 → a≠L 6 → a≠L 7 → a≠L 8 → a≠L 9 → column a out=column a ws := by
   let raw := (activeRank p I J word).val-2
   have hge : 2≤(activeRank p I J word).val := by rw [activeRank_value]; omega
   obtain ⟨v,w,hA,hDataA,hLenA,hRaw,hFrameA,hLA,hRA⟩ :=
@@ -109,12 +109,23 @@ theorem wide_packed_active_first {C q N k : ℕ} (L : Fin 10↪Fin C)
   have field (a : Fin 10) (ha : a≠9) : value (column (L a) out)=rankDecoded raw N k a :=
     (hFinal (L a) (fun e => ha (L.injective e))).trans (hFields a ha)
   obtain ⟨hWord,hJ,hI,hP⟩ := rank_decoded_fields p I J word
-  exact ⟨u,out,_,hA.then hB,hData,hLen,hLeft,hRight,
+  refine ⟨u,out,_,hA.then hB,hData,hLen,hLeft,hRight,
     (field 2 (by decide)).trans hWord,(field 6 (by decide)).trans hJ,
     (field 7 (by decide)).trans hI,(field 8 (by decide)).trans hP,
-    fun a ha => (equal_bits_of_equal_value
-      (by simpa only [column,List.length_map] using hLen.trans hLenA.symm)
-      ((hFinal a (fun e => ha ⟨9,e.symm⟩)).trans (hOlder a ha))).trans
-      (hFrameA a (fun e => ha ⟨2,e.symm⟩))⟩
+    ?_⟩
+  intro a h₂ h₆ h₇ h₈ h₉
+  apply equal_bits_of_equal_value
+  · simpa only [column,List.length_map] using hLen
+  · by_cases hr : a∈Set.range L
+    · obtain ⟨j,rfl⟩ := hr
+      have h9 : j≠9 := fun h => h₉ (congrArg L h)
+      have h2 : j≠2 := fun h => h₂ (congrArg L h)
+      have h6 : j≠6 := fun h => h₆ (congrArg L h)
+      have h7 : j≠7 := fun h => h₇ (congrArg L h)
+      have h8 : j≠8 := fun h => h₈ (congrArg L h)
+      rw [field j h9,hInput j h9 h2]
+      have hj : j=0 ∨ j=1 ∨ j=3 ∨ j=4 ∨ j=5 := by omega
+      rcases hj with rfl|rfl|rfl|rfl|rfl <;> rfl
+    · exact ((hFinal a h₉).trans (hOlder a hr)).trans (congrArg value (hFrameA a h₂))
 
 end P13.Diagnostics.Indexed.PhysicalAdapter

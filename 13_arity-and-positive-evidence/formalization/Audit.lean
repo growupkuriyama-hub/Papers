@@ -2716,3 +2716,6 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.observed_bit_choice_first
 #print axioms P13.Diagnostics.ReachabilityDFA.observed_input_choice_first
 #print axioms P13.Diagnostics.ReachabilityDFA.observed_control_choice_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wide_packed_active_first
+#print axioms P13.Diagnostics.ReachabilityDFA.active_unpack_first
+#print axioms P13.Diagnostics.ReachabilityDFA.active_record_compare_first

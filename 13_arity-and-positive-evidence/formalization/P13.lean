@@ -756,3 +756,4 @@ import P13.PhysicalCounting.ImplicitChosenInstruction
 import P13.PhysicalCounting.ImplicitActiveChoices
 import P13.PhysicalCounting.FiniteRoutineSwitch
 import P13.PhysicalCounting.ImplicitLocalObserve
+import P13.PhysicalCounting.ImplicitActiveRecord
