@@ -336,3 +336,25 @@ import P13.MarkedThicknessForward
 import P13.MarkedThicknessExact
 
 import P13.OneSidedComputedThickness
+
+import P13.MCFGErasedPath
+
+import P13.MCFGErasedRule
+
+import P13.MCFGDecoratedGrammar
+
+import P13.BooleanAnnotatedSemantics
+
+import P13.BooleanExecutableCounter
+
+import P13.MCFGFiniteDecoration
+
+import P13.MCFGDecidableSyntax
+
+import P13.MCFGLocalDecision
+
+import P13.MCFGMaterializedProduct
+
+import P13.BooleanExponents
+
+import P13.BooleanExponentCFG
