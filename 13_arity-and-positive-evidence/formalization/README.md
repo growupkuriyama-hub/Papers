@@ -266,6 +266,9 @@ source header loader to the raw parser, even when parsed fields are numerically 
 [Checkpoint 198](checkpoints/198-exact-physical-raw-source-syntax.md) proves the converse: any
 actual four-field return needs four distinct input zeros, so malformed syntax cannot return.
 
+[Checkpoint 199](checkpoints/199-physical-source-payload-arithmetic.md) computes both
+source payload lengths in a bounded physical bank while keeping the start and dimensions.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:

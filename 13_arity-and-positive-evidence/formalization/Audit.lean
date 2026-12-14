@@ -2429,3 +2429,7 @@ import P13
 -- Checkpoint 198: four actual separators are necessary and sufficient.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_return_requires_four_zeros
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_source_returns_iff_parses
+
+-- Checkpoint 199: actual arithmetic of transition prefix and full source payload.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_shape_fits
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.source_shape_bank_first
