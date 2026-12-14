@@ -614,3 +614,4 @@ import P13.PhysicalCounting.DiagnosticMarkInvariant
 import P13.PhysicalCounting.DiagnosticBlankGrow
 import P13.PhysicalCounting.DiagnosticBlankWorkspace
 import P13.PhysicalCounting.DiagnosticTableFooter
+import P13.PhysicalCounting.DiagnosticBlankFooter

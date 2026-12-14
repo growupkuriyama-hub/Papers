@@ -1955,3 +1955,14 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.parse_table_footer_canonical
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.decode_table_footer_iff
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.valid_footer_fits
+
+-- Checkpoint 138: actual fixed-machine reading of the table dimensions.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.actual_left_bit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_increment_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.UnaryInputSpan.prefix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_field_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.unary_span_append
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_spans
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.footer_keeps_bit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.read_footer_fields
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_footer_fields_first
