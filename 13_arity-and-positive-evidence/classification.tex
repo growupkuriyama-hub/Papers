@@ -176,7 +176,7 @@ case \(t=s\) with all tests.
 Characteristic samples, semantic locking sequences, short
 distribution representatives and finite sets forcing inclusion are
 all polynomial in \(|G|,T\) if and only if \(\holes\ge2\) or the words
-acting as one transient idempotent of \(s\) commute. On the hard side a single exponentially
+in each transient idempotent fibre of \(s\) commute. On the hard side a single exponentially
 long sentence is unavoidable for every operator and learner, already
 for CFGs of rank two. On the polynomial side fixed rank gives samples
 of cardinality \(O(|G|)\) and polynomial update time.
@@ -196,9 +196,9 @@ typings it also makes inclusion, equivalence and every Boolean test
 decidable under the promise.
 \item \textbf{The shape of the bound at one hole}
 (Appendices~\ref{app:shape} and~\ref{app:degree}). On the diagonal the
-sample cost has degree 8 in size plus thickness. Local-group typings
-need samples quadratic in size and linear in thickness, a factor
-\(|G|\,T_G/23\) is necessary for every typing, and a two-element
+sample cost has degree 8 in size plus thickness. For local groups the
+upper bound is quadratic in size and linear in thickness. On alphabets with
+at least two letters a factor \(|G|\,T_G/23\) is necessary for every typing, and a two-element
 semilattice typing on the polynomial side needs the square of the
 thickness. For independent tests no degree works across typings.
 \end{enumerate}
@@ -372,44 +372,45 @@ consecutive intervals are separated by at least one position.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) By induction from the root, which occupies the single interval
-of \(w\). Let a node with rule \(A\to\rho(B_1,\ldots,B_k)\) occupy
-intervals \(I_1,\ldots,I_{d_A}\) as stated, \(I_j\) spelling \(\rho_j\)
-with its variables replaced. By~\ref{g:linear} distinct variables
-are spelled at disjoint subintervals, and by~\ref{g:order} the
-components of the \(i\)-th child appear in order. Two consecutive
-components of that child lie either in different \(I_j\), and are then
-separated by the gap between those intervals, or in the same
-\(\rho_j\); there~\ref{g:nonadj} puts a letter or a variable of
-another child between them, and that variable spells a nonempty word.
+(a) Start with the whole word at the root. In the parent
+intervals, each variable occupies its own subinterval by
+\ref{g:linear}, in component order for each child by \ref{g:order}.
+Consecutive components inherit a gap if in different intervals.
+Within one interval \ref{g:nonadj} separates them by a letter or a
+variable of another child, which spells a positive word.
 
-(b) Let \(\pi\) be a rule and \(w\) a shortest word with a successful
-tree using \(\pi\), so \(|w|\le T\). The letters written by \(\pi\) occupy
-distinct positions of \(w\), so there are at most \(T\) of them. The
-head \(A\) of \(\pi\) labels a node of this tree, whose components
-occupy disjoint parts of \(w\); hence \(A\) has a yield of total length
-at most \(T\). Every declared nonterminal heads such a rule by trimness,
-so \(\tau\le T\). For \(T\le|G|(1+\tau)\), let
-\(\pi\) have head \(A\). As \(G\) is trim, there are rules
-\(\pi_1,\ldots,\pi_\ell\), \(\ell\ge0\), such that \(\pi_h\) has head
-\(A_{h-1}\) and a child \(A_h\), where \(A_0=S_0\), \(A_\ell=A\) and
-\(A_0,\ldots,A_\ell\) are pairwise distinct (a simple path in the
-dependency graph). Apply
-\(\pi_1,\ldots,\pi_\ell\) and then \(\pi\), and fill every other child slot
-by a shortest yield. The rules \(\pi_1,\ldots,\pi_\ell,\pi\) are pairwise
-distinct, since their heads are. Each contributes its letters and at
-most \(\tau\) letters per filled child slot, so the word has length at
-most \(\sum(\text{letters}+\tau\cdot\text{child slots})\le|G|(1+\tau)\).
-None of this uses~\ref{g:nonadj}.
+(b) Write \(\mu(A)\) for the shortest total yield length of \(A\).
+For a rule \(\pi\) with head \(A\), \(t_\pi\) letters and children
+\(B_1,\ldots,B_k\), put
+\[
+ m(\pi)=t_\pi+\sum_i\mu(B_i),\qquad
+ \delta(\pi)=m(\pi)-\mu(A)\ge0 .
+\]
+Indeed \(m(\pi)\) is the least length at this rule, attained with
+shortest children. By additivity it is at most the length of
+any sentence using \(\pi\), hence at most \(T\) by trimness.
+This bounds \(t_\pi\) and gives \(\tau\le T\) since every declared
+symbol heads a rule.
 
-(c) Let \(\pi\) be a rule with head \(A\) and \(w\) as in (b). Remove the
-subtree at a node of this tree labelled by \(\pi\). By (a) its yield
-\(\uu u_0\) occupies \(d_A\) ordered intervals with nonempty gaps, so
-replacing them by holes gives a \(d_A\)-context \(E_A\) with
-\(E_A[\uu u_0]=w\) and \(|E_A|_0=|w|-|\uu u_0|\le T\). Replacing the
-removed subtree by any derivation tree of \(\uu u\in L_G(A)\) gives a
-successful tree with yield \(E_A[\uu u]\), because yields are
-computed from the yields of subtrees. For \(A=S_0\) take the root.
+Give each dependency edge from \(A\) to a child of \(\pi\)
+weight \(\delta(\pi)\). The shortest sentence using \(\pi\) has length
+\[
+ \min_{w\in W_\pi}|w|=\mu(S_0)+\operatorname{dist}(S_0,A)+\delta(\pi).
+\]
+In fact the length of a tree is the minimum at its root plus
+the sum of its rule excesses \(\delta\), by cancellation of all
+nonroot minima. A marked use costs at least the displayed amount
+along its path. Conversely take a shortest simple path, apply
+\(\pi\) at its end and use shortest trees elsewhere. The path rules
+and \(\pi\) have distinct heads, so the resulting length is at most
+the sum of their \(m\)'s, at most \(|G|(1+\tau)\). Only additivity
+was needed for these counts.
+
+(c) For each \(A\) take a shortest sentence using a rule headed by
+\(A\). Replace the components of this occurrence by holes.
+Part (a) gives a context of exterior length at most \(T\), and
+grafting at this node admits every yield of \(A\).
+Use the root for \(S_0\).
 \end{proof}
 
 \paragraph{Measures.}
@@ -492,10 +493,13 @@ product of two ideals lies in their intersection. Values outside
 \begin{equation}\tag{\(\mathrm F_t\)}\label{eq:F}
  t(x)=t(y)=e=e^2\notin K_t\quad\Longrightarrow\quad xy=yx .
 \end{equation}
-Two words commute precisely when they are powers of one
-word~\cite{Lothaire1983}. So \eqref{eq:F} says that the words of each
-transient idempotent type are the positive powers of a single primitive
-word that depends on the type. In Section~\ref{sec:intro}
+Two positive words commute exactly when they share a primitive
+root. Indeed rotation by \(|x|\) fixes \(xy\) exactly when the
+primitive root length of \(xy\) divides \(|x|\)
+\cite[Propositions~1.3.1 and 1.3.3, p.~7]{BPR}.
+Thus each transient idempotent fibre in \eqref{eq:F} is contained
+in the positive powers of one primitive word.
+In Section~\ref{sec:intro}
 the unmarked value \(1\) of \(\mathsf U_1\) is a transient idempotent.
 Over \(\{\mathtt a,\#\}\) its fibre is \(\mathtt a^+\) and
 \(\mathrm F_s\) holds. With the unmarked brackets it fails.
@@ -593,7 +597,7 @@ samples of cardinality \(O(|G|)\) and polynomial update time suffice.
 Without a rank cap the cost bounds still hold. On failure every
 successful operator and learner needs the same exponentially long
 word on the hard family, already at rank two.
-\item In Theorem~\ref{th:completion}(ii) one can choose length-preserving
+\item When Theorem~\ref{th:completion}(ii) holds, one can choose length-preserving
 representatives in a fixed bounded regular language in polynomial
 time. If (i) fails, growth in (ii) is exponential, and (iv) fails
 with \(|G|,T=O(n)\) and a unique sentence of length \(\Omega(2^n)\)
@@ -617,11 +621,11 @@ Module M8 involves the grammar only through M6.
 & Statement & Uses & Kind\\
 \midrule
 M1 & Lemma~\ref{lem:onecontext}: one context, one class & definition & --\\
-M2 & Lemmas~\ref{lem:minimal}--\ref{lem:restricted}: transient words, the ideal \(I\) & \cite{Lothaire1983} & finite semigroups\\
+M2 & Lemmas~\ref{lem:minimal}--\ref{lem:restricted}: transient words, the ideal \(I\) & \cite{BPR} & finite semigroups\\
 M3 & Theorem~\ref{th:test}: uniform reduction at two holes & M1 & words\\
 M4 & Lemma~\ref{lem:height}: annotated parses of bounded height & \cite{Seki} & MCFG\\
 M5 & Lemmas~\ref{lem:move}--\ref{lem:equal} and \eqref{bound}: completions at two holes & M1, M3, M4 & counting\\
-M6 & Lemma~\ref{lem:crossing}: crossing exchange & \cite{ORW} & CFG trees only\\
+M6 & Lemma~\ref{lem:crossing}: crossing exchange & cf.\ \cite{ORW} & CFG trees only\\
 M7 & Lemma~\ref{lem:return}: returns at constant image size & -- & transformations only\\
 M8 & Lemmas~\ref{lem:powers}--\ref{lem:exchange}: exchange & M1, M6, M7 & words\\
 M9 & Lemma~\ref{lem:sites}: sites & Lemma~\ref{lem:powers} & CFG trees\\
