@@ -2067,3 +2067,13 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_counting_layer_on
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prepared_automaton_test_on
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fixed_prepared_test_on
+
+-- Checkpoint 148: the complete blank-start machine, on represented tables.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.blank_aligned_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.compiled_blank_footer_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.short_blank_footer_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.table_footer_valid
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.table_footer_dense_prefix
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.short_blank_standard_table_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.canonical_footer_length
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fleischer_jack_blank_test
