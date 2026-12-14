@@ -228,7 +228,9 @@ routes the exact source job on the bank and preserves the whole tape at the guar
 turns both source DFA reads into re-entrant aligned calls.
 [Checkpoint 185](checkpoints/185-physical-output-dimensions.md)
 physically prepares the output dimensions, width and reset guards.
-Linking the guarded cell writer and the payload-generating loop remains open.
+[Checkpoint 186](checkpoints/186-physical-guarded-cell-execution.md)
+selects, queries and packs the exact output cell by physical runs.
+Linking the bit writer and the payload-generating loop remains open.
 
 
 ## Build and audit
