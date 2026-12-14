@@ -180,7 +180,10 @@ checks the physical loop scanning all literal cells in order, with no
 per-cell seek. [Checkpoint 162](checkpoints/162-blank-footer-cell-validation.md)
 connects it to the blank-start verifier: its bounded acceptance is
 exact on every delimited input without any promise on cell values.
-The whole-program missing-separator case is still open.
+[Checkpoint 163](checkpoints/163-exact-raw-diagnostic-language.md)
+proves exact bounded acceptance on every raw input, including missing
+separators, and a polynomial accepting-witness bound. Unrestricted
+standard-machine enforcement and physical emitted output remain.
 
 
 ## Build and audit
