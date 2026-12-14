@@ -2244,3 +2244,9 @@ import P13
 -- Checkpoint 172: one actual prepared addressed bit is emitted.
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_write_work_bit_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.binary_write_work_bit
+
+-- Checkpoint 173: true blank-start parsing of the source DFA fields.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.read_three_fields_at_spans
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_source_spans
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_fields_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_dfa_source_first

@@ -202,6 +202,8 @@ complete encoded output schedule.
 the compiled write-only output channel, including partial packets.
 [Checkpoint 172](checkpoints/172-physical-addressed-bit-output.md)
 executes the actual indexed bit read and writes precisely that bit.
+[Checkpoint 173](checkpoints/173-fleischer-jack-blank-source-header.md)
+reads all four DFA source fields via a true blank-start allocator.
 The full generating loop is still open.
 
 
