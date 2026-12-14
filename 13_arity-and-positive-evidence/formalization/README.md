@@ -72,9 +72,11 @@ Each abstract counting-controller step asks at most one such query.
 connects the oracle to protected counting registers, a selected
 walk move with an exact positive-fuel decrement, and arbitrary
 nondeterministic caller continuation.
-Exact finite-control register selection and local dispatcher
-refinement support are imported inside Paper 13. The actual
-countdown/survey/round loop and blank input initialization remain open.
+[Checkpoint 118](checkpoints/118-exact-physical-countdown.md) verifies
+the entire prepared countdown walk on the compiled binary tape.
+It gives equivalence for arbitrary low-level choices and charges a
+successful witness by three local calls per move and two final tests.
+The survey and round loops and blank initialization remain open.
 
 
 ## Build and audit
