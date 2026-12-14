@@ -2045,3 +2045,13 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_returning_walk_framed_on
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_walk_block_sound_on
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_walk_block_report_on
+
+-- Checkpoint 146: physical flagged survey over the same input as the walk.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_round_probe_report_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_survey_probe_reports_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_pending_hit_transfer_uniform_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_walk_post_iff_framed_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.full_flagged_framed_scan_post_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_framed_first_return_exact_count_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_framed_on
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.flagged_actual_return_exact_on

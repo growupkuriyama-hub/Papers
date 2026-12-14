@@ -139,8 +139,10 @@ joins the blank-start initializer to a physical rewind.
 physical countdown tick on that same input.
 [Checkpoint 145](checkpoints/145-prefix-returning-walk.md) verifies the
 whole bounded returning walk on the prefix, including the preserved
-caller columns and the survey-call contract. The outer survey and
-counting loop on the footer tape are not yet connected.
+caller columns and the survey-call contract.
+[Checkpoint 146](checkpoints/146-prefix-flagged-survey.md) connects
+both modes of the flagged ordinal survey on that input. The full
+layer loop on footer input and the blank handoff remain open.
 
 
 ## Build and audit

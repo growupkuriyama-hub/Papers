@@ -51,13 +51,12 @@ theorem survey_aligned_block_report {n : ℕ} (A : AlignedRoutine) (x : Fin n→
   change (if A.stop pc then some (0 : Fin 2) else none)=some 0
   simp [he]
 
-theorem survey_round_probe_report {C n m b w width : ℕ} (L : OracleWalkLayout C)
-    (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+theorem survey_round_probe_report_on {C n m b w width N : ℕ} (L : OracleWalkLayout C)
+    (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n) (x : Fin N→Bool) (hx : DensePrefix x w d)
     (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (hBank : WalkBank L n m b w width (.finish g g) ws)
     (hCandidate : value (column L.guess ws)=q.val)
     (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
-    let x := raw geom.stateFits d
     let cap := origin+1+C*width
     ∃ u out, AlignedRun (surveyRoundMove L) x 0 (origin+1) cap
         (surveyRoundMoveDebit L n m b w width) t u ∧
@@ -68,7 +67,7 @@ theorem survey_round_probe_report {C n m b w width : ℕ} (L : OracleWalkLayout 
   have hCurrent : value (column L.current ws)=g.val := hBank.current
   have hOne : (L.edge.one,1)∈L.constants n m b w := by simp [OracleWalkLayout.constants]
   obtain ⟨u,out,hMove,hData,hN,hNew,hFrame,hLeft,hRight⟩ :=
-    physical_seeded_walk_move L.edge L.current L.guess g q geom.stateFits d geom.protect geom.entryProtect
+    physical_prefix_seeded_walk_move L.edge L.current L.guess g q geom.stateFits d x hx geom.protect geom.entryProtect
       geom.disjoint geom.prevL geom.prevR geom.fixedEdge origin t ws L.seedOld L.seedNew
       (seed_ready_old geom ws hBank.fixed g hCurrent)
       (seed_ready_new geom ws hBank.fixed q hCandidate) geom.seedProtect geom.currentSafe
@@ -87,7 +86,7 @@ theorem survey_round_probe_report {C n m b w width : ℕ} (L : OracleWalkLayout 
     have hh := geom.distinct
     simp [OracleWalkLayout.mutables,he] at hh
   have hQ := (congrArg value (hFrame L.guess geom.guessSafe hG)).trans hCandidate
-  have hReport := compare_report L.current L.guess (raw geom.stateFits d) origin u out hLeft hData
+  have hReport := compare_report L.current L.guess x origin u out hLeft hData
     (by rwa [hN]) le_rfl
   rw [hNew,hQ,hN,hBank.length] at hReport
   have hFlag : decide ((adjacencyStep (ordinalEdge d) g q).val≠q.val)=
@@ -110,11 +109,28 @@ theorem survey_round_probe_report {C n m b w width : ℕ} (L : OracleWalkLayout 
   exact ⟨u,out,hMove,hReport,hData,hN,hLeft,hRight,
     fun k hk hm => hFrame k hk (fun he => hm (by simp [OracleWalkLayout.mutables,he]))⟩
 
+theorem survey_round_probe_report {C n m b w width : ℕ} (L : OracleWalkLayout C)
+    (geom : OracleWalkGeometry L n m b w width) (d : Fin n→Fin m→Fin n)
+    (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hBank : WalkBank L n m b w width (.finish g g) ws)
+    (hCandidate : value (column L.guess ws)=q.val)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
+    let x := raw geom.stateFits d
+    let cap := origin+1+C*width
+    ∃ u out, AlignedRun (surveyRoundMove L) x 0 (origin+1) cap
+        (surveyRoundMoveDebit L n m b w width) t u ∧
+      Block.Report (compareBlock L.current L.guess) x cap origin u
+        (flagLabel (!(stutteringEdge (ordinalEdge d) g q))) origin u (4*(C*width)+3) ∧
+      Rows u (origin+1) out ∧ out.length=width ∧
+      u origin=marker ∧ u cap=marker ∧ WalkKeeps L ws out :=
+  survey_round_probe_report_on L geom d (raw geom.stateFits d) (raw_dense_prefix geom.stateFits d)
+    g q origin t ws hBank hCandidate hl hw hr
+
 def surveyLoadCandidate {C : ℕ} (L : OracleWalkLayout C) (target : Fin C) : Block 2 2 :=
   arithmeticBlock ⟨.copy,target,L.guess,false⟩
 
-theorem survey_load_candidate {C n m b w width : ℕ} (L : OracleWalkLayout C)
-    (geom : OracleWalkGeometry L n m b w width) (x : Fin (n*(m*w))→Bool)
+theorem survey_load_candidate {C n m b w width N : ℕ} (L : OracleWalkLayout C)
+    (geom : OracleWalkGeometry L n m b w width) (x : Fin N→Bool)
     (target : Fin C) (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (hBank : WalkBank L n m b w width (.finish g g) ws)
     (hTarget : value (column target ws)=q.val)
@@ -150,8 +166,8 @@ theorem survey_load_candidate {C n m b w width : ℕ} (L : OracleWalkLayout C)
   exact ⟨u,out,_,hRep,hB,hQ,hData,hLeft,hRight,fun k _ hk => hKeep k (fun he =>
     hk (by simp [OracleWalkLayout.mutables,he]))⟩
 
-theorem survey_final_match_report {C n m b w width : ℕ} (L : OracleWalkLayout C)
-    (x : Fin (n*(m*w))→Bool) (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+theorem survey_final_match_report {C n m b w width N : ℕ} (L : OracleWalkLayout C)
+    (x : Fin N→Bool) (g q : WalkV n m b) (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
     (hBank : WalkBank L n m b w width (.finish g g) ws)
     (hCandidate : value (column L.guess ws)=q.val)
     (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*width)=marker) :
