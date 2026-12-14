@@ -299,6 +299,9 @@ canonical table writer directly from a prepared header bank without repeating al
 [Checkpoint 209](checkpoints/209-validated-header-to-canonical-call.md) verifies that
 the actual validator calls the canonical writer on its correctly preserved header bank.
 
+[Checkpoint 210](checkpoints/210-prepared-numeric-fallback-writers.md) routes prepared
+width, strict range and transition-sweep failures to the actual fixed negative output.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
