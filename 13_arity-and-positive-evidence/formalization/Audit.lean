@@ -1482,3 +1482,10 @@ import P13
 #print axioms P11.Complexity.WorkTape.TwoTrack.RowStride.compiled_bank_power
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.lengthRows_replay
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_blank_length_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_pack_rank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.widen_first_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.serial_length_first_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.widened_length_first_exit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.fixed_advance_replay
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_length_entry_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_blank_length_entry

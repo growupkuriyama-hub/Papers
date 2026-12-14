@@ -41,8 +41,10 @@ finite type semigroup. [Checkpoint 105](checkpoints/105-prepared-physical-tick.m
 checks one linked successful transition on prepared banks, from the
 work-bit update through the two recorded head moves. [Checkpoint 106](checkpoints/106-checked-tick-and-blank-length-bank.md)
 adds exact source-head boundary exits and a blank-start initializer for
-an ALU-compatible input-length bank. Populating the remaining fields,
-virtual input, and physical inductive counting remain open.
+an ALU-compatible input-length bank. [Checkpoint 107](checkpoints/107-callable-bank-and-rank.md)
+checks the first return at register entry and an exact physical mixed-radix
+repacker. Populating the remaining fields, virtual input, and physical
+inductive counting remain open.
 
 
 ## Build and audit
