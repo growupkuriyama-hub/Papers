@@ -32,7 +32,7 @@ def RunningEdgeLayout.alignedRaw {C : ℕ} (L : RunningEdgeLayout C) : AlignedRo
   ((rawDiagnosticRunning L.left L.two).thenCall (rawDiagnosticRunning L.right L.two)).thenCall
     ((saturatedPredecessor L.zero L.one (L.left (fieldColumn .fuel)) L.prev).thenCall (runningEdgeOracle L))
 
-theorem physical_running_raw_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C)
+theorem physical_running_raw_edge_framed {C n m w b : ℕ} (L : RunningEdgeLayout C)
     (hProtect : L.protect) (u v : RunningFields n m b) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
     (hDisjoint : Disjoint (Set.range L.left) (Set.range L.right))
     (hPrevL : L.prev∉Set.range L.left) (hPrevR : L.prev∉Set.range L.right)
@@ -49,6 +49,8 @@ theorem physical_running_raw_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout
        ((3*(4*(C*ws.length)+3)+2)+1+L.bound u ws.length w)) t z ∧
       ∃ out, Rows z (origin+1) out ∧ out.length=ws.length ∧
         value (column L.output out)=(if enabledIndexed d (some (some u)) (some (some v)) then 1 else 0) ∧
+        (∀ k,k∉Set.range L.left → k∉Set.range L.right → k∉Set.range L.e →
+          k≠L.prev → k≠L.output → column k out=column k ws) ∧
         z origin=marker ∧ z (origin+1+C*ws.length)=marker := by
   have hTwo := hConst L.two (by simp [RunningEdgeLayout.callerConsts])
   obtain ⟨s,middle,hDecode,hRows,hLen,hLeft,hRight,hKeep,hL,hR⟩ :=
@@ -99,8 +101,33 @@ theorem physical_running_raw_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout
   rw [hLen'] at hK hS
   have ht' : AlignedRun (runningEdgeOracle L) (raw h d) 0 (origin+1) (origin+1+C*ws.length)
       (L.bound u ws.length w) next z := ⟨⟨pc,as,hK,hS,hE⟩⟩
-  obtain ⟨out,hRows',hN,hVal,_,hL'',hR''''⟩ := hOut
+  obtain ⟨out,hRows',hN,hVal,hLastFrame,hL'',hR''''⟩ := hOut
   rw [hLen'] at hN hR''''
-  exact ⟨z,hDecode.then (hPred.then ht'),out,hRows',hN,hVal,hL'',hR''''⟩
+  refine ⟨z,hDecode.then (hPred.then ht'),out,hRows',hN,hVal,?_,hL'',hR''''⟩
+  intro k hkL hkR hkE hkP hkO
+  exact (hLastFrame k hkE hkO).trans ((hFrame k hkP).trans (hKeep k hkL hkR))
+
+theorem physical_running_raw_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C)
+    (hProtect : L.protect) (u v : RunningFields n m b) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
+    (hDisjoint : Disjoint (Set.range L.left) (Set.range L.right))
+    (hPrevL : L.prev∉Set.range L.left) (hPrevR : L.prev∉Set.range L.right)
+    (hConst : ∀ k∈L.callerConsts,k∉Set.range L.left ∧ k∉Set.range L.right ∧ k≠L.prev)
+    (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hOld : readyOrdinal L.left u ws) (hNew : readyOrdinal L.right v ws)
+    (hZ : value (column L.zero ws)=0) (hO : value (column L.one ws)=1) (hT : value (column L.two ws)=2)
+    (hF : value (column L.full ws)=b) (hWidth : value (column L.width ws)=w)
+    (hAlphabet : value (column L.alphabet ws)=m) (hStride : value (column L.stride ws)=m*w)
+    (hWpos : 0<w) (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*ws.length)=marker) :
+    ∃ z, AlignedRun L.alignedRaw (raw h d) 0 (origin+1) (origin+1+C*ws.length)
+      ((ordinalFieldDebit u C ws.length+1+ordinalFieldDebit v C ws.length)+1+
+       ((3*(4*(C*ws.length)+3)+2)+1+L.bound u ws.length w)) t z ∧
+      ∃ out, Rows z (origin+1) out ∧ out.length=ws.length ∧
+        value (column L.output out)=(if enabledIndexed d (some (some u)) (some (some v)) then 1 else 0) ∧
+        z origin=marker ∧ z (origin+1+C*ws.length)=marker := by
+  obtain ⟨z,hRun,out,hRows,hLen,hVal,_,hL,hR⟩ :=
+    physical_running_raw_edge_framed L hProtect u v h d hDisjoint hPrevL hPrevR hConst origin t ws
+      hOld hNew hZ hO hT hF hWidth hAlphabet hStride hWpos hFit hCap hl hw hr
+  exact ⟨z,hRun,out,hRows,hLen,hVal,hL,hR⟩
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
