@@ -34,7 +34,10 @@ positive transition image. An original-input symbol can also be read by a concre
 routine. For explicit transition tables, the physical reader computes
 both address products and preserves the other registers. The outer
 physical controller remains open. See
-[checkpoint 98](checkpoints/98-bounded-table-bit-queries.md).
+[checkpoint 98](checkpoints/98-bounded-table-bit-queries.md) and
+[checkpoint 99](checkpoints/99-factorization-forest-structure.md),
+which verifies the group forest and the semigroup forest's underlying
+Green-class and cut-decomposition structure.
 
 
 ## Build and audit
