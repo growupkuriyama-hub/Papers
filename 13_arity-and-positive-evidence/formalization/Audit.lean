@@ -2077,3 +2077,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.short_blank_standard_table_test
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.canonical_footer_length
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.DiagnosticColumns.fleischer_jack_blank_test
+
+-- Checkpoint 149: exact format semantics, physical shape verdict and local range verdict.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.input_block_fits_width
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.input_block_bit
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.numeric_prefix_cell_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_numeric_cell_lookup_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.validate_footer_table_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_blank_shape_test
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_cell_range_first

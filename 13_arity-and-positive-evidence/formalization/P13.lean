@@ -620,3 +620,6 @@ import P13.PhysicalCounting.DiagnosticBlankPrepared
 import P13.PhysicalCounting.DiagnosticPayloadPrefix
 import P13.PhysicalCounting.DiagnosticBlankRewound
 import P13.PhysicalCounting.DiagnosticFleischerJackInput
+import P13.PhysicalCounting.DiagnosticShapeGate
+import P13.PhysicalCounting.DiagnosticFooterValidation
+import P13.PhysicalCounting.DiagnosticCellRange
