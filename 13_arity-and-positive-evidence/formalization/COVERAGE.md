@@ -100,12 +100,14 @@ This comparison does not recertify unrelated later edits.
 
 ## Numbered examples
 
-3.4 (The direction of a test); 3.6 (Two occurrences suffice); 3.7 (Crossing components); 7.4 (A long typed yield with a short representative). Examples are not included in the theorem count.
-Example 3.7 is now checked by checkpoint 193: the native good grammar,
-its exact language, the transient noncommuting fibre, typed substitution
-at every arity and the failure of the CFL pumping conclusion. The
-standard pumping lemma is external; the other examples are not
-included in the numbered theorem count.
+Checkpoint 196 checks examples 3.4 (marker-test direction and one-hole
+growth), 3.6 (the literal two-occurrence transfer) and 7.5 (exact long
+typed yield, short equivalent representative, and every rule witnessed
+in at most \(n+2\) letters). Example 3.7 is checked by checkpoint 193:
+the native good grammar, its exact language, the transient noncommuting
+fibre, typed substitution at every arity and the failure of the CFL
+pumping conclusion. The standard pumping lemma is external. Numbered
+examples are tracked separately from theorem counts.
 
 ## Remaining work
 
@@ -114,7 +116,8 @@ included in the numbered theorem count.
    logarithmic space. Its fixed binary table reduction is exact on
    canonical source DFA inputs with a nonempty alphabet, including
    an accepting initial state. Arbitrary malformed source encodings
-   have not been totalized. The standard source complexity theorem
+   have not been totalized on the physical machine; checkpoint 195 is the
+   exact pure source validation contract. The standard source complexity theorem
    remains an external dependency, as cited in the manuscript.
 2. Keep the historical counterexample to the fixed source's unamended
    Lemma 6.4 separate from the corrected, verified statement on main.
