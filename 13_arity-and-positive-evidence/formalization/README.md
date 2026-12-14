@@ -305,6 +305,9 @@ width, strict range and transition-sweep failures to the actual fixed negative o
 [Checkpoint 211](checkpoints/211-canonical-stream-through-physical-router.md) gives the
 exact canonical and wrong-length output paths of the same real binary shape router.
 
+[Checkpoint 212](checkpoints/212-blank-raw-numeric-fallback-output.md) links the real
+blank-start shape loader to the wrong-width, bad-start and empty-alphabet writers.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:

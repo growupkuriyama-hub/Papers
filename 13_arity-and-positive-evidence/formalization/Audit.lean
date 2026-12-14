@@ -2496,3 +2496,7 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.writer_call_accept_virtual
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.canonical_length_route_writes_target
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.deterministic_binary_output_to_virtual
+
+-- Checkpoint 212: physical wrong-width and domain failure output from blank.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.wrong_width_raw_source_writes_fallback
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.failed_raw_domain_writes_fallback
