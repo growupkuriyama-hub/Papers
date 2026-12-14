@@ -86,8 +86,11 @@ caller-register frame over any successful returning walk, packages
 it as a survey block, and verifies exact survey counter arithmetic.
 [Checkpoint 121](checkpoints/121-physical-count-only-survey.md) proves
 the complete prepared count-only ordinal scan on the actual binary tape.
-It verifies a claimed count, not yet the exact layer size. The hit flag,
-round loops and blank initialization remain open.
+It verifies a claimed count, not yet the exact layer size.
+[Checkpoint 122](checkpoints/122-survey-hit-transfer.md) verifies both
+local hit tests, the conditional flag store, and the exact transfer
+to the continuing scan. Whole-scan flag correctness, the counting
+rounds and blank initialization remain open.
 
 
 ## Build and audit
