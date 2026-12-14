@@ -1843,3 +1843,12 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_call_complete
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_reset_bank
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_reset_reports
+
+-- Checkpoint 128: the selected-target round continuation on the actual bank.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_resume_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_pending_site_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_pending_next_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.counting_round_constant_readonly
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_reset_pending
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_survey_pending_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.round_selected_target_iff
