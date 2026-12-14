@@ -89,8 +89,10 @@ the complete prepared count-only ordinal scan on the actual binary tape.
 It verifies a claimed count, not yet the exact layer size.
 [Checkpoint 122](checkpoints/122-survey-hit-transfer.md) verifies both
 local hit tests, the conditional flag store, and the exact transfer
-to the continuing scan. Whole-scan flag correctness, the counting
-rounds and blank initialization remain open.
+to the continuing scan. [Checkpoint 123](checkpoints/123-flagged-return-bank.md)
+keeps the actual final tape in the continuation and verifies the final
+nondestructive count check and return. Whole-scan flag correctness, the
+counting rounds and blank initialization remain open.
 
 
 ## Build and audit
