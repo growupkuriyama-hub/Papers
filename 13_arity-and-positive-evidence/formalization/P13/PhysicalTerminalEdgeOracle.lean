@@ -97,22 +97,22 @@ def TerminalLeafDebit {C n m b : ℕ} (L : RunningEdgeLayout C) (u : RunningFiel
    (4*(C*rows)+3)+L.entryLayout.plan.length*(4*(C*rows)+3)+1+
      letterCallDebit C rows n m w (fieldValue u .p) (fieldValue u .q) (fieldValue u .a)
 
-theorem physical_entry_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C) (u : RunningFields n m b)
+theorem physical_entry_prefix_edge_first {C inputN n m w b : ℕ} (L : RunningEdgeLayout C) (u : RunningFields n m b)
     (hProtect : ∀ k∈L.entryLayout.sources,k∉Set.range L.e)
     (hConst : ∀ k∈L.callerConsts,k∉Set.range L.right)
-    (h : n≤2^w) (d : Fin n→Fin m→Fin n)
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n) (x : Fin inputN→Bool) (table : DensePrefix x w d)
     (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (hU : readyOrdinal L.right u ws)
     (hZ : value (column L.zero ws)=0) (hO : value (column L.one ws)=1) (hT : value (column L.two ws)=2)
     (hF : value (column L.full ws)=b) (hWidth : value (column L.width ws)=w)
     (hStride : value (column L.stride ws)=m*w)
     (hWpos : 0<w) (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
     (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*ws.length)=marker) :
-    ∃ z, AlignedRun L.entryCall (raw h d) 0 (origin+1) (origin+1+C*ws.length)
+    ∃ z, AlignedRun L.entryCall x 0 (origin+1) (origin+1+C*ws.length)
       (ordinalFieldDebit u C ws.length+1+
         (L.entryGate.length*(4*(C*ws.length)+3)+1+TerminalLeafDebit L u ws.length w)) t z ∧
       CallerEdgeAnswer L origin ws (enabledIndexed d start (some (some u))) z := by
   obtain ⟨s,mid,hRun,hRows,hN,hFields,hKeep,hL,hR⟩ :=
-    field_ordinal_decode L.right L.two u (raw h d) 0 origin t ws hT hU hl hw hr
+    field_ordinal_decode L.right L.two u x 0 origin t ws hT hU hl hw hr
   have copy_const (k : Fin C) (hk : k∈L.callerConsts) : value (column k mid)=value (column k ws) :=
     congrArg value (hKeep k (hConst k hk))
   have hz := (copy_const _ (by simp [RunningEdgeLayout.callerConsts])).trans hZ
@@ -127,7 +127,7 @@ theorem physical_entry_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C) (u
   let read := preparedTableOracle L.entryLayout false
   let reject := L.job .reject
   have hSelected : ∀ y, Rows y (origin+1) mid → (∀ p,p≤origin ∨ origin+C*mid.length<p → y p=s p) →
-      ∃ z, AlignedRun (selectedRoutine read reject (L.entryGate.all (registerTest mid))) (raw h d) 0
+      ∃ z, AlignedRun (selectedRoutine read reject (L.entryGate.all (registerTest mid))) x 0
           (origin+1) (origin+1+C*mid.length) (TerminalLeafDebit L u mid.length w) y z ∧ post z := by
     intro y hY hFrame
     have hYL := (hFrame origin (.inl le_rfl)).trans hL
@@ -147,7 +147,7 @@ theorem physical_entry_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C) (u
           hw',ho,decoded_field_register L.right u mid hFields .q,decoded_field_register L.right u mid hFields .x,
           decoded_field_register L.right u mid hFields .y⟩
       obtain ⟨z,out,hLeaf,hOut,hLen,hVal,hLeafFrame,hZL,hZR⟩ :=
-        prepared_table_oracle L.entryLayout hProtect h d u.2.1.pair.1 u.2.1.pair.2 u.2.2.1.1 u.2.2.1.2
+        prepared_prefix_table_oracle L.entryLayout hProtect h d x table u.2.1.pair.1 u.2.1.pair.2 u.2.2.1.1 u.2.2.1.2
           (.one u.2.1.a) origin y mid hWpos hData (hN.symm ▸ hFit) (hN.symm ▸ hCap) hYL hY hYR
       have hLe : L.entryLayout.plan.length*(4*(C*mid.length)+3)+1+
           letterCallDebit C mid.length n m w u.2.1.pair.1.val u.2.1.pair.2.val u.2.1.a.val≤
@@ -169,7 +169,7 @@ theorem physical_entry_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C) (u
           .letter u.2.1.pair u.2.2.1 u.2.1.a else .fixed false)=false
         rw [hG.symm.trans hNO]
         rfl
-      obtain ⟨z,hLeaf,hPost⟩ := answer_constant_first L (raw h d) false origin y mid hz ho hYL hY hYR
+      obtain ⟨z,hLeaf,hPost⟩ := answer_constant_first L x false origin y mid hz ho hYL hY hYR
       have hLe : 4*(C*mid.length)+3≤TerminalLeafDebit L u mid.length w := by
         unfold TerminalLeafDebit
         omega
@@ -177,10 +177,26 @@ theorem physical_entry_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C) (u
       unfold post
       rw [hResultFalse]
       exact hPost.caller.rebase hN (fun k hk => hKeep k hk.2.1)
-  obtain ⟨z,hTail,hPost⟩ := conditional_guard_call L.zero L.entryGate read reject (raw h d) 0 origin s mid
+  obtain ⟨z,hTail,hPost⟩ := conditional_guard_call L.zero L.entryGate read reject x 0 origin s mid
     post hL hRows hRM hSelected
   rw [hN] at hTail
   exact ⟨z,hRun.then hTail,hPost⟩
+
+theorem physical_entry_edge_first {C n m w b : ℕ} (L : RunningEdgeLayout C) (u : RunningFields n m b)
+    (hProtect : ∀ k∈L.entryLayout.sources,k∉Set.range L.e)
+    (hConst : ∀ k∈L.callerConsts,k∉Set.range L.right)
+    (h : n≤2^w) (d : Fin n→Fin m→Fin n)
+    (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C)) (hU : readyOrdinal L.right u ws)
+    (hZ : value (column L.zero ws)=0) (hO : value (column L.one ws)=1) (hT : value (column L.two ws)=2)
+    (hF : value (column L.full ws)=b) (hWidth : value (column L.width ws)=w)
+    (hStride : value (column L.stride ws)=m*w)
+    (hWpos : 0<w) (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*ws.length)=marker) :
+    ∃ z, AlignedRun L.entryCall (raw h d) 0 (origin+1) (origin+1+C*ws.length)
+      (ordinalFieldDebit u C ws.length+1+
+        (L.entryGate.length*(4*(C*ws.length)+3)+1+TerminalLeafDebit L u ws.length w)) t z ∧
+      CallerEdgeAnswer L origin ws (enabledIndexed d start (some (some u))) z := by
+  exact physical_entry_prefix_edge_first L u hProtect hConst h d (raw h d) (raw_dense_prefix h d) origin t ws hU hZ hO hT hF hWidth hStride hWpos hFit hCap hl hw hr
 
 theorem physical_finish_edge_first {C n m b l : ℕ} (L : RunningEdgeLayout C) (u : RunningFields n m b)
     (hConst : ∀ k∈L.callerConsts,k∉Set.range L.left)
