@@ -182,8 +182,10 @@ connects it to the blank-start verifier: its bounded acceptance is
 exact on every delimited input without any promise on cell values.
 [Checkpoint 163](checkpoints/163-exact-raw-diagnostic-language.md)
 proves exact bounded acceptance on every raw input, including missing
-separators, and a polynomial accepting-witness bound. Unrestricted
-standard-machine enforcement and physical emitted output remain.
+separators, and a polynomial accepting-witness bound.
+[Checkpoint 164](checkpoints/164-physical-work-fence.md) verifies
+physical truncation at an installed fence on all binary prefixes.
+Installation from blank and physical emitted output remain.
 
 
 ## Build and audit
