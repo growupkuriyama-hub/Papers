@@ -37,7 +37,9 @@ physical controller remains open. See
 [checkpoint 98](checkpoints/98-bounded-table-bit-queries.md) and
 [checkpoint 101](checkpoints/101-exact-width-cutoff.md), which independently
 verifies the exact stated forest-based numerical cutoff for every
-finite type semigroup.
+finite type semigroup. [Checkpoint 102](checkpoints/102-physical-source-arithmetic.md)
+checks the actual packed source arithmetic and primitive physical
+register operations; the fully linked controller remains open.
 
 
 ## Build and audit
