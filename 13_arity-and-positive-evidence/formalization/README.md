@@ -37,9 +37,12 @@ physical controller remains open. See
 [checkpoint 98](checkpoints/98-bounded-table-bit-queries.md) and
 [checkpoint 101](checkpoints/101-exact-width-cutoff.md), which independently
 verifies the exact stated forest-based numerical cutoff for every
-finite type semigroup. [Checkpoint 102](checkpoints/102-physical-source-arithmetic.md)
-checks the actual packed source arithmetic and primitive physical
-register operations; the fully linked controller remains open.
+finite type semigroup. [Checkpoint 105](checkpoints/105-prepared-physical-tick.md)
+checks one linked successful transition on prepared banks, from the
+work-bit update through the two recorded head moves. [Checkpoint 106](checkpoints/106-checked-tick-and-blank-length-bank.md)
+adds exact source-head boundary exits and a blank-start initializer for
+an ALU-compatible input-length bank. Populating the remaining fields,
+virtual input, and physical inductive counting remain open.
 
 
 ## Build and audit
