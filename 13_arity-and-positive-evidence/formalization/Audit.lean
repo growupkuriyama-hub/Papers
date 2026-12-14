@@ -2622,3 +2622,9 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_cycle_exit_partition
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_loop_guard_first
 #print axioms P13.Diagnostics.ReachabilityDFA.graph_after_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_positive_typing_in_logspace
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.raw_dfa_emptiness_reduces_to_positive_typing
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.proposition_9_2_core
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.proposition_9_2_relative
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.deterministic_accept_small
+#print axioms P11.Complexity.WorkTape.TwoTrack.WriteOnlyOutput.WriterCall.deterministic_accept_polynomial

@@ -13,6 +13,10 @@ are connected to the downstream evidence results in checkpoints 228–231.
 prepared physical graph-to-DFA output bit; it is not yet a full first-stage
 writer or a reproof of the cited complexity theorems.
 
+[Checkpoint 235](checkpoints/235-paper-specific-proposition-9-2.md) connects the
+actual logarithmic-space verifier and total DFA-emptiness reduction to the
+printed complexity result, isolating the standard external premises.
+
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
