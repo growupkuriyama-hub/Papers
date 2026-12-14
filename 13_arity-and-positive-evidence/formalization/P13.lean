@@ -276,3 +276,5 @@ import P13.NativeLearnerValid
 import P13.NativeReducedInventory
 
 import P13.NativeRuleReplay
+
+import P13.NativeTargetOrdinary
