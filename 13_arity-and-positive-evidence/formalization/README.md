@@ -204,6 +204,8 @@ the compiled write-only output channel, including partial packets.
 executes the actual indexed bit read and writes precisely that bit.
 [Checkpoint 173](checkpoints/173-fleischer-jack-blank-source-header.md)
 reads all four DFA source fields via a true blank-start allocator.
+[Checkpoint 174](checkpoints/174-fleischer-jack-addressed-reads.md)
+combines the physical source-address plan with the literal reads.
 The full generating loop is still open.
 
 

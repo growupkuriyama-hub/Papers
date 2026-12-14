@@ -2250,3 +2250,11 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_source_spans
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_fields_first
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_dfa_source_first
+
+-- Checkpoint 174: computed DFA row addresses and concrete callable reads.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_read_plan_safe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_read_plan_position
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_read_plan_frame
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_read_position_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_addressed_final_first
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.dfa_addressed_transition_first
