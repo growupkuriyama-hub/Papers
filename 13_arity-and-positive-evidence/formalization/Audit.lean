@@ -2023,3 +2023,8 @@ import P13
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prefix_edge_oracle
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_prefix_edge_then
 #print axioms P13.Diagnostics.Indexed.PhysicalAdapter.blank_rewind_first
+
+-- Checkpoint 144: physical prepared tick on the longer input.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_walk_selected_move
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_seeded_walk_move
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_prefix_countdown_tick

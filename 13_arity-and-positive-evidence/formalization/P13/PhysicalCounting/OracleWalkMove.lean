@@ -60,6 +60,48 @@ theorem follow_visited_edge_first {C n : ℕ} (L : RunningEdgeLayout C) (current
   rw [he] at hRun
   exact ⟨z,out,hRun,hRows,hLen,hVal,hFrame,hL,hR⟩
 
+theorem physical_prefix_walk_selected_move {C inputN n m w b : ℕ} (L : RunningEdgeLayout C)
+    (current candidate : Fin C) (left right : Fin (vertexWidth n m b)) (h : n≤2^w) (d : Fin n→Fin m→Fin n) (x : Fin inputN→Bool) (table : DensePrefix x w d)
+    (hProtect : L.protect) (hEntryProtect : ∀ k∈L.entryLayout.sources,k∉Set.range L.e)
+    (hDisjoint : Disjoint (Set.range L.left) (Set.range L.right))
+    (hPrevL : L.prev∉Set.range L.left) (hPrevR : L.prev∉Set.range L.right)
+    (hConst : ∀ k∈L.callerConsts,k∉Set.range L.left ∧ k∉Set.range L.right ∧ k≠L.prev)
+    (origin : ℕ) (t : ℕ→Symbol) (ws : List (Row C))
+    (hOld : readyRaw L.left left ws) (hNew : readyRaw L.right right ws)
+    (hCurrOut : OutsideEdgeWork L current) (hCandOut : OutsideEdgeWork L candidate)
+    (hOneOut : OutsideEdgeWork L L.one)
+    (hCurr : value (column current ws)=left.val) (hCand : value (column candidate ws)=right.val)
+    (hZ : value (column L.zero ws)=0) (hO : value (column L.one ws)=1) (hT : value (column L.two ws)=2)
+    (hF : value (column L.full ws)=b) (hWidth : value (column L.width ws)=w)
+    (hAlphabet : value (column L.alphabet ws)=m) (hStride : value (column L.stride ws)=m*w)
+    (hWpos : 0<w) (hFit : w<ws.length) (hCap : n*(m*w)<2^ws.length)
+    (hl : t origin=marker) (hw : Rows t (origin+1) ws) (hr : t (origin+1+C*ws.length)=marker) :
+    ∃ u out, AlignedRun ((rawEdgeOracle L).thenCall (followVisitedEdge L current candidate))
+      x 0 (origin+1) (origin+1+C*ws.length)
+      (rawEdgeGlobalDebit C ws.length n m w b+1+(2*(4*(C*ws.length)+3)+1)) t u ∧
+      Rows u (origin+1) out ∧ out.length=ws.length ∧
+      value (column current out)=(adjacencyStep (ordinalEdge d) left right).val ∧
+      (∀ k,OutsideEdgeWork L k → k≠current → column k out=column k ws) ∧
+      u origin=marker ∧ u (origin+1+C*ws.length)=marker := by
+  obtain ⟨z,hRun,mid,hRows,hLen,hVal,hFrame,hL,hR⟩ :=
+    physical_prefix_edge_first L left right h d x table hProtect hEntryProtect hDisjoint hPrevL hPrevR hConst
+      origin t ws hOld hNew hZ hO hT hF hWidth hAlphabet hStride hWpos hFit hCap hl hw hr
+  have hOne' : value (column L.one mid)=1 := (congrArg value (hFrame L.one hOneOut)).trans hO
+  have hLR : z (origin+1+C*mid.length)=marker := by rw [hLen]; exact hR
+  obtain ⟨u,out,hMove,hOut,hN,hCur,hKeep,hML,hMR⟩ :=
+    follow_visited_edge_first L current candidate x origin z mid (ordinalEdge d left right)
+      hVal hOne' hL hRows hLR
+  rw [hLen] at hMove hN hMR
+  refine ⟨u,out,(hRun.weaken_debit (raw_edge_debit_le L ws _ _)).then hMove,hOut,hN,?_,?_,hML,hMR⟩
+  · rw [hCur]
+    by_cases hEdge : ordinalEdge d left right=true
+    · rw [if_pos hEdge,hFrame candidate hCandOut,hCand]
+      simp [adjacencyStep,hEdge]
+    · rw [if_neg hEdge,hFrame current hCurrOut,hCurr]
+      simp [adjacencyStep,hEdge]
+  · intro k hk hCurr
+    exact (hKeep k hCurr).trans (hFrame k hk)
+
 theorem physical_walk_selected_move {C n m w b : ℕ} (L : RunningEdgeLayout C)
     (current candidate : Fin C) (left right : Fin (vertexWidth n m b)) (h : n≤2^w) (d : Fin n→Fin m→Fin n)
     (hProtect : L.protect) (hEntryProtect : ∀ k∈L.entryLayout.sources,k∉Set.range L.e)
@@ -83,23 +125,6 @@ theorem physical_walk_selected_move {C n m w b : ℕ} (L : RunningEdgeLayout C)
       value (column current out)=(adjacencyStep (ordinalEdge d) left right).val ∧
       (∀ k,OutsideEdgeWork L k → k≠current → column k out=column k ws) ∧
       u origin=marker ∧ u (origin+1+C*ws.length)=marker := by
-  obtain ⟨z,hRun,mid,hRows,hLen,hVal,hFrame,hL,hR⟩ :=
-    physical_raw_edge_first L left right h d hProtect hEntryProtect hDisjoint hPrevL hPrevR hConst
-      origin t ws hOld hNew hZ hO hT hF hWidth hAlphabet hStride hWpos hFit hCap hl hw hr
-  have hOne' : value (column L.one mid)=1 := (congrArg value (hFrame L.one hOneOut)).trans hO
-  have hLR : z (origin+1+C*mid.length)=marker := by rw [hLen]; exact hR
-  obtain ⟨u,out,hMove,hOut,hN,hCur,hKeep,hML,hMR⟩ :=
-    follow_visited_edge_first L current candidate (raw h d) origin z mid (ordinalEdge d left right)
-      hVal hOne' hL hRows hLR
-  rw [hLen] at hMove hN hMR
-  refine ⟨u,out,(hRun.weaken_debit (raw_edge_debit_le L ws _ _)).then hMove,hOut,hN,?_,?_,hML,hMR⟩
-  · rw [hCur]
-    by_cases hEdge : ordinalEdge d left right=true
-    · rw [if_pos hEdge,hFrame candidate hCandOut,hCand]
-      simp [adjacencyStep,hEdge]
-    · rw [if_neg hEdge,hFrame current hCurrOut,hCurr]
-      simp [adjacencyStep,hEdge]
-  · intro k hk hCurr
-    exact (hKeep k hCurr).trans (hFrame k hk)
+  exact physical_prefix_walk_selected_move L current candidate left right h d (raw h d) (raw_dense_prefix h d) hProtect hEntryProtect hDisjoint hPrevL hPrevR hConst origin t ws hOld hNew hCurrOut hCandOut hOneOut hCurr hCand hZ hO hT hF hWidth hAlphabet hStride hWpos hFit hCap hl hw hr
 
 end P13.Diagnostics.Indexed.PhysicalAdapter
