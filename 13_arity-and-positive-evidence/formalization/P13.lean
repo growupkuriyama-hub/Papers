@@ -470,3 +470,7 @@ import P13.MeteredDependentEnumeration
 import P13.MeteredQuerySpelling
 
 import P13.MeteredNativeMembership
+
+import P13.MeteredReducedRows
+
+import P13.MeteredPassingNames
