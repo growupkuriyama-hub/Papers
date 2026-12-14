@@ -2674,3 +2674,4 @@ import P13
 #print axioms P13.Diagnostics.ReachabilityDFA.raw_standard_dfa_emptiness
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_header_fit
 #print axioms P13.Diagnostics.ReachabilityDFA.implicit_graph_logarithmic_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.power_two_first
