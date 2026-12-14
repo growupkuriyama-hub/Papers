@@ -84,7 +84,10 @@ positions available to a caller, and gives a charged binary return trace.
 [Checkpoint 120](checkpoints/120-survey-blocks.md) composes the
 caller-register frame over any successful returning walk, packages
 it as a survey block, and verifies exact survey counter arithmetic.
-The survey and round loops and blank initialization remain open.
+[Checkpoint 121](checkpoints/121-physical-count-only-survey.md) proves
+the complete prepared count-only ordinal scan on the actual binary tape.
+It verifies a claimed count, not yet the exact layer size. The hit flag,
+round loops and blank initialization remain open.
 
 
 ## Build and audit

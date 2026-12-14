@@ -1737,3 +1737,27 @@ import P13
 -- Main 3171d862: exact compatibility with the repaired Exchange envelope.
 #print axioms P13.OneHole.exchange_corrected_envelope
 #print axioms P13.Diagnostics.minimal_ideal_iff_minimum_image
+
+-- Checkpoint 121: exact prepared count-only ordinal survey on the implicit graph.
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.OrdinalSurveyLayout.block_fits
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.seed_copies_bank
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_seed_reports
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_resume_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_report_makes_call
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_seed_makes_calls
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_call_continue
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_accept_first_command
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_accept_deterministic_report
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_deterministic_next_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_seed_continuation
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_include_walk_iff
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyCountBank.decrement
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyCountBank.increment
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.SurveyCountBank.reframe
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_count_guard
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_count_compare
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_count_decrement
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.survey_count_increment
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.physical_count_survey
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.compiled_count_only_survey
+#print axioms P13.Diagnostics.Indexed.PhysicalAdapter.count_only_survey_iff_le_layer
