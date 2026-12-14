@@ -734,3 +734,5 @@ import P13.Proposition92Core
 import P13.PhysicalCounting.DeterministicWriterDebit
 import P13.PhysicalCounting.ReachabilityGraphStreamStep
 import P13.Stage5ConsecutiveBatch
+import P13.Stage5ConsecutiveReplay
+import P13.Stage5ConsecutiveSelection

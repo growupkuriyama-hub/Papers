@@ -2634,3 +2634,10 @@ import P13
 #print axioms P13.OneHole.Stage5.consecutive_collect
 #print axioms P13.OneHole.Stage5.consecutive_batch_type
 #print axioms P13.OneHole.Stage5.consecutive_batch_exact_debit
+#print axioms P13.OneHole.prefixed_display_length
+#print axioms P13.OneHole.front_display_type
+#print axioms P13.OneHole.common_short_changes
+#print axioms P13.OneHole.Stage5.local_period_nested_cutoff
+#print axioms P13.OneHole.Stage5.literal_consecutive_replay
+#print axioms P13.OneHole.Stage5.consecutive_replay_certificate
+#print axioms P13.OneHole.Stage5.retain_consecutive_half
