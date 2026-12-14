@@ -284,6 +284,9 @@ source bit width, including the one-state floor, and restores the cell sweep scr
 [Checkpoint 204](checkpoints/204-exact-binary-source-validator.md) proves the exact
 acceptance language of the bound-limited physical source validator on arbitrary raw bit strings.
 
+[Checkpoint 205](checkpoints/205-unrestricted-physical-source-validator.md) implements
+the same raw validator as an unrestricted binary recognizer with all-branch logarithmic space.
+
 ## Build and audit
 
 From this directory with Lean (Elan) and Git installed:
