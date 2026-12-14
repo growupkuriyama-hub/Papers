@@ -1,0 +1,9 @@
+import P13.NativeReducedCharacter
+open P13.MCFG.TupleLearning.NativeLearner
+
+#check reduced_rank_from_data
+#check reduced_target_inclusion
+#check reduced_characteristic_sparse
+#check normalizedEvidence_growth
+#check reduced_sparse_samples
+#check reduced_locks_and_learns
