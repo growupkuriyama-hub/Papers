@@ -22,3 +22,5 @@ Research start branch head: 87a2ff614f9676ad4641e02069eabb5a9ef67b90; main as ab
 - ROUND2-HANDOFF.ja.md (a0c7297fed900c92f251a0cf8dca7f00bee94687): priority open problems and suggested verification split.
 
 All Round 2 results are handwritten proofs or explicitly identified conditional/negative results. No Lean checks, no paper-wide revalidation, no manuscript edits, and no quantitative review-burden re-estimate. ZIP unavailable. Next: eliminate local same-label Sites from R3, or find an independent short-anchor mechanism for general rank descent; compare alternative C.1 proof sizes before adoption.
+
+End-of-session main observed: 9159c249855ede270a728d0c31eb7aaa4eb73e9c. Concurrent advancement, not made by this research session. Compared Git blob SHA of main.tex, period.tex, degree.tex, learning.tex, classification.tex against pinned main; all five identical. No claim about other files. Research remains pinned to the starting main.
