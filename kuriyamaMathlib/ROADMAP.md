@@ -8,9 +8,20 @@
   bridge verifies equality of word distributions via singleton frames.
   The [historical bootstrap](https://github.com/growupkuriyama-hub/Papers/tree/aa58e5a98cb684a835981ef263466bdac6029c0d/KuriyamaMathlib)
   itself uses Lean 4.31.0-rc1 and is preserved.
-- **Next:** compare the Paper 09 typed closure and the shared positive-word
-  substitution semantics. Prove a typed adapter respecting the fresh
-  empty-word value, before porting the larger CFG-dependent modules.
+- **Typed bridge complete:** positive word substitutability is equivalent
+  to equality of singleton typed closures on overlapping pairs of the
+  same type. A fresh empty-word value is proved distinct from every
+  positive value. The list-only nonempty formulation is stable under
+  refinement, and agrees with the all-word formulation when the empty
+  value is fresh. A counterexample checks that sharing a frame alone
+  does not suffice, even for a constant observation.
+- **Next:** compare the historical Paper 02 CFG predicate in
+  `Paper02CFG.lean` with the verified list-only nonempty formulation
+  (the historical file calls TCS #1's `HaveSharedContext` and
+  `Distribution`). Audit that exact source interface before claiming an
+  adapter. Then assess porting the
+  separately licensed Paper 02 MCFG arity-indexed primitives without
+  importing its experimental derivation or learning claims.
 - **Following:** inventory Paper 01/TCS #1 and the 02 CFG/MCFG sources
   listed in the bootstrap roadmap. Record toolchain and manuscript
   revision, exact declarations and any unproved bridge. Only then import

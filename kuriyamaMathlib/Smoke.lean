@@ -27,3 +27,33 @@ open KuriyamaMathlib.Foundation KuriyamaMathlib.TypedWords
 #print axioms KuriyamaMathlib.typed_polar_galois
 #print axioms KuriyamaMathlib.one_word_deletion_capture
 #print axioms KuriyamaMathlib.wordDist_iff_singleton_frames
+
+#print axioms KuriyamaMathlib.singleton_typedClosure_eq_iff
+#print axioms KuriyamaMathlib.wordSubst_iff_singletonClosureSubst
+#print axioms KuriyamaMathlib.listExtendedTyping_pos_ne_nil
+#print axioms KuriyamaMathlib.positiveWordSubst_iff_singletonClosureSubst
+
+section
+open KuriyamaMathlib
+
+private def negativeLanguage : Set (List Bool) :=
+  {w | w = [true] ∨ w = [false] ∨ w = [true, true]}
+
+/-- Same type and a common empty frame do not imply substitutability:
+the frame ([true], []) distinguishes the singleton kernels. -/
+example : ¬ SingletonClosureSubst negativeLanguage (fun _ => ()) := by
+  intro h
+  have he := h (x := [true]) (y := [false]) rfl (by
+    refine ⟨([], []), ?_⟩
+    simp [frames, negativeLanguage])
+  have hf := (singleton_typedClosure_eq_iff negativeLanguage
+    (fun _ => ()) [true] [false] rfl).mp he
+  have ht : ([true], []) ∈ frames negativeLanguage {[true]} := by
+    simp [frames, negativeLanguage]
+  rw [hf] at ht
+  simp [frames, negativeLanguage] at ht
+
+end
+
+#print axioms KuriyamaMathlib.positiveListClosureSubst_of_refines
+#print axioms KuriyamaMathlib.singletonClosureSubst_iff_positiveList_of_fresh
