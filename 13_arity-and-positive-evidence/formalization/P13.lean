@@ -774,3 +774,4 @@ import P13.ThreeBlockDFA
 import P13.EnlargedData
 import P13.ThreeBlockSemigroup
 import P13.ThreeBlockObservation
+import P13.RegularTestGraph
