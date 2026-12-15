@@ -781,3 +781,4 @@ import P13.RegularTestMarks
 import P13.RegularTestPipeline
 import P13.CappedProductDomain
 import P13.CappedDisplayBound
+import P13.CappedComponentNormalize
