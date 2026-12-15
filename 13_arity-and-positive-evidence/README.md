@@ -27,7 +27,9 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 | One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(|G|^2\max\{1,\tau_G\})$. Every typing over at least two letters: a factor $|G|\,T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
 | Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
 
-The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-quantitative-learning/) and [Paper 12](../12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review. The linked Lean audit covers selected declarations. No claim of complete formalization or submission is made.
+The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-quantitative-learning/) and [Paper 12](../12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review and has not been submitted.
+
+**Lean status (15 December 2026).** All 52 numbered mathematical claims of the manuscript at `423ea732` are matched to Lean theorems in [formalization/COVERAGE.md](formalization/COVERAGE.md); the definitions and numbered examples are mapped separately. The final build and axiom audit are recorded in [checkpoint 263](formalization/checkpoints/263-final-bilingual-lean-verification.md). The time bounds and the NL-completeness in Proposition 9.2 are proved in the operation and machine models fixed there. The match between the Lean statements and the printed ones was made with AI assistance and has not been independently reviewed. Any later change to the manuscript must be compared with this baseline.
 
 ## How to check the proofs
 

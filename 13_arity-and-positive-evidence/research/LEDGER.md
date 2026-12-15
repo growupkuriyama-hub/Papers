@@ -341,3 +341,7 @@ DFA空性から直接帰着し、概説の量化を整合。次は両言語の�
 ### Stage 5 · S14
 
 9命題の一致と英日ビルドを確認。旧積との関係、先頭片を残す方法の予算超過を記録。次は圧縮後の隙間での共通接尾語の条件。 [記録](stage5-2026-12-14/CONTINUATION.ja.md)
+
+## 2026-12-15　Lean 検証の完了を説明文書に反映（Claude）
+
+著者の承認により、`README.md`、`PAPER.yaml`、`AUDIT.ja.md`、`formalization/README.md` の古い記述を[チェックポイント263](../formalization/checkpoints/263-final-bilingual-lean-verification.md)に合わせた。原稿本文、PDF、Lean のソースは変更していない。詳細は [AUDIT](../AUDIT.ja.md) の末尾。

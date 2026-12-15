@@ -76,8 +76,12 @@ including acceptance, exact output, and the bound on every prefix.
 Earlier checkpoints used the provisional source at `eba36a2d`; the
 automaton-input proposition called 9.1 there is now 9.2.
 The manuscript and PDFs are not modified by formalization. See
-[COVERAGE.md](COVERAGE.md) for current theorem numbers, verified
-components, and exact statements still open.
+[COVERAGE.md](COVERAGE.md) for current theorem numbers and the statement
+correspondence. No numbered claim remains open at the `423ea732` baseline.
+
+The checkpoint descriptions below are a chronological record. Remarks there
+that a component is open or external describe the state at that checkpoint;
+checkpoint 262 closed the last of them.
 
 ## Reused proofs and current work
 
@@ -102,8 +106,9 @@ are also metered. The empty target has a verified zero-cost sample
 and no infinite text ([checkpoint 151](checkpoints/151-empty-target-convention.md)).
 The binary target and the total physical reduction on every raw source
 input are verified; see [checkpoint 216](checkpoints/216-totalized-physical-raw-source-reduction.md).
-Standard DFA emptiness completeness and the cited general
-closure under complement remain external. Example 3.7 no longer assumes the CFL
+DFA-emptiness hardness, closure under complement, reduction composition and
+preimages, external at that stage, are now proved on the fixed binary
+model ([checkpoint 262](checkpoints/262-unconditional-proposition-9-2.md)). Example 3.7 no longer assumes the CFL
 pumping lemma: see [checkpoint 218](checkpoints/218-cfl-pumping-and-crossing-separation.md). Exact
 statement coverage is tracked in [COVERAGE.md](COVERAGE.md). The
 revised trim convention in PR #703 matches the verified hypotheses of
@@ -116,7 +121,7 @@ covers are checked. The regular-label compiler computes the exact
 positive transition image. An original-input symbol can also be read by a concrete binary tape
 routine. For explicit transition tables, the physical reader computes
 both address products and preserves the other registers. The outer
-physical controller remains open. See
+physical controller was completed in later checkpoints. See
 [checkpoint 98](checkpoints/98-bounded-table-bit-queries.md) and
 [checkpoint 101](checkpoints/101-exact-width-cutoff.md), which independently
 verifies the exact stated forest-based numerical cutoff for every
@@ -187,7 +192,7 @@ verifies the entire fixed compiled verifier on a prepared tape, including
 the sink check and equivalence to the table condition. [Checkpoint 132](checkpoints/132-short-physical-witness-and-zero-row.md)
 proves a polynomial shortest accepting witness bound on the actual
 binary tape and verifies one step of bank widening. Blank initialization
-and whole-machine closure remain open. [Checkpoint 133](checkpoints/133-stage4-alignment-and-fleischer-jack.md)
+and whole-machine closure were still open at that checkpoint. [Checkpoint 133](checkpoints/133-stage4-alignment-and-fleischer-jack.md)
 maps the stage-4 numbering and verifies the new Fleischer–Jack DFA table
 reduction used in Proposition 9.2. [Checkpoint 134](checkpoints/134-positive-binary-and-blank-prefix.md)
 verifies Lemma 7.6 on the final positive trimmed grammar and connects the
@@ -207,7 +212,7 @@ sets every numeric register of the prepared verifier from the blank
 start on well-shaped positive tables. [Checkpoint 141](checkpoints/141-physical-payload-prefix.md)
 allows a real cell query on that prefix without treating the footer
 as table data. The rest of the oracle and counting handoff, and
-arbitrary malformed-input checks, are still open. [Checkpoint 142](checkpoints/142-physical-prefix-alphabet-scan.md)
+arbitrary malformed-input checks, were still open at that checkpoint. [Checkpoint 142](checkpoints/142-physical-prefix-alphabet-scan.md)
 verifies the actual callable one-letter comparison and full alphabet
 scan on the prefix, retaining the original cost bound and head returns.
 [Checkpoint 143](checkpoints/143-physical-prefix-edge-and-rewind.md)
@@ -225,7 +230,7 @@ verifies every prepared round and the final sink test on that input.
 [Checkpoint 148](checkpoints/148-blank-footer-diagnostic.md) links
 blank start to that verifier on the same input and proves a polynomial
 accepting witness for canonical tables. Arbitrary malformed-input
-rejection and the physical output transducer remain open.
+rejection and the physical output transducer were still open at that checkpoint.
 [Checkpoint 149](checkpoints/149-footer-validation-components.md)
 checks the exact representation predicate, the real blank-start shape
 verdict and the real strict range comparison for a selected cell.
