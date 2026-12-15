@@ -107,4 +107,52 @@ theorem edit_budget (q : Rule A d ar) :
     List.map_ofFn,Function.comp_def,List.sum_ofFn,←Finset.sum_add_distrib]
   exact Finset.sum_le_sum (fun i _ => total_row_budget q i)
 
+
 end P13.MCFG.CappedRowAlignment
+
+namespace P13.MCFG.CappedPrivateLabels
+open P13.Lower CappedRowAlignment
+open P13.MCFG.FanOne (RuleId ruleCost)
+open P13.MCFG.TupleLearning.NativeLearner (OldRule)
+variable {A N : Type} (G : CountedMCFG A N)
+
+theorem rules_and_labels_budget [Fintype N] :
+    letI := labelFintype G
+    Fintype.card (Label G) ≤ G.g ∧ (counted G).ruleTable.card ≤ G.g := by
+  classical
+  letI := labelFintype G
+  let e (q : OldRule G) := (∑ i : ChildPosition G q,(childEdits q.val.2.template i).length) +
+    (headEdits q.val.2.template).length
+  have hMass : (∑ q : OldRule G, e q) + G.ruleTable.card ≤ ∑ p ∈ G.ruleTable, ruleCost p := by
+    have h : (∑ q : OldRule G, (e q + 1)) ≤ ∑ q : OldRule G, ruleCost q.val := by
+      apply Finset.sum_le_sum
+      intro q _
+      have h := edit_budget q.val.2.template
+      change e q ≤ _ at h
+      unfold ruleCost
+      omega
+    rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_coe,smul_eq_mul,mul_one] at h
+    change _ ≤ ∑ q ∈ G.ruleTable.attach, ruleCost q.val at h
+    simpa only [Finset.sum_attach] using h
+  have hCard : Fintype.card (Tag G) = G.ruleTable.card + ∑ q : OldRule G, e q := by
+    rw [Fintype.card_sum,Fintype.card_sum,Fintype.card_sigma,Fintype.card_sigma,Fintype.card_coe,
+      Finset.sum_add_distrib]
+    congr 2
+    · apply Finset.sum_congr rfl
+      intro q _
+      rw [Fintype.card_sigma]
+      simp
+    · simp
+  constructor
+  · rw [label_card G, ← Finset.sum_add_distrib]
+    change Fintype.card N + (∑ q : OldRule G, e q) ≤ _
+    have h : Fintype.card N + (∑ q : OldRule G, e q) ≤
+        Fintype.card N + ∑ p ∈ G.ruleTable, ruleCost p := by omega
+    exact h.trans (le_max_right ..)
+  · have hc : (counted G).ruleTable.card ≤ Fintype.card (Tag G) :=
+      Finset.card_image_le.trans (by rw [Finset.card_univ])
+    rw [hCard] at hc
+    have h : (counted G).ruleTable.card ≤ Fintype.card N + ∑ p ∈ G.ruleTable, ruleCost p := by omega
+    exact h.trans (le_max_right ..)
+
+end P13.MCFG.CappedPrivateLabels
