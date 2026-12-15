@@ -795,3 +795,4 @@ import P13.CappedRowAdjacency
 import P13.CappedRowBuffers
 import P13.CappedRuleBuffers
 import P13.CappedRuleReplay
+import P13.CappedNativeChainTree
