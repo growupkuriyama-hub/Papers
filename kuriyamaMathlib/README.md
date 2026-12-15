@@ -1,0 +1,47 @@
+# KuriyamaMathlib
+
+A standalone Lean 4 research library for formal languages and grammatical
+inference. The repository directory is `kuriyamaMathlib/`; the Lean import
+is `KuriyamaMathlib`. This is not an official part of mathlib.
+
+## Initial modules
+
+| Layer | Reusable material |
+| --- | --- |
+| `Core`, `Distribution` | List-based word cuts, polar operators, typed closure and deletion/capture from Paper 09; an exact bridge from singleton frames to free-monoid word distribution |
+| `Foundation` | Typed many-sorted operations and grammars, grammar refinement preserving the filtered language, linear contexts and distribution congruence, characteristic samples and semantic locking, positive-word typing, local corners, minimal ideals, commutative fibres and the local-group implication |
+| `TypedWords` | Positive one-hole and two-hole substitutability and refinement; observation tests, safe ideals, and the all-tests specialization |
+
+The 12 Foundation and TypedWords modules are namespace ports of a closed dependency set at the
+final Paper 13 source revision, including the already verified Paper 11
+snapshot. No paper files were changed, and consumers of those snapshots
+are not switched to this package. The libraries can coexist: the new
+declarations do not occupy the `P11` or `P13` namespaces.
+
+Six legacy modules are ported from the Paper 09 bootstrap (five verbatim;
+one drops an unused historical TCS #1 alias and narrows its import). A
+new Lean theorem bridges the list-based and free-monoid representations.
+See [LEGACY_SOURCE_MAP.tsv](LEGACY_SOURCE_MAP.tsv) for provenance.
+
+## Build and check
+
+With Elan and the toolchain installed, from this directory:
+
+```sh
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true Smoke.lean
+python3 scripts/verify_sources.py
+```
+
+Use `import KuriyamaMathlib` or import a specific module. The build
+pins Lean 4.19.0 and the mathlib revision in `lakefile.toml`; it needs
+no sibling paper package. Source verification additionally requires the
+pinned Papers commit in the Git checkout (not just a source tarball).
+[SOURCE_MAP.tsv](SOURCE_MAP.tsv) records the original paths and SHA-256
+hashes. The two kinds of ports are checked mechanically against those originals.
+If you do not have the historical source commit locally, fetch
+`kuriyama-mathlib/bootstrap` from the Papers remote before running the script.
+
+See [ROADMAP.md](ROADMAP.md) for the separation between imported proofs,
+historical artifacts, and planned work.
