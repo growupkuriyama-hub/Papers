@@ -21,7 +21,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 | Scope | Result |
 | --- | --- |
 | One hole, CFG | Exact commutative-fibre criterion. On the polynomial side (Appendix C) the sample cost is $O_s(|G|^5T^3)$ in CFG size $|G|$ and rule thickness $T$, degree 8, and degree 11 in the sum of size, nonterminal thickness $\tau_G$ (the thickness of TCS #1) and two (representatives $O_s(|G|^4T^3)$). Fixed-alphabet exponential lower bound otherwise. |
-| Independent tests, one hole | Lemma 5.6 gives degree linear in the number of image sizes (Appendix C). Corollary A.7 shows this dependence is necessary up to constants, even with a two-valued test. |
+| Independent tests, one hole | The Local period lemma gives degree linear in the number of image sizes (Appendix C). Corollary A.7 shows this dependence is necessary up to constants, even with a two-valued test. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
 | One hole, shape of the bound (Appendices A–B, from 02-v3) | Local-group typings: samples $O(|G|^2\max\{1,\tau_G\})$. Every typing over at least two letters: a factor $|G|\,T_G/23$ is necessary. Two-element semilattice typing on the polynomial side: samples exceed $T_G^2/4$. |
