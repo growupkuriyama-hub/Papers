@@ -10,3 +10,15 @@ Branch: 13/stage6-gpt-exploration. Research only. No manuscript or Lean changes.
 - ZIP-specific notes unavailable. Six preparation files obtained directly from GitHub; pinned main.tex, period.tex, degree.tex, growth.tex, completion.tex consulted. Reader 04/17/19 selected passages checked. No private PDF copied to GitHub.
 - Open: common suffix/distribution uniformity for heterogeneous K-type descents; full replacement of Crossing/Sites/Exchange; independent direct representative-length proof; additional literature audit.
 - Next Astra: first give old BLIND-START alone; afterward compare with the above two notes. No automatic integration into main. Review-burden estimate 137 remains the baseline until an independently checked adoption candidate is compared.
+
+## Round 2 (2026-12-15)
+
+Research start branch head: 87a2ff614f9676ad4641e02069eabb5a9ef67b90; main as above.
+
+- ROUND2-AUDIT.ja.md (bf17b1ac2ca0509a21d8e2a8c66f6db047f37855): A1–A5, D1–D3, L1–L3 re-audited; no principal claim rejected; D3 terminology corrected; D1 separate actual/display budgets.
+- ROUND2-RESEARCH.ja.md (9e8936b222a143d4fda7cc4cfc20dba629da230e): R1 lattice alignment using a commuting reference, R2 two budgets, R3 local short commuting K anchor, R4 alternative diagonal estimate O_s(N^4 tau^3), preserving evidence degree 8. Heterogeneous-site uniformity is solved conditionally and the sufficient conditions are obtained in the diagonal proof. Not a full removal of Sites/Exchange/Crossing.
+- ROUND2-COUNTEREXAMPLES.ja.md (bcb9343f0e65699e9a9a4960a17dda8551156203): actual CFG counterexamples to unconditional common-suffix claims; typed residual partial transformation representation.
+- ROUND2-LITERATURE.ja.md (2ff90f79fcc37bbccdfc905c95973a1f40b32dd9): exact source locations for selected Reader 04/05/17/19; variable-length marked rectangle reformulation, NTS/CC separation example, conditional congruence presentation.
+- ROUND2-HANDOFF.ja.md (a0c7297fed900c92f251a0cf8dca7f00bee94687): priority open problems and suggested verification split.
+
+All Round 2 results are handwritten proofs or explicitly identified conditional/negative results. No Lean checks, no paper-wide revalidation, no manuscript edits, and no quantitative review-burden re-estimate. ZIP unavailable. Next: eliminate local same-label Sites from R3, or find an independent short-anchor mechanism for general rank descent; compare alternative C.1 proof sizes before adoption.
