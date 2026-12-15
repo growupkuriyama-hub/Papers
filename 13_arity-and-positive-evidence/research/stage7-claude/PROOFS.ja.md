@@ -54,9 +54,9 @@ Exchangeの仮定(a)(b)(c)は、本文中で「A common bound」段落を通し�
 - `period.tex`：`\subsection{Distinct powers, exchanges and sites}` を `…sites and the exchange` に改題。Lemma `lem:return`、Lemma `lem:exchange`、段落 *A common bound for short changes* を削除し、Lemma Sites の直後に Lemma `lem:fewsites` を置く。Local period の証明中の “The common bound with” を “Lemma~\ref{lem:fewsites} with” に変更。完全版は `CANDIDATE-period.tex`（316行、現行360行、文字数 17426→16066）。
 - `degree.tex`：3か所の参照（導入文、Step 6、表）を `lem:fewsites` に変更。
 - `classification.tex`：部品表 M7–M9 を「M7 Distinct powers（M1）」「M8 Sites（M7）」「M9 Few sites（M1, M6–M8）」に変更。M10 の依存（M8, M9）は番号上そのまま正しい。説明文の “and M7 involves neither. Module M8 involves the grammar only through M6.” を削除。“proved once, in Lemma~\ref{lem:exchange}” を `lem:fewsites` に。
-- 日本語版：同じ変更が必要。未作成。
+- 日本語版：同じ変更を `CANDIDATE-period.ja.tex`・`CANDIDATE-callers.ja.diff` に用意し、xelatex でコンパイル確認。
 
-差分は `CANDIDATE-period.diff`・`CANDIDATE-callers.diff`。一時ディレクトリで英語版に適用し `latexmk -pdf` が通ることを確認（未定義参照なし、39頁）。
+差分は `CANDIDATE-period.diff`・`CANDIDATE-callers.diff`（日本語は `.ja.diff`）。一時ディレクトリで適用し、英語 `latexmk -pdf`（39頁）・日本語 `latexmk -xelatex`（37頁）が未定義参照なしで通ることを確認。
 
 ---
 

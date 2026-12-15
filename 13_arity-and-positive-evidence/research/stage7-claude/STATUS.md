@@ -20,14 +20,14 @@
 1. 第5節（period.tex）と付録C.1（degree.tex）の主要補題を独立に監査した。誤りは見つからなかった（`PROOFS.ja.md` §4）。
 2. 証明部品の依存関係と負担を分析した（`BOTTLENECKS.ja.md`）。
 3. 採用候補 P1：Returns（M7）・Exchange（M8）・「A common bound for short changes」段落を一つの補題 **Few sites** に統合する完全な証明を作り、英語TeXの差替え版を作成した（`CANDIDATE-period.tex`、差分 `CANDIDATE-period.diff`、呼出し側 `CANDIDATE-callers.diff`）。
-4. 差替え版を一時ディレクトリに適用し、`latexmk -pdf` で英語版をコンパイルした。エラー・未定義参照なし、39頁（現行と同じ）。日本語版は未作成・未コンパイル。
+4. 差替え版を一時ディレクトリに適用し、英語版を `latexmk -pdf`（39頁）、日本語版を `latexmk -xelatex`（37頁）でコンパイルした。どちらもエラー・未定義参照なし、頁数は現行と同じ。日本語版の差替えは `CANDIDATE-period.ja.tex`・`*.ja.diff`。
 5. 補助命題 P2（場所間の可換性は像の大きさ条件なしで成立）と P3（対角でのK到達）を証明した。P3は現行の次数を改善しないので本文採用を推奨しない。
 6. 既存定理による置換の可否を原典で照合した（`LITERATURE.ja.md`）。不成立の方向は `COUNTEREXAMPLES.ja.md`。
 
 ## 検証状況
 
 - 新しい証明はすべて手書きの全称証明。Lean・第三者監査は未実施（Lean環境なし）。
-- TeX：英語差替え版のみコンパイル確認（一時コピー上）。mainの原稿には手を入れていない。
+- TeX：英日の差替え版をコンパイル確認（一時コピー上）。mainの原稿には手を入れていない。
 - 有限計算は行っていない。
 
 ## 次の課題
