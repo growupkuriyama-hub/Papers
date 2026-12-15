@@ -12,8 +12,8 @@
 
 ## 採用時の確認事項
 
-1. Lean：Return・Exchange に対応する既存チェックポイントがあれば、Few sites への対応付けが必要。新証明の論証は旧三か所の文の並べ替え（`PROOFS.ja.md` §1.4）なので、既存の形式化部品を再利用できる可能性が高いが未確認。
-2. 部品表の番号：M7–M9 の中身が入れ替わる（M7 Distinct powers、M8 Sites、M9 Few sites）。他節・付録・`formalization/COVERAGE.md` が部品番号を参照していないか確認する。
+1. Lean：`formalization/COVERAGE.md`（基準 `423ea732`）では Return（5.2 `returns_at_constant_image`）と Exchange（5.4 `exchange_bound`）が Complete、Local period（5.6 `local_period_cutoff`）も旧版で Complete。Few sites は `exchange_bound` と共通評価段落の検証の合成なので、新しい定理を既存部品の合成として述べられる見込みが高い。ただし Stage 6 で採用された D2 の Local period は未再検証であり、Few sites の Lean 化も未実施。採用すれば COVERAGE の行 5.2・5.4 の対応付けを更新する必要がある。
+2. 部品表の番号：M7–M9 の中身が入れ替わる（M7 Distinct powers、M8 Sites、M9 Few sites）。原稿内で部品番号を参照するのは `classification.tex` だけであることを確認した（英日）。`AUDIT.ja.md` の「M7」は査読報告の指摘番号で無関係。COVERAGE は補題番号（5.2 など）で参照しており、番号は Return・Exchange 削除で繰り上がる。
 3. 「M7 は文法も代入可能性も使わない」「M8 は文法を M6 経由でしか使わない」という説明が消える。モジュール性の宣伝を重視するなら不採用の理由になりうる。
 
 ## 本質的な残課題（変化なし）
