@@ -100,3 +100,20 @@
 - Next: verify cross-edition mappings by statement rather than by label,
   keep extending the restricted pilot, and separately certify any claimed
   reuse of Lean results.
+
+## 2026-12-15: Paper 13 edition comparison
+
+- Comparing the two pinned Paper 13 tracks by exact label gives 41 paired
+  labels: 39 byte-identical statement spans, two different. There are
+  16 labels in the old index only and one in the new index only. Two
+  unlabelled records per edition are outside this comparison.
+- The two changed statement spans are `lem:decomp` (the former reference
+  to the width lemma is replaced with explicit hypotheses) and
+  `th:boolean` (theorem environment becomes corollary; its body is
+  unchanged). This is a source comparison, not a proof of equivalence.
+- The paired adjacent proof bodies are byte-identical for 27 labels and
+  differ for five; nine could not be compared. In particular
+  `prop:degree` has an identical statement but a changed proof body.
+  Exact bytes never certify surrounding definitions, numbering, or the
+  applicability of a prior Lean audit.
+- 18 regression tests passed, and the report regenerates byte for byte.

@@ -58,6 +58,17 @@ appendix proofs written elsewhere, implicit references, bibliography
 citations, and targets outside the index are not linked. A full or
 sufficiently deep Git checkout is needed to regenerate pinned data.
 
+## Compare two pinned editions
+
+```sh
+python3 KTI/editions.py . paper-13 paper-13-bplus KTI/records/papers-*.jsonl
+```
+
+This pairs exact TeX labels and compares literal statement and adjacent
+proof-body bytes separately. It does not resolve macros, compare the
+meaning of definitions elsewhere, infer renamed labels or transfer
+formal verification. See the [Paper 13 comparison](records/edition-13-bplus.json).
+
 ## Private corpus
 
 Only process a locally authorized checkout or authorized copies. A batch
