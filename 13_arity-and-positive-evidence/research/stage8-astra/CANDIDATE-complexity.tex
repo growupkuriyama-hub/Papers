@@ -1,0 +1,50 @@
+\section{Complexity of classifying a test}\label{app:complexity}
+
+The input here is an automaton for one test, not a grammar or
+learning sample. Call the exponential side at one hole failure.
+\begin{proposition}
+For complete DFAs, failure is NL-complete under logspace reductions.
+For NFAs, both failure and its complement are PSPACE-complete
+under polynomial-time reductions. All hardness assertions hold
+over a binary alphabet.
+\end{proposition}
+\begin{proof}
+Guess the states, paths and branching edges from
+Theorem~\ref{th:pair} and its corollary. Paths need only quadratic
+length, so the state registers and counters take logarithmic space.
+For hardness take directed reachability with two successor slots
+per vertex. This problem captures NL by taking configurations of
+a binary-choice logarithmic-space machine and redirecting acceptances
+to a single target. Label the slots by $0,1$, fill missing ones by
+edges to a new dead state $q$, and start at the source. Replace
+the target by the sole final state $p$, with $p0=p$, $p1=r$,
+$r0=p$, $r1=q$ for a fresh $r$. If reachable, $p,q$ have loops
+$010,100$, reset $11$ and separating suffix $\eps$. Otherwise
+the language is empty and no pair qualifies.
+
+For NFAs, search the square of the implicit subset automaton.
+A subset and the required path counters take polynomial space.
+Deterministically one can enumerate endpoint choices and test
+reachability recursively by guessing a midpoint through exhaustive
+enumeration, halving the path bound each time. There are only
+linearly many recursion levels. This also decides the complement.
+
+For hardness take a binary NFA $A$ over $\Delta=\{0,1\}$.
+Universality is PSPACE-hard even for binary partially ordered NFAs
+\cite[Theorem~3, p.~61:4]{KMT}. With fresh $\#,a,b,c$ and
+$B=\{a,b,c\}$, take the union of the following languages over
+$\Gamma=\Delta\cup B\cup\{\#\}$:
+\[
+ \Gamma^*\setminus\Delta^*\#B^*,\qquad
+ L(A)\#B^*,\qquad \Delta^*\#\{a,b\}^* .
+\]
+Only a fixed regular language was complemented. If $A$ is
+universal the union is universal. Otherwise any missing word $w$
+gives the obstruction with pads $w\#$ and $\eps$ and blocks $a,b,c$.
+Encode the six letters injectively by three-bit blocks, also
+accepting everything outside the star of this fixed code.
+Universality and the displayed obstruction persist in their
+respective cases. The output is an ordinary NFA of linear size.
+This proves hardness for the polynomial side, and for failure by
+closure of deterministic polynomial space under complement.
+\end{proof}

@@ -33,31 +33,52 @@ take exponential time.
 \end{proof}
 
 \begin{corollary}\label{cor:cap}
-For fixed target rank bound $r$, the same type of sample in $B_s$
-can be used in polynomial time with cap $c=\max(2,r+fr+f)$.
-Its cardinality is $O(|G|)$. The ordinary operator on unreduced
-samples still works with cap $r$.
+Fix a cap $c\ge1$. For targets of rank at most $c$, the operator
+below uses hypotheses of rank at most $c$, has polynomial update time
+and admits characteristic samples in $B_s$ of cardinality $O(|G|)$
+and polynomial cost. In particular rank-zero targets may use cap one.
 \end{corollary}
 \begin{proof}
-Give every maximal literal block of each old template its own
-fan-out-one child spelling the block by binary concatenation
-of letters, leaving single-letter lexical rules as they are.
-At most $fr+f$ blocks occur per rule. Size stays linear, thickness
-does not increase since every added rule occurs with the old use,
-and the cap is $c$.
+First put at most one letter in each maximal literal block, using
+private unary rules. In an output containing variables, retain the
+first letter of each nonempty block before a variable and prepend
+the rest to that variable. For a trailing block retain its last
+letter and append the rest to the preceding variable. Implement
+these decorations separately on each child by a chain adding one
+letter to one component at a time, copying all other components.
+In a literal-only output retain its first letter and append the
+rest by a similar chain above the rule. In each chain order the
+operations to spell the intended string. No separating block
+disappears. Expanding or contracting the private chains preserves
+the original yields, fan-out and positivity. Each new rule occurs
+with the old use, so thickness cannot increase. The size is
+$O_f(|G|)$, and the rank is at most $c$.
 
-Choose ordinary witnesses for this presentation. First reduce the
+Choose ordinary witnesses for this presentation. Reduce the
 individual words of each reaching context and each name by $\psi$.
 All types, lengths and positive gaps persist, and the new context
 still accepts every yield and the new name by Theorem~\ref{th:test}.
-Thus these are valid choices for the ordinary rule tests. Each
-resulting witness is a product of at most $f+1+fc$ words in $B_s$,
-counting the context pieces and the input components (a single
-letter is already in $B_s$). Therefore use
-$D=(B_s)^{f+1+fc}$, with empty factors allowed.
-Enumerating products up to the maximum observed length $l$ takes
-polynomial time by Theorem~\ref{th:test}. The ordinary capped
-operator on $K_D$ now has polynomial construction and membership
-time. There are only linearly many annotated witnesses at fixed
-cap, and their images also work for the unrestricted composition.
+Thus these are valid choices for the ordinary rule tests.
+Each witness consists of at most $f+1$ context pieces, at most $fc$
+input components and at most $fc+f$ single letters, or of the
+context and at most $f$ name components. All these pieces are in
+$B_s$. Use
+\[
+ D=(B_s)^{2fc+2f+1}
+\]
+with empty factors allowed. Enumerating these products up to the
+maximum observed length takes polynomial time by Theorem~\ref{th:test}.
+Run the ordinary operator with cap $c$ on $K_D$.
+Construction, output size and membership time are polynomial.
+Only linearly many annotated witnesses arise at fixed cap.
+Their images also work for every larger cap and for the
+unrestricted composition.
 \end{proof}
+
+The ordinary rank-zero operator on raw data is unchanged.
+With explicit rank-zero output, reduced data alone cannot give
+the last corollary at cap zero over an alphabet of size at least
+two. Indeed $\Sigma^n$ satisfies every promise, by total length.
+All its distinct reduced data together have polynomial cost in $n$.
+An explicit rank-zero grammar must list every word, requiring
+exponential output even on a characteristic subset of those data.
