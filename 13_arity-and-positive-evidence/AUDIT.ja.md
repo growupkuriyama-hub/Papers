@@ -439,3 +439,7 @@ $T_G\le|G|\max(1,\tau_G)$ なので $|G|^6T_G^3$ は $\Gamma^{12}$ 以下であ�
 ## 記号の衝突の解消と位置づけの改訂（2026年12月16日）
 
 約40組の記号の衝突を英日同時に改名し、二穴側の位置づけ、先行研究との関係、尺度の説明を改訂した。文献は27件。衝突表と変更内容は [research/NOTATION-POSITIONING-2026-12-16.ja.md](research/NOTATION-POSITIONING-2026-12-16.ja.md)。現行の構造検査値はラベル72・文献27・独立数式55。
+
+## Stage 8 の統合（2026年12月16日）
+
+定理2.9（三つのブロック）を追加し、旧系2.9（現系2.10）の証明を置き換えた。採否と確認内容は [research/stage8-claude-review/REVIEW.ja.md](research/stage8-claude-review/REVIEW.ja.md)。現行の構造検査値はラベル73・文献26・独立数式56。
