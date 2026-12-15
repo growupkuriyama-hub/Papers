@@ -45,3 +45,18 @@
   No private PDF, catalog, index, or extracted passages are committed.
 - Next: ingest another bounded authorized batch; build a labelled PDF recall
   benchmark with a denominator, then expand checked statements and search.
+
+## 2026-12-15: checked statements and formula lookup
+
+- Nine locators (three each from Papers 09, 11 and 12) gained source-inspected
+  assumptions and conclusions, search terms and formula spellings where useful.
+  There are now **12 inspected records among 199 public locators**, not 12 new
+  proof audits. No new Lean mappings. Annotations bind to pinned TeX labels
+  and regenerate the committed snapshot byte for byte.
+- Added source filters, optional any-token text matching and exact lookup of
+  curated formula spellings with limited TeX/Unicode normalization.
+- [Small judged pilot](benchmarks/retrieval-pilot.py): scoped lexical top-5
+  changed from 6/9 (all tokens) to 9/9 (any token), with ranks 8/9 at top 1
+  for the latter. Formula lookup matched the full expected set in 7/7 cases
+  (4 positive, 3 negative). Queries and annotations were made in the same
+  session; this is not an independent or corpus-wide benchmark.

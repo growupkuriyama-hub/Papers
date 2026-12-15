@@ -13,6 +13,9 @@ Python 3.10+ with SQLite FTS5. From the Papers root:
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-01-13.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-02v5-09-11-12.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite search 'minimum image size' --field conclusion
+python3 KTI/kti.py --db /tmp/kti.sqlite search 'uniform permutation semantic correctness' --source paper-09 --any
+python3 KTI/kti.py --db /tmp/kti.sqlite search '2ⁿ' --source paper-09 --formula
+python3 KTI/benchmarks/retrieval-pilot.py
 python3 KTI/kti.py --db /tmp/kti.sqlite get KTI-...
 python3 -m unittest discover -s KTI/tests -v
 ```
@@ -28,7 +31,12 @@ The TeX ingestion revision is supplied by the caller. Use the linked revision
 to resolve file and line; a locator is not a page number. Search emits compact
 JSON; detailed summaries and hypotheses require `get`. The `search(db, ...)`
 Python API returns full records. Ranking is lexical BM25, not a judgment of
-whether the assumptions of a theorem are met.
+whether the assumptions of a theorem are met. The default requires every
+query token; `--any` broadens the query and can admit noise. `--formula`
+searches curated formula spellings, with exact lookup after a limited TeX
+and Unicode normalization. It does not expand author macros, apply algebraic
+identities, or search unannotated formulas. Reimport the public JSONL files
+in existing databases to populate new formula rows.
 
 ## Private corpus
 
@@ -63,5 +71,6 @@ Regenerate the additional public snapshot directly from its pinned Git tree:
 
 ```sh
 python3 KTI/public_snapshot.py . 02294160899a05c2096d2d9817d0bc6a46da8370 \
-  paper-02-v5 paper-09 paper-11 paper-12
+  paper-02-v5 paper-09 paper-11 paper-12 \
+  --annotations KTI/records/annotations-02v5-09-11-12.json
 ```
