@@ -799,3 +799,4 @@ import P13.CappedNativeChainTree
 import P13.CappedCoreTreeReplay
 import P13.CappedPrivateLabels
 import P13.CappedCompiledGrammar
+import P13.CappedCompilerTags
