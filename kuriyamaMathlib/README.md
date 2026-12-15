@@ -8,7 +8,7 @@ is `KuriyamaMathlib`. This is not an official part of mathlib.
 
 | Layer | Reusable material |
 | --- | --- |
-| `Core`, `Distribution` | List-based word cuts, polar operators, typed closure and deletion/capture from Paper 09; an exact bridge from singleton frames to free-monoid word distribution |
+| `Core`, `Distribution` | List-based word cuts, polar operators, typed closure and deletion/capture from Paper 09; exact bridges from singleton frames and typed closures to free-monoid word distribution and positive substitutability |
 | `Foundation` | Typed many-sorted operations and grammars, grammar refinement preserving the filtered language, linear contexts and distribution congruence, characteristic samples and semantic locking, positive-word typing, local corners, minimal ideals, commutative fibres and the local-group implication |
 | `TypedWords` | Positive one-hole and two-hole substitutability and refinement; observation tests, safe ideals, and the all-tests specialization |
 
@@ -20,7 +20,11 @@ declarations do not occupy the `P11` or `P13` namespaces.
 
 Six legacy modules are ported from the Paper 09 bootstrap (five verbatim;
 one drops an unused historical TCS #1 alias and narrows its import). A
-new Lean theorem bridges the list-based and free-monoid representations.
+Lean theorems bridge the list-based and free-monoid representations.
+In particular, positive-semigroup substitution is equivalent to equality
+of singleton typed closures for same-type words sharing an accepting
+frame. The distinguished empty type is provably fresh, even when the
+original semigroup already has an identity.
 See [LEGACY_SOURCE_MAP.tsv](LEGACY_SOURCE_MAP.tsv) for provenance.
 
 ## Build and check
