@@ -790,3 +790,4 @@ import P13.NativeUnrestrictedData
 import P13.CappedNativeFactorCount
 import P13.NativeCappedOperator
 import P13.NativeUnrestrictedOperator
+import P13.CappedRowAlignment
