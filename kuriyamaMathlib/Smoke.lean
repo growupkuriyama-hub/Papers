@@ -101,3 +101,24 @@ example : ¬ SingletonClosureSubst epsilonLanguage (fun _ => ()) := by
   simp [frames, epsilonLanguage] at ht
 
 end LegacyCFG
+
+section LegacyMCFG
+open KuriyamaMathlib.LegacyMCFG
+
+#print axioms tupleObservation_refines
+#print axioms namedFill_twoSided
+#print axioms exists_twoSided
+#print axioms namedDistribution_one_iff
+#print axioms namedSharesContext_one_iff
+
+example : tupleObservation List.length (fun i : Fin 2 =>
+    if i = 0 then [true] else [true, false]) = (fun i => if i = 0 then 1 else 2) := by
+  funext i
+  by_cases h : i = 0 <;> simp [tupleObservation, h]
+
+-- Named hole order [1, 0] is intentional: filling follows the names.
+example : rawNamedFill (⟨[[], [], []], [1, 0]⟩ : RawNamedSentenceContext Bool 2)
+    (fun i => if i = 0 then [false] else [true]) = [true, false] := by
+  decide
+
+end LegacyMCFG

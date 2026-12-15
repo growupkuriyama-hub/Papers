@@ -20,10 +20,13 @@
   condition for arbitrary observations. A verified unary example
   separates the nonempty and all-word conditions for an observer without
   a fresh empty value. The original Lean 4.31 constants are not linked.
-- **Next:** port or reimplement the small arity-indexed tuple observation
-  interface from Paper 02 MCFG, with exact source correspondence. Then
-  prove an arity-one context and distribution bridge before importing
-  any experimental derivation or learning interfaces.
+- **Historical Paper 02 MCFG bridge complete at arity one:** componentwise
+  tuple observations and the named-context/fill source definitions are
+  ported. Every well-formed arity-one context is two-sided, with checked
+  distribution and shared-context correspondence. No grammar or
+  learning semantics was imported.
+- **Next:** audit arity-one grammar derivation transfer separately, and
+  keep any larger-fan-out claim separate from the context bridge.
 - **Following:** inventory Paper 01/TCS #1 and the 02 CFG/MCFG sources
   listed in the bootstrap roadmap. Record toolchain and manuscript
   revision, exact declarations and any unproved bridge. Only then import
