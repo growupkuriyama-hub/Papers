@@ -782,3 +782,4 @@ import P13.RegularTestPipeline
 import P13.CappedProductDomain
 import P13.CappedDisplayBound
 import P13.CappedComponentNormalize
+import P13.CappedPrivateUsage
