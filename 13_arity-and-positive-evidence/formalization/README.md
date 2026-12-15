@@ -1,6 +1,10 @@
 # Paper 13 Lean formalization
 
-The current target is the [bilingual manuscript at `423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence). The Stage-5 proof baseline is `b0f324b9`.
+The current target is the Stage 9 bilingual manuscript at `88ce714`;
+[checkpoint 264](checkpoints/264-stage9-restart-three-block-witness.md)
+records the new baseline and the first verified directions.
+
+The previous fully audited target is the [bilingual manuscript at `423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence). The Stage-5 proof baseline is `b0f324b9`.
 
 [Checkpoint 262](checkpoints/262-unconditional-proposition-9-2.md)
 closes the last standard-model dependency. The named theorem
