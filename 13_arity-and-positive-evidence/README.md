@@ -16,7 +16,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 **Theorem 2.6** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
 
-**Theorem 2.7** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. The corollary in Section 9 makes the test independent of the recognizing morphism. Proposition 2.8 collects the quantitative refinements of both theorems (fixed-rank cardinality and time, exponential growth on failure), which the classification itself does not need.
+**Theorem 2.7** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 2.9 makes the test independent of the recognizing morphism. Proposition 2.8 collects the quantitative refinements of both theorems (fixed-rank cardinality and time, exponential growth on failure), which the classification itself does not need.
 
 | Scope | Result |
 | --- | --- |
