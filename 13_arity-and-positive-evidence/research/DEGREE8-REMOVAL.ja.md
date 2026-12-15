@@ -38,3 +38,25 @@ git add -- "$d" && git commit -m "Restore diagonal degree 8 in a separate branch
 ```
 
 削除後に他の箇所を編集していれば、上の5ファイル（英日）について差分を確認して手で統合する。main を強制的に巻き戻さない。
+
+## 追加：付録の解消（2026-12-16）
+
+次数8に続き、著者の判断で系「No uniform degree for independent tests」（cor:radix）も外し、付録をなくした。
+
+- 基準 main: `bff9ccdd`。退避先: [archive/pre-no-radix-bff9ccd/](archive/pre-no-radix-bff9ccd/)（英日の全 TeX・PDF・README・PAPER.yaml・AUDIT・checks/replay.txt）。
+- 要旨：独立検査に一様な次数がないとする最後の一文を削除。
+- 導入：主結果 D（Degrees）と「付録は分類に使わない」の文を削除。節の案内、表2の注記、2.5節の付録への言及を削除。
+- 付録の残り二段落は本文の注に吸収：多穴の次数 $f k_\theta$ は §4「Conclusion for $\bar d\ge2$」の直後の段落「The degree」へ、一穴の次数が像の大きさの種類数 $\ell_s$ に高々線形であることは §5「Completion for $\bar d=1$」の証明末尾の一文へ。
+- `degree.tex`（英日）を現行ソースから削除（退避先と Git 履歴に残る）。
+- 検証：英日 latexmk 成功、未定義参照・引用なし。英 30 ページ。replay の構造検査はラベル 74→72。総語数 16,636→16,165、主張 36→35、証明語数 5,847→5,628。
+
+復元（別ブランチで）：
+
+```sh
+git switch -c 13/restore-radix
+d=13_arity-and-positive-evidence
+git restore --source=bff9ccdd -- "$d/main.tex" "$d/classification.tex" "$d/completion.tex" "$d/period.tex" "$d/degree.tex" "$d/japanese/main_JP.tex" "$d/japanese/classification.tex" "$d/japanese/completion.tex" "$d/japanese/period.tex" "$d/japanese/degree.tex" "$d/checks/replay.txt"
+git diff
+```
+
+次数8まで戻す場合は前節の手順（基準 `403e274e`）を使う。

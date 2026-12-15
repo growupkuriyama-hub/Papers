@@ -431,3 +431,7 @@ $T_G\le|G|\max(1,\tau_G)$ なので $|G|^6T_G^3$ は $\Gamma^{12}$ 以下であ�
 ## 次数8の削除（2026年12月15日）
 
 著者の判断により、一穴対角の次数8（代表長 $O_s(N^4\tau^3)$、標本費用 $O_s(|G|^5T_G^3)$）を現行原稿から外した。原本は [research/archive/pre-no-degree8-403e274/](research/archive/pre-no-degree8-403e274/)、変更表と復元手順は [research/DEGREE8-REMOVAL.ja.md](research/DEGREE8-REMOVAL.ja.md)。上の第11節などの次数8に関する記録は履歴として残す。現行の構造検査値はラベル74・文献17・独立数式55。
+
+## 付録の解消（2026年12月16日）
+
+系「No uniform degree for independent tests」を外し、付録をなくした。残る次数の記述は §4・§5 の注に移した。原本は [research/archive/pre-no-radix-bff9ccd/](research/archive/pre-no-radix-bff9ccd/)、手順は [research/DEGREE8-REMOVAL.ja.md](research/DEGREE8-REMOVAL.ja.md)。現行の構造検査値はラベル72・文献17・独立数式55。

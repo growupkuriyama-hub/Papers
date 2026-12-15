@@ -21,7 +21,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 | Scope | Result |
 | --- | --- |
 | One hole, CFG | Exact commutative-fibre criterion. Polynomial sample cost in CFG size $|G|$ and rule thickness $T$ on the polynomial side. Fixed-alphabet exponential lower bound otherwise. |
-| Independent tests, one hole | The Local period lemma gives degree linear in the number of image sizes (Appendix A). The no-uniform-degree corollary shows this dependence is necessary up to constants, even with a two-valued test. |
+| Independent tests, one hole | The Local period lemma gives degree linear in the number of image sizes. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
 | Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
@@ -39,7 +39,7 @@ Section 2.5 splits the proofs of Theorems 2.6 and 2.7 into fourteen modules (Tab
 - **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
 - **Learning:** Definition 7.1, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.6 and 7.9. Corollary 7.8 (fixed cap) is needed only for Proposition 2.8(a). Table 3 lists the operators.
 
-Appendix A (degrees, and the absence of a uniform degree for independent tests) is not used by the classification. The Boolean decision procedure in §8 uses the run annotations of §4 and does not depend on the period proof.
+The manuscript has no appendix. The Boolean decision procedure in §8 uses the run annotations of §4 and does not depend on the period proof.
 
 ## Source layout / 現行 TeX と研究資料の区別
 
@@ -47,14 +47,14 @@ Only the following two independent source sets are used for the current manuscri
 
 | Edition | Entry point | Included files (relative to its directory) |
 | --- | --- | --- |
-| English | [main.tex](main.tex) | `classification.tex`, `growth.tex`, `completion.tex`, `period.tex`, `obstruction.tex`, `learning.tex`, `comparison.tex`, `degree.tex`, `references.tex` |
-| Japanese | [japanese/main_JP.tex](japanese/main_JP.tex) | The same nine section filenames, under `japanese/`. |
+| English | [main.tex](main.tex) | `classification.tex`, `growth.tex`, `completion.tex`, `period.tex`, `obstruction.tex`, `learning.tex`, `comparison.tex`, `references.tex` |
+| Japanese | [japanese/main_JP.tex](japanese/main_JP.tex) | The same eight section filenames, under `japanese/`. |
 
 - [research/archive/](research/archive/): historical manuscript snapshots and unused proof fragments; not part of either current build.
 - [research/pre-astra-stage2/PROOF.tex](research/pre-astra-stage2/PROOF.tex): research-only alternative proof, preserved alongside its supporting reports; not an input to the current manuscript.
 - `formalization/` and `checks/`: separate Lean and finite-check sources; not TeX manuscript inputs.
 
-現行原稿の編集対象は英語版・日本語版の上記各10ファイルです。旧稿や代替証明は研究履歴として保持し、現行原稿には混ぜません。投稿用ソースを準備するときは対象言語版の10個の TeX を選び、`research/` を同梱する必要はありません。
+現行原稿の編集対象は英語版・日本語版の上記各9ファイルです。旧稿や代替証明は研究履歴として保持し、現行原稿には混ぜません。投稿用ソースを準備するときは対象言語版の9個の TeX を選び、`research/` を同梱する必要はありません。
 
 ## Reproduction
 
@@ -93,3 +93,5 @@ The Japanese audit records the additional replay of the original two-hole checks
 
 
 **Diagonal degree 8 removed (15 December 2026).** [Changes and restoration instructions](research/DEGREE8-REMOVAL.ja.md). The diagonal estimate (degree 8) is no longer in the manuscript; the classification proofs are unchanged. The English and Japanese sources before the removal are stored under [research/archive/pre-no-degree8-403e274](research/archive/pre-no-degree8-403e274/).
+
+**Appendix removed (16 December 2026).** [Changes and restoration instructions](research/DEGREE8-REMOVAL.ja.md#追加付録の解消2026-12-16). The corollary on the absence of a uniform degree for independent tests is no longer in the manuscript. The two remaining degree remarks are absorbed into Sections 4 and 5, and `degree.tex` is no longer a source file. The sources before this change are stored under [research/archive/pre-no-radix-bff9ccd](research/archive/pre-no-radix-bff9ccd/).
