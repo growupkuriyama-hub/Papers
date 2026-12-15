@@ -88,8 +88,23 @@ class IndexTests(unittest.TestCase):
         self.assertEqual({row["source"] for row in result},
                          {"paper-02-v5", "paper-09", "paper-11", "paper-12"})
         self.assertEqual(sum(row["records"] for row in result), 98)
-        self.assertTrue(all(row["status"] == "candidate"
-                            for row in kti.search(self.db, "theorem")))
+        self.assertEqual(self.db.execute(
+            "SELECT count(*) FROM locator WHERE json_extract(payload, '$.status') = ?",
+            ("source_checked_locator",)).fetchone()[0], 9)
+
+    def test_curated_formula_and_broad_text_search(self):
+        file = Path(__file__).resolve().parents[1] / "records/papers-02v5-09-11-12.jsonl"
+        list(kti.curated_index(self.db, file))
+        labels = lambda rows: {r["locator"]["label"] for r in rows}
+        self.assertEqual(labels(kti.search_formula(self.db, "2ⁿ", "paper-09")),
+                         {"thm:qdl-short-orders", "thm:qdl-matched-fold"})
+        self.assertFalse(kti.search_formula(self.db, "2ⁿ", "paper-12"))
+        self.assertFalse(kti.search_formula(self.db, "2ₙ"))
+        self.assertFalse(kti.search_formula(self.db, "2^{n+1}"))
+        self.assertNotEqual(kti.formula_key(r"\Omega x"), kti.formula_key(r"\Omegax"))
+        self.assertFalse(kti.search(self.db, "unmatched Parikh", source="paper-12"))
+        self.assertEqual(labels(kti.search(self.db, "unmatched Parikh", match="any",
+                                           source="paper-12")), {"th:test"})
 
     def test_private_policy(self):
         f = self.root / "private.sqlite"

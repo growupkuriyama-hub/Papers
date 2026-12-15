@@ -7,7 +7,8 @@
 2. Improve the PDF candidate recall and audits: numbered headings on
    multi-column and broken lines, numbered examples, and labeled recall
    checks. Then index more authored papers and frozen submission snapshots.
-3. Add schema validation, an audited Lean mapping lane, relations with source
-   evidence, and a two-tier semantic/formula retrieval benchmark. Rank with
-   applicability features only after measuring retrieval. No external
-   embeddings without approved data scope.
+3. Scale curated coverage, add schema validation and verify source-linked
+   dependency relations and audited Lean mappings. Benchmark the current
+   lexical/formula lanes on held-out judgments before adding semantic ranking
+   or features about applicability. No external embeddings without approved
+   data scope.

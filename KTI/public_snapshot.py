@@ -44,13 +44,35 @@ def collect(repo, revision, keys):
             "SELECT payload FROM locator ORDER BY source_key, id")]
 
 
+def annotate(rows, notes):
+    identity = lambda row: (row["source"], row["edition"], row["locator"].get("label"))
+    allowed = {"assumptions", "conclusion", "concepts", "formulas", "status",
+               "math_status", "content_provenance"}
+    index = {identity(row): row for row in rows if row["locator"].get("label")}
+    seen = set()
+    for note in notes:
+        target = (note["source"], note["edition"], note["label"])
+        if target in seen or target not in index:
+            raise ValueError(f"duplicate or stale annotation: {target}")
+        patch = {key: val for key, val in note.items() if key not in ("source", "edition", "label")}
+        if not patch.keys() <= allowed:
+            raise ValueError(f"unsupported annotation fields: {patch.keys() - allowed}")
+        index[target].update(patch)
+        seen.add(target)
+    return rows
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("repository", type=Path)
     p.add_argument("revision")
     p.add_argument("source", nargs="+", choices=sorted(SOURCES))
+    p.add_argument("--annotations", type=Path)
     a = p.parse_args()
-    for row in collect(a.repository, a.revision, sorted(set(a.source))):
+    rows = collect(a.repository, a.revision, sorted(set(a.source)))
+    if a.annotations:
+        rows = annotate(rows, json.loads(a.annotations.read_text()))
+    for row in rows:
         print(json.dumps(row, ensure_ascii=False, sort_keys=True))
 
 

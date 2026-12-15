@@ -13,7 +13,7 @@ regenerates PDF candidate IDs while leaving public TeX IDs unchanged.
 
 Optional independent fields: author/title/year/DOI/arXiv, printed and anthology
 page ranges, proof span, statement (original paraphrase), assumptions,
-quantifiers, conclusion, concepts/synonyms, normalised formula, links with
+quantifiers, conclusion, concepts/synonyms, curated formula spellings (`formulas`), links with
 relation/evidence, math_status and Lean mapping. Missing means unknown, not
 false. `candidate` means extracted location only. `source_checked_locator`
 means a manually inspected passage; it does not mean independently proved.
@@ -25,3 +25,10 @@ cannot become durable literature identities until reconciled. SHA checks
 validate bytes, not the correctness of a citation. The index keeps one active
 edition per source track; give frozen/archive editions distinct source keys
 until a full version graph is implemented.
+
+A `formulas` list contains strings intended for retrieval. A spelling can
+use standardized typography rather than reproduce the source verbatim.
+Matches do not assert mathematical equivalence. `content_provenance`
+distinguishes paraphrase and retrieval aliases from primary-source wording.
+Annotations bind to the exact source track, Git commit and TeX label;
+the generator refuses stale or duplicate annotations.

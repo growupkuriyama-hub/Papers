@@ -22,6 +22,9 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS policy(visibility TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS source(key TEXT PRIMARY KEY, revision TEXT, checksum TEXT, stats TEXT);
 CREATE TABLE IF NOT EXISTS locator(id TEXT PRIMARY KEY, source_key TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS formula(key TEXT NOT NULL, id TEXT NOT NULL,
+    source_key TEXT NOT NULL, PRIMARY KEY(key, id));
+CREATE INDEX IF NOT EXISTS formula_source ON formula(source_key);
 CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(id UNINDEXED, source_key UNINDEXED,
     heading, statement, assumptions, conclusion, concepts, tokenize='unicode61 remove_diacritics 2');
 """
@@ -77,11 +80,13 @@ def cached(db, key, rev, checksum):
 def update(db, key, rev, checksum, items, **stats):
     stats = {"source": key, "records": len(items), **stats}
     with db:
-        for table in ("search", "locator"):
+        for table in ("search", "locator", "formula"):
             db.execute(f"DELETE FROM {table} WHERE source_key=?", (key,))
         for item in items:
             db.execute("INSERT INTO locator VALUES (?,?,?)",
                        (item["id"], key, json.dumps(item, ensure_ascii=False)))
+            for alias in {formula_key(surface) for surface in item.get("formulas", [])} - {""}:
+                db.execute("INSERT INTO formula VALUES (?,?,?)", (alias, item["id"], key))
             db.execute("INSERT INTO search VALUES (?,?,?,?,?,?,?)", (
                 item["id"], key, item["heading"], item.get("statement", ""),
                 " ".join(item.get("assumptions", [])), item.get("conclusion", ""),
@@ -242,18 +247,70 @@ def curated_index(db, path):
         yield update(db, key, rev, digest(raw), items, curated=True)
 
 
-def search(db, query, field=None, limit=10):
+SUPERSCRIPTS = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵗ", "0123456789nt"))
+FORMULA_SYMBOLS = {"Σ": r"\Sigma", "τ": r"\tau", "η": r"\eta",
+                   "≤": r"\le", "≥": r"\ge", "Ω": r"\Omega", "·": r"\cdot",
+                   "∼": r"\sim", "→": r"\to", "−": "-"}
+FORMULA_ESCAPES = {r"\left": "", r"\right": "", r"\leq": r"\le",
+                   r"\geq": r"\ge", r"\neq": r"\ne", r"\rightarrow": r"\to"}
+
+
+def formula_key(text):
+    """Conservative spelling normalization, not a TeX parser or an algebra CAS."""
+    text = unicodedata.normalize("NFC", text.strip())
+    for left, right in ((r"\(", r"\)"), (r"\[", r"\]"), ("$$", "$$"), ("$", "$")):
+        if text.startswith(left) and text.endswith(right) and len(text) >= len(left + right):
+            text = text[len(left):-len(right)]
+            break
+    text = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵗ]+", lambda m: "^{" +
+                  "".join(SUPERSCRIPTS[c] for c in m[0]) + "}", text)
+    # Tokenize control words before discarding layout spaces. For example
+    # \Omega x is two tokens but \Omegax is one unknown command.
+    parts = []
+    for token in re.findall(r"\\[A-Za-z]+|\\[^\s]|[^\s]", text):
+        token = FORMULA_ESCAPES.get(token, FORMULA_SYMBOLS.get(token, token))
+        if token:
+            parts.append(token)
+    i = 0
+    result = []
+    while i < len(parts):
+        if (i + 3 < len(parts) and parts[i] in ("^", "_")
+                and parts[i+1] == "{" and parts[i+3] == "}"
+                and parts[i+2] not in "{}"):
+            result.extend([parts[i], parts[i+2]])
+            i += 4
+        else:
+            result.append(parts[i])
+            i += 1
+    return " ".join(result)
+
+
+def search_formula(db, query, source=None, limit=10):
+    key = formula_key(query)
+    if not key:
+        return []
+    rows = db.execute("""SELECT l.payload FROM formula f JOIN locator l ON f.id=l.id
+        WHERE f.key=? AND (? IS NULL OR f.source_key=?) ORDER BY f.source_key, f.id LIMIT ?""",
+        (key, source, source, max(1, min(50, limit)))).fetchall()
+    return [json.loads(r[0]) for r in rows]
+
+
+def search(db, query, field=None, limit=10, *, match="all", source=None):
     terms = re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", query), re.UNICODE)
     if not terms:
         return []
     if field not in (None, "heading", "statement", "assumptions", "conclusion", "concepts"):
         raise ValueError("unknown search field")
-    expr = " AND ".join(f'"{t}"' for t in terms[:30])
+    if match not in ("all", "any"):
+        raise ValueError("unknown match mode")
+    sep = " AND " if match == "all" else " OR "
+    expr = sep.join(f'"{t}"' for t in dict.fromkeys(terms[:30]))
     if field:
         expr = f"{field}: ({expr})"
     rows = db.execute("""SELECT l.payload FROM search JOIN locator l ON search.id=l.id
-        WHERE search MATCH ? ORDER BY bm25(search,0,0,6,3,3,3,2), search.id LIMIT ?""",
-        (expr, max(1, min(50, limit)))).fetchall()
+        WHERE search MATCH ? AND (? IS NULL OR l.source_key=?)
+        ORDER BY bm25(search,0,0,6,3,3,3,2), search.id LIMIT ?""",
+        (expr, source, source, max(1, min(50, limit)))).fetchall()
     return [json.loads(r[0]) for r in rows]
 
 
@@ -279,12 +336,18 @@ def main():
     s.add_argument("query")
     s.add_argument("--field", choices=["heading", "statement", "assumptions", "conclusion", "concepts"])
     s.add_argument("--limit", type=int, default=10)
+    s.add_argument("--source")
+    options = s.add_mutually_exclusive_group()
+    options.add_argument("--any", action="store_true", help="match any query token")
+    options.add_argument("--formula", action="store_true", help="lookup a curated formula spelling")
     g = sub.add_parser("get")
     g.add_argument("id")
     sub.add_parser("stats")
     a = p.parse_args()
     if a.op in ("pdf", "catalog") and not a.private:
         p.error("PDF ingestion requires --private and a separate local database")
+    if a.op == "search" and a.formula and a.field:
+        p.error("--formula cannot be combined with --field")
     db = connect(a.db, a.private)
     if a.op == "tex":
         result = tex_index(db, Path(a.root).resolve(), a.main, a.source, a.edition)
@@ -295,9 +358,12 @@ def main():
     elif a.op == "curated":
         result = list(curated_index(db, Path(a.file)))
     elif a.op == "search":
+        matches = (search_formula(db, a.query, a.source, a.limit) if a.formula else
+                   search(db, a.query, a.field, a.limit,
+                          match="any" if a.any else "all", source=a.source))
         result = [{k: v for k, v in item.items() if k not in
                    ("statement", "assumptions", "conclusion", "concepts")}
-                  for item in search(db, a.query, a.field, a.limit)]
+                  for item in matches]
     elif a.op == "get":
         row = db.execute("SELECT payload FROM locator WHERE id=?", (a.id,)).fetchone()
         result = json.loads(row[0]) if row else None
