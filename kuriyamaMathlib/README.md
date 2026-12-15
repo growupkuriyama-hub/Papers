@@ -47,5 +47,18 @@ hashes. The two kinds of ports are checked mechanically against those originals.
 If you do not have the historical source commit locally, fetch
 `kuriyama-mathlib/bootstrap` from the Papers remote before running the script.
 
+## Historical Paper 02 CFG adapter
+
+`KuriyamaMathlib.Distribution.LegacyCFG` mirrors the bodies of
+[Paper02CFG.lean at aa58e5a](https://github.com/growupkuriyama-hub/Papers/blob/aa58e5a98cb684a835981ef263466bdac6029c0d/KuriyamaMathlib/KuriyamaMathlib/Paper02CFG.lean)
+(blob `2ca2e8bd00adf0d5a932402e952f572e720655dd`) and the two
+[TCS #1 context predicates at ecc6209](https://github.com/growupkuriyama-hub/tcs1-lean-formalization/blob/ecc6209fa38ade5f987cab31ca2f3b8250a34a94/LeanCfgProject/TCS1/FixedHSubstitutability.lean)
+(blob `7fd252daf5f0abcaa9a1c05ae5eafc94bffb90de`). The two substituted
+words must be nonempty and the surroundings may be empty. No multiplication
+or fresh empty-word observation is assumed. The equivalence is checked on
+the new package's Lean toolchain using those mirrored definitions; it
+does not link against the archived Lean package or establish the Paper 02
+classification theorems.
+
 See [ROADMAP.md](ROADMAP.md) for the separation between imported proofs,
 historical artifacts, and planned work.
