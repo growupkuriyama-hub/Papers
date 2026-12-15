@@ -785,3 +785,4 @@ import P13.CappedComponentNormalize
 import P13.CappedPrivateUsage
 import P13.NativeEnlargedOperator
 import P13.NativeCappedBasis
+import P13.CappedUnaryAdapter
