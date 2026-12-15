@@ -345,3 +345,9 @@ DFA空性から直接帰着し、概説の量化を整合。次は両言語の�
 ## 2026-12-15　Lean 検証の完了を説明文書に反映（Claude）
 
 著者の承認により、`README.md`、`PAPER.yaml`、`AUDIT.ja.md`、`formalization/README.md` の古い記述を[チェックポイント263](../formalization/checkpoints/263-final-bilingual-lean-verification.md)に合わせた。原稿本文、PDF、Lean のソースは変更していない。詳細は [AUDIT](../AUDIT.ja.md) の末尾。
+
+### Stage 6 準備 · P1
+
+- **P1** 出現を使う消去から距離差・最大公約数の閉性を証明。C.1の先頭片を廃止。次は異分野の候補と照合。
+
+[進行記録](stage6-preparation/STATUS.md)
