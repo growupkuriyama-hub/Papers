@@ -28,3 +28,31 @@ for row in csv.DictReader(records[1:], delimiter="\t"):
         raise SystemExit(f"port discrepancy: {row['port']}")
     count += 1
 print(f"{count} source hashes and namespace ports verified")
+
+records = (root / "LEGACY_SOURCE_MAP.tsv").read_text().splitlines()
+commit, source_root = records[0].removeprefix(prefix).split("; source root ")
+if not re.fullmatch(r"[0-9a-f]{40}", commit):
+    raise SystemExit("invalid legacy source commit")
+count = 0
+for row in csv.DictReader(records[1:], delimiter="\t"):
+    original = subprocess.check_output(
+        ["git", "show", f"{commit}:{source_root}/{row['source']}"], cwd=root
+    )
+    if hashlib.sha256(original).hexdigest() != row["source-sha256"]:
+        raise SystemExit(f"legacy origin hash mismatch: {row['source']}")
+    expected = original
+    if row["adaptation"] == "remove-legacy-alias":
+        expected = expected.replace(
+            b"import LeanCfgProject.TCS1.FixedHSubstitutability",
+            b"import Mathlib.Data.Set.Basic",
+            1,
+        )
+        start = expected.index(b"abbrev FiniteMonoidObservation")
+        end = expected.index(b"/-- The fibre", start)
+        expected = expected[:start] + expected[end:]
+    elif row["adaptation"] != "verbatim":
+        raise SystemExit(f"unknown adaptation: {row['adaptation']}")
+    if (root / row["port"]).read_bytes() != expected:
+        raise SystemExit(f"legacy port discrepancy: {row['port']}")
+    count += 1
+print(f"{count} legacy source hashes and ports verified")

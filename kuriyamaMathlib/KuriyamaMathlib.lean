@@ -1,3 +1,7 @@
 import KuriyamaMathlib.Foundation.Contexts
 import KuriyamaMathlib.TypedWords.Arity
 import KuriyamaMathlib.TypedWords.Observation
+import KuriyamaMathlib.Core.WordCuts
+import KuriyamaMathlib.Distribution.DeletionCapture
+import KuriyamaMathlib.Distribution.NonemptyRefinement
+import KuriyamaMathlib.Distribution.FreeMonoidBridge

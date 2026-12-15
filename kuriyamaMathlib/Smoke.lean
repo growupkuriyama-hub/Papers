@@ -18,3 +18,12 @@ open KuriyamaMathlib.Foundation KuriyamaMathlib.TypedWords
 #print axioms subTwo_refine
 #print axioms Observation.safe_maximal
 #print axioms Observation.all_tests_iff_paper11
+
+#check KuriyamaMathlib.cut_append_middle
+#check KuriyamaMathlib.typed_polar_galois
+#check KuriyamaMathlib.one_word_deletion_capture
+#check KuriyamaMathlib.wordDist_iff_singleton_frames
+#print axioms KuriyamaMathlib.cut_append_middle
+#print axioms KuriyamaMathlib.typed_polar_galois
+#print axioms KuriyamaMathlib.one_word_deletion_capture
+#print axioms KuriyamaMathlib.wordDist_iff_singleton_frames
