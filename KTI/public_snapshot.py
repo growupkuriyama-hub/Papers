@@ -2,18 +2,20 @@
 """Build candidate locators from pinned Papers Git trees, not a dirty checkout."""
 import argparse
 import json
+import posixpath
 import re
 import subprocess
 import tempfile
 from pathlib import Path
 
-from kti import connect, tex_index
+from kti import TEX, connect, tex_index
 
 SOURCES = {
     "paper-02-v5": "02-v5-mcfg-regular-skeletons/main.tex",
     "paper-09": "09_typed-fcp-fkp/main.tex",
     "paper-11": "11_sigma-grammar-quantitative-learning/main.tex",
     "paper-12": "12_two-hole-distributional-learning/main.tex",
+    "paper-13-bplus": "13_arity-and-positive-evidence/main.tex",
 }
 
 
@@ -27,16 +29,31 @@ def collect(repo, revision, keys):
         for key in keys:
             entry = SOURCES[key]
             directory = str(Path(entry).parent)
-            for name in git("ls-tree", "-r", "--name-only", "-z", revision, "--",
-                            directory).decode().split("\0"):
-                # Scan only authors' entrypoints and their TeX dependencies.
-                # Archives, Japanese editions, and research notes are not traversed
-                # unless part of the entrypoint via input/include.
-                if not name.endswith(".tex"):
+            members = set(git("ls-tree", "-r", "--name-only", "-z", revision, "--",
+                              directory).decode().split("\0"))
+            pending, seen = [entry], set()
+            # Prepare only reachable TeX inputs, avoiding unrelated archive blobs.
+            # Use the same entrypoint-first resolution as tex_index.
+            while pending:
+                name = pending.pop()
+                if name in seen or name not in members:
                     continue
+                seen.add(name)
+                data = git("show", f"{revision}:{name}")
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(git("show", f"{revision}:{name}"))
+                path.write_bytes(data)
+                tex = re.sub(r"(?m)(?<!\\)%.+$", "", data.decode())
+                for token in TEX.finditer(tex):
+                    include = token.group(5)
+                    if not include:
+                        continue
+                    inc = Path(include)
+                    if not inc.suffix:
+                        inc = inc.with_suffix(".tex")
+                    primary = posixpath.normpath(str(Path(entry).parent / inc))
+                    fallback = posixpath.normpath(str(Path(name).parent / inc))
+                    pending.append(primary if primary in members else fallback)
             stats = tex_index(db, root, entry, key, revision)
             if not stats["records"] or stats["skipped"]:
                 raise ValueError(f"{key}: empty index or unresolved TeX: {stats['skipped']}")

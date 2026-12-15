@@ -77,3 +77,26 @@
   attempted paths remains unverified.
 - Nine tests pass. Next: evaluate on a separate corpus before changing
   citation heuristics; continue bounded PDF ingestion and annotation.
+
+## 2026-12-15: B+ source refresh and explicit reference graph
+
+- The Paper 13 B+ manuscript at `00dc5048169979de56e85eab40c76318d431280d`
+  adds 44 English TeX locators, including three source-inspected statements.
+  The previous `paper-13` track remains pinned and searchable. No Lean
+  coverage or earlier proof audit is imputed to the new editorial edition.
+  Public totals: 243 records across seven source tracks (six paper
+  families); 15 source-inspected records.
+- 168 directed explicit references with 199 path/line observations across
+  243 validated statement spans and 178 adjacent proof spans. There are
+  33 occurrences targeting labels outside the indexed claims, not assumed
+  missing TeX labels. These links are neither necessary proof dependencies
+  nor a complete enumeration of cross-references.
+- A disjoint private batch attempted 14 further catalog paths; nine
+  checksum-matched PDFs yielded 180 pages and 159 candidates, with no empty
+  extraction pages. Five connector lookups returned Not Found. Across the
+  two disjoint pilots, 23 distinct PDF hashes and 369 pages have been
+  processed, yielding 389 candidates with extractor v3. No private source,
+  record list or working database was committed.
+- Next: verify cross-edition mappings by statement rather than by label,
+  keep extending the restricted pilot, and separately certify any claimed
+  reuse of Lean results.

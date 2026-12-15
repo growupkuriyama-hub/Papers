@@ -32,3 +32,12 @@ Matches do not assert mathematical equivalence. `content_provenance`
 distinguishes paraphrase and retrieval aliases from primary-source wording.
 Annotations bind to the exact source track, Git commit and TeX label;
 the generator refuses stale or duplicate annotations.
+
+## Edges
+
+The separate JSONL file stores one `explicit_tex_reference` edge per
+directed pair of KTI IDs. The `from` and `to` endpoints belong to the same
+`source` and `edition`; `from_label` may be null for unlabelled statements.
+Each item of `evidence` gives the TeX `path`, `line` and `section` (either
+`statement` or `adjacent_proof`). The edge asserts observable citation
+syntax, not necessity, implication, equivalence, or Lean proof dependency.
