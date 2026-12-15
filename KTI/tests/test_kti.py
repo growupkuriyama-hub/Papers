@@ -106,6 +106,12 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(labels(kti.search(self.db, "unmatched Parikh", match="any",
                                            source="paper-12")), {"th:test"})
 
+    def test_alphabetic_heading_is_not_an_ordinary_inline_reference(self):
+        self.assertEqual(kti.PDF.match("Theorem A (Main result)").groups(), ("Theorem", "A"))
+        self.assertEqual(kti.PDF.match("Theorem B. Let x").groups(), ("Theorem", "B"))
+        self.assertIsNone(kti.PDF.match("Theorem A implies the claim"))
+        self.assertIsNone(kti.PDF.match("Theorem a: reference"))
+
     def test_private_policy(self):
         f = self.root / "private.sqlite"
         kti.connect(str(f), private=True).close()

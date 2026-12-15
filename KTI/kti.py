@@ -14,10 +14,16 @@ from pathlib import Path, PurePosixPath
 VERSION = 1
 KINDS = "theorem lemma proposition corollary definition fact claim property observation counterexample algorithm conjecture problem remark example"
 TEX = re.compile(r"\\begin\{(" + "|".join(KINDS.split()) + r")\*?\}(?:\s*\[([^\]\n]{1,200})\])?|\\end\{(" + "|".join(KINDS.split()) + r")\*?\}|\\label\{([^{}\n]+)\}|\\(?:input|include)\{([^{}\n]+)\}")
-PDF_EXTRACTOR = "poppler-bbox-v2"
+PDF_EXTRACTOR = "poppler-bbox-v3"
 KIND_PATTERN = "|".join(KINDS.split())
 PDF_KIND = re.compile(r"(?:" + KIND_PATTERN + r")", re.I)
-PDF = re.compile(r"^\s*(" + KIND_PATTERN + r")\s+(\d+(?:[.\-–]\d+)*|[A-Z](?:\.\d+)+)(?=[.):\s]|$)", re.I)
+# Standalone alphabetic labels require a heading delimiter; "Theorem A
+# implies ..." is frequently an ordinary citation. Numbered citations
+# are still possible and remain candidates, not verified headings.
+PDF = re.compile(r"^\s*(" + KIND_PATTERN + r")\s+"
+                 r"(\d+(?:[.\-–]\d+)*(?=[.):\s]|$)|"
+                 r"(?-i:[A-Z])(?:\.\d+)+(?=[.):\s]|$)|"
+                 r"(?-i:[A-Z])(?=\s*[.:(]))", re.I)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS policy(visibility TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS source(key TEXT PRIMARY KEY, revision TEXT, checksum TEXT, stats TEXT);

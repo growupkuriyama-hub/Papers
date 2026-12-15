@@ -5,7 +5,7 @@ track), `edition` (Git commit or PDF SHA-256), `kind`, `heading`, `status`,
 and `locator`. The locator is either `path,line,end_path,end_line,label?`
 or `path,pdf_page,text_line,printed_label,sha256`. A printed label is not a
 printed page. Printed page numbering needs independent confirmation.
-For PDF extractor v2, `text_line` counts Poppler lines in block order, not
+For the block-layout PDF extractors (v2 and later), `text_line` counts Poppler lines in block order, not
 `pdftotext -layout` rows. The optional `line_span` is 1 or 2 and `bbox` is
 [xMin, yMin, xMax, yMax] in Poppler page coordinates. The extractor tag
 tells consumers which location convention applies. Updating therefore

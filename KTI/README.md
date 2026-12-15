@@ -66,6 +66,8 @@ extracted line(s), not the complete theorem. Raw control glyphs that are invalid
 XML are replaced in memory, with replacement counts reported. Candidates can
 include line-initial citations and can miss OCR scans and unnumbered claims.
 No candidate is promoted by extraction. See [schema/record.md](schema/record.md).
+Run the rendered-page check on public Git objects with
+`python3 KTI/benchmarks/pdf-heading-gold.py .`.
 
 Regenerate the additional public snapshot directly from its pinned Git tree:
 
