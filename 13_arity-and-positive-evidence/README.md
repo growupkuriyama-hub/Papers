@@ -20,7 +20,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 | Scope | Result |
 | --- | --- |
-| One hole, CFG | Exact commutative-fibre criterion. On the polynomial side (Appendix A) the sample cost is $O_s(|G|^5T^3)$ in CFG size $|G|$ and rule thickness $T$, degree 8, and degree 11 in the sum of size, nonterminal thickness $\tau_G$ (the thickness of TCS #1) and two (representatives $O_s(|G|^4T^3)$). Fixed-alphabet exponential lower bound otherwise. |
+| One hole, CFG | Exact commutative-fibre criterion. Polynomial sample cost in CFG size $|G|$ and rule thickness $T$ on the polynomial side. Fixed-alphabet exponential lower bound otherwise. |
 | Independent tests, one hole | The Local period lemma gives degree linear in the number of image sizes (Appendix A). The no-uniform-degree corollary shows this dependence is necessary up to constants, even with a two-valued test. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
@@ -35,11 +35,11 @@ The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-
 Section 2.5 splits the proofs of Theorems 2.6 and 2.7 into fourteen modules (Table 2), each with its own statement, inputs and literature. Lemma 2.1 (one context, one class) is used throughout. Section 6.4 assembles the proof of Theorem 2.7 and Section 7.7 that of Theorem 2.6.
 
 - **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, then Lemmas 4.3–4.5 and the bound (B).
-- **One hole:** Lemmas 3.1–3.3 and the bounded-height preparation of Section 4, then Section 5: Crossing, Distinct powers, Sites and Few sites. Few sites contains the comparison argument directly in terms of changes of the original tree; Local period uses it in rank descent, while the diagonal estimate in Appendix A uses it at minimum image size. One decomposition supplies the bounded periodic spelling for completion.
+- **One hole:** Lemmas 3.1–3.3 and the bounded-height preparation of Section 4, then Section 5: Crossing, Distinct powers, Sites and Few sites. Few sites contains the comparison argument directly in terms of changes of the original tree; Local period uses it in rank descent. One decomposition supplies the bounded periodic spelling for completion.
 - **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
 - **Learning:** Definition 7.1, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.6 and 7.9. Corollary 7.8 (fixed cap) is needed only for Proposition 2.8(a). Table 3 lists the operators.
 
-Appendix A (explicit degrees, including degree 8 on the diagonal) is not used by the classification. Table 4 lists the orders used in its proof. The Boolean decision procedure in §8 uses the run annotations of §4 and does not depend on the period proof.
+Appendix A (degrees, and the absence of a uniform degree for independent tests) is not used by the classification. The Boolean decision procedure in §8 uses the run annotations of §4 and does not depend on the period proof.
 
 ## Source layout / 現行 TeX と研究資料の区別
 
@@ -89,4 +89,7 @@ The Japanese audit records the additional replay of the original two-hole checks
 **Stage 7 (15 December 2026).** [Integration report and research index](research/STAGE7-INTEGRATION.ja.md). Few sites replaces the Returns/Exchange interface and the short-change argument. Appendix B uses Straubing's Theorems 4.3 and 10.2 instead of the sliding-factor morphism calculation. Main conclusions and quantitative bounds are unchanged. The old Lean coverage refers to `423ea732`; neither the Stage 6 nor the Stage 7 proof routes have been rechecked in Lean. Research alternatives remain separate.
 
 
-**B+ packaging (15 December 2026).** [Scope, archived results and restoration instructions](research/BPLUS-PACKAGING.ja.md). The active manuscript retains both classification theorems, two-hole uniform reduction, the learning guarantees, Boolean decidability, effective and intrinsic tests, the diagonal degree 8, and the lower bound on uniform degrees for independent tests. The entire pre-B+ source/PDF snapshot, including the complete removed proofs, is stored under [research/archive/pre-bplus-d0a3033](research/archive/pre-bplus-d0a3033/). No research or Lean assets have been discarded. Historical numbering and the old Lean baseline are retained in historical documents, not assertions about current numbering or coverage.
+**B+ packaging (15 December 2026).** [Scope, archived results and restoration instructions](research/BPLUS-PACKAGING.ja.md). The active manuscript retains both classification theorems, two-hole uniform reduction, the learning guarantees, Boolean decidability, effective and intrinsic tests, and the lower bound on uniform degrees for independent tests. The entire pre-B+ source/PDF snapshot, including the complete removed proofs, is stored under [research/archive/pre-bplus-d0a3033](research/archive/pre-bplus-d0a3033/). No research or Lean assets have been discarded. Historical numbering and the old Lean baseline are retained in historical documents, not assertions about current numbering or coverage.
+
+
+**Diagonal degree 8 removed (15 December 2026).** [Changes and restoration instructions](research/DEGREE8-REMOVAL.ja.md). The diagonal estimate (degree 8) is no longer in the manuscript; the classification proofs are unchanged. The English and Japanese sources before the removal are stored under [research/archive/pre-no-degree8-403e274](research/archive/pre-no-degree8-403e274/).

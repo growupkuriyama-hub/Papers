@@ -1,0 +1,467 @@
+\section{From completions to learning}\label{sec:learn}
+
+This section proves the upper bounds of Theorem~\ref{th:main}
+(module M14). Proposition~\ref{prop:sorted} turns short names into
+characteristic samples for any operator built from one rule test.
+Corollary~\ref{cor:internal} obtains short names from
+Theorem~\ref{th:completion}. The remaining subsections instantiate the
+test, as summarized in Table~\ref{tab:operators}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Operator & Targets & Characteristic samples & Update time\\
+\midrule
+\(\B^{\le r}_{f,s}\) (\S\ref{sec:tuples}) & rank at most \(r\) & \(O(|G|)\) words, polynomial cost & polynomial\\
+\(\mathsf{Rec}_s\) (\S\ref{sec:wordops}) & \(\holes=1\), CFGs of any rank & \(O(|G|)\) words, polynomial cost & polynomial\\
+reduced tests, cap (\S\ref{sec:reduced}) & \(\holes\ge2\), rank at most \(r\) & \(O(|G|)\) words, polynomial cost & polynomial\\
+reduced tests, no cap (\S\ref{sec:reduced}) & \(\holes\ge2\), any rank & polynomial cost & computable\\
+\bottomrule
+\end{tabular}
+\caption{Operators on the polynomial side of Theorem~\ref{th:main}. Costs are polynomial in \(|G|\) and \(T\) (for CFGs, \(T_G\)).}\label{tab:operators}
+\end{table}
+
+\subsection{Two examples for a rule}
+
+A learner can test a proposed rule by putting its two sides
+in the same context. The ordinary learner looks for the two
+sentences themselves. With two holes it can instead look for
+their reductions. We give the argument once.
+
+Use Yoshinaka's many-sorted framework~\cite{Y15}. A signature
+\(\Omega\) specifies operations \(p\) with input and output sorts.
+A rule applies an operation to its children's yields. Contexts
+map objects to the example sort, include the identity there and
+are closed under composing with an operation with all but one
+input fixed. Each sort has a finite typing, written \(s\), with
+output type determined by the operation and input types. In each
+promised language, objects of the same sort and type sharing an
+accepting context have equal distributions. Equality of type and distribution
+is preserved by operations. Vary one input at a time in any output
+context and use the induced input context.
+
+\begin{definition}[Rule-test operator]\label{def:ruletest}
+Let \(c\) preserve size and membership of examples in every
+promised language. Initially take \(c\) to be the identity.
+On data \(K\), use objects \(x\) as names \(\NT{x}\), with sorts
+understood. Start at \(\NT{x}\) if \(c(x)\in K\) at the example sort.
+For \(z=p(y_1,\ldots,y_k)\) use the test
+\[
+ \frac{s(x)=s(z)\qquad c(E[x]),\,c(E[z])\in K}
+ {\NT{x}\ \longrightarrow\ p(\NT{y_1},\ldots,\NT{y_k})}.
+\]
+Here \(x,z\) have the same sort. We specify which instances to
+enumerate in each application. Use only these starts and
+rules, enumerated finitely and effectively, retaining all successes
+as data grow. A rule may also be implemented
+as a link \(\NT{x}\to\NT{z}\) followed by the displayed decomposition
+at \(\NT{z}\). Both steps pass the test, using the identity for
+the link and then \(x=z\). Nullary operations are allowed.
+\end{definition}
+
+\begin{proposition}[Witness cost in a sorted signature]\label{prop:sorted}
+Annotate successful derivations by yield types. For each realized
+annotated nonterminal \(X\) choose a context \(E_X\) accepting all
+its yields, the identity at starts. A derivation context of the
+underlying nonterminal suffices. Choose a name \(x_X\) of the
+specified type and sort completing \(E_X\) in \(L\).
+Take one example per such \(X\) and one per realized annotated
+rule \(X\to p(Y_1,\ldots,Y_k)\), respectively:
+\begin{equation}\label{eq:samples}
+ c(E_X[x_X]),\qquad c(E_X[p(x_{Y_1},\ldots,x_{Y_k})]).
+\end{equation}
+Their set is characteristic whenever the reconstruction includes
+these tests and starts. If contexts add at most \(a_0\) to size,
+operations add at most \(b_0\) to the sum of input sizes, and
+\(|x_X|\le u\), then with \(N_\mathrm{ann}\) the total number of
+realized annotated nonterminals and rules, the cost is at most
+\[
+ N_\mathrm{ann}(1+n),\qquad n=a_0+b_0+\max(1,r_G)u .
+\]
+\end{proposition}
+\begin{proof}
+In every promised language containing \(K\), a passed test gives
+\(x\equiv z\) by the shared context. By induction every yield
+of \(\NT{x}\) is equivalent to \(x\). The start test therefore gives
+soundness in all these languages at once. Here we used
+\(c(w)\in K\Rightarrow w\in L'\) for every such language \(L'\).
+
+Conversely \(x_X\) is equivalent in \(L\) to every yield of \(X\)
+by \(E_X\). In a realized rule replace actual child yields by
+their names. The result remains equivalent to a yield of \(X\),
+so both examples in \eqref{eq:samples} belong to \(L\) and the
+types match. Thus renaming \(X\) to \(\NT{x_X}\) copies every rule
+and start into the hypothesis, possibly via links. Every original
+tree survives this renaming, even if names coincide. The tests
+persist on larger positive samples. Each example has size at most
+\(n\), and duplicates are counted only once.
+\end{proof}
+
+For \(c=\mathrm{id}\) and yield names the rule test corresponds to
+\(\mathsf{SubstP}\) of~\cite[p.~92]{Y15}. Lemmas 2 and 3 there prove
+the two directions for the context-named \(\mathsf{SubstD}\).
+The sample count there leaves word lengths to be bounded here.
+No name has to be derived by the nonterminal it names. The
+learner knows neither the annotated grammar nor the choice
+of witnesses. The work left is to bound the names, count the
+distinct examples and enumerate the tests.
+
+\subsection{Tuples and the ordinary operator}\label{sec:tuples}
+
+Use positive tuples of sorts \(1,\ldots,f\), good templates
+and the contexts \(E_A\) of Lemma~\ref{lem:geometry}. The positive gap
+property gives the required closure even for interleaved children.
+Every such context is itself a template with one tuple input.
+We treat \(\eps\) separately, adding it exactly when observed.
+
+For \(c=\mathrm{id}\) use all tests up to the given rank cap.
+Write \(\B^{\le r}_{f,s}\) for this operator in link form:
+name the tuples cut out of data, link equal types in a common
+observed context and decompose each observed output in every
+allowed way. Each input is observed in its induced context.
+Write \(\B_{f,s}\) when there is no cap. Each child consumes at
+least one letter, so even this enumeration is finite. Constant
+rules spell out the data. At cap zero use only start
+constants for the data. Every positive target sentence then occurs
+as a root rule witness.
+
+For the upper bounds in Theorem~\ref{th:main} take \(L\in\mathcal S_{\holes}(s)\),
+\(t=s\) and full tests, and assume \(\holes\ge2\) or \(\mathrm F_s\).
+\begin{corollary}[Internal classes and root types]\label{cor:internal}
+Uniformly in the rank of \(G\), for every realized
+\(X=(A,\uu m)\) the common \(\equiv_{L,s}\)-class of its yields
+has a representative of length at most \(p_{s,f,\holes}(|G|,T)\), for a
+fixed polynomial \(p_{s,f,\holes}\). This includes the minimum positive
+length of every realized sentence type.
+\end{corollary}
+\begin{proof}
+Use the pattern \(E_A\) with its slots constrained by
+\(s^{-1}(m_i)\). It is feasible and has size at most \(T+f\).
+Apply Theorem~\ref{th:completion}. The resulting tuple shares
+\(E_A\) with every yield of \(X\) and has the right type.
+At \(S_0\) the context is the identity.
+\end{proof}
+\begin{proposition}[The ordinary operator]\label{prop:ordinary}
+Assume \(\holes\ge2\) or \(\mathrm F_s\), and fix a cap \(r\ge1\). For every
+finite \(K\subseteq L'\in\mathcal S_{\holes}(s)\) the hypothesis \(H_K\) of
+\(\B^{\le r}_{f,s}\) satisfies \(K\subseteq L(H_K)\subseteq L'\). Every target with a
+presentation of rank at most \(r\) has a characteristic sample of \(O(|G|)\)
+words and cost polynomial in \(|G|,T\). For fixed \(f,r\) the hypothesis and
+its membership tests take time polynomial in the size of the data (including the query for membership).
+\end{proposition}
+\begin{proof}
+The constant rules give \(K\subseteq L(H_K)\), and
+Proposition~\ref{prop:sorted} gives \(L(H_K)\subseteq L'\).
+
+\paragraph{Counting examples.}
+Use \(E_X=E_A\) and the names just obtained. Each rule writes
+at most \(T\) letters and \(|E_A|_0\le T\), so take \(a_0=b_0=T\).
+At fixed rank \(r_G\le r\), each nonterminal has at most
+\(|\M|^f\) annotations and each rule at most \(|\M|^{fr}\),
+since input types determine the output type. Thus \(N_\mathrm{ann}=O(|G|)\).
+Proposition~\ref{prop:sorted} gives linear cardinality and polynomial
+cost, allowing one more datum for \(\eps\).
+
+\paragraph{Construction and membership.}
+Put \(D=1+\|K\|\). There are \(O_f(D^{2f+1})\) occurrences
+to check by choosing a datum and at most \(2f\) endpoints. Pair
+them for links. For each output, at most \(2fr\) further endpoints
+locate the child components. There are constantly many assignments
+to children for fixed \(f,r\). Check order and non-adjacency and
+leave the remaining letters literal. All checks and rule encodings
+take polynomial space and time per candidate.
+
+For membership intersect with the path spelling the positive
+query of length \(l\), using Section~\ref{sec:completion}.
+There are at most \((l+1)^{2f(r+1)}\) endpoint assignments per
+rule, including its head. Each is checked by scanning the rule,
+since the path is deterministic. Test productivity from the
+bottom up, marking a head when all its children are marked.
+The least fixed point handles unit cycles and takes at most
+\(v(l+1)^{2f}\) productive passes for \(v\) nonterminals.
+Accept exactly when a start spanning the path is marked.
+\end{proof}
+At rank at most one the counting works for every typing. A shortest
+typed derivation with fewest nodes is a path without repeated
+annotated nonterminals, so its length is at most \(|V(G)||\M|^f T\) by
+additivity.
+
+\begin{example}[A long typed yield with a short representative]
+Let \(s\) record presence of \(\mathtt b\) on \(\{\mathtt a,\mathtt b\}\).
+Use the rules
+\[
+ X_0\to\mathtt a\mid\mathtt b,\qquad
+ X_{i+1}\to X_iX_i\mid\mathtt b\quad(0\le i<n),\qquad
+ S_0\to X_n\mid Z,\qquad
+ Z\to ZZ\mid\mathtt a\mid\mathtt b.
+\]
+The target is \(\Sigma^+\), so every required rectangle holds.
+All rules have short witnesses of length \(O(n+1)\) by taking
+the short sibling at every step. The sole unmarked yield at \(X_n\)
+has length \(2^n\). Its distribution representative \(\mathtt a\)
+has length one. Even for this target, an argument bounding the
+original grammar's shortest typed yields would fail.
+\end{example}
+\subsection{The word operators and the original thickness}\label{sec:wordops}
+
+For positive binary CFGs use letters, identity and concatenation.
+With \(c=\mathrm{id}\) the link implementation is exactly
+\(\mathsf{Rec}_s\) of~\cite[Section 4.1]{KuriyamaTCS1}: names for
+positive factors, all positive splits, lexical rules, shared-context
+links and starts at data. An identity decomposition needs no step.
+Splitting into letters covers all positive data. The preceding
+time bounds apply with \(f=1,r=2\).
+
+For an arbitrary CFG let \(|G|\) be its size as in
+Section~\ref{sec:model} and let \(\tau_G\) bound ordinary shortest productive yields, allowing
+zero. Let \(T_G\) be the largest, over rules, of the least length of
+a sentence derived with that rule, with floor one. Count only rules
+used in successful trees, since trimming preserves all their witnesses.
+As in Section~\ref{sec:model}, we set aside languages without positive words.
+
+\begin{lemma}[A binary form with short positive yields]\label{lem:binary}
+Every CFG \(G\) has a binary CFG with \(O(|G|)\) nonterminals, no
+empty right side and the same positive sentences, in which every
+symbol occurs in a positive sentence and has a positive yield of
+length at most \(T_G\).
+\end{lemma}
+\begin{proof}
+Trim, isolate
+letters and binarize with fresh symbols for segments of old right
+sides. Every new rule is used when a derivation using the
+corresponding old rule is expanded, so the same quantity for the
+new grammar is at most \(T_G\).
+
+Every symbol capable of positive output has a positive yield of
+length at most \(T_G\). The estimate \(m(\pi)\le T_G\) of Lemma~\ref{lem:geometry}(b)
+still holds with zero minima allowed, by the same additivity.
+In a positive
+derivation follow a path to a letter, and let \(\pi\) be its first rule
+with \(m(\pi)>0\). The earlier rules have no letters and only nullable
+children. Derive the empty word off the path above \(\pi\), and
+shortest yields at all children of \(\pi\). This gives a positive
+yield of length \(m(\pi)\).
+
+Now omit nullable children in every possible way, keep only
+nonempty right sides and trim. Erasing empty subtrees or restoring
+them proves preservation of positive yields. Every reachable
+productive symbol with positive output in the trimmed grammar
+before omission still occurs in a positive sentence by using
+that output. The empty type, if needed, has the sole representative
+\(\eps\). Binary rules have at most four variants, so size stays linear.
+\end{proof}
+
+By Lemma~\ref{lem:binary} we have \(N=O(|G|)\) nonterminals and
+\(\tau\le T_G\). Under
+\(\mathrm F_s\), Corollary~\ref{cor:internal} applied to this binary
+grammar gives names of length polynomial in \(|G|\) and \(T_G\).
+These representatives complete the reaching contexts by equivalence.
+The contexts have length \(O(|G|T_G)\). With \(O_s(|G|)\) witnesses
+Proposition~\ref{prop:sorted} gives polynomial cost.
+Appendix~\ref{app:degree} sharpens the names to
+\(O_s(|G|^4T_G^3)\) and the cost to \(O_s(|G|^5T_G^3)\), of degree
+eight. For arbitrary typing,
+shortest actual typed yields chosen with fewest nodes have trees of height
+\(O_s(|G|)\) by contraction of repeated annotated symbols.
+The same formula gives \(2^{O_s(|G|)}\mathrm{poly}(\Gamma)\),
+with the exponential scale attained in Section~\ref{sec:lower}.
+Thus at \(\holes=1\) the binary operator covers all input ranks.
+Its running time is polynomial in data cost even when the cost
+of a characteristic sample is exponential in grammar size.
+
+\subsection{The same tests on reduced examples}\label{sec:reduced}
+
+Assume \(\holes\ge2\). Take \(c=\nf_s\) from Theorem~\ref{th:test}.
+Use only names, inputs and contexts whose individual words
+belong to \(B_s\). Use letter rules and templates consisting of
+variables alone. The test computes \(z=p(y_1,\ldots,y_k)\)
+directly. Its components need not be in \(B_s\), since the
+rule does not name \(z\). In addition copy the actual data as start
+constants, so even data outside \(B_s\) are covered. This gives
+one rule test for both finite and unrestricted rank. It never
+asks for a parse of a reduced sentence.
+
+\begin{proposition}[Reduced tests]\label{prop:reduced}
+Assume \(\holes\ge2\) and use no cap. The operator just described
+satisfies \(K\subseteq L(H_K)\subseteq L'\) for every finite
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\). Every target with a presentation of
+size \(|G|\) and thickness \(T\) has a characteristic sample
+\(\mathcal F\subseteq L\cap B_s\) of cost polynomial in \(|G|,T\). The operator
+is computable.
+\end{proposition}
+\begin{proof}
+The start constants give \(K\subseteq L(H_K)\). Proposition~\ref{prop:sorted}
+gives \(L(H_K)\subseteq L'\), because \(c=\nf_s\) preserves membership in every
+promised language by Theorem~\ref{th:test}.
+
+\paragraph{Why the tests suffice.}
+In the proof only, give each maximal nonempty literal block
+of a template its own fan-out-one child spelling it by binary
+concatenations of letters. Retain single-letter rules. This
+preserves goodness, costs linear size and does not increase \(T\):
+each old use includes all its new rules.
+
+Apply Corollary~\ref{cor:internal} to this presentation. Reduce
+each fixed word of \(E_A\) and each component of \(x_X\) separately.
+This preserves types of names, lengths and positive gaps. In any
+filled sentence each such change preserves membership by
+Theorem~\ref{th:test}. Hence the new context still accepts every
+yield of \(X\) and its new name. Proposition~\ref{prop:sorted}
+now applies verbatim. The outer \(c\) in \eqref{eq:samples} acts on
+each \emph{whole} sentence. No compatibility of \(c\) with
+concatenation is required.
+
+\paragraph{Count the image.}
+For the transformed presentation let \(n\) be the size bound
+in Proposition~\ref{prop:sorted}. It is polynomial in the original
+\(|G|,T\) even without a rank cap, since the new rank is at most
+the new size. Explicitly, for size \(|G'|\) and rank \(r'\) of the
+converted presentation \(G'\), take \(n=2T+\max(1,r')p_{s,f,\holes}(|G'|,T)\), using
+a nondecreasing polynomial bound. For the very same sample \(\mathcal F\) of \eqref{eq:samples},
+including the possible empty datum,
+\[
+ \mathcal F\subseteq L\cap B_s\cap\Sigma^{\le n},\qquad
+ |\mathcal F|\le\min\{N_\mathrm{ann}+1,Q_s(n)\},\qquad
+ \|\mathcal F\|\le (n+1)|\mathcal F|.
+\]
+Use the second count, even if annotations are exponentially
+numerous. This gives polynomial cost with no linear cardinality
+claim. The whole intersection also suffices by persistence.
+
+\paragraph{Enumerate rules directly.}
+Let \(l\) be the maximum datum length, zero on empty data. Every
+word in a passing test has length at most \(l\) since \(c\)
+preserves length and templates use every input exactly once.
+Enumerate \(B_s\) up to \(l\) by its fixed bounded expressions,
+with exponents at most \(l\). For rank \(k\) a candidate chooses
+at most \(f+1+f+fk\) words for the context, left side and inputs.
+Simply try \(k\le l\) by positivity. This is a single
+computable operator independent of the grammar and its rank.
+Enumeration can take exponential time. The chart still terminates.
+The operator needs neither \(|G|,T,n\) nor the hidden rank \(r'\).
+\end{proof}
+
+\begin{corollary}[Reduced tests at a fixed cap]\label{cor:cap}
+Assume \(\holes\ge2\). With a cap \(R\) the same operator satisfies
+\(K\subseteq L(H_K)\subseteq L'\) for every finite
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\). For a target with a presentation
+of rank \(r\), the sample \(\mathcal F\) of Proposition~\ref{prop:reduced}
+is characteristic for every cap \(R\ge\max(2,r+fr+f)\). At fixed rank
+it has \(O(|G|)\) words, and with a fixed cap the operator runs in
+polynomial time.
+\end{corollary}
+\begin{proof}
+Soundness follows as in Proposition~\ref{prop:reduced}. In its proof,
+at rank \(r\) there are at most \(fr+f\) blocks per rule, so the sparse
+presentation has rank at most \(R=\max(2,r+fr+f)\) and its rules pass
+the capped tests. The ordinary operator keeps cap \(r\). At fixed rank
+the first count gives \(O(|G|)\) examples. At fixed cap \(R\) the number
+of variable templates is constant. There are
+\(O_{f,R}(Q_s(l)^{2f+1+fR})\) candidates, each test taking polynomial
+time. Starts use one test.
+\end{proof}
+
+\subsection{Forcing and learning on texts}\label{sec:texts}
+
+The last step from operators to learners is standard. We state it once
+for all the operators above.
+
+\begin{lemma}[From operators to learners]\label{lem:texts}
+Let an operator map each finite \(K\) to a grammar \(H_K\), computably
+in \(K\), such that \(K\subseteq L(H_K)\subseteq L'\) whenever
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\). Let \(\mathcal F\) be a characteristic
+sample for a target \(L\in\mathcal S_{\holes}(s)\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\mathcal F\) forces inclusion: \(L\subseteq L'\) for every
+\(L'\in\mathcal S_{\holes}(s)\) containing \(\mathcal F\).
+\item Consider the learner that starts with a grammar for the empty
+language, stores the distinct data, and recomputes \(H_K\) on all stored
+data \(K\) after each datum outside its current hypothesis and after the
+first repetition in the text. If \(L\ne\varnothing\), it identifies \(L\) on
+every text, and \(\mathcal F\) listed once and followed by a repetition of
+its cheapest member is a semantic locking sequence of cost
+\(\|\mathcal F\|+\min_{w\in\mathcal F}(1+|w|)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have
+\[
+ K\subseteq L(H_K)\subseteq L'\quad
+ (K\subseteq L'\in\mathcal S_{\holes}(s)),\qquad
+ L(H_K)=L\quad(\mathcal F\subseteq K\subseteq L).
+\]
+(i) Take \(K=\mathcal F\). This needs no grammar for \(L'\).
+(ii) The empty language lies in \(\mathcal S_{\holes}(s)\), so
+\(L(H_\varnothing)=\varnothing\), and \(\mathcal F\ne\varnothing\) when \(L\ne\varnothing\).
+The hypothesis always covers the prefix read so far and stays inside
+\(L\). Once \(\mathcal F\) has appeared, the next recomputation uses some
+\(\mathcal F\subseteq K\subseteq L\) and is exact. After that no datum is
+rejected, and only a pending first repetition can cause one more
+recomputation, which is exact again. If no recomputation follows, the
+unchanged grammar covers the entire text. So the grammar itself
+stabilizes on a correct one. Listing \(\mathcal F\) once and then repeating
+its cheapest member forces an exact recomputation and exhausts the
+repetition trigger. No later datum of \(L\) changes the grammar.
+\end{proof}
+
+For the operators of Proposition~\ref{prop:ordinary},
+Corollary~\ref{cor:cap} and \(\mathsf{Rec}_s\), at a fixed cap the
+grammar size, membership time and recomputation time are polynomial in
+the cost of the prefix. For an empty target the empty sample suffices
+and no text is required. The cap in a fixed-rank time bound is chosen
+before learning. At unrestricted rank use the binary learner for
+\(\holes=1\) and the uncapped reduced tests for \(\holes\ge2\).
+
+\subsection{Regular labels on the sorts}
+
+\begin{corollary}[Regular tuple labels]\label{cor:labels}
+For \(\holes\ge2\) and each \(1\le d\le\holes\), fix a finite partition of the words
+\(x_1\#\cdots\#x_d\), \(x_i\in\Sigma^+\), into regular sets,
+where \(\#\notin\Sigma\). Suppose two tuples in the same cell
+sharing a context always have identical distributions. The evidence
+bounds of Theorem~\ref{th:main} hold with a single compiled typing.
+\end{corollary}
+\begin{proof}
+For every cell take a complete deterministic automaton over
+\(\Sigma\cup\{\#\}\). Use as \(s\) the product of their transition
+morphisms restricted to the image of \(\Sigma^+\).
+Componentwise equality of types implies equality of the actions
+on the serialization, by inserting the same separator actions.
+Thus the rule test compares only tuples with the same label. Every
+language satisfying the label promise belongs to \(\mathcal S_{\holes}(s)\),
+including any comparison language in the forcing assertion.
+A realized label at a nonterminal has a realized refining type,
+whose short representative works for the entire label there by
+the common context. The product is fixed before learning, so no
+bound depends on the data through the label automata.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:main}}\label{sec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} and Proposition~\ref{prop:sharper}(a)]
+Here \(t=s\) and all tests are allowed, so \eqref{eq:FC} is \eqref{eq:F}
+by Lemma~\ref{lem:restricted}(b).
+
+\emph{Sufficiency.} Assume \(\holes\ge2\) or \(\mathrm F_s\). Then (a) is
+Corollary~\ref{cor:internal}. For (b), use \(\mathsf{Rec}_s\) on the binary
+normalization when \(\holes=1\) (Section~\ref{sec:wordops}) and the uncapped
+reduced tests when \(\holes\ge2\) (Proposition~\ref{prop:reduced}). Both are
+computable and need no rank bound. Lemma~\ref{lem:texts} turns these
+samples into the locking sequences of (c) and the forcing sets of (d).
+At fixed rank, Proposition~\ref{prop:ordinary} and Corollary~\ref{cor:cap}
+give \(O(|G|)\) examples and polynomial update time.
+
+\emph{Necessity.} Suppose \(\holes=1\) and \(\mathrm F_s\) fails. Take the family
+\(L_n\) of Section~\ref{sec:lower} with the test \(\{e\}\) and no padding.
+It has rank two and \(|G|,T=O(n)\), and its only word of type \(e\) is \(w_n\),
+of length \(\Omega(2^n)\). By Lemma~\ref{lem:delete} with \(m=e\), where \(L_n^-\ne\varnothing\) since \(n\ge1\), every
+characteristic sample of a successful operator and every semantic
+locking sequence of a successful learner contains \(w_n\), which refutes
+(b) and (c). A forcing set without \(w_n\) lies in
+\(L_n^-=L_n^{\setminus e}\in\Sub_1(s)\), which does not contain \(L_n\), which
+refutes (d). A representative for the root type \(e\) shares the identity
+context with \(w_n\), so it is a word of \(L_n\) of type \(e\), namely \(w_n\),
+which refutes (a).
+\end{proof}
+

@@ -427,3 +427,7 @@ $T_G\le|G|\max(1,\tau_G)$ なので $|G|^6T_G^3$ は $\Gamma^{12}$ 以下であ�
 ## 2026-12-15 B+構成
 
 著者の選択により主分類・学習保証・次数8・独立検査の次数下界・ブール判定に集中。旧完全版を[退避](research/archive/pre-bplus-d0a3033/)し、[採否表・復元手順](research/BPLUS-PACKAGING.ja.md)を保存。現行TeXの構造検査値はラベル77・文献17・独立数式57。過去のLean検証記録は改変しない。新原稿の形式化対応・独立査読は未実施。
+
+## 次数8の削除（2026年12月15日）
+
+著者の判断により、一穴対角の次数8（代表長 $O_s(N^4\tau^3)$、標本費用 $O_s(|G|^5T_G^3)$）を現行原稿から外した。原本は [research/archive/pre-no-degree8-403e274/](research/archive/pre-no-degree8-403e274/)、変更表と復元手順は [research/DEGREE8-REMOVAL.ja.md](research/DEGREE8-REMOVAL.ja.md)。上の第11節などの次数8に関する記録は履歴として残す。現行の構造検査値はラベル74・文献17・独立数式55。

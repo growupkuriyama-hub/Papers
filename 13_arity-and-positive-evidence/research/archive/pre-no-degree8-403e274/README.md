@@ -1,0 +1,92 @@
+# The Arity of Substitution and the Size of Positive Evidence
+
+Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focused manuscript
+
+[English manuscript](main.pdf) · [English source](main.tex) · [日本語版PDF](japanese/main_JP.pdf) · [日本語版ソース](japanese/main_JP.tex) · [再監査記録](AUDIT.ja.md) · [研究台帳](research/LEDGER.md) · [数学的圧縮の第二段階](research/compression-stage2-2026-12-13.ja.md) · [前哨戦2の吟味と統合](research/pre-astra-integration-2026-12-13.ja.md)
+
+[数学的圧縮と次数8の検証](research/astra-2026-12-13/REPORT.ja.md) · [認知的圧縮の報告](research/cognitive-2026-12-13/REPORT.ja.md) · [第二段階の報告](research/stage2-2026-12-14/REPORT.ja.md) · [第三段階の報告](research/stage3-2026-12-14/REPORT.ja.md) · [Previous proofs](research/archive/stage3-5c28bdc/)
+
+[Proof simplifications and Lean comparison](research/proof-integration-dec14/README.md) · [査読負担削減・第四段階](research/stage4-2026-12-14/REPORT.ja.md) · [Previous manuscript and formalization](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
+
+[査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
+
+## What changes at the second hole
+
+One-hole substitution admits every singleton language. Two cuts of a single example can instead give two interchangeable pairs of constituents. The resulting identities force a length-preserving reduction to a common bounded regular language in every target satisfying the two-hole condition.
+
+**Theorem 2.6** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
+
+**Theorem 2.7** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Corollary 2.9 makes the test independent of the recognizing morphism. Proposition 2.8 collects the quantitative refinements of both theorems (fixed-rank cardinality and time, exponential growth on failure), which the classification itself does not need.
+
+| Scope | Result |
+| --- | --- |
+| One hole, CFG | Exact commutative-fibre criterion. On the polynomial side (Appendix A) the sample cost is $O_s(|G|^5T^3)$ in CFG size $|G|$ and rule thickness $T$, degree 8, and degree 11 in the sum of size, nonterminal thickness $\tau_G$ (the thickness of TCS #1) and two (representatives $O_s(|G|^4T^3)$). Fixed-alphabet exponential lower bound otherwise. |
+| Independent tests, one hole | The Local period lemma gives degree linear in the number of image sizes (Appendix A). The no-uniform-degree corollary shows this dependence is necessary up to constants, even with a two-valued test. |
+| Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
+| No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
+| Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
+
+The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-quantitative-learning/) and [Paper 12](../12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review and has not been submitted.
+
+**Lean status (15 December 2026).** All 52 numbered mathematical claims of the manuscript at `423ea732` are matched to Lean theorems in [formalization/COVERAGE.md](formalization/COVERAGE.md); the definitions and numbered examples are mapped separately. The final build and axiom audit are recorded in [checkpoint 263](formalization/checkpoints/263-final-bilingual-lean-verification.md). The time bounds and the archived NL-completeness result are proved in the operation and machine models fixed there. The match between the Lean statements and the printed ones was made with AI assistance and has not been independently reviewed. Any later change to the manuscript must be compared with this baseline.
+
+## How to check the proofs
+
+Section 2.5 splits the proofs of Theorems 2.6 and 2.7 into fourteen modules (Table 2), each with its own statement, inputs and literature. Lemma 2.1 (one context, one class) is used throughout. Section 6.4 assembles the proof of Theorem 2.7 and Section 7.7 that of Theorem 2.6.
+
+- **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, then Lemmas 4.3–4.5 and the bound (B).
+- **One hole:** Lemmas 3.1–3.3 and the bounded-height preparation of Section 4, then Section 5: Crossing, Distinct powers, Sites and Few sites. Few sites contains the comparison argument directly in terms of changes of the original tree; Local period uses it in rank descent, while the diagonal estimate in Appendix A uses it at minimum image size. One decomposition supplies the bounded periodic spelling for completion.
+- **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
+- **Learning:** Definition 7.1, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.6 and 7.9. Corollary 7.8 (fixed cap) is needed only for Proposition 2.8(a). Table 3 lists the operators.
+
+Appendix A (explicit degrees, including degree 8 on the diagonal) is not used by the classification. Table 4 lists the orders used in its proof. The Boolean decision procedure in §8 uses the run annotations of §4 and does not depend on the period proof.
+
+## Source layout / 現行 TeX と研究資料の区別
+
+Only the following two independent source sets are used for the current manuscript:
+
+| Edition | Entry point | Included files (relative to its directory) |
+| --- | --- | --- |
+| English | [main.tex](main.tex) | `classification.tex`, `growth.tex`, `completion.tex`, `period.tex`, `obstruction.tex`, `learning.tex`, `comparison.tex`, `degree.tex`, `references.tex` |
+| Japanese | [japanese/main_JP.tex](japanese/main_JP.tex) | The same nine section filenames, under `japanese/`. |
+
+- [research/archive/](research/archive/): historical manuscript snapshots and unused proof fragments; not part of either current build.
+- [research/pre-astra-stage2/PROOF.tex](research/pre-astra-stage2/PROOF.tex): research-only alternative proof, preserved alongside its supporting reports; not an input to the current manuscript.
+- `formalization/` and `checks/`: separate Lean and finite-check sources; not TeX manuscript inputs.
+
+現行原稿の編集対象は英語版・日本語版の上記各10ファイルです。旧稿や代替証明は研究履歴として保持し、現行原稿には混ぜません。投稿用ソースを準備するときは対象言語版の10個の TeX を選び、`research/` を同梱する必要はありません。
+
+## Reproduction
+
+Use TeX Live with Latin Modern for English and Noto Serif CJK JP for Japanese. The finite checks require Python 3.10 or later and use the standard library.
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+(cd japanese && latexmk -xelatex -interaction=nonstopmode -halt-on-error main_JP.tex)
+python3 checks/replay.py > /tmp/paper13-replay.txt
+diff -u checks/replay.txt /tmp/paper13-replay.txt
+python3 checks/multi.py > /tmp/paper13-multi.txt
+diff -u checks/multi.txt /tmp/paper13-multi.txt
+python3 checks/period.py > /tmp/paper13-period.txt
+diff -u checks/period.txt /tmp/paper13-period.txt
+python3 checks/learning.py > /tmp/paper13-learning.txt
+diff -u checks/learning.txt /tmp/paper13-learning.txt
+python3 -I checks/cuts.py > /tmp/paper13-cuts.txt
+diff -u checks/cuts.txt /tmp/paper13-cuts.txt
+python3 -I checks/returns.py > /tmp/paper13-returns.txt
+diff -u checks/returns.txt /tmp/paper13-returns.txt
+python3 -I checks/compression.py > /tmp/paper13-compression.txt
+diff -u checks/compression.txt /tmp/paper13-compression.txt
+python3 -I research/cognitive-2026-12-13/metrics.py ../01_fixed-h-cfg/main.tex main.tex
+```
+
+The Japanese audit records the additional replay of the original two-hole checks. The tests complement the proofs and cover selected finite instances only.
+
+
+**Stage 6 (15 December 2026).** [Integration report and research index](research/STAGE6-INTEGRATION.ja.md). The TeX now uses a finite-state decomposition instead of a factorization forest, direct rank descent, and a shorter diagonal batching argument. The Lean baseline `423ea732` and all Lean sources are retained; the revised proof routes have not been rechecked in Lean. The intermediate Width lemma is absorbed into One decomposition, so numbering can shift. All research alternatives and independent lower-bound attempts are archived separately.
+
+
+**Stage 7 (15 December 2026).** [Integration report and research index](research/STAGE7-INTEGRATION.ja.md). Few sites replaces the Returns/Exchange interface and the short-change argument. Appendix B uses Straubing's Theorems 4.3 and 10.2 instead of the sliding-factor morphism calculation. Main conclusions and quantitative bounds are unchanged. The old Lean coverage refers to `423ea732`; neither the Stage 6 nor the Stage 7 proof routes have been rechecked in Lean. Research alternatives remain separate.
+
+
+**B+ packaging (15 December 2026).** [Scope, archived results and restoration instructions](research/BPLUS-PACKAGING.ja.md). The active manuscript retains both classification theorems, two-hole uniform reduction, the learning guarantees, Boolean decidability, effective and intrinsic tests, the diagonal degree 8, and the lower bound on uniform degrees for independent tests. The entire pre-B+ source/PDF snapshot, including the complete removed proofs, is stored under [research/archive/pre-bplus-d0a3033](research/archive/pre-bplus-d0a3033/). No research or Lean assets have been discarded. Historical numbering and the old Lean baseline are retained in historical documents, not assertions about current numbering or coverage.
