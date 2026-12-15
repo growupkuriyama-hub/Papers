@@ -82,3 +82,6 @@ python3 -I research/cognitive-2026-12-13/metrics.py ../01_fixed-h-cfg/main.tex m
 ```
 
 The Japanese audit records the additional replay of the original two-hole checks. The tests complement the proofs and cover selected finite instances only.
+
+
+**Stage 6 (15 December 2026).** [Integration report and research index](research/STAGE6-INTEGRATION.ja.md). The TeX now uses a finite-state decomposition instead of a factorization forest, direct rank descent, and a shorter diagonal batching argument. The Lean baseline `423ea732` and all Lean sources are retained; the revised proof routes have not been rechecked in Lean. The intermediate Width lemma is absorbed into One decomposition, so numbering can shift. All research alternatives and independent lower-bound attempts are archived separately.

@@ -345,3 +345,45 @@ DFA空性から直接帰着し、概説の量化を整合。次は両言語の�
 ## 2026-12-15　Lean 検証の完了を説明文書に反映（Claude）
 
 著者の承認により、`README.md`、`PAPER.yaml`、`AUDIT.ja.md`、`formalization/README.md` の古い記述を[チェックポイント263](../formalization/checkpoints/263-final-bilingual-lean-verification.md)に合わせた。原稿本文、PDF、Lean のソースは変更していない。詳細は [AUDIT](../AUDIT.ja.md) の末尾。
+
+
+### Stage 6 準備 · P1
+
+- **P1** 出現を使う消去から距離差・最大公約数の閉性を証明。C.1の先頭片を廃止。次は異分野の候補と照合。
+
+[進行記録](stage6-preparation/STATUS.md)
+
+### Stage 6 準備 · P2
+
+- **P2** 172件の目録と原典を照合。17を優先し19を新設する案、正則制約・非曖昧性・可換性の条件を保存。次は候補の選別。
+
+[進行記録](stage6-preparation/STATUS.md)
+
+### Stage 6 準備 · P3
+
+- **P3** 型別の部分単射性と短い表示の和の上界を抽出。圧縮・可換化・疎な和集合の反例を保存。次は投資順位と切替条件。
+
+[進行記録](stage6-preparation/STATUS.md)
+
+### Stage 6 準備 · P4
+
+- **P4** 6課題を14観点で選別。主案は型別消去と指数分割、対抗は統語類の書換え。次は独立探索用の問題票と撤退手順。
+
+[進行記録](stage6-preparation/STATUS.md)
+
+### Stage 6 準備 · P5
+
+- **P5** 全接頭語の像条件を二点の置換条件に局所化。疎な不良対も許す計数と反例を検証。次は研究の開始票。
+
+[進行記録](stage6-preparation/STATUS.md)
+
+### Stage 6 準備 · P6
+
+- **P6** 独立探索用問題票と三戦略を保存。戦略IIIを推奨。次回は問題票のみで最初の案を作り、二点の置換条件と比較。
+
+[進行記録](stage6-preparation/STATUS.md)
+
+
+## 2026-12-15 Stage 6 統合
+
+[統合報告と研究索引](STAGE6-INTEGRATION.ja.md)。E2・D1/D2・A3を採用。旧Astra・GPT三回・Claude独立探索の研究記録を保存し、未採用の強化は本文に追加しない。主定理・次数8は不変。英日静的照合、Lean再検証・実コンパイル未実施。
