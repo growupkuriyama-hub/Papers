@@ -796,3 +796,4 @@ import P13.CappedRowBuffers
 import P13.CappedRuleBuffers
 import P13.CappedRuleReplay
 import P13.CappedNativeChainTree
+import P13.CappedCoreTreeReplay
