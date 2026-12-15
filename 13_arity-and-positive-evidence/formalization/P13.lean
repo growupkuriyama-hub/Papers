@@ -773,3 +773,4 @@ import P13.PhysicalCounting.VirtualFullClosure
 import P13.ThreeBlockDFA
 import P13.EnlargedData
 import P13.ThreeBlockSemigroup
+import P13.ThreeBlockObservation
