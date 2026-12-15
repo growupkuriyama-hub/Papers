@@ -15,13 +15,15 @@
   refinement, and agrees with the all-word formulation when the empty
   value is fresh. A counterexample checks that sharing a frame alone
   does not suffice, even for a constant observation.
-- **Next:** compare the historical Paper 02 CFG predicate in
-  `Paper02CFG.lean` with the verified list-only nonempty formulation
-  (the historical file calls TCS #1's `HaveSharedContext` and
-  `Distribution`). Audit that exact source interface before claiming an
-  adapter. Then assess porting the
-  separately licensed Paper 02 MCFG arity-indexed primitives without
-  importing its experimental derivation or learning claims.
+- **Historical Paper 02 CFG adapter complete:** the mirrored observation
+  predicate is equivalent to the current nonempty singleton-closure
+  condition for arbitrary observations. A verified unary example
+  separates the nonempty and all-word conditions for an observer without
+  a fresh empty value. The original Lean 4.31 constants are not linked.
+- **Next:** port or reimplement the small arity-indexed tuple observation
+  interface from Paper 02 MCFG, with exact source correspondence. Then
+  prove an arity-one context and distribution bridge before importing
+  any experimental derivation or learning interfaces.
 - **Following:** inventory Paper 01/TCS #1 and the 02 CFG/MCFG sources
   listed in the bootstrap roadmap. Record toolchain and manuscript
   revision, exact declarations and any unproved bridge. Only then import

@@ -6,3 +6,4 @@ import KuriyamaMathlib.Distribution.DeletionCapture
 import KuriyamaMathlib.Distribution.NonemptyRefinement
 import KuriyamaMathlib.Distribution.FreeMonoidBridge
 import KuriyamaMathlib.Distribution.TypedBridge
+import KuriyamaMathlib.Distribution.LegacyCFG

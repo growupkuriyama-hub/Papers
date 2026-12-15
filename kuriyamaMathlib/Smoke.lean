@@ -57,3 +57,47 @@ end
 
 #print axioms KuriyamaMathlib.positiveListClosureSubst_of_refines
 #print axioms KuriyamaMathlib.singletonClosureSubst_iff_positiveList_of_fresh
+
+section LegacyCFG
+open KuriyamaMathlib KuriyamaMathlib.LegacyCFG
+
+#print axioms distribution_eq_frames
+#print axioms shared_iff_frames_nonempty
+#print axioms observationSubstitutable_iff_positiveListClosure
+#print axioms observationSubstitutable_of_sameFibre
+
+private def epsilonLanguage : Set (List Unit) := {w | w = [] ∨ w = [()]}
+
+private theorem nonempty_factor_unique {l x r : List Unit}
+    (h : l ++ x ++ r ∈ epsilonLanguage) (hx : x ≠ []) : x = [()] := by
+  have hlen : (l ++ x ++ r).length ≤ 1 := by
+    rcases h with h | h <;> simp [h]
+  simp only [List.length_append] at hlen
+  cases x with
+  | nil => exact (hx rfl).elim
+  | cons a tail =>
+    cases a
+    cases tail with
+    | nil => rfl
+    | cons b tail =>
+      simp only [List.length_cons] at hlen
+      omega
+
+example : ObservationSubstitutable (fun _ => ()) epsilonLanguage := by
+  intro x y hx hy _ hc
+  obtain ⟨l, r, hxl, hyl⟩ := hc
+  rw [nonempty_factor_unique hxl hx, nonempty_factor_unique hyl hy]
+
+example : ¬ SingletonClosureSubst epsilonLanguage (fun _ => ()) := by
+  intro h
+  have he := h (x := []) (y := [()]) rfl (by
+    refine ⟨([], []), ?_⟩
+    simp [frames, epsilonLanguage])
+  have hf := (singleton_typedClosure_eq_iff epsilonLanguage
+    (fun _ => ()) [] [()] rfl).mp he
+  have ht : ([], [()]) ∈ frames epsilonLanguage {[]} := by
+    simp [frames, epsilonLanguage]
+  rw [hf] at ht
+  simp [frames, epsilonLanguage] at ht
+
+end LegacyCFG
