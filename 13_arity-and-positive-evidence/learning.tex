@@ -15,8 +15,8 @@ Operator & Targets & Characteristic samples & Update time\\
 \midrule
 \(\B^{\le r}_{f,s}\) (\S\ref{sec:tuples}) & rank at most \(r\) & \(O(|G|)\) words, polynomial cost & polynomial\\
 \(\mathsf{Rec}_s\) (\S\ref{sec:wordops}) & \(\holes=1\), CFGs of any rank & \(O(|G|)\) words, polynomial cost & polynomial\\
-reduced tests, cap (\S\ref{sec:reduced}) & \(\holes\ge2\), rank at most \(r\) & \(O(|G|)\) words, polynomial cost & polynomial\\
-reduced tests, no cap (\S\ref{sec:reduced}) & \(\holes\ge2\), any rank & polynomial cost & computable\\
+\(\B^{\le c}_{f,s}\) on enlarged data (\S\ref{sec:reduced}) & \(\holes\ge2\), rank at most \(c\) & \(O(|G|)\) words in \(B_s\), polynomial cost & polynomial\\
+\(\B_{f,s}\) on enlarged data (\S\ref{sec:reduced}) & \(\holes\ge2\), any rank & polynomial cost, in \(B_s\) & computable\\
 \bottomrule
 \end{tabular}
 \caption{Operators on the polynomial side of Theorem~\ref{th:main}. Costs are polynomial in \(|G|\) and \(T\) (for CFGs, \(T_G\)).}\label{tab:operators}
@@ -25,9 +25,9 @@ reduced tests, no cap (\S\ref{sec:reduced}) & \(\holes\ge2\), any rank & polynom
 \subsection{Two examples for a rule}
 
 A learner can test a proposed rule by putting its two sides
-in the same context. The ordinary learner looks for the two
-sentences themselves. With two holes it can instead look for
-their reductions. We give the argument once.
+in the same context and looking for the two sentences in the data.
+With two holes the same learner may run on data enlarged by all
+words with the same reductions (Section~\ref{sec:reduced}).
 
 Use Yoshinaka's many-sorted framework~\cite{Y15}. A signature
 \(\Omega\) specifies operations \(\varphi\) with input and output sorts.
@@ -42,13 +42,11 @@ is preserved by operations. Vary one input at a time in any output
 context and use the induced input context.
 
 \begin{definition}[Rule-test operator]\label{def:ruletest}
-Let \(\psi\) preserve size and membership of examples in every
-promised language. Initially take \(\psi\) to be the identity.
 On data \(K\), use objects \(x\) as names \(\NT{x}\), with sorts
-understood. Start at \(\NT{x}\) if \(\psi(x)\in K\) at the example sort.
+understood. Start at \(\NT{x}\) if \(x\in K\) at the example sort.
 For \(z=\varphi(y_1,\ldots,y_k)\) use the test
 \[
- \frac{s(x)=s(z)\qquad {\psi}(E[x]),\,\psi(E[z])\in K}
+ \frac{s(x)=s(z)\qquad E[x],\,E[z]\in K}
  {\NT{x}\ \longrightarrow\ \varphi(\NT{y_1},\ldots,\NT{y_k})}.
 \]
 Here \(x,z\) have the same sort. We specify which instances to
@@ -69,7 +67,7 @@ specified type and sort completing \(E_X\) in \(L\).
 Take one example per such \(X\) and one per realized annotated
 rule \(X\to {\varphi}(Y_1,\ldots,Y_k)\), respectively:
 \begin{equation}\label{eq:samples}
- \psi(E_X[x_X]),\qquad {\psi}(E_X[\varphi(x_{Y_1},\ldots,x_{Y_k})]).
+ E_X[x_X],\qquad E_X[\varphi(x_{Y_1},\ldots,x_{Y_k})].
 \end{equation}
 Their set is characteristic whenever the reconstruction includes
 these tests and starts. If contexts add at most \(a_0\) to size,
@@ -84,8 +82,7 @@ realized annotated nonterminals and rules, the cost is at most
 In every promised language containing \(K\), a passed test gives
 \(x\equiv z\) by the shared context. By induction every yield
 of \(\NT{x}\) is equivalent to \(x\). The start test therefore gives
-soundness in all these languages at once. Here we used
-\(\psi(w)\in K\Rightarrow w\in L'\) for every such language \(L'\).
+soundness in all these languages at once.
 
 Conversely \(x_X\) is equivalent in \(L\) to every yield of \(X\)
 by \(E_X\). In a realized rule replace actual child yields by
@@ -98,7 +95,7 @@ persist on larger positive samples. Each example has size at most
 \(n\), and duplicates are counted only once.
 \end{proof}
 
-For \(\psi=\mathrm{id}\) and yield names the rule test corresponds to
+With yield names the rule test corresponds to
 \(\mathsf{SubstP}\) of~\cite[p.~92]{Y15}. Lemmas 2 and 3 there prove
 the two directions for the context-named \(\mathsf{SubstD}\).
 The sample count there leaves word lengths to be bounded here.
@@ -115,7 +112,7 @@ property gives the required closure even for interleaved children.
 Every such context is itself a template with one tuple input.
 We treat \(\eps\) separately, adding it exactly when observed.
 
-For \(\psi=\mathrm{id}\) use all tests up to the given rank cap.
+Use all tests up to the given rank cap.
 Write \(\B^{\le r}_{f,s}\) for this operator in link form:
 name the tuples cut out of data, link equal types in a common
 observed context and decompose each observed output in every
@@ -206,7 +203,7 @@ original grammar's shortest typed yields would fail.
 \subsection{The word operators and the original thickness}\label{sec:wordops}
 
 For positive binary CFGs use letters, identity and concatenation.
-With \(\psi=\mathrm{id}\) the link implementation is exactly
+The link implementation is exactly
 \(\mathsf{Rec}_s\) of~\cite[Section 4.1]{KuriyamaTCS1}: names for
 positive factors, all positive splits, lexical rules, shared-context
 links and starts at data. An identity decomposition needs no step.
@@ -268,96 +265,119 @@ Thus at \(\holes=1\) the binary operator covers all input ranks.
 Its running time is polynomial in data cost even when the cost
 of a characteristic sample is exponential in grammar size.
 
-\subsection{The same tests on reduced examples}\label{sec:reduced}
+\subsection{Enlarging the data}\label{sec:reduced}
 
-Assume \(\holes\ge2\). Take \(\psi=\nf_s\) from Theorem~\ref{th:test}.
-Use only names, inputs and contexts whose individual words
-belong to \(B_s\). Use letter rules and templates consisting of
-variables alone. The test computes \(z=\varphi(y_1,\ldots,y_k)\)
-directly. Its components need not be in \(B_s\), since the
-rule does not name \(z\). In addition copy the actual data as start
-constants, so even data outside \(B_s\) are covered. This gives
-one rule test for both finite and unrestricted rank. It never
-asks for a parse of a reduced sentence.
+With two holes the ordinary operator needs no change. It suffices
+to add to the data every word with the same reduction.
 
-\begin{proposition}[Reduced tests]\label{prop:reduced}
-Assume \(\holes\ge2\) and use no cap. The operator just described
-satisfies \(K\subseteq L({\widehat G}_K)\subseteq L'\) for every finite
+\begin{lemma}[Enlarged data]\label{lem:enlarge}
+Let \(\psi:\Sigma^*\to\Sigma^*\) be computable and length-preserving,
+with \(w\in L'\Leftrightarrow\psi(w)\in L'\) for every
+\(L'\in\mathcal S_{\holes}(s)\). Let \(D\subseteq\Sigma^*\) be decidable and put
+\[
+ K_D=K\cup\{w\in D:\psi(w)\in K\}
+\]
+for finite \(K\). Let an operator map each finite \(K\) computably to a
+grammar \({\widehat G}_K\) with \(K\subseteq L({\widehat G}_K)\subseteq L'\) whenever
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\). Then \(K\mapsto{\widehat G}_{K_D}\) has
+the same properties. If \(\mathcal F\subseteq D\) is characteristic for
+\(L\in\mathcal S_{\holes}(s)\) under the given operator, then \(\psi(\mathcal F)\) is
+characteristic for \(L\) under the new one, and
+\(\|\psi(\mathcal F)\|\le\|\mathcal F\|\).
+\end{lemma}
+\begin{proof}
+Since \(\psi\) preserves length, \(K_D\) is finite and computable.
+If \(K\subseteq L'\in\mathcal S_{\holes}(s)\), then every \(w\) added to \(K_D\)
+has \(\psi(w)\in L'\), hence \(w\in L'\). So
+\(K\subseteq K_D\subseteq L({\widehat G}_{K_D})\subseteq L'\). If
+\(\psi(\mathcal F)\subseteq K\subseteq L\), then
+\(\mathcal F\subseteq K_D\subseteq L\), so \(L({\widehat G}_{K_D})=L\). Finally
+\(\psi\) maps \(\mathcal F\) onto \(\psi(\mathcal F)\) without increasing lengths.
+\end{proof}
+The lemma needs neither idempotence of \(\psi\) nor compatibility
+with concatenation.
+
+\begin{proposition}[Reduced characteristic samples]\label{prop:reduced}
+Assume \(\holes\ge2\) and take \(\psi=\nf_s\) and \(D=\Sigma^*\). The operator
+\(K\mapsto\B_{f,s}(K_D)\) is computable and satisfies
+\(K\subseteq L({\widehat G}_K)\subseteq L'\) for every finite
 \(K\subseteq L'\in\mathcal S_{\holes}(s)\). Every target with a presentation of
-size \(|G|\) and thickness \(T\) has a characteristic sample
-\(\mathcal F\subseteq L\cap B_s\) of cost polynomial in \(|G|,T\). The operator
-is computable.
+size \(|G|\) and thickness \(T\), of any rank, has a characteristic sample
+in \((L\cap B_s)\cup\{\eps\}\) of cost polynomial in \(|G|,T\).
 \end{proposition}
 \begin{proof}
-The start constants give \(K\subseteq L({\widehat G}_K)\). Proposition~\ref{prop:sorted}
-gives \(L({\widehat G}_K)\subseteq L'\), because \(\psi=\nf_s\) preserves membership in every
-promised language by Theorem~\ref{th:test}.
+By Theorem~\ref{th:test}, \(\nf_s\) is computable, preserves length and
+preserves membership in every language of
+\(\mathcal S_{\holes}(s)\subseteq\Sub_2(s)\). The operator \(\B_{f,s}\) is
+computable on finite data, and Proposition~\ref{prop:sorted} gives its
+soundness. Lemma~\ref{lem:enlarge} transfers both properties.
 
-\paragraph{Why the tests suffice.}
-In the proof only, give each maximal nonempty literal block
-of a template its own fan-out-one child spelling it by binary
-concatenations of letters. Retain single-letter rules. This
-preserves goodness, costs linear size and does not increase \(T\):
-each old use includes all its new rules.
-
-Apply Corollary~\ref{cor:internal} to this presentation. Reduce
-each fixed word of \(E_A\) and each component of \(x_X\) separately.
-This preserves types of names, lengths and positive gaps. In any
-filled sentence each such change preserves membership by
-Theorem~\ref{th:test}. Hence the new context still accepts every
-yield of \(X\) and its new name. Proposition~\ref{prop:sorted}
-now applies verbatim. The outer \(\psi\) in \eqref{eq:samples} acts on
-each \emph{whole} sentence. No compatibility of \(\psi\) with
-concatenation is required.
-
-\paragraph{Count the image.}
-For the transformed presentation let \(n\) be the size bound
-in Proposition~\ref{prop:sorted}. It is polynomial in the original
-\(|G|,T\) even without a rank cap, since the new rank is at most
-the new size. Explicitly, for size \(|G'|\) and rank \(r'\) of the
-converted presentation \(G'\), take \(n=2T+\max(1,r')p_{s,f,\holes}(|G'|,T)\), using
-a nondecreasing polynomial bound. For the very same sample \(\mathcal F\) of \eqref{eq:samples},
-including the possible empty datum,
+Let \(\mathcal F_0\) be the examples \eqref{eq:samples} for \(\B_{f,s}\), with
+\(E_X=E_A\) and the names of Corollary~\ref{cor:internal}, adding \(\eps\)
+if \(\eps\in L\). As in Proposition~\ref{prop:ordinary} take
+\(a_0=b_0=T\). Each example then has length at most
 \[
- \mathcal F\subseteq L\cap B_s\cap\Sigma^{\le n},\qquad
- |\mathcal F|\le\min\{N_\mathrm{ann}+1,\operatorname{cnt}_s(n)\},\qquad
- \|\mathcal F\|\le (n+1)|\mathcal F|.
+ n=2T+\max(1,r_G)\,p_{s,f,\holes}(|G|,T),
 \]
-Use the second count, even if annotations are exponentially
-numerous. This gives polynomial cost with no linear cardinality
-claim. The whole intersection also suffices by persistence.
-
-\paragraph{Enumerate rules directly.}
-Let \(l\) be the maximum datum length, zero on empty data. Every
-word in a passing test has length at most \(l\) since \(\psi\)
-preserves length and templates use every input exactly once.
-Enumerate \(B_s\) up to \(l\) by its fixed bounded expressions,
-with exponents at most \(l\). For rank \(k\) a candidate chooses
-at most \(f+1+f+fk\) words for the context, left side and inputs.
-Simply try \(k\le l\) by positivity. This is a single
-computable operator independent of the grammar and its rank.
-Enumeration can take exponential time. The chart still terminates.
-The operator needs neither \(|G|,T,n\) nor the hidden rank \(r'\).
+which is polynomial since \(r_G\le|G|\). Since \(\B_{f,s}\) uses all tests,
+\(\mathcal F_0\) is characteristic for it. By Lemma~\ref{lem:enlarge},
+\(\mathcal F=\nf_s(\mathcal F_0)\) is characteristic for the new operator.
+It lies in \((L\cap B_s\cap\Sigma^{\le n})\cup\{\eps\}\), so
+\[
+ |\mathcal F|\le\operatorname{cnt}_s(n)+1,\qquad
+ \|\mathcal F\|\le(n+1)\bigl(\operatorname{cnt}_s(n)+1\bigr).
+\]
+The annotations, and hence \(\mathcal F_0\), may be exponentially numerous,
+but their images are not. Computing \(K_D\) and the hypothesis may take
+exponential time.
 \end{proof}
 
-\begin{corollary}[Reduced tests at a fixed cap]\label{cor:cap}
-Assume \(\holes\ge2\). With a cap \(r_{\mathrm{cap}}\) the same operator satisfies
+\begin{corollary}[Reduced samples at a fixed cap]\label{cor:cap}
+Assume \(\holes\ge2\), take \(\psi=\nf_s\) and fix a cap \(c\ge1\). Let \(D_c\) be
+the set of products of at most \(2fc+2f+1\) words of \(B_s\cup\Sigma\). The
+operator \(K\mapsto\B^{\le c}_{f,s}(K_{D_c})\) satisfies
 \(K\subseteq L({\widehat G}_K)\subseteq L'\) for every finite
-\(K\subseteq L'\in\mathcal S_{\holes}(s)\). For a target with a presentation
-of rank \(r\), the sample \(\mathcal F\) of Proposition~\ref{prop:reduced}
-is characteristic for every cap \(r_{\mathrm{cap}}\ge\max(2,r+fr+f)\). At fixed rank
-it has \(O(|G|)\) words, and with a fixed cap the operator runs in
-polynomial time.
+\(K\subseteq L'\in\mathcal S_{\holes}(s)\) and runs in time polynomial in the
+size of the data. Every target with a presentation of rank at most \(c\)
+has a characteristic sample in \((L\cap B_s)\cup\{\eps\}\) of \(O(|G|)\)
+words and cost polynomial in \(|G|,T\).
 \end{corollary}
 \begin{proof}
-Soundness follows as in Proposition~\ref{prop:reduced}. In its proof,
-at rank \(r\) there are at most \(fr+f\) blocks per rule, so the sparse
-presentation has rank at most \(r_{\mathrm{cap}}=\max(2,r+fr+f)\) and its rules pass
-the capped tests. The ordinary operator keeps cap \(r\). At fixed rank
-the first count gives \(O(|G|)\) examples. At fixed cap \(r_{\mathrm{cap}}\) the number
-of variable templates is constant. There are
-\(O_{f,r_{\mathrm{cap}}}(\operatorname{cnt}_s(l)^{2f+1+fr_{\mathrm{cap}}})\) candidates, each test taking polynomial
-time. Starts use one test.
+Lemma~\ref{lem:enlarge} and Proposition~\ref{prop:ordinary} give soundness.
+For data of maximum length \(l\), the set \(D_c\cap\Sigma^{\le l}\) has at
+most \((\operatorname{cnt}_s(l)+|\Sigma|+1)^{2fc+2f+1}\) words and is listed from the
+bounded expressions of Theorem~\ref{th:test}. Since \(\nf_s\) takes
+polynomial time, \(K_{D_c}\) is computed in polynomial time and has
+polynomial size, and Proposition~\ref{prop:ordinary} bounds the rest.
+
+\emph{One letter per block.} Let \(G\) have rank \(r\le c\). In every rule
+treat each maximal nonempty block of letters as follows. Before a
+variable, keep its first letter and prepend the rest to that variable.
+At the end of a component containing a variable, keep its last letter
+and append the rest to the preceding variable. In a component without
+variables, keep its first letter and append the rest afterwards.
+Realize the letters added to a child by a private chain of unary rules
+from that child, each adding one letter to one component and copying
+the others. Realize the letters appended to a component without
+variables by a private chain of unary rules above the modified rule,
+ending at its head. A kept letter still separates any two variables it
+separated, so the new presentation \(G'\) is good and trim, with the same
+language, fan-out and rank at most \(\max(1,r)\le c\). Its size is
+\(O_f(|G|)\), and its thickness is at most \(T\), since every new rule
+is used exactly when its old rule is. Every maximal block of letters
+in \(G'\) has length one.
+
+\emph{Witnesses.} Choose the examples \eqref{eq:samples} for \(G'\) as in
+Proposition~\ref{prop:ordinary}. Replace each fixed word of every \(E_X\)
+and each component of every name by its normal form. Each replacement
+substitutes a factor \(w\) by \(\nf_s(w)\simeq_s w\), so types, lengths,
+positive gaps and membership of every filled sentence are kept. These
+are therefore valid choices in Proposition~\ref{prop:sorted}. An example
+now consists of at most \(f+1\) context pieces, \(fc\) name components and
+\(fc+f\) single letters, so it lies in \(D_c\). These examples are
+characteristic for \(\B^{\le c}_{f,s}\) and number \(O(|G'|)=O(|G|)\). By
+Lemma~\ref{lem:enlarge} their normal forms are characteristic for the new
+operator, with lengths bounded as in Proposition~\ref{prop:ordinary}.
 \end{proof}
 
 \subsection{Forcing and learning on texts}\label{sec:texts}
@@ -409,7 +429,7 @@ grammar size, membership time and recomputation time are polynomial in
 the cost of the prefix. For an empty target the empty sample suffices
 and no text is required. The cap in a fixed-rank time bound is chosen
 before learning. At unrestricted rank use the binary learner for
-\(\holes=1\) and the uncapped reduced tests for \(\holes\ge2\).
+\(\holes=1\) and \(\B_{f,s}\) on enlarged data for \(\holes\ge2\).
 
 \subsection{Regular labels on the sorts}
 
@@ -443,12 +463,11 @@ by Lemma~\ref{lem:restricted}(b).
 
 \emph{Sufficiency.} Assume \(\holes\ge2\) or \(\mathrm F_s\). Then (a) is
 Corollary~\ref{cor:internal}. For (b), use \(\mathsf{Rec}_s\) on the binary
-normalization when \(\holes=1\) (Section~\ref{sec:wordops}) and the uncapped
-reduced tests when \(\holes\ge2\) (Proposition~\ref{prop:reduced}). Both are
+normalization when \(\holes=1\) (Section~\ref{sec:wordops}) and \(\B_{f,s}\) on
+enlarged data when \(\holes\ge2\) (Proposition~\ref{prop:reduced}). Both are
 computable and need no rank bound. Lemma~\ref{lem:texts} turns these
 samples into the locking sequences of (c) and the forcing sets of (d).
-At fixed rank, Proposition~\ref{prop:ordinary} and Corollary~\ref{cor:cap}
-give \(O(|G|)\) examples and polynomial update time.
+At fixed rank, Proposition~\ref{prop:ordinary} gives \(O(|G|)\) examples and polynomial update time.
 
 \emph{Necessity.} Suppose \(\holes=1\) and \(\mathrm F_s\) fails. Take the family
 \(L_n\) of Section~\ref{sec:lower} with the test \(\{e\}\) and no padding.

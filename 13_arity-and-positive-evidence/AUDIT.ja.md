@@ -443,3 +443,7 @@ $T_G\le|G|\max(1,\tau_G)$ なので $|G|^6T_G^3$ は $\Gamma^{12}$ 以下であ�
 ## Stage 8 の統合（2026年12月16日）
 
 定理2.9（三つのブロック）を追加し、旧系2.9（現系2.10）の証明を置き換えた。採否と確認内容は [research/stage8-claude-review/REVIEW.ja.md](research/stage8-claude-review/REVIEW.ja.md)。現行の構造検査値はラベル73・文献26・独立数式56。
+
+## Stage 9 の統合（2026年12月16日）
+
+学習の節を拡大データの補題で統一し、系8.1 を MCFL の閉包定理に帰着した。主分類と学習保証は不変で、固定上限は $\max(1,r)$ に改善した。報告は [research/stage9-claude/REPORT.ja.md](research/stage9-claude/REPORT.ja.md)、旧ソースは [research/archive/pre-stage9-4d07d38/](research/archive/pre-stage9-4d07d38/)。現行の構造検査値はラベル74・文献26・独立数式58。
