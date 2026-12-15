@@ -11,6 +11,7 @@ Python 3.10+ with SQLite FTS5. From the Papers root:
 
 ```sh
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-01-13.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-02v5-09-11-12.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite search 'minimum image size' --field conclusion
 python3 KTI/kti.py --db /tmp/kti.sqlite get KTI-...
 python3 -m unittest discover -s KTI/tests -v
@@ -37,7 +38,7 @@ ingestion requires PyYAML, Poppler and a pinned Research-Library catalog:
 ```sh
 umask 077
 python3 KTI/kti.py --private --db /path/to/private/kti.sqlite catalog \
-  /path/to/Research-Library /path/to/Research-Library/catalog.yaml
+  /path/to/Research-Library /path/to/Research-Library/catalog.yaml --id REF-... --limit 5
 ```
 
 Do not place the database, PDFs, extraction output, or catalog in the public
@@ -49,6 +50,18 @@ replace results. A PDF page number is 1-based and is not inferred to be the
 printed or anthology page. Access to the private PDFs still requires the
 source repository permissions.
 
-Candidate extraction handles line-start numbered environments only and
-can miss split headings, OCR scans and unnumbered claims. No candidate
-is promoted by extraction. See [schema/record.md](schema/record.md).
+Candidate extraction uses Poppler's per-block lines so that a heading in a
+right-hand column does not depend on what appears on the same row to its left.
+It also recognizes a kind and number split across two neighboring lines within
+a block. A locator contains PDF coordinates; the bounding box covers the
+extracted line(s), not the complete theorem. Raw control glyphs that are invalid
+XML are replaced in memory, with replacement counts reported. Candidates can
+include line-initial citations and can miss OCR scans and unnumbered claims.
+No candidate is promoted by extraction. See [schema/record.md](schema/record.md).
+
+Regenerate the additional public snapshot directly from its pinned Git tree:
+
+```sh
+python3 KTI/public_snapshot.py . 02294160899a05c2096d2d9817d0bc6a46da8370 \
+  paper-02-v5 paper-09 paper-11 paper-12
+```

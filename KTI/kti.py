@@ -8,12 +8,16 @@ import re
 import sqlite3
 import subprocess
 import unicodedata
+import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
 VERSION = 1
 KINDS = "theorem lemma proposition corollary definition fact claim property observation counterexample algorithm conjecture problem remark example"
 TEX = re.compile(r"\\begin\{(" + "|".join(KINDS.split()) + r")\*?\}(?:\s*\[([^\]\n]{1,200})\])?|\\end\{(" + "|".join(KINDS.split()) + r")\*?\}|\\label\{([^{}\n]+)\}|\\(?:input|include)\{([^{}\n]+)\}")
-PDF = re.compile(r"^\s*((?:" + "|".join(KINDS.split()) + r")s?)\s+(\d+(?:[.\-–]\d+)*|[A-Z](?:\.\d+)+)(?:[.):\s]|$)", re.I)
+PDF_EXTRACTOR = "poppler-bbox-v2"
+KIND_PATTERN = "|".join(KINDS.split())
+PDF_KIND = re.compile(r"(?:" + KIND_PATTERN + r")", re.I)
+PDF = re.compile(r"^\s*(" + KIND_PATTERN + r")\s+(\d+(?:[.\-–]\d+)*|[A-Z](?:\.\d+)+)(?=[.):\s]|$)", re.I)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS policy(visibility TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS source(key TEXT PRIMARY KEY, revision TEXT, checksum TEXT, stats TEXT);
@@ -135,42 +139,93 @@ def tex_index(db, root, main, key, rev):
         db, key, rev, checksum, items, files=len(hashes), skipped=skipped)
 
 
+def pdf_locations(data, locator_path, checksum):
+    """Find candidate headings in Poppler's block-local lines; retain no prose."""
+    # Some PDFs make Poppler emit raw glyph/control codes forbidden in XML 1.0.
+    # Replacement (not deletion) avoids accidentally joining neighboring tokens.
+    xml, sanitized = re.subn(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", "\ufffd",
+                             data.decode("utf-8"))
+    root = ET.fromstring(xml)
+    items, empty = [], []
+    pages = root.findall(".//{*}page")
+    for page_no, page in enumerate(pages, 1):
+        if not page.findall(".//{*}word"):
+            empty.append(page_no)
+        line_no = 0
+        for block in page.findall(".//{*}block"):
+            lines = block.findall("{*}line")
+            values = [" ".join(w.text or "" for w in line.findall("{*}word")).strip()
+                      for line in lines]
+            for j, (line, value) in enumerate(zip(lines, values)):
+                line_no += 1
+                m = PDF.match(value)
+                span = 1
+                if not m and PDF_KIND.fullmatch(value) and j + 1 < len(lines):
+                    # Never cross columns/blocks or match a far-away following line.
+                    top = float(line.attrib["yMin"])
+                    bottom = float(line.attrib["yMax"])
+                    following = lines[j + 1].attrib
+                    if (0 < float(following["yMin"]) - top <= 2.2 * (bottom - top)
+                            and abs(float(following["xMin"]) - float(line.attrib["xMin"]))
+                            <= 2 * (bottom - top)):
+                        m = PDF.match(value + " " + values[j + 1])
+                        span = 2
+                if m:
+                    first = line.attrib
+                    last = lines[j + span - 1].attrib
+                    kind, number = m.groups()
+                    box = [min(float(first["xMin"]), float(last["xMin"])),
+                           float(first["yMin"]),
+                           max(float(first["xMax"]), float(last["xMax"])),
+                           float(last["yMax"])]
+                    loc = dict(path=locator_path, pdf_page=page_no, text_line=line_no,
+                               line_span=span, printed_label=number, sha256=checksum,
+                               bbox=box, extractor=PDF_EXTRACTOR)
+                    identity = f"{PDF_EXTRACTOR}:{page_no}:{line_no}:{kind.lower()}:{number}"
+                    items.append((kind.lower(), loc, identity, f"{kind} {number}"))
+    return items, len(pages), empty, sanitized
+
+
 def pdf_index(db, file, key, expected, locator_path):
-    checksum = digest(file.read_bytes())
+    if db.execute("SELECT visibility FROM policy").fetchone() != ("private",):
+        raise ValueError("PDF ingestion requires a private database")
+    # Feed the very bytes whose hash was checked rather than reopening the file.
+    data = file.read_bytes()
+    checksum = digest(data)
     if checksum != expected.lower():
         raise ValueError(f"{key}: PDF SHA-256 mismatch")
     old = cached(db, key, checksum, checksum)
-    if old is not None:
+    if (old is not None and old.get("extractor") == PDF_EXTRACTOR
+            and old.get("locator_path") == locator_path):
         return old
-    text = subprocess.run(["pdftotext", "-layout", str(file.resolve()), "-"],
-                          check=True, capture_output=True).stdout.decode("utf-8")
-    pages = text.split("\f")
-    if pages and not pages[-1]:
-        pages.pop()
-    items, empty = [], []
-    for page, content in enumerate(pages, 1):
-        if not content.strip():
-            empty.append(page)
-        for line, value in enumerate(content.splitlines(), 1):
-            m = PDF.match(value)
-            if not m:
-                continue
-            kind, number = m.groups()
-            loc = dict(path=locator_path, pdf_page=page, text_line=line, printed_label=number,
-                       sha256=checksum)
-            items.append(record(key, checksum, kind.lower(), loc, f"{page}:{line}:{kind}:{number}",
-                                f"{kind} {number}"))
-    return update(db, key, checksum, checksum, items, pages=len(pages), no_text_pages=empty,
-                  private=True, raw_text_saved=False)
+    xml = subprocess.run(["pdftotext", "-bbox-layout", "-", "-"], input=data,
+                         check=True, capture_output=True).stdout
+    found, pages, empty, sanitized = pdf_locations(xml, locator_path, checksum)
+    if pages == 0:
+        raise ValueError("Poppler returned no pages")
+    items = [record(key, checksum, kind, loc, identity, heading)
+             for kind, loc, identity, heading in found]
+    return update(db, key, checksum, checksum, items, pages=pages, no_text_pages=empty,
+                  private=True, raw_text_saved=False, extractor=PDF_EXTRACTOR,
+                  locator_path=locator_path, xml_replaced_controls=sanitized)
 
 
-def catalog_index(db, root, catalog):
+def catalog_index(db, root, catalog, ids=None, limit=None):
     import yaml
     entries = yaml.safe_load(catalog.read_text())["papers"]
+    if ids:
+        missing = set(ids) - {e["id"] for e in entries}
+        if missing:
+            raise ValueError(f"unknown catalog IDs: {', '.join(sorted(missing))}")
+        entries = [e for e in entries if e["id"] in ids]
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("catalog limit must be positive")
+        entries = entries[:limit]
     for e in entries:
         try:
             yield pdf_index(db, checked_path(root, e["pdf_path"]), e["id"], e["sha256"], e["pdf_path"])
-        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        except (OSError, ValueError, ET.ParseError, subprocess.CalledProcessError) as exc:
             yield {"source": e["id"], "status": "not_processed", "reason": type(exc).__name__}
 
 
@@ -216,6 +271,8 @@ def main():
     b = sub.add_parser("catalog")
     b.add_argument("root")
     b.add_argument("catalog")
+    b.add_argument("--id", action="append", help="restrict to a catalog ID (repeatable)")
+    b.add_argument("--limit", type=int, help="cap selected entries in catalog order")
     c = sub.add_parser("curated")
     c.add_argument("file")
     s = sub.add_parser("search")
@@ -234,7 +291,7 @@ def main():
     elif a.op == "pdf":
         result = pdf_index(db, Path(a.file), a.source, a.sha256, a.locator)
     elif a.op == "catalog":
-        result = list(catalog_index(db, Path(a.root).resolve(), Path(a.catalog)))
+        result = list(catalog_index(db, Path(a.root).resolve(), Path(a.catalog), a.id, a.limit))
     elif a.op == "curated":
         result = list(curated_index(db, Path(a.file)))
     elif a.op == "search":

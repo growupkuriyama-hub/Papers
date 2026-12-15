@@ -21,3 +21,27 @@
   other editions, complete locator/content audit, semantic/formula search,
   dependency graph, bulk Lean maps, and any MCP deployment. No completion
   percentage assigned.
+
+## 2026-12-15: public snapshot and PDF block-location pilot
+
+- Public English manuscripts pinned at `02294160899a05c2096d2d9817d0bc6a46da8370`:
+  Paper 02-v5 (36), 09 (25), 11 (22), 12 (15) add **98 locator candidates**.
+  Together with 01 and 13: **199 public records** across six source tracks.
+  The four new sets have no reviewed statements or Lean mappings yet.
+- Private pilot: 30 catalog paths attempted, 14 exact PDFs retrieved and passed
+  SHA-256 verification, 189 PDF pages, 229 location candidates, no blank
+  extraction pages. For the other 16, this connector returned Not Found;
+  that is not evidence that the catalog entries are missing or inaccessible
+  through an authorized checkout. The new batch includes the initial pilot.
+- On these 14 PDFs, the old line parser returned 214 candidates. Comparing
+  distinct (document, PDF page, kind, printed label) keys, all 208 old keys
+  were retained. Inspection of the 15 added keys found 14 numbered headings
+  and one line-initial citation. This is an audit of additions only, not an
+  estimate of overall precision or recall. No real split heading was found
+  in this batch; that behavior is covered by a synthetic fixture.
+- Seven PDFs caused invalid XML control glyphs; replacing the glyphs let all
+  14 parse. Seven regression tests passed, including block boundaries, short
+  split headings, catalog selection and the public/private API boundary.
+  No private PDF, catalog, index, or extracted passages are committed.
+- Next: ingest another bounded authorized batch; build a labelled PDF recall
+  benchmark with a denominator, then expand checked statements and search.
