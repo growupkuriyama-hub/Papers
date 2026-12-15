@@ -46,7 +46,7 @@ by expanding a short use of the rule. Write \(N\) for the number
 of nonterminals in the presentation now used.
 
 The pattern is recognized by a nondeterministic automaton on
-\(q=O(m+1)\) states by concatenating the fixed automata and letters.
+\(n_{\mathrm{st}}=O(m+1)\) states by concatenating the fixed automata and letters.
 Remove epsilon transitions without adding states.
 
 We use the following construction also for membership
@@ -64,7 +64,7 @@ since each component is used once.
 Choose a parse of \(W\) with fewest nodes and annotate it by
 an accepting run.
 \begin{lemma}\label{lem:height}
-Each path has at most \(H=Nq^{2f}\) nodes.
+Each path has at most \(H=N{n_{\mathrm{st}}}^{2f}\) nodes.
 \end{lemma}
 \begin{proof}
 At a repeated annotated nonterminal replace the upper subtree
@@ -79,9 +79,9 @@ the same \(W\) with fewer nodes, also impossible.
 
 \subsection{Two or more holes. How many lengths can one subtree realize?}
 
-Suppose \(\holes\ge2\). Use \(b,c,Q_\theta\) from Theorem~\ref{th:test}
-for \(\theta\), and put \(D=c\varpi\). Each block \(A\) has length
-at most \(D\).
+Suppose \(\holes\ge2\). Use \(b_\theta,c_\theta,\operatorname{cnt}_\theta\) from Theorem~\ref{th:test}
+for \(\theta\), and put \(\Delta_\theta=c_\theta\varpi\). Each block \(A\) has length
+at most \(\Delta_\theta\).
 
 \paragraph{Idea.}
 A subtree that contains no marked letter can be long only through
@@ -113,7 +113,7 @@ Mark the literals and remainders in \(W\), and in each power
 \(n\le5\). Call powers with \(n>5\) runs. The first copy of each
 run will receive further copies. There are at most
 \[
- M_{\mathrm{mk}}=m(1+6bD)
+ M_{\mathrm{mk}}=m(1+6b_\theta{\Delta_\theta})
 \]
 marked letters. At most \(M_{\mathrm{mk}}H\) nodes contain a mark
 in their yields, including the root. Thus at most
@@ -123,11 +123,11 @@ these nodes, where \(r_G\) is the actual maximum rank.
 Fix such a subtree \(\eta\) of total yield length \(n\).
 Each of its \(d\le f\) components lies inside one run.
 List the distinct runs it meets in order, with blocks
-\(A_1,\ldots,A_h\), where \(1\le h\le d\). Several components may
+\(A_1,\ldots,A_{g}\), where \(1\le {g}\le d\). Several components may
 lie in the same run.
 
 Fix one shortest ordinary yield at each nonterminal, of total
-length \(\tau(v)\) at node \(v\). To \emph{reset} a node is to
+length \(\mu(v)\) at node \(v\). To \emph{reset} a node is to
 replace its subtree by the fixed yield.
 \begin{lemma}[Postorder savings]\label{lem:savings}
 Visit \(\eta\) in postorder, finishing each child before starting the
@@ -136,9 +136,9 @@ next, and reset the current node at each visit.
 \item Every intermediate word belongs to \(L\), even if it fails the
 tests, and the length saved at the visit of \(v\) is
 \begin{equation}\label{eq:frontier}
- 0\le t_v+\sum_{u\prec v}\tau(u)-\tau(v)\le T ,
+ 0\le a_v+\sum_{u\prec v}\mu(u)-\mu(v)\le T ,
 \end{equation}
-where \(u\prec v\) ranges over the children and \(t_v\) counts the letters written by the rule.
+where \(u\prec v\) ranges over the children and \(a_v\) counts the letters written by the rule.
 \item The total saving takes at least \(n/T\) distinct values,
 including zero. More precisely, for every integer \(0\le k<n\) the
 largest total saving at most \(k\) exceeds \(k-T\).
@@ -149,13 +149,13 @@ inserted into \(\eta\).
 \begin{proof}
 (a) Resetting keeps a successful tree. With all children already
 reset, the saving at rule \(\pi\) is exactly the excess
-\(\delta(\pi)\le m(\pi)\le T\) of Lemma~\ref{lem:geometry}(b).
+\(\delta(\pi)\le \mu(\pi)\le T\) of Lemma~\ref{lem:geometry}(b).
 (b) The total saving starts at zero and ends at
-\(n-\tau(\eta)\ge n-T\), in steps of at most \(T\).
+\(n-\mu(\eta)\ge n-T\), in steps of at most \(T\).
 (c) Just before a visit the reset part consists of the maximal
 visited subtrees, namely the children of the next node and the
 earlier siblings along its path. Each parent on this path of at most
-\(H\) nodes contributes at most \(m(\pi)\le T\) letters.
+\(H\) nodes contributes at most \(\mu(\pi)\le T\) letters.
 This also holds at the end, when only
 the root of \(\eta\) remains reset.
 \end{proof}
@@ -169,17 +169,17 @@ one full original copy if present. Move all other full copies
 to the first copy of their run by Lemma~\ref{lem:move}. The next
 three marked copies ensure a positive gap. We can use the
 lemma throughout since the original \(W\) contains \(A^4\). Each stretch now has
-length at most \(3D\), including when it had no full copy.
+length at most \(3\Delta_\theta\), including when it had no full copy.
 
 Let \(R_i\) be what remains in component \(i\). It is positive
 since each inserted piece and each nonempty stretch stays positive,
-and has length at most \(\Lambda=HT+3D(HT+f)\). Apply Theorem~\ref{th:test}
+and has length at most \(\ell_{\mathrm{res}}=HT+3\Delta_\theta(HT+f)\). Apply Theorem~\ref{th:test}
 to each residue and keep only
 \[
  \mathcal R=(\nf_\theta(R_1),\ldots,\nf_\theta(R_d)).
- \tag{R}\label{record}
+ \tag{Rec}\label{record}
 \]
-There are at most \(C_{\mathrm{rec}}=Q_\theta(\Lambda)^f\) such tuples.
+There are at most \(N_{\mathrm{rec}}=\operatorname{cnt}_\theta(\ell_{\mathrm{res}})^f\) such tuples.
 
 \begin{lemma}[The residues determine the saving]\label{lem:equal}
 Any two selections of disjoint subtrees of \(\eta\) to reset giving the same \(\mathcal R\) save the same
@@ -187,20 +187,20 @@ total length.
 \end{lemma}
 \begin{proof}
 Replace the residues by their recorded words, preserving membership. In the resulting word remove the first copy of each
-of the \(h\) runs together with all copies moved to it. The
+of the \(g\) runs together with all copies moved to it. The
 remaining context is determined by \(\mathcal R\). Indeed outside
 the removed powers and the \(d\) recorded words everything is
 unchanged, and the marked copies keep the gaps positive.
 Thus two selections with this record give two fillings
 \[
- \uu u=(A_l^{1+p_l})_{l=1}^h,\qquad
- \uu v=(A_l^{1+q_l})_{l=1}^h
+ \uu u=(A_l^{1+p_l})_{l=1}^{g},\qquad
+ \uu v=(A_l^{1+q_l})_{l=1}^{g}
 \]
 of the same context. Their joint types agree by idempotence.
 Each filling also occurs in \(W\), at the heads of these runs:
 the moved copies all came from unmarked positions of their own
 run, leaving at least four copies there. Thus the gaps are positive.
-By Lemma~\ref{lem:weight} with \(h\le f\), the record fixes
+By Lemma~\ref{lem:weight} with \(g\le f\), the record fixes
 the total length of the filling. It fixes the rest of the
 sentence too, hence the saving, since gathering and reduction
 preserve length. Only total length matters: for equal block
@@ -210,22 +210,22 @@ the second power grows.
 
 \begin{proof}[Conclusion for \(\holes\ge2\)]
 By Lemmas~\ref{lem:savings}(b) and~\ref{lem:equal}, the number of
-distinct savings lies between \(n/T\) and \(C_{\mathrm{rec}}\).
-Thus \(n\le T C_{\mathrm{rec}}\).
+distinct savings lies between \(n/T\) and \(N_{\mathrm{rec}}\).
+Thus \(n\le T N_{\mathrm{rec}}\).
 Counting the letters written at
 marked nodes and the yields of the maximal unmarked subtrees gives
 \[
- |W|\le M_{\mathrm{mk}}H T(1+r_G C_{\mathrm{rec}}). \tag{B}\label{bound}
+ |W|\le M_{\mathrm{mk}}H T(1+r_G N_{\mathrm{rec}}). \tag{B}\label{bound}
 \]
 This is polynomial in \(|G|,T,m\), since \(r_G\le |G|\).
 Only \(d\le f\) words enter the record, however many slots are
 requested. Two holes suffice to move the copies. The comparison
-of the collected powers uses \(h\le f\) holes.
+of the collected powers uses \(g\le f\) holes.
 \end{proof}
 
 \paragraph{The degree.}
 Put \(\theta=(s,t)\), \(\Theta=\theta(\Sigma^+)\),
-\(c=3+|\Sigma||\Theta|^2\) and \(k_\theta=|\Sigma|^c\).
+\(c_\theta=3+|\Sigma||\Theta|^2\) and \(k_\theta=|\Sigma|^{c_\theta}\).
 Theorem~\ref{th:test} uses at most \(3k_\theta+1\) factors per word
 but only \(k_\theta\) free exponents. For \(|\Sigma|=|\Theta|=2\)
 the two numbers are \(6145\) and \(2048\). Thus the record count
