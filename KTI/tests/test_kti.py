@@ -1,3 +1,4 @@
+import importlib.util
 import sys
 import tempfile
 import unittest
@@ -32,15 +33,63 @@ class IndexTests(unittest.TestCase):
     def test_pdf_hash_and_no_raw_text(self):
         f = self.root / "demo.pdf"
         f.write_bytes(b"fixture")
-        with self.assertRaises(ValueError):
-            kti.pdf_index(self.db, f, "REF-X", "0"*64, "paper.pdf")
+        checksum = kti.digest(f.read_bytes())
+        with self.assertRaisesRegex(ValueError, "private database"):
+            kti.pdf_index(self.db, f, "REF-X", checksum, "paper.pdf")
+        db = kti.connect(":memory:", private=True)
+        self.addCleanup(db.close)
         with patch("kti.subprocess.run") as run:
-            run.return_value.stdout = b"Theorem 3.1. private-source-secret\f\f"
-            result = kti.pdf_index(self.db, f, "REF-X", kti.digest(f.read_bytes()), "paper.pdf")
-            self.assertEqual((result["records"], result["no_text_pages"]), (1, [2]))
-        r, = kti.search(self.db, "theorem")
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                kti.pdf_index(db, f, "REF-X", "0"*64, "paper.pdf")
+            run.assert_not_called()
+            run.return_value.stdout = self.pdf_xml().replace(b"secret", b"secret\x02")
+            result = kti.pdf_index(db, f, "REF-X", checksum, "paper.pdf")
+            self.assertEqual((result["records"], result["no_text_pages"]), (3, [2]))
+            self.assertEqual(result["xml_replaced_controls"], 1)
+            self.assertEqual(run.call_args.kwargs["input"], b"fixture")
+            self.assertTrue(kti.pdf_index(db, f, "REF-X", checksum, "paper.pdf")["unchanged"])
+            self.assertEqual(run.call_count, 1)
+        r, = kti.search(db, "theorem")
         self.assertEqual(r["locator"]["pdf_page"], 1)
-        self.assertNotIn("private-source-secret", "\n".join(self.db.iterdump()))
+        self.assertEqual(r["locator"]["line_span"], 2)
+        self.assertNotIn("private-source-secret", "\n".join(db.iterdump()))
+
+    @staticmethod
+    def pdf_xml():
+        def line(x, y, *words):
+            return (f'<line xMin="{x}" yMin="{y}" xMax="{x+70}" yMax="{y+10}">'
+                    + ''.join(f'<word>{w}</word>' for w in words) + '</line>')
+        def block(*lines):
+            return '<block>' + ''.join(lines) + '</block>'
+        return ('<html xmlns="http://www.w3.org/1999/xhtml"><body><doc>'
+                '<page><flow>'
+                + block(line(20, 20, "Theorem"), line(20, 31, "3.1.", "private-source-secret"),
+                        line(20, 42, "Lemma", "4.2:"), line(20, 53, "Definition"),
+                        line(20, 100, "6.2."), line(20, 112, "Observation"))
+                + block(line(240, 20, "2.1"), line(240, 31, "Example", "A.2"))
+                + '</flow></page><page/></doc></body></html>').encode()
+
+    @unittest.skipUnless(importlib.util.find_spec("yaml"), "PyYAML is optional")
+    def test_catalog_selection_is_bounded_and_unknown_id_is_rejected(self):
+        catalog = self.root / "catalog.yaml"
+        # JSON is valid YAML; avoid a separate dependency to write this fixture.
+        catalog.write_text('{"papers":[{"id":"A","pdf_path":"a","sha256":"1"},'
+                           '{"id":"B","pdf_path":"b","sha256":"2"}]}')
+        with patch("kti.pdf_index") as index:
+            list(kti.catalog_index(self.db, self.root, catalog, ["B", "A"], limit=1))
+            self.assertEqual(index.call_args.args[2], "A")
+            with self.assertRaisesRegex(ValueError, "unknown catalog IDs"):
+                list(kti.catalog_index(self.db, self.root, catalog, ["C"]))
+            self.assertEqual(index.call_count, 1)
+
+    def test_additional_public_snapshot(self):
+        path = Path(__file__).resolve().parents[1] / "records/papers-02v5-09-11-12.jsonl"
+        result = list(kti.curated_index(self.db, path))
+        self.assertEqual({row["source"] for row in result},
+                         {"paper-02-v5", "paper-09", "paper-11", "paper-12"})
+        self.assertEqual(sum(row["records"] for row in result), 98)
+        self.assertTrue(all(row["status"] == "candidate"
+                            for row in kti.search(self.db, "theorem")))
 
     def test_private_policy(self):
         f = self.root / "private.sqlite"
