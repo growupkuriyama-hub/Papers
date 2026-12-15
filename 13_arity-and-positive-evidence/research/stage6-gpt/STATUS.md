@@ -24,3 +24,22 @@ Research start branch head: 87a2ff614f9676ad4641e02069eabb5a9ef67b90; main as ab
 All Round 2 results are handwritten proofs or explicitly identified conditional/negative results. No Lean checks, no paper-wide revalidation, no manuscript edits, and no quantitative review-burden re-estimate. ZIP unavailable. Next: eliminate local same-label Sites from R3, or find an independent short-anchor mechanism for general rank descent; compare alternative C.1 proof sizes before adoption.
 
 End-of-session main observed: 9159c249855ede270a728d0c31eb7aaa4eb73e9c. Concurrent advancement, not made by this research session. Compared Git blob SHA of main.tex, period.tex, degree.tex, learning.tex, classification.tex against pinned main; all five identical. No claim about other files. Research remains pinned to the starting main.
+
+## Round 3 (2026-12-15)
+
+Research start main: 9159c249855ede270a728d0c31eb7aaa4eb73e9c.
+Research start branch: 6c305cc4a496e001dcf533fb788caefa6bb86d00.
+Seven target TeX blobs identical to 02294160899a05c2096d2d9817d0bc6a46da8370.
+
+- ROUND3-AUDIT.ja.md (a3706c32ac520146fddae8f6dc1365885b3c66b1): R1–R4 re-audit; no rejection.
+- ROUND3-RESEARCH.ja.md (14220951e5b91fea35a2a4d6df182c186c5e7e86): T1–T4, local units and additive first-rank descent; O_{s,A}(NP²) for minimal-rank e and O_{s,A}(N^{2ell−1}P^{2ell}) in combination with later D2 stages. Still uses Crossing, later stages still use Sites/Exchange/Returns.
+- ROUND3-WIDTH.ja.md (a6ff58c2b5b71fb3d5587a9789cb5bf9c32331fd): finite reachable-state proof of Width, bound (|T|+1)2^{|T|}, exact abstract edit-robustness characterization.
+- ROUND3-DIRECT-DECOMPOSITION.ja.md (2bb99e6c62a1686c74cc1a4872f2f95f8208ed5e): E1–E3 directly derive periodic decomposition from state returns and F_C. Highest-priority adoption candidate: replace both Width and One decomposition by one lemma; no factorization forest, no extra N/tau/m factors.
+- ROUND3-DECOMPOSITION-CANDIDATE.tex (9e2fa99ba8f0fe22c5b1ef442804e1901048bb6f): research-only proposed English TeX fragment. Not applied or compiled.
+- ROUND3-COUNTEREXAMPLES.ja.md (d1e8cd0357984f4e5f5dcf024e5d588ada7b29cd): typed partial-action obstruction to short relative returns; finite tests passed for all labelled semigroups with ≤3 elements.
+- ROUND3-LITERATURE.ja.md (df3bb5909a0e147990147155ada495eb728521fb): primary Reader 07/14 checks; forest citation removal candidate.
+- ROUND3-PROOF-COMPARISON.ja.md (9afe7786ea8d951595722bff40ee1a7bcbb43013): compare existing and three research routes; recommend E2 first.
+- ROUND3-HANDOFF.ja.md (7bc7fc1c8a1634514e24d2706af3e321f63c4fa8): open problems and adoption order.
+- round3_check.py (5db67afb9970e903a60d09dd537d05c9919a6e94): reproducible finite tests, not Lean.
+
+No manuscript changes, no Lean changes, no other-paper changes, no paper-wide verification. No third-party PDF uploaded. ZIP not mounted. All new general proofs require independent audit before adoption. The full heterogeneous lower-rank anchor and removal of Crossing remain open. Review-burden numerical estimate not updated.
