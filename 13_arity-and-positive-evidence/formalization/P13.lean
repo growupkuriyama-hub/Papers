@@ -771,3 +771,4 @@ import P13.PhysicalCounting.VirtualBootLink
 import P13.PhysicalCounting.VirtualBlankFinish
 import P13.PhysicalCounting.VirtualFullClosure
 import P13.ThreeBlockDFA
+import P13.EnlargedData
