@@ -60,3 +60,20 @@
   for the latter. Formula lookup matched the full expected set in 7/7 cases
   (4 positive, 3 negative). Queries and annotations were made in the same
   session; this is not an independent or corpus-wide benchmark.
+
+## 2026-12-15: visually labelled PDF-page check
+
+- Labelled every heading starting on eight rendered pages of four pinned,
+  public author PDFs, including two pages without headings. Numbering is
+  from the rendered PDFs, not inferred from TeX or generated candidates.
+- Block extractor v2 found 9 of 11 headings and raised two false positives.
+  Both misses were introductory letter labels. v3 detects a single
+  uppercase label only with a heading delimiter. It finds 11/11 and still
+  raises two false positives: one figure label referring to a theorem and one
+  line-initial prose reference. The sample is tiny and reused for the fix.
+- Reprocessed the same private PDFs with v3: 14 documents, 189 pages and
+  230 candidates. Only aggregate counts are public. The working private
+  database is local, not a durable remote mirror. Access to the other 16
+  attempted paths remains unverified.
+- Nine tests pass. Next: evaluate on a separate corpus before changing
+  citation heuristics; continue bounded PDF ingestion and annotation.
