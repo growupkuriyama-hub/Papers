@@ -1,0 +1,9 @@
+import P13.NativeUnrestrictedOperator
+
+#print axioms P13.NativeUnrestrictedOperator.ordinary_rank_ceiling
+#print axioms P13.NativeUnrestrictedOperator.ordinary_catalogue_exact
+#print axioms P13.NativeUnrestrictedOperator.uncappedAccepts_exact
+#print axioms P13.NativeUnrestrictedOperator.uncappedCode_valid
+#print axioms P13.NativeUnrestrictedOperator.uncappedCode_characteristic
+#print axioms P13.NativeUnrestrictedOperator.uncapped_target_characteristic
+#print axioms P13.NativeUnrestrictedOperator.uncapped_reduced_samples
