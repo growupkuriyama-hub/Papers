@@ -12,6 +12,7 @@ Python 3.10+ with SQLite FTS5. From the Papers root:
 ```sh
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-01-13.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-02v5-09-11-12.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-bplus.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite search 'minimum image size' --field conclusion
 python3 KTI/kti.py --db /tmp/kti.sqlite search 'uniform permutation semantic correctness' --source paper-09 --any
 python3 KTI/kti.py --db /tmp/kti.sqlite search '2ⁿ' --source paper-09 --formula
@@ -37,6 +38,25 @@ searches curated formula spellings, with exact lookup after a limited TeX
 and Unicode normalization. It does not expand author macros, apply algebraic
 identities, or search unannotated formulas. Reimport the public JSONL files
 in existing databases to populate new formula rows.
+
+## Find what a result cites
+
+`paper-13-bplus` is the December 15 B+ revision. `paper-13` remains the
+earlier pinned TeX edition; the two coexist and are not interchangeable.
+For an exact TeX label, always scope a query to the desired source.
+
+```sh
+python3 KTI/links.py neighbors KTI/records/tex-links.jsonl prop:degree --source paper-13-bplus
+python3 KTI/links.py neighbors KTI/records/tex-links.jsonl lem:fewsites --source paper-13-bplus --incoming
+python3 KTI/links.py build . KTI/records/papers-*.jsonl
+```
+
+Edges identify explicit TeX references inside an indexed statement or an
+immediately following same-file proof. Each has a pinned revision plus
+path, line and scope. The raw graph is not a logical dependency graph:
+appendix proofs written elsewhere, implicit references, bibliography
+citations, and targets outside the index are not linked. A full or
+sufficiently deep Git checkout is needed to regenerate pinned data.
 
 ## Private corpus
 
