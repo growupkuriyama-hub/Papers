@@ -1,6 +1,6 @@
 # 277 — Stage 9 bilingual Boolean-emptiness correspondence
 
-English TeX Git blob: ; Japanese TeX Git blob: .
+English TeX Git blob: 8726da5257d59eb779168ad9c07fa6a7af413762; Japanese TeX Git blob: 75a45e1e91ff013654e0185fd45b3bd35086afbc.
 Re-read both current comparison sections, including the new shorter
 closure-based proof of Corollary 8.1 (the old coverage table says 8.2).
 The existing development provides a constructive proof of the stated
