@@ -62,3 +62,21 @@ classification theorems.
 
 See [ROADMAP.md](ROADMAP.md) for the separation between imported proofs,
 historical artifacts, and planned work.
+
+## Historical Paper 02 MCFG adapter
+
+`KuriyamaMathlib.Distribution.LegacyMCFG` ports componentwise observation
+and refinement from [Paper02MCFG.lean at aa58e5a](https://github.com/growupkuriyama-hub/Papers/blob/aa58e5a98cb684a835981ef263466bdac6029c0d/KuriyamaMathlib/KuriyamaMathlib/Paper02MCFG.lean)
+(blob `e7b45f513bdb1968fd05d85c5894e344341fb517`); the tuple alias is
+expanded to its original `Fin d → List α` representation. The raw named
+context, all three well-formedness conditions, and total filling
+definitions come from [MCFG/Basic.lean at aa58e5a](https://github.com/growupkuriyama-hub/Papers/blob/aa58e5a98cb684a835981ef263466bdac6029c0d/KuriyamaMathlib/KuriyamaMathlib/MCFG/Basic.lean)
+(blob `a3173a9745c1f7ce3df8e632129aca72d0d38d82`).
+The copied definitions retain Takayuki Kuriyama's copyright notice;
+see the [Apache 2.0 text](licenses/Apache-2.0.txt) for this port.
+
+For arity one, every well-formed named context consists of one hole
+between two terminal chunks. The port proves the fill equation and
+transfers both equality of distributions and existence of a common
+accepting context to the ordinary CFG definitions. This does not import
+the historic grammar derivation, fan-out classification, or learning results.

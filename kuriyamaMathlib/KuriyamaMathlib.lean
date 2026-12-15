@@ -7,3 +7,4 @@ import KuriyamaMathlib.Distribution.NonemptyRefinement
 import KuriyamaMathlib.Distribution.FreeMonoidBridge
 import KuriyamaMathlib.Distribution.TypedBridge
 import KuriyamaMathlib.Distribution.LegacyCFG
+import KuriyamaMathlib.Distribution.LegacyMCFG
