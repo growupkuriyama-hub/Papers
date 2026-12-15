@@ -417,3 +417,8 @@ $T_G\le|G|\max(1,\tau_G)$ なので $|G|^6T_G^3$ は $\Gamma^{12}$ 以下であ�
 ## 2026-12-15 Stage 6 統合
 
 [採用・保留の根拠と研究索引](research/STAGE6-INTEGRATION.ja.md)。旧版の形式化結果は基準 `423ea732` に対応し、新しい証明経路のLean再検証は未実施。Widthを統合したので旧対応表の番号は基準版の記録として参照する。
+
+
+## 2026-12-15 Stage 7 統合
+
+[統合報告・研究索引](research/STAGE7-INTEGRATION.ja.md)。Few sitesとStraubingによる付録Bの置換を採用。原典の適用条件を照合し、英日の参照・数式を静的確認した。B2は保留。既存Leanは基準 `423ea732` の記録として保持し、新証明のLean再検証・独立査読は未実施。
