@@ -5,6 +5,8 @@ The current target is the Stage 9 bilingual manuscript at `88ce714`;
 records the new baseline and the first verified directions.
 [Stage 9 coverage](COVERAGE_STAGE9.md) maps the active bilingual statements.
 The earlier numbered table is retained as the Stage 5 record.
+[Checkpoint 311](checkpoints/311-stage9-final-verification.md) records the Stage 9
+validation, package build, and full regression and axiom audit.
 
 The previous fully audited target is the [bilingual manuscript at `423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence). The Stage-5 proof baseline is `b0f324b9`.
 
