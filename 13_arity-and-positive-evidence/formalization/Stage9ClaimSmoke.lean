@@ -11,8 +11,8 @@ import P13
 #print axioms P13.OneHole.one_decomposition_shortest_only
 #print axioms P13.OneHole.shortest_slot_bound
 #print axioms P13.EnlargedData.enlarged_data
-#print axioms P13.MCFG.TupleLearning.NativeLearner.uncapped_reduced_samples
+#print axioms P13.NativeUnrestrictedOperator.uncapped_reduced_samples
 #print axioms P13.MCFG.CappedPrivateLabels.compiled_language_eq
-#print axioms P13.MCFG.CappedRowAlignment.weighted_size
+#print axioms P13.MCFG.CappedPrivateLabels.weighted_size
 #print axioms P13.MCFG.CappedPrivateLabels.compiled_thickness
 #print axioms P13.FixedCapRevised.fixed_cap_exact
