@@ -803,3 +803,6 @@ import P13.CappedCompilerTags
 import P13.CappedEditBudget
 import P13.CappedNativeContext
 import P13.CappedCompilerDecode
+import P13.CappedSizeBound
+import P13.CappedRouteMarks
+import P13.CappedCompiledThickness

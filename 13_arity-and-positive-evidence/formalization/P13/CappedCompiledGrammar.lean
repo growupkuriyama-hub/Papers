@@ -86,7 +86,7 @@ theorem compiled_rank [Fintype N] {r : ℕ} (hr : G.RuleRankLE r) :
   exact h t
 
 
-private def routeFrom {H : Grammar A (Label G)} {d : ℕ}
+def routeFrom {H : Grammar A (Label G)} {d : ℕ}
     (es : List (CappedUnaryAdapter.Edit A d))
     (L : Fin (es.length+1) → DLabel H (d:=d))
     (h : ∀ j : Fin es.length, stepShape H (L j.castSucc) (L j.succ) (es.get j) ∈
@@ -97,6 +97,13 @@ private def routeFrom {H : Grammar A (Label G)} {d : ℕ}
     have h₀ := h (show Fin ((e::es).length) from (0 : Fin (es.length+1)))
     exact .cons h₀ (routeFrom es (fun j => L j.succ) (fun j => h j.succ))
 
+def retagRoute {H : Grammar A (Label G)} {d : ℕ} {X Y X' Y' : DLabel H (d:=d)}
+    {es : List (CappedUnaryAdapter.Edit A d)} (hX : X=X') (hY : Y=Y') (p : Route H X Y es) :
+    Route H X' Y' es := by
+  subst X'
+  subst Y'
+  exact p
+
 def childRoute (q : OldRule G) (i : ChildPosition G q) :
     Route (compiled G) ⟨old G (q.val.2.child i),rfl⟩ (finalChild G q i)
       (childEdits q.val.2.template i) := by
@@ -106,7 +113,7 @@ def childRoute (q : OldRule G) (i : ChildPosition G q) :
   have h0 : L 0 = ⟨old G (q.val.2.child i),rfl⟩ := by
     apply Subtype.ext
     simp [L, childD,childAt]
-  simpa only [h0] using routeFrom G es L (fun j => ⟨.inr (.inl ⟨q,i,j⟩),rfl⟩)
+  exact retagRoute G h0 rfl (routeFrom G es L (fun j => ⟨.inr (.inl ⟨q,i,j⟩),rfl⟩))
 
 def headRoute (q : OldRule G) :
     Route (compiled G) (headD G q 0 (Nat.zero_le _)) ⟨old G q.val.1,rfl⟩
@@ -117,7 +124,7 @@ def headRoute (q : OldRule G) :
   have hLast : L (Fin.last es.length) = ⟨old G q.val.1,rfl⟩ := by
     apply Subtype.ext
     simp [L,headD,headAt,es]
-  simpa only [hLast] using routeFrom G es L (fun j => ⟨.inr (.inr ⟨q,j⟩),rfl⟩)
+  exact retagRoute G rfl hLast (routeFrom G es L (fun j => ⟨.inr (.inr ⟨q,j⟩),rfl⟩))
 
 open CappedCoreTreeReplay (CoreRoute)
 def legalCore {X : N} (q : Shape A N G.grammar.fan X) (hq : q ∈ G.grammar.rules X) :
