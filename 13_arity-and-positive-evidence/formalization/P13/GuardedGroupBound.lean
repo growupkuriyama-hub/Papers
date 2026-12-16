@@ -53,8 +53,74 @@ theorem prefixed_display_length (a z : Word A) (H F : ℕ) (gs : List (Word A ×
       show gs.length+1+1=(gs.length+1)+1 by rfl,Nat.add_mul,Nat.one_mul]
     omega
 
+omit [Fintype S] in
+theorem front_display_type (s : PosWord A →ₙ* S) (a z : PosWord A)
+    (haz : s a*s z=s z) (u : ℕ) (gs : List (Word A)) :
+    extendTyping s (a.val^u*displayed z.val gs)=extendTyping s (displayed z.val gs) := by
+  have hHead : extendTyping s (a.val^u*z.val)=extendTyping s z.val := by
+    rw [map_mul,map_pow,extendTyping_pos,extendTyping_pos]
+    induction u with
+    | zero => rw [pow_zero,one_mul]
+    | succ k ih => rw [pow_succ,mul_assoc,←WithOne.coe_mul,haz,ih]
+  cases gs with
+  | nil => simpa only [displayed,List.map_nil,List.prod_nil,one_mul] using hHead
+  | cons g gs =>
+    have form : displayed z.val (g::gs)=z.val*(g*displayed z.val gs) := by
+      simp only [displayed,List.map_cons,List.prod_cons,mul_assoc]
+    rw [form,←mul_assoc,map_mul,hHead,map_mul]
+    simp only [map_mul]
+
+/-- A pair of short adjacent sites suffices: right multiplication by
+each bridge followed by the anchor preserves the entire anchor image. -/
+theorem display_image_of_pairs (s : PosWord A →ₙ* S) (z : PosWord A)
+    (gs : List (Word A))
+    (pair : ∀ g ∈ gs, (ImageReturn.image (s z : WithOne S)).ncard ≤
+      (ImageReturn.image (extendTyping s (displayed z.val [g]))).ncard) :
+    ImageReturn.image (extendTyping s (displayed z.val gs)) =
+      ImageReturn.image (s z : WithOne S) := by
+  let x : WithOne S := s z
+  letI : Finite (WithOne S) := inferInstanceAs (Finite (Option S))
+  have action (p b : WithOne S) :
+      ImageReturn.image (p*b) = (fun y => y*b) '' ImageReturn.image p := by
+    ext y
+    constructor
+    · rintro ⟨w,rfl⟩
+      exact ⟨w*p,⟨w,rfl⟩,mul_assoc _ _ _⟩
+    · rintro ⟨_,⟨w,rfl⟩,rfl⟩
+      exact ⟨w,(mul_assoc _ _ _).symm⟩
+  have pair' (g : Word A) (hg : g ∈ gs) :
+      ImageReturn.image (x*(extendTyping s g*x)) = ImageReturn.image x := by
+    have h := pair g hg
+    simp only [displayed,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,
+      mul_one,map_mul,extendTyping_pos,mul_assoc] at h
+    exact Set.eq_of_subset_of_ncard_le
+      (by rw [←mul_assoc]; exact ImageReturn.image_mul_subset _ _) h (Set.toFinite _)
+  have aux (ws : List (Word A)) (hsub : ∀ g ∈ ws, g ∈ gs) (p : WithOne S)
+      (hp : ImageReturn.image p = ImageReturn.image x) :
+      ImageReturn.image (p*(ws.map fun g => extendTyping s g*x).prod) =
+        ImageReturn.image x := by
+    induction ws generalizing p with
+    | nil => simpa using hp
+    | cons g ws ih =>
+      rw [List.map_cons,List.prod_cons,←mul_assoc]
+      apply ih (fun b hb => hsub b (List.mem_cons_of_mem _ hb))
+      rw [action,hp,←action]
+      exact pair' g (hsub g List.mem_cons_self)
+  have shape (ws : List (Word A)) :
+      extendTyping s (displayed z.val ws) =
+        x*(ws.map fun g => extendTyping s g*x).prod := by
+    induction ws with
+    | nil => simp [displayed,x,extendTyping_pos]
+    | cons g ws ih =>
+      have he : displayed z.val (g::ws) = z.val*(g*displayed z.val ws) := by
+        simp only [displayed,List.map_cons,List.prod_cons,mul_assoc]
+      rw [he,map_mul,map_mul,ih,extendTyping_pos]
+      simp only [List.map_cons,List.prod_cons,mul_assoc,x]
+  rw [shape]
+  exact aux gs (fun _ h => h) x rfl
+
 set_option maxHeartbeats 1400000 in
-theorem shifted_sites_charged (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
+private theorem shifted_sites_either_floor (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
     (a z : PosWord A) (idem : s a*s a=s a) (haz : s a*s z=s z)
     (C : ParseContext G X Z) (hZ : Z∈G.initial)
     {R K U T Λ n F : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a) (pre post : List A)
@@ -68,10 +134,13 @@ theorem shifted_sites_charged (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
     (sites : ∀ i, OnCopies p pre a E (l i) (r i) (a.val^(u i)*z.val))
     (cost : ∀ i, (a.val^(u i)*z.val).length≤F)
     (budget : siteQuota S*(F+(2*p.height+1)*T)≤Λ)
-    (floor : ∀ i j, i≤j → ∀ gs, (a.val^(u i)*displayed z.val gs).length≤Λ →
+    (floor : ( ∀ i j, i≤j → ∀ gs, (a.val^(u i)*displayed z.val gs).length≤Λ →
       OnCopies p pre a E (l i) (r j) (a.val^(u i)*displayed z.val gs) →
       (ImageReturn.image (s z : WithOne S)).ncard≤
-      (ImageReturn.image (extendTyping s (displayed z.val gs))).ncard) :
+      (ImageReturn.image (extendTyping s (displayed z.val gs))).ncard) ∨ (∀ i j, i<j → ∀ g, (a.val^(u i)*displayed z.val [g]).length≤2*F+(2*p.height+1)*T →
+      OnCopies p pre a E (l i) (r j) (a.val^(u i)*displayed z.val [g]) →
+      (ImageReturn.image (s z : WithOne S)).ncard≤
+      (ImageReturn.image (extendTyping s (displayed z.val [g]))).ncard)) :
     n≤siteQuota S+9*(siteQuota S).choose 3*Fintype.card N*
       (5*Λ+(2*((2*p.height+1)*T)+Fintype.card N*T)+1)^2 := by
   classical
@@ -203,15 +272,37 @@ theorem shifted_sites_charged (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
       rwa [cut_gaps bridge hij hj]
     refine ⟨⟨gs,by omega,bare,?_,?_⟩⟩
     · intro j hj
-      have h := sub 0 j (by omega) (by omega)
-      rw [List.drop_zero] at h
-      have ho : atSite 0≤atSite j := f.monotone
-        (show min 0 m≤min j m by omega)
-      have lower := floor _ _ ho _ (len j) h
-      refine le_antisymm ?_ lower
-      rw [displayed_type]
-      letI : Finite (WithOne S) := inferInstanceAs (Finite (Option S))
-      exact Set.ncard_le_ncard (ImageReturn.image_anchor_subset (s z) _) (Set.toFinite _)
+      rcases floor with floor | floor
+      · have h := sub 0 j (by omega) (by omega)
+        rw [List.drop_zero] at h
+        have ho : atSite 0≤atSite j := f.monotone
+          (show min 0 m≤min j m by omega)
+        have lower := floor _ _ ho _ (len j) h
+        refine le_antisymm ?_ lower
+        rw [displayed_type]
+        letI : Finite (WithOne S) := inferInstanceAs (Finite (Option S))
+        exact Set.ncard_le_ncard (ImageReturn.image_anchor_subset (s z) _) (Set.toFinite _)
+      · apply congrArg Set.ncard
+        apply display_image_of_pairs s z
+        intro b hb
+        have hb' : b ∈ gs := List.mem_of_mem_take hb
+        obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hb'
+        have him : i<m := by simpa [List.mem_range'] using hi
+        have hh := (run i 1 (by omega)).2
+        have h : OnCopies p pre a E (l (atSite i)) (r (atSite (i+1)))
+            (a.val^(u (atSite i))*displayed z.val [bridge i]) := by
+          simpa [List.range'_succ] using hh
+        apply floor _ _ (step i him) _ ?_ h
+        have he : a.val^(u (atSite i))*displayed z.val [bridge i] =
+            (a.val^(u (atSite i))*z.val)*g i*(a.val^(u (atSite (i+1)))*z.val) := by
+          simp only [displayed,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,
+            mul_one,bridge,mul_assoc]
+        rw [he,FreeMonoid.length_mul,FreeMonoid.length_mul]
+        have := cost (atSite i)
+        have := cost (atSite (i+1))
+        have := gl i
+        dsimp only [H] at *
+        omega
     · intro i j hij
       have hj : j.val≤m := by have := j.isLt; omega
       have h := sub i.val j.val hij.le hj
@@ -231,6 +322,52 @@ theorem shifted_sites_charged (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
       have h₂ := (sound he _ _).mp (e.factor_mem_in_context C hZ short le)
       simp only [←mul_assoc] at h₁ h₂
       exact ⟨_,_,h₁,by simpa only [mul_assoc] using h₂⟩
+
+set_option maxHeartbeats 1400000 in
+theorem shifted_sites_charged (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
+    (a z : PosWord A) (idem : s a*s a=s a) (haz : s a*s z=s z)
+    (C : ParseContext G X Z) (hZ : Z∈G.initial)
+    {R K U T Λ n F : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a) (pre post : List A)
+    (hWord : p.yield=pre++powerWord a.val.toList R++post) (fit : K+3*U≤R)
+    (short : ShortChoice G T) (E : Word A → Word A → Prop)
+    (same : ∀ w, E w w) (sound : ∀ {u v}, E u v → WordDist G.lang u v)
+    (join : ∀ {u v x y}, E u v → E x y → E (u*x) (v*y))
+    (l r u : Fin n → ℕ)
+    (inside : ∀ i, K+2*U≤l i ∧ l i+u i<r i ∧ r i≤K+3*U)
+    (ordered : ∀ i j, i<j → r i≤l j)
+    (sites : ∀ i, OnCopies p pre a E (l i) (r i) (a.val^(u i)*z.val))
+    (cost : ∀ i, (a.val^(u i)*z.val).length≤F)
+    (budget : siteQuota S*(F+(2*p.height+1)*T)≤Λ)
+    (floor : ∀ i j, i≤j → ∀ gs, (a.val^(u i)*displayed z.val gs).length≤Λ →
+      OnCopies p pre a E (l i) (r j) (a.val^(u i)*displayed z.val gs) →
+      (ImageReturn.image (s z : WithOne S)).ncard≤
+      (ImageReturn.image (extendTyping s (displayed z.val gs))).ncard) :
+    n≤siteQuota S+9*(siteQuota S).choose 3*Fintype.card N*
+      (5*Λ+(2*((2*p.height+1)*T)+Fintype.card N*T)+1)^2 :=
+  shifted_sites_either_floor s hSub a z idem haz C hZ hR pre post hWord fit short E same sound join l r u inside ordered sites cost budget (Or.inl floor)
+
+set_option maxHeartbeats 1400000 in
+theorem shifted_sites_pair_floor (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
+    (a z : PosWord A) (idem : s a*s a=s a) (haz : s a*s z=s z)
+    (C : ParseContext G X Z) (hZ : Z∈G.initial)
+    {R K U T Λ n F : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a) (pre post : List A)
+    (hWord : p.yield=pre++powerWord a.val.toList R++post) (fit : K+3*U≤R)
+    (short : ShortChoice G T) (E : Word A → Word A → Prop)
+    (same : ∀ w, E w w) (sound : ∀ {u v}, E u v → WordDist G.lang u v)
+    (join : ∀ {u v x y}, E u v → E x y → E (u*x) (v*y))
+    (l r u : Fin n → ℕ)
+    (inside : ∀ i, K+2*U≤l i ∧ l i+u i<r i ∧ r i≤K+3*U)
+    (ordered : ∀ i j, i<j → r i≤l j)
+    (sites : ∀ i, OnCopies p pre a E (l i) (r i) (a.val^(u i)*z.val))
+    (cost : ∀ i, (a.val^(u i)*z.val).length≤F)
+    (budget : siteQuota S*(F+(2*p.height+1)*T)≤Λ)
+    (floor : (∀ i j, i<j → ∀ g, (a.val^(u i)*displayed z.val [g]).length≤2*F+(2*p.height+1)*T →
+      OnCopies p pre a E (l i) (r j) (a.val^(u i)*displayed z.val [g]) →
+      (ImageReturn.image (s z : WithOne S)).ncard≤
+      (ImageReturn.image (extendTyping s (displayed z.val [g]))).ncard)) :
+    n≤siteQuota S+9*(siteQuota S).choose 3*Fintype.card N*
+      (5*Λ+(2*((2*p.height+1)*T)+Fintype.card N*T)+1)^2 :=
+  shifted_sites_either_floor s hSub a z idem haz C hZ hR pre post hWord fit short E same sound join l r u inside ordered sites cost budget (Or.inr floor)
 
 set_option maxHeartbeats 1400000 in
 /-- Compatibility with the earlier budget charged via a uniform shift bound. -/
@@ -274,23 +411,6 @@ must not be inferred from one another: bare distributional equivalence
 does not supply length or type preservation. -/
 def TypedLengthDist (s : PosWord A →ₙ* S) (L : Set (Word A)) (v w : Word A) : Prop :=
   WordDist L v w ∧ extendTyping s v=extendTyping s w ∧ v.length=w.length
-
-omit [Fintype S] in
-theorem front_display_type (s : PosWord A →ₙ* S) (a z : PosWord A)
-    (haz : s a*s z=s z) (u : ℕ) (gs : List (Word A)) :
-    extendTyping s (a.val^u*displayed z.val gs)=extendTyping s (displayed z.val gs) := by
-  have hHead : extendTyping s (a.val^u*z.val)=extendTyping s z.val := by
-    rw [map_mul,map_pow,extendTyping_pos,extendTyping_pos]
-    induction u with
-    | zero => rw [pow_zero,one_mul]
-    | succ k ih => rw [pow_succ,mul_assoc,←WithOne.coe_mul,haz,ih]
-  cases gs with
-  | nil => simpa only [displayed,List.map_nil,List.prod_nil,one_mul] using hHead
-  | cons g gs =>
-    have form : displayed z.val (g::gs)=z.val*(g*displayed z.val gs) := by
-      simp only [displayed,List.map_cons,List.prod_cons,mul_assoc]
-    rw [form,←mul_assoc,map_mul,hHead,map_mul]
-    simp only [map_mul]
 
 set_option maxHeartbeats 1200000 in
 /-- The common short-change bound immediately after Lemma 5.5.
@@ -350,6 +470,66 @@ theorem common_short_changes (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
       rw [←extendTyping_pos s w.word]
       change extendTyping s (FreeMonoid.ofList c.factor)=extendTyping s (displayed z.val gs)
       exact hc.2.1.trans (front_display_type s a z haz (u i) gs)
+    unfold WindowChange.imageRank at hfloor
+    rwa [hType] at hfloor
+
+
+set_option maxHeartbeats 1200000 in
+/-- Lemma 5.4 uses only short changes of pairs of sites, not a floor on
+a whole display. The floor applies to actual aligned parse changes. -/
+theorem few_sites_pair_floor (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s)
+    (a z : PosWord A) (idem : s a*s a=s a) (haz : s a*s z=s z)
+    (C : ParseContext G X Z) (hZ : Z∈G.initial)
+    {R K U T Λ n F : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a) (pre post : List A)
+    (hWord : p.yield=pre++powerWord a.val.toList R++post) (fit : K+3*U≤R)
+    (short : ShortChoice G T)
+    (l r u : Fin n → ℕ)
+    (inside : ∀ i, K+2*U≤l i ∧ l i+u i<r i ∧ r i≤K+3*U)
+    (ordered : ∀ i j, i<j → r i≤l j)
+    (sites : ∀ i, ∃ c : ParseChange p (pre.length+l i*a.val.length) (pre.length+r i*a.val.length),
+      TypedLengthDist s G.lang (FreeMonoid.ofList c.factor) (a.val^(u i)*z.val) ∧ c.factor.length≤F)
+    (budget : siteQuota S*(F+(2*p.height+1)*T)≤Λ)
+    (floor : ∀ c : WindowChange p (pre.length+K*a.val.length) (pre.length+(K+3*U)*a.val.length) (2*F+(2*p.height+1)*T),
+      (c.l-pre.length)%a.val.length=0 → (c.r-pre.length)%a.val.length=0 →
+      (ImageReturn.image (s z : WithOne S)).ncard≤c.imageRank s) :
+    n≤siteQuota S+9*(siteQuota S).choose 3*Fintype.card N*
+      (5*Λ+(2*((2*p.height+1)*T)+Fintype.card N*T)+1)^2 := by
+  refine shifted_sites_pair_floor s hSub a z idem haz C hZ hR pre post hWord fit short
+    (TypedLengthDist s G.lang) (fun w => ⟨WordDist.refl w,rfl,rfl⟩)
+    (fun h => h.1) ?_ l r u inside ordered ?_ ?_ budget ?_
+  · intro v w x y hv hx
+    refine ⟨(hv.1.append_right _).trans (hx.1.append_left _),?_,?_⟩
+    · rw [map_mul,map_mul,hv.2.1,hx.2.1]
+    · rw [FreeMonoid.length_mul,FreeMonoid.length_mul,hv.2.2,hx.2.2]
+  · intro i
+    obtain ⟨c,hc,_⟩ := sites i
+    exact ⟨c,hc⟩
+  · intro i
+    obtain ⟨c,hc,hf⟩ := sites i
+    exact hc.2.2 ▸ hf
+  · intro i j hij gs bound hrep
+    obtain ⟨c,hc⟩ := hrep
+    let b := a.val.length
+    have hb : 0<b := Nat.pos_of_ne_zero (FreeMonoid.length_eq_zero.not.mpr a.property)
+    have hr : l i<r j := by
+      rcases hij.le.lt_or_eq with h | rfl
+      · exact ((Nat.le_add_right _ _).trans_lt (inside i).2.1).trans_le
+          ((ordered i j h).trans ((Nat.le_add_right _ _).trans (inside j).2.1.le))
+      · exact (Nat.le_add_right _ _).trans_lt (inside i).2.1
+    have hfit : pre.length+(K+3*U)*b≤p.yield.length := by
+      rw [hWord,List.length_append,List.length_append,powerWord_length]
+      exact (Nat.add_le_add_left (Nat.mul_le_mul_right b fit) _).trans (Nat.le_add_right _ _)
+    have hstop := Nat.add_le_add_left (Nat.mul_le_mul_right b (inside j).2.2) pre.length
+    let w : WindowChange p (pre.length+K*b) (pre.length+(K+3*U)*b) (2*F+(2*p.height+1)*T) :=
+      ⟨_,_,Nat.add_le_add_left (Nat.mul_le_mul_right b
+        ((Nat.le_add_right K _).trans (inside i).1)) pre.length,
+        Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right hr hb) pre.length,hstop,hstop.trans hfit,c,
+        hc.2.2.trans_le bound⟩
+    have hfloor := floor w (by simp [w,b]) (by simp [w,b])
+    have hType : (s w.word : WithOne S)=extendTyping s (displayed z.val [gs]) := by
+      rw [←extendTyping_pos s w.word]
+      change extendTyping s (FreeMonoid.ofList c.factor)=extendTyping s (displayed z.val [gs])
+      exact hc.2.1.trans (front_display_type s a z haz (u i) [gs])
     unfold WindowChange.imageRank at hfloor
     rwa [hType] at hfloor
 
