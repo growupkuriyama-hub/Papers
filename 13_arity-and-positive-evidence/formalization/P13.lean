@@ -801,3 +801,4 @@ import P13.CappedPrivateLabels
 import P13.CappedCompiledGrammar
 import P13.CappedCompilerTags
 import P13.CappedEditBudget
+import P13.CappedNativeContext
