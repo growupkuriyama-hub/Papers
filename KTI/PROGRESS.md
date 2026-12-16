@@ -117,3 +117,20 @@
   Exact bytes never certify surrounding definitions, numbering, or the
   applicability of a prior Lean audit.
 - 18 regression tests passed, and the report regenerates byte for byte.
+
+## 2026-12-16: Stage 9 restart and audited-edition links
+
+- Added the frozen Paper 13 Stage 9 English TeX track (`88ce714`) without
+  replacing either prior edition. Public inventory: 287 records across
+  eight edition tracks. The 44 new locations include 37 mathematical
+  statements, three definitions and four examples.
+- Linked the 37 statements, by exact label and verified source bytes, to
+  their rows in the existing bilingual audit at `dba25f0` (CP311).
+  These are mappings to recorded Lean verification, not new proofs or a
+  new Lean run. The definitions and examples do not get theorem tags.
+- Added 30 Stage 9 explicit TeX edges, increasing the public total to 198.
+  Regenerated the new snapshot byte for byte; all 20 tests passed and the
+  SQLite query for Few sites returned the Stage 9 locator.
+- No new private ingestion in this batch. Next: extend the private corpus
+  in a bounded checksum-verified batch, then benchmark retrieval on
+  independently labelled queries. Keep the private data local.
