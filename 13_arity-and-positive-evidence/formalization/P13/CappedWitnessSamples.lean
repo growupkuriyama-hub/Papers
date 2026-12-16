@@ -14,10 +14,12 @@ variable {f h : ℕ}
 local instance : DecidableEq (Word A) :=
   fun u v => decidable_of_iff (u.toList = v.toList) FreeMonoid.toList.injective.eq_iff
 
-theorem fixed_cap_samples (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
+theorem fixed_cap_samples_on_range (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
     (hf : 0 < f) (hfh : f ≤ h) (hTwo : 2 ≤ h) (cap : ℕ) (hCap : 1 ≤ cap)
-    (alphabet : List A) (all : ∀ a, a ∈ alphabet) :
-    ∃ (Reg : RegularExpression A) (bases : List (Word A)) (C D : ℕ),
+    (alphabet : List A) (all : ∀ a, a ∈ alphabet) (Reg : RegularExpression A) (bases : List (Word A))
+    (hReg : ∀ w : Word A, w.toList ∈ Reg.matches' → Fits bases w)
+    (hMap : InNormalRange s {w : Word A | w.toList ∈ Reg.matches'}) :
+    ∃ C D : ℕ,
       ∀ {N : Type} [Fintype N] (G : CountedMCFG A N) (τ : ℕ) (e : Bool),
         Admitted s G τ f h → G.RuleRankLE cap →
         ∃ F : Finset (Word A),
@@ -28,9 +30,8 @@ theorem fixed_cap_samples (s : PosWord A →ₙ* S) (onto : Function.Surjective 
           (∀ w ∈ F, w.toList ∈ Reg.matches' ∧ w.length ≤ n) ∧
           F.card ≤ ordinaryCountConstant S f cap*g+1 ∧
           (∑ w∈F, (w.length+1)) ≤ (ordinaryCountConstant S f cap*g+1)*(n+1) := by
-  obtain ⟨Reg,bases,hReg,_,_,hNorm⟩ := uniform_reduction_metered s 0
   obtain ⟨C,D,hNames⟩ := targetNames_exists s hf hfh onto (.inl hTwo)
-  refine ⟨Reg,bases,C,D,?_⟩
+  refine ⟨C,D,?_⟩
   intro N _ G τ e ha hr
   letI := labelFintype G
   let GC := counted G
@@ -41,9 +42,6 @@ theorem fixed_cap_samples (s : PosWord A →ₙ* S) (onto : Function.Surjective 
   obtain ⟨P⟩ := hNames GC τ hA
   let P' := P.reduced hA.2.1 hfh hA.2.2.2.2.2 hTwo
   let F := normalizedEvidence P' e
-  have hMap : InNormalRange s {w : Word A | w.toList ∈ Reg.matches'} := by
-    intro w
-    simpa [normalizeMetered_fst] using (hNorm w).1
   have hW (w : Word A) (hw : w ∈ evidenceWithEmpty P' e) :=
     witness_domain P hA hfh hTwo hCap hR (fun X q hq => compiled_singleton G X q hq) Reg hMap e w hw
   have hO := ordinary_characteristic P' hf hfh e hA hR
@@ -71,5 +69,23 @@ theorem fixed_cap_samples (s : PosWord A →ₙ* S) (onto : Function.Surjective 
       _ ≤ ∑ _w∈F,(n+1) := Finset.sum_le_sum (fun w hw => Nat.add_le_add_right (hLen w hw) _)
       _ = F.card*(n+1) := by simp
       _ ≤ _ := Nat.mul_le_mul_right _ hCard
+
+theorem fixed_cap_samples (s : PosWord A →ₙ* S) (onto : Function.Surjective s)
+    (hf : 0 < f) (hfh : f ≤ h) (hTwo : 2 ≤ h) (cap : ℕ) (hCap : 1 ≤ cap)
+    (alphabet : List A) (all : ∀ a, a ∈ alphabet) :
+    ∃ (Reg : RegularExpression A) (bases : List (Word A)) (C D : ℕ),
+      ∀ {N : Type} [Fintype N] (G : CountedMCFG A N) (τ : ℕ) (e : Bool),
+        Admitted s G τ f h → G.RuleRankLE cap →
+        ∃ F : Finset (Word A),
+          let g := (f+5)*G.g
+          let n := 2*τ+max 1 cap*(C*(g+τ+1)^D)
+          OperatorTexts.Characteristic (cappedCode bases Reg alphabet hf s cap) codeLanguage
+            (withEmpty G.lang e) F ∧
+          (∀ w ∈ F, w.toList ∈ Reg.matches' ∧ w.length ≤ n) ∧
+          F.card ≤ ordinaryCountConstant S f cap*g+1 ∧
+          (∑ w∈F, (w.length+1)) ≤ (ordinaryCountConstant S f cap*g+1)*(n+1) := by
+  obtain ⟨Reg,bases,hReg,_,_,hNorm⟩ := uniform_reduction_metered s 0
+  exact ⟨Reg,bases,fixed_cap_samples_on_range s onto hf hfh hTwo cap hCap alphabet all Reg bases hReg
+    (fun w => by simpa [normalizeMetered_fst] using (hNorm w).1)⟩
 
 end P13.MCFG.CappedWitnessDomains
