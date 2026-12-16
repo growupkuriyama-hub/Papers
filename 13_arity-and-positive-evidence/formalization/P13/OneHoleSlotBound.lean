@@ -1,4 +1,5 @@
 import P13.ShortestPowerSlot
+import P13.ExactOneDecomposition
 
 /-! Count the actual original power pieces of a shortest slot.
 The exponent in the final slot estimate is the number of distinct
@@ -130,34 +131,32 @@ theorem shortest_slot_bound [Fintype T] (s : PosWord A →ₙ* S) (t : PosWord A
       let H := (2*p.height+1)*τ
       let P' := (2*p.height+1+Fintype.card Q)*τ
       r-l≤U*(H+1+(Fintype.card Q^2*P'^2)^(allImageRanks S).card) := by
-  obtain ⟨B,D,hDec⟩ := slot_decomposition s t onto C hFC
-  let count := 2*homogeneousBudget ((Fintype.card T+1)^2) (2*(Fintype.card T).factorial+2)+1
-  let R := max D 1
+  obtain ⟨B,R,count,hDec⟩ := one_decomposition_shortest_only s t onto C hFC
   let K := slotBaseCost s B
   refine ⟨count*(R+K+1),?_⟩
   intro Q _ _ J Y Z p outer hInit hSub τ l r short hτ hlr hr test hTest hOld hMinimal hMin
   let H := (2*p.height+1)*τ
   let P := (2*p.height+1+Fintype.card Q)*τ
   let W := (Fintype.card Q^2*P^2)^(allImageRanks S).card
-  obtain ⟨ps,hCount,hSpell,hParts⟩ := hDec p short hlr hr test hTest hOld hMinimal
+  obtain ⟨ps,hCount,hSpell,hParts⟩ := hDec p short hlr hr test hTest hOld (fun d _ => hMinimal d)
   let pre := FreeMonoid.ofList (p.yield.take l)
   let w := FreeMonoid.ofList (ParseChange.unchanged p l r).factor
   let post := FreeMonoid.ofList (p.yield.drop r)
   have hSource : FreeMonoid.ofList p.yield=pre*w*post := by
     rw [←FreeMonoid.ofList_append,←FreeMonoid.ofList_append]
     exact congrArg FreeMonoid.ofList ((ParseChange.unchanged p l r).result_split hlr)
-  have hBound : w.length≤ps.length*(max H R+K*W) :=
+  have hBound : w.length≤ps.length*(max (H+1) R+K*W) :=
     quantitative_slot_parts p outer hInit s t hSub short hτ B ps pre post w hSource hSpell hMin hParts
   have hLen : w.length=r-l := ParseChange.unchanged_len p hr
-  have hHR : max H R≤(R+1)*(H+1) := by
+  have hHR : max (H+1) R≤(R+1)*(H+1) := by
     apply max_le
     · have h := Nat.mul_le_mul_right (H+1) (show 1≤R+1 by omega)
       rw [Nat.one_mul] at h
-      exact (Nat.le_succ _).trans h
+      exact h
     · have h := Nat.mul_le_mul_left (R+1) (show 1≤H+1 by omega)
       rw [Nat.mul_one] at h
       exact (Nat.le_succ _).trans h
-  have hExpand : max H R+K*W≤(R+K+1)*(H+1+W) := by
+  have hExpand : max (H+1) R+K*W≤(R+K+1)*(H+1+W) := by
     have hA := Nat.mul_le_mul_right (H+1) (show R+1≤R+K+1 by omega)
     have hB := Nat.mul_le_mul_right W (show K≤R+K+1 by omega)
     rw [Nat.mul_add]
