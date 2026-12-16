@@ -806,3 +806,6 @@ import P13.CappedCompilerDecode
 import P13.CappedSizeBound
 import P13.CappedRouteMarks
 import P13.CappedCompiledThickness
+import P13.CappedCompiledAdmitted
+import P13.CappedWitnessDomains
+import P13.CappedWitnessSamples
