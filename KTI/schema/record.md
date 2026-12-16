@@ -41,3 +41,9 @@ directed pair of KTI IDs. The `from` and `to` endpoints belong to the same
 Each item of `evidence` gives the TeX `path`, `line` and `section` (either
 `statement` or `adjacent_proof`). The edge asserts observable citation
 syntax, not necessity, implication, equivalence, or Lean proof dependency.
+
+A `lean` mapping can use `coverage`, `coverage_line`, and `audit_report`
+against `verified_baseline`. For example, a Stage 9 mapping resolves to a
+row of the audited crosswalk, not necessarily a single Lean declaration.
+The statement number belongs to that audited edition. Locator status and
+Lean verification provenance are independent.

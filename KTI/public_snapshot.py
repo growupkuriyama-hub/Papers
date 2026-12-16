@@ -16,6 +16,7 @@ SOURCES = {
     "paper-11": "11_sigma-grammar-quantitative-learning/main.tex",
     "paper-12": "12_two-hole-distributional-learning/main.tex",
     "paper-13-bplus": "13_arity-and-positive-evidence/main.tex",
+    "paper-13-stage9": "13_arity-and-positive-evidence/main.tex",
 }
 
 

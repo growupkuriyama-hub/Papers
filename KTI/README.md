@@ -13,6 +13,7 @@ Python 3.10+ with SQLite FTS5. From the Papers root:
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-01-13.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-02v5-09-11-12.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-bplus.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-stage9.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite search 'minimum image size' --field conclusion
 python3 KTI/kti.py --db /tmp/kti.sqlite search 'uniform permutation semantic correctness' --source paper-09 --any
 python3 KTI/kti.py --db /tmp/kti.sqlite search '2ⁿ' --source paper-09 --formula
@@ -106,4 +107,19 @@ Regenerate the additional public snapshot directly from its pinned Git tree:
 python3 KTI/public_snapshot.py . 02294160899a05c2096d2d9817d0bc6a46da8370 \
   paper-02-v5 paper-09 paper-11 paper-12 \
   --annotations KTI/records/annotations-02v5-09-11-12.json
+```
+
+## Paper 13 Stage 9 verification links
+
+`paper-13-stage9` locates the 44 numbered entries in the frozen Stage 9
+English TeX edition. Its 37 mathematical statements link to the exact
+row of the prior bilingual Lean verification crosswalk. Three definitions
+and four examples are indexed without theorem-level verification tags.
+`edition` pins the source; `lean.verified_baseline` separately pins the
+audit. These pointers do not imply a new KTI proof check or transfer the
+audit to `paper-13-bplus` or another edition.
+
+```sh
+python3 KTI/stage9_snapshot.py . > /tmp/kti-stage9.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite search 'Few sites' --source paper-13-stage9
 ```
