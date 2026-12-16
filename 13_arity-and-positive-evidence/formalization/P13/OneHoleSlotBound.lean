@@ -52,7 +52,7 @@ noncomputable def baseConstant (s : PosWord A →ₙ* S) (a : Word A) : ℕ := b
   classical
   exact if h : a=1 then 1 else
     descentMultiplier a.length (siteQuota S)
-      (levelGamma a.length (siteQuota S) (possibleImageRanks (s ⟨a,h⟩)).card)
+      (nextGamma a.length (siteQuota S) (shortLevel a.length (possibleImageRanks (s ⟨a,h⟩)).card))
 
 noncomputable def slotBaseCost (s : PosWord A →ₙ* S) (B : Finset (Word A)) : ℕ :=
   2*(B.sup FreeMonoid.length)*(max 1 (B.sup (baseConstant s)))^(allImageRanks S).card
@@ -93,7 +93,7 @@ theorem quantitative_slot_parts {X Z : N} (p : Parse G X) (outer : ParseContext 
       simp only [SlotPart.word,mul_assoc]
     have hb := local_power_in_slot p outer hInit s t hSub u v (pre*l) (r*post) a hS hT hn short hτ hDoc hLocalMin
     let I := (possibleImageRanks (s a)).card
-    let M := descentMultiplier a.val.length (siteQuota S) (levelGamma a.val.length (siteQuota S) I)
+    let M := descentMultiplier a.val.length (siteQuota S) (nextGamma a.val.length (siteQuota S) (shortLevel a.val.length I))
     have hB : n<2*(M*V)^I := by simpa only [M,V,P,I,mul_assoc] using hb
     have hM0 : baseConstant s a.val=M := by simp only [baseConstant,dif_neg a.property,M,I]; rfl
     have hMK : M≤K := by
