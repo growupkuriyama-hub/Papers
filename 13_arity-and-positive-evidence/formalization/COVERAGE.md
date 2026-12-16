@@ -1,4 +1,6 @@
-# Coverage of the current Paper 13 manuscript
+# Coverage of the Stage 5 Paper 13 manuscript
+
+For the current manuscript, use [COVERAGE_STAGE9.md](COVERAGE_STAGE9.md).
 
 Current manuscript: [`423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence), PDFs refreshed at `eb465df1`,
 with only introductory and reference edits since `ed4ea097`. Proof baseline: Stage 5
