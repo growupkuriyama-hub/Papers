@@ -22,10 +22,10 @@ settle on a correct grammar.
 
 From positive data alone, the learner cannot tell whether a word not
 yet observed is outside the language or has simply not appeared.
-For example, the two languages \(L_1=\{\mathtt a,\mathtt a^2,\mathtt a^3\}\)
-and \(L_2=\{\mathtt a^n:n\ge1\}\) are both consistent with the first three positive examples
-\(\mathtt a,\mathtt a^2,\mathtt a^3\); these examples do not tell the
-learner whether \(\mathtt a^4\) belongs to the target language.
+For example, the two languages \(L_1=\{\mathrm a,\mathrm a^2,\mathrm a^3\}\)
+and \(L_2=\{\mathrm a^n:n\ge1\}\) are both consistent with the first three positive examples
+\(\mathrm a,\mathrm a^2,\mathrm a^3\); these examples do not tell the
+learner whether \(\mathrm a^4\) belongs to the target language.
 Gold showed that no learner identifies all regular languages in this
 way, and Angluin characterized the indexed families that can be
 identified~\cite{Angluin1980}. The question, then, is what structural
@@ -33,13 +33,18 @@ restrictions (inductive bias) make learning from positive data possible.
 
 Distributional learning provides one such restriction, based on Harris's principle that
 expressions occurring in the same environments belong to the same
-category~\cite{Harris1954}. For a language \(L\) and a word \(x\) let
+category~\cite{Harris1954}. For a language \(L\) over an alphabet
+\(\Sigma\) and a nonempty word \(x\) let
 \[
- \D_L(x)=\{(u,v):uxv\in L\}
+ \D_L(x)=\{(u,v)\in\Sigma^*\times\Sigma^*:uxv\in L\}
 \]
-be its distribution. Clark and Eyraud call \(L\) substitutable if two
-nonempty words sharing one context share all contexts, so that
-\(\D_L(x)\cap\D_L(y)\ne\varnothing\) implies \(\D_L(x)=\D_L(y)\).
+be its distribution; the context \((u,v)\) may have empty components.
+Clark and Eyraud call \(L\) \emph{substitutable} if, for all
+\(x,y\in\Sigma^+\),
+\[
+ \D_L(x)\cap\D_L(y)\ne\varnothing\quad\Longrightarrow\quad\D_L(x)=\D_L(y),
+\]
+that is, two nonempty words sharing one context share all contexts.
 A learner may then merge any two factors seen in a common context,
 and the substitutable context-free languages are identifiable in
 polynomial time~\cite{CE}.
@@ -50,32 +55,47 @@ of fan-out \(d\) derives \(d\)-tuples of nonempty words, and a rule
 concatenates letters and the components of its children.
 Context-free grammars (CFGs) are exactly the MCFGs of fan-out one.
 With fan-out two, a nonterminal can derive the pairs
-\((\mathtt a^n,\mathtt c^n)\) and another the pairs
-\((\mathtt b^m,\mathtt d^m)\). Interleaving their components gives the
+\((\mathrm a^n,\mathrm c^n)\) and another the pairs
+\((\mathrm b^m,\mathrm d^m)\). Interleaving their components gives the
 cross-serial language\footnote{This abstracts the Swiss German
 subordinate clauses of \cite{Shieber85}, such as \emph{\dots\ mer
 d'chind em Hans es huus l\"ond h\"alfe aastriiche} (`\dots\ we let the
 children help Hans paint the house'), in which the noun phrases and
 the verbs governing their cases cross in the same order:
-\(\mathtt a\) stands for accusative noun phrases (\emph{d'chind}),
-\(\mathtt b\) for dative ones (\emph{em Hans}), \(\mathtt c\) for verbs
-taking the accusative (\emph{l\"ond}) and \(\mathtt d\) for verbs taking
+\(\mathrm a\) stands for accusative noun phrases (\emph{d'chind}),
+\(\mathrm b\) for dative ones (\emph{em Hans}), \(\mathrm c\) for verbs
+taking the accusative (\emph{l\"ond}) and \(\mathrm d\) for verbs taking
 the dative (\emph{h\"alfe}). Intersecting with a regular language and
-applying a morphism leaves \(\mathtt a^n\mathtt b^m\mathtt c^n\mathtt d^m\);
+applying a morphism leaves \(\mathrm a^n\mathrm b^m\mathrm c^n\mathrm d^m\);
 the separator \(\#\) marks the boundary between noun phrases and verbs.}
 \[
- \{\mathtt a^n\mathtt b^m\#\mathtt c^n\mathtt d^m:n,m\ge1\},
+ \{\mathrm a^n\mathrm b^m\#\mathrm c^n\mathrm d^m:n,m\ge1\},
 \]
 which is not context-free (Example~\ref{ex:cross}). A \(d\)-tuple fills
 a context with \(d\) holes. In this language every pair
-\((\mathtt a^n,\mathtt c^n)\) fills the same context
+\((\mathrm a^n,\mathrm c^n)\) fills the same context
 \[
- E=\hole\,\mathtt b\#\hole\,\mathtt d,\qquad
- E[\mathtt a^n,\mathtt c^n]=\mathtt a^n\mathtt b\#\mathtt c^n\mathtt d,
+ E=\hole\,\mathrm b\#\hole\,\mathrm d,\qquad
+ E[\mathrm a^n,\mathrm c^n]=\mathrm a^n\mathrm b\#\mathrm c^n\mathrm d.
 \]
-and Yoshinaka learns the MCFGs whose languages are
-\(d\)-substitutable: two \(d\)-tuples sharing one such context share all
-of them~\cite{Y11}. He later recast distributional learning for
+We write tuples of words in bold and letters of \(\Sigma\) upright. In
+general a \emph{\(d\)-context} is an expression \(E\) built from
+\(v_0,v_d\in\Sigma^*\) and \(v_1,\ldots,v_{d-1}\in\Sigma^+\), and a tuple
+\(\uu x=(x_1,\ldots,x_d)\in(\Sigma^+)^d\) fills it as follows:
+\[
+ E=v_0\hole v_1\cdots\hole v_d,\qquad E[\uu x]=v_0x_1v_1\cdots x_dv_d.
+\]
+The distribution of a tuple is \(\D_L(\uu x)=\{E:E[\uu x]\in L\}\). Yoshinaka calls \(L\)
+\emph{\(d\)-dimensionally substitutable} if, for every \(m\le d\) and
+all \(\uu x,\uu y\in(\Sigma^+)^m\),
+\[
+ \D_L(\uu x)\cap\D_L(\uu y)\ne\varnothing\quad\Longrightarrow\quad
+ \D_L(\uu x)=\D_L(\uu y),
+\]
+and learns, for fixed \(d\) and rank, the MCFGs of fan-out at most \(d\)
+whose languages have this property~\cite{Y11}. For \(d=1\), a
+\(1\)-context \(u\hole v\) is the pair \((u,v)\), and the condition is
+that of Clark and Eyraud. Yoshinaka later recast distributional learning for
 many-sorted signatures~\cite{Y15}.
 
 \subsection{Typed comparisons}
@@ -93,7 +113,7 @@ type of a concatenation depends only on the types of its parts;
 equivalently, \(s(u)\) is the transformation by which a finite
 automaton reads \(u\). Tuples are typed componentwise. A language
 satisfies the \(d\)-hole condition \(\Sub_d(s)\) if, for \(d\)-tuples
-\(\uu x,\uu y\) and every \(d\)-hole context \(E\),
+\(\uu x,\uu y\) and every \(d\)-context \(E\),
 \[
  s(\uu x)=s(\uu y),\quad E[\uu x],E[\uu y]\in L
  \quad\Longrightarrow\quad \D_L(\uu x)=\D_L(\uu y).
@@ -125,17 +145,17 @@ the two-element semilattice \(\mathsf U_1=\{1,\zeta\}\), with \(1\) for
 unmarked and \(\zeta\) for marked words, and \(1\zeta=\zeta1=\zeta^2=\zeta\).
 With the marker \(\#\), the rules
 \[
- X_0\to\mathtt a,\qquad X_i\to X_{i-1}X_{i-1}\mid\#\qquad(1\le i\le n)
+ X_0\to\mathrm a,\qquad X_i\to X_{i-1}X_{i-1}\mid\#\qquad(1\le i\le n)
 \]
 have size \(O(n)\), and every \(X_i\) has a one-letter yield. Yet the
-only unmarked yield of \(X_n\) is \(\mathtt a^{2^n}\). On the alphabet
-\(\{\mathtt a,\#\}\) this cost is only apparent: every unmarked word is
-a power of \(\mathtt a\) and carries nothing but its length.
+only unmarked yield of \(X_n\) is \(\mathrm a^{2^n}\). On the alphabet
+\(\{\mathrm a,\#\}\) this cost is only apparent: every unmarked word is
+a power of \(\mathrm a\) and carries nothing but its length.
 With several unmarked letters the cost is real. Take the unmarked
-letters \(\mathtt a,\lfloor,\rfloor\) and the marked brackets
+letters \(\mathrm a,\lfloor,\rfloor\) and the marked brackets
 \(\lceil,\rceil\), and the finite languages
 \[
- W_0=\{\mathtt a\},\qquad
+ W_0=\{\mathrm a\},\qquad
  W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
  \qquad(1\le i\le n).
 \]
@@ -153,20 +173,20 @@ There are at most \(|\Sigma||\M|^2\) colours, so by the pigeonhole
 principle every block of length \(c_s=3+|\Sigma||\M|^2\) has two
 interior positions of the same colour, for any finite typing \(s\).
 Write such a block in a target word as
-\(z=P\mathtt ay\mathtt aQ\), with
-\(s(P)=s(P\mathtt ay)\) and \(s(y\mathtt aQ)=s(Q)\).
+\(z=P\mathrm ay\mathrm aQ\), with
+\(s(P)=s(P\mathrm ay)\) and \(s(y\mathrm aQ)=s(Q)\).
 Cutting \(z\) in two ways,
 \[
- z=P\cdot\mathtt a\cdot y\mathtt aQ=P\mathtt ay\cdot\mathtt a\cdot Q ,
+ z=P\cdot\mathrm a\cdot y\mathrm aQ=P\mathrm ay\cdot\mathrm a\cdot Q ,
 \]
-shows that the pairs \((P,y\mathtt aQ)\) and \((P\mathtt ay,Q)\) have
+shows that the pairs \((P,y\mathrm aQ)\) and \((P\mathrm ay,Q)\) have
 equal types and fill one two-hole context with the same word. The
 two-hole condition makes them interchangeable, so for every positive
 \(Y\)
 \[
- P\,Y\,y\mathtt aQ\ \longleftrightarrow\ P\mathtt ay\,Y\,Q
+ P\,Y\,y\mathrm aQ\ \longleftrightarrow\ P\mathrm ay\,Y\,Q
 \]
-preserves membership: the loop \(\mathtt ay\) moves across \(Y\). With
+preserves membership: the loop \(\mathrm ay\) moves across \(Y\). With
 one hole no such move exists, since \(uxv=ux'v\) forces \(x=x'\).
 Iterating these moves rewrites every word, in all targets at once and
 without changing its length, into a fixed bounded regular language
@@ -500,7 +520,7 @@ measure, and Lemma~\ref{lem:geometry}(b) converts between the two.
 Table~\ref{tab:measures} lists the other quantities that occur in the
 proofs. Only \(|G|\) and \(T\) appear in the theorems. Size alone
 cannot bound evidence, since a grammar of size \(O(n)\) can generate the
-single word \(\mathtt a^{2^n}\); the rule thickness \(T\)
+single word \(\mathrm a^{2^n}\); the rule thickness \(T\)
 records the least length that any learner must see for each rule.
 
 \begin{table}[ht]
@@ -586,7 +606,7 @@ Thus each transient idempotent fibre in \eqref{eq:F} is contained
 in the positive powers of one primitive word.
 In Section~\ref{sec:intro}
 the unmarked value \(1\) of \(\mathsf U_1\) is a transient idempotent.
-Over \(\{\mathtt a,\#\}\) its fibre is \(\mathtt a^+\) and
+Over \(\{\mathrm a,\#\}\) its fibre is \(\mathrm a^+\) and
 \(\mathrm F_s\) holds. With the unmarked brackets it fails.
 
 \begin{theorem}[Evidence]\label{th:main}
