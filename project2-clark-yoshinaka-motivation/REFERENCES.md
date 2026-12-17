@@ -27,7 +27,7 @@ Round 0 の文献検索結果。原論文へのリンクを残す。本文確認
 | R22 | Clark (2001), [Unsupervised Induction of Stochastic Context Free Grammars with Distributional Clustering](https://aclanthology.org/W01-0713/) | 書誌。確率化の早期研究。A |
 
 ## 自分の研究資産
-[02-v3](../02-v3-cfg-typing-classification/main.tex), [02-v4](../02-v4-fixed-s-mcfg/main.tex), [02-v5](../02-v5-mcfg-regular-skeletons/main.tex), [03](../03_scl-compression/main.tex), [04](../04_relative-factorization/main.tex), [05](../05_jalc-occurrence-descriptors/main.tex), [06](../06_ofet/main.tex), [07](../07_Minimal_Observation_Is_Not_Enough/main.tex), [08](../08_pacn-fixed-h-distributional-learning/main.tex), [09](../09_typed-fcp-fkp/main.tex).
+[02-v3](../archive/02-v3-cfg-typing-classification/main.tex), [02-v4](../archive/02-v4-fixed-s-mcfg/main.tex), [02-v5](../02-v5-mcfg-regular-skeletons/main.tex), [03](../03_scl-compression/main.tex), [04](../04_relative-factorization/main.tex), [05](../05_jalc-occurrence-descriptors/main.tex), [06](../06_ofet/main.tex), [07](../07_Minimal_Observation_Is_Not_Enough/main.tex), [08](../08_pacn-fixed-h-distributional-learning/main.tex), [09](../09_typed-fcp-fkp/main.tex).
 先のLLM応用監査で取得した要旨・主要定理・結論を利用した（基点main ac993f8942c68b6fa0453e7b01e3bbcd0b44e1dc）。今回は原稿の全証明を再取得・再査読していない。
 
 検索範囲: substitutability / stochastic distributional learning / anchored PCFG / PAC positive data / weighted automata bisimulation / Hankel approximate minimization / objective representation / causal abstraction / compositional generalization substitution graph / context substructure enumerability. 特にR5の本文、R9–R14、R17–R20の完全な定理照合を次回優先。

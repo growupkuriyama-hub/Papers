@@ -2,22 +2,14 @@ name: Publish 11 (The Size of Positive Evidence in Typed Distributional Learning
 
 # Builds the English and Japanese PDFs of paper 11 and commits them to fixed
 # paths on main whenever their sources change:
-#   11_sigma-grammar-quantitative-learning/main.pdf               (pdfLaTeX, from main.tex and typing-*-en.tex)
-#   11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf   (XeLaTeX, from japanese/main_JP.tex and japanese/sections/)
+#   archive/11_sigma-grammar-quantitative-learning/main.pdf               (pdfLaTeX, from main.tex and typing-*-en.tex)
+#   archive/11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf   (XeLaTeX, from japanese/main_JP.tex and japanese/sections/)
 # Commits made here use GITHUB_TOKEN, which does not trigger further workflow
 # runs, and they touch only the PDFs, so there is no loop.
 
+# Frozen research: no push-triggered or scheduled rewrites of archived PDFs.
+# Manual invocation remains available if an explicit rebuild is needed.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "11_sigma-grammar-quantitative-learning/main.tex"
-      - "11_sigma-grammar-quantitative-learning/typing-*.tex"
-      - "11_sigma-grammar-quantitative-learning/japanese/main_JP.tex"
-      - "11_sigma-grammar-quantitative-learning/japanese/sections/**"
-      - ".github/workflows/publish-11-pdfs.yml"
-  schedule:
-    - cron: "41 18 * * *"   # daily at 03:41 JST, as a safety net
   workflow_dispatch:
 
 permissions:
@@ -43,7 +35,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          d=11_sigma-grammar-quantitative-learning
+          d=archive/11_sigma-grammar-quantitative-learning
           wf=.github/workflows/publish-11-pdfs.yml
           check() {  # $1 pdf, rest sources -> prints true if the PDF must be rebuilt
             local pdf_path=$1 src pdf; shift
@@ -60,13 +52,13 @@ jobs:
           cat "$GITHUB_OUTPUT"
 
       - name: Check English/Japanese alignment
-        run: python3 -IWerror 11_sigma-grammar-quantitative-learning/japanese/check_alignment.py
+        run: python3 -IWerror archive/11_sigma-grammar-quantitative-learning/japanese/check_alignment.py
 
       - name: Compile English PDF (pdfLaTeX)
         if: steps.stale.outputs.en == 'true'
         uses: xu-cheng/latex-action@v4
         with:
-          working_directory: 11_sigma-grammar-quantitative-learning
+          working_directory: archive/11_sigma-grammar-quantitative-learning
           root_file: main.tex
           texlive_version: 2026
 
@@ -74,7 +66,7 @@ jobs:
         if: steps.stale.outputs.jp == 'true'
         uses: xu-cheng/latex-action@v4
         with:
-          working_directory: 11_sigma-grammar-quantitative-learning/japanese
+          working_directory: archive/11_sigma-grammar-quantitative-learning/japanese
           root_file: main_JP.tex
           texlive_version: 2026
           os: debian
@@ -85,7 +77,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for pdf in 11_sigma-grammar-quantitative-learning/main.pdf 11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf; do
+          for pdf in archive/11_sigma-grammar-quantitative-learning/main.pdf archive/11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf; do
             test -s "$pdf"
             test "$(head -c 4 "$pdf")" = "%PDF"
             pages=$( (command -v pdfinfo >/dev/null && pdfinfo "$pdf" | awk '/^Pages:/{print $2}') || echo "?")
@@ -100,7 +92,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- 11_sigma-grammar-quantitative-learning/main.pdf 11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf
+          git add -f -- archive/11_sigma-grammar-quantitative-learning/main.pdf archive/11_sigma-grammar-quantitative-learning/japanese/main_JP.pdf
           if git diff --cached --quiet; then
             echo "Both PDFs already match the current sources."
             exit 0
