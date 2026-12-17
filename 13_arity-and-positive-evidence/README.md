@@ -8,7 +8,7 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focu
 
 [Proof simplifications and Lean comparison](research/proof-integration-dec14/README.md) · [査読負担削減・第四段階](research/stage4-2026-12-14/REPORT.ja.md) · [Previous manuscript and formalization](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
 
-[査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
+[範囲の整理（2026-12-17）](research/SCOPE-TRIM-2026-12-17.ja.md) · [査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
 
 ## What changes at the second hole
 
@@ -28,18 +28,18 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 The manuscript includes the relevant proofs from [Paper 11](../11_sigma-grammar-quantitative-learning/) and [Paper 12](../12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review and has not been submitted.
 
-**Lean status (15 December 2026).** All 52 numbered mathematical claims of the manuscript at `423ea732` are matched to Lean theorems in [formalization/COVERAGE.md](formalization/COVERAGE.md); the definitions and numbered examples are mapped separately. The final build and axiom audit are recorded in [checkpoint 263](formalization/checkpoints/263-final-bilingual-lean-verification.md). The time bounds and the archived NL-completeness result are proved in the operation and machine models fixed there. The match between the Lean statements and the printed ones was made with AI assistance and has not been independently reviewed. Any later change to the manuscript must be compared with this baseline.
+**Lean status (15 December 2026).** All 52 numbered mathematical claims of the manuscript at `423ea732` are matched to Lean theorems in [formalization/COVERAGE.md](formalization/COVERAGE.md); the definitions and numbered examples are mapped separately. The final build and axiom audit are recorded in [checkpoint 263](formalization/checkpoints/263-final-bilingual-lean-verification.md). The time bounds and the archived NL-completeness result are proved in the operation and machine models fixed there. The match between the Lean statements and the printed ones was made with AI assistance and has not been independently reviewed. Any later change to the manuscript must be compared with this baseline. The revision of 17 December 2026 ([plan items 1–9](research/SCOPE-TRIM-2026-12-17.ja.md)) renumbered some statements and removed four; [formalization/COVERAGE_STAGE9.md](formalization/COVERAGE_STAGE9.md) records the new numbers. Lean was not re-run for it.
 
 ## How to check the proofs
 
-Section 2.5 splits the proofs of Theorems 2.6 and 2.7 into fourteen modules (Table 2), each with its own statement, inputs and literature. Lemma 2.1 (one context, one class) is used throughout. Section 6.4 assembles the proof of Theorem 2.7 and Section 7.7 that of Theorem 2.6.
+Section 2.5 splits the proofs of Theorems 2.6 and 2.7 into fourteen modules (Table 2), each with its own statement, inputs and literature. Lemma 2.1 (one context, one class) is used throughout. Section 6.4 assembles the proof of Theorem 2.7 and Section 7.6 that of Theorem 2.6.
 
-- **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, then Lemmas 4.3–4.5 and the bound (B).
+- **Several holes:** Lemma 2.1, Theorem 3.5, Lemma 4.2, the moving-powers display (M_A), then Lemmas 4.3–4.4 and the bound (B).
 - **One hole:** Lemmas 3.1–3.3 and the bounded-height preparation of Section 4, then Section 5: Crossing, Distinct powers, Sites and Few sites. Few sites contains the comparison argument directly in terms of changes of the original tree; Local period uses it in rank descent. One decomposition supplies the bounded periodic spelling for completion.
 - **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
-- **Learning:** Definition 7.1, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.6 and 7.9. Corollary 7.8 (fixed cap) is needed only for Proposition 2.8(a). Table 3 lists the operators.
+- **Learning:** Definition 7.1 and the unnumbered definition of the tuple operator in §7.2, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.5, 7.6 and 7.8. Table 3 lists the operators.
 
-The manuscript has no appendix. The Boolean decision procedure in §8 uses the run annotations of §4 and does not depend on the period proof.
+The manuscript has no appendix. Corollary 3.7 (Boolean tests under the two-hole promise) follows from Theorem 3.5 with the closure properties of MCFLs and Parikh's theorem; the classification does not use it. Section 2.5 also says which sections concern words only, CFG parse trees or MCFGs.
 
 ## Source layout / 現行 TeX と研究資料の区別
 

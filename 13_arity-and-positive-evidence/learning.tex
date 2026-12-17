@@ -15,7 +15,6 @@ Operator & Targets & Characteristic samples & Update time\\
 \midrule
 \(\B^{\le c}_{f,s}\) (\S\ref{sec:tuples}) & rank at most \(c\) & \(O(|G|)\) words, polynomial cost & polynomial\\
 \(\mathsf{Rec}_s\) (\S\ref{sec:wordops}) & \(\holes=1\), CFGs of any rank & \(O(|G|)\) words, polynomial cost & polynomial\\
-\(\B^{\le c}_{f,s}\) on enlarged data (\S\ref{sec:reduced}) & \(\holes\ge2\), rank at most \(c\) & \(O(|G|)\) words in \(B_s\), polynomial cost & polynomial\\
 \(\B_{f,s}\) on enlarged data (\S\ref{sec:reduced}) & \(\holes\ge2\), any rank & polynomial cost, in \(B_s\) & computable\\
 \bottomrule
 \end{tabular}
@@ -205,24 +204,11 @@ typed derivation with fewest nodes is a path without repeated
 annotated nonterminals, so its length is at most \(|V(G)||\M|^f T\) by
 additivity.
 
-\begin{example}[A long typed yield with a short representative]
-Let \(s_{\mathrm{rep}}:\Sigma_{\mathrm{rep}}^+\twoheadrightarrow\mathsf U_1\)
-record presence of \(\mathrm b\) on \(\Sigma_{\mathrm{rep}}=\{\mathrm a,\mathrm b\}\).
-Use the rules
-\[
- X_0\to\mathrm a\mid\mathrm b,\qquad
- X_{i+1}\to X_iX_i\mid\mathrm b\quad(0\le i<n),\qquad
- S_0\to X_n\mid Z,\qquad
- Z\to ZZ\mid\mathrm a\mid\mathrm b.
-\]
-The target is \(\Sigma_{\mathrm{rep}}^+\), which belongs to
-\(\Sub_d(s_{\mathrm{rep}})\) for every \(d\ge1\).
-All rules have short witnesses of length \(O(n+1)\) by taking
-the short sibling at every step. The sole unmarked yield at \(X_n\)
-has length \(2^n\). Its distribution representative \(\mathrm a\)
-has length one. Even for this target, an argument bounding the
-original grammar's shortest typed yields would fail.
-\end{example}
+What must be bounded are representatives, not shortest typed yields. In a
+grammar for \(\Sigma^+\) over \(\{\mathrm a,\mathrm b\}\) with rules
+\(X_0\to\mathrm a\mid\mathrm b\) and \(X_{i+1}\to X_iX_i\mid\mathrm b\), and
+with \(s\) recording the presence of \(\mathrm b\), the only \(\mathrm b\)-free
+yield of \(X_n\) is \(\mathrm a^{2^n}\), while \(\mathrm a\) represents its class.
 \subsection{The word operators and the original thickness}\label{sec:wordops}
 
 For positive binary CFGs use letters, identity and concatenation.
@@ -355,53 +341,6 @@ but their images are not. Computing \(K_{\mathcal Z}\) and the hypothesis may ta
 exponential time.
 \end{proof}
 
-\begin{corollary}[Reduced samples at a fixed cap]\label{cor:cap}
-Assume \(\holes\ge2\), take \(\psi=\nf_s\) and fix a cap \(c\ge1\). Let \(\mathcal Z_c\) be
-the set of products of at most \(2fc+2f+1\) words of \(B_s\cup\Sigma\). The
-operator \(K\mapsto\B^{\le c}_{f,s}(K_{\mathcal Z_c})\) satisfies
-\(K\subseteq L({\widehat G}_K)\subseteq L'\) for every finite
-\(K\subseteq L'\in\mathcal S_{\holes}(s)\) and runs in time polynomial in the
-size of the data. Every target with a presentation of rank at most \(c\)
-has a characteristic sample in \((L\cap B_s)\cup\{\eps\}\) of \(O(|G|)\)
-words and cost polynomial in \(|G|,T\).
-\end{corollary}
-\begin{proof}
-Lemma~\ref{lem:enlarge} and Proposition~\ref{prop:ordinary} give soundness.
-For data of maximum length \(l\), the set \(\mathcal Z_c\cap\Sigma^{\le l}\) has at
-most \((\operatorname{cnt}_s(l)+|\Sigma|+1)^{2fc+2f+1}\) words and is listed from the
-bounded expressions of Theorem~\ref{th:test}. Since \(\nf_s\) takes
-polynomial time, \(K_{\mathcal Z_c}\) is computed in polynomial time and has
-polynomial size, and Proposition~\ref{prop:ordinary} bounds the rest.
-
-\emph{One letter per block.} Let \(G\) have rank \(r\le c\). In every rule
-treat each maximal nonempty block of letters as follows. Before a
-variable, keep its first letter and prepend the rest to that variable.
-At the end of a component containing a variable, keep its last letter
-and append the rest to the preceding variable. In a component without
-variables, keep its first letter and append the rest afterwards.
-Realize the letters added to a child by a private chain of unary rules
-from that child, each adding one letter to one component and copying
-the others. Realize the letters appended to a component without
-variables by a private chain of unary rules above the modified rule,
-ending at its head. A kept letter still separates any two variables it
-separated, so the new presentation \(G'\) is good and trim, with the same
-language, fan-out and rank at most \(\max(1,r)\le c\). Its size is
-\(O_f(|G|)\), and its thickness is at most \(T\), since every new rule
-is used exactly when its old rule is. Every maximal block of letters
-in \(G'\) has length one.
-
-\emph{Witnesses.} Choose the examples \eqref{eq:samples} for \(G'\) as in
-Proposition~\ref{prop:ordinary}. Replace each fixed word of every \(E_X\)
-and each component of every name by its normal form. Each replacement
-substitutes a factor \(w\) by \(\nf_s(w)\simeq_s w\), so types, lengths,
-positive gaps and membership of every filled sentence are kept. These
-are therefore valid choices in Proposition~\ref{prop:sorted}. An example
-now consists of at most \(f+1\) context pieces, \(fc\) name components and
-\(fc+f\) single letters, so it lies in \(\mathcal Z_c\). These examples are
-characteristic for \(\B^{\le c}_{f,s}\) and number \(O(|G'|)=O(|G|)\). By
-Lemma~\ref{lem:enlarge} their normal forms are characteristic for the new
-operator, with lengths bounded as in Proposition~\ref{prop:ordinary}.
-\end{proof}
 
 \subsection{Forcing and learning on texts}\label{sec:texts}
 
@@ -446,37 +385,13 @@ its cheapest member forces an exact recomputation and exhausts the
 repetition trigger. No later datum of \(L\) changes the grammar.
 \end{proof}
 
-For the operators of Proposition~\ref{prop:ordinary},
-Corollary~\ref{cor:cap} and \(\mathsf{Rec}_s\), at a fixed cap the
+For the operators of Proposition~\ref{prop:ordinary} and \(\mathsf{Rec}_s\), at a fixed cap the
 grammar size, membership time and recomputation time are polynomial in
 the cost of the prefix. For an empty target the empty sample suffices
 and no text is required. The cap in a fixed-rank time bound is chosen
 before learning. At unrestricted rank use the binary learner for
 \(\holes=1\) and \(\B_{f,s}\) on enlarged data for \(\holes\ge2\).
 
-\subsection{Regular labels on the sorts}
-
-\begin{corollary}[Regular tuple labels]\label{cor:labels}
-For \(\holes\ge2\) and each \(1\le d\le\holes\), fix a finite partition of the words
-\(x_1\#\cdots\#x_d\), \(x_i\in\Sigma^+\), into regular sets,
-where \(\#\notin\Sigma\). Suppose two tuples in the same cell
-sharing a context always have identical distributions. The evidence
-bounds of Theorem~\ref{th:main} hold with a single compiled typing.
-\end{corollary}
-\begin{proof}
-For every cell take a complete deterministic automaton over
-\(\Sigma\cup\{\#\}\). Use as \(s\) the product of their transition
-morphisms restricted to the image of \(\Sigma^+\).
-Componentwise equality of types implies equality of the actions
-on the serialization, by inserting the same separator actions.
-Thus the rule test compares only tuples with the same label. Every
-language satisfying the label promise belongs to \(\mathcal S_{\holes}(s)\),
-including any comparison language in the forcing assertion.
-A realized label at a nonterminal has a realized refining type,
-whose short representative works for the entire label there by
-the common context. The product is fixed before learning, so no
-bound depends on the data through the label automata.
-\end{proof}
 
 \subsection{Proof of Theorem~\ref{th:main}}\label{sec:proof-main}
 
