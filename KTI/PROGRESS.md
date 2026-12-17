@@ -134,3 +134,22 @@
 - No new private ingestion in this batch. Next: extend the private corpus
   in a bounded checksum-verified batch, then benchmark retrieval on
   independently labelled queries. Keep the private data local.
+
+## 2026-12-17: bounded PDF intake and scan triage
+
+- Six connector responses matched the SHA-256 values of the pinned catalog.
+  Local extraction processed 72 PDF pages and produced 33 numbered-location
+  candidates, not verified statements. Three documents produced candidates.
+  Two PDFs had extractable text but no matching headings. The remaining
+  PDF had no extractable text on any of its five pages; Poppler found
+  images on all five. Treat these as unsearched pages, not pages with no
+  theorems. No OCR was attempted.
+- These are per-batch counts, not a revised cumulative distinct total:
+  earlier private batch manifests were unavailable for cross-run deduplication.
+  Catalog-to-project provenance was not inferred. No restricted files,
+  per-document metadata, or extracted text accompany this update.
+- All 20 KTI tests passed. Next: visually label a held-out public PDF
+  sample, including at least one page with image-only content, and report
+  text-extraction coverage separately from numbered-heading recall. For
+  further private intake, maintain a restricted hash ledger if a persistent
+  authorized location is available.
