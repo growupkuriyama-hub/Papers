@@ -42,6 +42,7 @@ Clark and Eyraud call \(L\) \emph{substitutable} if, for all
  \D_L(x)\cap\D_L(y)\ne\varnothing\quad\Longrightarrow\quad\D_L(x)=\D_L(y),
 \]
 that is, two nonempty words sharing one context share all contexts.
+Comparing only nonempty factors is Yoshinaka's \(0,0\)-substitutability~\cite{Y08}.
 A learner may then merge any two factors seen in a common context,
 and the substitutable context-free languages are identifiable in
 polynomial time~\cite{CE}.
@@ -234,7 +235,7 @@ arity up to the fan-out are the assumption under which Yoshinaka learns
 MCFGs~\cite{Y11}, so their cost in evidence should be measured. And only
 with \(\holes\) separate from \(f\) can one see that the boundary is set
 by the holes, not by the fan-out (Section~\ref{sec:intro-holes}). The
-substance of the classification lies on the one-hole side. The promise
+substance of the classification lies on the one-hole side. The two-hole condition
 does not confine the targets to context-free languages: the
 cross-serial language above belongs to
 \(\Sub_d(s_{\mathrm{set}})\) for every \(d\ge1\) for the typing
@@ -246,7 +247,9 @@ The targets are the languages
 \[
  L\in\mathcal S_{\holes}(s)=\bigcap_{d=1}^{\holes}\Sub_d(s)
 \]
-presented by MCFGs of fan-out at most \(f\le\holes\). Requiring every
+presented by MCFGs of fan-out at most \(f\le\holes\). We call membership
+in \(\mathcal S_{\holes}(s)\) the \emph{promise}; learners assume it and do
+not test it. Requiring every
 arity up to \(\holes\) licenses all comparisons such a grammar can make.
 The parameters \(\holes\) and \(f\) are deliberately separate. CFGs
 appear twice, as \((\holes,f)=(1,1)\), the typed setting of Clark and
@@ -258,8 +261,8 @@ comparisons changes everything.
 The need for short evidence leads naturally to a problem with regular
 constraints. To represent a nonterminal's distribution at a realized
 type vector \((m_1,\ldots,m_d)\), it suffices to find a short accepted
-sentence filling one of its reaching contexts \(E\) with a tuple of
-those types: since \(L\in\Sub_d(s)\), any such tuple has the required
+sentence filling a context \(E\) in which the nonterminal can occur with
+a tuple of those types: since \(L\in\Sub_d(s)\), any such tuple has the required
 distribution. Each constraint \(s(x_i)=m_i\) is membership in the
 regular language \(s^{-1}(\{m_i\})\).
 
@@ -299,7 +302,8 @@ all polynomial in \(|G|,T\) if and only if \(\holes\ge2\) or the words
 in each transient idempotent fibre of \(s\) commute. On the hard side a single exponentially
 long sentence is unavoidable for every operator and learner, already
 for CFGs of rank two. On the polynomial side fixed rank gives samples
-of cardinality \(O(|G|)\) and polynomial update time.
+of cardinality \(O(|G|)\) and polynomial update time. Without a rank
+bound and with \(\holes\ge2\), the bounds concern data, not update time.
 \item \textbf{Independent observation} (Theorem~\ref{th:completion}).
 The same boundary governs requests for sentences passing regular tests
 unrelated to the substitution typing. At one hole the condition
@@ -341,7 +345,21 @@ The paper~\cite{KuriyamaTCS1} gave an explicit operator \(\mathsf{Rec}_s\) for c
 bounds for typings built from windows and finite groups, and showed
 with the family \(W_n\) that a fixed typing can force exponentially
 long characteristic samples. It left open where polynomial evidence
-ends. Theorem~\ref{th:main} answers this at one hole.
+ends. Theorem~\ref{th:main} answers this at one hole. The typings
+of~\cite{KuriyamaTCS1} are homomorphic images of subsemigroups of products
+of a finite locally trivial semigroup~\cite[Definition~3.3, p.~37]{Pin86}
+and a finite group. Such semigroups are local groups: a local monoid of a
+product, a subsemigroup or a homomorphic image is a product, a submonoid
+or an image of local monoids, and a finite submonoid of a finite group is
+a group. A local group has no transient idempotent
+(Section~\ref{sec:model}), so \(\mathrm F_s\) holds, and
+Section~\ref{sec:wordops} gives polynomial characteristic samples for
+\(\mathsf{Rec}_s\) itself under all these typings. Thus
+Theorem~\ref{th:main} extends the window--group condition
+of~\cite{KuriyamaTCS1} to a necessary and sufficient one.
+The paper~\cite{KuriyamaTCS1} also treats linear targets, where size
+alone suffices, and the expressive scope of these classes, which we do
+not consider.
 The two-hole reduction, the classification of independent regular tests
 and the descent for arbitrary one-hole typings are new. The results
 and proofs of this paper do not depend on those of~\cite{KuriyamaTCS1}:
@@ -358,8 +376,8 @@ inequivalent, an accepting context determines the length of its
 filling, and lengths can be bounded by counting contexts. The
 number of holes decides how the contexts can be counted. Two
 holes allow a single word to certify, by two different cuts, that
-a loop moves across any intervening word. This bounds the number
-of spellings of all words in all targets at once
+a loop moves across any intervening word. This bounds, in all targets at once,
+the number of words of each length that substitution can distinguish
 (Section~\ref{sec:growth}), and a shortest completion is then
 short because few contexts remain (Section~\ref{sec:completion}).
 With one hole, cancellation prevents such a change of cut. On the
@@ -393,7 +411,9 @@ in~\cite{KuriyamaTCS1}, a surjective morphism
 Write \(\Sub_d(s)\) for the languages \(L\subseteq\Sigma^*\)
 for which equal-type tuples sharing an accepting context are
 \(\equiv_{L,s}\)-equivalent. Put
-\(\mathcal S_f(s)=\bigcap_{d=1}^f\Sub_d(s)\).
+\(\mathcal S_{\holes}(s)=\bigcap_{d=1}^{\holes}\Sub_d(s)\) for \(\holes\ge1\).
+Membership of a target in \(\mathcal S_{\holes}(s)\) is a \emph{promise}:
+the operators and learners below assume it and do not test it.
 Thus \(\Sub_1(s)\) is the class \(\mathsf{RS}_s\) of~\cite{KuriyamaTCS1},
 and its context-free members form \(\Ccf{s}\).
 For words, distribution equality is syntactic congruence restricted
@@ -486,6 +506,9 @@ the \emph{rule thickness} are
  T=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in W_\pi}|w|\Bigr).
 \]
 \end{definition}
+The members of \(L_G(A)\) are the \emph{ordinary} yields of \(A\);
+later sections also consider yields of a prescribed type.
+
 
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
 Let \(G\) be a good trim MCFG with \(L(G)\ne\varnothing\).
@@ -533,7 +556,7 @@ nonroot minima. A marked use costs at least the displayed amount
 along its path. Conversely take a shortest simple path, apply
 \(\pi\) at its end and use shortest trees elsewhere. The path rules
 and \(\pi\) have distinct heads, so the resulting length is at most
-the sum of their \(m\)'s, at most \(|G|(1+\tau)\). Only additivity
+the sum of their values \(\mu(\pi)\), at most \(|G|(1+\tau)\). Only additivity
 was needed for these counts.
 
 (c) For each \(A\) take a shortest sentence using a rule headed by
@@ -702,7 +725,7 @@ Fix another morphism \(t:\Sigma^+\twoheadrightarrow\T\) to a finite
 semigroup. A pattern of size \(m\) is a sequence of \(m\) letters or
 slots. Each slot is filled independently by a positive word with
 \(t\)-value in a prescribed subset of \(\T\). Slots can be adjacent.
-A completion is a positive filling belonging to \(L\). A finite list of regular languages is recognized by the product of
+A completion is a positive filling belonging to \(L\). A pattern is \emph{feasible} if it has a completion. A finite list of regular languages is recognized by the product of
 their transition morphisms. Accordingly fix a family
 \(\mathcal C\subseteq 2^{\T}\) of permitted slot tests.
 Each slot must use one of these tests. The full family permits every subset, in particular exact values.
@@ -781,7 +804,7 @@ letter to a transient idempotent. The two letters in that fibre
 do not commute. With \(\holes\ge2\) the semigroup restriction disappears.
 
 For a test \(C\in\mathcal C\) put \(R_C=\{w\in\Sigma^+:t(w)\in C\}\).
-In a complete DFA write \(pu\) for the state reached from \(p\) on \(u\);
+In a complete DFA write \(ru\) for the state reached from \(r\) on \(u\);
 acceptance is read on positive words.
 \begin{theorem}[Three blocks]\label{th:pair}
 For \(C\in\mathcal C\) the following are equivalent.
@@ -794,11 +817,11 @@ For \(C\in\mathcal C\) the following are equivalent.
 \[
  PwQ\in R_C\quad\Longleftrightarrow\quad w\in\{U,V\}^+ .
 \]
-\item Some complete DFA for \(R_C\) has a reachable state \(p\) and a
-state \(q\) such that \textup{(i)} some word takes \(p\) to an accepting
-and \(q\) to a rejecting state, \textup{(ii)} some positive word \(z\)
-satisfies \(pz=qz=q\), and \textup{(iii)} two distinct words of the
-same positive length both lead from \(p\) to \(p\) and from \(q\) to \(q\).
+\item Some complete DFA for \(R_C\) has a reachable state \(r\) and a
+state \(r'\) such that \textup{(i)} some word takes \(r\) to an accepting
+and \(r'\) to a rejecting state, \textup{(ii)} some positive word \(z\)
+satisfies \(rz=r'z=r'\), and \textup{(iii)} two distinct words of the
+same positive length both lead from \(r\) to \(r\) and from \(r'\) to \(r'\).
 \end{enumerate}
 In particular \textup{(a)} does not depend on the morphism \(t\)
 recognizing \(R_C\), and \textup{(c)} holds for one complete DFA for
@@ -819,10 +842,10 @@ has value \(e\), and a product containing \(Z\) has value \(e'\). Hence
 (b)\(\Rightarrow\)(a). This direction uses only that \(t\) recognizes
 \(R_C\). Choose \(k\) with \(2^k>|\T|\). Two distinct products
 \(a\ne b\) of \(k\) blocks from \(\{U,V\}\) have the same value. Put
-\(N=|\T|!\). Then \(a^N\ne b^N\) have the same length and the
-idempotent value \(e=t(a)^N\), so they do not commute. The element
-\(e'=(e\,t(Z)\,e)^N\) is an idempotent with \(e'\le e\). By (b)
-\(Pa^NQ\in R_C\) and \(P(a^NZa^N)^NQ\notin R_C\), so \(p=t(P)\),
+\(\varpi_t=|\T|!\). Then \(a^{\varpi_t}\ne b^{\varpi_t}\) have the same length and the
+idempotent value \(e=t(a)^{\varpi_t}\), so they do not commute. The element
+\(e'=(e\,t(Z)\,e)^{\varpi_t}\) is an idempotent with \(e'\le e\). By (b)
+\(Pa^{\varpi_t}Q\in R_C\) and \(P(a^{\varpi_t}Za^{\varpi_t})^{\varpi_t}Q\notin R_C\), so \(p=t(P)\),
 \(q=t(Q)\) satisfy \eqref{eq:exposed}, with the fresh identity for
 an empty pad. In particular \(e'\ne e\).
 
@@ -831,16 +854,16 @@ state \(i\). Its transition morphism recognizes \(R_C\), so by
 (a)\(\Rightarrow\)(b)\(\Rightarrow\)(a) it has idempotent actions
 \(E'<E\), words \(P,Q\) with \(iPEQ\) accepting and \(iPE'Q\)
 rejecting, and two distinct words \(a',b'\) of the same length
-acting as \(E\). Put \(p=iPE\) and \(q=iPE'\). Then \(Q\) gives (i),
+acting as \(E\). Put \(r=iPE\) and \(r'=iPE'\). Then \(Q\) gives (i),
 any word acting as \(E'\) gives (ii), and \(a',b'\) give (iii).
 
-(c)\(\Rightarrow\)(b). Let \(P\) reach \(p\), let \(Q\) be the word in
+(c)\(\Rightarrow\)(b). Let \(P\) reach \(r\), let \(Q\) be the word in
 (i), let \(u\ne v\) be the words in (iii) and \(z\) the word in (ii).
 Put \(U=u^{|z|}\), \(V=v^{|z|}\) and \(Z=z^{|u|}\). Blocks from
-\(\{U,V\}\) fix \(p\) and \(q\), and \(Z\) sends both to \(q\). So a
-product without \(Z\) leads from \(p\) to \(p\), and a product with
-\(Z\) leads from \(p\) to \(q\). Now (i) gives (b). Also \(Z\ne U,V\),
-since \(pZ=q\ne p=pU=pV\).
+\(\{U,V\}\) fix \(r\) and \(r'\), and \(Z\) sends both to \(r'\). So a
+product without \(Z\) leads from \(r\) to \(r\), and a product with
+\(Z\) leads from \(r\) to \(r'\). Now (i) gives (b). Also \(Z\ne U,V\),
+since \(rZ=r'\ne r=rU=rV\).
 
 Statement (b) refers only to \(R_C\), so the equivalences hold for
 every recognizing morphism and every complete DFA.
@@ -858,20 +881,20 @@ DFA with \(n\) states it can be decided in time \(O(|\Sigma|n^2)\).
 The first two assertions follow from Theorem~\ref{th:pair}(a)\(\Leftrightarrow\)(b).
 For the time bound check (c) on the synchronous square, whose
 vertices are the pairs of states and whose edges are
-\((p,q)\to(pa,qa)\) for letters \(a\). Condition (i) is backward
+\((r,r')\to(ra,r'a)\) for letters \(a\). Condition (i) is backward
 reachability from the pairs with first state accepting and second
-rejecting. For (ii), a path from \((p,q)\) to \((q,q)\) keeps its second
-coordinate in the strongly connected component of \(q\) in the DFA.
+rejecting. For (ii), a path from \((r,r')\) to \((r',r')\) keeps its second
+coordinate in the strongly connected component of \(r'\) in the DFA.
 Conversely, once the two coordinates meet inside that component they
-can return together to \(q\). So (ii) is backward reachability from
+can return together to \(r'\). So (ii) is backward reachability from
 the diagonal along the edges whose second coordinate stays in one
 component of the DFA. Condition (iii) holds exactly when the strongly
-connected component of \((p,q)\) in the square contains a vertex with
+connected component of \((r,r')\) in the square contains a vertex with
 two internal edges carrying different letters. Distinct loops of the
 same length give such a vertex where they first differ. Conversely,
-two such edges give loops \(u_1\ne u_2\) at \((p,q)\) that differ
+two such edges give loops \(u_1\ne u_2\) at \((r,r')\) that differ
 before either ends, and \(u_1u_2\), \(u_2u_1\) satisfy (iii).
-Reachability of \(p\) and the components take linear time in the
+Reachability of \(r\) and the components take linear time in the
 square, which has \(n^2\) vertices and \(|\Sigma|n^2\) edges.
 \end{proof}
 Thus asking for a short witness in a fixed regular language is
@@ -886,6 +909,12 @@ and~\ref{th:completion} into modules. Each module has a self-contained
 statement. Its proof uses only the earlier modules listed with it and
 the cited literature. Modules M3, M6 and M7 involve at most one of
 the two notions of grammar and substitutability.
+Section~\ref{sec:growth}, Theorem~\ref{th:pair} and
+Lemmas~\ref{lem:source}--\ref{lem:encoded} concern words and regular
+languages only. Section~\ref{sec:period} and the hard family of
+Section~\ref{sec:lower} use CFG parse trees. MCFGs of fan-out above one
+enter only in Section~\ref{sec:completion} for two holes and in
+Sections~\ref{sec:tuples} and~\ref{sec:reduced}.
 
 \begin{table}[ht]
 \centering\small
