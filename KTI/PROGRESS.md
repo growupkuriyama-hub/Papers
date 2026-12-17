@@ -153,3 +153,24 @@
   text-extraction coverage separately from numbered-heading recall. For
   further private intake, maintain a restricted hash ledger if a persistent
   authorized location is available.
+
+## 2026-12-18: held-out extraction check on native and scanned PDFs
+
+- Visually labelled four PDF pages, independently of the candidate output:
+  Yoshinaka (2015), PDF 6–7 (printed 92–93), and Gold (1967), PDF
+  23–24 (printed 469–470). The pinned hashes, public URLs, page numbers
+  and heading IDs are in [the fixture](benchmarks/pdf-heldout.json); no PDF
+  bytes or article prose are committed. Proof headings, prose references,
+  section titles and equation numbers are excluded. Yoshinaka's Assumption 4
+  is outside the configured heading-kind vocabulary.
+- With unchanged Poppler extractor v3, Yoshinaka had text on both pages
+  and matched 11/11 headings without extra candidates. Gold had no
+  extractable text on either page and missed all three headings. The overall
+  11/14 is a four-page check, not a corpus-wide recall estimate. Zero extra
+  candidates on unsearched pages is not evidence of accuracy.
+- [Reproduction](README.md#held-out-pdf-check) and
+  [per-page results](benchmarks/pdf-heldout-results.json) are available.
+  All 20 regression tests passed. Next: measure scan OCR separately using
+  these same Gold pages, then evaluate on a new scan before changing the
+  production parser. Preserve the original document's hash and page
+  numbers in any derived locator.
