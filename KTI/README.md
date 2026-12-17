@@ -123,3 +123,17 @@ audit to `paper-13-bplus` or another edition.
 python3 KTI/stage9_snapshot.py . > /tmp/kti-stage9.jsonl
 python3 KTI/kti.py --db /tmp/kti.sqlite search 'Few sites' --source paper-13-stage9
 ```
+
+## Held-out PDF check
+
+The fixture compares printed headings with extraction on two native-text
+pages and two scanned pages. It reports text-layer coverage separately
+from heading hits and extras. Save the public PDFs from
+[Yoshinaka 2015](https://aclanthology.org/W15-2308.pdf) as `yosh.pdf`
+and the [UIC scan of Gold 1967](https://homepages.math.uic.edu/~lreyzin/papers/gold67.pdf)
+as `gold.pdf` in the same folder. The benchmark verifies the hashes before
+extracting; it does not download or commit either PDF.
+
+```sh
+python3 KTI/benchmarks/pdf-heldout.py /path/to/public-pdfs
+```
