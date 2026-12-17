@@ -29,6 +29,12 @@ def collect(repo, revision, keys):
         root = Path(tmp)
         for key in keys:
             entry = SOURCES[key]
+            # Archived papers retain their original locators at older pinned revisions.
+            if key in {"paper-11", "paper-12"}:
+                exists = subprocess.run(["git", "-C", str(repo), "cat-file", "-e",
+                                         f"{revision}:{entry}"], capture_output=True)
+                if exists.returncode != 0:
+                    entry = "archive/" + entry
             directory = str(Path(entry).parent)
             members = set(git("ls-tree", "-r", "--name-only", "-z", revision, "--",
                               directory).decode().split("\0"))

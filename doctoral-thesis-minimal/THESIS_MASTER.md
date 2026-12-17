@@ -42,7 +42,7 @@ Dissertation role:
 
 ## 3. Paper 2 — MCFG under fixed finite observation
 
-Directory: `../02-v4-fixed-s-mcfg/v2/` (v1, arXiv:2605.11644, archived in `archive-v1/`)
+Directory: `../archive/02-v4-fixed-s-mcfg/v2/` (v1, arXiv:2605.11644, archived in `archive-v1/`)
 
 Title: *Distributional Learning of Multiple Context-Free Languages under Fixed Finite-Semigroup Typing: Local Groups and the Length of Characteristic Data*
 
