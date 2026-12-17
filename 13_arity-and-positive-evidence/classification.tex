@@ -608,20 +608,45 @@ the nonterminals are those of the normalized presentation.
 
 \subsection{Evidence}
 
-An operator maps a finite set \(K\) to a grammar. A finite
-\(\mathcal F\subseteq L\) is characteristic if the operator generates exactly
-\(L\) for every finite \(\mathcal F\subseteq K\subseteq L\). Cost is
-\(\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)\), with the analogous sum for
-sequences. We measure examples by their expanded length, since a
-learner from text receives the words themselves~\cite{Gold,dlH97}; under
-succinct descriptions such as straight-line programs~\cite{Lohrey12} the
-long sentences of Section~\ref{sec:lower} have size \(O(n)\) and the
-lower bounds do not apply. A text lists the members of a nonempty language with
-arbitrary order and repetitions, each member occurring at least
-once. Identification requires eventual stability of the grammar
-itself on every text. A semantic locking sequence~\cite{BB75,JORS99} forces the correct
-language on itself and every positive extension. We distinguish cardinality, cost and computation time
-throughout.
+Fix \(\Sigma\), a typing \(s\), a comparison bound \(\holes\ge1\) and a
+fan-out bound \(1\le f\le\holes\). The \emph{targets} are the languages
+\(L\in\mathcal S_{\holes}(s)\) that have a presentation of fan-out at
+most \(f\).
+
+\begin{definition*}[Evidence]
+An \emph{operator} maps every finite \(K\subseteq\Sigma^*\) to a grammar
+\(\widehat G_K\). A finite \(\mathcal F\subseteq L\) is \emph{characteristic}
+for \(L\) if \(L(\widehat G_K)=L\) for every finite \(K\) with
+\(\mathcal F\subseteq K\subseteq L\). A \emph{text} for a nonempty
+language \(L\) is an infinite sequence whose members are exactly the
+words of \(L\), in any order and with repetitions. A \emph{learner} maps
+finite sequences to grammars; it \emph{identifies} \(L\) if on every
+text for \(L\) its grammar is eventually constant and generates \(L\).
+A finite sequence \(\sigma\) of words of \(L\) is a \emph{semantic locking
+sequence}~\cite{BB75,JORS99} for \(L\) if the learner generates \(L\) on
+\(\sigma\) and on every extension of \(\sigma\) by words of \(L\).
+A finite \(\mathcal F\subseteq L\) \emph{forces inclusion} if
+\(L\subseteq L'\) for every \(L'\in\mathcal S_{\holes}(s)\) with
+\(\mathcal F\subseteq L'\). The \emph{cost} of a finite set or sequence
+is \(\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)\), counting repetitions
+in sequences.
+\end{definition*}
+
+We measure examples by their expanded length, since a learner from
+text receives the words themselves~\cite{Gold,dlH97}; under succinct
+descriptions such as straight-line programs~\cite{Lohrey12} the long
+sentences of Section~\ref{sec:lower} have size \(O(n)\) and the lower
+bounds do not apply. We distinguish cardinality, cost and computation
+time throughout.
+
+Let \(G\) present a target \(L\), and let \(A\in V(G)\) have fan-out
+\(d\). A type vector \(\uu m\in\M^d\) is \emph{realized} at \(A\) if
+\(s(\uu u)=\uu m\) for some \(\uu u\in L_G(A)\); we write
+\(X=(A,\uu m)\). All yields of \(A\) of type \(\uu m\) are accepted by
+the context \(E_A\) of Lemma~\ref{lem:geometry}(c), so by
+Lemma~\ref{lem:onecontext} they form one \(\equiv_{L,s}\)-class, the
+\emph{class of} \(X\). A \emph{representative} of \(X\) is any tuple in
+this class; it need not be a yield of \(A\).
 
 For a typing \(t:\Sigma^+\twoheadrightarrow\T\) write \(K_t\) for the
 minimal nonempty two-sided ideal of \(\T\), which exists since the
@@ -643,28 +668,32 @@ For the first typing \(s_1\) its fibre is \(\mathrm a^+\) and
 \(\mathrm F_{s_2}\) fails.
 
 \begin{theorem}[Evidence]\label{th:main}
-Take \(t=s\) and all tests. Each of the following uniform polynomial bounds in \(|G|,T\) is equivalent to the condition \(\holes\ge2\) or \(\mathrm F_s\).
+Fix \(\Sigma\), \(s\) and \(1\le f\le\holes\). For each of the
+statements \textup{(a)}--\textup{(d)} below, there is a polynomial
+\(p\), depending only on \(\Sigma,s,f,\holes\), for which the statement
+holds if and only if \(\holes\ge2\) or \(\mathrm F_s\) holds. In each
+statement \(G\) ranges over all presentations of fan-out at most \(f\)
+of targets \(L\), with size \(|G|\) and rule thickness \(T\).
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item Every nonterminal and realized component type vector has a
-representative of polynomial length for the typed distribution of its yields.
-\item Some single computable reconstruction operator for the class
-has characteristic samples of polynomial cost.
-\item Some text learner identifying the nonempty targets has
-semantic locking sequences of polynomial cost.
-\item Each target has a finite subset of polynomial cost forcing
-inclusion of the whole target in any member of \(\mathcal S_{\holes}(s)\)
-containing that subset.
+\item For every \(G\) and every \(X=(A,\uu m)\) realized in \(G\), the
+class of \(X\) has a representative of total length at most
+\(p(|G|,T)\).
+\item There is a computable operator for which every \(G\) gives \(L\)
+a characteristic sample of cost at most \(p(|G|,T)\).
+\item There is a learner that identifies every target, and every \(G\)
+gives \(L\) a semantic locking sequence of cost at most \(p(|G|,T)\).
+\item Every \(G\) gives \(L\) a subset of cost at most \(p(|G|,T)\) that
+forces inclusion.
 \end{enumerate}
 \end{theorem}
-In (a) a representative need only be equivalent to those yields
-under \(\equiv_{L,s}\). All yields of that type share \(E_A\).
-In (b) and (c) one operator or learner must work on the whole
-class, with a possibly different sample or sequence for each presentation.
-The hypotheses need not themselves satisfy the promise. Time is
-measured in the size of the data seen so far. At
-\(\holes=f=2\), rank two, every fixed typing works, with the original
-hypothesis cap. Requiring the two-hole rectangles is essential
-for this unconditional conclusion. Merely allowing a second
+The operator in (b) and the learner in (c) are fixed for the whole
+class; only the sample or sequence depends on \(L\) and \(G\). Their
+hypotheses need not satisfy the promise. Theorem~\ref{th:main} is the
+case \(t=s\), \(\mathcal C=2^{\M}\) of Theorem~\ref{th:completion}
+below, combined with a transfer from completions to learning
+(Section~\ref{sec:proof-main}).
+Requiring the two-hole rectangles is essential
+for the unconditional conclusion at \(\holes\ge2\). Merely allowing a second
 component in the grammar leaves all the one-hole counterexamples.
 
 \subsection{Independent observation}
@@ -740,6 +769,7 @@ with \(|G|,T=O(n)\) and a unique sentence of length \(\Omega(2^n)\)
 passing one fixed test.
 \end{enumerate}
 \end{proposition}
+In (a) update time is measured in the size of the data seen so far.
 
 \paragraph{Reading the condition from the tests.}
 A finite semigroup is a local group if each local monoid at
