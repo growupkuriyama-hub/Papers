@@ -137,3 +137,23 @@ extracting; it does not download or commit either PDF.
 ```sh
 python3 KTI/benchmarks/pdf-heldout.py /path/to/public-pdfs
 ```
+
+## Find a Paper 13 result by exact number
+
+The `paper-13-dec17-revision` source pins the December 17 editorial
+revision as present on main at `da62802`. It has 40 numbered entries and
+two unnumbered definitions. Printed numbers are tied to the numbering
+table at that revision. They do not confer Lean verification: the 37
+Lean audit pointers stay on `paper-13-stage9`.
+
+```sh
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-dec17-revision.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite locate 4.3 --source paper-13-dec17-revision
+python3 KTI/kti.py --db /tmp/kti.sqlite locate lem:savings --source paper-13-dec17-revision
+python3 KTI/paper13_revision.py . > /tmp/paper13-revision.jsonl
+python3 KTI/links.py neighbors KTI/records/tex-links-13-dec17-revision.jsonl th:main --source paper-13-dec17-revision
+```
+
+`locate` returns exact matches, never an inferred alias. If the edition
+has no indexed printed number, use the TeX label. Results on different
+editions can denote different claims even when the number is identical.

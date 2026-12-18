@@ -47,9 +47,10 @@ class TestLinks(unittest.TestCase):
     def test_committed_public_graph_has_only_same_edition_edges(self):
         root = Path(__file__).resolve().parents[1] / "records"
         rows = {r["id"]: r for r in links.read_records(sorted(root.glob("papers-*.jsonl")))}
-        edges = list(map(json.loads, (root / "tex-links.jsonl").read_text().splitlines()))
-        self.assertEqual(len(rows), 287)
-        self.assertEqual(len(edges), 198)
+        edges = [json.loads(line) for path in sorted(root.glob("tex-links*.jsonl"))
+                 for line in path.read_text().splitlines()]
+        self.assertEqual(len(rows), 329)
+        self.assertEqual(len(edges), 222)
         self.assertEqual(len({(e["from"], e["to"]) for e in edges}), len(edges))
         for e in edges:
             self.assertEqual(e["relation"], "explicit_tex_reference")
