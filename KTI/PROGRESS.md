@@ -196,3 +196,24 @@
   The production extractor was not changed. All 20 regression tests passed.
   Next: label a different scan before testing improved recognition;
   separately verify whether an authorized across-run store is available.
+
+## 2026-12-18: Paper 13 editorial revision and exact lookup
+
+- Pinned the December 17 editorial revision at main snapshot `da62802`
+  as `paper-13-dec17-revision`: 34 mathematical statements, three numbered
+  definitions, three examples and two unnumbered definitions. Added 42
+  locator candidates and 24 edition-scoped explicit TeX reference edges.
+  Public inventory: 329 locators in nine tracks and 222 explicit edges.
+- Exact lookup by TeX label or indexed printed number requires the source
+  track. In the editorial revision, 4.3 finds Postorder savings, not the
+  former Lemma 4.3; the former lemma is now a displayed equation and is
+  not a numbered statement. The Boolean corollary moved from 8.1 to 3.7,
+  and the cap corollary no longer returns a locator in this revision.
+- The Evidence theorem still has number 2.6, but the new editorial record
+  carries no Lean status, as none was re-audited for this snapshot.
+  The 37 mappings previously attached to the frozen Stage 9 track are
+  unchanged. The new numbering metadata records its exact source line.
+- Regenerated both new artifacts byte for byte, ran 21 tests, and verified
+  exact lookup through the CLI. Next: add source-verified structured
+  statements for the editorial track and run independent retrieval
+  judgments; continue bounded private intake and OCR testing separately.

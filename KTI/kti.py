@@ -320,6 +320,17 @@ def search(db, query, field=None, limit=10, *, match="all", source=None):
     return [json.loads(r[0]) for r in rows]
 
 
+def locate(db, source, key):
+    """Exact edition-scoped TeX label or printed identifier, with no ranking."""
+    rows = db.execute(
+        """SELECT payload FROM locator WHERE source_key=? AND
+           (json_extract(payload, '$.locator.label')=? OR
+            json_extract(payload, '$.locator.printed_label')=? OR
+            json_extract(payload, '$.lean.statement_number')=?)
+           ORDER BY id""", (source, key, key, key))
+    return [json.loads(row[0]) for row in rows]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--db", required=True)
@@ -346,6 +357,9 @@ def main():
     options = s.add_mutually_exclusive_group()
     options.add_argument("--any", action="store_true", help="match any query token")
     options.add_argument("--formula", action="store_true", help="lookup a curated formula spelling")
+    l = sub.add_parser("locate", help="find an exact label or printed number in one source")
+    l.add_argument("key")
+    l.add_argument("--source", required=True)
     g = sub.add_parser("get")
     g.add_argument("id")
     sub.add_parser("stats")
@@ -370,6 +384,8 @@ def main():
         result = [{k: v for k, v in item.items() if k not in
                    ("statement", "assumptions", "conclusion", "concepts")}
                   for item in matches]
+    elif a.op == "locate":
+        result = locate(db, a.source, a.key)
     elif a.op == "get":
         row = db.execute("SELECT payload FROM locator WHERE id=?", (a.id,)).fetchone()
         result = json.loads(row[0]) if row else None
