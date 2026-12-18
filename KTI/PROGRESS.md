@@ -174,3 +174,25 @@
   these same Gold pages, then evaluate on a new scan before changing the
   production parser. Preserve the original document's hash and page
   numbers in any derived locator.
+
+## 2026-12-18: private intake and exact-label OCR pilot
+
+- Three PDFs from a bounded private connector batch matched their catalog
+  hashes. Local extraction processed 60 pages with no textless pages
+  and returned 35 numbered-location candidates, not verified statements.
+  The three hashes are distinct within this batch only. Closed and
+  reopened the private database, replayed the same inputs without
+  invoking extraction, and confirmed the row count remained 35.
+  This tests same-run persistence, not cross-run availability or deduplication.
+  No private identifiers, content, or database are committed.
+- On the same two publicly available Gold scan pages, Poppler 26.05.0
+  rasterization at 300 dpi followed by Tesseract 5.5.0 (English) and
+  strict label matching recovered 1/3 headings, versus 0/3 without OCR.
+  Page segmentation modes 3, 6 and 11 each recovered only Theorem I.6,
+  with no extra candidates. I.7 and I.8 remain misses. This is a pilot,
+  not a second independent sample or evidence of broad scan recall.
+- Reproduce: `python3 KTI/benchmarks/pdf-ocr-pilot.py /path/to/gold.pdf`.
+  The original PDF is hash-checked, and no OCR prose is persisted.
+  The production extractor was not changed. All 20 regression tests passed.
+  Next: label a different scan before testing improved recognition;
+  separately verify whether an authorized across-run store is available.
