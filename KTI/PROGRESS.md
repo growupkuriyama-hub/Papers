@@ -217,3 +217,21 @@
   exact lookup through the CLI. Next: add source-verified structured
   statements for the editorial track and run independent retrieval
   judgments; continue bounded private intake and OCR testing separately.
+
+## 2026-12-18: source-checked summaries and recall without numbers
+
+- Added assumptions and conclusions for six statements in the pinned
+  `paper-13-dec17-revision` track, including Evidence, Boolean tests,
+  the DFA decision bound, and Local period. These are source-inspected
+  paraphrases, not new proof audits. No references, locations, Lean tags,
+  or edition pins changed. Public inventory remains 329 locators.
+- In a fixed eight-query, single-edition pilot, the existing any-token
+  search went from 2/8 to 6/8 in the first five results, and from 1/8
+  to 5/8 at rank one. The two unannotated targets stayed outside the top
+  five. Query wording and expected labels were fixed before writing the
+  summaries, but the same worker prepared both. This is a pilot, not
+  independently judged recall or a claim of corpus-wide improvement.
+- Regenerated the snapshot and the pilot result, and ran 21 tests.
+  Next: the live TeX has changed since this pin; compare the intervening
+  changes and index a new edition without transferring audit status.
+  For retrieval, get a separate set of judgments before changing ranking.

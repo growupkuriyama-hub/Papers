@@ -6,7 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from public_snapshot import collect
+from public_snapshot import annotate, collect
 
 SOURCE = "paper-13-dec17-revision"
 EDITION = "da628025b763f1f5be21fbb7022e1b826cfb57dd"
@@ -59,14 +59,20 @@ def bind_numbers(rows, table):
     return result
 
 
-def snapshot(repo):
+def snapshot(repo, with_annotations=True):
     table = subprocess.check_output(["git", "-C", str(repo), "show",
                                      f"{EDITION}:{NUMBER_SOURCE}"], text=True)
-    return bind_numbers(collect(repo, EDITION, [SOURCE]), table)
+    rows = bind_numbers(collect(repo, EDITION, [SOURCE]), table)
+    if with_annotations:
+        notes = Path(__file__).parent / "records" / "annotations-13-dec17-revision.json"
+        rows = annotate(rows, json.loads(notes.read_text()))
+    return rows
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository", type=Path)
-    for entry in snapshot(parser.parse_args().repository):
+    parser.add_argument('--without-annotations', action='store_true')
+    args = parser.parse_args()
+    for entry in snapshot(args.repository, not args.without_annotations):
         print(json.dumps(entry, ensure_ascii=False, sort_keys=True))
