@@ -1,0 +1,7 @@
+import P13.PrintedEnlargedEvidence
+
+#print axioms P13.NativeUnrestrictedData.data_exact
+#print axioms P13.NativeUnrestrictedOperator.uncapped_language_printed
+#print axioms P13.NativeUnrestrictedOperator.printed_enlarged_valid
+#print axioms P13.NativeUnrestrictedOperator.printed_enlarged_characteristic
+#print axioms P13.NativeUnrestrictedOperator.printed_uncapped_samples

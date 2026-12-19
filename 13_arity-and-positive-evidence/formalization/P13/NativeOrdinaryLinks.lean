@@ -83,7 +83,7 @@ private def identityOperation {f : Nat} (dst : Fin f) :
 
 variable {S : Type*} [DecidableEq A] [Semigroup S] [DecidableEq S] [Fintype A]
 variable {f : Nat}
-local instance : DecidableEq (Word A) :=
+local instance nativeOrdinaryLinksWordEq : DecidableEq (Word A) :=
   fun u v => decidable_of_iff (u.toList=v.toList) FreeMonoid.toList.injective.eq_iff
 
 /-- Any literal test of the printed form is replayable in the ordinary
