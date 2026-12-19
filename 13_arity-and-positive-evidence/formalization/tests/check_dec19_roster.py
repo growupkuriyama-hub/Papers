@@ -2,7 +2,7 @@
 """Check the fixed 19 December Paper 13 statement inventory, not proofs."""
 
 from collections import Counter
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
@@ -74,7 +74,12 @@ def main():
         rosters.append([(key, kind) for key, (kind, _) in moved.items()])
     if rosters[0] != rosters[1]:
         raise SystemExit("English and Japanese statement inventories differ")
-    print("Both editions: 40 numbered entries + 2 unnumbered definitions.")
+    table = Path(__file__).resolve().parents[1] / "COVERAGE_DEC19.md"
+    rows = re.findall(r"^\| [2-8]\.\d+ \| ([^|]+) \|", table.read_text(encoding="utf-8"), re.M)
+    row_labels = [label.split("`")[1] if "`" in label else "growth:example:1" for label in rows]
+    if row_labels != [key for key, kind in rosters[0] if kind != "definition*"]:
+        raise SystemExit("The current numbered crosswalk and active TeX differ")
+    print("Both editions and the current crosswalk: 40 numbered entries + 2 unnumbered definitions.")
     print("Against Stage 9: 14 changed entry bodies at #847; 4 removed, 2 added.")
     print("#852 then restated only Lemma 2.1 among these entry bodies.")
     print("#854 changed none of those statement bodies.")
