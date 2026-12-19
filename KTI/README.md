@@ -38,7 +38,23 @@ is organized into the following thematic collections:
 | Grammar descriptional complexity, synchronizing codes and uniform membership | 6 |
 
 Counts are taken from the pinned Research-Library catalog (172 records).
-Coverage is being extended in bounded, audited batches; see
+
+### Current coverage (2026-12-19)
+
+| | |
+| --- | ---: |
+| Cataloged works processed (private index) | 172 / 172 |
+| Works with numbered-claim candidates | 130 |
+| Candidate claim locators | 8,960 |
+| Pages observed | 13,460 |
+| Scanned works awaiting OCR | 14 |
+| Author manuscripts indexed publicly | 6 source tracks, ~200 locators |
+| Statements linked to audited Lean verification | 37 |
+
+Candidate locators are automatic extraction results (numbered definitions,
+theorems, lemmas, examples) and are reviewed progressively; they are not
+checked statements. Works without numbered claims, such as books in the
+philosophy of language, are indexed at the work level only. See
 [PROGRESS.md](PROGRESS.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Components
