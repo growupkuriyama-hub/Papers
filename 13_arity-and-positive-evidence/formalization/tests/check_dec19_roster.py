@@ -9,6 +9,7 @@ import subprocess
 PAPER = PurePosixPath("13_arity-and-positive-evidence")
 OLD = "88ce714dc36650065b0665411e31169c2d2b0f49"
 NEW = "374890a45bf62d927f6c9732691754c9242321eb"
+RESTATED = "437b9d6f17c7fa6fec6de4f49fc6f136d92e859e"
 ENVIRONMENT = re.compile(
     r"\\begin\{(theorem|lemma|proposition|corollary|definition\*?|example)\}"
     r"(.*?)\\end\{\1\}",
@@ -61,11 +62,17 @@ def main():
     for base, entry in ((PAPER, "main.tex"), (PAPER / "japanese", "main_JP.tex")):
         old, new = (roster(rev, base, entry) for rev in (OLD, NEW))
         check(old, new)
-        rosters.append([(key, kind) for key, (kind, _) in new.items()])
+        restated = roster(RESTATED, base, entry)
+        if list(restated) != list(new):
+            raise SystemExit("The #852 restatement changed the ordered inventory")
+        if {key for key in new if new[key] != restated[key]} != {"lem:onecontext"}:
+            raise SystemExit("Unexpected statement changes in #852")
+        rosters.append([(key, kind) for key, (kind, _) in restated.items()])
     if rosters[0] != rosters[1]:
         raise SystemExit("English and Japanese statement inventories differ")
     print("Both editions: 40 numbered entries + 2 unnumbered definitions.")
-    print("Against Stage 9: 14 changed entry bodies, 4 removed, 2 added.")
+    print("Against Stage 9: 14 changed entry bodies at #847; 4 removed, 2 added.")
+    print("#852 then restated only Lemma 2.1 among these entry bodies.")
     print("Statement inventory only; no Lean coverage inferred.")
 
 
