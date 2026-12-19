@@ -1,0 +1,128 @@
+# 形式的・体系的な記述への改訂（2026-12-20）
+
+- 出発点：ChatGPT の提案「論文13：形式的・体系的な記述への改訂提案」（2026-12-20、基準版 `72b53d8`）。
+- 作業：Claude（Opus 5.5）が提案を原稿と照合して査読し、採否を決めて英日両版に反映した。
+- **数学の主張は変えていない。** 番号つきの定理・補題・命題・系の本文は英日とも一字一句同じ（スクリプトで照合）。定義「Evidence」は番号なしから番号つきに変えただけで本文は同一。
+- 変わったのは、§2 の定義の立て方、§2 の小節構成、節・小節の見出し、序論の重複、それに伴う §2 の番号である。
+
+## 1. ChatGPT の提案の査読
+
+### 1.1 正しかった診断
+
+| 項目 | 確認結果 |
+|---|---|
+| 序論の語数（論文13 約3,240語、TCS #1 約820語） | 同じ数え方で 3,240 / 820。正確 |
+| 序論と §2 の重複 | 正しい。$d$ 穴文脈、$\mathrm{Sub}_d(s)$、過渡冪等元とファイバーが序論と §2 の両方で定義されていた。§1.4 の鳩の巣の彩色は定理3.5 の証明と重複。「定理2.6 は $t=s$ の場合」という一文が §1.6・§2.3・§2.4 の三か所にあった |
+| 二元半束 $\mathsf U_1$ の二つの型付けを Example にする | 有効。この対比は §1.3 の物語と §2.3 の段落（「In Section 1 the unmarked value 1 …」）に分散しており、参照できる対象になっていなかった |
+| 不変条件（主張・量化順序・尺度の区別・Lean 対応の維持） | 妥当。そのまま採用 |
+
+### 1.2 誤り・不正確な点
+
+1. **見出し表の対象が混在している。** 表の上三行（The price of a typing at one hole / Commuting fibres … / Observation by tests）は序論の小節 §1.3–1.5 で、本文の節ではない。それらに「Quantitative One-Hole Substitutability」などの技術的な名前を付けると、提案自身の改訂案C（技術的詳細を序論から出す）と逆行する。一方、本文の §3（Counting words up to substitution）、§4（From bounded languages to short completions）、§5（One hole: descent on the image size）は表から漏れていた。
+2. **見出しの大文字化。** TCS #1 は Title Case だが、論文13 は全体が sentence case で統一されている。混ぜないほうがよい。
+3. **定義2.2（Good MCFGs）の分割は費用に見合わない。** 定義2.2 は一つのまとまった概念（良い MCFG とその表示）で、長すぎるわけではない。分割すると番号が増えるだけで読みやすさはほとんど変わらない。本当に欠けていたのは逆で、**中心概念の $\mathrm{Sub}_d(s)$、$\mathrm F_t$、Evidence、$\mathrm F_{\mathcal C}$ が番号つきの定義になっていなかった**こと（Evidence は番号なし、他は地の文）。
+4. **証拠量の共通記法は導入しない。** 提案自身が注意するとおり、(b)(c) は「作用素・学習者が存在して、各文法について…」という量化で、(a)(d) とは形が違う。$\mathrm{cost}_X(G)$ のような共通記法はこの違いを隠す。定理2.6 の四項目が既にそれぞれの量化を正しく書いているので、尺度を番号つき定義に入れて参照可能にすれば足りる。
+5. **見落とし。** 局所群の段落（全文字割当てでの言い換え）が「Reading the condition from the tests」の下にあったが、内容は検査ではなく $\mathrm F_s$ と定理2.6 についてである。また、例3.4（検査の向き）が同じ $\mathsf U_1$ を使う対比であることに提案は触れていない。
+
+### 1.3 採否のまとめ
+
+| 提案 | 判断 |
+|---|---|
+| A：§2 の定義体系の再設計 | 採用（形を変えて）。中心概念を番号つき定義にし、定義2.2 は分割しない |
+| A：証拠量の共通記法 | 不採用（上の4） |
+| B：見出しを数学的対象の名前に | 採用。ただし本文の節を対象にし、sentence case を保つ。序論の小節は説明的な名前を残しつつ短くした |
+| C：序論と本文の役割分離 | 採用。ただし圧縮は控えめ（下の3.3） |
+| D：$\mathsf U_1$ の対比を Example に | 採用（例2.10）。例3.4 への参照を加えた |
+| E：証明構造の可視化 | 採用。§2.6 に三つの道筋を箇条書きで置き、序論の「Proof ideas」から節ごとの道案内を外した |
+
+## 2. 反映した改訂
+
+### 2.1 §2 の構成（旧 → 新）
+
+| 旧 | 新 |
+|---|---|
+| §2 Definitions and the two theorems | §2 Preliminaries and main theorems |
+| §2.1 Contexts and the promise（地の文で定義） | §2.1 Contexts and typed substitutability：**定義2.1**（$d$ 穴文脈、分布、$\equiv_{L,s}$、$\mathrm{Sub}_d(s)$、$\mathcal S_{\bar d}(s)$、約束）、補題2.2 |
+| §2.2 Presentations and measures | §2.2 Grammars and measures（内容は不変） |
+| （§2.3 の地の文で $K_t$、過渡的、$\mathrm F_t$） | §2.3 Transient idempotents：**定義2.7**（$K_t$、過渡的、冪等元の順序、ファイバー、$\mathrm F_t$） |
+| §2.3 Evidence（番号なし定義） | §2.4 Evidence：**定義2.8**、定理2.9、**例2.10**（一つの半束、二つの型付け）、「All letter assignments」の段落（局所群、旧 §2.4 から移動） |
+| §2.4 Independent observation（地の文で定義） | §2.5 Independent observation：**定義2.11**（パターン、充足語、露出、$I$、$\mathrm F_{\mathcal C}$）、定理2.12、命題2.13、定理2.14、系2.15 |
+| §2.5 The modules of the proof | §2.6 Proof structure：三つの道筋の箇条書き＋部品表 |
+
+冪等元の順序 $e'\le e$ は、露出の定義（旧 §2.4）から定義2.7 に移した。§3 の補題3.2 がこの順序を使うため、先に定義するほうが依存順に合う。
+
+### 2.2 本文の見出し（英／日）
+
+| 節 | 旧 | 新 |
+|---|---|---|
+| §3 | Counting words up to substitution／代入のもとで語を数える | Substitution classes of words／語の代入類 |
+| §3.1 | One hole leaves every word distinct | One hole: transient values and the ideal $I$ |
+| §3.2 | Two holes force a common bounded language | Two holes: uniform reduction to a bounded language |
+| §4 | From bounded languages to short completions | Short completions with two or more holes |
+| §4.1 | Two or more holes: the lengths of one subtree | The lengths of one subtree |
+| §5 | One hole: descent on the image size | Short completions with one hole |
+| §5.3 | Cutting a slot into powers and short words | Periodic decomposition of a slot |
+| §6 | How a noncommuting pair forces a long sentence | Exponential lower bounds at one hole |
+| §6.1–6.3 | Where two trees differ / Keeping the same replacements … / The missing type | Substitutable source languages / Encoding over the given alphabet / Deleting one type |
+| §7 | From completions to learning | Characteristic samples and identification |
+| §7.1, 7.3–7.5 | Two examples for a rule / The word operators and the original thickness / Enlarging the data / Forcing and learning on texts | Rule tests in a sorted signature / Word operators and CFG thickness / Enlarged data at two holes / Forcing sets and locking sequences |
+| 序論 §1.3–1.5 | The price of a typing at one hole / Commuting fibres set the price, and a second hole removes it / Observation by tests | Two typings of one semilattice / Commuting fibres and the second hole / Regular tests |
+
+§4 は一穴と共通の準備（補題4.1・4.2）も含むが、節の冒頭がそれを述べているので見出しは主題の二穴に合わせた。
+
+### 2.3 序論
+
+- 定義の再掲には §2 の定義番号を付け、定義の役割を §2 に移した（定義2.1・2.7・2.8・2.11）。
+- §1.4：鳩の巣の彩色の詳細（色の数と $c_s$ の式）を削り、定理3.5 の証明を指した。CY16 の引用以降の段落を圧縮した（12月19日の改稿記録が次の候補として挙げていた箇所）。$\bar d\ge2$ を扱う二つの理由と fan-out についての主張は残した。
+- §1.3：$s_1$ の段落の重複文を一つ削除し、例2.10 への参照を付けた。
+- 主結果B：「定理2.6 は $t=s$ の場合…」の一文を削除（§2.4 に残る）。
+- Proof ideas：節ごとの道案内を §2.6 に移し、考え方だけの短い段落にした。
+
+### 2.4 量
+
+| | 改訂前 | 改訂後 |
+|---|---|---|
+| 英語版 序論（TeX 語数） | 3,240 | 3,075（−5%） |
+| 英語版 §2（TeX 語数） | 3,985 | 4,324 |
+| 日本語版 序論（文字数） | 27,171 | 26,134（−4%） |
+| 英語版 頁数 | 33 | 34 |
+| 日本語版 頁数 | 32 | 32 |
+
+序論の圧縮は提案の目安（2〜3割）より小さい。12月19日の改稿で TCS #1 の査読者の観点から加えた内容（de la Higuera との違い、型付けがクラスのパラメータであること、$\bar d\ge2$ を扱う理由、$L^*$ の例）は、序論でしか果たせない役割なので削らなかった。今回の効果は語数ではなく、定義・例・命題の置き場所が一つに決まったことにある。
+
+## 3. 番号の対応
+
+§3 以降の番号は変わらない。§2 だけが変わる。
+
+| 旧 | 新 | ラベル |
+|---|---|---|
+| — | 定義2.1 | `def:sub`（新設） |
+| 補題2.1 | 補題2.2 | `lem:onecontext` |
+| 定義2.2 | 定義2.3 | `def:mcfg` |
+| 定義2.3 | 定義2.4 | `def:measures` |
+| 補題2.4 | 補題2.5 | `lem:geometry` |
+| 補題2.5 | 補題2.6 | `lem:nonadjacent` |
+| — | 定義2.7 | `def:transient`（新設） |
+| 定義（番号なし） | 定義2.8 | `def:evidence` |
+| 定理2.6 | 定理2.9 | `th:main` |
+| — | 例2.10 | `ex:twotypings`（新設） |
+| — | 定義2.11 | `def:tests`（新設） |
+| 定理2.7 | 定理2.12 | `th:completion` |
+| 命題2.8 | 命題2.13 | `prop:sharper` |
+| 定理2.9 | 定理2.14 | `th:pair` |
+| 系2.10 | 系2.15 | `cor:intrinsic` |
+| §2.3 / §2.4 / §2.5 | §2.4 / §2.5 / §2.6 | `sec:evidence`（新ラベル）/ `sec:observation` / `sec:roadmap` |
+
+Lean：番号つきの数学的主張の本文は変わっていないので、`formalization/COVERAGE_DEC19.md` の証人はそのまま対応する（番号だけ読み替える）。新設の定義2.1・2.7・2.11 は既存の地の文の定義を囲んだもので、新しい主張ではない。新設の例2.10 は §1.3 と補題6.4 で既に述べていた事実をまとめたもので、Lean の個別の証人はまだない。Lean は今回再実行していない。
+
+## 4. 検査
+
+- 英語版 pdfLaTeX、日本語版 XeLaTeX ともビルド成功（未定義参照なし）。
+- `checks/` の7つの検査はすべて記録と一致。ただし `replay.txt` の `label` は 75 → 82（新ラベル7個：`def:sub`、`sec:transient`、`def:transient`、`sec:evidence`、`def:evidence`、`ex:twotypings`、`def:tests`）。独立数式の英日一致は 60 のまま。
+- 定理・補題・命題・系の本文を改訂前と比較し、英日とも差分なし。
+
+## 5. 見送ったもの・次の候補
+
+- 例2.10 の表は、版組によっては例の本文と別の頁に分かれる（現在の英語版では 10–11 頁）。投稿用の版組で確認する。
+- 序論をさらに短くするなら、§1.5 の第一段落（分布の代表と正則制約の関係）を §2.5 の定義2.11 の直後に移す案がある。序論の問いの動機を弱めるので今回は見送った。
+- 提案の「Lemmas 4.4、5.3–5.6 の前に局所的な仮定・記法をまとめる」は、証明の読みやすさに直接関わるので、著者が §1–2 の新しい形式を評価した後に行うのがよい（提案の手順3と同じ順序）。

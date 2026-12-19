@@ -8,6 +8,15 @@ numbered definitions, three numbered examples, two unnumbered
 definitions. Build, regression and axiom-audit results are in
 [the final checkpoint](checkpoints/320-dec19-final-verification.md).
 
+**Renumbering of 20 December 2026.** The formal-exposition revision
+([research/FORMAL-EXPOSITION-2026-12-20.ja.md](../research/FORMAL-EXPOSITION-2026-12-20.ja.md))
+renumbered Section 2 only: 2.1→2.2, 2.2→2.3, 2.3→2.4, 2.4→2.5, 2.5→2.6,
+2.6→2.9, 2.7→2.12, 2.8→2.13, 2.9→2.14, 2.10→2.15, and the unnumbered
+Evidence definition became Definition 2.8. New entries: Definitions 2.1,
+2.7, 2.11 (existing prose definitions, now numbered) and Example 2.10.
+The text of every numbered statement is unchanged; the numbers in the
+table below are those before this revision. Lean was not re-run.
+
 | No. | Current entry | Lean witness and scope |
 | --- | --- | --- |
 | 2.1 | `lem:onecontext` | `dec19_pair_at_type`, `one_context_one_class`, `dec19_length_at_type`, `dec19_rectangle_iff`; the length premise is restricted to the specified type. The relocated refinement step uses `subTwo_refine` / `subTwo_joint`. |
