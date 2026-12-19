@@ -5,9 +5,8 @@ Source edition (English and Japanese includes): **`c5db9b18098cc6caaa32599c1fb77
 on main. [Stage 9](COVERAGE_STAGE9.md) retains the older audit and its
 removed entries. Current inventory: 34 mathematical statements, three
 numbered definitions, three numbered examples, two unnumbered
-definitions. This is a crosswalk, not yet the final full-regression
-record. The warnings-as-errors aggregate build and focused checks are
-recorded at CP318.
+definitions. Build, regression and axiom-audit results are in
+[the final checkpoint](checkpoints/320-dec19-final-verification.md).
 
 | No. | Current entry | Lean witness and scope |
 | --- | --- | --- |
