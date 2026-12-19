@@ -93,6 +93,54 @@ theorem dec19_locking_quantifiers [Nonempty S] [Encodable (Word A)]
     obtain ⟨H, hyp, lang, c, d, hp⟩ := hb.mpr good
     exact ⟨c, d, H, hyp, lang, hp⟩
 
+/-- All targets share the same learner, also when the empty-language
+convention is included in the quantifier. -/
+theorem dec19_locking_all_quantifiers [Nonempty S] [Encodable (Word A)]
+    (s : PosWord A →ₙ* S) {f h : Nat} (hf : 0 < f) (hfh : f ≤ h)
+    (onto : Function.Surjective s) :
+    ∃ c d : Nat,
+      (∃ (H : Type) (hyp : List (Word A) → H) (lang : H → Set (Word A)),
+        ∀ {N : Type} [Fintype N] (G : CountedMCFG A N) (T : Nat) (e : Bool),
+          Admitted s G T f h →
+            TxtExOn hyp lang (withEmpty G.lang e) ∧
+              ∃ l, SemanticLock hyp lang (withEmpty G.lang e) l ∧
+                seqCost l ≤ c * (G.g + T + 1)^d) ↔
+      (2 ≤ h ∨ RestrictedFibreCondition Set.univ s) := by
+  apply fixBound
+  constructor
+  · rintro ⟨c, d, H, hyp, lang, hp⟩
+    exact (evidence_boundary s hf hfh onto).2.2.1.mp
+      ⟨H, hyp, lang, c, d, fun G T e ha _ => hp G T e ha⟩
+  · intro good
+    obtain ⟨op, hV, c, d, hData⟩ := positive_operators s hf hfh onto good
+    refine ⟨2*c, d, op.H, OperatorTexts.hypothesis op.build op.lang op.accepts op.correct,
+      op.lang, ?_⟩
+    intro N _ G T e hAdm
+    obtain ⟨F, hChar, hCost⟩ := hData G T e hAdm
+    have hSub := withEmpty_promised s e hAdm.2.2.2.2.2
+    have hEmpty : (∅ : Set (Word A)) ∈ {L : Set (Word A) | SubUpTo s L h} := by
+      intro d _ _ x y _ hs
+      obtain ⟨E, hE, _⟩ := hs
+      exact (show False from hE).elim
+    refine ⟨OperatorTexts.identifies _ _ _ _ hV hSub hChar, ?_⟩
+    by_cases hNE : (withEmpty G.lang e).Nonempty
+    · obtain ⟨a, ha, _, hLock, hS⟩ := OperatorTexts.cheapest_repeat op.build op.lang
+        op.accepts op.correct hV hEmpty hNE hChar (fun w => w.length + 1)
+      refine ⟨F.toList ++ [a], hLock, ?_⟩
+      change (List.map (fun w => w.length + 1) (F.toList ++ [a])).sum ≤ _
+      rw [hS, Nat.mul_assoc, Nat.two_mul]
+      have hOne : a.length + 1 ≤ cost F := Finset.single_le_sum
+        (f := fun w : Word A => w.length + 1) (fun _ _ => Nat.zero_le _) ha
+      exact Nat.add_le_add hCost (hOne.trans hCost)
+    · rw [Set.not_nonempty_iff_eq_empty.mp hNE]
+      have hi := OperatorTexts.empty_target_initial_exact op.build op.lang op.accepts op.correct hV hEmpty
+      refine ⟨[], ⟨by simp, hi, ?_⟩, Nat.zero_le _⟩
+      intro l hl
+      cases l with
+      | nil => exact hi
+      | cons x xs => exact (hl x List.mem_cons_self).elim
+
+#print axioms dec19_locking_all_quantifiers
 #print axioms dec19_representative_quantifiers
 #print axioms dec19_locking_quantifiers
 #print axioms dec19_characteristic_quantifiers
