@@ -122,12 +122,12 @@ theorem replay_observed_link (hf : 0 < f) (s : PosWord A →ₙ* S)
 
 /-- Positive derivation at an observed name in the printed presentation
 with explicit links and exact decompositions; the start is handled
-separately. A self-link is allowed here: it does not add any yield. -/
+separately. Links are only between distinct observed names. -/
 inductive PrintedDerives (s : PosWord A →ₙ* S) (K : Finset (Word A)) (R : Nat) :
     {dst : Fin f} → Objects A f dst → Objects A f dst → Prop
   | link {dst : Fin f} {x z out : Objects A f dst}
       (E : TupleContext A (dst.val + 1)) :
-      type s x = type s z → E.fill x ∈ K → E.fill z ∈ K →
+      x ≠ z → type s x = type s z → E.fill x ∈ K → E.fill z ∈ K →
       PrintedDerives s K R z out → PrintedDerives s K R x out
   | decomposition {r : Nat} {src : Fin r → Fin f} {dst : Fin f}
       (p : Operation A r src dst) (ys vs : ∀ j, Objects A f (src j))
@@ -149,7 +149,7 @@ theorem printed_replay_native (hf : 0 < f) (s : PosWord A →ₙ* S)
     ∃ hx : ∀ i, (x i).val ∈ pool K,
       ∃ t : Tree (ordinary hf s K R).grammar (named (pool K) dst x hx), t.eval = v := by
   induction d with
-  | @link dst x z out E ht hx hz _ ih =>
+  | @link dst x z out E _ ht hx hz _ ih =>
     obtain ⟨hZ, t, he⟩ := ih
     let hX := observed_in_pool K x E hx
     obtain ⟨u, hu⟩ := replay_observed_link hf s K hR x z E ht hx hz hX hZ t
