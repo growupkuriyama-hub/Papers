@@ -54,6 +54,36 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(r["locator"]["line_span"], 2)
         self.assertNotIn("private-source-secret", "\n".join(db.iterdump()))
 
+    def test_private_pdf_counts_keep_aliases_separate_after_reopen(self):
+        path = self.root / "private.sqlite"
+        pdf = self.root / "fixture.pdf"
+        pdf.write_bytes(b"fixture")
+        checksum = kti.digest(pdf.read_bytes())
+        with self.assertRaisesRegex(ValueError, "private database"):
+            kti.pdf_counts(self.db)
+        db = kti.connect(path, private=True)
+        with patch("kti.subprocess.run") as run:
+            run.return_value.stdout = self.pdf_xml()
+            for key in ("source-a", "source-b"):
+                kti.pdf_index(db, pdf, key, checksum, "fixture.pdf")
+        db.close()
+
+        db = kti.connect(path, private=True)
+        self.addCleanup(db.close)
+        with patch("kti.subprocess.run") as run:
+            self.assertTrue(kti.pdf_index(db, pdf, "source-a", checksum,
+                                          "fixture.pdf")["unchanged"])
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                kti.pdf_index(db, pdf, "source-a", "0" * 64, "fixture.pdf")
+            run.assert_not_called()
+        kti.update(db, "public-like", "draft", "test", [])
+        self.assertEqual(kti.pdf_counts(db), {
+            "indexed_pdf_source_keys": 2, "distinct_pdf_hashes": 1,
+            "extra_alias_keys": 1, "locator_rows": 6,
+            "page_observations": 4, "textless_page_observations": 2,
+            "source_keys_with_noncurrent_extractor": 0,
+        })
+
     @staticmethod
     def pdf_xml():
         def line(x, y, *words):

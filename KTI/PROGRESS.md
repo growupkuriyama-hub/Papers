@@ -235,3 +235,20 @@
   Next: the live TeX has changed since this pin; compare the intervening
   changes and index a new edition without transferring audit status.
   For retrieval, get a separate set of judgments before changing ranking.
+
+## 2026-12-19: private PDF inventory and bounded intake
+
+- Added an aggregate-only command for a private database. It distinguishes
+  source keys from distinct byte hashes and counts pages and candidate rows
+  per key. It excludes non-PDF entries, exposes no identifiers, and does
+  not claim across-run history. The persisted fixture checks aliases,
+  an unchanged replay, and rejection of an incorrect hash on a warm cache.
+- Three private connector PDFs matched their pinned catalog checksums.
+  The local database contains three distinct hashes, 24 page observations
+  (all with extractable text), and 34 candidate rows. These are batch
+  counts, not cumulative distinct totals. No restricted files are committed.
+- The CLI was checked against that database after reopening it. All 22
+  regression tests passed. Next: use the count command on an existing
+  authorized persistent database if one becomes available; otherwise keep
+  batches separate. For public lookup, pin the newer Paper 13 source
+  without transferring old audit metadata.

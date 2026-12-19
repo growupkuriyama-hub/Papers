@@ -331,6 +331,27 @@ def locate(db, source, key):
     return [json.loads(row[0]) for row in rows]
 
 
+def pdf_counts(db):
+    """Report current private PDF coverage, without source identifiers."""
+    if db.execute("SELECT visibility FROM policy").fetchone() != ("private",):
+        raise ValueError("PDF counts require a private database")
+    keys, hashes, records, pages, textless, outdated = 0, set(), 0, 0, 0, 0
+    for checksum, raw in db.execute("SELECT checksum, stats FROM source"):
+        stats = json.loads(raw)
+        if stats.get("private") is not True or "extractor" not in stats:
+            continue
+        keys += 1
+        hashes.add(checksum)
+        records += stats["records"]
+        pages += stats["pages"]
+        textless += len(stats["no_text_pages"])
+        outdated += stats["extractor"] != PDF_EXTRACTOR
+    return dict(indexed_pdf_source_keys=keys, distinct_pdf_hashes=len(hashes),
+                extra_alias_keys=keys-len(hashes), locator_rows=records,
+                page_observations=pages, textless_page_observations=textless,
+                source_keys_with_noncurrent_extractor=outdated)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--db", required=True)
@@ -363,9 +384,12 @@ def main():
     g = sub.add_parser("get")
     g.add_argument("id")
     sub.add_parser("stats")
+    sub.add_parser("pdf-counts", help="aggregate current private PDF coverage")
     a = p.parse_args()
     if a.op in ("pdf", "catalog") and not a.private:
         p.error("PDF ingestion requires --private and a separate local database")
+    if a.op == "pdf-counts" and not a.private:
+        p.error("pdf-counts requires --private")
     if a.op == "search" and a.formula and a.field:
         p.error("--formula cannot be combined with --field")
     db = connect(a.db, a.private)
@@ -386,6 +410,8 @@ def main():
                   for item in matches]
     elif a.op == "locate":
         result = locate(db, a.source, a.key)
+    elif a.op == "pdf-counts":
+        result = pdf_counts(db)
     elif a.op == "get":
         row = db.execute("SELECT payload FROM locator WHERE id=?", (a.id,)).fetchone()
         result = json.loads(row[0]) if row else None

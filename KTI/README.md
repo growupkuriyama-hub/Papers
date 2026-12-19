@@ -167,3 +167,15 @@ python3 KTI/benchmarks/editorial-retrieval.py
 
 This measures ranked lookup for eight fixed questions in the pinned
 editorial edition only; it is not a claim of general search accuracy.
+
+To count what is searchable in an authorized private SQLite database
+without printing source identifiers, run:
+
+```sh
+python3 KTI/kti.py --private --db /path/to/private/kti.sqlite pdf-counts
+```
+
+The report separates distinct PDF byte hashes from source keys. Page and
+locator counts are observations per key, so aliases can repeat those
+counts. This is an inventory of the supplied database, not a cumulative
+ingestion ledger or an estimate of catalog coverage.
