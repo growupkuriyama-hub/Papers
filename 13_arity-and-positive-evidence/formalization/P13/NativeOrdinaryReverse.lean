@@ -7,7 +7,7 @@ namespace P13.MCFG.TupleLearning.NativeLearner
 open P11.FixedTyping P13.TupleContext P13.MCFG.TupleLearning.Candidates
 
 variable {A S : Type*} [DecidableEq A] [Semigroup S] [DecidableEq S] {f : Nat}
-local instance : DecidableEq (Word A) :=
+local instance nativeOrdinaryReverseWordEq : DecidableEq (Word A) :=
   fun u v => decidable_of_iff (u.toList=v.toList) FreeMonoid.toList.injective.eq_iff
 
 private def matchesPrinted (s : PosWord A →ₙ* S) (K : Finset (Word A)) (R : Nat)
