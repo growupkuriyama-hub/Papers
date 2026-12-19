@@ -1,4 +1,6 @@
-# The Arity of Substitution and the Size of Positive Evidence
+# Typings, Holes and the Length of Positive Evidence
+
+(Title until 19 December 2026: *The Arity of Substitution and the Size of Positive Evidence*.)
 
 Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focused manuscript
 
@@ -8,7 +10,7 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focu
 
 [Proof simplifications and Lean comparison](research/proof-integration-dec14/README.md) · [査読負担削減・第四段階](research/stage4-2026-12-14/REPORT.ja.md) · [Previous manuscript and formalization](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
 
-[範囲の整理（2026-12-17）](research/SCOPE-TRIM-2026-12-17.ja.md) · [査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
+[範囲の整理（2026-12-17）](research/SCOPE-TRIM-2026-12-17.ja.md) · [タイトル・要旨・序論の改稿（2026-12-19）](research/INTRO-REVISION-2026-12-19.ja.md) · [査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
 
 ## What changes at the second hole
 
