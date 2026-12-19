@@ -1,9 +1,85 @@
 # KTI: Kuriyama Theorem Index
 
-Machine-oriented discovery of mathematical claims, with precise source
-locations and explicit verification states. No web interface. Read
-[AGENTS.md](AGENTS.md) for the shortest workflow and [PROGRESS.md](PROGRESS.md)
-for the distinction between candidates, checked statements and audited proofs.
+KTI is a theorem index for **formal language theory, grammatical inference,
+grammar learning and finite algebra**. It makes the definitions, theorems,
+lemmas and examples of the literature in these fields searchable together
+with their exact source location (TeX file and line, or PDF page and
+coordinates) and an explicit verification state, including whether a
+statement has been checked against its source and whether it is linked to
+an audited Lean 4 formalization.
+
+To our knowledge, no comparable claim-level, verification-aware index exists
+for these fields. The long-term aim is an open, shared infrastructure for the
+community. KTI is developed and maintained by Takayuki Kuriyama as an
+independent project.
+
+## Scope
+
+KTI targets a curated corpus of **172 cataloged works (1952–2026)** held in
+the companion literature repository Research-Library, together with the
+author's own manuscripts in this Papers repository. The cataloged literature
+is organized into the following thematic collections:
+
+| Collection | Works |
+| --- | ---: |
+| Foundations of grammatical inference: identification in the limit, query learning, characteristic sets, PAC and higher-arity learnability | 22 |
+| Substitutability and distributional learning of context-free grammars from positive data | 18 |
+| Multiple context-free grammars and mildly context-sensitive formalisms: foundations and learning | 36 |
+| Residual structure, canonical context-free grammars and strong learning | 7 |
+| Syntactic concept lattices and finite algebra | 9 |
+| Grammar semantics, categories and factorization | 4 |
+| Algebraic foundations of automata theory: finite semigroups and monoids, varieties | 12 |
+| Tree automata | 1 |
+| Control sets, pushdown automata and typing | 15 |
+| Philosophy of language, poverty of the stimulus and language acquisition | 20 |
+| Finite groups, zero-sum problems and factorization theory | 4 |
+| Tree grammar learning, reversibility and quantitative evidence | 11 |
+| Arity and positive evidence | 7 |
+| Grammar descriptional complexity, synchronizing codes and uniform membership | 6 |
+
+Counts are taken from the pinned Research-Library catalog (172 records).
+Coverage is being extended in bounded, audited batches; see
+[PROGRESS.md](PROGRESS.md) and [ROADMAP.md](ROADMAP.md).
+
+## Components
+
+- **Search index** (`kti.py`): SQLite FTS5 search over statements,
+  hypotheses, conclusions and curated formula spellings, with source and
+  edition filters.
+- **Source locators**: every record is pinned to a source edition and a
+  TeX path/line or PDF page/coordinates. A locator is never inferred from a
+  file name.
+- **Verification states**: extraction candidates, source-inspected
+  statements and audited proofs are kept distinct. Links to Lean 4
+  verification are recorded explicitly and never transferred between
+  editions.
+- **Reference links** (`links.py`) and **edition comparison**
+  (`editions.py`): explicit cross-references inside indexed statements, and
+  label-level comparison of two pinned editions.
+- **Lean integration**: audited Lean declarations are linked from records;
+  reusable verified mathematics lives in
+  [KuriyamaMathlib](../kuriyamaMathlib/README.md).
+
+## What is public
+
+Third-party literature is processed only from an authorized private copy.
+The public repository contains **no** third-party PDFs, extracted text,
+databases or private catalog data; for the literature corpus only aggregate
+counts and the tools are published. Public record files currently cover the
+author's own manuscripts (about 200 locators across six source tracks, with
+additional pinned editions of Paper 13, including 37 links to audited Lean
+verification).
+
+## Related projects
+
+- [KuriyamaMathlib](../kuriyamaMathlib/README.md): a standalone Lean 4 library
+  for formal languages and grammatical inference.
+- Research-Library (private): the primary-source literature repository.
+  PDFs are the source of truth; KTI identifies and locates claims in them.
+
+Read [AGENTS.md](AGENTS.md) for the shortest workflow and
+[PROGRESS.md](PROGRESS.md) for the distinction between candidates, checked
+statements and audited proofs.
 
 ## Public search
 
