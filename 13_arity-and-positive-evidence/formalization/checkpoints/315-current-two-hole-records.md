@@ -15,10 +15,10 @@ needed for the equality of lengths.
 
 For the proof count, `unmarked_subtree_bound` encodes each integer
 below the original subtree weight by (its preceding saving's record,
-its offset below the next (T) positions). Record equality gives
+its offset below the next `T` positions). Record equality gives
 equal material weights, and matching offsets give the same integer.
 The resulting injection is the finite counting argument for
-(n \\le T N_{\\mathrm{rec}}), with the code count for the actual fan-out.
+`n ≤ T · N_rec`, with the code count for the actual fan-out.
 `shortest_multi_completion_bound` composes the normal form, bounded
 height and marked-node count with that local bound, including
 adjacent observation slots. The Lean proof does not rely on a rank
