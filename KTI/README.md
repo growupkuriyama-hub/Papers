@@ -285,3 +285,14 @@ python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-dec19-audi
 python3 KTI/kti.py --db /tmp/kti.sqlite locate 4.3 --source paper-13-dec19-audited
 python3 KTI/paper13_dec19.py . > /tmp/paper13-dec19.jsonl
 ```
+
+The later `paper-13-formal-exposition` track pins the renumbered
+manuscript at `f5132d1`. For example, Evidence is **2.9** there, but
+**2.6** on the CP320 track. The later track intentionally carries no
+Lean verification metadata.
+
+```sh
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-formal-exposition.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite locate 2.9 --source paper-13-formal-exposition
+python3 KTI/paper13_exposition.py . > /tmp/paper13-exposition.jsonl
+```
