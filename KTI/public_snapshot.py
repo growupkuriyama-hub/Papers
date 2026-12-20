@@ -17,6 +17,7 @@ SOURCES = {
     "paper-12": "12_two-hole-distributional-learning/main.tex",
     "paper-13-bplus": "13_arity-and-positive-evidence/main.tex",
     "paper-13-stage9": "13_arity-and-positive-evidence/main.tex",
+    "paper-13-dec19-audited": "13_arity-and-positive-evidence/main.tex",
     "paper-13-dec17-revision": "13_arity-and-positive-evidence/main.tex",
 }
 

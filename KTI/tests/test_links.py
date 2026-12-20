@@ -49,8 +49,8 @@ class TestLinks(unittest.TestCase):
         rows = {r["id"]: r for r in links.read_records(sorted(root.glob("papers-*.jsonl")))}
         edges = [json.loads(line) for path in sorted(root.glob("tex-links*.jsonl"))
                  for line in path.read_text().splitlines()]
-        self.assertEqual(len(rows), 329)
-        self.assertEqual(len(edges), 222)
+        self.assertEqual(len(rows), 371)
+        self.assertEqual(len(edges), 246)
         self.assertEqual(len({(e["from"], e["to"]) for e in edges}), len(edges))
         for e in edges:
             self.assertEqual(e["relation"], "explicit_tex_reference")
