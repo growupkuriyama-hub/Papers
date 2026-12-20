@@ -272,3 +272,18 @@
   for byte, and ran 24 tests. Next: benchmark cross-edition retrieval with
   separately written judgments and a wrong-edition distractor; continue
   separately scoped private batches and label another scanned PDF sample.
+
+### Formal-exposition edition: renumbering safeguard
+
+- Indexed the separate manuscript at `f5132d1`: 46 locators, including
+  45 numbered items, and 27 explicit TeX edges. Reconstructed §2 numbers
+  from the shared section counter and checked all 15 against the pinned
+  revision note; later numbers match the CP320 track. The index is now
+  417 public locators and 273 explicit edges across eleven edition tracks.
+- Exact lookup tests distinguish CP320 2.6 (Evidence) from exposition 2.6
+  (non-adjacency), and CP320 2.10 (DFA corollary) from exposition 2.10
+  (two-typings example). Evidence is 2.9 and the DFA corollary is 2.15
+  in the exposition. No Lean status is transferred, and Lean was not run.
+- Regeneration and 26 tests passed. Next: independently written
+  assumption/conclusion retrieval judgments with these edition collisions
+  as distractors. Private batch counters are unchanged in this step.
