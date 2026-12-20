@@ -8,6 +8,8 @@ numbered definitions, three numbered examples, two unnumbered
 definitions. Build, regression and axiom-audit results are in
 [the final checkpoint](checkpoints/320-dec19-final-verification.md).
 
+**Notation of 20 December 2026.** The manuscript now writes the rule thickness as \(\tau_{\mathrm{rule}}\) (formerly \(T\)) and the CFG variant as \(\tau_{\mathrm{rule},G}\) (formerly \(T_G\)); \(\tau\) is unchanged. Only the symbol changed; Lean names and statements are unaffected.
+
 **Renumbering of 20 December 2026.** The formal-exposition revision
 ([research/FORMAL-EXPOSITION-2026-12-20.ja.md](../research/FORMAL-EXPOSITION-2026-12-20.ja.md))
 renumbered Section 2 only: 2.1→2.2, 2.2→2.3, 2.3→2.4, 2.4→2.5, 2.5→2.6,
