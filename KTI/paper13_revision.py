@@ -15,7 +15,8 @@ NUMBER_SOURCE = ("13_arity-and-positive-evidence/formalization/"
 NUMBER_ROW = re.compile(r"^\| (\d+\.\d+) \| (?:`([^`]+)`|([^|]+))")
 
 
-def bind_numbers(rows, table):
+def bind_numbers(rows, table, *, source=SOURCE, edition=EDITION,
+                 numbering_path=NUMBER_SOURCE, numbering_edition=None):
     by_key = {}
     numbers = set()
     for line, text in enumerate(table.splitlines(), 1):
@@ -36,7 +37,7 @@ def bind_numbers(rows, table):
     result = []
     unnumbered = set()
     for row in rows:
-        if row["source"] != SOURCE or row["edition"] != EDITION or "lean" in row:
+        if row["source"] != source or row["edition"] != edition or "lean" in row:
             raise ValueError("wrong edition or unexpected Lean metadata")
         loc = row["locator"]
         key = (("label", loc["label"]) if "label" in loc
@@ -52,8 +53,8 @@ def bind_numbers(rows, table):
         except KeyError as exc:
             raise ValueError(f"no unambiguous printed number for {key}") from exc
         result.append(dict(row, locator=dict(loc, printed_label=number),
-                           numbering_provenance=dict(path=NUMBER_SOURCE, line=line,
-                                                     edition=EDITION)))
+                           numbering_provenance=dict(path=numbering_path, line=line,
+                                                     edition=numbering_edition or edition)))
     if by_key or len(result) != 42 or len(unnumbered) != 2:
         raise ValueError("unexpected editorial roster")
     return result

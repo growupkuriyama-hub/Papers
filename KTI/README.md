@@ -236,7 +236,7 @@ The `paper-13-dec17-revision` source pins the December 17 editorial
 revision as present on main at `da62802`. It has 40 numbered entries and
 two unnumbered definitions. Printed numbers are tied to the numbering
 table at that revision. They do not confer Lean verification: the 37
-Lean audit pointers stay on `paper-13-stage9`.
+Lean audit pointers for the older edition stay on `paper-13-stage9`.
 
 ```sh
 python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-dec17-revision.jsonl
@@ -271,3 +271,17 @@ The report separates distinct PDF byte hashes from source keys. Page and
 locator counts are observations per key, so aliases can repeat those
 counts. This is an inventory of the supplied database, not a cumulative
 ingestion ledger or an estimate of catalog coverage.
+
+## Find a result on the December 19 audited edition
+
+`paper-13-dec19-audited` pins the CP320 manuscript, not the moving
+`main` branch. Its 34 mathematical statements point to the separately
+pinned audit and numbered crosswalk. Definitions and examples are
+locators without these mathematical-statement audit tags. Older tracks
+are unchanged, and later manuscript revisions do not inherit these tags.
+
+```sh
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-dec19-audited.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite locate 4.3 --source paper-13-dec19-audited
+python3 KTI/paper13_dec19.py . > /tmp/paper13-dec19.jsonl
+```

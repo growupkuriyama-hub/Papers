@@ -252,3 +252,23 @@
   authorized persistent database if one becomes available; otherwise keep
   batches separate. For public lookup, pin the newer Paper 13 source
   without transferring old audit metadata.
+
+## 2026-12-20: bounded private intake and audited Paper 13 edition
+
+- From the unchanged private catalog, checked three connector PDFs against
+  their declared SHA-256 values and indexed them locally. The reopened
+  database contains three distinct hashes, 48 page observations (none
+  textless), and 78 numbered candidates; replay kept the totals unchanged.
+  These are batch counts only, not a cumulative inventory or a statement
+  audit. No private files, extracted text, or identifiers are committed.
+- Added a separate CP320 track: 42 source locators, 34 pointers to the
+  pinned formal audit, and 24 edition-scoped explicit TeX reference edges.
+  Confirmed active TeX is identical at the manuscript and audit pins.
+  The earlier snapshots and their independent audit status are unchanged.
+  Public inventory: 371 locators across ten tracks and 246 explicit edges.
+  The pointers lead to audited coverage, not necessarily a single Lean
+  declaration, and attach only to this exact edition.
+- Verified edition-scoped exact lookup, regenerated both artifacts byte
+  for byte, and ran 24 tests. Next: benchmark cross-edition retrieval with
+  separately written judgments and a wrong-edition distractor; continue
+  separately scoped private batches and label another scanned PDF sample.
