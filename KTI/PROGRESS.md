@@ -287,3 +287,19 @@
 - Regeneration and 26 tests passed. Next: independently written
   assumption/conclusion retrieval judgments with these edition collisions
   as distractors. Private batch counters are unchanged in this step.
+
+## 2026-12-21: bounded private intake and replay
+
+- Attempted five connector entries in a new bounded catalog range.
+  Three PDFs passed SHA-256 checks against the pinned catalog. Two
+  returned Not Found through this connector; their availability through
+  other authorized sources remains unknown.
+- Reopened the private SQLite index and replayed all three source keys.
+  Before and after: three distinct in-batch byte hashes, 49 page
+  observations with extractable text, and 79 candidate locators.
+  The observations are not a cumulative distinct-source count, a recall
+  estimate, or a mathematical audit. No restricted bytes, catalog
+  entries, extracted text, or identifiers are included here.
+- All 26 KTI regression tests passed. Public locator, edge, and edition
+  counts are unchanged. Next: check a disjoint bounded range and
+  independently label a new public scanned sample before testing OCR.
