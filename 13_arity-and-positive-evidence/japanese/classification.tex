@@ -329,7 +329,7 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 そうでなければ、\(x,y\) はともに \(\mathrm a^i\mathrm c\mathrm b^j\) の形で、差 \(i-j=|v|-|u|\) が一致する。
 この形の語の文脈は \(p,q\ge0\) かつ \(q-p=i-j\) を満たす対 \((\mathrm a^p,\mathrm b^q)\) に尽きるので、両者の分布は等しい。
 
-読んだ語の集合 \(K\) に Clark と Eyraud~\cite{CE} の文法構成を適用する学習者を \(\mathcal A\) とする。
+有限集合 \(K\) から Clark と Eyraud~\cite{CE} が構成する文法を \(\widehat G_K\) と書く。
 空でない \(K\subseteq L\) について、標本中の空でない因子 \(x\) の、「\(K\) で文脈を共有する」という関係が生成する同値関係による類を \([x]\) と書く。
 各類を非終端記号とし、標本の全語が文脈 \((\eps,\eps)\) を共有するので、その共通の類を開始記号とする。
 標本に現れる各文字 \(d\) に対し \([d]\to d\) を、各因子の分解 \(xy\)（\(x,y\ne\eps\)）に対し \([xy]\to[x][y]\) を規則とする。
@@ -339,19 +339,23 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 
 一方、\(K\) が \(\mathrm c\) と \(\mathrm{acb}\) を含む限り、開始記号 \(C=[\mathrm c]=[\mathrm{acb}]\) について
 \(C\to\mathrm c\) および \(C\Rightarrow[\mathrm a][\mathrm{cb}]\Rightarrow[\mathrm a]C[\mathrm b]\Rightarrow^*\mathrm aC\mathrm b\) が成り立つ。
-従って \(\sigma=(\mathrm c,\mathrm{acb})\) を \(L\) の語でどう延長しても \(L\) の全語が導かれる。
-以上より文法自体は変わりうるが、\(\sigma\) は意味的固定列である。
+従って \(\{\mathrm c,\mathrm{acb}\}\subseteq K\subseteq L\) なら \(L(\widehat G_K)=L\) である。
+
+語を読むたびに \(\widehat G_K\) を計算し直す学習者は、定義~\ref{def:evidence}(c) の意味では \(L\) を同定しない。\(n\) が異なれば因子 \(\mathrm a^n\) の \(L\) での分布は異なり、別々の類に入るので、長い語を読むたびに非終端記号が増え、文法は止まらないからである~\cite{KuriyamaTCS1}。
+そこで~\cite{CE,KuriyamaTCS1} と同じく、保守的な学習者を \(\mathcal A\) とする。\(\mathcal A\) は空言語の文法から始め、読んだ語が現在の文法で生成されないときに限り、それまでに読んだ語の集合 \(K\) について文法を \(\widehat G_K\) に取り替える。
+\(\sigma=(\mathrm c,\mathrm{acb})\) の後の文法は \(\widehat G_{\{\mathrm c,\mathrm{acb}\}}\) で、\(L\) を生成する。以後 \(L\) の語で取り替えは起きず、文法そのものが変わらないので、\(\sigma\) は意味的固定列である。
+どのテキストでも、文法が \(L\) を生成しない間は、それが生成しない \(L\) の語がいずれ現れて取り替えが起き、\(\mathrm c\) と \(\mathrm{acb}\) が現れた後の取り替えで \(L\) の文法になって、以後変わらない。従って \(\mathcal A\) は \(L\) を同定する。
 
 \(K=\{w\}\) なら、\(uxv=w=uyv\) から消去律により \(x=y\) となる。
 各類は単集合なので、因子の長さに関する帰納法により \([x]\) から導かれる終端語は \(x\) だけである。
-従って一語を何度繰り返しても固定列にはならない。空列も \((\mathrm c)\) に延長できるので固定列ではない。
+従って相異なる語が一つ \(w\) だけの列の後の文法は \(w\) しか生成せず、空列の後の文法は空言語しか生成しないので、どちらも固定列ではない。
 固定列には相異なる二語が必要であり、\(L\) で短い順に二語をとると \(\mathrm c,\mathrm{acb}\) なので、最小費用は \(\|\sigma\|=2+4=6\) である。
 
 \paragraph{順序への依存}
-読んだ語の集合だけで出力が決まる学習者について、\(K\) の語を任意に並べた列に対する出力を \(\widehat G_K\) とする。
+読んだ語の集合だけで出力が決まる学習者について、\(K\) の語を任意に並べた列に対する出力を \(\widehat H_K\) とする。
 語の集合が \(\mathcal F\subseteq L\) である列を \(L\) の語で延長して得られる語の集合は、\(\mathcal F\subseteq K\subseteq L\) を満たす有限集合 \(K\) のすべてである。実際、\(K\setminus\mathcal F\) の語を順に付け加えればよい。
-従ってその列が意味的固定列であることと、\(\mathcal F\) が作用素 \(K\mapsto\widehat G_K\) の特性標本であることは同値である。
-特に上の文法構成では \(\{\mathrm c,\mathrm{acb}\}\) が特性標本となる。
+従ってその列が意味的固定列であることと、\(\mathcal F\) が作用素 \(K\mapsto\widehat H_K\) の特性標本であることは同値である。
+語を読むたびに \(\widehat G_K\) を計算し直す学習者では、この作用素は \(K\mapsto\widehat G_K\) であり、\(\{\mathrm c,\mathrm{acb}\}\) はその特性標本である。
 
 次に、入力が空でなければ先頭の一語を捨て、残りに \(\mathcal A\) を適用する学習者を考える。
 \((\mathrm{acb},\mathrm c,\mathrm{acb})\) は残りが \(\sigma\) なので固定列である。
