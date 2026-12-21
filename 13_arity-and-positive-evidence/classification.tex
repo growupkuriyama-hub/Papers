@@ -553,61 +553,62 @@ This part uses only~\ref{g:linear}.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) Intervals: at the root \(w\) is one interval. Reading each
-component \(\rho_m\) of a parent rule on the parent's corresponding
-interval, \ref{g:linear} gives each component of each child its own
-subinterval, and \ref{g:order} keeps the components of each child in
-order. Gaps: two consecutive components of a node lie in one interval
-at the root, so some ancestor rule first places them inside one
-component \(\rho_m\), within distinct components \(x_{C,c},x_{C,c'}\)
-(\(c<c'\)) of a child \(C\). Between these there is a letter or a
-variable, by \ref{g:nonadj} if \(c'=c+1\) and by \(x_{C,c+1}\)
-otherwise, and it spells a nonempty word.
+(a) Induct on the depth of the node. The assertion is immediate at the root. By
+\ref{g:linear} and~\ref{g:order}, the components of each child occupy
+disjoint subintervals of the parent's intervals in component order.
+Two consecutive components of the child in distinct parent components
+are separated by a nonempty word by the induction hypothesis. If they
+lie in the same parent component, \ref{g:nonadj} puts a letter or a
+variable between them, which yields a nonempty word.
 
-(b) \emph{Additivity.} For a rule \(\pi\colon A\to\rho(B_1,\ldots,B_k)\)
-and \(\uu u_i\in L_G(B_i)\), \ref{g:linear} gives
-\(|\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_i|\uu u_i|\). Hence (i) a tree
-whose root uses \(\pi\) has yield length at least \(\mu(\pi)\), with
-equality for shortest children, so \(\delta(\pi)\ge0\); and (ii) the
-yield length of a tree is the sum of \(a_{\pi(v)}\) over its nodes \(v\),
-where \(\pi(v)\) is the rule labelling \(v\),
-so no subtree is longer than the whole tree.
-
-\emph{Lower bounds.} Let \(w\in W_\pi\), and let \(v\) be a node labelled
-\(\pi\) in a successful tree for \(w\). By (ii) and (i),
-\(|w|\ge\mu(\pi)\). Minimizing over \(W_\pi\) gives
-\(a_\pi\le\mu(\pi)\le\taurule\). Every \(A\in V\) heads a rule \(\pi\), so
-\(\mu(A)\le\mu(\pi)\le\taurule\), and hence \(\tau\le\taurule\).
-
-\emph{Upper bound.} Fix \(\pi\) and a successful tree with a node \(v\)
-labelled \(\pi\) (trimness). First, while two nodes on the path from the
-root to \(v\) have the same head, replace the subtree at the upper one by
-the subtree at the lower one; \(v\) survives. Second, replace the subtree
-at each child of a path node that is not on the path, and at each child
-of \(v\), by a tree of the same nonterminal \(B\) with yield length
-\(\mu(B)\). The result is a
-successful tree using \(\pi\), whose path rules \(\pi_0,\ldots,\pi_m=\pi\)
-have distinct heads and so are distinct rules. By (ii) its length is
+(b) For a rule \(\pi\colon A\to\rho(B_1,\ldots,B_k)\),
+\ref{g:linear} gives
 \[
- \sum_{j=0}^m\Bigl(a_{\pi_j}+\sum_{B\ \text{a child of}\ \pi_j\ \text{off the path}}\mu(B)\Bigr)\le\sum_{j=0}^m\mu(\pi_j).
+ |\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_{i=1}^k|\uu u_i|.
 \]
-A rule \(\rho\) of rank \(k\) has
-\(\mu(\rho)\le a_\rho+k\tau\le(1+k+a_\rho)(1+\tau)\), and \(|G|\) counts at
-least \(1+k+a_\rho\) for each rule. Since the \(\pi_j\) are distinct,
-\(\taurule\le|G|(1+\tau)\). Only \ref{g:linear} was used.
+Thus \(\mu(\pi)\) is the least yield length of a tree rooted at
+\(\pi\), and no subtree has greater total yield length than the
+whole tree. Hence
+\[
+ \max\{a_\pi,\mu(A)\}
+ \le\mu(\pi)
+ \le\min_{w\in W_\pi}|w|
+ \le\taurule.
+\]
+This proves the bounds for each rule, including the nonnegativity of
+the excess. Since every nonterminal heads a rule by trimness, it also
+gives \(\tau\le\taurule\).
 
-(c) Put \(E_{S_0}=\hole\). For \(A\ne S_0\) choose a rule \(\pi\) with
-head \(A\) (trimness) and \(w\in W_\pi\) of least length, so
-\(|w|\le\taurule\). Let \(t\) be a successful tree for \(w\) with a node
-\(v\) labelled \(\pi\), and let \(\uu u\) be the yield of \(v\). With every
-subtree off the path from the root to \(v\) fixed, the rules on that
-path map the yield of \(v\) to the yield of \(t\) by filling the holes of
-a fixed \(d_A\)-context \(E_A\) in order, by \ref{g:linear}
-and~\ref{g:order}. By (a), \(E_A\) has nonempty inner gaps and
-\(w=E_A[\uu u]\), so \(|E_A|_0=|w|-|\uu u|\le\taurule\). For
-\(\uu u'\in L_G(A)\), replacing the subtree of \(t\) at \(v\) by a
-derivation tree of \(A\) with yield \(\uu u'\) gives a successful tree
-with yield \(E_A[\uu u']\). Hence \(E_A[\uu u']\in L(G)\).
+Among successful trees with a marked occurrence of \(\pi\), choose
+one minimizing the depth of that occurrence. The nodes on the path
+from the root to the marked node have distinct heads, since otherwise
+replacing the upper subtree by the lower one preserves the marked
+occurrence and shortens the path. Replace the subtrees rooted at
+children of path nodes outside the path (including all children of the
+marked node) by trees of the corresponding nonterminals with least
+total yield length.
+By additivity the resulting sentence has length at most the sum of
+the least lengths of the path rules, which are distinct. Hence
+\[
+ \min_{w\in W_\pi}|w|
+ \le\sum_{\sigma\in P}\mu(\sigma)
+ \le |G|(1+\tau),
+\]
+where the last inequality uses the bound \(\tau\) on each child's least
+yield length and the definition of grammar size. Maximizing
+over the rules gives the upper bound.
+
+(c) Put \(E_{S_0}=\hole\). For any other nonterminal \(A\), choose a
+rule \(\pi\) with head \(A\) and a shortest word \(w\in W_\pi\).
+In a successful tree for \(w\), replace the component intervals of
+an occurrence of \(\pi\), given by (a), by holes to obtain \(E_A\).
+By \ref{g:linear} and~\ref{g:order}, replacing the subtree at this
+occurrence by any derivation tree of \(A\) fills exactly these holes
+with its yield components in order. Hence
+\[
+ |E_A|_0\le |w|\le\taurule,\qquad
+ E_A[\uu u]\in L(G)\quad(\uu u\in L_G(A)).
+\]
 \end{proof}
 
 \paragraph{Measures.}
