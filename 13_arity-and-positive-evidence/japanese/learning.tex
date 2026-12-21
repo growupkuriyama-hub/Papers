@@ -10,11 +10,11 @@
 作用素 & 対象 & 特性標本 & 更新時間\\
 \midrule
 \(\B^{\le c}_{f,s}\)（\S\ref{sec:tuples}） & ランク \(c\) 以下 & \(O(|G|)\) 語、多項式費用 & 多項式\\
-\(\mathsf{Rec}_s\)（\S\ref{sec:wordops}） & \(\holes=1\)、任意ランクの CFG & \(O(|G|)\) 語、多項式費用 & 多項式\\
-拡大データ上の \(\B_{f,s}\)（\S\ref{sec:reduced}） & \(\holes\ge2\)、任意ランク & 多項式費用、\(B_s\) 内 & 計算可能\\
+\(\Rec{s}\)（\S\ref{sec:wordops}） & \(\holes=1\)、任意ランクの CFG & \(O(|G|)\) 語、多項式費用 & 多項式\\
+拡大データ上の \(\B_{f,s}\)（\S\ref{sec:reduced}） & \(\holes\ge2\)、任意ランク & 多項式費用、\(\Bnd{s}\) 内 & 計算可能\\
 \bottomrule
 \end{tabular}
-\caption{定理~\ref{th:main} の多項式側の作用素。費用は \(|G|\) と \(\taurule\)（CFG では \(\tau_{\mathrm{rule},G}\)）の多項式である。}\label{tab:operators}
+\caption{定理~\ref{th:main} の多項式側の作用素。費用は \(|G|\) と \(\taurule\)（CFG では \(\tauruleG\)）の多項式である。}\label{tab:operators}
 \end{table}
 
 \subsection{ソート付き署名での規則検査}
@@ -91,9 +91,9 @@
 定義~\ref{def:ruletest} の検査に合格する規則はリンク (L) と分解 (D) の合成であり、開始は規則 (S) である。
 (D) の各子は \(\uu z\) の文字を一つ以上消費するので、上限がなくても観測される各組の分解は有限個である。ランク零の (D) と (S) で各データが導出される。
 
-定理~\ref{th:main} の上界では \(L\in\mathcal S_{\holes}(s)\)、\(t=s\) で全検査を取り、\(\holes\ge2\) または \(\mathrm F_s\) を仮定する。
+定理~\ref{th:main} の上界では \(L\in\Promise{\holes}{s}\)、\(t=s\) で全検査を取り、\(\holes\ge2\) または \(\Fcomm{s}\) を仮定する。
 \begin{corollary}[内部の類と根の型]\label{cor:internal}
-\(G\) のランクによらず、実現された各 \(X=(A,\uu m)\) の産出が属する共通の \(\equiv_{L,s}\) 類は、
+\(G\) のランクによらず、実現された各 \(X=(A,\uu m)\) の産出が属する共通の \(\disteq{L}{s}\) 類は、
 固定多項式 \(p_{s,f,\holes}\) により長さ \(p_{s,f,\holes}(|G|,\taurule)\) 以下の代表をもつ。実現された各文の型の最短正例長も含む。
 \end{corollary}
 \begin{proof}
@@ -101,7 +101,7 @@
 定理~\ref{th:completion} を使う。得られたタプルは \(X\) の全産出と \(E_A\) を共有し、型も正しい。\(S_0\) では文脈は恒等である。
 \end{proof}
 \begin{proposition}[通常の作用素]\label{prop:ordinary}
-\(\holes\ge2\) または \(\mathrm F_s\) を仮定し、上限 \(c\ge1\) を固定する。有限な \(K\subseteq L'\in\mathcal S_{\holes}(s)\) に対し、\(\B^{\le c}_{f,s}\) の仮説 \({\widehat G}_K\) は \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
+\(\holes\ge2\) または \(\Fcomm{s}\) を仮定し、上限 \(c\ge1\) を固定する。有限な \(K\subseteq L'\in\Promise{\holes}{s}\) に対し、\(\B^{\le c}_{f,s}\) の仮説 \({\widehat G}_K\) は \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
 ランク \(c\) 以下の表示をもつ各対象は、\(O(|G|)\) 語からなり費用が \(|G|,\taurule\) の多項式の特性標本をもつ。
 \(f,c\) を固定すれば、仮説とその所属判定はデータの大きさ（所属判定では照会語も含む）の多項式時間で済む。
 \end{proposition}
@@ -109,7 +109,7 @@
 定数規則から \(K\subseteq L({\widehat G}_K)\)、命題~\ref{prop:sorted} から \(L({\widehat G}_K)\subseteq L'\) が従う。
 
 \paragraph{例の個数}
-\(E_X=E_A\) とし、今得た名前を使う。各規則の書く文字数は高々 \(\taurule\)、\(|E_A|_0\le \taurule\) なので \(a_0=b_0=\taurule\) とできる。
+\(E_X=E_A\) とし、今得た名前を使う。各規則の書く文字数は高々 \(\taurule\)、\(\ctxlen{E_A}\le \taurule\) なので \(a_0=b_0=\taurule\) とできる。
 固定ランク \(r_G\le c\) では各非終端記号の型付けは高々 \(|\M|^f\) 通り、各規則では入力型が出力型を決めるので高々 \(|\M|^{fc}\) 通りである。
 従って \(N_\mathrm{ann}=O(|G|)\)。命題~\ref{prop:sorted} により、必要なら \(\eps\) 一例を加えても個数は線形、総費用は多項式である。
 
@@ -130,50 +130,50 @@
 \subsection{語の作用素と CFG の厚み}\label{sec:wordops}
 
 正の二分形 CFG には文字、恒等演算、連接を使う。
-空語の扱いを除けば、リンクによる実装は~\cite[第4.1節]{KuriyamaTCS1} の \(\mathsf{Rec}_s\) と一致する。
+空語の扱いを除けば、リンクによる実装は~\cite[第4.1節]{KuriyamaTCS1} の \(\Rec{s}\) と一致する。
 正の因子に名前を付け、正の二分割、字彙規則、共有文脈のリンク、各データへの開始規則をすべて使う。
 恒等分解は零ステップでよい。正の各データは文字まで分解して導出できる。先の時間評価は \(f=1,c=2\) で適用できる。
 
-任意の CFG について、第~\ref{sec:model}節のサイズを \(|G|\)、生成可能な非終端記号の通常の最短産出長の上界を \(\tau_G\) とし、零も許す。
-各規則について、その規則を使って導出される文の最短長を取り、その最大値を \(\tau_{\mathrm{rule},G}\) とする。ただし下限を一とする。刈り込みで各証人が保たれるので、成功木に現れる規則だけを数える。
+任意の CFG について、第~\ref{sec:model}節のサイズを \(|G|\)、生成可能な非終端記号の通常の最短産出長の上界を \(\tauNT_G\) とし、零も許す。
+各規則について、その規則を使って導出される文の最短長を取り、その最大値を \(\tauruleG\) とする。ただし下限を一とする。刈り込みで各証人が保たれるので、成功木に現れる規則だけを数える。
 第~\ref{sec:model}節と同じく正の語を含まない言語は先に別扱いとする。
 
 \begin{lemma}[短い正の産出をもつ二分形]\label{lem:binary}
-各 CFG \(G\) には、非終端記号が \(O(|G|)\) 個で空の右辺をもたず、正の文が同じ二分形の CFG があり、そのすべての記号は正の文に出現し、長さ \(\tau_{\mathrm{rule},G}\) 以下の正の産出をもつ。
+各 CFG \(G\) には、非終端記号が \(O(|G|)\) 個で空の右辺をもたず、正の文が同じ二分形の CFG があり、そのすべての記号は正の文に出現し、長さ \(\tauruleG\) 以下の正の産出をもつ。
 \end{lemma}
 \begin{proof}
 不要部分を除き、文字を独立させ、元の右辺の区間に新しい記号を与えて二分化する。
-新しい規則は、対応する元の規則を使う導出を展開すると使われるから、新しい文法での同じ量も \(\tau_{\mathrm{rule},G}\) 以下である。
+新しい規則は、対応する元の規則を使う導出を展開すると使われるから、新しい文法での同じ量も \(\tauruleG\) 以下である。
 
-正の産出をもつ各記号は長さ \(\tau_{\mathrm{rule},G}\) 以下の正の産出をもつ。
-実際、補題~\ref{lem:geometry}(b) の評価 \(\mu(\pi)\le \tau_{\mathrm{rule},G}\) は、最短長に零を許しても同じ加法性から成り立つ。
-正の導出で文字へ至る道をたどり、\(\mu(\pi)>0\) となる最初の規則を \(\pi\) とする。
+正の産出をもつ各記号は長さ \(\tauruleG\) 以下の正の産出をもつ。
+実際、補題~\ref{lem:geometry}(b) の評価 \(\minlen(\pi)\le \tauruleG\) は、最短長に零を許しても同じ加法性から成り立つ。
+正の導出で文字へ至る道をたどり、\(\minlen(\pi)>0\) となる最初の規則を \(\pi\) とする。
 それより前の規則は文字をもたず、子はすべて空にできる。\(\pi\) より上では道の外に空語を導出し、\(\pi\) の子にはすべて最短産出を入れる。
-こうして長さ \(\mu(\pi)\) の正の産出を得る。
+こうして長さ \(\minlen(\pi)\) の正の産出を得る。
 
 次に空にできる子をすべての方法で省略し、空でない右辺だけを残して不要部分を除く。
 空部分木を消すか戻すことで正の産出が保存される。省略前の簡約済み文法で正の産出をもつ到達可能な生成記号は、その産出を使えば文全体が正となるため、なお正の文に出現する。
 空語の型が必要なら代表は \(\eps\) だけである。二分形の各規則は高々四通りにしかならず、サイズは線形のままである。
 \end{proof}
 
-補題~\ref{lem:binary} により非終端記号数は \(N_{\mathrm{nt}}=O(|G|)\)、\(\tau\le \tau_{\mathrm{rule},G}\) である。\(\mathrm F_s\) のもとでこの二分形の文法に系~\ref{cor:internal} を使うと、長さが \(|G|\) と \(\tau_{\mathrm{rule},G}\) の多項式の名前を得る。
-同値性によりこの代表は到達文脈を充足する。文脈の長さは \(O(|G|\tau_{\mathrm{rule},G})\) である。
+補題~\ref{lem:binary} により非終端記号数は \(\Nnt=O(|G|)\)、\(\tauNT\le \tauruleG\) である。\(\Fcomm{s}\) のもとでこの二分形の文法に系~\ref{cor:internal} を使うと、長さが \(|G|\) と \(\tauruleG\) の多項式の名前を得る。
+同値性によりこの代表は到達文脈を充足する。文脈の長さは \(O(|G|\tauruleG)\) である。
 証人は \(O_s(|G|)\) 個なので、命題~\ref{prop:sorted} から費用は多項式である。
 任意の型付けでも実際の型付き最短産出を節点数でも最小にすると、型付き記号の反復を縮約できるので二分木の高さは \(O_s(|G|)\) である。
-同じ式から \(2^{O_s(|G|)}\mathrm{poly}(|G|,\tau_{\mathrm{rule},G})\) を得る。指数の規模は第~\ref{sec:lower}節で実現する。従って \(\holes=1\) では二項作用素がすべての入力ランクを扱える。特性標本の費用が文法サイズに対して指数的でも、実行時間はデータの費用に関して多項式である。
+同じ式から \(2^{O_s(|G|)}\mathrm{poly}(|G|,\tauruleG)\) を得る。指数の規模は第~\ref{sec:lower}節で実現する。従って \(\holes=1\) では二項作用素がすべての入力ランクを扱える。特性標本の費用が文法サイズに対して指数的でも、実行時間はデータの費用に関して多項式である。
 
 \subsection{二穴でのデータの拡大}\label{sec:reduced}
 
 二穴では通常の作用素を変える必要はない。同じ簡約をもつ語をすべてデータに加えれば足りる。
 
 \begin{lemma}[拡大したデータ]\label{lem:enlarge}
-\(\psi:\Sigma^*\to\Sigma^*\) は計算可能で長さを保ち、すべての \(L'\in\mathcal S_{\holes}(s)\) について \(w\in L'\Leftrightarrow\psi(w)\in L'\) を満たすとする。
-\(\mathcal Z\subseteq\Sigma^*\) を決定可能とし、有限な \(K\) に対し \(K_{\mathcal Z}=K\cup\{w\in\mathcal Z:\psi(w)\in K\}\) とおく。各有限集合 \(K\) を計算可能に文法 \({\widehat G}_K\) へ写し、\(K\subseteq L'\in\mathcal S_{\holes}(s)\) なら \(K\subseteq L({\widehat G}_K)\subseteq L'\) となる作用素を考える。
-このとき \(K\mapsto{\widehat G}_{K_{\mathcal Z}}\) も同じ性質をもつ。\(\mathcal F\subseteq\mathcal Z\) が元の作用素について \(L\in\mathcal S_{\holes}(s)\) の特性標本なら、\(\psi(\mathcal F)\) は新しい作用素について \(L\) の特性標本であり、\(\|\psi(\mathcal F)\|\le\|\mathcal F\|\) である。
+\(\psi:\Sigma^*\to\Sigma^*\) は計算可能で長さを保ち、すべての \(L'\in\Promise{\holes}{s}\) について \(w\in L'\Leftrightarrow\psi(w)\in L'\) を満たすとする。
+\(\mathcal Z\subseteq\Sigma^*\) を決定可能とし、有限な \(K\) に対し \(K_{\mathcal Z}=K\cup\{w\in\mathcal Z:\psi(w)\in K\}\) とおく。各有限集合 \(K\) を計算可能に文法 \({\widehat G}_K\) へ写し、\(K\subseteq L'\in\Promise{\holes}{s}\) なら \(K\subseteq L({\widehat G}_K)\subseteq L'\) となる作用素を考える。
+このとき \(K\mapsto{\widehat G}_{K_{\mathcal Z}}\) も同じ性質をもつ。\(\mathcal F\subseteq\mathcal Z\) が元の作用素について \(L\in\Promise{\holes}{s}\) の特性標本なら、\(\psi(\mathcal F)\) は新しい作用素について \(L\) の特性標本であり、\(\|\psi(\mathcal F)\|\le\|\mathcal F\|\) である。
 \end{lemma}
 \begin{proof}
 \(\psi\) は長さを保つので \(K_{\mathcal Z}\) は有限で計算可能である。
-\(K\subseteq L'\in\mathcal S_{\holes}(s)\) なら、\(K_{\mathcal Z}\) に加えた各 \(w\) は \(\psi(w)\in L'\) を満たし、従って \(w\in L'\) である。
+\(K\subseteq L'\in\Promise{\holes}{s}\) なら、\(K_{\mathcal Z}\) に加えた各 \(w\) は \(\psi(w)\in L'\) を満たし、従って \(w\in L'\) である。
 よって \(K\subseteq K_{\mathcal Z}\subseteq L({\widehat G}_{K_{\mathcal Z}})\subseteq L'\)。
 \(\psi(\mathcal F)\subseteq K\subseteq L\) なら \(\mathcal F\subseteq K_{\mathcal Z}\subseteq L\) なので \(L({\widehat G}_{K_{\mathcal Z}})=L\)。
 最後に \(\psi\) は長さを増やさずに \(\mathcal F\) を \(\psi(\mathcal F)\) の上へ写す。
@@ -182,17 +182,17 @@
 
 \begin{proposition}[簡約した特性標本]\label{prop:reduced}
 \(\holes\ge2\) とし、\(\psi=\nf_s\)、\(\mathcal Z=\Sigma^*\) とする。
-作用素 \(K\mapsto\B_{f,s}(K_{\mathcal Z})\) は計算可能で、有限な \(K\subseteq L'\in\mathcal S_{\holes}(s)\) について \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
-サイズ \(|G|\)、厚み \(\taurule\) の表示をもつ対象は、ランクによらず、\((L\cap B_s)\cup\{\eps\}\) の中に \(|G|,\taurule\) について多項式の費用の特性標本をもつ。
+作用素 \(K\mapsto\B_{f,s}(K_{\mathcal Z})\) は計算可能で、有限な \(K\subseteq L'\in\Promise{\holes}{s}\) について \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
+サイズ \(|G|\)、厚み \(\taurule\) の表示をもつ対象は、ランクによらず、\((L\cap \Bnd{s})\cup\{\eps\}\) の中に \(|G|,\taurule\) について多項式の費用の特性標本をもつ。
 \end{proposition}
 \begin{proof}
-定理~\ref{th:test} より \(\nf_s\) は計算可能で長さを保ち、\(\mathcal S_{\holes}(s)\subseteq\Sub_2(s)\) のすべての言語への所属を保つ。
+定理~\ref{th:test} より \(\nf_s\) は計算可能で長さを保ち、\(\Promise{\holes}{s}\subseteq\Sub_2(s)\) のすべての言語への所属を保つ。
 作用素 \(\B_{f,s}\) は有限データ上で計算可能であり、その健全性は命題~\ref{prop:sorted} による。補題~\ref{lem:enlarge} が両性質を移す。
 
 \(\B_{f,s}\) についての例~\eqref{eq:samples} を、\(E_X=E_A\) と系~\ref{cor:internal} の名前で作り、\(\eps\in L\) なら \(\eps\) を加えたものを \(\mathcal F_0\) とする。
 命題~\ref{prop:ordinary} と同様に \(a_0=b_0=\taurule\) とすれば、各例の長さは \(n=2\taurule+\max(1,r_G)\,p_{s,f,\holes}(|G|,\taurule)\) 以下であり、\(r_G\le|G|\) より多項式である。\(\B_{f,s}\) はすべての検査を使うので、\(\mathcal F_0\) はその特性標本である。
 補題~\ref{lem:enlarge} により \(\mathcal F=\nf_s(\mathcal F_0)\) は新しい作用素の特性標本である。
-これは \((L\cap B_s\cap\Sigma^{\le n})\cup\{\eps\}\) に含まれるので
+これは \((L\cap \Bnd{s}\cap\Sigma^{\le n})\cup\{\eps\}\) に含まれるので
 \[
  |\mathcal F|\le\operatorname{cnt}_s(n)+1,\qquad
  \|\mathcal F\|\le(n+1)\bigl(\operatorname{cnt}_s(n)+1\bigr).
@@ -206,10 +206,10 @@
 作用素から学習者への最後の段階は標準的である。上のすべての作用素について一度だけ述べる。
 
 \begin{lemma}[作用素から学習者へ]\label{lem:texts}
-作用素が各有限集合 \(K\) に文法 \({\widehat G}_K\) を \(K\) から計算可能に対応させ、\(K\subseteq L'\in\mathcal S_{\holes}(s)\) なら \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たすとする。
-\(\mathcal F\) を対象 \(L\in\mathcal S_{\holes}(s)\) の特性標本とする。
+作用素が各有限集合 \(K\) に文法 \({\widehat G}_K\) を \(K\) から計算可能に対応させ、\(K\subseteq L'\in\Promise{\holes}{s}\) なら \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たすとする。
+\(\mathcal F\) を対象 \(L\in\Promise{\holes}{s}\) の特性標本とする。
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item \(\mathcal F\) は包含を強制する。すなわち \(\mathcal F\) を含む任意の \(L'\in\mathcal S_{\holes}(s)\) について \(L\subseteq L'\) である。
+\item \(\mathcal F\) は包含を強制する。すなわち \(\mathcal F\) を含む任意の \(L'\in\Promise{\holes}{s}\) について \(L\subseteq L'\) である。
 \item 空言語の文法から始め、異なるデータを保存し、現在の仮説の外のデータを見たときとテキストで最初の重複を見たときに、保存した全データ \(K\) で \({\widehat G}_K\) を計算し直す学習者を考える。
 \(L\ne\varnothing\) なら、この学習者はどのテキストでも \(L\) を同定し、\(\mathcal F\) を一度ずつ並べてその最安の元を繰り返した列は、費用 \(\|\mathcal F\|+\min_{w\in\mathcal F}(1+|w|)\) の意味的固定列である。
 \end{enumerate}
@@ -218,18 +218,18 @@
 次が成り立つ。
 \[
  K\subseteq L({\widehat G}_K)\subseteq L'\quad
- (K\subseteq L'\in\mathcal S_{\holes}(s)),\qquad
+ (K\subseteq L'\in\Promise{\holes}{s}),\qquad
  L({\widehat G}_K)=L\quad(\mathcal F\subseteq K\subseteq L).
 \]
 (i) \(K=\mathcal F\) とすればよい。\(L'\) の文法は要らない。
-(ii) 空言語は \(\mathcal S_{\holes}(s)\) に属するので \(L({\widehat G}_\varnothing)=\varnothing\) であり、\(L\ne\varnothing\) なら \(\mathcal F\ne\varnothing\) である。
+(ii) 空言語は \(\Promise{\holes}{s}\) に属するので \(L({\widehat G}_\varnothing)=\varnothing\) であり、\(L\ne\varnothing\) なら \(\mathcal F\ne\varnothing\) である。
 仮説は常にそれまでの接頭辞を覆い、\(L\) に含まれる。\(\mathcal F\) が揃った後の最初の再計算は \(\mathcal F\subseteq K\subseteq L\) なる \(K\) で行われるので正確である。
 その後はどのデータも拒否されず、未発生の初回重複による高々一回の再計算しか起こらず、それも正確である。
 再計算が起きなければ不変の文法がテキスト全体を覆う。従って文法自体が正しいものに安定する。
 \(\mathcal F\) を一度ずつ並べ最安の元を繰り返せば、正確な再計算を強制して重複の契機も使い終える。その後の \(L\) のデータは文法を変えない。
 \end{proof}
 
-命題~\ref{prop:ordinary} の作用素と \(\mathsf{Rec}_s\) では、固定上限のもとで仮説サイズ、所属判定、再計算の時間は接頭辞の費用の多項式で抑えられる。
+命題~\ref{prop:ordinary} の作用素と \(\Rec{s}\) では、固定上限のもとで仮説サイズ、所属判定、再計算の時間は接頭辞の費用の多項式で抑えられる。
 空の目標には空標本で十分で、テキストを要求しない。固定ランクの時間評価では上限を学習前に決める。
 ランク無制限では \(\holes=1\) なら二項学習器を、\(\holes\ge2\) なら拡大データ上の \(\B_{f,s}\) を使う。
 
@@ -239,12 +239,12 @@
 \begin{proof}[定理~\ref{th:main} と命題~\ref{prop:sharper}(a) の証明]
 \(t=s\) で全検査を許すので、補題~\ref{lem:restricted}(b) により \eqref{eq:FC} は \eqref{eq:F} である。
 
-\emph{十分性。} \(\holes\ge2\) または \(\mathrm F_s\) を仮定する。(a) は系~\ref{cor:internal} である。
-(b) には、\(\holes=1\) なら二分形への正規化に \(\mathsf{Rec}_s\) を（第~\ref{sec:wordops}節）、\(\holes\ge2\) なら拡大データ上の \(\B_{f,s}\) を（命題~\ref{prop:reduced}）使う。どちらも計算可能でランクの上限を要しない。
+\emph{十分性。} \(\holes\ge2\) または \(\Fcomm{s}\) を仮定する。(a) は系~\ref{cor:internal} である。
+(b) には、\(\holes=1\) なら二分形への正規化に \(\Rec{s}\) を（第~\ref{sec:wordops}節）、\(\holes\ge2\) なら拡大データ上の \(\B_{f,s}\) を（命題~\ref{prop:reduced}）使う。どちらも計算可能でランクの上限を要しない。
 補題~\ref{lem:texts} がこれらの標本を (c) の固定列と (d) の強制集合に変える。
 固定ランクでは命題~\ref{prop:ordinary} により \(O(|G|)\) 例と多項式の更新時間で足りる。
 
-\emph{必要性。} \(\holes=1\) で \(\mathrm F_s\) が破れるとする。第~\ref{sec:lower}節の族 \(L_n\) を、前後付加なしで検査 \(\{e\}\) とともに使う。
+\emph{必要性。} \(\holes=1\) で \(\Fcomm{s}\) が破れるとする。第~\ref{sec:lower}節の族 \(L_n\) を、前後付加なしで検査 \(\{e\}\) とともに使う。
 ランクは二、\(|G|,\taurule=O(n)\) であり、型 \(e\) の語は長さ \(\Omega(2^n)\) の \(w_n\) だけである。
 \(n\ge1\) より \(L_n^-\ne\varnothing\) なので、\(\vartheta=e\) として補題~\ref{lem:delete} を使えば、成功する作用素の特性標本も成功する学習者の意味的固定列もすべて \(w_n\) を含み、(b) と (c) が破れる。
 \(w_n\) を含まない強制集合は \(L_n^-=L_n^{\setminus e}\in\Sub_1(s)\) に含まれ、これは \(L_n\) を含まないので (d) が破れる。
