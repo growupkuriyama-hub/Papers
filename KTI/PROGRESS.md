@@ -303,3 +303,19 @@
 - All 26 KTI regression tests passed. Public locator, edge, and edition
   counts are unchanged. Next: check a disjoint bounded range and
   independently label a new public scanned sample before testing OCR.
+
+### December 20 manuscript revision: same label and number, different text
+
+- Indexed the separate `f7d1185` source revision, following the PDF refresh
+  at `cdab4b6`. Added 46 locators and 27 explicit TeX reference edges.
+  Public inventory: 463 locators and 300 edges across twelve tracks.
+- Checked both sources: Geometry and short witnesses is **2.5** in both
+  exposition tracks (2.4 is the size-and-thickness definition).
+  The English anchor moves from line 528 to 499; the revised Japanese
+  anchor is line 227. Part (a) now explicitly gives indexed subwords,
+  the separating word, and the induced context. Same-number lookup
+  returns distinct source pins; no Lean status transfers.
+- Checked exact lookups for Evidence (2.9) and the regular-language
+  test (2.15). Both revised artifacts regenerate byte for byte and all
+  28 tests pass. This is a source and locator check, not a proof audit
+  or a Japanese semantic-retrieval benchmark.

@@ -296,3 +296,16 @@ python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-formal-exp
 python3 KTI/kti.py --db /tmp/kti.sqlite locate 2.9 --source paper-13-formal-exposition
 python3 KTI/paper13_exposition.py . > /tmp/paper13-exposition.jsonl
 ```
+
+The separate `paper-13-dec20` track pins `f7d1185`, not moving main.
+Geometry and short witnesses remains Lemma **2.5**, but the revised
+part (a) now gives indexed subwords and the induced context. Its
+source anchor is [English line 499](https://github.com/growupkuriyama-hub/Papers/blob/f7d1185a25fe385b48985886f8297d67ae730e00/13_arity-and-positive-evidence/classification.tex#L499)
+([Japanese line 227](https://github.com/growupkuriyama-hub/Papers/blob/f7d1185a25fe385b48985886f8297d67ae730e00/13_arity-and-positive-evidence/japanese/classification.tex#L227)).
+Neither exposition track inherits the CP320 audit.
+
+```sh
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-dec20.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite locate 2.5 --source paper-13-dec20
+python3 KTI/paper13_exposition.py . --source paper-13-dec20
+```
