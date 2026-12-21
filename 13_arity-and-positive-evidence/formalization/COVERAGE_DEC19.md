@@ -8,6 +8,8 @@ numbered definitions, three numbered examples, two unnumbered
 definitions. Build, regression and axiom-audit results are in
 [the final checkpoint](checkpoints/320-dec19-final-verification.md).
 
+**Notation of 21 December 2026.** The minimal ideal of the test semigroup, formerly \(K_t\), is now written \(J_{\mathsf T}\) through the macro `\minideal` (defined once in `main.tex` and `japanese/main_JP.tex`); a local image set in Section 5 formerly called \(J\) is now \(Q\). Only symbols changed; Lean names and statements are unaffected.
+
 **Notation of 20 December 2026.** The manuscript now writes the rule thickness as \(\tau_{\mathrm{rule}}\) (formerly \(T\)) and the CFG variant as \(\tau_{\mathrm{rule},G}\) (formerly \(T_G\)); \(\tau\) is unchanged. Only the symbol changed; Lean names and statements are unaffected.
 
 **Renumbering of 20 December 2026.** The formal-exposition revision
