@@ -512,10 +512,19 @@ For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with nonempty language put
 counting nonterminals, rules, child slots, letters and variable
 occurrences. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
 \(\pi\in P\) let \(W_\pi\subseteq L(G)\) be the set of words with a
-successful tree using \(\pi\). The \emph{nonterminal parameter} and
-the \emph{rule thickness} are
+successful tree using \(\pi\). For \(A\in V\) let
+\(\mu(A)=\min_{\uu u\in L_G(A)}|\uu u|\) be the least total yield length
+of \(A\); it exists since \(G\) is trim. For a rule
+\(\pi\colon A\to\rho(B_1,\ldots,B_k)\) let \(a_\pi\) be the number of
+letters in \(\rho_1\cdots\rho_{d_A}\), and put
 \[
- \tau=\max_{A\in V}\min_{\uu u\in L_G(A)}|\uu u|,\qquad
+ \mu(\pi)=a_\pi+\sum_{i=1}^k\mu(B_i),\qquad
+ \delta(\pi)=\mu(\pi)-\mu(A),
+\]
+the \emph{least length at} \(\pi\) and the \emph{excess} of \(\pi\). The
+\emph{nonterminal parameter} and the \emph{rule thickness} are
+\[
+ \tau=\max_{A\in V}\mu(A),\qquad
  \taurule=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in W_\pi}|w|\Bigr).
 \]
 \end{definition}
@@ -535,8 +544,9 @@ component order, and consecutive components are separated by the
 nonempty word \(a_{j_k+1}\cdots a_{i_{k+1}-1}\). Equivalently, the node
 determines a \(d_A\)-context \(E\) with nonempty inner gaps such that
 \(w=E[u_1,\ldots,u_{d_A}]\).
-\item Every rule writes at most \(\taurule\) letters, and
-\(\tau\le \taurule\le|G|(1+\tau)\). This part does not use~\ref{g:nonadj}.
+\item Every rule \(\pi\) satisfies \(\delta(\pi)\ge0\) and
+\(a_\pi\le\mu(\pi)\le\taurule\). Moreover \(\tau\le\taurule\le|G|(1+\tau)\).
+This part uses only~\ref{g:linear}.
 \item For each \(A\in V\) there is a \(d_A\)-context \(E_A\) with
 \(|E_A|_0\le \taurule\) and \(E_A[\uu u]\in L(G)\) for every
 \(\uu u\in L_G(A)\), and \(E_{S_0}=\hole\).
@@ -554,20 +564,13 @@ component \(\rho_m\), within distinct components \(x_{C,c},x_{C,c'}\)
 variable, by \ref{g:nonadj} if \(c'=c+1\) and by \(x_{C,c+1}\)
 otherwise, and it spells a nonempty word.
 
-(b) For \(A\in V\) put \(\mu(A)=\min_{\uu u\in L_G(A)}|\uu u|\), which
-exists since \(G\) is trim. For a rule \(\pi\colon A\to\rho(B_1,\ldots,B_k)\)
-let \(a_\pi\) be the number of letters in \(\rho_1\cdots\rho_{d_A}\), and put
-\[
- \mu(\pi)=a_\pi+\sum_{i=1}^k\mu(B_i),\qquad
- \delta(\pi)=\mu(\pi)-\mu(A),
-\]
-the \emph{excess} of \(\pi\).
-
-\emph{Additivity.} By \ref{g:linear},
+(b) \emph{Additivity.} For a rule \(\pi\colon A\to\rho(B_1,\ldots,B_k)\)
+and \(\uu u_i\in L_G(B_i)\), \ref{g:linear} gives
 \(|\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_i|\uu u_i|\). Hence (i) a tree
 whose root uses \(\pi\) has yield length at least \(\mu(\pi)\), with
 equality for shortest children, so \(\delta(\pi)\ge0\); and (ii) the
 yield length of a tree is the sum of \(a_{\pi(v)}\) over its nodes \(v\),
+where \(\pi(v)\) is the rule labelling \(v\),
 so no subtree is longer than the whole tree.
 
 \emph{Lower bounds.} Let \(w\in W_\pi\), and let \(v\) be a node labelled
@@ -581,7 +584,8 @@ labelled \(\pi\) (trimness). First, while two nodes on the path from the
 root to \(v\) have the same head, replace the subtree at the upper one by
 the subtree at the lower one; \(v\) survives. Second, replace the subtree
 at each child of a path node that is not on the path, and at each child
-of \(v\), by a shortest tree of its nonterminal. The result is a
+of \(v\), by a tree of the same nonterminal \(B\) with yield length
+\(\mu(B)\). The result is a
 successful tree using \(\pi\), whose path rules \(\pi_0,\ldots,\pi_m=\pi\)
 have distinct heads and so are distinct rules. By (ii) its length is
 \[
@@ -592,11 +596,18 @@ A rule \(\rho\) of rank \(k\) has
 least \(1+k+a_\rho\) for each rule. Since the \(\pi_j\) are distinct,
 \(\taurule\le|G|(1+\tau)\). Only \ref{g:linear} was used.
 
-(c) For each \(A\) take a shortest sentence using a rule headed by
-\(A\). Replace the components of this occurrence by holes.
-Part (a) gives a context of exterior length at most \(\taurule\), and
-grafting at this node admits every yield of \(A\).
-Use the root for \(S_0\).
+(c) Put \(E_{S_0}=\hole\). For \(A\ne S_0\) choose a rule \(\pi\) with
+head \(A\) (trimness) and \(w\in W_\pi\) of least length, so
+\(|w|\le\taurule\). Let \(t\) be a successful tree for \(w\) with a node
+\(v\) labelled \(\pi\), and let \(\uu u\) be the yield of \(v\). With every
+subtree off the path from the root to \(v\) fixed, the rules on that
+path map the yield of \(v\) to the yield of \(t\) by filling the holes of
+a fixed \(d_A\)-context \(E_A\) in order, by \ref{g:linear}
+and~\ref{g:order}. By (a), \(E_A\) has nonempty inner gaps and
+\(w=E_A[\uu u]\), so \(|E_A|_0=|w|-|\uu u|\le\taurule\). For
+\(\uu u'\in L_G(A)\), replacing the subtree of \(t\) at \(v\) by a
+derivation tree of \(A\) with yield \(\uu u'\) gives a successful tree
+with yield \(E_A[\uu u']\). Hence \(E_A[\uu u']\in L(G)\).
 \end{proof}
 
 \paragraph{Measures.}
@@ -618,7 +629,8 @@ records the least length that any learner must see for each rule.
 Symbol & Meaning & Introduced\\
 \midrule
 \(|G|,\ \taurule\) & size; least length of a sentence using a rule, maximized over rules & \S\ref{sec:model}\\
-\(\tau\) & largest least total yield length of a nonterminal; \(\tau\le \taurule\le |G|(1+\tau)\) & \S\ref{sec:model}\\
+\(\mu(A),\ \mu(\pi),\ \delta(\pi)\) & least total yield length of \(A\); least length at \(\pi\); excess \(\mu(\pi)-\mu(A)\) & \S\ref{sec:model}\\
+\(\tau\) & largest least total yield length of a nonterminal, \(\max_A\mu(A)\); \(\tau\le \taurule\le |G|(1+\tau)\) & \S\ref{sec:model}\\
 \(r_G\) & largest rank of a rule of \(G\) & \S\ref{sec:completion}\\
 \(N_{\mathrm{nt}},\ H_{\mathrm{ht}}\) & nonterminals of the presentation used in Sections~\ref{sec:completion}--\ref{sec:period} (positive binary form when \(\holes=1\)); height bound for shortest parses & \S\ref{sec:completion}\\
 \(N_{\mathrm{ann}}\) & nonterminals of the annotated form & \S\ref{sec:learn}\\
