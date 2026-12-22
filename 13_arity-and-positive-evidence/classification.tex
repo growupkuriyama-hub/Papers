@@ -370,6 +370,17 @@ not part of the description of each target. Theorem~\ref{th:main}
 says which fixed typings can play this role without an exponential
 cost in evidence.
 
+\paragraph{Organization.}
+Section~\ref{sec:model} gives the definitions and states the two
+theorems. Section~\ref{sec:learn} describes the learners and derives the
+upper bounds of Theorem~\ref{th:main} from the short completions of
+Theorem~\ref{th:completion}. Sections~\ref{sec:growth}--\ref{sec:lower}
+prove Theorem~\ref{th:completion}: Section~\ref{sec:growth} counts words
+up to substitution, Sections~\ref{sec:completion} and~\ref{sec:period}
+build short completions with two holes and with one hole, and
+Section~\ref{sec:lower} constructs the exponential lower bounds, which
+also give the necessity in Theorem~\ref{th:main}.
+
 \section{Preliminaries and main theorems}\label{sec:model}
 
 \subsection{Contexts and typed substitutability}
@@ -810,7 +821,45 @@ with a common context are equal by cancellation; so \(w\) is the only
 word with \(\mathrm c\) that the grammar generates. The same holds for
 \(\mathrm e\). A locking sequence therefore contains two words with
 \(\mathrm c\) and two with \(\mathrm e\), and the cheapest are those of
-\(\mathcal F\).
+\(\mathcal F\). Table~\ref{tab:run}(a) shows the run on
+\((\mathrm c,\mathrm e,\mathrm{aeb},\mathrm{aacbb},\mathrm{aaebb})\), and
+Table~\ref{tab:run}(b) the run of Clark and Eyraud's learner.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Word read & Grammar & Language of the grammar\\
+\midrule
+\multicolumn{3}{@{}l}{(a) \(\mathsf{Learn}_s\)}\\
+\(\mathrm{c}\) & replaced & \(\{\mathrm c\}\)\\
+\(\mathrm{e}\) & replaced & \(\{\mathrm c,\mathrm e\}\)\\
+\(\mathrm{aeb}\) & replaced & \(\{\mathrm c\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
+\(\mathrm{aacbb}\) & replaced & \(L\)\\
+\(\mathrm{aaebb}\) & kept & \(L\)\\
+\addlinespace
+\multicolumn{3}{@{}l}{(b) Clark--Eyraud (trivial typing)}\\
+\(\mathrm{c}\) & replaced & \(\{\mathrm c\}\)\\
+\(\mathrm{e}\) & replaced & \(\{\mathrm c,\mathrm e\}\)\\
+\(\mathrm{aeb}\) & replaced & \(\{\mathrm a^n\mathrm c\mathrm b^n\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\ni\mathrm{acb}\)\\
+\addlinespace
+\multicolumn{3}{@{}l}{(c) \(\mathsf{Learn}_{s'}\), not locking}\\
+\(\mathrm a^4\mathrm e\mathrm b^4\) & replaced & \(\{\mathrm a^4\mathrm e\mathrm b^4\}\)\\
+\(\mathrm a^3\mathrm e\mathrm b^3\) & replaced & \(\{\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
+\(\mathrm{aacbb}\) & replaced & \(\{\mathrm{aacbb},\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
+\(\mathrm{aeb}\) & replaced & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
+\(\mathrm{c}\) & replaced & \(\{\mathrm a^{2m}\mathrm c\mathrm b^{2m}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
+\(\mathrm{aaebb}\) & kept & unchanged\\
+\addlinespace
+\multicolumn{3}{@{}l}{(d) \(\mathsf{Learn}_{s'}\), locking}\\
+\(\mathrm a^4\mathrm e\mathrm b^4\), \(\mathrm a^3\mathrm e\mathrm b^3\), \(\mathrm{aacbb}\) & replaced & as in (c)\\
+\(\mathrm{aaebb}\) & replaced & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
+\(\mathrm{aeb}\) & kept & unchanged\\
+\(\mathrm{c}\) & replaced & \(L\)\\
+\bottomrule
+\end{tabular}
+\caption{Runs of the learners in the example. A word is kept when the current grammar already generates it.}\label{tab:run}
+\end{table}
 
 Two variants of this learner show that both the typing and the order
 matter. First, let \(s'\) also record the parity of the number of
@@ -830,9 +879,9 @@ characteristic for \(\Rec{s'}\), but its listing
 \mathrm{aacbb},\mathrm{aeb},\mathrm c,\mathrm{aaebb})\) does not lock.
 After the first five words the grammar generates \(\mathrm{aaebb}\) but
 not \(\mathrm e\); so the last word changes nothing, and \(\mathrm e\)
-stays missing. The listing that puts \(\mathrm{aaebb}\) before
+stays missing (Table~\ref{tab:run}(c)). The listing that puts \(\mathrm{aaebb}\) before
 \(\mathrm{aeb}\) locks, since its last change, at \(\mathrm c\), uses all
-six words.
+six words (Table~\ref{tab:run}(d)).
 The operator \(\Rec{s'}\) and the learner \(\mathsf{Learn}_{s'}\) build
 the same grammars; they differ only in that the learner reads the words
 in order and skips a word that its grammar already generates. Thus
@@ -1016,29 +1065,3 @@ For \(\holes=1\) condition (ii) is a statement about words alone.
 Every singleton satisfies \(\Sub_1(s)\) (Section~\ref{sec:growth}),
 so \(D_{1,s,t,\Tests}(n)\) is just the number of positive words of
 length at most \(n\) with \(t\)-value outside \(I\).
-
-\subsection{Order of the proofs}\label{sec:roadmap}
-
-Sections~\ref{sec:growth}--\ref{sec:learn} prove the two theorems in
-this order. Section~\ref{sec:growth} counts words: with one hole every
-word is its own class, so the count depends on \(t\) alone and is read
-off from finite semigroups~\cite{BPR}; with two holes all words reduce
-to one bounded language (Theorem~\ref{th:test}). This gives
-(i)\(\Leftrightarrow\)(ii) of Theorem~\ref{th:completion}.
-Section~\ref{sec:completion} proves (i)\(\Rightarrow\)(iii) for
-\(\holes\ge2\), from Theorem~\ref{th:test} and parses of bounded height.
-Section~\ref{sec:period} proves it for \(\holes=1\), from commuting fibres
-and a periodic decomposition. Section~\ref{sec:lower} constructs the
-hard family for (iv)\(\Rightarrow\)(i), completes the proof of
-Theorem~\ref{th:completion} and shows how to read its condition from
-the tests. Section~\ref{sec:learn} turns short completions into evidence
-and proves Theorem~\ref{th:main}. Lemma~\ref{lem:onecontext} is used
-throughout: a shared accepting context forces equal distributions, so
-in a shortest witness it fixes the length of its filling.
-Section~\ref{sec:growth} and the last part of Section~\ref{sec:lower}
-concern words and regular languages only. Section~\ref{sec:period} and
-the hard family use CFG parse trees. MCFGs of fan-out above one enter
-only in Section~\ref{sec:completion} and in Sections~\ref{sec:tuples}
-and~\ref{sec:reduced}.
-
-
