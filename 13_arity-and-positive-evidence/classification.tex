@@ -746,42 +746,90 @@ a sequence with word set \(\mathcal F\subseteq L\) are exactly the finite
 the words of \(K\setminus\mathcal F\). Thus the sequence locks exactly
 when \(\mathcal F\) is characteristic for the operator
 \(K\mapsto\widehat H_K\). For learners that depend on the order the two
-notions differ, and even the multiplicities of the words need not
-determine locking, as the following example shows.
+notions differ, as the following example shows.
 
-\paragraph{An example.}
-The language \(L=\{\mathrm a^n\mathrm c\mathrm b^n:n\ge0\}\) is
-substitutable: two nonempty factors sharing a context are equal unless
-both contain \(\mathrm c\), and then both have the form
-\(\mathrm a^i\mathrm c\mathrm b^j\) with the same difference \(i-j\),
-which determines their contexts. For a finite set \(K\) let
-\(\widehat G_K\) be the grammar of Clark and Eyraud~\cite{CE}, whose
-nonterminals \([x]\) are the classes of factors connected by shared
-contexts in \(K\). Let \(\mathcal A\) be their conservative learner, as
-in~\cite{KuriyamaTCS1}: starting from the empty language, it replaces
-its grammar by \(\widehat G_K\) for the set \(K\) of words read so far
-whenever a word read is not generated; it identifies \(L\)~\cite{CE}.
+\paragraph{An example: the learner of~\cite{KuriyamaTCS1}.}
+Let \(L\) consist of the words \(\mathrm a^{2m}\mathrm c\mathrm b^{2m}\)
+\((m\ge0)\) and \(\mathrm a^n\mathrm e\mathrm b^n\) \((n\ge0)\). It is not
+substitutable: \(\mathrm c\) and \(\mathrm e\) share the context
+\((\eps,\eps)\), but only \(\mathrm e\) has the context
+\((\mathrm a,\mathrm b)\). Let the typing \(s\) map a positive word to
+the set of letters among \(\mathrm c,\mathrm e\) that it contains, a
+morphism onto the semilattice
+\((\{\emptyset,\{\mathrm c\},\{\mathrm e\},\{\mathrm c,\mathrm e\}\},\cup)\).
+Then \(L\in\Sub_1(s)\). Indeed, two positive factors of the same type that
+share a context have the same contexts. Without \(\mathrm c\) and
+\(\mathrm e\) a factor is determined by any of its contexts. The contexts
+of \(\mathrm a^i\mathrm c\mathrm b^j\) are the pairs
+\((\mathrm a^p,\mathrm b^q)\) with \(p+i=q+j\) and \(p+i\) even, and one of
+them fixes \(i-j\) and the parity of \(i\), which determine all of them;
+for \(\mathrm a^i\mathrm e\mathrm b^j\) only \(p+i=q+j\) is required.
 
-If \(\mathrm c,\mathrm{acb}\in K\subseteq L\), then \(L(\widehat G_K)=L\):
-the two words share the context \((\eps,\eps)\), so the start symbol
-\(C=[\mathrm c]=[\mathrm{acb}]\) satisfies \(C\to\mathrm c\) and
-\(C\Rightarrow[\mathrm a][\mathrm{cb}]\Rightarrow[\mathrm a]C[\mathrm b]\).
-Hence after \(\sigma=(\mathrm c,\mathrm{acb})\) no word of \(L\) changes
-the grammar of \(\mathcal A\), and \(\sigma\) is a semantic locking
-sequence; \(\{\mathrm c,\mathrm{acb}\}\) is also characteristic for
-\(K\mapsto\widehat G_K\). For \(K=\{w\}\), two factors of \(w\) with a
-common context in \(K\) are equal by cancellation, so
-\(\widehat G_{\{w\}}\) generates only \(w\). Thus neither a sequence with
-one distinct word nor the empty sequence locks. Since \(\mathrm c\) and
-\(\mathrm{acb}\) are the two shortest words of \(L\), the minimum cost is
-\(\|\sigma\|=2+4=6\).
+The operator \(\Rec{s}\) of~\cite[Section~4.1]{KuriyamaTCS1} has a
+nonterminal \(\NT{x}\) for each positive factor \(x\) of the sample
+\(K\), the rules \(\NT{xy}\to\NT{x}\NT{y}\), \(\NT{a}\to a\) and
+\(\widehat S\to\NT{w}\) for \(w\in K\), and a link
+\(\NT{x}\to\NT{y}\) whenever \(x\) and \(y\) share a context in \(K\) and
+\(s(x)=s(y)\). For \(K\subseteq L\) its language is contained in
+\(L\)~\cite[Theorem~4.2]{KuriyamaTCS1}. Recomputing \(\Rec{s}\) after every
+word does not identify \(L\) in the sense of
+Definition~\ref{def:evidence}(c): each longer word
+\(\mathrm a^n\mathrm e\mathrm b^n\) adds the nonterminal
+\(\NT{\mathrm a^n}\), so the grammar never stabilizes. Like the learner
+of Clark and Eyraud~\cite{CE}, the learner \(\mathsf{Learn}_s\)
+of~\cite[Section~4.2]{KuriyamaTCS1} therefore uses a conservative
+wrapper: starting from the grammar of the empty language, it replaces
+its grammar by \(\Rec{s}(K)\) for the set \(K\) of words read so far only
+when the word read is not generated. It identifies
+\(L\)~\cite[Corollary~5.4]{KuriyamaTCS1}.
 
-Now let a learner discard the first word, if any, and apply
-\(\mathcal A\) to the rest. The sequence
-\((\mathrm{acb},\mathrm c,\mathrm{acb})\) locks because its tail is
-\(\sigma\), while its permutation \((\mathrm c,\mathrm{acb},\mathrm{acb})\)
-fails already for the empty extension, since its tail gives only
-\(\{\mathrm{acb}\}\).
+The typing is what makes this possible. With the trivial typing the
+same learner is that of Clark and Eyraud. After
+\((\mathrm c,\mathrm e,\mathrm{aeb})\) the words \(\mathrm c\),
+\(\mathrm e\) and \(\mathrm{aeb}\) are linked, and
+\(\widehat S\to\NT{\mathrm c}\to\NT{\mathrm{aeb}}\Rightarrow
+\mathrm a\NT{\mathrm e}\mathrm b\Rightarrow\mathrm a\NT{\mathrm c}\mathrm b
+\Rightarrow\mathrm{acb}\notin L\); being conservative, it never retracts
+this. Under \(s\) the word \(\mathrm c\) is linked with neither.
+
+Let \(\mathcal F=\{\mathrm c,\mathrm{aacbb},\mathrm e,\mathrm{aeb}\}\).
+The links \(\NT{\mathrm c}\leftrightarrow\NT{\mathrm{aacbb}}\) and
+\(\NT{\mathrm e}\leftrightarrow\NT{\mathrm{aeb}}\) give
+\(\NT{\mathrm c}\Rightarrow\mathrm{aa}\NT{\mathrm c}\mathrm{bb}\) and
+\(\NT{\mathrm e}\Rightarrow\mathrm a\NT{\mathrm e}\mathrm b\), so
+\(L(\Rec{s}(K))=L\) whenever \(\mathcal F\subseteq K\subseteq L\). Thus
+\(\mathcal F\) is characteristic for \(\Rec{s}\), and every listing of
+\(\mathcal F\) is a semantic locking sequence of \(\mathsf{Learn}_s\),
+after which even the grammar never changes. Its cost \(14\) is the
+least. If a sample contains only one word \(w\) with \(\mathrm c\), then
+every factor with \(\mathrm c\) is a factor of \(w\), and two such factors
+with a common context are equal by cancellation; so \(w\) is the only
+word with \(\mathrm c\) that the grammar generates. The same holds for
+\(\mathrm e\). A locking sequence therefore contains two words with
+\(\mathrm c\) and two with \(\mathrm e\), and the cheapest are those of
+\(\mathcal F\).
+
+Two variants of this learner show that both the typing and the order
+matter. First, let \(s'\) also record the parity of the number of
+\(\mathrm a\)'s. Since \(s'\) refines \(s\), also \(L\in\Sub_1(s')\), and
+\(\mathsf{Learn}_{s'}\) identifies \(L\). Now \(\mathrm e\) and
+\(\mathrm{aeb}\) have different types and are not linked, and among the
+words with \(\mathrm e\) the grammar \(\Rec{s'}(\mathcal F)\) generates
+only \(\mathrm e\) and \(\mathrm{aeb}\). The sequence
+\((\mathrm c,\mathrm{aacbb},\mathrm e,\mathrm{aeb},\mathrm{aaebb})\) locks,
+at cost \(20\) instead of \(14\): the finer typing links fewer factors
+and needs more evidence. Second, for \(\mathsf{Learn}_{s'}\) the order
+matters. The set
+\(\mathcal F'=\{\mathrm c,\mathrm{aacbb},\mathrm{aeb},\mathrm{aaebb},
+\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\) is
+characteristic for \(\Rec{s'}\), but its listing
+\((\mathrm a^4\mathrm e\mathrm b^4,\mathrm a^3\mathrm e\mathrm b^3,
+\mathrm{aacbb},\mathrm{aeb},\mathrm c,\mathrm{aaebb})\) does not lock.
+After the first five words the grammar generates \(\mathrm{aaebb}\) but
+not \(\mathrm e\); so the last word changes nothing, and \(\mathrm e\)
+stays missing. The listing that puts \(\mathrm{aaebb}\) before
+\(\mathrm{aeb}\) locks, since its last change, at \(\mathrm c\), uses all
+six words.
 
 \paragraph{Measuring evidence.}
 Characteristic samples presuppose an operator from sets to grammars.
