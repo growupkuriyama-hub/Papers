@@ -319,3 +319,23 @@
   test (2.15). Both revised artifacts regenerate byte for byte and all
   28 tests pass. This is a source and locator check, not a proof audit
   or a Japanese semantic-retrieval benchmark.
+
+## 2026-12-22: cross-edition lexical baseline
+
+- Eleven catalog lookups across two bounded ranges did not return PDFs
+  through the connector. No new private data was indexed, and no claim
+  is made about other routes or catalog completeness.
+- Added a [six-query baseline](benchmarks/edition-retrieval-results.json):
+  three questions in Japanese and three in English, all targeting the
+  frozen December 20 Paper 13 track. Targets were set before running
+  search. All three exact-number controls passed, including two
+  wrong-number distractors and same-number Geometry in two editions.
+- Existing any-token search returned no results for the three Japanese
+  queries. No query found the required edition and statement in the
+  top five, even with an explicit edition filter. One unscoped English
+  query found the correct TeX label at rank two, but in the wrong
+  edition. This is a small diagnostic, not a corpus-wide estimate.
+- Ranking and index content were left unchanged; the report regenerates
+  byte for byte and all 28 regression tests pass. Next: add
+  source-checked bilingual terminology for this track, then test on
+  newly worded queries as well as this fixed development set.
