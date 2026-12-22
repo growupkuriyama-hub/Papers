@@ -454,116 +454,14 @@ CFG ではランク二が必要である。どの型付けでも、線形 CFG �
 
 \(\holes=1\) では条件 (ii) は語だけについての主張である。
 単集合はすべて \(\Sub_1(s)\) を満たす（第~\ref{sec:growth}節）ので、\(D_{1,s,t,\Tests}(n)\) は \(t\) 値が \(I\) の外にある長さ \(n\) 以下の正の語の個数にほかならない。
-分類に要るのは同値性だけである。二つの証明は次の量的な形も与える。
 
-\begin{proposition}[量的な形]\label{prop:sharper}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item 定理~\ref{th:main} で条件が成立するとき、ランクを固定すれば標本の個数は \(O(|G|)\)、更新時間は多項式で足りる。
-ランクの上限を外しても費用の評価は残る。条件が破れると、すでにランク二で、成功するすべての作用素・学習者が困難例の同じ指数長の語を必要とする。
-\item 定理~\ref{th:completion}(ii) が成り立つとき、固定された有界正則言語に属する同じ長さの代表語を多項式時間で選べる。
-(i) が成り立たなければ (ii) の増大度は指数的であり、\(|G|,\taurule=O(n)\) であるのにある固定検査に合格する唯一の文が長さ \(\Omega(2^n)\) となり (iv) が破れる。
-\end{enumerate}
-\end{proposition}
-(a) の更新時間はそれまでに見たデータの大きさで測る。
+\subsection{証明の順序}\label{sec:roadmap}
 
-\paragraph{検査から条件を読み取る。}
-検査 \(C\in\mathcal C\) に対し \(\Rtest{C}=\{w\in\Sigma^+:t(w)\in C\}\) とおく。
-完全 DFA では状態 \(r\) から語 \(u\) を読んで達する状態を \(ru\) と書き、受理は正の語について読む。
-\begin{theorem}[三つのブロック]\label{th:pair}
-\(C\in\mathcal C\) について次は同値である。
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item この \(C\) で \eqref{eq:exposed} を満たすある冪等元 \(e\) のファイバーに、可換でない二語がある。
-\item \(P,Q\in\Sigma^*\) と、長さの等しい相異なる三つの正の語 \(U,V,Z\) があって、すべての \(w\in\{U,V,Z\}^+\) について
-\[
- PwQ\in \Rtest{C}\quad\Longleftrightarrow\quad w\in\{U,V\}^+ .
-\]
-\item \(\Rtest{C}\) のある完全 DFA に、到達可能な状態 \(r\) と状態 \(r'\) があって、\textup{(i)} ある語が \(r\) を受理状態へ、\(r'\) を非受理状態へ送り、\textup{(ii)} ある正の語 \(z\) が \(rz=r'z=r'\) を満たし、\textup{(iii)} 同じ正の長さをもつ相異なる二語が、どちらも \(r\) を \(r\) へ、\(r'\) を \(r'\) へ送る。
-\end{enumerate}
-特に \textup{(a)} は \(\Rtest{C}\) を認識する射 \(t\) によらず、\textup{(c)} が \(\Rtest{C}\) の一つの完全 DFA で成り立つことと、すべての完全 DFA で成り立つことは同値である。
-\end{theorem}
-\begin{proof}
-長さの等しい二語が可換なのは、等しいときに限る。
-
-(a)\(\Rightarrow\)(b)。\(e'<e\) と \(p,q\) が \eqref{eq:exposed} を与えるとし、\(x,y\) を値 \(e\) の可換でない二語、\(z\) を値 \(e'\) の語とする。
-値 \(p,q\) の語 \(P,Q\) を選ぶ（新しい単位元なら空語）。
-\(U=(xy)^{|z|}\)、\(V=(yx)^{|z|}\)、\(Z=z^{|xy|}\) とおく。三語は同じ長さで、\(U\ne V\) であり、\(Z\) は値が \(e'\ne e\) なので両者と異なる。
-\(\{U,V\}^+\) の積の値は \(e\)、\(Z\) を含む積の値は \(e'\) である。よって (b) が成り立つ。
-
-(b)\(\Rightarrow\)(a)。この向きは \(t\) が \(\Rtest{C}\) を認識することだけを使う。
-\(2^k>|\T|\) となる \(k\) をとる。\(\{U,V\}\) のブロック \(k\) 個からなる相異なる積 \(a\ne b\) で値の等しいものがある。
-\(\idemexp{t}=|\T|!\) とおく。\(a^{\idemexp{t}}\ne b^{\idemexp{t}}\) は長さが等しく値は冪等元 \(e=t(a)^{\idemexp{t}}\) なので、可換でない。
-\(e'=(e\,t(Z)\,e)^{\idemexp{t}}\) は \(e'\le e\) を満たす冪等元である。
-(b) より \(Pa^{\idemexp{t}}Q\in \Rtest{C}\)、\(P(a^{\idemexp{t}}Za^{\idemexp{t}})^{\idemexp{t}}Q\notin \Rtest{C}\) なので、\(p=t(P)\)、\(q=t(Q)\)（空の詰め物には新しい単位元）が \eqref{eq:exposed} を満たす。特に \(e'\ne e\) である。
-
-(a)\(\Rightarrow\)(c)。初期状態 \(i\) をもつ \(\Rtest{C}\) の完全 DFA をとる。その遷移射は \(\Rtest{C}\) を認識するので、(a)\(\Rightarrow\)(b)\(\Rightarrow\)(a) により、冪等な作用 \(E'<E\)、\(iPEQ\) が受理で \(iPE'Q\) が非受理となる語 \(P,Q\)、\(E\) として作用する長さの等しい相異なる二語 \(a',b'\) がある。
-\(r=iPE\)、\(r'=iPE'\) とおく。\(Q\) が (i) を、\(E'\) として作用する語が (ii) を、\(a',b'\) が (iii) を与える。
-
-(c)\(\Rightarrow\)(b)。\(P\) を \(r\) に達する語、\(Q\) を (i) の語、\(u\ne v\) を (iii) の二語、\(z\) を (ii) の語とする。
-\(U=u^{|z|}\)、\(V=v^{|z|}\)、\(Z=z^{|u|}\) とおく。\(\{U,V\}\) のブロックは \(r\) と \(r'\) を固定し、\(Z\) は両者を \(r'\) へ送る。
-よって \(Z\) を含まない積は \(r\) を \(r\) へ、\(Z\) を含む積は \(r\) を \(r'\) へ送る。(i) より (b) が成り立つ。
-また \(rZ=r'\ne r=rU=rV\) なので \(Z\ne U,V\) である。
-
-(b) は \(\Rtest{C}\) だけに言及するので、同値性はすべての認識射とすべての完全 DFA について成り立つ。
-\end{proof}
-
-\begin{corollary}[正則言語についての判定]\label{cor:intrinsic}
-条件~\eqref{eq:FC} が成り立たないのは、\(\Tests\) のある検査が定理~\ref{th:pair} の条件を満たすときに限る。
-したがってこの条件は検査を同時に認識する射によらず、検査ごとに異なる射を使っても、各検査について個別に成立することと全体で成立することは同値である。
-\(n\) 状態の完全 DFA で与えられた検査については、時間 \(O(|\Sigma|n^2)\) で判定できる。
-\end{corollary}
-\begin{proof}
-前半の二つの主張は定理~\ref{th:pair} の (a)\(\Leftrightarrow\)(b) から従う。
-時間の上界には、状態の対を頂点とし、文字 \(a\) ごとに辺 \((r,r')\to(ra,r'a)\) をもつ同期積の上で (c) を調べる。
-(i) は、第一成分が受理で第二成分が非受理の対からの後ろ向き到達可能性である。
-(ii) について、\((r,r')\) から \((r',r')\) への道では、第二成分は DFA における \(r'\) の強連結成分にとどまる。
-逆に、その成分の中で二成分が一致すれば、そろって \(r'\) へ戻れる。
-よって (ii) は、第二成分が DFA の一つの成分にとどまる辺だけを使った、対角からの後ろ向き到達可能性である。
-(iii) は、同期積における \((r,r')\) の強連結成分が、異なる文字をもつ内部の辺を二本出す頂点を含むことと同値である。
-長さの等しい相異なる閉路があれば、最初に分かれる箇所がそのような頂点である。
-逆にそのような二辺があれば、\((r,r')\) で閉じ、どちらかが終わる前に分かれる閉路 \(u_1\ne u_2\) が得られ、\(u_1u_2\) と \(u_2u_1\) が (iii) を満たす。
-\(r\) の到達可能性と強連結成分は、頂点 \(n^2\) 個・辺 \(|\Sigma|n^2\) 本の同期積の大きさについて線形時間で求まる。
-\end{proof}
-従って固定された正則言語内の短い証人だけを求める条件は、それを認識するすべての状態変換に短い証人を求める条件より真に弱い。
-例~\ref{ex:direction} がすでに両者を分けている。
-
-\subsection{証明の構成}\label{sec:roadmap}
-
-定理~\ref{th:main} と定理~\ref{th:completion} の証明は三つの道筋をたどる。
-\begin{itemize}
-\item 二穴以上：語の有界言語への一様簡約（第~\ref{sec:growth}節）\(\to\) 短い充足語（第~\ref{sec:completion}節）\(\to\) 短い証拠（第~\ref{sec:learn}節）。
-\item 一穴の上界：可換なファイバー \(\to\) 周期分解と像の大きさによる降下（第~\ref{sec:period}節）\(\to\) 短い充足語 \(\to\) 短い証拠。
-\item 一穴の下界：可換でないファイバー \(\to\) 符号化した括弧付き倍増の族 \(\to\) 成功するすべての作用素と学習者が見なければならない指数長の文（第~\ref{sec:lower}節）。
-\end{itemize}
-上界の二つの道筋と学習の部分は、補題~\ref{lem:onecontext}（M1）に基づく。受理文脈を共有すれば分布が等しくなるので、最短の証拠の中では文脈が穴埋めの長さを決める。
-表~\ref{tab:modules} はこれらの道筋を部品に分ける。
-各部品は自己完結した主張をもち、その証明は同じ行に挙げた部品と引用文献だけを使う。
-定理~\ref{th:completion} は \(\holes\ge2\) で M1、M3、M4、M5 を、\(\holes=1\) で M1、M2、M4、M6--M12 を使い、必要性は M2 と M13 を使う。第~\ref{sec:proof-completion}節がこれらをまとめる。
-定理~\ref{th:main} は M14 を加える（第~\ref{sec:proof-main}節）。
-第~\ref{sec:growth}節、定理~\ref{th:pair}、補題~\ref{lem:source}--\ref{lem:encoded} は語と正則言語だけを扱う。第~\ref{sec:period}節と第~\ref{sec:lower}節の困難な族は CFG の構文木を使う。ファンアウト二以上の MCFG が入るのは、二穴の第~\ref{sec:completion}節と、第~\ref{sec:tuples}節、第~\ref{sec:reduced}節だけである。
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lp{0.42\textwidth}p{0.22\textwidth}p{0.2\textwidth}@{}}
-\toprule
-& 主張 & 使うもの & 種類\\
-\midrule
-M1 & 補題~\ref{lem:onecontext}：一つの文脈、一つの類 & 定義 & --\\
-M2 & 補題~\ref{lem:minimal}--\ref{lem:restricted}：過渡的な語、イデアル \(I\) & \cite{BPR} & 有限半群\\
-M3 & 定理~\ref{th:test}：二穴での一様簡約 & M1 & 語\\
-M4 & 補題~\ref{lem:height}：高さの抑えられた注釈付き構文木 & \cite{Seki} & MCFG\\
-M5 & \eqref{eq:movepow}、補題~\ref{lem:savings}--\ref{lem:equal} と \eqref{bound}：二穴での充足 & M1、M3、M4 & 計数\\
-M6 & 補題~\ref{lem:crossing}：交差による交換 & \cite{ORW} 参照 & CFG の木のみ\\
-M7 & 補題~\ref{lem:powers}：相異なる冪 & M1 & 語\\
-M8 & 補題~\ref{lem:sites}：置換箇所 & M7 & CFG の木\\
-M9 & 補題~\ref{lem:fewsites}：少数の置換箇所 & M1、M6--M8 & CFG の木\\
-M10 & 補題~\ref{lem:period}：局所周期 & M8、M9 & 組み合わせ\\
-M11 & 補題~\ref{lem:decomp}：周期分解 & M2、\cite{BPR} & 有限状態\\
-M12 & 一穴での充足 & M4、M10、M11 & 組み合わせ\\
-M13 & 補題~\ref{lem:source}--\ref{lem:encoded}、\ref{lem:delete}：困難な族 & M2 & 構成\\
-M14 & 定義~\ref{def:ruletest}、命題~\ref{prop:sorted}、\ref{prop:ordinary}、\ref{prop:reduced}、補題~\ref{lem:binary}、\ref{lem:enlarge}、\ref{lem:texts}：学習 & M1、M3、定理~\ref{th:completion}、\cite{Y15} & 学習\\
-\bottomrule
-\end{tabular}
-\caption{分類の部品。系~\ref{cor:intrinsic} と系~\ref{th:boolean} はこれらを使うが、これらには使われない。}\label{tab:modules}
-\end{table}
+第~\ref{sec:growth}--\ref{sec:learn}節は二つの定理を次の順に証明する。
+第~\ref{sec:growth}節は語を数える。一穴ではどの語も単独の類をなすので、個数は \(t\) だけで決まり、有限半群~\cite{BPR} から読み取れる。二穴ではすべての語が一つの有界言語に帰着する（定理~\ref{th:test}）。これが定理~\ref{th:completion} の (i)\(\Leftrightarrow\)(ii) を与える。
+第~\ref{sec:completion}節は \(\holes\ge2\) で (i)\(\Rightarrow\)(iii) を、定理~\ref{th:test} と高さの抑えられた構文木から示す。第~\ref{sec:period}節は \(\holes=1\) の場合を、可換なファイバーと周期分解から示す。
+第~\ref{sec:lower}節は (iv)\(\Rightarrow\)(i) のための困難な族を作り、定理~\ref{th:completion} の証明を完成させ、その条件を検査から読み取る方法を示す。第~\ref{sec:learn}節は短い充足語を証拠に変え、定理~\ref{th:main} を証明する。
+補題~\ref{lem:onecontext} は全体を通して使う。受理文脈を共有すれば分布が等しくなるので、最短の証拠の中では文脈が穴埋めの長さを決める。
+第~\ref{sec:growth}節と第~\ref{sec:lower}節の最後の部分は語と正則言語だけを扱う。第~\ref{sec:period}節と困難な族は CFG の構文木を使う。ファンアウト二以上の MCFG が入るのは、第~\ref{sec:completion}節と第~\ref{sec:tuples}節、第~\ref{sec:reduced}節だけである。
 
 
