@@ -136,6 +136,10 @@ is far too strong a requirement to be useful.''
 \cite{KuriyamaTCS1} がこれらの上界を示した型付けは局所群なので（第~\ref{sec:evidence}節）\(\Fcomm{s}\) が成り立ち、第~\ref{sec:wordops}節によりこれらの型付けのもとで \(\Rec{s}\) 自身が多項式の特性標本をもつ。すなわち定理~\ref{th:main} は、\cite{KuriyamaTCS1} の窓と群の条件を必要十分条件に広げる。二穴の簡約、独立な正則検査の分類、任意の一穴型付けに対する降下法は新しく、本稿の結果と証明は同論文の結果に依存しない。
 \(k,l\)-代入可能性の窓の長さ~\cite{Y08} と同じく、型付けはクラス全体で固定される。型付けはクラスのパラメータであって、各対象の記述の一部ではない。定理~\ref{th:main} は、どの固定した型付けが証拠の指数的なコストなしにこの役割を果たせるかを述べる。
 
+\paragraph{本稿の構成}
+第~\ref{sec:model}節で定義を与え、二つの定理を述べる。第~\ref{sec:learn}節は学習者を述べ、定理~\ref{th:completion} の短い充足語から定理~\ref{th:main} の上界を導く。
+第~\ref{sec:growth}--\ref{sec:lower}節は定理~\ref{th:completion} を証明する。第~\ref{sec:growth}節は代入を法として語を数え、第~\ref{sec:completion}節と第~\ref{sec:period}節は二穴と一穴で短い充足語を作り、第~\ref{sec:lower}節は指数下界を構成する。この下界は定理~\ref{th:main} の必要性も与える。
+
 \section{準備と主定理}\label{sec:model}
 
 \subsection{文脈と型付き代入可能性}
@@ -343,12 +347,49 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 従って \(\mathcal F\) は \(\Rec{s}\) の特性標本であり、\(\mathcal F\) をどう並べても \(\mathsf{Learn}_s\) の意味的固定列になる。その後は文法そのものも変わらない。
 ここで順序が効かないのは、\(\mathcal F\) のどの語も残り三語の文法では生成されないからである。従って \(\mathcal F\) の各語は読まれたときに必ず取り替えを起こし、最後の取り替えでは \(\mathcal F\) 全体が使われる。
 その費用 \(14\) は最小である。標本が \(\mathrm c\) を含む語を一つ \(w\) しか含まなければ、\(\mathrm c\) を含む因子はすべて \(w\) の因子であり、共通の文脈をもつそのような二つの因子は消去律により等しい。従って文法が生成する \(\mathrm c\) を含む語は \(w\) だけである。\(\mathrm e\) についても同様である。よって固定列は \(\mathrm c\) を含む語を二つ、\(\mathrm e\) を含む語を二つ含み、最も安いのが \(\mathcal F\) の語である。
+表~\ref{tab:run}(a) に \((\mathrm c,\mathrm e,\mathrm{aeb},\mathrm{aacbb},\mathrm{aaebb})\) での動きを、表~\ref{tab:run}(b) に Clark と Eyraud の学習者の動きを示す。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+読んだ語 & 文法 & 文法の言語\\
+\midrule
+\multicolumn{3}{@{}l}{(a) \(\mathsf{Learn}_s\)}\\
+\(\mathrm{c}\) & 取り替え & \(\{\mathrm c\}\)\\
+\(\mathrm{e}\) & 取り替え & \(\{\mathrm c,\mathrm e\}\)\\
+\(\mathrm{aeb}\) & 取り替え & \(\{\mathrm c\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
+\(\mathrm{aacbb}\) & 取り替え & \(L\)\\
+\(\mathrm{aaebb}\) & 維持 & \(L\)\\
+\addlinespace
+\multicolumn{3}{@{}l}{(b) Clark--Eyraud（自明な型付け）}\\
+\(\mathrm{c}\) & 取り替え & \(\{\mathrm c\}\)\\
+\(\mathrm{e}\) & 取り替え & \(\{\mathrm c,\mathrm e\}\)\\
+\(\mathrm{aeb}\) & 取り替え & \(\{\mathrm a^n\mathrm c\mathrm b^n\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\ni\mathrm{acb}\)\\
+\addlinespace
+\multicolumn{3}{@{}l}{(c) \(\mathsf{Learn}_{s'}\)、固定列でない}\\
+\(\mathrm a^4\mathrm e\mathrm b^4\) & 取り替え & \(\{\mathrm a^4\mathrm e\mathrm b^4\}\)\\
+\(\mathrm a^3\mathrm e\mathrm b^3\) & 取り替え & \(\{\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
+\(\mathrm{aacbb}\) & 取り替え & \(\{\mathrm{aacbb},\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
+\(\mathrm{aeb}\) & 取り替え & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
+\(\mathrm{c}\) & 取り替え & \(\{\mathrm a^{2m}\mathrm c\mathrm b^{2m}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
+\(\mathrm{aaebb}\) & 維持 & 変わらない\\
+\addlinespace
+\multicolumn{3}{@{}l}{(d) \(\mathsf{Learn}_{s'}\)、固定列}\\
+\(\mathrm a^4\mathrm e\mathrm b^4\), \(\mathrm a^3\mathrm e\mathrm b^3\), \(\mathrm{aacbb}\) & 取り替え & (c) と同じ\\
+\(\mathrm{aaebb}\) & 取り替え & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
+\(\mathrm{aeb}\) & 維持 & 変わらない\\
+\(\mathrm{c}\) & 取り替え & \(L\)\\
+\bottomrule
+\end{tabular}
+\caption{例の学習者の動き。読んだ語を現在の文法がすでに生成するとき、文法は維持される。}\label{tab:run}
+\end{table}
 
 この学習者の二つの変種は、型付けと順序がどちらも効くことを示す。
 第一に、\(s'\) を \(\mathrm a\) の個数の偶奇も記録する型付けとする。\(s'\) は \(s\) を細かくしたものなので \(L\in\Sub_1(s')\) でもあり、\(\mathsf{Learn}_{s'}\) は \(L\) を同定する。
 しかし \(\mathrm e\) と \(\mathrm{aeb}\) は型が異なりつながらないので、\(\mathrm e\) を含む語のうち \(\Rec{s'}(\mathcal F)\) が生成するのは \(\mathrm e\) と \(\mathrm{aeb}\) だけである。列 \((\mathrm c,\mathrm{aacbb},\mathrm e,\mathrm{aeb},\mathrm{aaebb})\) は固定列で、費用は \(14\) でなく \(20\) である。細かい型付けはつなぐ因子が少なく、より多くの証拠を要する。
 第二に、\(\mathsf{Learn}_{s'}\) では順序が効く。集合 \(\mathcal F'=\{\mathrm c,\mathrm{aacbb},\mathrm{aeb},\mathrm{aaebb},\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\) は \(\Rec{s'}\) の特性標本だが、その並べ方 \((\mathrm a^4\mathrm e\mathrm b^4,\mathrm a^3\mathrm e\mathrm b^3,\mathrm{aacbb},\mathrm{aeb},\mathrm c,\mathrm{aaebb})\) は固定列でない。
-最初の五語の後の文法は \(\mathrm{aaebb}\) を生成するが \(\mathrm e\) を生成しない。そのため最後の語は何も変えず、\(\mathrm e\) は欠けたままである。\(\mathrm{aaebb}\) を \(\mathrm{aeb}\) より前に置く並べ方は固定列である。最後の取り替えが \(\mathrm c\) で起き、そこで六語すべてが使われるからである。
+最初の五語の後の文法は \(\mathrm{aaebb}\) を生成するが \(\mathrm e\) を生成しない。そのため最後の語は何も変えず、\(\mathrm e\) は欠けたままである（表~\ref{tab:run}(c)）。\(\mathrm{aaebb}\) を \(\mathrm{aeb}\) より前に置く並べ方は固定列である。最後の取り替えが \(\mathrm c\) で起き、そこで六語すべてが使われるからである（表~\ref{tab:run}(d)）。
 作用素 \(\Rec{s'}\) と学習者 \(\mathsf{Learn}_{s'}\) は同じ文法を作る。違うのは、学習者が語を順に読み、すでに生成できる語を読み流すことだけである。
 従って \(\mathcal F'\) は作用素の特性標本なのに、学習者にとってそれで足りるかどうかは読む順序で決まり、これは集合では表せない。意味的固定列を列について定義するのはこのためである。
 ただし最小費用はここでは一致し、どちらも \(20\) である。保守的な学習者では、最後の取り替えまでに読んだ語が特性標本をなすので、固定列の最小費用は特性標本の最小費用を下回らない。
@@ -454,14 +495,3 @@ CFG ではランク二が必要である。どの型付けでも、線形 CFG �
 
 \(\holes=1\) では条件 (ii) は語だけについての主張である。
 単集合はすべて \(\Sub_1(s)\) を満たす（第~\ref{sec:growth}節）ので、\(D_{1,s,t,\Tests}(n)\) は \(t\) 値が \(I\) の外にある長さ \(n\) 以下の正の語の個数にほかならない。
-
-\subsection{証明の順序}\label{sec:roadmap}
-
-第~\ref{sec:growth}--\ref{sec:learn}節は二つの定理を次の順に証明する。
-第~\ref{sec:growth}節は語を数える。一穴ではどの語も単独の類をなすので、個数は \(t\) だけで決まり、有限半群~\cite{BPR} から読み取れる。二穴ではすべての語が一つの有界言語に帰着する（定理~\ref{th:test}）。これが定理~\ref{th:completion} の (i)\(\Leftrightarrow\)(ii) を与える。
-第~\ref{sec:completion}節は \(\holes\ge2\) で (i)\(\Rightarrow\)(iii) を、定理~\ref{th:test} と高さの抑えられた構文木から示す。第~\ref{sec:period}節は \(\holes=1\) の場合を、可換なファイバーと周期分解から示す。
-第~\ref{sec:lower}節は (iv)\(\Rightarrow\)(i) のための困難な族を作り、定理~\ref{th:completion} の証明を完成させ、その条件を検査から読み取る方法を示す。第~\ref{sec:learn}節は短い充足語を証拠に変え、定理~\ref{th:main} を証明する。
-補題~\ref{lem:onecontext} は全体を通して使う。受理文脈を共有すれば分布が等しくなるので、最短の証拠の中では文脈が穴埋めの長さを決める。
-第~\ref{sec:growth}節と第~\ref{sec:lower}節の最後の部分は語と正則言語だけを扱う。第~\ref{sec:period}節と困難な族は CFG の構文木を使う。ファンアウト二以上の MCFG が入るのは、第~\ref{sec:completion}節と第~\ref{sec:tuples}節、第~\ref{sec:reduced}節だけである。
-
-
