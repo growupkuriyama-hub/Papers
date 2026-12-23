@@ -251,3 +251,7 @@ f169aeab の改稿後、`checks/replay.py` の英日ディスプレイ照合が7
 ## 2026-12-23 補題 geometry を定義 2.1 の文脈で書き直す
 
 d 穴文脈は定義 2.1(a) で内側の隙間が空でないものとして定義済みなので、(a) の位置 i_k, j_k による言い直しと「Equivalently …」を削り、(a) を「w = E[u] となる d_A 穴文脈 E があり、部分木の差し替えで E[u'] を得る」とした。(c) の証明は (a) の文脈をとるだけにした。補題 nonadjacent の「非終端記号の量」(JA)・「the same parameter」(EN)も厚みの名称に合わせた。
+
+## 2026-12-23 補題 geometry の (c) を (a) に統合
+
+(c)(各 A の短い一様な文脈 E_A)は (a) と τ_rule の定義だけから出て (b) を使わないので、(a) の末尾に "In particular …" として統合し、証明も (a) の末尾に移した。項目は (a) 文脈・(b) 厚みの二つ。geometry(c) への参照(§2.5 Representatives)は (a) に変更。
