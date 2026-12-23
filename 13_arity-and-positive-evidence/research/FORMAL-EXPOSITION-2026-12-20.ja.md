@@ -230,3 +230,16 @@ f169aeab の改稿後、`checks/replay.py` の英日ディスプレイ照合が7
 - §6:A→w、W→χ、Z→\bar z、補題 fewsites の半群元 w→μ。
 - §7:外側の語 P,Q→\bar p,\bar q(値 p,q と区別)、A,B→α,β(ℓ_A→ℓ_α)、J_σ→γ_σ、元の因子 F,G→\hat x,\hat y、定理 th:pair の U,V,Z→c_1,c_2,c_3。
 χ を選んだのは ω が既存の ϖ(\idemexp)と紛れるため。整数(B,U,F,R,M)、集合(Q,W_n)、変換(E,E')、Ξ は据え置き。
+
+## 2026-12-23 TCS#1(arXiv:1409.6247v5 = R1)との記法の統一
+
+英日両版で TCS#1 の記法に合わせた。
+- 新しい単位元:一般の \(h:\Sigma^+\to H\)、\(H^\sharp\)、\(\widehat h\) をやめ、TCS#1 補題2.2 の \(\M^\sharp=\M\cup\{\mathbf 1_\sharp\}\)、\(\widehat s(\lambda)=\mathbf 1_\sharp\) に。\(\T^\sharp\)、\(\widehat t\) も同じ記法と明記。本文中の「fresh identity」は \(\mathbf 1_\sharp\)(growth の \(p=q=\mathbf 1_\sharp\)、period の \(p_0\)、obstruction の空の外部)。
+- 自明な型付け \(s_{\mathrm{triv}}\)→\(s_0\)。二元半束 \(\mathsf U_1\)→\(U_1\)。
+- 括弧の例:\(\Sigma_2\)→\(\Gamma_{\mathrm{br}}\)、\(s_2\)→\(s_{\mathrm U}\)、目印のない唯一の語 \(w_n\)→\(w_n^*\)。§7 の符号化後の語は \(w_n=\operatorname{enc}(w_n^*)\) と定義。族は TCS#1 の \(L_n\) で、本稿では符号化に \(L_n\) を使うため \(W_n\) と書くと明記。
+- 冒頭の倍化文法 \(X_i\)→\(D_i\)(TCS#1 §5.3 と同じ)。
+- テキストの接頭列 \(\sigma_n\)→\(\mathcal T[n]\)。
+- 非終端記号の厚み \(\tau\)→\(\tau_G\)(名称も nonterminal thickness)。Y11 の \(t_G,\tau_G\) との対応は明記。
+- 1穴では文脈 \(u\hole v\) を終端文脈 \((u,v)\) と同一視し \(\D_L(x)\) を TCS#1 の分布と一致させる。
+- 実現される \(X=(A,\uu m)\) は \(d=1\) で TCS#1 §5.1 の \(A_m\)。\(\Rec{s}\) の規則名 (B)(L)(U)(S)、空文法 \(H_0\)、費用 = TCS#1 の characteristic data、\(\ttyp_s(G)\)、\(\mathbf{LI}\vee\mathbf{Grp}\) を本文に明記。
+- 日本語版 learning の旧い一文(\(\tauNT_G\) の定義)を英語版に合わせて削除。
