@@ -1,33 +1,53 @@
 \section{Short completions with one hole}\label{sec:period}
 
-Now \(\holes=f=1\). This section proves (i) \(\Rightarrow\) (iii) of
-Theorem~\ref{th:completion} at one hole. Again an accepting context will determine a length.
-Here the short words left by a cut need not lie in a bounded
-language. We shall count the cuts of a parse instead.
-For \(s(A)=e=e^2\), write \(\equiv\) for \(\disteq{L}{s}\) and put
+Let \(\holes=f=1\) and assume \eqref{eq:FC}. We continue with the
+shortest completion \(W\) and the binary parse of height at most
+\(\Hht\) from Section~\ref{sec:completion}. The exchange
+\eqref{eq:movepow} uses two holes and is no longer available.
+Instead we shall bound the number of distinguishable powers in a
+single slot.
+
+Write \(\equiv\) for \(\disteq{L}{s}\). For a positive word \(A\)
+with \(s(A)^2=s(A)\), define
 \[
  \per{L}(A)=\min\{d>0:A\equiv A^{1+d}\},\qquad \min\varnothing=\infty .
 \]
-The key is to
-split one interval at two different points. We
-shall write the two left parts first and then the two right
-parts, so the matching pairs cross. In a binary parse one
-part can then be exchanged without its partner.
+If \(\per{L}(A)<\infty\), any exponent greater than this period can
+be decreased by the period without changing the distribution.
+When \(t(A)\) is also idempotent, the decrease preserves a slot test.
 
-We need a marked variant of the interchange lemma
-of Ogden, Ross and Winklmann~\cite[p.~412]{ORW}. Their words
-have equal length. Here we align the cuts relative to one piece.
+Two facts suffice. First, in a subtree of height \(h\), an occurrence
+of \(A^\nu\) has \(\min(\nu,\per{L}(A))\) polynomially bounded in
+the grammar parameters and \(h\) for each fixed \(A\)
+(Lemma~\ref{lem:period}). Second, under \eqref{eq:FC} each slot
+consists of a constant number of such powers and a polynomial number
+of other letters (Lemma~\ref{lem:decomp}). Only the second fact uses
+the test languages.
+
+\subsection{An interchange bound}
+
+The proof of the first fact uses a marked variant of the interchange
+lemma of Ogden, Ross and Winklmann~\cite[p.~412]{ORW}. We form words
+with four pieces, bearing indices \(i,j,i,j\) in this order.
+An interval of a binary parse can isolate a whole piece together with
+parts of its neighbours while missing its partner. The two fringes
+allow us to align the intervals even for words of different lengths.
 
 \begin{lemma}[Crossing]\label{lem:crossing}
 Let \(G\) be a positive binary CFG with \(\Nnt\) nonterminals, let
 \(u_0,v_0\in\Sigma^*\) and let \(\alpha_i,\beta_i\in\Sigma^+\) for
 \(1\le i\le M\). Suppose that every word \(w_{ij}=u_0\alpha_i\alpha_j\beta_i\beta_jv_0\)
-(\(1\le i,j\le M\)) belongs to \(L(G)\) and has length at most \(\Lambda\), while changing
-the
-index of exactly one of the first three pieces, as in
-\(u_0 \alpha_{i'}\alpha_j\beta_i\beta_jv_0\), \(u_0 \alpha_i\alpha_{j'}\beta_i\beta_jv_0\) or
-\(u_0 \alpha_i\alpha_j\beta_{i'}\beta_jv_0\) with \(i'\ne i\) and \(j'\ne j\), gives a
-word outside \(L(G)\). Then \(M\le3\Nnt(\Lambda+1)^2\).
+(\(1\le i,j\le M\)) belongs to \(L(G)\) and has length at most \(\Lambda\), and suppose that changing the index of any \emph{one} of the first
+three pieces always gives a word outside \(L(G)\). More precisely,
+for every \(i,j\) the three forbidden forms are
+\[
+ \begin{array}{ll}
+ u_0\alpha_{i'}\alpha_j\beta_i\beta_jv_0,&i'\ne i,\\
+ u_0\alpha_i\alpha_{j'}\beta_i\beta_jv_0,&j'\ne j,\\
+ u_0\alpha_i\alpha_j\beta_{i'}\beta_jv_0,&i'\ne i .
+ \end{array}
+\]
+Then \(M\le3\Nnt(\Lambda+1)^2\).
 \end{lemma}
 \begin{proof}
 In a successful tree for each indexed pair mark the first
@@ -37,16 +57,25 @@ marks \(k,k+1\) enclose the entire piece \(k\). On either side the
 node covers only a fringe of the neighbouring piece, allowing
 \(u_0\) on the left and \(\beta_jv_0\) on the right at the extremes.
 In particular it misses the partner of \(k\) two places away.
+For \(k=2\), for instance, the yield has the form
+\(p\alpha_j q\), with \(p\) a suffix of \(\alpha_i\) and \(q\) a
+prefix of \(\beta_i\). Neither fringe depends on \(j\) once \(i\)
+and the two fringe lengths are fixed.
 
 Record \(k\), the node label, both fringe lengths and the
 \emph{other} index (\(i\) for \(k=2\), \(j\) otherwise).
 This fixes both fringes, as the indices alternate. Equal records
 allow a subtree graft changing only piece \(k\), so its index
 must agree too. Counting the records gives
-\(M^2\le3NM(\Lambda+1)^2\).
+\(M^2\le3\Nnt M(\Lambda+1)^2\).
 \end{proof}
 
-\subsection{Distinct powers, sites and the exchange}
+\subsection{Distinct powers and disjoint intervals}
+
+We will apply Lemma~\ref{lem:crossing} to many ways of cutting a
+power into two parts. The next two lemmas construct disjoint intervals
+where a common replacement can be made. The third bounds their number
+unless a replacement of smaller image size is possible.
 
 Use the faithful right action on \(\M^\sharp\) of Section~\ref{sec:growth}.
 Write \(\iota(x)\) for the size of the image of \(x\). Multiplication on
@@ -64,10 +93,11 @@ contrary to \(0<k-j<R\le\per{L}(A)\).
 \end{proof}
 
 \paragraph{Changes and covers.}
-Fix a successful tree of a trim positive binary CFG with \(\Nnt\)
-nonterminals and shortest ordinary yields of length at most \(\tauNT\), and
-suppose \(A^R\) occurs in the yield of a subtree of height \(h\). Measure
-aligned intervals in \(A^R\) in copies of \(A\), and words in letters.
+Let \(G\) be a trim positive binary CFG with \(\Nnt\) nonterminals
+and nonterminal thickness at most \(\tauNT\). Put \(L=L(G)\).
+In a successful tree, suppose \(A^R\) occurs in the yield of a
+subtree of height \(h\), counting nodes on a longest path.
+Measure aligned intervals in copies of \(A\) and word lengths in letters.
 A \emph{change} on an interval replaces disjoint whole
 subtrees inside the interval by arbitrary derivations from their
 respective labels. It preserves grammatical acceptance. All intervals
@@ -104,9 +134,10 @@ this threshold and suppressing unary nodes gives at most \(n'+2h+1\)
 leaves, each of yield shorter than \(|A|(B+2)\). Thus
 \(U-4<(n'+2h+1)(B+2)\).
 
-We select the nodes as follows.
+If \(n'=0\) the asserted lower bound is negative and we take
+the empty collection. Otherwise select the nodes as follows.
 
-\emph{Groups.} The rounding lengths of a counted node are the numbers of
+\emph{Grouping by the two cuts.} The rounding lengths of a counted node are the numbers of
 letters added on its two sides when its yield is rounded outwards to copy
 boundaries; both lie in \([0,|A|)\). Group the counted nodes by label and
 the two rounding lengths. There are at most \(\Nnt{|A|}^2\) groups, so the
@@ -139,17 +170,26 @@ are copies of \(A\). Replacing the subtrees at any set of kept nodes by one
 derivation from \(X\) therefore turns each of those sites into the same
 word.
 \end{proof}
+\subsection{Bounding the number of sites}
+
+Here is the case that will be used in the descent. Suppose that
+each of \(n\) disjoint sites can be changed to the same short word
+\(z\), where \(s(z)=x=ex\). If no short change has smaller image
+size than \(x\), we shall find many ways of splitting the same
+exponent \(\Delta\) into \(o_i\) and \(\Delta-o_i\). The two parts
+will give the pieces \(\alpha_i,\beta_i\) of
+Lemma~\ref{lem:crossing}. We state the bound allowing an initial
+power \(A^{u_i}\) at site \(i\). The application has \(u_i=0\).
+
 \begin{lemma}[Few sites]\label{lem:fewsites}
 In the situation of Lemma~\ref{lem:sites} take disjoint aligned intervals \([l_i,r_i)\), \(1\le i\le n\), in order in
 the last \(U\) copies of the window. Suppose each admits a change of length
 at most \(F\), equivalent under \(\equiv\) to a word \(A^{u_i}z\) of the
-same length, where \(x=s(z)=ex\), \(u_i\ge0\) and \(k_i=l_i+u_i<r_i\).
+same length, where \(z\in\Sigma^+\) is common to all sites, \(x=s(z)=ex\), \(u_i\ge0\) and \(k_i=l_i+u_i<r_i\).
 If every change on a nonempty aligned interval in the window to at most
 \(2F+\Lred\) letters has image size at least \(\iota(x)\), then
 \(n=O_s\bigl(\Nnt(F+\Pi)^2\bigr)\), with a constant depending only on \(|\M|\).
 \end{lemma}
-This lemma contains the whole comparison argument of this section.
-We use it in Lemma~\ref{lem:period}.
 \begin{proof}
 Measure positions in copies from the start of the window, put
 \(n_0=2|\M|+1\) and \(\Lambda_0=n_0(F+\Lred)\), and assume \(n\ge {n_0}\).
@@ -158,7 +198,7 @@ in the original exterior. Equivalent replacement words also preserve
 acceptance, since equivalence is preserved by concatenation. For \(0\le {l_\ast}\le l_j\), changing just interval \(j\) turns
 \([l_\ast,r_j)\) into a word equivalent to \(A^{k_j-l_\ast}z\).
 
-\emph{Good triples.} Call \(a<b<c\) good if there are words \(\alpha,\beta\)
+\emph{Step 1. Finding two short pieces.} Call \(a<b<c\) good if there are words \(\alpha,\beta\)
 beginning with \(z\), each of length at most \(\Lambda_0\), with
 \[
  \alpha z\equiv A^{k_b-k_a}z,\qquad \beta z\equiv A^{k_c-k_b}z .
@@ -167,17 +207,25 @@ Any \(n_0\) of the intervals contain a good triple. Reindex them in order
 as \(1,\ldots,n_0\). Make their changes and reduce each gap between
 consecutive ones to a word \(v_j\) by its cover. With
 \(g_j=v_jA^{u_{j+1}}\) the result is equivalent to \(A^{u_1}Z\), where
-\(Z=zg_1z\cdots g_{n_0-1}z\) and \(|A^{u_1}Z|\le\Lambda_0\). For \(j<n_0\) the
+\(Z=zg_1z\cdots g_{n_0-1}z\) and \(|A^{u_1}Z|\le\Lambda_0\).
+
+For \(j<n_0\) the
 two changes \(j,j+1\) with their covered gap form a change of
 \([l_j,r_{j+1})\) to at most \(2F+\Lred\) letters, of type
 \(x\widehat s(v_j)x\) since \(ex=x\). Its image lies in the image \(Q\) of
 \(x\) and has the same size, so \(\widehat s(g_j)x=\widehat s(v_j)x\)
-permutes \(Q\). Hence every prefix type
-\(p_j=x\,\widehat s(g_1)x\cdots\widehat s(g_{j-1})x\) of \(Z\) ending at its
-\(j\)-th displayed \(z\) has image \(Q\). Among these \(n_0\) prefix types
+permutes \(Q\). Hence the prefix types
+\[
+ p_1=x,\qquad p_{j+1}=p_j\,\widehat s(g_j)x \quad(1\le j<n_0)
+\]
+all have image \(Q\).
+
+ Among these \(n_0\) prefix types
 three agree, \(p_a=p_b=p_c\) with \(a<b<c\). Write \(p_b=p_aw\) with
 \(w=\widehat s(g_a)x\cdots\widehat s(g_{b-1})x\). Then \(w\) fixes the image
-\(Q\) of \(p_a\) pointwise, so \(xw=x\). Let \(\alpha\) be the factor of \(Z\)
+\(Q\) of \(p_a\) pointwise, so \(xw=x\).
+
+Let \(\alpha\) be the factor of \(Z\)
 from its \(a\)-th displayed \(z\) up to (but not including) its \(b\)-th displayed \(z\), so that \(s(\alpha z)=xw=x\).
 On \([l_a,r_b)\), making the changes \(a,\ldots,b\) with the covered gaps,
 or just the last change, gives \(A^{u_a}\alpha z\) and \(A^{u_a}A^{k_b-k_a}z\)
@@ -186,23 +234,36 @@ respectively, up to \(\equiv\). Put \(A^{u_a}\) in the left context. Then
 accepting context, and Lemma~\ref{lem:onecontext} gives the first
 identity. The pair \(b,c\) gives \(\beta\) in the same way.
 
-\emph{Many middles.} Every \(n_0\)-set of intervals contains a good triple,
+\emph{Step 2. Fixing the two endpoints.} Every \(n_0\)-set of intervals contains a good triple,
 and every triple lies in \(\binom{n-3}{n_0-3}\) of them. So there are at least
-\(\binom nn_0/\binom{n-3}{n_0-3}=\binom n3/\binom {n_0}3\) good triples. Dividing by
+\(\binom n{n_0}/\binom{n-3}{n_0-3}=\binom n3/\binom {n_0}3\) good triples. Dividing by
 \(\binom n2\), some endpoints \(a<c\) admit
 \(M\ge(n-2)/(3\binom {n_0}3)\) good middles \(b_i\). Fix witnesses
 \(\alpha_i,\beta_i\) and put \(\Delta=k_c-k_a\), \({o}_i=k_{b_i}-k_a\in(0,\Delta)\).
 
-\emph{A short context.} Put \(l_\ast=k_c-2\Delta\). Since \(\Delta\le U\le k_c/2\) and
+\emph{Step 3. Constructing a short exterior.} Put \(l_\ast=k_c-2\Delta\). Since \(\Delta\le U\le k_c/2\) and
 \(l_\ast\le k_a<r_a\le l_c\), changing just interval \(c\) turns \([l_\ast,r_c)\)
 into a word equivalent to \(A^{2\Delta}z\). Reduce both exteriors inside the subtree by their covers
-and reach the root along a simple dependency path with shortest
-siblings. This gives a context \(u_0\hole v_0\) accepting \(A^{2\Delta}z\), with
+and use a shortest dependency path from the start symbol to the
+root label of this subtree. No label repeats on this path. At each
+of its at most \(\Nnt\) steps, the one possible sibling contributes
+at most \(\tauNT\) letters when given a shortest yield. This gives a context \(u_0\hole v_0\) accepting \(A^{2\Delta}z\), with
 \(|u_0|+|v_0|\le\Lambda_1=2\Lred+\Nnt\tauNT\).
 
-\emph{Crossing.} Apply the two identities from left to right, leaving
-the initial \(z\) of the next piece in place. Thus \(\alpha_i\alpha_j\beta_i\beta_jz\equiv
-A^{2\Delta}z\). Every word \(u_0\alpha_i\alpha_j\beta_i\beta_j(zv_0)\) therefore belongs
+\emph{Step 4. Applying the interchange bound.}
+The equations from Step 1 read
+\[
+ \alpha_i z\equiv A^{o_i}z,\qquad
+ \beta_i z\equiv A^{\Delta-o_i}z .
+\]
+Each piece begins with \(z\). Consequently, for any concatenation
+of pieces followed by \(z\), we may use the first equation or the
+second at the leftmost piece and retain the leading \(z\) of the
+next one. Iterating gives
+\[
+ \alpha_i\alpha_j\beta_i\beta_j z
+ \equiv A^{o_i+o_j+(\Delta-o_i)+(\Delta-o_j)}z=A^{2\Delta}z .
+\] Every word \(u_0\alpha_i\alpha_j\beta_i\beta_j(zv_0)\) therefore belongs
 to \(L\) and has
 length at most \(\Lambda=5\Lambda_0+\Lambda_1\). Changing the index of
 exactly one of the first three pieces changes the exponent by a nonzero
@@ -212,6 +273,12 @@ changed word outside \(L\). Lemma~\ref{lem:crossing} gives
 \(M\le3\Nnt(\Lambda+1)^2\). Thus \(n\le {n_0}+9\binom {n_0}3\Nnt(\Lambda+1)^2\), also
 valid for \(n<n_0\), and \(\Lambda=O_s(F+\Pi)\).
 \end{proof}
+
+\subsection{Descent in image size}
+
+The preceding bound will be applied at most once per distinct image
+size. The length of a window grows at each step, while the maximum
+image size allowed for a change strictly decreases.
 
 \begin{lemma}[Local period]\label{lem:period}
 Let \(L\in\Sub_1(s)\) have a trim positive binary CFG with \(\Nnt\)
@@ -232,33 +299,46 @@ and set \({\iota}_0=0\). Put
  B_0=2,\quad \gamma_0=|A|,\qquad B_{j+1}=3c_\ast \Nnt^2{\Pi}^2B_{j},\quad \gamma_{j+1}=2\gamma_{j}+5+8|A|.
 \end{equation}
 Here \(c_\ast\) is a large integer depending only on \(s,A\).
-Suppose \(R\ge B_\ell\). Inductively, every window of
-\(B_{j}\) copies in the original \(A^R\) admits a change on a nonempty
-aligned interval to at most \(\gamma_{j}\Pi\) letters, of image size at most
-\({\iota}_{\ell-j}\). For \(j=0\) keep one copy unchanged.
+Suppose \(R\ge B_\ell\). For \(0\le j\le\ell\) we prove the following assertion by induction:
+\begin{quote}
+Every window of \(B_j\) copies in the original \(A^R\) contains a
+nonempty aligned interval admitting a change to a word of length at
+most \(\gamma_j\Pi\) and image size at most \(\iota_{\ell-j}\).
+\end{quote}
+For \(j=0\) keep one copy unchanged. Assume the assertion at
+\(j<\ell\).
 
 In a window of \(B_{j+1}\) copies apply Lemma~\ref{lem:sites}
 with \(B=B_{j}\), \(U=c_\ast \Nnt^2{\Pi}^2B_{j}\). For large \(c_\ast\) it gives
 \(n\ge {c_\ast}\Nnt{\Pi}^2/(8{|A|}^2)\) sites, since \(B_{j}\ge2\) and \(2h+1\le {\Pi}\).
-One selected node contains \(B_{j}\) whole copies. Apply the induction
+A selected node contains \(B_j\) whole copies, since at most two
+partial copies are lost when its yield is rounded inwards. Apply the induction
 hypothesis there, reduce both flanks inside the node by covers, and
 replay this derivation at all sites. The common site word \(z\) satisfies
 \[
  |z|\le\gamma_{j} \Pi+2\Lred+4|A|,\qquad x=s(z)=exe,\qquad {\iota}(x)\le {\iota}_{\ell-j}.
 \]
+Indeed the two extra copies at the ends give \(x=exe\), and
+multiplication cannot increase image size.
 Lemma~\ref{lem:fewsites} with \(u_i=0\) and \(F=|z|\) would give
 \(n=O_{s,A}(\Nnt{\Pi}^2)\) if all changes of length at most \(2F+\Lred\)
 had image size at least \(\iota(x)\). Its constant is independent of \(c_\ast\),
 since \(\gamma_\ell\) is fixed. For sufficiently large \(c_\ast\) there must
 therefore be a change of smaller image size, with length at most
 \(2F+\Lred\le\gamma_{j+1}{\Pi}\). Its image size is at most \({\iota}_{\ell-j-1}\).
-At \(j=\ell\) this requires image size zero, which is impossible.
+This completes the induction. At \(j=\ell\) the original power
+contains a window of \(B_\ell\) copies, so the assertion requires image size zero, which is impossible.
 Thus \(R<B_\ell\), as required.
 \end{proof}
 
 \subsection{Periodic decomposition of a slot}
 
-\begin{lemma}[One decomposition]\label{lem:decomp}
+We now use the directed condition \eqref{eq:exposed}. We record,
+at a cut, the value of the unchanged prefix and all values obtainable
+by shortening at least one block. A repeated record distinguishes a
+successful idempotent from a smaller unsuccessful one.
+
+\begin{lemma}[Decomposition of a slot]\label{lem:decomp}
 Assume \eqref{eq:FC}. Let an interval passing a test \(C\) lie in a
 subtree of height \(h\) in a successful positive binary parse, and
 put \(\Lred=(2h+1)\tauNT\). Suppose no replacement of disjoint whole
@@ -272,7 +352,7 @@ period, preserves the distribution and the test value. The resulting
 exponent is at most \(R=\min(\nu,\per{L}(A))\).
 \end{lemma}
 \begin{proof}
-Cut the interval into blocks of \(\Lred+1\) letters and a shorter remainder.
+Cut the interval into \(n\) blocks of \(\Lred+1\) letters and a shorter remainder.
 Shorten each block by its cover. Write \({y}_i,{y'}_i\in\T\) for its values
 before and after this change, and \(q\in\T^\sharp\) for the value of
 the remainder. The changes are independent and strictly shorten the
@@ -293,7 +373,7 @@ With \(e={y}^{|\T|!}\) and \(e'=(ey'e)^{|\T|!}\), we have
 \({e'}^2=e'\le e=e^2\), \(p_i e=p_i\) and \(p_i e'\in {\Phi}_i\).
 Writing \(q_i={y}_{i+1}\cdots {y}_n q\) for the unchanged suffix value,
 we get \(p_i e q_i\in C\) and \(p_i e' q_i\notin C\).
-Thus \(e\) is exposed.
+In particular \(e'\ne e\), so \(e'<e\) and \(e\) is exposed.
 
 Let \(u\) be the original word between these two cuts. Its positive
 power \(u^{|\T|!}\) has value \(e\). By \eqref{eq:FC} it commutes with
@@ -301,7 +381,8 @@ a fixed positive representative of \(e\); hence \(u\) is a power of
 the primitive root of that representative~\cite{BPR}.
 Starting at cut zero, take the interval up to the last occurrence
 of the current pair, then keep one further block if there is one,
-and repeat. Each start pair is new, so there are at most \(\Npair\)
+and repeat. No later start can have the same pair, since we used its last
+occurrence, so there are at most \(\Npair\)
 nonempty return intervals and \(\Npair\) single blocks. The former are
 powers of fixed primitive words; the latter and the remainder use
 \(O_t(\Lred)\) letters.
@@ -318,9 +399,20 @@ in the original tree.
 \begin{proof}[Completion for \(\holes=1\)]
 Each slot of \(W\) satisfies the shortest-length hypothesis of
 Lemma~\ref{lem:decomp}.
-Use \(h\le \Hht\), \(\tauNT=\taurule\). No residue reduction can decrease
-length, so each exponent equals its \(R\), and Lemma~\ref{lem:period} bounds each slot polynomially. The blocks
-\(A\) are among the finitely many fixed by \(s,t\) in Lemma~\ref{lem:decomp},
-so the constants of Lemma~\ref{lem:period} depend only on \(s\) and \(t\).
-Since \(\Nnt=O(|G|)\) and \(\Hht\) is polynomial in \(|G|\) and \(m\), the completion has length polynomial in \(|G|,\taurule,m\).
+Use \(h\le\Hht\) and bound the nonterminal thickness of the
+binary grammar by the original \(\taurule\). Each power \(A^\nu\)
+in the decomposition has \(\nu\le\per{L}(A)\), since otherwise
+reducing it would shorten \(W\) while preserving its membership and
+all slot values. Thus Lemma~\ref{lem:period} bounds \(\nu\) itself.
+
+For clarity, put \(\Pi_*=(2\Hht+1+\Nnt)\taurule\), and let
+\(b\) be the number of distinct image sizes of elements of \(\M\).
+There are only finitely many possible bases \(A\), depending on
+\(s,t\). Summing the bounds for at most \(m\) slots and the literal
+letters gives
+\[
+ |W|=O_{s,t}\bigl(m(1+\Pi_*+(\Nnt^2\Pi_*^2)^b)\bigr).
+\]
+Since \(\Nnt=O(|G|)\) and \(\Hht=\Nnt\,O((m+1)^2)\) at fan-out one,
+this is polynomial in \(|G|,\taurule,m\).
 \end{proof}

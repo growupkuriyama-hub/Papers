@@ -1,23 +1,28 @@
 \section{Exponential lower bounds at one hole}\label{sec:lower}
 
-We prove the contrapositive of (iv) \(\Rightarrow\) (i) and
-simultaneously prove the necessity in Theorem~\ref{th:main}. Suppose
-\(\holes=1\) and \eqref{eq:FC} fails at an exposed idempotent \(e\).
-Take \(e',p,q,C\) as in \eqref{eq:exposed}. We construct a language
-substitutable even with the trivial typing, over the given alphabet.
+Suppose \(\holes=1\) and \eqref{eq:FC} fails. Fix an exposed
+idempotent \(e\), noncommuting words of value \(e\) and witnesses
+\(e',p,q,C\) to \eqref{eq:exposed}. We prove two lower bounds.
+\begin{enumerate}
+\item For an arbitrary substitution typing \(s\), we construct
+languages in \(\Sub_1(s)\) with a unique sentence passing \(C\).
+Its length is exponential, although grammar size and rule thickness
+are linear. This proves the contrapositive of
+Theorem~\ref{th:completion}(iv)\(\Rightarrow\)(i).
+\item When \(t=s\) and all tests are allowed, deleting this sentence
+leaves another target. No method successful on both targets can
+dispense with the sentence. This proves necessity in Theorem~\ref{th:main}.
+\end{enumerate}
 
-\paragraph{Idea.}
-The brackets of the source languages \(W_n\) below store a binary
-history. We encode every source letter by a codeword of value \(e\),
-except one letter whose codeword has the smaller value \(e'\). Then the
-only history without that letter is the only word of value \(e\), and
-it is exponentially long. The work is to show that the encoding keeps
-substitutability: a shared one-hole context always exposes whole source
-subtrees, which can be exchanged in every other context.
+The construction encodes \(W_n\) over the given alphabet.
+The two noncommuting words provide two distinct blocks of the same
+length. We must ensure that even comparisons starting inside a
+codeword can be lifted to substitutions in \(W_n\).
 
 \subsection{Substitutable source languages}
 
-Use the source letters \(\mathrm a,\lfloor,\rfloor,\lceil,\rceil\) of Section~\ref{sec:intro}:
+Write \(\Sigma_2=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\) for
+the source alphabet of Section~\ref{sec:intro-price}. Recall that
 \[
  W_0=\{\mathrm a\},\qquad
  W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
@@ -31,9 +36,9 @@ part~(i) there, proved by a parser. For completeness we give a direct
 proof by pairing differences, which also covers empty factors.
 
 \begin{lemma}[Substitutable sources]\label{lem:source}
-If \(uxv,uyv\in W_n\), allowing empty factors, then \(x,y\)
-have identical distributions in \(W_n\). If different, each has
-length at least three.
+If \(uxv,uyv\in W_n\), where \(u,v,x,y\in\Sigma_2^*\), then
+\(u'xv'\in W_n\) if and only if \(u'yv'\in W_n\) for every
+\(u',v'\in\Sigma_2^*\). If \(x\ne y\), then \(|x|,|y|\ge3\).
 \end{lemma}
 \begin{proof}
 Every occurrence of a member of \(W_i\) in a member of \(W_n\)
@@ -58,7 +63,8 @@ the paired replacements to obtain \(y\), and conversely.
 
 Choose words \(P,Q\) of values \(p,q\) from \eqref{eq:exposed},
 using the empty word for an adjoined identity. We treat these
-fixed exteriors in the construction itself. Choose noncommuting
+fixed exteriors in the construction itself. Throughout the encoding, values are taken under \(t\).
+Choose noncommuting
 \(x_0,y_0\) of value \(e\). Set
 \[
  A=x_0y_0,\quad B=y_0x_0,\quad {\ell_A}=|A|=|B|,\quad
@@ -72,16 +78,23 @@ distinct tags \({\chi}_\sigma\in\{A,B\}^3\) and use the code
  J_\lceil=\Xi^{\ell_A},\quad J_\sigma=A^\xi\ (\sigma\ne\lceil),\qquad
  \ell_\omega=(R_0+8+\xi)\ell_A .
 \]
-All codewords have length \(\ell_\omega\) and value \(e\) except
-that the value at \(\lceil\) is \(e'\). Write \(L_n=\operatorname{enc}(W_n)\).
+Every codeword has length \(\ell_\omega\). The marker
+\(BA^{R_0}B\) locates its boundary, the two tags identify its source
+letter, and \(J_\sigma\) determines whether its value is \(e\) or
+\(e'\). Since \(ee'=e'e=e'\), only \(\omega_\lceil\) has value
+\(e'\). Extend \(\sigma\mapsto\omega_\sigma\) by concatenation to
+\(\operatorname{enc}\), and put \(L_n=\operatorname{enc}(W_n)\).
 
 \begin{lemma}[Recognizing a boundary]\label{lem:boundary}
 In \(P L_n Q\) every occurrence of \(A^{R_0}B\) is a displayed one.
 \end{lemma}
 \begin{proof}
 The gaps between displayed runs \(A^{R_0}\), including the two outer
-gaps, have length at most \((8+2\xi)\ell_A\). Thus any run of length
-\(R_0\ell_A\) as above overlaps a displayed run in at least \(\ell_A\) letters.
+gaps, have length at most \((8+2\xi)\ell_A\). Consider a candidate occurrence of \(A^{R_0}B\).
+If its \(A\)-run met every displayed run in fewer than \(\ell_A\)
+letters, it could meet at most two runs and span at most one gap.
+Its length would be less than \((10+2\xi)\ell_A<R_0\ell_A\).
+Thus some overlap has at least \(\ell_A\) letters.
 From those \(\ell_A\) letters the two periodic continuations to the
 right agree. The actual text first departs from each continuation
 at the first mismatch of \(B\) with \(A\), at the same offset after
@@ -142,23 +155,23 @@ For \(L_n^-\) one can likewise ensure \(\taurule=O(n)\) by additionally
 allowing \(Z_i\to {\omega}_\lceil Z_{i-1} {\omega}_\rceil\) for \(i\ge2\).
 These redundant rules preserve language, linear size and rank two.
 
-A start rule adding the fixed strings \(P,Q\) preserves linear size,
-linear rule thickness and rank at most two. The test \(C\) accepts
-precisely \(P w_n Q\) in this target, by \eqref{eq:exposed}.
+A start rule adding \(P,Q\) preserves linear size, linear rule
+thickness and rank at most two. For every \(w\in L_n\),
+\[
+ t(PwQ)=
+ \begin{cases}peq & w=w_n,\\ pe'q & w\ne w_n.\end{cases}
+\]
+Hence \(Pw_nQ\) is the only sentence passing \(C\).
+Lemma~\ref{lem:encoded} gives \(PL_nQ\in\Sub_1(s)\) for every \(s\),
+since the trivial typing compares all pairs. This proves the claimed
+one-slot lower bound, including the case of a typing unrelated to \(t\).
 
-
-Thus even with any unrelated \(s\), \(P L_n Q\) defeats the one-slot
-bound. This gives (iv) \(\Rightarrow\) (i) of Theorem~\ref{th:completion}.
-
-Binarization retains the root language and linear size and thickness
-on this family, since each introduced segment occurs in a short
-use of its rule. Hence the lower bound for representatives also
-applies to binary grammars with unit and empty rules.
-
-For the full family use the singleton test \(\{e\}\) with no padding.
-The remaining necessities on the diagonal use one observation.
-Write \(\widehat s\) for the extension
-of \(s\) to \(\Sigma^*\) sending \(\eps\) to a fresh identity.
+\paragraph{From a test to a learning lower bound.}
+Now take \(t=s\), \(C=\{e\}\) and \(P=Q=\eps\). Binarization
+preserves linear size and rule thickness on this family, since each
+introduced segment occurs in a short use of its original rule. The
+following observation allows us to pass from the length of a
+word of a specified type to the cost of evidence.
 
 \begin{lemma}[Deleting one type]\label{lem:delete}
 Let \(L\in\Sub_1(s)\), \(\vartheta\in s(L\cap\Sigma^+)\) and
@@ -176,26 +189,23 @@ and the filter depends on \(x\) only through \(s(x)\). So equal-type
 factors sharing a context in \(L^{\setminus {\vartheta}}\) share it in \(L\) and have
 equal distributions in both. A characteristic sample of \(L\) without a
 word of type \(\vartheta\) lies in \(L^{\setminus {\vartheta}}\); its union with a
-characteristic sample of \(L^{\setminus {\vartheta}}\) would force both outputs. A
-locking sequence without such a word could be continued by a text for
-\(L^{\setminus {\vartheta}}\). For characteristic samples this is the argument of
-Proposition~6.4(iv) of~\cite{KuriyamaTCS1} for the family above; that
-paper does not treat learners.
+characteristic sample of \(L^{\setminus {\vartheta}}\) would force both outputs. If the
+smaller language is nonempty, append a text for it to a purported
+locking sequence omitting this type. Every prefix after the lock
+must still yield \(L\), whereas identification on the resulting
+text requires eventual convergence to the smaller language. The
+set argument generalizes~\cite[Proposition~6.4(iv)]{KuriyamaTCS1}
+to arbitrary type deletions. The text argument covers learners
+whose output can depend on the order.
 \end{proof}
 
-For \(s=t\) we have \(L_n^-=L_n^{\setminus e}\), so Lemma~\ref{lem:delete}
-applies, and \(L_n^-\) has the presentation above.
-Forcing inclusion fails on this very sublanguage,
-and the only representative of the exceptional root type must be
-\(w_n\) by the identity context. These are the necessities in
-Theorem~\ref{th:main} (Section~\ref{sec:proof-main}). Off the diagonal, the smaller language need
-not meet the promise. For trivial \(s\) the evidence is polynomial
-even when the requested \(t\)-value costs exponential length.
+For \(t=s\) we have \(L_n^-=L_n^{\setminus e}\). If \(t\) is
+unrelated to \(s\), deletion of a \(t\)-value need not preserve
+\(\Sub_1(s)\). For example, with trivial \(s\) the learning bound
+is always polynomial, even when a test requires an exponentially
+long sentence.
 
 \subsection{Proof of Theorem~\ref{th:completion}}\label{sec:proof-completion}
-
-The equivalences of Theorem~\ref{th:completion} are now proved in
-different sections. We collect them.
 
 \begin{proof}[Proof of Theorem~\ref{th:completion}]
 (i) \(\Rightarrow\) (ii), with representatives. For \(\holes\ge2\) apply
@@ -239,7 +249,7 @@ Theorem~\ref{th:test} or equal to the word itself. The growth is that of
 \subsection{Necessity in Theorem~\ref{th:main}}\label{sec:proof-necessity}
 
 \begin{proof}[Proof of Theorem~\ref{th:main}, necessity]
-Here \(t=s\) and all tests are allowed, so \eqref{eq:FC} is \eqref{eq:F}
+Here \(t=s\) and all tests are allowed, so \eqref{eq:FC} reduces to \(\Fcomm{s}\)
 by Lemma~\ref{lem:restricted}(b).
 Suppose \(\holes=1\) and \(\Fcomm{s}\) fails. Take the family
 \(L_n\) above with the test \(\{e\}\) and no padding.
@@ -248,8 +258,7 @@ of length \(\Omega(2^n)\). By Lemma~\ref{lem:delete} with \(\vartheta=e\), where
 characteristic sample of a successful operator and every semantic
 locking sequence of a successful learner contains \(w_n\), which refutes
 (b) and (c). A forcing set without \(w_n\) lies in
-\(L_n^-=L_n^{\setminus e}\in\Sub_1(s)\), which does not contain \(L_n\), which
-refutes (d). A representative for the root type \(e\) shares the identity
+\(L_n^-=L_n^{\setminus e}\in\Sub_1(s)\), which does not contain \(L_n\), refuting (d). A representative for the root type \(e\) shares the identity
 context with \(w_n\), so it is a word of \(L_n\) of type \(e\), namely \(w_n\),
 which refutes (a).
 \end{proof}
@@ -270,6 +279,11 @@ successful operator and learner.
 \end{proof}
 
 \subsection{Reading the condition from the tests}\label{sec:reading}
+
+We can decide the condition without constructing a transition
+semigroup. The obstruction consists of two distinct blocks that can
+be iterated freely and a third block that makes the test fail
+permanently within the chosen exterior.
 
 For a test \(C\in\mathcal C\) put \(\Rtest{C}=\{w\in\Sigma^+:t(w)\in C\}\).
 In a complete DFA write \(ru\) for the state reached from \(r\) on \(u\);
@@ -349,25 +363,32 @@ DFA with \(n\) states it can be decided in time \(O(|\Sigma|n^2)\).
 The first two assertions follow from Theorem~\ref{th:pair}(a)\(\Leftrightarrow\)(b).
 For the time bound check (c) on the synchronous square, whose
 vertices are the pairs of states and whose edges are
-\((r,r')\to(ra,r'a)\) for letters \(a\). Condition (i) is backward
+\((r,r')\to(ra,r'a)\) for letters \(a\).
+
+\emph{Separating suffix (i).} Compute backward
 reachability from the pairs with first state accepting and second
-rejecting. For (ii), a path from \((r,r')\) to \((r',r')\) keeps its second
+rejecting.
+
+\emph{Common reset (ii).} A path from \((r,r')\) to \((r',r')\) keeps its second
 coordinate in the strongly connected component of \(r'\) in the DFA.
 Conversely, once the two coordinates meet inside that component they
 can return together to \(r'\). So (ii) is backward reachability from
 the diagonal along the edges whose second coordinate stays in one
-component of the DFA. Condition (iii) holds exactly when the strongly
+component of the DFA.
+
+\emph{Two loops (iii).} This condition holds exactly when the strongly
 connected component of \((r,r')\) in the square contains a vertex with
 two internal edges carrying different letters. Distinct loops of the
 same length give such a vertex where they first differ. Conversely,
 two such edges give loops \(u_1\ne u_2\) at \((r,r')\) that differ
 before either ends, and \(u_1u_2\), \(u_2u_1\) satisfy (iii).
-Reachability of \(r\) and the components take linear time in the
+
+Finally intersect the three sets of pairs and require \(r\) to be
+reachable. The separating suffix already implies \(r\ne r'\), so
+the path in (ii) has positive length. Each computation is linear in the
 square, which has \(n^2\) vertices and \(|\Sigma|n^2\) edges.
 \end{proof}
 Thus asking for a short witness in a fixed regular language is
 a strictly weaker requirement than demanding short witnesses of every
 state transformation used to recognize it. Example~\ref{ex:direction}
 already separates the two requirements.
-
-

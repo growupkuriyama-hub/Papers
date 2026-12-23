@@ -1,385 +1,220 @@
 \section{Introduction}\label{sec:intro}
 
-\subsection{Inductive bias and distributional learning}
+How much positive evidence does a distributional learner need?
+Consider the grammar \(S\to\mathrm aS\mathrm b\mid\mathrm c\).
+In the construction of Clark and Eyraud~\cite[Examples~4 and~5]{CE},
+the two sentences \(\mathrm c\) and \(\mathrm{acb}\) suffice to recover its language.
+Both words occur in the empty context. Identifying them allows the
+learner to replace the central \(\mathrm c\) in \(\mathrm{acb}\) by
+\(\mathrm{acb}\) again, and hence to derive every
+\(\mathrm a^n\mathrm c\mathrm b^n\), \(n\ge0\).
 
-Can a grammar be learned from example sentences alone? Children
-acquire their first language without being systematically told which
-sentences are ungrammatical~\cite[pp.~54--55]{Marcus1993}, and learning
-from positive data idealizes this situation. Gold's model of
-identification in the limit was motivated by the acquisition of rules
-from examples of usage~\cite[pp.~447--448, 453]{Gold}: a learner reads an
-enumeration of the sentences of a target language and must eventually
-settle on a correct grammar. From positive data alone the learner
-cannot tell whether an unseen word, such as \(\mathrm a^4\) after
-\(\mathrm a,\mathrm a^2,\mathrm a^3\), is outside the target or has
-simply not appeared yet. Gold showed that no learner identifies all
-regular languages in this way, and Angluin characterized the indexed
-families that can be identified~\cite{Angluin1980}. Learning from
-positive data therefore needs structural restrictions, an
-\emph{inductive bias}.
-
-Distributional learning provides one such restriction, based on Harris's principle that
-expressions occurring in the same environments belong to the same
-category~\cite{Harris1954}. For a language \(L\) over an alphabet
-\(\Sigma\) and a nonempty word \(x\) let \(\D_L(x)=\{(u,v)\in\Sigma^*\times\Sigma^*:uxv\in
-L\}\) be its distribution; the context \((u,v)\) may have empty components.
-Following Clark and Eyraud~\cite{CE}, restricted to nonempty words as
-in Yoshinaka's \(0,0\)-substitutability~\cite{Y08} and
-in~\cite{KuriyamaTCS1}, \(L\) is
-\emph{substitutable} if, for all \(x,y\in\Sigma^+\),
+For a language \(L\subseteq\Sigma^*\), let
+\(\D_L(x)=\{(u,v)\in\Sigma^*\times\Sigma^*:uxv\in L\}\) be the distribution of a nonempty word
+\(x\). The inference above is sound under the following form of
+Harris's distributional principle~\cite{Harris1954}:
 \[
- \D_L(x)\cap\D_L(y)\ne\varnothing\quad\Longrightarrow\quad\D_L(x)=\D_L(y),
+ \D_L(x)\cap\D_L(y)\ne\varnothing
+ \quad\Longrightarrow\quad \D_L(x)=\D_L(y)
+ \qquad(x,y\in\Sigma^+).
 \]
-that is, two nonempty words sharing one context share all contexts.
-A learner may then merge any two factors seen in a common context,
-and the substitutable context-free languages are identifiable in
-polynomial time~\cite{CE}.
+A language satisfying this condition is \emph{substitutable}.
+We use the nonempty-factor convention of
+\(0,0\)-substitutability~\cite{Y08}. To see why one might restrict
+the inference, consider \emph{I saw the dog}, \emph{I saw the dogs}
+and \emph{the dog barks}. The shared context of \emph{dog} and
+\emph{dogs} would license \emph{the dogs barks}. A finite type
+distinguishing the two forms blocks this inference.
 
-Sentences also contain discontinuous constituents. In a
-\emph{multiple context-free grammar} (MCFG)~\cite{Seki} a nonterminal
-of fan-out \(d\) derives \(d\)-tuples of nonempty words, and a rule
-concatenates letters and the components of its children.
-Context-free grammars (CFGs) are exactly the MCFGs of fan-out one.
-With fan-out two, a nonterminal can derive the pairs
-\((\mathrm a^n,\mathrm c^n)\) and another the pairs
-\((\mathrm b^m,\mathrm d^m)\). Interleaving their components gives the
-cross-serial language\footnote{This abstracts the Swiss German
-subordinate clauses of \cite{Shieber85}, such as \emph{\dots\ mer
-d'chind em Hans es huus l\"ond h\"alfe aastriiche} (`\dots\ we let the
-children help Hans paint the house'): accusative and dative noun
-phrases (\(\mathrm a,\mathrm b\)) cross the verbs that govern their
-cases (\(\mathrm c,\mathrm d\)), and \(\#\) separates noun phrases from
-verbs.}
+Following~\cite{KuriyamaTCS1}, fix a surjective morphism
+\(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup.
+We require the implication only when \(s(x)=s(y)\). The learner can
+still identify the resulting class of context-free languages from
+positive data. The difficulty is quantitative. A nonterminal may
+derive words of several types, and its shortest yield supplies
+evidence for only one of them. How long must the examples for the
+other types be?
+
+\subsection{Two typings of the same semigroup}\label{sec:intro-price}
+
+Following Yoshinaka~\cite[\S4.3]{Y11}, we distinguish the number of
+examples from their total length. We add a unit cost per word. The parameters
+are the grammar size \(|G|\) and the \emph{rule thickness} \(\taurule\),
+the maximum, over rules, of the length of a shortest sentence using
+the rule. Grammar size alone cannot suffice even for singletons:
+\(X_0\to\mathrm a\), \(X_i\to X_{i-1}X_{i-1}\) generate only
+\(\mathrm a^{2^n}\) from \(X_n\)~\cite{dlH97,CE}.
+
+Let \(s_1\) record whether a word in \(\{\mathrm a,\#\}^+\) contains
+\(\#\). Its values form the semilattice
+\(\Uone=\{1,\zeta\}\), with identity \(1\) and zero \(\zeta\).
+Unmarked words have type \(1\), and marked words have type \(\zeta\).
+Adding a marked alternative gives
 \[
- \{\mathrm a^n\mathrm b^m\#\mathrm c^n\mathrm d^m:n,m\ge1\},
+ X_0\to\mathrm a,\qquad X_i\to X_{i-1}X_{i-1}\mid\#
+ \quad(1\le i\le n).
 \]
-which is not context-free (Example~\ref{ex:cross}). A \(d\)-tuple fills
-a context with \(d\) holes. In this language every pair
-\((\mathrm a^n,\mathrm c^n)\) fills the same context
-\[
- E=\hole\,\mathrm b\#\hole\,\mathrm d,\qquad
- E[\mathrm a^n,\mathrm c^n]=\mathrm a^n\mathrm b\#\mathrm c^n\mathrm d.
-\]
-We write tuples of words in bold and letters of \(\Sigma\) upright. In
-general a \emph{\(d\)-context} is an expression \(E\) built from
-\(v_0,v_d\in\Sigma^*\) and \(v_1,\ldots,v_{d-1}\in\Sigma^+\), and a tuple
-\(\uu x=(x_1,\ldots,x_d)\in(\Sigma^+)^d\) fills it as follows:
-\[
- E=v_0\hole v_1\cdots\hole v_d,\qquad E[\uu x]=v_0x_1v_1\cdots x_dv_d.
-\]
-This is the original definition of~\cite{Y11} (Definition~\ref{def:sub}); the survey~\cite{CY16}
-uses a simplified variant that also allows empty gaps and components.
-The distribution of a tuple is \(\D_L(\uu x)=\{E:E[\uu x]\in L\}\). Yoshinaka calls \(L\)
-\emph{\(d\)-dimensionally substitutable} if, for every \(m\le d\) and
-all \(\uu x,\uu y\in(\Sigma^+)^m\),
-\[
- \D_L(\uu x)\cap\D_L(\uu y)\ne\varnothing\quad\Longrightarrow\quad
- \D_L(\uu x)=\D_L(\uu y),
-\]
-and learns, for fixed \(d\) and rank, the MCFGs of fan-out at most \(d\)
-whose languages have this property~\cite{Y11}. For \(d=1\), a
-\(1\)-context \(u\hole v\) is the pair \((u,v)\), and the condition is
-that of Clark and Eyraud. Yoshinaka later recast distributional learning for
-many-sorted signatures~\cite{Y15}.
+Every nonterminal has a one-letter yield, yet the only unmarked yield
+of \(X_n\) still has length \(2^n\). To see why this need not make learning expensive, add a start
+symbol \(S\) with rules \(S\to X_n\mid\mathrm aS\mid\#S\mid
+\mathrm a\mid\#\). The language is now \(\{\mathrm a,\#\}^+\) and
+satisfies the substitution condition. The shortest unmarked yield of
+\(X_n\) is unchanged, but the single letter \(\mathrm a\) has the
+same type and exactly the same distribution.
 
-\subsection{Adjusting the inductive bias by typing}
-
-This inductive bias can, however, be too strong: unrestricted
-substitution overgeneralizes. In a language containing
-\emph{I saw the dog}, \emph{I saw the dogs}, \emph{the dog barks} and
-\emph{the dogs bark}, the words \emph{dog} and \emph{dogs} share the
-context \emph{I saw the}\(\,\hole\). Substitutability would make
-\emph{the dogs barks} a sentence. To retain distributional generalization while limiting such errors,
-we compare only expressions that agree in finitely many features. As
-in~\cite{KuriyamaTCS1}, a \emph{typing} is a morphism
-\(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup, so that the
-type of a concatenation depends only on the types of its parts; one
-may view \(s(u)\) as the transformation by which a finite automaton
-reads \(u\). In the example, a typing that records number separates
-\emph{dog} from \emph{dogs}. Tuples are typed componentwise. A language \(L\) belongs to the class \(\Sub_d(s)\) (Definition~\ref{def:sub}) if, for \(d\)-tuples
-\(\uu x,\uu y\) and every \(d\)-context \(E\),
-\[
- s(\uu x)=s(\uu y),\quad E[\uu x],E[\uu y]\in L
- \quad\Longrightarrow\quad \D_L(\uu x)=\D_L(\uu y).
-\]
-At one hole this is the \(\sim_s\)-substitutability
-of~\cite{KuriyamaTCS1}. Since our contexts and tuples are those
-of~\cite{Y11}, for the trivial typing \(\Sub_1(s)\) is exactly the class
-of substitutable languages above, and \(\bigcap_{d=1}^{p}\Sub_d(s)\) is exactly
-Yoshinaka's class of \(p\)-dimensionally substitutable languages.
-
-The one-hole condition alone does not suffice for MCFGs. In
-\cite[p.~1826, Section~4.1]{Y11}, Yoshinaka considers the language \(L^*=\{\mathrm
-a^n\mathrm b\mathrm c^n\mathrm d\mathrm e^n:n\ge0\}\). It has a fan-out-two, rank-one
-MCFG, and both \(L^*\) and all its
-nonempty finite subsets are substitutable at one hole.
-The finite subsets have fan-out-one, rank-zero grammars. Gold's
-non-identifiability criterion~\cite{Gold} therefore applies.
-Every untyped substitutable language belongs to \(\Sub_1(s)\) for
-any typing \(s\) on an alphabet containing these five letters.
-Thus Yoshinaka's obstruction persists under every such fixed
-typing, already at fan-out two and rank one.
-A second hole removes the obstruction. Under the trivial typing the
-pairs \((\mathrm a,\mathrm{cd})\) and \((\mathrm{aa},\mathrm{ccde})\)
-share the two-hole context \(\hole\,\mathrm b\hole\,\mathrm e\) in
-\(\mathrm{abcde}\) and \(\mathrm{aabccdee}\), while
-\((\mathrm a,\mathrm{cd})\) also fills
-\(\mathrm a\hole\,\mathrm{bc}\hole\,\mathrm{ee}\). Under the trivial
-typing, a two-hole substitutable language containing these two words
-therefore contains
-\(\mathrm a^3\mathrm b\mathrm c^3\mathrm d\mathrm e^3\), and by
-induction every word of \(L^*\) with \(n\ge1\). Finite subsets of
-\(L^*\) with two such words are thus not two-hole substitutable, and
-Gold's argument no longer applies. For an arbitrary fixed typing,
-learnability with two holes follows from Theorem~\ref{th:main}(c) below.
-
-The targets are therefore the languages presented by MCFGs of fan-out
-at most \(f\) that satisfy every comparison up to some number of holes
-\(\holes\ge f\): \(L\in\Promise{\holes}{s}=\bigcap_{d=1}^{\holes}\Sub_d(s)\). We call
-membership in \(\Promise{\holes}{s}\) the \emph{promise};
-learners assume it and do not test it. For a fixed typing and a fixed
-\(f\le\holes\), such languages are identifiable in the limit: taking
-the types of words and tuples as sorts, Yoshinaka's many-sorted
-framework~\cite{Y15} applies (Proposition~\ref{prop:sorted}), and for
-context-free grammars at one hole~\cite{KuriyamaTCS1} gives an explicit
-operator. Under this promise, the question is no longer whether learning
-is possible, but how much evidence it requires. Since only
-expressions of the same type may be merged, a learner may need an
-example of every type in which a category occurs. We ask how long
-these examples must be, measured against the grammar size \(|G|\) and
-the rule thickness \(\taurule\), the largest length of a shortest sentence using a
-given rule. Yoshinaka's thickness \(\tauNT\) satisfies
-\(\tauNT\le \taurule\le|G|(1+\tauNT)\) (Lemma~\ref{lem:geometry}(b)), so the
-classification is the same in either measure.
-
-\subsection{Two typings of one semilattice}\label{sec:intro-price}
-
-All examples in this subsection have one hole and fan-out one: the
-condition is \(\Sub_1\) for the typing at hand, and the grammars are
-context-free. Let a typing record whether a word contains a marker. Its values form
-the two-element semilattice \(\Uone=\{1,\zeta\}\), with \(1\) for
-unmarked and \(\zeta\) for marked words, and \(1\zeta=\zeta1=\zeta^2=\zeta\).
-On \(\Sigma_1=\{\mathrm a,\#\}\), define \(s_1:\Sigma_1^+\twoheadrightarrow\Uone\) by \(s_1(\mathrm a)=1\) and
-\(s_1(\#)=\zeta\). The rules
-\[
- X_0\to\mathrm a,\qquad X_i\to X_{i-1}X_{i-1}\mid\#\qquad(1\le i\le n)
-\]
-have size \(O(n)\), and every \(X_i\) has a one-letter yield, yet the
-only unmarked yield of \(X_n\) is \(\mathrm a^{2^n}\). A learner that
-merges only expressions of equal type seems to need this word to see
-\(X_n\) used at type \(1\), although size and thickness are \(O(n)\).
-It is no lower bound. The words of type \(1\) are the powers of
-\(\mathrm a\), which commute; by Theorem~\ref{th:main} every language
-in \(\Sub_1(s_1)\), with any grammar, then has evidence polynomial in
-\(|G|\) and \(\taurule\).
-With unmarked brackets we obtain a genuine lower bound for learning. Take the unmarked
-letters \(\mathrm a,\lfloor,\rfloor\) and the marked brackets
-\(\lceil,\rceil\), forming the alphabet \(\Sigma_2=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\). Define \(s_2:\Sigma_2^+\twoheadrightarrow\Uone\) by \(s_2(\mathrm a)=s_2(\lfloor)=s_2(\rfloor)=1\) and
-\(s_2(\lceil)=s_2(\rceil)=\zeta\). Consider the finite languages
+Now use \(\mathrm a,\lfloor,\rfloor\) as unmarked letters and
+\(\lceil,\rceil\) as marked letters. The new typing \(s_2\) has the
+same codomain. Consider the family of~\cite[Proposition~6.4]{KuriyamaTCS1}:
 \[
  W_0=\{\mathrm a\},\qquad
- W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
- \qquad(1\le i\le n).
+ W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil .
 \]
-For example, \(W_1=\{\lfloor\mathrm{aa}\rfloor,\lceil\mathrm a\rceil\}\).
-The brackets record the chosen branch at each node and delimit whole
-subtrees. The languages are substitutable (Lemma~\ref{lem:source}) and
-have grammars of size and thickness \(O(n)\).
-Their unique unmarked word satisfies \(w_0=\mathrm a\),
-\(w_i=\lfloor w_{i-1}w_{i-1}\rfloor\), so
-\(|w_i|=2|w_{i-1}|+2=3\cdot2^i-2\).
-For \(n\ge1\), both \(W_n\) and
-\(W_n\setminus\{w_n\}=W_n\cap s_2^{-1}(\{\zeta\})\) belong to
-\(\Sub_1(s_2)\) for this typing (Lemma~\ref{lem:delete}). Any positive sample of \(W_n\)
-omitting \(w_n\) is also a sample of the smaller target. A characteristic
-sample for an operator that also has one for the smaller target must
-therefore contain \(w_n\) (Lemma~\ref{lem:delete}; this is
-Proposition~6.4(iv) of~\cite{KuriyamaTCS1}).
-Unlike \(s_1^{-1}(1)=\mathrm a^+\), the fibre
-\(s_2^{-1}(1)=\{\mathrm a,\lfloor,\rfloor\}^+\) contains noncommuting words
-such as \(\mathrm a\lfloor\ne\lfloor\mathrm a\) (Example~\ref{ex:twotypings}
-compares the two typings). Which typings carry such a cost, and does
-it survive a second hole?
+For instance, \(W_1=\{\lfloor\mathrm{aa}\rfloor,\lceil\mathrm a\rceil\}\).
+The unique unmarked word \(w_i\) has length \(3\cdot2^i-2\).
+Both \(W_n\) and \(W_n\setminus\{w_n\}\), for \(n\ge1\), satisfy the
+one-hole condition for \(s_2\) (Lemmas~\ref{lem:source}
+and~\ref{lem:delete}). The grammar for \(W_n\) has size and rule
+thickness \(O(n)\): follow unary branches to a required rule and use
+unary branches below it. Nevertheless every characteristic sample for
+\(W_n\) must contain \(w_n\) if the same operator succeeds on the
+smaller target. Otherwise the union with a characteristic sample for
+the smaller language would require two different answers on the same
+input.
 
-\subsection{Commuting fibres and the second hole}\label{sec:intro-second}
+What distinguishes the two typings? The words of type \(1\) under
+\(s_1\) are powers of a single letter. Under \(s_2\) they include
+\(\mathrm a\) and \(\lfloor\), which do not commute. Our first result
+shows that precisely this distinction matters.
 
-Call an idempotent \(e\) of \(\M\) \emph{transient} if it lies outside
-the minimal ideal of \(\M\) (the smallest nonempty set of values that
-multiplication by any value on either side never leaves), as \(1\)
-does in \(\Uone\), and call
-\(s^{-1}(e)\) its \emph{fibre} (Definition~\ref{def:transient}). At one hole the answer is the
-commutativity seen above. If the words in the fibre of some transient
-idempotent fail to commute, then, as with
-\(W_n\), some targets in \(\Sub_1(s)\) with context-free grammars of
-polynomial size and thickness require an exponentially long sentence from
-every operator and learner that succeeds on the class. If every such
-fibre commutes, evidence is
-polynomial (Theorem~\ref{th:main}). The boundary depends on how letters
-are typed, not only on the semigroup. At two holes the freedom disappears, before any grammar
-is chosen. By a pigeonhole on letters and types, every word \(z\) of a
-fixed length \(\cblock{s}\), depending only on \(\Sigma\) and \(s\), can be
-written as \(z=P\mathrm ay\mathrm aQ\) with positive \(P,Q\),
-\(s(P)=s(P\mathrm ay)\) and \(s(y\mathrm aQ)=s(Q)\) (proof of
-Theorem~\ref{th:test}). Let such a \(z\) be a factor of a target word.
-Cutting \(z\) in two ways,
+\subsection{The number of holes}\label{sec:intro-second}
+
+Yoshinaka~\cite{Y11} extended substitution to discontinuous
+constituents. A tuple \(\uu x=(x_1,\ldots,x_d)\) of nonempty words
+fills a context
 \[
- z=P\cdot\mathrm a\cdot y\mathrm aQ=P\mathrm ay\cdot\mathrm a\cdot Q ,
+ E=v_0\hole v_1\cdots\hole v_d,\qquad
+ E[\uu x]=v_0x_1v_1\cdots x_dv_d .
 \]
-shows that the pairs \((P,y\mathrm aQ)\) and \((P\mathrm ay,Q)\) have
-equal types and fill one two-hole context with the same word. For \(L\in\Sub_2(s)\) the two tuples are interchangeable, so for every positive
-\(Y\)
+The inner gaps are nonempty. The outer words may be empty. Define
+\(\D_L(\uu x)=\{E:E[\uu x]\in L\}\) and type tuples componentwise.
+For each \(1\le d\le\holes\) we require that two \(d\)-tuples of the
+same type sharing an accepting context have equal distributions.
+We consider multiple context-free grammars (MCFGs)~\cite{Seki} of
+fan-out at most \(f\le\holes\). We keep the two bounds separate so
+that we can vary the number of holes even for context-free grammars.
+
+For example, in the cross-serial language
+\(\{\mathrm a^n\mathrm b^m\#\mathrm c^n\mathrm d^m:n,m\ge1\}\),
+the pairs \((\mathrm a^n,\mathrm c^n)\) all fill
+\(\hole\,\mathrm b\#\hole\,\mathrm d\).
+This language satisfies the condition for every number of holes
+when the type records the set of letters (Example~\ref{ex:cross}).
+The example also illustrates why the choice of contexts matters.
+As in~\cite[\S3.1]{Y11}, we exclude empty components and empty
+inner gaps throughout.
+
+Why compare tuples up to the fan-out? Yoshinaka's example
+\cite[\S4.1]{Y11} is
+\(L_*=\{\mathrm a^n\mathrm b\mathrm c^n\mathrm d\mathrm e^n:n\ge0\}\).
+It has a fan-out-two grammar of rank one. It and all its nonempty
+finite subsets satisfy the one-hole condition for every typing on
+this alphabet. Indeed, two different sentences agree only on a
+prefix of \(\mathrm a\)'s and a suffix of \(\mathrm e\)'s. The two
+fillings therefore contain both separators, and the central block
+fixes the exponent and hence the exterior uniquely. A learner for
+this class would have to identify an infinite language and all its
+nonempty finite subsets, which is impossible~\cite{Gold}.
+
+\paragraph{The classification (Theorem~\ref{th:main}).}
+Call an idempotent \emph{transient} if it lies outside the smallest
+nonempty two-sided ideal of \(\M\). At one hole, polynomial evidence
+suffices exactly when
 \[
- P\,Y\,y\mathrm aQ\ \longleftrightarrow\ P\mathrm ay\,Y\,Q
+ s(x)=s(y)=e=e^2,\qquad e\text{ transient}
+ \quad\Longrightarrow\quad xy=yx .
 \]
-preserves membership: the loop \(\mathrm ay\) moves across \(Y\). With
-one hole no such move exists, since \(uxv=ux'v\) forces \(x=x'\).
-Iterating these moves rewrites every word, in all targets at once and
-without changing its length, into a fixed bounded regular language,
-that is, a regular language contained in a product \(u_1^*\cdots u_b^*\)
-(Theorem~\ref{th:test}). Clark and Yoshinaka~\cite[author manuscript, p.~22]{CY16} write:
-``However, the property of \(p\)D-substitutability for \(p\geq 2\)
-is far too strong a requirement to be useful.'' Under the trivial
-typing even some singleton languages violate it.
-Theorem~\ref{th:test} makes this precise for every fixed finite typing
-\(s\): every language in \(\Sub_2(s)\) is determined by its
-intersection with the bounded language \(\Bnd{s}\). We therefore read the
-two-hole side of our classification as a measure of what a second hole
-costs in generality, not as evidence that two-hole comparisons suit
-natural languages. We treat \(\holes\ge2\) because Yoshinaka learns
-MCFGs under comparisons of every arity up to the fan-out~\cite{Y11},
-and because separating \(\holes\) from \(f\) shows that the two-hole
-bound holds already for CFGs, as \((\holes,f)=(2,1)\). The substance of
-the classification lies on the one-hole side. The two-hole condition
-does not confine the targets to context-free languages: the
-cross-serial language above belongs to \(\Sub_d(s_{\mathrm{set}})\) for
-every \(d\ge1\), where \(s_{\mathrm{set}}\) records the set of letters
-(Example~\ref{ex:cross}). For fixed \(\holes\) the answer does not depend
-on the fan-out bound \(f\le\holes\); at one hole the hard families
-consist of CFGs of rank two. This answers the question of
-Section~\ref{sec:intro-price}.
+For \(\Uone\) the only such idempotent is \(1\). The criterion holds
+for \(s_1\) and fails for \(s_2\). Failure always forces an exponentially
+long word, already for grammars of rank two over the given alphabet.
+The same criterion governs characteristic samples, semantic locking
+sequences, distribution representatives and finite sets forcing
+inclusion. Quantifying over all alphabets and onto assignments of
+letters gives exactly the finite local groups.
 
-\subsection{Regular tests}\label{sec:intro-tests}
+For \(\holes\ge2\) polynomial evidence suffices for every typing.
+The reason can be seen in the two factorizations
+\[
+ A^4=A\cdot A\cdot A^2=A^2\cdot A\cdot A
+ \qquad\bigl(s(A)^2=s(A)\bigr).
+\]
+If \(A^4\) occurs in an accepted sentence, the pairs \((A,A^2)\) and
+\((A^2,A)\) share a context with gap \(A\). Hence in every exterior
+context and for every nonempty \(Y\) one may exchange
+\(A\,Y\,A^2\) and \(A^2\,Y\,A\). With one hole, two cuts with the
+same exterior give identical fillings by cancellation.
+Theorem~\ref{th:test} turns the two-hole exchange into a
+length-preserving reduction to a single bounded regular language,
+uniformly over all targets. This gives a precise restriction on the
+expressive power of multidimensional substitutability, a concern
+raised in~\cite{CY16}. The reduction alone does not shorten examples.
+The length bound requires a separate argument in Section~\ref{sec:completion}.
 
-The need for short evidence leads naturally to a problem with regular
-constraints. To represent a nonterminal's distribution at the type
-vector \((m_1,\ldots,m_d)\) of one of its yields, it suffices to find a short accepted
-sentence filling a context \(E\) in which the nonterminal can occur with
-a tuple of those types: since \(L\in\Sub_d(s)\), any such tuple has the required
-distribution. Each constraint \(s(x_i)=m_i\) is membership in the
-regular language \(s^{-1}(\{m_i\})\).
+\subsection{Regular constraints on examples}\label{sec:intro-tests}
 
-But must the regular constraints in the short-evidence problem come
-from the substitution typing \(s\)? To investigate this, we separate
-the typing that licenses substitutions from the constraints on the
-examples sought. A \emph{regular test}
-requires a positive word to belong to a fixed regular language \(\Rtest{C}\),
-for example to avoid the marker or to have even length. Equivalently,
-a test is specified by a second typing
-\(t:\Sigma^+\twoheadrightarrow\T\) and a set \(C\subseteq\T\), with
-\(\Rtest{C}=t^{-1}(C)\). We fix a family \(\Tests\) of such sets
-(Definition~\ref{def:tests}).
-The two typings may be unrelated: \(s\) governs substitution, whereas
-the tests under \(t\) specify what is to be observed. This models a
-learner or teacher that asks for examples with a prescribed regular
-property, independently of how substitutions are licensed.
+Suppose a nonterminal of fan-out two occurs in a context
+\(u\hole v\hole w\) with a yield of type \((m_1,m_2)\). To name its
+distribution it suffices to find \emph{any} accepted sentence
+\(uxvyw\) with \(s(x)=m_1\) and \(s(y)=m_2\). The pair \((x,y)\)
+need not be derived by that nonterminal. Both requirements on \(x,y\)
+are regular constraints.
 
-In the simplest case, suppose \(L(G)\cap {\Rtest{C}}\ne\varnothing\).
-Can the quantity \(\min\{|w|:w\in L(G)\cap {\Rtest{C}}\}\) be bounded uniformly by a polynomial
-in the grammar size \(|G|\) and
-rule thickness \(\taurule\) for grammars in the target class? This is a
-language-theoretic question independent of learning. Thickness bounds
-the shortest sentence using each rule, but not the shortest sentence
-passing a test: for \(W_n\) in Section~\ref{sec:intro-price} we have
-\(\taurule=O(n)\), while the unmarked sentence is exponentially long. So in
-general it is not; the question is for which tests it is, and Main
-result~B answers it by a condition on the tests alone. We also consider
-several independently constrained gaps in a sentence; with \(t=s\) and
-all tests this is exactly the representative problem above.
+Theorem~\ref{th:completion} allows arbitrary fixed regular tests on
+independently filled slots. Already for a single test language \(R\)
+the question is whether
+\[
+ \min\{|w|:w\in L(G)\cap R\}
+\]
+is polynomially bounded whenever the intersection is nonempty.
+At one hole the answer depends only on the test languages, even when
+the substitution typing is unrelated to them. For example, requiring
+a marker and forbidding it can give different answers
+(Example~\ref{ex:direction}). The criterion can be checked directly
+on each test automaton (Theorem~\ref{th:pair}).
 
-\subsection{Main results}
+\paragraph{Relation to earlier work.}
+In Gold's model~\cite{Gold} a learner must eventually stabilize on a
+correct grammar on every enumeration of the target. A characteristic
+sample instead specifies a finite set whose presence guarantees a
+correct hypothesis on any larger positive sample~\cite{dlH97,EHY16}.
+Clark and Eyraud~\cite{CE} constructed such sets for substitutable
+context-free languages. Yoshinaka~\cite{Y08,Y11} distinguished
+cardinality, total length and update time, and extended the method to
+\(k,l\)-substitution and multidimensional substitution. We retain
+these distinctions. For fixed rank our polynomial bounds use
+\(O(|G|)\) examples and polynomial update time. Without a rank bound
+the tuple construction may take exponential time.
 
-\begin{enumerate}[label=\textbf{\Alph*.}]
-\item \textbf{Evidence} (Theorem~\ref{th:main}).
-Positive evidence of polynomial length suffices if and only if
-\(\holes\ge2\) or the words in each transient idempotent fibre of \(s\)
-commute. This holds for characteristic samples and for the other usual
-measures of evidence (Section~\ref{sec:evidence}); the bound concerns
-data, and update time is also polynomial at fixed rank. Otherwise a
-single exponentially long sentence is unavoidable for every operator
-and learner that succeeds on the class, already for CFGs of rank two.
-\item \textbf{Independent observation} (Theorems~\ref{th:completion}
-and~\ref{th:pair}). The same boundary governs examples required to pass
-regular tests unrelated to \(s\). At one hole the condition depends only
-on the tests and is decidable in quadratic time from their automata.
-So the regular constraints need not come from \(s\): the typing that
-licenses substitutions matters only through the tests it induces.
-\end{enumerate}
-At two holes the proof also yields a length-preserving reduction of all
-words to one bounded regular language (Theorem~\ref{th:test}), with
-decidability consequences under the promise (Corollary~\ref{th:boolean}).
-
-\paragraph{Relation to previous work.}
-Polynomial characteristic samples are the data measure of
-identification in polynomial time and data~\cite{dlH97}; see~\cite{EHY16}
-for its refinements. Context-free grammars, even simple deterministic
-ones, do not admit polynomial characteristic sets~\cite{dlH97}: a small
-grammar can generate a single exponentially long word. Distributional
-learning therefore measures evidence against thickness as well as size.
-In this sense Clark and Eyraud~\cite{CE} identified substitutable
-context-free languages in polynomial time, Yoshinaka~\cite{Y08} gave
-characteristic samples polynomial in size and thickness for
-\(k,l\)-substitutable context-free languages, whose case \(k=l=0\) is
-substitutability, and he extended efficient learning to
-multidimensionally substitutable MCFLs~\cite{Y11}. Distributional learning based on finite context and
-kernel properties~\cite{Clark10,KY17} restricts which contexts or
-strings may name a nonterminal, not which substitutions are allowed,
-and is not considered here.
-
-A typing is an inductive bias of another kind: it restricts merges and
-so curbs overgeneralization, but it may cost evidence. Typing biases
-were introduced into automaton inference by Coste et al.~\cite{CFKH04},
-and~\cite{KuriyamaTCS1} carried them to substitutable context-free
-languages. The typings for
-which polynomial bounds were known lie on the polynomial side. The trivial typing satisfies the
-condition of Theorem~\ref{th:main} automatically, and the window and
-group typings of~\cite{KuriyamaTCS1}, which abstract the windows of
-\(k,l\)-substitutability, are local groups (Section~\ref{sec:evidence}).
-Theorem~\ref{th:main} shows that this is no accident: over all letter
-assignments, local groups are exactly the typing semigroups with
-polynomial evidence at one hole. Beyond them exponential evidence is
-forced although size and thickness stay polynomial, so this lower bound
-is not the size phenomenon of~\cite{dlH97}.
-
-The paper~\cite{KuriyamaTCS1} gave an explicit operator \(\Rec{s}\) for context-free grammars at one hole, proved polynomial
-bounds for typings built from windows and finite groups, and showed
-with the family \(W_n\) that one fixed typing forces exponentially
-long characteristic samples. It left open where polynomial evidence
-ends; Theorem~\ref{th:main} answers this at one hole. The typings for
-which~\cite{KuriyamaTCS1} proved these bounds are local groups
-(Section~\ref{sec:evidence}),
-so \(\Fcomm{s}\) holds, and Section~\ref{sec:wordops} gives polynomial
-characteristic samples for \(\Rec{s}\) itself under all these
-typings. Thus Theorem~\ref{th:main} extends the window--group condition
-of~\cite{KuriyamaTCS1} to a necessary and sufficient one. The two-hole
-reduction, the classification of independent regular tests and the
-descent for arbitrary one-hole typings are new, and the results and
-proofs of this paper do not depend on those of~\cite{KuriyamaTCS1}.
-As the window lengths in \(k,l\)-substitutability~\cite{Y08}, the
-typing is fixed for the whole class; it is a parameter of the class,
-not part of the description of each target. Theorem~\ref{th:main}
-says which fixed typings can play this role without an exponential
-cost in evidence.
+Typing biases were studied for automata in~\cite{CFKH04}.
+For context-free grammars, \cite{KuriyamaTCS1} gave an explicit
+operator, polynomial bounds for window and group typings, and the
+family \(W_n\) for one particular typing. Here we classify \emph{each}
+fixed typing. The earlier upper bound for arbitrary typings uses the length
+of a shortest yield at a prescribed type. Our upper bound uses short
+distribution representatives,
+and the lower bound encodes the bracket construction over the original
+alphabet. The many-sorted approach of~\cite{Y15} supplies the setting
+for transferring the length bounds to learning. The tuple congruence
+argument is related to that of Yoshinaka and Clark~\cite[Lemma~3]{YC},
+who study learning with membership and equivalence queries.
 
 \paragraph{Organization.}
-Section~\ref{sec:model} gives the definitions and states the two
-theorems. Section~\ref{sec:learn} describes the learners and derives the
-upper bounds of Theorem~\ref{th:main} from the short completions of
-Theorem~\ref{th:completion}. Sections~\ref{sec:growth}--\ref{sec:lower}
-prove Theorem~\ref{th:completion}: Section~\ref{sec:growth} counts words
-up to substitution, Sections~\ref{sec:completion} and~\ref{sec:period}
-build short completions with two holes and with one hole, and
-Section~\ref{sec:lower} constructs the exponential lower bounds, which
-also give the necessity in Theorem~\ref{th:main}.
+Section~\ref{sec:model} states the two classification theorems.
+Section~\ref{sec:learn} derives the learning upper bounds from the
+completion theorem. Section~\ref{sec:growth} counts substitution
+classes. Sections~\ref{sec:completion} and~\ref{sec:period} bound the
+length of a shortest completion for two or more holes and for one hole,
+respectively. Section~\ref{sec:lower} proves the lower bounds and
+gives the decision procedure for regular tests.
 
 \section{Preliminaries and main theorems}\label{sec:model}
 
@@ -388,7 +223,11 @@ also give the necessity in Theorem~\ref{th:main}.
 Fix a nonempty finite alphabet \(\Sigma\) and, as
 in~\cite{KuriyamaTCS1}, a surjective morphism
 \(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup, the
-\emph{typing}.
+\emph{typing}. Write \(\eps\) for the empty word. For any typing
+\(h:\Sigma^+\to H\), write \(H^\sharp\) for \(H\) with a fresh
+identity adjoined and \(\widehat h:\Sigma^*\to H^\sharp\) for the
+extension sending \(\eps\) to this identity. The identity is fresh
+even if \(H\) already has one.
 
 \begin{definition}[Typed substitutability]\label{def:sub}
 Let \(d\ge1\).
@@ -415,13 +254,15 @@ the operators and learners below assume it and do not test it.
 \end{enumerate}
 \end{definition}
 Thus \(\Sub_1(s)\) is the class \(\mathsf{RS}_s\) of~\cite{KuriyamaTCS1},
-and its context-free members form \(\Ccf{s}\); the untyped classes of
-Clark and Eyraud and of Yoshinaka are recovered as in
-Section~\ref{sec:intro}. For words, distribution equality is syntactic
+and its context-free members form \(\Ccf{s}\); for the trivial typing,
+\(\Promise{\holes}{s}\) is exactly the class of
+\(\holes\)-dimensionally substitutable languages of~\cite{Y11}.
+For words, distribution equality is syntactic
 congruence restricted to positive words.
 
-The whole paper uses the definition of \(\Sub_d(s)\) through the
-following reformulation.
+We say that \(E\) \emph{accepts} \(\uu x\) in \(L\) if
+\(E[\uu x]\in L\). We will repeatedly use the following consequence
+of Definition~\ref{def:sub}.
 \begin{lemma}[One context, one class]\label{lem:onecontext}
 Let \(L\in\Sub_d(s)\) and \(\uu m\in\M^d\). If a \(d\)-context accepts two
 tuples \(\uu x,\uu y\) of type \(\uu m\), then \(\uu x\disteq{L}{s}\uu y\).
@@ -437,20 +278,9 @@ equal type and share an accepting context. The rest follows from it.
 
 \subsection{Grammars and measures}
 
-We use the good multiple context-free grammars (MCFGs) of
-\cite{Seki,Y11}, in the following form. For a child \(B\) of fan-out
-two, a good rule may not (i)~have an empty component, as in
-\(A\to(\mathrm a,\eps)\) (excluded by
-\(\rho_j\in(\Sigma\cup\mathrm{Var}(\rho))^+\)); (ii)~copy or delete a
-component of a child, as in \(A\to(x_{1,1},\,x_{1,1}\,\mathrm a\,x_{1,2})(B)\)
-or \(A\to(x_{1,1})(B)\) (condition~\ref{g:linear}); (iii)~reverse the
-components of a child, as in \(A\to(x_{1,2}\,\mathrm a\,x_{1,1})(B)\)
-(condition~\ref{g:order}); or (iv)~place two components of a child next
-to each other inside one component, as in \(A\to(x_{1,1}x_{1,2})(B)\)
-(condition~\ref{g:nonadj}). The rule \(A\to(x_{1,1},\,x_{1,2})(B)\),
-which passes the two components to different components, is allowed.
-These are the \(\lambda\)-free, non-erasing, non-permuting and
-non-merging conditions of~\cite[p.~1824]{Y11}.
+We use the good multiple context-free grammars of~\cite{Y11}.
+The conditions below ensure that every occurrence of a nonterminal
+in a successful derivation determines a context of the required kind.
 
 \begin{definition}[Good MCFGs]\label{def:mcfg}
 An MCFG \(G=(V,\Sigma,P,S_0)\) consists of a finite set \(V=V(G)\) of
@@ -495,25 +325,21 @@ A \emph{presentation} of a language \(L\) is a good trim MCFG \(G\)
 with \(L(G)=L\setminus\{\eps\}\). CFGs are the MCFGs of fan-out one.
 \end{definition}
 
-Condition~\ref{g:nonadj} is a normal form, not a restriction on the
-languages (Lemma~\ref{lem:nonadjacent} below). Applied at every rule of
-a tree, it separates consecutive components of each node by a nonempty
-word of the sentence (Lemma~\ref{lem:geometry}(a)). Not copying is part of the
-definition of MCFGs, and not deleting, the order and nonempty components
-are also normal forms that preserve the language up to
-\(\eps\)~\cite{Seki}, \cite[p.~1824]{Y11}. For fixed \(f\) the
-normalizations for order and deletion multiply the size by a constant
-and do not increase \(\tauNT\), but removing empty components depends on
-the rank, so our upper bounds are stated for good presentations;
-Section~\ref{sec:wordops} treats this case for CFGs. All grammar bounds
-below concern \(L\setminus\{\eps\}\), and the empty word is handled
-separately; the case \(L\subseteq\{\eps\}\) is trivial and excluded. This trim convention loses no generality:
-if every rule occurs in a successful tree and the positive language is
-nonempty, delete the declared nonterminals that never occur in such a
-tree. No rule is deleted, since each of its heads and children occurs
-in a successful tree using it. The successful trees and their marked
-rule uses are unchanged, so the language and rule thickness below are
-unchanged and the size cannot increase.
+For a child \(B\) of fan-out two, the templates
+\((x_{1,1},x_{1,2})\) and \((x_{1,1}\mathrm a x_{1,2})\) are allowed.
+The template \((x_{1,1}x_{1,2})\) violates~\ref{g:nonadj}, and
+\((x_{1,2}\mathrm a x_{1,1})\) violates~\ref{g:order}. The distinction
+between adjacency within a component and adjacency across components
+will be used in Lemma~\ref{lem:geometry}(a).
+
+The fan-out of \(G\) is \(\max_A d_A\), and its rank \(r_G\) is the
+largest rank of its rules. We state the bounds for good presentations.
+Standard normalizations preserve the positive language~\cite{Seki,Y11},
+but elimination of empty components can depend on rank. We give
+the quantitative bound for non-adjacency in
+Lemma~\ref{lem:nonadjacent} and treat arbitrary CFGs in
+Section~\ref{sec:wordops}. We exclude \(L\subseteq\{\eps\}\) from
+the grammar bounds. Membership of \(\eps\) is learned separately.
 
 \begin{definition}[Size and thickness]\label{def:measures}
 For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with nonempty language put
@@ -539,16 +365,13 @@ the \emph{least length at} \(\pi\) and the \emph{excess} of \(\pi\). The
  \taurule=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in \Wuse{\pi}}|w|\Bigr).
 \]
 \end{definition}
-The members of \(L_G(A)\) are the \emph{ordinary} yields of \(A\);
-later sections also consider yields of a prescribed type. The size
-\(|G|\) is the symbol count to which the encoding length of
-\cite{KuriyamaTCS1} is polynomially equivalent, and \(\tauNT\) is the
-thickness of \cite[\S4.3]{Y11}. On good CFGs \(\tauNT\) is the thickness
-\(\tauNT_G\) of \cite{KuriyamaTCS1}, which is defined also for CFGs with
-empty and unit rules (Section~\ref{sec:wordops});
-Table~\ref{tab:measures} lists the other quantities that occur in the
-proofs.
-
+We call a yield \emph{ordinary} when no type is prescribed.
+Yoshinaka~\cite[p.~269]{Y08} denotes nonterminal thickness by
+\(\tau_G\). In~\cite[\S4.3]{Y11} his \(t_G\) corresponds to our
+\(\tauNT\) and his \(\tau_G\) to our \(\taurule\).
+The latter has a floor of one here. On good CFGs our \(\tauNT\)
+is the nonterminal thickness of~\cite{KuriyamaTCS1}. Part (b) below
+explains why either thickness gives the same polynomial classification.
 
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
 Let \(G\) be a good trim MCFG with \(L(G)\ne\varnothing\).
@@ -605,17 +428,10 @@ the least lengths of the path rules, which are distinct. Hence
  \le\sum_{\sigma\in P}\minlen(\sigma)
  \le |G|(1+\tauNT),
 \]
-where for the last inequality each rule is weighted by its
-contribution to the size. A rule \(\sigma\colon A\to\rho(B_1,\ldots,B_{k_\sigma})\)
-contributes \(s_\sigma=1+k_\sigma+|\rho_1\cdots\rho_{d_A}|\) to \(|G|\), so
-\(\sum_\sigma s_\sigma\le|G|\). Each child has least total yield length
-at most \(\tauNT\), and \(a_\sigma,k_\sigma\le s_\sigma\), so
-\(\minlen(\sigma)\le a_\sigma+k_\sigma\tau\le s_\sigma(1+\tauNT)\).\footnote{This is
-not the bound \(|P|(1+\tauNT)\): although \(|P|\le|G|\), the inequality
-\(\minlen(\sigma)\le1+\tauNT\) fails in general. For the rules
-\(S\to\mathrm a\) and \(S\to\mathrm{aaaaa}\) we have \(\tauNT=\minlen(S)=1\) but
-\(\minlen(S\to\mathrm{aaaaa})=5\).} Maximizing
-over the rules gives the upper bound.
+since \(\minlen(\sigma)\le a_\sigma+k_\sigma\tauNT\) for a
+rule of rank \(k_\sigma\), and both \(\sum_\sigma a_\sigma\) and
+\(\sum_\sigma k_\sigma\) are at most \(|G|\). Maximizing over
+\(\pi\) proves the assertion.
 
 (c) Put \(E_{S_0}=\hole\). For any other nonterminal \(A\), choose a
 rule \(\pi\) with head \(A\) and a shortest word \(w\in \Wuse{\pi}\).
@@ -627,24 +443,6 @@ occurrence by any derivation tree of \(A\) fills exactly these holes
 with its yield components in order. Hence \(\ctxlen{E_A}\le |w|\le\taurule\) and \(E_A[\uu
 u]\in L(G)\) for every \(\uu u\in L_G(A)\).
 \end{proof}
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lp{0.56\textwidth}l@{}}
-\toprule
-Symbol & Meaning & Introduced\\
-\midrule
-\(|G|,\ \taurule\) & size; least length of a sentence using a rule, maximized over rules & \S\ref{sec:model}\\
-\(\minlen(A),\ \minlen(\pi),\ \excess(\pi)\) & least total yield length of \(A\); least length at \(\pi\); excess \(\minlen(\pi)-\minlen(A)\) & \S\ref{sec:model}\\
-\(\tauNT\) & largest least total yield length of a nonterminal, \(\max_A\mu(A)\); \(\tauNT\le \taurule\le |G|(1+\tauNT)\) & \S\ref{sec:model}\\
-\(r_G\) & largest rank of a rule of \(G\) & \S\ref{sec:completion}\\
-\(\Nnt,\ \Hht\) & nonterminals of the presentation used in Sections~\ref{sec:completion}--\ref{sec:period} (positive binary form when \(\holes=1\)); height bound for shortest parses & \S\ref{sec:completion}\\
-\(\Nann\) & nonterminals of the annotated form & \S\ref{sec:learn}\\
-\(\tauNT_G,\ \tauruleG\) & CFG measures allowing empty yields: least yields, rule thickness & \S\ref{sec:learn}\\
-\bottomrule
-\end{tabular}
-\caption{Grammar measures. For trimmed grammars \(\tauNT_G\le \tauruleG\).}\label{tab:measures}
-\end{table}
 
 \begin{lemma}[Non-adjacency is a normal form]\label{lem:nonadjacent}
 Drop the non-adjacency requirement from the definition of a rule.
@@ -755,217 +553,75 @@ language is fixed.
 sequence \((w_1,\ldots,w_n)\) is \(\sum_{i=1}^n(|w_i|+1)\).
 \end{enumerate}
 \end{definition}
-\paragraph{Dependence on order.}
-If a learner depends only on the set of words read, let \(\widehat H_K\)
-be its output on any listing of \(K\). The sets obtained by extending
-a sequence with word set \(\mathcal F\subseteq L\) are exactly the finite
-\(K\) with \(\mathcal F\subseteq K\subseteq L\), since one can append
-the words of \(K\setminus\mathcal F\). Thus the sequence locks exactly
-when \(\mathcal F\) is characteristic for the operator
-\(K\mapsto\widehat H_K\). For learners that depend on the order the two
-notions differ, as the following example shows.
+\paragraph{Sets, sequences and cost.}
+For a learner whose output depends only on the set of observed words,
+a sequence locks semantically exactly when its underlying set is
+characteristic for the induced operator. Indeed the sets obtained by
+extending the sequence are precisely the finite supersets within
+\(L\). For an order-sensitive learner this conclusion can fail
+(Section~\ref{sec:texts}). A locking sequence controls the answer on
+all positive continuations. Its length places no bound on when an
+arbitrary text presents its words.
 
-\paragraph{An example: the learner of~\cite{KuriyamaTCS1}.}
-Let \(L\) consist of the words \(\mathrm a^{2m}\mathrm c\mathrm b^{2m}\)
-\((m\ge0)\) and \(\mathrm a^n\mathrm e\mathrm b^n\) \((n\ge0)\). It is not
-substitutable: \(\mathrm c\) and \(\mathrm e\) share the context
-\((\eps,\eps)\), but only \(\mathrm e\) has the context
-\((\mathrm a,\mathrm b)\). Let the typing \(s\) map a positive word to
-the set of letters among \(\mathrm c,\mathrm e\) that it contains, a
-morphism onto the semilattice
-\((\{\emptyset,\{\mathrm c\},\{\mathrm e\},\{\mathrm c,\mathrm e\}\},\cup)\).
-Then \(L\in\Sub_1(s)\). Indeed, two positive factors of the same type that
-share a context have the same contexts. Without \(\mathrm c\) and
-\(\mathrm e\) a factor is determined by any of its contexts. The contexts
-of \(\mathrm a^i\mathrm c\mathrm b^j\) are the pairs
-\((\mathrm a^p,\mathrm b^q)\) with \(p+i=q+j\) and \(p+i\) even, and one of
-them fixes \(i-j\) and the parity of \(i\), which determine all of them;
-for \(\mathrm a^i\mathrm e\mathrm b^j\) only \(p+i=q+j\) is required.
+We charge for expanded words. For example, \(w_n\) in
+Section~\ref{sec:intro-price} has a straight-line program of size
+\(O(n)\)~\cite{Lohrey12}, but its cost here is \(3\cdot2^n-1\).
+The same distinction applies after the fixed encoding of
+Section~\ref{sec:lower}.
 
-The operator \(\Rec{s}\) of~\cite[Section~4.1]{KuriyamaTCS1} has a
-nonterminal \(\NT{x}\) for each positive factor \(x\) of the sample
-\(K\), the rules \(\NT{xy}\to\NT{x}\NT{y}\), \(\NT{a}\to a\) and
-\(\widehat S\to\NT{w}\) for \(w\in K\), and a link
-\(\NT{x}\to\NT{y}\) whenever \(x\) and \(y\) share a context in \(K\) and
-\(s(x)=s(y)\). For \(K\subseteq L\) its language is contained in
-\(L\)~\cite[Theorem~4.2]{KuriyamaTCS1}. Recomputing \(\Rec{s}\) after every
-word does not identify \(L\) in the sense of
-Definition~\ref{def:evidence}(c): each longer word
-\(\mathrm a^n\mathrm e\mathrm b^n\) adds the nonterminal
-\(\NT{\mathrm a^n}\), so the grammar never stabilizes. Like the learner
-of Clark and Eyraud~\cite{CE}, the learner \(\mathsf{Learn}_s\)
-of~\cite[Section~4.2]{KuriyamaTCS1} therefore uses a conservative
-wrapper: starting from the grammar of the empty language, it replaces
-its grammar by \(\Rec{s}(K)\) for the set \(K\) of words read so far only
-when the word read is not generated. It identifies
-\(L\)~\cite[Corollary~5.4]{KuriyamaTCS1}.
-
-The typing is what makes this possible. With the trivial typing the
-same learner is that of Clark and Eyraud. After
-\((\mathrm c,\mathrm e,\mathrm{aeb})\) the words \(\mathrm c\),
-\(\mathrm e\) and \(\mathrm{aeb}\) are linked, and
-\(\widehat S\to\NT{\mathrm c}\to\NT{\mathrm{aeb}}\Rightarrow
-\mathrm a\NT{\mathrm e}\mathrm b\Rightarrow\mathrm a\NT{\mathrm c}\mathrm b
-\Rightarrow\mathrm{acb}\notin L\); being conservative, it never retracts
-this. Under \(s\) the word \(\mathrm c\) is linked with neither.
-
-Let \(\mathcal F=\{\mathrm c,\mathrm{aacbb},\mathrm e,\mathrm{aeb}\}\).
-The links \(\NT{\mathrm c}\leftrightarrow\NT{\mathrm{aacbb}}\) and
-\(\NT{\mathrm e}\leftrightarrow\NT{\mathrm{aeb}}\) give
-\(\NT{\mathrm c}\Rightarrow\mathrm{aa}\NT{\mathrm c}\mathrm{bb}\) and
-\(\NT{\mathrm e}\Rightarrow\mathrm a\NT{\mathrm e}\mathrm b\), so
-\(L(\Rec{s}(K))=L\) whenever \(\mathcal F\subseteq K\subseteq L\). Thus
-\(\mathcal F\) is characteristic for \(\Rec{s}\), and every listing of
-\(\mathcal F\) is a semantic locking sequence of \(\mathsf{Learn}_s\),
-after which even the grammar never changes. Here the order does not
-matter, because no word of \(\mathcal F\) is generated by the grammar
-of the other three; so each word of \(\mathcal F\) forces a change when
-it is read, and the last change uses all of \(\mathcal F\). Its cost \(14\) is the
-least. If a sample contains only one word \(w\) with \(\mathrm c\), then
-every factor with \(\mathrm c\) is a factor of \(w\), and two such factors
-with a common context are equal by cancellation; so \(w\) is the only
-word with \(\mathrm c\) that the grammar generates. The same holds for
-\(\mathrm e\). A locking sequence therefore contains two words with
-\(\mathrm c\) and two with \(\mathrm e\), and the cheapest are those of
-\(\mathcal F\). Table~\ref{tab:run}(a) shows the run on
-\((\mathrm c,\mathrm e,\mathrm{aeb},\mathrm{aacbb},\mathrm{aaebb})\), and
-Table~\ref{tab:run}(b) the run of Clark and Eyraud's learner.
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-Word read & Grammar & Language of the grammar\\
-\midrule
-\multicolumn{3}{@{}l}{(a) \(\mathsf{Learn}_s\)}\\
-\(\mathrm{c}\) & replaced & \(\{\mathrm c\}\)\\
-\(\mathrm{e}\) & replaced & \(\{\mathrm c,\mathrm e\}\)\\
-\(\mathrm{aeb}\) & replaced & \(\{\mathrm c\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
-\(\mathrm{aacbb}\) & replaced & \(L\)\\
-\(\mathrm{aaebb}\) & kept & \(L\)\\
-\addlinespace
-\multicolumn{3}{@{}l}{(b) Clark--Eyraud (trivial typing)}\\
-\(\mathrm{c}\) & replaced & \(\{\mathrm c\}\)\\
-\(\mathrm{e}\) & replaced & \(\{\mathrm c,\mathrm e\}\)\\
-\(\mathrm{aeb}\) & replaced & \(\{\mathrm a^n\mathrm c\mathrm b^n\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\ni\mathrm{acb}\)\\
-\addlinespace
-\multicolumn{3}{@{}l}{(c) \(\mathsf{Learn}_{s'}\), not locking}\\
-\(\mathrm a^4\mathrm e\mathrm b^4\) & replaced & \(\{\mathrm a^4\mathrm e\mathrm b^4\}\)\\
-\(\mathrm a^3\mathrm e\mathrm b^3\) & replaced & \(\{\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
-\(\mathrm{aacbb}\) & replaced & \(\{\mathrm{aacbb},\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
-\(\mathrm{aeb}\) & replaced & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
-\(\mathrm{c}\) & replaced & \(\{\mathrm a^{2m}\mathrm c\mathrm b^{2m}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
-\(\mathrm{aaebb}\) & kept & unchanged\\
-\addlinespace
-\multicolumn{3}{@{}l}{(d) \(\mathsf{Learn}_{s'}\), locking}\\
-\(\mathrm a^4\mathrm e\mathrm b^4\), \(\mathrm a^3\mathrm e\mathrm b^3\), \(\mathrm{aacbb}\) & replaced & as in (c)\\
-\(\mathrm{aaebb}\) & replaced & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
-\(\mathrm{aeb}\) & kept & unchanged\\
-\(\mathrm{c}\) & replaced & \(L\)\\
-\bottomrule
-\end{tabular}
-\caption{Runs of the learners in the example. A word is kept when the current grammar already generates it.}\label{tab:run}
-\end{table}
-
-Two variants of this learner show that both the typing and the order
-matter. First, let \(s'\) also record the parity of the number of
-\(\mathrm a\)'s. Since \(s'\) refines \(s\), also \(L\in\Sub_1(s')\), and
-\(\mathsf{Learn}_{s'}\) identifies \(L\). Now \(\mathrm e\) and
-\(\mathrm{aeb}\) have different types and are not linked, and among the
-words with \(\mathrm e\) the grammar \(\Rec{s'}(\mathcal F)\) generates
-only \(\mathrm e\) and \(\mathrm{aeb}\). The sequence
-\((\mathrm c,\mathrm{aacbb},\mathrm e,\mathrm{aeb},\mathrm{aaebb})\) locks,
-at cost \(20\) instead of \(14\): the finer typing links fewer factors
-and needs more evidence. Second, for \(\mathsf{Learn}_{s'}\) the order
-matters. The set
-\(\mathcal F'=\{\mathrm c,\mathrm{aacbb},\mathrm{aeb},\mathrm{aaebb},
-\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\) is
-characteristic for \(\Rec{s'}\), but its listing
-\((\mathrm a^4\mathrm e\mathrm b^4,\mathrm a^3\mathrm e\mathrm b^3,
-\mathrm{aacbb},\mathrm{aeb},\mathrm c,\mathrm{aaebb})\) does not lock.
-After the first five words the grammar generates \(\mathrm{aaebb}\) but
-not \(\mathrm e\); so the last word changes nothing, and \(\mathrm e\)
-stays missing (Table~\ref{tab:run}(c)). The listing that puts \(\mathrm{aaebb}\) before
-\(\mathrm{aeb}\) locks, since its last change, at \(\mathrm c\), uses all
-six words (Table~\ref{tab:run}(d)).
-The operator \(\Rec{s'}\) and the learner \(\mathsf{Learn}_{s'}\) build
-the same grammars; they differ only in that the learner reads the words
-in order and skips a word that its grammar already generates. Thus
-\(\mathcal F'\) is characteristic for the operator, but whether it
-suffices for the learner depends on the order, which a set cannot
-record. This is why semantic locking sequences are defined for
-sequences. The least costs agree here, both being \(20\): for a
-conservative learner the words read up to its last change form a
-characteristic sample, so its least locking cost is never smaller than
-the least characteristic cost. The two measures are needed because
-characteristic samples are defined only for operators, while a lower
-bound must cover every learner.
-
-\paragraph{Measuring evidence.}
-Characteristic samples presuppose an operator from sets to grammars.
-Semantic locking sequences are defined for every learner, and every
-learner that identifies \(L\) has one for \(L\)~\cite{BB75}. Their cost
-therefore measures evidence independently of the learning method, and
-the lower bound of Theorem~\ref{th:main} applies to all learners.
-For fixed \(L\) and \(\mathcal A\), the minimum locking cost, when it
-exists, is independent of the grammar presenting \(L\).
-Theorem~\ref{th:main}(c) asks whether one learner identifying the entire
-class admits a uniform polynomial bound on this cost in \(|G|\) and
-\(\taurule\) for every presentation \(G\).
-We count each occurrence of \(w\) at cost \(|w|+1\), since a text
-supplies the expanded words~\cite{Gold,dlH97}. A single required word
-can therefore force exponential cost. The unmarked word of \(W_n\)
-in Section~\ref{sec:intro-price} has a straight-line program of size
-\(O(n)\)~\cite{Lohrey12}, since each level reuses the preceding word twice.
-The fixed encoding in Section~\ref{sec:lower} preserves this linear bound.
-Requiring that word alone would therefore give no exponential lower
-bound on compressed cost. We distinguish the number of examples,
-their total cost and the learner's running time.
-
+\paragraph{Representatives.}
 Let \(G\) present a target \(L\), and let \(A\in V(G)\) have fan-out
 \(d\). A type vector \(\uu m\in\M^d\) is \emph{realized} at \(A\) if
 \(s(\uu u)=\uu m\) for some \(\uu u\in L_G(A)\); we write
 \(X=(A,\uu m)\). All yields of \(A\) of type \(\uu m\) are accepted by
 the context \(E_A\) of Lemma~\ref{lem:geometry}(c), so by
-Lemma~\ref{lem:onecontext} they form one \(\disteq{L}{s}\)-class, the
+Lemma~\ref{lem:onecontext} they all lie in one \(\disteq{L}{s}\)-class, the
 \emph{class of} \(X\). A \emph{representative} of \(X\) is any tuple in
 this class; it need not be a yield of \(A\).
 
 \begin{theorem}[Evidence]\label{th:main}
-Fix \(\Sigma\), \(s\) and \(1\le f\le\holes\). For each of the
-statements \textup{(a)}--\textup{(d)} below, there is a polynomial
-\(p\), depending only on \(\Sigma,s,f,\holes\), for which the statement
-holds if and only if \(\holes\ge2\) or \(\Fcomm{s}\) holds. In each
-statement \(G\) ranges over all presentations of fan-out at most \(f\)
-of targets \(L\), with size \(|G|\) and rule thickness \(\taurule\).
+Fix \(\Sigma\), \(s\) and \(1\le f\le\holes\).
+The following four assertions are each equivalent to
+\[
+                 \holes\ge2\quad\text{or}\quad \Fcomm{s}.
+\]
+In each assertion the polynomial \(p\) may depend only on the fixed
+parameters. The pair \((L,G)\) ranges over all targets and their
+presentations of fan-out at most \(f\), with no bound on rank.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item For every \(G\) and every \(X=(A,\uu m)\) realized in \(G\), the
-class of \(X\) has a representative of total length at most
+\item There is a polynomial \(p\) such that for every \((L,G)\)
+and every realized \(X=(A,\uu m)\) in \(G\), some representative
+of \(X\) has total length at most \(p(|G|,\taurule)\).
+\item There exist a computable operator and a polynomial \(p\) such
+that for every \((L,G)\), the operator admits a characteristic
+sample for \(L\) of cost at most \(p(|G|,\taurule)\).
+\item There exist a learner identifying the target class and a
+polynomial \(p\) such that for every \((L,G)\), the learner admits
+a semantic locking sequence for \(L\) of cost at most
 \(p(|G|,\taurule)\).
-\item There is a computable operator for which every \(G\) gives \(L\)
-a characteristic sample of cost at most \(p(|G|,\taurule)\).
-\item There is a learner that identifies every target, and every \(G\)
-gives \(L\) a semantic locking sequence of cost at most \(p(|G|,\taurule)\).
-\item Every \(G\) gives \(L\) a subset of cost at most \(p(|G|,\taurule)\) that
+\item There is a polynomial \(p\) such that for every \((L,G)\),
+some finite subset of \(L\) of cost at most \(p(|G|,\taurule)\)
 forces inclusion.
 \end{enumerate}
 \end{theorem}
-The operator in (b) and the learner in (c) are fixed for the whole
-class; only the sample or sequence depends on \(L\) and \(G\). Their
-hypotheses need not satisfy the promise. Theorem~\ref{th:main} is the
-case \(t=s\), \(\Tests=2^{\M}\) of Theorem~\ref{th:completion}
-below, combined with a transfer from completions to learning
-(Section~\ref{sec:proof-main}).
+In (b) and (c), the operator or learner is chosen before \(L\)
+and \(G\). Its hypotheses need not satisfy the promise. Even when
+the criterion fails, identification is possible
+(Sections~\ref{sec:wordops} and~\ref{sec:texts}). In that case the
+same exponentially long sentence is necessary for every successful
+method on the family in Section~\ref{sec:lower}. The upper bound follows by taking \(t=s\) and
+\(\Tests=2^{\M}\) in Theorem~\ref{th:completion} below and transferring
+short completions to learning (Section~\ref{sec:proof-main}).
 At \(\holes\ge2\) the conclusion holds for every typing, already
 for \(f=1\). At \(\holes=1\) the hard families are CFGs of rank two.
-For CFGs rank two is needed: for every typing, \cite[Theorem~8.3]{KuriyamaTCS1}
-gives characteristic samples for \(\Rec{s}\) polynomial in the size of
+Rank one cannot give this lower bound. For every typing,
+Theorem~8.3 of~\cite{KuriyamaTCS1} gives characteristic samples for \(\Rec{s}\) polynomial in the size of
 any linear CFG.
 
 \begin{example}[One semilattice, two typings]\label{ex:twotypings}
 The typings \(s_1,s_2\) of Section~\ref{sec:intro-price} both map onto
 \(\Uone=\{1,\zeta\}\), whose minimal ideal is \(\{\zeta\}\); the
-unmarked value \(1\) is a transient idempotent. Only its fibre differs.
+unmarked value \(1\) is a transient idempotent. Its fibre determines the answer.
 At one hole Theorem~\ref{th:main} separates the two typings:
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
@@ -978,21 +634,18 @@ condition & \(\Fcomm{s_1}\) holds & \(\Fcomm{s_2}\) fails: \(\mathrm a\lfloor\ne
 \bottomrule
 \end{tabular}
 \end{center}
-In the last row \(W_n\in\Sub_1(s_2)\) has a grammar of size and rule
-thickness \(O(n)\), and every characteristic sample of \(W_n\) for an
-operator that also has one for \(W_n\setminus\{w_n\}\in\Sub_1(s_2)\), and
-every semantic locking sequence of \(W_n\) for a learner that also
-identifies \(W_n\setminus\{w_n\}\), contains \(w_n\) (Lemma~\ref{lem:delete}). So at one hole
-the boundary is a property of the typing, not of its semigroup alone.
-For \(\holes\ge2\) both typings give polynomial evidence.
-Example~\ref{ex:direction} shows that, with both morphisms held fixed,
-a regular test can still change the answer.
+For \(\holes\ge2\) both typings give polynomial evidence on their
+respective target classes. The one-hole witnesses in the table need
+not satisfy the stronger promise.
 \end{example}
 
 \paragraph{All letter assignments.}
 A finite semigroup is a local group if each local monoid at
-an idempotent is a group. Equivalently there is no transient
-idempotent. Thus in the one-hole case all onto letter assignments
+an idempotent \(e\), namely \(e\M e\), is a group. Equivalently,
+there is no transient idempotent. Indeed, the idempotents of
+\(e\M e\) are exactly those below or equal to \(e\). A finite monoid
+with only its identity idempotent is a group, since some positive
+power of each element is idempotent. Now apply Lemma~\ref{lem:idem}. Thus in the one-hole case all onto letter assignments
 over all alphabets have polynomial evidence precisely for local
 groups. Otherwise map one letter to each element and a second
 letter to a transient idempotent. The two letters in that fibre
@@ -1008,19 +661,23 @@ monoids, and a finite submonoid of a finite group is a group.
 
 \subsection{Independent observation}\label{sec:observation}
 
-The second theorem separates the typing that licenses substitution
-from regular constraints on the examples requested.
+The typing \(s\) still determines which substitutions are licensed.
+A second typing \(t\) specifies the restrictions on each slot.
+For instance, \(u\hole v\hole w\) with tests \(C_1,C_2\) represents
+\(u\,t^{-1}(C_1)\,v\,t^{-1}(C_2)\,w\). Here \(v\) may be empty:
+a pattern need not be a substitution context.
 
 \begin{definition}[Patterns and exposed idempotents]\label{def:tests}
 Fix a second typing \(t:\Sigma^+\twoheadrightarrow\T\) and a family
 \(\Tests\subseteq 2^{\T}\) of permitted slot \emph{tests}.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item A \emph{pattern} of size \(m\) is a sequence of \(m\) letters or
+\item A \emph{pattern} of size \(m\ge0\) is a sequence of \(m\) letters or
 slots, each slot labelled by a test \(C\in\mathcal C\). A
 \emph{completion} in \(L\) fills each slot independently by a positive
 word \(x\) with \(t(x)\) in its test, so that the resulting word
 belongs to \(L\). Slots can be adjacent. A pattern is \emph{feasible}
-if it has a completion.
+if it has a completion. For the empty pattern the only possible
+completion is \(\eps\).
 \item An idempotent \(e\) is \emph{exposed} by the tests if for some
 idempotent \(e'<e\), some \(C\in\mathcal C\) and some \(p,q\in\T^\sharp\),
 where \(\T^\sharp\) adjoins a fresh identity as in~\cite{KuriyamaTCS1},
@@ -1040,18 +697,25 @@ where \(\T^\sharp\) adjoins a fresh identity as in~\cite{KuriyamaTCS1},
 A finite list of regular languages is recognized by the product of
 their transition morphisms, so a single \(t\) serves any finite list of
 tests. The full family permits every subset, in particular exact
-values. In \eqref{eq:exposed} the direction matters. A shorter word is
-disallowed only if a successful test can become unsuccessful.
+values. In \eqref{eq:exposed} the direction matters. The test must accept the product with \(e\) and reject
+the product obtained by replacing \(e\) by \(e'\).
 The set \(I\) is the largest ideal disjoint from the exposed
 idempotents, by inclusion of principal ideals.
 For the full family the exposed idempotents are exactly the transient
 ones, so \eqref{eq:FC} is \eqref{eq:F} (Lemma~\ref{lem:restricted}).
 
-Fix a comparison bound \(\holes\ge1\). Identify equal-length positive words
-with equal \(s,t\)-values if they have the same one-hole distribution
-in \emph{every} \(L\in\Promise{\holes}{s}\). This is a congruence.
-Let \(D_{\holes,s,t,\Tests}(n)\) count the classes of words with \(t\)-value outside \(I\)
-of length at most \(n\). This quantity has no grammar parameter.
+For positive words define \(x\sim y\) by the simultaneous conditions
+\[
+ |x|=|y|,\quad s(x)=s(y),\quad t(x)=t(y),\quad
+ \D_L(x)=\D_L(y)\quad\text{for all }L\in\Promise{\holes}{s}.
+\]
+This is a congruence, being an intersection of congruences. Define
+\[
+ D_{\holes,s,t,\Tests}(n)=
+ \bigl|\{[x]_{\sim}:x\in\Sigma^+,\ |x|\le n,\ t(x)\notin I\}\bigr|.
+\]
+The quantifier over \(L\) includes languages without a grammar
+presentation. In contrast, the length bounds below concern presentations.
 
 \begin{theorem}[Independent observation]\label{th:completion}
 Fix \(\Sigma,s,t,\Tests\) and \(1\le f\le\holes\). For presentations of fan-out
@@ -1061,9 +725,9 @@ at most \(f\) with \(L\in\Promise{\holes}{s}\), the following are equivalent.
 \item \(D_{\holes,s,t,\Tests}(n)\) is polynomially bounded.
 \item Every feasible pattern has a completion of length polynomial in
 \(|G|,\taurule,m\), uniformly in the rank.
-\item The restriction of (iii) to rank at most two and a single
-slot holds. Each feasible test in \(\Tests\) has a sentence
-of length polynomial in \(|G|,\taurule\) on these presentations.
+\item For presentations of rank at most two and every \(C\in\Tests\),
+if \(L(G)\cap t^{-1}(C)\ne\varnothing\), then it contains a word
+of length polynomial in \(|G|,\taurule\).
 \end{enumerate}
 \end{theorem}
 

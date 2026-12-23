@@ -1,70 +1,20 @@
 \section{序論}\label{sec:intro}
 
-\subsection{帰納バイアスと分布学習}
+分布学習にはどれだけの正例が必要だろうか。文法 \(S\to\mathrm aS\mathrm b\mid\mathrm c\) を考える。Clark と Eyraud~\cite[例4、5]{CE} の構成では、\(\mathrm c\) と \(\mathrm{acb}\) の二文からこの文法の言語を復元できる。両者はともに空の文脈に現れる。そこで両者を同一視すると、\(\mathrm{acb}\) の中央の \(\mathrm c\) を再び \(\mathrm{acb}\) で置き換えられる。これを繰り返せば、すべての \(\mathrm a^n\mathrm c\mathrm b^n\)（\(n\ge0\)）が得られる。
 
-例文だけから文法を学習できるだろうか。子どもは、どの文が非文であるかを体系的に教えられることなく第一言語を獲得する~\cite[pp.~54--55]{Marcus1993}。正例からの学習はこの状況の理想化である。Gold の極限同定のモデルは、用例から規則を獲得することを動機としていた~\cite[pp.~447--448, 453]{Gold}。学習者は対象言語の文の列挙を読み、最終的に正しい文法に落ち着かなければならない。正例だけからは、例えば \(\mathrm a,\mathrm a^2,\mathrm a^3\) の後でまだ見ていない \(\mathrm a^4\) が、対象に属さないのか、単にまだ現れていないのかを区別できない。Gold はこの意味ですべての正則言語を同定する学習者は存在しないことを示し、同定可能な添字付き族は Angluin が特徴付けた~\cite{Angluin1980}。したがって正例からの学習には構造的制約、すなわち\emph{帰納バイアス}が必要である。
-
-分布学習は、同じ環境に現れる表現は同じ範疇に属するという Harris の原理~\cite{Harris1954} に基づく、そのような制約の一つを与える。
-字母 \(\Sigma\) 上の言語 \(L\) と空でない語 \(x\) に対し \(\D_L(x)=\{(u,v)\in\Sigma^*\times\Sigma^*:uxv\in L\}\) を \(x\) の分布とする。文脈 \((u,v)\) の成分は空でもよい。Clark と Eyraud~\cite{CE} にならい、吉仲の \(0,0\)-代入可能性~\cite{Y08} や \cite{KuriyamaTCS1} と同じく空でない語に限って、すべての \(x,y\in\Sigma^+\) について
+言語 \(L\subseteq\Sigma^*\) における空でない語 \(x\) の分布を
+\(\D_L(x)=\{(u,v)\in\Sigma^*\times\Sigma^*:uxv\in L\}\)
+とする。Harris の分布原理~\cite{Harris1954} を次のように定式化すれば、上の推論は健全である。
 \[
- \D_L(x)\cap\D_L(y)\ne\varnothing\quad\Longrightarrow\quad\D_L(x)=\D_L(y)
+ \D_L(x)\cap\D_L(y)\ne\varnothing\ \Longrightarrow\
+ \D_L(x)=\D_L(y)\qquad(x,y\in\Sigma^+).
 \]
-が成り立つ言語、すなわち一つの文脈を共有する空でない二語がすべての文脈を共有する言語を\emph{代入可能}と呼ぶ。
-このとき学習者は共通の文脈に現れた二つの因子を自由に併合でき、代入可能な文脈自由言語は多項式時間で同定できる~\cite{CE}。
+この条件を満たす言語を\emph{代入可能}という。ここでは吉仲の \(0,0\) 代入可能性~\cite{Y08} と同じく、因子を空でない語に限る。この推論をさらに制限したい場合もある。例えば \emph{I saw the dog}、\emph{I saw the dogs}、\emph{the dog barks} の三文があれば、\emph{dog} と \emph{dogs} が文脈を共有するため \emph{the dogs barks} まで許してしまう。単数と複数を区別する型を用いればこの推論を防げる。
 
-文には不連続な構成素もある。\emph{多重文脈自由文法}（MCFG）~\cite{Seki} では、ファンアウト \(d\) の非終端記号が空でない語の \(d\) 個組を生成し、規則は文字と子の成分を連結する。
-文脈自由文法（CFG）はちょうどファンアウト一の MCFG である。
-ファンアウト二なら、ある非終端記号が組 \((\mathrm a^n,\mathrm c^n)\) を、別の非終端記号が組 \((\mathrm b^m,\mathrm d^m)\) を生成できる。両者の成分を交互に並べると、交差依存の言語\footnote{これは \cite{Shieber85} のスイスドイツ語の従属節、例えば \emph{\dots\ mer d'chind em Hans es huus l\"ond h\"alfe aastriiche}（…私たちが子どもたちにハンスが家を塗るのを手伝わせる）を抽象化したもので、対格と与格の名詞句（\(\mathrm a,\mathrm b\)）が、その格を支配する動詞（\(\mathrm c,\mathrm d\)）と交差する。\(\#\) は名詞句と動詞を区切る。}
-\[
- \{\mathrm a^n\mathrm b^m\#\mathrm c^n\mathrm d^m:n,m\ge1\}
-\]
-が得られ、これは文脈自由ではない（例~\ref{ex:cross}）。\(d\) 個組は \(d\) 穴の文脈を埋める。この言語では、組 \((\mathrm a^n,\mathrm c^n)\) は
-\[
- E=\hole\,\mathrm b\#\hole\,\mathrm d,\qquad E[\mathrm a^n,\mathrm c^n]=\mathrm a^n\mathrm b\#\mathrm c^n\mathrm d
-\]
-を埋め、どの \(n\) の組もこの文脈を共有する。
-語の組は太字で、\(\Sigma\) の文字は立体で書く。一般に \emph{\(d\) 穴文脈}とは、\(v_0,v_d\in\Sigma^*\) と \(v_1,\ldots,v_{d-1}\in\Sigma^+\) による式 \(E\) であり、組 \(\uu x=(x_1,\ldots,x_d)\in(\Sigma^+)^d\) は次のように \(E\) を埋める。
-\[
- E=v_0\hole v_1\cdots\hole v_d,\qquad E[\uu x]=v_0x_1v_1\cdots x_dv_d.
-\]
-これは \cite{Y11} の元の定義である（定義~\ref{def:sub}）。概説~\cite{CY16} は、隙間や成分に空語も許す簡略化した定義を用いている。
-組の分布を \(\D_L(\uu x)=\{E:E[\uu x]\in L\}\) とする。吉仲は、すべての \(m\le d\) と \(\uu x,\uu y\in(\Sigma^+)^m\) について
-\[
- \D_L(\uu x)\cap\D_L(\uu y)\ne\varnothing\quad\Longrightarrow\quad\D_L(\uu x)=\D_L(\uu y)
-\]
-が成り立つ言語を \emph{\(d\) 次元代入可能}と呼び、\(d\) とランクを固定して、言語がこの性質をもつファンアウト \(d\) 以下の MCFG を学習した~\cite{Y11}。\(d=1\) では一穴文脈 \(u\hole v\) は対 \((u,v)\) にあたり、この条件は Clark と Eyraud のものである。
-吉仲は後に分布学習を多ソート署名の上で捉え直した~\cite{Y15}。
-
-\subsection{型付けによる帰納バイアスの調整}
-
-しかし、この帰納バイアスは強すぎることがある。無制限の代入は過剰汎化を招く。\emph{I saw the dog}、\emph{I saw the dogs}、\emph{the dog barks}、\emph{the dogs bark} を含む言語では、\emph{dog} と \emph{dogs} は文脈 \emph{I saw the}\(\,\hole\) を共有する。
-代入可能性を課すと \emph{the dogs barks} も文になってしまう。
-分布に基づく汎化を保ちつつ、このような過剰汎化を抑えるため、有限個の素性が一致する表現だけを比較する。
-\cite{KuriyamaTCS1} と同じく、\emph{型付け}とは有限半群の上への射 \(s:\Sigma^+\twoheadrightarrow\M\) であり、連接の型は各部分の型だけで決まる。
-\(s(u)\) は有限オートマトンが \(u\) を読むときの変換とみることもできる。上の例では、数を記録する型付けが \emph{dog} と \emph{dogs} を分ける。組には成分ごとに型を付ける。
-言語 \(L\) がクラス \(\Sub_d(s)\)（定義~\ref{def:sub}）に属するとは、\(d\) 個組 \(\uu x,\uu y\) と任意の \(d\) 穴文脈 \(E\) について
-\[
- s(\uu x)=s(\uu y),\quad E[\uu x],E[\uu y]\in L
- \quad\Longrightarrow\quad \D_L(\uu x)=\D_L(\uu y)
-\]
-が成り立つことをいう。一穴ではこれは \cite{KuriyamaTCS1} の \(\sim_s\) 代入可能性である。本稿の文脈と組は \cite{Y11} のものと同じなので、自明な型付けでは \(\Sub_1(s)\) は上の代入可能な言語のクラスにちょうど一致し、\(\bigcap_{d=1}^{p}\Sub_d(s)\) は吉仲の \(p\) 次元代入可能な言語のクラスにちょうど一致する。
-
-一穴の条件だけでは MCFG の学習には足りない。
-吉仲~\cite[p.~1826, Section~4.1]{Y11} は言語 \(L^*=\{\mathrm a^n\mathrm b\mathrm c^n\mathrm d\mathrm e^n:n\ge0\}\) を考えている。これはファンアウト二・ランク一の MCFG で生成でき、
-\(L^*\) 自身とそのすべての空でない有限部分言語は一穴代入可能である。
-有限部分言語はファンアウト一・ランク零の文法をもつので、
-Gold の非同定可能性の基準~\cite{Gold} が適用できる。
-型付けなしで代入可能な言語は、この五文字を含む字母上の任意の型付け
-\(s\) に対して \(\Sub_1(s)\) に属する。
-従って吉仲の非同定可能性の結果は、このような任意の固定型付けのもとでも、
-すでにファンアウト二・ランク一で成立する。
-二穴を加えるとこの障害は消える。自明な型付けのもとで、組 \((\mathrm a,\mathrm{cd})\) と \((\mathrm{aa},\mathrm{ccde})\) は、\(\mathrm{abcde}\) と \(\mathrm{aabccdee}\) で二穴の文脈 \(\hole\,\mathrm b\hole\,\mathrm e\) を共有する。一方、\((\mathrm a,\mathrm{cd})\) は文脈 \(\mathrm a\hole\,\mathrm{bc}\hole\,\mathrm{ee}\) も埋める。従って、自明な型付けのもとでは、この二語を含む二穴代入可能な言語は \(\mathrm a^3\mathrm b\mathrm c^3\mathrm d\mathrm e^3\) も含み、同じ議論を繰り返せば \(n\ge1\) の \(L^*\) の語をすべて含む。このような二語を含む \(L^*\) の有限部分言語は二穴代入可能ではないので、Gold の議論はもはや適用できない。任意の固定した型付けについても、二穴での学習可能性は後の定理~\ref{th:main}(c) から従う。
-
-そこで本稿の対象は、ファンアウトが高々 \(f\) の MCFG で表示され、\(f\) 以上の穴数 \(\holes\) までのすべての比較を満たす言語 \(L\in\Promise{\holes}{s}=\bigcap_{d=1}^{\holes}\Sub_d(s)\) とし、\(\Promise{\holes}{s}\) への所属を\emph{約束}と呼ぶ。学習者はこれを仮定し、検査はしない。型付けと \(f\le\holes\) を固定すれば、このような言語は極限同定できる。語や組の型をソートとみれば吉仲の多ソートの枠組み~\cite{Y15} が適用でき（命題~\ref{prop:sorted}）、一穴の文脈自由文法の場合には \cite{KuriyamaTCS1} が明示的な作用素を与えている。
-この約束のもとでは、問題は学習できるかどうかではなく、どれだけの証拠が必要かである。同じ型の表現しか併合できないので、学習者はある範疇が現れるすべての型について例を必要としうる。
-本稿は、その例が文法サイズ \(|G|\) と規則の厚み \(\taurule\)、すなわち各規則を使う最短の文の長さの最大値に比べて、どれだけ長くなければならないかを問う。吉仲の厚み \(\tauNT\) は \(\tauNT\le \taurule\le|G|(1+\tauNT)\) を満たす（補題~\ref{lem:geometry}(b)）ので、分類はどちらの尺度でも同じである。
+そこで~\cite{KuriyamaTCS1} に従い、有限半群への全射準同型 \(s:\Sigma^+\twoheadrightarrow\M\) を固定し、\(s(x)=s(y)\) の場合だけ上の含意を要求する。こうして得られる文脈自由言語のクラスも正例から極限同定できる。問題は必要な証拠の量である。一つの非終端記号が複数の型の語を導出するとき、最短の産出を一つ選んでも一つの型しか代表できない。他の型を代表するのにどれほど長い例が必要だろうか。
 
 \subsection{一つの半束上の二つの型付け}\label{sec:intro-price}
+吉仲~\cite[第4.3節]{Y11} に従い、例の個数と総長を区別し、各語の長さに一を加えて費用とする。パラメータは文法のサイズ \(|G|\) と、各規則を使う最短の文の長さの最大値である\emph{規則の厚み} \(\taurule\) である。サイズだけでは一元集合でも十分でない。規則 \(X_0\to\mathrm a\)、\(X_i\to X_{i-1}X_{i-1}\) により \(X_n\) から生成されるのは \(\mathrm a^{2^n}\) だけである~\cite{dlH97,CE}。
 
 本節の例はすべて一穴・ファンアウト一の場合である。すなわち、条件はその型付けに対する \(\Sub_1\) であり、文法は文脈自由文法である。語が目印を含むかどうかを記録する型付けを考える。値は二元の半束 \(\Uone=\{1,\zeta\}\) をなし、\(1\) は目印のない語、\(\zeta\) は目印のある語を表し、\(1\zeta=\zeta1=\zeta^2=\zeta\) である。
 字母 \(\Sigma_1=\{\mathrm a,\#\}\) 上の射 \(s_1:\Sigma_1^+\twoheadrightarrow\Uone\) を \(s_1(\mathrm a)=1\)、\(s_1(\#)=\zeta\) とする。規則
@@ -72,9 +22,9 @@ Gold の非同定可能性の基準~\cite{Gold} が適用できる。
  X_0\to\mathrm a,\qquad X_i\to X_{i-1}X_{i-1}\mid\#\qquad(1\le i\le n)
 \]
 の大きさは \(O(n)\) で、どの \(X_i\) にも一文字の産出があるが、\(X_n\) の目印のない産出は \(\mathrm a^{2^n}\) だけである。
-同じ型の表現しか併合できない学習者は、\(X_n\) が型 \(1\) で使われることを知るのに、この語を見なければならないように見える。文法の大きさも厚みも \(O(n)\) なので、これは指数の下界の候補である。
-しかし、これは下界にはならない。\(s_1\) で型 \(1\) をもつ語は \(\mathrm a\) の冪だけであり、どの二つも可換である。定理~\ref{th:main} によれば、このとき \(\Sub_1(s_1)\) に属するどの言語も、どの文法で表しても、\(|G|\) と \(\taurule\) の多項式の長さの例で足りる。
-目印のない括弧を導入すると、学習の真の下界が得られる。目印のない文字 \(\mathrm a,\lfloor,\rfloor\) と目印のある括弧 \(\lceil,\rceil\) からなる字母を \(\Sigma_2=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\) とし、射 \(s_2:\Sigma_2^+\twoheadrightarrow\Uone\) を \(s_2(\mathrm a)=s_2(\lfloor)=s_2(\rfloor)=1\)、\(s_2(\lceil)=s_2(\rceil)=\zeta\) とする。有限言語
+ここで開始記号 \(S\) と規則 \(S\to X_n\mid\mathrm a S\mid\# S\mid\mathrm a\mid\#\) を加える。言語は \(\{\mathrm a,\#\}^+\) となり、代入条件を満たす。\(X_n\) の目印のない最短の産出は変わらないが、一文字の語 \(\mathrm a\) がこれと同じ型と分布をもつ。
+
+目印のない括弧を導入すると、学習の真の下界が得られる。目印のない文字 \(\mathrm a,\lfloor,\rfloor\) と目印のある括弧 \(\lceil,\rceil\) からなる字母を \(\Sigma_2=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\) とし、射 \(s_2:\Sigma_2^+\twoheadrightarrow\Uone\) を \(s_2(\mathrm a)=s_2(\lfloor)=s_2(\rfloor)=1\)、\(s_2(\lceil)=s_2(\rceil)=\zeta\) とする。\cite[命題6.4]{KuriyamaTCS1} の有限言語
 \[
  W_0=\{\mathrm a\},\qquad
  W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
@@ -82,59 +32,49 @@ Gold の非同定可能性の基準~\cite{Gold} が適用できる。
 \]
 を考える。例えば \(W_1=\{\lfloor\mathrm{aa}\rfloor,\lceil\mathrm a\rceil\}\) である。括弧は各節点で選んだ分岐を記録し、部分木の境界を示す。これらの言語は代入可能であり（補題~\ref{lem:source}）、サイズと厚みが \(O(n)\) の文法をもつ。
 目印のない唯一の語は \(w_0=\mathrm a\)、\(w_i=\lfloor w_{i-1}w_{i-1}\rfloor\) を満たすので、\(|w_i|=2|w_{i-1}|+2=3\cdot2^i-2\) となる。
-\(n\ge1\) では、\(W_n\) と \(W_n\setminus\{w_n\}=W_n\cap s_2^{-1}(\{\zeta\})\) はともに、この型付け \(s_2\) に対して \(\Sub_1(s_2)\) に属する（補題~\ref{lem:delete}）。\(w_n\) を含まない \(W_n\) の正例標本は、小さい方の対象の標本でもある。従って、小さい方の対象にも特性標本をもつ作用素の特性標本には \(w_n\) が不可欠である（補題~\ref{lem:delete}。\cite{KuriyamaTCS1} の命題~6.4(iv) にあたる）。
+\(n\ge1\) では、\(W_n\) と \(W_n\setminus\{w_n\}=W_n\cap s_2^{-1}(\{\zeta\})\) はともに、この型付け \(s_2\) に対して \(\Sub_1(s_2)\) に属する（補題~\ref{lem:delete}）。\(w_n\) を含まない \(W_n\) の正例標本は、小さい方の対象の標本でもある。従って、小さい方の対象にも特性標本をもつ作用素の特性標本には \(w_n\) が不可欠である（補題~\ref{lem:delete}。\cite{KuriyamaTCS1} の命題~6.4(iv) にあたる）。実際、もし不要なら、両言語の特性標本の和集合に対して異なる二つの出力が要求される。
 \(s_1^{-1}(1)=\mathrm a^+\) とは異なり、ファイバー \(s_2^{-1}(1)=\{\mathrm a,\lfloor,\rfloor\}^+\) は \(\mathrm a\lfloor\ne\lfloor\mathrm a\) のような可換でない語を含む（例~\ref{ex:twotypings} で二つの型付けを比較する）。どの型付けがこのような代価を伴うのか。そして代価は第二の穴のもとでも残るのか。
 
-\subsection{可換なファイバーと第二の穴}\label{sec:intro-second}
+\subsection{穴の数}\label{sec:intro-second}
 
-\(\M\) の冪等元 \(e\) が最小イデアル（左右どちらから何を掛けても出ない、空でない値の集合のうち最小のもの）の外にあるとき（\(\Uone\) の \(1\) のように）\emph{過渡的}であるといい、\(s^{-1}(e)\) をその\emph{ファイバー}と呼ぶ（定義~\ref{def:transient}）。一穴での答えは、上で見た可換性そのものである。ある過渡冪等元のファイバーに可換でない二語があれば、\(W_n\) と同様に、大きさと厚みが多項式の文脈自由文法をもつ \(\Sub_1(s)\) の対象であっても、クラス上で成功するどの作用素・学習者にも指数長の文が一つ必要になる。すべてのそのようなファイバーが可換なら、証拠は多項式長で足りる（定理~\ref{th:main}）。ただしこの境界は、半群だけでなく文字への型の割り当て方に依存する。二穴では、文法を選ぶ前にこの自由が消える。
-文字と型についての鳩の巣原理により、\(\Sigma\) と \(s\) だけで決まる一定の長さ \(\cblock{s}\) のどの語 \(z\) も、正の \(P,Q\) によって \(z=P\mathrm ay\mathrm aQ\)、\(s(P)=s(P\mathrm ay)\)、\(s(y\mathrm aQ)=s(Q)\) と書ける（定理~\ref{th:test} の証明）。このような \(z\) が対象の語の因子であるとする。\(z\) を二通りに切ると
+吉仲~\cite{Y11} は不連続な構成素へ代入を拡張した。空でない語の組 \(\uu x=(x_1,\ldots,x_d)\) を文脈 \(E\) に入れる操作を
 \[
- z=P\cdot\mathrm a\cdot y\mathrm aQ=P\mathrm ay\cdot\mathrm a\cdot Q
+ E=v_0\hole v_1\cdots\hole v_d,\qquad E[\uu x]=v_0x_1v_1\cdots x_dv_d
 \]
-となり、組 \((P,y\mathrm aQ)\) と \((P\mathrm ay,Q)\) は同じ型をもち、同じ語で一つの二穴文脈を埋める。
-\(L\in\Sub_2(s)\) ならばこの二組は交換可能になり、任意の正の語 \(Y\) について
+と書く。内側の隙間は空でなく、両端は空でもよい。分布を \(\D_L(\uu x)=\{E:E[\uu x]\in L\}\) とし、型を成分ごとに定める。各 \(1\le d\le\holes\) について、同じ型をもつ二つの \(d\) 組が受理文脈を共有すれば分布が等しいことを要求する。対象の文法はファンアウト \(f\le\holes\) 以下の多重文脈自由文法（MCFG）~\cite{Seki} とする。文脈自由文法（CFG）でも穴数を変えられるように、二つの上限を区別する。
+
+交差依存をもつ言語 \(\{\mathrm a^n\mathrm b^m\#\mathrm c^n\mathrm d^m:n,m\ge1\}\) では、どの組 \((\mathrm a^n,\mathrm c^n)\) も文脈 \(\hole\,\mathrm b\#\hole\,\mathrm d\) に入る。出現文字の集合を型とすれば、どの穴数でもこの言語は条件を満たす（例~\ref{ex:cross}）。以下では~\cite[第3.1節]{Y11} に従い、空の成分と空の内側の隙間を許さない。
+
+なぜファンアウトまで比較するのか。吉仲~\cite[第4.1節]{Y11} の例 \(L_*=\{\mathrm a^n\mathrm b\mathrm c^n\mathrm d\mathrm e^n:n\ge0\}\) にはファンアウト二、ランク一の文法がある。この言語とその空でない有限部分集合はすべて、どの型付けでも一穴条件を満たす。相異なる二文に共通の接頭語と接尾語はそれぞれ \(\mathrm a\) と \(\mathrm e\) の冪に限られる。よって両方の穴埋め語が区切り文字を二つとも含み、中央の \(\mathrm c\) の個数が指数を、従って外側を一意に決める。しかし無限言語とその空でない有限部分集合のすべてを正例だけから同定することはできない~\cite{Gold}。
+
+\paragraph{分類（定理~\ref{th:main}）}
+\(\M\) の最小の空でない両側イデアルの外にある冪等元を\emph{過渡冪等元}と呼ぶ。一穴で多項式長の証拠で足りるための必要十分条件は
 \[
- P\,Y\,y\mathrm aQ\ \longleftrightarrow\ P\mathrm ay\,Y\,Q
+ s(x)=s(y)=e=e^2,\quad e\text{ は過渡的}\quad\Longrightarrow\quad xy=yx
 \]
-は所属を保つ。ループ \(\mathrm ay\) が \(Y\) を越えて移るのである。一穴ではこのような移動はない。\(uxv=ux'v\) から \(x=x'\) が従うからである。
-この移動を繰り返すと、すべての対象で同時に、すべての語を長さを変えずに、固定した有界正則言語、すなわち語の星の積 \(u_1^*\cdots u_b^*\) に含まれる正則言語へ書き換えられる（定理~\ref{th:test}）。
-Clark と吉仲~\cite[著者稿, p.~22]{CY16} は次のように述べている。
-``However, the property of \(p\)D-substitutability for \(p\geq 2\)
-is far too strong a requirement to be useful.''
-（訳：しかし、\(p\geq2\) における \(p\) 次元代入可能性は、有用であるにはあまりにも強すぎる要求である。）自明な型付けでは一語言語ですらこの条件を満たさない場合がある。
-定理~\ref{th:test} は、どの固定した有限型付け \(s\) についてもこれを精密にする。\(\Sub_2(s)\) の各言語は有界言語 \(\Bnd{s}\) との共通部分で決まる。したがって本稿の分類の二穴側は、第二の穴が一般性をどれだけ犠牲にするかを測る結果として読むべきであり、二穴の比較が自然言語に向くことの証拠ではない。それでも \(\holes\ge2\) を扱うのは、吉仲がファンアウトまでのすべての穴数での比較のもとで MCFG を学習するからであり~\cite{Y11}、また \(\holes\) を \(f\) から切り離すと、二穴の上界が CFG（\((\holes,f)=(2,1)\)）ですでに成り立つことが分かるからである。分類の実質は一穴の側にある。二穴の条件は対象を文脈自由言語に限るわけではない。上の交差依存の言語は、文字の集合を記録する型付け \(s_{\mathrm{set}}\) について、すべての \(d\ge1\) で \(\Sub_d(s_{\mathrm{set}})\) に属する（例~\ref{ex:cross}）。\(\holes\) を固定すれば、答えはファンアウトの上限 \(f\le\holes\) によらない。一穴の困難な族はランク二の CFG である。これが第~\ref{sec:intro-price}節の問いへの答えである。
+である。\(\Uone\) の過渡冪等元は \(1\) だけで、\(s_1\) はこの条件を満たし \(s_2\) は満たさない。条件が破れると、与えられた字母上のランク二の文法ですでに指数長の一語が不可欠となる。この境界は特性標本、意味的固定列、分布の代表、包含を強制する有限集合に共通する。すべての字母と全射な文字割当てについて条件を課すと、ちょうど有限局所群が得られる。
 
-\subsection{正則検査}\label{sec:intro-tests}
+\(\holes\ge2\) なら、どの型付けでも多項式長の証拠で足りる。その理由は
+\[
+ A^4=A\cdot A\cdot A^2=A^2\cdot A\cdot A
+ \qquad(s(A)^2=s(A))
+\]
+という二通りの切り方にある。受理される文に \(A^4\) が現れれば、組 \((A,A^2)\) と \((A^2,A)\) は隙間が \(A\) の文脈を共有する。従って任意の外側文脈と空でない任意の \(Y\) について \(A\,Y\,A^2\) と \(A^2\,Y\,A\) を交換できる。一穴では外側を固定すれば消去律から穴埋め語は一意である。定理~\ref{th:test} はこの交換を用い、すべての対象言語に共通する一つの有界正則言語への長さ保存簡約を与える。これは~\cite{CY16} が指摘した多次元代入可能性の制約を具体化する。簡約自体は例を短くしない。長さの上界には第~\ref{sec:completion}節の議論が必要となる。
 
-短い学習証拠を求めることから、正則制約の問題が自然に生じる。ある非終端記号の産出の一つがもつ型ベクトル \((m_1,\ldots,m_d)\) に対応する分布の代表を得るには、その非終端記号が現れうる一つの文脈 \(E\) を、指定された型の組で埋めた短い正例を見つければよい。\(L\in\Sub_d(s)\) なので、そのような組はすべて求める分布をもつ。各成分の条件 \(s(x_i)=m_i\) は、正則言語 \(s^{-1}(\{m_i\})\) への所属条件である。
+\subsection{正例に課す正則制約}\label{sec:intro-tests}
 
-しかし、短い証拠の存在を保証する上で、正則制約が代入の型付け \(s\) に由来する必要はあるだろうか。この問いを考えるため、代入を許す型付けと、求める例に課す条件とを分ける。\emph{正則検査}とは、空でない語が固定した正則言語 \(\Rtest{C}\) に属することを要求するものであり、例えば目印を含まないことや、長さが偶数であることを指定できる。
-同じことだが、第二の型付け \(t:\Sigma^+\twoheadrightarrow\T\) と集合 \(C\subseteq\T\) により \(\Rtest{C}=t^{-1}(C)\) と表せる。このような集合の族 \(\Tests\) を固定する（定義~\ref{def:tests}）。
-二つの型付けは無関係でよい。\(s\) は代入を規定し、\(t\) による検査は何を観測するかを規定する。これは、代入の許し方とは独立に、指定した正則な性質をもつ例を求める学習者や教師をモデル化している。
+ファンアウト二の非終端記号が文脈 \(u\hole v\hole w\) に型 \((m_1,m_2)\) の産出をもつとする。その分布を代表するには、\(s(x)=m_1\)、\(s(y)=m_2\) を満たす受理文 \(uxvyw\) が一つあればよい。組 \((x,y)\) はその非終端記号から導出できなくてもよい。二つの型の指定はいずれも正則制約である。
 
-最も単純な場合として、\(L(G)\cap {\Rtest{C}}\ne\varnothing\) とする。このとき、 \(\min\{|w|:w\in L(G)\cap {\Rtest{C}}\}\) は、対象クラスの文法に対し、文法のサイズ \(|G|\) と規則の厚み \(\taurule\) の一様な多項式で抑えられるだろうか。これは学習とは独立な形式言語理論の問題である。厚みは各規則を使う最短の文を抑えるが、検査を通る最短の文は抑えない。第~\ref{sec:intro-price}節の \(W_n\) では \(\taurule=O(n)\) だが、目印のない文は指数長である。したがって一般には抑えられない。どの検査なら抑えられるかが問題であり、主結果Bはそれに検査だけで決まる条件で答える。
-さらに、一つの文の複数の空所に独立な検査を課す場合も考える。\(t=s\) で全検査を許せば、これはちょうど先の分布代表の問題である。
-
-\subsection{主な結果}
-
-\begin{enumerate}[label=\textbf{\Alph*.}]
-\item \textbf{証拠量}（定理~\ref{th:main}）。
-多項式の長さの正例証拠で足りるのは、\(\holes\ge2\) であるか、\(s\) の各過渡冪等元のファイバー内で語どうしが可換であるとき、かつそのときに限る。これは特性標本をはじめ通常の証拠の尺度すべてについて成り立つ（第~\ref{sec:evidence}節）。この上界はデータ量についてのもので、ランクを固定すれば更新時間も多項式である。そうでなければ、クラス上で成功するどの作用素・学習者にも一つの指数長の文が不可欠であり、それはすでにランク二の CFG で起こる。
-\item \textbf{独立な観測}（定理~\ref{th:completion}、\ref{th:pair}）。
-代入の型付けと無関係な正則検査に合格する例を求める場合も、同じ境界に支配される。一穴では条件は検査だけで決まり、検査のオートマトンから二次の時間で判定できる。したがって正則制約は \(s\) に由来する必要はない。代入を許す型付けは、それが誘導する検査を通してだけ関わる。
-\end{enumerate}
-二穴では、証明からすべての語を一つの有界正則言語へ長さを保って移す簡約も得られ（定理~\ref{th:test}）、約束のもとでの決定可能性が従う（系~\ref{th:boolean}）。
+定理~\ref{th:completion} では各空所に独立に固定した正則検査を課す。検査言語 \(R\) が一つでも、交わりが空でないとき
+\[
+ \min\{|w|:w\in L(G)\cap R\}
+\]
+が多項式で抑えられるかが問題になる。一穴では代入の型付けと無関係に検査言語だけで答えが決まる。例えば目印を要求するか禁ずるかで答えが変わる（例~\ref{ex:direction}）。条件は各検査オートマトンから直接判定できる（定理~\ref{th:pair}）。
 
 \paragraph{先行研究との関係}
-多項式の特性標本は、多項式時間・多項式データでの同定におけるデータ量の尺度である~\cite{dlH97}。その精密化は~\cite{EHY16} にまとめられている。文脈自由文法は、単純決定性文法に限っても、多項式の特性集合をもたない~\cite{dlH97}。小さな文法が指数長の語をただ一つ生成しうるからである。そのため分布学習は、証拠をサイズだけでなく厚みに対しても測る。この意味で、Clark と Eyraud~\cite{CE} は代入可能な文脈自由言語を多項式時間で同定し、吉仲~\cite{Y08} は \(k,l\)-代入可能な文脈自由言語（\(k=l=0\) が代入可能性）についてサイズと厚みの多項式の特性標本を与え、さらに効率的な学習を多次元代入可能な MCFL へ拡張した~\cite{Y11}。有限文脈・有限核性質にもとづく分布学習~\cite{Clark10,KY17} は、どの代入を許すかではなく、どの文脈や語が非終端記号を名指せるかを制限するもので、本稿では扱わない。
+Gold のモデル~\cite{Gold} では、対象言語のどの列挙でも学習者が正しい文法に安定することを求める。特性標本は、それを含むどの有限正例標本からも正しい仮説が得られることを保証する~\cite{dlH97,EHY16}。Clark と Eyraud~\cite{CE} は代入可能な文脈自由言語に対してこれを構成した。吉仲~\cite{Y08,Y11} は例数、総長、更新時間を区別し、\(k,l\) 代入可能性と多次元代入可能性へ手法を拡張した。本稿でもこれらを区別する。多項式上界が成り立つ場合、ランクを固定すれば \(O(|G|)\) 個の例と多項式更新時間で足りる。ランクを制限しない組の構成には指数時間を要しうる。
 
-型付けは別の種類の帰納バイアスである。併合を制限して過剰な汎化を抑えるが、その代わりに証拠の代価を払いうる。型付けのバイアスは Coste ら~\cite{CFKH04} がオートマトンの推論に導入し、\cite{KuriyamaTCS1} が代入可能な文脈自由言語へ持ち込んだ。これまでに多項式の上界が知られていた型付けは、どれも多項式の側にある。自明な型付けは定理~\ref{th:main} の条件を自動的に満たし、\(k,l\)-代入可能性の窓を抽象化した~\cite{KuriyamaTCS1} の窓と群の型付けは局所群である（第~\ref{sec:evidence}節）。定理~\ref{th:main} は、これが偶然でないことを示す。文字の割り当て方をすべて考えれば、一穴で証拠が多項式で済む型付けの半群は、ちょうど局所群である。その外では、サイズと厚みが多項式のままでも指数長の証拠が強いられる。したがってこの下界は、\cite{dlH97} のサイズの現象とは異なる。
-
-論文~\cite{KuriyamaTCS1} は一穴の文脈自由文法に対する明示的な作用素 \(\Rec{s}\) を与え、窓と有限群から作られる型付けについて多項式の上界を示し、族 \(W_n\) によって、ある一つの固定した型付けが指数長の特性標本を強いることを示した。
-多項式の証拠量がどこで終わるかは未解決であり、定理~\ref{th:main} は一穴でこれに答える。
-\cite{KuriyamaTCS1} がこれらの上界を示した型付けは局所群なので（第~\ref{sec:evidence}節）\(\Fcomm{s}\) が成り立ち、第~\ref{sec:wordops}節によりこれらの型付けのもとで \(\Rec{s}\) 自身が多項式の特性標本をもつ。すなわち定理~\ref{th:main} は、\cite{KuriyamaTCS1} の窓と群の条件を必要十分条件に広げる。二穴の簡約、独立な正則検査の分類、任意の一穴型付けに対する降下法は新しく、本稿の結果と証明は同論文の結果に依存しない。
-\(k,l\)-代入可能性の窓の長さ~\cite{Y08} と同じく、型付けはクラス全体で固定される。型付けはクラスのパラメータであって、各対象の記述の一部ではない。定理~\ref{th:main} は、どの固定した型付けが証拠の指数的なコストなしにこの役割を果たせるかを述べる。
+型付けによるバイアスはオートマトンについて~\cite{CFKH04} で研究された。CFG について~\cite{KuriyamaTCS1} は明示的な作用素、窓と群による型付けの多項式上界、特定の型付けに対する族 \(W_n\) を与えた。本稿は固定した型付けを一つずつ分類する。任意の型付けに対する従来の上界は型を指定した最短産出の長さを用いる。本稿では上界に短い分布の代表を用い、下界では元の字母上で括弧の構成を符号化する。長さの評価を学習に移すには多ソートの枠組み~\cite{Y15} を使う。組の合同性に関する議論は、所属質問と等価質問による学習を扱った吉仲と Clark~\cite[補題3]{YC} のものと関連する。
 
 \paragraph{本稿の構成}
 第~\ref{sec:model}節で定義を与え、二つの定理を述べる。第~\ref{sec:learn}節は学習者を述べ、定理~\ref{th:completion} の短い充足語から定理~\ref{th:main} の上界を導く。
@@ -145,7 +85,7 @@ is far too strong a requirement to be useful.''
 \subsection{文脈と型付き代入可能性}
 
 \cite{KuriyamaTCS1} と同じく、空でない有限字母 \(\Sigma\) と、有限半群の上への全射 \(s:\Sigma^+\twoheadrightarrow\M\) を固定し、これを\emph{型付け}と呼ぶ。
-
+空語を \(\eps\) と書く。型付け \(h:\Sigma^+\to H\) に対し、\(H\) がすでに単位元をもつ場合も新たに単位元を添加した半群を \(H^\sharp\)、\(\eps\) をこの単位元に送る拡張を \(\widehat h:\Sigma^*\to H^\sharp\) と書く。
 \begin{definition}[型付き代入可能性]\label{def:sub}
 \(d\ge1\) とする。
 \begin{enumerate}[label=\textup{(\alph*)}]
@@ -175,7 +115,7 @@ is far too strong a requirement to be useful.''
 
 \subsection{文法と尺度}
 
-\cite{Seki,Y11} の良い多重文脈自由文法（MCFG）を、次の形で用いる。ファンアウト二の子 \(B\) について、良い規則では次が禁じられる。(i)~空の成分をもつこと（例 \(A\to(\mathrm a,\eps)\)。\(\rho_j\in(\Sigma\cup\mathrm{Var}(\rho))^+\) による）、(ii)~子の成分を複写または削除すること（例 \(A\to(x_{1,1},\,x_{1,1}\,\mathrm a\,x_{1,2})(B)\)、\(A\to(x_{1,1})(B)\)。条件~\ref{g:linear}）、(iii)~子の成分の順序を入れ替えること（例 \(A\to(x_{1,2}\,\mathrm a\,x_{1,1})(B)\)。条件~\ref{g:order}）、(iv)~子の二つの成分を一つの成分の中で隣り合わせること（例 \(A\to(x_{1,1}x_{1,2})(B)\)。条件~\ref{g:nonadj}）。一方、二つの成分を別々の成分に渡す \(A\to(x_{1,1},\,x_{1,2})(B)\) は許される。これらは~\cite[p.~1824]{Y11} の \(\lambda\)-free、non-erasing、non-permuting、non-merging の条件にあたる。
+吉仲~\cite{Y11} の良い MCFG を用いる。次の条件により、成功木での各非終端記号の出現から所定の文脈が得られる。
 
 \begin{definition}[良い MCFG]\label{def:mcfg}
 MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（各 \(A\in V\) はファンアウト \(d_A\ge1\) をもつ）、\(d_{S_0}=1\) である開始記号 \(S_0\in V\)、およびランク \(k\ge0\) の規則
@@ -195,7 +135,7 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 言語 \(L\) の\emph{表示}とは、\(L(G)=L\setminus\{\eps\}\) を満たす良い刈り込まれた MCFG \(G\) である。CFG はファンアウト一の MCFG である。
 \end{definition}
 
-条件~\ref{g:nonadj} は正規形であって、言語の制限ではない（後の補題~\ref{lem:nonadjacent}）。木のすべての規則に当てはめると、各節点の隣り合う成分は文の空でない語で隔てられる（補題~\ref{lem:geometry}(a)）。複写しないことは MCFG の定義の一部であり、削除しないこと、順序、空でない成分も、\(\eps\) を除いて言語を保つ正規形である~\cite{Seki}、\cite[p.~1824]{Y11}。固定した \(f\) では、順序と削除の正規化はサイズを定数倍にしか増やさず \(\tauNT\) を増やさないが、空の成分の除去はランクに依存するので、本稿の上界は良い表示について述べる。CFG ではこの場合を第~\ref{sec:wordops}節で扱う。以下の文法の評価はすべて \(L\setminus\{\eps\}\) について行い、空語は別に扱う。\(L\subseteq\{\eps\}\) の自明な場合は除く。この刈り込みの約束は一般性を失わない。正の言語が空でなく、すべての規則が成功木に現れるならば、成功木に現れない宣言済み非終端記号を削除すればよい。各規則の左辺とすべての子はその規則を使う成功木に現れるので、規則は一つも削除されない。成功木とその中での規則の使用は変わらず、言語と以下の規則厚みは保存され、サイズは増えない。
+ファンアウト二の子について \((x_{1,1},x_{1,2})\) と \((x_{1,1}\mathrm a x_{1,2})\) は許されるが、\((x_{1,1}x_{1,2})\) は条件~\ref{g:nonadj} に、\((x_{1,2}\mathrm a x_{1,1})\) は条件~\ref{g:order} に反する。文法のファンアウトは \(\max_A d_A\)、ランク \(r_G\) は規則のランクの最大値である。通常の正規化は正の語の言語を保つ~\cite{Seki,Y11} が、空成分の除去はランクに依存しうる。非隣接化の評価は補題~\ref{lem:nonadjacent}、一般の CFG は第~\ref{sec:wordops}節で扱う。\(L\subseteq\{\eps\}\) は文法の評価から除き、空語の所属は別に学習する。
 
 \begin{definition}[サイズと厚み]\label{def:measures}
 言語が空でない刈り込まれた MCFG \(G=(V,\Sigma,P,S_0)\) について
@@ -214,8 +154,7 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 \]
 と定める。
 \end{definition}
-\(L_G(A)\) の元を \(A\) の\emph{通常の}産出と呼ぶ。後の節では型を指定した産出も扱う。サイズ \(|G|\) は記号の個数で、\cite{KuriyamaTCS1} の符号化の長さはこれと多項式同値である。\(\tauNT\) は \cite[\S4.3]{Y11} の厚みであり、良い CFG では \cite{KuriyamaTCS1} の厚み \(\tauNT_G\) に一致する。後者は空規則や単位規則をもつ CFG にも定義される（第~\ref{sec:wordops}節）。証明に現れる他の量は表~\ref{tab:measures} に挙げる。
-
+型を指定しない産出を\emph{通常の産出}と呼ぶ。吉仲~\cite[269頁]{Y08} は非終端記号の厚みを \(\tau_G\) と記す。一方、\cite[第4.3節]{Y11} の \(t_G\) が本稿の \(\tauNT\) に、\(\tau_G\) が本稿の \(\taurule\) に対応する。本稿では後者を一以上とする。良い CFG では \(\tauNT\) は~\cite{KuriyamaTCS1} の非終端記号の厚みに等しい。次の補題の (b) により、どちらの厚みを使っても多項式性の分類は変わらない。
 
 \begin{lemma}[幾何と短い証人]\label{lem:geometry}
 \(G\) を \(L(G)\ne\varnothing\) である良い刈り込まれた MCFG とする。
@@ -243,7 +182,7 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
  \le\sum_{\sigma\in P}\minlen(\sigma)
  \le |G|(1+\tauNT),
 \]
-最後の不等式は、各規則をその \(|G|\) への寄与で重み付けして得る。規則 \(\sigma\colon A\to\rho(B_1,\ldots,B_{k_\sigma})\) の \(|G|\) への寄与は \(s_\sigma=1+k_\sigma+|\rho_1\cdots\rho_{d_A}|\) なので \(\sum_\sigma s_\sigma\le|G|\) である。各子の最短総産出長は \(\tauNT\) 以下で、\(a_\sigma,k_\sigma\le s_\sigma\) だから \(\minlen(\sigma)\le a_\sigma+k_\sigma\tau\le s_\sigma(1+\tauNT)\) である。\footnote{これは \(|P|(1+\tauNT)\) という評価ではない。\(|P|\le|G|\) は正しいが、\(\minlen(\sigma)\le1+\tauNT\) は一般には成り立たない。例えば規則 \(S\to\mathrm a\) と \(S\to\mathrm{aaaaa}\) では \(\tauNT=\minlen(S)=1\) だが \(\minlen(S\to\mathrm{aaaaa})=5\) である。}
+最後の不等式は、ランク \(k_\sigma\) の規則で \(\minlen(\sigma)\le a_\sigma+k_\sigma\tauNT\) であり、\(\sum_\sigma a_\sigma\) と \(\sum_\sigma k_\sigma\) がともに \(|G|\) 以下であることによる。
 規則について最大をとれば上界を得る。
 
 (c) \(E_{S_0}=\hole\) とおく。
@@ -252,28 +191,10 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 \ref{g:linear} と \ref{g:order} により、その出現での部分木を任意の \(A\) の導出木に置き換えれば、その産出の各成分がちょうどこれらの穴を順に埋める。よって \(\ctxlen{E_A}\le |w|\le\taurule\) であり、すべての \(\uu u\in L_G(A)\) に対して \(E_A[\uu u]\in L(G)\) である。
 \end{proof}
 
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lp{0.56\textwidth}l@{}}
-\toprule
-記号 & 意味 & 導入箇所\\
-\midrule
-\(|G|,\ \taurule\) & サイズ。規則を使う最短の文の長さの、規則についての最大 & \S\ref{sec:model}\\
-\(\minlen(A),\ \minlen(\pi),\ \excess(\pi)\) & \(A\) の最短総産出長。\(\pi\) での最短長。超過 \(\minlen(\pi)-\minlen(A)\) & \S\ref{sec:model}\\
-\(\tauNT\) & 非終端記号の最短総産出長の最大 \(\max_A\mu(A)\)。\(\tauNT\le \taurule\le |G|(1+\tauNT)\) & \S\ref{sec:model}\\
-\(r_G\) & \(G\) の規則のランクの最大 & \S\ref{sec:completion}\\
-\(\Nnt,\ \Hht\) & 第~\ref{sec:completion}--\ref{sec:period}節で使う表示（\(\holes=1\) では正の二分形）の非終端記号数。最短構文木の高さの上界 & \S\ref{sec:completion}\\
-\(\Nann\) & 注釈付きの形の非終端記号数 & \S\ref{sec:learn}\\
-\(\tauNT_G,\ \tauruleG\) & 空の産出を許す CFG の尺度。最短産出、規則厚み & \S\ref{sec:learn}\\
-\bottomrule
-\end{tabular}
-\caption{文法の尺度。刈り込んだ文法では \(\tauNT_G\le \tauruleG\)。}\label{tab:measures}
-\end{table}
-
 \begin{lemma}[非隣接は正規形]\label{lem:nonadjacent}
 規則の定義から非隣接の条件を外す。
 そのような表示で、ファンアウト \(f\) 以下、サイズ \(|G|\)、ランク \(r\)、非終端記号の量 \(\tauNT\) をもつものは、条件を満たす同値な表示に変換できる。
-変換後はランク \(r\) 以下、サイズ \(2^{f-1}|G|\) 以下で、\(\tauNT\) は変わらず、規則厚みは \(2^{f-1}|G|(1+\tauNT)\) 以下である。
+変換後はランク \(r\) 以下、サイズ \(2^{f-1}|G|\) 以下で、\(\tauNT\) は変わらず、規則の厚みは \(2^{f-1}|G|(1+\tauNT)\) 以下である。
 \end{lemma}
 \begin{proof}
 吉仲~\cite[Lemma~1]{Y11} の構成を使う。この構成はファンアウトとランクの上界を保つ。ファンアウト \(d\) の各非終端記号 \(B\) と \(\{1,\ldots,d\}\) の区間への分割 \(\kappa\) に、\(B\) のタプルの成分を区間ごとにつないだものを生成する \(B^{\kappa}\) を対応させ、開始記号を \(S_0^{\{\{1\}\}}\) として刈り込む。
@@ -331,97 +252,35 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 読んだ語の集合だけで出力が決まる学習者について、\(K\) の語を任意に並べた列に対する出力を \(\widehat H_K\) とする。
 語の集合が \(\mathcal F\subseteq L\) である列を \(L\) の語で延長して得られる語の集合は、\(\mathcal F\subseteq K\subseteq L\) を満たす有限集合 \(K\) のすべてである。実際、\(K\setminus\mathcal F\) の語を順に付け加えればよい。
 従ってその列が意味的固定列であることと、\(\mathcal F\) が作用素 \(K\mapsto\widehat H_K\) の特性標本であることは同値である。
-順序に依存する学習者では二つの概念は一致しない。次の例がそれを示す。
+提示順に依存する学習者ではこの同値性は崩れうる（第~\ref{sec:texts}節）。固定列は以後のどの正例による延長でも答えを保証する。その費用から、任意のテキストで各語がいつ現れるかは分からない。
 
-\paragraph{例：\cite{KuriyamaTCS1} の学習者}
-\(L\) を語 \(\mathrm a^{2m}\mathrm c\mathrm b^{2m}\) \((m\ge0)\) と \(\mathrm a^n\mathrm e\mathrm b^n\) \((n\ge0)\) からなる言語とする。\(L\) は代入可能でない。\(\mathrm c\) と \(\mathrm e\) は文脈 \((\eps,\eps)\) を共有するが、文脈 \((\mathrm a,\mathrm b)\) をもつのは \(\mathrm e\) だけだからである。
-型付け \(s\) を、正の語にそれが含む \(\mathrm c,\mathrm e\) の集合を対応させる、半束 \((\{\emptyset,\{\mathrm c\},\{\mathrm e\},\{\mathrm c,\mathrm e\}\},\cup)\) の上への射とする。このとき \(L\in\Sub_1(s)\) である。実際、型が等しく文脈を共有する二つの正の因子は、同じ文脈をもつ。\(\mathrm c\) も \(\mathrm e\) も含まない因子は、その文脈の一つで決まる。\(\mathrm a^i\mathrm c\mathrm b^j\) の文脈は \(p+i=q+j\) かつ \(p+i\) が偶数である組 \((\mathrm a^p,\mathrm b^q)\) であり、その一つが \(i-j\) と \(i\) の偶奇を定め、これらが文脈のすべてを決める。\(\mathrm a^i\mathrm e\mathrm b^j\) では \(p+i=q+j\) だけが要る。
-
-\cite[第4.1節]{KuriyamaTCS1} の作用素 \(\Rec{s}\) は、標本 \(K\) の正の因子 \(x\) ごとに非終端記号 \(\NT{x}\) をもち、規則 \(\NT{xy}\to\NT{x}\NT{y}\)、\(\NT{a}\to a\)、\(w\in K\) についての \(\widehat S\to\NT{w}\) と、\(x\) と \(y\) が \(K\) で文脈を共有し \(s(x)=s(y)\) のときのつなぎ \(\NT{x}\to\NT{y}\) をもつ。\(K\subseteq L\) ならその言語は \(L\) に含まれる~\cite[定理~4.2]{KuriyamaTCS1}。
-語を読むたびに \(\Rec{s}\) を計算し直す学習者は、定義~\ref{def:evidence}(c) の意味では \(L\) を同定しない。長い語 \(\mathrm a^n\mathrm e\mathrm b^n\) を読むたびに非終端記号 \(\NT{\mathrm a^n}\) が加わり、文法が止まらないからである。
-そこで Clark と Eyraud~\cite{CE} の学習者と同じく、\cite[第4.2節]{KuriyamaTCS1} の学習者 \(\mathsf{Learn}_s\) は保守的な包装を使う。空言語の文法から始め、読んだ語が生成されないときに限り、それまでに読んだ語の集合 \(K\) について文法を \(\Rec{s}(K)\) に取り替える。\(\mathsf{Learn}_s\) は \(L\) を同定する~\cite[系~5.4]{KuriyamaTCS1}。
-
-これを可能にしているのは型付けである。自明な型付けでは同じ学習者は Clark と Eyraud のものになる。\((\mathrm c,\mathrm e,\mathrm{aeb})\) の後では語 \(\mathrm c\)、\(\mathrm e\)、\(\mathrm{aeb}\) がつながり、\(\widehat S\to\NT{\mathrm c}\to\NT{\mathrm{aeb}}\Rightarrow\mathrm a\NT{\mathrm e}\mathrm b\Rightarrow\mathrm a\NT{\mathrm c}\mathrm b\Rightarrow\mathrm{acb}\notin L\) となる。保守的なので、これは二度と取り消されない。\(s\) のもとでは \(\mathrm c\) はどちらともつながらない。
-
-\(\mathcal F=\{\mathrm c,\mathrm{aacbb},\mathrm e,\mathrm{aeb}\}\) とする。つなぎ \(\NT{\mathrm c}\leftrightarrow\NT{\mathrm{aacbb}}\) と \(\NT{\mathrm e}\leftrightarrow\NT{\mathrm{aeb}}\) から \(\NT{\mathrm c}\Rightarrow\mathrm{aa}\NT{\mathrm c}\mathrm{bb}\) と \(\NT{\mathrm e}\Rightarrow\mathrm a\NT{\mathrm e}\mathrm b\) が出るので、\(\mathcal F\subseteq K\subseteq L\) なら \(L(\Rec{s}(K))=L\) である。
-従って \(\mathcal F\) は \(\Rec{s}\) の特性標本であり、\(\mathcal F\) をどう並べても \(\mathsf{Learn}_s\) の意味的固定列になる。その後は文法そのものも変わらない。
-ここで順序が効かないのは、\(\mathcal F\) のどの語も残り三語の文法では生成されないからである。従って \(\mathcal F\) の各語は読まれたときに必ず取り替えを起こし、最後の取り替えでは \(\mathcal F\) 全体が使われる。
-その費用 \(14\) は最小である。標本が \(\mathrm c\) を含む語を一つ \(w\) しか含まなければ、\(\mathrm c\) を含む因子はすべて \(w\) の因子であり、共通の文脈をもつそのような二つの因子は消去律により等しい。従って文法が生成する \(\mathrm c\) を含む語は \(w\) だけである。\(\mathrm e\) についても同様である。よって固定列は \(\mathrm c\) を含む語を二つ、\(\mathrm e\) を含む語を二つ含み、最も安いのが \(\mathcal F\) の語である。
-表~\ref{tab:run}(a) に \((\mathrm c,\mathrm e,\mathrm{aeb},\mathrm{aacbb},\mathrm{aaebb})\) での動きを、表~\ref{tab:run}(b) に Clark と Eyraud の学習者の動きを示す。
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-読んだ語 & 文法 & 文法の言語\\
-\midrule
-\multicolumn{3}{@{}l}{(a) \(\mathsf{Learn}_s\)}\\
-\(\mathrm{c}\) & 取り替え & \(\{\mathrm c\}\)\\
-\(\mathrm{e}\) & 取り替え & \(\{\mathrm c,\mathrm e\}\)\\
-\(\mathrm{aeb}\) & 取り替え & \(\{\mathrm c\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
-\(\mathrm{aacbb}\) & 取り替え & \(L\)\\
-\(\mathrm{aaebb}\) & 維持 & \(L\)\\
-\addlinespace
-\multicolumn{3}{@{}l}{(b) Clark--Eyraud（自明な型付け）}\\
-\(\mathrm{c}\) & 取り替え & \(\{\mathrm c\}\)\\
-\(\mathrm{e}\) & 取り替え & \(\{\mathrm c,\mathrm e\}\)\\
-\(\mathrm{aeb}\) & 取り替え & \(\{\mathrm a^n\mathrm c\mathrm b^n\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\ni\mathrm{acb}\)\\
-\addlinespace
-\multicolumn{3}{@{}l}{(c) \(\mathsf{Learn}_{s'}\)、固定列でない}\\
-\(\mathrm a^4\mathrm e\mathrm b^4\) & 取り替え & \(\{\mathrm a^4\mathrm e\mathrm b^4\}\)\\
-\(\mathrm a^3\mathrm e\mathrm b^3\) & 取り替え & \(\{\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
-\(\mathrm{aacbb}\) & 取り替え & \(\{\mathrm{aacbb},\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\)\\
-\(\mathrm{aeb}\) & 取り替え & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
-\(\mathrm{c}\) & 取り替え & \(\{\mathrm a^{2m}\mathrm c\mathrm b^{2m}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n:n\ge1\}\)\\
-\(\mathrm{aaebb}\) & 維持 & 変わらない\\
-\addlinespace
-\multicolumn{3}{@{}l}{(d) \(\mathsf{Learn}_{s'}\)、固定列}\\
-\(\mathrm a^4\mathrm e\mathrm b^4\), \(\mathrm a^3\mathrm e\mathrm b^3\), \(\mathrm{aacbb}\) & 取り替え & (c) と同じ\\
-\(\mathrm{aaebb}\) & 取り替え & \(\{\mathrm{aacbb}\}\cup\{\mathrm a^n\mathrm e\mathrm b^n\}\)\\
-\(\mathrm{aeb}\) & 維持 & 変わらない\\
-\(\mathrm{c}\) & 取り替え & \(L\)\\
-\bottomrule
-\end{tabular}
-\caption{例の学習者の動き。読んだ語を現在の文法がすでに生成するとき、文法は維持される。}\label{tab:run}
-\end{table}
-
-この学習者の二つの変種は、型付けと順序がどちらも効くことを示す。
-第一に、\(s'\) を \(\mathrm a\) の個数の偶奇も記録する型付けとする。\(s'\) は \(s\) を細かくしたものなので \(L\in\Sub_1(s')\) でもあり、\(\mathsf{Learn}_{s'}\) は \(L\) を同定する。
-しかし \(\mathrm e\) と \(\mathrm{aeb}\) は型が異なりつながらないので、\(\mathrm e\) を含む語のうち \(\Rec{s'}(\mathcal F)\) が生成するのは \(\mathrm e\) と \(\mathrm{aeb}\) だけである。列 \((\mathrm c,\mathrm{aacbb},\mathrm e,\mathrm{aeb},\mathrm{aaebb})\) は固定列で、費用は \(14\) でなく \(20\) である。細かい型付けはつなぐ因子が少なく、より多くの証拠を要する。
-第二に、\(\mathsf{Learn}_{s'}\) では順序が効く。集合 \(\mathcal F'=\{\mathrm c,\mathrm{aacbb},\mathrm{aeb},\mathrm{aaebb},\mathrm a^3\mathrm e\mathrm b^3,\mathrm a^4\mathrm e\mathrm b^4\}\) は \(\Rec{s'}\) の特性標本だが、その並べ方 \((\mathrm a^4\mathrm e\mathrm b^4,\mathrm a^3\mathrm e\mathrm b^3,\mathrm{aacbb},\mathrm{aeb},\mathrm c,\mathrm{aaebb})\) は固定列でない。
-最初の五語の後の文法は \(\mathrm{aaebb}\) を生成するが \(\mathrm e\) を生成しない。そのため最後の語は何も変えず、\(\mathrm e\) は欠けたままである（表~\ref{tab:run}(c)）。\(\mathrm{aaebb}\) を \(\mathrm{aeb}\) より前に置く並べ方は固定列である。最後の取り替えが \(\mathrm c\) で起き、そこで六語すべてが使われるからである（表~\ref{tab:run}(d)）。
-作用素 \(\Rec{s'}\) と学習者 \(\mathsf{Learn}_{s'}\) は同じ文法を作る。違うのは、学習者が語を順に読み、すでに生成できる語を読み流すことだけである。
-従って \(\mathcal F'\) は作用素の特性標本なのに、学習者にとってそれで足りるかどうかは読む順序で決まり、これは集合では表せない。意味的固定列を列について定義するのはこのためである。
-ただし最小費用はここでは一致し、どちらも \(20\) である。保守的な学習者では、最後の取り替えまでに読んだ語が特性標本をなすので、固定列の最小費用は特性標本の最小費用を下回らない。
-二つの尺度が要るのは、特性標本が作用素についてしか定義されない一方で、下界はすべての学習者に及ばなければならないからである。
-
-\paragraph{証拠量の測り方}
-特性標本は集合から文法を返す作用素を前提とする。意味的固定列はどの学習者についても定義でき、\(L\) を同定するどの学習者も \(L\) の固定列をもつ~\cite{BB75}。
-従って固定列の費用は学習の方式によらない証拠量の尺度であり、定理~\ref{th:main} の下界はすべての学習者に及ぶ。
-\(L\) と \(\mathcal A\) を固定すれば、意味的固定列が存在するとき、その最小費用は \(L\) を表示する文法によらない。
-定理~\ref{th:main}(c) が問うのは、クラス全体を同定する一つの学習者について、すべての表示 \(G\) に対しこの費用を \(|G|\) と \(\taurule\) の一様な多項式で抑えられるかである。
 テキストは展開した語を与えるので~\cite{Gold,dlH97}、語 \(w\) の出現ごとに \(|w|+1\) を費用に算入する。従って必須の一語だけで費用が指数的になりうる。
 第~\ref{sec:intro-price}節の \(W_n\) の目印のない語は、各段で前段の語を二度使うため、大きさ \(O(n)\) の直線プログラム~\cite{Lohrey12} で記述できる。
 第~\ref{sec:lower}節の固定した符号化を施してもこの線形上界は保たれる。
 従ってこの一語が必須であることだけからは、圧縮後の費用の指数下界は得られない。以下、例の個数、総費用、学習者の計算時間を区別する。
 
+\paragraph{代表}
 \(G\) を対象 \(L\) の表示とし、\(A\in V(G)\) のファンアウトを \(d\) とする。
 ある \(\uu u\in L_G(A)\) で \(s(\uu u)=\uu m\) となるとき、型ベクトル \(\uu m\in\M^d\) は \(A\) で\emph{実現される}といい、\(X=(A,\uu m)\) と書く。
-\(A\) の型 \(\uu m\) の産出はすべて補題~\ref{lem:geometry}(c) の文脈 \(E_A\) に受理されるので、補題~\ref{lem:onecontext} により一つの \(\disteq{L}{s}\) 類をなす。これを \(X\) の\emph{類}と呼ぶ。
+\(A\) の型 \(\uu m\) の産出はすべて補題~\ref{lem:geometry}(c) の文脈 \(E_A\) に受理されるので、補題~\ref{lem:onecontext} により一つの \(\disteq{L}{s}\) 類に含まれる。この同値類を \(X\) の\emph{類}と呼ぶ。
 この類に属する組を \(X\) の\emph{代表}と呼ぶ。代表は \(A\) の産出でなくてよい。
 
 \begin{theorem}[証拠量]\label{th:main}
-\(\Sigma\)、\(s\)、\(1\le f\le\holes\) を固定する。次の (a)–(d) のそれぞれについて、\(\Sigma,s,f,\holes\) だけによる多項式 \(p\) があって、その項が成り立つことと「\(\holes\ge2\) または \(\Fcomm{s}\)」とが同値になる。
-各項で \(G\) は対象 \(L\) のファンアウト \(f\) 以下のすべての表示を動き、その大きさを \(|G|\)、規則厚みを \(\taurule\) とする。
+\(\Sigma,s,1\le f\le\holes\) を固定する。以下の四つの主張はそれぞれ
+\[
+ \holes\ge2\quad\text{または}\quad\Fcomm{s}
+\]
+と同値である。各項で多項式 \(p\) は固定したパラメータだけに依存し、\((L,G)\) はすべての対象言語とそのファンアウト \(f\) 以下の表示を動く。ランクに制限は置かない。
+
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item 各 \(G\) と、\(G\) で実現される各 \(X=(A,\uu m)\) について、\(X\) の類は全長 \(p(|G|,\taurule)\) 以下の代表をもつ。
-\item ある計算可能な作用素があって、各 \(G\) について \(L\) は費用 \(p(|G|,\taurule)\) 以下の特性標本をもつ。
-\item すべての対象を同定する学習者があって、各 \(G\) について \(L\) は費用 \(p(|G|,\taurule)\) 以下の意味的固定列をもつ。
-\item 各 \(G\) について、\(L\) は包含を強制する費用 \(p(|G|,\taurule)\) 以下の部分集合をもつ。
+\item ある多項式 \(p\) が存在し、各 \(G\) と、\(G\) で実現される各 \(X=(A,\uu m)\) について、\(X\) の類は全長 \(p(|G|,\taurule)\) 以下の代表をもつ。
+\item ある計算可能な作用素と多項式 \(p\) が存在し、各 \(G\) について \(L\) は費用 \(p(|G|,\taurule)\) 以下の特性標本をもつ。
+\item 対象クラスを同定するある学習者と多項式 \(p\) が存在し、各 \(G\) について \(L\) は費用 \(p(|G|,\taurule)\) 以下の意味的固定列をもつ。
+\item ある多項式 \(p\) が存在し、各 \(G\) について、\(L\) は包含を強制する費用 \(p(|G|,\taurule)\) 以下の部分集合をもつ。
 \end{enumerate}
 \end{theorem}
 (b) の作用素と (c) の学習者はクラス全体で一つであり、標本や列だけが \(L\) と \(G\) に依存する。仮説そのものには代入条件を課さない。
-定理~\ref{th:main} は、後の定理~\ref{th:completion} で \(t=s\)、\(\Tests=2^{\M}\) とした場合に、充足から学習への移行を組み合わせたものである（第~\ref{sec:proof-main}節）。
+条件が破れても同定は可能だが（第~\ref{sec:wordops}、\ref{sec:texts}節）、第~\ref{sec:lower}節の族では同じ指数長の一語が不可欠となる。上界は定理~\ref{th:completion} で \(t=s,\Tests=2^{\M}\) とし、短い充足語を学習に用いて得る（第~\ref{sec:proof-main}節）。
 \(\holes\ge2\) では、\(f=1\) の場合からすでに、どの型付けでも結論が成り立つ。\(\holes=1\) の困難な族はランク二の CFG である。
 CFG ではランク二が必要である。どの型付けでも、線形 CFG については \cite[定理~8.3]{KuriyamaTCS1} がそのサイズの多項式で抑えられる \(\Rec{s}\) の特性標本を与える。
 
@@ -439,14 +298,12 @@ CFG ではランク二が必要である。どの型付けでも、線形 CFG �
 \bottomrule
 \end{tabular}
 \end{center}
-最後の行で \(W_n\in\Sub_1(s_2)\) はサイズと規則厚みが \(O(n)\) の文法をもつ。そして \(W_n\setminus\{w_n\}\in\Sub_1(s_2)\) にも特性標本をもつ作用素についての \(W_n\) の特性標本、および \(W_n\setminus\{w_n\}\) も同定する学習者についての \(W_n\) の意味的固定列は、どれも \(w_n\) を含む（補題~\ref{lem:delete}）。
-従って一穴では、境界は型付けの性質であって、その半群だけでは決まらない。
-\(\holes\ge2\) ではどちらの型付けでも証拠は多項式である。
-二つの射を固定しても正則検査一つで答えが変わりうることは例~\ref{ex:direction} が示す。
+\(\holes\ge2\) では両方の型付けで多項式長の証拠で足りる。表の一穴の例が強い方の条件を満たすとは限らない。
+
 \end{example}
 
 \paragraph{すべての文字割当て}
-各冪等元での局所モノイドが群となる有限半群を局所群という。同値な条件は過渡冪等元がないことである。
+各冪等元での局所モノイドが群となる有限半群を局所群という。同値な条件は過渡冪等元がないことである。実際、局所モノイド \(e\M e\) の冪等元は \(e\) 以下の冪等元にほかならない。有限モノイドの各元はある正の冪が冪等元となるので、冪等元が単位元だけなら群である。あとは補題~\ref{lem:idem} を使えばよい。
 従って一穴で、すべての字母上のすべての全射な文字割当てが多項式証拠量をもつのは局所群に限り、またそのときは常にそうなる。
 そうでなければ各元に一文字を割り当て、一つの過渡冪等元にもう一文字割り当てればよい。このファイバーの二文字は可換でない。
 \(\holes\ge2\) では半群の制限は消える。
@@ -454,12 +311,12 @@ CFG ではランク二が必要である。どの型付けでも、線形 CFG �
 
 \subsection{独立な観測}\label{sec:observation}
 
-第二の定理は、代入を許す型付けと、求める例に課す正則な制約とを分ける。
+第二の定理は、代入を許す型付けと、求める例に課す正則な制約とを分ける。例えば検査 \(C_1,C_2\) を伴う \(u\hole v\hole w\) は \(u\,t^{-1}(C_1)\,v\,t^{-1}(C_2)\,w\) を表す。パターンでは \(v\) が空でもよい。
 
 \begin{definition}[パターンと露出した冪等元]\label{def:tests}
 第二の型付け \(t:\Sigma^+\twoheadrightarrow\T\) と、空所に許す\emph{検査}の族 \(\Tests\subseteq 2^{\T}\) を固定する。
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item サイズ \(m\) の\emph{パターン}とは文字または空所を \(m\) 個並べたもので、各空所には検査 \(C\in\mathcal C\) が付いている。\(L\) における\emph{充足語}とは、各空所に \(t(x)\) がその検査に属する正の語 \(x\) を独立に入れて得られる \(L\) の語である。空所は隣接してよい。充足語をもつパターンを\emph{充足可能}という。
+\item サイズ \(m\) の\emph{パターン}とは文字または空所を \(m\) 個並べたもので、各空所には検査 \(C\in\mathcal C\) が付いている。\(L\) における\emph{充足語}とは、各空所に \(t(x)\) がその検査に属する正の語 \(x\) を独立に入れて得られる \(L\) の語である。空所は隣接してよい。充足語をもつパターンを\emph{充足可能}という。空のパターンを充足しうる語は \(\eps\) だけである。
 \item ある冪等元 \(e'<e\)、ある \(C\in\mathcal C\)、ある \(p,q\in\T^\sharp\)（\(\T^\sharp\) は \cite{KuriyamaTCS1} と同じく新しい単位元を添加したもの）について
 \begin{equation}\label{eq:exposed}
  peq\in C,\qquad pe'q\notin C .
@@ -479,9 +336,16 @@ CFG ではランク二が必要である。どの型付けでも、線形 CFG �
 主イデアルの包含関係から、\(I\) は露出した冪等元を含まない最大のイデアルである。
 全検査の場合に露出する冪等元はちょうど過渡冪等元なので、\eqref{eq:FC} は \eqref{eq:F} と一致する（補題~\ref{lem:restricted}）。
 
-比較する穴数の上限 \(\holes\ge1\) を固定する。同じ長さで \(s,t\) の両方の値が等しい正の語を、
-\(\Promise{\holes}{s}\) のすべての言語で一穴分布が等しいとき同一視する。これは合同関係である。
-長さ \(n\) 以下の \(t\) 値が \(I\) の外にある語がなす類の個数を \(D_{\holes,s,t,\Tests}(n)\) とする。この量は文法を参照しない。
+正の語に対し、次の条件をすべて満たすとき \(x\sim y\) と書く。
+\[
+ |x|=|y|,\quad s(x)=s(y),\quad t(x)=t(y),\quad
+ \D_L(x)=\D_L(y)\quad(\forall L\in\Promise{\holes}{s}).
+\]
+これは合同関係の共通部分なので合同関係である。
+\[
+ D_{\holes,s,t,\Tests}(n)=\bigl|\{[x]_{\sim}:x\in\Sigma^+,\ |x|\le n,\ t(x)\notin I\}\bigr|
+\]
+と定める。ここで \(L\) は文法による表示をもたない言語も含む。以下の長さの評価では表示を考える。
 
 \begin{theorem}[独立な観測]\label{th:completion}
 \(\Sigma,s,t,\Tests\) と \(1\le f\le\holes\) を固定する。ファンアウト \(f\) 以下で \(L\in\Promise{\holes}{s}\) を表示する文法について次は同値である。
