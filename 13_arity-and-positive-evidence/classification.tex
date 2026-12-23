@@ -42,8 +42,8 @@ examples from their total length. We add a unit cost per word. The parameters
 are the grammar size \(|G|\) and the \emph{rule thickness} \(\taurule\),
 the maximum, over rules, of the length of a shortest sentence using
 the rule. Grammar size alone cannot suffice even for singletons:
-\(X_0\to\mathrm a\), \(X_i\to X_{i-1}X_{i-1}\) generate only
-\(\mathrm a^{2^n}\) from \(X_n\)~\cite{dlH97,CE}.
+\(D_0\to\mathrm a\), \(D_i\to D_{i-1}D_{i-1}\) generate only
+\(\mathrm a^{2^n}\) from \(D_n\)~\cite{dlH97,CE}.
 
 Let \(s_1\) record whether a word in \(\{\mathrm a,\#\}^+\) contains
 \(\#\). Its values form the semilattice
@@ -51,39 +51,41 @@ Let \(s_1\) record whether a word in \(\{\mathrm a,\#\}^+\) contains
 Unmarked words have type \(1\), and marked words have type \(\zeta\).
 Adding a marked alternative gives
 \[
- X_0\to\mathrm a,\qquad X_i\to X_{i-1}X_{i-1}\mid\#
+ D_0\to\mathrm a,\qquad D_i\to D_{i-1}D_{i-1}\mid\#
  \qquad(1\le i\le n).
 \]
 Every nonterminal has a one-letter yield, yet the only unmarked yield
-of \(X_n\) still has length \(2^n\). To see why this need not make learning expensive, add a start
-symbol \(S\) with rules \(S\to X_n\mid\mathrm aS\mid\#S\mid
+of \(D_n\) still has length \(2^n\). To see why this need not make learning expensive, add a start
+symbol \(S\) with rules \(S\to D_n\mid\mathrm aS\mid\#S\mid
 \mathrm a\mid\#\). The language is now \(\{\mathrm a,\#\}^+\) and
 satisfies the substitution condition. The shortest unmarked yield of
-\(X_n\) is unchanged, but the single letter \(\mathrm a\) has the
+\(D_n\) is unchanged, but the single letter \(\mathrm a\) has the
 same type and exactly the same distribution.
 
 Now use \(\mathrm a,\lfloor,\rfloor\) as unmarked letters and
-\(\lceil,\rceil\) as marked letters. The new typing \(s_2\) has the
-same codomain. Consider the family of~\cite[Proposition~6.4]{KuriyamaTCS1}:
+\(\lceil,\rceil\) as marked letters, over
+\(\Gamma_{\mathrm{br}}=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\).
+The new typing \(s_{\mathrm U}:\Gamma_{\mathrm{br}}^+\twoheadrightarrow\Uone\)
+has the same codomain. Consider the family of~\cite[Proposition~6.4]{KuriyamaTCS1}:
 \[
  W_0=\{\mathrm a\},\qquad
  W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
  \qquad(i\ge1).
 \]
 For instance, \(W_1=\{\lfloor\mathrm{aa}\rfloor,\lceil\mathrm a\rceil\}\).
-The unique unmarked word \(w_i\) has length \(3\cdot2^i-2\).
-Both \(W_n\) and \(W_n\setminus\{w_n\}\), for \(n\ge1\), satisfy the
-one-hole condition for \(s_2\) (Lemmas~\ref{lem:source}
+The unique unmarked word \(w_i^*\) has length \(3\cdot2^i-2\).
+Both \(W_n\) and \(W_n\setminus\{w_n^*\}\), for \(n\ge1\), satisfy the
+one-hole condition for \(s_{\mathrm U}\) (Lemmas~\ref{lem:source}
 and~\ref{lem:delete}). The grammar for \(W_n\) has size and rule
 thickness \(O(n)\): follow unary branches to a required rule and use
 unary branches below it. Nevertheless every characteristic sample for
-\(W_n\) must contain \(w_n\) if the same operator succeeds on the
+\(W_n\) must contain \(w_n^*\) if the same operator succeeds on the
 smaller target. Otherwise the union with a characteristic sample for
 the smaller language would require two different answers on the same
 input.
 
 What distinguishes the two typings? The words of type \(1\) under
-\(s_1\) are powers of a single letter. Under \(s_2\) they include
+\(s_1\) are powers of a single letter. Under \(s_{\mathrm U}\) they include
 \(\mathrm a\) and \(\lfloor\), which do not commute. Our first result
 shows that precisely this distinction matters.
 
@@ -137,7 +139,7 @@ suffices exactly when
  \quad\Longrightarrow\quad xy=yx .
 \]
 For \(\Uone\) the only such idempotent is \(1\). The criterion holds
-for \(s_1\) and fails for \(s_2\). Failure always forces an exponentially
+for \(s_1\) and fails for \(s_{\mathrm U}\). Failure always forces an exponentially
 long word, already for grammars of rank two over the given alphabet.
 The same criterion governs characteristic samples, semantic locking
 sequences, distribution representatives and finite sets forcing
@@ -200,9 +202,9 @@ the tuple construction may take exponential time.
 Typing biases were studied for automata in~\cite{CFKH04}.
 For context-free grammars, \cite{KuriyamaTCS1} gave an explicit
 operator, polynomial bounds for window and group typings, and the
-family \(W_n\) for one particular typing. Here we classify \emph{each}
-fixed typing. The earlier upper bound for arbitrary typings uses the length
-of a shortest yield at a prescribed type. Our upper bound uses short
+family \(L_n\) (our \(W_n\)) for one particular typing. Here we classify \emph{each}
+fixed typing. The earlier upper bound for arbitrary typings uses the typed
+thickness \(\ttyp_s(G)\), the length of a shortest yield at a prescribed type. Our upper bound uses short
 distribution representatives,
 and the lower bound encodes the bracket construction over the original
 alphabet. The many-sorted approach of~\cite{Y15} supplies the setting
@@ -226,11 +228,12 @@ gives the decision procedure for regular tests.
 Fix a nonempty finite alphabet \(\Sigma\) and, as
 in~\cite{KuriyamaTCS1}, a surjective morphism
 \(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup, the
-\emph{typing}. Write \(\eps\) for the empty word. For any typing
-\(h:\Sigma^+\to H\), write \(H^\sharp\) for \(H\) with a fresh
-identity adjoined and \(\widehat h:\Sigma^*\to H^\sharp\) for the
-extension sending \(\eps\) to this identity. The identity is fresh
-even if \(H\) already has one.
+\emph{typing}. Write \(\eps\) for the empty word. As
+in~\cite[Lemma~2.2]{KuriyamaTCS1}, \(\M^\sharp=\M\cup\{\mathbf 1_\sharp\}\)
+is \(\M\) with a fresh identity \(\mathbf 1_\sharp\) adjoined, even if
+\(\M\) already has one, and \(\widehat s:\Sigma^*\twoheadrightarrow\M^\sharp\)
+extends \(s\) by \(\widehat s(\eps)=\mathbf 1_\sharp\). We use the same
+notation for every typing, for instance \(\T^\sharp\) and \(\widehat t\).
 
 \begin{definition}[Typed substitutability]\label{def:sub}
 Let \(d\ge1\).
@@ -256,6 +259,8 @@ Membership of a target in \(\Promise{\holes}{s}\) is a \emph{promise}:
 the operators and learners below assume it and do not test it.
 \end{enumerate}
 \end{definition}
+For \(d=1\) we identify the context \(u\hole v\) with the terminal
+context \((u,v)\), so that \(\D_L(x)\) is the distribution of~\cite{KuriyamaTCS1}.
 Thus \(\Sub_1(s)\) is the class \(\mathsf{RS}_s\) of~\cite{KuriyamaTCS1},
 and its context-free members form \(\Ccf{s}\); for the trivial typing,
 \(\Promise{\holes}{s}\) is exactly the class of
@@ -362,18 +367,18 @@ letters in \(\rho_1\cdots\rho_{d_A}\), and put
  \excess(\pi)=\minlen(\pi)-\minlen(A),
 \]
 the \emph{least length at} \(\pi\) and the \emph{excess} of \(\pi\). The
-\emph{nonterminal parameter} and the \emph{rule thickness} are
+\emph{nonterminal thickness} and the \emph{rule thickness} are
 \[
  \tauNT=\max_{A\in V}\minlen(A),\qquad
  \taurule=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in \Wuse{\pi}}|w|\Bigr).
 \]
 \end{definition}
 We call a yield \emph{ordinary} when no type is prescribed.
-Yoshinaka~\cite[p.~269]{Y08} denotes nonterminal thickness by
-\(\tau_G\). In~\cite[\S4.3]{Y11} his \(t_G\) corresponds to our
-\(\tauNT\) and his \(\tau_G\) to our \(\taurule\).
-The latter has a floor of one here. On good CFGs our \(\tauNT\)
-is the nonterminal thickness of~\cite{KuriyamaTCS1}. Part (b) below
+As in~\cite[p.~269]{Y08} and~\cite{KuriyamaTCS1}, the nonterminal
+thickness is written \(\tau_G\); on good CFGs it is the thickness
+\(\tau_G\) of~\cite{KuriyamaTCS1}. In~\cite[\S4.3]{Y11}, however,
+\(t_G\) denotes our \(\tauNT\) and \(\tau_G\) denotes our \(\taurule\).
+The latter has a floor of one here. Part (b) below
 explains why either thickness gives the same polynomial classification.
 
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
@@ -450,7 +455,7 @@ u]\in L(G)\) for every \(\uu u\in L_G(A)\).
 \begin{lemma}[Non-adjacency is a normal form]\label{lem:nonadjacent}
 Drop the non-adjacency requirement from the definition of a rule.
 Every such presentation of fan-out at most \(f\), with size \(|G|\),
-rank \(r\) and nonterminal parameter \(\tauNT\), can be converted into an
+rank \(r\) and nonterminal thickness \(\tauNT\), can be converted into an
 equivalent presentation satisfying it. The result has rank at most
 \(r\), size at most \(2^{f-1}|G|\), the same parameter \(\tauNT\), and rule
 thickness at most \(2^{f-1}|G|(1+\tauNT)\).
@@ -534,12 +539,13 @@ is \emph{characteristic} for \(L\) (with respect to the operator) if
 \(L(\widehat G_K)=L\) for every finite \(K\) with
 \(\mathcal F\subseteq K\subseteq L\).
 \item A \emph{text} for \(L\) is an infinite sequence
-\((w_1,w_2,\ldots)\) of words with \(\{w_i:i\ge1\}=L\); order and
-repetitions are arbitrary. Its prefixes are \(\sigma_n=(w_1,\ldots,w_n)\).
+\(\mathcal T=(w_1,w_2,\ldots)\) of words with \(\{w_i:i\ge1\}=L\); order and
+repetitions are arbitrary. As in~\cite{KuriyamaTCS1}, its prefixes are
+\(\mathcal T[n]=(w_1,\ldots,w_n)\).
 \item A \emph{learner} is a map \(\mathcal A\) from finite sequences of
-words to grammars. It \emph{identifies} \(L\) if for every text for
-\(L\) there is \(n_0\) such that \(\mathcal A(\sigma_n)=\mathcal A(\sigma_{n_0})\)
-for all \(n\ge n_0\) and \(L(\mathcal A(\sigma_{n_0}))=L\).
+words to grammars. It \emph{identifies} \(L\) if for every text \(\mathcal T\) for
+\(L\) there is \(n_0\) such that \(\mathcal A(\mathcal T[n])=\mathcal A(\mathcal T[n_0])\)
+for all \(n\ge n_0\) and \(L(\mathcal A(\mathcal T[n_0]))=L\).
 \item A finite sequence \(\sigma\) of words of \(L\) is a \emph{semantic
 locking sequence}~\cite{BB75,JORS99} for \(L\) and a learner
 \(\mathcal A\) if
@@ -552,7 +558,8 @@ language is fixed.
 \(L\subseteq L'\) for every \(L'\in\Promise{\holes}{s}\) with
 \(\mathcal F\subseteq L'\).
 \item The \emph{cost} of a finite set \(\mathcal F\) is
-\(\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)\), and that of a finite
+\(\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)\), the characteristic
+data of~\cite{KuriyamaTCS1}, and that of a finite
 sequence \((w_1,\ldots,w_n)\) is \(\sum_{i=1}^n(|w_i|+1)\).
 \end{enumerate}
 \end{definition}
@@ -566,7 +573,7 @@ extending the sequence are precisely the finite supersets within
 all positive continuations. Its length places no bound on when an
 arbitrary text presents its words.
 
-We charge for expanded words. For example, \(w_n\) in
+We charge for expanded words. For example, \(w_n^*\) in
 Section~\ref{sec:intro-price} has a straight-line program of size
 \(O(n)\)~\cite{Lohrey12}, but its cost here is \(3\cdot2^n-1\).
 The same distinction applies after the fixed encoding of
@@ -576,7 +583,8 @@ Section~\ref{sec:lower}.
 Let \(G\) present a target \(L\), and let \(A\in V(G)\) have fan-out
 \(d\). A type vector \(\uu m\in\M^d\) is \emph{realized} at \(A\) if
 \(s(\uu u)=\uu m\) for some \(\uu u\in L_G(A)\); we write
-\(X=(A,\uu m)\). All yields of \(A\) of type \(\uu m\) are accepted by
+\(X=(A,\uu m)\). For \(d=1\) this is the typed symbol \(A_{m}\) of the
+typed refinement in~\cite[Section~5.1]{KuriyamaTCS1}. All yields of \(A\) of type \(\uu m\) are accepted by
 the context \(E_A\) of Lemma~\ref{lem:geometry}(c), so by
 Lemma~\ref{lem:onecontext} they all lie in one \(\disteq{L}{s}\)-class, the
 \emph{class of} \(X\). A \emph{representative} of \(X\) is any tuple in
@@ -622,18 +630,18 @@ Theorem~8.3 of~\cite{KuriyamaTCS1} gives characteristic samples for \(\Rec{s}\) 
 any linear CFG.
 
 \begin{example}[One semilattice, two typings]\label{ex:twotypings}
-The typings \(s_1,s_2\) of Section~\ref{sec:intro-price} both map onto
+The typings \(s_1,s_{\mathrm U}\) of Section~\ref{sec:intro-price} both map onto
 \(\Uone=\{1,\zeta\}\), whose minimal ideal is \(\{\zeta\}\); the
 unmarked value \(1\) is a transient idempotent. Its fibre determines the answer.
 At one hole Theorem~\ref{th:main} separates the two typings:
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
 \toprule
-& \(s_1\) on \(\{\mathrm a,\#\}\) & \(s_2\) on \(\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\)\\
+& \(s_1\) on \(\{\mathrm a,\#\}\) & \(s_{\mathrm U}\) on \(\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\)\\
 \midrule
 fibre of \(1\) & \(\mathrm a^+\) & \(\{\mathrm a,\lfloor,\rfloor\}^+\)\\
-condition & \(\Fcomm{s_1}\) holds & \(\Fcomm{s_2}\) fails: \(\mathrm a\lfloor\ne\lfloor\mathrm a\)\\
-\(\holes=1\) & evidence polynomial for all targets & \(W_n\) needs \(w_n\), \(|w_n|=3\cdot2^n-2\)\\
+condition & \(\Fcomm{s_1}\) holds & \(\Fcomm{s_{\mathrm U}}\) fails: \(\mathrm a\lfloor\ne\lfloor\mathrm a\)\\
+\(\holes=1\) & evidence polynomial for all targets & \(W_n\) needs \(w_n^*\), \(|w_n^*|=3\cdot2^n-2\)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -657,7 +665,8 @@ The typings for which~\cite{KuriyamaTCS1} proved polynomial bounds
 in ordinary thickness are homomorphic images
 of subsemigroups of products of a finite locally trivial
 semigroup~\cite[Definition~3.3, p.~37]{Pin86} and a finite group, that
-is, the members of the join of these two pseudovarieties studied by
+is, the members of the join \(\mathbf{LI}\vee\mathbf{Grp}\) of these two
+pseudovarieties, as in~\cite{KuriyamaTCS1}, studied by
 Costa~\cite{Costa02a,Costa02b}. Such semigroups are local groups: a local monoid of a product, a subsemigroup
 or a homomorphic image is a product, a submonoid or an image of local
 monoids, and a finite submonoid of a finite group is a group.
@@ -683,7 +692,6 @@ if it has a completion. For the empty pattern the only possible
 completion is \(\eps\).
 \item An idempotent \(e\) is \emph{exposed} by the tests if for some
 idempotent \(e'<e\), some \(C\in\mathcal C\) and some \(p,q\in\T^\sharp\),
-where \(\T^\sharp\) adjoins a fresh identity as in~\cite{KuriyamaTCS1},
 \begin{equation}\label{eq:exposed}
  peq\in C,\qquad pe'q\notin C .
 \end{equation}
