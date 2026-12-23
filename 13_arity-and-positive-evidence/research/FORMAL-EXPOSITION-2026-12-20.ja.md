@@ -216,3 +216,7 @@ f169aeab の改稿後、`checks/replay.py` の英日ディスプレイ照合が7
 - 命題 prop:sorted：日本語版も `\Nann` マクロを使う（3箇所）。
 
 `checks/replay.txt` の期待値を label 82、bibitem 28、Aligned displays 56 に更新した。
+
+## 2026-12-23 L_* の段落の冒頭文
+
+§1 の「なぜファンアウトまで比較するのか」(EN: "Why compare tuples up to the fan-out?")を、結論を先に述べる一文に置き換えた。JA:「代入条件の穴数 \(\holes\) より大きいファンアウトの文法を許すと、\(\holes=1\)・ファンアウト二・ランク一ですでにクラスが極限同定できなくなる。」EN も同旨。文法そのものは自明なので示さない。
