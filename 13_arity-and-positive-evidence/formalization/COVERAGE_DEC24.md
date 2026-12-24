@@ -1,0 +1,82 @@
+# Paper 13: 24 December verification crosswalk
+
+Source edition, English and Japanese: **`59de7a2084722de2fb46620c76e659b3dbabbcf8`**.
+Inventory: 45 numbered entries, namely 36 mathematical statements,
+seven definitions and two examples. This is an edition pin, not a
+statement about later changes. The [19 December crosswalk](COVERAGE_DEC19.md)
+is kept for the previous edition. Build and audit results are in
+[checkpoint 321](checkpoints/321-dec24-final-verification.md).
+
+Entries marked **new** were proved for this edition. The others were
+proved earlier, and their statements were compared again with the
+present text.
+
+| No. | Entry | Lean witness and scope |
+| --- | --- | --- |
+| 2.1 | `def:sub` | `SubAt`, `SubUpTo`, `typedEquiv`, `TupleContext`: positive components, separated holes, possibly empty outer pieces. |
+| 2.2 | `def:mcfg` | `Rule`, `Ordered`, `NonAdjacent`, `CountedMCFG`, `Admitted`: ordered, non-adjacent, linear and nondeleting templates with nonempty components, and trim presentations. |
+| 2.3 | `def:measures` | `CountedMCFG` (its `g`), `ShortPlan`, `ruleWeight`, `ThicknessLE`: size, least yields, least length at a rule, rule thickness. |
+| 2.4 | `lem:geometry` | `addressed_node_intervals`, `corrected_geometry_short_witnesses`; **new** `rule_least_length` for the excess and for the least length at a rule. |
+| 2.5 | `lem:nonadjacent` | `nonadjacency_normal_form`. |
+| 2.6 | `def:transient` | `MinimalIdeal`, `FibreCondition`; `all_tests_iff_paper11` identifies this condition with the one used in the older quantifier wrappers. |
+| 2.7 | `def:evidence` | `Characteristic`, `IsText`, `TxtExOn`, `SemanticLock`, `cost`, `seqCost`, `ForceBound`. |
+| 2.8 | `th:main` | `evidence_boundary` and the four wrappers in `Dec19EvidenceQuantifierSmoke.lean`. The condition appears there as `RestrictedFibreCondition Set.univ s`, equivalent to the printed one by `all_tests_iff_paper11`. |
+| 2.9 | `def:patterns` | `Atom`, `Realizes`, `singleTypes`. |
+| 2.10 | `th:completion` | **new** `short_completions`: the count in (ii) runs over all words of transient type, slots carry single types, the pattern bound has no rank cap and (iv) is restricted to rank two. |
+| 3.1 | `def:operator` | `PrintedDerives`, `PrintedPositive`, `ordinary_printed_accepts_iff`, `ordinary_printed_uncapped_iff`; **new** `Derives`, `Generates` for the word operator, and `word_iff_capped`, `word_iff_uncapped` for the language equality printed after the definition. |
+| 3.2 | `lem:sound` | (a) `same_language_under_used_names`; (b) `ordinaryCode_valid`, and **new** `word_operator_sound`. |
+| 3.3 | `prop:time` | `ordinaryRun_correct`, `ordinaryRun_steps`; **new** `membership_polynomial` bounds the step count by c(D+n+1)^d for fixed fan-out and cap, and `word_operator_membership` specializes it to the word operator. Steps are list operations of the checked program, which builds the grammar as part of the query. |
+| 3.4 | `prop:witness` | `ordinary_characteristic`, `witnessSet_cost`; **new** `uncapped_characteristic`. For the word operator use `word_iff_native`. |
+| 3.5 | `cor:internal` | `short_internal_classes`, `dec19_representative_quantifiers`. |
+| 3.6 | `prop:ordinary` | `ordinary_linear_samples`, `quantitative_fixed_rank`. |
+| 3.7 | `lem:binary` | `positive_binary_form`; **new** `binary_form`: one start symbol, total size at most 152 times the source size, short yields. |
+| 3.8 | `prop:binary` | **new** `one_word_operator`: the operator is fixed before the hole bound, the target and the grammar; linear number of words and polynomial cost at every rank. |
+| 3.9 | `prop:reduced` | `data_exact`, `uncapped_language_printed`, `printed_enlarged_valid`, `printed_uncapped_samples`. |
+| 3.10 | `lem:texts` | `forces_inclusion`, `identifies`, `cheapest_repeat`. |
+| 4.1 | `lem:weight` | `context_determines_weight`. |
+| 4.2 | `lem:height` | `exists_annotated_height_bound`, `shortest_parse_height`. |
+| 5.1 | `th:test` | `uniform_reduction_metered`, with its quadratic step count. |
+| 5.2 | `completion:example:1` | `literal_transfer`. |
+| 5.3 | `lem:savings` | `actual_postorder`, `postorder_savings`. |
+| 5.4 | `lem:equal` | `records_for_unmarked_subtree`, `records_and_covers`, `unmarked_subtree_bound`. |
+| 5.5 | `th:boolean` | `boolean_empty_exact`, `inclusion_decision`, `equivalence_decision`. |
+| 5.6 | `ex:cross` | `crossing_substitution`, `crossing_bad_fibre`, `crossing_not_generated_by_cfg`. |
+| 6.1 | `lem:minimal` | **new** `minimal_cancellation`. |
+| 6.2 | `lem:idem` | `idempotents_all`. |
+| 6.3 | `lem:transientwords` | (a) **new** `transient_words_bounded`; (b) **new** `transient_classes_one_exp`, through `restricted_classes_one_exp`. |
+| 6.4 | `cor:letters` | **new** `all_letters_iff_local_group` for the one-hole condition; with `evidence_boundary` this gives the printed corollary. |
+| 6.5 | `lem:crossing` | `crossing_bound`. |
+| 6.6 | `lem:powers` | `distinct_powers_of_le_period`. |
+| 6.7 | `lem:short` | **new** `short_change_into_minimal_ideal`. |
+| 6.8 | `lem:sites` | `sites_with_literal_replay`. |
+| 6.9 | `lem:fewsites` | **new** `few_sites_minimal_ideal`, with an explicit constant in the size of the semigroup. |
+| 6.10 | `lem:period` | **new** `minimal_local_period_bound`, `minimal_local_period_cutoff`: the printed bound of degree two in the nonterminals and three in the length parameter. |
+| 6.11 | `lem:decomp` | `one_decomposition_shortest_only`, `replace_slot_power`; **new** `single_types_iff` supplies its hypothesis from the printed condition. |
+| 7.1 | `lem:source` | `source_substitution`. |
+| 7.2 | `lem:boundary` | `boundary_word`. |
+| 7.3 | `lem:encoded` | `padded_substitutable`, `padded_literal_replacement` (take empty pads). |
+| 7.4 | `lem:delete` | `positiveSubst`, `finite_state_intersection`, `characteristic_forced`, `lock_forced`. |
+| 7.5 | `cor:quant-completion` | **new** `reduction_two_holes`, `reduction_one_hole`, `unavoidable_word`; the unique sentence of its type is in `independent_observation_failure`. |
+| 7.6 | `cor:quant-main` | **new** `one_word_learner`, `word_learner_update`, `update_polynomial`, `unavoidable_word`; for MCFGs `ordinary_linear_samples`, `ordinary_locks_and_learns`, `ordinary_prefix_bound`, `printed_uncapped_samples`. |
+
+## Scope
+
+- The table matches statements. A Lean proof can follow another route
+  than the printed one. The new modules for Lemmas 6.1, 6.3, 6.7, 6.9
+  and 6.10 follow the printed route through the minimal ideal.
+- The comparison of the Lean statements with the printed ones was made
+  by an AI (Claude). It has not been reviewed independently.
+- Constants in Lean are explicit and sometimes larger than those in the
+  text, for instance 152 in Lemma 3.7. The orders are the printed ones.
+- Time means steps of the checked programs on lists, not running time
+  on a machine. Computability of the operators is that of the Lean
+  definitions and is not stated as a separate theorem.
+
+## Not covered
+
+- Remarks and examples in running prose, in particular the comparison
+  of the languages W_n with their short samples in the introduction.
+- The comparison section, citations, and claims about other papers.
+- The figures, the finite checks in `checks/`, and the bibliography.
+- The regular tests removed on 24 December. Their Lean proofs remain
+  and refer to the [archived text](../research/regular-tests-2026-12-24/README.ja.md).

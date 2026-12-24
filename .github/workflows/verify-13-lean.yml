@@ -1,0 +1,80 @@
+name: Verify Paper 13 Lean formalization
+# Read-only check. Runs on the verification branches and by hand.
+on:
+  push:
+    branches: ['13/lean-**']
+    paths:
+      - '13_arity-and-positive-evidence/formalization/**'
+      - '.github/workflows/verify-13-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-13-lean-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PKG: 13_arity-and-positive-evidence/formalization
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: 13_arity-and-positive-evidence/formalization
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@434f25c2f80ded67bba02502ad3a86f25db50709
+        with:
+          lake-package-directory: 13_arity-and-positive-evidence/formalization
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Restore compiled proofs
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.PKG }}/.lake/build
+          key: p13-lean-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: p13-lean-
+      - name: Fetch pinned Mathlib artifacts
+        run: lake exe cache get
+      - name: Reject unverified markers
+        run: |
+          if grep -REnw --include='*.lean' 'sorry|sorryAx|native_decide' P11 P13 P13.lean Dec24*.lean; then
+            echo 'Unverified proof marker'; exit 1
+          fi
+      - name: Check the 24 December edition
+        run: |
+          shopt -s nullglob
+          status=0
+          for f in Dec24*Smoke.lean; do
+            mods=$(sed -n 's/^import \(P1[13][^ ]*\).*/\1/p' "$f")
+            lake build $mods || status=1
+            if timeout 900 lake env lean -DwarningAsError=true "$f"; then echo "PASS $f"; else echo "FAIL $f"; status=1; fi
+          done
+          exit $status
+      - name: Build the proof package
+        if: always() && steps.cache.conclusion == 'success' && !endsWith(github.ref, '-wip')
+        run: lake build P13
+      - name: Save compiled proofs
+        if: always() && steps.cache.conclusion == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.PKG }}/.lake/build
+          key: p13-lean-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Regression files and axiom audit
+        if: ${{ !endsWith(github.ref, '-wip') }}
+        run: |
+          printf '%s\0' ./*Smoke.lean | xargs -0 -n1 -P3 sh -c \
+            'if lake env lean -DwarningAsError=true "$0" >"/tmp/$(basename "$0").log" 2>&1; then echo "PASS $0"; else echo "FAIL $0"; cat "/tmp/$(basename "$0").log"; exit 1; fi'
+          lake env lean -DwarningAsError=true Audit.lean > /tmp/audit.txt || { tail -50 /tmp/audit.txt; exit 1; }
+          if grep -Eq 'sorryAx|(^|[[:space:]])(warning|error):' /tmp/audit.txt; then exit 1; fi
+          echo "audit queries: $(grep -c 'depends on axioms\|does not depend' /tmp/audit.txt)"
+          tr '\n' ' ' < /tmp/audit.txt | grep -o 'depends on axioms: \[[^]]*\]' | sed 's/.*\[//;s/\]//' | tr ',' '\n' | sed 's/^ *//;s/ *$//' | sort | uniq -c | tee /tmp/axioms.txt
+          if grep -vE ' (propext|Classical\.choice|Quot\.sound)$' /tmp/axioms.txt; then echo 'Nonstandard axiom'; exit 1; fi

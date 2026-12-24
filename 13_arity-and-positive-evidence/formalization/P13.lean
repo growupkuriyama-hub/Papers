@@ -820,3 +820,10 @@ import P13.LinkDecomposition
 import P13.NativeOrdinaryLinks
 import P13.NativeOrdinaryReverse
 import P13.PrintedEnlargedEvidence
+import P13.MinimalShortChange
+import P13.MinimalLocalPeriod
+import P13.WordOperator
+import P13.TransientWords
+import P13.BinaryPresentation
+import P13.RuntimePolynomial
+import P13.EditionDec24
