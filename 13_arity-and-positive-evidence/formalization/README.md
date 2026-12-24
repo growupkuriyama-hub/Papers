@@ -1,14 +1,19 @@
 # Paper 13 Lean formalization
 
-The current target is the Stage 9 bilingual manuscript at `88ce714`;
-[checkpoint 264](checkpoints/264-stage9-restart-three-block-witness.md)
-records the new baseline and the first verified directions.
-[Stage 9 coverage](COVERAGE_STAGE9.md) maps the active bilingual statements.
-The earlier numbered table is retained as the Stage 5 record.
-[Checkpoint 311](checkpoints/311-stage9-final-verification.md) records the Stage 9
-validation, package build, and full regression and axiom audit.
+The current target is the English and Japanese edition of 24 December 2026
+at `59de7a2`. [COVERAGE_DEC24.md](COVERAGE_DEC24.md) lists the Lean witness
+for each of its 45 numbered entries, and what is not covered.
+[Checkpoint 321](checkpoints/321-dec24-final-verification.md) records the
+build, the regression files and the axiom audit. The workflow
+`.github/workflows/verify-13-lean.yml` repeats these checks on branches
+named `13/lean-...` and by hand.
 
-The previous fully audited target is the [bilingual manuscript at `423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence). The Stage-5 proof baseline is `b0f324b9`.
+Earlier editions: [19 December](COVERAGE_DEC19.md)
+([checkpoint 320](checkpoints/320-dec19-final-verification.md)) and
+[Stage 9](COVERAGE_STAGE9.md)
+([checkpoint 311](checkpoints/311-stage9-final-verification.md)).
+
+The first fully audited target was the [bilingual manuscript at `423ea732`](https://github.com/growupkuriyama-hub/Papers/tree/423ea732/13_arity-and-positive-evidence). The Stage-5 proof baseline is `b0f324b9`.
 
 [Checkpoint 262](checkpoints/262-unconditional-proposition-9-2.md)
 closes the last standard-model dependency. The named theorem
