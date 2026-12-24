@@ -309,3 +309,28 @@ python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-dec20.json
 python3 KTI/kti.py --db /tmp/kti.sqlite locate 2.5 --source paper-13-dec20
 python3 KTI/paper13_exposition.py . --source paper-13-dec20
 ```
+
+## Japanese lookup on the December 23 Paper 13 edition
+
+`paper-13-dec23` pins `bac43d4` (PDF refresh `11a34c8`).
+The two authored entrypoints have matching 48 environments, 47 numbered;
+the index includes corresponding Japanese line anchors and headings.
+Four records have bilingual source-inspected summaries; the others are
+locator candidates. This edition does not inherit the CP320 audit.
+The DFA test, for example, is 7.8 rather than 2.15 in the December 20 track.
+
+```sh
+python3 KTI/kti.py --db /tmp/kti.sqlite curated KTI/records/papers-13-dec23.jsonl
+python3 KTI/kti.py --db /tmp/kti.sqlite search '意味的固定列では文法自体も固定される？' --source paper-13-dec23 --ja
+python3 KTI/kti.py --db /tmp/kti.sqlite get <ID>
+python3 KTI/paper13_dec23.py . > /tmp/paper13-dec23.jsonl
+```
+
+The opt-in `--ja` lane requires an explicit source and ranks shared
+adjacent Japanese-script character pairs in curated fields. It is
+not a tokenizer for word meanings or a theorem applicability checker.
+Inspect the original source before using the result. The [development
+pilot](benchmarks/bilingual-retrieval-results.json) improves eight
+targeted queries from 0/8 to 8/8 top-five correct label-and-edition
+hits (7/8 at rank one). These are not independent held-out judgments.
+The older #903 benchmark has its own hashed corpus manifest.

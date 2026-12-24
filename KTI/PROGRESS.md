@@ -353,3 +353,31 @@
   connector. No new private intake. The current public snapshot is
   unchanged; next checkpoint will add the new bilingual manuscript pin.
 - All 29 regression tests pass.
+
+### Rebuilt prototype on the December 23 manuscript
+
+- Pinned the latest TeX at `bac43d4` after the binary-operator and
+  all-letter-assignment statements were added. Independently
+  reconstructed section-shared numbering in English and Japanese;
+  48 environments (47 numbered) agree in kind, label and order.
+  Added 48 locators, Japanese anchors and 35 explicit TeX links.
+  The public inventory is 511 locators across 13 tracks and 335 edges.
+  The earlier local December 22 trial is not represented as merged.
+- Four records have bilingual source-checked summaries. Definition
+  2.8 distinguishes fixed grammar outputs in identification from
+  fixed generated language in semantic locking under every
+  finite target-only continuation, including empty. The geometry
+  lemma now states context replacement explicitly; its proof
+  establishes disjoint intervals and nonempty gaps. No audit transfer.
+  The new binary operator (3.6) and all-letter assignments (4.5) have
+  checked lookup anchors; the DFA test moved from 2.15 to 7.8.
+- On the pinned scope the fixed eight-query development pilot:
+  English-heading lexical lookup 0/8, bilingual annotations with
+  ordinary lexical lookup 4/8, bilingual lane 8/8 top-five hits
+  (7/8 rank-one). All four Japanese queries found the target at
+  rank one. This is targeted development, not independently judged
+  performance or a proof audit. New held-out questions remain needed.
+- Both index artifacts and two evaluation reports regenerate byte for
+  byte; 31 regression tests pass. Next: extend paraphrases primarily
+  beyond the four development targets, measure on separately prepared
+  questions, and keep edition provenance and private material separate.
