@@ -16,7 +16,9 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focu
 
 One-hole substitution admits every singleton language. Two cuts of a single example can instead give two interchangeable pairs of constituents. The resulting identities force a length-preserving reduction to a common bounded regular language in every target satisfying the two-hole condition.
 
-**Theorem 2.8** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
+**Theorem 2.8** gives the boundary for characteristic samples, semantic locking, distribution representatives and finite subsets forcing inclusion. With one hole, the words in each transient idempotent fibre must commute. With two or more holes every fixed typing qualifies.
+
+**For CFGs the operator stays fixed.** Section 3.1 proves that binary splits and unrestricted template decomposition at fan-out one give the same language on every finite sample. Proposition 3.8 uses the same word operator for all hole bounds. The stronger promise changes the bound on representative lengths. It requires no extra comparisons in the learner. The last paragraph of Section 6 also gives a common proof of the CFG length bound.
 
 **Theorem 2.10** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
 
@@ -25,6 +27,7 @@ The former extension to regular tests unrelated to the substitution typing (expo
 | Scope | Result |
 | --- | --- |
 | One hole, CFG | Exact commutative-fibre criterion. Polynomial sample cost in CFG size $|G|$ and rule thickness $T$ on the polynomial side. Fixed-alphabet exponential lower bound otherwise. |
+| CFG, two or more holes | Every typing admits polynomial sample cost with linearly many words and polynomial update time at arbitrary rank, using the same word operator as for one hole. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
 | Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
@@ -35,14 +38,15 @@ The manuscript includes the relevant proofs from [Paper 11](../archive/11_sigma-
 
 ## How to check the proofs
 
-Section 2 states both main theorems. Section 3 treats learning, Section 4 counts substitution classes, Section 5 proves short completions for two or more holes, Section 6 for one hole, and Section 7 gives the lower bounds. Section 3.6 proves sufficiency in Theorem 2.8, Section 7.4 proves Theorem 2.10 and Section 7.5 necessity in Theorem 2.8. Definition 2.1(c) is used throughout.
+Section 2 states both main theorems. The learning argument in Section 3 uses short completions from Theorem 2.10. Section 4 isolates minimality and height, then Sections 5 and 6 give the two length arguments. Section 7.4 closes the proof of Theorem 2.10 and Section 7.5 proves necessity in Theorem 2.8.
 
-- **Several holes:** Definition 2.1(c), Theorem 4.5, Lemmas 5.1 and 5.2, the moving-powers display (M_w), then Lemmas 5.3 and 5.4 and the bound (B).
-- **One hole:** Lemmas 4.1–4.3, Lemma 5.2, then Section 6: Crossing, Distinct powers, Sites, Few sites, Local period and the decomposition of a slot.
-- **Lower bounds:** Lemmas 4.3(b) and 7.1–7.4.
-- **Learning:** Definition 3.1 (the operator), Lemma 3.2 (soundness), Propositions 3.3 (time) and 3.4 (witnesses), Corollary 3.5, Propositions 3.6, 3.8 and 3.9, Lemmas 3.7 and 3.10.
+- **Learning.** Definition 3.1, binary simulation, Lemma 3.2 and Propositions 3.3–3.4 give the common construction. Corollary 3.5 bounds names. Proposition 3.8 covers arbitrary CFGs using Lemma 3.7. Propositions 3.6 and 3.9 cover fixed and unrestricted ranks for tuples. Lemma 3.10 gives the common sequential update rule and Section 3.6 assembles the upper bound.
+- **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
+- **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (B). Corollary 5.5 on Boolean tests is independent of this estimate.
+- **One hole.** Lemmas 6.1–6.3 control transient types. Lemmas 6.5–6.9 bound distinguishable powers. Lemma 6.10 decomposes a slot. For CFGs with two or more holes Theorem 5.1 supplies that decomposition directly.
+- **Lower bounds.** Lemma 6.3(b) and Lemmas 7.1–7.4 give the obstructions. Corollary 7.6 collects the time guarantees and unavoidable words.
 
-The manuscript has no appendix. Corollary 4.7 (Boolean tests under the two-hole promise) follows from Theorem 4.5 with the closure properties of MCFLs and Parikh's theorem; the classification does not use it.
+**Verification scope (24 December 2026).** The section changes preserve the TeX labels. Relative to [the December Lean index](formalization/COVERAGE_DEC19.md), the present arguments still use short representatives, positive binary form and the update rule with a first repetition. The language equality in Section 3.1, the strengthened CFG statements in Propositions 3.4 and 3.8 and Corollary 7.6, and the shared CFG proof at the end of Section 6 are manuscript arguments. No new Lean coverage is claimed. The replay check compares binary and unrestricted decompositions on every nonempty binary word of length at most six.
 
 ## Source layout / 現行 TeX と研究資料の区別
 

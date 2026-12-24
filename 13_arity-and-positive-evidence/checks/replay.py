@@ -10,7 +10,7 @@ if not __debug__:
 
 
 def word_family(n):
-    # Section 6 family W_n; l, b, B, c, C stand for a, ⌊, ⌋, ⌈, ⌉.
+    # Section 7 family W_n; l, b, B, c, C stand for a, ⌊, ⌋, ⌈, ⌉.
     words = {"l"}
     for _ in range(n):
         words = ({"b" + x + y + "B" for x in words for y in words}
@@ -209,6 +209,40 @@ def check_sandwich():
     print("Sandwich powers on two and three states", count)
 
 
+def check_binary_splits():
+    """Compare (D) expansions at fan-out one, before applying any links.
+
+    Use uppercase for names, lowercase for emitted letters. A single
+    unchanged name represents the zero-step simulation of an identity.
+    """
+    @lru_cache(None)
+    def binary(w):
+        forms = {(w.upper(),)}
+        if len(w) == 1:
+            forms.add((w,))
+        for i in range(1, len(w)):
+            forms.update(x + y for x in binary(w[:i]) for y in binary(w[i:]))
+        return forms
+
+    @lru_cache(None)
+    def uncapped(w):
+        if not w:
+            return {()}
+        forms = {(w[0],) + tail for tail in uncapped(w[1:])}
+        for k in range(1, len(w) + 1):
+            forms.update((w[:k].upper(),) + tail for tail in uncapped(w[k:]))
+        return forms
+
+    words = forms = 0
+    for length in range(1, 7):
+        for letters in product("ab", repeat=length):
+            w = "".join(letters)
+            assert binary(w) == uncapped(w), w
+            words += 1
+            forms += len(binary(w))
+    print("Fan-out one: heads and matching expansions", words, forms)
+
+
 def alignment():
     base = Path(__file__).resolve().parents[1]
     def source(jp):
@@ -236,6 +270,7 @@ def alignment():
 
 if __name__ == "__main__":
     alignment()
+    check_binary_splits()
     check_actions()
     check_return()  # original proof, retained for comparison
     check_sandwich()
