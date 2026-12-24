@@ -43,7 +43,7 @@ of \(\uu x\). The grammar \(\B^{\le c}_{f,s}(K)\) has a start symbol
 for every observed \(d\)-tuple \(\uu x\), and the following rules.
 \begin{enumerate}[label=\textup{(\Alph*)}]
 \item[\textup{(S)}] \(\widehat S\to\NT{w}\) for every \(w\in K\cap\Sigma^+\).
-\item[\textup{(L)}] \(\NT{\uu x}\to\NT{\uu z}\) for observed \(\uu x\ne\uu z\)
+\item[\textup{(U)}] \(\NT{\uu x}\to\NT{\uu z}\) for observed \(\uu x\ne\uu z\)
 of the same fan-out with \(s(\uu x)=s(\uu z)\) and a common observed context.
 \item[\textup{(D)}] \(\NT{\uu z}\to\rho(\NT{\uu y_1},\ldots,\NT{\uu y_k})\)
 for every observed \(\uu z\), every good template \(\rho\) of rank
@@ -64,7 +64,7 @@ the grammar is finite, also without a cap.
 At fan-out one we use the operator \(\Rec{s}\)
 of~\cite[Section~4.1]{KuriyamaTCS1}. It has \(f=1\) and restricts (D) to
 single letters \(\NT{a}\to a\) and splits \(\NT{yz}\to\NT{y}\NT{z}\).
-These are rules (L) and (B) there, and our (L) is rule (U).
+These are rules (L) and (B) there. Rules (S) and (U) are the same up to identity links.
 
 \paragraph{Binary splits suffice at fan-out one.}
 For every finite \(K\) and \(c\ge2\), even without a promise on the data,
@@ -101,7 +101,7 @@ for each \(i\) in turn.
 the constant template \(w\) or, for \(\Rec{s}\), splits into letters. For
 the second inclusion we show by induction on derivations that every yield
 of \(\NT{\uu x}\) is \(\disteq{L'}{s}\)-equivalent to \(\uu x\). For a
-rule (L) the two names have equal type and share a context in
+rule (U) the two names have equal type and share a context in
 \(K\subseteq L'\), so they are equivalent by
 Definition~\ref{def:sub}(c). For a rule (D) use (a). At a start rule
 \(w\in K\subseteq L'\), and the empty exterior accepts every word
@@ -176,7 +176,7 @@ It suffices to consider the two tuple operators, since the binary
 case follows by language equality. Let a finite \(K\subseteq L\) contain the sample. By
 Lemma~\ref{lem:sound}(b) it remains to show \(L\subseteq L(\widehat G_K)\).
 For an annotated rule, \(x_X\) and \(\uu z\) have equal type and share the
-observed context \(E_A\). If they differ, (L) gives
+observed context \(E_A\). If they differ, (U) gives
 \(\NT{x_X}\to\NT{\uu z}\), and in all cases (D) gives
 \(\NT{\uu z}\to\rho(\NT{x_{Y_1}},\ldots,\NT{x_{Y_k}})\). Thus renaming each \(X\) to
 \(\NT{x_X}\) turns every derivation tree of \(G\) into a derivation of the
@@ -191,7 +191,7 @@ For example, let \(S\to\mathrm cA\), \(A\to\mathrm a\mid\mathrm b\) with
 the trivial typing, and name \(A\) by \(\mathrm a\). The words
 \eqref{eq:samples} are \(\mathrm{ca}\) and, for the rule
 \(A\to\mathrm b\), \(\mathrm{cb}\). They share the context
-\(\mathrm c\hole\), so (L) links \(\NT{\mathrm a}\) to \(\NT{\mathrm b}\),
+\(\mathrm c\hole\), so (U) links \(\NT{\mathrm a}\) to \(\NT{\mathrm b}\),
 and (D) then writes \(\mathrm b\). The rule \(A\to\mathrm a\) needs no
 link.
 
@@ -277,16 +277,19 @@ a sentence derived with that rule, with floor one. Count only rules
 used in successful trees, since trimming preserves all their witnesses.
 As in Section~\ref{sec:model}, we set aside languages without positive words.
 
-\begin{lemma}[A binary form with short positive yields]\label{lem:binary}
-Every CFG \(G\) with a positive sentence has a binary CFG with \(O(|G|)\) nonterminals, no
-empty right side and the same positive sentences, in which every
-symbol occurs in a positive sentence and has a positive yield of
-length at most \(\tauruleG\).
+Call a CFG \emph{binary} if every rule has the form \(A\to a\),
+\(A\to B\) or \(A\to BC\), with \(a\in\Sigma\) and nonterminals \(B,C\).
+In particular all its yields are positive.
+
+\begin{lemma}[A binary form with short yields]\label{lem:binary}
+Every CFG \(G\) with a positive sentence has a trim binary CFG of size
+\(O(|G|)\) with the same positive sentences, in which every nonterminal
+has a yield of length at most \(\tauruleG\).
 \end{lemma}
 \begin{proof}
 Trim, isolate
-letters and binarize with fresh symbols for segments of old right
-sides. Every new rule is used when a derivation using the
+letters and split the right sides into at most two symbols, with fresh
+symbols for segments of old right sides. Empty right sides are still allowed. Every new rule is used when a derivation using the
 corresponding old rule is expanded, so the same quantity for the
 new grammar is at most \(\tauruleG\).
 
@@ -305,7 +308,9 @@ nonempty right sides and trim. Erasing empty subtrees or restoring
 them proves preservation of positive yields. Every reachable
 productive symbol with positive output in the trimmed grammar
 before omission still occurs in a positive sentence by using
-that output. Binary rules have at most four variants, so size stays linear.
+that output. A rule with at most two children has at most three nonempty
+variants, so size stays linear, and the remaining rules have the three
+forms above.
 \end{proof}
 
 \begin{proposition}[One word operator for all hole bounds]\label{prop:binary}
@@ -317,7 +322,7 @@ and cost polynomial in \(|G|\) and \(\tauruleG\). If \(G\) is a presentation,
 \end{proposition}
 \begin{proof}
 The binary form of Lemma~\ref{lem:binary} presents the same positive
-language with \(O(|G|)\) nonterminals and rules. Its nonterminal
+language and has size \(O(|G|)\). Its nonterminal
 thickness is at most \(\tauruleG\), so its rule thickness is
 \(O(|G|\tauruleG)\) by Lemma~\ref{lem:geometry}(b). Apply
 Corollary~\ref{cor:internal} to this presentation with \(f=1\),
