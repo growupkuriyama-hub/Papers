@@ -87,7 +87,7 @@ private theorem guarded_group_pair_count {Y : N} {p : Parse G X} (s : PosWord A 
 /-- Actual rounds of site selection under a lower bound on all
 short aligned changes. A nonempty group supplies its own
 replacement; an empty group already satisfies the upper count. -/
-private theorem short_pair_window_counts (p : Parse G X) (C : ParseContext G X Z) (hZ : Z∈G.initial)
+theorem short_pair_window_counts (p : Parse G X) (C : ParseContext G X Z) (hZ : Z∈G.initial)
     (a : PosWord A) (s : PosWord A →ₙ* S) (hSub : SubOne G.lang s) (idem : s a*s a=s a)
     {R : ℕ} (hR : (R : WithTop ℕ)≤period G.lang a)
     (pre post : List A) (hWord : p.yield=pre++powerWord a.val.toList R++post)
