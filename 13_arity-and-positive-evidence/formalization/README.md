@@ -1,14 +1,15 @@
 # Paper 13 Lean formalization
 
-The current target is the English and Japanese edition of 24 December 2026
-at `59de7a2`. [COVERAGE_DEC24.md](COVERAGE_DEC24.md) lists the Lean witness
-for each of its 45 numbered entries, and what is not covered.
-[Checkpoint 321](checkpoints/321-dec24-final-verification.md) records the
+The current target is the English and Japanese edition of 25 December 2026
+at `e860439`. [COVERAGE_DEC25.md](COVERAGE_DEC25.md) lists the Lean witness
+for each of its 43 numbered entries, and what is not covered.
+[Checkpoint 322](checkpoints/322-dec25-section6-verification.md) records the
 build, the regression files and the axiom audit. The workflow
 `.github/workflows/verify-13-lean.yml` repeats these checks on branches
 named `13/lean-...` and by hand.
 
-Earlier editions: [19 December](COVERAGE_DEC19.md)
+Earlier editions: [24 December](COVERAGE_DEC24.md)
+([checkpoint 321](checkpoints/321-dec24-final-verification.md)), [19 December](COVERAGE_DEC19.md)
 ([checkpoint 320](checkpoints/320-dec19-final-verification.md)) and
 [Stage 9](COVERAGE_STAGE9.md)
 ([checkpoint 311](checkpoints/311-stage9-final-verification.md)).
