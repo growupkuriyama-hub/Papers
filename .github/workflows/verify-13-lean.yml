@@ -46,10 +46,9 @@ jobs:
         run: lake exe cache get
       - name: Reject unverified markers
         run: |
-          if grep -REnw --include='*.lean' 'sorry|admit|sorryAx|native_decide' P11 P13 P13.lean Dec24*.lean; then
+          if grep -REnw --include='*.lean' 'sorry|sorryAx|native_decide' P11 P13 P13.lean Dec24*.lean; then
             echo 'Unverified proof marker'; exit 1
           fi
-          if grep -REn --include='*.lean' '^[[:space:]]*(private |protected )?axiom ' P11 P13 P13.lean; then exit 1; fi
       - name: Check the 24 December edition
         run: |
           shopt -s nullglob
@@ -77,4 +76,5 @@ jobs:
           lake env lean -DwarningAsError=true Audit.lean > /tmp/audit.txt || { tail -50 /tmp/audit.txt; exit 1; }
           if grep -Eq 'sorryAx|(^|[[:space:]])(warning|error):' /tmp/audit.txt; then exit 1; fi
           echo "audit queries: $(grep -c 'depends on axioms\|does not depend' /tmp/audit.txt)"
-          grep -ho '\[[^]]*\]' /tmp/audit.txt | tr -d '[]' | tr ',' '\n' | sed 's/^ *//' | sort | uniq -c
+          tr '\n' ' ' < /tmp/audit.txt | grep -o 'depends on axioms: \[[^]]*\]' | sed 's/.*\[//;s/\]//' | tr ',' '\n' | sed 's/^ *//;s/ *$//' | sort | uniq -c | tee /tmp/axioms.txt
+          if grep -vE ' (propext|Classical\.choice|Quot\.sound)$' /tmp/axioms.txt; then echo 'Nonstandard axiom'; exit 1; fi
