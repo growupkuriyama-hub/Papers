@@ -1,10 +1,11 @@
 # Paper 13: 25 December verification crosswalk
 
-Source edition, English and Japanese: **`d9f2a585f67fdcb89d2794f1cc952b87bd7aa198`**.
-The Lean run used the edition `e860439`. Since then only the order of
-Section 2 and prose changed: Lemmas 2.4 and 2.5 became 2.9 and 2.10, and
-2.6 to 2.10 became 2.4 to 2.8. The text of every numbered entry is the same.
-Inventory: 43 numbered entries, namely 34 mathematical statements,
+Source edition, English and Japanese: **`0a42f8bd65458cb1fc2b1b73ec9d46a9aa13f14b`**.
+The Lean run used the edition `e860439`, which had 43 numbered entries.
+Two of them, Corollary 5.5 (Boolean tests) and the lemma on non-adjacency,
+were then removed from the manuscript, and Section 2 was reordered. The text
+of the 41 remaining entries is the same as in that edition.
+Inventory: 41 numbered entries, namely 32 mathematical statements,
 seven definitions and two examples. This is an edition pin, not a
 statement about later changes. The [24 December crosswalk](COVERAGE_DEC24.md)
 is kept for the previous edition, which had a longer Section 6. Build and
@@ -25,7 +26,6 @@ the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
 | 2.7 | `def:patterns` | `Atom`, `Realizes`, `singleTypes`. |
 | 2.8 | `th:completion` | **new** `short_completions`: the count in (ii) runs over all words of transient type, slots carry single types, the pattern bound has no rank cap and (iv) is restricted to rank two. |
 | 2.9 | `lem:geometry` | `addressed_node_intervals`, `corrected_geometry_short_witnesses`; **new** `rule_least_length` for the excess and for the least length at a rule. |
-| 2.10 | `lem:nonadjacent` | `nonadjacency_normal_form`. |
 | 3.1 | `def:operator` | `PrintedDerives`, `PrintedPositive`, `ordinary_printed_accepts_iff`, `ordinary_printed_uncapped_iff`; **new** `Derives`, `Generates` for the word operator, and `word_iff_capped`, `word_iff_uncapped` for the language equality printed after the definition. |
 | 3.2 | `lem:sound` | (a) `same_language_under_used_names`; (b) `ordinaryCode_valid`, and **new** `word_operator_sound`. |
 | 3.3 | `prop:time` | `ordinaryRun_correct`, `ordinaryRun_steps`; **new** `membership_polynomial` bounds the step count by c(D+n+1)^d for fixed fan-out and cap, and `word_operator_membership` specializes it to the word operator. Steps are list operations of the checked program, which builds the grammar as part of the query. |
@@ -42,8 +42,7 @@ the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
 | 5.2 | `completion:example:1` | `literal_transfer`. |
 | 5.3 | `lem:savings` | `actual_postorder`, `postorder_savings`. |
 | 5.4 | `lem:equal` | `records_for_unmarked_subtree`, `records_and_covers`, `unmarked_subtree_bound`. |
-| 5.5 | `th:boolean` | `boolean_empty_exact`, `inclusion_decision`, `equivalence_decision`. |
-| 5.6 | `ex:cross` | `crossing_substitution`, `crossing_bad_fibre`, `crossing_not_generated_by_cfg`. |
+| 5.5 | `ex:cross` | `crossing_substitution`, `crossing_bad_fibre`, `crossing_not_generated_by_cfg`. |
 | 6.1 | `lem:minimal` | **new** `minimal_cancellation`. |
 | 6.2 | `lem:idem` | `idempotents_all`. |
 | 6.3 | `lem:transientwords` | (a) **new** `transient_words_bounded`; (b) **new** `transient_classes_one_exp`, through `restricted_classes_one_exp`. |
@@ -82,6 +81,10 @@ the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
   of the languages W_n with their short samples in the introduction.
 - The comparison section, citations, and claims about other papers.
 - The figures, the finite checks in `checks/`, and the bibliography.
+- The two entries removed on 25 December. Their Lean proofs remain:
+  `nonadjacency_normal_form` for the lemma on non-adjacency, and
+  `boolean_empty_exact`, `inclusion_decision`, `equivalence_decision` for
+  the Boolean tests. See the [record](../research/tightening-2026-12-25.ja.md).
 - The regular tests removed on 24 December, and the local period of
   arbitrary successful trees, removed on 25 December. Their Lean proofs remain.
   See the [archived text](../research/regular-tests-2026-12-24/README.ja.md)
