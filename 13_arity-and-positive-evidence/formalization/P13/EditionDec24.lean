@@ -90,6 +90,7 @@ theorem one_word_learner (s : PosWord A →ₙ* S) (onto : Function.Surjective s
   have he : 2*c*(G.presentationSize+T+1)^D=2*(c*(G.presentationSize+T+1)^D) := Nat.mul_assoc _ _ _
   omega
 
+omit [Fintype A] [Fintype S] in
 /-- The learner of Corollary 7.6 updates within the checked budget of
 the prefix read. -/
 theorem word_learner_update (s : PosWord A →ₙ* S) (ds : List (Word A)) (x : Word A) :
