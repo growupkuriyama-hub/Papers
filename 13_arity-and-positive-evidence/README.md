@@ -40,7 +40,7 @@ Section 2 states both main theorems. Section 3 treats learning, Section 4 counts
 - **Several holes:** Lemma 2.2, Theorem 4.5, Lemmas 5.1 and 5.2, the moving-powers display (M_w), then Lemmas 5.3 and 5.4 and the bound (B).
 - **One hole:** Lemmas 4.1–4.3, Lemma 5.2, then Section 6: Crossing, Distinct powers, Sites, Few sites, Local period and the decomposition of a slot.
 - **Lower bounds:** Lemmas 4.3(b) and 7.1–7.4.
-- **Learning:** Definition 3.1, Proposition 3.2, Corollary 3.3, Propositions 3.4, 3.6 and 3.8, Lemmas 3.5, 3.7 and 3.9.
+- **Learning:** Definition 3.1 (the operator), Lemma 3.2 (soundness), Propositions 3.3 (time) and 3.4 (witnesses), Corollary 3.5, Propositions 3.6, 3.8 and 3.9, Lemmas 3.7 and 3.10.
 
 The manuscript has no appendix. Corollary 4.7 (Boolean tests under the two-hole promise) follows from Theorem 4.5 with the closure properties of MCFLs and Parikh's theorem; the classification does not use it.
 

@@ -2,7 +2,7 @@
 
 **2026年12月24日｜Typings, Holes and the Length of Positive Evidence｜英語版 2149356**
 
-[対象の英語版](https://github.com/growupkuriyama-hub/Papers/blob/21493563fb262397cca7ecbac4a3465841e32936/13_arity-and-positive-evidence/main.pdf) ／ [TeX 一式](https://github.com/growupkuriyama-hub/Papers/tree/21493563fb262397cca7ecbac4a3465841e32936/13_arity-and-positive-evidence) ／ [TCS #1 査読原文](https://mail.google.com/mail/u/?authuser=growup.kuriyama%40gmail.com#all/1a0912634c8f09e3) ／ [査読回答の項目番号](https://github.com/growupkuriyama-hub/Papers/blob/21493563fb262397cca7ecbac4a3465841e32936/01_fixed-h-cfg/response/response_round1.tex) ／ [10月22日の改訂版記録](https://github.com/growupkuriyama-hub/Papers/tree/21493563fb262397cca7ecbac4a3465841e32936/01_fixed-h-cfg/archive/tcs-r1-2026-10-22)
+[対象の英語版](https://github.com/growupkuriyama-hub/Papers/blob/21493563fb262397cca7ecbac4a3465841e32936/13_arity-and-positive-evidence/main.pdf) ／ [TeX 一式](https://github.com/growupkuriyama-hub/Papers/tree/21493563fb262397cca7ecbac4a3465841e32936/13_arity-and-positive-evidence) ／ TCS #1 査読原文（非公開のメール） ／ [査読回答の項目番号](https://github.com/growupkuriyama-hub/Papers/blob/21493563fb262397cca7ecbac4a3465841e32936/01_fixed-h-cfg/response/response_round1.tex) ／ [10月22日の改訂版記録](https://github.com/growupkuriyama-hub/Papers/tree/21493563fb262397cca7ecbac4a3465841e32936/01_fixed-h-cfg/archive/tcs-r1-2026-10-22)
 
 頁・節・行はこの版で固定した。R1.1–37、R2.1–11、E.1 は TCS #1 の査読原文に対応する著者回答の整理番号。以下の評価、英文、追加例は今回の提案であり、論文13に対する実際の査読結果ではない。欄外注釈の A は優先改稿、B は説明の改善、C は任意の整理を示す。同じ問題に複数の頁から触れている。
 
