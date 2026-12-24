@@ -49,7 +49,7 @@ $$
 | 368–373 | 三つ組の二重計数は添字だけを使う。$o_i$ の相異性は左端の狭義増加による。 |
 | 375–382 | $l_c\ge2U,\ \Delta\le U$ から $l_*\ge0$。$r_c$ は右外側の始点。短い文脈を作る際にも幅は自由。 |
 | 384–402 | 次の片の先頭の $z$ を使う。書換え後もこの $z$ を残すので、変更前の site 幅に依存しない。 |
-| 403–411 | 全長は変更後の語と外側から評価。指数差は $o_i-o_j$ または逆符号で、$0<|o_i-o_j|<\Delta$。$3\Delta\le R$ と 6.6 で排除する。 |
+| 403–411 | 全長は変更後の語と外側から評価。指数差は $o_i-o_j$ または逆符号で、$0<\lvert o_i-o_j\rvert<\Delta$。$3\Delta\le R$ と 6.6 で排除する。 |
 
 従って右端も切断・被覆には使うが、数値としての幅の一致は使わない。
 
@@ -98,7 +98,7 @@ $$
  b_1b_2\equiv\mathrm a b_2,\qquad b_2b_3\equiv\mathrm a b_3
 $$
 
-を満たす。しかし $b_1b_1$ は出現せず $\mathrm a b_1$ は出現するので $b_1b_1\not\equiv\mathrm a b_1$。実際 $i=j$ として $b_1b_1b_2b_2b_3$ は出現せず、$\mathrm a^4 b_3$ は出現する。402行も偽である。これは置換規則の反例であり、異なる変更語を許す別の個数上界への反例ではない。後者の一般的な最良上界は未確認。
+を満たす。しかし $b_1b_1$ は出現せず $\mathrm a b_1$ は出現するので $b_1b_1\not\equiv\mathrm a b_1$。実際 $i=j$ として $b_1b_1b_2b_2b_3$ は出現せず、$\mathrm a^4 b_3$ は出現する。402行も偽である。これは置換規則の反例であり、異なる変更語を許す別の個数上界への反例ではない。問4の局所周期評価を証明した後なら $n\le R$ から粗い多項式上界も出るが、それを 6.10 の証明に使えば循環する。異なる変更語のまま旧 6.9 の強い上界が出るかは未確認。
 
 ## 問3　接頭辞への復帰をまとめる
 
@@ -118,7 +118,7 @@ Record prefix types at letter cuts. A returning prefix has transient type since 
 
 #### 6.7
 
-Divide the interval into $q$ blocks $w\,w^a\,w$ with $a=\lfloor D/|w|\rfloor+1$. Reduce each middle by its cover to length at most $D$. Each block shrinks and its new length is at most $D+2|w|$. Record prefix type and length modulo $|w|$ after each changed block. Two records agree. Write $e_{\rm ret}$ for its idempotent. For this return, if $e_{\rm ret}\in J$ then $p=pe_{\rm ret}\in J$, so change just the prefix through the earlier cut. Otherwise $s(w)e_{\rm ret}=e_{\rm ret}$ since the return starts with $w$ of idempotent type. The return lemma and divisibility of its length by $|w|$ make it a positive power of $w$. Changing just the returning blocks contradicts Lemma 6.6.
+Divide the interval into $q$ blocks $w\,w^a\,w$ with $a=\lfloor D/|w|\rfloor+1$. Reduce each middle by its cover to length at most $D$. Each block shrinks and its new length is at most $D+2|w|$. Record prefix type and length modulo $|w|$ after each changed block. Two records agree. Let $e_{\rm ret}$ denote the idempotent. For this return, if $e_{\rm ret}\in J$ then $p=pe_{\rm ret}\in J$, so change just the prefix through the earlier cut. Otherwise $s(w)e_{\rm ret}=e_{\rm ret}$ since the return starts with $w$ of idempotent type. The return lemma and divisibility of its length by $|w|$ make it a positive power of $w$. Changing just the returning blocks contradicts Lemma 6.6.
 
 #### 6.11
 
@@ -294,3 +294,18 @@ $$
    列数が指数的でも両辺の共通因子が消える。従って $R=O_{s,w}(W^2N^3P^6)=O_{s,w}(h^2N^3D^8)$。定理での粗い主項は $mN^{13}(m+1)^{20}\tau_{\rm rule}^8$（総次数 42）。
 
 この版では印、交差する対、隣接片に依存する切れ端の記録、良い三つ組、端点の固定を使わない。用いる木の性質は二分形での文字数の閾値と同ラベルでの接ぎ替えである。定理だけを直接示す選択肢として残す。次数と新しい計数の負担から、本文では問4を先に勧める。
+
+## 採用の優先順と Lean 再検証範囲
+
+**本文の第一候補は下表の 1–3 を組み合わせる案。** 6.5 と短い二片による交換を残し、6.8・周期・端点を見つける三つ組の二重計数を外す。全木版では $D_*$ を使う。一般の局所周期を研究成果として残す判断なら 1 と 3 の対の選択だけを採り、2 は外し、4 の共通化を使う。上界の因子や語数差は代替案同士で足し合わせない。
+
+| 順 | 採用する内容 | Lean で直接置換・再検証する旧番号 | 接続を確認する箇所 |
+|---|---|---|---|
+| 1 | 問4の固定幅 $W$ の被覆で 6.8 を削除 | 6.8 の代替構成、6.9 の仮定、6.10 | §6 末の定理 2.10 (i) ⇒ (iii) |
+| 2 | 最短スロットに限定。冪等型が一致する直接構成と 4.1 で周期を削除 | 6.6・6.7 の代替、6.9 最終段、6.10、6.11 の結論 | 4.1 の適用、2.10 (i) ⇒ (iii) |
+| 3 | 6.9 で対を左右から選択。全木版では外側を被覆だけで縮める | 6.9、6.10 | 4.2 の高さ、2.10 (i) ⇒ (iii) |
+| 4 | 問3の共通補題。2 と併用する場合は 6.3(a)・6.11 の共通部分だけ | 新補題、6.3(a)、一般版なら 6.7、6.11 | 6.2 の適用、2.10 (i) ⇔ (ii) と (i) ⇒ (iii) |
+| 5 | 最小限の改訂なら問1の最下節点版。1 との二者択一 | 6.8、6.9 の仮定、6.10 | 2.10 (i) ⇒ (iii) |
+| 6 | 問5の指数和版。1–3 に代わる別証明として保存。印も避けるなら等長版 | 6.5–6.10 に代わる計数・供給の新証明、6.11 の分解部分 | 4.1、4.2、6.1 と 2.10 (i) ⇒ (iii) |
+
+番号は基準版の数学的な依存範囲を示す。削除する補題は旧命題を再び証明する必要はなく、新しい構成と呼出し箇所を検証する意味で掲げた。全案で定理 2.8 の文言・学習器は不変で、2.10 の多項式を使う正方向の接続を再確認する。Lean の宣言名との一対一対応、ビルド、独立査読は未確認。問2の同型だけの置換は採らない。
