@@ -18,9 +18,13 @@ variable {F G : ℕ → ℕ → ℕ}
 
 theorem const (k : ℕ) : Pol fun _ _ => k := ⟨k,0,fun _ _ => by rw [pow_zero,Nat.mul_one]⟩
 
-theorem data : Pol fun D _ => D := ⟨1,1,fun D n => by rw [pow_one]; omega⟩
+theorem data : Pol fun D _ => D := ⟨1,1,fun D n => by
+  show D≤1*(D+n+1)^1
+  rw [pow_one]; omega⟩
 
-theorem query : Pol fun _ n => n := ⟨1,1,fun D n => by rw [pow_one]; omega⟩
+theorem query : Pol fun _ n => n := ⟨1,1,fun D n => by
+  show n≤1*(D+n+1)^1
+  rw [pow_one]; omega⟩
 
 theorem add (hF : Pol F) (hG : Pol G) : Pol fun D n => F D n+G D n := by
   obtain ⟨c,d,h⟩ := hF
