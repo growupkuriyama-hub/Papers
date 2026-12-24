@@ -7,10 +7,10 @@ The first two lemmas also apply when \(\holes=1\).
 
 \subsection{A shortest completion and its parse}
 
-Let \(\theta=(s,t)\) with codomain its image. Choose a shortest
+Choose a shortest
 completion and fix its slot boundaries. When \(\holes\ge2\), apply
-\(\nf_\theta\) separately inside each slot. By
-Theorem~\ref{th:test} this preserves membership, slot values and
+\(\nf_s\) separately inside each slot. By
+Theorem~\ref{th:test} this preserves membership, slot types and
 length, so the resulting word \(\chi\) is still a shortest completion.
 When \(\holes=1\), let \(\chi\) be the chosen completion itself.
 
@@ -20,15 +20,15 @@ the slot boundaries.
 
 \begin{lemma}[What a context determines]\label{lem:weight}
 Let \(\uu u,\uu v\) be tuples of arity at most \(\holes\) and equal
-\(\theta\)-type that occur in \(\chi\) as fillings of contexts, with each
+type that occur in \(\chi\) as fillings of contexts, with each
 component inside one slot. The two occurrences may be cut differently.
-If \(\uu u,\uu v\) share an accepting context, possibly one failing the
-original tests, then \(|\uu u|=|\uu v|\).
+If \(\uu u,\uu v\) share an accepting context, possibly one that does
+not fit the pattern, then \(|\uu u|=|\uu v|\).
 \end{lemma}
 \begin{proof}
 By Lemma~\ref{lem:onecontext} the tuples are \(\disteq{L}{s}\)-equivalent.
 If, say, \(\uu u\) had greater total length, replacing it by \(\uu v\) at its
-occurrence in \(\chi\) would keep the word in \(L\) and the \(t\)-value of
+occurrence in \(\chi\) would keep the word in \(L\) and the type of
 every slot, giving a shorter completion.
 \end{proof}
 
@@ -41,7 +41,8 @@ by expanding a short use of the rule. Write \(\Nnt\) for the number
 of nonterminals in the presentation now used.
 
 The pattern is recognized by a nondeterministic automaton on
-\(n_{\mathrm{st}}=O(m+1)\) states by concatenating the fixed automata and letters.
+\(n_{\mathrm{st}}=O(m+1)\) states by concatenating letters and fixed
+automata for the languages \(s^{-1}(x)\), \(x\in\M\).
 Remove epsilon transitions without adding states.
 
 We use the following construction also for membership
@@ -73,15 +74,15 @@ the same \(\chi\) with fewer nodes, also impossible.
 \subsection{The lengths of one subtree}
 
 Suppose \(\holes\ge2\). Each slot of \(\chi\) belongs to
-\(\Bnd{\theta}\). By the construction in Theorem~\ref{th:test} it
-is a product of at most \(b_\theta\) powers \(u^j\), where
-\(|u|\le c_\theta\). Put
+\(\Bnd{s}\). By the construction in Theorem~\ref{th:test} it
+is a product of at most \(b_s\) powers \(u^j\), where
+\(|u|\le \cblock{s}\). Put
 \[
- \varpi=|\theta(\Sigma^+)|!,\qquad \Delta_\theta=c_\theta\varpi .
+ \varpi=|\M|!,\qquad \Delta_s=\cblock{s}\varpi .
 \]
 Write \(j=n\varpi+r\), \(0\le r<\varpi\), and split \(u^j\) into
 \(w^n u^r\), where \(w=u^\varpi\). Both \(|w|\) and \(|u^r|\) are
-at most \(\Delta_\theta\), and \(\theta(w)\) is idempotent.
+at most \(\Delta_s\), and \(s(w)\) is idempotent.
 
 We mark the boundaries of the long powers and bound the length of a
 subtree that avoids the marks. Replacing its nodes in postorder by
@@ -92,7 +93,7 @@ savings (Lemma~\ref{lem:equal}). Counting the tuples will bound
 the original length.
 
 \paragraph{Moving powers.}
-If \(\theta(w)\) is idempotent and \(w^4\) occurs in a word of \(L\), the two
+If \(s(w)\) is idempotent and \(w^4\) occurs in a word of \(L\), the two
 cuts \(w\cdot w\cdot w^2=w^2\cdot w\cdot w\) of \(w^4\) share the positive gap
 \(w\). As in \eqref{move}, in every surrounding context
 \begin{equation}\tag{\(\mathrm M_w\)}\label{eq:movepow}
@@ -105,7 +106,7 @@ Mark the literals and remainders in \(\chi\), and in each power
 \(w^n\) mark the first four and the last copy, or everything if
 \(n\le5\). Call powers with \(n>5\) runs. The first copy of each
 run will receive further copies. There are at most
-\(\Mmk=m(1+6b_\theta{\Delta_\theta})\) marked letters. At most
+\(\Mmk=m(1+6b_s{\Delta_s})\) marked letters. At most
 \(\Mmk\Hht\) nodes contain a mark
 in their yields, including the root. Thus at most
 \(r_G \Mmk\Hht\) maximal unmarked subtrees hang from
@@ -125,8 +126,8 @@ replace its subtree by the fixed yield.
 Visit \(\eta\) in postorder, finishing each child before starting the
 next, and reset the current node at each visit.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item Every intermediate word belongs to \(L\), even if it fails the
-tests, and the length saved at the visit of \(v\) is
+\item Every intermediate word belongs to \(L\), even if it does not fit
+the pattern, and the length saved at the visit of \(v\) is
 \begin{equation}\label{eq:frontier}
  0\le a_v+\sum_{u\prec v}\minlen(u)-\minlen(v)\le \taurule ,
 \end{equation}
@@ -163,17 +164,17 @@ In each stretch keep the end fragments and
 one full original copy if present. Move all other full copies
 to the first copy of their run by \eqref{eq:movepow}. The next
 three marked copies ensure a positive gap. We can use \eqref{eq:movepow} throughout since the original \(\chi\) contains \(w^4\). Each stretch now has
-length at most \(3\Delta_\theta\), including when it had no full copy.
+length at most \(3\Delta_s\), including when it had no full copy.
 
 Let \(y_i\) be what remains in component \(i\). It is positive
 since each inserted piece and each nonempty stretch stays positive,
-and has length at most \(\ell_{\mathrm{res}}=\Hht\taurule+3\Delta_\theta(\Hht\taurule+f)\). Apply Theorem~\ref{th:test}
+and has length at most \(\ell_{\mathrm{res}}=\Hht\taurule+3\Delta_s(\Hht\taurule+f)\). Apply Theorem~\ref{th:test}
 to each residue and keep only
 \[
- \mathcal R=(\nf_\theta(y_1),\ldots,\nf_\theta(y_d)).
+ \mathcal R=(\nf_s(y_1),\ldots,\nf_s(y_d)).
  \tag{Rec}\label{record}
 \]
-There are at most \(\Nrec=\operatorname{cnt}_\theta(\ell_{\mathrm{res}})^f\) such tuples.
+There are at most \(\Nrec=\operatorname{cnt}_s(\ell_{\mathrm{res}})^f\) such tuples.
 
 \begin{lemma}[The residues determine the saving]\label{lem:equal}
 If two selections of disjoint subtrees of \(\eta\) for resetting
@@ -190,7 +191,7 @@ Thus two selections with this record give two fillings
  \uu u=(w_l^{1+p_l})_{l=1}^{g},\qquad
  \uu v=(w_l^{1+q_l})_{l=1}^{g}
 \]
-of the same context. Their joint types agree by idempotence.
+of the same context. Their types agree by idempotence.
 Each filling also occurs in \(\chi\), at the heads of these runs:
 the moved copies all came from unmarked positions of their own
 run, leaving at least four copies there. Thus the gaps are positive.

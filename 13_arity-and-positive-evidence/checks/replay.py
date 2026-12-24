@@ -51,11 +51,8 @@ def check_sub1(words):
 
 def check_code():
     print("Source shared cuts at level 3", check_sub1(word_family(3)))
-    for x, y, left, right in [("aaa", "b", "", ""),
-                              ("aaa", "b", "baaa", "aaab"),
-                              ("aaa", "b", "#ba", "a#"),
-                              ("a", "bab", "abab", "bab"),
-                              ("aab", "a", "abaa", "aaa")]:
+    left = right = ""  # exterior words occur only in research/regular-tests-2026-12-24
+    for x, y in [("aaa", "b"), ("a", "bab"), ("aab", "a")]:
         a, b = x+y, y+x
         d = len(a)
         h = (len(left)+len(right))//d + 1
@@ -73,7 +70,7 @@ def check_code():
             assert starts == set(range(len(left)+d, len(w)-len(right), step))
         unmarked = [x for x in words if "#" not in x[len(left):len(x)-len(right)]]
         assert len(unmarked) == 1 and len(unmarked[0]) == len(left)+len(right)+10*step
-        print("All encoded shared cuts", a, b, repr(left), repr(right), check_sub1(words))
+        print("All encoded shared cuts", a, b, check_sub1(words))
 
 
 def check_actions():

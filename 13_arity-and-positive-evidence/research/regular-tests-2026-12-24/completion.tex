@@ -1,0 +1,217 @@
+\section{Short completions with two or more holes}\label{sec:completion}
+
+Assume Theorem~\ref{th:completion}(i) and fix a feasible pattern
+of size \(m\). The empty pattern has only the empty completion, so
+take \(m\ge1\). In this section we prove (iii) for \(\holes\ge2\).
+The first two lemmas also apply when \(\holes=1\).
+
+\subsection{A shortest completion and its parse}
+
+Let \(\theta=(s,t)\) with codomain its image. Choose a shortest
+completion and fix its slot boundaries. When \(\holes\ge2\), apply
+\(\nf_\theta\) separately inside each slot. By
+Theorem~\ref{th:test} this preserves membership, slot values and
+length, so the resulting word \(\chi\) is still a shortest completion.
+When \(\holes=1\), let \(\chi\) be the chosen completion itself.
+
+The next lemma allows us to compare pieces of \(\chi\) in a different
+accepted sentence. Only the original occurrences have to respect
+the slot boundaries.
+
+\begin{lemma}[What a context determines]\label{lem:weight}
+Let \(\uu u,\uu v\) be tuples of arity at most \(\holes\) and equal
+\(\theta\)-type that occur in \(\chi\) as fillings of contexts, with each
+component inside one slot. The two occurrences may be cut differently.
+If \(\uu u,\uu v\) share an accepting context, possibly one failing the
+original tests, then \(|\uu u|=|\uu v|\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:onecontext} the tuples are \(\disteq{L}{s}\)-equivalent.
+If, say, \(\uu u\) had greater total length, replacing it by \(\uu v\) at its
+occurrence in \(\chi\) would keep the word in \(L\) and the \(t\)-value of
+every slot, giving a shorter completion.
+\end{proof}
+
+\paragraph{A common height bound.}
+For \(\holes=1\) put the grammar in positive binary form first, with
+letter, unit and binary concatenation rules. Isolate letters and
+binarize, using fresh symbols within each rule. Size stays linear
+and each new symbol has an ordinary yield of length at most \(\taurule\)
+by expanding a short use of the rule. Write \(\Nnt\) for the number
+of nonterminals in the presentation now used.
+
+The pattern is recognized by a nondeterministic automaton on
+\(n_{\mathrm{st}}=O(m+1)\) states by concatenating the fixed automata and letters.
+Remove epsilon transitions without adding states.
+
+We use the following construction also for membership
+tests. It adapts the construction of~\cite[Theorem~3.9(3), pp.~203--204]{Seki} to
+nondeterministic automata without epsilon transitions. Annotate each component by its entry and exit states. In
+each rule follow a path between the states on each output, choosing
+transitions on written letters and jumping between the annotated
+states of each child component. Require acceptance at the root.
+These finite local choices describe exactly parses with accepting
+runs: restrict a run to the component intervals, or splice the
+child paths into the jumps from the leaves up.
+
+Choose a parse of \(\chi\) with fewest nodes and annotate it by
+an accepting run.
+\begin{lemma}[Bounded height]\label{lem:height}
+Each path has at most \(\Hht=\Nnt{n_{\mathrm{st}}}^{2f}\) nodes.
+\end{lemma}
+\begin{proof}
+At a repeated annotated nonterminal replace the upper subtree
+by the lower one. The new word still fits the pattern.
+Its length cannot increase. Strict decrease contradicts shortest
+length. In case of equality, the intervening path writes no letters
+and has no siblings, since all components are positive. Its composite
+template packs \(d\) variables in order into \(d\) nonempty outputs
+without letters. This is the identity. We would therefore obtain
+the same \(\chi\) with fewer nodes, also impossible.
+\end{proof}
+
+\subsection{The lengths of one subtree}
+
+Suppose \(\holes\ge2\). Each slot of \(\chi\) belongs to
+\(\Bnd{\theta}\). By the construction in Theorem~\ref{th:test} it
+is a product of at most \(b_\theta\) powers \(u^j\), where
+\(|u|\le c_\theta\). Put
+\[
+ \varpi=|\theta(\Sigma^+)|!,\qquad \Delta_\theta=c_\theta\varpi .
+\]
+Write \(j=n\varpi+r\), \(0\le r<\varpi\), and split \(u^j\) into
+\(w^n u^r\), where \(w=u^\varpi\). Both \(|w|\) and \(|u^r|\) are
+at most \(\Delta_\theta\), and \(\theta(w)\) is idempotent.
+
+We mark the boundaries of the long powers and bound the length of a
+subtree that avoids the marks. Replacing its nodes in postorder by
+shortest yields gives many different savings in length
+(Lemma~\ref{lem:savings}). We then encode each intermediate sentence
+by a tuple of at most \(f\) short words. Equal tuples give equal
+savings (Lemma~\ref{lem:equal}). Counting the tuples will bound
+the original length.
+
+\paragraph{Moving powers.}
+If \(\theta(w)\) is idempotent and \(w^4\) occurs in a word of \(L\), the two
+cuts \(w\cdot w\cdot w^2=w^2\cdot w\cdot w\) of \(w^4\) share the positive gap
+\(w\). As in \eqref{move}, in every surrounding context
+\begin{equation}\tag{\(\mathrm M_w\)}\label{eq:movepow}
+ w\,z\,w^2 \quad\longleftrightarrow\quad w^2\,z\,w
+ \qquad(z\in\Sigma^+)
+\end{equation}
+preserves membership.
+
+Mark the literals and remainders in \(\chi\), and in each power
+\(w^n\) mark the first four and the last copy, or everything if
+\(n\le5\). Call powers with \(n>5\) runs. The first copy of each
+run will receive further copies. There are at most
+\(\Mmk=m(1+6b_\theta{\Delta_\theta})\) marked letters. At most
+\(\Mmk\Hht\) nodes contain a mark
+in their yields, including the root. Thus at most
+\(r_G \Mmk\Hht\) maximal unmarked subtrees hang from
+these nodes, where \(r_G\) is the actual maximum rank.
+
+Fix such a subtree \(\eta\) of total yield length \(n\).
+Each of its \(d\le f\) components is a contiguous interval of
+unmarked letters and therefore lies inside one run.
+List the distinct runs it meets in order, with blocks
+\(w_1,\ldots,w_{g}\), where \(1\le {g}\le d\). Several components may
+lie in the same run.
+
+Fix one shortest ordinary yield at each nonterminal, of total
+length \(\minlen(v)\) at node \(v\). To \emph{reset} a node is to
+replace its subtree by the fixed yield.
+\begin{lemma}[Postorder savings]\label{lem:savings}
+Visit \(\eta\) in postorder, finishing each child before starting the
+next, and reset the current node at each visit.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every intermediate word belongs to \(L\), even if it fails the
+tests, and the length saved at the visit of \(v\) is
+\begin{equation}\label{eq:frontier}
+ 0\le a_v+\sum_{u\prec v}\minlen(u)-\minlen(v)\le \taurule ,
+\end{equation}
+where \(u\prec v\) ranges over the children and \(a_v\) counts the letters written by the rule.
+\item The total saving takes at least \(n/\taurule\) distinct values,
+including zero. More precisely, for every integer \(0\le k<n\) the
+largest total saving at most \(k\) exceeds \(k-\taurule\).
+\item At each stage the fixed yields currently present in \(\eta\)
+contribute at most \(\Hht\taurule\) letters in total.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Resetting keeps a successful tree. With all children already
+reset, the saving at rule \(\pi\) is exactly the excess
+\(\excess(\pi)\le \minlen(\pi)\le \taurule\) of Lemma~\ref{lem:geometry}(b).
+(b) The total saving starts at zero and ends at
+\(n-\minlen(\eta)\ge n-\taurule\), in steps of at most \(\taurule\). If the last saving is at most \(k\),
+it exceeds \(k-\taurule\) since \(k<n\). Otherwise take the saving
+immediately before the first one exceeding \(k\). Taking
+\(k=0,\taurule,2\taurule,\ldots<n\) gives distinct savings.
+(c) Just before a visit the reset part consists of the maximal
+visited subtrees, namely the children of the next node and the
+earlier siblings along its path. Each parent on this path of at most
+\(\Hht\) nodes contributes at most \(\minlen(\pi)\le \taurule\) letters.
+This also holds at the end, when only
+the root of \(\eta\) remains reset.
+\end{proof}
+
+\paragraph{Collecting the surviving copies.}
+Consider any stage. The inserted pieces are positive, so there are at most \(\Hht\taurule\)
+of them. They leave at most \(\Hht\taurule+d\) stretches of the original
+runs in the \(d\) components, even if siblings interleave.
+In each stretch keep the end fragments and
+one full original copy if present. Move all other full copies
+to the first copy of their run by \eqref{eq:movepow}. The next
+three marked copies ensure a positive gap. We can use \eqref{eq:movepow} throughout since the original \(\chi\) contains \(w^4\). Each stretch now has
+length at most \(3\Delta_\theta\), including when it had no full copy.
+
+Let \(y_i\) be what remains in component \(i\). It is positive
+since each inserted piece and each nonempty stretch stays positive,
+and has length at most \(\ell_{\mathrm{res}}=\Hht\taurule+3\Delta_\theta(\Hht\taurule+f)\). Apply Theorem~\ref{th:test}
+to each residue and keep only
+\[
+ \mathcal R=(\nf_\theta(y_1),\ldots,\nf_\theta(y_d)).
+ \tag{Rec}\label{record}
+\]
+There are at most \(\Nrec=\operatorname{cnt}_\theta(\ell_{\mathrm{res}})^f\) such tuples.
+
+\begin{lemma}[The residues determine the saving]\label{lem:equal}
+If two selections of disjoint subtrees of \(\eta\) for resetting
+give the same record \(\mathcal R\), then their total savings agree.
+\end{lemma}
+\begin{proof}
+Replace the residues by their recorded words, preserving membership. In the resulting word remove the first copy of each
+of the \(g\) runs together with all copies moved to it. The
+remaining context is determined by \(\mathcal R\). Indeed outside
+the removed powers and the \(d\) recorded words everything is
+unchanged, and the marked copies keep the gaps positive.
+Thus two selections with this record give two fillings
+\[
+ \uu u=(w_l^{1+p_l})_{l=1}^{g},\qquad
+ \uu v=(w_l^{1+q_l})_{l=1}^{g}
+\]
+of the same context. Their joint types agree by idempotence.
+Each filling also occurs in \(\chi\), at the heads of these runs:
+the moved copies all came from unmarked positions of their own
+run, leaving at least four copies there. Thus the gaps are positive.
+By Lemma~\ref{lem:weight} with \(g\le f\), the record fixes
+the total length of the filling. It fixes the rest of the
+sentence too, hence the saving, since gathering and reduction
+preserve length.
+\end{proof}
+
+\begin{proof}[Conclusion for \(\holes\ge2\)]
+By Lemmas~\ref{lem:savings}(b) and~\ref{lem:equal}, the number of
+distinct savings lies between \(n/\taurule\) and \(\Nrec\).
+Thus \(n\le \taurule \Nrec\).
+Each node whose yield contains a mark writes at most
+\(\taurule\) letters by Lemma~\ref{lem:geometry}(b).
+Counting the letters written at these nodes and the yields of the maximal unmarked subtrees gives
+\[
+ |\chi|\le \Mmk\Hht \taurule(1+r_G \Nrec). \tag{B}\label{bound}
+\]
+This is polynomial in \(|G|,\taurule,m\), since \(r_G\le |G|\).
+Only \(d\le f\) words enter the record, however many slots are
+requested. Two holes suffice to move the copies. The comparison
+of the collected powers uses \(g\le f\) holes.
+\end{proof}

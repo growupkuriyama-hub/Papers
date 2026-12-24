@@ -18,12 +18,13 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 **Theorem 2.9** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
 
-**Theorem 2.12** separates the typing used for substitution from the regular tests used to request examples. The existence of uniformly short sentences for each single test already characterizes simultaneous completion of arbitrarily many slots. At one hole the obstruction is a noncommuting fibre of an idempotent that can lose acceptance upon descent. Theorem 2.14 restates the obstruction without semigroups: a test fails the condition exactly when, after fixed outer words, it accepts all products of two blocks of equal length and rejects every product containing a third block of that length, equivalently when a pair of states of its automaton has a separating suffix, a common reset and two loops of equal length. Corollary 2.15 derives independence of the recognizing morphism and a quadratic-time decision. Proposition 2.13 collects the quantitative refinements of both theorems (fixed-rank cardinality and time, exponential growth on failure), which the classification itself does not need.
+**Theorem 2.12** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
+
+The former extension to regular tests unrelated to the substitution typing (exposed idempotents, the three-block theorem and the quadratic-time DFA decision) was removed on 24 December 2026 and is kept, with both language sources, in [research/regular-tests-2026-12-24/](research/regular-tests-2026-12-24/README.ja.md). Lean statements for it refer to that version. The section guide below predates this change.
 
 | Scope | Result |
 | --- | --- |
 | One hole, CFG | Exact commutative-fibre criterion. Polynomial sample cost in CFG size $|G|$ and rule thickness $T$ on the polynomial side. Fixed-alphabet exponential lower bound otherwise. |
-| Independent tests, one hole | The Local period lemma gives degree linear in the number of image sizes. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
 | Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
