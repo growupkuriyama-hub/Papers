@@ -16,9 +16,9 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focu
 
 One-hole substitution admits every singleton language. Two cuts of a single example can instead give two interchangeable pairs of constituents. The resulting identities force a length-preserving reduction to a common bounded regular language in every target satisfying the two-hole condition.
 
-**Theorem 2.9** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
+**Theorem 2.8** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
 
-**Theorem 2.11** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
+**Theorem 2.10** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
 
 The former extension to regular tests unrelated to the substitution typing (exposed idempotents, the three-block theorem and the quadratic-time DFA decision) was removed on 24 December 2026 and is kept, with both language sources, in [research/regular-tests-2026-12-24/](research/regular-tests-2026-12-24/README.ja.md). Lean statements for it refer to that version.
 
@@ -35,9 +35,9 @@ The manuscript includes the relevant proofs from [Paper 11](../archive/11_sigma-
 
 ## How to check the proofs
 
-Section 2 states both main theorems. Section 3 treats learning, Section 4 counts substitution classes, Section 5 proves short completions for two or more holes, Section 6 for one hole, and Section 7 gives the lower bounds. Section 3.6 proves sufficiency in Theorem 2.9, Section 7.4 proves Theorem 2.11 and Section 7.5 necessity in Theorem 2.9. Lemma 2.2 (one context, one class) is used throughout.
+Section 2 states both main theorems. Section 3 treats learning, Section 4 counts substitution classes, Section 5 proves short completions for two or more holes, Section 6 for one hole, and Section 7 gives the lower bounds. Section 3.6 proves sufficiency in Theorem 2.8, Section 7.4 proves Theorem 2.10 and Section 7.5 necessity in Theorem 2.8. Definition 2.1(c) is used throughout.
 
-- **Several holes:** Lemma 2.2, Theorem 4.5, Lemmas 5.1 and 5.2, the moving-powers display (M_w), then Lemmas 5.3 and 5.4 and the bound (B).
+- **Several holes:** Definition 2.1(c), Theorem 4.5, Lemmas 5.1 and 5.2, the moving-powers display (M_w), then Lemmas 5.3 and 5.4 and the bound (B).
 - **One hole:** Lemmas 4.1–4.3, Lemma 5.2, then Section 6: Crossing, Distinct powers, Sites, Few sites, Local period and the decomposition of a slot.
 - **Lower bounds:** Lemmas 4.3(b) and 7.1–7.4.
 - **Learning:** Definition 3.1 (the operator), Lemma 3.2 (soundness), Propositions 3.3 (time) and 3.4 (witnesses), Corollary 3.5, Propositions 3.6, 3.8 and 3.9, Lemmas 3.7 and 3.10.
