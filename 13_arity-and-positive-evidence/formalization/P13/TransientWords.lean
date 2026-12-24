@@ -9,7 +9,7 @@ of 24 December 2026. The count runs over every word whose type lies
 outside the minimal ideal, not only over words outside the larger safe
 ideal of the earlier edition. -/
 namespace P13.Transient
-open P11.FixedTyping P13.Observation P13.OneHole
+open P11.FixedTyping P13.Observation P13.OneHole P13.Collect
 
 section Ideal
 variable {S : Type*} [Semigroup S]
@@ -21,9 +21,9 @@ theorem minimal_cancellation [Fintype S] (I : MinimalIdeal S) {x : S} (hx : x∈
       ∀ y : WithOne S, u*(x : WithOne S)*y=u*x → (x : WithOne S)*y=x := by
   have first : ∃ t : WithOne S, t*u*(x : WithOne S)=x := by
     have hz : ∃ z : S, (z : WithOne S)=(x : WithOne S)*u*x := by
-      induction u using WithOne.cases_on with
-      | one => exact ⟨x*x,by rw [mul_one]; rfl⟩
-      | coe v => exact ⟨x*v*x,rfl⟩
+      rcases u with _ | v
+      · exact ⟨x*x,by change _=(x : WithOne S)*1*x; rw [mul_one]; rfl⟩
+      · exact ⟨x*v*x,rfl⟩
     obtain ⟨z,hz⟩ := hz
     obtain ⟨c,d,h⟩ := I.mem_principal z hx
     rw [hz] at h
@@ -40,15 +40,13 @@ theorem minimal_cancellation [Fintype S] (I : MinimalIdeal S) {x : S} (hx : x∈
             simp only [mul_assoc]
     -- Some positive power of c*x*u is idempotent.
     have pos : ∃ g : S, (g : WithOne S)=c*x*u := by
-      induction c using WithOne.cases_on with
-      | one =>
-        induction u using WithOne.cases_on with
-        | one => exact ⟨x,by rw [one_mul,mul_one]⟩
-        | coe v => exact ⟨x*v,by rw [one_mul]; rfl⟩
-      | coe b =>
-        induction u using WithOne.cases_on with
-        | one => exact ⟨b*x,by rw [mul_one]; rfl⟩
-        | coe v => exact ⟨b*x*v,rfl⟩
+      rcases c with _ | b
+      · rcases u with _ | v
+        · exact ⟨x,by change _=(1 : WithOne S)*x*1; rw [one_mul,mul_one]⟩
+        · exact ⟨x*v,by change _=(1 : WithOne S)*x*(v : WithOne S); rw [one_mul]; rfl⟩
+      · rcases u with _ | v
+        · exact ⟨b*x,by change _=(b : WithOne S)*x*1; rw [mul_one]; rfl⟩
+        · exact ⟨b*x*v,rfl⟩
     obtain ⟨g,hg⟩ := pos
     let m := (Fintype.card S).factorial
     have hm : 0<m := Nat.factorial_pos _
@@ -114,13 +112,13 @@ theorem commute_of_power {u w : Word A} (hu : u≠1) (hw : w≠1) {m : ℕ}
     calc
       _ = u*(w*w^b)*z := by simp only [mul_assoc]
       _ = (u*z)*z := by rw [←h2]
-      _ = z*(u*z) := by rw [h3,mul_assoc]
+      _ = z*(u*z) := by rw [←mul_assoc z u z,←h3]
       _ = _ := by rw [h3,mul_assoc]
   have e2 : (w*u)*(u^a*z)=(z*z)*w := by
     calc
       _ = w*(u*u^a)*z := by simp only [mul_assoc]
       _ = (w*z)*z := by rw [←h1]
-      _ = z*(w*z) := by rw [h4,mul_assoc]
+      _ = z*(w*z) := by rw [←mul_assoc z w z,←h4]
       _ = _ := by rw [h4,mul_assoc]
   have p1 := congrArg (fun q : Word A => q.toList.take (u.length+w.length)) e1
   have p2 := congrArg (fun q : Word A => q.toList.take (u.length+w.length)) e2
@@ -182,7 +180,7 @@ private theorem collect [Fintype S] [DecidableEq S] (I : MinimalIdeal S) (s : Po
     -- The last return to x.
     let Ret (k : ℕ) := k≤w.length ∧
       (x : WithOne S)*extendTyping s (FreeMonoid.ofList (w.take k))=x
-    have h0 : Ret 0 := ⟨Nat.zero_le _,by rw [List.take_zero]; exact mul_one _⟩
+    have h0 : Ret 0 := ⟨Nat.zero_le _,by rw [List.take_zero,FreeMonoid.ofList_nil,map_one,mul_one]⟩
     let k := Nat.findGreatest Ret w.length
     have hk : Ret k := Nat.findGreatest_spec (P:=Ret) (Nat.zero_le _) h0
     have hlast (j : ℕ) (hj : k<j) : ¬Ret j := by
@@ -366,10 +364,10 @@ theorem transient_classes_poly_iff [DecidableEq A] [DecidableEq S] [Fintype A] [
     exact ((restricted_classes_poly_iff s s Set.univ onto hh).mp hr).imp id (all_tests_iff_paper11 I s).mp
   · intro hOK
     by_cases h₂ : 2≤h
-    · let c := Collect.blockLength A (S×S)
+    · let c := blockLength A (S×S)
       let d := Fintype.card A^c
-      obtain ⟨R,hR,hRep⟩ := Collect.normalize_sharp_growth (joint s s)
-      refine ⟨Nat.card (Collect.Skeleton A c d),d,?_⟩
+      obtain ⟨R,hR,hRep⟩ := normalize_sharp_growth (joint s s)
+      refine ⟨Nat.card (Skeleton A c d),d,?_⟩
       intro n
       let K := {w : Word A | w.length≤n ∧ w.toList∈R.matches'}
       have hFin : K.Finite := (Set.toFinite (Set.univ : Set (ShortWord A n)) |>.image Subtype.val).subset
@@ -377,7 +375,7 @@ theorem transient_classes_poly_iff [DecidableEq A] [DecidableEq S] [Fintype A] [
       have hs : transientClasses I h s n⊆(fun x => {y | ClassEquiv h s s y x}) '' K := by
         rintro _ ⟨w,⟨hn,_⟩,rfl⟩
         have he := normalize_joint_equiv s s h₂ w
-        exact ⟨Collect.normalize (joint s s) w,⟨he.1 ▸ hn,(hRep w).1⟩,(class_eq he).symm⟩
+        exact ⟨normalize (joint s s) w,⟨he.1 ▸ hn,(hRep w).1⟩,(class_eq he).symm⟩
       exact (Set.ncard_le_ncard hs (hFin.image _)).trans ((Set.ncard_image_le hFin).trans (hR n))
     · have hF : FibreCondition I s := hOK.resolve_left h₂
       obtain ⟨c,b,E,hE,hw⟩ := transient_words_bounded I s hF
@@ -457,12 +455,14 @@ noncomputable def ofLetters (f : A → S) : PosWord A →ₙ* S where
     erw [back,back,back]
     exact map_mul _ x.val y.val
 
+theorem coe_ofLetters (f : A → S) (w : PosWord A) :
+    ((ofLetters f w : S) : WithOne S)=(FreeMonoid.lift fun a => (f a : WithOne S)) w.val :=
+  Option.some_get _
+
 theorem ofLetters_of (f : A → S) (a : A) :
     ofLetters f ⟨FreeMonoid.of a,FreeMonoid.of_ne_one a⟩=f a := by
   apply WithOne.coe_inj.mp
-  have back (q : Option S) (hq : q.isSome) : ((q.get hq : S) : WithOne S)=q := Option.some_get hq
-  change ((Option.get _ _ : S) : WithOne S)=_
-  erw [back]
+  rw [coe_ofLetters]
   exact FreeMonoid.lift_eval_of _ _
 
 /-- Corollary "All letter assignments": the one-hole condition holds
