@@ -320,6 +320,40 @@ def search(db, query, field=None, limit=10, *, match="all", source=None):
     return [json.loads(r[0]) for r in rows]
 
 
+def japanese_bigrams(text):
+    """Adjacent Japanese-script characters; no morphological analysis."""
+    runs = re.findall(r"[\u3041-\u30ff\u3400-\u4dbf\u4e00-\u9fff\u3005]+",
+                      unicodedata.normalize("NFKC", text))
+    return {run[i:i+2] for run in runs for i in range(len(run)-1)}
+
+
+def search_japanese(db, query, source, field=None, limit=10):
+    """Opt-in edition-scoped character-overlap retrieval."""
+    if not source:
+        raise ValueError("Japanese search requires an explicit source edition")
+    fields = ("heading", "statement", "assumptions", "conclusion", "concepts")
+    if field is not None and field not in fields:
+        raise ValueError("unknown search field")
+    needles = japanese_bigrams(query)
+    if not needles:
+        return []
+    matches = []
+    for raw, in db.execute("SELECT payload FROM locator WHERE source_key=?", (source,)):
+        row = json.loads(raw)
+        terms = set()
+        for name in (fields if field is None else (field,)):
+            value = row.get(name)
+            if isinstance(value, list):
+                value = " ".join(x for x in value if isinstance(x, str))
+            if isinstance(value, str):
+                terms.update(japanese_bigrams(value))
+        overlap = needles & terms
+        if len(overlap) >= min(2, len(needles)):
+            matches.append((len(overlap), len(terms), row["id"], row))
+    matches.sort(key=lambda item: (-item[0], item[1], item[2]))
+    return [row for _, _, _, row in matches[:max(1, min(50, limit))]]
+
+
 def locate(db, source, key):
     """Exact edition-scoped TeX label or printed identifier, with no ranking."""
     rows = db.execute(
@@ -377,6 +411,7 @@ def main():
     s.add_argument("--source")
     options = s.add_mutually_exclusive_group()
     options.add_argument("--any", action="store_true", help="match any query token")
+    options.add_argument("--ja", action="store_true", help="Japanese bigram lookup; requires --source")
     options.add_argument("--formula", action="store_true", help="lookup a curated formula spelling")
     l = sub.add_parser("locate", help="find an exact label or printed number in one source")
     l.add_argument("key")
@@ -402,7 +437,10 @@ def main():
     elif a.op == "curated":
         result = list(curated_index(db, Path(a.file)))
     elif a.op == "search":
-        matches = (search_formula(db, a.query, a.source, a.limit) if a.formula else
+        if a.ja and not a.source:
+            p.error("--ja requires --source")
+        matches = (search_japanese(db, a.query, a.source, a.field, a.limit) if a.ja else
+                   search_formula(db, a.query, a.source, a.limit) if a.formula else
                    search(db, a.query, a.field, a.limit,
                           match="any" if a.any else "all", source=a.source))
         result = [{k: v for k, v in item.items() if k not in
