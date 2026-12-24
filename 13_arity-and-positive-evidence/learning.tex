@@ -1,34 +1,35 @@
-\section{Characteristic samples and identification}\label{sec:learn}
+\section{Reconstruction from positive examples}\label{sec:learn}
 
-The learner sees positive examples and knows only \(s\), \(f\) and,
-where one is used, a bound on the rank. From the sample it builds a
-grammar whose nonterminals are the observed tuples. We first define this
-grammar and show that it never generates too much. Only then do we fix a
-target presentation, in order to choose a sample from which every
-derivation of the target can be copied. The learner does not know the
-presentation or this choice.
+Fix the typing \(s\) and the fan-out bound \(f\). For any promise with
+\(\holes\ge f\) the learner can use the same procedure. It stores the
+distinct examples and rebuilds its grammar when the current grammar
+rejects a new word or at the first repetition in the text
+(Section~\ref{sec:texts}). Table~\ref{tab:operators} gives the choices
+for rebuilding. Only the fixed-rank version needs a rank cap in advance.
 
-As in~\cite[\S4.2]{Y11}, the sample contains one sentence per rule,
-formed from a reaching context and short names for the children. With
-typing a child needs one name for each realized type. Any representative
-can serve as the name, and Theorem~\ref{th:completion} bounds its length.
-Table~\ref{tab:operators} lists the resulting operators.
+We first construct a grammar from the data alone. We then fix a
+presentation \(G\) to prove that a small sample suffices. Following
+\cite[\S4.2]{Y11}, we exhibit each rule in a reaching context, giving
+each child a name. Here a child needs a name for each realized type.
+Theorem~\ref{th:completion} bounds the length of these names. Neither
+\(G\) nor the choice of names is supplied to the learner.
 
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{@{}llll@{}}
 \toprule
-Operator & Targets & Words in the sample & Update time\\
+Presentations & Reconstruction on \(K\) & Sample size & Update time\\
 \midrule
-\(\B^{\le c}_{f,s}\) (\S\ref{sec:tuples}) & rank at most \(c\) & \(O(|G|)\) & polynomial\\
-\(\Rec{s}\) (\S\ref{sec:wordops}) & \(\holes=1\), CFGs of any rank & \(O(|G|)\) & polynomial\\
-\(\B_{f,s}\) on enlarged data (\S\ref{sec:reduced}) & \(\holes\ge2\), any rank & polynomially many & computable\\
+CFG, any rank & \(\Rec{s}(K)\) & \(O(|G|)\) & polynomial\\
+Rank at most \(c\) & \(\B^{\le c}_{f,s}(K)\) & \(O(|G|)\) & polynomial\\
+\(f\ge2\), any rank & \(\B_{f,s}(K^+)\) & polynomial & computable\\
 \bottomrule
 \end{tabular}
-\caption{Operators on the polynomial side of Theorem~\ref{th:main}. In
-each row the sample cost is polynomial in \(|G|\) and \(\taurule\) (for
-CFGs, \(\tauruleG\)). Update times are those of the sequential learner of
-Lemma~\ref{lem:texts}, measured in the cost of the prefix read so far.}\label{tab:operators}
+\caption{Reconstruction on the polynomial side of Theorem~\ref{th:main}.
+Sample size counts words. Total cost is polynomial in \(|G|\) and rule
+thickness in every row. Update time is measured in the cost of the
+prefix read. Only the last row enlarges the data
+(Section~\ref{sec:reduced}).}\label{tab:operators}
 \end{table}
 
 \subsection{From examples to a grammar}\label{sec:tuples}
@@ -60,10 +61,24 @@ observed in \(\hole\mathrm b\#\hole\mathrm d\) if
 \(\mathrm{ab\#cd}\in K\). Each child consumes a letter of \(\uu z\), so
 the grammar is finite, also without a cap.
 
-For one hole we also use the operator \(\Rec{s}\)
+At fan-out one we use the operator \(\Rec{s}\)
 of~\cite[Section~4.1]{KuriyamaTCS1}. It has \(f=1\) and restricts (D) to
 single letters \(\NT{a}\to a\) and splits \(\NT{yz}\to\NT{y}\NT{z}\).
 These are rules (L) and (B) there, and our (L) is rule (U).
+
+\paragraph{Binary splits suffice at fan-out one.}
+For every finite \(K\) and \(c\ge2\), even without a promise on the data,
+\[
+ L(\Rec{s}(K))=L(\B^{\le c}_{1,s}(K))=L(\B_{1,s}(K)).
+\]
+The rule sets are nested. Conversely, read the right side of any
+uncapped (D) rule in output order as a list of letters and child
+names. Split its observed head word at the boundaries of these pieces.
+Every intermediate factor is observed in the same example. Emit the
+literal letters and leave the child names for their subderivations.
+A single child with no letters needs no step. This simulates the rule
+by binary splits and lexical rules. Starts, links and the empty-word
+convention agree.
 
 \begin{lemma}[Soundness]\label{lem:sound}
 Let \(f\le\holes\) and \(L'\in\Promise{\holes}{s}\).
@@ -111,7 +126,7 @@ leave the remaining letters literal. All checks and rule encodings
 take polynomial space and time per candidate.
 
 For membership intersect with the path spelling the positive
-query of length \(l\), using Section~\ref{sec:completion}.
+query of length \(l\), using Section~\ref{sec:growth}.
 There are at most \((l+1)^{2f(c+1)}\) endpoint assignments per
 rule, including its head. Each is checked by scanning the rule,
 since the path is deterministic. Test productivity from the
@@ -145,8 +160,8 @@ annotated rule \(X\to\rho(Y_1,\ldots,Y_k)\), namely
 \end{equation}
 and add \(\eps\) if \(\eps\in L\). These words form a characteristic
 sample of \(L\) for \(\B_{f,s}\), for \(\B^{\le c}_{f,s}\) if \(r_G\le c\),
-and for \(\Rec{s}\) if \(f=1\) and every rule of \(G\) has the form
-\(A\to a\), \(A\to B\) or \(A\to BC\). If \(|x_X|\le u\) for all \(X\) and
+and, by the equality in Section~\ref{sec:tuples}, for \(\Rec{s}\) whenever
+\(f=1\). If \(|x_X|\le u\) for all \(X\) and
 \(\ctxlen{E_A}\le\taurule\) for all \(A\), each word has length at most
 \(2\taurule+\max(1,r_G)u\).
 \end{proposition}
@@ -157,13 +172,13 @@ is equivalent to the yield \(\rho[\uu u_1,\ldots,\uu u_k]\) of \(A\) of
 type \(\uu m\), and hence to \(x_X\). So all words in \eqref{eq:samples}
 belong to \(L\).
 
-Let a finite \(K\subseteq L\) contain the sample. By
+It suffices to consider the two tuple operators, since the binary
+case follows by language equality. Let a finite \(K\subseteq L\) contain the sample. By
 Lemma~\ref{lem:sound}(b) it remains to show \(L\subseteq L(\widehat G_K)\).
 For an annotated rule, \(x_X\) and \(\uu z\) have equal type and share the
 observed context \(E_A\). If they differ, (L) gives
 \(\NT{x_X}\to\NT{\uu z}\), and in all cases (D) gives
-\(\NT{\uu z}\to\rho(\NT{x_{Y_1}},\ldots,\NT{x_{Y_k}})\). For a rule
-\(A\to B\) the link alone suffices. Thus renaming each \(X\) to
+\(\NT{\uu z}\to\rho(\NT{x_{Y_1}},\ldots,\NT{x_{Y_k}})\). Thus renaming each \(X\) to
 \(\NT{x_X}\) turns every derivation tree of \(G\) into a derivation of the
 same word from a name of \(S_0\). This name belongs to \(K\), since
 \(E_{S_0}=\hole\), and (S) starts from it. Two different \(X\) may have
@@ -235,7 +250,7 @@ rules, we obtain the characteristic sample
  \mathcal F_n=\{u_n\}\cup
  \{\lceil^{n-i}\lfloor u_{i-1}u_{i-1}\rfloor\rceil^{n-i}:1\le i\le n\}
 \]
-for \(\B^{\le2}_{1,s_{\mathrm B}}\). Its words have lengths \(2n+1\) and
+for both \(\B^{\le2}_{1,s_{\mathrm B}}\) and \(\Rec{s_{\mathrm B}}\). Its words have lengths \(2n+1\) and
 \(2n+2i\), so its cost is \(3n^2+4n+2\). For \(n=2\), for instance,
 \(\mathcal F_2\) consists of \(\lceil\lceil\mathrm a\rceil\rceil\),
 \(\lceil\lfloor\mathrm{aa}\rfloor\rceil\) and
@@ -248,11 +263,13 @@ target under \(s_{\mathrm B}\). Indeed \(x=w_{n-1}^*\) and \(y=u_{n-1}\)
 then have the same type. In the smaller language both fill
 \(\lfloor\hole y\rfloor\), but only \(y\) fills \(\lfloor\hole x\rfloor\).
 
-\subsection{One hole without a rank bound}\label{sec:wordops}
+\subsection{Context-free grammars of arbitrary rank}\label{sec:wordops}
 
-For \(\holes=1\) we remove the rank bound by a binary normal form. The
-normal form is used only to estimate the cost of a sample. The learner
-runs \(\Rec{s}\) on the data and does not receive a grammar.
+At fan-out one, binary splits already simulate arbitrary rules.
+Why binarize \(G\) as well? A rule with \(k\) children can have
+\(|\M|^k\) annotations in \eqref{eq:samples}. Binarization bounds this
+number by \(|\M|^2\) per new rule. It is used only to choose the sample.
+The learner still applies \(\Rec{s}\) to the original data.
 
 For an arbitrary CFG use the size \(|G|\) of
 Section~\ref{sec:model}, allowing empty right sides. Let \(\tauruleG\) be the largest, over rules, of the least length of
@@ -291,34 +308,39 @@ before omission still occurs in a positive sentence by using
 that output. Binary rules have at most four variants, so size stays linear.
 \end{proof}
 
-\begin{proposition}[The binary operator]\label{prop:binary}
-Assume \(\Fcomm{s}\). Every \(L\in\Promise{1}{s}\) generated, up to the
-empty word, by a CFG \(G\) has a characteristic sample for \(\Rec{s}\) of
-\(O_s(|G|)\) words and cost polynomial in \(|G|\) and \(\tauruleG\). No
-rank bound is needed. If \(G\) is a presentation, \(\tauruleG=\taurule\).
+\begin{proposition}[One word operator for all hole bounds]\label{prop:binary}
+Let \(L\in\Promise{\holes}{s}\) be generated, up to the empty word, by
+a CFG \(G\) of arbitrary rank. If \(\holes\ge2\) or \(\Fcomm{s}\), then
+\(\Rec{s}\) admits a characteristic sample for \(L\) of \(O_s(|G|)\) words
+and cost polynomial in \(|G|\) and \(\tauruleG\). If \(G\) is a presentation,
+\(\tauruleG=\taurule\).
 \end{proposition}
 \begin{proof}
-The binary form of Lemma~\ref{lem:binary} is a presentation with
-\(O(|G|)\) nonterminals and rules, whose nonterminal thickness is at most
-\(\tauruleG\). Its rule thickness is \(O(|G|\tauruleG)\) by
-Lemma~\ref{lem:geometry}(b). Apply Proposition~\ref{prop:witness} to it
-with the names of Corollary~\ref{cor:internal}. There are \(O_s(|G|)\)
-realized types and annotated rules.
+The binary form of Lemma~\ref{lem:binary} presents the same positive
+language with \(O(|G|)\) nonterminals and rules. Its nonterminal
+thickness is at most \(\tauruleG\), so its rule thickness is
+\(O(|G|\tauruleG)\) by Lemma~\ref{lem:geometry}(b). Apply
+Corollary~\ref{cor:internal} to this presentation with \(f=1\),
+retaining the original hole bound \(\holes\). The promise concerns
+\(L\) and survives the change of grammar. This is the only step
+that needs the extra holes when \(\Fcomm{s}\) fails. There are
+\(O_s(|G|)\) realized pairs and annotated rules, so
+Proposition~\ref{prop:witness} gives the stated sample for \(\Rec{s}\).
 \end{proof}
-If \(\Fcomm{s}\) fails, shortest yields of each realized type still serve
-as names. Chosen with fewest nodes, they have trees of height
-\(O_s(|G|)\) by contraction at repeated pairs \((A,m)\), so the cost is
-at most \(2^{O_s(|G|)}\mathrm{poly}(|G|,\tauruleG)\).
+If \(\holes=1\) and \(\Fcomm{s}\) fails, shortest yields of each realized
+type still serve as names. Chosen with fewest nodes, they have trees of
+height \(O_s(|G|)\) by contraction at repeated pairs \((A,m)\), so the cost
+is at most \(2^{O_s(|G|)}\mathrm{poly}(|G|,\tauruleG)\).
 The exponential scale is attained in Section~\ref{sec:lower}. The running
 time of \(\Rec{s}\) remains polynomial in the cost of the data.
 
-\subsection{Several holes without a rank bound}\label{sec:reduced}
+\subsection{Unrestricted rank at higher fan-out}\label{sec:reduced}
 
 At rank \(k\) a single rule may have as many as \(|\M|^{fk}\)
 annotations, so the sample of Proposition~\ref{prop:witness} can have
 exponentially many words. We send only their images under the map
 \(\nf_s\) of Theorem~\ref{th:test} below. This map preserves length and
-membership in every target. Its image \(\Bnd{s}\) contains only
+membership in every target. The range lies in \(\Bnd{s}\), which contains only
 polynomially many words of length at most \(n\), namely at most
 \(\operatorname{cnt}_s(n)\). The learner recovers the original sample by
 enumerating preimages.
@@ -450,17 +472,17 @@ For \(\B^{\le c}_{f,s}\) at a fixed cap and for \(\Rec{s}\), the grammar
 size, membership time and recomputation time are polynomial in the cost
 of the prefix by Proposition~\ref{prop:time}. For an empty target the empty sample suffices
 and no text is required. The cap in a fixed-rank time bound is chosen
-before learning. At unrestricted rank use the binary learner for
-\(\holes=1\) and \(\B_{f,s}\) on enlarged data for \(\holes\ge2\).
+before learning.
 
 \subsection{Proof of the upper bounds}\label{sec:proof-main}
 
 \begin{proof}[Proof of Theorem~\ref{th:main}, sufficiency]
 Assume \(\holes\ge2\) or \(\Fcomm{s}\). Then (a) is
-Corollary~\ref{cor:internal}. For (b), use \(\Rec{s}\) on the binary
-normalization when \(\holes=1\) (Proposition~\ref{prop:binary}) and \(\B_{f,s}\) on
-enlarged data when \(\holes\ge2\) (Proposition~\ref{prop:reduced}). Both are
-computable and need no rank bound. Lemma~\ref{lem:texts} turns these
+Corollary~\ref{cor:internal}. For (b), choose the operator by fan-out. At \(f=1\) use \(\Rec{s}\)
+for every \(\holes\) (Proposition~\ref{prop:binary}). At \(f\ge2\) we have
+\(\holes\ge f\ge2\), so use \(\B_{f,s}\) on enlarged data
+(Proposition~\ref{prop:reduced}). Neither choice needs a rank cap.
+Lemma~\ref{lem:texts} turns these
 samples into the locking sequences of (c) and the forcing sets of (d).
 At fixed rank, Propositions~\ref{prop:ordinary} and~\ref{prop:time} give
 \(O(|G|)\) examples and polynomial update time.

@@ -1,307 +1,88 @@
-\section{Substitution classes of words}\label{sec:growth}
+\section{What shortest completions have in common}\label{sec:growth}
+
+The sample construction separates two questions. How long is each
+example? How many examples are needed? A bound on the length of
+a shortest completion answers the first question by
+Corollary~\ref{cor:internal}. For the second, a rank cap or a binary
+CFG bounds the number of annotations per rule. At higher fan-out
+and unrestricted rank we also need the reduction of
+Theorem~\ref{th:test} to count the images of the examples.
+
+\subsection{Minimality and height}
+Fix a feasible pattern of size \(m\ge1\) and a shortest completion
+\(\chi\) in \(L\), with its slot boundaries. The empty pattern needs
+only \(\eps\). Both lemmas below apply to any shortest completion.
+In particular, we may change the fillings before choosing a parse
+if we preserve acceptance, their types and total length.
+
+The next lemma allows us to compare pieces of \(\chi\) in a different
+accepted sentence. Only the original occurrences have to respect
+the slot boundaries.
+
+\begin{lemma}[What a context determines]\label{lem:weight}
+Let \(\uu u,\uu v\) be tuples of arity at most \(\holes\) and equal
+type that occur in \(\chi\) as fillings of contexts, with each
+component inside one slot. The two occurrences may be cut differently.
+If \(\uu u,\uu v\) share an accepting context, possibly one that does
+not fit the pattern, then \(|\uu u|=|\uu v|\).
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def:sub}(c) the tuples are \(\disteq{L}{s}\)-equivalent.
+If, say, \(\uu u\) had greater total length, replacing it by \(\uu v\) at its
+occurrence in \(\chi\) would keep the word in \(L\) and the type of
+every slot, giving a shorter completion.
+\end{proof}
+
+\paragraph{A common height bound.}
+For \(\holes=1\) use the binary presentation of
+Lemma~\ref{lem:binary}. It has linear size and ordinary shortest
+yields of length at most the original \(\taurule\).
+Write \(\Nnt\) for the number
+of nonterminals in the presentation now used.
+
+The pattern is recognized by a nondeterministic automaton on
+\(n_{\mathrm{st}}=O(m+1)\) states by concatenating letters and fixed
+automata for the languages \(s^{-1}(x)\), \(x\in\M\).
+Remove epsilon transitions without adding states.
+
+We use the following construction also for membership
+tests. It adapts the construction of~\cite[Theorem~3.9(3), pp.~203--204]{Seki} to
+nondeterministic automata without epsilon transitions. Annotate each component by its entry and exit states. In
+each rule follow a path between the states on each output, choosing
+transitions on written letters and jumping between the annotated
+states of each child component. Require acceptance at the root.
+These finite local choices describe exactly parses with accepting
+runs: restrict a run to the component intervals, or splice the
+child paths into the jumps from the leaves up.
+
+Choose a parse of \(\chi\) with fewest nodes and annotate it by
+an accepting run.
+\begin{lemma}[Bounded height]\label{lem:height}
+Each path has at most \(\Hht=\Nnt{n_{\mathrm{st}}}^{2f}\) nodes.
+\end{lemma}
+\begin{proof}
+At a repeated annotated nonterminal replace the upper subtree
+by the lower one. The new word still fits the pattern.
+Its length cannot increase. Strict decrease contradicts shortest
+length. In case of equality, the intervening path writes no letters
+and has no siblings, since all components are positive. Its composite
+template packs \(d\) variables in order into \(d\) nonempty outputs
+without letters. This is the identity. We would therefore obtain
+the same \(\chi\) with fewer nodes, also impossible.
+\end{proof}
+
+\subsection{From height to length}
+A binary tree of height \(\Hht\) can still have exponentially many
+leaves. Both proofs locate long powers inside slots and use
+Lemma~\ref{lem:weight} to rule out unequal lengths in a shared context.
+They differ in how they find and compare these powers.
 
 A language is \emph{bounded} if it is contained in
-\(u_1^*\cdots u_b^*\) for fixed positive words \(u_i\). Such a
-language contains at most \((n+1)^b\) words of length at most \(n\).
-To prove the equivalence of (i) and (ii) in
-Theorem~\ref{th:completion}, we use boundedness in two different
-ways. With one hole the words counted must themselves lie in a
-bounded language. With two holes it suffices to find a bounded
-language meeting every class.
-
-\subsection{One hole: transient types}\label{sec:onehole}
-
-Every singleton satisfies \(\Sub_1(s)\) for every \(s\), by cancellation.
-Testing the empty exterior therefore distinguishes any two distinct
-words. So at one hole the count in Theorem~\ref{th:completion}(ii) is
-the number of words of transient type, and the question is when
-these lie in a bounded language. We first collect the facts about
-idempotents that we use.
-
-Represent the semigroup \(\M\) faithfully on a finite set \(\mathcal Q\) by transformations
-acting on the right. One choice is right multiplication on \(\M^\sharp\).
-\begin{lemma}[Minimal ideal]\label{lem:minimal}
-The elements of \(\minideal\) are exactly those of minimum image size.
-\end{lemma}
-\begin{proof}
-Transformations of minimum image size form an ideal. Every element
-of \(\minideal\) thus has minimum image size. Conversely, let
-\(x\) have minimum image size and choose \(k\in\minideal\).
-The image of \(xkx\) lies in that of \(x\) and has the same
-cardinality. Thus \(kx\) permutes the image of \(x\),
-so \(x(kx)^j=x\) for some \(j>0\), whence \(x\in \minideal\).
-\end{proof}
-For every \(x\in\M\) the power \(x^{|\M|!}\) is idempotent, since the
-powers of \(x\) enter a cycle by the size of the semigroup and its
-period divides the factorial. Factorial exponents are used in this
-way throughout.
-
-The next two lemmas collect the facts about idempotents used later.
-The first is standard~\cite{Pin2025}. We include its short proof in
-the language of image sizes, which is the only order on types used
-in Section~\ref{sec:period}.
-\begin{lemma}[Idempotents]\label{lem:idem}
-Let \(\M\) be a finite semigroup.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item Every idempotent \(e\) has an idempotent \(e'\le e\) in \(\minideal\).
-\item The minimal idempotents for \(\le\) are exactly those in \(\minideal\).
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-(a) For \(x\in \minideal\) some power \(e'\) of \(exe\in \minideal\) is idempotent,
-and \(e'e=ee'=e'\).
-(b) Let \(e'\le e\) and \(e\in \minideal\). Then \(e'=e'e\in \minideal\), and \(e'=e'e\)
-has image inside that of \(e\). Both images have minimum size by
-Lemma~\ref{lem:minimal}, so they coincide. As \(e'\) fixes its image
-pointwise, \(ee'=e\), so \(e=e'\). Conversely a minimal \(e\) equals the
-\(e'\) given by (a).
-\end{proof}
-
-\begin{lemma}[Words of transient type]\label{lem:transientwords}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item If \(\Fcomm{s}\) holds, all words of transient type lie in a fixed
-bounded regular language.
-\item If \(\Fcomm{s}\) fails at \(x,y\) of type \(e\), then \(xy,yx\) are
-distinct blocks of equal length and transient type \(e\). For every
-\(j\ge1\) they generate \(2^j\) different words of type \(e\) in \(j\) steps.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-(a) Let \(w=a_1\cdots a_n\) with \(s(w)\notin\minideal\), and let
-\(p_i\) be the type of its prefix of length \(i\ge1\). Since
-\(\minideal\) is an ideal, no \(p_i\) belongs to it. Suppose
-\(p_i=p_j\) with \(1\le i<j\), and put \(v=a_{i+1}\cdots a_j\) and
-\(e=s(v)^{|\M|!}\). Then \(e\) is idempotent and \(p_ie=p_i\), so
-\(e\notin\minideal\). By \(\Fcomm{s}\) all words of type \(e\) are powers
-of one primitive word \(z_e\)~\cite{BPR}. This applies to
-\(v^{|\M|!}\), so \(v\) is a power of \(z_e\) too.
-Starting at \(i=1\), go to the last position with the same prefix type,
-read one further letter if there is one, and repeat. No prefix type
-occurs again after its last position. Hence \(w\) is a product of at
-most \(|\M|+1\) letters and at most \(|\M|\) powers of the words
-\(z_e\). There are finitely many choices of the letters and of the
-primitive words in order. Concatenating the corresponding products, with
-each letter replaced by its star, gives one bounded expression that
-covers them all.
-(b) Distinct sequences of equal-length blocks spell distinct words, and
-\(e\) is idempotent.
-\end{proof}
-
-\begin{corollary}[All letter assignments]\label{cor:letters}
-A finite semigroup \(\M\) is a \emph{local group} if each local monoid
-\(e\M e\) at an idempotent \(e\) is a group. At \(\holes=1\), every onto
-typing \(s:\Sigma^+\twoheadrightarrow\M\) over every alphabet satisfies
-the assertions of Theorem~\ref{th:main} if and only if \(\M\) is a local
-group. At \(\holes\ge2\) every finite semigroup qualifies.
-\end{corollary}
-\begin{proof}
-By Theorem~\ref{th:main} the case \(\holes\ge2\) needs no condition, and
-at \(\holes=1\) the assertions hold exactly under \(\Fcomm{s}\). The
-idempotents of \(e\M e\) are exactly the idempotents \(e'\le e\), and a
-finite monoid whose only idempotent is its identity is a group, since
-some positive power of each element is idempotent. Hence \(\M\) is a
-local group if and only if every idempotent is minimal for \(\le\), that
-is, by Lemma~\ref{lem:idem}(b), if and only if no idempotent is
-transient. Then \(\Fcomm{s}\) holds for every \(s\). Otherwise map one
-letter to each element of \(\M\) and a second letter to a transient
-idempotent. The two letters lie in its fibre and do not commute, so
-\(\Fcomm{s}\) fails.
-\end{proof}
-The typings for which~\cite{KuriyamaTCS1} proved polynomial bounds
-in ordinary thickness are homomorphic images of subsemigroups of
-products of a finite locally trivial
-semigroup~\cite[Definition~3.3, p.~37]{Pin86} and a finite group, that
-is, the members of the join \(\mathbf{LI}\vee\mathbf{Grp}\) of these two
-pseudovarieties, as in~\cite{KuriyamaTCS1}, studied by
-Costa~\cite{Costa02a,Costa02b}. Such semigroups are local groups: a
-local monoid of a product, a subsemigroup or a homomorphic image is a
-product, a submonoid or an image of local monoids, and a finite
-submonoid of a finite group is a group.
-
-\subsection{Two holes: uniform reduction to a bounded language}\label{sec:test}
-For words \(x,y\) write \(x\allsim{s} y\) if they have the same type and
-\[
- uxv\in L\quad\Longleftrightarrow\quad uyv\in L
- \qquad(u,v\in\Sigma^*,\ L\in\Sub_2(s)).
-\]
-Keep \(\eps\) in a class by itself. This is an intersection of
-congruences. It quantifies over \emph{all} languages satisfying the
-two-hole condition, without imposing the one-hole condition.
-
-\begin{theorem}[Uniform reduction]\label{th:test}
-There are a bounded regular language \(\Bnd{s}\) and a polynomial-time
-map \(\nf_s:\Sigma^*\to \Bnd{s}\) such that \(w\allsim{s}\nf_s(w)\).
-The map preserves length and every letter count. In particular
-\(\Sigma^*/{\allsim{s}}\) has polynomial growth in the word generators.
-\end{theorem}
-
-The proof has two steps. A pigeonhole finds, in every long enough
-block, two equal letters seen from equal types. The two cuts of
-Section~\ref{sec:intro} then let a whole period of the block move
-from one occurrence of the block to an earlier one. Collecting all
-periods at the first occurrence of each block leaves a word of a
-bounded language.
-
-\begin{proof}
-Put \(\cblock{s}=3+|\Sigma||\M|^2\). In any word \(z\) of length \(\cblock{s}\),
-colour each internal letter by the letter itself and the types
-strictly before and after it. Two have the same colour. For
-each \(z\) fix the first such pair in order of positions, giving
-\[
- z=p a y a q=p u a q=p a v q,\quad u=ay,\quad v=ya,
- \qquad s(p)=s(pu),\quad s(q)=s(vq).
-\]
-Here \(p,q\) are positive, \(y\) may be empty and \(a\) is a
-letter. In particular \(ua=av\). Write \(z_i=p u^i a q\), so \(z=z_1\).
-
-\paragraph{The same cut works at every exponent.}
-Suppose some word of \(L\in\Sub_2(s)\) contains \(z_j\), \(j\ge1\).
-With \(x=u^{j-1}a\) we have \(z_j=p\,x\,vq=pu\,x\,q\). Thus \((p,vq)\) and \((pu,q)\) have
-equal types and share an
-accepting context with positive gap \(x\). In any surrounding
-context and for any \(r\ne\eps\),
-\[
- p\,r\,vq\quad\longleftrightarrow\quad pu\,r\,q
- \tag{M}\label{move}
-\]
-preserves membership. In particular, for \(i\ge1\) and arbitrary
-\(w'\), including \(\eps\), \(z_i w' z_1\ \allsim{s}\ z_{i+1} {w'} z_0\). Indeed take
-\(r=u^i a q w' p a\). If the left side occurs in an
-accepted word, \(z_i\) licenses \eqref{move}. If the right side
-does, \(z_{i+1}\) licenses the reverse move. This proves both
-directions for every \(L\). The two type equalities preserve the
-whole type, and \(u,v\) have the same letter counts.
-
-\paragraph{Collecting loops at the first occurrence.}
-Maintain a list of blocks followed by an unprocessed suffix.
-Initially the list is empty. While the suffix has at least \(\cblock{s}\)
-letters, read its first \(\cblock{s}\) letters as \(z=z_1\).
-\begin{itemize}
-\item If \(z\) has no entry, remove this block from the suffix
-and append it to the list with key \(z\) and exponent one.
-\item Otherwise the entry with key \(z\) currently reads \(z_i\).
-Increase its exponent by one and replace the initial \(z_1\)
-of the suffix by \(z_0\). The intervening list entries form
-\(w'\) in the displayed equivalence.
-\end{itemize}
-Always read the new suffix from its beginning. In particular
-\(z_0\) can participate in the next block. Each step shortens
-the suffix by at least one letter and preserves the whole word
-up to \(\allsim{s}\) and letter counts. Even copying the whole word
-at each step takes polynomial time. Output the list in order
-followed by the remaining suffix. This defines \(\nf_s\).
-
-Take \(\Bnd{s}\) to consist of all lists of distinct keys, in any
-order, with any positive exponents and any suffix shorter than \(\cblock{s}\).
-This is a finite union of regular expressions. Each key contributes
-three factors \(p,u^i,aq\) with a single free exponent. Thus with
-\(\beta_s\) the number of ordered key lists with a suffix (including
-the empty choices), we have
-\[
- k_s=|\Sigma|^{\cblock{s}},\qquad {b_s}=3k_s+1,\qquad
- |\Bnd{s}\cap\Sigma^{\le n}|\le \operatorname{cnt}_s(n)=\beta_s(n+1)^{k_s}.
-\]
-Indeed each exponent is at most \(n\). This also gives an enumeration.
-Every expression fits a product of at most \(b_s\) stars of words of
-length at most \(\cblock{s}\), by allowing the literal factors to repeat.
-Concatenating the products witnesses boundedness.
-\end{proof}
-
-\begin{example}[Two occurrences suffice]
-For the trivial typing take \(z=\mathrm{pabaq}\) with the two
-internal occurrences of \(\mathrm a\). Then \(u=\mathrm{ab}\).
-In every surrounding context we may change
-\[
- \mathrm{pabaq}\,w'\,\mathrm{pabaq}
- \quad\longleftrightarrow\quad
- \mathrm{pababaq}\,w'\,\mathrm{paq}.
-\]
-On the left the gap witnessing \eqref{move} is \(\mathrm a\),
-on the right it is \(\mathrm{aba}\). The two cuts work at this
-length even when the uniform choice of \(\cblock{s}\) is larger.
-\end{example}
-
-\paragraph{The universal count.}
-For \(\holes\ge2\) we have \(\Promise{\holes}{s}\subseteq\Sub_2(s)\), and
-\(\nf_s\) preserves length. Hence \(x\sim\nf_s(x)\) for every positive
-\(x\) by Theorem~\ref{th:test}, and every class meets \(\Bnd{s}\) in a
-word of the same length. For \(\holes=1\) every word is alone in its class. If \(\Fcomm{s}\) holds, the count is polynomial by
-Lemma~\ref{lem:transientwords}(a). If it fails at \(x,y\), then
-\(D_{1,s}(n)\ge2^{\lfloor n/|xy|\rfloor}\) for \(n\ge|xy|\) by
-Lemma~\ref{lem:transientwords}(b).
-This proves (i) \(\Leftrightarrow\) (ii) of Theorem~\ref{th:completion}.
-The map \(\nf_s\) need not send equivalent inputs to the same word.
-For the count it suffices that every class meet the bounded language.
-
-\begin{corollary}[Boolean tests under a two-hole promise]\label{th:boolean}
-Let \(L_1,\ldots,L_k\) (\(k\ge1\)) be languages over a common alphabet with
-\(L_i\in\Sub_2(s_i)\). For each \(i\) suppose we are given the finite
-typing \(s_i\), a good MCFG \(G_i\) with \(L(G_i)=L_i\setminus\{\eps\}\), and
-whether \(\eps\in L_i\). Then emptiness of any Boolean combination of the
-\(L_i\) is decidable. In particular inclusion and equivalence are
-decidable on this promise.
-\end{corollary}
-\begin{proof}
-Take \(s=\prod_i s_i\) on its image. Each \(L_i\) belongs to \(\Sub_2(s)\),
-so \(\nf_s\) preserves the whole membership vector, and it suffices to
-test the combination on \(\Bnd{s}\). For the empty word use the given
-information. For positive words cover
-\(\Bnd{s}\) by the finitely many products \(u_1^*\cdots u_{b_s}^*\) of the proof.
-For each product and each \(i\), the set of exponent vectors
-\((n_1,\ldots,n_{b_s})\) with \(u_1^{n_1}\cdots u_{b_s}^{n_{b_s}}\in L_i\) is
-effectively semilinear. To see this, give each position
-of each block \(u_j\) a separate letter and denote the resulting
-block by \(\widetilde u_j\). Replace each input letter by any of its
-marked copies and intersect with
-\(\widetilde u_1^*\cdots\widetilde u_{b_s}^*\), as in the exponent
-coding of~\cite[Lemma~2.6]{GS64}. Both operations preserve multiple
-context-freeness~\cite[Theorem~3.9(1),(3)]{Seki}. Projecting the
-Parikh image onto the first marked letter of each block gives
-exactly the desired vectors. An MCFG has an effectively constructible
-CFG with the same Parikh image~\cite[Section~4.2]{VWJ}, which is
-effectively semilinear~\cite{Parikh66,Parikh}. The same exponent vector spells the same word
-for every grammar, so nonunique factorizations do no harm. Semilinear
-sets are the sets definable in Presburger
-arithmetic~\cite[Theorems~1.2 and 1.3]{GS}, so Boolean combinations and
-emptiness are effective, also after excluding the zero vector.
-\end{proof}
-
-The next example keeps one typing fixed and changes the number of holes.
-Its typing records the set of letters and violates \(\Fcomm{s}\), so at
-one hole some targets require exponential evidence, already among
-context-free languages. With two holes polynomial evidence suffices. The
-promise of two holes is strong (Section~\ref{sec:intro}), but with
-fan-out two it still admits languages that are not context-free.
-\begin{example}[Crossing components]\label{ex:cross}
-On \(\Sigma_{\mathrm{set}}=\{\mathrm a,\mathrm b,\#,\mathrm c,\mathrm d\}\), let
-\(s_{\mathrm{set}}:\Sigma_{\mathrm{set}}^+\twoheadrightarrow 2^{\Sigma_{\mathrm{set}}}\setminus\{\varnothing\}\)
-send \(w\) to the set of its letters, with union as multiplication. The idempotent \(\{\mathrm a,\mathrm b\}\) is transient
-in this semigroup, and its fibre contains the noncommuting
-words \(\mathrm{ab}\) and \(\mathrm{ba}\). Consider \(L=\{\mathrm a^n\mathrm
-b^m\,\#\,\mathrm c^n\mathrm d^m:n,m\ge1\}\). A good fan-out-two grammar takes \(A_1\) to
-\((\mathrm a,\mathrm c)\) or \((\mathrm a x_{1,1},\mathrm c x_{1,2})\)
-on a recursive \(A_1\) child. Similarly \(A_2\) pairs
-\(\mathrm b\) with \(\mathrm d\). The start uses the two children
-\(A_1,A_2\) with crossing template \(x_{1,1} x_{2,1}\,\#\,x_{1,2} x_{2,2}\).
-This language is not context-free: erasing \(\#\) maps it onto
-\(\{\mathrm a^n\mathrm b^m\mathrm c^n\mathrm d^m:n,m\ge1\}\), which is not
-context-free~\cite[Section~7.2]{HMU07}, and context-free languages are
-closed under morphisms.
-
-In fact \(L\in\mathcal S_{\holes}(s_{\mathrm{set}})\) for every \(\holes\).
-Let \(\uu x,\uu y\) be \(d\)-tuples with
-\(s_{\mathrm{set}}(\uu x)=s_{\mathrm{set}}(\uu y)\) and a common accepting
-context \(E\), and let \(E'\) be any \(d\)-context. Every component of
-\(\uu x\) and of \(\uu y\) is a factor of a word of \(L\), so it is sorted
-in the order \(\mathrm a<\mathrm b<\#<\mathrm c<\mathrm d\) and contains
-\(\#\) at most once. Corresponding components contain the same letters.
-Hence \(E'[\uu y]\) is a word of \(\mathrm a^+\mathrm b^+\#\,\mathrm c^+\mathrm d^+\)
-exactly when \(E'[\uu x]\) is: sortedness at each boundary, the presence
-of each letter and the number of \(\#\) depend only on these letter sets.
-Moreover \(E[\uu x],E[\uu y]\in L\) give, after subtracting the letters
-of \(E\), the same totals of \(|\cdot|_{\mathrm a}-|\cdot|_{\mathrm c}\) and
-of \(|\cdot|_{\mathrm b}-|\cdot|_{\mathrm d}\) over the components of
-\(\uu x\) and of \(\uu y\). So the two balances of \(E'[\uu x]\) and
-\(E'[\uu y]\) agree, and \(E'[\uu x]\in L\) if and only if
-\(E'[\uu y]\in L\).
-\end{example}
+\(u_1^*\cdots u_b^*\) for fixed positive words \(u_i\). It contains
+at most \((n+1)^b\) words of length at most \(n\).
+With two holes, each slot can be moved into a fixed bounded language
+without changing its length. We then compare the amounts saved by
+shortening a subtree. With one hole, even distinct words of the same
+type and length can be separated by singleton languages. We instead
+use \(\Fcomm{s}\) to find powers directly in the shortest completion
+and bound their exponents by local periods.
