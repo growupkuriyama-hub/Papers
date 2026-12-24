@@ -2,7 +2,7 @@
 |---|---|---|---|---|
 | 1 最下節点 | 採用を勧める | 6.8 の等長性と比較不能性の別証明、三仮定 | 局所上界に高さ $h$ が一因子増える | 高 |
 | 2 異なる変更語 | 不採用 | 同型だけで 6.9 Step 4 は通らない | 同じ分布まで仮定すれば可 | 高 |
-| 3 共通化 | 未解決 | 未確認 | 未確認 | — |
+| 3 共通化 | 採用を勧める | 冪の導出を三回から一回、走査を二回から一回。英語本文 128 語減 | 共通補題一つ増、次数不変 | 高 |
 | 4 次数との交換 | 未解決 | 未確認 | 未確認 | — |
 | 5 別証明 | 未解決 | 未確認 | 未確認 | — |
 
@@ -99,3 +99,45 @@ $$
 $$
 
 を満たす。しかし $b_1b_1$ は出現せず $\mathrm a b_1$ は出現するので $b_1b_1\not\equiv\mathrm a b_1$。実際 $i=j$ として $b_1b_1b_2b_2b_3$ は出現せず、$\mathrm a^4 b_3$ は出現する。402行も偽である。これは置換規則の反例であり、異なる変更語を許す別の個数上界への反例ではない。後者の一般的な最良上界は未確認。
+
+## 問3　接頭辞への復帰をまとめる
+
+同じ記録をもつ二切断点間を「復帰区間」と呼ぶ。空接頭辞の型は新単位元とする。共通化の鍵は、過渡的な $e$ に対し $s(v)e=e$ なら **$v$ 自体** も $z_e$ の冪になること。$v u^d$ と $u^d$ の原始根を別々に求める必要がない。6.7 の $v$ に当たるのが元の $w$ である。6.3(a) と 6.11 には同じ切断点の走査も一度だけ証明する。6.11 ではさらに、変更済み集合が元の型を含まないことを先に使い、旧478–482行の逐次更新式と492–493行の接尾辞を付けた二積の比較を除ける。以下の英語は語数の測定対象であり本文には未反映。記号は上記の略記を使い、原始根の事実は classification.tex 526–531 行による。
+
+### 共通補題（英文比較用の全文）
+
+#### Return intervals
+
+Assume $F_s$. Label cuts between positive blocks, including both ends, by records containing the prefix type. For equal records at $i<j$, let $u$ be the intervening word and $p$ the common prefix type. Then $e=s(u)^{|S|!}$ is idempotent and $pe=p$. If $e$ is transient, $u$ and every positive $v$ with $s(v)e=e$ are powers of the same fixed primitive word $z_e$. If all returns have transient idempotents and there are $K$ records, the product splits into at most $K$ such powers and at most $K$ single blocks.
+
+**Proof.** The return gives $ps(u)=p$, hence $pe=p$ by the factorial power property. Both $u^{|S|!}$ and $vu^{|S|!}$ belong to the fibre of $e$, hence are powers of its primitive root by $F_s$. Cancellation and uniqueness of primitive roots give the claim. From each cut jump to its record's last occurrence, then read one more block if possible. Each starting record is exhausted in one step.
+
+#### 6.3(a)
+
+Record prefix types at letter cuts. A returning prefix has transient type since the whole word does, so $pe=p$ forces $e$ transient. The return lemma gives finitely many sequences of letters and power bases. Star each factor and concatenate these expressions to obtain one bounded regular cover.
+
+#### 6.7
+
+Divide the interval into $q$ blocks $w\,w^a\,w$ with $a=\lfloor D/|w|\rfloor+1$. Reduce each middle by its cover to length at most $D$. Each block shrinks and its new length is at most $D+2|w|$. Record prefix type and length modulo $|w|$ after each changed block. Two records agree. Write $e_{\rm ret}$ for its idempotent. For this return, if $e_{\rm ret}\in J$ then $p=pe_{\rm ret}\in J$, so change just the prefix through the earlier cut. Otherwise $s(w)e_{\rm ret}=e_{\rm ret}$ since the return starts with $w$ of idempotent type. The return lemma and divisibility of its length by $|w|$ make it a positive power of $w$. Changing just the returning blocks contradicts Lemma 6.6.
+
+#### 6.11
+
+Cut into blocks of $D+1$ letters and a shorter tail. Each block can independently be shortened by its cover. Record the unchanged prefix type $p$ and the set $A$ of prefix types obtainable by changing at least one preceding block. No record has $p\in A$, since restoring the unchanged suffix would contradict minimality.
+
+For a return write $y=s(u)$ and let $b$ be the type after shortening every returning block. Equality of records gives $pb\in A$ and $Ay\cup Ab\subseteq A$. Hence $pe=p$ and $p(ebe)^{|S|!}\in A$. The idempotent $(ebe)^{|S|!}$ is therefore strictly below $e$, making $e$ transient by Lemma 6.2.
+
+Apply the return lemma with $K=(|S|+1)2^{|S|}$, excluding the tail. Single blocks and the tail cost $O_s(D)$ letters. Group each primitive power into blocks $z_e^{|S|!}$ of idempotent type, leaving bounded remainders. Reduction to positive residues for finite periods preserves type by idempotence and distribution by congruence, giving the stated bound on each exponent in the reduced expression. The original powers occur in the given tree.
+
+### 語数と採否
+
+[計測コード](checks-2026-12-25/count.py)・[出力](checks-2026-12-25/count.txt)。旧版の主張と新旧共通の記号説明は双方から除き、新設する主張は全額算入した。左が英文の語数、括弧内が各数式を一単位として加えた数。番号、見出し、引用キーを除く。式内部の長さは測らない。
+
+| 範囲 | 旧 | 新 |
+|---|---:|---:|
+| 共通補題（主張・証明） | 0 | 128 (148) |
+| 6.3(a) 59–74行 | 131 (155) | 45 (47) |
+| 6.7 235–254行 | 122 (163) | 88 (101) |
+| 6.11 470–514行 | 276 (319) | 140 (156) |
+| 合計 | 529 (637) | 401 (452) |
+
+差は 128 語（数式込みでは 185 単位）。これは全文差であり、全差を共通化だけに帰してはいない。過渡性を得る理由は依然として別々で、6.7 は $J$ に入る側を成功として使い、6.11 は $p\notin A$ と $p(ebe)^d\in A$ を使う。共通化の数学的な削減は、原始根を得る三つの導出を一つにし、二つの貪欲走査の停止と回数の証明を一つにする点である。次数は同じ。採用するなら 6.3 の直前に置ける。
