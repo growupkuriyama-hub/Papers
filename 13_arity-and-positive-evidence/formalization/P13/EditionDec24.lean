@@ -70,7 +70,7 @@ theorem uncapped_characteristic {N : Type} [Fintype N] {s : PosWord A →ₙ* S}
     exact ((ordinaryCode_valid hf s _ hfh) K _ hp hK).2
       ((ordinaryCode_correct hf s _ K w).mp ((ordinary_printed_uncapped_iff hf s K w).mpr hw))
   · intro hw
-    have hR' : G.RuleRankLE (max 1 R) := fun X r => (hR X r).trans (le_max_right _ _)
+    have hR' : G.RuleRankLE (max 1 R) := fun X r hr => (hR X r hr).trans (le_max_right _ _)
     rw [←(ordinary_characteristic P hf hfh e hAdm hR').2 K hF hK] at hw
     rcases (ordinary_printed_accepts_iff hf s K (le_max_left _ _) w).mp
       ((ordinaryCode_correct hf s _ K w).mpr hw) with h|h
