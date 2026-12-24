@@ -34,3 +34,7 @@
 - `period.tex` は 3,738 語から 2,567 語になった（空白区切り、数式を含む）。英語版は 32 頁から 30 頁になった。
 - 一穴の長さの上界は \(O_s(m(1+\Pi_*+N^2\Pi_*^3))\) から \(O_s(m(1+\Lambda+HN^2\Lambda^3))\) に変わった。ここで \(\Pi_*=(2H+1+N)\tau\)、\(\Lambda=(2H+1)\tau\)。多項式であることと、定理2.8・2.10 の主張は変わらない。
 - 任意の成功木での局所周期の評価は本文から外れた。旧版の証明と Lean の定理は残っている。
+
+## Lean
+
+新しい補題6.6–6.9 は同じ日に検証した。[対応表](../formalization/COVERAGE_DEC25.md)、[記録](../formalization/checkpoints/322-dec25-section6-verification.md)。
