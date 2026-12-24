@@ -18,9 +18,9 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 **Theorem 2.9** is the entry point. It takes the substitution typing as the test and needs one condition: the words of each transient idempotent type commute. The boundary then applies to characteristic samples, semantic locking, internal distribution representatives and finite subsets forcing inclusion.
 
-**Theorem 2.12** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
+**Theorem 2.11** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
 
-The former extension to regular tests unrelated to the substitution typing (exposed idempotents, the three-block theorem and the quadratic-time DFA decision) was removed on 24 December 2026 and is kept, with both language sources, in [research/regular-tests-2026-12-24/](research/regular-tests-2026-12-24/README.ja.md). Lean statements for it refer to that version. The section guide below predates this change.
+The former extension to regular tests unrelated to the substitution typing (exposed idempotents, the three-block theorem and the quadratic-time DFA decision) was removed on 24 December 2026 and is kept, with both language sources, in [research/regular-tests-2026-12-24/](research/regular-tests-2026-12-24/README.ja.md). Lean statements for it refer to that version.
 
 | Scope | Result |
 | --- | --- |
@@ -35,14 +35,14 @@ The manuscript includes the relevant proofs from [Paper 11](../archive/11_sigma-
 
 ## How to check the proofs
 
-Section 2.6 lists the three proof routes and splits the proofs of Theorems 2.9 and 2.12 into fourteen modules (Table 2), each with its own statement, inputs and literature. Lemma 2.2 (one context, one class) is used throughout. Section 6.4 assembles the proof of Theorem 2.12 and Section 7.6 that of Theorem 2.9. The central notions are numbered definitions: typed substitutability (2.1), transient idempotents and $\mathrm F_t$ (2.7), evidence (2.8) and regular tests with $\mathrm F_{\mathcal C}$ (2.11); Example 2.10 compares two typings of one semilattice.
+Section 2 states both main theorems. Section 3 treats learning, Section 4 counts substitution classes, Section 5 proves short completions for two or more holes, Section 6 for one hole, and Section 7 gives the lower bounds. Section 3.6 proves sufficiency in Theorem 2.9, Section 7.4 proves Theorem 2.11 and Section 7.5 necessity in Theorem 2.9. Lemma 2.2 (one context, one class) is used throughout.
 
-- **Several holes:** Lemma 2.2, Theorem 3.5, Lemma 4.2, the moving-powers display (M_A), then Lemmas 4.3–4.4 and the bound (B).
-- **One hole:** Lemmas 3.1–3.3 and the bounded-height preparation of Section 4, then Section 5: Crossing, Distinct powers, Sites and Few sites. Few sites contains the comparison argument directly in terms of changes of the original tree; Local period uses it in rank descent. One decomposition supplies the bounded periodic spelling for completion.
-- **Lower bounds:** Lemmas 3.3(d) and 6.1–6.4.
-- **Learning:** Definition 7.1 and the unnumbered definition of the tuple operator in §7.2, Propositions 7.2, 7.4 and 7.7, Corollary 7.3 and Lemmas 7.5, 7.6 and 7.8. Table 3 lists the operators.
+- **Several holes:** Lemma 2.2, Theorem 4.5, Lemmas 5.1 and 5.2, the moving-powers display (M_w), then Lemmas 5.3 and 5.4 and the bound (B).
+- **One hole:** Lemmas 4.1–4.3, Lemma 5.2, then Section 6: Crossing, Distinct powers, Sites, Few sites, Local period and the decomposition of a slot.
+- **Lower bounds:** Lemmas 4.3(b) and 7.1–7.4.
+- **Learning:** Definition 3.1, Proposition 3.2, Corollary 3.3, Propositions 3.4, 3.6 and 3.8, Lemmas 3.5, 3.7 and 3.9.
 
-The manuscript has no appendix. Corollary 3.7 (Boolean tests under the two-hole promise) follows from Theorem 3.5 with the closure properties of MCFLs and Parikh's theorem; the classification does not use it. Section 2.6 also says which sections concern words only, CFG parse trees or MCFGs.
+The manuscript has no appendix. Corollary 4.7 (Boolean tests under the two-hole promise) follows from Theorem 4.5 with the closure properties of MCFLs and Parikh's theorem; the classification does not use it.
 
 ## Source layout / 現行 TeX と研究資料の区別
 
