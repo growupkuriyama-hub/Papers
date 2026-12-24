@@ -827,3 +827,7 @@ import P13.TransientWords
 import P13.BinaryPresentation
 import P13.RuntimePolynomial
 import P13.EditionDec24
+import P13.FewPlaces
+import P13.ShortPowers
+import P13.PowerBound
+import P13.SlotLength

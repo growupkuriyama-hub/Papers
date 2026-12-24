@@ -2803,3 +2803,14 @@ import P13
 #print axioms P13.WordOperator.word_iff_native
 #print axioms P13.WordOperator.word_iff_uncapped
 #print axioms P13.EditionDec24.uncapped_characteristic
+#print axioms P13.OneHole.SlotMinimum.tight
+#print axioms P13.OneHole.Tight.distinct
+#print axioms P13.OneHole.two_passes
+#print axioms P13.OneHole.few_places
+#print axioms P13.OneHole.short_change_minimal
+#print axioms P13.OneHole.interval_subtree
+#print axioms P13.OneHole.graft
+#print axioms P13.OneHole.window_site
+#print axioms P13.OneHole.short_power_bound
+#print axioms P13.OneHole.shortest_slot_decomposition
+#print axioms P13.OneHole.slot_length_bound
