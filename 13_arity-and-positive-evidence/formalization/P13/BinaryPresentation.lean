@@ -354,7 +354,7 @@ theorem one_word_operator (s : PosWord A →ₙ* S) (onto : Function.Surjective 
   classical
   obtain ⟨c,D,hSamples⟩ := ordinary_linear_samples s (f:=1) (by decide) hh onto hOK 2
   let q := ordinaryCountConstant S 1 2
-  refine ⟨(152*q+1)*(2*(1216+2)+2*c*(152+1216+2+1)^D+1+1),D+3,?_⟩
+  refine ⟨(152*q+1)*(2*1218+2*(c*1371^D)+1),2*D+3,?_⟩
   intro N _ _ G init T hInit hT hPos hSub
   obtain ⟨V,_,B,start,hStart,hLang,hReach,hShort,hV,_,hg⟩ := binary_form G hInit hT hPos
   have hAdm := presentation_admitted s hStart hT.1 hReach hShort (hLang ▸ positive_promised s hSub)
@@ -394,16 +394,48 @@ theorem one_word_operator (s : PosWord A →ₙ* S) (onto : Function.Surjective 
   · let m := G.presentationSize+T+1
     have hm : 1≤m := by dsimp only [m]; omega
     have pow1 {k : ℕ} (hk : 0<k) : m≤m^k := Nat.le_self_pow (Nat.ne_of_gt hk) m
-    have hτ : (Fintype.card V+2)*T≤(1216+2)*m^2 := by
-      have h1 : Fintype.card V+2≤(1216+2)*m := by dsimp only [m]; omega
+    have hτ : (Fintype.card V+2)*T≤1218*m^2 := by
+      have h1 : Fintype.card V+2≤1218*m := by dsimp only [m]; omega
       calc
-        _ ≤ ((1216+2)*m)*m := Nat.mul_le_mul h1 (by dsimp only [m]; omega)
+        _ ≤ (1218*m)*m := Nat.mul_le_mul h1 (by dsimp only [m]; omega)
         _ = _ := by ring
     have hm2 : m≤m^2 := pow1 (by decide)
-    have hinner : (presentation B start).g+(Fintype.card V+2)*T+1≤(152+1216+2+1)*m^2 := by
+    have hinner : (presentation B start).g+(Fintype.card V+2)*T+1≤1371*m^2 := by
       have h1 : (presentation B start).g≤152*m := hg.trans (Nat.mul_le_mul_left _ (by dsimp only [m]; omega))
       omega
-    sorry
+    let W := m^(2*D+2)
+    have hW1 : 1≤W := pow_pos hm _
+    have hW2 : m^2≤W := Nat.pow_le_pow_right hm (by omega)
+    have hW3 : (m^2)^D≤W := by
+      rw [←pow_mul]
+      exact Nat.pow_le_pow_right hm (by omega)
+    have hpow : c*((presentation B start).g+(Fintype.card V+2)*T+1)^D≤c*1371^D*W := by
+      calc
+        _ ≤ c*(1371*m^2)^D := Nat.mul_le_mul_left c (Nat.pow_le_pow_left hinner D)
+        _ = c*1371^D*(m^2)^D := by rw [mul_pow,Nat.mul_assoc]
+        _ ≤ _ := Nat.mul_le_mul_left _ hW3
+    have hsum : 2*((Fintype.card V+2)*T)+
+        max 1 2*(c*((presentation B start).g+(Fintype.card V+2)*T+1)^D)+1≤
+          (2*1218+2*(c*1371^D)+1)*W := by
+      have hmax : max 1 2=2 := rfl
+      have he : (2*1218+2*(c*1371^D)+1)*W=2*(1218*W)+2*(c*1371^D*W)+W := by ring
+      rw [hmax,he]
+      have h1 : (Fintype.card V+2)*T≤1218*W := hτ.trans (Nat.mul_le_mul_left _ hW2)
+      omega
+    have hg' : (presentation B start).g≤152*m :=
+      hg.trans (Nat.mul_le_mul_left _ (by dsimp only [m]; omega))
+    refine hCost.trans ?_
+    let Q := 2*1218+2*(c*1371^D)+1
+    have hQ : 1≤Q := Nat.le_add_left _ _
+    calc
+      _ ≤ q*(152*m)*(Q*W)+1 :=
+        Nat.add_le_add_right (Nat.mul_le_mul (Nat.mul_le_mul_left q hg') hsum) 1
+      _ ≤ q*(152*m)*(Q*W)+Q*(m*W) := Nat.add_le_add_left
+        (Nat.mul_pos hQ (Nat.mul_pos hm hW1)) _
+      _ = (152*q+1)*Q*(m*W) := by ring
+      _ = (152*q+1)*Q*m^(2*D+3) := by
+        have he : m*W=m^(2*D+3) := by dsimp only [W]; rw [←pow_succ']
+        rw [he]
 
 end Source
 end P13.BinaryPresentation
