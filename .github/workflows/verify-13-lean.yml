@@ -56,7 +56,7 @@ jobs:
           for f in Dec24*Smoke.lean; do
             mods=$(sed -n 's/^import \(P1[13][^ ]*\).*/\1/p' "$f")
             lake build $mods || status=1
-            if lake env lean -DwarningAsError=true "$f"; then echo "PASS $f"; else echo "FAIL $f"; status=1; fi
+            if timeout 900 lake env lean -DwarningAsError=true "$f"; then echo "PASS $f"; else echo "FAIL $f"; status=1; fi
           done
           exit $status
       - name: Build the proof package

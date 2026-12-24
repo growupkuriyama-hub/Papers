@@ -56,14 +56,14 @@ theorem sum {I : Type*} (s : Finset I) {F : I → ℕ → ℕ → ℕ} (h : ∀ 
 end Pol
 
 syntax "pol_step" : tactic
-macro_rules | `(tactic| pol_step) => `(tactic| (apply Pol.sum; intro _))
-macro_rules | `(tactic| pol_step) => `(tactic| apply Pol.pow)
-macro_rules | `(tactic| pol_step) => `(tactic| apply Pol.mul)
-macro_rules | `(tactic| pol_step) => `(tactic| apply Pol.add)
-macro_rules | `(tactic| pol_step) => `(tactic| exact Pol.query)
-macro_rules | `(tactic| pol_step) => `(tactic| exact Pol.data)
-macro_rules | `(tactic| pol_step) => `(tactic| exact Pol.const _)
-macro_rules | `(tactic| pol_step) => `(tactic| assumption)
+macro_rules | `(tactic| pol_step) => `(tactic| (with_reducible apply Pol.sum; intro _))
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply Pol.pow)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply Pol.mul)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply Pol.add)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible exact Pol.query)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible exact Pol.data)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible exact Pol.const _)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible assumption)
 
 section Budgets
 variable {a b c e g k l m u v w : ℕ → ℕ → ℕ}
@@ -72,301 +72,301 @@ theorem p_MeteredBoundedLists_debit (hb : Pol b) (i : ℕ) :
     Pol fun D n => P13.MeteredBoundedLists.debit (b D n) i := by
   dsimp only [P13.MeteredBoundedLists.debit]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_MeteredBoundedLists_debit)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_MeteredBoundedLists_debit)
 
 theorem p_MeteredDependent_debit (hb : Pol b) (i : ℕ) :
     Pol fun D n => P13.MeteredDependent.debit (b D n) i := by
   dsimp only [P13.MeteredDependent.debit]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_MeteredDependent_debit)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_MeteredDependent_debit)
 
 theorem p_MeteredDedup_debit (ha : Pol a) (hb : Pol b) :
     Pol fun D n => P13.MeteredDedup.debit (a D n) (b D n) := by
   dsimp only [P13.MeteredDedup.debit]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_MeteredDedup_debit)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_MeteredDedup_debit)
 
 theorem p_poolPieces (hb : Pol b) :
     Pol fun D n => poolPieces (b D n) := by
   dsimp only [poolPieces]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_poolPieces)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_poolPieces)
 
 theorem p_poolEmit (hb : Pol b) :
     Pol fun D n => poolEmit (b D n) := by
   dsimp only [poolEmit]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_poolEmit)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_poolEmit)
 
 theorem p_poolBudget (hb : Pol b) :
     Pol fun D n => poolBudget (b D n) := by
   dsimp only [poolBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_poolBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_poolBudget)
 
 theorem p_labelCap (hb : Pol b) (i : ℕ) :
     Pol fun D n => labelCap i (b D n) := by
   dsimp only [labelCap]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_labelCap)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_labelCap)
 
 theorem p_labelBudget (hl : Pol l) (i : ℕ) :
     Pol fun D n => labelBudget i (l D n) := by
   dsimp only [labelBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_labelBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_labelBudget)
 
 theorem p_ruleBound (hb : Pol b) (i j : ℕ) :
     Pol fun D n => ruleBound i j (b D n) := by
   dsimp only [ruleBound]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_ruleBound)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_ruleBound)
 
 theorem p_compilerSize (hb : Pol b) (hc : Pol c) (hv : Pol v) (i j : ℕ) :
     Pol fun D n => compilerSize i j (b D n) (c D n) (v D n) := by
   dsimp only [compilerSize]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_compilerSize)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_compilerSize)
 
 theorem p_taggedBudget (hl : Pol l) (hg : Pol g) (i j : ℕ) :
     Pol fun D n => taggedBudget i (l D n) j (g D n) := by
   dsimp only [taggedBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_taggedBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_taggedBudget)
 
 theorem p_rosterBudget (hu : Pol u) (hv : Pol v) (i : ℕ) :
     Pol fun D n => rosterBudget i (u D n) (v D n) := by
   dsimp only [rosterBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_rosterBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_rosterBudget)
 
 theorem p_startsBudget (hb : Pol b) (hc : Pol c) (hw : Pol w) :
     Pol fun D n => startsBudget (b D n) (c D n) (w D n) := by
   dsimp only [startsBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_startsBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_startsBudget)
 
 theorem p_compiledRawBudget (hu : Pol u) (hv : Pol v) (hb : Pol b) (hc : Pol c) (hw : Pol w) (i : ℕ) :
     Pol fun D n => compiledRawBudget i (u D n) (v D n) (b D n) (c D n) (w D n) := by
   dsimp only [compiledRawBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_compiledRawBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_compiledRawBudget)
 
 theorem p_packedBudget (hb : Pol b) (hc : Pol c) (hl : Pol l) (hw : Pol w) (hu : Pol u) (hv : Pol v) (i j : ℕ) :
     Pol fun D n => packedBudget i j (b D n) (c D n) (l D n) (w D n) (u D n) (v D n) := by
   dsimp only [packedBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_packedBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_packedBudget)
 
 theorem p_pieceBudget (ha : Pol a) :
     Pol fun D n => pieceBudget (a D n) := by
   dsimp only [pieceBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_pieceBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_pieceBudget)
 
 theorem p_pieceInventoryBudget (ha : Pol a) :
     Pol fun D n => pieceInventoryBudget (a D n) := by
   dsimp only [pieceInventoryBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_pieceInventoryBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_pieceInventoryBudget)
 
 theorem p_enumerateCost (hb : Pol b) (i j : ℕ) :
     Pol fun D n => enumerateCost (b D n) i j := by
   dsimp only [enumerateCost]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_enumerateCost)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_enumerateCost)
 
 theorem p_rosterChoices (ha : Pol a) (i j : ℕ) :
     Pol fun D n => rosterChoices (a D n) i j := by
   dsimp only [rosterChoices]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_rosterChoices)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_rosterChoices)
 
 theorem p_testCost (hg : Pol g) (ha : Pol a) (i : ℕ) :
     Pol fun D n => testCost (g D n) (a D n) i := by
   dsimp only [testCost]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_testCost)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_testCost)
 
 theorem p_cacheBudget (hg : Pol g) (ha : Pol a) (i j : ℕ) :
     Pol fun D n => cacheBudget (g D n) (a D n) i j := by
   dsimp only [cacheBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_cacheBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_cacheBudget)
 
 theorem p_buildRuleBudget (hg : Pol g) (ha : Pol a) (i j : ℕ) :
     Pol fun D n => buildRuleBudget (g D n) (a D n) i j := by
   dsimp only [buildRuleBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_buildRuleBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_buildRuleBudget)
 
 theorem p_entryBudget (ha : Pol a) (i : ℕ) :
     Pol fun D n => entryBudget i (a D n) := by
   dsimp only [entryBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_entryBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_entryBudget)
 
 theorem p_paidClauseBudget (ha : Pol a) (hk : Pol k) (i j : ℕ) :
     Pol fun D n => paidClauseBudget i (a D n) j (k D n) := by
   dsimp only [paidClauseBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_paidClauseBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_paidClauseBudget)
 
 theorem p_paidMaterializeBudget (hg : Pol g) (ha : Pol a) (hk : Pol k) (i j : ℕ) :
     Pol fun D n => paidMaterializeBudget (g D n) (a D n) i j (k D n) := by
   dsimp only [paidMaterializeBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_paidMaterializeBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_paidMaterializeBudget)
 
 theorem p_chartFuel (hg : Pol g) (ha : Pol a) (i : ℕ) :
     Pol fun D n => chartFuel (g D n) (a D n) i := by
   dsimp only [chartFuel]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_chartFuel)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_chartFuel)
 
 theorem p_paidRunBudget (hg : Pol g) (ha : Pol a) (hk : Pol k) (hl : Pol l) (i j : ℕ) :
     Pol fun D n => paidRunBudget (g D n) (a D n) i j (k D n) (l D n) := by
   dsimp only [paidRunBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_paidRunBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_paidRunBudget)
 
 theorem p_setupBudget (hg : Pol g) (ha : Pol a) (i : ℕ) :
     Pol fun D n => setupBudget (g D n) (a D n) i := by
   dsimp only [setupBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_setupBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_setupBudget)
 
 theorem p_queryDriverBudget (hb : Pol b) (hl : Pol l) (hc : Pol c) (hw : Pol w) (hu : Pol u) (hv : Pol v) (he : Pol e) (ha : Pol a) (i j : ℕ) :
     Pol fun D n => queryDriverBudget i j (b D n) (l D n) (c D n) (w D n) (u D n) (v D n) (e D n) (a D n) := by
   dsimp only [queryDriverBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_queryDriverBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_queryDriverBudget)
 
 theorem p_validationBudget (hl : Pol l) (i j p : ℕ) :
     Pol fun D n => validationBudget i j p (l D n) := by
   dsimp only [validationBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_validationBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_validationBudget)
 
 theorem p_candidateBudget (hl : Pol l) (hc : Pol c) (i j p q : ℕ) :
     Pol fun D n => candidateBudget i j p q (l D n) (c D n) := by
   dsimp only [candidateBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_candidateBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_candidateBudget)
 
 theorem p_generateBudget (hb : Pol b) (hl : Pol l) (hc : Pol c) (i j p q : ℕ) :
     Pol fun D n => generateBudget (b D n) i j p q (l D n) (c D n) := by
   dsimp only [generateBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_generateBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_generateBudget)
 
 theorem p_ordinaryRowsBudget (hb : Pol b) (hm : Pol m) (i j p q : ℕ) :
     Pol fun D n => ordinaryRowsBudget i j p (b D n) (m D n) q := by
   dsimp only [ordinaryRowsBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_ordinaryRowsBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_ordinaryRowsBudget)
 
 theorem p_displayBudget (hl : Pol l) (hm : Pol m) (i : ℕ) :
     Pol fun D n => displayBudget i (l D n) (m D n) := by
   dsimp only [displayBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_displayBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_displayBudget)
 
 theorem p_commonBudget (hl : Pol l) (hm : Pol m) (hk : Pol k) (hw : Pol w) (i : ℕ) :
     Pol fun D n => commonBudget i (l D n) (m D n) (k D n) (w D n) := by
   dsimp only [commonBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_commonBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_commonBudget)
 
 theorem p_nameBudget (hb : Pol b) (i j : ℕ) :
     Pol fun D n => nameBudget i j (b D n) := by
   dsimp only [nameBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_nameBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_nameBudget)
 
 theorem p_exteriorBudget (hb : Pol b) (i : ℕ) :
     Pol fun D n => exteriorBudget i (b D n) := by
   dsimp only [exteriorBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_exteriorBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_exteriorBudget)
 
 theorem p_passingBudget (hb : Pol b) (hl : Pol l) (hm : Pol m) (hk : Pol k) (hw : Pol w) (i j p : ℕ) :
     Pol fun D n => passingBudget i j p (b D n) (l D n) (m D n) (k D n) (w D n) := by
   dsimp only [passingBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_passingBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_passingBudget)
 
 theorem p_slotWork (hb : Pol b) (hc : Pol c) (hm : Pol m) (hk : Pol k) (hw : Pol w) (i j : ℕ) :
     Pol fun D n => slotWork i j (b D n) (c D n) (m D n) (k D n) (w D n) := by
   dsimp only [slotWork]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_slotWork)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_slotWork)
 
 theorem p_nameCount (hb : Pol b) (i j : ℕ) :
     Pol fun D n => nameCount i j (b D n) := by
   dsimp only [nameCount]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_nameCount)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_nameCount)
 
 theorem p_sortBudget (ha : Pol a) (hb : Pol b) (hc : Pol c) (he : Pol e) :
     Pol fun D n => sortBudget (a D n) (b D n) (c D n) (e D n) := by
   dsimp only [sortBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_sortBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_sortBudget)
 
 theorem p_rankBudget (hu : Pol u) (hv : Pol v) (i j : ℕ) :
     Pol fun D n => rankBudget i j (u D n) (v D n) := by
   dsimp only [rankBudget]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_rankBudget)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_rankBudget)
 
 theorem p_row_steps (hb : Pol b) (hm : Pol m) (i j : ℕ) :
     Pol fun D n => (ordinaryBounds i (b D n) (m D n)).steps j := by
   dsimp only [ordinaryBounds]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_row_steps)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_row_steps)
 
 theorem p_row_count (hb : Pol b) (i j : ℕ) :
     Pol fun D n => (ordinaryBounds i (b D n) (m D n)).count j := by
   dsimp only [ordinaryBounds]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_row_count)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_row_count)
 
 theorem p_row_symbols (hm : Pol m) (i j : ℕ) :
     Pol fun D n => (ordinaryBounds i (b D n) (m D n)).symbols j := by
   dsimp only [ordinaryBounds]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_row_symbols)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_row_symbols)
 
 theorem p_sortCount (hb : Pol b) (i j : ℕ) :
     Pol fun D n => sortCount (ordinaryBounds i (b D n) (m D n)) i j (b D n) := by
   dsimp only [sortCount]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_sortCount)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_sortCount)
 
 theorem p_oneRankCount (hb : Pol b) (i j : ℕ) :
     Pol fun D n => oneRankCount (ordinaryBounds i (b D n) (m D n)) i j (b D n) := by
   dsimp only [oneRankCount]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_oneRankCount)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_oneRankCount)
 
 theorem p_totalRankCount (hb : Pol b) (i j : ℕ) :
     Pol fun D n => totalRankCount (ordinaryBounds i (b D n) (m D n)) i j (b D n) := by
   dsimp only [totalRankCount]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_totalRankCount)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_totalRankCount)
 
 theorem p_oneRankWork (hb : Pol b) (hm : Pol m) (hk : Pol k) (hw : Pol w) (i j : ℕ) :
     Pol fun D n => oneRankWork (ordinaryBounds i (b D n) (m D n)) i j (b D n) (m D n) (k D n) (w D n) := by
   dsimp only [oneRankWork]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_oneRankWork)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_oneRankWork)
 
 theorem p_totalRankWork (hb : Pol b) (hm : Pol m) (hk : Pol k) (hw : Pol w) (i j : ℕ) :
     Pol fun D n => totalRankWork (ordinaryBounds i (b D n) (m D n)) i j (b D n) (m D n) (k D n) (w D n) := by
   dsimp only [totalRankWork]
   repeat pol_step
-macro_rules | `(tactic| pol_step) => `(tactic| apply p_totalRankWork)
+macro_rules | `(tactic| pol_step) => `(tactic| with_reducible apply p_totalRankWork)
 
 end Budgets
 
