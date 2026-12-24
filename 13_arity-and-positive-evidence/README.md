@@ -36,6 +36,8 @@ The manuscript includes the relevant proofs from [Paper 11](../archive/11_sigma-
 
 **Lean status (25 December 2026).** The 45 numbered entries of the edition `59de7a2` (24 December 2026), 36 statements, seven definitions and two examples, are matched to Lean in [formalization/COVERAGE_DEC24.md](formalization/COVERAGE_DEC24.md), which also lists what is not covered. The full build, the regression files and the axiom audit are recorded in [checkpoint 321](formalization/checkpoints/321-dec24-final-verification.md). Time bounds count steps of the checked programs. The match between the Lean statements and the printed ones was made by an AI (Claude) and has not been independently reviewed. Any later change to the manuscript must be compared with this baseline. Earlier editions are recorded in [COVERAGE_DEC19](formalization/COVERAGE_DEC19.md), [COVERAGE_STAGE9](formalization/COVERAGE_STAGE9.md) and [COVERAGE](formalization/COVERAGE.md).
 
+**Section 6 after `59de7a2` (25 December 2026).** Sections 6.2–6.5 were shortened ([record](research/section6-lightening-adoption-2026-12-25.ja.md)). Lemmas 6.6–6.9 are new or restated, and the Lean check of these four is in progress. No other numbered statement changed.
+
 ## How to check the proofs
 
 Section 2 states both main theorems. The learning argument in Section 3 uses short completions from Theorem 2.10. Section 4 isolates minimality and height, then Sections 5 and 6 give the two length arguments. Section 7.4 closes the proof of Theorem 2.10 and Section 7.5 proves necessity in Theorem 2.8.
@@ -43,7 +45,7 @@ Section 2 states both main theorems. The learning argument in Section 3 uses sho
 - **Learning.** Definition 3.1, binary simulation, Lemma 3.2 and Propositions 3.3–3.4 give the common construction. Corollary 3.5 bounds names. Proposition 3.8 covers arbitrary CFGs using Lemma 3.7. Propositions 3.6 and 3.9 cover fixed and unrestricted ranks for tuples. Lemma 3.10 gives the common sequential update rule and Section 3.6 assembles the upper bound.
 - **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
 - **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (B). Corollary 5.5 on Boolean tests is independent of this estimate.
-- **One hole.** Lemmas 6.1–6.3 control transient types. Lemmas 6.5–6.10 bound distinguishable powers, with Lemma 6.7 moving a short change into the minimal ideal. Lemma 6.11 decomposes a slot.
+- **One hole.** Lemmas 6.1–6.3 control transient types. Lemmas 6.5–6.8 bound the exponent of a power in a shortest completion, with Lemma 6.6 giving a short change into the minimal ideal. Lemma 6.9 decomposes a slot.
 - **Lower bounds.** Lemma 6.3(b) and Lemmas 7.1–7.4 give the obstructions. Corollary 7.6 collects the time guarantees and unavoidable words.
 
 **Verification scope (24 December 2026).** The section changes preserve the TeX labels. The statements added or changed that day, namely the language equality in Section 3.1, Propositions 3.4 and 3.8, Corollary 7.6 and Lemmas 6.1, 6.7, 6.9 and 6.10 ([record](research/minimal-ideal-shortcut-2026-12-24.ja.md)), were checked in Lean on 25 December (see the Lean status above). A follow-up on the same day defined binary CFGs before Lemma 3.7, whose statement now bounds the whole size, and renamed the link rule (L) to (U) as in TCS #1. The replay check compares binary and unrestricted decompositions on every nonempty binary word of length at most six.
