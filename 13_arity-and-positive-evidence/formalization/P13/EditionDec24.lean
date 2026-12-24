@@ -4,6 +4,7 @@ import P13.MinimalLocalPeriod
 import P13.MainEvidenceBoundary
 import P13.QuantitativeForms
 import P13.DiagonalEvidenceNecessity
+import P13.NativeOrdinaryReverse
 
 /-! Printed forms of the remaining statements that changed between the
 editions of 19 and 24 December 2026: excess of a rule, soundness and
@@ -54,6 +55,27 @@ theorem word_operator_membership (s : PosWord A →ₙ* S) (K : List (Word A)) (
   refine ⟨?_,ordinaryRun_steps s K (by decide) 2 w⟩
   rw [ordinaryRun_correct,ordinaryCode_correct,word_language]
   exact Iff.rfl
+
+/-- Proposition 3.4 for the tuple operator without a rank cap: the
+witnesses of a target of any rank are a characteristic sample. -/
+theorem uncapped_characteristic {N : Type} [Fintype N] {s : PosWord A →ₙ* S} {G : CountedMCFG A N}
+    {f h τ U R : ℕ} (P : TargetNames s G τ U) (hf : 0<f) (hfh : f≤h) (e : Bool)
+    (hAdm : Admitted s G τ f h) (hR : G.RuleRankLE R) {K : Finset (Word A)}
+    (hF : evidenceWithEmpty P e⊆K) (hK : (K : Set (Word A))⊆withEmpty G.lang e) :
+    {w | (∃ r, PrintedPositive hf s K r w) ∨ (w=1 ∧ (1 : Word A)∈K)}=withEmpty G.lang e := by
+  have hp := withEmpty_promised s e hAdm.2.2.2.2.2
+  ext w
+  constructor
+  · intro hw
+    exact ((ordinaryCode_valid hf s _ hfh) K _ hp hK).2
+      ((ordinaryCode_correct hf s _ K w).mp ((ordinary_printed_uncapped_iff hf s K w).mpr hw))
+  · intro hw
+    have hR' : G.RuleRankLE (max 1 R) := fun X r => (hR X r).trans (le_max_right _ _)
+    rw [←(ordinary_characteristic P hf hfh e hAdm hR').2 K hF hK] at hw
+    rcases (ordinary_printed_accepts_iff hf s K (le_max_left _ _) w).mp
+      ((ordinaryCode_correct hf s _ K w).mpr hw) with h|h
+    · exact .inl ⟨_,h⟩
+    · exact .inr h
 
 /-- Corollary 7.6 for CFGs: one learner, chosen before the hole bound
 and the target, whose hypotheses are the grammars of the word operator. -/

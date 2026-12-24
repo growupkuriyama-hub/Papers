@@ -2802,3 +2802,4 @@ import P13
 #print axioms P13.WordOperator.word_iff_capped
 #print axioms P13.WordOperator.word_iff_native
 #print axioms P13.WordOperator.word_iff_uncapped
+#print axioms P13.EditionDec24.uncapped_characteristic

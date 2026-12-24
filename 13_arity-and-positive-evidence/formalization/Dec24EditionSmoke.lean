@@ -9,3 +9,4 @@ import P13.EditionDec24
 #print axioms P13.EditionDec24.reduction_two_holes
 #print axioms P13.EditionDec24.reduction_one_hole
 #print axioms P13.EditionDec24.unavoidable_word
+#print axioms P13.EditionDec24.uncapped_characteristic
