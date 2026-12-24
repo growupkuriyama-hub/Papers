@@ -12,7 +12,7 @@
 \midrule
 CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 ランク \(c\) 以下 & \(\B^{\le c}_{f,s}(K)\) & \(O(|G|)\) & 多項式\\
-\(f\ge2\)、任意ランク & \(\B_{f,s}(K^+)\) & 多項式個 & 計算可能\\
+\(f\ge2\)、任意ランク & \(\B_{f,s}(\overline K)\) & 多項式個 & 計算可能\\
 \bottomrule
 \end{tabular}
 \caption{定理~\ref{th:main} の多項式側での復元方法。どの行でも標本の総費用は \(|G|\) と規則の厚みの多項式であり、更新時間は読んだ接頭列の費用で測る。データを拡大するのは最終行だけである（第~\ref{sec:reduced}節）。}\label{tab:operators}
@@ -80,7 +80,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 \begin{equation}\label{eq:samples}
  E_A[x_X],\qquad E_A[\rho[x_{Y_1},\ldots,x_{Y_k}]],
 \end{equation}
-をとり、\(\eps\in L\) なら \(\eps\) を加える。これらの語は、\(\B_{f,s}\) に対して \(L\) の特性標本をなす。\(r_G\le c\) なら \(\B^{\le c}_{f,s}\) に対しても、\(f=1\) なら第~\ref{sec:tuples}節の等式により \(\Rec{s}\) に対してもそうである。すべての \(X\) で \(|x_X|\le u\)、すべての \(A\) で \(\ctxlen{E_A}\le\taurule\) なら、各語の長さは \(2\taurule+\max(1,r_G)u\) 以下である。
+をとり、\(\eps\in L\) なら \(\eps\) を加える。これらの語は、\(\B_{f,s}\) に対して \(L\) の特性標本をなす。\(r_G\le c\) なら \(\B^{\le c}_{f,s}\) に対しても、\(f=1\) なら第~\ref{sec:tuples}節の等式により \(\Rec{s}\) に対してもそうである。すべての \(X\) で \(|x_X|\le\ell\)、すべての \(A\) で \(\ctxlen{E_A}\le\taurule\) なら、各語の長さは \(2\taurule+\max(1,r_G)\ell\) 以下である。
 \end{proposition}
 \begin{proof}
 型付き規則と、\(B_i\) の型 \(\uu m_i\) の産出 \(\uu u_i\) を考える。補題~\ref{lem:sound}(a) により、\(\uu z=\rho[x_{Y_1},\ldots,x_{Y_k}]\) は \(A\) の型 \(\uu m\) の産出 \(\rho[\uu u_1,\ldots,\uu u_k]\) と同値であり、従って \(x_X\) とも同値である。よって \eqref{eq:samples} の語はすべて \(L\) に属する。
@@ -155,23 +155,23 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 
 \subsection{ファンアウト二以上でランクの上限を外す}\label{sec:reduced}
 
-ランク \(k\) の規則には最大 \(|\M|^{fk}\) 通りの型の付け方があるので、命題~\ref{prop:witness} の標本は指数個の語を含みうる。そこで、後で示す定理~\ref{th:test} の写像 \(\nf_s\) による像だけを学習者に渡す。この写像は長さと、すべての対象への所属を保つ。像を含む有界言語 \(\Bnd{s}\) に含まれる長さ \(n\) 以下の語は多項式個、詳しくは \(\operatorname{cnt}_s(n)\) 個以下しかない。学習者は逆像を列挙して元の標本を復元する。
+ランク \(k\) の規則には最大 \(|\M|^{fk}\) 通りの型の付け方があるので、命題~\ref{prop:witness} の標本は指数個の語を含みうる。そこで、後で示す定理~\ref{th:test} の写像 \(\nf_s\) による像だけを学習者に渡す。この写像は長さと、すべての対象への所属を保つ。像を含む有界言語 \(\Bnd{s}\) に含まれる長さ \(n\) 以下の語は多項式個、詳しくは \(\operatorname{cnt}_s(n)\) 個以下しかない。ここで \(\operatorname{cnt}_s\) は同定理の証明で定める多項式である。学習者は逆像を列挙して元の標本を復元する。
 
 \begin{proposition}[簡約した特性標本]\label{prop:reduced}
-\(\holes\ge2\) とし、有限な \(K\) について \(K^+=K\cup\nf_s^{-1}(K)\) とおく。作用素 \(K\mapsto\widehat G_K=\B_{f,s}(K^+)\) は計算可能で、有限な \(K\subseteq L'\in\Promise{\holes}{s}\) について \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
+\(\holes\ge2\) とし、有限な \(K\) について \(\overline K=K\cup\nf_s^{-1}(K)\) とおく。作用素 \(K\mapsto\widehat G_K=\B_{f,s}(\overline K)\) は計算可能で、有限な \(K\subseteq L'\in\Promise{\holes}{s}\) について \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
 表示 \(G\) をもつ対象は、ランクによらず、この作用素に対して、\((L\cap \Bnd{s})\cup\{\eps\}\) に含まれ費用が \(|G|,\taurule\) の多項式の特性標本をもつ。
 \end{proposition}
 \begin{proof}
-定理~\ref{th:test} より \(\nf_s\) は計算可能で長さを保ち、\(\Promise{\holes}{s}\subseteq\Sub_2(s)\) のすべての言語への所属を保つ。従って \(K^+\) は有限で計算可能であり、\(K\subseteq L'\) なら \(K^+\subseteq L'\) である。\(K^+\) に補題~\ref{lem:sound}(b) を使えばよい。
+定理~\ref{th:test} より \(\nf_s\) は計算可能で長さを保ち、\(\Promise{\holes}{s}\subseteq\Sub_2(s)\) のすべての言語への所属を保つ。従って \(\overline K\) は有限で計算可能であり、\(K\subseteq L'\) なら \(\overline K\subseteq L'\) である。\(\overline K\) に補題~\ref{lem:sound}(b) を使えばよい。
 
-系~\ref{cor:internal} の名前による、\(\B_{f,s}\) についての命題~\ref{prop:witness} の標本を \(\mathcal F_0\) とし、\(\mathcal F=\nf_s(\mathcal F_0)\) とおく。\(\mathcal F\subseteq K\subseteq L\) なら \(\mathcal F_0\subseteq K^+\subseteq L\) なので、\(L(\B_{f,s}(K^+))=L\) である。従って \(\mathcal F\) は新しい作用素の特性標本である。
+系~\ref{cor:internal} の名前による、\(\B_{f,s}\) についての命題~\ref{prop:witness} の標本を \(\mathcal F_0\) とし、\(\mathcal F=\nf_s(\mathcal F_0)\) とおく。\(\mathcal F\subseteq K\subseteq L\) なら \(\mathcal F_0\subseteq \overline K\subseteq L\) なので、\(L(\B_{f,s}(\overline K))=L\) である。従って \(\mathcal F\) は新しい作用素の特性標本である。
 その語の長さは \(n=2\taurule+\max(1,r_G)\,p_{s,f,\holes}(|G|,\taurule)\) 以下であり、\(r_G\le|G|\) よりこれは多項式である。\(\mathcal F\) は \((L\cap \Bnd{s}\cap\Sigma^{\le n})\cup\{\eps\}\) に含まれるので
 \[
  |\mathcal F|\le\operatorname{cnt}_s(n)+1,\qquad
  \|\mathcal F\|\le(n+1)\bigl(\operatorname{cnt}_s(n)+1\bigr).\qedhere
 \]
 \end{proof}
-\(K^+\) と仮説の計算には指数時間がかかりうる。
+\(\overline K\) と仮説の計算には指数時間がかかりうる。
 
 \subsection{包含を強制する集合と固定列}\label{sec:texts}
 
