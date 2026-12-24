@@ -1,3 +1,4 @@
+import P13.CopyChange
 import P13.GuardedGroupBound
 import P13.FactorialPower
 import P11.TransientFibreCondition
@@ -153,18 +154,19 @@ theorem short_change_into_minimal_ideal [Fintype S] (I : MinimalIdeal S)
   intro b H K hK
   have hb : 0<b := Nat.pos_of_ne_zero (FreeMonoid.length_eq_zero.not.mpr a.property)
   let q := shortBlocks S b
-  let g := H/b+1
-  have hB : shortCopies S b H=q*(g+2) := rfl
+  obtain ⟨g,hg⟩ : ∃ g, g=H/b+1 := ⟨_,rfl⟩
+  have hB : shortCopies S b H=q*(g+2) := by rw [hg]; rfl
   have hHg : H<g*b := by
     have h1 := Nat.mod_add_div H b
     have h2 := Nat.mod_lt H hb
-    dsimp only [g]
-    rw [Nat.add_mul,Nat.one_mul,Nat.mul_comm (H/b) b]
+    rw [hg,Nat.add_mul,Nat.one_mul,Nat.mul_comm (H/b) b]
     omega
   let c (i : ℕ) := K+i*(g+2)
-  have hcs (i : ℕ) : c (i+1)=c i+(g+2) := by dsimp only [c]; rw [Nat.succ_mul,Nat.add_assoc]
+  have hcs (i : ℕ) : c (i+1)=c i+(g+2) := by
+    change K+(i+1)*(g+2)=K+i*(g+2)+(g+2)
+    rw [Nat.succ_mul,Nat.add_assoc]
   have hcm : Monotone c := fun i j h => Nat.add_le_add_left (Nat.mul_le_mul_right _ h) K
-  have hcq : c q≤R := hK
+  have hcq : c q≤R := by rw [hB] at hK; exact hK
   have hYield : p.yield.length=pre.length+R*b+post.length := by
     rw [hWord,List.length_append,List.length_append,powerWord_length]
     rfl
@@ -252,10 +254,11 @@ theorem short_change_into_minimal_ideal [Fintype S] (I : MinimalIdeal S)
       rw [←hpf]
       exact I.mul_mem_left hmin
     have hi := i.isLt
-    obtain ⟨d,hd⟩ := hrun 0 i.val (by omega)
-    rw [Nat.zero_add] at d hd
+    have hfirst := hrun 0 i.val (by omega)
+    rw [Nat.zero_add] at hfirst
+    obtain ⟨d,hd⟩ := hfirst
     have hlow : c 0=K := by dsimp only [c]; rw [Nat.zero_mul,Nat.add_zero]
-    have hupper : c (i.val+1)≤K+shortCopies S b H := hcm hi
+    have hupper : c (i.val+1)≤K+shortCopies S b H := by rw [hB]; exact hcm hi
     have hltc : c 0<c (i.val+1) := by
       have h1 := hcs i.val
       have h2 := hcm (Nat.zero_le i.val)
