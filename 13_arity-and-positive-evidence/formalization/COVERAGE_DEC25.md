@@ -1,10 +1,12 @@
 # Paper 13: 25 December verification crosswalk
 
-Source edition, English and Japanese: **`0a42f8bd65458cb1fc2b1b73ec9d46a9aa13f14b`**.
+Source edition, English and Japanese: **`a83ed39d0f9be7639f788b38c87ee41fd0c8e711`**.
 The Lean run used the edition `e860439`, which had 43 numbered entries.
 Two of them, Corollary 5.5 (Boolean tests) and the lemma on non-adjacency,
-were then removed from the manuscript, and Section 2 was reordered. The text
-of the 41 remaining entries is the same as in that edition.
+were then removed from the manuscript, and Section 2 was reordered. In the 41
+remaining entries only symbols were renamed
+([list](../research/notation-2026-12-25.ja.md)), except that Corollaries 7.5
+and 7.6 now state less. The Lean files keep the older names.
 Inventory: 41 numbered entries, namely 32 mathematical statements,
 seven definitions and two examples. This is an edition pin, not a
 statement about later changes. The [24 December crosswalk](COVERAGE_DEC24.md)
@@ -49,15 +51,15 @@ the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
 | 6.4 | `cor:letters` | **new** `all_letters_iff_local_group` for the one-hole condition; with `evidence_boundary` this gives the printed corollary. |
 | 6.5 | `lem:crossing` | `crossing_bound`. |
 | 6.6 | `lem:short` | **new** `short_change_minimal`, with the printed number of blocks. It is proved for a power inside any subtree, as Lemma 6.8 uses it. |
-| 6.7 | `lem:fewsites` | **new** `few_places`, by the printed steps: `two_passes` for the endpoints and `short_exterior` for the exterior. Display (3) is `Tight.distinct`, and `SlotMinimum.tight` derives it from the minimality of a slot. |
+| 6.7 | `lem:fewsites` | **new** `few_places`, by the printed steps: `two_passes` for the endpoints and `short_exterior` for the exterior. Display (7) is `Tight.distinct`, and `SlotMinimum.tight` derives it from the minimality of a slot. |
 | 6.8 | `lem:powerbound` | **new** `window_site` and `short_power_bound`, with an explicit constant depending on the size of the semigroup and on the length of w. |
 | 6.9 | `lem:decomp` | **new** `shortest_slot_decomposition`, from the earlier `one_decomposition_shortest_only`; `slot_length_bound` adds the length of one slot. |
 | 7.1 | `lem:source` | `source_substitution`. |
 | 7.2 | `lem:boundary` | `boundary_word`. |
 | 7.3 | `lem:encoded` | `padded_substitutable`, `padded_literal_replacement` (take empty pads). |
 | 7.4 | `lem:delete` | `positiveSubst`, `finite_state_intersection`, `characteristic_forced`, `lock_forced`. |
-| 7.5 | `cor:quant-completion` | **new** `reduction_two_holes`, `reduction_one_hole`, `unavoidable_word`; the unique sentence of its type is in `independent_observation_failure`. |
-| 7.6 | `cor:quant-main` | **new** `one_word_learner`, `word_learner_update`, `update_polynomial`, `unavoidable_word`; for MCFGs `ordinary_linear_samples`, `ordinary_locks_and_learns`, `ordinary_prefix_bound`, `printed_uncapped_samples`. |
+| 7.5 | `cor:quant-completion` | **new** `reduction_two_holes`, `reduction_one_hole`; growth in `transient_classes_one_exp`. |
+| 7.6 | `cor:quant-main` | **new** `one_word_learner`, `word_learner_update`, `update_polynomial`, `unavoidable_word`; for MCFGs `ordinary_linear_samples`, `ordinary_locks_and_learns`, `ordinary_prefix_bound`. |
 
 ## Scope
 

@@ -76,7 +76,8 @@ For instance, \(W_1=\{\lfloor\mathrm{aa}\rfloor,\lceil\mathrm a\rceil\}\).
 The unique unmarked word \(w_i^*\) has length \(3\cdot2^i-2\).
 Both \(W_n\) and \(W_n\setminus\{w_n^*\}\), for \(n\ge1\), satisfy the
 one-hole condition for \(s_{\mathrm U}\) (Lemmas~\ref{lem:source}
-and~\ref{lem:delete}). The grammar for \(W_n\) has size and rule
+and~\ref{lem:delete}). The grammar with one
+nonterminal for each \(W_i\), read off from this definition, has size and rule
 thickness \(O(n)\): follow unary branches to a required rule and use
 unary branches below it. Nevertheless every characteristic sample for
 \(W_n\) must contain \(w_n^*\) if the same operator succeeds on the
@@ -139,8 +140,13 @@ grammar formalism fixed. For CFGs of any rank the very same operator
 The extra condition restricts the targets and lets us prove that
 short examples suffice. What does it exclude?
 
-For \(n\ge2\) it excludes \(W_n\) with the typing \(s_{\mathrm U}\), since
-\(\lfloor\mathrm{aa}\rfloor\) can be cut around either \(\mathrm a\).
+For \(n\ge2\) it excludes \(W_n\) with the typing \(s_{\mathrm U}\). Cutting
+\(\lfloor\mathrm{aa}\rfloor\) around either \(\mathrm a\) gives the pairs
+\((\lfloor,\mathrm a\rfloor)\) and \((\lfloor\mathrm a,\rfloor)\) of equal
+type. In \(W_2\) they share the context \(\lceil\hole\mathrm a\hole\rceil\),
+but \(\hole\lceil\mathrm a\rceil\lfloor\mathrm a\hole\rfloor\) accepts only the
+first. For \(n>2\) enclose both contexts in further brackets \(\lceil,\rceil\).
+
 For arbitrary targets we use two factorizations of a power,
 \[
  w^4=w\cdot w\cdot w^2=w^2\cdot w\cdot w
@@ -184,8 +190,10 @@ these distinctions (Table~\ref{tab:operators}).
 Typing biases were studied for automata in~\cite{CFKH04}.
 For context-free grammars, \cite{KuriyamaTCS1} gave an explicit
 operator, polynomial bounds for window and group typings, and the
-family \(L_n\) (our \(W_n\)) for one particular typing. Here we classify \emph{each}
-fixed typing. The earlier upper bound for arbitrary typings uses the typed
+family \(L_n\) (our \(W_n\)) for one particular typing. Its hypothesis on windows and groups
+was shown to be sufficient and not claimed to be necessary. Here we classify
+\emph{each} fixed typing by a necessary and sufficient condition, which holds
+for all those typings (Section~\ref{sec:onehole}). The earlier upper bound for arbitrary typings uses the typed
 thickness \(\ttyp_s(G)\), the maximum, over the realized typed
 nonterminals, of the length of a shortest yield. Our upper bound uses
 short distribution representatives, which need not be yields, and the lower bound encodes the bracket construction over the original
@@ -196,7 +204,7 @@ who study learning with membership and equivalence queries.
 
 \paragraph{Organization.}
 Section~\ref{sec:model} states the two main theorems.
-Section~\ref{sec:learn} derives the learning bounds from short completions.
+Section~\ref{sec:learn} derives the upper bounds for learning from short completions.
 Sections~\ref{sec:growth}--\ref{sec:period} bound these completions, and
 Section~\ref{sec:lower} proves the lower bounds.
 
@@ -207,7 +215,7 @@ Section~\ref{sec:lower} proves the lower bounds.
 Fix a nonempty finite alphabet \(\Sigma\) and, as
 in~\cite{KuriyamaTCS1}, a surjective morphism
 \(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup, the
-\emph{typing}. Write \(\eps\) for the empty word. As
+\emph{typing}. Write \(\eps\) for the empty word and call nonempty words \emph{positive}. As
 in~\cite[Lemma~2.2]{KuriyamaTCS1}, \(\M^\sharp=\M\cup\{\mathbf 1_\sharp\}\)
 is \(\M\) with a fresh identity \(\mathbf 1_\sharp\) adjoined, even if
 \(\M\) already has one, and \(\widehat s:\Sigma^*\twoheadrightarrow\M^\sharp\)
@@ -390,8 +398,8 @@ most \(f\).
 
 \begin{definition}[Evidence]\label{def:evidence}
 Let \(L\subseteq\Sigma^*\) be nonempty. For a grammar \(G\) write \(L(G)\)
-for its language; for finite sequences \(\sigma,\tau\) of words write
-\(\sigma\tau\) for their concatenation, and \(()\) for the empty
+for its language; for finite sequences \(\phi,\psi\) of words write
+\(\phi\psi\) for their concatenation, and \(()\) for the empty
 sequence.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item An \emph{operator} is a map \(K\mapsto\widehat G_K\) from finite
@@ -407,13 +415,13 @@ repetitions are arbitrary. As in~\cite{KuriyamaTCS1}, its prefixes are
 words to grammars. It \emph{identifies} \(L\) if for every text \(\mathcal T\) for
 \(L\) there is \(n_0\) such that \(\mathcal A(\mathcal T[n])=\mathcal A(\mathcal T[n_0])\)
 for all \(n\ge n_0\) and \(L(\mathcal A(\mathcal T[n_0]))=L\).
-\item A finite sequence \(\sigma\) of words of \(L\) is a \emph{semantic
+\item A finite sequence \(\phi\) of words of \(L\) is a \emph{semantic
 locking sequence}~\cite{BB75,JORS99} for \(L\) and a learner
 \(\mathcal A\) if
 \[
- L(\mathcal A(\sigma\tau))=L\qquad\text{for every finite sequence \(\tau\) of words of \(L\), including \(\tau=()\).}
+ L(\mathcal A(\phi\psi))=L\qquad\text{for every finite sequence \(\psi\) of words of \(L\), including \(\psi=()\).}
 \]
-The grammar \(\mathcal A(\sigma\tau)\) may vary with \(\tau\); only its
+The grammar \(\mathcal A(\phi\psi)\) may vary with \(\psi\); only its
 language is fixed.
 \item A finite set \(\mathcal F\subseteq L\) \emph{forces inclusion} if
 \(L\subseteq L'\) for every \(L'\in\Promise{\holes}{s}\) with
@@ -424,6 +432,10 @@ data of~\cite{KuriyamaTCS1}, and that of a finite
 sequence \((w_1,\ldots,w_n)\) is \(\sum_{i=1}^n(|w_i|+1)\).
 \end{enumerate}
 \end{definition}
+An operator is \emph{successful} if every nonempty target has a
+characteristic sample for it, and a learner is successful if it identifies
+every nonempty target.
+
 \paragraph{Representatives.}
 Let \(G\) present a target \(L\), and let \(A\in V(G)\) have fan-out
 \(d\). A type vector \(\uu m\in\M^d\) is \emph{realized} at \(A\) if
@@ -465,8 +477,6 @@ some finite subset of \(L\) of cost at most \(p(|G|,\taurule)\)
 forces inclusion.
 \end{enumerate}
 \end{theorem}
-The learning statement is (b). Its proof uses the short representatives
-of (a), and its construction also gives (c) and (d).
 In (b) and (c) the operator or learner is chosen before \(L\) and
 \(G\); only the sample or sequence depends on them. Hypotheses need
 not satisfy the promise. Even when the criterion fails,
@@ -478,7 +488,7 @@ The effect of a second hole does not depend on the shape of the
 grammar: at \(\holes\ge2\) the conclusion holds for every typing,
 already for \(f=1\). The one-hole lower bound needs rank two, since for
 linear CFGs, of rank one, Theorem~8.3 of~\cite{KuriyamaTCS1} gives
-characteristic samples polynomial in the grammar size for every typing. The family of Section~\ref{sec:lower} has rank two.
+characteristic samples polynomial in the grammar size for every typing.
 
 The bound \(f\le\holes\) cannot be dropped. For \(\holes=1\), fan-out two and
 rank one the class is already unlearnable. Yoshinaka's language
@@ -488,17 +498,6 @@ condition for every typing: two factors with a common context contain both
 \(\mathrm b\) and \(\mathrm d\), or are equal, and the block between them
 determines the sentence. No learner identifies an infinite language together
 with all its nonempty finite subsets~\cite{Gold}.
-
-Sufficiency is proved in Section~\ref{sec:proof-main} from the short
-completions of Theorem~\ref{th:completion}, and necessity in
-Section~\ref{sec:proof-necessity}.
-
-A representative can be much shorter than every yield. Let
-\(D_0\to\mathrm a\) and \(D_i\to D_{i-1}D_{i-1}\mid\#\) for \(1\le i\le n\), and
-add a start symbol that generates \(\{\mathrm a,\#\}^+\) and can call \(D_n\).
-With a typing that records whether \(\#\) occurs, the only yield of \(D_n\)
-without \(\#\) is \(\mathrm a^{2^n}\). The letter \(\mathrm a\) has the same
-type and distribution, so it represents this type of \(D_n\).
 
 \subsection{Short completions}\label{sec:patterns}
 
@@ -526,7 +525,7 @@ For positive words define \(x\sim y\) by the simultaneous conditions
 This is a congruence, being an intersection of congruences. We count
 its classes on the words of transient type:
 \[
- D_{\holes,s}(n)=
+ \operatorname{cl}_{\holes,s}(n)=
  \bigl|\{[x]_{\sim}:x\in\Sigma^+,\ |x|\le n,\ s(x)\notin\minideal\}\bigr|.
 \]
 The restriction to transient types is essential. With the trivial typing
@@ -542,7 +541,7 @@ In each of (iii) and (iv) one polynomial, depending only on
 \(\Sigma,s,f,\holes\), serves all presentations and patterns.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \(\holes\ge2\) or \(\Fcomm{s}\) holds.
-\item \(D_{\holes,s}(n)\) is polynomially bounded.
+\item \(\operatorname{cl}_{\holes,s}(n)\) is polynomially bounded.
 \item Every feasible pattern has a completion of length polynomial in
 \(|G|,\taurule,m\), uniformly in the rank.
 \item For presentations of rank at most two, every type of a positive
@@ -615,12 +614,12 @@ By additivity the resulting sentence has length at most the sum of
 the least lengths of the path rules, which are distinct. Hence
 \[
  \min_{w\in \Wuse{\pi}}|w|
- \le\sum_{\sigma\in P}\minlen(\sigma)
+ \le\sum_{\pi'\in P}\minlen(\pi')
  \le |G|(1+\tauNT),
 \]
-since \(\minlen(\sigma)\le a_\sigma+k_\sigma\tauNT\) for a
-rule of rank \(k_\sigma\), and both \(\sum_\sigma a_\sigma\) and
-\(\sum_\sigma k_\sigma\) are at most \(|G|\). Maximizing over
+since \(\minlen(\pi')\le a_{\pi'}+k_{\pi'}\tauNT\) for a
+rule of rank \(k_{\pi'}\), and both \(\sum_{\pi'}a_{\pi'}\) and
+\(\sum_{\pi'}k_{\pi'}\) are at most \(|G|\). Maximizing over
 \(\pi\) proves the assertion.
 \end{proof}
 
