@@ -1,5 +1,6 @@
 import P13.ShortPairLocalPeriod
 import P13.MinimalShortChange
+import Mathlib.Tactic.Ring
 
 /-! Lemmas "Few sites" and "Local period" of the edition of
 24 December 2026. All replacements enter the minimal ideal, where the
