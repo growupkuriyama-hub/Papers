@@ -1,7 +1,7 @@
 # Paper 13 Lean formalization
 
 The current target is the English and Japanese edition of 25 December 2026
-at `e860439`. [COVERAGE_DEC25.md](COVERAGE_DEC25.md) lists the Lean witness
+at `d9f2a58` (Lean run at `e860439`, same numbered statements). [COVERAGE_DEC25.md](COVERAGE_DEC25.md) lists the Lean witness
 for each of its 43 numbered entries, and what is not covered.
 [Checkpoint 322](checkpoints/322-dec25-section6-verification.md) records the
 build, the regression files and the axiom audit. The workflow
