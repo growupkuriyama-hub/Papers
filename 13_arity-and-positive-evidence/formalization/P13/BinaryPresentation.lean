@@ -307,15 +307,14 @@ theorem binary_form (G : GeneralCFG N A) {init : N} (hInit : G.initial={init}) {
   rw [←hLang] at hw
   obtain ⟨start,hs,_,_⟩ := hw
   have hStart : B.initial={start} := Set.eq_singleton_iff_unique_mem.mpr ⟨hs,fun X hX => hOne X start hX hs⟩
-  have hProd := (NullableBinaryCFG.retained_table_counts G.binaryTable).2.trans G.binary_size_bound
+  have hProd : Fintype.card G.binary.retained.Production≤8*G.presentationSize := (NullableBinaryCFG.retained_table_counts G.binaryTable).2.trans G.binary_size_bound
   have hRules := positive_rule_count G.binary.retained start
   have hR : (explicit B start).rules.card≤24*G.presentationSize := by
     refine hRules.trans ?_
     omega
   have hG : 1≤G.presentationSize := by
-    by_contra h
-    have h0 : Fintype.card (Live.Label G.binary.retained.positive)≤0 := by omega
-    exact (Fintype.card_eq_zero_iff.mp (Nat.le_zero.mp h0)).false start
+    have h0 : 0<Fintype.card (Live.Label G.binary.retained.positive) := Fintype.card_pos_iff.mpr ⟨start⟩
+    omega
   refine ⟨_,inferInstance,B,start,hStart,hLang,fun X => (hLive X).1,fun X => (hLive X).2,hCard,hR,?_⟩
   refine (presentation_size B start).trans (max_le (by omega) ?_)
   omega
@@ -324,6 +323,7 @@ variable {S : Type} [Semigroup S] [Fintype S] [DecidableEq S]
 local instance binaryPresentationWordEq : DecidableEq (Word A) :=
   fun u v => decidable_of_iff (u.toList=v.toList) FreeMonoid.toList.injective.eq_iff
 
+omit [Fintype A] [DecidableEq A] in
 private theorem positive_context (L : Set (Word A)) {d : ℕ} (hd : 0<d) (E : TupleContext A d)
     (x : Tuple A d) : E.accepts (L\{1}) x ↔ E.accepts L x := by
   have hp := MCFG.TupleLearning.total_positive hd x
@@ -334,7 +334,7 @@ private theorem positive_context (L : Set (Word A)) {d : ℕ} (hd : 0<d) (E : Tu
   rw [h2,FreeMonoid.length_one] at hh
   omega
 
-omit [Fintype S] [DecidableEq S] in
+omit [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S] in
 theorem positive_promised (s : PosWord A →ₙ* S) {L : Set (Word A)} {h : ℕ} (hL : SubUpTo s L h) :
     SubUpTo s (L\{1}) h := by
   intro d hd hdh x y ht hs
@@ -376,9 +376,8 @@ theorem one_word_operator (s : PosWord A →ₙ* S) (onto : Function.Surjective 
     (FanOne.grammar_rank _ (rank_two B start))
   rw [hWhole] at hChar
   have hG : 1≤G.presentationSize := by
-    by_contra h0
-    have h1 : Fintype.card V≤0 := by omega
-    exact (Fintype.card_eq_zero_iff.mp (Nat.le_zero.mp h1)).false start
+    have h0 : 0<Fintype.card V := Fintype.card_pos_iff.mpr ⟨start⟩
+    omega
   refine ⟨F,hChar.1,?_,?_,?_⟩
   · intro K hF hK
     ext w
