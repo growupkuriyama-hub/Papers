@@ -10,7 +10,7 @@
 | `\tauNT` | \(\tau\) | 非終端記号の量（TCS #1・Y11 の厚み） |
 | `\minlen` | \(\mu\) | 最短総産出長（\(\mu(A)\)、\(\mu(\pi)\)、節点の \(\mu(v)\)） |
 | `\excess` | \(\delta\) | 規則の超過 |
-| `\Wuse{\pi}` | \(W_\pi\) | 規則を使う文の集合 |
+| `\Wuse{\pi}` | \(L(G;\pi)\) | 規則を使う文の集合 |
 | `\ctxlen{E}` | \(\lvert E\rvert_0\) | 文脈の文字数 |
 | `\Promise{\holes}{s}` | \(\mathcal S_{\bar d}(s)\) | 対象クラス（約束） |
 | `\Fcomm{s}` | \(\mathrm F_s\) | 可換なファイバーの条件 |
