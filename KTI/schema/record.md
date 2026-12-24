@@ -47,3 +47,10 @@ against `verified_baseline`. For example, a Stage 9 mapping resolves to a
 row of the audited crosswalk, not necessarily a single Lean declaration.
 The statement number belongs to that audited edition. Locator status and
 Lean verification provenance are independent.
+
+A bilingual source track may add `parallel_locator` with the other
+language's pinned TeX path, opening line and heading. The source
+edition remains the same Git commit. Correspondence of numbered
+environments is checked by kind, label and reconstructed counter
+in the pinned entrypoint order; this is not a certification of
+translation equivalence. The English locator remains the ID basis.
