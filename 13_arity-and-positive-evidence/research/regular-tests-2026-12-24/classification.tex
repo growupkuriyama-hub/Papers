@@ -1,0 +1,741 @@
+\section{Introduction}\label{sec:intro}
+
+How much positive evidence does a distributional learner need?
+Consider the grammar \(S\to\mathrm aS\mathrm b\mid\mathrm c\).
+In the construction of Clark and Eyraud~\cite[Examples~4 and~5]{CE},
+the two sentences \(\mathrm c\) and \(\mathrm{acb}\) suffice to recover its language.
+Both words occur in the empty context. Identifying them allows the
+learner to replace the central \(\mathrm c\) in \(\mathrm{acb}\) by
+\(\mathrm{acb}\) again, and hence to derive every
+\(\mathrm a^n\mathrm c\mathrm b^n\), \(n\ge0\).
+
+For a language \(L\subseteq\Sigma^*\), let
+\(\D_L(x)=\{(u,v)\in\Sigma^*\times\Sigma^*:uxv\in L\}\) be the distribution of a nonempty word
+\(x\). The inference above is sound under the following form of
+Harris's distributional principle~\cite{Harris1954}:
+\[
+ \D_L(x)\cap\D_L(y)\ne\varnothing
+ \quad\Longrightarrow\quad \D_L(x)=\D_L(y)
+ \qquad(x,y\in\Sigma^+).
+\]
+A language satisfying this condition is \emph{substitutable}.
+We use the nonempty-factor convention of
+\(0,0\)-substitutability~\cite{Y08}. To see why one might restrict
+the inference, consider \emph{I saw the dog}, \emph{I saw the dogs}
+and \emph{the dog barks}. The shared context of \emph{dog} and
+\emph{dogs} would license \emph{the dogs barks}. A finite type
+distinguishing the two forms blocks this inference.
+
+Following~\cite{KuriyamaTCS1}, fix a surjective morphism
+\(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup.
+We require the implication only when \(s(x)=s(y)\). The learner can
+still identify the resulting class of context-free languages from
+positive data. The difficulty is quantitative. A nonterminal may
+derive words of several types, and its shortest yield supplies
+evidence for only one of them. How long must the examples for the
+other types be?
+
+\subsection{Two typings of the same semigroup}\label{sec:intro-price}
+
+Following Yoshinaka~\cite[\S4.3]{Y11}, we distinguish the number of
+examples from their total length. We add a unit cost per word. The parameters
+are the grammar size \(|G|\) and the \emph{rule thickness} \(\taurule\),
+the maximum, over rules, of the length of a shortest sentence using
+the rule. Grammar size alone cannot suffice even for singletons:
+\(D_0\to\mathrm a\), \(D_i\to D_{i-1}D_{i-1}\) generate only
+\(\mathrm a^{2^n}\) from \(D_n\)~\cite{dlH97,CE}.
+
+Let \(s_1\) record whether a word in \(\{\mathrm a,\#\}^+\) contains
+\(\#\). Its values form the semilattice
+\(\Uone=\{1,\zeta\}\), with identity \(1\) and zero \(\zeta\).
+Unmarked words have type \(1\), and marked words have type \(\zeta\).
+Adding a marked alternative gives
+\[
+ D_0\to\mathrm a,\qquad D_i\to D_{i-1}D_{i-1}\mid\#
+ \qquad(1\le i\le n).
+\]
+Every nonterminal has a one-letter yield, yet the only unmarked yield
+of \(D_n\) still has length \(2^n\). To see why this need not make learning expensive, add a start
+symbol \(S\) with rules \(S\to D_n\mid\mathrm aS\mid\#S\mid
+\mathrm a\mid\#\). The language is now \(\{\mathrm a,\#\}^+\) and
+satisfies the substitution condition. The shortest unmarked yield of
+\(D_n\) is unchanged, but the single letter \(\mathrm a\) has the
+same type and exactly the same distribution.
+
+Now use \(\mathrm a,\lfloor,\rfloor\) as unmarked letters and
+\(\lceil,\rceil\) as marked letters, over
+\(\Gamma_{\mathrm{br}}=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\).
+The new typing \(s_{\mathrm U}:\Gamma_{\mathrm{br}}^+\twoheadrightarrow\Uone\)
+has the same codomain. Consider the family of~\cite[Proposition~6.4]{KuriyamaTCS1}:
+\[
+ W_0=\{\mathrm a\},\qquad
+ W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
+ \qquad(i\ge1).
+\]
+For instance, \(W_1=\{\lfloor\mathrm{aa}\rfloor,\lceil\mathrm a\rceil\}\).
+The unique unmarked word \(w_i^*\) has length \(3\cdot2^i-2\).
+Both \(W_n\) and \(W_n\setminus\{w_n^*\}\), for \(n\ge1\), satisfy the
+one-hole condition for \(s_{\mathrm U}\) (Lemmas~\ref{lem:source}
+and~\ref{lem:delete}). The grammar for \(W_n\) has size and rule
+thickness \(O(n)\): follow unary branches to a required rule and use
+unary branches below it. Nevertheless every characteristic sample for
+\(W_n\) must contain \(w_n^*\) if the same operator succeeds on the
+smaller target. Otherwise the union with a characteristic sample for
+the smaller language would require two different answers on the same
+input.
+
+What distinguishes the two typings? The words of type \(1\) under
+\(s_1\) are powers of a single letter. Under \(s_{\mathrm U}\) they include
+\(\mathrm a\) and \(\lfloor\), which do not commute. Our first result
+shows that precisely this distinction matters.
+
+\subsection{The number of holes}\label{sec:intro-second}
+
+Yoshinaka~\cite{Y11} extended substitution to discontinuous
+constituents. A tuple \(\uu x=(x_1,\ldots,x_d)\) of nonempty words
+fills a context
+\[
+ E=v_0\hole v_1\cdots\hole v_d,\qquad
+ E[\uu x]=v_0x_1v_1\cdots x_dv_d .
+\]
+The inner gaps are nonempty. The outer words may be empty. Define
+\(\D_L(\uu x)=\{E:E[\uu x]\in L\}\) and type tuples componentwise.
+For each \(1\le d\le\holes\) we require that two \(d\)-tuples of the
+same type sharing an accepting context have equal distributions.
+We consider multiple context-free grammars (MCFGs)~\cite{Seki} of
+fan-out at most \(f\le\holes\). We keep the two bounds separate so
+that we can vary the number of holes even for context-free grammars.
+
+For example, in the cross-serial language
+\(\{\mathrm a^n\mathrm b^m\#\mathrm c^n\mathrm d^m:n,m\ge1\}\),
+the pairs \((\mathrm a^n,\mathrm c^n)\) all fill
+\(\hole\,\mathrm b\#\hole\,\mathrm d\).
+This language satisfies the condition for every number of holes
+when the type records the set of letters (Example~\ref{ex:cross}).
+The example also illustrates why the choice of contexts matters.
+As in~\cite[\S3.1]{Y11}, we exclude empty components and empty
+inner gaps throughout.
+
+Allowing grammars of fan-out larger than the number of holes \(\holes\)
+already makes the class unlearnable for \(\holes=1\), fan-out two and
+rank one. Yoshinaka's example
+\cite[\S4.1]{Y11} is
+\(L_*=\{\mathrm a^n\mathrm b\mathrm c^n\mathrm d\mathrm e^n:n\ge0\}\).
+It has a fan-out-two grammar of rank one. It and all its nonempty
+finite subsets satisfy the one-hole condition for every typing on
+this alphabet. Indeed, two different sentences agree only on a
+prefix of \(\mathrm a\)'s and a suffix of \(\mathrm e\)'s. The two
+fillings therefore contain both separators, and the central block
+fixes the exponent and hence the exterior uniquely. A learner for
+this class would have to identify an infinite language and all its
+nonempty finite subsets, which is impossible~\cite{Gold}.
+
+\paragraph{The classification (Theorem~\ref{th:main}).}
+Call an idempotent \emph{transient} if it lies outside the smallest
+nonempty two-sided ideal of \(\M\). At one hole, polynomial evidence
+suffices exactly when
+\[
+ s(x)=s(y)=e=e^2,\qquad e\text{ transient}
+ \quad\Longrightarrow\quad xy=yx .
+\]
+For \(\Uone\) the only such idempotent is \(1\). The criterion holds
+for \(s_1\) and fails for \(s_{\mathrm U}\). Failure always forces an exponentially
+long word, already for grammars of rank two over the given alphabet.
+The same criterion governs characteristic samples, semantic locking
+sequences, distribution representatives and finite sets forcing
+inclusion. Quantifying over all alphabets and onto assignments of
+letters gives exactly the finite local groups (Corollary~\ref{cor:letters}).
+
+For \(\holes\ge2\) polynomial evidence suffices for every typing.
+First, \(W_n\) is no longer a target when \(n\ge2\). The word
+\(\lfloor\mathrm{aa}\rfloor\) has two factorizations with middle part
+\(\mathrm a\),
+\[
+ \lfloor\mathrm{aa}\rfloor
+ =\lfloor\cdot\mathrm a\cdot\mathrm a\rfloor
+ =\lfloor\mathrm a\cdot\mathrm a\cdot\rfloor .
+\]
+Since \(\lceil\lfloor\mathrm{aa}\rfloor\rceil\in W_2\), the pairs
+\((\lfloor,\mathrm a\rfloor)\) and \((\lfloor\mathrm a,\rfloor)\), which
+have equal types, share a context with gap \(\mathrm a\). The two-hole
+condition would allow exchanging them in every context. This would turn
+the sentence \(\lfloor\lceil\mathrm a\rceil\lfloor\mathrm{aa}\rfloor\rfloor\)
+of \(W_2\) into
+\(\lfloor\mathrm a\lceil\mathrm a\rceil\lfloor\mathrm a\rfloor\rfloor\),
+which is not in \(W_2\). For \(n>2\) enclose all these words in \(n-2\)
+pairs \(\lceil,\rceil\).
+
+For arbitrary targets we likewise use two factorizations of one word,
+\[
+ w^4=w\cdot w\cdot w^2=w^2\cdot w\cdot w
+ \qquad\bigl(s(w)^2=s(w)\bigr).
+\]
+If \(w^4\) occurs in an accepted sentence, the pairs \((w,w^2)\) and
+\((w^2,w)\) share a context with gap \(w\). Hence in every exterior
+context and for every nonempty \(z\) one may exchange
+\(w\,z\,w^2\) and \(w^2\,z\,w\). With one hole, two cuts with the
+same exterior give identical fillings by cancellation.
+Theorem~\ref{th:test} turns the two-hole exchange into a
+length-preserving reduction to a single bounded regular language,
+uniformly over all targets. This gives a precise restriction on the
+expressive power of multidimensional substitutability, a concern
+raised in~\cite{CY16}. The reduction alone does not shorten examples.
+The length bound requires a separate argument in Section~\ref{sec:completion}.
+
+\subsection{Regular constraints on examples}\label{sec:intro-tests}
+
+Suppose a nonterminal of fan-out two occurs in a context
+\(u\hole v\hole w\) with a yield of type \((m_1,m_2)\). To name its
+distribution it suffices to find \emph{any} accepted sentence
+\(uxvyw\) with \(s(x)=m_1\) and \(s(y)=m_2\). The pair \((x,y)\)
+need not be derived by that nonterminal. Both requirements on \(x,y\)
+are regular constraints.
+
+Theorem~\ref{th:completion} allows arbitrary fixed regular tests on
+independently filled slots. Already for a single test language \(R\)
+the question is whether
+\[
+ \min\{|w|:w\in L(G)\cap R\}
+\]
+is polynomially bounded whenever the intersection is nonempty.
+At one hole the answer depends only on the test languages, even when
+the substitution typing is unrelated to them. For example, requiring
+a marker and forbidding it can give different answers
+(Example~\ref{ex:direction}). The criterion can be checked directly
+on each test automaton (Theorem~\ref{th:pair}).
+
+\paragraph{Relation to earlier work.}
+In Gold's model~\cite{Gold} a learner must eventually stabilize on a
+correct grammar on every enumeration of the target. A characteristic
+sample instead specifies a finite set whose presence guarantees a
+correct hypothesis on any larger positive sample~\cite{dlH97,EHY16}.
+Clark and Eyraud~\cite{CE} constructed such sets for substitutable
+context-free languages. Yoshinaka~\cite{Y08,Y11} distinguished
+cardinality, total length and update time, and extended the method to
+\(k,l\)-substitution and multidimensional substitution. We retain
+these distinctions. For fixed rank our polynomial bounds use
+\(O(|G|)\) examples and polynomial update time. Without a rank bound
+the tuple construction may take exponential time.
+
+Typing biases were studied for automata in~\cite{CFKH04}.
+For context-free grammars, \cite{KuriyamaTCS1} gave an explicit
+operator, polynomial bounds for window and group typings, and the
+family \(L_n\) (our \(W_n\)) for one particular typing. Here we classify \emph{each}
+fixed typing. The earlier upper bound for arbitrary typings uses the typed
+thickness \(\ttyp_s(G)\), the length of a shortest yield at a prescribed type. Our upper bound uses short
+distribution representatives,
+and the lower bound encodes the bracket construction over the original
+alphabet. The many-sorted approach of~\cite{Y15} supplies the setting
+for transferring the length bounds to learning. The tuple congruence
+argument is related to that of Yoshinaka and Clark~\cite[Lemma~3]{YC},
+who study learning with membership and equivalence queries.
+
+\paragraph{Organization.}
+Section~\ref{sec:model} states the two classification theorems.
+Section~\ref{sec:learn} derives the learning upper bounds from the
+completion theorem. Section~\ref{sec:growth} counts substitution
+classes. Sections~\ref{sec:completion} and~\ref{sec:period} bound the
+length of a shortest completion for two or more holes and for one hole,
+respectively. Section~\ref{sec:lower} proves the lower bounds and
+gives the decision procedure for regular tests.
+
+\section{Preliminaries and main theorems}\label{sec:model}
+
+\subsection{Contexts and typed substitutability}
+
+Fix a nonempty finite alphabet \(\Sigma\) and, as
+in~\cite{KuriyamaTCS1}, a surjective morphism
+\(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup, the
+\emph{typing}. Write \(\eps\) for the empty word. As
+in~\cite[Lemma~2.2]{KuriyamaTCS1}, \(\M^\sharp=\M\cup\{\mathbf 1_\sharp\}\)
+is \(\M\) with a fresh identity \(\mathbf 1_\sharp\) adjoined, even if
+\(\M\) already has one, and \(\widehat s:\Sigma^*\twoheadrightarrow\M^\sharp\)
+extends \(s\) by \(\widehat s(\eps)=\mathbf 1_\sharp\). We use the same
+notation for every typing, for instance \(\T^\sharp\) and \(\widehat t\).
+
+\begin{definition}[Typed substitutability]\label{def:sub}
+Let \(d\ge1\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{\(d\)-context} is \(E=v_0\hole v_1\cdots\hole v_d\), with
+\(v_i\in\Sigma^*\) and \(v_i\ne\eps\) for \(0<i<d\). The number of letters
+in \(E\), not counting holes, is \(\ctxlen{E}=\sum_i|v_i|\). Write \(E[\uu x]\) for simultaneous filling by
+\(\uu x\in(\Sigma^+)^d\), \(|\uu x|=\sum_i|x_i|\), and
+\(s(\uu x)=(s(x_1),\ldots,s(x_d))\).
+\item For \(L\subseteq\Sigma^*\) put
+\[
+ \D_L(\uu x)=\{E:E[\uu x]\in L\},\qquad
+ \uu x\disteq{L}{s}\uu y\ \Longleftrightarrow\
+ s(\uu x)=s(\uu y)\ \text{and}\ \D_L(\uu x)=\D_L(\uu y).
+\]
+\item \(\Sub_d(s)\) is the class of languages \(L\subseteq\Sigma^*\)
+such that \(\uu x\disteq{L}{s}\uu y\) whenever \(\uu x,\uu y\in(\Sigma^+)^d\)
+have equal type and some \(d\)-context \(E\) satisfies
+\(E[\uu x],E[\uu y]\in L\).
+\item For \(\holes\ge1\) put
+\(\Promise{\holes}{s}=\bigcap_{d=1}^{\holes}\Sub_d(s)\).
+Membership of a target in \(\Promise{\holes}{s}\) is a \emph{promise}:
+the operators and learners below assume it and do not test it.
+\end{enumerate}
+\end{definition}
+For \(d=1\) we identify the context \(u\hole v\) with the terminal
+context \((u,v)\), so that \(\D_L(x)\) is the distribution of~\cite{KuriyamaTCS1}.
+Thus \(\Sub_1(s)\) is the class \(\mathsf{RS}_s\) of~\cite{KuriyamaTCS1},
+and its context-free members form \(\Ccf{s}\); for the trivial typing,
+\(\Promise{\holes}{s}\) is exactly the class of
+\(\holes\)-dimensionally substitutable languages of~\cite{Y11}.
+For words, distribution equality is syntactic
+congruence restricted to positive words.
+
+We say that \(E\) \emph{accepts} \(\uu x\) in \(L\) if
+\(E[\uu x]\in L\). We will repeatedly use the following consequence
+of Definition~\ref{def:sub}.
+\begin{lemma}[One context, one class]\label{lem:onecontext}
+Let \(L\in\Sub_d(s)\) and \(\uu m\in\M^d\). If a \(d\)-context accepts two
+tuples \(\uu x,\uu y\) of type \(\uu m\), then \(\uu x\disteq{L}{s}\uu y\).
+Hence each context accepts at most one of any pairwise inequivalent
+tuples of type \(\uu m\); in particular, if tuples of type \(\uu m\) with
+different total lengths are never equivalent, an accepting context
+determines the total length of its filling.
+\end{lemma}
+\begin{proof}
+The first claim is the definition of \(\Sub_d(s)\): the two tuples have
+equal type and share an accepting context. The rest follows from it.
+\end{proof}
+
+\subsection{Grammars and measures}
+
+We use the good multiple context-free grammars of~\cite{Y11}.
+The conditions below ensure that every occurrence of a nonterminal
+in a successful derivation determines a context of the required kind.
+
+\begin{definition}[Good MCFGs]\label{def:mcfg}
+An MCFG \(G=(V,\Sigma,P,S_0)\) consists of a finite set \(V=V(G)\) of
+nonterminals, each \(A\in V\) with a fan-out \(d_A\ge1\), a start
+symbol \(S_0\in V\) with \(d_{S_0}=1\), and a finite set \(P\) of rules
+\[
+ A\to\rho(B_1,\ldots,B_k),\qquad \rho=(\rho_1,\ldots,\rho_{d_A}),\quad
+ \rho_j\in(\Sigma\cup \mathrm{Var}(\rho))^+,
+\]
+of rank \(k\ge0\), where \(B_1,\ldots,B_k\in V\) and
+\(\mathrm{Var}(\rho)=\{x_{i,j}:1\le i\le k,\ 1\le j\le d_{B_i}\}\); the
+variable \(x_{i,j}\) stands for the \(j\)-th component of the \(i\)-th
+child, and no component \(\rho_j\) is empty. The rule is \emph{good} if
+the following hold; \ref{g:linear} and \ref{g:order} concern the
+concatenation \(\rho_1\rho_2\cdots\rho_{d_A}\), and \ref{g:nonadj}
+concerns each component \(\rho_j\) separately.
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+\item\label{g:linear} \emph{Linearity.} Every variable of
+\(\mathrm{Var}(\rho)\) occurs exactly once in
+\(\rho_1\rho_2\cdots\rho_{d_A}\): no component of a child is copied or
+deleted.
+\item\label{g:order} \emph{Order.} For each \(i\), the variables
+\(x_{i,1},\ldots,x_{i,d_{B_i}}\) occur in this order in
+\(\rho_1\rho_2\cdots\rho_{d_A}\): the components of each child keep
+their order.
+\item\label{g:nonadj} \emph{Non-adjacency.} No \(\rho_j\) contains a
+factor \(x_{i,j'}x_{i,j''}\) with the same \(i\): within one component,
+two components of the same child are never adjacent. Across the
+boundary between \(\rho_j\) and \(\rho_{j+1}\) they may be.
+\end{enumerate}
+The yields \(L_G(A)\subseteq(\Sigma^+)^{d_A}\) are the least sets
+such that \(\rho[\uu u_1,\ldots,\uu u_k]\in L_G(A)\) whenever
+\(A\to\rho(B_1,\ldots,B_k)\) is a rule and \(\uu u_i\in L_G(B_i)\);
+here \(\rho[\uu u_1,\ldots,\uu u_k]\) replaces each \(x_{i,j}\) by
+the \(j\)-th component of \(\uu u_i\). A derivation tree records the
+rules used, and a \emph{successful} tree is one whose root is
+labelled by a rule of \(S_0\); its yield is a word of
+\(L(G)=L_G(S_0)\subseteq\Sigma^+\). We call \(G\) good if all its
+rules are good, and trim if every rule and every declared nonterminal
+occur in successful trees (a nonterminal occurs as the head of a node).
+A \emph{presentation} of a language \(L\) is a good trim MCFG \(G\)
+with \(L(G)=L\setminus\{\eps\}\). CFGs are the MCFGs of fan-out one.
+\end{definition}
+
+For a child \(B\) of fan-out two, the templates
+\((x_{1,1},x_{1,2})\) and \((x_{1,1}\mathrm a x_{1,2})\) are allowed.
+The template \((x_{1,1}x_{1,2})\) violates~\ref{g:nonadj}, and
+\((x_{1,2}\mathrm a x_{1,1})\) violates~\ref{g:order}. The distinction
+between adjacency within a component and adjacency across components
+will be used in Lemma~\ref{lem:geometry}(a).
+
+The fan-out of \(G\) is \(\max_A d_A\), and its rank \(r_G\) is the
+largest rank of its rules. We state the bounds for good presentations.
+Standard normalizations preserve the positive language~\cite{Seki,Y11},
+but elimination of empty components can depend on rank. We give
+the quantitative bound for non-adjacency in
+Lemma~\ref{lem:nonadjacent} and treat arbitrary CFGs in
+Section~\ref{sec:wordops}. We exclude \(L\subseteq\{\eps\}\) from
+the grammar bounds. Membership of \(\eps\) is learned separately.
+
+\begin{definition}[Size and thickness]\label{def:measures}
+For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with nonempty language put
+\[
+ |G|=\max\Bigl(1,\ |V|+\sum_{A\to\rho(B_1,\ldots,B_k)\in P}\bigl(1+k+|\rho_1\cdots\rho_{d_A}|\bigr)\Bigr),
+\]
+counting nonterminals, rules, child slots, letters and variable
+occurrences. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
+\(\pi\in P\) let \(\Wuse{\pi}\subseteq L(G)\) be the set of words with a
+successful tree using \(\pi\). For \(A\in V\) let
+\(\minlen(A)=\min_{\uu u\in L_G(A)}|\uu u|\) be the least total yield length
+of \(A\); it exists since \(G\) is trim. For a rule
+\(\pi\colon A\to\rho(B_1,\ldots,B_k)\) let \(a_\pi\) be the number of
+letters in \(\rho_1\cdots\rho_{d_A}\), and put
+\[
+ \minlen(\pi)=a_\pi+\sum_{i=1}^k\mu(B_i),\qquad
+ \excess(\pi)=\minlen(\pi)-\minlen(A),
+\]
+the \emph{least length at} \(\pi\) and the \emph{excess} of \(\pi\). The
+\emph{nonterminal thickness} and the \emph{rule thickness} are
+\[
+ \tauNT=\max_{A\in V}\minlen(A),\qquad
+ \taurule=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in \Wuse{\pi}}|w|\Bigr).
+\]
+\end{definition}
+We call a yield \emph{ordinary} when no type is prescribed.
+As in~\cite[p.~269]{Y08} and~\cite{KuriyamaTCS1}, the nonterminal
+thickness is written \(\tau_G\); on good CFGs it is the thickness
+\(\tau_G\) of~\cite{KuriyamaTCS1}. In~\cite[\S4.3]{Y11}, however,
+\(t_G\) denotes our \(\tauNT\) and \(\tau_G\) denotes our \(\taurule\).
+The latter has a floor of one here. Part (b) below
+explains why either thickness gives the same polynomial classification.
+
+\begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
+Let \(G\) be a good trim MCFG with \(L(G)\ne\varnothing\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let a node of a successful tree for \(w\) be labelled by a rule
+of \(A\), with yield \(\uu u\). Then \(w=E[\uu u]\) for a
+\(d_A\)-context \(E\), and replacing the subtree at the node by any
+derivation tree of \(A\) with yield \(\uu u'\) gives the sentence
+\(E[\uu u']\). In particular, for each \(A\in V\) there is a
+\(d_A\)-context \(E_A\) with \(\ctxlen{E_A}\le\taurule\) and
+\(E_A[\uu u]\in L(G)\) for every \(\uu u\in L_G(A)\), and
+\(E_{S_0}=\hole\).
+\item Every rule \(\pi\) satisfies \(\excess(\pi)\ge0\) and
+\(a_\pi\le\mu(\pi)\le\taurule\). Moreover \(\tauNT\le\taurule\le|G|(1+\tauNT)\).
+This part uses only~\ref{g:linear}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Induct on the depth of the node. At the root \(E=\hole\). By
+\ref{g:linear} and~\ref{g:order}, the components of a child occupy
+disjoint subintervals of the parent's components in component order;
+replacing them by holes gives the child's context. Its inner gaps are
+nonempty: between parent components by the induction hypothesis, and
+within one parent component by~\ref{g:nonadj}, which puts a letter or a
+variable between them. The second claim follows from~\ref{g:linear}
+and~\ref{g:order}. For the last claim put \(E_{S_0}=\hole\). For any
+other nonterminal \(A\), choose a rule \(\pi\) with head \(A\) and a
+shortest word \(w\in \Wuse{\pi}\), and let \(E_A\) be the context at an
+occurrence of \(\pi\) in a successful tree for \(w\). Then
+\(\ctxlen{E_A}\le |w|\le\taurule\) by the definition of \(\taurule\).
+
+(b) Let \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) be a rule. By
+\ref{g:linear}, \(|\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_i|\uu u_i|\),
+so the total yield length of a tree is the sum of the letters written
+at its nodes (additivity). Applying \(\pi\) to shortest children gives a
+yield of length \(\minlen(\pi)\), so \(\minlen(A)\le\mu(\pi)\); a sentence using
+\(\pi\) contains a subtree of length at least \(\minlen(\pi)\), so
+\(\minlen(\pi)\le\min_{w\in \Wuse{\pi}}|w|\le\taurule\). Taking the
+maximum over \(A\) of \(\minlen(A)\le\minlen(\pi)\le\taurule\), with \(\pi\)
+any rule with head \(A\), gives \(\tauNT\le\taurule\). The bound
+\(a_\pi\le\minlen(\pi)\) holds by definition.
+
+Among successful trees with a marked occurrence of \(\pi\), choose
+one minimizing the depth of that occurrence. The nodes on the path
+from the root to the marked node have distinct heads, since otherwise
+replacing the upper subtree by the lower one preserves the marked
+occurrence and shortens the path. Replace the subtrees rooted at
+children of path nodes outside the path (including all children of the
+marked node) by trees of the corresponding nonterminals with least
+total yield length.
+By additivity the resulting sentence has length at most the sum of
+the least lengths of the path rules, which are distinct. Hence
+\[
+ \min_{w\in \Wuse{\pi}}|w|
+ \le\sum_{\sigma\in P}\minlen(\sigma)
+ \le |G|(1+\tauNT),
+\]
+since \(\minlen(\sigma)\le a_\sigma+k_\sigma\tauNT\) for a
+rule of rank \(k_\sigma\), and both \(\sum_\sigma a_\sigma\) and
+\(\sum_\sigma k_\sigma\) are at most \(|G|\). Maximizing over
+\(\pi\) proves the assertion.
+\end{proof}
+
+\begin{lemma}[Non-adjacency is a normal form]\label{lem:nonadjacent}
+Drop the non-adjacency requirement from the definition of a rule.
+Every such presentation of fan-out at most \(f\), with size \(|G|\),
+rank \(r\) and nonterminal thickness \(\tauNT\), can be converted into an
+equivalent presentation satisfying it. The result has rank at most
+\(r\), size at most \(2^{f-1}|G|\), the same \(\tauNT\), and rule
+thickness at most \(2^{f-1}|G|(1+\tauNT)\).
+\end{lemma}
+\begin{proof}
+We use the construction of Yoshinaka~\cite[Lemma~1]{Y11}, which keeps
+the bounds on fan-out and rank. To each nonterminal \(B\) of fan-out
+\(d\) and each partition \(\kappa\) of \(\{1,\ldots,d\}\) into intervals it
+assigns \(B^{\kappa}\), which derives the tuples of \(B\) with the
+components of each block concatenated; the start symbol is
+\(S_0^{\{\{1\}\}}\), and the result is trimmed. There are \(2^{d-1}\)
+partitions into intervals and each copy of a rule is no larger than the
+rule, so the size is at most \(2^{f-1}|G|\). Concatenation preserves total
+lengths and trimming removes no yield of a retained symbol, while every
+original nonterminal keeps a copy, so \(\tauNT\) is unchanged. The thickness
+bound is Lemma~\ref{lem:geometry}(b), which uses only~\ref{g:linear}.
+\end{proof}
+Thus for fixed \(f\) all bounds in \(|G|,\taurule\) transfer to presentations
+without the non-adjacency condition. In Theorem~\ref{th:main}(a)
+the nonterminals are those of the normalized presentation.
+
+\subsection{Transient idempotents}\label{sec:transient}
+
+The one-hole side of the classification is decided by the following
+condition on a typing. We state it for an arbitrary typing
+\(t:\Sigma^+\twoheadrightarrow\T\), since Section~\ref{sec:observation}
+applies it to typings other than \(s\).
+
+\begin{definition}[Transient idempotents and commuting fibres]\label{def:transient}
+Let \(t:\Sigma^+\twoheadrightarrow\T\) be a typing.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{two-sided ideal} of \(\T\) is a nonempty subset
+\(I\subseteq\T\) with \(xy,yx\in I\) for all \(x\in I\) and \(y\in\T\).
+The \emph{minimal ideal} \(\minideal\) is the intersection of all
+two-sided ideals of \(\T\). Values in \(\T\setminus\minideal\) are
+\emph{transient}.
+\item Idempotents are ordered by \(e'\le e\) if \(e'e=ee'=e'\).
+\item The \emph{fibre} of an idempotent \(e\) is \(t^{-1}(e)\).
+\item The typing satisfies \(\Fcomm{t}\) if every transient
+idempotent fibre consists of pairwise commuting words:
+\begin{equation}\tag{\(\Fcomm{t}\)}\label{eq:F}
+ t(x)=t(y)=e=e^2\notin \minideal\quad\Longrightarrow\quad xy=yx .
+\end{equation}
+\end{enumerate}
+\end{definition}
+The intersection in (a) is a two-sided ideal, and hence the least one:
+\(\T\) is an ideal, and for ideals \(I,I'\) we have \(xy\in I\cap I'\)
+whenever \(x\in I\) and \(y\in I'\), so finite intersections of ideals
+are nonempty ideals. Consequently, if \(t(u)\in\minideal\) then
+\(t(w)\in\minideal\) for every word \(w\) with factor \(u\). If \(\T\) is a
+group then \(\minideal=\T\) and no value is transient. For \(\Uone\) the
+minimal ideal is \(\{\zeta\}\), so the identity \(1\) is a transient
+idempotent. Its fibre is \(\mathrm a^+\) under \(s_1\) and
+\(\{\mathrm a,\lfloor,\rfloor\}^+\) under \(s_{\mathrm U}\), so \(\Fcomm{s_1}\)
+holds and \(\Fcomm{s_{\mathrm U}}\) fails (\(\mathrm a\lfloor\ne\lfloor\mathrm a\)).
+
+A positive word is \emph{primitive} if it is not a power \(u^k\) with
+\(k\ge2\) of another word; for example \(\mathrm{ab}\) is primitive, and
+\(\mathrm{abab}=(\mathrm{ab})^2\) is not. Every positive word \(x\) is a
+power \(z^n\) of a unique primitive word \(z\), its \emph{primitive
+root}, and two positive words commute exactly when they have the same
+primitive root~\cite[\S1.3, p.~7]{BPR}. For example, \(\mathrm{ab}\) and
+\(\mathrm{abab}\) commute (their primitive root is \(\mathrm{ab}\)), while
+\(\mathrm{ab}\) and \(\mathrm{ba}\) do not. Thus under \eqref{eq:F} the
+words of a transient idempotent fibre all have the same primitive root
+\(z\), and the fibre is contained in \(\{z^n:n\ge1\}\).
+
+\subsection{Evidence}\label{sec:evidence}
+
+Fix \(\Sigma\), a typing \(s\), a comparison bound \(\holes\ge1\) and a
+fan-out bound \(1\le f\le\holes\). The \emph{targets} are the languages
+\(L\in\Promise{\holes}{s}\) that have a presentation of fan-out at
+most \(f\).
+
+\begin{definition}[Evidence]\label{def:evidence}
+Let \(L\subseteq\Sigma^*\) be nonempty. For a grammar \(G\) write \(L(G)\)
+for its language; for finite sequences \(\sigma,\tau\) of words write
+\(\sigma\tau\) for their concatenation, and \(()\) for the empty
+sequence.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An \emph{operator} is a map \(K\mapsto\widehat G_K\) from finite
+subsets of \(\Sigma^*\) to grammars. A finite set \(\mathcal F\subseteq L\)
+is \emph{characteristic} for \(L\) (with respect to the operator) if
+\(L(\widehat G_K)=L\) for every finite \(K\) with
+\(\mathcal F\subseteq K\subseteq L\).
+\item A \emph{text} for \(L\) is an infinite sequence
+\(\mathcal T=(w_1,w_2,\ldots)\) of words with \(\{w_i:i\ge1\}=L\); order and
+repetitions are arbitrary. As in~\cite{KuriyamaTCS1}, its prefixes are
+\(\mathcal T[n]=(w_1,\ldots,w_n)\).
+\item A \emph{learner} is a map \(\mathcal A\) from finite sequences of
+words to grammars. It \emph{identifies} \(L\) if for every text \(\mathcal T\) for
+\(L\) there is \(n_0\) such that \(\mathcal A(\mathcal T[n])=\mathcal A(\mathcal T[n_0])\)
+for all \(n\ge n_0\) and \(L(\mathcal A(\mathcal T[n_0]))=L\).
+\item A finite sequence \(\sigma\) of words of \(L\) is a \emph{semantic
+locking sequence}~\cite{BB75,JORS99} for \(L\) and a learner
+\(\mathcal A\) if
+\[
+ L(\mathcal A(\sigma\tau))=L\qquad\text{for every finite sequence \(\tau\) of words of \(L\), including \(\tau=()\).}
+\]
+The grammar \(\mathcal A(\sigma\tau)\) may vary with \(\tau\); only its
+language is fixed.
+\item A finite set \(\mathcal F\subseteq L\) \emph{forces inclusion} if
+\(L\subseteq L'\) for every \(L'\in\Promise{\holes}{s}\) with
+\(\mathcal F\subseteq L'\).
+\item The \emph{cost} of a finite set \(\mathcal F\) is
+\(\|\mathcal F\|=\sum_{w\in\mathcal F}(|w|+1)\), the characteristic
+data of~\cite{KuriyamaTCS1}, and that of a finite
+sequence \((w_1,\ldots,w_n)\) is \(\sum_{i=1}^n(|w_i|+1)\).
+\end{enumerate}
+\end{definition}
+\paragraph{Sets, sequences and cost.}
+For a learner whose output depends only on the set of observed words,
+a sequence locks semantically exactly when its underlying set is
+characteristic for the induced operator. Indeed the sets obtained by
+extending the sequence are precisely the finite supersets within
+\(L\). For an order-sensitive learner this conclusion can fail
+(Section~\ref{sec:texts}). A locking sequence controls the answer on
+all positive continuations. Its length places no bound on when an
+arbitrary text presents its words.
+
+We charge for expanded words. For example, \(w_n^*\) in
+Section~\ref{sec:intro-price} has a straight-line program of size
+\(O(n)\)~\cite{Lohrey12}, but its cost here is \(3\cdot2^n-1\).
+The same distinction applies after the fixed encoding of
+Section~\ref{sec:lower}.
+
+\paragraph{Representatives.}
+Let \(G\) present a target \(L\), and let \(A\in V(G)\) have fan-out
+\(d\). A type vector \(\uu m\in\M^d\) is \emph{realized} at \(A\) if
+some yield \(\uu u\in L_G(A)\) has \(s(\uu u)=\uu m\). We then write
+\(X=(A,\uu m)\); for \(d=1\) this is the typed symbol \(A_m\)
+of~\cite[Section~5.1]{KuriyamaTCS1}. All yields of \(A\) of type
+\(\uu m\) are accepted by the context \(E_A\) of
+Lemma~\ref{lem:geometry}(a), so by Lemma~\ref{lem:onecontext} they lie
+in one \(\disteq{L}{s}\)-class. This class, the closure of the yields
+of \(A\) of type \(\uu m\) under \(\disteq{L}{s}\), is the \emph{class of} \(X\). Realization
+is needed only to define this class.
+
+A \emph{representative} of \(X\) is any tuple in the class of \(X\),
+whether or not \(A\) derives it. The class contains the yields of \(A\)
+of type \(\uu m\) and may contain other tuples as well. In
+Section~\ref{sec:intro-price}, for instance, the type \(1\) is realized
+at \(D_n\) by its yield \(\mathrm a^{2^n}\). The single letter
+\(\mathrm a\) has the same type and the same distribution in
+\(\{\mathrm a,\#\}^+\), so it is a representative of \((D_n,1)\),
+although \(D_n\) cannot derive it for \(n>0\). Where~\cite{KuriyamaTCS1}
+names \(A_m\) by its shortest yield, we allow any representative.
+
+\begin{theorem}[Evidence]\label{th:main}
+Fix \(\Sigma\), \(s\) and \(1\le f\le\holes\).
+The following four assertions are each equivalent to
+\[
+                 \holes\ge2\quad\text{or}\quad \Fcomm{s}.
+\]
+In each assertion the polynomial \(p\) may depend only on the fixed
+parameters. The pair \((L,G)\) ranges over all targets and their
+presentations of fan-out at most \(f\), with no bound on rank.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a polynomial \(p\) such that for every \((L,G)\)
+and every realized \(X=(A,\uu m)\) in \(G\), some representative
+of \(X\) has total length at most \(p(|G|,\taurule)\).
+\item There exist a computable operator and a polynomial \(p\) such
+that for every \((L,G)\), the operator admits a characteristic
+sample for \(L\) of cost at most \(p(|G|,\taurule)\).
+\item There exist a learner identifying the target class and a
+polynomial \(p\) such that for every \((L,G)\), the learner admits
+a semantic locking sequence for \(L\) of cost at most
+\(p(|G|,\taurule)\).
+\item There is a polynomial \(p\) such that for every \((L,G)\),
+some finite subset of \(L\) of cost at most \(p(|G|,\taurule)\)
+forces inclusion.
+\end{enumerate}
+\end{theorem}
+In (b) and (c) the operator or learner is chosen before \(L\) and
+\(G\); only the sample or sequence depends on them. Hypotheses need
+not satisfy the promise. Even when the criterion fails,
+identification is possible (Sections~\ref{sec:wordops}
+and~\ref{sec:texts}), but on the family of Section~\ref{sec:lower}
+every successful method needs the same exponentially long sentence.
+
+The effect of a second hole does not depend on the shape of the
+grammar: at \(\holes\ge2\) the conclusion holds for every typing,
+already for \(f=1\). The one-hole lower bound needs rank two, since for
+linear CFGs, of rank one, Theorem~8.3 of~\cite{KuriyamaTCS1} gives
+characteristic samples for \(\Rec{s}\) polynomial in the grammar size
+for every typing. The family of Section~\ref{sec:lower} has rank two.
+
+As seen in Section~\ref{sec:transient}, \(\Fcomm{s_1}\) holds and
+\(\Fcomm{s_{\mathrm U}}\) fails. At one hole the theorem therefore
+separates \(s_1\) from \(s_{\mathrm U}\), and at \(\holes\ge2\) both give
+polynomial evidence. Over all alphabets and onto letter assignments,
+the one-hole criterion characterizes the finite local groups
+(Corollary~\ref{cor:letters}).
+
+Sufficiency is proved in Section~\ref{sec:proof-main} by taking
+\(t=s\) and \(\Tests=2^{\M}\) in Theorem~\ref{th:completion} and using
+the short completions for learning. Necessity is proved in
+Section~\ref{sec:proof-necessity}.
+
+\subsection{Independent observation}\label{sec:observation}
+
+The typing \(s\) still determines which substitutions are licensed.
+A second typing \(t\) specifies the restrictions on each slot.
+For instance, \(u\hole v\hole w\) with tests \(C_1,C_2\) represents
+\(u\,t^{-1}(C_1)\,v\,t^{-1}(C_2)\,w\). Here \(v\) may be empty:
+a pattern need not be a substitution context.
+
+\begin{definition}[Patterns and exposed idempotents]\label{def:tests}
+Fix a second typing \(t:\Sigma^+\twoheadrightarrow\T\) and a family
+\(\Tests\subseteq 2^{\T}\) of permitted slot \emph{tests}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{pattern} of size \(m\ge0\) is a sequence of \(m\) letters or
+slots, each slot labelled by a test \(C\in\mathcal C\). A
+\emph{completion} in \(L\) fills each slot independently by a positive
+word \(x\) with \(t(x)\) in its test, so that the resulting word
+belongs to \(L\). Slots can be adjacent. A pattern is \emph{feasible}
+if it has a completion. For the empty pattern the only possible
+completion is \(\eps\).
+\item An idempotent \(e\) is \emph{exposed} by the tests if for some
+idempotent \(e'<e\), some \(C\in\mathcal C\) and some \(p,q\in\T^\sharp\),
+\begin{equation}\label{eq:exposed}
+ peq\in C,\qquad pe'q\notin C .
+\end{equation}
+\item Put
+\[
+ I=\{x\in\T:\T^\sharp x\T^\sharp\text{ contains no exposed idempotent}\}.
+\]
+\item The tests satisfy \(\Fcomm{\Tests}\) if
+\begin{equation}\tag{\(\Fcomm{\Tests}\)}\label{eq:FC}
+ t(x)=t(y)=e,\quad e\text{ exposed}\quad\Longrightarrow\quad xy=yx .
+\end{equation}
+\end{enumerate}
+\end{definition}
+A finite list of regular languages is recognized by the product of
+their transition morphisms, so a single \(t\) serves any finite list of
+tests. The full family permits every subset, in particular exact
+values. In \eqref{eq:exposed} the direction matters. The test must accept the product with \(e\) and reject
+the product obtained by replacing \(e\) by \(e'\).
+The set \(I\) is the largest ideal disjoint from the exposed
+idempotents, by inclusion of principal ideals.
+For the full family the exposed idempotents are exactly the transient
+ones, so \eqref{eq:FC} is \eqref{eq:F} (Lemma~\ref{lem:restricted}).
+
+For positive words define \(x\sim y\) by the simultaneous conditions
+\[
+ |x|=|y|,\quad s(x)=s(y),\quad t(x)=t(y),\quad
+ \D_L(x)=\D_L(y)\quad(\forall L\in\Promise{\holes}{s}).
+\]
+This is a congruence, being an intersection of congruences. Define
+\[
+ D_{\holes,s,t,\Tests}(n)=
+ \bigl|\{[x]_{\sim}:x\in\Sigma^+,\ |x|\le n,\ t(x)\notin I\}\bigr|.
+\]
+The quantifier over \(L\) includes languages without a grammar
+presentation. In contrast, the length bounds below concern presentations.
+
+\begin{theorem}[Independent observation]\label{th:completion}
+Fix \(\Sigma,s,t,\Tests\) and \(1\le f\le\holes\). For presentations of fan-out
+at most \(f\) with \(L\in\Promise{\holes}{s}\), the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\holes\ge2\) or \eqref{eq:FC} holds.
+\item \(D_{\holes,s,t,\Tests}(n)\) is polynomially bounded.
+\item Every feasible pattern has a completion of length polynomial in
+\(|G|,\taurule,m\), uniformly in the rank.
+\item For presentations of rank at most two and every \(C\in\Tests\),
+if \(L(G)\cap t^{-1}(C)\ne\varnothing\), then it contains a word
+of length polynomial in \(|G|,\taurule\).
+\end{enumerate}
+\end{theorem}
+
+For \(\holes=1\) condition (ii) is a statement about words alone.
+Every singleton satisfies \(\Sub_1(s)\) (Section~\ref{sec:growth}),
+so \(D_{1,s,t,\Tests}(n)\) is just the number of positive words of
+length at most \(n\) with \(t\)-value outside \(I\).

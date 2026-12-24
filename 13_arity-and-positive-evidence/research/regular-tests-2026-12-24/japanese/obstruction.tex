@@ -1,0 +1,246 @@
+\section{一穴での指数下界}\label{sec:lower}
+
+(iv) \(\Rightarrow\) (i) の対偶を示し、同時に定理~\ref{th:main} の必要性を証明する。
+\(\holes=1\) で、露出した冪等元 \(e\) において \eqref{eq:FC} が破れるとする。
+\eqref{eq:exposed} の \(e',p,q,C\) をとる。与えられた字母の上で、自明な型付けでも代入可能な言語を作る。
+
+まず任意の代入用の型付け \(s\) に対し、検査 \(C\) に通る唯一の文が指数長なのに、文法のサイズと規則の厚みが線形となる族を構成する。次に \(t=s\) で全検査を許すとき、その文を除いても対象クラスにとどまることから、二つの対象で成功するどの学習法にもその文が必要となることを示す。
+
+\paragraph{考え方}
+下の源言語 \(W_n\) の括弧は二択の履歴を記録する。源の各文字を値 \(e\) の符号語で符号化するが、一文字だけは小さい値 \(e'\) の符号語にする。
+するとその文字を含まない唯一の履歴が値 \(e\) の唯一の語になり、それは指数的に長い。
+要点は符号化が代入可能性を保つことである。共有された一穴文脈からはつねに源の部分木が丸ごと見え、他のどの文脈でもそれを交換できる。
+
+\subsection{代入可能な元の言語}
+
+第~\ref{sec:intro}節の源の文字 \(\mathrm a,\lfloor,\rfloor,\lceil,\rceil\) を用い、
+\[
+ W_0=\{\mathrm a\},\qquad
+ W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
+ \qquad(i\ge1).
+\]
+とする。これは \cite{KuriyamaTCS1} の命題~6.4 の族 \(L_n\) である（以下では \(L_n\) をその符号化に使うので \(W_n\) と書く）。\(\lceil\) を含まない唯一の語は長さ \(3\cdot2^i-2\) で、閉じ文字からどちらの分岐を選んだかが分かる。
+空でない因子についての代入可能性は同命題の (i) で、構文解析器により証明されている。自己完結のため、ここでは違いを対にして直接示す。この証明は空の因子も扱う。
+
+\begin{lemma}[元の言語の代入可能性]\label{lem:source}
+空の因子も許して \(uxv,uyv\in W_n\) なら、\(x,y\) の \(W_n\) での分布は等しい。
+相異なるなら両方の長さが三以上である。
+\end{lemma}
+\begin{proof}
+\(W_n\) の語の中に \(W_i\) の語が現れれば、必ず階層 \(i\) の部分木全体である。
+実際、\(\mathrm a\) は葉であり、開き文字で始まる部分木は対応する閉じ文字で終わる。
+その最初の葉までに並ぶ開き文字数が階層を与える。従ってどの出現でも \(W_i\) の任意の語に交換できる。
+
+二つの木を根から比べる。分岐が同じなら対応する子を比べ、異なればそこで止まり、両部分木を丸ごと対にする。
+これで違いは同じ階層どうしの互いに素な部分木対に分かれ、対と対の間の文字列は一致する。
+各対では先頭文字も末尾文字も異なる。従って共通の接頭辞 \(u\) は最初の対より前で終わり、共通の接尾辞 \(v\) は最後の対より後で始まる。
+違いがあれば \(x,y\) はそれぞれ少なくとも一つ、根が葉ではない長さ三以上の部分木を丸ごと含む。
+\(x\) のどの出現でもこれらを対の相手に交換すれば \(y\) になり、逆も同様である。
+\end{proof}
+
+\subsection{与えられた字母上の符号化}
+
+\eqref{eq:exposed} の \(p,q\) を表す語 \(\bar p,\bar q\) を選び、\(\mathbf 1_\sharp\) は空語で表す。この両外部を初めから構成に含める。
+値 \(e\) の可換でない \(x_0,y_0\) を選び、
+\[
+ \alpha=x_0y_0,\quad \beta=y_0x_0,\quad {\ell_\alpha}=|\alpha|=|\beta|,\quad
+ \xi=|\Xi|,\quad R_0=2\xi+12 ,
+\]
+とする。ここで \(\Xi\) は値 \(e'\) の語で \(\xi {\ell_\alpha}>|\bar p|+|\bar q|\) とする。\(e'\) は冪等なので正の冪を取ればよい。
+五文字に相異なるタグ \({\chi}_\sigma\in\{\alpha,\beta\}^3\) を割り当て、次の符号を使う。
+\[
+ {\omega}_\sigma=\beta\alpha^{R_0}\beta\,{\chi}_\sigma \gamma_\sigma {\chi}_\sigma,\quad
+ \gamma_\lceil=\Xi^{\ell_\alpha},\quad \gamma_\sigma=\alpha^\xi\ (\sigma\ne\lceil),\qquad
+ \ell_\omega=(R_0+8+\xi)\ell_\alpha .
+\]
+目印 \(\beta\alpha^{R_0}\beta\) が境界を、二つのタグが元の文字を、\(\gamma_\sigma\) が値を決める。各符号語の長さは \(\ell_\omega\) であり、値は \(\lceil\) で \(e'\)、他で \(e\) である。\(L_n=\operatorname{enc}(W_n)\) と書く。
+
+\begin{lemma}[境界の認識]\label{lem:boundary}
+\(\bar p L_n \bar q\) で \(\alpha^{R_0}\beta\) が現れるのは表示された位置に限る。
+\end{lemma}
+\begin{proof}
+表示された \(\alpha^{R_0}\) の間の隙間は、両外部の隙間も含めて長さ高々 \((8+2\xi)\ell_\alpha\) である。
+候補の反復部分と各表示位置の反復部分の重なりがすべて \(\ell_\alpha\) 文字未満なら、候補は高々二つの反復部分と一つの隙間にしかかからない。長さは \((10+2\xi)\ell_\alpha<R_0\ell_\alpha\) 未満となり矛盾する。従って上の出現のうち長さ \(R_0\ell_\alpha\) の \(\alpha^{R_0}\) は、表示された \(\alpha^{R_0}\) の一つと少なくとも \(\ell_\alpha\) 文字重なる。
+その \(\ell_\alpha\) 文字から右への周期的な延長は両者で一致する。実際の語がこの延長から初めて外れるのは、ともに直後の \(\beta\) が \(\alpha\) と初めて異なる位置である。
+この位置は一つに決まり、それぞれの反復の末尾からの距離も同じだから、反復の末尾は一致する。ここでは \(\alpha\ne \beta\) だけを使った。
+\end{proof}
+
+\begin{lemma}[部分木全体の復元]\label{lem:encoded}
+言語 \(\bar p L_n \bar q\) は自明な型付け \(s_0:\Sigma^+\to\{1\}\)（\cite{KuriyamaTCS1} と同じ記法）に対して \(\Sub_1(s_0)\) に属する。
+\end{lemma}
+\begin{proof}
+\(uxv,uyv\in \bar p L_n \bar q\)、\(x\ne y\) とする。二つの\emph{符号化前}の語から最長共通接頭辞を除き、次に最長共通接尾辞を除く。
+補題~\ref{lem:source} より、残る因子 \(\hat x,\hat y\) は元のどの文脈でも交換でき、それぞれ三文字以上ある。先頭文字も末尾文字も異なる。
+
+従って付加語を含む二語の左右から最初の不一致は、\(\hat x,\hat y\) の各符号化の最初と最後のタグの中にある。
+両端を含む不一致間の区間はそれぞれ \(x,y\) に収まる。間に符号語が丸ごと一つあるので、\(x\) のどの出現でも補題~\ref{lem:boundary} により \(\ell_\omega\) を法とする位置が決まる。
+両端の符号語はそれぞれ \(\xi {\ell_\alpha}\) 文字を超えて見えており、付加語には収まらない。いずれも反対側のタグが丸ごと見えるので、この区間から \(\hat x\) がちょうど復元できる。
+
+そこで \(\hat x\) を \(\hat y\) に置き換える。不一致に至るまでの見えない両端は共通なので、ちょうど \(x\) が \(y\) に置き換わる。逆も同様である。
+\end{proof}
+
+\subsection{一つの型の削除}
+
+\(L_n\) で値 \(e\) の唯一の語 \(w_n=\operatorname{enc}(w_n^*)\) は長さ \(\ell_\omega(3\cdot2^n-2)\) である。他は値 \(e'\) をもつ。
+\(n\ge1\) とし、\(L_n\) と \(L_n^-=L_n\setminus\{w_n\}\) の開始記号をそれぞれ \(Y_n,Z_n\) とする。
+使わない規則は除く。
+\[
+\begin{aligned}
+ Y_0&\to {\omega}_{\mathrm a},\\
+ Y_i&\to {\omega}_\lfloor Y_{i-1}Y_{i-1} {\omega}_\rfloor\mid {\omega}_\lceil Y_{i-1} {\omega}_\rceil
+ &&(1\le i\le n),\\
+ Z_i&\to {\omega}_\lceil Y_{i-1} {\omega}_\rceil &&(1\le i\le n),\\
+ Z_i&\to {\omega}_\lfloor Z_{i-1}Y_{i-1} {\omega}_\rfloor\mid {\omega}_\lfloor Y_{i-1}Z_{i-1} {\omega}_\rfloor
+ &&(2\le i\le n).
+\end{aligned}
+\]
+\(Z\) の規則はどこかに \(\lceil\) を要求する。規則数と右辺記号数の和による CFG サイズは
+\((5n+1)(2\ell_\omega+3)\) 以下であり、\(\ell_\omega\) を固定すれば \(|G|=O(n)\) である。また単項分岐を使えば非終端記号の最短産出長の最大値は \((2n+1)\ell_\omega\) 以下になる。
+\(L_n\) では指定した規則まで単項分岐で降り、その子の下でも単項分岐を使えば \(\taurule=O(n)\) となる。
+\(L_n^-\) にも \(i\ge2\) で \(Z_i\to {\omega}_\lceil Z_{i-1} {\omega}_\rceil\) を追加すれば同様に \(\taurule=O(n)\) を確保できる。
+この冗長な規則は言語、線形サイズ、ランク二を保つ。
+
+固定語 \(\bar p,\bar q\) を加える開始規則で線形サイズ、線形の規則の厚み、ランク二以下は保たれる。
+任意の \(w\in L_n\) について
+\[
+ t(\bar p w\bar q)=\begin{cases}peq&w=w_n,\\pe'q&w\ne w_n.\end{cases}
+\]
+\eqref{eq:exposed} によりこの対象中で検査 \(C\) に合格するのは \(\bar p w_n \bar q\) だけである。
+
+従って無関係な任意の \(s\) のもとでも \(\bar p L_n \bar q\) は一空所の上界を破る。これは定理~\ref{th:completion} の (iv) \(\Rightarrow\) (i) である。
+
+各追加区間は元の規則の短い使用例に現れるので、この族では二分化しても根言語、線形サイズと線形の厚みが保たれる。
+従って代表の下界は単位規則と空規則を許す二分形でも成立する。
+
+\paragraph{検査から学習の下界へ}
+ここからは \(t=s\)、\(C=\{e\}\)、\(\bar p=\bar q=\eps\) とする。指定した型の語の長さを証拠量の下界に移すため、次の事実を使う。
+
+\begin{lemma}[一つの型の削除]\label{lem:delete}
+\(L\in\Sub_1(s)\)、\(\vartheta\in s(L\cap\Sigma^+)\)、\(L^{\setminus {\vartheta}}=\{w\in L:\widehat s(w)\ne {\vartheta}\}\) とする。
+このとき \(L^{\setminus {\vartheta}}\in\Sub_1(s)\) であり、\(L^{\setminus {\vartheta}}\) は \(L\) と正則言語の交わりである。
+\(L^{\setminus {\vartheta}}\) にも特性標本をもつ作用素についての \(L\) の特性標本、および \(L^{\setminus {\vartheta}}\) が空でないとき、それも同定する学習者についての \(L\) の意味的固定列は、すべて型 \(\vartheta\) の語を含む。
+\end{lemma}
+\begin{proof}
+非空な因子 \(x\) について \(\D_{L^{\setminus {\vartheta}}}(x)=\{(u,v)\in\D_L(x):\widehat s(u)s(x)\widehat s(v)\ne {\vartheta}\}\) であり、この選別は \(x\) に \(s(x)\) を通してだけ依存する。
+よって \(L^{\setminus {\vartheta}}\) で文脈を共有する同型の因子は \(L\) でも共有し、両方で分布が等しい。
+型 \(\vartheta\) の語を含まない \(L\) の特性標本は \(L^{\setminus {\vartheta}}\) に含まれ、\(L^{\setminus {\vartheta}}\) の特性標本と合わせると両方の出力を強制してしまう。
+小さい言語が空でなければ、そのような語を含まない固定列を \(L^{\setminus\vartheta}\) のテキストで延長できる。固定後の仮説言語は常に \(L\) である一方、このテキストでは小さい言語に収束しなければならず、矛盾する。集合についての議論は~\cite[命題6.4(iv)]{KuriyamaTCS1} を任意の型の削除へ一般化したものである。テキストを用いた議論は提示順に依存する学習者にも適用できる。
+\end{proof}
+
+\(s=t\) なら \(L_n^-=L_n^{\setminus e}\) なので補題~\ref{lem:delete} が使え、\(L_n^-\) は上の表示をもつ。
+
+対角を離れると小さい言語が条件を満たすとは限らない。自明な \(s\) では要求した \(t\) 値の費用が指数長でも証拠量は多項式である。
+
+\subsection{定理~\ref{th:completion} の証明}\label{sec:proof-completion}
+
+定理~\ref{th:completion} の各同値は異なる節で示した。それらをまとめる。
+
+\begin{proof}[定理~\ref{th:completion} の証明]
+(i) \(\Rightarrow\) (ii) と代表語。\(\holes\ge2\) なら第~\ref{sec:test}節のように \(\theta=(s,t)\) に定理~\ref{th:test} を使う。
+\(\holes=1\) なら補題~\ref{lem:restricted}(c) により値が \(I\) の外にある語は固定された有界正則言語に入り、各語がそれ自身の代表である。
+
+(ii) \(\Rightarrow\) (i)。(i) が破れれば \(\holes=1\) であり、補題~\ref{lem:restricted}(d) により同じ長さで \(I\) の外の同じ値をもつ \(2^j\) 個の異なる語がある。
+一穴では異なる語は異なる類に属する（第~\ref{sec:onehole}節）ので、増大度は指数的である。
+
+(i) \(\Rightarrow\) (iii)。\(\holes\ge2\) では第~\ref{sec:completion}節の上界 \eqref{bound} であり、\(r_G\le |G|\) なのでランクによらない。
+\(\holes=1\) では第~\ref{sec:period}節の最後の充足である。
+
+(iii) \(\Rightarrow\) (iv) は制限である。
+
+(iv) \(\Rightarrow\) (i)。(i) が破れれば \(\holes=f=1\) である。上の \(\bar p L_n\bar q\) の CFG はランク二で \(|G|,\taurule=O(n)\) であり、
+補題~\ref{lem:encoded} によりこの言語は \(\Sub_1(s_0)\) に属し、従って \(\Sub_1(s)\) にも属し、固定した検査 \(C\) に合格する唯一の文の長さは \(\Omega(2^n)\) である。
+\end{proof}
+
+この証明は同値性以上のことを与える。
+
+\begin{corollary}[量的な形]\label{cor:quant-completion}
+定理~\ref{th:completion}(ii) が成り立つとき、固定された有界正則言語に属する同じ長さの代表語を多項式時間で選べる。
+(i) が成り立たなければ (ii) の増大度は指数的であり、\(|G|,\taurule=O(n)\) であるのにある固定検査に合格する唯一の文が長さ \(\Omega(2^n)\) となり (iv) が破れる。
+\end{corollary}
+\begin{proof}
+代表語は上の (i)\(\Rightarrow\)(ii) のもので、定理~\ref{th:test} で計算されるか、語そのものである。増大度は (ii)\(\Rightarrow\)(i) のもの、族は (iv)\(\Rightarrow\)(i) のものである。
+\end{proof}
+
+\subsection{定理~\ref{th:main} の必要性}\label{sec:proof-necessity}
+
+\begin{proof}[定理~\ref{th:main} の必要性の証明]
+\(t=s\) で全検査を許すので、補題~\ref{lem:restricted}(b) により \eqref{eq:FC} は \(\Fcomm{s}\) である。
+\(\holes=1\) で \(\Fcomm{s}\) が破れるとする。上の族 \(L_n\) を、前後付加なしで検査 \(\{e\}\) とともに使う。
+ランクは二、\(|G|,\taurule=O(n)\) であり、型 \(e\) の語は長さ \(\Omega(2^n)\) の \(w_n\) だけである。
+\(n\ge1\) より \(L_n^-\ne\varnothing\) なので、\(\vartheta=e\) として補題~\ref{lem:delete} を使えば、成功する作用素の特性標本も成功する学習者の意味的固定列もすべて \(w_n\) を含み、(b) と (c) が破れる。
+\(w_n\) を含まない強制集合は \(L_n^-=L_n^{\setminus e}\in\Sub_1(s)\) に含まれ、これは \(L_n\) を含まないので (d) が破れる。
+根の型 \(e\) の代表は \(w_n\) と恒等文脈を共有するので、\(L_n\) の型 \(e\) の語すなわち \(w_n\) であり、(a) が破れる。
+\end{proof}
+
+\begin{corollary}[量的な形]\label{cor:quant-main}
+定理~\ref{th:main} で条件が成立するとき、ランクを固定すれば標本の個数は \(O(|G|)\)、更新時間は多項式で足りる。更新時間はそれまでに見たデータの大きさで測る。
+ランクの上限を外しても費用の評価は残る。条件が破れると、すでにランク二で、成功するすべての作用素・学習者が困難例の同じ指数長の語を必要とする。
+\end{corollary}
+\begin{proof}
+固定ランクでは命題~\ref{prop:ordinary} である。(b) に使う作用素はランクの上限を要しない。必要性の証明の族 \(L_n\) はランク二であり、補題~\ref{lem:delete} は成功するすべての作用素と学習者に当てはまる。
+\end{proof}
+
+\subsection{検査から条件を読み取る}\label{sec:reading}
+遷移半群を構成せずに判定できる。固定した外側のもとで自由に反復できる二つの異なるブロックと、一度使えば以後必ず検査に落ちる第三のブロックが障害となる。
+検査 \(C\in\mathcal C\) に対し \(\Rtest{C}=\{w\in\Sigma^+:t(w)\in C\}\) とおく。
+完全 DFA では状態 \(r\) から語 \(u\) を読んで達する状態を \(ru\) と書き、受理は正の語について読む。
+\begin{theorem}[三つのブロック]\label{th:pair}
+\(C\in\mathcal C\) について次は同値である。
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item この \(C\) で \eqref{eq:exposed} を満たすある冪等元 \(e\) のファイバーに、可換でない二語がある。
+\item \(\bar p,\bar q\in\Sigma^*\) と、長さの等しい相異なる三つの正の語 \(c_1,c_2,c_3\) があって、すべての \(w\in\{c_1,c_2,c_3\}^+\) について
+\[
+ \bar p w\bar q\in \Rtest{C}\quad\Longleftrightarrow\quad w\in\{c_1,c_2\}^+ .
+\]
+\item \(\Rtest{C}\) のある完全 DFA に、到達可能な状態 \(r\) と状態 \(r'\) があって、\textup{(i)} ある語が \(r\) を受理状態へ、\(r'\) を非受理状態へ送り、\textup{(ii)} ある正の語 \(z\) が \(rz=r'z=r'\) を満たし、\textup{(iii)} 同じ正の長さをもつ相異なる二語が、どちらも \(r\) を \(r\) へ、\(r'\) を \(r'\) へ送る。
+\end{enumerate}
+特に \textup{(a)} は \(\Rtest{C}\) を認識する射 \(t\) によらず、\textup{(c)} が \(\Rtest{C}\) の一つの完全 DFA で成り立つことと、すべての完全 DFA で成り立つことは同値である。
+\end{theorem}
+\begin{proof}
+長さの等しい二語が可換なのは、等しいときに限る。
+
+(a)\(\Rightarrow\)(b)。\(e'<e\) と \(p,q\) が \eqref{eq:exposed} を与えるとし、\(x,y\) を値 \(e\) の可換でない二語、\(z\) を値 \(e'\) の語とする。
+値 \(p,q\) の語 \(\bar p,\bar q\) を選ぶ（\(\mathbf 1_\sharp\) なら空語）。
+\(c_1=(xy)^{|z|}\)、\(c_2=(yx)^{|z|}\)、\(c_3=z^{|xy|}\) とおく。三語は同じ長さで、\(c_1\ne c_2\) であり、\(c_3\) は値が \(e'\ne e\) なので両者と異なる。
+\(\{c_1,c_2\}^+\) の積の値は \(e\)、\(c_3\) を含む積の値は \(e'\) である。よって (b) が成り立つ。
+
+(b)\(\Rightarrow\)(a)。この向きは \(t\) が \(\Rtest{C}\) を認識することだけを使う。
+\(2^k>|\T|\) となる \(k\) をとる。\(\{c_1,c_2\}\) のブロック \(k\) 個からなる相異なる積 \(a\ne b\) で値の等しいものがある。
+\(\idemexp{t}=|\T|!\) とおく。\(a^{\idemexp{t}}\ne b^{\idemexp{t}}\) は長さが等しく値は冪等元 \(e=t(a)^{\idemexp{t}}\) なので、可換でない。
+\(e'=(e\,t(c_3)\,e)^{\idemexp{t}}\) は \(e'\le e\) を満たす冪等元である。
+(b) より \(\bar p a^{\idemexp{t}}\bar q\in \Rtest{C}\)、\(\bar p(a^{\idemexp{t}}c_3a^{\idemexp{t}})^{\idemexp{t}}\bar q\notin \Rtest{C}\) なので、\(p=t(\bar p)\)、\(q=t(\bar q)\)（空の詰め物には \(\mathbf 1_\sharp\)）が \eqref{eq:exposed} を満たす。特に \(e'\ne e\) である。
+
+(a)\(\Rightarrow\)(c)。初期状態 \(i\) をもつ \(\Rtest{C}\) の完全 DFA をとる。その遷移射は \(\Rtest{C}\) を認識するので、(a)\(\Rightarrow\)(b)\(\Rightarrow\)(a) により、冪等な作用 \(E'<E\)、\(i\bar p E\bar q\) が受理で \(i\bar p E'\bar q\) が非受理となる語 \(\bar p,\bar q\)、\(E\) として作用する長さの等しい相異なる二語 \(a',b'\) がある。
+\(r=i\bar p E\)、\(r'=i\bar p E'\) とおく。\(\bar q\) が (i) を、\(E'\) として作用する語が (ii) を、\(a',b'\) が (iii) を与える。
+
+(c)\(\Rightarrow\)(b)。\(\bar p\) を \(r\) に達する語、\(\bar q\) を (i) の語、\(u\ne v\) を (iii) の二語、\(z\) を (ii) の語とする。
+\(c_1=u^{|z|}\)、\(c_2=v^{|z|}\)、\(c_3=z^{|u|}\) とおく。\(\{c_1,c_2\}\) のブロックは \(r\) と \(r'\) を固定し、\(c_3\) は両者を \(r'\) へ送る。
+よって \(c_3\) を含まない積は \(r\) を \(r\) へ、\(c_3\) を含む積は \(r\) を \(r'\) へ送る。(i) より (b) が成り立つ。
+また \(rc_3=r'\ne r=rc_1=rc_2\) なので \(c_3\ne c_1,c_2\) である。
+
+(b) は \(\Rtest{C}\) だけに言及するので、同値性はすべての認識射とすべての完全 DFA について成り立つ。
+\end{proof}
+
+\begin{corollary}[正則言語についての判定]\label{cor:intrinsic}
+条件~\eqref{eq:FC} が成り立たないのは、\(\Tests\) のある検査が定理~\ref{th:pair} の条件を満たすときに限る。
+したがってこの条件は検査を同時に認識する射によらず、検査ごとに異なる射を使っても、各検査について個別に成立することと全体で成立することは同値である。
+\(n\) 状態の完全 DFA で与えられた検査については、時間 \(O(|\Sigma|n^2)\) で判定できる。
+\end{corollary}
+\begin{proof}
+前半の二つの主張は定理~\ref{th:pair} の (a)\(\Leftrightarrow\)(b) から従う。
+時間の上界には、状態の対を頂点とし、文字 \(a\) ごとに辺 \((r,r')\to(ra,r'a)\) をもつ同期積の上で (c) を調べる。
+
+\emph{区別する接尾語。} (i) は、第一成分が受理で第二成分が非受理の対からの後ろ向き到達可能性である。
+
+\emph{共通のリセット。} (ii) について、\((r,r')\) から \((r',r')\) への道では、第二成分は DFA における \(r'\) の強連結成分にとどまる。
+逆に、その成分の中で二成分が一致すれば、そろって \(r'\) へ戻れる。
+よって (ii) は、第二成分が DFA の一つの成分にとどまる辺だけを使った、対角からの後ろ向き到達可能性である。
+
+\emph{二つの閉路。} (iii) は、同期積における \((r,r')\) の強連結成分が、異なる文字をもつ内部の辺を二本出す頂点を含むことと同値である。
+長さの等しい相異なる閉路があれば、最初に分かれる箇所がそのような頂点である。
+逆にそのような二辺があれば、\((r,r')\) で閉じ、どちらかが終わる前に分かれる閉路 \(u_1\ne u_2\) が得られ、\(u_1u_2\) と \(u_2u_1\) が (iii) を満たす。
+
+三条件を満たす対のうち \(r\) が到達可能なものを探す。(i) より \(r\ne r'\) なので (ii) の道は正の長さをもつ。\(r\) の到達可能性と強連結成分は、頂点 \(n^2\) 個・辺 \(|\Sigma|n^2\) 本の同期積の大きさについて線形時間で求まる。
+\end{proof}
+従って固定された正則言語内の短い証人だけを求める条件は、それを認識するすべての状態変換に短い証人を求める条件より真に弱い。
+例~\ref{ex:direction} がすでに両者を分けている。

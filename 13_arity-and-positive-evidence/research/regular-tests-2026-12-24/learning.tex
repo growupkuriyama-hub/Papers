@@ -1,0 +1,477 @@
+\section{Characteristic samples and identification}\label{sec:learn}
+
+The characteristic set of Yoshinaka~\cite[\S4.2]{Y11} witnesses
+each rule by a sentence formed from a reaching context and shortest
+child yields. With typing, a single child may require several names,
+one per realized type. We first show that any representative of the
+appropriate distribution can serve as the name. We then apply
+Theorem~\ref{th:completion} to bound its length. The number of
+annotated rules poses a separate problem when the rank is unbounded
+(Table~\ref{tab:operators}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Operator & Targets & Characteristic samples & Update time\\
+\midrule
+\(\B^{\le c}_{f,s}\) (\S\ref{sec:tuples}) & rank at most \(c\) & \(O(|G|)\) words, polynomial cost & polynomial\\
+\(\Rec{s}\) (\S\ref{sec:wordops}) & \(\holes=1\), CFGs of any rank & \(O(|G|)\) words, polynomial cost & polynomial\\
+\(\B_{f,s}\) on enlarged data (\S\ref{sec:reduced}) & \(\holes\ge2\), any rank & polynomial cost, in \(\Bnd{s}\) & computable\\
+\bottomrule
+\end{tabular}
+\caption{Operators on the polynomial side of Theorem~\ref{th:main}. Costs are polynomial in \(|G|\) and \(\taurule\) (for CFGs, \(\tauruleG\)).}\label{tab:operators}
+\end{table}
+
+\subsection{From distribution representatives to characteristic samples}
+
+We use a many-sorted signature as in~\cite{Y15}. Each sort \(q\)
+has a domain \(D_q\) and a typing \(s_q:D_q\to M_q\) with finite
+range. One sort is the example sort. Each operation
+\(\varphi:D_{q_1}\times\cdots\times D_{q_k}\to D_q\) determines its
+output type from its input types. A grammar rule applies such an
+operation to its children's yields. Contexts map a domain to the
+example domain and include the identity at the example sort.
+Composing an output context with an operation and fixing all inputs
+except one must give a context for that input.
+
+Write \(x\equiv_L y\) for equality of sort, type and distribution
+in \(L\). We assume that two objects of the same sort and type
+accepted in a common context are equivalent. Equivalence is preserved
+by every operation. Indeed, in an arbitrary output context, fixing all
+inputs but the first gives an input context in which the first object
+can be exchanged for an equivalent one. Repeat for the remaining
+inputs. This is the argument of~\cite[Lemma~3]{YC} with the additional
+requirement of equal types. We suppress the sort subscript on \(s_q\).
+
+\begin{definition}[Rule-test operator]\label{def:ruletest}
+On data \(K\), use objects \(x\) as names \(\NT{x}\), with sorts
+understood. Start at \(\NT{x}\) if \(x\in K\) at the example sort.
+For \(z=\varphi(y_1,\ldots,y_k)\) use the test
+\[
+ \frac{s(x)=s(z)\qquad E[x],\,E[z]\in K}
+ {\NT{x}\ \longrightarrow\ \varphi(\NT{y_1},\ldots,\NT{y_k})}.
+\]
+Here \(x,z\) have the same sort. We specify which instances to
+enumerate in each application. Use only these starts and
+rules, enumerated finitely and effectively, retaining all successes
+as data grow. A rule may also be implemented
+as a link \(\NT{x}\to\NT{z}\) followed by the displayed decomposition
+at \(\NT{z}\). Both steps pass the test, using the identity for
+the link and then \(x=z\). Nullary operations are allowed.
+\end{definition}
+
+\begin{proposition}[Witness cost in a sorted signature]\label{prop:sorted}
+Annotate each node of a successful derivation by the type of its
+yield. An \emph{annotated nonterminal} is a nonterminal with a type
+occurring in this way, such as a realized \(X=(A,\uu m)\) of
+Section~\ref{sec:model}, and an \emph{annotated rule} records the
+annotations of a node and of its children. For each annotated
+nonterminal \(X\) choose a context \(E_X\) accepting all
+its yields, the identity at starts. A derivation context of the
+underlying nonterminal suffices. Choose a name \(x_X\) of the
+specified type and sort completing \(E_X\) in \(L\).
+Take one example per such \(X\) and one per annotated rule \(X\to {\varphi}(Y_1,\ldots,Y_k)\), respectively:
+\begin{equation}\label{eq:samples}
+ E_X[x_X],\qquad E_X[\varphi(x_{Y_1},\ldots,x_{Y_k})].
+\end{equation}
+Their set is characteristic whenever the reconstruction includes
+these tests and starts. If contexts add at most \(a_0\) to size,
+operations add at most \(b_0\) to the sum of input sizes, and
+\(|x_X|\le u\), then with \(\Nann\) the total number of
+annotated nonterminals and rules, the cost is at most
+\[
+ \Nann(1+n),\qquad n=a_0+b_0+\max(1,r_G)u .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Soundness.}
+Fix any promised language \(L'\) containing the data \(K\). A
+successful test gives \(x\equiv_{L'}z\). Induction on the hypothesis
+tree, using preservation by operations at each node, shows that
+every yield of \(\NT{x}\) is equivalent to \(x\) in \(L'\). At a
+start, \(x\in K\), so the identity context accepts every such yield.
+Thus \(L(\widehat G_K)\subseteq L'\).
+
+\emph{Completeness.}
+Let \(K\subseteq L\) contain all examples in \eqref{eq:samples}.
+The name \(x_X\) is equivalent in \(L\) to every yield of \(X\)
+by \(E_X\). In an annotated rule replace actual child yields by
+their names. The result remains equivalent to a yield of \(X\),
+so both examples in \eqref{eq:samples} belong to \(L\) and the
+types match. Thus renaming \(X\) to \(\NT{x_X}\) copies every rule
+and start into the hypothesis, possibly via links. Every original
+tree survives this renaming, even if names coincide. The tests
+persist on larger positive samples.
+
+\emph{Cost.}
+Each example has size at most
+\(n\), and duplicates are counted only once.
+\end{proof}
+
+For comparison, taking an actual yield for each name always
+gives finite characteristic samples when all required tests are
+enumerated, without any length bound. With yield names the rule test corresponds to
+\(\mathsf{SubstP}\) of~\cite[p.~92]{Y15}. Lemmas 2 and 3 there prove
+the two directions for the context-named \(\mathsf{SubstD}\).
+The sample count there leaves word lengths to be bounded here.
+No name has to be derived by the nonterminal it names. The
+learner knows neither the annotated grammar nor the choice
+of witnesses. The work left is to bound the names, count the
+distinct examples and enumerate the tests.
+
+\subsection{Tuples and the ordinary operator}\label{sec:tuples}
+
+Take \(D_d=(\Sigma^+)^d\) for \(1\le d\le f\), with example sort
+\(1\), and use the good templates of Definition~\ref{def:mcfg} as
+operations. The contexts are all \(d\)-contexts of
+Definition~\ref{def:sub}. Fixing the siblings of a child preserves
+positive inner gaps by the argument of Lemma~\ref{lem:geometry}(a).
+For instance, fixing \((b,d)\) in the operation
+\(((x_1,x_2),(y_1,y_2))\mapsto x_1y_1\#x_2y_2\) gives
+\(\hole b\#\hole d\).
+We treat \(\eps\) separately, adding it exactly when observed.
+
+\begin{definition*}[The tuple operator]
+Fix \(f\ge1\) and a rank cap \(c\ge1\). For a finite \(K\subseteq\Sigma^*\), a
+\(d\)-tuple \(\uu x\in(\Sigma^+)^d\) with \(1\le d\le f\) is \emph{observed}
+if \(E[\uu x]\in K\) for some \(d\)-context \(E\), an \emph{observed context}
+of \(\uu x\). The grammar \(\B^{\le c}_{f,s}(K)\) has a start symbol
+\(\widehat S\) of fan-out one, a nonterminal \(\NT{\uu x}\) of fan-out \(d\)
+for every observed \(d\)-tuple \(\uu x\), and the following rules.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item[\textup{(S)}] \(\widehat S\to\NT{w}\) for every \(w\in K\cap\Sigma^+\).
+\item[\textup{(L)}] \(\NT{\uu x}\to\NT{\uu z}\) for observed \(\uu x\ne\uu z\)
+of the same fan-out with \(s(\uu x)=s(\uu z)\) and a common observed context.
+\item[\textup{(D)}] \(\NT{\uu z}\to\rho(\NT{\uu y_1},\ldots,\NT{\uu y_k})\)
+for every observed \(\uu z\), every good template \(\rho\) of rank
+\(k\le c\) and all tuples with \(\uu z=\rho[\uu y_1,\ldots,\uu y_k]\);
+each \(\uu y_i\) has arity at most \(f\) and is observed in its induced context.
+\end{enumerate}
+Its language contains \(\eps\) exactly when \(\eps\in K\). Allowing all
+ranks defines \(\B_{f,s}(K)\).
+\end{definition*}
+This is the operator of Definition~\ref{def:ruletest} for this signature in
+link form, with all tests up to rank \(c\). A rule passing the test of
+Definition~\ref{def:ruletest} is a link (L) followed by a decomposition (D),
+and the starts are the rules (S). Each child of a rule (D) consumes a letter
+of \(\uu z\), so every observed tuple has finitely many decompositions, also
+without a cap. The rules (D) of rank zero and (S) derive every datum.
+
+For the upper bounds in Theorem~\ref{th:main} take \(L\in\Promise{\holes}{s}\),
+\(t=s\) and full tests, and assume \(\holes\ge2\) or \(\Fcomm{s}\).
+\begin{corollary}[Internal classes and root types]\label{cor:internal}
+Uniformly in the rank of \(G\), for every realized
+\(X=(A,\uu m)\) the common \(\disteq{L}{s}\)-class of its yields
+has a representative of length at most \(p_{s,f,\holes}(|G|,\taurule)\), for a
+fixed polynomial \(p_{s,f,\holes}\). This includes the minimum positive
+length of every realized sentence type.
+\end{corollary}
+\begin{proof}
+Use the pattern \(E_A\) whose \(i\)-th slot requires the value \(m_i\).
+It is feasible, and its size, the parameter of
+Theorem~\ref{th:completion}(iii), is at most \(\taurule+f\).
+Apply Theorem~\ref{th:completion}. The resulting tuple shares
+\(E_A\) with every yield of \(X\) and has the right type.
+At \(S_0\) the context is the identity.
+\end{proof}
+\begin{proposition}[The ordinary operator]\label{prop:ordinary}
+Assume \(\holes\ge2\) or \(\Fcomm{s}\), and fix a cap \(c\ge1\). For every
+finite \(K\subseteq L'\in\Promise{\holes}{s}\) the hypothesis \({\widehat G}_K\) of
+\(\B^{\le c}_{f,s}\) satisfies \(K\subseteq L({\widehat G}_K)\subseteq L'\). Every target with a
+presentation of rank at most \(c\) has a characteristic sample of \(O(|G|)\)
+words and cost polynomial in \(|G|,\taurule\). For fixed \(f,c\) the hypothesis and
+its membership tests take time polynomial in the size of the data (including the query for membership).
+\end{proposition}
+\begin{proof}
+The constant rules give \(K\subseteq L({\widehat G}_K)\), and
+Proposition~\ref{prop:sorted} gives \(L({\widehat G}_K)\subseteq L'\).
+
+\paragraph{Counting examples.}
+Use \(E_X=E_A\) and the names just obtained. Each rule writes
+at most \(\taurule\) letters and \(\ctxlen{E_A}\le \taurule\), so take \(a_0=b_0=\taurule\).
+At fixed rank \(r_G\le c\), each nonterminal has at most
+\(|\M|^f\) annotations and each rule at most \(|\M|^{fc}\),
+since input types determine the output type. Thus \(\Nann=O(|G|)\).
+Proposition~\ref{prop:sorted} gives linear cardinality and polynomial
+cost, allowing one more datum for \(\eps\).
+
+\paragraph{Construction and membership.}
+Put \(n_K=1+\|K\|\). There are \(O_f({n_K}^{2f+1})\) occurrences
+to check by choosing a datum and at most \(2f\) endpoints. Pair
+them for links. For each output, at most \(2fc\) further endpoints
+locate the child components. There are constantly many assignments
+to children for fixed \(f,c\). Check order and non-adjacency and
+leave the remaining letters literal. All checks and rule encodings
+take polynomial space and time per candidate.
+
+For membership intersect with the path spelling the positive
+query of length \(l\), using Section~\ref{sec:completion}.
+There are at most \((l+1)^{2f(c+1)}\) endpoint assignments per
+rule, including its head. Each is checked by scanning the rule,
+since the path is deterministic. Test productivity from the
+bottom up, marking a head when all its children are marked.
+The least fixed point handles unit cycles and takes at most
+\(n_V(l+1)^{2f}\) productive passes for \(n_V\) nonterminals.
+Accept exactly when a start spanning the path is marked.
+\end{proof}
+At rank at most one the counting works for every typing. A shortest
+typed derivation with fewest nodes is a path without repeated
+annotated nonterminals, so its length is at most \(|V(G)||\M|^f \taurule\) by
+additivity.
+
+The first grammar with the additional start rules in
+Section~\ref{sec:intro-price} illustrates the distinction used in
+Corollary~\ref{cor:internal}. The name \(\mathrm a\) for \((D_n,1)\)
+is a factor of a positive example, although \(D_n\) cannot derive it
+for \(n>0\).
+
+\subsection{Word operators and CFG thickness}\label{sec:wordops}
+
+For positive binary CFGs use letters, identity and concatenation.
+Up to the treatment of the empty word, the link implementation is
+\(\Rec{s}\) of~\cite[Section~4.1]{KuriyamaTCS1}: names \(\NT{x}\) for
+positive factors, all positive splits (rule (B) there), lexical rules
+(L), shared-context links (U) and a start rule (S) for each datum. An identity decomposition needs no step.
+Splitting into letters covers all positive data. The preceding
+time bounds apply with \(f=1,c=2\).
+
+For an arbitrary CFG use the size \(|G|\) of
+Section~\ref{sec:model}, allowing empty right sides. Let \(\tauruleG\) be the largest, over rules, of the least length of
+a sentence derived with that rule, with floor one. Count only rules
+used in successful trees, since trimming preserves all their witnesses.
+As in Section~\ref{sec:model}, we set aside languages without positive words.
+
+\begin{lemma}[A binary form with short positive yields]\label{lem:binary}
+Every CFG \(G\) with a positive sentence has a binary CFG with \(O(|G|)\) nonterminals, no
+empty right side and the same positive sentences, in which every
+symbol occurs in a positive sentence and has a positive yield of
+length at most \(\tauruleG\).
+\end{lemma}
+\begin{proof}
+Trim, isolate
+letters and binarize with fresh symbols for segments of old right
+sides. Every new rule is used when a derivation using the
+corresponding old rule is expanded, so the same quantity for the
+new grammar is at most \(\tauruleG\).
+
+Every symbol capable of positive output has a positive yield of
+length at most \(\tauruleG\). The estimate \(\minlen(\pi)\le \tauruleG\) of Lemma~\ref{lem:geometry}(b)
+still holds with zero minima allowed, by the same additivity.
+In a positive
+derivation follow a path to a letter, and let \(\pi\) be its first rule
+with \(\minlen(\pi)>0\). The earlier rules have no letters and only nullable
+children. Derive the empty word off the path above \(\pi\), and
+shortest yields at all children of \(\pi\). This gives a positive
+yield of length \(\minlen(\pi)\).
+
+Now omit nullable children in every possible way, keep only
+nonempty right sides and trim. Erasing empty subtrees or restoring
+them proves preservation of positive yields. Every reachable
+productive symbol with positive output in the trimmed grammar
+before omission still occurs in a positive sentence by using
+that output. Binary rules have at most four variants, so size stays linear.
+\end{proof}
+
+\begin{proposition}[The binary operator]\label{prop:binary}
+Assume \(\Fcomm{s}\). Every \(L\in\Promise{1}{s}\) generated, up to the
+empty word, by a CFG \(G\) has a characteristic sample for \(\Rec{s}\) of
+\(O_s(|G|)\) words and cost polynomial in \(|G|\) and \(\tauruleG\). No
+rank bound is needed, and the running time of \(\Rec{s}\) is polynomial
+in the cost of the data. For a presentation, \(\tauruleG=\taurule\).
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:binary} the binary form has \(\Nnt=O(|G|)\)
+nonterminals and \(\tauNT\le \tauruleG\). Corollary~\ref{cor:internal}
+applied to it gives names of length polynomial in \(|G|\) and
+\(\tauruleG\). These representatives complete the reaching contexts by
+equivalence, and the contexts have length \(O(|G|\tauruleG)\). With
+\(O_s(|G|)\) witnesses Proposition~\ref{prop:sorted} gives polynomial
+cost. The time bound is that of the binary link implementation above.
+\end{proof}
+For arbitrary typing,
+shortest actual typed yields chosen with fewest nodes have trees of height
+\(O_s(|G|)\) by contraction of repeated annotated symbols.
+The same formula gives \(2^{O_s(|G|)}\mathrm{poly}(|G|,\tauruleG)\),
+with the exponential scale attained in Section~\ref{sec:lower}.
+Thus at \(\holes=1\) the binary operator covers all input ranks.
+Its running time is polynomial in data cost even when the cost
+of a characteristic sample is exponential in grammar size.
+
+\subsection{Enlarged data at two holes}\label{sec:reduced}
+
+At rank \(k\) a single rule may have as many as \(|\M|^{fk}\)
+annotations. We bound the number of distinct sentences sent to the
+learner by reducing them to a bounded language. The learner can
+recover all required witnesses by enumerating preimages. In
+particular, the input sample need not contain a separate witness
+for each annotation.
+
+\begin{lemma}[Enlarged data]\label{lem:enlarge}
+Let \(\psi:\Sigma^*\to\Sigma^*\) be computable and length-preserving,
+with \(w\in L'\Leftrightarrow\psi(w)\in L'\) for every
+\(L'\in\Promise{\holes}{s}\). Let \(\mathcal Z\subseteq\Sigma^*\) be decidable and put
+\(K_{\mathcal Z}=K\cup\{w\in\mathcal Z:\psi(w)\in K\}\) for finite \(K\). Let an operator
+map each finite \(K\) computably to a
+grammar \({\widehat G}_K\) with \(K\subseteq L({\widehat G}_K)\subseteq L'\) whenever
+\(K\subseteq L'\in\Promise{\holes}{s}\). Then \(K\mapsto{\widehat G}_{K_{\mathcal Z}}\) has
+the same properties. If \(\mathcal F\subseteq\mathcal Z\) is characteristic for
+\(L\in\Promise{\holes}{s}\) under the given operator, then \(\psi(\mathcal F)\) is
+characteristic for \(L\) under the new one, and
+\(\|\psi(\mathcal F)\|\le\|\mathcal F\|\).
+\end{lemma}
+\begin{proof}
+Since \(\psi\) preserves length, \(K_{\mathcal Z}\) is finite and computable.
+If \(K\subseteq L'\in\Promise{\holes}{s}\), then every \(w\) added to \(K_{\mathcal Z}\)
+has \(\psi(w)\in L'\), hence \(w\in L'\). So
+\(K\subseteq K_{\mathcal Z}\subseteq L({\widehat G}_{K_{\mathcal Z}})\subseteq L'\). If
+\(\psi(\mathcal F)\subseteq K\subseteq L\), then
+\(\mathcal F\subseteq K_{\mathcal Z}\subseteq L\), so \(L({\widehat G}_{K_{\mathcal Z}})=L\). Finally
+\(\psi\) maps \(\mathcal F\) onto \(\psi(\mathcal F)\) without increasing lengths.
+\end{proof}
+The lemma needs neither idempotence of \(\psi\) nor compatibility
+with concatenation.
+
+\begin{proposition}[Reduced characteristic samples]\label{prop:reduced}
+Assume \(\holes\ge2\) and take \(\psi=\nf_s\) and \(\mathcal Z=\Sigma^*\). The operator
+\(K\mapsto\B_{f,s}(K_{\mathcal Z})\) is computable and satisfies
+\(K\subseteq L({\widehat G}_K)\subseteq L'\) for every finite
+\(K\subseteq L'\in\Promise{\holes}{s}\). Every target with a presentation of
+size \(|G|\) and thickness \(\taurule\), of any rank, has a characteristic sample
+in \((L\cap \Bnd{s})\cup\{\eps\}\) of cost polynomial in \(|G|,\taurule\).
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{th:test}, \(\nf_s\) is computable, preserves length and
+preserves membership in every language of
+\(\Promise{\holes}{s}\subseteq\Sub_2(s)\). The operator \(\B_{f,s}\) is
+computable on finite data, and Proposition~\ref{prop:sorted} gives its
+soundness. Lemma~\ref{lem:enlarge} transfers both properties.
+
+Let \(\mathcal F_0\) be the examples \eqref{eq:samples} for \(\B_{f,s}\), with
+\(E_X=E_A\) and the names of Corollary~\ref{cor:internal}, adding \(\eps\)
+if \(\eps\in L\). As in Proposition~\ref{prop:ordinary} take
+\(a_0=b_0=\taurule\). Each example then has length at most
+\(n=2\taurule+\max(1,r_G)\,p_{s,f,\holes}(|G|,\taurule)\), which is polynomial since
+\(r_G\le|G|\). Since \(\B_{f,s}\) uses all tests,
+\(\mathcal F_0\) is characteristic for it. By Lemma~\ref{lem:enlarge},
+\(\mathcal F=\nf_s(\mathcal F_0)\) is characteristic for the new operator.
+It lies in \((L\cap \Bnd{s}\cap\Sigma^{\le n})\cup\{\eps\}\), so
+\[
+ |\mathcal F|\le\operatorname{cnt}_s(n)+1,\qquad
+ \|\mathcal F\|\le(n+1)\bigl(\operatorname{cnt}_s(n)+1\bigr).
+\]
+The annotations, and hence \(\mathcal F_0\), may be exponentially numerous,
+but their images are not. Computing \(K_{\mathcal Z}\) and the hypothesis may take
+exponential time.
+\end{proof}
+
+\subsection{Forcing sets and locking sequences}\label{sec:texts}
+
+An operator can output different grammars for successive supersets of
+a characteristic sample, even when all those grammars generate the
+same language. The conservative learner of~\cite{Y11,KuriyamaTCS1}
+recomputes only on a datum it fails to generate. This guarantees
+stabilization, but can leave the last datum of a characteristic
+sample unused.
+
+\paragraph{Why the order matters.}
+Write \(e_i=\mathrm a^i\mathrm e\mathrm b^i\) and let
+\(L=\{e_i:i\ge0\}\). Let \(s'\) record the presence of \(\mathrm e\)
+and the parity of the number of \(\mathrm a\)'s. This refines the
+trivial typing, under which \(L\) is already substitutable.
+Consider \(\Rec{s'}\) and the conservative learner just described.
+The set \(K=\{e_1,e_2,e_3,e_4\}\) is characteristic. In the context
+\(\mathrm a^2\hole\mathrm b^2\), the words \(e_2,e_4\) give a link
+between \(e_0\) and \(e_2\). Thus \(\NT{e_0}\) derives every even
+\(e_{2j}\), by adding two letters at each end, and the start for
+\(e_1\) supplies the odd indices. Soundness gives equality.
+In fact \(e_2,e_3,e_4\) alone suffice, since the split of \(e_3\)
+around \(e_2\) also supplies all odd indices.
+
+Compare the following two listings of \(K\):
+\[
+\begin{array}{c|c|c}
+ \text{listing}&\text{data at last recomputation}&
+ \text{indices generated at the end}\\ \hline
+ e_4,e_3,e_1,e_2 & \{e_4,e_3,e_1\}& i\ge1\\
+ e_4,e_3,e_2,e_1 & \{e_4,e_3,e_2\}& i\ge0
+\end{array}
+\]
+In both orders the first two sentences have opposite parities and
+give no nontrivial links, so the third forces a recomputation.
+In the first order, linking \(e_1\) and \(e_3\) yields all positive
+odd indices. Wrapping these with one outer pair in \(e_4\) gives all
+positive even indices. To derive the one-letter word \(e_0\) from a start name,
+only links and a lexical rule could be used, since a binary split
+has two positive children. The odd start names have the wrong type.
+The only even start name, \(\NT{e_4}\), has no nontrivial link:
+\(e_4\) occurs only as a whole sentence and no other even sentence
+has been read. Thus \(e_2\) is skipped
+and the sequence fails to lock. In the second order the third
+update already gives \(L\). One extra update at the first repetition
+makes a uniform locking sequence possible in the following lemma.
+
+\begin{lemma}[From operators to learners]\label{lem:texts}
+Let an operator map each finite \(K\) to a grammar \({\widehat G}_K\), computably
+in \(K\), such that \(K\subseteq L({\widehat G}_K)\subseteq L'\) whenever
+\(K\subseteq L'\in\Promise{\holes}{s}\). Let \(\mathcal F\) be a characteristic
+sample for a target \(L\in\Promise{\holes}{s}\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\mathcal F\) forces inclusion: \(L\subseteq L'\) for every
+\(L'\in\Promise{\holes}{s}\) containing \(\mathcal F\).
+\item Consider the learner that starts with a grammar \(H_0\) for the empty
+language, as in~\cite[Section~2.1]{KuriyamaTCS1}, stores the distinct data, and recomputes \({\widehat G}_K\) on all stored
+data \(K\) after each datum outside its current hypothesis and after the
+first repetition in the text. If \(L\ne\varnothing\), it identifies \(L\) on
+every text, and \(\mathcal F\) listed once and followed by a repetition of
+its cheapest member is a semantic locking sequence of cost
+\(\|\mathcal F\|+\min_{w\in\mathcal F}(1+|w|)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have
+\[
+ K\subseteq L({\widehat G}_K)\subseteq L'\quad
+ (K\subseteq L'\in\Promise{\holes}{s}),\qquad
+ L({\widehat G}_K)=L\quad(\mathcal F\subseteq K\subseteq L).
+\]
+(i) Take \(K=\mathcal F\). This needs no grammar for \(L'\).
+(ii) The empty language lies in \(\Promise{\holes}{s}\), so
+\(L({\widehat G}_\varnothing)=\varnothing\), and \(\mathcal F\ne\varnothing\) when \(L\ne\varnothing\).
+The hypothesis always covers the prefix read so far and stays inside
+\(L\). Once \(\mathcal F\) has appeared, the next recomputation uses some
+\(\mathcal F\subseteq K\subseteq L\) and is exact. After that no datum is
+rejected, and only a pending first repetition can cause one more
+recomputation, which is exact again. If no recomputation follows, the
+unchanged grammar covers the entire text. So the grammar itself
+stabilizes on a correct one. Listing \(\mathcal F\) once and then repeating
+its cheapest member forces an exact recomputation and exhausts the
+repetition trigger. No later datum of \(L\) changes the grammar.
+\end{proof}
+With \(\widehat G_K=\Rec{s}(K)\) and without the repetition trigger,
+this learner is the conservative learner \(\mathsf{Learn}_s\)
+of~\cite[Section~4.2]{KuriyamaTCS1}, which can skip the
+last word as above. No change to the rule test is needed.
+
+For the operators of Proposition~\ref{prop:ordinary} and \(\Rec{s}\), at a fixed cap the
+grammar size, membership time and recomputation time are polynomial in
+the cost of the prefix. For an empty target the empty sample suffices
+and no text is required. The cap in a fixed-rank time bound is chosen
+before learning. At unrestricted rank use the binary learner for
+\(\holes=1\) and \(\B_{f,s}\) on enlarged data for \(\holes\ge2\).
+
+\subsection{Proof of the upper bounds}\label{sec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, sufficiency]
+Here \(t=s\) and all tests are allowed, so \eqref{eq:FC} reduces to \(\Fcomm{s}\)
+by Lemma~\ref{lem:restricted}(b).
+
+Assume \(\holes\ge2\) or \(\Fcomm{s}\). Then (a) is
+Corollary~\ref{cor:internal}. For (b), use \(\Rec{s}\) on the binary
+normalization when \(\holes=1\) (Proposition~\ref{prop:binary}) and \(\B_{f,s}\) on
+enlarged data when \(\holes\ge2\) (Proposition~\ref{prop:reduced}). Both are
+computable and need no rank bound. Lemma~\ref{lem:texts} turns these
+samples into the locking sequences of (c) and the forcing sets of (d).
+At fixed rank, Proposition~\ref{prop:ordinary} gives \(O(|G|)\) examples and polynomial update time.
+The necessity is proved in Section~\ref{sec:proof-necessity}.
+\end{proof}
