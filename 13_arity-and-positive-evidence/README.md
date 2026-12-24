@@ -30,7 +30,7 @@ The former extension to regular tests unrelated to the substitution typing (expo
 | CFG, two or more holes | Every typing admits polynomial sample cost with linearly many words and polynomial update time at arbitrary rank, using the same word operator as for one hole. |
 | Fixed fan-out at least two, all comparisons through that fan-out | Polynomial evidence for every fixed finite typing, including fan-out two and rank two. Fixed rank gives linear sample cardinality and polynomial update time. |
 | No rank bound in the tuple case | A computable operator with polynomial sample cost. Enumerating candidate rules can take exponential time. |
-| Two-hole promise alone | Uniform reduction for arbitrary languages. Decidable Boolean emptiness for supplied good MCFG presentations under the promise. |
+| Two-hole promise alone | Uniform reduction to a bounded language, for arbitrary languages. |
 
 The manuscript includes the relevant proofs from [Paper 11](../archive/11_sigma-grammar-quantitative-learning/) and [Paper 12](../archive/12_two-hole-distributional-learning/) in the new argument and treats the [TCS #1 word operator](../01_fixed-h-cfg/) directly. Both language editions build independently. This AI-assisted research draft awaits author review and has not been submitted.
 
@@ -42,7 +42,7 @@ Section 2 states both main theorems. The learning argument in Section 3 uses sho
 
 - **Learning.** Definition 3.1, binary simulation, Lemma 3.2 and Propositions 3.3–3.4 give the common construction. Corollary 3.5 bounds names. Proposition 3.8 covers arbitrary CFGs using Lemma 3.7. Propositions 3.6 and 3.9 cover fixed and unrestricted ranks for tuples. Lemma 3.10 gives the common sequential update rule and Section 3.6 assembles the upper bound.
 - **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
-- **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (B). Corollary 5.5 on Boolean tests is independent of this estimate.
+- **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (B).
 - **One hole.** Lemmas 6.1–6.3 control transient types. Lemmas 6.5–6.8 bound the exponent of a power in a shortest completion, with Lemma 6.6 giving a short change into the minimal ideal. Lemma 6.9 decomposes a slot.
 - **Lower bounds.** Lemma 6.3(b) and Lemmas 7.1–7.4 give the obstructions. Corollary 7.6 collects the time guarantees and unavoidable words.
 
@@ -96,7 +96,7 @@ The Japanese audit records the additional replay of the original two-hole checks
 **Stage 7 (15 December 2026).** [Integration report and research index](research/STAGE7-INTEGRATION.ja.md). Few sites replaces the Returns/Exchange interface and the short-change argument. Appendix B uses Straubing's Theorems 4.3 and 10.2 instead of the sliding-factor morphism calculation. Main conclusions and quantitative bounds are unchanged. The old Lean coverage refers to `423ea732`; neither the Stage 6 nor the Stage 7 proof routes have been rechecked in Lean. Research alternatives remain separate.
 
 
-**B+ packaging (15 December 2026).** [Scope, archived results and restoration instructions](research/BPLUS-PACKAGING.ja.md). The active manuscript retains both classification theorems, two-hole uniform reduction, the learning guarantees, Boolean decidability, effective and intrinsic tests, and the lower bound on uniform degrees for independent tests. The entire pre-B+ source/PDF snapshot, including the complete removed proofs, is stored under [research/archive/pre-bplus-d0a3033](research/archive/pre-bplus-d0a3033/). No research or Lean assets have been discarded. Historical numbering and the old Lean baseline are retained in historical documents, not assertions about current numbering or coverage.
+**B+ packaging (15 December 2026).** [Scope, archived results and restoration instructions](research/BPLUS-PACKAGING.ja.md). At that stage the manuscript retained both classification theorems, two-hole uniform reduction, the learning guarantees, Boolean decidability, effective and intrinsic tests, and the lower bound on uniform degrees for independent tests. The entire pre-B+ source/PDF snapshot, including the complete removed proofs, is stored under [research/archive/pre-bplus-d0a3033](research/archive/pre-bplus-d0a3033/). No research or Lean assets have been discarded. Historical numbering and the old Lean baseline are retained in historical documents, not assertions about current numbering or coverage.
 
 
 **Diagonal degree 8 removed (15 December 2026).** [Changes and restoration instructions](research/DEGREE8-REMOVAL.ja.md). The diagonal estimate (degree 8) is no longer in the manuscript; the classification proofs are unchanged. The English and Japanese sources before the removal are stored under [research/archive/pre-no-degree8-403e274](research/archive/pre-no-degree8-403e274/).
