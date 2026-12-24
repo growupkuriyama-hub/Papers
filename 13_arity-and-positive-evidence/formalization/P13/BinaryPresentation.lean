@@ -121,6 +121,15 @@ theorem explicit_lang (hStart : B.initial={start}) : (explicit B start).lang=B.l
     rw [hStart] at hX
     exact ⟨X,(mem X).mpr hX,_,parse_of_binary p,rfl⟩
 
+private theorem later_parse {r : (explicit B start).RuleName} {V : N} {ss : List (A⊕N)} {t w : List A}
+    (ht : (explicit B start).Parse [.inr V] t) (h : Uses (explicit B start) r ss w) :
+    Uses (explicit B start) r (.inr V::ss) (t++w) := by
+  cases ht with
+  | step hR p q =>
+    cases q
+    rw [List.append_nil]
+    exact .later hR p h
+
 private theorem uses_in_context {r : (explicit B start).RuleName} {X Z : N} (c : B.ParseContext X Z)
     {w : List A} (h : Uses (explicit B start) r [.inr X] w) :
     Uses (explicit B start) r [.inr Z] (c.prefixWord++w++c.suffixWord) := by
@@ -138,12 +147,7 @@ private theorem uses_in_context {r : (explicit B start).RuleName} {X Z : N} (c :
     simpa [ParseContext.prefixWord,ParseContext.suffixWord,List.append_assoc] using hb
   | @right Y Z V hr t c ih =>
     have h1 : Uses (explicit B start) r (.inr Z::[.inr V]) (t.yield++(c.prefixWord++w++c.suffixWord)) := by
-      have ht := parse_of_binary (start:=start) t
-      cases ht with
-      | step hR p q =>
-        cases q
-        rw [List.append_nil]
-        exact .later hR p ih
+      exact later_parse (parse_of_binary t) ih
     have hb := Uses.body (ss:=[]) (v:=[])
       ((mem_rules B start (Y,[.inr Z,.inr V])).mpr (.inr (.inr ⟨Z,V,hr,rfl⟩))) h1 .nil
     simpa [ParseContext.prefixWord,ParseContext.suffixWord,List.append_assoc] using hb
@@ -157,7 +161,7 @@ theorem explicit_thickness (hStart : B.initial={start}) {T : ℕ} (hT : 0<T)
   choose best hBest using hShort
   let pick : B.ShortChoice T := fun {X} _ => ⟨best X,hBest X⟩
   obtain ⟨Z,hZ,⟨c₀⟩⟩ := hReach r.val.1
-  obtain ⟨c,hc⟩ := Reaching.simple_short_context c₀ pick
+  obtain ⟨c,hc⟩ := OneHole.Reaching.simple_short_context c₀ pick
   have body : ∃ u, (explicit B start).Parse r.val.2 u ∧ u.length≤2*T := by
     rcases (mem_rules B start r.val).mp r.property with ⟨a,_,he⟩|⟨Y,_,he⟩|⟨Y,V,_,he⟩
     · exact ⟨[a],he ▸ .letter .nil,by simp only [List.length_singleton]; omega⟩
@@ -303,7 +307,7 @@ theorem binary_form (G : GeneralCFG N A) {init : N} (hInit : G.initial={init}) {
   rw [←hLang] at hw
   obtain ⟨start,hs,_,_⟩ := hw
   have hStart : B.initial={start} := Set.eq_singleton_iff_unique_mem.mpr ⟨hs,fun X hX => hOne X start hX hs⟩
-  have hProd := (retained_table_counts G.binaryTable).2.trans G.binary_size_bound
+  have hProd := (NullableBinaryCFG.retained_table_counts G.binaryTable).2.trans G.binary_size_bound
   have hRules := positive_rule_count G.binary.retained start
   have hR : (explicit B start).rules.card≤24*G.presentationSize := by
     refine hRules.trans ?_
@@ -322,7 +326,7 @@ local instance binaryPresentationWordEq : DecidableEq (Word A) :=
 
 private theorem positive_context (L : Set (Word A)) {d : ℕ} (hd : 0<d) (E : TupleContext A d)
     (x : Tuple A d) : E.accepts (L\{1}) x ↔ E.accepts L x := by
-  have hp := total_positive hd x
+  have hp := MCFG.TupleLearning.total_positive hd x
   have hh := E.length_fill x
   refine ⟨And.left,fun h => ⟨h,?_⟩⟩
   intro h1
@@ -330,6 +334,7 @@ private theorem positive_context (L : Set (Word A)) {d : ℕ} (hd : 0<d) (E : Tu
   rw [h2,FreeMonoid.length_one] at hh
   omega
 
+omit [Fintype S] [DecidableEq S] in
 theorem positive_promised (s : PosWord A →ₙ* S) {L : Set (Word A)} {h : ℕ} (hL : SubUpTo s L h) :
     SubUpTo s (L\{1}) h := by
   intro d hd hdh x y ht hs
@@ -404,7 +409,7 @@ theorem one_word_operator (s : PosWord A →ₙ* S) (onto : Function.Surjective 
       have h1 : (presentation B start).g≤152*m := hg.trans (Nat.mul_le_mul_left _ (by dsimp only [m]; omega))
       omega
     let W := m^(2*D+2)
-    have hW1 : 1≤W := pow_pos hm _
+    have hW1 : 1≤W := Nat.one_le_pow _ _ hm
     have hW2 : m^2≤W := Nat.pow_le_pow_right hm (by omega)
     have hW3 : (m^2)^D≤W := by
       rw [←pow_mul]
