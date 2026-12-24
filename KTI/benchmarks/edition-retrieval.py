@@ -2,6 +2,7 @@
 """Small cross-edition lexical baseline; no translations or ranking changes."""
 from contextlib import closing
 import json
+import hashlib
 from pathlib import Path
 import sys
 
@@ -26,7 +27,11 @@ def run():
     cases = json.loads((HERE / "edition-queries.json").read_text())
     out = {"exact_number_controls": [], "lexical_scoped": [], "lexical_unscoped": []}
     with closing(connect(":memory:")) as db:
-        for path in sorted((HERE.parent / "records").glob("papers-*.jsonl")):
+        manifest = json.loads((HERE / "edition-retrieval-corpus.json").read_text())
+        for name, checksum in manifest.items():
+            path = HERE.parent / "records" / name
+            if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+                raise ValueError(f"frozen #903 corpus changed: {name}")
             list(curated_index(db, path))
         for case in cases:
             label, number = case["label"], case["number"]

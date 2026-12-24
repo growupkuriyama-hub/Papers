@@ -339,3 +339,17 @@
   byte for byte and all 28 regression tests pass. Next: add
   source-checked bilingual terminology for this track, then test on
   newly worded queries as well as this fixed development set.
+
+## 2026-12-24: Japanese retrieval primitive, fixed evaluation corpus
+
+- The previous day's local pilot did not reach a GitHub branch. Rebuilt
+  its edition-scoped Japanese character-pair lookup as opt-in `--ja`;
+  it requires a source key, so old editions cannot silently satisfy the
+  result. Tests cover wrong-edition, unrelated, and empty/single-character
+  queries. This is lexical overlap, not language/meaning understanding.
+- Bound the #903 benchmark to a hashed corpus manifest; the recorded
+  results regenerate byte for byte even after new editions are added.
+- Five bounded private catalog lookups returned no PDFs via the
+  connector. No new private intake. The current public snapshot is
+  unchanged; next checkpoint will add the new bilingual manuscript pin.
+- All 29 regression tests pass.
