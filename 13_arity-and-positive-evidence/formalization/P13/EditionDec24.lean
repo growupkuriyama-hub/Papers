@@ -13,6 +13,7 @@ namespace P13.EditionDec24
 open P11 P11.FixedTyping P13.MCFG P13.TupleContext P13.Observation P13.OriginalThickness
 open P13.Completion P13.Lower P13.MCFG.TupleLearning P13.MCFG.TupleLearning.NativeLearner
 open P13.MCFG.TupleLearning.NativeLearner.Metered P13.MainEvidence
+open P13.MCFG.TupleLearning.Candidates
 
 /-- Lemma 2.4(b): the excess is nonnegative, and the letters of a rule
 and its least length are at most the rule thickness. -/
@@ -105,18 +106,18 @@ theorem reduction_two_holes (s : PosWord A →ₙ* S) {h : ℕ} (hh : 2≤h) :
       ∀ w, (r w).1.toList∈R.matches' ∧ (r w).1.length=w.length ∧ ClassEquiv h s s w (r w).1 ∧
         (r w).2≤c*(w.length+1)^2 := by
   obtain ⟨R,bases,hB,_,_,hr⟩ := Collect.uniform_reduction_metered s 0
-  let k := Fintype.card A^Collect.blockLength A S
-  let C := Collect.stepConstant (Collect.blockLength A S) k 0
+  let k := Fintype.card A^blockLength A S
+  let C := Collect.stepConstant (blockLength A S) k 0
   refine ⟨R,bases,Collect.normalizeMetered s 0,C+7+12*k+2,hB,?_⟩
   intro w
   obtain ⟨h1,h2,h3⟩ := hr w
   refine ⟨h1,h2.length_eq.symm,⟨h2.length_eq,h2.type_eq,h2.type_eq,fun L hL =>
     h2.dist L ((subAt_two_iff s L).mp (hL 2 (by decide) hh))⟩,h3.trans ?_⟩
-  · change w.length*(w.length+C)+7*w.length+12*k+2≤_
+  · change w.length*(w.length+C)+7*w.length+12*k+2≤(C+7+12*k+2)*(w.length+1)^2
     let m := w.length
     have he : (C+7+12*k+2)*(m+1)^2=
         m*(m+C)+7*m+12*k+2+(C*m^2+8*m^2+12*k*m^2+C*m+C+11*m+7+24*k*m) := by ring
-    change m*(m+C)+7*m+12*k+2≤_
+    change m*(m+C)+7*m+12*k+2≤(C+7+12*k+2)*(m+1)^2
     rw [he]
     exact Nat.le_add_right _ _
 
@@ -125,7 +126,7 @@ omit [DecidableEq A] [DecidableEq S] in
 regular language on all words of transient type. -/
 theorem reduction_one_hole (I : MinimalIdeal S) (s : PosWord A →ₙ* S) (hF : FibreCondition I s) :
     ∃ (c b : ℕ) (E : RegularExpression A),
-      (∀ w : Word A, w.toList∈E.matches' ↔ Transient.BoundedShape c b w) ∧
+      (∀ w : Word A, w.toList∈E.matches' ↔ BoundedShape c b w) ∧
       ∀ w : PosWord A, s w∉I.carrier →
         w.val.toList∈E.matches' ∧ ClassEquiv 1 s s w.val w.val := by
   obtain ⟨c,b,E,hE,hw⟩ := Transient.transient_words_bounded I s hF
