@@ -7,8 +7,7 @@
 - The [crosswalk](../COVERAGE_DEC25.md) matches its 43 numbered entries:
   34 statements, seven definitions, two examples. It also lists what is
   not covered.
-- Lean sources checked: commit `origin/13/lean-sec6
-dfbb9917df14a05b2e7a3d8c506fa2ab07831e89`.
+- Lean sources checked: commit `dfbb9917df14a05b2e7a3d8c506fa2ab07831e89`.
 
 ## Checks
 
