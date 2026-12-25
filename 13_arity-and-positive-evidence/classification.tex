@@ -254,8 +254,6 @@ type accepted in a common context are \(\disteq{L}{s}\)-equivalent.
 \subsection{Grammars and measures}
 
 We use the good multiple context-free grammars of~\cite{Y11}.
-The conditions below ensure that every occurrence of a nonterminal
-in a successful derivation determines a context of the required kind.
 
 \begin{definition}[Good MCFGs]\label{def:mcfg}
 An MCFG \(G=(V,\Sigma,P,S_0)\) consists of a finite set \(V=V(G)\) of
@@ -268,24 +266,15 @@ symbol \(S_0\in V\) with \(d_{S_0}=1\), and a finite set \(P\) of rules
 of rank \(k\ge0\), where \(B_1,\ldots,B_k\in V\) and
 \(\mathrm{Var}(\rho)=\{x_{i,j}:1\le i\le k,\ 1\le j\le d_{B_i}\}\); the
 variable \(x_{i,j}\) stands for the \(j\)-th component of the \(i\)-th
-child, and no component \(\rho_j\) is empty. The rule is \emph{good} if
-the following hold; \ref{g:linear} and \ref{g:order} concern the
-concatenation \(\rho_1\rho_2\cdots\rho_{d_A}\), and \ref{g:nonadj}
-concerns each component \(\rho_j\) separately.
-\begin{enumerate}[label=\textup{(G\arabic*)}]
-\item\label{g:linear} \emph{Linearity.} Every variable of
-\(\mathrm{Var}(\rho)\) occurs exactly once in
-\(\rho_1\rho_2\cdots\rho_{d_A}\): no component of a child is copied or
-deleted.
-\item\label{g:order} \emph{Order.} For each \(i\), the variables
-\(x_{i,1},\ldots,x_{i,d_{B_i}}\) occur in this order in
-\(\rho_1\rho_2\cdots\rho_{d_A}\): the components of each child keep
-their order.
-\item\label{g:nonadj} \emph{Non-adjacency.} No \(\rho_j\) contains a
-factor \(x_{i,j'}x_{i,j''}\) with the same \(i\): within one component,
-two components of the same child are never adjacent. Across the
-boundary between \(\rho_j\) and \(\rho_{j+1}\) they may be.
-\end{enumerate}
+child. Each variable occurs exactly once in
+\(\rho_1\cdots\rho_{d_A}\), and the variables
+\(x_{i,1},\ldots,x_{i,d_{B_i}}\) of each child occur there in this order.
+The rule is \emph{good} if no \(\rho_j\) contains two adjacent variables
+\(x_{i,j'}x_{i,j'+1}\) of the same child. This corresponds to the nonempty
+inner gaps of contexts. For example, for one child of fan-out two the
+templates \((x_{1,1}\mathrm a x_{1,2})\) and \((x_{1,1},x_{1,2})\) are good,
+while \((x_{1,1}x_{1,2})\) is not.
+
 The yields \(L_G(A)\subseteq(\Sigma^+)^{d_A}\) are the least sets
 such that \(\rho[\uu u_1,\ldots,\uu u_k]\in L_G(A)\) whenever
 \(A\to\rho(B_1,\ldots,B_k)\) is a rule and \(\uu u_i\in L_G(B_i)\);
@@ -304,7 +293,7 @@ The fan-out of \(G\) is \(\max_A d_A\), and its rank \(r_G\) is the
 largest rank of its rules. We state the bounds for good presentations.
 Standard normalizations preserve the positive language~\cite{Seki,Y11},
 but elimination of empty components can depend on rank. We treat
-non-adjacency in Section~\ref{sec:geometry} and arbitrary CFGs in
+rules that are not good in Section~\ref{sec:geometry} and arbitrary CFGs in
 Section~\ref{sec:wordops}. We exclude \(L\subseteq\{\eps\}\) from
 the grammar bounds. A presentation describes only the positive words of
 its language. The hypotheses constructed below consist of a grammar for
@@ -540,13 +529,6 @@ Condition (iii) supplies the short representatives, which
 Section~\ref{sec:learn} turns into evidence.
 \subsection{Contexts in derivations}\label{sec:geometry}
 
-For a child \(B\) of fan-out two, the templates
-\((x_{1,1},x_{1,2})\) and \((x_{1,1}\mathrm a x_{1,2})\) are allowed.
-The template \((x_{1,1}x_{1,2})\) violates~\ref{g:nonadj}, and
-\((x_{1,2}\mathrm a x_{1,1})\) violates~\ref{g:order}. The distinction
-between adjacency within a component and adjacency across components
-is used in Lemma~\ref{lem:geometry}(a).
-
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
 Let \(G\) be a good trim MCFG with \(L(G)\ne\varnothing\).
 \begin{enumerate}[label=\textup{(\alph*)}]
@@ -560,26 +542,25 @@ derivation tree of \(A\) with yield \(\uu u'\) gives the sentence
 \(E_{S_0}=\hole\).
 \item Every rule \(\pi\) satisfies \(\excess(\pi)\ge0\) and
 \(a_\pi\le\mu(\pi)\le\taurule\). Moreover \(\tauNT\le\taurule\le|G|(1+\tauNT)\).
-This part uses only~\ref{g:linear}.
+This part does not need the rules to be good.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) Induct on the depth of the node. At the root \(E=\hole\). By
-\ref{g:linear} and~\ref{g:order}, the components of a child occupy
+(a) Induct on the depth of the node. At the root \(E=\hole\). The components of a child occupy
 disjoint subintervals of the parent's components in component order;
 replacing them by holes gives the child's context. Its inner gaps are
 nonempty: between parent components by the induction hypothesis, and
-within one parent component by~\ref{g:nonadj}, which puts a letter or a
-variable between them. The second claim follows from~\ref{g:linear}
-and~\ref{g:order}. For the last claim put \(E_{S_0}=\hole\). For any
+within one parent component because the rule is good, so that a letter or a
+variable stands between them. The second claim follows, since each variable
+occurs once. For the last claim put \(E_{S_0}=\hole\). For any
 other nonterminal \(A\), choose a rule \(\pi\) with head \(A\) and a
 shortest word \(w\in \Wuse{\pi}\), and let \(E_A\) be the context at an
 occurrence of \(\pi\) in a successful tree for \(w\). Then
 \(\ctxlen{E_A}\le |w|\le\taurule\) by the definition of \(\taurule\).
 
-(b) Let \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) be a rule. By
-\ref{g:linear}, \(|\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_i|\uu u_i|\),
-so the total yield length of a tree is the sum of the letters written
+(b) Let \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) be a rule. Each
+variable occurs once, so \(|\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_i|\uu u_i|\),
+and the total yield length of a tree is the sum of the letters written
 at its nodes (additivity). Applying \(\pi\) to shortest children gives a
 yield of length \(\minlen(\pi)\), so \(\minlen(A)\le\mu(\pi)\); a sentence using
 \(\pi\) contains a subtree of length at least \(\minlen(\pi)\), so
@@ -609,12 +590,12 @@ rule of rank \(k_{\pi'}\), and both \(\sum_{\pi'}a_{\pi'}\) and
 \(\pi\) proves the assertion.
 \end{proof}
 
-\paragraph{Non-adjacency.}
-Condition~\ref{g:nonadj} costs only a constant factor for fixed \(f\).
+\paragraph{Making the rules good.}
+This costs only a constant factor for fixed \(f\).
 Yoshinaka~\cite[Lemma~1]{Y11} removes adjacent components by joining them. It
 takes one copy of a nonterminal of fan-out \(d\) for each of the \(2^{d-1}\)
 ways to join neighbouring components. So the size grows by a factor of at most
 \(2^{f-1}\), while the rank does not grow and \(\tauNT\) is unchanged. By
-Lemma~\ref{lem:geometry}(b), which uses only~\ref{g:linear}, all bounds in
-\(|G|,\taurule\) transfer to presentations without this condition. In
+Lemma~\ref{lem:geometry}(b) all bounds in
+\(|G|,\taurule\) transfer to grammars whose rules are not good. In
 Theorem~\ref{th:main}(a) the nonterminals are then those of the new grammar.

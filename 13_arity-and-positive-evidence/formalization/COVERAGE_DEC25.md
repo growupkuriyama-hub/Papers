@@ -1,12 +1,13 @@
 # Paper 13: 25 December verification crosswalk
 
-Source edition, English and Japanese: **`53fd555a52d7eb20c3b61093c1235eb1016669b8`**.
+Source edition, English and Japanese: **`395087fc0e501a9e0398e27add86ae602da53d7c`**.
 The Lean run used the edition `e860439`, which had 43 numbered entries.
 Two of them, Corollary 5.5 (Boolean tests) and the lemma on non-adjacency,
 were then removed from the manuscript, and Section 2 was reordered. In the 41
 remaining entries only symbols were renamed
 ([list](../research/notation-2026-12-25.ja.md)), except that Corollaries 7.5
-and 7.6 now state less. The Lean files keep the older names.
+and 7.6 now state less and that Definition 2.2 and the note in Lemma 2.9(b)
+are worded differently, with the same class of good trim grammars. The Lean files keep the older names.
 Inventory: 41 numbered entries, namely 32 mathematical statements,
 seven definitions and two examples. This is an edition pin, not a
 statement about later changes. The [24 December crosswalk](COVERAGE_DEC24.md)

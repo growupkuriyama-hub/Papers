@@ -104,7 +104,7 @@ Gold のモデル~\cite{Gold} では、対象言語のどの列挙でも学習�
 
 \subsection{文法と尺度}
 
-吉仲~\cite{Y11} の良い MCFG を用いる。次の条件により、成功木での各非終端記号の出現から所定の文脈が得られる。
+吉仲~\cite{Y11} の良い MCFG を用いる。
 
 \begin{definition}[良い MCFG]\label{def:mcfg}
 MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（各 \(A\in V\) はファンアウト \(d_A\ge1\) をもつ）、\(d_{S_0}=1\) である開始記号 \(S_0\in V\)、およびランク \(k\ge0\) の規則
@@ -112,19 +112,15 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
  A\to\rho(B_1,\ldots,B_k),\qquad \rho=(\rho_1,\ldots,\rho_{d_A}),\quad
  \rho_j\in(\Sigma\cup \mathrm{Var}(\rho))^+
 \]
-の有限集合 \(P\) からなる。ここで \(B_1,\ldots,B_k\in V\)、\(\mathrm{Var}(\rho)=\{x_{i,j}:1\le i\le k,\ 1\le j\le d_{B_i}\}\) である。変数 \(x_{i,j}\) は第 \(i\) 子の第 \(j\) 成分を表し、どの成分 \(\rho_j\) も空でない。規則が\emph{良い}とは、次を満たすことをいう。\ref{g:linear} と \ref{g:order} はつなげた列 \(\rho_1\rho_2\cdots\rho_{d_A}\) についての条件、\ref{g:nonadj} は各成分 \(\rho_j\) ごとの条件である。
-\begin{enumerate}[label=\textup{(G\arabic*)}]
-\item\label{g:linear} \emph{線形性。}\(\mathrm{Var}(\rho)\) の各変数は \(\rho_1\rho_2\cdots\rho_{d_A}\) にちょうど一度現れる。すなわち子の成分を複写も削除もしない。
-\item\label{g:order} \emph{順序。}各 \(i\) について、変数 \(x_{i,1},\ldots,x_{i,d_{B_i}}\) は \(\rho_1\rho_2\cdots\rho_{d_A}\) にこの順に現れる。すなわち各子の成分は順序を保つ。
-\item\label{g:nonadj} \emph{非隣接。}どの \(\rho_j\) も、同じ \(i\) をもつ因子 \(x_{i,j'}x_{i,j''}\) を含まない。すなわち一つの成分の中では、同じ子の二つの成分は隣り合わない。\(\rho_j\) と \(\rho_{j+1}\) の境目をまたいで並ぶのはかまわない。
-\end{enumerate}
+の有限集合 \(P\) からなる。ここで \(B_1,\ldots,B_k\in V\)、\(\mathrm{Var}(\rho)=\{x_{i,j}:1\le i\le k,\ 1\le j\le d_{B_i}\}\) である。変数 \(x_{i,j}\) は第 \(i\) 子の第 \(j\) 成分を表す。各変数は \(\rho_1\cdots\rho_{d_A}\) にちょうど一度現れ、各子の変数 \(x_{i,1},\ldots,x_{i,d_{B_i}}\) はこの順に現れるとする。どの \(\rho_j\) も同じ子の隣り合う二変数 \(x_{i,j'}x_{i,j'+1}\) を含まないとき、規則は\emph{良い}という。これは、文脈の内側の隙間を空でないとしたことに対応する。例えばファンアウト二の子が一つなら、テンプレート \((x_{1,1}\mathrm a x_{1,2})\) と \((x_{1,1},x_{1,2})\) は良く、\((x_{1,1}x_{1,2})\) は良くない。
+
 産出 \(L_G(A)\subseteq(\Sigma^+)^{d_A}\) は、規則 \(A\to\rho(B_1,\ldots,B_k)\) と \(\uu u_i\in L_G(B_i)\) について常に \(\rho[\uu u_1,\ldots,\uu u_k]\in L_G(A)\) となる最小の集合である。ここで \(\rho[\uu u_1,\ldots,\uu u_k]\) は各 \(x_{i,j}\) を \(\uu u_i\) の第 \(j\) 成分で置き換えたものである。
 導出木は使った規則を記録し、根が \(S_0\) の規則でラベル付けされたものを\emph{成功}木と呼ぶ。その産出は \(L(G)=L_G(S_0)\subseteq\Sigma^+\) の語である。
 すべての規則が良いとき \(G\) を良いといい、すべての規則と宣言されたすべての非終端記号が成功木に現れるとき刈り込まれているという（非終端記号は節点の規則の左辺として現れる）。
 言語 \(L\) の\emph{表示}とは、\(L(G)=L\setminus\{\eps\}\) を満たす良い刈り込まれた MCFG \(G\) である。CFG はファンアウト一の MCFG である。
 \end{definition}
 
-文法のファンアウトは \(\max_A d_A\)、ランク \(r_G\) は規則のランクの最大値である。通常の正規化は正の語の言語を保つ~\cite{Seki,Y11} が、空成分の除去はランクに依存しうる。非隣接の条件は第~\ref{sec:geometry}節、一般の CFG は第~\ref{sec:wordops}節で扱う。\(L\subseteq\{\eps\}\) は文法の評価から除く。表示が記述するのは言語の正の語だけである。以下で構成する仮説は、正の語の文法と、\(\eps\) の所属を示す一ビットからなる。このビットは、標本が \(\eps\) を含むときに限り立てる。
+文法のファンアウトは \(\max_A d_A\)、ランク \(r_G\) は規則のランクの最大値である。通常の正規化は正の語の言語を保つ~\cite{Seki,Y11} が、空成分の除去はランクに依存しうる。良くない規則は第~\ref{sec:geometry}節、一般の CFG は第~\ref{sec:wordops}節で扱う。\(L\subseteq\{\eps\}\) は文法の評価から除く。表示が記述するのは言語の正の語だけである。以下で構成する仮説は、正の語の文法と、\(\eps\) の所属を示す一ビットからなる。このビットは、標本が \(\eps\) を含むときに限り立てる。
 
 \begin{definition}[サイズと厚み]\label{def:measures}
 言語が空でない刈り込まれた MCFG \(G=(V,\Sigma,P,S_0)\) について
@@ -252,22 +248,20 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 (iii) が短い代表を与え、第~\ref{sec:learn}節がこれを証拠に変える。
 \subsection{導出の中の文脈}\label{sec:geometry}
 
-ファンアウト二の子について \((x_{1,1},x_{1,2})\) と \((x_{1,1}\mathrm a x_{1,2})\) は許されるが、\((x_{1,1}x_{1,2})\) は条件~\ref{g:nonadj} に、\((x_{1,2}\mathrm a x_{1,1})\) は条件~\ref{g:order} に反する。この区別は補題~\ref{lem:geometry}(a) で使う。
-
 \begin{lemma}[幾何と短い証人]\label{lem:geometry}
 \(G\) を \(L(G)\ne\varnothing\) である良い刈り込まれた MCFG とする。
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item \(w\) の成功木で \(A\) の規則でラベル付けされた節点の産出を \(\uu u\) とする。このとき \(d_A\) 穴文脈 \(E\) で \(w=E[\uu u]\) となるものがあり、この節点の部分木を産出 \(\uu u'\) をもつ \(A\) の任意の導出木に置き換えると文 \(E[\uu u']\) が得られる。特に、各 \(A\in V\) について、\(\ctxlen{E_A}\le\taurule\) で、すべての \(\uu u\in L_G(A)\) について \(E_A[\uu u]\in L(G)\) となる \(d_A\) 穴文脈 \(E_A\) があり、\(E_{S_0}=\hole\) とする。
-\item 各規則 \(\pi\) について \(\excess(\pi)\ge0\) かつ \(a_\pi\le\mu(\pi)\le\taurule\) である。さらに \(\tauNT\le\taurule\le|G|(1+\tauNT)\) である。この部分は~\ref{g:linear} だけを使う。
+\item 各規則 \(\pi\) について \(\excess(\pi)\ge0\) かつ \(a_\pi\le\mu(\pi)\le\taurule\) である。さらに \(\tauNT\le\taurule\le|G|(1+\tauNT)\) である。この部分は規則が良くなくても成り立つ。
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 (a) 節点の深さに関する帰納法による。根では \(E=\hole\) である。
-\ref{g:linear} と \ref{g:order} により、子の成分は親の成分の部分区間を成分の順に重ならずに占め、これらを穴に置き換えれば子の文脈が得られる。
-その内側の隙間は空でない。親の異なる成分の間では帰納法の仮定により、親の同じ成分の中では \ref{g:nonadj} により両者の間に文字または変数があるからである。
-後半は \ref{g:linear} と \ref{g:order} から従う。最後の主張については \(E_{S_0}=\hole\) とおく。それ以外の非終端記号 \(A\) について、左辺が \(A\) の規則 \(\pi\) と最短の語 \(w\in \Wuse{\pi}\) をとり、\(w\) の成功木での \(\pi\) の出現が定める文脈を \(E_A\) とする。\(\taurule\) の定義から \(\ctxlen{E_A}\le |w|\le\taurule\) である。
+子の成分は親の成分の部分区間を成分の順に重ならずに占め、これらを穴に置き換えれば子の文脈が得られる。
+その内側の隙間は空でない。親の異なる成分の間では帰納法の仮定により、親の同じ成分の中では、規則が良いので両者の間に文字または変数があるからである。
+各変数は一度だけ現れるので、後半が従う。最後の主張については \(E_{S_0}=\hole\) とおく。それ以外の非終端記号 \(A\) について、左辺が \(A\) の規則 \(\pi\) と最短の語 \(w\in \Wuse{\pi}\) をとり、\(w\) の成功木での \(\pi\) の出現が定める文脈を \(E_A\) とする。\(\taurule\) の定義から \(\ctxlen{E_A}\le |w|\le\taurule\) である。
 
-(b) \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) を規則とする。\ref{g:linear} により \(|\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_i|\uu u_i|\) であり、導出木の総産出長は各節点の規則が書く文字数の和である（加法性）。従って最短の子に \(\pi\) を当てた産出の長さは \(\minlen(\pi)\) なので \(\minlen(A)\le\mu(\pi)\) であり、\(\pi\) を使う文は長さ \(\minlen(\pi)\) 以上の部分木を含むので \(\minlen(\pi)\le\min_{w\in \Wuse{\pi}}|w|\le\taurule\) である。頭が \(A\) の規則 \(\pi\) をとり、\(\minlen(A)\le\minlen(\pi)\le\taurule\) の \(A\) についての最大をとれば \(\tauNT\le\taurule\) を得る。不等式 \(a_\pi\le\minlen(\pi)\) は定義から成り立つ。
+(b) \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) を規則とする。各変数は一度だけ現れるので \(|\rho[\uu u_1,\ldots,\uu u_k]|=a_\pi+\sum_i|\uu u_i|\) であり、導出木の総産出長は各節点の規則が書く文字数の和である（加法性）。従って最短の子に \(\pi\) を当てた産出の長さは \(\minlen(\pi)\) なので \(\minlen(A)\le\mu(\pi)\) であり、\(\pi\) を使う文は長さ \(\minlen(\pi)\) 以上の部分木を含むので \(\minlen(\pi)\le\min_{w\in \Wuse{\pi}}|w|\le\taurule\) である。頭が \(A\) の規則 \(\pi\) をとり、\(\minlen(A)\le\minlen(\pi)\le\taurule\) の \(A\) についての最大をとれば \(\tauNT\le\taurule\) を得る。不等式 \(a_\pi\le\minlen(\pi)\) は定義から成り立つ。
 
 規則 \(\pi\) の出現を一つ指定した成功木のうち、その出現の深さが最小のものをとる。
 根から指定した節点までの道上の規則の左辺は相異なる。
@@ -283,5 +277,5 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 規則について最大をとれば上界を得る。
 \end{proof}
 
-\paragraph{非隣接}
-\(f\) を固定すれば、条件~\ref{g:nonadj} の費用は定数倍で済む。吉仲~\cite[補題1]{Y11} は、隣り合う成分をつないで一つにする。ファンアウト \(d\) の非終端記号に対し、隣り合う成分のつなぎ方 \(2^{d-1}\) 通りのそれぞれについて写しを一つ取る。従ってサイズは高々 \(2^{f-1}\) 倍で、ランクは増えず、\(\tauNT\) は変わらない。~\ref{g:linear} だけを使う補題~\ref{lem:geometry}(b) により、\(|G|,\taurule\) による評価はすべて、この条件のない表示に移る。このとき定理~\ref{th:main}(a) の非終端記号は新しい文法のものとする。
+\paragraph{規則を良くする}
+\(f\) を固定すれば、費用は定数倍で済む。吉仲~\cite[補題1]{Y11} は、隣り合う成分をつないで一つにする。ファンアウト \(d\) の非終端記号に対し、隣り合う成分のつなぎ方 \(2^{d-1}\) 通りのそれぞれについて写しを一つ取る。従ってサイズは高々 \(2^{f-1}\) 倍で、ランクは増えず、\(\tauNT\) は変わらない。補題~\ref{lem:geometry}(b) により、\(|G|,\taurule\) による評価はすべて、規則が良いとは限らない文法に移る。このとき定理~\ref{th:main}(a) の非終端記号は新しい文法のものとする。
