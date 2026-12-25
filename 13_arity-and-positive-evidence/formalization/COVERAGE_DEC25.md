@@ -1,6 +1,6 @@
 # Paper 13: 25 December verification crosswalk
 
-Source edition, English and Japanese: **`83dc0d317ac02bb7cfb25d3eb75a59cdfc5d0333`**.
+Source edition, English and Japanese: **`f3d56dd27f80f99c8a397f7433ad35b9f476e6e8`**.
 The Lean run used the edition `e860439`, which had 43 numbered entries.
 Two of them, Corollary 5.5 (Boolean tests) and the lemma on non-adjacency,
 were then removed from the manuscript, and Section 2 was reordered. In the 41
