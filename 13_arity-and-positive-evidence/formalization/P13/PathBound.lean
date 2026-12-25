@@ -42,8 +42,8 @@ theorem exchange_exponent {p q : Fin 5 → ℕ} (hp : StrictMono p) (hq : Strict
   have hc (j : Fin 4) : c j=if j=side then edgeLength q side else edgeLength p j := by
     dsimp only [c]
     rw [Function.update_apply]
-  have hs : side=0 ∨ side=1 ∨ side=2 ∨ side=3 := by
-    revert side; decide
+  have hs : side=0 ∨ side=1 ∨ side=2 ∨ side=3 :=
+    (by decide : ∀ t : Fin 4, t=0 ∨ t=1 ∨ t=2 ∨ t=3) side
   rw [hc 0,hc 1,hc 2,hc 3]
   rcases hs with rfl|rfl|rfl|rfl
   · have a2 := agree 2 (by decide)
@@ -115,8 +115,7 @@ variable [Semigroup S] [Fintype S] {X : N} {p : Parse G X}
 def Edge (L : Set (Word A)) (a z : Word A) (l : ℕ → ℕ) (B : ℕ) (i j : ℕ) : Prop :=
   ∃ x : Word A, x≠1 ∧ x.length≤B ∧ WordDist L (z*x) (a^(l j-l i)*z)
 
-omit [Fintype S] in
-theorem extend_site (s : PosWord A →ₙ* S) (a z : PosWord A) {ν : ℕ} (pre post : List A)
+theorem extend_site (a z : PosWord A) {ν : ℕ} (pre post : List A)
     (hWord : p.yield=pre++powerWord a.val.toList ν++post) {lj rj t : ℕ} (h : lj<rj) (hν : rj≤ν)
     (site : Realizes p pre.length a.val.length lj rj z.val) (ht : t≤lj) :
     Realizes p pre.length a.val.length t rj (a.val^(lj-t)*z.val) := by
@@ -222,14 +221,15 @@ theorem edge_exists (I : MinimalIdeal S) (s : PosWord A →ₙ* S) (hSub : SubOn
     rw [FreeMonoid.length_mul,FreeMonoid.length_mul,FreeMonoid.length_one] at hl
     omega
   · exact (links_length_bare hF hg i.val (n+1)).trans (Nat.mul_le_mul_right _ (by omega))
-  · obtain ⟨hle,c,hc⟩ := run i.val (n+1) (by omega)
-    rw [←hn] at hle c hc
+  · have hrun := run i.val (n+1) (by omega)
+    rw [←hn] at hrun
+    obtain ⟨hle,c,hc⟩ := hrun
     have hj' := inside _ (hat j.val)
     have hlt' : l (at' i.val)≤l (at' j.val) := by
       have h1 := inside _ (hat i.val)
       have h2 := ordered _ (hat i.val) _ (hat j.val) hij
       omega
-    obtain ⟨d,hd⟩ := extend_site s a z pre post hWord hj'.1 hj'.2 (sites _ (hat j.val)) hlt'
+    obtain ⟨d,hd⟩ := extend_site a z pre post hWord hj'.1 hj'.2 (sites _ (hat j.val)) hlt'
     have m1 := c.factor_mem_shared (mono hle) hX short
     have m2 := d.factor_mem_shared (mono hle) hX short
     rw [hc] at m1
@@ -304,7 +304,7 @@ theorem half_power_bound [Fintype N] (I : MinimalIdeal S) (s : PosWord A →ₙ*
     by_cases h : i∈D ∧ j∈D ∧ i<j
     · obtain ⟨hi,hj,hij⟩ := h
       have h1 := inside j hj
-      obtain ⟨d,hd⟩ := extend_site s a z pre post hWord h1.1 h1.2 (sites j hj) (linc hi hj hij).le
+      obtain ⟨d,hd⟩ := extend_site a z pre post hWord h1.1 h1.2 (sites j hj) (linc hi hj hij).le
       obtain ⟨u,v,hl,hm⟩ := short_exterior hX short hH d (mono ((linc hi hj hij).le.trans h1.1.le)) (by
         rw [hWord,List.length_append,List.length_append,powerWord_length]
         exact (mono h1.2).trans (Nat.le_add_right _ _))

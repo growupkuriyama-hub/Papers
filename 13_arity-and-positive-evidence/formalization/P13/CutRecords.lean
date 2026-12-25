@@ -395,7 +395,7 @@ theorem records_repeat [Fintype S] (hMin : IntervalMinimum s p l r) (hM : cutAt 
   simp only [code,dif_pos hi,dif_pos hj,Option.some.injEq] at he
   generalize (hpos i.val (by omega) hi).choose=a at he ei
   generalize (hpos j.val (by omega) hj).choose=b at he ej
-  obtain ⟨h1,h2⟩ := Sigma.mk.inj_iff.mp he
+  obtain ⟨h1,h2⟩ := Sigma.mk.inj_iff.mp (Option.some.inj he)
   subst h1
   have h3 := eq_of_heq h2
   apply Prod.ext
