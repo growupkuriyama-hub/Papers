@@ -381,3 +381,29 @@
   byte; 31 regression tests pass. Next: extend paraphrases primarily
   beyond the four development targets, measure on separately prepared
   questions, and keep edition provenance and private material separate.
+
+## 2026-12-25: repair hypothesis-text indexing, including existing databases
+
+- Reproduced a silent failure on the December 23 source: the complete
+  string-valued assumptions of `th:main` were indexed as individual
+  characters. The scoped word query `alphabet` in the assumptions
+  field returned no result before the fix, despite the source record.
+- Normalize scalar text and legacy lists through one insertion function
+  shared by ingestion and migration. Schema version 2 repairs existing
+  version-1 FTS rows from persisted locator JSON after the visibility
+  check, within one transaction. No source re-ingestion is needed;
+  locators, formulas, source hashes, metadata and privacy policy are
+  unchanged. A failed migration rolls back.
+- Fresh and reopened public/private database regressions cover the
+  original failure, unchanged-checksum cache, legacy lists, absent
+  fields, exact formula retrieval, wrong-visibility rejection and
+  atomic rollback. All 34 regression tests pass.
+- The original eight-query December 23 development pilot still finds
+  every target in the top five; the English evidence query improves
+  from rank two to one, so all eight are now rank one. The three
+  earlier lexical benchmark reports reproduce unchanged. These are
+  regression results on existing queries, not independent validation.
+- Public inventory unchanged (511 locators, 13 tracks, 335 explicit
+  edges); no proof audit or new private material in this checkpoint.
+  Next: separately labelled queries for unannotated statements and
+  current-edition alignment, plus bounded private intake if accessible.
