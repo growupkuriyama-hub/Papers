@@ -204,6 +204,60 @@ def check_repeated_records():
     print("Cut records: semigroups, eligible tables, returns", tables, eligible, returns)
 
 
+def check_four_edge_paths():
+    """Check the induced-subgraph count and the 2,4,1,3 exchange separately."""
+    graphs = paths = 0
+    for n in range(5, 7):
+        vertices = range(n)
+        edges = list(combinations(vertices, 2))
+        for mask in range(1 << len(edges)):
+            graph = {e for i, e in enumerate(edges) if mask & (1 << i)}
+            longest = [0]*n
+            for i, j in edges:
+                if (i, j) in graph:
+                    longest[j] = max(longest[j], longest[i]+1)
+                    assert longest[i] < longest[j]
+            P = [p for p in combinations(vertices, 5)
+                 if all(e in graph for e in zip(p, p[1:]))]
+            assert bool(P) == (max(longest) >= 4)
+            graphs += 1
+            paths += len(P)
+    print("Forward graphs and four-edge paths", graphs, paths)
+
+    order = (2, 4, 1, 3)
+    assert all(abs(i-j) > 1 for i, j in zip(order, order[1:]))
+    records = {}
+    cases = swaps = 0
+    for p in combinations(range(10), 5):
+        # Variable-length edge labels, with a fixed exterior per endpoint pair.
+        words = [format(10*p[k-1]+p[k], "b") for k in order]
+        pieces = ["u"*p[0]+"z", *words, "v"*(9-p[4])]
+        word = "".join(pieces)
+        delta = p[4]-p[0]
+        for j, k in enumerate(order, 1):
+            skip = max(1, k-1)
+            assert skip in (k-1, k) and 0 < skip < 4
+            rest = p[:skip] + p[skip+1:]
+            left = sum(map(len, pieces[:j]))
+            right = left + len(pieces[j])
+            # A fringe may consume the exterior but no other whole label.
+            for a in range(len(pieces[j-1]) + (j == 1)):
+                for b in range(len(pieces[j+1]) + (j == 4)):
+                    fragment = word[left-a:right+b]
+                    key = (k, rest, a, b)
+                    cases += 1
+                    for donor, label, span in records.get(key, ()):
+                        assert word[:left-a]+donor+word[right+b:] == (
+                            word[:left]+label+word[right:])
+                        changed = delta - (p[k]-p[k-1]) + span
+                        assert 0 < changed <= 2*delta and changed != delta
+                        swaps += 1
+                    records.setdefault(key, []).append(
+                        (fragment, pieces[j], p[k]-p[k-1]))
+    assert swaps
+    print("Path records and single-label exchanges", cases, swaps)
+
+
 def check_four():
     """Try every interval with two marks, including cuts in the exteriors."""
     words = ("", "a", "bb", "aba", "baaa")
@@ -330,5 +384,6 @@ if __name__ == "__main__":
     check_return()  # original proof, retained for comparison
     check_sandwich()
     check_repeated_records()
-    check_four()
+    check_four()  # former crossing proof
+    check_four_edge_paths()
     check_code()
