@@ -57,7 +57,7 @@ Lemmas 6.7 and 6.8 follow the steps printed in the edition `1cfdfae`.
 | 6.4 | `cor:letters` | **new** `all_letters_iff_local_group` for the one-hole condition; with `evidence_boundary` this gives the printed corollary. |
 | 6.5 | `lem:crossing` | `crossing_bound`. |
 | 6.6 | `lem:short` | **new** `short_change_minimal`, with the printed number of blocks. It is proved for a power inside any subtree, as Lemma 6.8 uses it. |
-| 6.7 | `lem:fewsites` | **new** `few_places`, by the steps of the edition `1cfdfae`: `two_passes` for the endpoints and `short_exterior` for the exterior. Display (7) is `Tight.distinct`, and `SlotMinimum.tight` derives it from the minimality of a slot. |
+| 6.7 | `lem:fewsites` | **new** `few_places`, by the steps printed before the proof was shortened (see above): `two_passes` for the endpoints and `short_exterior` for the exterior. Display (7) is `Tight.distinct`, and `SlotMinimum.tight` derives it from the minimality of a slot. |
 | 6.8 | `lem:powerbound` | **new** `window_site` and `short_power_bound`, with an explicit constant depending on the size of the semigroup and on the length of w. |
 | 6.9 | `lem:decomp` | **new** `shortest_slot_decomposition`, from the earlier `one_decomposition_shortest_only`; `slot_length_bound` adds the length of one slot. |
 | 7.1 | `lem:source` | `source_substitution`. |
