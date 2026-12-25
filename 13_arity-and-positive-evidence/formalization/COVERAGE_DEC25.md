@@ -18,6 +18,11 @@ Entries marked **new** were proved for the editions of 24 and 25 December.
 The others were proved earlier, and their statements were compared with
 the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
 
+Later on 25 December the printed proofs of Lemmas 2.9, 5.4, 6.7 and 6.8 were
+shortened. Their statements are the same, and so is that of Lemma 6.5, now
+worded without a display. Lean was not run again: the Lean proofs of
+Lemmas 6.7 and 6.8 follow the steps printed in the edition `1cfdfae`.
+
 | No. | Entry | Lean witness and scope |
 | --- | --- | --- |
 | 2.1 | `def:sub` | `SubAt`, `SubUpTo`, `typedEquiv`, `TupleContext`: positive components, separated holes, possibly empty outer pieces. |
@@ -52,7 +57,7 @@ the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
 | 6.4 | `cor:letters` | **new** `all_letters_iff_local_group` for the one-hole condition; with `evidence_boundary` this gives the printed corollary. |
 | 6.5 | `lem:crossing` | `crossing_bound`. |
 | 6.6 | `lem:short` | **new** `short_change_minimal`, with the printed number of blocks. It is proved for a power inside any subtree, as Lemma 6.8 uses it. |
-| 6.7 | `lem:fewsites` | **new** `few_places`, by the printed steps: `two_passes` for the endpoints and `short_exterior` for the exterior. Display (7) is `Tight.distinct`, and `SlotMinimum.tight` derives it from the minimality of a slot. |
+| 6.7 | `lem:fewsites` | **new** `few_places`, by the steps of the edition `1cfdfae`: `two_passes` for the endpoints and `short_exterior` for the exterior. Display (7) is `Tight.distinct`, and `SlotMinimum.tight` derives it from the minimality of a slot. |
 | 6.8 | `lem:powerbound` | **new** `window_site` and `short_power_bound`, with an explicit constant depending on the size of the semigroup and on the length of w. |
 | 6.9 | `lem:decomp` | **new** `shortest_slot_decomposition`, from the earlier `one_decomposition_shortest_only`; `slot_length_bound` adds the length of one slot. |
 | 7.1 | `lem:source` | `source_substitution`. |
@@ -65,8 +70,9 @@ the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
 ## Scope
 
 - The table matches statements. A Lean proof can follow another route
-  than the printed one. For Lemmas 6.1, 6.3 and 6.6 to 6.8 it follows
-  the printed route. Lemma 6.9 uses an earlier proof with the same records.
+  than the printed one. For Lemmas 6.1, 6.3 and 6.6 it follows the
+  printed route, and for Lemmas 6.7 and 6.8 the route printed in the
+  edition `1cfdfae`. Lemma 6.9 uses an earlier proof with the same records.
 - The sum over the slots at the end of Section 6 is not a separate
   theorem with the printed bound. Theorem 2.8 itself is proved in
   `short_completions`, with a polynomial obtained by the earlier route.
