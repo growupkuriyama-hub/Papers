@@ -190,7 +190,7 @@ private theorem path_budget {ν W m h n Λ D R k b F M C : ℕ} (hΛ : 1≤Λ) (
     have h3 := Nat.mul_le_mul (show 2*h+1≤3*h by omega) d1
     have h4 : 3*h*(2*R*Λ)=6*R*(h*Λ) := by ring
     rw [h4] at h3
-    rw [hW,Nat.add_mul]
+    rw [hW,Nat.add_mul 4 (6*R)]
     omega
   have f1 : F+Λ≤(2*R+2+3*b)*Λ := by
     have h2 : 3*b≤3*b*Λ := Nat.le_mul_of_pos_right _ hΛ
