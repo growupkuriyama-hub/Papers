@@ -1,17 +1,15 @@
 \section{Reconstruction from positive examples}\label{sec:learn}
 
-Fix the typing \(s\) and the fan-out bound \(f\). For any promise with
-\(\holes\ge f\) the learner can use the same procedure. It stores the
-distinct examples and rebuilds its grammar when the current grammar
-rejects a new word or at the first repetition in the text
-(Section~\ref{sec:texts}). Table~\ref{tab:operators} gives the choices
-for rebuilding. Only the fixed-rank version needs a rank cap in advance.
+Fix the typing \(s\) and the fan-out bound \(f\). For every
+\(\holes\ge f\) the learner stores the distinct examples and rebuilds its
+grammar by one of the operators in Table~\ref{tab:operators}
+(Section~\ref{sec:texts}). Only the fixed-rank version needs a rank cap in advance.
 
 Following \cite[\S4.2]{Y11}, the proof exhibits each rule of a presentation in a
 reaching context, giving each child a name. Here a child needs a name for
 each realized type.
-Theorem~\ref{th:completion} bounds the length of these names. Neither
-\(G\) nor the choice of names is supplied to the learner.
+Theorem~\ref{th:completion} bounds the length of these names. The learner
+is given neither \(G\) nor the names.
 
 \begin{table}[ht]
 \centering\small
@@ -20,8 +18,8 @@ Theorem~\ref{th:completion} bounds the length of these names. Neither
 Presentations & Reconstruction on \(K\) & Sample size & Update time\\
 \midrule
 CFG, any rank & \(\Rec{s}(K)\) & \(O(|G|)\) & polynomial\\
-Rank at most \(c\) & \(\B^{\le c}_{f,s}(K)\) & \(O(|G|)\) & polynomial\\
-\(f\ge2\), any rank & \(\B_{f,s}(\overline K)\) & polynomial & computable\\
+Rank at most \(c\) & \(\MRec^{\le c}_{f,s}(K)\) & \(O(|G|)\) & polynomial\\
+\(f\ge2\), any rank & \(\MRec_{f,s}(\overline K)\) & polynomial & computable\\
 \bottomrule
 \end{tabular}
 \caption{Reconstruction on the polynomial side of Theorem~\ref{th:main}.
@@ -33,11 +31,14 @@ prefix read. Only the last row enlarges the data
 
 \subsection{From examples to a grammar}\label{sec:tuples}
 
+The operator \(\Rec{s}\) of~\cite[Section~4.1]{KuriyamaTCS1} names
+nonterminals by observed words. We write \(\MRec_{f,s}\) for its extension to tuples.
+
 \begin{definition}[The tuple operator]\label{def:operator}
 Fix \(f\ge1\) and a rank cap \(c\ge1\). For a finite \(K\subseteq\Sigma^*\), a
 \(d\)-tuple \(\uu x\in(\Sigma^+)^d\) with \(1\le d\le f\) is \emph{observed}
 if \(E[\uu x]\in K\) for some \(d\)-context \(E\), an \emph{observed context}
-of \(\uu x\). The grammar \(\B^{\le c}_{f,s}(K)\) has a start symbol
+of \(\uu x\). The grammar \(\MRec^{\le c}_{f,s}(K)\) has a start symbol
 \(\widehat S\) of fan-out one, a nonterminal \(\NT{\uu x}\) of fan-out \(d\)
 for every observed \(d\)-tuple \(\uu x\), and the following rules.
 \begin{enumerate}[label=\textup{(\Alph*)}]
@@ -50,7 +51,7 @@ for every observed \(\uu z\), every good template \(\rho\) of rank
 \(f\) with \(\uu z=\rho[\uu y_1,\ldots,\uu y_k]\).
 \end{enumerate}
 Its language contains \(\eps\) exactly when \(\eps\in K\). Allowing all
-ranks defines \(\B_{f,s}(K)\).
+ranks defines \(\MRec_{f,s}(K)\).
 \end{definition}
 The tuples \(\uu y_i\) in (D) are observed. Filling the other variables
 of \(\rho\) in an observed context of \(\uu z\) gives a context of
@@ -60,14 +61,14 @@ observed in \(\hole\mathrm b\#\hole\mathrm d\) if
 \(\mathrm{ab\#cd}\in K\). Each child consumes a letter of \(\uu z\), so
 the grammar is finite, also without a cap.
 
-At fan-out one we use the operator \(\Rec{s}\)
-of~\cite[Section~4.1]{KuriyamaTCS1}. It has \(f=1\) and restricts (D) to
-single letters \(\NT{a}\to a\) and splits \(\NT{yz}\to\NT{y}\NT{z}\).
+At fan-out one, \(\Rec{s}\) restricts (D) in \(\MRec_{1,s}\) to
+single letters \(\NT{a}\to a\) and splits \(\NT{yz}\to\NT{y}\NT{z}\). The
+grammar is smaller, but the language is the same, as we show next.
 
 \paragraph{Binary splits suffice at fan-out one.}
 For every finite \(K\) and \(c\ge2\), even without a promise on the data,
 \[
- L(\Rec{s}(K))=L(\B^{\le c}_{1,s}(K))=L(\B_{1,s}(K)).
+ L(\Rec{s}(K))=L(\MRec^{\le c}_{1,s}(K))=L(\MRec_{1,s}(K)).
 \]
 The rule sets are nested. Conversely, read the right side of any
 uncapped (D) rule in output order as a list of letters and child
@@ -85,7 +86,7 @@ Let \(f\le\holes\) and \(L'\in\Promise{\holes}{s}\).
 at most \(f\). If \(\uu y_i\disteq{L'}{s}\uu y_i'\) for \(1\le i\le k\), then
 \(\rho[\uu y_1,\ldots,\uu y_k]\disteq{L'}{s}\rho[\uu y_1',\ldots,\uu y_k']\).
 \item If \(K\subseteq L'\) is finite and \(\widehat G_K\) is
-\(\B^{\le c}_{f,s}(K)\), \(\B_{f,s}(K)\) or \(\Rec{s}(K)\), then
+\(\MRec^{\le c}_{f,s}(K)\), \(\MRec_{f,s}(K)\) or \(\Rec{s}(K)\), then
 \(K\subseteq L(\widehat G_K)\subseteq L'\).
 \end{enumerate}
 \end{lemma}
@@ -110,7 +111,7 @@ equality of types added.
 
 \begin{proposition}[Construction and membership]\label{prop:time}
 For fixed \(f,c\) and every typing \(s\), the grammar
-\(\B^{\le c}_{f,s}(K)\) can be computed in time polynomial in \(\|K\|\),
+\(\MRec^{\le c}_{f,s}(K)\) can be computed in time polynomial in \(\|K\|\),
 and its membership problem is decidable in time polynomial in \(\|K\|\)
 and the length of the query. The same holds for \(\Rec{s}\).
 \end{proposition}
@@ -157,7 +158,7 @@ annotated rule \(X\to\rho(Y_1,\ldots,Y_k)\), namely
  E_A[x_X],\qquad E_A[\rho[x_{Y_1},\ldots,x_{Y_k}]],
 \end{equation}
 and add \(\eps\) if \(\eps\in L\). These words form a characteristic
-sample of \(L\) for \(\B_{f,s}\), for \(\B^{\le c}_{f,s}\) if \(r_G\le c\),
+sample of \(L\) for \(\MRec_{f,s}\), for \(\MRec^{\le c}_{f,s}\) if \(r_G\le c\),
 and, by the equality in Section~\ref{sec:tuples}, for \(\Rec{s}\) whenever
 \(f=1\). If \(|x_X|\le\ell\) for all \(X\) and
 \(\ctxlen{E_A}\le\taurule\) for all \(A\), each word has length at most
@@ -186,10 +187,8 @@ For the lengths, a rule writes at most \(\taurule\) letters by
 Lemma~\ref{lem:geometry}(b).
 \end{proof}
 Shortest yields as names always give a finite characteristic sample, but
-its cost need not be polynomial in \(|G|\) and \(\taurule\). The setting of
-Yoshinaka~\cite{Y15} treats words and tuples uniformly as sorts of one
-signature. With yields as names our rules correspond to his
-\(\mathsf{SubstP}\)~\cite[p.~92]{Y15}, and Lemmas~2 and~3 there prove the
+its cost need not be polynomial in \(|G|\) and \(\taurule\). With yields
+as names our rules correspond to Yoshinaka's \(\mathsf{SubstP}\)~\cite[p.~92]{Y15}, and Lemmas~2 and~3 there prove the
 two inclusions for the context-named \(\mathsf{SubstD}\). What is added
 here is that a name need not be derived by the nonterminal it names.
 
@@ -211,7 +210,7 @@ Definition~\ref{def:sub}(c).
 \begin{proposition}[Fixed rank]\label{prop:ordinary}
 Assume \(\holes\ge2\) or \(\Fcomm{s}\), and fix a cap \(c\ge1\). Every
 target with a presentation \(G\) of rank at most \(c\) has a
-characteristic sample for \(\B^{\le c}_{f,s}\) of \(O(|G|)\) words and
+characteristic sample for \(\MRec^{\le c}_{f,s}\) of \(O(|G|)\) words and
 cost polynomial in \(|G|,\taurule\).
 \end{proposition}
 \begin{proof}
@@ -220,11 +219,6 @@ Corollary~\ref{cor:internal}. A nonterminal has at most \(|\M|^f\)
 realized types, and a rule at most \(|\M|^{fc}\) annotations. For fixed
 \(s,f,c\) this gives \(O(|G|)\) words, each of polynomial length.
 \end{proof}
-At rank at most one this holds for every typing. A shortest
-typed derivation with fewest nodes is then a path on which no realized
-pair \((A,\uu m)\) repeats, so its length is at most \(|V(G)||\M|^f \taurule\) by
-additivity.
-
 \paragraph{The same language under two typings.}
 We return to \(W_n\), \(n\ge1\), with the typing \(s_{\mathrm B}\) of
 Section~\ref{sec:intro-price}, which sends all brackets to \(\zeta\). Put
@@ -239,7 +233,7 @@ rules, we obtain the characteristic sample
  \mathcal F_n=\{u_n\}\cup
  \{\lceil^{n-i}\lfloor u_{i-1}u_{i-1}\rfloor\rceil^{n-i}:1\le i\le n\}
 \]
-for both \(\B^{\le2}_{1,s_{\mathrm B}}\) and \(\Rec{s_{\mathrm B}}\). Its words have lengths \(2n+1\) and
+for both \(\MRec^{\le2}_{1,s_{\mathrm B}}\) and \(\Rec{s_{\mathrm B}}\). Its words have lengths \(2n+1\) and
 \(2n+2i\), so its cost is \(3n^2+4n+2\). For \(n=2\), for instance,
 \(\mathcal F_2\) consists of \(\lceil\lceil\mathrm a\rceil\rceil\),
 \(\lceil\lfloor\mathrm{aa}\rfloor\rceil\) and
@@ -339,7 +333,7 @@ enumerating preimages.
 
 \begin{proposition}[Reduced characteristic samples]\label{prop:reduced}
 Assume \(\holes\ge2\), and put \(\overline K=K\cup\nf_s^{-1}(K)\) for finite
-\(K\). The operator \(K\mapsto\widehat G_K=\B_{f,s}(\overline K)\) is computable
+\(K\). The operator \(K\mapsto\widehat G_K=\MRec_{f,s}(\overline K)\) is computable
 and satisfies \(K\subseteq L({\widehat G}_K)\subseteq L'\) for every finite
 \(K\subseteq L'\in\Promise{\holes}{s}\). Every target with a presentation
 \(G\), of any rank, has a characteristic sample for it in
@@ -353,10 +347,10 @@ computable, and \(K\subseteq L'\) implies \(\overline K\subseteq L'\). Now apply
 Lemma~\ref{lem:sound}(b) to \(\overline K\).
 
 Let \(\mathcal F_0\) be the sample of Proposition~\ref{prop:witness} for
-\(\B_{f,s}\) with the names of Corollary~\ref{cor:internal}, and put
+\(\MRec_{f,s}\) with the names of Corollary~\ref{cor:internal}, and put
 \(\mathcal F=\nf_s(\mathcal F_0)\). If \(\mathcal F\subseteq K\subseteq L\),
 then \(\mathcal F_0\subseteq \overline K\subseteq L\), so
-\(L(\B_{f,s}(\overline K))=L\). Thus \(\mathcal F\) is characteristic for the new
+\(L(\MRec_{f,s}(\overline K))=L\). Thus \(\mathcal F\) is characteristic for the new
 operator. Its words have length at most
 \(n=2\taurule+\max(1,r_G)\,p_{s,f,\holes}(|G|,\taurule)\), which is
 polynomial since \(r_G\le|G|\). It lies in
@@ -432,7 +426,7 @@ Without the repetition trigger this is the conservative learner, which can
 skip the last word as above. The extra update only serves to exhibit a short
 locking sequence. Identification does not depend on it.
 
-For \(\B^{\le c}_{f,s}\) at a fixed cap and for \(\Rec{s}\), the grammar
+For \(\MRec^{\le c}_{f,s}\) at a fixed cap and for \(\Rec{s}\), the grammar
 size, membership time and recomputation time are polynomial in the cost
 of the prefix by Proposition~\ref{prop:time}.
 
@@ -442,7 +436,7 @@ of the prefix by Proposition~\ref{prop:time}.
 Assume \(\holes\ge2\) or \(\Fcomm{s}\). Then (a) is
 Corollary~\ref{cor:internal}. For (b), choose the operator by fan-out. At \(f=1\) use \(\Rec{s}\)
 for every \(\holes\) (Proposition~\ref{prop:binary}). At \(f\ge2\) we have
-\(\holes\ge f\ge2\), so use \(\B_{f,s}\) on enlarged data
+\(\holes\ge f\ge2\), so use \(\MRec_{f,s}\) on enlarged data
 (Proposition~\ref{prop:reduced}). Neither choice needs a rank cap.
 Lemma~\ref{lem:texts} turns these
 samples into the locking sequences of (c) and the forcing sets of (d).
