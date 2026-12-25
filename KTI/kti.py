@@ -11,7 +11,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
-VERSION = 1
+VERSION = 2
 KINDS = "theorem lemma proposition corollary definition fact claim property observation counterexample algorithm conjecture problem remark example"
 TEX = re.compile(r"\\begin\{(" + "|".join(KINDS.split()) + r")\*?\}(?:\s*\[([^\]\n]{1,200})\])?|\\end\{(" + "|".join(KINDS.split()) + r")\*?\}|\\label\{([^{}\n]+)\}|\\(?:input|include)\{([^{}\n]+)\}")
 PDF_EXTRACTOR = "poppler-bbox-v3"
@@ -62,19 +62,49 @@ def connect(path, private=False):
         finally:
             os.close(fd)
     db = sqlite3.connect(path)
-    version = db.execute("PRAGMA user_version").fetchone()[0]
-    if version not in (0, VERSION):
-        raise ValueError(f"unsupported database version {version}; rebuild from sources")
-    db.executescript(SCHEMA)
-    db.execute(f"PRAGMA user_version={VERSION}")
-    mode = "private" if private else "public"
-    with db:
-        prev = db.execute("SELECT visibility FROM policy LIMIT 1").fetchone()
-        if prev and prev[0] != mode:
-            raise ValueError("database policy differs; use a separate database")
-        if not prev:
-            db.execute("INSERT INTO policy VALUES (?)", (mode,))
-    return db
+    try:
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version not in (0, 1, VERSION):
+            raise ValueError(f"unsupported database version {version}; rebuild from sources")
+        if version == 0:
+            db.executescript(SCHEMA)
+        mode = "private" if private else "public"
+        with db:
+            # Serialize concurrent openings and migrate only after checking
+            # visibility. The locator JSON is the authoritative stored data.
+            db.execute("BEGIN IMMEDIATE")
+            prev = db.execute("SELECT visibility FROM policy LIMIT 1").fetchone()
+            if prev and prev[0] != mode:
+                raise ValueError("database policy differs; use a separate database")
+            if not prev:
+                db.execute("INSERT INTO policy VALUES (?)", (mode,))
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            if version == 1:
+                db.execute("DELETE FROM search")
+                for key, payload in db.execute("SELECT source_key,payload FROM locator"):
+                    insert_search(db, key, json.loads(payload))
+            db.execute(f"PRAGMA user_version={VERSION}")
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def search_text(value):
+    """Preserve scalar text; join legacy lists of text without splitting words."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return " ".join(value)
+    if value is None:
+        return ""
+    raise ValueError("search field must be text or a list of text")
+
+
+def insert_search(db, key, item):
+    fields = ("heading", "statement", "assumptions", "conclusion", "concepts")
+    db.execute("INSERT INTO search VALUES (?,?,?,?,?,?,?)",
+               (item["id"], key, *(search_text(item.get(name)) for name in fields)))
 
 
 def cached(db, key, rev, checksum):
@@ -93,10 +123,7 @@ def update(db, key, rev, checksum, items, **stats):
                        (item["id"], key, json.dumps(item, ensure_ascii=False)))
             for alias in {formula_key(surface) for surface in item.get("formulas", [])} - {""}:
                 db.execute("INSERT INTO formula VALUES (?,?,?)", (alias, item["id"], key))
-            db.execute("INSERT INTO search VALUES (?,?,?,?,?,?,?)", (
-                item["id"], key, item["heading"], item.get("statement", ""),
-                " ".join(item.get("assumptions", [])), item.get("conclusion", ""),
-                " ".join(item.get("concepts", []))))
+            insert_search(db, key, item)
         db.execute("INSERT OR REPLACE INTO source VALUES (?,?,?,?)",
                    (key, rev, checksum, json.dumps(stats)))
     return stats

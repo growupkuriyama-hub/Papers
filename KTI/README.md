@@ -130,7 +130,10 @@ query token; `--any` broadens the query and can admit noise. `--formula`
 searches curated formula spellings, with exact lookup after a limited TeX
 and Unicode normalization. It does not expand author macros, apply algebraic
 identities, or search unannotated formulas. Reimport the public JSONL files
-in existing databases to populate new formula rows.
+in existing databases to populate new formula rows. Version-1 databases
+are automatically migrated to version 2 on first open: the text index is
+rebuilt from the stored locator records to repair string-valued hypotheses.
+No original PDF or TeX file is needed for that migration.
 
 ## Find what a result cites
 
