@@ -149,6 +149,61 @@ def check_return():
     print("Idempotent returns in closed colour sets", count)
 
 
+def check_repeated_records():
+    """Lemma 6.6, finite algebra after the word-commutation argument.
+
+    Check every labelled semigroup of order at most three and all
+    records satisfying the displayed closure conditions, even those
+    not realized by a parse. TC is used only via the necessary condition
+    that a strictly lower idempotent belongs to the minimal ideal.
+    """
+    from math import factorial
+    tables = eligible = returns = 0
+    for n in range(1, 4):
+        S = range(n)
+        for table in product(S, repeat=n*n):
+            def mul(a, b):
+                return table[n*a+b]
+
+            if any(mul(mul(a, b), c) != mul(a, mul(b, c))
+                   for a, b, c in product(S, repeat=3)):
+                continue
+            tables += 1
+            ideals = [{mul(mul(a, x), b) for a, b in product(S, repeat=2)}
+                      for x in S]
+            J = set.intersection(*ideals)
+            assert J
+            idem = {x for x in S if mul(x, x) == x}
+            if any(a != b and mul(a, b) == mul(b, a) == b
+                   for a, b in product(idem, idem - J)):
+                continue
+            eligible += 1
+
+            def omega(a):
+                v = a
+                for _ in range(factorial(n)-1):
+                    v = mul(v, a)
+                return v
+
+            for p, y, alt in product(S, repeat=3):
+                if mul(p, y) != p:
+                    continue
+                for mask in range(1, 1 << n):
+                    F = {x for x in S if mask & (1 << x)}
+                    if p in F or mul(p, alt) not in F:
+                        continue
+                    if any(mul(x, a) not in F for x in F for a in (y, alt)):
+                        continue
+                    g = omega(y)
+                    lower = omega(mul(mul(g, alt), g))
+                    assert g in idem - J and lower in idem & J
+                    assert mul(g, lower) == mul(lower, g) == lower
+                    assert mul(p, g) == p and mul(p, lower) in F & J
+                    returns += 1
+    assert returns > 0
+    print("Cut records: semigroups, eligible tables, returns", tables, eligible, returns)
+
+
 def check_four():
     """Try every interval with two marks, including cuts in the exteriors."""
     words = ("", "a", "bb", "aba", "baaa")
@@ -274,5 +329,6 @@ if __name__ == "__main__":
     check_actions()
     check_return()  # original proof, retained for comparison
     check_sandwich()
+    check_repeated_records()
     check_four()
     check_code()
