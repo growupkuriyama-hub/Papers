@@ -9,7 +9,7 @@ import re
 import subprocess
 
 PAPER = PurePosixPath("13_arity-and-positive-evidence")
-PIN = "c0cc13da5e1262f6affd6b633d70b70971112042"
+PIN = "1cfdfae5fd480b7f62aab30600b366f0285e96b1"
 KINDS = "theorem|lemma|proposition|corollary|definition|example"
 ENVIRONMENT = re.compile(r"\\begin\{(" + KINDS + r")\}(.*?)\\end\{\1\}", re.S)
 LABEL = re.compile(r"\\label\{([^{}]+)\}")
