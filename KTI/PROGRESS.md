@@ -407,3 +407,20 @@
   edges); no proof audit or new private material in this checkpoint.
   Next: separately labelled queries for unannotated statements and
   current-edition alignment, plus bounded private intake if accessible.
+
+### Bounded private recheck
+
+- Five catalog paths attempted; four retrieved PDFs independently matched
+  their catalog SHA-256 hashes in the pinned catalog. All four distinct
+  byte hashes were indexed in a fresh private database: 212 page
+  observations, one page without extracted text, zero numbered-location
+  candidates with the current extractor. A zero candidate count is not a
+  proof that there are no numbered results in these works.
+- Closed and reopened the private database; the aggregate counts and
+  cached source replay were unchanged. The fifth connector lookup failed;
+  no claim of global inaccessibility. No private PDF, catalog, raw text,
+  identifier, or database is published. These are batch observations,
+  not a cumulative total and not a verified estimate of corpus coverage.
+- Next private pass: sample independently labelled pages from a
+  mathematical source and distinguish work-level acquisition from claim
+  extraction, especially for sources with no matched headings.
