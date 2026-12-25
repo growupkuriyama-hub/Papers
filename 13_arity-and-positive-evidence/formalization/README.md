@@ -1,9 +1,12 @@
 # Paper 13 Lean formalization
 
 The current target is the English and Japanese edition of 25 December 2026
-at `daa17a4` (Lean run at `e860439`, from which these entries differ only in notation and in the shorter Corollaries 7.5 and 7.6). [COVERAGE_DEC25.md](COVERAGE_DEC25.md) lists the Lean witness
-for each of its 41 numbered entries, and what is not covered.
-[Checkpoint 322](checkpoints/322-dec25-section6-verification.md) records the
+at `7dc4ad0`. [COVERAGE_DEC25.md](COVERAGE_DEC25.md) lists the Lean witness
+for each of its 40 numbered entries, and what is not covered.
+[Checkpoint 323](checkpoints/323-dec25-cut-records-and-paths.md) covers the
+new Lemmas 6.5 to 6.7 and the current build, and
+[checkpoint 322](checkpoints/322-dec25-section6-verification.md) the
+comparison of the other entries for `e860439`. Both record the
 build, the regression files and the axiom audit. The workflow
 `.github/workflows/verify-13-lean.yml` repeats these checks on branches
 named `13/lean-...` and by hand.
