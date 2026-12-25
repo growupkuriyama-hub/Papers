@@ -1,27 +1,30 @@
 # Paper 13: 25 December verification crosswalk
 
-Source edition, English and Japanese: **`daa17a4627287bc138edc220b5e01bc7421cf904`**.
-The Lean run used the edition `e860439`, which had 43 numbered entries.
-Two of them, Corollary 5.5 (Boolean tests) and the lemma on non-adjacency,
-were then removed from the manuscript, and Section 2 was reordered. In the 41
-remaining entries only symbols were renamed
-([list](../research/notation-2026-12-25.ja.md)), except that Corollaries 7.5
-and 7.6 now state less and that Definition 2.2 and the note in Lemma 2.9(b)
-are worded differently, with the same class of good trim grammars. The Lean files keep the older names.
-Inventory: 41 numbered entries, namely 32 mathematical statements,
-seven definitions and two examples. This is an edition pin, not a
-statement about later changes. The [24 December crosswalk](COVERAGE_DEC24.md)
-is kept for the previous edition, which had a longer Section 6. Build and
-audit results are in [checkpoint 322](checkpoints/322-dec25-section6-verification.md).
+Source edition, English and Japanese: **`7dc4ad08903ef87d6983a3965415c71e27906896`**
+(evening of 25 December, with the cut records and the four-edge paths).
+Inventory: 40 numbered entries, namely 31 mathematical statements, seven
+definitions and two examples. This is an edition pin, not a statement
+about later changes.
+
+The entries come from two Lean runs. Lemmas 6.5 to 6.7 and the closing
+estimate of Section 6 were checked in the evening
+([checkpoint 323](checkpoints/323-dec25-cut-records-and-paths.md)). The
+other entries were checked for the edition `e860439`
+([checkpoint 322](checkpoints/322-dec25-section6-verification.md)); all
+Lean files were built again in the evening run. Since `e860439` two
+entries, Corollary 5.5 (Boolean tests) and the lemma on non-adjacency,
+were removed, the former Lemmas 6.5 (Crossing) and 6.7 (Few places) were
+replaced by Lemma 6.6, and Section 2 was reordered. In the remaining
+entries only symbols were renamed ([list](../research/notation-2026-12-25.ja.md)),
+except that Corollaries 7.5 and 7.6 now state less and that Definition 2.2
+and the note in Lemma 2.9(b) are worded differently, with the same class
+of good trim grammars. The Lean files keep the older names. The
+[24 December crosswalk](COVERAGE_DEC24.md) is kept for the edition with a
+longer Section 6.
 
 Entries marked **new** were proved for the editions of 24 and 25 December.
-The others were proved earlier, and their statements were compared with
-the text of 24 December. Only Lemmas 6.6 to 6.9 changed since then.
-
-Later on 25 December the printed proofs of Lemmas 2.9, 5.4, 6.7 and 6.8 were
-shortened. Their statements are the same, and so is that of Lemma 6.5, now
-worded without a display. Lean was not run again: the Lean proofs of
-Lemmas 6.7 and 6.8 follow the steps printed in the edition `1cfdfae`.
+The printed proofs of Lemmas 2.9 and 5.4 were shortened on 25 December,
+with the same statements; their Lean proofs were not changed.
 
 | No. | Entry | Lean witness and scope |
 | --- | --- | --- |
@@ -55,11 +58,10 @@ Lemmas 6.7 and 6.8 follow the steps printed in the edition `1cfdfae`.
 | 6.2 | `lem:idem` | `idempotents_all`. |
 | 6.3 | `lem:transientwords` | (a) **new** `transient_words_bounded`; (b) **new** `transient_classes_one_exp`, through `restricted_classes_one_exp`. |
 | 6.4 | `cor:letters` | **new** `all_letters_iff_local_group` for the one-hole condition; with `evidence_boundary` this gives the printed corollary. |
-| 6.5 | `lem:crossing` | `crossing_bound`. |
-| 6.6 | `lem:short` | **new** `short_change_minimal`, with the printed number of blocks. It is proved for a power inside any subtree, as Lemma 6.8 uses it. |
-| 6.7 | `lem:fewsites` | **new** `few_places`, by the steps printed before the proof was shortened (see above): `two_passes` for the endpoints and `short_exterior` for the exterior. Display (7) is `Tight.distinct`, and `SlotMinimum.tight` derives it from the minimality of a slot. |
-| 6.8 | `lem:powerbound` | **new** `window_site` and `short_power_bound`, with an explicit constant depending on the size of the semigroup and on the length of w. |
-| 6.9 | `lem:decomp` | **new** `shortest_slot_decomposition`, from the earlier `one_decomposition_shortest_only`; `slot_length_bound` adds the length of one slot. |
+| 6.5 | `lem:short` | **new** `repeated_cut_records` for the powers of primitive words and `interval_change` for the short change, with the printed number of records `recordCount`, by the printed steps: `prefix_not_shortened`, `records_repeat`, `repeated_record`. |
+| 6.6 | `lem:fewsites` | **new** `four_edge_paths`, by the printed steps: `edge_exists`, `many_paths`, `lowest_label`, `path_exchange`, `exchange_exponent`. Display (7) is `Tight.distinct`. |
+| 6.7 | `lem:powerbound` | **new** `path_window` and `path_power_bound`, with an explicit constant depending on the size of the semigroup and on the length of w. |
+| 6.8 | `lem:decomp` | **new** `shortest_slot_decomposition`, from the earlier `one_decomposition_shortest_only`; `path_slot_length` adds the length of one slot, using Lemma 6.7. |
 | 7.1 | `lem:source` | `source_substitution`. |
 | 7.2 | `lem:boundary` | `boundary_word`. |
 | 7.3 | `lem:encoded` | `padded_substitutable`, `padded_literal_replacement` (take empty pads). |
@@ -70,9 +72,13 @@ Lemmas 6.7 and 6.8 follow the steps printed in the edition `1cfdfae`.
 ## Scope
 
 - The table matches statements. A Lean proof can follow another route
-  than the printed one. For Lemmas 6.1, 6.3 and 6.6 it follows the
-  printed route, and for Lemmas 6.7 and 6.8 the route printed in the
-  edition `1cfdfae`. Lemma 6.9 uses an earlier proof with the same records.
+  than the printed one. For Lemmas 6.1, 6.3 and 6.5 to 6.7 it follows the
+  printed route. In Lemma 6.6 the fringe lengths are counted up to the
+  length of the whole word, at most 6B, where the text has 2B. Lemma 6.8
+  uses an earlier proof with the same kind of records.
+- In Lemmas 6.5 and 6.7 the minimality of the completion enters as a
+  hypothesis on the slot (`IntervalMinimum`, `SlotMinimum`).
+  `subtree_minimum` derives the first from the second for a whole subtree.
 - The sum over the slots at the end of Section 6 is not a separate
   theorem with the printed bound. Theorem 2.8 itself is proved in
   `short_completions`, with a polynomial obtained by the earlier route.
