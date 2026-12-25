@@ -831,3 +831,8 @@ import P13.FewPlaces
 import P13.ShortPowers
 import P13.PowerBound
 import P13.SlotLength
+import P13.CutRecords
+import P13.PathCount
+import P13.PathBound
+import P13.PathPower
+import P13.PathSlot
