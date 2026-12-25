@@ -311,7 +311,7 @@ theorem path_has_cut (pre post : List A) (x : Fin 4 → List A) {Λ : ℕ} (hx :
     · exact hy.symm.trans (he.trans (pathLayout_word pre post x side).symm)
     · exact (pathLayout_word pre post x side).symm ▸ short
   have hk' : k=0 ∨ k=1 ∨ k=2 ∨ k=3 := by omega
-  rcases hk' with rfl|rfl|rfl|rfl
+  rcases hk' with rfl|rfl|rfl|rfl <;> simp only [Nat.reduceAdd] at h2
   · refine ⟨0,cutFor 0 ?_ ?_ ?_ ?_⟩ <;>
       simp only [pathLayout,List.length_nil,Nat.zero_add,Nat.zero_le] at * <;> omega
   · refine ⟨1,cutFor 1 ?_ ?_ ?_ ?_⟩ <;>

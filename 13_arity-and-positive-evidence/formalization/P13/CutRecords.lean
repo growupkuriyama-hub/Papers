@@ -16,6 +16,7 @@ variable {A N S : Type*} [Semigroup S]
 section Algebra
 variable [Fintype S]
 
+omit [Fintype S] in
 private theorem powSucc_right (s : PosWord A →ₙ* S) {e : S} {v : PosWord A} (h : s v*e=s v) (m : ℕ) :
     s (PosWord.powSucc v m)*e=s (PosWord.powSucc v m) := by
   cases m with
@@ -79,7 +80,7 @@ theorem repeated_record (I : MinimalIdeal S) (s : PosWord A →ₙ* S) (hF : Fib
     rw [PosWord.val_mul,←mul_assoc] at h1
     have h2 : g.val*w.val=w.val*g.val := mul_right_cancel h1
     obtain ⟨r,i,j,hi,hj⟩ := commute_common_power _ _ h2
-    have hipos : 0<i := Nat.pos_of_ne_zero fun h => g.property (by rw [hi,h,pow_zero])
+    have hipos : 0 < i := Nat.pos_of_ne_zero fun h => g.property (by rw [hi,h,pow_zero])
     have hjpos : 0<j := Nat.pos_of_ne_zero fun h => w.property (by rw [hj,h,pow_zero])
     apply hne
     apply WithOne.coe_inj.mp
@@ -199,7 +200,7 @@ inductive Shortened (s : PosWord A →ₙ* S) {p : Parse G X} {l H M : ℕ} (C :
   | change {n x} : Shortened s C n x → Shortened s C (n+1) (x*changeType s (C.edit n))
 
 /-- The record at the n-th cut. -/
-def cutRecord (s : PosWord A →ₙ* S) {p : Parse G X} {l H M : ℕ} (C : ShortBlocks p l H M) (n : ℕ) :
+noncomputable def cutRecord (s : PosWord A →ₙ* S) {p : Parse G X} {l H M : ℕ} (C : ShortBlocks p l H M) (n : ℕ) :
     WithOne S×Set (WithOne S) := (pieceType s p l (cutAt l H n),{x | Shortened s C n x})
 
 /-- No change of the interval keeps its type and shortens it. This is
@@ -331,7 +332,7 @@ theorem equal_records [Fintype S] (I : MinimalIdeal S) (hF : FibreCondition I s)
   obtain ⟨V,_,hVt⟩ := changeType_pos (s:=s) v hlt hfit
   obtain ⟨⟨m,hm,ht⟩,x,hx,hxF⟩ := repeated_record I s hF U V (pieceType s p l (cutAt l H i))
     {x | Shortened s C i x}
-    (by rw [←hUt,←pieceType_append (cutAt_mono l H (Nat.zero_le i)) hlt.le]; exact hp.symm)
+    (by rw [←hUt,←pieceType_append (show l≤cutAt l H i from cutAt_mono l H (Nat.zero_le i)) hlt.le]; exact hp.symm)
     (by rw [←hVt]; exact (hS _).mpr h2)
     (by intro f hf; rw [←hUt]; exact (hS _).mpr (Shortened.keep_run C hf (k+1)))
     (by intro f hf; rw [←hVt]; exact (hS _).mpr (h1 f hf))
@@ -384,7 +385,7 @@ theorem records_repeat [Fintype S] (hMin : IntervalMinimum s p l r) (hM : cutAt 
   · exact this j i hne.symm he.symm (lt_of_le_of_ne (Nat.le_of_not_lt hlt)
       (fun h => hne (Fin.ext h.symm)))
   have hj : 0<j.val := by omega
-  have hi : 0<i.val := by
+  have hi : 0 < i.val := by
     by_contra h
     simp only [code,dif_neg h,dif_pos hj] at he
     exact Option.noConfusion he
