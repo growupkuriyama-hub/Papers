@@ -9,6 +9,7 @@ fixed shortening. A record consists of the type of the prefix and the
 set of types obtained by shortening a nonempty set of its blocks. -/
 namespace P13.OneHole
 open P11.FixedTyping P11.FixedTyping.BinaryCFG P11.FixedTyping.LocalPeriod P13.Transient P13.Observation
+open P11.FixedTyping.LowerCodeWords (Primitive)
 
 variable {A N S : Type*} [Semigroup S]
 
