@@ -39,7 +39,7 @@ is organized into the following thematic collections:
 
 Counts are taken from the pinned Research-Library catalog (172 records).
 
-### Current coverage (2026-12-19)
+### Previously reported coverage (2026-12-19)
 
 | | |
 | --- | ---: |
@@ -48,8 +48,16 @@ Counts are taken from the pinned Research-Library catalog (172 records).
 | Candidate claim locators | 8,960 |
 | Pages observed | 13,460 |
 | Scanned works awaiting OCR | 14 |
-| Author manuscripts indexed publicly | 6 source tracks, ~200 locators |
-| Statements linked to audited Lean verification | 37 |
+| Author manuscripts indexed publicly (historical) | 6 source tracks, ~200 locators |
+| Statements linked to audited Lean verification (historical) | 37 |
+
+The private totals above are historical reported totals, not independently
+reconciled by the later bounded connector checks in PROGRESS.md. Those
+checks report per-batch observations rather than a cumulative ledger.
+
+As of 2026-12-25, committed public artifacts contain 511 locators across
+13 pinned source tracks, with 335 explicit TeX edges and 73 records with
+Lean mappings (edition-specific records, not distinct audited theorems).
 
 Candidate locators are automatic extraction results (numbered definitions,
 theorems, lemmas, examples) and are reviewed progressively; they are not
@@ -82,9 +90,8 @@ Third-party literature is processed only from an authorized private copy.
 The public repository contains **no** third-party PDFs, extracted text,
 databases or private catalog data; for the literature corpus only aggregate
 counts and the tools are published. Public record files currently cover the
-author's own manuscripts (about 200 locators across six source tracks, with
-additional pinned editions of Paper 13, including 37 links to audited Lean
-verification).
+author's own manuscripts, including distinct pinned editions of Paper 13.
+The current public artifact counts are above.
 
 ## Related projects
 
