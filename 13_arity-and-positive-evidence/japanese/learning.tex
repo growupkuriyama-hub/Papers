@@ -1,6 +1,6 @@
 \section{正例からの文法の復元}\label{sec:learn}
 
-型付け \(s\) とファンアウトの上限 \(f\) を固定する。\(\holes\ge f\) を満たすどの穴数でも、学習者は同じ手順を使える。異なる正例を蓄え、現在の文法が新しい語を拒否したときと、テキストで初めて重複が起きたときに文法を作り直す（第~\ref{sec:texts}節）。表~\ref{tab:operators} に復元方法をまとめた。ランクの上限を事前に知る必要があるのは固定ランクの場合だけである。
+型付け \(s\) とファンアウトの上限 \(f\) を固定する。\(\holes\ge f\) を満たすどの穴数でも、学習者は異なる正例を蓄え、表~\ref{tab:operators} の作用素の一つで文法を作り直す（第~\ref{sec:texts}節）。ランクの上限を事前に知る必要があるのは固定ランクの場合だけである。
 
 吉仲~\cite[第4.2節]{Y11} と同様に、子に名前を与え、各規則を到達文脈の中で示す。ここでは各子に実現される型ごとの名前が要る。その長さは定理~\ref{th:completion} で抑えられる。学習者は \(G\) も名前の選び方も知らない。
 
@@ -11,8 +11,8 @@
 表示 & \(K\) からの復元 & 標本の語数 & 更新時間\\
 \midrule
 CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
-ランク \(c\) 以下 & \(\B^{\le c}_{f,s}(K)\) & \(O(|G|)\) & 多項式\\
-\(f\ge2\)、任意ランク & \(\B_{f,s}(\overline K)\) & 多項式個 & 計算可能\\
+ランク \(c\) 以下 & \(\MRec^{\le c}_{f,s}(K)\) & \(O(|G|)\) & 多項式\\
+\(f\ge2\)、任意ランク & \(\MRec_{f,s}(\overline K)\) & 多項式個 & 計算可能\\
 \bottomrule
 \end{tabular}
 \caption{定理~\ref{th:main} の多項式側での復元方法。どの行でも標本の総費用は \(|G|\) と規則の厚みの多項式であり、更新時間は読んだ接頭列の費用で測る。データを拡大するのは最終行だけである（第~\ref{sec:reduced}節）。}\label{tab:operators}
@@ -20,24 +20,26 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 
 \subsection{正例から文法へ}\label{sec:tuples}
 
+\cite[第4.1節]{KuriyamaTCS1} の作用素 \(\Rec{s}\) は、観測された語を非終端記号の名前にする。これを語の組へ拡張したものを \(\MRec_{f,s}\) と書く。
+
 \begin{definition}[組の作用素]\label{def:operator}
 \(f\ge1\) とランクの上限 \(c\ge1\) を固定する。有限な \(K\subseteq\Sigma^*\) について、\(1\le d\le f\) の \(d\) 個組 \(\uu x\in(\Sigma^+)^d\) は、ある \(d\) 穴文脈 \(E\) で \(E[\uu x]\in K\) となるとき\emph{観測される}といい、そのような \(E\) を \(\uu x\) の\emph{観測文脈}という。
-文法 \(\B^{\le c}_{f,s}(K)\) は、ファンアウト一の開始記号 \(\widehat S\) と、観測される各 \(d\) 個組 \(\uu x\) についてファンアウト \(d\) の非終端記号 \(\NT{\uu x}\) をもち、規則は次のとおりである。
+文法 \(\MRec^{\le c}_{f,s}(K)\) は、ファンアウト一の開始記号 \(\widehat S\) と、観測される各 \(d\) 個組 \(\uu x\) についてファンアウト \(d\) の非終端記号 \(\NT{\uu x}\) をもち、規則は次のとおりである。
 \begin{enumerate}[label=\textup{(\Alph*)}]
 \item[\textup{(S)}] \(K\cap\Sigma^+\) の各 \(w\) について \(\widehat S\to\NT{w}\)。
 \item[\textup{(U)}] 同じファンアウトで \(s(\uu x)=s(\uu z)\) を満たし観測文脈を共有する、観測される \(\uu x\ne\uu z\) について \(\NT{\uu x}\to\NT{\uu z}\)。
 \item[\textup{(D)}] 観測される \(\uu z\)、ランク \(k\le c\) の良いテンプレート \(\rho\)、\(\uu z=\rho[\uu y_1,\ldots,\uu y_k]\) を満たす項数 \(f\) 以下の組 \(\uu y_1,\ldots,\uu y_k\) について \(\NT{\uu z}\to\rho(\NT{\uu y_1},\ldots,\NT{\uu y_k})\)。
 \end{enumerate}
-\(\eps\in K\) のときに限り言語に \(\eps\) を含める。すべてのランクを許したものを \(\B_{f,s}(K)\) と書く。
+\(\eps\in K\) のときに限り言語に \(\eps\) を含める。すべてのランクを許したものを \(\MRec_{f,s}(K)\) と書く。
 \end{definition}
 (D) の組 \(\uu y_i\) は観測される。\(\uu z\) の観測文脈で \(\rho\) の他の変数を埋めれば \(\uu y_i\) の文脈が得られ、その内側の隙間は補題~\ref{lem:geometry}(a) と同様に正だからである。例えば \(\mathrm{ab\#cd}\in K\) なら、\((\mathrm a,\mathrm c)\) は \(\hole\mathrm b\#\hole\mathrm d\) で観測される。各子は \(\uu z\) の文字を一つ以上消費するので、上限がなくても文法は有限である。
 
-ファンアウト一では \cite[第4.1節]{KuriyamaTCS1} の作用素 \(\Rec{s}\) も使う。これは \(f=1\) とし、(D) を一文字の規則 \(\NT{a}\to a\) と分割 \(\NT{yz}\to\NT{y}\NT{z}\) に限ったものである。
+ファンアウト一では、\(\Rec{s}\) は \(\MRec_{1,s}\) の (D) を一文字の規則 \(\NT{a}\to a\) と分割 \(\NT{yz}\to\NT{y}\NT{z}\) に限ったものである。文法は小さくなるが、次に示すように言語は変わらない。
 
 \paragraph{ファンアウト一では二分割で十分である}
 データに代入条件を課さなくても、任意の有限な \(K\) と \(c\ge2\) について
 \[
- L(\Rec{s}(K))=L(\B^{\le c}_{1,s}(K))=L(\B_{1,s}(K)).
+ L(\Rec{s}(K))=L(\MRec^{\le c}_{1,s}(K))=L(\MRec_{1,s}(K)).
 \]
 左から右へは規則の包含による。逆に、上限のない (D) の右辺を出力順に文字と子の名前の列として読む。左辺の観測語をそれらの境界で順に二分する。途中の因子も同じ正例で観測される。文字は一文字規則で出力し、子の名前はその先の導出に残す。文字がなく子が一つなら操作は要らない。これで (D) の各規則を模倣できる。開始規則、リンク、空語の扱いは共通である。
 
@@ -45,7 +47,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 \(f\le\holes\)、\(L'\in\Promise{\holes}{s}\) とする。
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item \(\rho\) を、出力と子のファンアウトが \(f\) 以下の良いテンプレートとする。\(1\le i\le k\) で \(\uu y_i\disteq{L'}{s}\uu y_i'\) なら、\(\rho[\uu y_1,\ldots,\uu y_k]\disteq{L'}{s}\rho[\uu y_1',\ldots,\uu y_k']\) である。
-\item \(K\subseteq L'\) を有限集合とし、\(\widehat G_K\) を \(\B^{\le c}_{f,s}(K)\)、\(\B_{f,s}(K)\)、\(\Rec{s}(K)\) のいずれかとする。このとき \(K\subseteq L(\widehat G_K)\subseteq L'\) である。
+\item \(K\subseteq L'\) を有限集合とし、\(\widehat G_K\) を \(\MRec^{\le c}_{f,s}(K)\)、\(\MRec_{f,s}(K)\)、\(\Rec{s}(K)\) のいずれかとする。このとき \(K\subseteq L(\widehat G_K)\subseteq L'\) である。
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -56,7 +58,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 (a) は吉仲と Clark~\cite[補題3]{YC} の議論に型の一致を加えたものである。
 
 \begin{proposition}[構成と所属判定]\label{prop:time}
-\(f,c\) を固定する。どの型付け \(s\) についても、文法 \(\B^{\le c}_{f,s}(K)\) は \(\|K\|\) の多項式時間で計算でき、その所属問題は \(\|K\|\) と照会語の長さの多項式時間で解ける。\(\Rec{s}\) でも同様である。
+\(f,c\) を固定する。どの型付け \(s\) についても、文法 \(\MRec^{\le c}_{f,s}(K)\) は \(\|K\|\) の多項式時間で計算でき、その所属問題は \(\|K\|\) と照会語の長さの多項式時間で解ける。\(\Rec{s}\) でも同様である。
 \end{proposition}
 \begin{proof}
 \(n_K=1+\|K\|\) とおく。データを一つと高々 \(2f\) 個の端点を選べばよいので、調べる出現は \(O_f({n_K}^{2f+1})\) 個である。
@@ -80,7 +82,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 \begin{equation}\label{eq:samples}
  E_A[x_X],\qquad E_A[\rho[x_{Y_1},\ldots,x_{Y_k}]],
 \end{equation}
-をとり、\(\eps\in L\) なら \(\eps\) を加える。これらの語は、\(\B_{f,s}\) に対して \(L\) の特性標本をなす。\(r_G\le c\) なら \(\B^{\le c}_{f,s}\) に対しても、\(f=1\) なら第~\ref{sec:tuples}節の等式により \(\Rec{s}\) に対してもそうである。すべての \(X\) で \(|x_X|\le\ell\)、すべての \(A\) で \(\ctxlen{E_A}\le\taurule\) なら、各語の長さは \(2\taurule+\max(1,r_G)\ell\) 以下である。
+をとり、\(\eps\in L\) なら \(\eps\) を加える。これらの語は、\(\MRec_{f,s}\) に対して \(L\) の特性標本をなす。\(r_G\le c\) なら \(\MRec^{\le c}_{f,s}\) に対しても、\(f=1\) なら第~\ref{sec:tuples}節の等式により \(\Rec{s}\) に対してもそうである。すべての \(X\) で \(|x_X|\le\ell\)、すべての \(A\) で \(\ctxlen{E_A}\le\taurule\) なら、各語の長さは \(2\taurule+\max(1,r_G)\ell\) 以下である。
 \end{proposition}
 \begin{proof}
 型付き規則と、\(B_i\) の型 \(\uu m_i\) の産出 \(\uu u_i\) を考える。補題~\ref{lem:sound}(a) により、\(\uu z=\rho[x_{Y_1},\ldots,x_{Y_k}]\) は \(A\) の型 \(\uu m\) の産出 \(\rho[\uu u_1,\ldots,\uu u_k]\) と同値であり、従って \(x_X\) とも同値である。よって \eqref{eq:samples} の語はすべて \(L\) に属する。
@@ -89,7 +91,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 
 長さについては、補題~\ref{lem:geometry}(b) により規則の書く文字は \(\taurule\) 個以下である。
 \end{proof}
-最短の産出を名前にすれば有限の特性標本はつねに得られるが、その費用が \(|G|\) と \(\taurule\) の多項式で抑えられるとは限らない。吉仲~\cite{Y15} の枠組みは、語と組を一つの署名のソートとして統一的に扱う。名前が産出なら、上の規則は同論文の \(\mathsf{SubstP}\)~\cite[92頁]{Y15} に対応し、同論文の補題~2、3 は文脈を名前にする \(\mathsf{SubstD}\) について両方向の包含を示している。本稿で加わるのは、名前がその非終端記号から導出できなくてもよいという点である。残る仕事は、名前の長さを抑え、語の個数を数えることである。
+最短の産出を名前にすれば有限の特性標本はつねに得られるが、その費用が \(|G|\) と \(\taurule\) の多項式で抑えられるとは限らない。名前が産出なら、上の規則は吉仲の \(\mathsf{SubstP}\)~\cite[92頁]{Y15} に対応し、同論文の補題~2、3 は文脈を名前にする \(\mathsf{SubstD}\) について両方向の包含を示している。本稿で加わるのは、名前がその非終端記号から導出できなくてもよいという点である。残る仕事は、名前の長さを抑え、語の個数を数えることである。
 
 \begin{corollary}[短い代表]\label{cor:internal}
 \(\holes\ge2\) または \(\Fcomm{s}\) を仮定する。多項式 \(p_{s,f,\holes}\) があって、\(G\) のランクによらず、実現される各 \(X=(A,\uu m)\) は長さ \(p_{s,f,\holes}(|G|,\taurule)\) 以下の代表をもつ。
@@ -99,16 +101,15 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 定理~\ref{th:completion}(iii) により、多項式長の充足語がある。空所に入る組は型 \(\uu m\) をもち、\(A\) のこの型の産出と \(E_A\) を共有するので、定義~\ref{def:sub}(c) により代表である。
 \end{proof}
 \begin{proposition}[固定ランク]\label{prop:ordinary}
-\(\holes\ge2\) または \(\Fcomm{s}\) を仮定し、上限 \(c\ge1\) を固定する。ランク \(c\) 以下の表示 \(G\) をもつ各対象は、\(\B^{\le c}_{f,s}\) に対して、\(O(|G|)\) 語からなり費用が \(|G|,\taurule\) の多項式の特性標本をもつ。
+\(\holes\ge2\) または \(\Fcomm{s}\) を仮定し、上限 \(c\ge1\) を固定する。ランク \(c\) 以下の表示 \(G\) をもつ各対象は、\(\MRec^{\le c}_{f,s}\) に対して、\(O(|G|)\) 語からなり費用が \(|G|,\taurule\) の多項式の特性標本をもつ。
 \end{proposition}
 \begin{proof}
 系~\ref{cor:internal} の名前で命題~\ref{prop:witness} を使う。一つの非終端記号で実現される型は高々 \(|\M|^f\) 個、一つの規則への型の付け方は高々 \(|\M|^{fc}\) 通りである。\(s,f,c\) は固定なので語は \(O(|G|)\) 個であり、各語の長さは多項式である。
 \end{proof}
-ランク一以下なら、これはどの型付けでも成り立つ。型を指定した最短導出を節点数でも最小にすると、実現される対 \((A,\uu m)\) の反復のない道になる。加法性から長さは高々 \(|V(G)||\M|^f \taurule\) である。
 
 \paragraph{同じ言語と二つの型付け}
 \(n\ge1\) とし、括弧をすべて \(\zeta\) に写す第~\ref{sec:intro-price}節の型付け \(s_{\mathrm B}\) のもとで \(W_n\) を考える。\(u_i=\lceil^i\mathrm a\rceil^i\) とおく。\(W_n\) の文法では、各段で実現される型は一つだけになる。第零段では \(1\)、それより上では \(\zeta\) である。
-第 \(i\) 段の名前に \(u_i\)、文脈に \(\lceil^{n-i}\hole\rceil^{n-i}\) をとる。\eqref{eq:samples} のうち、名前、葉の規則、単項規則についての例はすべて \(u_n\) に一致する。二分岐の規則についての例を加えると、\(\B^{\le2}_{1,s_{\mathrm B}}\) と \(\Rec{s_{\mathrm B}}\) に共通の特性標本
+第 \(i\) 段の名前に \(u_i\)、文脈に \(\lceil^{n-i}\hole\rceil^{n-i}\) をとる。\eqref{eq:samples} のうち、名前、葉の規則、単項規則についての例はすべて \(u_n\) に一致する。二分岐の規則についての例を加えると、\(\MRec^{\le2}_{1,s_{\mathrm B}}\) と \(\Rec{s_{\mathrm B}}\) に共通の特性標本
 \[
  \mathcal F_n=\{u_n\}\cup
  \{\lceil^{n-i}\lfloor u_{i-1}u_{i-1}\rfloor\rceil^{n-i}:1\le i\le n\}
@@ -158,13 +159,13 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 ランク \(k\) の規則には最大 \(|\M|^{fk}\) 通りの型の付け方があるので、命題~\ref{prop:witness} の標本は指数個の語を含みうる。そこで、後で示す定理~\ref{th:test} の写像 \(\nf_s\) による像だけを学習者に渡す。この写像は長さと、すべての対象への所属を保つ。像を含む有界言語 \(\Bnd{s}\) に含まれる長さ \(n\) 以下の語は多項式個、詳しくは \(\operatorname{cnt}_s(n)\) 個以下しかない。ここで \(\operatorname{cnt}_s\) は同定理の証明で定める多項式である。学習者は逆像を列挙して元の標本を復元する。
 
 \begin{proposition}[簡約した特性標本]\label{prop:reduced}
-\(\holes\ge2\) とし、有限な \(K\) について \(\overline K=K\cup\nf_s^{-1}(K)\) とおく。作用素 \(K\mapsto\widehat G_K=\B_{f,s}(\overline K)\) は計算可能で、有限な \(K\subseteq L'\in\Promise{\holes}{s}\) について \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
+\(\holes\ge2\) とし、有限な \(K\) について \(\overline K=K\cup\nf_s^{-1}(K)\) とおく。作用素 \(K\mapsto\widehat G_K=\MRec_{f,s}(\overline K)\) は計算可能で、有限な \(K\subseteq L'\in\Promise{\holes}{s}\) について \(K\subseteq L({\widehat G}_K)\subseteq L'\) を満たす。
 表示 \(G\) をもつ対象は、ランクによらず、この作用素に対して、\((L\cap \Bnd{s})\cup\{\eps\}\) に含まれ費用が \(|G|,\taurule\) の多項式の特性標本をもつ。
 \end{proposition}
 \begin{proof}
 定理~\ref{th:test} より \(\nf_s\) は計算可能で長さを保ち、\(\Promise{\holes}{s}\subseteq\Sub_2(s)\) のすべての言語への所属を保つ。従って \(\overline K\) は有限で計算可能であり、\(K\subseteq L'\) なら \(\overline K\subseteq L'\) である。\(\overline K\) に補題~\ref{lem:sound}(b) を使えばよい。
 
-系~\ref{cor:internal} の名前による、\(\B_{f,s}\) についての命題~\ref{prop:witness} の標本を \(\mathcal F_0\) とし、\(\mathcal F=\nf_s(\mathcal F_0)\) とおく。\(\mathcal F\subseteq K\subseteq L\) なら \(\mathcal F_0\subseteq \overline K\subseteq L\) なので、\(L(\B_{f,s}(\overline K))=L\) である。従って \(\mathcal F\) は新しい作用素の特性標本である。
+系~\ref{cor:internal} の名前による、\(\MRec_{f,s}\) についての命題~\ref{prop:witness} の標本を \(\mathcal F_0\) とし、\(\mathcal F=\nf_s(\mathcal F_0)\) とおく。\(\mathcal F\subseteq K\subseteq L\) なら \(\mathcal F_0\subseteq \overline K\subseteq L\) なので、\(L(\MRec_{f,s}(\overline K))=L\) である。従って \(\mathcal F\) は新しい作用素の特性標本である。
 その語の長さは \(n=2\taurule+\max(1,r_G)\,p_{s,f,\holes}(|G|,\taurule)\) 以下であり、\(r_G\le|G|\) よりこれは多項式である。\(\mathcal F\) は \((L\cap \Bnd{s}\cap\Sigma^{\le n})\cup\{\eps\}\) に含まれるので
 \[
  |\mathcal F|\le\operatorname{cnt}_s(n)+1,\qquad
@@ -205,13 +206,13 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 \end{proof}
 重複の契機を除けば、これは保守的な学習者であり、上で見たように最後の語を読み飛ばすことがある。追加の再計算は、短い固定列を示すためだけのものである。同定はそれに依存しない。
 
-上限を固定した \(\B^{\le c}_{f,s}\) と \(\Rec{s}\) では、命題~\ref{prop:time} により、仮説のサイズ、所属判定と再計算の時間は接頭列の費用の多項式で抑えられる。
+上限を固定した \(\MRec^{\le c}_{f,s}\) と \(\Rec{s}\) では、命題~\ref{prop:time} により、仮説のサイズ、所属判定と再計算の時間は接頭列の費用の多項式で抑えられる。
 
 \subsection{上界の証明}\label{sec:proof-main}
 
 \begin{proof}[定理~\ref{th:main} の十分性の証明]
 \(\holes\ge2\) または \(\Fcomm{s}\) を仮定する。(a) は系~\ref{cor:internal} である。
-(b) の作用素はファンアウトで選ぶ。\(f=1\) ではどの \(\holes\) でも \(\Rec{s}\) を使う（命題~\ref{prop:binary}）。\(f\ge2\) では \(\holes\ge f\ge2\) なので拡大データ上の \(\B_{f,s}\) を使う（命題~\ref{prop:reduced}）。どちらもランクの上限を要しない。
+(b) の作用素はファンアウトで選ぶ。\(f=1\) ではどの \(\holes\) でも \(\Rec{s}\) を使う（命題~\ref{prop:binary}）。\(f\ge2\) では \(\holes\ge f\ge2\) なので拡大データ上の \(\MRec_{f,s}\) を使う（命題~\ref{prop:reduced}）。どちらもランクの上限を要しない。
 補題~\ref{lem:texts} がこれらの標本を (c) の固定列と (d) の強制集合に変える。
 固定ランクでは命題~\ref{prop:ordinary} と命題~\ref{prop:time} により \(O(|G|)\) 例と多項式の更新時間で足りる。
 必要性は第~\ref{sec:proof-necessity}節で証明する。
