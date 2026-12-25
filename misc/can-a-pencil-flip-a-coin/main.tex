@@ -1,0 +1,324 @@
+% Can a Pencil Flip a Coin?  v1, 25 December 2026.  Run pdfLaTeX twice.
+% Define \Blind for anonymous review or \Named for an author title page.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\IfFileExists{maa-monthly.sty}{\usepackage{maa-monthly}\final}{%
+  \usepackage[paperwidth=7in,paperheight=10in,textwidth=30pc,textheight=51pc,centering]{geometry}
+  \usepackage{amsmath,amsthm,amssymb,times,url}
+  \date{}}
+\pagestyle{plain}
+\lefthyphenmin=3 \righthyphenmin=3
+\clubpenalty=10000 \widowpenalty=10000
+\newcommand{\turnpage}{\ifdefined\final\clearpage\fi}
+\newtheorem{theorem}{Theorem}
+\newcommand{\papername}{Can a Pencil Flip a Coin?}
+\newcommand{\writer}{Takayuki Kuriyama}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\mean}{\mathbb E}
+\title{\papername}
+\ifdefined\Blind
+  \author{Anonymous}
+\else
+  \author{\writer}
+  \pdfinfo{/Author (Takayuki Kuriyama)}
+\fi
+\pdfinfo{/Title (Can a Pencil Flip a Coin?)}
+\begin{document}
+\ifdefined\Named\def\TitleSheet{1}\fi
+\ifdefined\Blind\def\TitleSheet{1}\fi
+\ifdefined\TitleSheet
+  \thispagestyle{empty}
+  \begin{center}
+  {\Large Title Page for \textit{The American Mathematical Monthly}}\par
+  \vspace{1.8in}
+  {\Large\bfseries \papername}\par\medskip
+  Note\par\bigskip
+  \ifdefined\Blind\else
+    \writer\ (corresponding author)\\
+    Growup Learning Academy, Tokyo, Japan\\
+    \texttt{growup.kuriyama@gmail.com}
+  \fi
+  \end{center}
+  \clearpage
+  \setcounter{page}{1}
+\fi
+\maketitle
+\begin{abstract}
+Roll a triangular pencil marked 0, 1, 2 until it shows a digit other than 1.
+This gives a fair coin that fails to stop on just one roll sequence,
+the ternary expansion of one-half. Can we move the failure to an
+irrational number? Can we change the bias of the coin while keeping
+exactly the same stopping rule? We can do both. Moving a single
+exception can even take the set of stopping words beyond the reach
+of any context-free grammar.
+\end{abstract}
+\smallskip
+\noindent\textbf{Keywords:} coin simulation, ternary expansions, prefix codes,
+context-free languages
+
+\medskip
+\noindent
+Label the three long faces of a pencil $0,1,2$. Roll it repeatedly,
+reading the face underneath. Assume that the rolls are independent
+and all three faces are equally likely. On a $0$ call
+heads, on a $2$ call tails, and on a $1$ roll again. Each side wins with
+probability
+\[
+  \frac13+\frac1{3^2}+\frac1{3^3}+\cdots=\frac12.
+\]
+A friend objects. \textit{What if I keep rolling ones?}
+
+There is a tempting answer. After a hundred ones, change the rule.
+But what should the new rule be? We may use the entire history of
+rolls, with no other source of randomness. Call a rule \emph{fair} if
+each answer has probability $1/2$. Can a fair rule stop on \emph{every}
+infinite sequence?
+
+Suppose we could. If the number of rolls were unbounded, some first
+digit would allow arbitrarily long runs, since there are only three
+first digits. Choose it and repeat. We would build an infinite sequence
+on which the rule never stops. This is K\"onig's infinity lemma in
+disguise. So there would be a bound $N$. Roll out to $N$ even after
+a decision, ignoring the extra digits. We would have to split $3^N$
+equally likely strings into two equal classes. But $3^N$ is odd.
+
+\subsection*{Moving the exception.}
+Read the rolls as the digits of $(0.a_1a_2\ldots)_3$. Call a sequence
+\emph{rational} if its value is rational, or equivalently if the digits
+eventually repeat in blocks. We count both expansions when there are two.
+Our friend's sequence represents $(0.111\ldots)_3=1/2$. Can we at least
+promise to stop on every rational sequence?
+
+Use the ternary digits $b_1,b_2,\ldots$ of $\sqrt{2}-1$ as a guide.
+At roll $n$ use the row indexed by $b_n$ in the following table.
+\[
+\begin{array}{c|ccc}
+ &a_n=0&a_n=1&a_n=2\\ \hline
+ b_n=0 & \text{roll again}&\text{tails}&\text{heads}\\
+ b_n=1 & \text{heads}&\text{roll again}&\text{tails}\\
+ b_n=2 & \text{tails}&\text{heads}&\text{roll again}
+\end{array}
+\]
+The guide begins $1,0,2$, so $111\ldots$ now gives tails on roll two.
+Each row offers the same three choices in a different order.
+The coin is still fair. Its only exception is the expansion of
+$\sqrt{2}-1$, so every rational sequence stops.
+
+\turnpage
+\subsection*{How much does an exception cost?}
+Let $T$ count the rolls until we stop. For any fair rule,
+at least one string of each length $n$ must still be undecided,
+by the same odd-number argument. Thus
+\[
+  \prob(T>n)\ge 3^{-n},\qquad
+  \mean T=\sum_{n\ge0}\prob(T>n)\ge\frac32.
+\]
+Both rules attain equality. This is the three-to-two case of the
+optimal simulation problem studied by Kloeckner~\cite{dice}.
+
+Which rules attain the minimum? Equality in the sum forces equality
+in every term. Exactly one string remains undecided at each length.
+These strings fit together into a single infinite sequence. At the
+first roll the two exits must give opposite answers, since $2/3>1/2$.
+Conditional on continuing, the rule must therefore still be fair.
+Repeat the argument. Every optimal rule uses our table with an
+arbitrary guide and the freedom to swap heads and tails at each step.
+
+\subsection*{Changing the bias.}
+Keep the guide fixed. How much freedom do we have in relabeling
+the two exits at each step? If we know only the roll number $n$ at
+which we stopped, both exits must get the same label. The possible
+probabilities of heads are
+\[
+       \sum_{n\ge1}\frac{d_n}{3^n},\qquad d_n\in\{0,2\}.
+\]
+This is the middle-thirds Cantor set. Allow the two labels to differ,
+and the missing digit $1$ becomes available. We get the whole interval
+$[0,1]$.
+
+What if someone else dictates when we must stop? A \emph{stopping word}
+is the finite string of rolls seen at the instant we stop. No stopping
+word is a proper prefix (initial segment) of another. We may label each word separately,
+without changing when we stop on any input.
+
+\begin{theorem}
+Fix a rule that stops with probability one. If the longest stopping
+word has length $N$, the possible probabilities of heads are precisely
+$k/3^N$ for integers $0\le k\le3^N$. If the lengths are unbounded,
+every probability in $[0,1]$ is possible.
+\end{theorem}
+\begin{proof}
+List the words in order of increasing length, breaking ties arbitrarily.
+Give a word of length $n$ its probability as weight, $w=3^{-n}$.
+The weights sum to one.
+\emph{After each word that has a successor,
+the weights still to come add up to at least its own weight.}
+Indeed, all weights listed so far are integer multiples of $w$.
+Their sum is strictly less than one, which is also a multiple of $w$.
+
+For a target bias $p$, start with amounts $p$ and $1-p$ still to assign. Give the
+next word to the side with the larger remaining amount (either in a
+tie) and subtract its weight from that amount. Before any nonfinal
+step the two amounts sum to at least $2w$, so the subtraction is safe.
+For an infinite list both amounts tend to zero, since their sum does.
+For a finite list take $p=k/3^N$. Just before the last word the two
+amounts are nonnegative multiples of $3^{-N}$ summing to $3^{-N}$.
+The last word therefore fits exactly. No other $p$ is possible in the
+finite case, by counting strings of length $N$.
+\end{proof}
+
+The observation verifies Kakeya's subsum criterion (see Jones~\cite{jones}).
+The proof works in any base with equally likely digits.
+
+\turnpage
+\subsection*{Which sequences can be exceptions?}
+Suppose our friend specifies a set of sequences on which the
+pencil must roll forever. Which sets can occur?
+
+We need one condition besides probability zero and nonemptiness.
+A set $E$ of infinite sequences is \emph{closed} if every sequence
+outside $E$ has a finite prefix that no member of $E$ shares.
+For instance, the set of sequences containing exactly one $2$ fails
+this test. No finite run of zeros rules out a future $2$.
+
+\begin{theorem}
+The possible exception sets of a fair pencil rule are exactly the
+nonempty closed sets of probability zero. For each such set there is
+a fair rule that stops as early as possible on every input.
+\end{theorem}
+\begin{proof}
+Every fair rule has an exception, as we saw on the first page. The
+exceptions have probability zero because the two answers account
+for all the probability. They form a closed set because a stopping
+word excludes every exception.
+
+Conversely, given such a set $E$, stop the first time the digits
+seen exclude every member of $E$. Closedness says precisely that
+this rule stops everywhere outside $E$. Its stopping words have
+unbounded lengths. Indeed, any prefix of a member of $E$ has
+positive probability and hence has a continuation outside $E$.
+Theorem~1 supplies fair labels. An earlier stop on any input would
+also stop some member of $E$.
+\end{proof}
+
+For a concrete measure of the cost, let $c_n$ count the distinct
+length-$n$ prefixes of members of $E$, including $c_0=1$. Our rule
+achieves, simultaneously for all $n$,
+\[
+  \prob(T>n)=\frac{c_n}{3^n},\qquad
+  \mean T=\sum_{n\ge0}\frac{c_n}{3^n}.
+\]
+These are lower bounds for every rule with those exceptions.
+If we can decide which prefixes extend to $E$, we can compute each
+fair label by listing the stopping words up to that length and following
+Theorem~1 with fixed tie breaking.
+
+\subsection*{Uncountably many exceptions for half a roll.}
+Take the guide $b_1,b_2,\ldots$ from the first page and prescribe
+only the odd positions. That is, let
+\[
+  E=\{a_1a_2\ldots : a_{2j-1}=b_j\ \text{for all } j\ge1\}.
+\]
+The even digits are free. Every member of $E$ is irrational, since
+taking every other digit preserves eventual periodicity. Ignore the
+even rolls and use the table on the odd ones. This is the earliest
+possible rule. If $R$ counts the odd rolls used, then $T=2R-1$.
+Hence $\mean T=2(3/2)-1=2$. An extra half roll buys uncountably
+many exceptions without sacrificing a single rational input.
+
+We can make the extra cost arbitrarily small. First test $k$ guide
+digits on consecutive rolls. Only if all $k$ match do we switch to
+testing every other roll, starting with roll $k+1$ and guide digit
+$b_{k+1}$. This happens with probability $3^{-k}$, so the mean rises by just $3^{-k}/2$.
+
+\subsection*{Describing the stopping words.}
+Start with $S$ and use $S\to 0\mid 2\mid 1S$,
+replacing $S$ by any of these three alternatives until only digits
+remain. This generates exactly the first pencil's stopping words,
+strings of ones followed by a single $0$ or $2$.
+
+A \emph{context-free grammar} allows finitely many auxiliary symbols
+like $S$ and finitely many replacement rules. It starts from one
+designated symbol. Each rule replaces a single auxiliary symbol,
+regardless of its neighbors, by a string of digits and auxiliary
+symbols. Could such a grammar describe the stopping words of
+our second pencil?
+
+\turnpage
+\begin{theorem}
+If a context-free grammar generates exactly the stopping words of a fair pencil rule, every
+finite prefix of an exceptional sequence also begins a rational
+exceptional sequence.
+\end{theorem}
+\begin{proof}
+Fix such a prefix $s$. Arbitrarily long stopping words begin
+with $s$, since every initial segment of the exceptional sequence
+has positive probability and hence admits a stopping continuation.
+
+We give a version of the pumping argument that preserves $s$.
+Draw a derivation tree for a very long such word, using as few
+nodes as possible. Each expanded symbol branches into its replacement string,
+with the digits of the word read from left to right. Descend
+repeatedly to a child producing the most digits. Each step retains
+at least $1/d$ of the digits, where $d$ bounds the number of children.
+Thus we can obtain as many successive nodes as we wish that each
+produce more than $|s|+1$ digits.
+
+Mark each node by the number of digits before its subtree, capped
+at $|s|$. There are only finitely many symbol--mark pairs, so
+some auxiliary symbol recurs with the same mark.
+Write the word as $uvxyz$, with $vxy$ produced by the outer occurrence
+and $x$ by the inner. Repeating the derivation between them gives
+$uv^jxy^jz$ for all $j\ge1$. At least one of $v,y$ is nonempty,
+or we could omit this part and save nodes.
+
+If the mark is $|s|$, then $u$ begins with $s$.
+Otherwise the two left boundaries coincide, so $v$ is empty
+and $ux$ contains the prefix. Thus $s$ survives every repetition.
+As $j$ grows, these words agree for longer and longer stretches with
+$uv^\infty$ if $v$ is nonempty, and with $uxy^\infty$ otherwise.
+In either case the resulting infinite string begins with $s$ and is
+eventually periodic. It cannot stop, for then one stopping word
+would properly extend another.
+\end{proof}
+
+Berstel and Boasson~\cite[Theorem 3.2]{bb} prove a stronger result.
+Among infinite strings whose every prefix extends to a word of an
+infinite context-free language, the lexicographically first is
+eventually periodic.
+
+\subsection*{Back to the pencil.}
+An optimal rule has a unique exception. If it is rational, a finite
+automaton can follow its initial digits and cycle through the repeating
+block, accepting exactly at the first mismatch. Thus the stopping
+language is regular. Every regular language is context-free, and by
+Theorem~3 a context-free stopping language forces the unique exception
+to be rational.
+
+Moving the exception from $1/2$ to $\sqrt{2}-1$ changes no waiting-time
+probability. It takes us from a one-line grammar to a set of stopping
+words that no context-free grammar can generate.
+
+\smallskip
+\noindent{\footnotesize\textbf{Declaration of generative AI use.}
+OpenAI ChatGPT (Codex, GPT-6) was used to explore variants of the
+pencil problem, develop and check proofs, locate related literature,
+and draft the exposition for a general mathematical audience.\par}
+\begin{thebibliography}{3}
+\bibitem{dice}
+Kloeckner B. Simulating a dice with a dice. Preprint. 2008 Oct 29.
+\url{https://perso.math.u-pem.fr/kloeckner.benoit/papiers/DiceSimulation.pdf}
+\bibitem{jones}
+Jones R. Achievement sets of sequences. Amer Math Monthly. 2011;118(6):508--521.
+\bibitem{bb}
+Berstel J, Boasson L. The set of minimal words of a context-free language
+is context-free. J Comput System Sci. 1997;55(3):477--488.
+\end{thebibliography}
+\ifdefined\Named
+  \smallskip
+  \noindent{\footnotesize\textbf{Author.} \writer\ teaches mathematics at
+  Growup Learning Academy in Tokyo, Japan. His research interests include
+  formal languages and grammatical inference.\par}
+  \InputIfFileExists{declarations.tex}{}{\typeout{Author declarations pending review.}}
+\fi
+\end{document}
