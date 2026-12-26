@@ -12,6 +12,48 @@ def w (n : ℕ) : List A :=
 
 def L : Set (Word A) := Set.range fun n => FreeMonoid.ofList (w n)
 
+/-- A rank-one two-component grammar: start by concatenation, and
+B → (b,d) | (a x c,y e) on a single child B(x,y). -/
+inductive Pair : List A → List A → Prop where
+  | base : Pair [1] [3]
+  | step {x y} : Pair x y → Pair (0::(x++[2])) (y++[4])
+
+def leftBlock (n : ℕ) : List A := List.replicate n 0++[1]++List.replicate n 2
+def rightBlock (n : ℕ) : List A := [3]++List.replicate n 4
+
+private theorem nextL (n : ℕ) : leftBlock (n+1)=0::(leftBlock n++[2]) := by
+  unfold leftBlock
+  rw [List.replicate_succ,List.replicate_add]
+  simp [List.append_assoc,List.replicate_succ]
+
+private theorem nextR (n : ℕ) : rightBlock (n+1)=rightBlock n++[4] := by
+  unfold rightBlock
+  rw [List.replicate_add]
+  simp [List.append_assoc]
+
+theorem pair_exact (x y : List A) : Pair x y ↔ ∃ n, x=leftBlock n ∧ y=rightBlock n := by
+  constructor
+  · intro h
+    induction h with
+    | base => exact ⟨0,rfl,rfl⟩
+    | step _ ih =>
+      obtain ⟨n,rfl,rfl⟩ := ih
+      exact ⟨n+1,(nextL n).symm,(nextR n).symm⟩
+  · rintro ⟨n,rfl,rfl⟩
+    induction n with
+    | zero => exact .base
+    | succ n ih => rw [nextL,nextR]; exact .step ih
+
+theorem grammar_exact (v : Word A) : v∈L ↔ ∃ x y, Pair x y ∧ v.toList=x++y := by
+  have h (n : ℕ) : w n=leftBlock n++rightBlock n := by
+    simp only [w,leftBlock,rightBlock,List.append_assoc]
+  constructor
+  · rintro ⟨n,rfl⟩
+    exact ⟨_,_,(pair_exact _ _).mpr ⟨n,rfl,rfl⟩,h n⟩
+  · rintro ⟨x,y,hxy,he⟩
+    obtain ⟨n,rfl,rfl⟩ := (pair_exact _ _).mp hxy
+    exact ⟨n,FreeMonoid.toList.injective ((h n).trans he.symm)⟩
+
 theorem sorted_w (n : ℕ) : (w n).Pairwise (·≤·) := by
   simp [w,List.pairwise_append,List.pairwise_replicate,List.mem_replicate]
 

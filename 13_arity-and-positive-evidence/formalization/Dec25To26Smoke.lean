@@ -53,6 +53,7 @@ import P13.EditionDec26
 #print axioms P13.Examples.Brackets.two_typings
 #print axioms P13.EditionDec26.fixed_learner_iff
 #print axioms P13.EditionDec26.tc_iff_primitive
+#print axioms P13.Examples.ThreeBlocks.grammar_exact
 #print axioms P13.Examples.ThreeBlocks.finite_obstruction
 #print axioms P13.Examples.ThreeBlocks.all_subsets
 #print axioms P13.Examples.ThreeBlocks.not_learnable
