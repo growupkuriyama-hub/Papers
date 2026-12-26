@@ -223,7 +223,9 @@ suit every language.
 
 \paragraph{Short completions.}
 The key to the upper bounds is to find a short accepted sentence in which
-only the types of some factors are prescribed. We call such a sentence a
+only the types of some factors are prescribed. We write such a prescription
+as a \emph{typed partial word}, a sequence of letters and typed slots
+(Definition~\ref{def:patterns}), and call the sentence a
 \emph{completion}. Under the condition of Theorem~\ref{th:main}, that is,
 \(\holes\ge2\) or \(\TC{s}\), Theorem~\ref{th:completion} shows that if a
 completion exists, then one of polynomial length exists, however many
@@ -600,18 +602,35 @@ this text the learner generates \(L_*\) at every step after \(\phi\).
 The second theorem concerns accepted sentences in which some factors
 have prescribed types.
 
-\begin{definition}[Typed patterns]\label{def:patterns}
-A \emph{pattern} of size \(m\ge0\) is a sequence of \(m\) letters or
-slots, each slot labelled by an element of \(\M\). A
-\emph{completion} in \(L\) fills each slot by a word in \(\Sigma^+\) whose
-type is its label, so that the resulting word belongs to \(L\). Slots
-can be adjacent. A pattern is \emph{feasible} if it has a completion.
-For the empty pattern the only possible completion is \(\eps\).
+\begin{definition}[Typed partial words]\label{def:patterns}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{typed partial word}, or \emph{partial word} for short, is a
+finite sequence \(Q=q_1\cdots q_m\), \(m\ge0\), whose entries are letters
+\(a\in\Sigma\) and \emph{slots} \(\slot t\) with \(t\in\M\). Its \emph{size} is
+\(|Q|=m\).
+\item Its language is \(\pwl Q=X_1\cdots X_m\), where \(X_i=\{a\}\) if
+\(q_i=a\) and \(X_i=s^{-1}(t)\) if \(q_i=\slot t\). A word \emph{fits} \(Q\) if it
+belongs to \(\pwl Q\).
+\item Let \(L\subseteq\Sigma^*\). A \emph{completion} of \(Q\) in \(L\) is a word
+in \(L\cap\pwl Q\). We call \(Q\) \emph{feasible} in \(L\) if it has a completion
+in \(L\).
+\end{enumerate}
 \end{definition}
-For instance, the pattern \(u\hole v\hole w\) with labels \(t_1,t_2\)
-represents \(u\,s^{-1}(t_1)\,v\,s^{-1}(t_2)\,w\). Here \(v\) may be empty:
-a pattern need not be a substitution context. The number of slots is not
-bounded by \(\holes\).
+So the entries of \(Q\) come from \(\Sigma\) and \(\M\), the typing \(s\)
+determines which words fit, and only (c) refers to \(L\). In the usual partial
+words~\cite{BB99} a hole stands for a single letter. Here the slot \(\slot t\)
+stands for any word of type \(t\). For instance, \(u\slot{t_1}v\slot{t_2}w\) with
+\(u,v,w\in\Sigma^*\) has the language \(u\,s^{-1}(t_1)\,v\,s^{-1}(t_2)\,w\).
+
+If \(E\) is a \(d\)-context and \(\uu t=(t_1,\ldots,t_d)\in\M^d\), let
+\(E[\slot{\uu t}]\) be the partial word obtained by putting \(\slot{t_i}\) into the
+\(i\)-th hole. The words that fit it are the words \(E[\uu x]\) with
+\(s(\uu x)=\uu t\). A general partial word is less restricted than a context: its
+slots can be adjacent, and their number is not bounded by \(\holes\).
+Partial words range from words of \(\Sigma^*\), which have no slots, to single
+slots: replacing a letter \(a\) by \(\slot{s(a)}\), or adjacent slots
+\(\slot t\slot{t'}\) by \(\slot{tt'}\), never makes the language smaller, and
+finitely many such steps lead from any \(w\in\Sigma^+\) to \(\slot{s(w)}\).
 
 For \(x,y\in\Sigma^+\) write \(x\eqall{s}y\) if \(x\disteq{L}{s}y\) for all
 \(L\in\Promise{\holes}{s}\).
@@ -634,20 +653,22 @@ presentation. In contrast, the length bounds below concern presentations.
 Fix \(\Sigma,s\) and \(1\le f\le\holes\). For presentations of fan-out
 at most \(f\) with \(L\in\Promise{\holes}{s}\), the following are equivalent.
 In each of (iii) and (iv) one polynomial, depending only on
-\(\Sigma,s,f,\holes\), serves all presentations and patterns.
+\(\Sigma,s,f,\holes\), serves all presentations and partial words.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \(\holes\ge2\) or \(\TC{s}\) holds.
 \item \(\operatorname{cl}_{\holes,s}(n)\) is polynomially bounded.
-\item Every feasible pattern has a completion of length polynomial in
-\(|G|,\taurule,m\), uniformly in the rank.
+\item Every partial word \(Q\) that is feasible in \(L\) has a completion in
+\(L\) of length polynomial in \(|G|,\taurule,|Q|\), uniformly in the rank.
 \item For presentations of rank at most two, every type of a
 word in \(L(G)\) is the type of a word in \(L(G)\) of length polynomial in
 \(|G|,\taurule\).
 \end{enumerate}
 \end{theorem}
 
-Condition (iii) supplies the short representatives, which
+Condition (iv) is the case \(Q=\slot t\) of (iii), restricted to rank at most
+two. Condition (iii) supplies the short representatives, which
 Section~\ref{sec:learn} turns into evidence.
+
 \subsection{Contexts in derivations}\label{sec:geometry}
 
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
