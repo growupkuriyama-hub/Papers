@@ -1,3 +1,4 @@
+import P13.OrderCharacteristic
 import P13.FixedOperator26
 import P13.BracketExample
 import P13.PathPattern
@@ -31,3 +32,19 @@ import P13.EditionDec26
 #print axioms P13.Examples.Brackets.two_holes_fail
 #print axioms P13.EditionDec26.lemma_3_2
 #print axioms P13.EditionDec26.fixed_operator_iff
+#print axioms P13.Examples.Order.full_characteristic
+#print axioms P13.MCFG.TupleLearning.NativeLearner.ordinary_printed_accepts_iff
+#print axioms P13.MCFG.TupleLearning.NativeLearner.ordinary_printed_uncapped_iff
+#print axioms P13.NativeUnrestrictedData.data_exact
+#print axioms P13.NativeUnrestrictedOperator.uncapped_language_printed
+#print axioms P13.NativeUnrestrictedOperator.printed_enlarged_valid
+#print axioms P13.NativeUnrestrictedOperator.printed_uncapped_samples
+#print axioms P13.WordOperator.Generates
+#print axioms P13.TupleContext.SubUpTo
+#print axioms P13.Lower.CountedMCFG
+#print axioms P13.MCFG.ShortPlan
+#print axioms P13.Observation.FibreCondition
+#print axioms P13.MainEvidence.ForceBound
+#print axioms P13.Transient.singleTypes
+#print axioms P13.Completion.Realizes
+#print axioms P13.Examples.Crossing.nested_balances

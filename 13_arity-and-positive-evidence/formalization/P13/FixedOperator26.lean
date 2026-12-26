@@ -65,7 +65,7 @@ theorem fixed_operator_iff [Nonempty S] [Encodable (Word A)]
     refine ⟨F,hc,hp.trans ?_⟩
     refine (Nat.mul_le_mul_left g (Nat.pow_le_pow_left (budget C D G.g T) (k+1))).trans_eq ?_
     rw [mul_pow,←pow_mul]
-    ac_rfl
+    exact (Nat.mul_assoc _ _ _).symm
   · have he : h=1 := by omega
     have ef : f=1 := by omega
     subst h
