@@ -28,7 +28,8 @@ distinguishing the two forms blocks this inference.
 
 Following~\cite{KuriyamaTCS1}, fix a surjective morphism
 \(s:\Sigma^+\twoheadrightarrow\M\) onto a finite semigroup.
-We require the implication only when \(s(x)=s(y)\). The learner can
+The typing \(s\) is given to the learner in advance and is not inferred from
+the examples. We require the implication only when \(s(x)=s(y)\). The learner can
 still identify the resulting class of context-free languages from
 positive data. The difficulty is quantitative. A nonterminal may
 derive words of several types, and its shortest yield supplies
@@ -161,12 +162,13 @@ For arbitrary targets we use two factorizations of a power,
  \qquad\bigl(s(w)^2=s(w)\bigr).
 \]
 If \(w^4\) occurs in an accepted sentence, the pairs \((w,w^2)\) and
-\((w^2,w)\) share a context with gap \(w\). Hence in every exterior
+\((w^2,w)\) share a context with gap \(w\). Hence in every surrounding
 context and for every nonempty \(z\) one may exchange
-\(w\,z\,w^2\) and \(w^2\,z\,w\). With one hole, two cuts with the
-same exterior give identical fillings by cancellation.
+\(w\,z\,w^2\) and \(w^2\,z\,w\). With one hole, two cuts in the
+same surrounding context give identical fillings by cancellation.
 Theorem~\ref{th:test} turns the two-hole exchange into a
-length-preserving reduction to a single bounded regular language,
+length-preserving reduction to a single regular language that is \emph{bounded}, that is,
+contained in \(u_1^*\cdots u_b^*\) for fixed words \(u_i\in\Sigma^+\),
 uniformly over all targets. This gives a precise restriction on the
 expressive power of multidimensional substitutability, a concern
 raised in~\cite{CY16}. The reduction preserves length, so the
@@ -286,11 +288,11 @@ such that \(\rho[\uu u_1,\ldots,\uu u_k]\in L_G(A)\) whenever
 \(A\to\rho(B_1,\ldots,B_k)\) is a rule and \(\uu u_i\in L_G(B_i)\);
 here \(\rho[\uu u_1,\ldots,\uu u_k]\) replaces each \(x_{i,j}\) by
 the \(j\)-th component of \(\uu u_i\). A derivation tree records the
-rules used, and a \emph{successful} tree is one whose root is
+rules used, and a \emph{sentence tree} is one whose root is
 labelled by a rule of \(S_0\); its yield is a word of
 \(L(G)=L_G(S_0)\subseteq\Sigma^+\). We call \(G\) good if all its
 rules are good, and trim if every rule and every declared nonterminal
-occur in successful trees (a nonterminal occurs as the head of a node).
+occur in sentence trees (a nonterminal occurs as the head of a node).
 A \emph{presentation} of a language \(L\) is a good trim MCFG \(G\)
 with \(L(G)=L\setminus\{\eps\}\). CFGs are the MCFGs of fan-out one.
 \end{definition}
@@ -314,7 +316,7 @@ For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with nonempty language put
 counting nonterminals, rules, child occurrences, letters and variable
 occurrences. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
 \(\pi\in P\) let \(\Wuse{\pi}\subseteq L(G)\) be the set of words with a
-successful tree using \(\pi\). For \(A\in V\) let
+sentence tree using \(\pi\). For \(A\in V\) let
 \(\minlen(A)=\min_{\uu u\in L_G(A)}|\uu u|\) be the least total yield length
 of \(A\); it exists since \(G\) is trim. For a rule
 \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) let \(a_\pi\) be the number of
@@ -417,6 +419,12 @@ An operator is \emph{successful} if every nonempty target has a
 characteristic sample for it, and a learner is successful if it identifies
 every nonempty target.
 
+By \emph{evidence} for a target \(L\) we mean a characteristic sample, a
+semantic locking sequence or a finite set that forces inclusion, measured by
+its cost. Evidence is \emph{polynomial} if this cost is at most a fixed
+polynomial in \(|G|\) and \(\taurule\) for every presentation \(G\) of every
+target.
+
 \paragraph{Representatives.}
 Let \(G\) present a target \(L\), and let \(A\in V(G)\) have fan-out
 \(d\). A type vector \(\uu t\in\M^d\) is \emph{realized} at \(A\) if
@@ -462,6 +470,7 @@ not generate languages in \(\Promise{\holes}{s}\). Even when the criterion fails
 identification is possible (Sections~\ref{sec:wordops}
 and~\ref{sec:texts}), but on the family of Section~\ref{sec:lower}
 every successful method needs the same exponentially long sentence.
+Corollary~\ref{cor:quant-main} adds bounds on the update time.
 
 The effect of a second hole does not depend on the shape of the
 grammar: at \(\holes\ge2\) the conclusion holds for every typing,
@@ -533,7 +542,7 @@ Section~\ref{sec:learn} turns into evidence.
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
 Let \(G\) be a good trim MCFG with \(L(G)\ne\varnothing\).
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item Let a node of a successful tree for \(w\) be labelled by a rule
+\item Let a node of a sentence tree for \(w\) be labelled by a rule
 of \(A\), with yield \(\uu u\). Then \(w=E[\uu u]\) for a
 \(d_A\)-context \(E\), and replacing the subtree at the node by any
 derivation tree of \(A\) with yield \(\uu u'\) gives the sentence

@@ -63,13 +63,15 @@ the grammar is finite, also without a cap.
 
 At fan-out one, \(\Rec{s}\) restricts (D) in \(\MRec_{1,s}\) to
 single letters \(\NT{a}\to a\) and splits \(\NT{yz}\to\NT{y}\NT{z}\). The
-grammar is smaller, but the language is the same, as we show next.
+grammar is smaller, but the language is the same.
 
-\paragraph{Binary splits suffice at fan-out one.}
-For every finite \(K\) and \(c\ge2\), whether or not \(K\) is contained in a target,
+\begin{lemma}[Binary splits suffice at fan-out one]\label{lem:splits}
+For every finite \(K\subseteq\Sigma^*\) and \(c\ge2\), whether or not \(K\) is contained in a target,
 \[
  L(\Rec{s}(K))=L(\MRec^{\le c}_{1,s}(K))=L(\MRec_{1,s}(K)).
 \]
+\end{lemma}
+\begin{proof}
 The rule sets are nested. Conversely, read the right side of any
 uncapped (D) rule in output order as a list of letters and child
 names. Split its observed head word at the boundaries of these pieces.
@@ -78,6 +80,7 @@ literal letters and leave the child names for their subderivations.
 A single child with no letters needs no step. This simulates the rule
 by binary splits and lexical rules. Starts, links and the empty-word
 convention agree.
+\end{proof}
 
 \begin{lemma}[Soundness]\label{lem:sound}
 Let \(f\le\holes\) and \(L'\in\Promise{\holes}{s}\).
@@ -103,7 +106,7 @@ of \(\NT{\uu x}\) is \(\disteq{L'}{s}\)-equivalent to \(\uu x\). For a
 rule (U) the two names have equal type and share a context in
 \(K\subseteq L'\), so they are equivalent by
 Definition~\ref{def:sub}(c). For a rule (D) use (a). At a start rule
-\(w\in K\subseteq L'\), and the empty exterior accepts every word
+\(w\in K\subseteq L'\), and the empty context accepts every word
 equivalent to \(w\).
 \end{proof}
 Part (a) is the argument of Yoshinaka and Clark~\cite[Lemma~3]{YC} with
@@ -141,8 +144,7 @@ For \(\Rec{s}\) the same argument applies with \(f=1\), \(c=2\).
 Now fix a target \(L\in\Promise{\holes}{s}\) with a presentation \(G\) of
 fan-out at most \(f\le\holes\). For each nonterminal \(A\) let \(E_A\) be
 a context accepting all yields of \(A\), with \(E_{S_0}=\hole\), such as
-the one of Lemma~\ref{lem:geometry}(a). Recall that
-\(X=(A,\uu t)\) is realized if \(A\) has a yield of type \(\uu t\). For each realized \(X\) choose a representative
+the one of Lemma~\ref{lem:geometry}(a). For each realized \(X=(A,\uu t)\) choose a representative
 \(\uu x_X\), the \emph{name} of \(X\). By definition it has type \(\uu t\)
 and the same distribution as the yields of \(A\) of this type, so
 \(E_A\) accepts it. An \emph{annotated rule}
@@ -159,7 +161,7 @@ annotated rule \(X\to\rho(Y_1,\ldots,Y_k)\), namely
 \end{equation}
 and add \(\eps\) if \(\eps\in L\). These words form a characteristic
 sample of \(L\) for \(\MRec_{f,s}\), for \(\MRec^{\le c}_{f,s}\) if \(r_G\le c\),
-and, by the equality in Section~\ref{sec:tuples}, for \(\Rec{s}\) whenever
+and, by Lemma~\ref{lem:splits}, for \(\Rec{s}\) whenever
 \(f=1\). If \(|\uu x_X|\le\ell\) for all \(X\) and
 \(\ctxlen{E_A}\le\taurule\) for all \(A\), each word has length at most
 \(2\taurule+\max(1,r_G)\ell\).
@@ -171,8 +173,8 @@ is equivalent to the yield \(\rho[\uu u_1,\ldots,\uu u_k]\) of \(A\) of
 type \(\uu t\), and hence to \(\uu x_X\). So all words in \eqref{eq:samples}
 belong to \(L\).
 
-It suffices to consider the two tuple operators, since the binary
-case follows by language equality. Let a finite \(K\subseteq L\) contain the sample. By
+It suffices to consider the two tuple operators, since the case of
+\(\Rec{s}\) follows by Lemma~\ref{lem:splits}. Let a finite \(K\subseteq L\) contain the sample. By
 Lemma~\ref{lem:sound}(b) it remains to show \(L\subseteq L(\widehat G_K)\).
 For an annotated rule, \(\uu x_X\) and \(\uu z\) have equal type and share the
 observed context \(E_A\). If they differ, (U) gives
@@ -255,7 +257,7 @@ The learner still applies \(\Rec{s}\) to the original data.
 For an arbitrary CFG use the size \(|G|\) of
 Section~\ref{sec:model}, allowing empty right sides. Let \(\tauruleG\) be the largest, over rules, of the least length of
 a sentence derived with that rule, with floor one. Count only rules
-used in successful trees, since trimming preserves all their witnesses.
+used in sentence trees, since trimming preserves all their witnesses.
 As in Section~\ref{sec:model}, we set aside languages \(L\subseteq\{\eps\}\).
 
 Call a CFG \emph{binary} if every rule has the form \(A\to a\),
@@ -440,6 +442,19 @@ for every \(\holes\) (Proposition~\ref{prop:binary}). At \(f\ge2\) we have
 (Proposition~\ref{prop:reduced}). Neither choice needs a rank cap.
 Lemma~\ref{lem:texts} turns these
 samples into the locking sequences of (c) and the forcing sets of (d).
-At fixed rank, Propositions~\ref{prop:ordinary} and~\ref{prop:time} give
-\(O(|G|)\) examples and polynomial update time.
+\end{proof}
+
+\begin{corollary}[Update time]\label{cor:quant-main}
+Assume \(\holes\ge2\) or \(\TC{s}\). For CFGs of any rank and
+for MCFGs of fixed rank, there is an operator admitting characteristic
+samples of \(O(|G|)\) words and polynomial cost, with a corresponding
+learner whose update time is polynomial in the cost of the prefix read.
+For CFGs, the same operator \(\Rec{s}\) and the same learner work for
+all such \(\holes\).
+\end{corollary}
+\begin{proof}
+Use Propositions~\ref{prop:binary} and~\ref{prop:ordinary} for the samples
+and Proposition~\ref{prop:time} for the time bounds. The update rule of
+Lemma~\ref{lem:texts} uses only the operator and membership in its
+hypotheses.
 \end{proof}
