@@ -111,16 +111,14 @@ theorem finite_obstruction {T H : Type} [Encodable T] {L : Set T} (hL : L.Infini
     · rw [List.mem_singleton.mp h]
       exact ha
   have hf : F.Finite := by
-    have he : F=((s++[a]).toFinset : Set T) := by ext x; simp [F]
+    have he : F=((s++[a]).toFinset : Set T) := by ext x; simp [F, or_comm]
     rw [he]
     exact Finset.finite_toSet _
   have hp : F.Nonempty := ⟨a,List.mem_append_right _ (by simp)⟩
   have hdiff : (L \ F).Nonempty := by
-    by_contra h
-    apply hL
-    exact hf.subset (fun x hx => by
-      by_contra hx'
-      exact h ⟨x,hx,hx'⟩)
+    refine Classical.byContradiction fun h => hL (hf.subset ?_)
+    intro x hx
+    exact Classical.byContradiction fun hx' => h ⟨x,hx,hx'⟩
   obtain ⟨x,hx,_,hout⟩ := semantic_lock_exclusion hu hdiff hp hs (finite F hu hf hp)
   exact hout (List.mem_append_left _ hx)
 
