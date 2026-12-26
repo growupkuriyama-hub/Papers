@@ -56,6 +56,8 @@ theorem grammar_exact (v : Word A) : v∈L ↔ ∃ x y, Pair x y ∧ v.toList=x+
 
 theorem sorted_w (n : ℕ) : (w n).Pairwise (·≤·) := by
   simp [w,List.pairwise_append,List.pairwise_replicate,List.mem_replicate]
+  intro a h
+  rcases h with ⟨_,rfl⟩ | rfl | ⟨_,rfl⟩ <;> decide
 
 private theorem counts (n : ℕ) :
     (w n).count 0=n ∧ (w n).count 1=1 ∧ (w n).count 2=n ∧

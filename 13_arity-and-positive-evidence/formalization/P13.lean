@@ -837,3 +837,12 @@ import P13.PathBound
 import P13.PathPower
 import P13.PathSlot
 import P13.EditionDec26
+import P13.NestedExample
+import P13.TCDecision26
+import P13.PathPattern
+import P13.OrderExample
+import P13.OrderCharacteristic
+import P13.BracketExample
+import P13.FixedOperator26
+import P13.TextObstruction
+import P13.ThreeBlocks
