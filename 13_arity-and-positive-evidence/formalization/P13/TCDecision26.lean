@@ -73,7 +73,7 @@ theorem tc_table_test [Fintype S] [DecidableEq A] [DecidableEq S]
   ⟨tableDecision_spec I s onto nodes hn hs letters ha,
     tableDecision_polynomial _ nodes letters hs⟩
 
-/-- The fibre statement restored in Section 2.4, with a shortest
+/-- The fibre statement of Section 2.3, with a shortest
 representative as well as a common primitive root for each fibre. -/
 theorem tc_iff_primitive [Fintype S] (I : MinimalIdeal S) (s : PosWord A →ₙ* S)
     (onto : Function.Surjective s) :
