@@ -1,6 +1,6 @@
 # Paper 13: 26 December verification crosswalk
 
-Source edition, English and Japanese: **`276e71c4dc764b835cf01fcd45ae10b5beddbfad`**.
+Source edition, English and Japanese: **`ef899627fa39f579b34bb6535c4ea23974a682d3`**.
 Inventory: 40 numbered entries, namely 31 mathematical statements, seven
 definitions and two examples. This is an edition pin, not a statement
 about later changes.
@@ -18,6 +18,11 @@ Since the edition `7dc4ad0` of the [25 December crosswalk](COVERAGE_DEC25.md)
   [2](../research/notation-2026-12-26b.ja.md),
   [3](../research/notation-2026-12-26c.ja.md),
   [4](../research/referee-check-2026-12-26.ja.md)).
+
+Astra 6.3 wrote most of the new Lean files against `cd9debb` and `276e71c`.
+The later changes up to the pinned edition rewrite the introduction and
+name the condition of Definition 2.4 the commutation condition. They do
+not change the mathematical content of any numbered entry.
 
 The other entries state the same as before. The Lean files keep the older
 names. Entries marked **new** were proved for this edition. All Lean files
