@@ -1,3 +1,6 @@
+import P13.BracketExample
+import P13.PathPattern
+import P13.OrderExample
 import P13.NestedExample
 import P13.TCDecision26
 import P13.EditionDec26
@@ -10,3 +13,18 @@ import P13.EditionDec26
 #print axioms P13.EditionDec26.root_test
 #print axioms P13.EditionDec26.tc_table_test
 #print axioms P13.EditionDec26.theorem_2_6
+#print axioms P13.Completion.path_pattern_length
+#print axioms P13.EditionDec26.tuple_update_polynomial
+#print axioms P13.EditionDec26.word_update_polynomial
+#print axioms P13.Examples.Order.learner_order
+#print axioms P13.Examples.Brackets.one_hole
+#print axioms P13.Examples.Brackets.delete_U
+#print axioms P13.Examples.Brackets.forced_star
+#print axioms P13.Examples.Brackets.sample_card
+#print axioms P13.Examples.Brackets.sample_cost
+#print axioms P13.Examples.Brackets.sample_length
+#print axioms P13.Examples.Brackets.star_absent
+#print axioms P13.Examples.Brackets.characteristic_B
+#print axioms P13.Examples.Brackets.characteristic_tuple_B
+#print axioms P13.Examples.Brackets.delete_B_fails
+#print axioms P13.Examples.Brackets.two_holes_fail
