@@ -10,7 +10,7 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focu
 
 [Proof simplifications and Lean comparison](research/proof-integration-dec14/README.md) · [査読負担削減・第四段階](research/stage4-2026-12-14/REPORT.ja.md) · [Previous manuscript and formalization](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
 
-[形式的記述への改訂（2026-12-20）](research/FORMAL-EXPOSITION-2026-12-20.ja.md) · [範囲の整理（2026-12-17）](research/SCOPE-TRIM-2026-12-17.ja.md) · [タイトル・要旨・序論の改稿（2026-12-19）](research/INTRO-REVISION-2026-12-19.ja.md) · [査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
+[Astra の更新と調整（2026-12-26）](research/astra-update-2026-12-26.ja.md) · [形式的記述への改訂（2026-12-20）](research/FORMAL-EXPOSITION-2026-12-20.ja.md) · [範囲の整理（2026-12-17）](research/SCOPE-TRIM-2026-12-17.ja.md) · [タイトル・要旨・序論の改稿（2026-12-19）](research/INTRO-REVISION-2026-12-19.ja.md) · [査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
 
 ## What changes at the second hole
 
