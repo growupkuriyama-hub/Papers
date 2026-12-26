@@ -21,4 +21,25 @@ theorem theorem_2_6 [Nonempty S] [Encodable (Word A)]
   obtain ⟨a,b,c,d⟩ := evidence_boundary s hf hfh onto
   exact ⟨a.trans bridge,b.trans bridge,c.trans bridge,d.trans bridge⟩
 
+
+open P13.MCFG P13.MCFG.TupleLearning P13.MCFG.TupleLearning.NativeLearner
+open P13.MCFG.TupleLearning.Candidates
+local instance decWord : DecidableEq (Word A) :=
+  fun u v => decidable_of_iff (u.toList=v.toList) FreeMonoid.toList.injective.eq_iff
+
+omit [Fintype S] in
+/-- Both equalities of Lemma 3.2, including empty data and the empty word.
+The effective rank cap for the uncapped grammar is the longest datum. -/
+theorem lemma_3_2 (s : PosWord A →ₙ* S) (K : Finset (Word A)) {c : ℕ} (hc : 2≤c) :
+    {w | WordOperator.Generates s K w} = codeLanguage (ordinaryCode (f:=1) (by decide) s c K) ∧
+    codeLanguage (ordinaryCode (f:=1) (by decide) s c K) =
+      codeLanguage (ordinaryCode (f:=1) (by decide) s (K.sup FreeMonoid.length) K) := by
+  have eq : {w | WordOperator.Generates s K w} =
+      codeLanguage (ordinaryCode (f:=1) (by decide) s c K) :=
+    Set.ext fun w => WordOperator.word_iff_native hc w
+  refine ⟨eq,eq.symm.trans (Set.ext fun w => ?_)⟩
+  exact (WordOperator.word_iff_uncapped w).trans
+    ((ordinary_printed_uncapped_iff (f:=1) (by decide) s K w).symm.trans
+      (ordinaryCode_correct (by decide) s _ K w))
+
 end P13.EditionDec26

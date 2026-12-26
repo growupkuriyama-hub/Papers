@@ -1,3 +1,4 @@
+import P13.FixedOperator26
 import P13.BracketExample
 import P13.PathPattern
 import P13.OrderExample
@@ -28,3 +29,5 @@ import P13.EditionDec26
 #print axioms P13.Examples.Brackets.characteristic_tuple_B
 #print axioms P13.Examples.Brackets.delete_B_fails
 #print axioms P13.Examples.Brackets.two_holes_fail
+#print axioms P13.EditionDec26.lemma_3_2
+#print axioms P13.EditionDec26.fixed_operator_iff

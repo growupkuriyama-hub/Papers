@@ -65,7 +65,8 @@ theorem delete_U (i : ℕ) : SubOne (smaller i) sU := by
     change (w∈W i ∧ w≠star i) ↔ (w∈W i ∧ extendTyping sU w≠(false : WithOne Bool))
     exact and_congr_right fun h => not_congr (unmarked i h).symm
   rw [he]
-  exact DeleteOutputType.positiveSubst sU _ false (one_hole i sU)
+  intro x y ht hc
+  exact DeleteOutputType.positiveSubst sU _ false (one_hole i sU) ht hc
 
 theorem forced_star (i : ℕ) {H : Type} {op : Set (Word Source) → H}
     {lang : H → Set (Word Source)} {C D : Set (Word Source)}
@@ -128,7 +129,7 @@ private theorem fresh (i : ℕ) : (b i).val ∉ (sample i).image wrap := by
 theorem sample_card (i : ℕ) : (sample i).card=i+1 := by
   induction i with
   | zero => rfl
-  | succ i ih => rw [sample,Finset.card_insert_of_notMem (fresh i),Finset.card_image_of_injective _ inject_wrap,ih]
+  | succ i ih => rw [sample,Finset.card_insert_of_not_mem (fresh i),Finset.card_image_of_injective _ inject_wrap,ih]
 
 theorem u_length (i : ℕ) : (u i).val.length=2*i+1 := by
   induction i with
@@ -154,7 +155,7 @@ theorem sample_cost (i : ℕ) : (∑ w ∈ sample i, (w.length+1))=3*i^2+4*i+2 :
     simp only [hw,Finset.sum_add_distrib,ih,Finset.sum_const,smul_eq_mul,sample_card]
     ring
 
-theorem sample_length {i : ℕ} (hi : 0<i) {w : Word Source} (hw : w∈sample i) :
+theorem sample_length {i : ℕ} (hi : 0 < i) {w : Word Source} (hw : w∈sample i) :
     w.length≤4*i := by
   induction i generalizing w with
   | zero => omega
@@ -173,7 +174,7 @@ theorem sample_length {i : ℕ} (hi : 0<i) {w : Word Source} (hw : w∈sample i)
       have hl := ih (by omega) hx
       omega
 
-theorem star_absent {i : ℕ} (hi : 2≤i) : star i∉sample i := by
+theorem star_absent {i : ℕ} (hi : 2 ≤ i) : star i∉sample i := by
   have big : 4*i+2<3*2^i := by
     induction i,hi using Nat.le_induction with
     | base => decide
@@ -304,7 +305,9 @@ theorem two_holes_fail (n : ℕ) : ¬ SubTwo (W (n+2)) sU := by
     induction k with
     | zero =>
       refine ⟨c,d,SrcWord.reduce (.full .leaf .leaf),SrcWord.reduce (.full .leaf .leaf),
-        SrcWord.full (.reduce .leaf) (.full .leaf .leaf),?_⟩
+        ?_,?_⟩
+      · have hd := SrcWord.full (.reduce .leaf) (.full .leaf .leaf)
+        exact hd
       intro h
       have bad := source_language.mpr (show SrcWord 2 (d.fill (l*a) r).toList from h)
       exact absurd bad (by unfold d l a r; decide)

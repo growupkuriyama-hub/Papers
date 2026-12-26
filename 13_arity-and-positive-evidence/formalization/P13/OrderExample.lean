@@ -126,7 +126,7 @@ theorem early_has_two : Generates typing early (X 2) := by
     .split b (.split b.left (.letter 0 rfl b.left.left) (.letter 1 rfl b.left.right))
       (.letter 2 rfl b.right)
   have sub : Derives typing early (name 3) (name 1) :=
-    .link 1 1 rfl (by simpa only [one_mul,mul_one] using h3)
+    .link (z:=name 1) 1 1 rfl (by simpa only [one_mul,mul_one] using h3)
       (by simpa only [one_mul,mul_one] using h1) id1
   exact .inl ⟨name 4,name 2,h4,rfl,
     .split a (.split a.left (.letter 0 rfl a.left.left) sub) (.letter 2 rfl a.right)⟩
@@ -137,7 +137,7 @@ theorem full_has_zero : Generates typing full (X 0) := by
   let a := FreeMonoid.of (0 : A)
   let b := FreeMonoid.of (2 : A)
   have obs : Observed full (name 0).val := ⟨a*a,b*b,h2⟩
-  exact .inl ⟨name 2,name 0,h2,rfl,.link (a*a) (b*b) rfl h4 h2 (.letter 1 rfl obs)⟩
+  exact .inl ⟨name 2,name 0,h2,rfl,.link (z:=name 0) (a*a) (b*b) rfl h4 h2 (.letter 1 rfl obs)⟩
 
 def earlyList := [X 4,X 4,X 3,X 1,X 2]
 def lateList := [X 4,X 3,X 1,X 2,X 4]
@@ -161,7 +161,7 @@ theorem order_matters (M : Machine (Word A))
     (M.correct _ _).mpr ((spec _ _).mpr early_has_two)
   have no : Machine.firstRepeat (M.run [X 4,X 4,X 3,X 1]) (X 2)=false := by
     have hn : X 2 ∉ (M.run [X 4,X 4,X 3,X 1]).seen := by rw [M.run_seen]; decide
-    simp [Machine.firstRepeat,hn]
+    simp only [Machine.firstRepeat,decide_eq_false hn,Bool.and_false]
   have c₁ : M.hyp earlyList=early := by
     change (M.run ([X 4,X 4,X 3,X 1]++[X 2])).code=early
     rw [M.run_append_one]
