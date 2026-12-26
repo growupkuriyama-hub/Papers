@@ -424,3 +424,39 @@
 - Next private pass: sample independently labelled pages from a
   mathematical source and distinguish work-level acquisition from claim
   extraction, especially for sources with no matched headings.
+
+## 2026-12-26: latest revision, edition isolation and private intake
+
+- Pinned the live TeX tree at `cfb03d2426cf9f04f55d4b7c23b87f13471c8a27`.
+  This is a further revision beyond the December 25 41-entry editorial
+  crosswalk: the main condition is now called TC(s), the title and
+  proof of the short-powers lemma have changed, and the English/Japanese
+  rosters contain 40 matching numbered entries (one without a TeX label).
+  All 18 reachable TeX blobs were checked against their Git object hashes.
+  Added a new source track, 40 locators and 37 explicit TeX edges:
+  551 public locators across 14 tracks and 372 edges.
+- Of 36 shared printed numbers with the December 23 edition, 26 have
+  different explicit labels on both sides. Exact controls: 2.6 is
+  non-adjacency in the earlier version but Evidence in the current
+  version; the old Boolean-tests corollary resolves only on the old track.
+  No audit status is transferred. New short-powers lemma 6.7 is at English
+  period.tex:249 and Japanese period.tex:118, with bound
+  O_{s,w}(H_ht N_nt^2 Lambda_red^3) within a shortest completion.
+- Four source-inspected bilingual paraphrases cover transient commutation,
+  Evidence, Short completions, and Short powers. A six-query targeted
+  development diagnostic (including a previously prepared bilingual
+  question about shortest-completion powers) improved from 3/6 top-five,
+  no rank-one hits, with headings only, to 6/6 rank-one.
+  Both arms load the earlier edition as well. Four edition controls pass.
+  Queries are not independent evaluation; no mathematical audit is implied.
+- Bounded private batch: three connector paths attempted, two PDFs retrieved
+  and independently matched the pinned catalog hashes. Two distinct
+  hashes, 410 page observations, 14 textless pages, 655 numbered-location
+  candidates with the current extractor. Closed/reopened the private DB and
+  replayed cached sources with unchanged counts. These counts are not
+  cumulative and the candidates have not been individually checked.
+  No private source content, identifiers or database are committed.
+- All 36 regression tests pass; current artifacts regenerate byte for byte.
+  Next: independently label a fresh mathematical PDF page sample before
+  evaluating the extraction, and broaden current-edition annotations
+  without treating tuned queries as an independent benchmark.

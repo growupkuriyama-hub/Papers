@@ -41,11 +41,12 @@ def roster(main, read):
     return rows
 
 
-def number(rows, english, japanese):
+def number(rows, english, japanese, *, source=SOURCE, edition=EDITION,
+           expected_count=48, expected_numbered=47):
     identity = lambda r: (r["kind"], r["number"], r["label"])
     if [identity(r) for r in english] != [identity(r) for r in japanese]:
         raise ValueError("English/Japanese roster mismatch")
-    if len(english) != 48 or sum(r["number"] is not None for r in english) != 47:
+    if len(english) != expected_count or sum(r["number"] is not None for r in english) != expected_numbered:
         raise ValueError("unexpected pinned roster")
     locations = {(r["locator"]["path"], r["locator"]["line"]): r for r in rows}
     if len(locations) != len(english) or len(rows) != len(locations):
@@ -55,11 +56,11 @@ def number(rows, english, japanese):
         r = locations.pop((e["path"], e["line"]))
         loc = r["locator"]
         if ((r["source"], r["edition"], r["kind"], loc.get("label")) !=
-                (SOURCE, EDITION, e["kind"], e["label"]) or "lean" in r):
+                (source, edition, e["kind"], e["label"]) or "lean" in r):
             raise ValueError("stale locator")
         if e["number"] is not None:
             loc["printed_label"] = e["number"]
-            r["numbering_provenance"] = dict(edition=EDITION, path=e["path"], line=e["line"])
+            r["numbering_provenance"] = dict(edition=edition, path=e["path"], line=e["line"])
         r["parallel_locator"] = dict(path=j["path"], line=j["line"], heading=j["heading"])
         if j["heading"]:
             r["concepts"] = [j["heading"]]
