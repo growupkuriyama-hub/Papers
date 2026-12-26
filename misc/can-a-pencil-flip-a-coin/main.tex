@@ -1,15 +1,28 @@
-% Can a Pencil Flip a Coin?  v1, 25 December 2026.  Run pdfLaTeX twice.
+% Can a Pencil Flip a Coin?  v2, 26 December 2026.  Run pdfLaTeX twice.
 % Define \Blind for anonymous review or \Named for an author title page.
+% After reviewing the whole paper, the author uncomments the next line. It adds
+% the author's confirmation to the declaration of generative AI use.
+%\def\AuthorConfirmed{}
 \RequirePackage{fix-cm}
 \documentclass{article}
 \IfFileExists{maa-monthly.sty}{\usepackage{maa-monthly}\final}{%
   \usepackage[paperwidth=7in,paperheight=10in,textwidth=30pc,textheight=51pc,centering]{geometry}
   \usepackage{amsmath,amsthm,amssymb,times,url}
   \date{}}
+\makeatletter
+\ifdefined\final\else % approximate the Monthly layout without its style file
+  \renewcommand\subsection{\@startsection{subsection}{2}{0pt}%
+    {-10pt plus -3pt minus -2pt}{-0.6em}{\normalfont\normalsize\bfseries}}
+  \renewcommand\maketitle{\begin{center}{\Large\bfseries\@title}\par
+    \medskip{\bfseries\@author}\end{center}}
+  \renewcommand\refname{\normalsize REFERENCES}
+  \let\oldbib\thebibliography
+  \renewcommand\thebibliography[1]{\oldbib{#1}\footnotesize\itemsep0pt\parskip0pt}
+\fi
+\makeatother
 \pagestyle{plain}
 \lefthyphenmin=3 \righthyphenmin=3
 \clubpenalty=10000 \widowpenalty=10000
-\newcommand{\turnpage}{\ifdefined\final\clearpage\fi}
 \newtheorem{theorem}{Theorem}
 \newcommand{\papername}{Can a Pencil Flip a Coin?}
 \newcommand{\writer}{Takayuki Kuriyama}
@@ -48,9 +61,9 @@ Roll a triangular pencil marked 0, 1, 2 until it shows a digit other than 1.
 This gives a fair coin that fails to stop on just one roll sequence,
 the ternary expansion of one-half. Can we move the failure to an
 irrational number? Can we change the bias of the coin while keeping
-exactly the same stopping rule? We can do both. Moving a single
-exception can even take the set of stopping words beyond the reach
-of any context-free grammar.
+exactly the same stopping rule? We can do both. Among rules
+with the smallest average number of rolls, those whose stopping words
+have a context-free grammar are exactly those with a rational exception.
 \end{abstract}
 \smallskip
 \noindent\textbf{Keywords:} coin simulation, ternary expansions, prefix codes,
@@ -104,7 +117,6 @@ Each row offers the same three choices in a different order.
 The coin is still fair. Its only exception is the expansion of
 $\sqrt{2}-1$, so every rational sequence stops.
 
-\turnpage
 \subsection*{How much does an exception cost?}
 Let $T$ count the rolls until we stop. For any fair rule,
 at least one string of each length $n$ must still be undecided,
@@ -113,10 +125,12 @@ by the same odd-number argument. Thus
   \prob(T>n)\ge 3^{-n},\qquad
   \mean T=\sum_{n\ge0}\prob(T>n)\ge\frac32.
 \]
-Both rules attain equality. This is the three-to-two case of the
-optimal simulation problem studied by Kloeckner~\cite{dice}.
+Both rules attain equality. Knuth and Yao~\cite{ky} founded the theory
+of optimal simulation with coin flips. Ours is the three-to-two case of
+the version for dice studied by Kloeckner~\cite{dice}.
 
-Which rules attain the minimum? Equality in the sum forces equality
+Call a fair rule \emph{optimal} if it attains the minimum. Which rules
+are optimal? Equality in the sum forces equality
 in every term. Exactly one string remains undecided at each length.
 These strings fit together into a single infinite sequence. At the
 first roll the two exits must give opposite answers, since $2/3>1/2$.
@@ -124,17 +138,18 @@ Conditional on continuing, the rule must therefore still be fair.
 Repeat the argument. Every optimal rule uses our table with an
 arbitrary guide and the freedom to swap heads and tails at each step.
 
+So the waiting time cannot tell our two pencils apart. Something else can.
+Write down the strings of rolls on which each pencil stops. We shall see
+in Theorem~4 that a simple grammar can produce this list for the first
+pencil, that none can for the second, and that the dividing line is
+the rationality of the exception.
+
 \subsection*{Changing the bias.}
-Keep the guide fixed. How much freedom do we have in relabeling
-the two exits at each step? If we know only the roll number $n$ at
-which we stopped, both exits must get the same label. The possible
-probabilities of heads are
-\[
-       \sum_{n\ge1}\frac{d_n}{3^n},\qquad d_n\in\{0,2\}.
-\]
-This is the middle-thirds Cantor set. Allow the two labels to differ,
-and the missing digit $1$ becomes available. We get the whole interval
-$[0,1]$.
+Keep the guide fixed and relabel the two exits at each step. If both
+exits at step $n$ must get the same label, the possible probabilities of
+heads are the sums $\sum_{n\ge1}d_n/3^n$ with $d_n\in\{0,2\}$. This is
+the middle-thirds Cantor set. Allow the two labels to differ, and the
+missing digit $1$ becomes available. We get the whole interval $[0,1]$.
 
 What if someone else dictates when we must stop? A \emph{stopping word}
 is the finite string of rolls seen at the instant we stop. No stopping
@@ -167,10 +182,11 @@ The last word therefore fits exactly. No other $p$ is possible in the
 finite case, by counting strings of length $N$.
 \end{proof}
 
-The observation verifies Kakeya's subsum criterion (see Jones~\cite{jones}).
-The proof works in any base with equally likely digits.
+The observation in italics is the hypothesis of Kakeya's theorem on
+subsums (see Jones~\cite{jones}), which gives the unbounded case at once.
+The proof above also covers the bounded case, and it works in any base
+with equally likely digits.
 
-\turnpage
 \subsection*{Which sequences can be exceptions?}
 Suppose our friend specifies a set of sequences on which the
 pencil must roll forever. Which sets can occur?
@@ -187,7 +203,7 @@ nonempty closed sets of probability zero. For each such set there is
 a fair rule that stops as early as possible on every input.
 \end{theorem}
 \begin{proof}
-Every fair rule has an exception, as we saw on the first page. The
+Every fair rule has an exception, since $3^N$ is odd. The
 exceptions have probability zero because the two answers account
 for all the probability. They form a closed set because a stopping
 word excludes every exception.
@@ -203,18 +219,13 @@ also stop some member of $E$.
 
 For a concrete measure of the cost, let $c_n$ count the distinct
 length-$n$ prefixes of members of $E$, including $c_0=1$. Our rule
-achieves, simultaneously for all $n$,
+achieves the least possible values, simultaneously for all $n$,
 \[
   \prob(T>n)=\frac{c_n}{3^n},\qquad
   \mean T=\sum_{n\ge0}\frac{c_n}{3^n}.
 \]
-These are lower bounds for every rule with those exceptions.
-If we can decide which prefixes extend to $E$, we can compute each
-fair label by listing the stopping words up to that length and following
-Theorem~1 with fixed tie breaking.
-
 \subsection*{Uncountably many exceptions for half a roll.}
-Take the guide $b_1,b_2,\ldots$ from the first page and prescribe
+Take the guide $b_1,b_2,\ldots$ of the second pencil and prescribe
 only the odd positions. That is, let
 \[
   E=\{a_1a_2\ldots : a_{2j-1}=b_j\ \text{for all } j\ge1\}.
@@ -226,10 +237,9 @@ possible rule. If $R$ counts the odd rolls used, then $T=2R-1$.
 Hence $\mean T=2(3/2)-1=2$. An extra half roll buys uncountably
 many exceptions without sacrificing a single rational input.
 
-We can make the extra cost arbitrarily small. First test $k$ guide
-digits on consecutive rolls. Only if all $k$ match do we switch to
-testing every other roll, starting with roll $k+1$ and guide digit
-$b_{k+1}$. This happens with probability $3^{-k}$, so the mean rises by just $3^{-k}/2$.
+Even half a roll is generous. Test the first $k$ guide digits on
+consecutive rolls, and skip every other roll only after all $k$ match.
+The extra cost drops to $3^{-k}/2$.
 
 \subsection*{Describing the stopping words.}
 Start with $S$ and use $S\to 0\mid 2\mid 1S$,
@@ -244,10 +254,9 @@ regardless of its neighbors, by a string of digits and auxiliary
 symbols. Could such a grammar describe the stopping words of
 our second pencil?
 
-\turnpage
 \begin{theorem}
-If a context-free grammar generates exactly the stopping words of a fair pencil rule, every
-finite prefix of an exceptional sequence also begins a rational
+Fix a rule that stops with probability one. If a context-free grammar
+generates exactly its stopping words, every finite prefix of an exceptional sequence also begins a rational
 exceptional sequence.
 \end{theorem}
 \begin{proof}
@@ -277,34 +286,69 @@ Otherwise the two left boundaries coincide, so $v$ is empty
 and $ux$ contains the prefix. Thus $s$ survives every repetition.
 As $j$ grows, these words agree for longer and longer stretches with
 $uv^\infty$ if $v$ is nonempty, and with $uxy^\infty$ otherwise.
-In either case the resulting infinite string begins with $s$ and is
-eventually periodic. It cannot stop, for then one stopping word
-would properly extend another.
+Either limit begins with $s$ and is eventually periodic. It cannot stop,
+for then one stopping word would properly extend another.
 \end{proof}
 
-Berstel and Boasson~\cite[Theorem 3.2]{bb} prove a stronger result.
-Among infinite strings whose every prefix extends to a word of an
-infinite context-free language, the lexicographically first is
-eventually periodic.
+Berstel and Boasson~\cite[Theorem 3.2]{bb} prove that among infinite strings
+whose every prefix extends to a word of an infinite context-free
+language, the lexicographically first is eventually periodic. Applied to
+stopping words that begin with $s$, this also yields Theorem~3.
 
 \subsection*{Back to the pencil.}
-An optimal rule has a unique exception. If it is rational, a finite
-automaton can follow its initial digits and cycle through the repeating
-block, accepting exactly at the first mismatch. Thus the stopping
-language is regular. Every regular language is context-free, and by
-Theorem~3 a context-free stopping language forces the unique exception
-to be rational.
+A set of strings is \emph{regular} if a machine with finitely many states,
+reading one digit at a time, can recognize its members. Every regular
+set has a context-free grammar. The converse fails in general, but not
+for optimal pencils.
 
-Moving the exception from $1/2$ to $\sqrt{2}-1$ changes no waiting-time
-probability. It takes us from a one-line grammar to a set of stopping
-words that no context-free grammar can generate.
+\begin{theorem}
+For an optimal fair rule, the following are equivalent:
+\textup{(a)}~its unique exception is rational;
+\textup{(b)}~its stopping words form a regular set;
+\textup{(c)}~some context-free grammar generates exactly its stopping words.
+\end{theorem}
+\begin{proof}
+If the exception is rational, finitely many states suffice to follow its
+initial digits and cycle through the repeating block, accepting exactly
+at the first mismatch. Thus (a) implies (b), and (b) implies (c). If (c)
+holds, Theorem~3 provides a rational exception. There is only one exception,
+so (a) follows.
+\end{proof}
+
+So moving the exception from $1/2$ to $\sqrt2-1$ changes no waiting-time
+probability, yet takes us from a one-line grammar to no context-free
+grammar at all.
+
+The exact moment of stopping is what defeats the grammar. Let the only
+exception be the irrational sequence
+$1\,1\,0\,1\,00\,1\,000\,1\,0000\,1\ldots$. By Theorem~4, no context-free grammar generates the
+strings on which we stop \emph{now}. But one does generate the strings
+on which we have stopped \emph{by now}, namely those that are not prefixes
+of the exception. This happens exactly when a string contains a $2$,
+begins with $0$ or $10$, or, for some $i\ge0$, contains $10^i10^j1$ with
+$j\le i$ or contains $10^i10^{i+2}$. Each of these
+conditions compares at most two neighboring blocks, which a context-free
+grammar can do. Berstel~\cite{berstel} proves the same about the
+nonprefixes of any sequence generated by iterating a substitution. It is easier to know that
+the game is over than to say when it ended.
 
 \smallskip
 \noindent{\footnotesize\textbf{Declaration of generative AI use.}
 OpenAI ChatGPT (Codex, GPT-6) was used to explore variants of the
-pencil problem, develop and check proofs, locate related literature,
-and draft the exposition for a general mathematical audience.\par}
-\begin{thebibliography}{3}
+problem, develop and check proofs, locate related literature, and draft
+the exposition. Anthropic Claude (Opus 5.6) was used to check the proofs,
+locate further references, suggest the reorganization around Theorem~4 and the final
+example, and revise the text. The tools were used to test the arguments
+and to make the exposition accessible to a general mathematical audience.%
+\ifdefined\AuthorConfirmed
+\ The author has reviewed and edited all of this material, has verified
+the proofs and references, and takes full responsibility for the content.%
+\fi\par}
+\begin{thebibliography}{5}
+\bibitem{ky}
+Knuth DE, Yao AC. The complexity of nonuniform random number generation.
+In: Traub JF, editor. Algorithms and complexity: new directions and recent
+results. New York: Academic Press; 1976. p. 357--428.
 \bibitem{dice}
 Kloeckner B. Simulating a dice with a dice. Preprint. 2008 Oct 29.
 \url{https://perso.math.u-pem.fr/kloeckner.benoit/papiers/DiceSimulation.pdf}
@@ -313,6 +357,9 @@ Jones R. Achievement sets of sequences. Amer Math Monthly. 2011;118(6):508--521.
 \bibitem{bb}
 Berstel J, Boasson L. The set of minimal words of a context-free language
 is context-free. J Comput System Sci. 1997;55(3):477--488.
+\bibitem{berstel}
+Berstel J. Every iterated morphism yields a co-CFL. Inform Process Lett.
+1986;22(1):7--9.
 \end{thebibliography}
 \ifdefined\Named
   \smallskip
