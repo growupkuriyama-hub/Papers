@@ -43,8 +43,10 @@ import P13.EditionDec26
 #print axioms P13.TupleContext.SubUpTo
 #print axioms P13.Lower.CountedMCFG
 #print axioms P13.MCFG.ShortPlan
-#print axioms P13.Observation.FibreCondition
+#print axioms P11.FixedTyping.FibreCondition
 #print axioms P13.MainEvidence.ForceBound
 #print axioms P13.Transient.singleTypes
 #print axioms P13.Completion.Realizes
 #print axioms P13.Examples.Crossing.nested_balances
+#print axioms P13.Examples.Brackets.two_typings
+#print axioms P13.EditionDec26.fixed_learner_iff

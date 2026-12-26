@@ -83,4 +83,42 @@ theorem fixed_operator_iff [Nonempty S] [Encodable (Word A)]
     obtain ⟨F,hc,hp⟩ := hs G T e hAdm
     exact ⟨F,hc,hp.trans (cost_shift c G.g T)⟩
 
+
+/-- The first-repeat learner for this very operator. -/
+def fixedLearner (op : Operator A) : List (Word A) → op.H :=
+  OperatorTexts.hypothesis op.build op.lang op.accepts op.correct
+
+theorem fixed_learner_iff [Nonempty S] [Encodable (Word A)]
+    (I : MinimalIdeal S) (s : PosWord A →ₙ* S) {f h : ℕ}
+    (hf : 0<f) (hfh : f≤h) (onto : Function.Surjective s)
+    (alphabet : List A) (all : ∀ a, a∈alphabet) :
+    let op := fixedOperator s hf h alphabet
+    (∃ c d : ℕ, ∀ {N : Type} [Fintype N] (G : CountedMCFG A N) (T : ℕ) (e : Bool),
+      Admitted s G T f h → (withEmpty G.lang e).Nonempty →
+      TxtExOn (fixedLearner op) op.lang (withEmpty G.lang e) ∧
+        ∃ seq, SemanticLock (fixedLearner op) op.lang (withEmpty G.lang e) seq ∧
+          seqCost seq≤c*(G.g+T+1)^d) ↔ 2≤h ∨ FibreCondition I s := by
+  intro op
+  constructor
+  · intro hLock
+    exact (theorem_2_6 I s hf hfh onto).2.2.1.mp ⟨op.H,fixedLearner op,op.lang,hLock⟩
+  · intro ok
+    obtain ⟨hV,c,d,hData⟩ := (fixed_operator_iff I s hf hfh onto alphabet all).mpr ok
+    refine ⟨2*c,d,?_⟩
+    intro N _ G T e hAdm hNE
+    obtain ⟨F,hChar,hCost⟩ := hData G T e hAdm
+    have hSub := withEmpty_promised s e hAdm.2.2.2.2.2
+    have hEmpty : (∅ : Set (Word A))∈{L : Set (Word A) | SubUpTo s L h} := by
+      intro d _ _ x y _ hs
+      obtain ⟨E,hE,_⟩ := hs
+      exact (show False from hE).elim
+    obtain ⟨a,ha,_,hLock,hS⟩ := OperatorTexts.cheapest_repeat op.build op.lang op.accepts op.correct
+      hV hEmpty hNE hChar (fun w => w.length+1)
+    refine ⟨OperatorTexts.identifies _ _ _ _ hV hSub hChar,F.toList++[a],hLock,?_⟩
+    change (List.map (fun w => w.length+1) (F.toList++[a])).sum≤_
+    rw [hS,Nat.mul_assoc,Nat.two_mul]
+    have hOne : a.length+1≤cost F :=
+      Finset.single_le_sum (f:=fun (w : Word A) => w.length+1) (fun _ _ => Nat.zero_le _) ha
+    exact Nat.add_le_add hCost (hOne.trans hCost)
+
 end P13.EditionDec26

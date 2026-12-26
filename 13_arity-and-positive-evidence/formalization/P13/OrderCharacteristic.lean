@@ -78,22 +78,22 @@ private theorem transfer {l r x y p q : List A} (hx : good (l++x++r)) (hy : good
       intro he
       have hh : 0<p.count 1 := List.count_pos_iff.mpr (he ▸ ha)
       omega
-    omega
+    exact (by decide : ∀ j : Fin 3, j ≤ 1 → j ≠ 1 → j = 0) a h ne
   have hge (a : A) (ha : a∈q) : a=2 := by
     have h := sp.2.2 1 (List.mem_append_right _ hex) a ha
     have ne : a≠1 := by
       intro he
       have hh : 0<q.count 1 := List.count_pos_iff.mpr (he ▸ ha)
       omega
-    omega
+    exact (by decide : ∀ j : Fin 3, 1 ≤ j → j ≠ 1 → j = 2) a h ne
   simp only [List.pairwise_append]
   refine ⟨⟨sp.1.1,sy.1.2.1,?_⟩,sp.2.1,?_⟩
   · intro a ha b _
     rw [hle a ha]
-    omega
+    exact (by decide : ∀ j : Fin 3, 0 ≤ j) b
   · intro a _ b hb
     rw [hge b hb]
-    omega
+    exact (by decide : ∀ j : Fin 3, j ≤ 2) a
 
 theorem target_sub : SubOne target typing := by
   rintro x y _ ⟨l,r,hx,hy⟩ p q

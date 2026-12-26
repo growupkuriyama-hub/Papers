@@ -320,4 +320,62 @@ theorem two_holes_fail (n : ℕ) : ¬ SubTwo (W (n+2)) sU := by
   intro hs
   exact h4 ((hs (x₁:=l) (x₂:=a*r) (y₁:=l*a) (y₂:=r) rfl rfl ⟨p,h1,h2⟩ q).mp h3)
 
+
+private theorem ideal (I : MinimalIdeal Bool) : I.carrier={true} := by
+  apply Set.Subset.antisymm
+  · apply I.least
+    · exact ⟨true,rfl⟩
+    · intro x y hy
+      change y=true at hy
+      subst y
+      cases x <;> rfl
+    · intro x y hx
+      change x=true at hx
+      subst x
+      rfl
+  · obtain ⟨x,hx⟩ := I.nonempty
+    intro b hb
+    change b=true at hb
+    subst b
+    exact I.mul_mem_left (x:=true) hx
+
+private theorem leaves (w : List Source) (h : w.any (fun a => a != .leaf)=false) :
+    w=List.replicate w.length .leaf := by
+  induction w with
+  | nil => rfl
+  | cons a w ih =>
+    cases a
+    · change w.any (fun b => b != .leaf)=false at h
+      rw [List.length_cons,List.replicate_succ]
+      exact congrArg (List.cons Source.leaf) (ih h)
+    all_goals cases h
+
+theorem two_typings (I : MinimalIdeal Bool) :
+    Function.Surjective sB ∧ Function.Surjective sU ∧
+    FibreCondition I sB ∧ ¬ FibreCondition I sU := by
+  refine ⟨?_,?_,?_,?_⟩
+  · intro b
+    cases b
+    · exact ⟨letter .leaf,rfl⟩
+    · exact ⟨letter .full,rfl⟩
+  · intro b
+    cases b
+    · exact ⟨letter .leaf,rfl⟩
+    · exact ⟨letter .reduced,rfl⟩
+  · intro e _ he x y hx hy
+    rw [ideal] at he
+    have heq : e=false := by cases e <;> first | rfl | exact False.elim (he rfl)
+    subst e
+    apply FreeMonoid.toList.injective
+    rw [FreeMonoid.toList_mul,FreeMonoid.toList_mul]
+    have hx' := leaves x.val.toList hx
+    have hy' := leaves y.val.toList hy
+    conv_lhs => rw [hx',hy',←List.replicate_add]
+    conv_rhs => rw [hy',hx',←List.replicate_add,Nat.add_comm]
+  · intro hc
+    have hn : false ∉ I.carrier := by rw [ideal]; simp
+    have he := hc false rfl hn (letter .leaf) (letter .full) rfl rfl
+    exact (by decide : ([Source.leaf,.full] : List Source)≠[.full,.leaf])
+      (congrArg FreeMonoid.toList he)
+
 end P13.Examples.Brackets
