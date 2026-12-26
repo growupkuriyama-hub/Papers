@@ -365,7 +365,7 @@ theorem two_typings (I : MinimalIdeal Bool) :
   · intro e _ he x y hx hy
     rw [ideal] at he
     have heq : e=false := by cases e <;> first | rfl | exact False.elim (he rfl)
-    subst e
+    rw [heq] at hx hy
     apply FreeMonoid.toList.injective
     rw [FreeMonoid.toList_mul,FreeMonoid.toList_mul]
     have hx' := leaves x.val.toList hx
