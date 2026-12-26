@@ -2829,3 +2829,4 @@ import P13
 #print axioms P13.OneHole.path_window
 #print axioms P13.OneHole.path_power_bound
 #print axioms P13.OneHole.path_slot_length
+#print axioms P13.EditionDec26.theorem_2_6

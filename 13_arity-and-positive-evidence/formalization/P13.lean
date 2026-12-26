@@ -836,3 +836,4 @@ import P13.PathCount
 import P13.PathBound
 import P13.PathPower
 import P13.PathSlot
+import P13.EditionDec26
