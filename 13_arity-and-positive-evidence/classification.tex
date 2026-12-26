@@ -50,6 +50,12 @@ We bound the total length of the examples in terms of the original
 grammar, even for unbounded rank.
 
 \paragraph{Main result (Theorem~\ref{th:main}).}
+An \emph{operator} maps each finite set of examples to a grammar. A finite
+set of sentences of a language is a \emph{characteristic sample} if the
+operator returns a correct grammar on every finite set of sentences of the
+language that contains it. The languages to be learned are the
+\emph{targets}. The pairs \((u,v)\) above are contexts with one hole, and a
+context with \(d\) holes is filled by \(d\) words.
 The answer depends only on the typing and on the number of holes in the
 contexts we compare. We measure the examples by their total length and allow
 a polynomial in the size of the grammar and in the length of the shortest
@@ -193,10 +199,27 @@ same surrounding context give identical fillings by cancellation.
 Theorem~\ref{th:test} turns the two-hole exchange into a
 length-preserving reduction to a single regular language that is \emph{bounded}, that is,
 contained in \(u_1^*\cdots u_b^*\) for fixed words \(u_i\in\Sigma^+\),
-uniformly over all targets. This gives a precise restriction on the
-expressive power of multidimensional substitutability, a concern
-raised in~\cite{CY16}. The reduction preserves length, so the
-length bound needs a further argument (Section~\ref{sec:completion}).
+uniformly over all targets.
+The reduction preserves length, so
+the length bound needs a further argument (Section~\ref{sec:completion}).
+
+\paragraph{The price of the second hole.}
+The two-hole condition shortens the evidence by removing languages from
+the class. Yoshinaka~\cite[Example~5]{Y11} observed that without types
+\(\{w\#w^R:w\in\{\mathrm a,\mathrm b\}^*\}\) satisfies the one-hole
+condition but not the two-hole condition. Clark and
+Yoshinaka~\cite[\S8.3]{CY16} consider the untyped condition too strong to
+be useful, for a variant that also allows empty gaps and components.
+Types do not remove the restriction. By Proposition~\ref{prop:secondhole},
+the language \(\{\mathrm a^n\#\mathrm a^n:n\ge0\}\) violates the two-hole
+condition for \emph{every} finite typing, although it satisfies the
+one-hole condition already without types, where \(\TC{s}\) holds and
+polynomial evidence suffices. The class retains the cross-serial language
+above under the letter-set typing and, under every typing, the language of
+all words with equally many letters \(\mathrm a\), \(\mathrm b\) and
+\(\mathrm c\). We therefore read the case \(\holes\ge2\) as a measure of what
+comparisons with several holes gain and cost, and not as a claim that they
+suit every language.
 
 \paragraph{Short completions.}
 The key to the upper bounds is to find a short accepted sentence in which
@@ -209,9 +232,9 @@ from these completions.
 
 \subsection{Related work and organization}
 In Gold's model~\cite{Gold} a learner must eventually stabilize on a
-correct grammar on every enumeration of the target. A characteristic
-sample instead specifies a finite set whose presence guarantees a
-correct hypothesis on any larger positive sample~\cite{dlH97,EHY16}.
+correct grammar on every enumeration of the target. Characteristic
+samples~\cite{dlH97,EHY16} require success only on the finite samples that
+contain a given finite set.
 Clark and Eyraud~\cite{CE} constructed such sets for substitutable
 context-free languages. Yoshinaka~\cite{Y08,Y11} distinguished
 cardinality, total length and update time, also for
@@ -397,9 +420,11 @@ idempotent. Its fibre is \(\mathrm a^+\) under \(s_{\mathrm B}\) and
 holds and \(\TC{s_{\mathrm U}}\) fails.
 
 A word in \(\Sigma^+\) is \emph{primitive} if it is not a power of a shorter
-word. Every \(w\in\Sigma^+\) is a power of a unique primitive word, its
-\emph{primitive root}, and \(x,y\in\Sigma^+\) commute exactly when they
-have the same primitive root~\cite[\S1.3, p.~7]{BPR}. Thus \(\TC{s}\)
+word. Every \(w\in\Sigma^+\) is a power of a unique primitive
+word~\cite[Proposition~1.3.1]{BPR}, its \emph{primitive root}. Two words
+\(x,y\in\Sigma^+\) commute exactly when they have the same primitive root:
+if \(xy=yx\), then \(x^{|y|}\) and \(y^{|x|}\) commute and have equal length,
+so they are equal. Thus \(\TC{s}\)
 says that the fibre of each transient idempotent is contained in
 \(\{z^n:n\ge1\}\) for one primitive word \(z\).
 
@@ -466,6 +491,10 @@ language is fixed.
 sequence \((w_1,\ldots,w_n)\) is \(\sum_{i=1}^n(|w_i|+1)\).
 \end{enumerate}
 \end{definition}
+The cost counts written letters, because the learner receives its examples as
+words. A compressed description can be exponentially shorter, as the grammar
+with start symbol \(D_n\) in Section~\ref{sec:intro-price} shows.
+
 Let \(\Cls\) be a set of languages. An operator \(\Op\) is \emph{successful}
 on \(\Cls\) if every nonempty \(L\in\Cls\) has a characteristic sample for
 \(\Op\). A learner \(\Lrn\) is successful on \(\Cls\) if it identifies every
@@ -540,11 +569,20 @@ and~\ref{sec:texts}), but on the family of Section~\ref{sec:lower}
 every successful method needs the same exponentially long sentence.
 Corollary~\ref{cor:quant-main} adds bounds on the update time.
 
+Assertion (c) says that one short locking sequence exists. It bounds neither
+the length of the prefix after which the learner converges on an arbitrary
+text nor the number of times its hypothesis changes. For
+\(\holes\ge2\) our polynomials have a very large degree, which depends on
+\(|\Sigma|\) and \(|\M|\) (Section~\ref{sec:completion}).
+
 The effect of a second hole does not depend on the shape of the
 grammar: at \(\holes\ge2\) the conclusion holds for every typing,
 already for \(f=1\). The one-hole lower bound needs rank two, since for
 linear CFGs, of rank one, Theorem~8.3 of~\cite{KuriyamaTCS1} gives
 characteristic samples polynomial in the grammar size for every typing.
+Indeed, at rank one a derivation with fewest nodes for a given pair
+\((A,t)\) repeats no such pair, so its yield has length at most
+\(|\M||G|^2\), and in the same way \(\taurule\le2|G|^2\).
 
 The bound \(f\le\holes\) cannot be dropped. For \(\holes=1\), fan-out two and
 rank one the class is already unlearnable. Yoshinaka's language
@@ -553,7 +591,10 @@ rank one the class is already unlearnable. Yoshinaka's language
 condition for every typing: two factors with a common context contain both
 \(\mathrm b\) and \(\mathrm d\), or are equal, and the factor between them
 determines the sentence. No learner identifies an infinite language together
-with all its nonempty finite subsets~\cite{Gold}.
+with all its nonempty finite subsets, as the proof
+of~\cite[Theorem~I.8]{Gold} shows. In our terms, a semantic locking sequence
+\(\phi\) for \(L_*\) begins a text for the finite set of its own words. On
+this text the learner generates \(L_*\) at every step after \(\phi\).
 
 \subsection{Short completions}\label{sec:patterns}
 
@@ -584,6 +625,9 @@ its classes on the words of transient type, for each length separately:
 The restriction to transient types is essential. With the trivial typing
 no type is transient, and the unrestricted one-hole count over a binary
 alphabet is exponential even though evidence is polynomial.
+This count explains condition (i) below. It measures how many words of each
+length the languages in \(\Promise{\holes}{s}\) can tell apart. The proof of
+Theorem~\ref{th:main} does not use it.
 The quantifier over \(L\) includes languages without a grammar
 presentation. In contrast, the length bounds below concern presentations.
 
