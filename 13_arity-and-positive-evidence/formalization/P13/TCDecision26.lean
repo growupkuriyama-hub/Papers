@@ -73,4 +73,26 @@ theorem tc_table_test [Fintype S] [DecidableEq A] [DecidableEq S]
   ⟨tableDecision_spec I s onto nodes hn hs letters ha,
     tableDecision_polynomial _ nodes letters hs⟩
 
+/-- The fibre statement restored in Section 2.4, with a shortest
+representative as well as a common primitive root for each fibre. -/
+theorem tc_iff_primitive [Fintype S] (I : MinimalIdeal S) (s : PosWord A →ₙ* S)
+    (onto : Function.Surjective s) :
+    FibreCondition I s ↔ ∀ e : S, e*e=e → e∉I.carrier →
+      ∃ (x : PosWord A) (z : Word A), s x=e ∧ x.val.length≤Fintype.card S ∧
+        (∀ y : PosWord A, s y=e → x.val.length≤y.val.length) ∧
+        z≠1 ∧ z.length≤x.val.length ∧
+        (∀ y : Word A, ∀ k : ℕ, z=y^k → y.length≥z.length) ∧
+        (∀ y : PosWord A, s y=e → ∃ m : ℕ, 0<m ∧ y.val=z^m) := by
+  constructor
+  · intro h e hi ht
+    obtain ⟨x,hx,hb,hl⟩ := shortest_in_fibre s onto e
+    obtain ⟨z,hz,hz',hp,_,he⟩ := root_test s x
+    rw [hx] at he
+    exact ⟨x,z,hx,hb,hl,hz,hz',hp,he.mp (h e hi ht)⟩
+  · intro h e hi ht u v hu hv
+    obtain ⟨_,z,_,_,_,_,_,_,hp⟩ := h e hi ht
+    obtain ⟨m,_,hm⟩ := hp u hu
+    obtain ⟨n,_,hn⟩ := hp v hv
+    rw [hm,hn,←pow_add,←pow_add,Nat.add_comm]
+
 end P13.EditionDec26

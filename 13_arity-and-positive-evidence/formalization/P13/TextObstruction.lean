@@ -88,8 +88,8 @@ theorem finite_obstruction {T H : Type} [Encodable T] {L : Set T} (hL : L.Infini
       obtain ⟨n,rfl⟩ := (ht x).mp hx
       obtain ⟨v,hv⟩ := edge n
       have hm : t n ∈ textPrefix z (p (n+1)).val.length := by
-        rw [prefix_eq,hv]
-        simp
+        have hm' : t n∈(p (n+1)).val := by rw [hv]; simp
+        exact (prefix_eq (n+1)).symm ▸ hm'
       obtain ⟨i,hi⟩ := List.mem_ofFn.mp hm
       exact ⟨i.val,hi⟩
     · rintro ⟨n,rfl⟩
@@ -97,7 +97,7 @@ theorem finite_obstruction {T H : Type} [Encodable T] {L : Set T} (hL : L.Infini
   intro learns
   obtain ⟨g,hg,N,hN⟩ := learns z hz
   have he := hN (p (N+1)).val.length ((Nat.le_succ N).trans (size _))
-  rw [prefix_eq] at he
-  exact (step N (p N)).2 ((congrArg lang he).trans hg)
+  have he' := (congrArg f (prefix_eq (N+1))).symm.trans he
+  exact (step N (p N)).2 ((congrArg lang he').trans hg)
 
 end P13.Examples.ThreeBlocks
