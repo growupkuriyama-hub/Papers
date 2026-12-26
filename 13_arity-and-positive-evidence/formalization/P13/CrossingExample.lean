@@ -198,40 +198,52 @@ private theorem fill_count {k : ℕ} (E : TupleContext Letter k) (x : Tuple Lett
     List.sum_ofFn,Finset.sum_add_distrib,exteriorCount,insideCount]
   omega
 
-theorem crossing_substitution (k : ℕ) : SubAt contentTyping language k := by
+private theorem balance_substitution (L : Set (Word Letter)) (c d : Letter)
+    (spec : ∀ w, w∈L ↔ Sorted w.toList ∧ 0<w.toList.count 0 ∧ 0<w.toList.count 1 ∧
+      w.toList.count 2=1 ∧ w.toList.count 0=w.toList.count c ∧ w.toList.count 1=w.toList.count d)
+    (k : ℕ) : SubAt contentTyping L k := by
   intro x y hType hShare
   obtain ⟨E,heX,heY⟩ := hShare
-  obtain ⟨sX,p0X,p1X,c2X,c03X,c14X⟩ := (membership_counts _).mp heX
-  obtain ⟨sY,p0Y,p1Y,c2Y,c03Y,c14Y⟩ := (membership_counts _).mp heY
+  obtain ⟨sX,p0X,p1X,c2X,c03X,c14X⟩ := (spec _).mp heX
+  obtain ⟨sY,p0Y,p1Y,c2Y,c03Y,c14Y⟩ := (spec _).mp heY
   have profiles (i : Fin k) : Profile (x i).val.toList (y i).val.toList :=
     ⟨congrArg Subtype.val (congrFun hType i),iff_of_true (component_sorted E x sX i) (component_sorted E y sY i)⟩
   have hSep : insideCount x 2=insideCount y 2 := by
     rw [fill_count] at c2X c2Y
     omega
-  have hPair0 : insideCount x 0+insideCount y 3=insideCount y 0+insideCount x 3 := by
+  have hPair0 : insideCount x 0+insideCount y c=insideCount y 0+insideCount x c := by
     rw [fill_count,fill_count] at c03X c03Y
     omega
-  have hPair1 : insideCount x 1+insideCount y 4=insideCount y 1+insideCount x 4 := by
+  have hPair1 : insideCount x 1+insideCount y d=insideCount y 1+insideCount x d := by
     rw [fill_count,fill_count] at c14X c14Y
     omega
   refine ⟨hType,?_⟩
   ext F
-  change F.fill x∈language↔F.fill y∈language
-  rw [membership_counts,membership_counts]
+  change F.fill x∈L↔F.fill y∈L
+  rw [spec,spec]
   have hProfile := contextual_profile F x y profiles
   have hPos (a : Letter) : 0<(F.fill x).toList.count a ↔ 0<(F.fill y).toList.count a := by
     rw [List.count_pos_iff,List.count_pos_iff,←List.mem_toFinset,hProfile.1,List.mem_toFinset]
   have h2 : (F.fill x).toList.count 2=1 ↔ (F.fill y).toList.count 2=1 := by
     simp only [fill_count,hSep]
-  have h03 : (F.fill x).toList.count 0=(F.fill x).toList.count 3 ↔
-      (F.fill y).toList.count 0=(F.fill y).toList.count 3 := by
+  have h03 : (F.fill x).toList.count 0=(F.fill x).toList.count c ↔
+      (F.fill y).toList.count 0=(F.fill y).toList.count c := by
     simp only [fill_count]
     omega
-  have h14 : (F.fill x).toList.count 1=(F.fill x).toList.count 4 ↔
-      (F.fill y).toList.count 1=(F.fill y).toList.count 4 := by
+  have h14 : (F.fill x).toList.count 1=(F.fill x).toList.count d ↔
+      (F.fill y).toList.count 1=(F.fill y).toList.count d := by
     simp only [fill_count]
     omega
-  unfold wellFormed
   rw [hProfile.2,hPos 0,hPos 1,h2,h03,h14]
+
+theorem crossing_substitution (k : ℕ) : SubAt contentTyping language k :=
+  balance_substitution language 3 4 membership_counts k
+
+/-- The same proof with the two counters closed in the opposite order. -/
+theorem nested_balances (L : Set (Word Letter))
+    (spec : ∀ w, w∈L ↔ Sorted w.toList ∧ 0<w.toList.count 0 ∧ 0<w.toList.count 1 ∧
+      w.toList.count 2=1 ∧ w.toList.count 0=w.toList.count 4 ∧ w.toList.count 1=w.toList.count 3)
+    (k : ℕ) : SubAt contentTyping L k :=
+  balance_substitution L 4 3 spec k
 
 end P13.Examples.Crossing
