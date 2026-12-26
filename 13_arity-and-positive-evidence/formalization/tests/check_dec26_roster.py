@@ -9,7 +9,7 @@ import re
 import subprocess
 
 PAPER = PurePosixPath("13_arity-and-positive-evidence")
-PIN = "ef899627fa39f579b34bb6535c4ea23974a682d3"
+PIN = "074a65a20be39792331b0e48a62ecedca1c60852"
 KINDS = "theorem|lemma|proposition|corollary|definition|example"
 ENVIRONMENT = re.compile(r"\\begin\{(" + KINDS + r")\}(.*?)\\end\{\1\}", re.S)
 LABEL = re.compile(r"\\label\{([^{}]+)\}")
@@ -33,7 +33,7 @@ def roster(base, main):
             label = LABEL.search(token[2])
             if not label:
                 unnamed += 1
-            found.append((number, label[1] if label else f"{stem}:{token[1]}:{unnamed}", token[1]))
+            found.append((f"{section}.{number}", label[1] if label else f"{stem}:{token[1]}:{unnamed}", token[1]))
     return found
 
 
@@ -43,8 +43,10 @@ def main():
     if english != japanese:
         raise SystemExit("English and Japanese inventories differ")
     table = (HERE / "COVERAGE_DEC26.md").read_text(encoding="utf-8")
-    rows = re.findall(r"^\| \d+\.(\d+) \| `([^`]+)` \| (.*) \|$", table, re.M)
-    if [(int(n), label) for n, label, _ in rows] != [(n, label) for n, label, _ in english]:
+    if f"`{PIN}`" not in table.split("##", 1)[0]:
+        raise SystemExit("The crosswalk and test use different manuscript commits")
+    rows = re.findall(r"^\| (\d+\.\d+) \| `([^`]+)` \| (.*) \|$", table, re.M)
+    if [(n, label) for n, label, _ in rows] != [(n, label) for n, label, _ in english]:
         raise SystemExit("The crosswalk and the pinned TeX differ")
     declared = set()
     for path in [*HERE.glob("P11/**/*.lean"), *HERE.glob("P13/**/*.lean"), *HERE.glob("*Smoke.lean")]:
@@ -52,11 +54,18 @@ def main():
             r"^(?:@\[[^\]]*\] )?(?:noncomputable |protected )*(?:theorem|def|abbrev|structure|inductive) ([\w.'τ₀-₉]+)",
             path.read_text(encoding="utf-8"), re.M):
             declared.add(name.split(".")[-1])
-    for _, label, text in rows:
+    passages = table.split("## Checked outside the numbered entries", 1)[1].split("## Scope", 1)[0]
+    extras = re.findall(r"^\| ([^|]+?) \| (.*) \|$", passages, re.M)[2:]
+    if len(extras) != 5:
+        raise SystemExit("Expected five further passages in the crosswalk")
+    if not any("`semantic_lock_exists`" in text for _, text in extras):
+        raise SystemExit("Missing semantic lock after Definition 2.5")
+    for label, text in [(label, text) for _, label, text in rows] + extras:
         for name in re.findall(r"`([\w']+)`", text):
             if name not in declared and name != "g":
                 raise SystemExit(f"{label}: no Lean declaration named {name}")
-    print(f"{len(rows)} entries match in both languages, and every named Lean declaration exists.")
+    print(f"{len(rows)} numbered entries match in both languages. "
+          f"Lean names found for these entries and {len(extras)} further passages.")
 
 
 if __name__ == "__main__":
