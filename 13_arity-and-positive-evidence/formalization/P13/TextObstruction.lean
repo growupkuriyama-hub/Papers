@@ -4,50 +4,39 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Data.List.OfFn
 import Mathlib.Data.Finset.Max
 
-/-! The counterexample following Theorem 2.6. A constructive description
-of the infinite family, the one-hole promise on all subsets, and the
-diagonal text obstruction. -/
-namespace P13.Examples.ThreeBlocks
-open P11 P11.FixedTyping
+/-! Section 2.4. Existence of a semantic lock after Definition 2.5,
+and its application to the family following Theorem 2.6. -/
+namespace P13
+open P11
 
-/-- Gold's obstruction with the same prefix and text conventions as in the paper. -/
-theorem finite_obstruction {T H : Type} [Encodable T] {L : Set T} (hL : L.Infinite)
-    (f : List T → H) (lang : H → Set T)
-    (finite : ∀ F : Set T, F ⊆ L → F.Finite → F.Nonempty → TxtExOn f lang F) :
-    ¬ TxtExOn f lang L := by
+/-- For any learner identifying a nonempty language over encodable data,
+some finite sequence of positive data fixes the language of every extension.
+The hypothesis itself may change. No effectiveness or cost bound is assumed. -/
+theorem semantic_lock_exists {T H : Type} [Encodable T] {L : Set T}
+    (hL : L.Nonempty) {f : List T → H} {lang : H → Set T}
+    (learns : TxtExOn f lang L) : ∃ u, SemanticLock f lang L u := by
   classical
-  obtain ⟨t,ht⟩ := text_exists hL.nonempty
+  by_contra noLock
+  obtain ⟨t,ht⟩ := text_exists hL
+  -- Each stage appends the next text item and then a misleading extension.
+  -- The stage ends at the paper's φₖψₖ, even if ψₖ is empty.
   let Prefix := {s : List T // ∀ x∈s, x∈L}
   have more (n : ℕ) (s : Prefix) : ∃ r : Prefix,
       (∃ v, r.val=s.val++t n::v) ∧ lang (f r.val)≠L := by
     let u := s.val++[t n]
-    let F := {x | x∈u}
-    have hu : F ⊆ L := by
+    have hu : ∀ x∈u, x∈L := by
       intro x hx
       rcases List.mem_append.mp hx with h|h
       · exact s.property x h
       · exact (ht x).mpr ⟨n,(List.mem_singleton.mp h).symm⟩
-    have hf : F.Finite := by
-      have he : F=(u.toFinset : Set T) := by ext x; simp [F]
-      rw [he]
-      exact Finset.finite_toSet _
-    have hp : F.Nonempty := ⟨t n,List.mem_append_right _ (by simp)⟩
-    obtain ⟨v,hv⟩ := text_exists hp
-    have hpre : IsText F (prepend u v) := prepend_isText (fun x h => h) hv
-    obtain ⟨g,hg,N,hN⟩ := finite F hu hf hp _ hpre
-    have hg' := hN (u.length+N) (by omega)
-    rw [prefix_prepend] at hg'
-    have mem : ∀ x∈u++textPrefix v N, x∈L := by
-      intro x hx
-      apply hu
-      rcases List.mem_append.mp hx with h|h
-      · exact h
-      · obtain ⟨i,rfl⟩ := List.mem_ofFn.mp h
-        exact (hv _).mpr ⟨i.val,rfl⟩
-    refine ⟨⟨_,mem⟩,⟨textPrefix v N,by simp [u]⟩,?_⟩
-    change lang (f (u++textPrefix v N))≠L
-    rw [hg',hg]
-    exact fun h => hL (h ▸ hf)
+    by_contra stuck
+    have good (v : List T) (hv : ∀ x∈v, x∈L) : lang (f (u++v)) = L := by
+      by_contra bad
+      have mem : ∀ x∈u++v, x∈L := by
+        intro x hx
+        exact (List.mem_append.mp hx).elim (hu x) (hv x)
+      exact stuck ⟨⟨u++v,mem⟩,⟨v,by simp [u]⟩,bad⟩
+    exact noLock ⟨u,hu,by simpa using good [] (by simp),good⟩
   let next := fun n s => Classical.choose (more n s)
   have step := fun n s => Classical.choose_spec (more n s)
   let p : ℕ → Prefix := Nat.rec (motive:=fun _ => Prefix) ⟨[],by simp⟩ next
@@ -94,10 +83,43 @@ theorem finite_obstruction {T H : Type} [Encodable T] {L : Set T} (hL : L.Infini
       exact ⟨i.val,hi⟩
     · rintro ⟨n,rfl⟩
       exact (p (n+1)).property _ (List.getElem_mem _)
-  intro learns
   obtain ⟨g,hg,N,hN⟩ := learns z hz
   have he := hN (p (N+1)).val.length ((Nat.le_succ N).trans (size _))
   have he' := (congrArg f (prefix_eq (N+1))).symm.trans he
   exact (step N (p N)).2 ((congrArg lang he').trans hg)
+
+end P13
+
+namespace P13.Examples.ThreeBlocks
+open P11
+
+/-- Gold's obstruction with the same prefix and text conventions as in the paper. -/
+theorem finite_obstruction {T H : Type} [Encodable T] {L : Set T} (hL : L.Infinite)
+    (f : List T → H) (lang : H → Set T)
+    (finite : ∀ F : Set T, F ⊆ L → F.Finite → F.Nonempty → TxtExOn f lang F) :
+    ¬ TxtExOn f lang L := by
+  classical
+  intro learns
+  obtain ⟨s,hs⟩ := P13.semantic_lock_exists hL.nonempty learns
+  -- Add one datum so the finite sublanguage is nonempty even for an empty lock.
+  obtain ⟨a,ha⟩ := hL.nonempty
+  let F := {x | x∈s++[a]}
+  have hu : F ⊆ L := by
+    intro x hx
+    rcases List.mem_append.mp hx with h|h
+    · exact hs.1 x h
+    · rw [List.mem_singleton.mp h]
+      exact ha
+  have hf : F.Finite := by
+    have he : F=((s++[a]).toFinset : Set T) := by ext x; simp [F, or_comm]
+    rw [he]
+    exact Finset.finite_toSet _
+  have hp : F.Nonempty := ⟨a,List.mem_append_right _ (by simp)⟩
+  have hdiff : (L \ F).Nonempty := by
+    refine Classical.byContradiction fun h => hL (hf.subset ?_)
+    intro x hx
+    exact Classical.byContradiction fun hx' => h ⟨x,hx,hx'⟩
+  obtain ⟨x,hx,_,hout⟩ := semantic_lock_exclusion hu hdiff hp hs (finite F hu hf hp)
+  exact hout (List.mem_append_left _ hx)
 
 end P13.Examples.ThreeBlocks

@@ -1,9 +1,25 @@
 # Paper 13: 26 December verification crosswalk
 
-Source edition, English and Japanese: **`ef899627fa39f579b34bb6535c4ea23974a682d3`**.
+Source edition, English and Japanese: **`074a65a20be39792331b0e48a62ecedca1c60852`**.
 Inventory: 40 numbered entries, namely 31 mathematical statements, seven
-definitions and two examples. This is an edition pin, not a statement
-about later changes.
+definitions and two examples. See [checkpoint 325](checkpoints/325-semantic-lock.md)
+for the proof commit and the checks on this edition.
+
+## Changes since checkpoint 324
+
+Relative to [the earlier crosswalk](https://github.com/growupkuriyama-hub/Papers/blob/7e9d1a14d9cfbb8b97ce48b0b7655802af32380c/13_arity-and-positive-evidence/formalization/COVERAGE_DEC26.md)
+for `ef899627`, Definition 2.5 makes identification more explicit and
+the operator notation changes in Lemma 3.3, Proposition 3.10 and Lemma 3.11.
+The Japanese Definition 2.2 also changes the term for a sentence tree.
+The statements of Theorems 2.6 and 2.8 are unchanged.
+
+The paragraph after Definition 2.5 now has a general proof in
+[TextObstruction.lean](P13/TextObstruction.lean). It applies to arbitrary
+learners and hypothesis types. The quantitative bound for the particular
+learner in Theorem 2.6(c) is a separate result. Section 3 describes the
+first repetition exception implemented by `P11.TextLearner.Machine.step`.
+
+## Earlier changes on 26 December
 
 Since the edition `7dc4ad0` of the [25 December crosswalk](COVERAGE_DEC25.md)
 
@@ -20,21 +36,19 @@ Since the edition `7dc4ad0` of the [25 December crosswalk](COVERAGE_DEC25.md)
   [4](../research/referee-check-2026-12-26.ja.md)).
 
 Astra 6.3 wrote most of the new Lean files against `cd9debb` and `276e71c`.
-The later changes up to the pinned edition rewrite the introduction and
+The later changes up to `ef899627` rewrite the introduction and
 name the condition of Definition 2.4 the commutation condition. They do
 not change the mathematical content of any numbered entry.
 
 The other entries state the same as before. The Lean files keep the older
-names. Entries marked **new** were proved for this edition. All Lean files
-were built and checked together
-([checkpoint 324](checkpoints/324-dec26-complete-verification.md)).
+names. Entries marked **new** were proved for this edition. [Checkpoint 324](checkpoints/324-dec26-complete-verification.md) records the previous build and audit.
 
 | No. | Entry | Lean witness and scope |
 | --- | --- | --- |
 | 2.1 | `def:sub` | `SubAt`, `SubUpTo`, `typedEquiv`, `TupleContext`: positive components, separated holes, possibly empty outer pieces. |
 | 2.2 | `def:mcfg` | `Rule`, `Ordered`, `NonAdjacent`, `CountedMCFG`, `Admitted`: ordered, non-adjacent, linear and nondeleting templates with nonempty components, and trim presentations. |
 | 2.3 | `def:measures` | `CountedMCFG` (its `g`), `ShortPlan`, `ruleWeight`, `ThicknessLE`: size, least yields, least length at a rule, rule thickness. |
-| 2.4 | `def:transient` | `MinimalIdeal`, `FibreCondition`. **new** `tc_iff_primitive` for the reformulation by one primitive word that follows the definition, with a shortest word of length at most the size of the semigroup; `tc_table_test` for a polynomial number of steps from the table and the letter images. The checked test compares products in the table and does not build the printed product automaton. |
+| 2.4 | `def:transient` | `MinimalIdeal`, `FibreCondition`. **new** `tc_iff_primitive` for the reformulation by one primitive word that follows the definition, with a shortest word of length at most the size of the semigroup; `tc_table_test` for a polynomial number of steps from the table and the letter images. The checked test uses products in the table. It does not certify each step of the printed minimal-ideal computation and product-automaton construction. |
 | 2.5 | `def:evidence` | `Characteristic`, `IsText`, `TxtExOn`, `SemanticLock`, `cost`, `seqCost`, `ForceBound`. |
 | 2.6 | `th:main` | **new** `theorem_2_6`, with the printed condition `FibreCondition`. **new** `fixed_operator_iff` and `fixed_learner_iff` give (b) and (c) for one explicit executable operator and its learner, fixed before the target and the grammar. |
 | 2.7 | `def:patterns` | `Atom`, `Realizes`, `singleTypes`. |
@@ -74,12 +88,11 @@ were built and checked together
 
 ## Checked outside the numbered entries
 
-These passages of the text were not covered by the earlier crosswalks.
-
 | Passage | Lean witness |
 | --- | --- |
 | Sections 1.1, 1.2, 2.3 and 3.2, the languages W_n under two typings | `one_hole`, `two_typings`, `delete_U`, `forced_star`, `sample_card`, `sample_cost`, `sample_length`, `star_absent`, `characteristic_B`, `characteristic_tuple_B`, `delete_B_fails`, `two_holes_fail` |
-| Section 2.4, the bound f on the fan-out cannot be dropped | `grammar_exact`, `all_subsets`, `finite_obstruction`; `not_learnable` combines the last two |
+| Section 2.4, after Definition 2.5 | `semantic_lock_exists` gives a semantic locking sequence for any nonempty language of encodable data identified by the learner. The extension may be empty. |
+| Section 2.4, the bound f on the fan-out cannot be dropped | `grammar_exact`, `all_subsets` and `finite_obstruction`. The latter follows from `semantic_lock_exists` and `semantic_lock_exclusion`. The application is `not_learnable`. |
 | Section 3.5, dependence on the order | `full_characteristic`, `early_has_two`, `early_misses_zero`, `learner_order` |
 | End of Section 6, the length of a completion | `path_pattern_length`, with the printed bound |
 
@@ -96,7 +109,7 @@ These passages of the text were not covered by the earlier crosswalks.
 - Theorem 2.8 is proved in `short_completions` with a polynomial obtained
   by the earlier route, not through `path_pattern_length`.
 - The comparison of the Lean statements with the printed ones was made by
-  AI systems (Astra 6.3 and Claude). It has not been reviewed independently.
+  AI systems (Astra 6.3, Claude and ChatGPT). It has not been reviewed independently.
 - Constants in Lean are explicit and sometimes larger than those in the
   text, for instance 152 in Lemma 3.8. The orders are the printed ones.
 - Time means steps of the checked programs on lists, not running time

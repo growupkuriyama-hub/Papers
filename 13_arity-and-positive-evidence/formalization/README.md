@@ -1,11 +1,13 @@
 # Paper 13 Lean formalization
 
 The current target is the English and Japanese edition of 26 December 2026
-at `ef899627`. [COVERAGE_DEC26.md](COVERAGE_DEC26.md) lists the Lean witness
+at `074a65a2`. [COVERAGE_DEC26.md](COVERAGE_DEC26.md) lists the Lean witness
 for each of its 40 numbered entries, further passages that are checked, and
 what is not covered.
-[Checkpoint 324](checkpoints/324-dec26-complete-verification.md) records the
-build, the regression files and the axiom audit. The workflow
+[Checkpoint 325](checkpoints/325-semantic-lock.md) adds the general proof
+of semantic lock existence after Definition 2.5 and records the full build,
+317 regression files and 2672 axiom queries. The preceding verification is
+[checkpoint 324](checkpoints/324-dec26-complete-verification.md). The workflow
 `.github/workflows/verify-13-lean.yml` repeats these checks on branches
 named `13/lean-...` and by hand.
 

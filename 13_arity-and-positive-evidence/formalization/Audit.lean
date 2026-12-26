@@ -2877,3 +2877,6 @@ import P13
 #print axioms P13.Examples.ThreeBlocks.finite_obstruction
 #print axioms P13.Examples.ThreeBlocks.all_subsets
 #print axioms P13.Examples.ThreeBlocks.not_learnable
+
+-- Section 2.4, after Definition 2.5.
+#print axioms P13.semantic_lock_exists
