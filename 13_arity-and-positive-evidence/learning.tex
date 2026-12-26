@@ -88,9 +88,9 @@ Let \(f\le\holes\) and \(L'\in\Promise{\holes}{s}\).
 \item Let \(\rho\) be a good template with output and children of fan-out
 at most \(f\). If \(\uu y_i\disteq{L'}{s}\uu y_i'\) for \(1\le i\le k\), then
 \(\rho[\uu y_1,\ldots,\uu y_k]\disteq{L'}{s}\rho[\uu y_1',\ldots,\uu y_k']\).
-\item If \(K\subseteq L'\) is finite and \(\widehat G_K\) is
-\(\MRec^{\le c}_{f,s}(K)\), \(\MRec_{f,s}(K)\) or \(\Rec{s}(K)\), then
-\(K\subseteq L(\widehat G_K)\subseteq L'\).
+\item If \(\Op\) is one of the operators \(\MRec^{\le c}_{f,s}\),
+\(\MRec_{f,s}\) and \(\Rec{s}\), then
+\(K\subseteq L(\Op(K))\subseteq L'\) for every finite \(K\subseteq L'\).
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -176,7 +176,7 @@ belong to \(L\).
 
 It suffices to consider the two tuple operators, since the case of
 \(\Rec{s}\) follows by Lemma~\ref{lem:splits}. Let a finite \(K\subseteq L\) contain the sample. By
-Lemma~\ref{lem:sound}(b) it remains to show \(L\subseteq L(\widehat G_K)\).
+Lemma~\ref{lem:sound}(b) it remains to show \(L\subseteq L(\Op(K))\).
 For an annotated rule, \(\uu x_X\) and \(\uu z\) have equal type and share the
 observed context \(E_A\). If they differ, (U) gives
 \(\NT{\uu x_X}\to\NT{\uu z}\), and in all cases (D) gives
@@ -233,12 +233,12 @@ examples for the names and for the leaf and unary rules in
 \eqref{eq:samples} are all equal to \(u_n\). Adding those for the binary
 rules, we obtain the characteristic sample
 \[
- \mathcal F_n=\{u_n\}\cup
+ \Smp_n=\{u_n\}\cup
  \{\lceil^{n-i}\lfloor u_{i-1}u_{i-1}\rfloor\rceil^{n-i}:1\le i\le n\}
 \]
 for both \(\MRec^{\le2}_{1,s_{\mathrm B}}\) and \(\Rec{s_{\mathrm B}}\). Its words have lengths \(2n+1\) and
 \(2n+2i\), so its cost is \(3n^2+4n+2\). For \(n=2\), for instance,
-\(\mathcal F_2\) consists of \(\lceil\lceil\mathrm a\rceil\rceil\),
+\(\Smp_2\) consists of \(\lceil\lceil\mathrm a\rceil\rceil\),
 \(\lceil\lfloor\mathrm{aa}\rfloor\rceil\) and
 \(\lfloor\lceil\mathrm a\rceil\lceil\mathrm a\rceil\rfloor\).
 
@@ -336,8 +336,8 @@ enumerating preimages.
 
 \begin{proposition}[Reduced characteristic samples]\label{prop:reduced}
 Assume \(\holes\ge2\), and put \(\overline K=K\cup\nf_s^{-1}(K)\) for finite
-\(K\). The operator \(K\mapsto\widehat G_K=\MRec_{f,s}(\overline K)\) is computable
-and satisfies \(K\subseteq L({\widehat G}_K)\subseteq L'\) for every finite
+\(K\). The operator given by \(\Op(K)=\MRec_{f,s}(\overline K)\) is computable
+and satisfies \(K\subseteq L(\Op(K))\subseteq L'\) for every finite
 \(K\subseteq L'\in\Promise{\holes}{s}\). Every target with a presentation
 \(G\), of any rank, has a characteristic sample for it in
 \((L\cap \Bnd{s})\cup\{\eps\}\) of cost polynomial in \(|G|,\taurule\).
@@ -349,18 +349,18 @@ preserves membership in every language of
 computable, and \(K\subseteq L'\) implies \(\overline K\subseteq L'\). Now apply
 Lemma~\ref{lem:sound}(b) to \(\overline K\).
 
-Let \(\mathcal F_0\) be the sample of Proposition~\ref{prop:witness} for
+Let \(\Smp_0\) be the sample of Proposition~\ref{prop:witness} for
 \(\MRec_{f,s}\) with the names of Corollary~\ref{cor:internal}, and put
-\(\mathcal F=\nf_s(\mathcal F_0)\). If \(\mathcal F\subseteq K\subseteq L\),
-then \(\mathcal F_0\subseteq \overline K\subseteq L\), so
-\(L(\MRec_{f,s}(\overline K))=L\). Thus \(\mathcal F\) is characteristic for the new
+\(\Smp=\nf_s(\Smp_0)\). If \(\Smp\subseteq K\subseteq L\),
+then \(\Smp_0\subseteq \overline K\subseteq L\), so
+\(L(\MRec_{f,s}(\overline K))=L\). Thus \(\Smp\) is characteristic for the new
 operator. Its words have length at most
 \(n=2\taurule+\max(1,r_G)\,p_{s,f,\holes}(|G|,\taurule)\), which is
 polynomial since \(r_G\le|G|\). It lies in
 \((L\cap \Bnd{s}\cap\Sigma^{\le n})\cup\{\eps\}\), so
 \[
- |\mathcal F|\le\operatorname{cnt}_s(n)+1,\qquad
- \|\mathcal F\|\le(n+1)\bigl(\operatorname{cnt}_s(n)+1\bigr).\qedhere
+ |\Smp|\le\operatorname{cnt}_s(n)+1,\qquad
+ \|\Smp\|\le(n+1)\bigl(\operatorname{cnt}_s(n)+1\bigr).\qedhere
 \]
 \end{proof}
 Computing \(\overline K\) and the hypothesis may take exponential time.
@@ -394,39 +394,38 @@ sample, whereas repeating \(x_4\) immediately after its first occurrence
 leaves \(x_0\) missing at the end of the five terms.
 
 \begin{lemma}[From operators to learners]\label{lem:texts}
-Let an operator map each finite \(K\) to a grammar \({\widehat G}_K\), computably
-in \(K\), such that \(K\subseteq L({\widehat G}_K)\subseteq L'\) whenever
-\(K\subseteq L'\in\Promise{\holes}{s}\). Let \(\mathcal F\) be a characteristic
+Let \(\Op\) be a computable operator such that \(K\subseteq L(\Op(K))\subseteq L'\) whenever
+\(K\subseteq L'\in\Promise{\holes}{s}\). Let \(\Smp\) be a characteristic
 sample for a target \(L\in\Promise{\holes}{s}\).
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item \(\mathcal F\) forces inclusion: \(L\subseteq L'\) for every
-\(L'\in\Promise{\holes}{s}\) containing \(\mathcal F\).
+\item \(\Smp\) forces inclusion: \(L\subseteq L'\) for every
+\(L'\in\Promise{\holes}{s}\) containing \(\Smp\).
 \item Consider the learner that starts with a grammar \(H_0\) for the empty
-language, stores the distinct data, and recomputes \({\widehat G}_K\) on all stored
+language, stores the distinct data, and recomputes \(\Op(K)\) on all stored
 data \(K\) after each datum outside its current hypothesis and after the
 first repetition in the text. If \(L\ne\varnothing\), it identifies \(L\) on
-every text, and \(\mathcal F\) listed once and followed by a repetition of
+every text, and \(\Smp\) listed once and followed by a repetition of
 its cheapest member is a semantic locking sequence of cost
-\(\|\mathcal F\|+\min_{w\in\mathcal F}(1+|w|)\).
+\(\|\Smp\|+\min_{w\in\Smp}(1+|w|)\).
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 We have
 \[
- K\subseteq L({\widehat G}_K)\subseteq L'\quad
+ K\subseteq L(\Op(K))\subseteq L'\quad
  (K\subseteq L'\in\Promise{\holes}{s}),\qquad
- L({\widehat G}_K)=L\quad(\mathcal F\subseteq K\subseteq L).
+ L(\Op(K))=L\quad(\Smp\subseteq K\subseteq L).
 \]
-(i) Take \(K=\mathcal F\). This needs no grammar for \(L'\).
+(i) Take \(K=\Smp\). This needs no grammar for \(L'\).
 (ii) The empty language lies in \(\Promise{\holes}{s}\), so
-\(L({\widehat G}_\varnothing)=\varnothing\), and \(\mathcal F\ne\varnothing\) when \(L\ne\varnothing\).
+\(L(\Op(\varnothing))=\varnothing\), and \(\Smp\ne\varnothing\) when \(L\ne\varnothing\).
 The hypothesis always covers the prefix read so far and stays inside
-\(L\). Once \(\mathcal F\) has appeared, the next recomputation uses some
-\(\mathcal F\subseteq K\subseteq L\) and is exact. After that no datum is
+\(L\). Once \(\Smp\) has appeared, the next recomputation uses some
+\(\Smp\subseteq K\subseteq L\) and is exact. After that no datum is
 rejected, and only a pending first repetition can cause one more
 recomputation, which is exact again. If no recomputation follows, the
 unchanged grammar covers the entire text. So the grammar itself
-stabilizes on a correct one. Listing \(\mathcal F\) once and then repeating
+stabilizes on a correct one. Listing \(\Smp\) once and then repeating
 its cheapest member forces an exact recomputation and exhausts the
 repetition trigger. No later datum of \(L\) changes the grammar.
 \end{proof}
