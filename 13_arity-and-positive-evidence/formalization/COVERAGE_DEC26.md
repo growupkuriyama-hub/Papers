@@ -48,6 +48,12 @@ grammars, so they do not cover the new form of Theorems 2.7 and 2.9,
 Lemma 2.4(a), Proposition 3.5, Corollary 3.6 and Section 5.2. The languages of the reconstructed grammars are unchanged. These
 forms have not been compared with the Lean definitions.
 
+Section 3 now takes the conservative learner of TCS #1 as its learner. The
+learner with an update at the first repetition, which
+`P11.TextLearner.Machine.step` implements, is now the variant of
+Lemma 3.11(b). The witnesses listed for 3.11 concern that variant. Lemma 3.11(a),
+for the conservative learner, has not been matched to a Lean statement.
+
 This section only translates numbers. Lean was not rerun, and the
 statements reworded on 27 December have not been compared again with the
 Lean declarations.

@@ -2,19 +2,15 @@
 % !TeX program = pdflatex
 \section{Reconstruction from positive examples}\label{sec:learn}
 
-Fix the typing \(s\) and the fan-out bound \(f\), and let \(\holes\ge f\). The
-learner wraps one of the operators \(\Op\) of Table~\ref{tab:operators} in a
-\emph{conservative wrapper}. It starts with \(K=\varnothing\) and a grammar
-\(H\) for the empty language. On each word \(w\) it does the following and
-outputs \(H\).
-\begin{itemize}
-\item If \(w\notin K\), put \(K:=K\cup\{w\}\). If moreover \(w\notin\Lang(H)\),
-put \(H:=\Op(K)\).
-\item If \(w\in K\) and this is the first repetition in the text, put
-\(H:=\Op(K)\) (Section~\ref{sec:texts}).
-\end{itemize}
-The language \(\Lang(H)\) need not lie in \(\Promise{\holes}{s}\). Only the
-fixed-rank operator needs a rank cap in advance.
+Fix the typing \(s\) and the fan-out bound \(f\), and let \(\holes\ge f\). As
+in~\cite[Section~4.2]{KuriyamaTCS1}, an operator \(\Op\) gives a
+\emph{conservative} learner \(\Lrn_{\Op}\). It starts with \(K=\varnothing\) and a
+grammar \(H\) for the empty language. On each word \(w\) it puts
+\(K:=K\cup\{w\}\), then \(H:=\Op(K)\) if \(w\notin\Lang(H)\), and outputs \(H\).
+We use the operators of Table~\ref{tab:operators}. For CFGs the operator is
+\(\Rec{s}\) and the learner \(\Lrn_{\Rec{s}}\) is exactly that
+of~\cite{KuriyamaTCS1}. The language \(\Lang(H)\) need not lie in
+\(\Promise{\holes}{s}\). Only the fixed-rank operator needs a rank cap in advance.
 
 Following \cite[\S4.2]{Y11}, we exhibit each rule in a short context of its
 head. Each child needs a name for each type of its yields.
@@ -166,7 +162,9 @@ trace. In other words, an empty component receives the type
 with \(\uu t\in\M^{d_A}\) that is the type of some yield of \(A\).
 
 If \(L\ne\{\eps\}\), the sorts are the nonterminals of a good MCFG for
-\(L\setminus\{\eps\}\). If \(L=\{\eps\}\), there are no sorts.
+\(L\setminus\{\eps\}\). If \(L=\{\eps\}\), there are no sorts. At fan-out one the
+sorts are the typed nonterminals \(A_t\) of~\cite[Section~5.1]{KuriyamaTCS1} with
+\(t\in\M\). Those of type \(\mathbf 1_\sharp\) derive only \(\eps\) and need no name.
 A rule of \(G\), the empty components of its children and the joined places of
 its head determine the joined places of the children. Deleting and joining
 components accordingly turns the rule into an \emph{annotated rule}
@@ -448,10 +446,10 @@ Computing \(\overline K\) and the hypothesis may take exponential time.
 
 An operator can output different grammars for successive supersets of
 a characteristic sample, even when all those grammars generate the
-same language. The conservative learner of~\cite{Y11}
+same language. The conservative learner \(\Lrn_{\Op}\)
 recomputes only on a datum it fails to generate. This guarantees
-stabilization, but can leave the last datum of a characteristic
-sample unused.
+stabilization (Lemma~\ref{lem:texts}(a)), but can leave the last datum of a
+characteristic sample unused.
 
 \paragraph{Why the order matters.}
 Let \(L=\{\mathrm a^i\mathrm e\mathrm b^i:i\ge0\}\) and
@@ -466,43 +464,45 @@ skips the update on \(x_2\). It still cannot generate \(x_0\). This
 one-letter word requires a chain of links from a start name of its type,
 and the only such name, \(\NT{x_4}\), has no link to another name.
 
-An extra update at the first repetition gives a short locking sequence
-if we place that repetition just after the sample. Order still matters:
-appending \(x_4\) to the prefix above triggers an update on the full
-sample, whereas repeating \(x_4\) immediately after its first occurrence
+\paragraph{A variant for Theorem~\ref{th:main}(b).}
+Let \(\Lrn_{\Op}^{+}\) work as \(\Lrn_{\Op}\), except that at the first word of the
+text that has occurred before it also puts \(H:=\Op(K)\). We use it only to exhibit
+short locking sequences, by placing this repetition just after the sample.
+Order still matters: appending \(x_4\) to the prefix above triggers an update on
+the full sample, whereas repeating \(x_4\) immediately after its first occurrence
 leaves \(x_0\) missing at the end of the five terms.
 
 \begin{lemma}[From operators to learners]\label{lem:texts}
 Let \(\Op\) be a computable operator such that \(K\subseteq \Lang(\Op(K))\subseteq L'\) whenever
 \(K\subseteq L'\in\Promise{\holes}{s}\). Let \(\Smp\) be a characteristic
 sample for a target \(L\in\Promise{\holes}{s}\).
-If \(L\ne\varnothing\), the learner described at the beginning of
-Section~\ref{sec:learn}, with this \(\Op\), identifies \(L\), and \(\Smp\) listed once and followed by a repetition of
-its cheapest member is a semantic locking sequence of cost
-\(\|\Smp\|+\min_{w\in\Smp}(1+|w|)\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The learner \(\Lrn_{\Op}\) identifies \(L\). Once \(\Smp\) has appeared in the
+text, its grammar changes at most once more.
+\item The learner \(\Lrn_{\Op}^{+}\) identifies \(L\), and \(\Smp\) listed once and
+followed by a repetition of its cheapest member is a semantic locking sequence for
+it, of cost \(\|\Smp\|+\min_{w\in\Smp}(1+|w|)\).
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-We have
-\[
- K\subseteq \Lang(\Op(K))\subseteq L'\quad
- (K\subseteq L'\in\Promise{\holes}{s}),\qquad
- \Lang(\Op(K))=L\quad(\Smp\subseteq K\subseteq L).
-\]
 The empty language lies in \(\Promise{\holes}{s}\), so
-\(\Lang(\Op(\varnothing))=\varnothing\), and \(\Smp\ne\varnothing\) when \(L\ne\varnothing\).
-The hypothesis always covers the prefix read so far and stays inside
-\(L\). Once \(\Smp\) has appeared, the next recomputation uses some
-\(\Smp\subseteq K\subseteq L\) and is exact. After that no datum is
-rejected, and only a pending first repetition can cause one more
-recomputation, which is exact again. If no recomputation follows, the
-unchanged grammar covers the entire text. So the grammar itself
-stabilizes on a correct one. Listing \(\Smp\) once and then repeating
-its cheapest member forces an exact recomputation and exhausts the
-repetition trigger. No later datum of \(L\) changes the grammar.
+\(\Lang(\Op(\varnothing))=\varnothing\ne L\) and \(\Smp\ne\varnothing\).
+For both learners \(K\subseteq\Lang(H)\subseteq L\) holds after every word: a
+recomputation gives it by hypothesis, and a word that causes none lies in
+\(\Lang(H)\) already. A recomputation after \(\Smp\) has appeared uses some
+\(\Smp\subseteq K\subseteq L\), so it gives \(\Lang(H)=L\).
+
+(a) After such a recomputation no word of \(L\) is rejected and \(H\) is fixed. If
+there is none, \(H\) is fixed as well, and it generates every word of the text, so
+\(\Lang(H)=L\).
+
+(b) The first repetition causes at most one further recomputation, so
+\(\Lrn_{\Op}^{+}\) identifies \(L\) as in (a). In the given sequence the repeated
+word is the first repetition, and it causes a recomputation with \(K=\Smp\). After
+it \(\Lang(H)=L\), and no later word of \(L\) changes \(H\).
 \end{proof}
-Without the repetition trigger this is the conservative learner, which can
-skip the last word as above. The extra update only serves to exhibit a short
-locking sequence. Identification does not depend on it.
+We do not know whether \(\Lrn_{\Op}\) itself always has locking sequences of
+polynomial cost under the condition of Theorem~\ref{th:main}.
 
 For \(\MRec^{\le c}_{f,s}\) at a fixed cap and for \(\Rec{s}\), the grammar
 size, membership time and recomputation time are polynomial in the cost
@@ -516,21 +516,21 @@ the operator by fan-out. At \(f=1\) use \(\Rec{s}\)
 for every \(\holes\) (Proposition~\ref{prop:binary}). At \(f\ge2\) we have
 \(\holes\ge f\ge2\), so use \(\MRec_{f,s}\) on enlarged data
 (Proposition~\ref{prop:reduced}). Neither choice needs a rank cap.
-Lemma~\ref{lem:texts} turns these
-samples into the locking sequences of (b).
+For (b) take the learner \(\Lrn_{\Op}^{+}\).
+Lemma~\ref{lem:texts}(b) turns the samples into locking sequences.
 \end{proof}
 
 \begin{corollary}[Update time]\label{cor:quant-main}
 Assume \(\holes\ge2\) or \(\TC{s}\). For CFGs of any rank and
 for MCFGs of fixed rank, there is an operator admitting characteristic
-samples of \(O(|G|)\) words and polynomial cost, with a corresponding
-learner whose update time is polynomial in the cost of the prefix read.
-For CFGs, the same operator \(\Rec{s}\) and the same learner work for
-all such \(\holes\).
+samples of \(O(|G|)\) words and polynomial cost, and the update time of the
+conservative learner \(\Lrn_{\Op}\) is polynomial in the cost of the prefix read.
+For CFGs, the operator \(\Rec{s}\) and the learner \(\Lrn_{\Rec{s}}\)
+of~\cite{KuriyamaTCS1} work for all such \(\holes\). The same time bound holds for
+\(\Lrn_{\Op}^{+}\).
 \end{corollary}
 \begin{proof}
 Use Propositions~\ref{prop:binary} and~\ref{prop:ordinary} for the samples
-and Proposition~\ref{prop:time} for the time bounds. The update rule of
-Lemma~\ref{lem:texts} uses only the operator and membership in its
-hypotheses.
+and Proposition~\ref{prop:time} for the time bounds. An update of either learner
+uses only the operator and one membership test.
 \end{proof}
