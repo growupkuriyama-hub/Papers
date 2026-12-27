@@ -16,11 +16,11 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focu
 
 One-hole substitution admits every singleton language. Two cuts of a single example can instead give two interchangeable pairs of constituents. The resulting identities force a length-preserving reduction to a common bounded regular language in every target satisfying the two-hole condition.
 
-**Theorem 2.6** gives the boundary for characteristic samples, semantic locking, distribution representatives and finite subsets forcing inclusion. With one hole, the words in each transient idempotent fibre must commute. With two or more holes every fixed typing qualifies.
+**Theorem 2.7** gives the boundary for characteristic samples and semantic locking sequences. With one hole, the words in each transient idempotent fibre must commute. With two or more holes every fixed typing qualifies.
 
 **For CFGs the operator stays fixed.** Lemma 3.2 proves that binary splits and unrestricted template decomposition at fan-out one give the same language on every finite sample. Proposition 3.9 uses the same word operator for all hole bounds. The stronger promise changes the bound on representative lengths. It requires no extra comparisons in the learner.
 
-**Theorem 2.8** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
+**Theorem 2.9** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
 
 The former extension to regular tests unrelated to the substitution typing (exposed idempotents, the three-block theorem and the quadratic-time DFA decision) was removed on 24 December 2026 and is kept, with both language sources, in [research/regular-tests-2026-12-24/](research/regular-tests-2026-12-24/README.ja.md). Lean statements for it refer to that version.
 
@@ -49,7 +49,7 @@ The current Lemmas 6.5 to 6.7 are verified in Lean by the printed steps ([checkp
 
 ## How to check the proofs
 
-Section 2 states both main theorems. The learning argument in Section 3 uses short completions from Theorem 2.8. Section 4 isolates minimality and height, then Sections 5 and 6 give the two length arguments. Section 7.4 closes the proof of Theorem 2.8 and Section 7.5 proves necessity in Theorem 2.6.
+Section 2 states both main theorems. The learning argument in Section 3 uses short completions from Theorem 2.9. Section 4 isolates minimality and height, then Sections 5 and 6 give the two length arguments. Section 7.4 closes the proof of Theorem 2.9 and Section 7.5 proves necessity in Theorem 2.7.
 
 - **Learning.** Definition 3.1, Lemmas 3.2–3.3 and Propositions 3.4–3.5 give the common construction. Corollary 3.6 bounds names. Proposition 3.9 covers arbitrary CFGs using Lemma 3.8. Propositions 3.7 and 3.10 cover fixed and unrestricted ranks for tuples. Lemma 3.11 gives the common sequential update rule, Section 3.6 assembles the upper bound and Corollary 3.12 gives the update time.
 - **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
