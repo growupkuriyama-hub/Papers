@@ -2899,3 +2899,11 @@ import P13
 #print axioms P13.EditionDec28.evidence_lower
 #print axioms P13.EditionDec28.completion_upper
 #print axioms P13.EditionDec28.conservative_identifies
+#print axioms P13.General.height_bound
+#print axioms P13.General.dense
+#print axioms P13.General.records_determine
+#print axioms P13.General.subtree_bound
+#print axioms P13.General.completion_bound
+#print axioms P13.General.subD_of_subAt
+#print axioms P13.General.exists_nform
+#print axioms P13.General.short_completions

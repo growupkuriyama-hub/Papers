@@ -849,3 +849,9 @@ import P13.ThreeBlocks
 import P13.GeneralSurround
 import P13.GeneralThickness
 import P13.EditionDec28
+import P13.GeneralExchange
+import P13.GeneralHeight
+import P13.GeneralDense
+import P13.GeneralMarked
+import P13.GeneralCompletion
+import P13.GeneralTheorem29
