@@ -7,6 +7,7 @@ from pathlib import Path
 
 from paper13_dec23 import number, roster
 from public_snapshot import SOURCES, collect, annotate
+from cp323_mapping import checked_bind
 
 SOURCE = "paper-13-dec26"
 EDITION = "cfb03d2426cf9f04f55d4b7c23b87f13471c8a27"
@@ -28,7 +29,7 @@ def snapshot(repo, notes):
             if (p["english_line"], p["japanese_line"]) != (
                     r["locator"]["line"], r["parallel_locator"]["line"]):
                 raise ValueError("annotation source anchor mismatch")
-    return rows
+    return checked_bind(repo, rows)
 
 
 if __name__ == "__main__":
