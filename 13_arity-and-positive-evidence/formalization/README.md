@@ -1,9 +1,10 @@
 # Paper 13 Lean formalization
 
-The current target is the English and Japanese edition of 26 December 2026
+The latest verified target is the English and Japanese edition of 26 December 2026
 at `074a65a2`. [COVERAGE_DEC26.md](COVERAGE_DEC26.md) lists the Lean witness
 for each of its 40 numbered entries, further passages that are checked, and
-what is not covered.
+what is not covered. The manuscript was renumbered on 27 December. The same
+file lists the current numbers.
 [Checkpoint 325](checkpoints/325-semantic-lock.md) adds the general proof
 of semantic lock existence after Definition 2.5 and records the full build,
 317 regression files and 2672 axiom queries. The preceding verification is
