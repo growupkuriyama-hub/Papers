@@ -34,5 +34,31 @@ class Dec26Tests(unittest.TestCase):
         self.assertEqual(len(rows),40)
         self.assertEqual(len({r["locator"]["printed_label"] for r in rows}),40)
         self.assertEqual(sum(r["status"] == "source_checked_locator" for r in rows),4)
-        self.assertTrue(all(r["edition"]==EDITION and "lean" not in r
-                            and "/japanese/" in r["parallel_locator"]["path"] for r in rows))
+        self.assertTrue(all(r["edition"]==EDITION and "/japanese/" in r["parallel_locator"]["path"] for r in rows))
+        mapped = {r["locator"]["label"]:r["lean"] for r in rows if "lean" in r}
+        self.assertEqual(set(mapped), {"lem:short", "lem:fewsites", "lem:powerbound"})
+        self.assertEqual(mapped["lem:fewsites"]["witnesses"], ["four_edge_paths"])
+        self.assertIn("6B", mapped["lem:fewsites"]["scope"])
+
+    def test_cp323_binding_rejects_wrong_source_and_stale_witness(self):
+        from copy import deepcopy
+        from cp323_mapping import bind, AUDITED_SOURCE, PROOF_COMMIT, RUN, TARGETS
+        rows = [json.loads(line) for line in (ROOT/"records/papers-13-dec26.jsonl").read_text().splitlines()]
+        for r in rows:
+            r.pop("lean",None)
+        lines=[AUDITED_SOURCE]+[""]*62
+        for label,(number,line,names,_) in TARGETS.items():
+            lines[line-1]=f"| {number} | `{label}` | "+" ".join(f"`{n}`" for n in names)+" |"
+        coverage="\n".join(lines)
+        report=f"{AUDITED_SOURCE} {PROOF_COMMIT} {RUN}"
+        hashes={f"file{i}":str(i) for i in range(18)}
+        with self.assertRaisesRegex(ValueError,"differs"):
+            bind(deepcopy(rows),coverage,report,hashes,dict(hashes,file0="wrong"))
+        with self.assertRaisesRegex(ValueError,"incorrect audit"):
+            bind(deepcopy(rows),coverage,report.replace(PROOF_COMMIT,"wrong"),hashes,hashes)
+        with self.assertRaisesRegex(ValueError,"stale audit witness"):
+            bind(deepcopy(rows),coverage.replace("four_edge_paths","old_few_places"),report,hashes,hashes)
+        wrong=deepcopy(rows); wrong[0]["edition"]="wrong"
+        with self.assertRaisesRegex(ValueError,"wrong edition"):
+            bind(wrong,coverage,report,hashes,hashes)
+        self.assertEqual(sum("lean" in r for r in bind(rows,coverage,report,hashes,hashes)),3)

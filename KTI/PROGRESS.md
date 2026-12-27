@@ -489,3 +489,22 @@
   Reopened and replayed exact sources; counts unchanged. Noncumulative,
   unreviewed candidates; no private identifiers, text or PDFs published.
 - All 38 regression tests pass; records, edges and report regenerate.
+
+### Claim-specific historical audit linkage (CP323)
+
+- Linked only Lemmas 6.5–6.7 of the December 26 KTI track
+  (`cfb03d2`) to CP323. The active English/Japanese TeX tree has
+  exactly 18 identical blob hashes at the audited source `7dc4ad0`.
+  The source pin, crosswalk commit `321b9afe`, proof commit `02a7000`
+  and successful CI run 51785438417 are separately recorded.
+- The mapping for 6.6 is `four_edge_paths`, not the older result
+  reached by the reused label. The wider formal fringe bound (6B
+  rather than 2B) and the slot-minimality premises are explicit.
+  No claim about the displayed slot-sum; no Lean rerun or independent
+  audit of the existing AI-produced correspondence.
+- Added negative controls for wrong source, mismatched proof record,
+  and stale witness. Mapping changes only three historical records;
+  the new 41-entry track remains untagged. The count of edition-specific
+  records linked to Lean is now 76, not 76 unique audited theorems.
+  Updated the frozen Dec26 diagnostic's input hash; its ranks are unchanged.
+  All 39 regression tests pass.

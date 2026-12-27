@@ -56,7 +56,7 @@ reconciled by the later bounded connector checks in PROGRESS.md. Those
 checks report per-batch observations rather than a cumulative ledger.
 
 As of 2026-12-27, committed public artifacts contain 592 locators across
-15 pinned source tracks, with 407 explicit TeX edges and 73 records with
+15 pinned source tracks, with 407 explicit TeX edges and 76 records with
 Lean mappings (edition-specific records, not distinct audited theorems).
 
 Candidate locators are automatic extraction results (numbered definitions,
