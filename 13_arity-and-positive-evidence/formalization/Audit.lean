@@ -2880,3 +2880,22 @@ import P13
 
 -- Section 2.4, after Definition 2.5.
 #print axioms P13.semantic_lock_exists
+
+-- Edition of 28 December 2026.
+#print axioms P13.General.Ctx.accepts
+#print axioms P13.General.mu_le_ruleMu
+#print axioms P13.General.ruleMu_le
+#print axioms P13.General.mu_le_thick
+#print axioms P13.General.thick_le_size
+#print axioms P13.General.empty_word_measures
+#print axioms P13.General.short_surrounding
+#print axioms P13.Conservative.identifies
+#print axioms P13.Conservative.at_most_one_change
+#print axioms P13.SecondHole.no_typing
+#print axioms P13.SecondHole.twin_one_hole
+#print axioms P13.SecondHole.twin_no_typing
+#print axioms P13.SecondHole.mix_every_typing
+#print axioms P13.EditionDec28.evidence_upper
+#print axioms P13.EditionDec28.evidence_lower
+#print axioms P13.EditionDec28.completion_upper
+#print axioms P13.EditionDec28.conservative_identifies

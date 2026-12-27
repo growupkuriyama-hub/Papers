@@ -846,3 +846,6 @@ import P13.BracketExample
 import P13.FixedOperator26
 import P13.TextObstruction
 import P13.ThreeBlocks
+import P13.GeneralSurround
+import P13.GeneralThickness
+import P13.EditionDec28

@@ -7,7 +7,7 @@ good presentations. Theorem 2.7 is a dichotomy. Theorem 2.9 is an upper bound.
 The one-word language of the empty word is a target. The learner is the
 conservative one. Presentations with empty components are not covered here. -/
 namespace P13.EditionDec28
-open P11 P11.FixedTyping P13.MainEvidence P13.Observation P13.TupleContext
+open P11 P11.FixedTyping P11.FixedTyping.DirectWordRec P13.MainEvidence P13.Observation P13.TupleContext
 open P13.MCFG.TupleLearning.NativeLearner P13.Completion P13.Lower P13.EditionDec26
 open P13.OperatorTexts
 
@@ -46,7 +46,7 @@ theorem target_promised (s : PosWord A →ₙ* S) {f h : ℕ} {L : Set (Word A)}
   · exact one_promised s h
   · exact withEmpty_promised s e hG.2.2.2.2.2
 
-omit [Fintype A] [Fintype S] [DecidableEq S] in
+omit [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S] in
 /-- For the target consisting of the empty word, that word is a characteristic
 sample of cost one. -/
 theorem one_characteristic (op : Operator A) (s : PosWord A →ₙ* S) (h : ℕ) (hV : op.valid s h) :
@@ -118,7 +118,8 @@ theorem evidence_lower [Encodable (Word A)] (I : MinimalIdeal S) (s : PosWord A 
     have hsw : s ⟨w,hw1⟩ = e := by
       have := extendTyping_pos s ⟨w,hw1⟩
       exact WithOne.coe_inj.mp (this.symm.trans hType)
-    have hOne := (subAt_one_iff s G.lang).mp (hAdm.2.2.2.2.2 1 (by decide) (by decide))
+    have hOne : PositiveWordSubst G.lang s := fun h hs =>
+      (subAt_one_iff s G.lang).mp (hAdm.2.2.2.2.2 1 (by decide) (by decide)) h hs
     exact hOnly ⟨v,hv1⟩ hsv (hOne (x := ⟨v,hv1⟩) (y := ⟨w,hw1⟩) (hsv.trans hsw.symm)
       ⟨1,1,by simpa using hv,by simpa using hw⟩)
   · intro H op lang hAll F hF
@@ -129,14 +130,14 @@ theorem evidence_lower [Encodable (Word A)] (I : MinimalIdeal S) (s : PosWord A 
   · intro H hyp lang hAll q hq
     exact hLearn hyp lang (fun L hL => hAll L (hT L hL)) q hq
 
-omit [DecidableEq A] in
 /-- Theorem 2.9 as printed: an upper bound under the condition. -/
-theorem completion_upper [DecidableEq A] (I : MinimalIdeal S) (s : PosWord A →ₙ* S)
+theorem completion_upper (I : MinimalIdeal S) (s : PosWord A →ₙ* S)
     (onto : Function.Surjective s) {f h : ℕ} (hf : 0<f) (hfh : f≤h)
     (ok : 2≤h ∨ FibreCondition I s) :
     PolynomialCompletion s s (Transient.singleTypes S) f h :=
   (Transient.short_completions I s onto hf hfh).2.1.mp ok
 
+omit [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S] in
 /-- Section 3.5 and Corollary 3.12: the conservative learner of the fixed
 operator identifies every target, and after a characteristic sample has
 appeared its grammar changes at most once more. No quantitative condition is needed
