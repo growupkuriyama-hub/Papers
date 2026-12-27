@@ -446,63 +446,24 @@ Computing \(\overline K\) and the hypothesis may take exponential time.
 
 An operator can output different grammars for successive supersets of
 a characteristic sample, even when all those grammars generate the
-same language. The conservative learner \(\Lrn_{\Op}\)
-recomputes only on a datum it fails to generate. This guarantees
-stabilization (Lemma~\ref{lem:texts}(a)), but can leave the last datum of a
-characteristic sample unused.
-
-\paragraph{Why the order matters.}
-Let \(L=\{\mathrm a^i\mathrm e\mathrm b^i:i\ge0\}\) and
-\(x_i=\mathrm a^i\mathrm e\mathrm b^i\). Let \(s'\) record the presence of
-\(\mathrm e\) and the parity of the number of \(\mathrm a\)'s, and use
-\(\Rec{s'}\). The set \(\{x_1,x_2,x_3,x_4\}\) is characteristic: the context
-\(\mathrm a^2\hole\mathrm b^2\) links \(x_0\) to \(x_2\), which yields all even
-indices, and \(x_1\) supplies the odd ones. On the prefix \(x_4,x_3,x_1,x_2\) the conservative learner
-last recomputes on \(\{x_4,x_3,x_1\}\). The link from \(x_3\) to \(x_1\)
-in \(x_4=\mathrm a x_3\mathrm b\) already gives \(x_2\), so the learner
-skips the update on \(x_2\). It still cannot generate \(x_0\). This
-one-letter word requires a chain of links from a start name of its type,
-and the only such name, \(\NT{x_4}\), has no link to another name.
-
-\paragraph{A variant for Theorem~\ref{th:main}(b).}
-Let \(\Lrn_{\Op}^{+}\) work as \(\Lrn_{\Op}\), except that at the first word of the
-text that has occurred before it also puts \(H:=\Op(K)\). We use it only to exhibit
-short locking sequences, by placing this repetition just after the sample.
-Order still matters: appending \(x_4\) to the prefix above triggers an update on
-the full sample, whereas repeating \(x_4\) immediately after its first occurrence
-leaves \(x_0\) missing at the end of the five terms.
+same language. The conservative learner \(\Lrn_{\Op}\) recomputes only on a datum
+it fails to generate, and therefore stabilizes. The next lemma
+is~\cite[Corollary~5.4]{KuriyamaTCS1} for general operators.
 
 \begin{lemma}[From operators to learners]\label{lem:texts}
 Let \(\Op\) be a computable operator such that \(K\subseteq \Lang(\Op(K))\subseteq L'\) whenever
 \(K\subseteq L'\in\Promise{\holes}{s}\). Let \(\Smp\) be a characteristic
-sample for a target \(L\in\Promise{\holes}{s}\).
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item The learner \(\Lrn_{\Op}\) identifies \(L\). Once \(\Smp\) has appeared in the
-text, its grammar changes at most once more.
-\item The learner \(\Lrn_{\Op}^{+}\) identifies \(L\), and \(\Smp\) listed once and
-followed by a repetition of its cheapest member is a semantic locking sequence for
-it, of cost \(\|\Smp\|+\min_{w\in\Smp}(1+|w|)\).
-\end{enumerate}
+sample for a target \(L\in\Promise{\holes}{s}\). Then \(\Lrn_{\Op}\) identifies
+\(L\). Once \(\Smp\) has appeared in the text, its grammar changes at most once more.
 \end{lemma}
 \begin{proof}
-The empty language lies in \(\Promise{\holes}{s}\), so
-\(\Lang(\Op(\varnothing))=\varnothing\ne L\) and \(\Smp\ne\varnothing\).
-For both learners \(K\subseteq\Lang(H)\subseteq L\) holds after every word: a
-recomputation gives it by hypothesis, and a word that causes none lies in
-\(\Lang(H)\) already. A recomputation after \(\Smp\) has appeared uses some
-\(\Smp\subseteq K\subseteq L\), so it gives \(\Lang(H)=L\).
-
-(a) After such a recomputation no word of \(L\) is rejected and \(H\) is fixed. If
-there is none, \(H\) is fixed as well, and it generates every word of the text, so
+After every word we have \(K\subseteq\Lang(H)\subseteq L\): a
+recomputation gives this by hypothesis, and a word that causes none lies in
+\(\Lang(H)\) already. If a recomputation occurs after \(\Smp\) has appeared, then
+\(\Smp\subseteq K\subseteq L\), so \(\Lang(H)=L\) and no later word changes
+\(H\). If none occurs, \(H\) is fixed and generates every word of the text, so
 \(\Lang(H)=L\).
-
-(b) The first repetition causes at most one further recomputation, so
-\(\Lrn_{\Op}^{+}\) identifies \(L\) as in (a). In the given sequence the repeated
-word is the first repetition, and it causes a recomputation with \(K=\Smp\). After
-it \(\Lang(H)=L\), and no later word of \(L\) changes \(H\).
 \end{proof}
-We do not know whether \(\Lrn_{\Op}\) itself always has locking sequences of
-polynomial cost under the condition of Theorem~\ref{th:main}.
 
 For \(\MRec^{\le c}_{f,s}\) at a fixed cap and for \(\Rec{s}\), the grammar
 size, membership time and recomputation time are polynomial in the cost
@@ -510,14 +471,12 @@ of the prefix by Proposition~\ref{prop:time}.
 
 \subsection{Proof of the upper bounds}\label{sec:proof-main}
 
-\begin{proof}[Proof of Theorem~\ref{th:main}, sufficiency]
-Assume \(\holes\ge2\) or \(\TC{s}\). For (a), choose
+\begin{proof}[Proof of Theorem~\ref{th:main}(a)]
+Assume \(\holes\ge2\) or \(\TC{s}\). Choose
 the operator by fan-out. At \(f=1\) use \(\Rec{s}\)
 for every \(\holes\) (Proposition~\ref{prop:binary}). At \(f\ge2\) we have
 \(\holes\ge f\ge2\), so use \(\MRec_{f,s}\) on enlarged data
 (Proposition~\ref{prop:reduced}). Neither choice needs a rank cap.
-For (b) take the learner \(\Lrn_{\Op}^{+}\).
-Lemma~\ref{lem:texts}(b) turns the samples into locking sequences.
 \end{proof}
 
 \begin{corollary}[Update time]\label{cor:quant-main}
@@ -526,11 +485,10 @@ for MCFGs of fixed rank, there is an operator admitting characteristic
 samples of \(O(|G|)\) words and polynomial cost, and the update time of the
 conservative learner \(\Lrn_{\Op}\) is polynomial in the cost of the prefix read.
 For CFGs, the operator \(\Rec{s}\) and the learner \(\Lrn_{\Rec{s}}\)
-of~\cite{KuriyamaTCS1} work for all such \(\holes\). The same time bound holds for
-\(\Lrn_{\Op}^{+}\).
+of~\cite{KuriyamaTCS1} work for all such \(\holes\).
 \end{corollary}
 \begin{proof}
 Use Propositions~\ref{prop:binary} and~\ref{prop:ordinary} for the samples
-and Proposition~\ref{prop:time} for the time bounds. An update of either learner
+and Proposition~\ref{prop:time} for the time bounds. An update
 uses only the operator and one membership test.
 \end{proof}

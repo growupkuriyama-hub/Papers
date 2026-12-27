@@ -27,15 +27,16 @@ in the current manuscript. The LaTeX labels are unchanged.
 | `lem:decomp` | 6.8 | 6.7 |
 
 All other numbers in the table are the current ones. Proposition 8.2
-(`prop:secondhole`) and Proposition 8.3 (`prop:fanout`) are new and have no
-Lean witness. The language `{ε}` is now a target with defined size and thickness;
+(`prop:secondhole`) is new and has no Lean witness. The language `{ε}` is now a target with defined size and thickness;
 this case has not been compared with the Lean definitions.
 
-The printed Theorem 2.7 has two assertions, (a) for operators and (b) for
-learners. They are the former (b) and (c), and correspond to `CharBound`
-and `LockBound` in `theorem_2_6`. The former (a) and (d), `RepBound` and
-`ForceBound`, are no longer part of the printed theorem. The Lean name
-`theorem_2_6` keeps the old number.
+The printed Theorem 2.7 is now a dichotomy. Part (a) is the operator bound,
+`CharBound` in `theorem_2_6`, on the polynomial side. Part (b) gives the hard
+family and the unavoidable word for operators and learners (`unavoidable_word`).
+The upper bound for locking sequences, `LockBound`, and the statements
+`RepBound` and `ForceBound` are no longer part of the printed theorem. The Lean
+name `theorem_2_6` keeps the old number. This form has not been compared with the
+Lean declarations beyond these names.
 
 The printed Theorem 2.9 has three assertions. The former (ii), the count
 of classes on words of transient type, was removed, and the former (iii)
@@ -48,11 +49,10 @@ grammars, so they do not cover the new form of Theorems 2.7 and 2.9,
 Lemma 2.4(a), Proposition 3.5, Corollary 3.6 and Section 5.2. The languages of the reconstructed grammars are unchanged. These
 forms have not been compared with the Lean definitions.
 
-Section 3 now takes the conservative learner of TCS #1 as its learner. The
-learner with an update at the first repetition, which
-`P11.TextLearner.Machine.step` implements, is now the variant of
-Lemma 3.11(b). The witnesses listed for 3.11 concern that variant. Lemma 3.11(a),
-for the conservative learner, has not been matched to a Lean statement.
+Section 3 now uses only the conservative learner of TCS #1. The learner with an
+update at the first repetition, which `P11.TextLearner.Machine.step` implements,
+is no longer in the manuscript. The witnesses listed for 3.11 concern that
+learner. Lemma 3.11 in its present form has not been matched to a Lean statement.
 
 This section only translates numbers. Lean was not rerun, and the
 statements reworded on 27 December have not been compared again with the
