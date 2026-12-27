@@ -2,13 +2,19 @@
 % !TeX program = pdflatex
 \section{Reconstruction from positive examples}\label{sec:learn}
 
-Fix the typing \(s\) and the fan-out bound \(f\). For every
-\(\holes\ge f\) the learner wraps one of the operators of
-Table~\ref{tab:operators} in a \emph{conservative wrapper}: it stores the
-distinct examples and rebuilds the grammar by this operator only on an example
-that its current hypothesis does not generate. The one exception is a single
-rebuild at the first repetition (Section~\ref{sec:texts}). Hypotheses need not
-generate languages in \(\Promise{\holes}{s}\). Only the fixed-rank version needs a rank cap in advance.
+Fix the typing \(s\) and the fan-out bound \(f\), and let \(\holes\ge f\). The
+learner wraps one of the operators \(\Op\) of Table~\ref{tab:operators} in a
+\emph{conservative wrapper}. It starts with \(K=\varnothing\) and a grammar
+\(H\) for the empty language. On each word \(w\) it does the following and
+outputs \(H\).
+\begin{itemize}
+\item If \(w\notin K\), put \(K:=K\cup\{w\}\). If moreover \(w\notin\Lang(H)\),
+put \(H:=\Op(K)\).
+\item If \(w\in K\) and this is the first repetition in the text, put
+\(H:=\Op(K)\) (Section~\ref{sec:texts}).
+\end{itemize}
+The language \(\Lang(H)\) need not lie in \(\Promise{\holes}{s}\). Only the
+fixed-rank operator needs a rank cap in advance.
 
 Following \cite[\S4.2]{Y11}, we exhibit each rule with head \(A\) in
 the context \(E_A\) of Lemma~\ref{lem:geometry}(a). Each child needs
