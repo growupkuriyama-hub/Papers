@@ -1,5 +1,11 @@
 # Lean targets for arbitrary MCFGs (27 December 2026)
 
+**Progress on 28 December.** Items 1 and 2 are done, and so is the first step of
+item 7: `P13/GeneralGrammar.lean`, `P13/GeneralThickness.lean` and
+`P13/GeneralSurround.lean`. Lemma 3.11 and Proposition 8.2 also have proofs. The former
+Proposition 5.7 is no longer in the manuscript. Items 3 to 6, the rest of 7
+and item 8 are open. The numbers below are those of 27 December.
+
 The manuscript now states the upper bounds for arbitrary trim MCFGs, whose
 components may be empty. The checked proofs treat good grammars. The learners
 `Rec` and `MRec` still use good templates. A possible order of work:

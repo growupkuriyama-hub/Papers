@@ -1,5 +1,11 @@
 # Paper 13 Lean formalization
 
+**Edition of 28 December 2026: partly verified.** [COVERAGE_DEC28.md](COVERAGE_DEC28.md)
+lists the witness and the scope for each of the 41 numbered entries at `8a01a4f4`.
+31 entries are covered in the printed scope. The other ten are checked only for good
+presentations and still need proofs for empty components at fan-out two or more.
+The paragraphs below describe the last fully verified edition, that of 26 December.
+
 The latest verified target is the English and Japanese edition of 26 December 2026
 at `074a65a2`. [COVERAGE_DEC26.md](COVERAGE_DEC26.md) lists the Lean witness
 for each of its 40 numbered entries, further passages that are checked, and
