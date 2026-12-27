@@ -4,7 +4,7 @@ import P13.GeneralThickness
 /-! Arbitrary MCFGs with possibly empty components. -/
 open P13.General
 
--- Lemma 2.4(c): the gap of every node that was nonempty stays nonempty.
+-- The earlier Lemma 2.4(c): the gap of every node that was nonempty stays nonempty.
 example {A N : Type} [Fintype N] (G : Grammar A N) (hG : Trim G) (f T : ℕ)
     (hf : ∀ X, G.fan X ≤ f) (hT : ThickLE G T) (X : N) (vs : Tup A) (hv : Ctx G X vs) :
     ∃ us, Ctx G X us ∧ us.length = vs.length ∧ (∀ y, Der G X y → fill us y ∈ lang G) ∧
@@ -61,6 +61,8 @@ example : ∃ G : Grammar Unit Bool, G.fan true = 2 ∧ lang G = {[()]} := by
       Der.node (G := G) (r := rA) (Or.inr rfl) (fun _ => []) fun i hi => absurd hi (Nat.not_lt_zero i)
     exact Der.node (G := G) (r := rS) (Or.inl rfl) (fun _ => [[()], []]) fun i _ => h1
 
+#check @short_around
+#print axioms short_around
 #print axioms short_surrounding
 #print axioms Ctx.accepts
 #print axioms mu_le_ruleMu

@@ -1,8 +1,8 @@
 import P13.GeneralGrammar
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
-/-! The last inequality of Lemma 2.4(b), for arbitrary MCFGs:
-τ_rule ≤ |G|(1+τ_nt). The path to a rule visits distinct nonterminals. -/
+/-! The last inequality of Lemma 2.4(b), τ_rule ≤ |G|(1+τ_nt), and Lemma 2.4(c), for
+arbitrary MCFGs. The path to a rule visits distinct nonterminals. -/
 namespace P13.General
 
 open Finset
@@ -68,6 +68,27 @@ theorem distinct_path (hG : Trim G) {X : N} {vs : Tup A} (hv : Ctx G X vs) :
         · refine h3 l₁ Z r' l₃ ?_
           have : l ++ [(X, r)] = (l₁ ++ (Z, r') :: l₃) ++ [x] := by simpa using hl
           exact (List.append_inj' this rfl).1
+
+theorem pathCost_le {T : ℕ} (hT : ThickLE G T) : ∀ l : List (N × Rule A N),
+    (∀ x ∈ l, x ∈ G.rules) → pathCost G l ≤ l.length * T
+  | [], _ => by simp [pathCost]
+  | x :: l, h => by
+    have hx := (ruleMu_le hT (h x (by simp))).2
+    have ih := pathCost_le hT l fun z hz => h z (by simp [hz])
+    have e : pathCost G (x :: l) = ruleMu G x.2 + pathCost G l := by simp [pathCost]
+    rw [e, List.length_cons, Nat.succ_mul]
+    omega
+
+/-- Lemma 2.4(c): every nonterminal has words around it of total length at most |V|·τ. -/
+theorem short_around [Fintype N] (hG : Trim G) {T : ℕ} (hT : ThickLE G T) {X : N} :
+    ∃ us, Ctx G X us ∧ us.length = G.fan X + 1 ∧ (∀ y, Der G X y → fill us y ∈ lang G) ∧
+      total us ≤ Fintype.card N * T := by
+  classical
+  obtain ⟨vs, hv⟩ := hG.occurs X
+  obtain ⟨l, h1, h2, _, _, us, hu, hc⟩ := distinct_path hG hv
+  refine ⟨us, hu, hu.length, fun y hy => hu.accepts hy, hc.trans ?_⟩
+  have hl : l.length ≤ Fintype.card N := by simpa using h2.length_le_card
+  exact (pathCost_le hT l h1).trans (Nat.mul_le_mul_right T hl)
 
 /-- The size |G| of Definition 2.3, for a finite list of the rules. -/
 def size [Fintype N] (P : Finset (N × Rule A N)) : ℕ :=

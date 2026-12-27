@@ -9,4 +9,3 @@ What is left is optional:
 1. Lemmas 5.3 and 5.4 in the printed form for presentations with empty components.
    Lean uses variants of both.
 2. A step count for the conservative learner.
-3. A bound in Lemma 2.4(c) that is linear in |V|.

@@ -1,5 +1,5 @@
 import P13.GeneralOperator
-import P13.GeneralSurround
+import P13.GeneralThickness
 import P13.PrintedEnlargedEvidence
 import P13.MainEvidenceStatements
 
@@ -42,11 +42,10 @@ theorem names_exist (s : PosWord A →ₙ* S) {f h : ℕ} (hfh : f ≤ h)
       (t : ℕ), Presents s f h G P t → Nonempty (Names G (ofHom s) (ℓ (size P + t))) := by
   classical
   obtain ⟨c, d, hB⟩ := hSC
-  let C : ℕ → ℕ := fun x => x*2^(f+1)*(x+(f+1)*(x*2^(f+1))*x)
+  let C : ℕ → ℕ := fun x => x*x
   let ℓ₁ : ℕ → ℕ := fun x => c*(x+(C x+2*f)+1)^d+f
   let ℓ : ℕ → ℕ := fun x => ℓ₁ x + c*(x+(ℓ₁ x+f+1)+1)^d
-  have pC : PolyB C := .mul (.mul .id (.const _)) (.add .id (.mul (.mul (.const _)
-    (.mul .id (.const _))) .id))
+  have pC : PolyB C := .mul .id .id
   have p1 : PolyB ℓ₁ := .add (.mul (.const _) (.pow (.add (.add .id (.add pC (.const _)))
     (.const _)) d)) (.const _)
   have pl : PolyB ℓ := .add p1 (.mul (.const _) (.pow (.add (.add .id (.add (.add p1 (.const _))
@@ -61,13 +60,12 @@ theorem names_exist (s : PosWord A →ₙ* S) {f h : ℕ} (hfh : f ≤ h)
     ⟨fun a b hab => Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _),
       fun Q hQ => hB G P t hP Q hQ⟩
   have hsur : ∀ X vs, Ctx G X vs → ∃ us, Ctx G X us ∧ total us ≤ C x := by
-    intro X vs hv
-    obtain ⟨us, u1, _, _, _, u2⟩ := short_surrounding hP.trim hP.fan hP.thick hv
+    intro X vs _
+    obtain ⟨us, u1, _, _, u2⟩ := short_around (X := X) hP.trim hP.thick
     refine ⟨us, u1, u2.trans ?_⟩
     have hN : Fintype.card N ≤ x := by unfold size at hx; omega
     have ht : t ≤ x := by omega
-    simp only [C]
-    gcongr
+    exact Nat.mul_le_mul hN ht
   have hname : ∀ σ : Sort' N (WithOne S), ∃ y D : Tup A, ∀ vs z, Node G (ofHom s) σ vs z →
       Name G (ofHom s) σ (ℓ x) y D := by
     intro σ

@@ -2889,6 +2889,7 @@ import P13
 #print axioms P13.General.thick_le_size
 #print axioms P13.General.empty_word_measures
 #print axioms P13.General.short_surrounding
+#print axioms P13.General.short_around
 #print axioms P13.Conservative.identifies
 #print axioms P13.Conservative.at_most_one_change
 #print axioms P13.SecondHole.no_typing

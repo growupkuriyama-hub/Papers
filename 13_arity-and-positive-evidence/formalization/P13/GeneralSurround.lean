@@ -2,7 +2,7 @@ import P13.GeneralGrammar
 import Mathlib.Data.Finset.Image
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
-/-! Lemma 2.4(c) of the edition of 28 December 2026. The words around a node can
+/-! A stronger form of Lemma 2.4(c), printed until 28 December 2026 and not used now. The words around a node can
 be replaced by words of polynomial total length that accept every yield of its
 head, and every gap that was nonempty stays nonempty.
 
@@ -447,7 +447,7 @@ theorem CStep_complete (hF : ∀ X, G.fan X + 1 ≤ F) {T : Set (State N F)} (hT
       · rw [Function.update_of_ne hR]
         exact hz k.1 (by omega) h0 _ hmem
 
-/-- Lemma 2.4(c). Around every node there are words of polynomial total length
+/-- The earlier Lemma 2.4(c). Around every node there are words of polynomial total length
 that accept all yields of its head and keep every nonempty gap nonempty. -/
 theorem short_surrounding [Fintype N] (hG : Trim G) {f T : ℕ} (hF : ∀ X, G.fan X ≤ f)
     (hT : ThickLE G T) {X : N} {vs : Tup A} (hv : Ctx G X vs) :
