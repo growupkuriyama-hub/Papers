@@ -12,6 +12,8 @@ Takayuki Kuriyama · Paper 13 · TCS #2 candidate · 15 December 2026 · B+ focu
 
 [Astra の更新と調整（2026-12-26）](research/astra-update-2026-12-26.ja.md) · [形式的記述への改訂（2026-12-20）](research/FORMAL-EXPOSITION-2026-12-20.ja.md) · [範囲の整理（2026-12-17）](research/SCOPE-TRIM-2026-12-17.ja.md) · [タイトル・要旨・序論の改稿（2026-12-19）](research/INTRO-REVISION-2026-12-19.ja.md) · [査読負担削減・第五段階](research/stage5-2026-12-14/REPORT.ja.md) · [原典照合と反例](research/stage5-2026-12-14/NOTES.ja.md) · [改訂前の原稿](research/archive/stage5-be3b258/)
 
+[ランク分離と任意ランク学習の研究記録（2026-12-27、証明案）](research/rank-and-learning-2026-12-27/README.md)
+
 ## What changes at the second hole
 
 One-hole substitution admits every singleton language. Two cuts of a single example can instead give two interchangeable pairs of constituents. The resulting identities force a length-preserving reduction to a common bounded regular language in every target satisfying the two-hole condition.
