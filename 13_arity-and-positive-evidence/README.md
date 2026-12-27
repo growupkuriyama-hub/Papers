@@ -36,14 +36,14 @@ The manuscript includes the relevant proofs from [Paper 11](../archive/11_sigma-
 
 **Section 6 after `f893227`.** The current manuscript has 32 numbered mathematical statements, seven definitions and two examples. The new path count uses a binary subtree exchange. The exponent bound and both main theorems are unchanged.
 
-| At `f893227` | Current | Change |
+| At `f893227` | At `074a65a2` | Change |
 |---|---|---|
 | 6.5 Crossing and 6.7 Few places | 6.6 Counting paths of four edges | One argument for disjoint aligned intervals anywhere in the power. No marked letters or endpoint selection by two scans. |
 | 6.6 Repeated cut records | 6.5 | Same statement, including changes on arbitrary sufficiently long slot intervals. |
 | 6.8 Short powers | 6.7 | Same bound, using blocks across the entire power. |
 | 6.9 Decomposition of a slot | 6.8 | Same statement and proof. |
 
-The current Lemmas 6.5 to 6.7 are verified in Lean by the printed steps ([checkpoint 323](formalization/checkpoints/323-dec25-cut-records-and-paths.md)). The earlier proofs remain available. The finite checks in `checks/replay.py` test the cut-record algebra, forward paths and exchanges of single edge labels. They do not replace the general argument.
+On 27 December Corollary 6.4 moved to Section 7.6 as Corollary 7.5, so Lemmas 6.5 to 6.8 are now 6.4 to 6.7. The lemmas numbered 6.5 to 6.7 in the table are verified in Lean by the printed steps ([checkpoint 323](formalization/checkpoints/323-dec25-cut-records-and-paths.md)). The earlier proofs remain available. The finite checks in `checks/replay.py` test the cut-record algebra, forward paths and exchanges of single edge labels. They do not replace the general argument.
 
 **Lean status (26 December edition).** [Checkpoint 325](formalization/checkpoints/325-semantic-lock.md) records the full build, 317 regression files and 2672 axiom queries. The [crosswalk](formalization/COVERAGE_DEC26.md) covers the 31 statements, seven definitions and two examples in both editions at `074a65a2`, plus five further passages. The paragraph after Definition 2.5 now has a general proof of semantic lock existence. Time bounds count steps of the checked programs. AI systems matched the Lean declarations to the manuscript. Independent review remains open. Later revisions need a fresh comparison. Proposition 5.6 and the other changes of 27 December ([record](research/referee-revision-2026-12-27.ja.md)) are not covered by Lean. The crosswalk keeps the numbers of `074a65a2` and lists the current ones. The changes of 26 December are recorded in [symbols for semigroup elements](research/notation-2026-12-26.ja.md), [Greek letters](research/notation-2026-12-26b.ja.md), [letter clashes](research/notation-2026-12-26c.ja.md), [the referee checklist](research/referee-check-2026-12-26.ja.md) and [the Astra update](research/astra-update-2026-12-26.ja.md). Earlier editions are recorded in [COVERAGE_DEC25](formalization/COVERAGE_DEC25.md), [COVERAGE_DEC24](formalization/COVERAGE_DEC24.md), [COVERAGE_DEC19](formalization/COVERAGE_DEC19.md), [COVERAGE_STAGE9](formalization/COVERAGE_STAGE9.md) and [COVERAGE](formalization/COVERAGE.md).
 
@@ -55,8 +55,8 @@ Section 2 states both main theorems. The learning argument in Section 3 uses sho
 - **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
 - **What the second hole excludes.** Proposition 5.6 shows that no typing admits the language of all words a^n#a^n under the two-hole condition. It is not used in the proofs of the main theorems.
 - **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (4).
-- **One hole.** Lemmas 6.1–6.3 control transient types. Lemma 6.5 supplies both periodicity and a short change into the minimal ideal. Lemma 6.6 counts paths, Lemma 6.7 bounds the exponent and Lemma 6.8 decomposes a slot.
-- **Lower bounds.** Lemma 6.3(b) and Lemmas 7.1–7.4 give the obstructions.
+- **One hole.** Lemmas 6.1–6.3 control transient types. Lemma 6.4 supplies both periodicity and a short change into the minimal ideal. Lemma 6.5 counts paths, Lemma 6.6 bounds the exponent and Lemma 6.7 decomposes a slot.
+- **Lower bounds.** Lemmas 7.1–7.4 give the obstructions. Section 7.6 draws consequences of Theorem 2.7.
 
 **Verification scope (24 December 2026).** The section changes preserve the TeX labels. The statements added or changed that day, namely the language equality in Section 3.1, Propositions 3.4 and 3.8, Corollary 7.6 and Lemmas 6.1, 6.7, 6.9 and 6.10 ([record](research/minimal-ideal-shortcut-2026-12-24.ja.md)), were checked in Lean on 25 December (see the Lean status above). A follow-up on the same day defined binary CFGs before Lemma 3.7, whose statement now bounds the whole size, and renamed the link rule (L) to (U) as in TCS #1. The replay check compares binary and unrestricted decompositions on every nonempty binary word of length at most six.
 
