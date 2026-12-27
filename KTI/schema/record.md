@@ -54,3 +54,10 @@ edition remains the same Git commit. Correspondence of numbered
 environments is checked by kind, label and reconstructed counter
 in the pinned entrypoint order; this is not a certification of
 translation equivalence. The English locator remains the ID basis.
+
+An audit mapping may additionally record `audited_source` (the audited
+manuscript commit), `proof_commit`, `workflow_run`, named `witnesses`,
+`scope`, `source_match` and `correspondence`. A different source
+commit can be linked only after an exact active-source match is checked.
+Such a match does not validate the mathematical correspondence; retain
+limitations of the existing crosswalk explicitly.
