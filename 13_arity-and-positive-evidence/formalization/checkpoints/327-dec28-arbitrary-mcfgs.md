@@ -33,3 +33,10 @@ All for trim MCFGs with possibly empty components, any templates and any rank.
 
 The step count of the conservative learner has no theorem. The correspondence
 between prose and Lean was made by an AI and has not been reviewed independently.
+
+## Addendum: revision of Lemma 2.4(c) and Corollary 3.6
+
+The manuscript now prints both changes to Corollary 3.6, and Lemma 2.4(c) with the
+bound |V|τ and without the statement on gaps (`General.short_around`).
+[Run 52146944431](https://github.com/growupkuriyama-hub/Papers/actions/runs/52146944431) on `0e49ac78a761f8036736683e1b6608add7c7c666`
+passed, with 2,724 axiom queries.
