@@ -6,6 +6,6 @@ Corollary 3.6, Theorems 2.7 and 2.9) are checked. See [COVERAGE_DEC28.md](COVERA
 
 What is left is optional:
 
-1. Lemmas 5.3 and 5.4 in the printed form for presentations with empty components.
-   Lean uses variants of both.
+1. Lemma 5.3 in the printed form for presentations with empty components.
+   Lean uses a variant.
 2. A step count for the conservative learner.

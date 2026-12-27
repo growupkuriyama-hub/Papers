@@ -1,10 +1,10 @@
 # Paper 13 Lean formalization
 
-**Edition of 28 December 2026: verified**, with two lemmas replaced by variants.
+**Edition of 28 December 2026: verified**, with Lemma 5.3 replaced by a variant.
 [COVERAGE_DEC28.md](COVERAGE_DEC28.md) lists the witness and the scope for each of the
 41 numbered entries at `8a01a4f4`, and [checkpoint 327](checkpoints/327-dec28-arbitrary-mcfgs.md) the run.
 Theorems 2.7 and 2.9 are checked for arbitrary trim MCFGs with possibly empty
-components. For Lemmas 5.3 and 5.4 Lean proves other lemmas with the same purpose.
+components. For Lemma 5.3 Lean proves another lemma with the same purpose.
 The paragraphs below describe the edition of 26 December.
 
 The preceding verified target is the English and Japanese edition of 26 December 2026

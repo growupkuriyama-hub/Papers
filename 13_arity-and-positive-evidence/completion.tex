@@ -120,14 +120,13 @@ By Theorem~\ref{th:test}, the resulting word still belongs to \(L\)
 and each slot retains its type and length. Take this new word as \(\chi\)
 and choose its parse as in Section~\ref{sec:growth}.
 By construction each slot
-is a product of at most \(b_s\) powers \(u^j\), where
-\(|u|\le \cblock{s}\). Put \(\Delta_s=\cblock{s}|\M|!\).
-Write \(j=\nu|\M|!+i\), \(0\le i<|\M|!\), and split \(u^j\) into
-\(w^\nu u^i\), where \(w=u^{|\M|!}\). Both \(|w|\) and \(|u^i|\) are
-at most \(\Delta_s\), and \(s(w)\) is idempotent.
+is a product of at most \(b_s\) nonempty powers \(u^j\) with \(|u|\le \cblock{s}\).
+Thus \(\chi\) is a product of at most \(mb_s\) \emph{blocks}, namely these powers and
+the letters of \(Q\). Put \(\Delta_s=\cblock{s}|\M|!\). For a power \(u^j\) put
+\(w=u^{|\M|!}\). Then \(|w|\le\Delta_s\), \(s(w)\) is idempotent, and \(u^j\) is a
+factor of a power of \(w\).
 
-We bound the length of a subtree that avoids the boundaries of the long
-powers. Resetting its nodes one by one gives many different savings in
+We bound the length of a subtree whose components lie inside blocks. Resetting its nodes one by one gives many different savings in
 length (Lemma~\ref{lem:savings}), but the savings are determined by few
 records (Lemma~\ref{lem:equal}).
 
@@ -141,26 +140,18 @@ cuts \(w\cdot w\cdot w^2=w^2\cdot w\cdot w\) of \(w^4\) share the nonempty gap
 \end{equation}
 preserves membership.
 
-Protect the letters of \(Q\) and the remainders \(u^i\) in \(\chi\), and in each power
-\(w^\nu\) protect the first \(f+4\) copies and the last one, or everything if
-\(\nu\le f+5\). Call powers with \(\nu>f+5\) \emph{long}. There are at most
-\(m(1+(f+6)b_s{\Delta_s})=O_{s,f}(m)\) protected letters. So \(O_{s,f}(m\Hht)\)
-nodes have a protected letter
+Mark the first letter of each block. There are at most
+\(mb_s\) marked letters. So \(O_s(m\Hht)\) nodes have a marked letter
 in their yields, including the root, by Lemma~\ref{lem:height}. Thus
-\(O_{s,f}(r_Gm\Hht)\) maximal unprotected subtrees hang from
+\(O_s(r_Gm\Hht)\) maximal subtrees without marked letters hang from
 these nodes, where \(r_G\) is the actual maximum rank.
 
-Fix such a subtree \(\eta\) of total yield length \(n\ge1\), with \(d\le f\)
-components.
-Each nonempty component is a contiguous interval of
-unprotected letters and therefore lies inside one long power.
-List the distinct long powers met by these components in order, with bases
-\(w_1,\ldots,w_{g}\), where \(1\le {g}\le d\). Several components may
-lie in the same long power. An empty component of \(\eta\) still has a
-position in \(\chi\), and a different derivation may put a nonempty word there.
-There are at most \(f\) such positions. So in each of the \(g\) powers one of the
-first \(f+1\) copies has none of them in its interior. Fix one such copy, the
-\emph{collecting copy} of the power. It will receive further copies.
+Fix such a subtree \(\eta\) of total yield length \(n\ge1\), with yield
+\((y_1,\ldots,y_d)\), \(d\le f\). Each nonempty component is a contiguous interval
+without marked letters. It therefore lies inside one block, and this block is a
+power in a slot, since a block of one letter is marked. Fix for each
+nonempty \(y_i\) the word \(w_i\) belonging to its block. Then \(y_i\) is a factor of
+a power of \(w_i\).
 
 Fix one shortest yield at each nonterminal, of total
 length \(\minlen(\kappa)\) at node \(\kappa\). To \emph{reset} a node is to
@@ -203,26 +194,30 @@ Consider any stage. The reset subtrees are the maximal visited ones. As in the
 proof of Lemma~\ref{lem:savings}(c) there are at most \(r_G\Hht\) of them. They
 insert at most \(\Hht\taurule\) letters and leave at most
 \(fr_G\Hht+d\) stretches of the original
-long powers in the \(d\) components, even if siblings interleave.
-In each stretch keep the end fragments and
-one full original copy if present. Move all other full copies
-to the collecting copy of their long power by \eqref{eq:movepow}. At least three
-protected copies follow the collecting copy and ensure a nonempty gap. We can use \eqref{eq:movepow} throughout since the original \(\chi\) contains \(w^4\). Each stretch now has
-length at most \(3\Delta_s\), including when it had no full copy.
+components, even if siblings interleave. Write each stretch of \(y_i\) as
+\(aw_i^kb\) with \(|a|,|b|<|w_i|\), and call it \emph{long} if \(k\ge4\). In a long
+stretch the first \(k-3\) copies are \emph{movable}. By \eqref{eq:movepow} move all
+movable copies in component \(i\) to those of its first long stretch. A copy of
+\(w_i\) stays in front of the moved ones and three copies stay behind
+each group, so \eqref{eq:movepow} applies. The original \(\chi\) contains
+\(w_i^4\), as \(y_i\) does.
 
-Let \(y_i\) be what remains in component \(i\). It may be empty, and it
-has length at most \(\Hht\taurule+3\Delta_s(fr_G\Hht+f)=O_{s,f}((1+r_G)\Hht\taurule)\). Apply Theorem~\ref{th:test}
-to each residue and keep only
+Component \(i\) has now become \(p_iw_i^{e_i}q_i\), where \(e_i\) is the number of
+movable copies in it. If \(e_i\ge1\), then \(q_i\) begins with \(w_i\). If there is no
+long stretch, put \(e_i=0\) and \(q_i=\eps\), so that \(p_i\) is the whole component,
+possibly empty. Each stretch
+contributes at most \(5\Delta_s\) letters to \(p_iq_i\), so \(|p_i|\) and \(|q_i|\) are
+at most \(\Hht\taurule+5\Delta_s(fr_G\Hht+f)=O_{s,f}((1+r_G)\Hht\taurule)\).
+Apply Theorem~\ref{th:test} to these words and keep only
 \[
- \mathcal R=(\nf_s(y_1),\ldots,\nf_s(y_d)).
+ \mathcal R=(\nf_s(p_1),\nf_s(q_1),\ldots,\nf_s(p_d),\nf_s(q_d)).
 \]
 Over the stages of Lemma~\ref{lem:savings} there are at most
-\(\Nrec\) such tuples, where \(\Nrec=O_{s,f}\bigl(((1+r_G)\Hht\taurule)^{fk_s}\bigr)\) is the \(f\)-th power of the bound \(\operatorname{cnt}_s\) at this length. The record omits the number of copies moved to each collecting copy.
-For example, let \(d=1\), let the component of \(\eta\) be \(w^7\), and let a
-reset replace its third, fourth and fifth copies by a word \(u'\). Two
-stretches \(w^2\) remain. One copy stays in each, and the other two move to
-the collecting copy, which becomes \(w^3\). The record is \(\nf_s(w\,u'w)\) and does
-not mention the two moved copies.
+\(\Nrec\) such tuples, where \(\Nrec=O_{s,f}\bigl(((1+r_G)\Hht\taurule)^{2fk_s}\bigr)\) is the \(2f\)-th power of the bound \(\operatorname{cnt}_s\) at this length. The record omits the numbers \(e_i\).
+For example, let \(d=1\), let the component of \(\eta\) be \(w^{10}\), and let a
+reset replace its fifth copy by a word \(u'\). The stretches \(w^4\) and \(w^5\)
+remain, with one and two movable copies. Collecting gives
+\(w^3\,w^3u'w^3\), and the record is \((\eps,\nf_s(w^3u'w^3))\).
 The count above concerns postorder stages. The next lemma applies
 to any selection of disjoint subtrees.
 
@@ -231,44 +226,45 @@ If two selections of disjoint subtrees of \(\eta\) for resetting
 give the same record \(\mathcal R\), then their total savings agree.
 \end{lemma}
 \begin{proof}
-Form \(E_{\mathcal R}\) directly from \(\chi\). Replace the \(d\)
-components of \(\eta\), some of which may be empty, by the entries of
-\(\mathcal R\), and the collecting
-copy of each of the \(g\) affected powers by a hole. By the choice of the
-collecting copies these places
-are disjoint, and the protected copies after them keep the gaps nonempty.
-
-If \(n_l\) copies moved to the collecting copy of \(w_l\), gathering and reduction give
+Let \(I\) be the set of all \(i\) such that the entry for \(q_i\) is not \(\eps\). For
+both selections these are the \(i\) with \(e_i\ge1\). Replace each component of
+\(\eta\) in \(\chi\) by \(\nf_s(p_i)\,\hole\,\nf_s(q_i)\) if \(i\in I\), and by
+\(\nf_s(p_i)\) otherwise. The result \(E_{\mathcal R}\) is a context with \(|I|\le f\)
+holes, since \(\nf_s(q_i)\ne\eps\) for \(i\in I\). Collecting and reducing give
 \[
- E_{\mathcal R}[\uu u]\in L,\qquad
- \uu u=(w_l^{1+n_l})_{l=1}^g .
+ E_{\mathcal R}[\uu u]\in L,\qquad \uu u=(w_i^{e_i})_{i\in I}.
 \]
-Each such tuple occurs at the same places in \(\chi\): only unprotected
-copies moved, leaving at least four copies beyond each chosen prefix.
-All tuples for this record have the same type by idempotence and share
-\(E_{\mathcal R}\). Lemma~\ref{lem:weight} applies since \(g\le f\),
-so their total length is fixed. The saving is therefore fixed too,
-as both operations preserve length.
+Each such tuple also occurs in \(\chi\), with each entry inside one slot. Indeed the long
+stretches of \(y_i\) contain \(e_i\) movable copies and three more after each group, so
+\(|y_i|\ge(e_i+3)|w_i|\). As \(y_i\) is a factor of a power of \(w_i\), it has the form
+\(aw_i^{e_i}q\) with \(|a|<|w_i|\) and \(q\ne\eps\). So the words between the entries are
+nonempty.
+
+The tuples of the two selections have the same type by idempotence and share
+\(E_{\mathcal R}\). By Lemma~\ref{lem:weight} they have the same total length. For
+\(I=\varnothing\) there is nothing to compare. Collecting and reducing preserve length, so
+the total length of the components, and hence the saving, is determined by
+\(\mathcal R\).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:completion} for \(\holes\ge2\)]
 By Lemmas~\ref{lem:savings}(b) and~\ref{lem:equal}, the number of
 distinct savings lies between \(n/\taurule\) and \(\Nrec\).
 Thus \(n\le \taurule \Nrec\).
-Each node whose yield contains a protected letter writes at most
+Each node whose yield contains a marked letter writes at most
 \(\taurule\) letters by Lemma~\ref{lem:geometry}(b).
-Counting the letters written at these nodes and the yields of the maximal unprotected subtrees gives
+Counting the letters written at these nodes and the yields of the maximal subtrees without marked letters gives
 \begin{equation}\label{bound}
  |\chi|=O_{s,f}\bigl(m\Hht\taurule(1+r_G \Nrec)\bigr).
 \end{equation}
 This is polynomial in \(|G|,\taurule,m\), since \(r_G\le |G|\).
-Only \(d\le f\) words enter the record, however many slots are
+Only \(2d\le2f\) words enter the record, however many slots are
 requested. Two holes suffice to move the copies. The comparison
-of the collected powers uses \(g\le f\) holes.
+of the collected powers uses at most \(f\) holes.
 \end{proof}
 
 \paragraph{The degree.}
-The degree of \eqref{bound} comes from the exponent \(fk_s\) of \(\Nrec\), where
+The degree of \eqref{bound} comes from the exponent \(2fk_s\) of \(\Nrec\), where
 \(k_s=|\Sigma|^{\cblock{s}}\) and \(\cblock{s}=3+|\Sigma||\M|^2\). Already for
 \(|\Sigma|=2\) and the trivial typing \(k_s=32\), and for the five letters and
 two types of Section~\ref{sec:intro-price} it is \(5^{23}\). We use only that

@@ -1,7 +1,9 @@
 # Paper 13: 28 December verification crosswalk
 
 Source edition, English and Japanese: **`8a01a4f44f32898b1832699e93f71e8f1eb79a73`**.
-Inventory: 41 numbered entries.
+Inventory: 41 numbered entries. Later on 28 December Lemma 2.4(c), the proof of
+Corollary 3.6 and the collection of copies in Section 5.2 were revised. The table
+refers to the revised text. The numbers did not change.
 
 **Every numbered entry has a Lean witness, and the two main theorems are checked
 in the printed scope**: arbitrary trim MCFGs, whose components may be empty, of any
@@ -44,7 +46,7 @@ statements assume that the typing is onto.
 | 5.1 | `th:test` | all | `uniform_reduction_metered`, with its quadratic step count. |
 | 5.2 | `completion:example:1` | all | `literal_transfer`. |
 | 5.3 | `lem:savings` | variant | `General.dense`: replacing subtrees by shortest yields reaches every total length between the least and the present one up to τ, with at most H·|G| replaced pieces and H·τ inserted letters. The printed postorder lemma is `actual_postorder`, `postorder_savings`, for good presentations. |
-| 5.4 | `lem:equal` | variant | `General.records_determine` with `coll_edit`: copies are collected inside the component that contains them, and the record keeps a flag and two residues for each component. `subtree_bound` is the resulting bound. The printed records are `records_for_unmarked_subtree`, for good presentations. |
+| 5.4 | `lem:equal` | all | `General.records_determine` with `coll_edit`. Copies are collected inside the component that contains them, and the record keeps two residues for each component, as in the text since the revision. Lean also records whether copies were moved, which the second residue determines, and calls a stretch long from six copies on instead of four. `subtree_bound` is the resulting bound. |
 | 6.1 | `lem:minimal` | all | `minimal_cancellation`. |
 | 6.2 | `lem:idem` | all | `idempotents_all`. |
 | 6.3 | `lem:transientwords` | all | (a) `transient_words_bounded`; (b) `transient_classes_one_exp`, through `restricted_classes_one_exp`. |
@@ -62,8 +64,8 @@ statements assume that the typing is onto.
 
 ## What is not covered
 
-1. Lemmas 5.3 and 5.4 as printed, for presentations with empty components. The
-   proof of Theorem 2.9 in Lean uses the variants above.
+1. Lemma 5.3 as printed, for presentations with empty components. The
+   proof of Theorem 2.9 in Lean uses the variant above.
 2. The step count of the conservative learner (3.12).
 3. Remarks in the text without a number, unless COVERAGE_DEC26.md lists them.
 
