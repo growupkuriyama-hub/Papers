@@ -38,9 +38,11 @@ The upper bound for locking sequences, `LockBound`, and the statements
 name `theorem_2_6` keeps the old number. This form has not been compared with the
 Lean declarations beyond these names.
 
-The printed Theorem 2.9 has three assertions. The former (ii), the count
-of classes on words of transient type, was removed, and the former (iii)
-and (iv) are now (ii) and (iii). `short_completions` still proves all four.
+The printed Theorem 2.9 is now only the upper bound, the implication from the
+condition to short completions. The former equivalent assertions on types of
+words are no longer printed. `short_completions` still proves the former four.
+Lemma 2.4(c) is the former first step of the proof of Corollary 3.6 and has no
+Lean witness.
 
 The reconstructed grammars now contain the rule `Ŝ → ε` when the data
 contain `ε`, and rule (U) also allows equal names. A presentation is now an

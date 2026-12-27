@@ -22,7 +22,7 @@ One-hole substitution admits every singleton language. Two cuts of a single exam
 
 **For CFGs the operator stays fixed.** Lemma 3.2 proves that binary splits and unrestricted template decomposition at fan-out one give the same language on every finite sample. Proposition 3.9 uses the same word operator for all hole bounds. The stronger promise changes the bound on representative lengths. It requires no extra comparisons in the learner.
 
-**Theorem 2.9** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes. When the condition fails, a single slot already forces exponentially long sentences.
+**Theorem 2.9** bounds the length of accepted sentences with prescribed types in arbitrarily many slots, under the same condition on the typing and the number of holes.
 
 The former extension to regular tests unrelated to the substitution typing (exposed idempotents, the three-block theorem and the quadratic-time DFA decision) was removed on 24 December 2026 and is kept, with both language sources, in [research/regular-tests-2026-12-24/](research/regular-tests-2026-12-24/README.ja.md). Lean statements for it refer to that version.
 
@@ -51,14 +51,15 @@ On 27 December Corollary 6.4 moved to Section 7.6 as Corollary 7.5, so Lemmas 6.
 
 ## How to check the proofs
 
-Section 2 states both main theorems. The learning argument in Section 3 uses short completions from Theorem 2.9. Section 4 isolates minimality and height, then Sections 5 and 6 give the two length arguments. Section 7.4 closes the proof of Theorem 2.9 and Section 7.5 proves Theorem 2.7(b).
+Section 2 states both main theorems. The learning argument in Section 3 uses short completions from Theorem 2.9. Section 4 isolates minimality and height, then Sections 5 and 6 give the two length arguments. They end with the proofs of Theorem 2.9 for two or more holes and for one hole. Section 7.4 proves Theorem 2.7(b).
 
 - **Learning.** Definition 3.1, Lemmas 3.2–3.3 and Propositions 3.4–3.5 give the common construction. Corollary 3.6 bounds names. Proposition 3.9 covers arbitrary CFGs using Lemma 3.8. Propositions 3.7 and 3.10 cover fixed and unrestricted ranks for tuples. Lemma 3.11 shows that the conservative learner, that of TCS #1 for CFGs, identifies the targets, Section 3.6 assembles the upper bound and Corollary 3.12 gives the update time.
+- **Short surroundings.** Lemma 2.4(c) shortens the rest of a sentence tree around a node and keeps the required gaps nonempty. Corollary 3.6 uses it.
 - **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
 - **What the second hole excludes.** Proposition 8.2 shows that no typing admits the language of all words a^n#a^n under the two-hole condition. The bound on fan-out and rank in terms of the typing was moved to [research/bounded-fan-out-2026-12-27/](research/bounded-fan-out-2026-12-27/README.ja.md). Section 8 is not used in the proofs of the main theorems.
 - **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (4).
 - **One hole.** Lemmas 6.1–6.3 control transient types. Lemma 6.4 supplies both periodicity and a short change into the minimal ideal. Lemma 6.5 counts paths, Lemma 6.6 bounds the exponent and Lemma 6.7 decomposes a slot.
-- **Lower bounds.** Lemmas 7.1–7.4 give the obstructions. Section 7.6 draws consequences of Theorem 2.7.
+- **Lower bounds.** Lemmas 7.1–7.4 give the obstructions. Section 7.5 draws consequences of Theorem 2.7.
 
 **Verification scope (24 December 2026).** The section changes preserve the TeX labels. The statements added or changed that day, namely the language equality in Section 3.1, Propositions 3.4 and 3.8, Corollary 7.6 and Lemmas 6.1, 6.7, 6.9 and 6.10 ([record](research/minimal-ideal-shortcut-2026-12-24.ja.md)), were checked in Lean on 25 December (see the Lean status above). A follow-up on the same day defined binary CFGs before Lemma 3.7, whose statement now bounds the whole size, and renamed the link rule (L) to (U) as in TCS #1. The replay check compares binary and unrestricted decompositions on every nonempty binary word of length at most six.
 
