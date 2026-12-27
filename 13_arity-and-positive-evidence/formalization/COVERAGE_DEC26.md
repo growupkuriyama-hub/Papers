@@ -38,6 +38,11 @@ The printed Theorem 2.9 has three assertions. The former (ii), the count
 of classes on words of transient type, was removed, and the former (iii)
 and (iv) are now (ii) and (iii). `short_completions` still proves all four.
 
+The reconstructed grammars now contain the rule `Ŝ → ε` when the data
+contain `ε`, rule (U) also allows equal names, and a presentation may contain
+`S₀ → ε`. The languages of the reconstructed grammars are unchanged. These
+forms have not been compared with the Lean definitions.
+
 This section only translates numbers. Lean was not rerun, and the
 statements reworded on 27 December have not been compared again with the
 Lean declarations.
