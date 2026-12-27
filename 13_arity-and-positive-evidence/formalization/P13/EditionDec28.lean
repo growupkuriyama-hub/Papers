@@ -71,7 +71,7 @@ theorem evidence_upper [Nonempty S] [Encodable (Word A)]
   have hh := (fixed_operator_iff I s hf hfh onto alphabet all).mpr ok
   exact ⟨hh.1,hh.2,one_characteristic op s h hh.1⟩
 
-omit [DecidableEq A] [DecidableEq S] in
+omit [Fintype A] [DecidableEq A] [DecidableEq S] in
 /-- Theorem 2.7(b). When the condition fails there are targets of fan-out one,
 rank two and linear size and thickness, with one word of exponential length in
 every characteristic sample of every successful operator and in every semantic
@@ -137,7 +137,7 @@ theorem completion_upper (I : MinimalIdeal S) (s : PosWord A →ₙ* S)
     PolynomialCompletion s s (Transient.singleTypes S) f h :=
   (Transient.short_completions I s onto hf hfh).2.1.mp ok
 
-omit [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S] in
+omit [Fintype A] [Fintype S] [DecidableEq S] in
 /-- Section 3.5 and Corollary 3.12: the conservative learner of the fixed
 operator identifies every target, and after a characteristic sample has
 appeared its grammar changes at most once more. No quantitative condition is needed
