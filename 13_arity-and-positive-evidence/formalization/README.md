@@ -1,12 +1,13 @@
 # Paper 13 Lean formalization
 
-**Edition of 28 December 2026: partly verified.** [COVERAGE_DEC28.md](COVERAGE_DEC28.md)
-lists the witness and [checkpoint 326](checkpoints/326-dec28-partial-verification.md) the run; the table gives the scope for each of the 41 numbered entries at `8a01a4f4`.
-31 entries are covered in the printed scope. The other ten are checked only for good
-presentations and still need proofs for empty components at fan-out two or more.
-The paragraphs below describe the last fully verified edition, that of 26 December.
+**Edition of 28 December 2026: verified**, with two lemmas replaced by variants.
+[COVERAGE_DEC28.md](COVERAGE_DEC28.md) lists the witness and the scope for each of the
+41 numbered entries at `8a01a4f4`, and [checkpoint 327](checkpoints/327-dec28-arbitrary-mcfgs.md) the run.
+Theorems 2.7 and 2.9 are checked for arbitrary trim MCFGs with possibly empty
+components. For Lemmas 5.3 and 5.4 Lean proves other lemmas with the same purpose.
+The paragraphs below describe the edition of 26 December.
 
-The latest verified target is the English and Japanese edition of 26 December 2026
+The preceding verified target is the English and Japanese edition of 26 December 2026
 at `074a65a2`. [COVERAGE_DEC26.md](COVERAGE_DEC26.md) lists the Lean witness
 for each of its 40 numbered entries, further passages that are checked, and
 what is not covered. The manuscript was renumbered on 27 December. The same
