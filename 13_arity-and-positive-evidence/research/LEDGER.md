@@ -2,6 +2,10 @@
 
 2026年12月13日　TCS #2 候補　[英語版](../main.pdf)・[日本語版](../japanese/main_JP.pdf)・[再監査記録](../AUDIT.ja.md)
 
+## 2026年12月27日　ランク分離と任意ランクでの学習
+
+[研究記録・2本の証明案・再検査](rank-and-learning-2026-12-27/README.md)。二穴条件下のランク分離、型付けに依存する表現力上界、出力のファンアウトを固定定数まで増やせる場合の多項式時間作用素を記録。小さいファンアウトを保存した無限階層の有無は未決着。本体と Lean の検証範囲には未反映。
+
 ## 2026年12月14日　証明簡約の統合
 
 [検証記録と再検査手順](proof-integration-dec14/README.md)・[変更前の原稿と形式化](https://github.com/growupkuriyama-hub/Papers/tree/a2267353b2f7153a183ca8489af7ed41995b404e/13_arity-and-positive-evidence)
