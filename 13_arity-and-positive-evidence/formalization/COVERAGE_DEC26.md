@@ -8,7 +8,7 @@ for the proof commit and the checks on this edition.
 ## Numbering in the edition of 27 December
 
 The table below keeps the numbers of `074a65a2`, the edition that was
-checked. Section 2 was reordered on 27 December, so these numbers differ
+checked. Sections 2 and 6 were reordered on 27 December, so these numbers differ
 in the current manuscript. The LaTeX labels are unchanged.
 
 | Label | Number in this file | Current number |
@@ -19,6 +19,11 @@ in the current manuscript. The LaTeX labels are unchanged.
 | `th:main` | 2.6 | 2.7 |
 | `def:patterns` | 2.7 | 2.8 |
 | `th:completion` | 2.8 | 2.9 |
+| `cor:letters` | 6.4 | 7.5 |
+| `lem:short` | 6.5 | 6.4 |
+| `lem:fewsites` | 6.6 | 6.5 |
+| `lem:powerbound` | 6.7 | 6.6 |
+| `lem:decomp` | 6.8 | 6.7 |
 
 All other numbers in the table are the current ones. Proposition 5.6
 (`prop:secondhole`) is new and has no Lean witness.
@@ -28,6 +33,10 @@ learners. They are the former (b) and (c), and correspond to `CharBound`
 and `LockBound` in `theorem_2_6`. The former (a) and (d), `RepBound` and
 `ForceBound`, are no longer part of the printed theorem. The Lean name
 `theorem_2_6` keeps the old number.
+
+The printed Theorem 2.9 has three assertions. The former (ii), the count
+of classes on words of transient type, was removed, and the former (iii)
+and (iv) are now (ii) and (iii). `short_completions` still proves all four.
 
 This section only translates numbers. Lean was not rerun, and the
 statements reworded on 27 December have not been compared again with the
