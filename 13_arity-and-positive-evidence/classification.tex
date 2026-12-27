@@ -330,38 +330,59 @@ inner gaps of contexts. For example, for one child of fan-out two the
 templates \((x_{1,1}\mathrm a x_{1,2})\) and \((x_{1,1},x_{1,2})\) are good,
 while \((x_{1,1}x_{1,2})\) is not.
 
+If \(S_0\) occurs in no right-hand side, \(P\) may also contain the rule
+\(S_0\to\eps\). It serves only to put \(\eps\) into the language. Whenever we
+speak of the rules of \(G\) or of its yields and derivation trees, we mean the
+rules displayed above, except that \(|G|\) also counts \(S_0\to\eps\).
+
 The yields \(\Lang_G(A)\subseteq(\Sigma^+)^{d_A}\) are the least sets
 such that \(\rho[\uu u_1,\ldots,\uu u_k]\in \Lang_G(A)\) whenever
 \(A\to\rho(B_1,\ldots,B_k)\) is a rule and \(\uu u_i\in \Lang_G(B_i)\);
 here \(\rho[\uu u_1,\ldots,\uu u_k]\) replaces each \(x_{i,j}\) by
 the \(j\)-th component of \(\uu u_i\). A derivation tree records the
 rules used, and a \emph{sentence tree} is one whose root is
-labelled by a rule of \(S_0\); its yield is a word of
-\(\Lang(G)=\Lang_G(S_0)\subseteq\Sigma^+\). We call \(G\) good if all its
+labelled by a rule of \(S_0\). The language \(\Lang(G)\) consists of the
+yields of the sentence trees, that is, of \(\Lang_G(S_0)\), and of \(\eps\) if
+\(S_0\to\eps\) belongs to \(P\). We call \(G\) good if all its
 rules are good, and trim if every rule and every declared nonterminal
 occur in sentence trees (a nonterminal occurs as the head of a node).
 A \emph{presentation} of a language \(L\) is a good trim MCFG \(G\)
-with \(\Lang(G)=L\setminus\{\eps\}\). CFGs are the MCFGs of fan-out one.
+with \(\Lang(G)=L\). CFGs are the MCFGs of fan-out one.
 \end{definition}
 
 The fan-out of \(G\) is \(\max_A d_A\), and its rank \(r_G\) is the
 largest rank of its rules. We state the bounds for good presentations.
-Standard normalizations preserve \(\Lang(G)\setminus\{\eps\}\)~\cite{Seki,Y11},
-but elimination of empty components can depend on rank. We treat
-rules that are not good in Section~\ref{sec:geometry} and arbitrary CFGs in
-Section~\ref{sec:wordops}. We exclude \(L\subseteq\{\eps\}\) from
-the grammar bounds. A presentation of \(L\) describes only
-\(L\cap\Sigma^+\). The hypotheses constructed below consist of a grammar for
-this part and one bit for \(\eps\), set exactly when \(\eps\) is in
-the sample.
+We treat rules that are not good in Section~\ref{sec:geometry}. Arbitrary
+CFGs, in which any right-hand side may be empty, are covered in
+Section~\ref{sec:wordops}. We exclude \(L\subseteq\{\eps\}\) from the
+grammar bounds.
+
+\paragraph{Empty components.}
+At fan-out two or more we allow the empty word only through \(S_0\to\eps\).
+This does not restrict the languages, since empty components can be
+eliminated~\cite{Seki,Y11}. But the elimination can increase the rule thickness
+exponentially, even at rank two. Take the rules
+\[
+ A_0\to(\mathrm a,\eps),\qquad
+ A_i\to(\lfloor x_{1,1}x_{2,1}\rfloor,\,x_{1,2}x_{2,2}),\qquad
+ A_i\to(\lceil x_{1,1}\rceil,\,\mathrm b\,x_{1,2})
+ \qquad(1\le i\le n)
+\]
+with all children \(A_{i-1}\), and \(S_0\to x_{1,1}\#x_{1,2}\) with child
+\(A_n\). Each rule is used in a sentence of length \(O(n)\). The
+second component of a yield of \(A_n\) is empty only if the first is the word
+\(w_n^*\) of Section~\ref{sec:intro-price}. So the elimination creates a rule
+\(S_0\to x_{1,1}\#\) that is used only for \(w_n^*\#\), a sentence of
+exponential length. At fan-out one this does not happen
+(Lemma~\ref{lem:binary}).
 
 \begin{definition}[Size and thickness]\label{def:measures}
-For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with nonempty language put
+For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with \(\Lang(G)\not\subseteq\{\eps\}\) put
 \[
  |G|=\max\Bigl(1,\ |V|+\sum_{A\to\rho(B_1,\ldots,B_k)\in P}\bigl(1+k+|\rho_1\cdots\rho_{d_A}|\bigr)\Bigr),
 \]
 counting nonterminals, rules, child occurrences, letters and variable
-occurrences. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
+occurrences; the rule \(S_0\to\eps\) contributes one. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
 \(\pi\in P\) let \(\Wuse{\pi}\subseteq \Lang(G)\) be the set of words with a
 sentence tree using \(\pi\). For \(A\in V\) let
 \(\minlen(A)=\min_{\uu u\in \Lang_G(A)}|\uu u|\) be the least total yield length
@@ -390,7 +411,7 @@ either thickness gives the same polynomial classification.
 \subsection{Contexts in derivations}\label{sec:geometry}
 
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
-Let \(G\) be a good trim MCFG with \(\Lang(G)\ne\varnothing\).
+Let \(G\) be a good trim MCFG with \(\Lang(G)\not\subseteq\{\eps\}\).
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item Let a node of a sentence tree for \(w\) be labelled by a rule
 of \(A\), with yield \(\uu u\). Then \(w=E[\uu u]\) for a
@@ -690,7 +711,7 @@ In each of (ii) and (iii) one polynomial, depending only on
 \item If a partial word \(Q\) has a completion in \(L\), then it has one of length
 polynomial in \(|G|,\taurule,|Q|\), uniformly in the rank.
 \item For presentations of rank at most two, every type of a
-word in \(\Lang(G)\) is the type of a word in \(\Lang(G)\) of length polynomial in
+nonempty word in \(\Lang(G)\) is the type of a word in \(\Lang(G)\) of length polynomial in
 \(|G|,\taurule\).
 \end{enumerate}
 \end{theorem}

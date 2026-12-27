@@ -45,9 +45,8 @@ prefix read. Only the last row enlarges the data
 
 The operator \(\Rec{s}\) of~\cite[Section~4.1]{KuriyamaTCS1} names
 nonterminals by observed words. We write \(\MRec_{f,s}\) for its extension to tuples.
-For trivial \(s\) and rank cap \(c\), it is the grammar \(G(K)\)
-of~\cite[Section~4.1]{Y11} with \(p=f\) and \(r=c\), up to trivial unary rules
-and the treatment of \(\eps\).
+For trivial \(s\), rank cap \(c\) and \(K\subseteq\Sigma^+\), it is the grammar
+\(G(K)\) of~\cite[Section~4.1]{Y11} with \(p=f\) and \(r=c\).
 
 \begin{definition}[The tuple operator]\label{def:operator}
 Fix \(f\ge1\) and a rank cap \(c\ge1\). For a finite \(K\subseteq\Sigma^*\), a
@@ -57,16 +56,16 @@ of \(\uu x\). The grammar \(\MRec^{\le c}_{f,s}(K)\) has a start symbol
 \(\widehat S\) of fan-out one, a nonterminal \(\NT{\uu x}\) of fan-out \(d\)
 for every observed \(d\)-tuple \(\uu x\), and the following rules.
 \begin{enumerate}[label=\textup{(\Alph*)}]
-\item[\textup{(S)}] \(\widehat S\to\NT{w}\) for every \(w\in K\cap\Sigma^+\).
-\item[\textup{(U)}] \(\NT{\uu x}\to\NT{\uu z}\) for observed \(\uu x\ne\uu z\)
+\item[\textup{(S)}] \(\widehat S\to\NT{w}\) for every \(w\in K\cap\Sigma^+\),
+and \(\widehat S\to\eps\) if \(\eps\in K\).
+\item[\textup{(U)}] \(\NT{\uu x}\to\NT{\uu z}\) for observed \(\uu x,\uu z\)
 of the same fan-out with \(s(\uu x)=s(\uu z)\) and a common observed context.
 \item[\textup{(D)}] \(\NT{\uu z}\to\rho(\NT{\uu y_1},\ldots,\NT{\uu y_k})\)
 for every observed \(\uu z\), every good template \(\rho\) of rank
 \(k\le c\) and all tuples \(\uu y_1,\ldots,\uu y_k\) of arity at most
 \(f\) with \(\uu z=\rho[\uu y_1,\ldots,\uu y_k]\).
 \end{enumerate}
-Its language contains \(\eps\) exactly when \(\eps\in K\). Allowing all
-ranks defines \(\MRec_{f,s}(K)\).
+Allowing all ranks defines \(\MRec_{f,s}(K)\).
 \end{definition}
 The tuples \(\uu y_i\) in (D) are observed. Filling the other variables
 of \(\rho\) in an observed context of \(\uu z\) gives a context of
@@ -77,8 +76,10 @@ observed in \(\hole\mathrm b\#\hole\mathrm d\) if
 the grammar is finite, also without a cap.
 
 At fan-out one, \(\Rec{s}\) restricts (D) in \(\MRec_{1,s}\) to
-single letters \(\NT{a}\to a\) and splits \(\NT{yz}\to\NT{y}\NT{z}\). The
-grammar is smaller, but the language is the same.
+single letters \(\NT{a}\to a\) and splits \(\NT{yz}\to\NT{y}\NT{z}\). This
+is exactly the grammar \(\Rec{s}(K)\) of~\cite[Section~4.1]{KuriyamaTCS1},
+including the rule \(\widehat S\to\eps\). It is
+smaller than \(\MRec_{1,s}(K)\), but the language is the same.
 
 \begin{lemma}[Binary splits suffice at fan-out one]\label{lem:splits}
 For every finite \(K\subseteq\Sigma^*\) and \(c\ge2\), whether or not \(K\) is contained in a target,
@@ -112,7 +113,8 @@ output, fixing all children but the \(i\)-th gives a context of the
 \(i\)-th child, so we may exchange \(\uu y_i\) for \(\uu y_i'\). Do this
 for each \(i\) in turn.
 
-(b) The empty word is handled by the separate bit. Every
+(b) Only the rule \(\widehat S\to\eps\) yields \(\eps\), and it is present only if
+\(\eps\in K\). Every
 \(w\in K\cap\Sigma^+\) is derived from \(\widehat S\) by (S) and (D), using
 the constant template \(w\) or, for \(\Rec{s}\), splits into letters. For
 the second inclusion we show by induction on derivations that every yield
@@ -135,13 +137,14 @@ and the length of the query. The same holds for \(\Rec{s}\).
 \begin{proof}
 The grammar \(G(K\cap\Sigma^+)\) of~\cite[Section~4.1]{Y11} with \(p=f\) and
 \(r=c\) is computable in time polynomial in \(\|K\|\)~\cite[Lemma~6]{Y11}.
-Deleting its Type~II rules \(\NT{\uu x}\to\NT{\uu z}\) with \(\uu x=\uu z\) or
-\(s(\uu x)\ne s(\uu z)\) gives \(\MRec^{\le c}_{f,s}(K)\). For \(\Rec{s}(K)\),
+Deleting its Type~II rules \(\NT{\uu x}\to\NT{\uu z}\) with
+\(s(\uu x)\ne s(\uu z)\) and adding \(\widehat S\to\eps\) if \(\eps\in K\) gives
+\(\MRec^{\le c}_{f,s}(K)\). For \(\Rec{s}(K)\),
 take \(f=1\), \(c=2\) and keep only the rules (D) of the forms \(\NT{a}\to a\)
 and \(\NT{yz}\to\NT{y}\NT{z}\). Both restrictions are checked in polynomial
 time. Membership of nonempty words is decided by~\cite[Proposition~4]{Y11}, in
 time polynomial in the size of the grammar and the length of the query. The word
-\(\eps\) is decided by its bit.
+\(\eps\) is generated exactly when \(\eps\in K\).
 \end{proof}
 
 \subsection{Short characteristic samples}\label{sec:samples}
@@ -188,12 +191,13 @@ It suffices to consider the two tuple operators, since the case of
 \(\Rec{s}\) follows by Lemma~\ref{lem:splits}. Let a finite \(K\subseteq L\) contain the sample. By
 Lemma~\ref{lem:sound}(b) it remains to show \(L\subseteq \Lang(\Op(K))\).
 For an annotated rule, \(\uu x_X\) and \(\uu z\) have equal type and share the
-observed context \(E_A\). If they differ, (U) gives
-\(\NT{\uu x_X}\to\NT{\uu z}\), and in all cases (D) gives
+observed context \(E_A\). So (U) gives
+\(\NT{\uu x_X}\to\NT{\uu z}\), and (D) gives
 \(\NT{\uu z}\to\rho(\NT{\uu x_{Y_1}},\ldots,\NT{\uu x_{Y_k}})\). Thus renaming each \(X\) to
 \(\NT{\uu x_X}\) turns every derivation tree of \(G\) into a derivation of the
 same word from a name of \(S_0\). This name belongs to \(K\), since
-\(E_{S_0}=\hole\), and (S) starts from it. Two different \(X\) may have
+\(E_{S_0}=\hole\), and (S) starts from it. If \(\eps\in L\), then \(\eps\in K\)
+and (S) contains \(\widehat S\to\eps\). Two different \(X\) may have
 the same name.
 
 For the lengths, a rule writes at most \(\taurule\) letters by
@@ -309,15 +313,16 @@ forms above.
 \end{proof}
 
 \begin{proposition}[One word operator for all hole bounds]\label{prop:binary}
-Let \(L\in\Promise{\holes}{s}\) be generated, up to the empty word, by
-a CFG \(G\) of arbitrary rank. If \(\holes\ge2\) or \(\TC{s}\), then
+Let \(L\in\Promise{\holes}{s}\) be generated by
+a CFG \(G\) of arbitrary rank, in which any right-hand side may be empty. If \(\holes\ge2\) or \(\TC{s}\), then
 \(\Rec{s}\) admits a characteristic sample for \(L\) of \(O_s(|G|)\) words
 and cost polynomial in \(|G|\) and \(\tauruleG\). If \(G\) is a presentation,
 \(\tauruleG=\taurule\).
 \end{proposition}
 \begin{proof}
-The binary form of Lemma~\ref{lem:binary} presents \(L\)
-and has size \(O(|G|)\). Its nonterminal
+The binary form of Lemma~\ref{lem:binary} generates \(L\setminus\{\eps\}\)
+and has size \(O(|G|)\). If \(\eps\in L\), add a new start symbol with a rule to
+the old one and a rule to \(\eps\). This gives a presentation of \(L\). Its nonterminal
 thickness is at most \(\tauruleG\), so its rule thickness is
 \(O(|G|\tauruleG)\) by Lemma~\ref{lem:geometry}(b). Apply
 Corollary~\ref{cor:internal} to this presentation with \(f=1\),
@@ -396,7 +401,7 @@ last recomputes on \(\{x_4,x_3,x_1\}\). The link from \(x_3\) to \(x_1\)
 in \(x_4=\mathrm a x_3\mathrm b\) already gives \(x_2\), so the learner
 skips the update on \(x_2\). It still cannot generate \(x_0\). This
 one-letter word requires a chain of links from a start name of its type,
-and the only such name, \(\NT{x_4}\), has no outgoing link.
+and the only such name, \(\NT{x_4}\), has no link to another name.
 
 An extra update at the first repetition gives a short locking sequence
 if we place that repetition just after the sample. Order still matters:

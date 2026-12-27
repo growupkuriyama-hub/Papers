@@ -115,20 +115,32 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 \]
 の有限集合 \(P\) からなる。ここで \(B_1,\ldots,B_k\in V\)、\(\mathrm{Var}(\rho)=\{x_{i,j}:1\le i\le k,\ 1\le j\le d_{B_i}\}\) である。変数 \(x_{i,j}\) は第 \(i\) 子の第 \(j\) 成分を表す。各変数は \(\rho_1\cdots\rho_{d_A}\) にちょうど一度現れ、各子の変数 \(x_{i,1},\ldots,x_{i,d_{B_i}}\) はこの順に現れるとする。どの \(\rho_j\) も同じ子の隣り合う二変数 \(x_{i,j'}x_{i,j'+1}\) を含まないとき、規則は\emph{良い}という。これは、文脈の内側の隙間を空でないとしたことに対応する。例えばファンアウト二の子が一つなら、テンプレート \((x_{1,1}\mathrm a x_{1,2})\) と \((x_{1,1},x_{1,2})\) は良く、\((x_{1,1}x_{1,2})\) は良くない。
 
+\(S_0\) がどの右辺にも現れないとき、\(P\) は規則 \(S_0\to\eps\) も含んでよい。この規則は、言語に \(\eps\) を入れるためだけのものである。以下、\(G\) の規則、産出、導出木というときは上に示した形の規則だけを考える。ただし \(|G|\) では \(S_0\to\eps\) も数える。
+
 産出 \(\Lang_G(A)\subseteq(\Sigma^+)^{d_A}\) は、規則 \(A\to\rho(B_1,\ldots,B_k)\) と \(\uu u_i\in \Lang_G(B_i)\) について常に \(\rho[\uu u_1,\ldots,\uu u_k]\in \Lang_G(A)\) となる最小の集合である。ここで \(\rho[\uu u_1,\ldots,\uu u_k]\) は各 \(x_{i,j}\) を \(\uu u_i\) の第 \(j\) 成分で置き換えたものである。
-導出木は使った規則を記録し、根が \(S_0\) の規則でラベル付けされたものを\emph{文の木}と呼ぶ。その産出は \(\Lang(G)=\Lang_G(S_0)\subseteq\Sigma^+\) の語である。
+導出木は使った規則を記録し、根が \(S_0\) の規則でラベル付けされたものを\emph{文の木}と呼ぶ。言語 \(\Lang(G)\) は、文の木の産出全体、すなわち \(\Lang_G(S_0)\) と、\(P\) が \(S_0\to\eps\) を含むときの \(\eps\) からなる。
 すべての規則が良いとき \(G\) を良いといい、すべての規則と宣言されたすべての非終端記号が文の木に現れるとき刈り込まれているという（非終端記号は節点の規則の左辺として現れる）。
-言語 \(L\) の\emph{表示}とは、\(\Lang(G)=L\setminus\{\eps\}\) を満たす良い刈り込まれた MCFG \(G\) である。CFG はファンアウト一の MCFG である。
+言語 \(L\) の\emph{表示}とは、\(\Lang(G)=L\) を満たす良い刈り込まれた MCFG \(G\) である。CFG はファンアウト一の MCFG である。
 \end{definition}
 
-文法のファンアウトは \(\max_A d_A\)、ランク \(r_G\) は規則のランクの最大値である。通常の正規化は \(\Lang(G)\setminus\{\eps\}\) を保つ~\cite{Seki,Y11} が、空成分の除去はランクに依存しうる。良くない規則は第~\ref{sec:geometry}節、一般の CFG は第~\ref{sec:wordops}節で扱う。\(L\subseteq\{\eps\}\) は文法の評価から除く。\(L\) の表示が記述するのは \(L\cap\Sigma^+\) だけである。以下で構成する仮説は、この部分の文法と、\(\eps\) の所属を示す一ビットからなる。このビットは、標本が \(\eps\) を含むときに限り立てる。
+文法のファンアウトは \(\max_A d_A\)、ランク \(r_G\) は規則のランクの最大値である。良くない規則は第~\ref{sec:geometry}節で扱う。どの右辺も空にできる一般の CFG は、第~\ref{sec:wordops}節で扱う。\(L\subseteq\{\eps\}\) は文法の評価から除く。
+
+\paragraph{空の成分}
+ファンアウト二以上では、空語は \(S_0\to\eps\) だけで許す。空の成分は除去できるので~\cite{Seki,Y11}、これで扱える言語が減ることはない。しかし除去すると、ランク二でも規則の厚みが指数的に増えることがある。規則
+\[
+ A_0\to(\mathrm a,\eps),\qquad
+ A_i\to(\lfloor x_{1,1}x_{2,1}\rfloor,\,x_{1,2}x_{2,2}),\qquad
+ A_i\to(\lceil x_{1,1}\rceil,\,\mathrm b\,x_{1,2})
+ \qquad(1\le i\le n)
+\]
+を考える。子はすべて \(A_{i-1}\) である。さらに、子が \(A_n\) の規則 \(S_0\to x_{1,1}\#x_{1,2}\) を加える。どの規則も長さ \(O(n)\) の文で使われる。\(A_n\) の産出の第二成分が空になるのは、第一成分が第~\ref{sec:intro-price}節の語 \(w_n^*\) のときだけである。従って除去で生じる規則 \(S_0\to x_{1,1}\#\) は、指数長の文 \(w_n^*\#\) にしか使われない。ファンアウト一ではこのようなことは起きない（補題~\ref{lem:binary}）。
 
 \begin{definition}[サイズと厚み]\label{def:measures}
-言語が空でない刈り込まれた MCFG \(G=(V,\Sigma,P,S_0)\) について
+\(\Lang(G)\not\subseteq\{\eps\}\) である刈り込まれた MCFG \(G=(V,\Sigma,P,S_0)\) について
 \[
  |G|=\max\Bigl(1,\ |V|+\sum_{A\to\rho(B_1,\ldots,B_k)\in P}\bigl(1+k+|\rho_1\cdots\rho_{d_A}|\bigr)\Bigr)
 \]
-とおく。これは非終端記号、規則、子の位置、文字、変数の出現を数える。タプルについて \(|\uu u|=\sum_j|u_j|\) と書き、\(\pi\in P\) について \(\pi\) を使う文の木をもつ語の集合を \(\Wuse{\pi}\subseteq \Lang(G)\) とする。\(A\in V\) について \(A\) の最短総産出長を \(\minlen(A)=\min_{\uu u\in \Lang_G(A)}|\uu u|\) とする（刈り込みにより存在する）。規則 \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) について、\(\rho_1\cdots\rho_{d_A}\) の文字数を \(a_\pi\) とし、
+とおく。これは非終端記号、規則、子の位置、文字、変数の出現を数える。規則 \(S_0\to\eps\) の寄与は一である。タプルについて \(|\uu u|=\sum_j|u_j|\) と書き、\(\pi\in P\) について \(\pi\) を使う文の木をもつ語の集合を \(\Wuse{\pi}\subseteq \Lang(G)\) とする。\(A\in V\) について \(A\) の最短総産出長を \(\minlen(A)=\min_{\uu u\in \Lang_G(A)}|\uu u|\) とする（刈り込みにより存在する）。規則 \(\pi\colon A\to\rho(B_1,\ldots,B_k)\) について、\(\rho_1\cdots\rho_{d_A}\) の文字数を \(a_\pi\) とし、
 \[
  \minlen(\pi)=a_\pi+\sum_{i=1}^k\mu(B_i)
 \]
@@ -145,7 +157,7 @@ MCFG \(G=(V,\Sigma,P,S_0)\) は、非終端記号の有限集合 \(V=V(G)\)（�
 \subsection{導出の中の文脈}\label{sec:geometry}
 
 \begin{lemma}[幾何と短い証人]\label{lem:geometry}
-\(G\) を \(\Lang(G)\ne\varnothing\) である良い刈り込まれた MCFG とする。
+\(G\) を \(\Lang(G)\not\subseteq\{\eps\}\) である良い刈り込まれた MCFG とする。
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item \(w\) の文の木で \(A\) の規則でラベル付けされた節点の産出を \(\uu u\) とする。このとき \(d_A\) 穴文脈 \(E\) で \(w=E[\uu u]\) となるものがあり、この節点の部分木を産出 \(\uu u'\) をもつ \(A\) の任意の導出木に置き換えると文 \(E[\uu u']\) が得られる。特に、各 \(A\in V\) について、\(\ctxlen{E_A}\le\taurule\) で、すべての \(\uu u\in \Lang_G(A)\) について \(E_A[\uu u]\in \Lang(G)\) となる \(d_A\) 穴文脈 \(E_A\) があり、\(E_{S_0}=\hole\) とする。
 \item \(A\) の各規則 \(\pi\) について \(\minlen(A)\le\minlen(\pi)\) かつ \(a_\pi\le\mu(\pi)\le\taurule\) である。さらに \(\tauNT\le\taurule\le|G|(1+\tauNT)\) である。この部分は規則が良くなくても成り立つ。
@@ -268,7 +280,7 @@ f=1 & \mathcal C_{1,2} & \subsetneq & \mathcal C_{1,1}\\[-.5ex]
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \(\holes\ge2\) または \(\TC{s}\) が成立する。
 \item 空所語 \(Q\) が \(L\) に充足語をもてば、ランクによらず \(|G|,\taurule,|Q|\) の多項式長のものをもつ。
-\item ランク二以下の表示では、\(\Lang(G)\) の語の型はどれも、\(|G|,\taurule\) の多項式長の \(\Lang(G)\) の語の型である。
+\item ランク二以下の表示では、\(\Lang(G)\) の空でない語の型はどれも、\(|G|,\taurule\) の多項式長の \(\Lang(G)\) の語の型である。
 \end{enumerate}
 \end{theorem}
 
