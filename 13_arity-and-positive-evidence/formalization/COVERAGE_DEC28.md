@@ -19,7 +19,7 @@ statements assume that the typing is onto.
 | 2.1 | `def:sub` | all | `SubAt`, `SubUpTo`, `typedEquiv`, `TupleContext`: positive components, separated holes, possibly empty outer pieces. |
 | 2.2 | `def:mcfg` | all | `General.Rule`, `General.Grammar`, `General.Der`, `General.Ctx`, `General.Trim`: arbitrary templates, empty components allowed. The older `CountedMCFG` is the good case. |
 | 2.3 | `def:measures` | all | `General.mu`, `General.ruleMu`, `General.ThickLE`; `empty_word_measures` for the language of the empty word. `General.size` for |G|. |
-| 2.4 | `lem:geometry` | all | (a) `General.Ctx.accepts`, `fill_down`; `good_context` for the claim on good rules (`goodPart` has exactly the trees that use only good rules). (b) `mu_le_ruleMu`, `ruleMu_le`, `mu_le_thick`; `thick_le_size` for the last inequality, with `General.size`. (c) `General.short_around`, with the printed bound |V|τ, for the statement printed since the revision of 28 December. The statement at `8a01a4f4` also keeps gaps nonempty; it is `General.short_surrounding`, with a bound quadratic in |V|. |
+| 2.4 | `lem:geometry` | all | (a) `General.Ctx.accepts`, `fill_down`; the claim on good rules (`good_context`, `goodPart`) was printed until 28 December and has been removed from the lemma. (b) `mu_le_ruleMu`, `ruleMu_le`, `mu_le_thick`; `thick_le_size` for the last inequality, with `General.size`. (c) `General.short_around`, with the printed bound |V|τ, for the statement printed since the revision of 28 December. The statement at `8a01a4f4` also keeps gaps nonempty; it is `General.short_surrounding`, with a bound quadratic in |V|. |
 | 2.5 | `def:transient` | all | `MinimalIdeal`, `FibreCondition`. **new** `tc_iff_primitive` for the reformulation by one primitive word that follows the definition, with a shortest word of length at most the size of the semigroup; `tc_table_test` for a polynomial number of steps from the table and the letter images. The checked test uses products in the table. It does not certify each step of the printed minimal-ideal computation and product-automaton construction. |
 | 2.6 | `def:evidence` | all | `Characteristic`, `IsText`, `TxtExOn`, `SemanticLock`, `cost`, `seqCost`. |
 | 2.7 | `th:main` | all | `General.evidence_upper` for (a), with the computable operator `mainOperator` fixed before the target: Rec_s at fan-out one, MRec on enlarged data otherwise. `General.evidence_lower` for (b): success is required for all targets, the hard targets are given by good presentations of rank two and linear size and thickness. The target {λ} is included. |
@@ -71,7 +71,7 @@ statements assume that the typing is onto.
 ## Files for this edition
 
 - `P13/GeneralGrammar.lean`, `GeneralThickness.lean`, `GeneralSurround.lean`: Section 2.
-- `P13/GeneralGood.lean`: Lemma 2.4(a) for good rules.
+- `P13/GeneralGood.lean`: the claim on good rules in the earlier Lemma 2.4(a), no longer printed.
 - `P13/GeneralHeight.lean`, `GeneralTree.lean`, `GeneralPattern.lean`: Section 4.
 - `P13/GeneralExchange.lean`, `GeneralDense.lean`, `GeneralPostorder.lean`, `GeneralMarked.lean`,
   `GeneralCompletion.lean`, `GeneralTheorem29.lean`: Section 5.2 and Theorem 2.9.
