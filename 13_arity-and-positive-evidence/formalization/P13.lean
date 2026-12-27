@@ -855,3 +855,11 @@ import P13.GeneralDense
 import P13.GeneralMarked
 import P13.GeneralCompletion
 import P13.GeneralTheorem29
+import P13.GeneralTrace
+import P13.GeneralTemplate
+import P13.GeneralNames
+import P13.GeneralWitness
+import P13.GeneralOperator
+import P13.GeneralSamples
+import P13.GeneralFanOne
+import P13.GeneralEdition

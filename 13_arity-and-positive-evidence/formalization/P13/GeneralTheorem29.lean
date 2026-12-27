@@ -246,14 +246,14 @@ theorem vars_length_le (l : List (Sym A)) : (vars l).length ≤ l.length := by
   | nil => rfl
   | cons a l ih => cases a <;> simp [vars] <;> omega
 
-/-- Theorem 2.9 for at least two holes, for arbitrary MCFGs: components may be empty,
-rules need not be good, and the rank is not bounded. -/
-theorem short_completions [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S]
+/-- The same bound for partial words over the types with an identity. -/
+theorem short_completions_ext [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S]
     (s : PosWord A →ₙ* S) {f h : ℕ} (hfh : f ≤ h) (h2 : 2 ≤ h) :
     ∃ c d : ℕ, ∀ {N : Type*} [Fintype N] (G : Grammar A N) (P : Finset (N × Rule A N)) (t : ℕ),
       Trim G → (∀ x, x ∈ G.rules ↔ x ∈ P) → (∀ X, G.fan X ≤ f) → ThickLE G t →
-      SubUpTo s (words (lang G)) h → ∀ Q : List (A ⊕ S), (∃ w ∈ lang G, PFits s Q w) →
-        ∃ w ∈ lang G, PFits s Q w ∧ w.length ≤ c*(size P + t + Q.length + 1)^d := by
+      SubUpTo s (words (lang G)) h → ∀ Q : List (A ⊕ WithOne S),
+        (∃ w ∈ lang G, Fits (ofHom s) Q w) →
+        ∃ w ∈ lang G, Fits (ofHom s) Q w ∧ w.length ≤ c*(size P + t + Q.length + 1)^d := by
   classical
   obtain ⟨c₀, b, B, k, hR⟩ := exists_nform s
   let M := (Fintype.card S).factorial
@@ -276,11 +276,24 @@ theorem short_completions [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S
     (fun X r hr => by have := hone X r hr; omega) hF hfh h2
     (fun j h0 hj => subD_of_subAt h0 (hSub j h0 hj))
     (fun a b hab => Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)) R
-    (Nat.factorial_pos _) hM (Q.map (Sum.map id ((↑) : S → WithOne S)))
-    (by obtain ⟨w, h1, h2⟩ := hQ; exact ⟨w, h1, (pfits_iff s Q w).mp h2⟩)
-  refine ⟨w, w1, (pfits_iff s Q w).mpr w2, w3.trans ?_⟩
-  rw [List.length_map]
+    (Nat.factorial_pos _) hM Q hQ
+  refine ⟨w, w1, w2, w3.trans ?_⟩
   exact hcd (Fintype.card N) Q.length t (size P) (size P) (size P + t + Q.length)
     (by unfold size; omega) (by omega) (by omega) (by omega) (by omega)
+
+/-- Theorem 2.9 for at least two holes, for arbitrary MCFGs: components may be empty,
+rules need not be good, and the rank is not bounded. -/
+theorem short_completions [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S]
+    (s : PosWord A →ₙ* S) {f h : ℕ} (hfh : f ≤ h) (h2 : 2 ≤ h) :
+    ∃ c d : ℕ, ∀ {N : Type*} [Fintype N] (G : Grammar A N) (P : Finset (N × Rule A N)) (t : ℕ),
+      Trim G → (∀ x, x ∈ G.rules ↔ x ∈ P) → (∀ X, G.fan X ≤ f) → ThickLE G t →
+      SubUpTo s (words (lang G)) h → ∀ Q : List (A ⊕ S), (∃ w ∈ lang G, PFits s Q w) →
+        ∃ w ∈ lang G, PFits s Q w ∧ w.length ≤ c*(size P + t + Q.length + 1)^d := by
+  obtain ⟨c, d, h⟩ := short_completions_ext s hfh h2
+  refine ⟨c, d, ?_⟩
+  intro N _ G P t hG hP hF hT hSub Q ⟨w, h1, h2⟩
+  obtain ⟨v, v1, v2, v3⟩ := h G P t hG hP hF hT hSub (Q.map (Sum.map id ((↑) : S → WithOne S)))
+    ⟨w, h1, (pfits_iff s Q w).mp h2⟩
+  exact ⟨v, v1, (pfits_iff s Q v).mpr v2, by simpa using v3⟩
 
 end P13.General
