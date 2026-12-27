@@ -460,3 +460,32 @@
   Next: independently label a fresh mathematical PDF page sample before
   evaluating the extraction, and broaden current-edition annotations
   without treating tuned queries as an independent benchmark.
+
+## 2026-12-27: new second-hole statement and another pinned edition
+
+- Main TeX pinned at `d4e097ccd6339861451993b66943c54cda362f75`.
+  English/Japanese inventories match in ordered labels, kinds and
+  all 41 numbers; one example lacks a TeX label. Verified all 18 input
+  blobs against their Git hashes. Added 41 locators and 35 explicit
+  reference edges (592 records, 15 tracks, 407 edges overall).
+- New Proposition 5.6 (price of a second hole) has EN completion.tex:326
+  and JA completion.tex:195; its hypothesis about intersection with
+  equal blocks is retained. Earlier 3.10 is Lemma on texts, current
+  3.10 is the reduced-data proposition. Both edition controls and
+  absence of Proposition 5.6 in the earlier track are tested.
+- Three source-checked bilingual paraphrases. Targeted three-query
+  diagnostic improves 1/3 top-five to 3/3 rank-one; includes a prior
+  suggested question about the bound on disjoint aligned intervals.
+  Not an independent retrieval evaluation or mathematical audit.
+- CP325 is a real later Lean audit on source `074a65a`, NOT on this
+  newer pin: compare found substantive TeX differences and the new
+  Proposition 5.6. Do not transfer audit mappings merely by label.
+  Next add a separately pinned CP325 audit crosswalk after checking
+  its exact source and proof commits; CP323 likewise applies only
+  to its verified edition, not to the current changes.
+- Three private connector PDFs matched catalog hashes for the updated
+  173-entry catalog. Fresh private index: three distinct byte hashes,
+  36 page observations, no textless pages and 33 numbered candidates.
+  Reopened and replayed exact sources; counts unchanged. Noncumulative,
+  unreviewed candidates; no private identifiers, text or PDFs published.
+- All 38 regression tests pass; records, edges and report regenerate.
