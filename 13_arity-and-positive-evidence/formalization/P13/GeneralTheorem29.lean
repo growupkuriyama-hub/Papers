@@ -184,30 +184,29 @@ theorem PolyB.pow {F : ℕ → ℕ} (h : PolyB F) (n : ℕ) : PolyB fun x => F x
   | zero => simpa using PolyB.const 1
   | succ n ih => simpa only [pow_succ] using ih.mul h
 
-theorem poly_bound (b θ f Δ B k : ℕ) : ∃ c d, ∀ ν m t V r x : ℕ, ν ≤ x → m ≤ x → t ≤ x →
-    V ≤ x → r ≤ x →
-    let H := heightB ν θ f (m*(b+1))
-    let U := subB (fun U => B*(U+1)^k) Δ f t V H
+theorem poly_bound (b θ f Δ B k : ℕ) : ∃ c d, ∀ ν m t r x : ℕ, ν ≤ x → m ≤ x → t ≤ x →
+    r ≤ x →
+    let H := heightB ν θ f m
+    let U := subB (fun U => B*(U+1)^k) Δ f t r H
     m*(b+1)*(H*(t+r*U)) + U ≤ c*(x+1)^d := by
-  have hH : PolyB fun x => heightB x θ f (x*(b+1)) := by
+  have hH : PolyB fun x => heightB x θ f x := by
     unfold heightB
-    exact .mul .id (.pow (.mul (.mul (.add (.mul .id (.const _)) (.const _)) (.const _))
-      (.mul (.mul (.add (.mul .id (.const _)) (.const _)) (.const _)) (.const _))) f)
-  have hU : PolyB fun x => subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f (x*(b+1))) := by
+    exact .mul .id (.pow (.add (.pow (.mul (.add .id (.const _)) (.const _)) 2) (.const _)) f)
+  have hU : PolyB fun x => subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f x) := by
     unfold subB
-    exact .add .id (.mul (.pow (.mul (.const _) (.pow (.mul (.const _) (.pow (.add
-      (.add (.mul (.const _) (.add (.mul hH .id) (.const _))) (.mul hH .id)) (.const _)) k)) 2)) f)
-        (.add .id (.const _)))
-  obtain ⟨c, d, hcd⟩ : PolyB fun x => x*(b+1)*(heightB x θ f (x*(b+1)) *
-      (x + x*subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f (x*(b+1))))) +
-        subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f (x*(b+1))) :=
+    exact .mul .id (.pow (.pow (.mul (.const _) (.pow (.add
+      (.add (.mul hH .id) (.mul (.const _) (.add (.mul (.const _) (.mul .id hH)) (.const _))))
+        (.const _)) k)) 2) f)
+  obtain ⟨c, d, hcd⟩ : PolyB fun x => x*(b+1)*(heightB x θ f x *
+      (x + x*subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f x))) +
+        subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f x) :=
     .add (.mul (.mul .id (.const _)) (.mul hH (.add .id (.mul .id hU)))) hU
-  refine ⟨c, d, fun ν m t V r x h1 h2 h3 h4 h5 => ?_⟩
+  refine ⟨c, d, fun ν m t r x h1 h2 h3 h5 => ?_⟩
   intro H U
-  have e1 : H ≤ heightB x θ f (x*(b+1)) := by
+  have e1 : H ≤ heightB x θ f x := by
     simp only [H, heightB]
     gcongr
-  have e2 : U ≤ subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f (x*(b+1))) := by
+  have e2 : U ≤ subB (fun U => B*(U+1)^k) Δ f x x (heightB x θ f x) := by
     simp only [U, subB]
     gcongr
   have hx := hcd x
@@ -241,19 +240,14 @@ theorem pfits_iff (s : PosWord A →ₙ* S) : ∀ (Q : List (A ⊕ S)) (w : List
         exact WithOne.one_ne_coe hu
       exact ⟨⟨_, hne⟩, v, rfl, WithOne.coe_inj.mp ((ofHom_pos s hne).symm.trans hu), hv⟩
 
-theorem vars_length_le (l : List (Sym A)) : (vars l).length ≤ l.length := by
-  induction l with
-  | nil => rfl
-  | cons a l ih => cases a <;> simp [vars] <;> omega
-
-/-- The same bound for partial words over the types with an identity. -/
-theorem short_completions_ext [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S]
+/-- Theorem 2.9 for at least two holes, for arbitrary MCFGs: components may be empty,
+rules need not be good, and the rank is not bounded. -/
+theorem short_completions [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S]
     (s : PosWord A →ₙ* S) {f h : ℕ} (hfh : f ≤ h) (h2 : 2 ≤ h) :
     ∃ c d : ℕ, ∀ {N : Type*} [Fintype N] (G : Grammar A N) (P : Finset (N × Rule A N)) (t : ℕ),
       Trim G → (∀ x, x ∈ G.rules ↔ x ∈ P) → (∀ X, G.fan X ≤ f) → ThickLE G t →
-      SubUpTo s (words (lang G)) h → ∀ Q : List (A ⊕ WithOne S),
-        (∃ w ∈ lang G, Fits (ofHom s) Q w) →
-        ∃ w ∈ lang G, Fits (ofHom s) Q w ∧ w.length ≤ c*(size P + t + Q.length + 1)^d := by
+      SubUpTo s (words (lang G)) h → ∀ Q : List (A ⊕ S), (∃ w ∈ lang G, PFits s Q w) →
+        ∃ w ∈ lang G, PFits s Q w ∧ w.length ≤ c*(size P + t + Q.length + 1)^d := by
   classical
   obtain ⟨c₀, b, B, k, hR⟩ := exists_nform s
   let M := (Fintype.card S).factorial
@@ -271,29 +265,79 @@ theorem short_completions_ext [Fintype A] [DecidableEq A] [Fintype S] [Decidable
     induction x using WithOne.recOneCoe with
     | one => simp
     | coe x => exact Observation.factorial_idempotent x
-  obtain ⟨w, w1, w2, w3⟩ := completion_bound hG hT (V := size P) (r := size P)
-    (fun X r hr => (vars_length_le _).trans (by have := hone X r hr; omega))
+  have hones : NoOnes (Q.map (Sum.map id ((↑) : S → WithOne S))) := by
+    intro t ht
+    obtain ⟨q, _, hq⟩ := List.mem_map.mp ht
+    rcases q with a | e
+    · simp at hq
+    · simp only [Sum.map_inr, Sum.inr.injEq] at hq
+      rw [← hq]; exact WithOne.coe_ne_one
+  have hs1 : 1 ≤ size P := by
+    have : 0 < Fintype.card N := Fintype.card_pos_iff.mpr ⟨G.start⟩
+    unfold size; omega
+  obtain ⟨w, w1, w2, w3⟩ := completion_bound hG hT (r := size P) hs1
     (fun X r hr => by have := hone X r hr; omega) hF hfh h2
-    (fun j h0 hj => subD_of_subAt h0 (hSub j h0 hj))
-    (fun a b hab => Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)) R
-    (Nat.factorial_pos _) hM Q hQ
-  refine ⟨w, w1, w2, w3.trans ?_⟩
-  exact hcd (Fintype.card N) Q.length t (size P) (size P) (size P + t + Q.length)
-    (by unfold size; omega) (by omega) (by omega) (by omega) (by omega)
+    (fun j h0 hj => subD_of_subAt h0 (hSub j h0 hj)) R
+    (Nat.factorial_pos _) hM (Q.map (Sum.map id ((↑) : S → WithOne S))) hones
+    (by obtain ⟨w, h1, h2⟩ := hQ; exact ⟨w, h1, (pfits_iff s Q w).mp h2⟩)
+  refine ⟨w, w1, (pfits_iff s Q w).mpr w2, w3.trans ?_⟩
+  rw [List.length_map]
+  exact hcd (Fintype.card N) Q.length t (size P) (size P + t + Q.length)
+    (by unfold size; omega) (by omega) (by omega) (by omega)
 
-/-- Theorem 2.9 for at least two holes, for arbitrary MCFGs: components may be empty,
-rules need not be good, and the rank is not bounded. -/
-theorem short_completions [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S]
+/-- Drop the slots that ask for the empty word. -/
+def dropOnes : List (A ⊕ WithOne S) → List (A ⊕ S)
+  | [] => []
+  | Sum.inl a :: Q => Sum.inl a :: dropOnes Q
+  | Sum.inr none :: Q => dropOnes Q
+  | Sum.inr (some t) :: Q => Sum.inr t :: dropOnes Q
+
+theorem fits_dropOnes (s : PosWord A →ₙ* S) : ∀ (Q : List (A ⊕ WithOne S)) (w : List A),
+    Fits (ofHom s) Q w ↔ PFits s (dropOnes Q) w
+  | [], _ => Iff.rfl
+  | Sum.inl a :: Q, w => by simp only [Fits, dropOnes, PFits, fits_dropOnes s Q]
+  | Sum.inr none :: Q, w => by
+    simp only [Fits, dropOnes, ← fits_dropOnes s Q]
+    constructor
+    · rintro ⟨u, v, rfl, hu, hv⟩
+      have : u = [] := (ofHom s).one u hu
+      rw [this]; exact hv
+    · intro hw
+      exact ⟨[], w, rfl, (ofHom s).nil, hw⟩
+  | Sum.inr (some t) :: Q, w => by
+    simp only [Fits, dropOnes, PFits, ← fits_dropOnes s Q]
+    constructor
+    · rintro ⟨u, v, rfl, hu, hv⟩
+      have hne : u ≠ [] := by
+        rintro rfl
+        rw [(ofHom s).nil] at hu
+        exact WithOne.one_ne_coe hu
+      exact ⟨⟨_, fun e => hne (FreeMonoid.ofList.injective e)⟩, v, rfl,
+        WithOne.coe_inj.mp ((ofHom_pos s (fun e => hne (FreeMonoid.ofList.injective e))).symm.trans hu), hv⟩
+    · rintro ⟨u, v, rfl, rfl, hv⟩
+      exact ⟨_, v, rfl, extendTyping_pos s u, hv⟩
+
+omit [Semigroup S] in
+theorem dropOnes_length (Q : List (A ⊕ WithOne S)) : (dropOnes Q).length ≤ Q.length := by
+  induction Q with
+  | nil => exact le_rfl
+  | cons q Q ih => rcases q with a | (_ | t) <;> simp only [dropOnes, List.length_cons] <;> omega
+
+/-- The same bound for partial words over the types with an identity. -/
+theorem short_completions_ext [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S]
     (s : PosWord A →ₙ* S) {f h : ℕ} (hfh : f ≤ h) (h2 : 2 ≤ h) :
     ∃ c d : ℕ, ∀ {N : Type*} [Fintype N] (G : Grammar A N) (P : Finset (N × Rule A N)) (t : ℕ),
       Trim G → (∀ x, x ∈ G.rules ↔ x ∈ P) → (∀ X, G.fan X ≤ f) → ThickLE G t →
-      SubUpTo s (words (lang G)) h → ∀ Q : List (A ⊕ S), (∃ w ∈ lang G, PFits s Q w) →
-        ∃ w ∈ lang G, PFits s Q w ∧ w.length ≤ c*(size P + t + Q.length + 1)^d := by
-  obtain ⟨c, d, h⟩ := short_completions_ext s hfh h2
+      SubUpTo s (words (lang G)) h → ∀ Q : List (A ⊕ WithOne S),
+        (∃ w ∈ lang G, Fits (ofHom s) Q w) →
+        ∃ w ∈ lang G, Fits (ofHom s) Q w ∧ w.length ≤ c*(size P + t + Q.length + 1)^d := by
+  obtain ⟨c, d, h⟩ := short_completions s hfh h2
   refine ⟨c, d, ?_⟩
   intro N _ G P t hG hP hF hT hSub Q ⟨w, h1, h2⟩
-  obtain ⟨v, v1, v2, v3⟩ := h G P t hG hP hF hT hSub (Q.map (Sum.map id ((↑) : S → WithOne S)))
-    ⟨w, h1, (pfits_iff s Q w).mp h2⟩
-  exact ⟨v, v1, (pfits_iff s Q v).mpr v2, by simpa using v3⟩
+  obtain ⟨v, v1, v2, v3⟩ := h G P t hG hP hF hT hSub (dropOnes Q)
+    ⟨w, h1, (fits_dropOnes s Q w).mp h2⟩
+  refine ⟨v, v1, (fits_dropOnes s Q v).mpr v2, v3.trans ?_⟩
+  have := dropOnes_length Q
+  exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)
 
 end P13.General

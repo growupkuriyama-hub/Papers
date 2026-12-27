@@ -66,91 +66,137 @@ theorem names_exist (s : PosWord A →ₙ* S) {f h : ℕ} (hfh : f ≤ h)
     have hN : Fintype.card N ≤ x := by unfold size at hx; omega
     have ht : t ≤ x := by omega
     exact Nat.mul_le_mul hN ht
-  have hname : ∀ σ : Sort' N (WithOne S), ∃ y D : Tup A, ∀ vs z, Node G (ofHom s) σ vs z →
-      Name G (ofHom s) σ (ℓ x) y D := by
+  have hname : ∀ σ : Sort' N (WithOne S), ∃ y D : Tup A, (∀ vs z, Node G (ofHom s) σ vs z →
+      Name G (ofHom s) σ (ℓ x) y D) ∧ (σ.2.2.2 = [] → y = []) := by
     intro σ
     by_cases hσ : ∃ vs z, Node G (ofHom s) σ vs z
     · obtain ⟨vs, z, hn⟩ := hσ
       obtain ⟨y, D, hD⟩ := exists_name hC hP.fan hfh hSD hsur hn
-      exact ⟨y, D, fun _ _ _ => hD⟩
-    · exact ⟨[], [], fun vs z hn => (hσ ⟨vs, z, hn⟩).elim⟩
-  choose nx nD hok using hname
-  exact ⟨⟨nx, nD, hok⟩⟩
+      refine ⟨y, D, fun _ _ _ => hD, fun h0 => (hn.ne ?_).elim⟩
+      have e := hn.sort
+      rw [← e] at h0
+      simpa [sortOf, typ] using h0
+    · exact ⟨[], [], fun vs z hn => (hσ ⟨vs, z, hn⟩).elim, fun _ => rfl⟩
+  choose nx nD hok hnil using hname
+  exact ⟨⟨nx, nD, hok, hnil⟩⟩
 
 /-! ### Counting sorts and annotated rules -/
 
 section Count
 variable {T : Type} [Monoid T] [Fintype T] {N : Type*} [Fintype N] {τ : Typing A T}
 
-noncomputable def sortFrom (G : Grammar A N) (f : ℕ) (x : N × (Fin (f+1) → Bool) × (Fin f → T)) :
-    Sort' N T :=
-  (x.1, (List.range (G.fan x.1+1)).map (fun j => if h : j < f+1 then x.2.1 ⟨j, h⟩ else false),
-    (List.range (G.fan x.1)).map (fun j => if h : j < f then x.2.2 ⟨j, h⟩ else 1))
+/-- Codes for the sorts of one nonterminal. There are 4^f(|S|+1)^f of them. -/
+abbrev Code (f : ℕ) (T : Type) := (Fin f → Bool) × (Fin f → Bool) × (Fin f → T)
 
-theorem list_from {α : Type*} (l : List α) (F : ℕ) (hl : l.length ≤ F) (d : α) :
-    l = (List.range l.length).map fun j => if h : j < F then
-      (fun i : Fin F => (l[i.val]?).getD d) ⟨j, h⟩ else d := by
-  apply List.ext_getElem (by simp)
+omit [Monoid T] in
+theorem code_card (f : ℕ) : Fintype.card (Code f T) = 4^f * Fintype.card T^f := by
+  simp only [Code, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_bool]
+  rw [show 4 = 2*2 from rfl, mul_pow, mul_assoc]
+
+def readB {f : ℕ} (m : Fin f → Bool) (n : ℕ) : List Bool :=
+  (List.range n).map fun j => if h : j < f then m ⟨j, h⟩ else false
+
+theorem readB_surj {f : ℕ} (l : List Bool) (h : l.length ≤ f) : ∃ m : Fin f → Bool,
+    readB m l.length = l := by
+  refine ⟨fun i => (l[i.val]?).getD false, ?_⟩
+  apply List.ext_getElem (by simp [readB])
   intro n h1 h2
-  simp [show n < F by omega, List.getElem?_eq_getElem h1]
+  simp [readB, show n < f by omega, List.getElem?_eq_getElem h2]
+
+open Classical in
+noncomputable def readT {f : ℕ} (g : Fin f → T) : List T := (List.ofFn g).filter (· ≠ 1)
+
+omit [Fintype T] in
+theorem readT_surj {f : ℕ} : ∀ (l : List T), l.length ≤ f → (∀ t ∈ l, t ≠ 1) →
+    ∃ g : Fin f → T, readT g = l := by
+  classical
+  induction f with
+  | zero =>
+    intro l h _
+    exact ⟨fun _ => 1, by rw [List.length_eq_zero_iff.mp (Nat.le_zero.mp h)]; simp [readT]⟩
+  | succ f ih =>
+    intro l h h1
+    cases l with
+    | nil => exact ⟨fun _ => 1, by simp [readT, List.filter_eq_nil_iff, List.mem_ofFn]⟩
+    | cons t l =>
+      obtain ⟨g, hg⟩ := ih l (by simpa using h) fun u hu => h1 u (by simp [hu])
+      refine ⟨Fin.cons t g, ?_⟩
+      have ht : t ≠ 1 := h1 t (by simp)
+      simp only [readT] at hg ⊢
+      rw [List.ofFn_succ]
+      simp only [Fin.cons_zero, Fin.cons_succ]
+      rw [List.filter_cons, if_pos (decide_eq_true ht)]
+      exact congrArg (t :: ·) hg
+
+noncomputable def sortFrom (G : Grammar A N) (f : ℕ) (X : N) (c : Code f T) : Sort' N T :=
+  (X, readB c.1 (G.fan X), readB c.2.1 ((readB c.1 (G.fan X)).count false), readT c.2.2)
+
+omit [Fintype A] [DecidableEq A] in
+theorem joins_length : ∀ {vs y : Tup A}, vs.length = y.length + 1 →
+    (joins vs y).length = (mask y).count false
+  | [], _, h => by simp at h
+  | _ :: _, [], _ => rfl
+  | v :: vs, y :: ys, h => by
+    have := joins_length (vs := vs) (y := ys) (by simpa using h)
+    cases y <;> simp [joins, mask] at this ⊢ <;> exact this
 
 omit [Fintype A] [DecidableEq A] [Fintype T] [Fintype N] in
-theorem sortFrom_surj {G : Grammar A N} {f : ℕ} (hF : ∀ X, G.fan X ≤ f) {σ : Sort' N T}
-    {vs y : Tup A} (h : Node G τ σ vs y) : ∃ x, sortFrom G f x = σ := by
-  obtain ⟨X, m, ts⟩ := σ
-  have h1 : m.length = G.fan X + 1 := by
-    have hm : mask vs = m := h.msk
-    rw [← hm]; simpa [mask] using h.ctx.length
-  have h2 : ts.length = G.fan X := by
-    have hm : typ τ y = ts := h.ty
-    rw [← hm]; simpa [typ] using h.der.length
+theorem sortFrom_surj {G : Grammar A N} {f : ℕ} (hF : ∀ X, G.fan X ≤ f) (X : N) {vs y : Tup A}
+    (hv : vs.length = G.fan X + 1) (hy : y.length = G.fan X) :
+    ∃ c, sortFrom G f X c = sortOf τ X vs y := by
   have hX := hF X
-  refine ⟨(X, fun i => (m[i.val]?).getD false, fun i => (ts[i.val]?).getD 1), ?_⟩
-  refine Prod.ext rfl (Prod.ext ?_ ?_)
-  · have := list_from m (f+1) (by omega) false
-    rw [h1] at this; exact this.symm
-  · have := list_from ts f (by omega) 1
-    rw [h2] at this; exact this.symm
+  have hm : (mask y).length = G.fan X := by simpa [mask] using hy
+  have hj : (joins vs y).length = (mask y).count false := joins_length (by rw [hv, hy])
+  obtain ⟨m, h1⟩ := readB_surj (f := f) (mask y) (by omega)
+  obtain ⟨n, h2⟩ := readB_surj (f := f) (joins vs y)
+    ((joins_length_le vs y).trans (by omega))
+  obtain ⟨g, h3⟩ := readT_surj (f := f) (typ τ (trace vs y).2)
+    (by simpa [typ] using (trace_length_le vs y).trans (by omega)) (by
+      intro t ht h0
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.mp ht
+      exact (trace_wf vs y).ne u hu (τ.one u h0))
+  refine ⟨(m, n, g), ?_⟩
+  rw [hm] at h1
+  rw [hj] at h2
+  simp only [sortFrom, sortOf, h1, h2, h3]
 
 noncomputable def keyFrom (G : Grammar A N) (f r : ℕ)
-    (x : (N × Rule A N) × (Fin (f+1) → Bool) × (Fin r → Fin f → T)) : Key A N T :=
-  (x.1.1, x.1.2, (List.range (G.fan x.1.1+1)).map
-      (fun j => if h : j < f+1 then x.2.1 ⟨j, h⟩ else false),
-    (List.range x.1.2.rank).map fun i => (List.range (G.fan (x.1.2.child i))).map fun j =>
-      if hi : i < r then (if hj : j < f then x.2.2 ⟨i, hi⟩ ⟨j, hj⟩ else 1) else 1)
+    (x : (N × Rule A N) × Code f T × (Fin r → Code f T)) : Key A N T :=
+  (x.1, sortFrom G f x.1.1 x.2.1, (List.range x.1.2.rank).map fun i =>
+    sortFrom G f (x.1.2.child i) (if h : i < r then x.2.2 ⟨i, h⟩ else x.2.1))
 
 omit [Fintype A] [DecidableEq A] [Fintype T] [Fintype N] in
 theorem keyFrom_surj {G : Grammar A N} {f r : ℕ} (hF : ∀ X, G.fan X ≤ f)
     (hr : ∀ X ρ, (X, ρ) ∈ G.rules → ρ.rank ≤ r) {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A}
-    (h : RNode G τ κ vs ys) : ∃ x, x.1 = (κ.1, κ.2.1) ∧ keyFrom G f r x = κ := by
-  obtain ⟨X, ρ, m, ts⟩ := κ
-  have h1 : m.length = G.fan X + 1 := by
-    have hm : mask vs = m := h.msk
-    rw [← hm]; simpa [mask] using h.ctx.length
-  have hX := hF X
-  have hρ : ρ.rank ≤ r := hr _ _ h.rule
-  refine ⟨((X, ρ), fun i => (m[i.val]?).getD false,
-    fun i j => ((typ τ (ys i.val))[j.val]?).getD 1), rfl, ?_⟩
-  refine Prod.ext rfl (Prod.ext rfl (Prod.ext ?_ ?_))
-  · have := list_from m (f+1) (by omega) false
-    rw [h1] at this; exact this.symm
-  · refine Eq.trans ?_ h.ty
-    refine List.map_congr_left fun i hi => ?_
-    have hi : i < ρ.rank := List.mem_range.mp hi
-    have hl : (typ τ (ys i)).length = G.fan (ρ.child i) := by
-      simpa [typ] using (h.kids i hi).length
-    have := list_from (typ τ (ys i)) f (by rw [hl]; exact hF _) 1
-    rw [hl] at this
-    refine Eq.trans ?_ this.symm
-    simp [show i < r by omega]
+    (h : RNode G τ κ vs ys) : ∃ x, x.1 = κ.1 ∧ keyFrom G f r x = κ := by
+  classical
+  have hρ : κ.1.2.rank ≤ r := hr _ _ h.rule
+  obtain ⟨c, hc⟩ := sortFrom_surj (τ := τ) hF κ.1.1 (vs := vs) (y := κ.1.2.eval ys)
+    h.ctx.length (Der.node h.rule ys h.kids).length
+  have hk : ∀ i : Fin r, ∃ d : Code f T, i.val < κ.1.2.rank →
+      sortFrom G f (κ.1.2.child i) d =
+        sortOf τ (κ.1.2.child i) (down vs κ.1.2 i ys) (ys i) := by
+    intro i
+    by_cases hi : i.val < κ.1.2.rank
+    · obtain ⟨d, hd⟩ := sortFrom_surj (τ := τ) hF (κ.1.2.child i) (down_length h.rule hi vs ys)
+        (h.kids i hi).length
+      exact ⟨d, fun _ => hd⟩
+    · exact ⟨c, fun h => (hi h).elim⟩
+  choose d hd using hk
+  refine ⟨(κ.1, c, d), rfl, Prod.ext rfl (Prod.ext (hc.trans h.head) ?_)⟩
+  refine Eq.trans (List.map_congr_left fun i hi => ?_) h.sorts
+  have hi : i < κ.1.2.rank := List.mem_range.mp hi
+  simp only [show i < r by omega, dif_pos]
+  exact hd ⟨i, by omega⟩ hi
 
 open Classical in
-/-- The sample of Proposition 3.5. -/
+/-- The sample of Proposition 3.5: one word for each sort, one for each annotated rule, and
+the empty word if it belongs to the target. -/
 noncomputable def sample {G : Grammar A N} {ℓ : ℕ} (P : Names G τ ℓ) (R : Finset (N × Rule A N))
     (f r : ℕ) : Finset (List A) :=
-  ((univ.filter fun x => ∃ vs y, Node G τ (sortFrom G f x) vs y).image
-      fun x => nameWord P (sortFrom G f x)) ∪
-    ((((R ×ˢ univ).filter fun x : (N × Rule A N) × (Fin (f+1) → Bool) × (Fin r → Fin f → T) =>
+  ((univ.filter fun x : N × Code f T => ∃ vs y, Node G τ (sortFrom G f x.1 x.2) vs y).image
+      fun x => nameWord P (sortFrom G f x.1 x.2)) ∪
+    ((((R ×ˢ univ).filter fun x : (N × Rule A N) × Code f T × (Fin r → Code f T) =>
         ∃ vs ys, RNode G τ (keyFrom G f r x) vs ys).image fun x => ruleWord P (keyFrom G f r x)) ∪
       if [] ∈ lang G then {[]} else ∅)
 
@@ -162,8 +208,8 @@ theorem sample_spec {G : Grammar A N} {ℓ : ℕ} (P : Names G τ ℓ) {R : Fins
     (∀ σ vs y, Node G τ σ vs y → nameWord P σ ∈ sample P R f r) ∧
     (∀ κ vs ys, RNode G τ κ vs ys → ruleWord P κ ∈ sample P R f r) ∧
     ([] ∈ lang G → [] ∈ sample P R f r) ∧
-    (sample P R f r).card ≤ Fintype.card N * (2^(f+1) * Fintype.card T^f) +
-      (R.card * (2^(f+1) * (Fintype.card T^f)^r) + 1) := by
+    (sample P R f r).card ≤ Fintype.card N * (4^f * Fintype.card T^f) +
+      (R.card * (4^f * Fintype.card T^f)^(r+1) + 1) := by
   classical
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro w hw
@@ -182,8 +228,11 @@ theorem sample_spec {G : Grammar A N} {ℓ : ℕ} (P : Names G τ ℓ) {R : Fins
       · rw [mem_singleton.mp hw]; exact ⟨h0, by simp⟩
       · simp at hw
   · intro σ vs y hn
-    obtain ⟨x, rfl⟩ := sortFrom_surj hF hn
-    exact mem_union_left _ (mem_image.mpr ⟨x, by simp only [mem_filter, mem_univ, true_and]; exact ⟨vs, y, hn⟩, rfl⟩)
+    obtain ⟨c, hc⟩ := sortFrom_surj (τ := τ) hF σ.1 hn.ctx.length hn.der.length
+    have hc : sortFrom G f σ.1 c = σ := hc.trans hn.sort
+    refine mem_union_left _ (mem_image.mpr ⟨(σ.1, c), ?_, by rw [hc]⟩)
+    simp only [mem_filter, mem_univ, true_and]
+    exact ⟨vs, y, by rw [hc]; exact hn⟩
   · intro κ vs ys hn
     obtain ⟨x, hx, rfl⟩ := keyFrom_surj hF hr hn
     refine mem_union_right _ (mem_union_left _ (mem_image.mpr ⟨x, ?_, rfl⟩))
@@ -194,9 +243,10 @@ theorem sample_spec {G : Grammar A N} {ℓ : ℕ} (P : Names G τ ℓ) {R : Fins
   · refine (card_union_le _ _).trans (Nat.add_le_add ?_ ((card_union_le _ _).trans
       (Nat.add_le_add ?_ ?_)))
     · refine card_image_le.trans ((card_filter_le _ _).trans (le_of_eq ?_))
-      simp [Fintype.card_prod, Fintype.card_fun]
+      rw [card_univ, Fintype.card_prod, code_card]
     · refine card_image_le.trans ((card_filter_le _ _).trans (le_of_eq ?_))
-      simp [card_product, Fintype.card_prod, Fintype.card_fun]
+      rw [card_product, card_univ, Fintype.card_prod, Fintype.card_fun, code_card,
+        Fintype.card_fin, pow_succ, mul_comm (4^f * Fintype.card T^f)]
     · split_ifs <;> simp
 
 end Count
@@ -261,7 +311,7 @@ theorem fixed_rank_samples (s : PosWord A →ₙ* S) {f h r : ℕ} (hf : 0 < f) 
   classical
   obtain ⟨ℓ, hℓ, hN⟩ := names_exist s hfh hSC
   let T := WithOne S
-  let c₀ := 2^(f+1) * Fintype.card T^f + 2^(f+1) * (Fintype.card T^f)^r + 1
+  let c₀ := 4^f * Fintype.card T^f + (4^f * Fintype.card T^f)^(r+1) + 1
   obtain ⟨c, d, hcd⟩ : PolyB fun x => c₀*x*(x+(2+r)*ℓ x+1) :=
     .mul (.mul (.const _) .id) (.add (.add .id (.mul (.const _) hℓ)) (.const _))
   refine ⟨c₀, c, d, ?_⟩
@@ -276,8 +326,8 @@ theorem fixed_rank_samples (s : PosWord A →ₙ* S) {f h r : ℕ} (hf : 0 < f) 
       have : ∑ _x ∈ P, 1 ≤ ∑ x ∈ P, (1 + x.2.rank + (x.2.body.flatten).length) :=
         Finset.sum_le_sum fun _ _ => by omega
       unfold size; simp at this ⊢; omega
-    calc _ ≤ size P * (2^(f+1) * Fintype.card T^f) +
-          (size P * (2^(f+1) * (Fintype.card T^f)^r) + size P) :=
+    calc _ ≤ size P * (4^f * Fintype.card T^f) +
+          (size P * (4^f * Fintype.card T^f)^(r+1) + size P) :=
         Nat.add_le_add (Nat.mul_le_mul_right _ h1)
           (Nat.add_le_add (Nat.mul_le_mul_right _ h2) (one_le_size G P))
       _ = _ := by simp only [c₀]; ring

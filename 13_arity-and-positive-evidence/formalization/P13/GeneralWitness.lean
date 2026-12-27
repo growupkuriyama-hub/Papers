@@ -103,7 +103,7 @@ theorem headNE_pre {w : List A} (hw : w ≠ []) {C : Tup A} (hC : C ≠ []) : He
 
 theorem adj_row {i : ℕ} {ζ : ℕ → Tup A} {m : List (Sym A)} (hm : AdjOK i ζ m)
     (hm' : (∀ q ∈ vars m, q.1 ≠ i) ∨ HeadNE (cut i ζ m)) : ∀ row : List (Sym A), Sep row →
-    (∀ p ∈ vars row, comp (ζ p.1) p.2 ≠ []) → AdjOK i ζ (row ++ m)
+    (∀ p ∈ vars row, p.1 ≠ i → comp (ζ p.1) p.2 ≠ []) → AdjOK i ζ (row ++ m)
   | [], _, _ => hm
   | Sum.inl a :: row, h, hv => adj_row hm hm' row h.tail hv
   | Sum.inr p :: row, h, hv => by
@@ -122,11 +122,11 @@ theorem adj_row {i : ℕ} {ζ : ℕ → Tup A} {m : List (Sym A)} (hm : AdjOK i 
           simp [cut, hq]
         change HeadNE (cut i ζ (Sum.inr q :: row ++ m))
         rw [e]
-        exact headNE_pre (hv q (by simp [vars])) (cut_ne_nil i ζ _)
+        exact headNE_pre (hv q (by simp [vars]) hq) (cut_ne_nil i ζ _)
 
 theorem adj_join {R i : ℕ} (hi : i ≠ R) {ζ : ℕ → Tup A} (rows : List (List (Sym A))) : ∀ g,
     (ζ R).length = g + rows.length + 1 → (∀ j, g < j → j + 1 < (ζ R).length → comp (ζ R) j ≠ []) →
-    (∀ row ∈ rows, Sep row) → (∀ p ∈ vars rows.flatten, comp (ζ p.1) p.2 ≠ []) →
+    (∀ row ∈ rows, Sep row) → (∀ p ∈ vars rows.flatten, p.1 ≠ i → comp (ζ p.1) p.2 ≠ []) →
     AdjOK i ζ (join R g rows) := by
   induction rows with
   | nil => intro g _ _ _ _; exact ⟨fun h => (hi h.symm).elim, trivial⟩
@@ -234,7 +234,7 @@ theorem template_equiv {R : ℕ} {n : ℕ → ℕ} {ρ : List (List (Sym A))} (h
         rw [Function.update_self] at h2 ⊢
         exact inner_comp hi h1 h2
       · exact fun row hr => (h.rows row hr).2
-      · intro p hp
+      · intro p hp _
         obtain ⟨h1, h2⟩ := h.index hp
         rw [Function.update_of_ne (by omega)]
         by_cases hpk : p.1 < k
@@ -266,16 +266,20 @@ inductive MD (τ : Typing A T) (K : Set (List A)) (f r : ℕ) : Tup A → Tup A 
 
 /-! ### Annotated rules -/
 
-/-- An annotated rule: a rule, the empty words around and the types of the children. -/
-abbrev Key (A N T : Type*) := N × Rule A N × List Bool × List (List T)
+/-- An annotated rule X → ρ(Y₁,…,Y_k): a rule with the sorts of its head and its
+children. A child with empty yield is recorded without a type. -/
+abbrev Key (A N T : Type*) := (N × Rule A N) × Sort' N T × List (Sort' N T)
 
+/-- A node of a sentence tree with this annotated rule. -/
 structure RNode (G : Grammar A N) (τ : Typing A T) (κ : Key A N T) (vs : Tup A) (ys : ℕ → Tup A) :
     Prop where
-  ctx : Ctx G κ.1 vs
-  rule : (κ.1, κ.2.1) ∈ G.rules
-  kids : ∀ i < κ.2.1.rank, Der G (κ.2.1.child i) (ys i)
-  msk : mask vs = κ.2.2.1
-  ty : (List.range κ.2.1.rank).map (fun i => typ τ (ys i)) = κ.2.2.2
+  ctx : Ctx G κ.1.1 vs
+  rule : κ.1 ∈ G.rules
+  kids : ∀ i < κ.1.2.rank, Der G (κ.1.2.child i) (ys i)
+  head : sortOf τ κ.1.1 vs (κ.1.2.eval ys) = κ.2.1
+  sorts : (List.range κ.1.2.rank).map
+    (fun i => sortOf τ (κ.1.2.child i) (down vs κ.1.2 i ys) (ys i)) = κ.2.2
+  ne : (trace vs (κ.1.2.eval ys)).2 ≠ []
 
 theorem cut_mask (i : ℕ) {ζ ζ' : ℕ → Tup A} : ∀ {l : List (Sym A)}, SameMask l ζ ζ' →
     mask (cut i ζ l) = mask (cut i ζ' l)
@@ -333,18 +337,6 @@ theorem scanC_absent {i : ℕ} (ζ : ℕ → Tup A) : ∀ {l : List (Sym A)}, (�
     simp only [scanC, h p (by simp [vars]), if_false]
     exact scanC_absent (l := l) ζ fun q hq => h q (by simp [vars, hq])
 
-theorem RNode.same {κ : Key A N T} {vs ws : Tup A} {ys zs : ℕ → Tup A} (h : RNode G τ κ vs ys)
-    (h' : RNode G τ κ ws zs) : SameMask (join κ.2.1.rank 0 κ.2.1.body)
-      (Function.update ys κ.2.1.rank vs) (Function.update zs κ.2.1.rank ws) := by
-  intro p hp
-  by_cases hpR : p.1 = κ.2.1.rank
-  · rw [hpR, Function.update_self, Function.update_self]
-    exact mask_comp (h.msk.trans h'.msk.symm) _
-  · rw [Function.update_of_ne hpR, Function.update_of_ne hpR]
-    have hp' := G.bound _ _ h.rule p ((vars_join _ _ p hp).resolve_left hpR)
-    have := List.map_inj_left.mp (h.ty.trans h'.ty.symm) p.1 (List.mem_range.mpr hp')
-    exact mask_comp (mask_of_typ this) _
-
 /-- The traces at a node and at its children fit the template. -/
 theorem trace_child {X : N} {r : Rule A N} (hr : (X, r) ∈ G.rules) {i : ℕ} (hi : i < r.rank)
     (vs : Tup A) {ys : ℕ → Tup A} (hy : (ys i).length = G.fan (r.child i)) :
@@ -372,116 +364,160 @@ theorem trace_head {X : N} {r : Rule A N} (hr : (X, r) ∈ G.rules) {vs : Tup A}
   congr 1
   exact rows_congr fun p hp => by rw [Function.update_of_ne (G.bound _ _ hr p hp).ne]
 
-open Classical in
-/-- The template of an annotated rule. -/
-noncomputable def tpl (G : Grammar A N) (τ : Typing A T) (κ : Key A N T) : List (List (Sym A)) :=
-  if h : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys then
-    (exists_template κ.2.1.rank (Function.update h.choose_spec.choose κ.2.1.rank h.choose)
-      (join κ.2.1.rank 0 κ.2.1.body)).choose
-  else []
+theorem RNode.kid_sort {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys)
+    {i : ℕ} (hi : i < κ.1.2.rank) : (κ.2.2[i]?).getD (κ.1.1, [], [], []) =
+      sortOf τ (κ.1.2.child i) (down vs κ.1.2 i ys) (ys i) := by
+  rw [← h.sorts]; simp [hi]
 
-open Classical in
-noncomputable def kidSort (G : Grammar A N) (τ : Typing A T) (κ : Key A N T) (i : ℕ) : Sort' N T :=
-  if h : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys then
-    sortOf τ (κ.2.1.child i) (down h.choose κ.2.1 i h.choose_spec.choose) (h.choose_spec.choose i)
-  else (κ.1, [], [])
+/-- What the template of an annotated rule satisfies at each of its nodes. -/
+structure Annot (κ : Key A N T) (ρ : List (List (Sym A))) (vs : Tup A) (ys : ℕ → Tup A) : Prop where
+  val : (trace vs (κ.1.2.eval ys)).2 =
+    ρ.map (spell fun i => (trace (down vs κ.1.2 i ys) (ys i)).2)
+  tpl : Tpl κ.1.2.rank (fun i => (trace (down vs κ.1.2 i ys) (ys i)).2.length) ρ
+  lets : letters ρ.flatten = letters κ.1.2.body.flatten
 
-open Classical in
-noncomputable def headSort (G : Grammar A N) (τ : Typing A T) (κ : Key A N T) : Sort' N T :=
-  if h : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys then
-    sortOf τ κ.1 h.choose (κ.2.1.eval h.choose_spec.choose)
-  else (κ.1, [], [])
-
-theorem tpl_fit {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
-    Fit κ.2.1.rank (Function.update ys κ.2.1.rank vs) (join κ.2.1.rank 0 κ.2.1.body) (tpl G τ κ) := by
-  have hex : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys := ⟨vs, ys, h⟩
-  rw [tpl, dif_pos hex]
-  exact (exists_template _ _ _).choose_spec _ (hex.choose_spec.choose_spec.same h)
-
-theorem kidSort_eq {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) {i : ℕ}
-    (hi : i < κ.2.1.rank) :
-    kidSort G τ κ i = sortOf τ (κ.2.1.child i) (down vs κ.2.1 i ys) (ys i) := by
-  have hex : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys := ⟨vs, ys, h⟩
-  have h' := hex.choose_spec.choose_spec
-  rw [kidSort, dif_pos hex]
-  have := List.map_inj_left.mp (h'.ty.trans h.ty.symm) i (List.mem_range.mpr hi)
-  exact Prod.ext rfl (Prod.ext (cut_mask i (h'.same h)) this)
-
-theorem headSort_eq {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
-    headSort G τ κ = sortOf τ κ.1 vs (κ.2.1.eval ys) := by
-  have hex : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys := ⟨vs, ys, h⟩
-  have h' := hex.choose_spec.choose_spec
-  rw [headSort, dif_pos hex]
-  refine Prod.ext rfl (Prod.ext (h'.msk.trans h.msk.symm) (rows_typ fun p hp => ?_))
-  exact List.map_inj_left.mp (h'.ty.trans h.ty.symm) p.1
-    (List.mem_range.mpr (G.bound _ _ h.rule p hp))
-
-theorem tpl_tpl {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys)
-    {n : ℕ → ℕ} (hn : ∀ i < κ.2.1.rank, n i = (trace (down vs κ.2.1 i ys) (ys i)).2.length) :
-    Tpl κ.2.1.rank n (tpl G τ κ) := by
-  have hF := tpl_fit h
-  refine ⟨fun p hp => ?_, fun i hi => ?_, hF.rows⟩
-  · by_contra hc
-    have hp0 := hF.own p hp
-    have h1 : p ∈ (vars (tpl G τ κ).flatten).filter (fun q => decide (q.1 = p.1)) := by simp [hp]
-    rw [hF.ord p.1 hp0, scanC_absent] at h1
+omit [Monoid T] in
+theorem annot_of_fit {κ : Key A N T} {ρ : List (List (Sym A))} {vs : Tup A} {ys : ℕ → Tup A}
+    (hr : κ.1 ∈ G.rules) (hv : vs.length = G.fan κ.1.1 + 1)
+    (hk : ∀ i < κ.1.2.rank, Der G (κ.1.2.child i) (ys i))
+    (h : Fit κ.1.2.rank (Function.update ys κ.1.2.rank vs) (join κ.1.2.rank 0 κ.1.2.body) ρ) :
+    Annot κ ρ vs ys := by
+  have hr : (κ.1.1, κ.1.2) ∈ G.rules := hr
+  have hb : ∀ p ∈ vars ρ.flatten, p.1 < κ.1.2.rank := by
+    intro p hp
+    by_contra hc
+    have h0 := h.own p hp
+    have h1 : p ∈ (vars ρ.flatten).filter (fun q => decide (q.1 = p.1)) := by simp [hp]
+    rw [h.ord p.1 h0, scanC_absent] at h1
     · simp at h1
     · intro q hq hqp
       rcases vars_join _ _ q hq with h2 | h2
       · omega
-      · have := G.bound _ _ h.rule q h2
+      · have := G.bound _ _ hr q h2
         omega
-  · rw [hF.ord i (by omega), hn i hi, trace_child h.rule hi vs (h.kids i hi).length]
+  refine ⟨?_, ⟨hb, fun i hi => ?_, h.rows⟩, by rw [h.lets, letters_join]⟩
+  · rw [trace_head hr hv ys, ← h.val]
+    refine rows_congr fun p hp => ?_
+    rw [trace_child hr (hb p hp) vs (hk _ (hb p hp)).length]
+  · rw [h.ord i (by omega), trace_child hr hi vs (hk i hi).length]
+
+open Classical in
+/-- The template of an annotated rule. -/
+noncomputable def tpl (G : Grammar A N) (τ : Typing A T) (κ : Key A N T) : List (List (Sym A)) :=
+  if h : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys then
+    (exists_template κ.1.2.rank (Function.update h.choose_spec.choose κ.1.2.rank h.choose)
+      (join κ.1.2.rank 0 κ.1.2.body)).choose
+  else []
+
+/-- One template serves all nodes with the same annotated rule. -/
+theorem tpl_annot {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
+    Annot κ (tpl G τ κ) vs ys := by
+  have hex : ∃ (vs : Tup A) (ys : ℕ → Tup A), RNode G τ κ vs ys := ⟨vs, ys, h⟩
+  have hr : (κ.1.1, κ.1.2) ∈ G.rules := h.rule
+  rw [tpl, dif_pos hex]
+  have hspec := (exists_template κ.1.2.rank (Function.update hex.choose_spec.choose κ.1.2.rank
+    hex.choose) (join κ.1.2.rank 0 κ.1.2.body)).choose_spec
+  have h₀ := hex.choose_spec.choose_spec
+  generalize (exists_template κ.1.2.rank (Function.update hex.choose_spec.choose κ.1.2.rank
+    hex.choose) (join κ.1.2.rank 0 κ.1.2.body)).choose = ρ at hspec ⊢
+  generalize hex.choose_spec.choose = zs at h₀ hspec
+  generalize hex.choose = ws at h₀ hspec
+  have hmk : ∀ i < κ.1.2.rank, mask (zs i) = mask (ys i) := by
+    intro i hi
+    have := (h₀.kid_sort hi).symm.trans (h.kid_sort hi)
+    simp only [sortOf, Prod.mk.injEq, true_and] at this
+    exact this.1
+  -- the words around of the chosen node with the children of the given one
+  have hA := annot_of_fit (κ := κ) (vs := ws) (ys := ys) h.rule h₀.ctx.length h.kids (hspec _ (by
+    intro p hp
+    by_cases hpR : p.1 = κ.1.2.rank
+    · rw [hpR, Function.update_self, Function.update_self]
+    · rw [Function.update_of_ne hpR, Function.update_of_ne hpR]
+      exact mask_comp (hmk _ (G.bound _ _ hr p ((vars_join _ _ p hp).resolve_left hpR))) _))
+  have hj : joins ws (κ.1.2.eval ys) = joins vs (κ.1.2.eval ys) := by
+    have e := h₀.head.trans h.head.symm
+    simp only [sortOf, Prod.mk.injEq, true_and] at e
+    rw [← e.2.1, joins_mask ws e.1]
+  have hl : ws.length = vs.length := by rw [h₀.ctx.length, h.ctx.length]
+  have hkid : ∀ i < κ.1.2.rank, (trace (down ws κ.1.2 i ys) (ys i)).2 =
+      (trace (down vs κ.1.2 i ys) (ys i)).2 := by
+    intro i hi
+    rw [trace_child hr hi ws (h.kids i hi).length, trace_child hr hi vs (h.kids i hi).length]
+    refine scanC_agree (R := κ.1.2.rank) (by omega) (fun j hj => by
+      rw [Function.update_of_ne hj, Function.update_of_ne hj]) _ ?_
+    have hrow : ∀ us : Tup A, κ.1.2.body.map (spell (Function.update ys κ.1.2.rank us)) =
+        κ.1.2.eval ys := fun us =>
+      rows_congr fun p hp => by rw [Function.update_of_ne (G.bound _ _ hr p hp).ne]
+    refine agree_join (fun j hj => by rw [Function.update_of_ne hj, Function.update_of_ne hj])
+      κ.1.2.body 0 ?_ ?_ (fun p hp => (G.bound _ _ hr p hp).ne) ?_
+    · rw [Function.update_self, h₀.ctx.length, G.rows _ _ hr]; omega
+    · rw [Function.update_self, h.ctx.length, G.rows _ _ hr]; omega
+    · rw [hrow, Function.update_self, Function.update_self, List.drop_zero, List.drop_zero]
+      exact hj
+  refine ⟨?_, ⟨hA.tpl.bnd, fun i hi => by rw [hA.tpl.ord i hi, hkid i hi], hA.tpl.rows⟩, hA.lets⟩
+  rw [← trace_joins hl hj, hA.val]
+  exact rows_congr fun p hp => hkid _ (hA.tpl.bnd p hp)
 
 /-! ### Proposition 3.5 -/
 
-/-- A choice of names and contexts. -/
+/-- A choice of names and contexts, one for each sort. A child with empty yield has the
+empty tuple. -/
 structure Names (G : Grammar A N) (τ : Typing A T) (ℓ : ℕ) where
   nx : Sort' N T → Tup A
   nD : Sort' N T → Tup A
   ok : ∀ σ vs y, Node G τ σ vs y → Name G τ σ ℓ (nx σ) (nD σ)
+  nil : ∀ σ, σ.2.2.2 = [] → nx σ = []
 
 variable {ℓ : ℕ} (P : Names G τ ℓ)
 
+/-- The first words of (6). -/
 def nameWord (σ : Sort' N T) : List A := fill (P.nD σ) (P.nx σ)
 
-noncomputable def ruleTuple (κ : Key A N T) : Tup A :=
-  (tpl G τ κ).map (spell fun i => P.nx (kidSort G τ κ i))
+/-- The sort of child i. -/
+def kidSort (κ : Key A N T) (i : ℕ) : Sort' N T := (κ.2.2[i]?).getD (κ.1.1, [], [], [])
 
-noncomputable def ruleWord (κ : Key A N T) : List A :=
-  fill (P.nD (headSort G τ κ)) (ruleTuple P κ)
+noncomputable def ruleTuple (κ : Key A N T) : Tup A :=
+  (tpl G τ κ).map (spell fun i => P.nx (kidSort κ i))
+
+/-- The second words of (6). -/
+noncomputable def ruleWord (κ : Key A N T) : List A := fill (P.nD κ.2.1) (ruleTuple P κ)
 
 variable {P}
 
-theorem node_of_der {X : N} {vs y : Tup A} (hv : Ctx G X vs) (hy : Der G X y) :
-    Node G τ (sortOf τ X vs y) vs y := ⟨hv, hy, rfl, rfl⟩
+theorem node_of_der {X : N} {vs y : Tup A} (hv : Ctx G X vs) (hy : Der G X y)
+    (hne : (trace vs y).2 ≠ []) : Node G τ (sortOf τ X vs y) vs y := ⟨hv, hy, rfl, hne⟩
 
-theorem RNode.kid {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) {i : ℕ}
-    (hi : i < κ.2.1.rank) : Node G τ (kidSort G τ κ i) (down vs κ.2.1 i ys) (ys i) := by
-  rw [kidSort_eq h hi]
-  exact node_of_der (.step h.ctx h.rule hi ys fun j hj _ => h.kids j hj) (h.kids i hi)
+theorem RNode.kid_equiv {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys)
+    {i : ℕ} (hi : i < κ.1.2.rank) :
+    TEq τ (lang G) (P.nx (kidSort κ i)) (trace (down vs κ.1.2 i ys) (ys i)).2 ∧
+      Pos (P.nx (kidSort κ i)) ∧ total (P.nx (kidSort κ i)) ≤ ℓ := by
+  have hs : kidSort κ i = sortOf τ (κ.1.2.child i) (down vs κ.1.2 i ys) (ys i) := h.kid_sort hi
+  by_cases h0 : (trace (down vs κ.1.2 i ys) (ys i)).2 = []
+  · have : P.nx (kidSort κ i) = [] := P.nil _ (by rw [hs]; simp [sortOf, h0, typ])
+    rw [this, h0]
+    exact ⟨TEq.refl _, by intro u hu; simp at hu, by simp [total]⟩
+  · have hn : Node G τ (kidSort κ i) (down vs κ.1.2 i ys) (ys i) := by
+      rw [hs]
+      exact node_of_der (.step h.ctx h.rule hi ys fun j hj _ => h.kids j hj) (h.kids i hi) h0
+    have := P.ok _ _ _ hn
+    exact ⟨this.equiv _ _ hn, this.pos, this.short⟩
 
-theorem RNode.head {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
-    Node G τ (headSort G τ κ) vs (κ.2.1.eval ys) := by
-  rw [headSort_eq h]
-  exact node_of_der h.ctx (.node h.rule ys h.kids)
-
-theorem trace_rule {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
-    (trace vs (κ.2.1.eval ys)).2 =
-      (tpl G τ κ).map (spell fun i => (trace (down vs κ.2.1 i ys) (ys i)).2) := by
-  have hF := tpl_fit h
-  rw [trace_head h.rule h.ctx.length ys, ← hF.val]
-  refine rows_congr fun p hp => ?_
-  have hp' := (tpl_tpl h (fun _ _ => rfl)).bnd p hp
-  rw [trace_child h.rule hp' vs (h.kids _ hp').length]
+theorem RNode.head_node {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
+    Node G τ κ.2.1 vs (κ.1.2.eval ys) := by
+  rw [← h.head]
+  exact node_of_der h.ctx (.node h.rule ys h.kids) h.ne
 
 theorem ruleTuple_equiv {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
-    TEq τ (lang G) (ruleTuple P κ) (trace vs (κ.2.1.eval ys)).2 := by
-  rw [trace_rule h]
-  have hk := fun i (hi : i < κ.2.1.rank) => (P.ok _ _ _ (h.kid hi)).equiv _ _ (h.kid hi)
-  refine template_equiv (tpl_tpl h fun _ _ => rfl) (fun i hi => typ_len (hk i hi).1.1)
-    (fun i hi => ((P.ok _ _ _ (h.kid hi)).len (h.kid hi)).2.2) (fun i _ => (trace_wf _ _).ne)
-    fun i hi => (hk i hi).1
+    TEq τ (lang G) (ruleTuple P κ) (trace vs (κ.1.2.eval ys)).2 := by
+  have hA := tpl_annot h
+  rw [hA.val]
+  exact template_equiv hA.tpl (fun i hi => typ_len (h.kid_equiv hi).1.1)
+    (fun i hi => (h.kid_equiv (P := P) hi).2.1) (fun i _ => (trace_wf _ _).ne)
+    fun i hi => (h.kid_equiv hi).1
+
+theorem name_rule_equiv {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
+    TEq τ (lang G) (P.nx κ.2.1) (ruleTuple P κ) :=
+  ((P.ok _ _ _ h.head_node).equiv _ _ h.head_node).trans (ruleTuple_equiv h).symm
 
 /-- The words (6) belong to the target. -/
 theorem nameWord_mem {σ : Sort' N T} {vs y : Tup A} (h : Node G τ σ vs y) :
@@ -489,39 +525,33 @@ theorem nameWord_mem {σ : Sort' N T} {vs y : Tup A} (h : Node G τ σ vs y) :
 
 theorem ruleWord_mem {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys) :
     ruleWord P κ ∈ lang G := by
-  have hn := P.ok _ _ _ h.head
-  have hl := hn.len h.head
-  have he : TEq τ (lang G) (P.nx (headSort G τ κ)) (ruleTuple P κ) :=
-    (hn.equiv _ _ h.head).1.trans (ruleTuple_equiv h).symm
-  exact (he.2 _ hl.1 hl.2.1).mp hn.acc
+  have hn := P.ok _ _ _ h.head_node
+  exact ((name_rule_equiv h).2 _ hn.len hn.inner).mp hn.acc
 
 theorem nameWord_length {σ : Sort' N T} {vs y : Tup A} (h : Node G τ σ vs y) :
     (nameWord P σ).length ≤ 2*ℓ := by
   have hn := P.ok _ _ _ h
-  rw [nameWord, length_fill (hn.len h).1]
+  rw [nameWord, length_fill hn.len]
   have := hn.short
   have := hn.short'
   omega
 
 theorem ruleWord_length {κ : Key A N T} {vs : Tup A} {ys : ℕ → Tup A} (h : RNode G τ κ vs ys)
-    {t r : ℕ} (ht : letters κ.2.1.body.flatten ≤ t) (hr : κ.2.1.rank ≤ r) :
+    {t r : ℕ} (ht : letters κ.1.2.body.flatten ≤ t) (hr : κ.1.2.rank ≤ r) :
     (ruleWord P κ).length ≤ t + (1+r)*ℓ := by
-  have hn := P.ok _ _ _ h.head
-  have hl := hn.len h.head
-  have he : typ τ (P.nx (headSort G τ κ)) = typ τ (ruleTuple P κ) :=
-    ((hn.equiv _ _ h.head).1.trans (ruleTuple_equiv h).symm).1
-  have hTp := tpl_tpl (n := fun i => (P.nx (kidSort G τ κ i)).length) h fun i hi =>
-    typ_len ((P.ok _ _ _ (h.kid hi)).equiv _ _ (h.kid hi)).1.1
-  rw [ruleWord, length_fill (by rw [hl.1, typ_len he]), ruleTuple, total_rows,
-    (tpl_fit h).lets, letters_join, sum_by_child _ κ.2.1.rank _ hTp.bnd]
-  have hs : ∑ i ∈ range κ.2.1.rank, (((vars (tpl G τ κ).flatten).filter
+  have hn := P.ok _ _ _ h.head_node
+  have he := (name_rule_equiv (P := P) h).1
+  have hA := tpl_annot h
+  rw [ruleWord, length_fill (by rw [hn.len, typ_len he]), ruleTuple, total_rows,
+    hA.lets, sum_by_child _ κ.1.2.rank _ hA.tpl.bnd]
+  have hs : ∑ i ∈ range κ.1.2.rank, (((vars (tpl G τ κ).flatten).filter
       (fun p => decide (p.1 = i))).map fun p =>
-        (comp (P.nx (kidSort G τ κ p.1)) p.2).length).sum ≤ ∑ _i ∈ range κ.2.1.rank, ℓ := by
+        (comp (P.nx (kidSort κ p.1)) p.2).length).sum ≤ ∑ _i ∈ range κ.1.2.rank, ℓ := by
     refine Finset.sum_le_sum fun i hi => ?_
     have hi := mem_range.mp hi
-    rw [hTp.ord i hi, List.map_map]
-    refine le_trans (le_of_eq (total_eq_sum (P.nx (kidSort G τ κ i)))) ?_
-    exact (P.ok _ _ _ (h.kid hi)).short
+    obtain ⟨k1, _, k3⟩ := h.kid_equiv (P := P) hi
+    rw [hA.tpl.ord i hi, List.map_map, ← typ_len k1.1]
+    exact le_trans (le_of_eq (total_eq_sum (P.nx (kidSort κ i)))) k3
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_id] at hs
   have := hn.short'
   have := Nat.mul_le_mul_right ℓ hr
@@ -538,29 +568,25 @@ theorem names_derive {f : ℕ} (hF : ∀ X, G.fan X ≤ f) {r : ℕ}
   induction hy with
   | @node X ρ hρ ys kids ih =>
     intro vs hv hne
-    let κ : Key A N T := (X, ρ, mask vs, (List.range ρ.rank).map fun i => typ τ (ys i))
-    have h : RNode G τ κ vs ys := ⟨hv, hρ, kids, rfl, rfl⟩
-    have hh := h.head
-    have ehs : headSort G τ κ = sortOf τ X vs (ρ.eval ys) := headSort_eq h
+    let κ : Key A N T := ((X, ρ), sortOf τ X vs (ρ.eval ys),
+      (List.range ρ.rank).map fun i => sortOf τ (ρ.child i) (down vs ρ i ys) (ys i))
+    have h : RNode G τ κ vs ys := ⟨hv, hρ, kids, rfl, rfl, hne⟩
+    have hh := h.head_node
     have hn := P.ok _ _ _ hh
-    have hl := hn.len hh
-    have hn1 := hn.equiv _ _ hh
-    have hk := fun i (hi : i < ρ.rank) => (P.ok _ _ _ (h.kid hi)).equiv _ _ (h.kid hi)
-    have he : TEq τ (lang G) (P.nx (headSort G τ κ)) (ruleTuple P κ) :=
-      hn1.1.trans (ruleTuple_equiv h).symm
-    have hTp := tpl_tpl (n := fun i => (P.nx (kidSort G τ κ i)).length) h fun i hi =>
-      typ_len (hk i hi).1.1
-    have hrl : (tpl G τ κ).length = (P.nx (headSort G τ κ)).length := by
-      have := typ_len he.1
-      rw [this]; simp [ruleTuple]
+    have he := name_rule_equiv (P := P) h
+    have hA := tpl_annot h
+    have hk := fun i (hi : i < ρ.rank) => h.kid_equiv (P := P) hi
+    have hrl : (tpl G τ κ).length = (P.nx κ.2.1).length := by
+      rw [typ_len he.1]; simp [ruleTuple]
     have hrl' : (tpl G τ κ).length = (trace vs (ρ.eval ys)).2.length := by
-      rw [hrl, typ_len hn1.1.1]
-    rw [← ehs]
-    refine .link he.1 hl.2.2 (ne_of_typ he.1 hl.2.2) hl.1 hl.2.1 (hN _ _ _ hh) (hR _ _ _ h) ?_
-    rw [show (trace vs (ρ.eval ys)).2 = _ from trace_rule h]
-    refine .dec (hr _ _ hρ) hTp ?_ ?_ (fun i hi => (typ_len (hk i hi).1.1).symm)
-      (fun i hi => ((P.ok _ _ _ (h.kid hi)).len (h.kid hi)).2.2)
-      (fun i _ => (trace_wf _ _).ne) ?_ (by rw [hl.1, hrl]) hl.2.1 (hR _ _ _ h) ?_
+      rw [hrl, typ_len (hn.equiv _ _ hh).1]
+    refine .link he.1 hn.pos (ne_of_typ he.1 hn.pos) hn.len hn.inner (hN _ _ _ hh) (hR _ _ _ h) ?_
+    rw [show (trace vs (ρ.eval ys)).2 = _ from hA.val]
+    refine .dec (hr _ _ hρ) ⟨hA.tpl.bnd, fun i hi => by
+        rw [hA.tpl.ord i hi, typ_len (hk i hi).1.1], hA.tpl.rows⟩ ?_ ?_
+      (fun i hi => (typ_len (hk i hi).1.1).symm)
+      (fun i hi => (hk i hi).2.1) (fun i _ => (trace_wf _ _).ne) ?_ (by rw [hn.len, hrl])
+      hn.inner (hR _ _ _ h) ?_
     · intro h0
       rw [h0] at hrl'
       exact hne (List.length_eq_zero_iff.mp hrl'.symm)
@@ -570,14 +596,13 @@ theorem names_derive {f : ℕ} (hF : ∀ X, G.fan X ≤ f) {r : ℕ}
       rw [typ_len (hk i hi).1.1]
       exact (trace_length_le _ _).trans (by rw [(kids i hi).length]; exact hF _)
     · intro i hi hxi
-      have hkn := h.kid hi
       have := ih i hi (down vs ρ i ys) (.step hv hρ hi ys fun j hj _ => kids j hj) (by
         intro h0
         apply hxi
         have := typ_len (hk i hi).1.1
         rw [h0] at this
         exact List.length_eq_zero_iff.mp this)
-      rw [kidSort_eq h hi]
+      rw [show kidSort κ i = _ from h.kid_sort hi]
       exact this
 
 /-- Every nonempty word of the target is derived from the name of a sort of the start
@@ -592,23 +617,16 @@ theorem names_generate {f : ℕ} (hF : ∀ X, G.fan X ≤ f) {r : ℕ}
   have ht : trace [[], []] [a :: w'] = ([[], []], [a :: w']) := by
     simp [trace, preC, add, pre]
   have hn : Node G τ (sortOf τ G.start [[], []] [a :: w']) [[], []] [a :: w'] :=
-    node_of_der .root hd
+    node_of_der .root hd (by rw [ht]; simp)
   have hm := names_derive (P := P) (τ := τ) hF hr hN hR hd _ .root (by rw [ht]; simp)
   rw [ht] at hm
   have hP := P.ok _ _ _ hn
-  obtain ⟨h1, h2⟩ := hP.equiv _ _ hn
-  rw [ht] at h1 h2
+  have h1 := hP.equiv _ _ hn
+  rw [ht] at h1
   obtain ⟨x, hx⟩ := List.length_eq_one_iff.mp (typ_len h1.1)
-  have hD : P.nD (sortOf τ G.start [[], []] [a :: w']) = [[], []] := by
-    have hl := mask_len h2
-    obtain ⟨u, v, huv⟩ := List.length_eq_two.mp hl
-    rw [huv] at h2 ⊢
-    simp only [mask, List.map_cons, List.map_nil, List.isEmpty_nil, List.cons.injEq, and_true,
-      List.isEmpty_iff] at h2
-    rw [h2.1, h2.2]
-  refine ⟨x, (hP.len hn).2.2 x (by rw [hx]; simp), ?_, by rw [← hx]; exact hm⟩
+  refine ⟨x, hP.pos x (by rw [hx]; simp), ?_, by rw [← hx]; exact hm⟩
   have := hN _ _ _ hn
-  rw [nameWord, hD, hx] at this
+  rw [nameWord, hP.root rfl, hx] at this
   simpa [fill] using this
 
 end P13.General

@@ -468,45 +468,6 @@ theorem completion_upper (I : MinimalIdeal S) (s : PosWord A →ₙ* S)
 
 /-! ### Slots for the empty word, and the results for one hole -/
 
-/-- Drop the slots that ask for the empty word. -/
-def dropOnes : List (A ⊕ WithOne S) → List (A ⊕ S)
-  | [] => []
-  | Sum.inl a :: Q => Sum.inl a :: dropOnes Q
-  | Sum.inr none :: Q => dropOnes Q
-  | Sum.inr (some t) :: Q => Sum.inr t :: dropOnes Q
-
-omit [Fintype A] [DecidableEq A] [Fintype S] [DecidableEq S] in
-theorem fits_dropOnes (s : PosWord A →ₙ* S) : ∀ (Q : List (A ⊕ WithOne S)) (w : List A),
-    Fits (ofHom s) Q w ↔ PFits s (dropOnes Q) w
-  | [], _ => Iff.rfl
-  | Sum.inl a :: Q, w => by simp only [Fits, dropOnes, PFits, fits_dropOnes s Q]
-  | Sum.inr none :: Q, w => by
-    simp only [Fits, dropOnes, ← fits_dropOnes s Q]
-    constructor
-    · rintro ⟨u, v, rfl, hu, hv⟩
-      have : u = [] := (ofHom s).one u hu
-      rw [this]; exact hv
-    · intro hw
-      exact ⟨[], w, rfl, (ofHom s).nil, hw⟩
-  | Sum.inr (some t) :: Q, w => by
-    simp only [Fits, dropOnes, PFits, ← fits_dropOnes s Q]
-    constructor
-    · rintro ⟨u, v, rfl, hu, hv⟩
-      have hne : u ≠ [] := by
-        rintro rfl
-        rw [(ofHom s).nil] at hu
-        exact WithOne.one_ne_coe hu
-      exact ⟨⟨_, ofList_ne hne⟩, v, rfl,
-        WithOne.coe_inj.mp ((ofHom_pos s (ofList_ne hne)).symm.trans hu), hv⟩
-    · rintro ⟨u, v, rfl, rfl, hv⟩
-      exact ⟨_, v, rfl, extendTyping_pos s u, hv⟩
-
-omit [Fintype A] [DecidableEq A] [Semigroup S] [Fintype S] [DecidableEq S] in
-theorem dropOnes_length (Q : List (A ⊕ WithOne S)) : (dropOnes Q).length ≤ Q.length := by
-  induction Q with
-  | nil => exact le_rfl
-  | cons q Q ih => rcases q with a | (_ | t) <;> simp only [dropOnes, List.length_cons] <;> omega
-
 theorem all_completions (I : MinimalIdeal S) (s : PosWord A →ₙ* S)
     (onto : Function.Surjective s) {f h : ℕ} (hf : 0 < f) (hfh : f ≤ h)
     (ok : 2 ≤ h ∨ FibreCondition I s) : ShortCompletions.{0} s f h := by

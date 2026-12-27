@@ -1,4 +1,5 @@
 import P13.GeneralExchange
+import P13.GeneralHeight
 
 /-! Words with marked letters. The grammar is lifted to marked letters; the mark
 of a letter does not matter for the derivations. A mark begins a new block, and
@@ -175,10 +176,10 @@ theorem split_rows (ys : ℕ → Tup A) : ∀ (rows : List (List (Sym A))) (y : 
           simp [hr]
 
 /-- Marks can be chosen freely. -/
-theorem Der.lift {X : N} {y : Tup A} (h : Der G X y) :
-    ∀ y' : Tup (Mk A), erT y' = y → Der (marked G) X y' := by
+theorem DerH.lift {n : ℕ} {X : N} {y : Tup A} (h : DerH G n X y) :
+    ∀ y' : Tup (Mk A), erT y' = y → DerH (marked G) n X y' := by
   induction h with
-  | @node X r hr ys kids ih =>
+  | @node n X r hr ys kids ih =>
     intro y' hy
     obtain ⟨rows', g, h1, h2, h3⟩ := split_rows ys r.body y' hy (vars_nodup hr)
     let r' : Rule (Mk A) N := ⟨r.rank, r.child, rows'⟩
@@ -218,10 +219,15 @@ theorem Der.lift {X : N} {y : Tup A} (h : Der G X y) :
           rw [hl' p (by simp [vars]), ih fun q hq => hl' q (by simp [vars, hq])]
     rw [e]
     refine .node hmem _ fun i hi => ih i hi _ ?_
-    have hl := (kids i hi).length
+    have hl := (kids i hi).der.length
     rw [← comp_range (ys i), hl]
     simp only [erT, zs, List.map_map]
     exact List.map_congr_left fun j hj => h2 _ (hv i hi j (List.mem_range.mp hj))
+
+theorem Der.lift {X : N} {y : Tup A} (h : Der G X y) (y' : Tup (Mk A)) (hy : erT y' = y) :
+    Der (marked G) X y' := by
+  obtain ⟨n, hn⟩ := h.derH
+  exact (hn.lift y' hy).der
 
 /-! ### Counting marks -/
 

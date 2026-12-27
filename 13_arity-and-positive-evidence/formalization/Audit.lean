@@ -2900,8 +2900,6 @@ import P13
 #print axioms P13.EditionDec28.evidence_lower
 #print axioms P13.EditionDec28.completion_upper
 #print axioms P13.EditionDec28.conservative_identifies
-#print axioms P13.General.height_bound
-#print axioms P13.General.dense
 #print axioms P13.General.records_determine
 #print axioms P13.General.subtree_bound
 #print axioms P13.General.completion_bound
@@ -2934,3 +2932,17 @@ import P13
 #print axioms P13.General.short_representatives
 #print axioms P13.General.fixed_rank_upper
 #print axioms P13.General.conservative_learner
+#print axioms P13.General.fewest_nodes_height
+#print axioms P13.General.fits_iff_accepts
+#print axioms P13.General.visits_length
+#print axioms P13.General.visits_drop
+#print axioms P13.General.savings_count
+#print axioms P13.General.visits_inserted
+#print axioms P13.General.residues_determine
+#print axioms P13.General.trace_joins
+#print axioms P13.General.sort_class
+#print axioms P13.General.tpl_annot
+#print axioms P13.General.code_card
+#print axioms P13.General.good_context
+#print axioms P13.Conservative.mrun_learner
+#print axioms P13.Conservative.update_time

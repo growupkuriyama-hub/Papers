@@ -1,4 +1,4 @@
-import P13.GeneralTemplate
+import P13.GeneralJoins
 import P13.GeneralMarked
 
 /-! Corollary 3.6 for arbitrary MCFGs: short representatives and short contexts.
@@ -354,35 +354,52 @@ theorem trace_length_le : ∀ (vs y : Tup A), (trace vs y).2.length ≤ y.length
     have h2 := trace_length_le vs ys
     simp only [trace, preC, List.length_cons]; omega
 
-/-- A sort: a nonterminal, the empty words around and the types of the components,
-with the identity for an empty component. -/
-abbrev Sort' (N T : Type*) := N × List Bool × List T
+/-- The sort of a node, as in Section 3.2: the nonterminal, the set of empty components,
+the set of joined places and the type of the trace. -/
+abbrev Sort' (N T : Type*) := N × List Bool × List Bool × List T
 
-def sortOf (τ : Typing A T) (X : N) (vs y : Tup A) : Sort' N T := (X, mask vs, typ τ y)
+def sortOf (τ : Typing A T) (X : N) (vs y : Tup A) : Sort' N T :=
+  (X, mask y, joins vs y, typ τ (trace vs y).2)
 
-/-- The node with yield y and words vs around has sort σ. -/
+/-- The node with yield y and words vs around has sort σ. Its yield is not empty. -/
 structure Node (G : Grammar A N) (τ : Typing A T) (σ : Sort' N T) (vs y : Tup A) : Prop where
   ctx : Ctx G σ.1 vs
   der : Der G σ.1 y
-  msk : mask vs = σ.2.1
-  ty : typ τ y = σ.2.2
-
-/-- A name with its context. -/
-structure Name (G : Grammar A N) (τ : Typing A T) (σ : Sort' N T) (ℓ : ℕ) (x D : Tup A) : Prop where
-  acc : fill D x ∈ lang G
-  short : total x ≤ ℓ
-  short' : total D ≤ ℓ
-  equiv : ∀ vs y, Node G τ σ vs y → TEq τ (lang G) x (trace vs y).2 ∧ mask D = mask (trace vs y).1
+  sort : sortOf τ σ.1 vs y = σ
+  ne : (trace vs y).2 ≠ []
 
 theorem Node.len {σ : Sort' N T} {vs y : Tup A} (h : Node G τ σ vs y) :
     vs.length = y.length + 1 := by rw [h.ctx.length, h.der.length]
 
-theorem Name.len {σ : Sort' N T} {ℓ : ℕ} {x D vs y : Tup A} (h : Name G τ σ ℓ x D)
-    (hn : Node G τ σ vs y) : D.length = x.length + 1 ∧ Inner D ∧ (∀ u ∈ x, u ≠ []) := by
-  obtain ⟨h1, h2⟩ := h.equiv vs y hn
+/-- All traces of a sort lie in one class. -/
+theorem sort_class {f h : ℕ} (hF : ∀ X, G.fan X ≤ f) (hfh : f ≤ h)
+    (hS : ∀ k, 0 < k → k ≤ h → SubD τ (lang G) k) {σ : Sort' N T} {vs y ws z : Tup A}
+    (h1 : Node G τ σ vs y) (h2 : Node G τ σ ws z) :
+    TEq τ (lang G) (trace vs y).2 (trace ws z).2 := by
+  have e := h1.sort.trans h2.sort.symm
+  simp only [sortOf, Prod.mk.injEq, true_and] at e
+  obtain ⟨em, ej, et⟩ := e
+  have hzl : vs.length = z.length + 1 := by rw [h1.len, mask_len em]
+  have e4 : (trace vs z).2 = (trace ws z).2 := by
+    refine trace_joins (by rw [h2.len, hzl]) ?_
+    rw [← ej, joins_mask vs em]
   have hw := trace_wf vs y
-  exact ⟨by rw [mask_len h2, hw.len, typ_len h1.1], inner_of_mask h2.symm hw.inner,
-    ne_of_typ h1.1.symm hw.ne⟩
+  refine teq_of_shared hS ((trace_length_le vs y).trans ?_) hw.ne (trace_wf ws z).ne et hw.len
+    hw.inner ?_ ?_
+  · rw [h1.der.length]; exact (hF _).trans hfh
+  · rw [fill_trace h1.len]; exact h1.ctx.accepts h1.der
+  · rw [trace_fst vs em, ← e4, fill_trace hzl]; exact h1.ctx.accepts h2.der
+
+/-- A representative x of a sort with a context D that accepts it. -/
+structure Name (G : Grammar A N) (τ : Typing A T) (σ : Sort' N T) (ℓ : ℕ) (x D : Tup A) : Prop where
+  acc : fill D x ∈ lang G
+  short : total x ≤ ℓ
+  short' : total D ≤ ℓ
+  len : D.length = x.length + 1
+  inner : Inner D
+  pos : ∀ u ∈ x, u ≠ []
+  equiv : ∀ vs y, Node G τ σ vs y → TEq τ (lang G) x (trace vs y).2
+  root : σ.1 = G.start → D = [[], []]
 
 /-- Corollary 3.6. If every nonterminal has short words around, then every sort has a
 short name and a short context for it. -/
@@ -413,25 +430,41 @@ theorem exists_name {B : ℕ → ℕ} (hB : Completes τ (lang G) B) {f h : ℕ}
     rw [← w2, ← w3]
     exact (e3 w w1).symm
   have hw := trace_wf vs y
+  have hwx := trace_wf vs y'
+  have heq : ∀ ws z, Node G τ σ ws z → TEq τ (lang G) x (trace ws z).2 := fun ws z hz =>
+    hxz.trans (sort_class hF hfh hS hn hz)
+  by_cases hst : σ.1 = G.start
+  · -- a sort of the start symbol: its yields are sentences
+    obtain ⟨w, hw1⟩ : ∃ w, y = [w] := by
+      rw [hst, G.start_fan] at hyl; exact List.length_eq_one_iff.mp hyl
+    subst hw1
+    have hwne : w ≠ [] := by
+      intro h0
+      apply hn.ne
+      rw [h0]
+      have hv2 := hn.len
+      obtain ⟨u, v, huv⟩ := List.length_eq_two.mp hv2
+      rw [huv]; simp [trace, preC, add]
+    have ht : (trace vs [w]).2 = [w] := by
+      obtain ⟨u, v, huv⟩ := List.length_eq_two.mp hn.len
+      obtain ⟨a, w', rfl⟩ := List.exists_cons_of_ne_nil hwne
+      rw [huv]; simp [trace, preC, add]
+    rw [ht] at hxz
+    have hx1' : x.length = 1 := typ_len hxz.1
+    refine ⟨x, [[], []], ?_, by omega, by simp [total], by rw [hx1']; rfl, ?_, hwx.ne, heq,
+      fun _ => rfl⟩
+    · refine (hxz.2 _ (by rw [hx1']; rfl) (by intro u hu; simp at hu)).mpr ?_
+      have := hn.der
+      rw [hst] at this
+      simpa [fill] using this
+    · intro u hu; simp at hu
   have hacc : fill (trace vs y).1 x ∈ lang G := by
     refine (hxz.2 _ (by rw [hw.len, hAl.2]) hw.inner).mpr ?_
     rw [fill_trace hn.len]; exact hn.ctx.accepts hn.der
   obtain ⟨D, d1, d2, d3⟩ := short_context hB (by rw [hw.len, hAl.2]) hacc
-  refine ⟨x, D, d2, by omega, d3.trans ?_, ?_⟩
-  · have := hB.1 (show total x + x.length + 1 ≤ ℓ₁ + f + 1 by omega)
-    omega
-  · intro ws z hz
-    have hzt : typ τ y = typ τ z := hn.ty.trans hz.ty.symm
-    have hwm : mask vs = mask ws := hn.msk.trans hz.msk.symm
-    have e4 : (trace ws z).2 = (trace vs z).2 := (trace_snd z hwm).symm
-    have e5 : (trace vs y).1 = (trace vs z).1 := trace_fst vs (mask_of_typ hzt)
-    have hwz := trace_wf vs z
-    have hzl : vs.length = z.length + 1 := by rw [hn.len, typ_len hzt]
-    refine ⟨?_, by rw [d1]; exact (trace_alike hwm (mask_of_typ hzt)).1⟩
-    rw [e4]
-    refine hxz.trans (teq_of_shared hS ?_ hw.ne hwz.ne (trace_typ rfl hzt) hw.len hw.inner ?_ ?_)
-    · exact (trace_length_le vs y).trans (hyf.trans hfh)
-    · rw [fill_trace hn.len]; exact hn.ctx.accepts hn.der
-    · rw [e5, fill_trace hzl]; exact hn.ctx.accepts hz.der
+  refine ⟨x, D, d2, by omega, d3.trans ?_, by rw [mask_len d1, hw.len, hAl.2],
+    inner_of_mask d1.symm hw.inner, hwx.ne, heq, fun h => (hst h).elim⟩
+  have := hB.1 (show total x + x.length + 1 ≤ ℓ₁ + f + 1 by omega)
+  omega
 
 end P13.General

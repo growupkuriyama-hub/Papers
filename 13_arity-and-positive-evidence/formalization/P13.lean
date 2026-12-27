@@ -863,3 +863,9 @@ import P13.GeneralOperator
 import P13.GeneralSamples
 import P13.GeneralFanOne
 import P13.GeneralEdition
+import P13.GeneralTree
+import P13.GeneralPattern
+import P13.GeneralPostorder
+import P13.GeneralJoins
+import P13.GeneralGood
+import P13.GeneralLearnerTime

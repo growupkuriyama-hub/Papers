@@ -208,9 +208,9 @@ structure Coll (L : Set (List A)) (w : List A) (z : List A) (budget room : ℕ) 
   fits : 0 < e → (e+3) * w.length ≤ room
 
 theorem coll_piece {w u : List A} (h : FacOf w u) :
-    Nonempty (Coll L w u (7 * w.length) u.length) := by
+    Nonempty (Coll L w u (5 * w.length) u.length) := by
   obtain ⟨a, k, b, rfl, ha, hb⟩ := h.split
-  by_cases hk : 6 ≤ k
+  by_cases hk : 4 ≤ k
   · obtain ⟨e, rfl⟩ : ∃ e, k = e+3 := ⟨k-3, by omega⟩
     have he : a ++ rep w (e+3) ++ b = a ++ rep w e ++ (rep w 3 ++ b) := by rw [rep_add]; simp
     refine ⟨⟨a, e, rep w 3 ++ b, he ▸ WEq.refl _, ?_, ?_, ?_, ?_, ?_⟩⟩
@@ -221,7 +221,7 @@ theorem coll_piece {w u : List A} (h : FacOf w u) :
     · intro _; simp only [List.length_append, rep_length]; omega
   · refine ⟨⟨a ++ rep w k ++ b, 0, [], by simpa using WEq.refl _, by simp, ?_, by simp,
       fun _ => rfl, by simp⟩⟩
-    have : k * w.length ≤ 5 * w.length := Nat.mul_le_mul_right _ (by omega)
+    have : k * w.length ≤ 3 * w.length := Nat.mul_le_mul_right _ (by omega)
     simp only [List.length_append, rep_length, List.length_nil]
     omega
 
@@ -276,7 +276,7 @@ theorem coll_append {w z z' : List A} (hw : w ≠ []) {b b' m m' : ℕ}
 /-- Collecting the copies of w in a word that arose from a factor of a power of w. -/
 theorem coll_edit {w : List A} (hw : w ≠ []) {k β : ℕ} {y z : List A} (h : Ed k β y z)
     (hf : FacOf w y) (hM : 6 * w.length ≤ y.length → Moves L w) :
-    Nonempty (Coll L w z (7 * w.length * (k+1) + β) y.length) := by
+    Nonempty (Coll L w z (5 * w.length * (k+1) + β) y.length) := by
   induction h with
   | same u => simpa using coll_piece (L := L) hf
   | @cons u c x k β y z h ih =>
@@ -289,7 +289,7 @@ theorem coll_edit {w : List A} (hw : w ≠ []) {k β : ℕ} {y z : List A} (h : 
     obtain ⟨d⟩ := coll_append hw (fun h => hM (by omega)) d c₃
     refine ⟨⟨d.l, d.e, d.r, d.eqv, d.len, ?_, d.head, d.tail, fun h => (d.fits h).trans (by omega)⟩⟩
     have := d.short
-    have e : 7 * w.length * (k+1+1) = 7 * w.length + 7 * w.length * (k+1) := by ring
+    have e : 5 * w.length * (k+1+1) = 5 * w.length + 5 * w.length * (k+1) := by ring
     omega
 
 /-! ### Turning the collected powers into holes -/
@@ -460,8 +460,9 @@ theorem pick_length_le : ∀ (it : List (Item A)) (es : Tup A), (pick it es).len
 /-- Lemma 5.4. Fix the words around a subtree with d components, and let each
 component of its yield y be a factor of a power of a word w_j of idempotent type.
 Suppose that y is no longer than any tuple with the same types that is accepted
-there. Two accepted tuples whose collected forms have the same flags and
-equivalent residues have the same total length. -/
+there. Two accepted tuples whose collected forms have equivalent
+residues have the same total length. The second residue shows whether copies were
+collected. -/
 theorem records_determine {d h : ℕ} (hd : d ≤ h) (hS : ∀ k, 0 < k → k ≤ h → SubD τ L k)
     {v : List A} {vs : Tup A} (hv : vs.length = d) (y w : ℕ → List A)
     (hw : ∀ j < d, w j ≠ []) (hi : ∀ j < d, τ.ty (w j) * τ.ty (w j) = τ.ty (w j))
@@ -474,13 +475,28 @@ theorem records_determine {d h : ℕ} (hd : d ≤ h) (hS : ∀ k, 0 < k → k �
     (hz' : fill (v :: vs) ((List.range d).map z') ∈ L)
     (c : ∀ j, Coll L (w j) (z j) (b j) (y j).length)
     (c' : ∀ j, Coll L (w j) (z' j) (b j) (y j).length)
-    (flag : ∀ j < d, (0 < (c j).e ↔ 0 < (c' j).e))
     (rP : ∀ j < d, WEq L (c j).l (P j) ∧ (c j).l.length = (P j).length)
     (rP' : ∀ j < d, WEq L (c' j).l (P j) ∧ (c' j).l.length = (P j).length)
     (rR : ∀ j < d, WEq L (c j).r (R j) ∧ (c j).r.length = (R j).length)
     (rR' : ∀ j < d, WEq L (c' j).r (R j) ∧ (c' j).r.length = (R j).length) :
     ∑ j ∈ range d, (z j).length = ∑ j ∈ range d, (z' j).length := by
   classical
+  -- the second residue is empty exactly when nothing was collected
+  have flag : ∀ j < d, (0 < (c j).e ↔ 0 < (c' j).e) := by
+    have key : ∀ j < d, ∀ {x : List A} (C : Coll L (w j) x (b j) (y j).length),
+        (0 < C.e ↔ 0 < C.r.length) := by
+      intro j hj x C
+      constructor
+      · intro h
+        obtain ⟨r', hr⟩ := C.head h
+        have := List.length_pos_iff.mpr (hw j hj)
+        rw [hr, List.length_append]; omega
+      · intro h
+        by_contra h0
+        rw [C.tail (by omega)] at h
+        simp at h
+    intro j hj
+    rw [key j hj (c j), key j hj (c' j), (rR j hj).2, (rR' j hj).2]
   -- one direction for the powers alone
   have key : ∀ (z z' : ℕ → List A)
       (_ : fill (v :: vs) ((List.range d).map z) ∈ L)
