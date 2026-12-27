@@ -308,15 +308,16 @@ type accepted in a common context are \(\disteq{L}{s}\)-equivalent.
 
 \subsection{Grammars and measures}
 
-We use the good multiple context-free grammars of~\cite{Y11}.
+We use multiple context-free grammars~\cite{Seki} in the notation
+of~\cite{Y11}.
 
-\begin{definition}[Good MCFGs]\label{def:mcfg}
+\begin{definition}[MCFGs]\label{def:mcfg}
 An MCFG \(G=(V,\Sigma,P,S_0)\) consists of a finite set \(V=V(G)\) of
 nonterminals, each \(A\in V\) with a fan-out \(d_A\ge1\), a start
 symbol \(S_0\in V\) with \(d_{S_0}=1\), and a finite set \(P\) of rules
 \[
  A\to\rho(B_1,\ldots,B_k),\qquad \rho=(\rho_1,\ldots,\rho_{d_A}),\quad
- \rho_j\in(\Sigma\cup \mathrm{Var}(\rho))^+,
+ \rho_j\in(\Sigma\cup \mathrm{Var}(\rho))^*,
 \]
 of rank \(k\ge0\), where \(B_1,\ldots,B_k\in V\) and
 \(\mathrm{Var}(\rho)=\{x_{i,j}:1\le i\le k,\ 1\le j\le d_{B_i}\}\); the
@@ -324,44 +325,37 @@ variable \(x_{i,j}\) stands for the \(j\)-th component of the \(i\)-th
 child. Each variable occurs exactly once in
 \(\rho_1\cdots\rho_{d_A}\), and the variables
 \(x_{i,1},\ldots,x_{i,d_{B_i}}\) of each child occur there in this order.
-The rule is \emph{good} if no \(\rho_j\) contains two adjacent variables
+The rule and its \emph{template} \(\rho\) are \emph{good} if every \(\rho_j\)
+is nonempty and none contains two adjacent variables
 \(x_{i,j'}x_{i,j'+1}\) of the same child. This corresponds to the nonempty
-inner gaps of contexts. For example, for one child of fan-out two the
+components and inner gaps in Definition~\ref{def:sub}. For example, for one child of fan-out two the
 templates \((x_{1,1}\mathrm a x_{1,2})\) and \((x_{1,1},x_{1,2})\) are good,
 while \((x_{1,1}x_{1,2})\) is not.
 
-If \(S_0\) occurs in no right-hand side, \(P\) may also contain the rule
-\(S_0\to\eps\). It serves only to put \(\eps\) into the language. Whenever we
-speak of the rules of \(G\) or of its yields and derivation trees, we mean the
-rules displayed above, except that \(|G|\) also counts \(S_0\to\eps\).
-
-The yields \(\Lang_G(A)\subseteq(\Sigma^+)^{d_A}\) are the least sets
+The yields \(\Lang_G(A)\subseteq(\Sigma^*)^{d_A}\) are the least sets
 such that \(\rho[\uu u_1,\ldots,\uu u_k]\in \Lang_G(A)\) whenever
 \(A\to\rho(B_1,\ldots,B_k)\) is a rule and \(\uu u_i\in \Lang_G(B_i)\);
 here \(\rho[\uu u_1,\ldots,\uu u_k]\) replaces each \(x_{i,j}\) by
 the \(j\)-th component of \(\uu u_i\). A derivation tree records the
 rules used, and a \emph{sentence tree} is one whose root is
-labelled by a rule of \(S_0\). The language \(\Lang(G)\) consists of the
-yields of the sentence trees, that is, of \(\Lang_G(S_0)\), and of \(\eps\) if
-\(S_0\to\eps\) belongs to \(P\). We call \(G\) good if all its
+labelled by a rule of \(S_0\). Its yield is a word of
+\(\Lang(G)=\Lang_G(S_0)\). We call \(G\) good if all its
 rules are good, and trim if every rule and every declared nonterminal
 occur in sentence trees (a nonterminal occurs as the head of a node).
-A \emph{presentation} of a language \(L\) is a good trim MCFG \(G\)
+A \emph{presentation} of a language \(L\) is a trim MCFG \(G\)
 with \(\Lang(G)=L\). CFGs are the MCFGs of fan-out one.
 \end{definition}
 
 The fan-out of \(G\) is \(\max_A d_A\), and its rank \(r_G\) is the
-largest rank of its rules. We state the bounds for good presentations.
-We treat rules that are not good in Section~\ref{sec:geometry}. Arbitrary
-CFGs, in which any right-hand side may be empty, are covered in
-Section~\ref{sec:wordops}. We exclude \(L\subseteq\{\eps\}\) from the
-grammar bounds.
+largest rank of its rules. At fan-out one the presentations are the trim CFGs,
+with empty right-hand sides allowed as in~\cite{KuriyamaTCS1}. We exclude
+\(L\subseteq\{\eps\}\) from the grammar bounds.
 
 \paragraph{Empty components.}
-At fan-out two or more we allow the empty word only through \(S_0\to\eps\).
-This does not restrict the languages, since empty components can be
-eliminated~\cite{Seki,Y11}. But the elimination can increase the rule thickness
-exponentially, even at rank two. Take the rules
+Yoshinaka~\cite{Y11} works with good MCFGs. This does not restrict the
+languages, apart from \(\eps\), since empty components can be eliminated and
+the rules made good~\cite{Seki,Y11}. But the elimination can increase the rule
+thickness defined below exponentially, even at rank two. Take the rules
 \[
  A_0\to(\mathrm a,\eps),\qquad
  A_i\to(\lfloor x_{1,1}x_{2,1}\rfloor,\,x_{1,2}x_{2,2}),\qquad
@@ -373,8 +367,9 @@ with all children \(A_{i-1}\), and \(S_0\to x_{1,1}\#x_{1,2}\) with child
 second component of a yield of \(A_n\) is empty only if the first is the word
 \(w_n^*\) of Section~\ref{sec:intro-price}. So the elimination creates a rule
 \(S_0\to x_{1,1}\#\) that is used only for \(w_n^*\#\), a sentence of
-exponential length. At fan-out one this does not happen
-(Lemma~\ref{lem:binary}).
+exponential length. We therefore measure the evidence by arbitrary
+presentations. Good rules appear in the reconstructed grammars and, in
+Section~\ref{sec:samples}, as an index for the examples.
 
 \begin{definition}[Size and thickness]\label{def:measures}
 For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with \(\Lang(G)\not\subseteq\{\eps\}\) put
@@ -382,7 +377,7 @@ For a trim MCFG \(G=(V,\Sigma,P,S_0)\) with \(\Lang(G)\not\subseteq\{\eps\}\) pu
  |G|=\max\Bigl(1,\ |V|+\sum_{A\to\rho(B_1,\ldots,B_k)\in P}\bigl(1+k+|\rho_1\cdots\rho_{d_A}|\bigr)\Bigr),
 \]
 counting nonterminals, rules, child occurrences, letters and variable
-occurrences; the rule \(S_0\to\eps\) contributes one. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
+occurrences. For a tuple write \(|\uu u|=\sum_j|u_j|\), and for
 \(\pi\in P\) let \(\Wuse{\pi}\subseteq \Lang(G)\) be the set of words with a
 sentence tree using \(\pi\). For \(A\in V\) let
 \(\minlen(A)=\min_{\uu u\in \Lang_G(A)}|\uu u|\) be the least total yield length
@@ -408,36 +403,31 @@ in~\cite[\S4.3]{Y11}, and our \(\taurule\) is \(\tau_G\) in~\cite{Y11}.
 By Lemma~\ref{lem:geometry}(b)
 either thickness gives the same polynomial classification.
 
-\subsection{Contexts in derivations}\label{sec:geometry}
+\subsection{Trees and thickness}\label{sec:geometry}
 
 \begin{lemma}[Geometry and short witnesses]\label{lem:geometry}
-Let \(G\) be a good trim MCFG with \(\Lang(G)\not\subseteq\{\eps\}\).
+Let \(G\) be a trim MCFG with \(\Lang(G)\not\subseteq\{\eps\}\).
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item Let a node of a sentence tree for \(w\) be labelled by a rule
-of \(A\), with yield \(\uu u\). Then \(w=E[\uu u]\) for a
-\(d_A\)-context \(E\), and replacing the subtree at the node by any
+of \(A\), with yield \(\uu u\), and put \(d=d_A\). Then
+\(w=v_0u_1v_1\cdots u_dv_d\) for words \(v_0,\ldots,v_d\in\Sigma^*\) that do
+not depend on the subtree at the node. Replacing this subtree by any
 derivation tree of \(A\) with yield \(\uu u'\) gives the sentence
-\(E[\uu u']\). In particular, for each \(A\in V\) there is a
-\(d_A\)-context \(E_A\) with \(\ctxlen{E_A}\le\taurule\) and
-\(E_A[\uu u]\in \Lang(G)\) for every \(\uu u\in \Lang_G(A)\), and
-\(E_{S_0}=\hole\).
+\(v_0u'_1v_1\cdots u'_dv_d\). If all rules used are good, then
+\(v_0\hole v_1\cdots\hole v_d\) is a \(d\)-context.
 \item Every rule \(\pi\) of \(A\) satisfies \(\minlen(A)\le\minlen(\pi)\) and
 \(a_\pi\le\mu(\pi)\le\taurule\). Moreover \(\tauNT\le\taurule\le|G|(1+\tauNT)\).
-This part does not need the rules to be good.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) Put \(E=\hole\) at the root and proceed by induction on the depth. Let a node
-with context \(E\) have rule \(A\to\rho(B_1,\ldots,B_k)\). The context of its
-\(i\)-th child arises from \(E[\rho]\) by turning the variables of this child into
-holes and replacing those of the other children by the components of their
-yields. The variables occur once each and in order. Between consecutive holes
-there is an inner gap of \(E\), if the two variables lie in different components
-of \(\rho\), and otherwise a letter or a component of another child, since the
-rule is good. So this is a \(d_{B_i}\)-context. It does not depend on the yield
-of the \(i\)-th child, so the subtree can be replaced. For \(A\ne S_0\) choose a
-rule \(\pi\) headed by \(A\), and let \(E_A\) be the context of a node labelled
-\(\pi\) in a tree for a shortest word of \(\Wuse{\pi}\).
+(a) Variables occur once each and in order, so the components of the yield
+at the node occur in \(w\) once each and in order. The words between them are
+written by the rules above the node and by the subtrees hanging from the path
+to it. This gives the first two claims. For the last one proceed by induction
+on the depth. Two consecutive variables of a child either lie in different
+components of the template, and then an inner gap of the parent lies between
+them, or are separated by a letter or by a component of another child, since the
+rule is good. All these words are nonempty.
 
 (b) By definition \(a_\pi\le\minlen(\pi)\). The least total yield length of a
 derivation tree with root rule \(\pi\) is \(\minlen(\pi)\), and every sentence
@@ -452,24 +442,6 @@ Let \(k_{\pi'}\) be the number of children in \(\pi'\). This sum is at most
 \(\sum_{\pi'\in P}\minlen(\pi')\le\sum_{\pi'\in P}a_{\pi'}+\tauNT\sum_{\pi'\in P}k_{\pi'}\le|G|+|G|\tauNT=|G|(1+\tauNT)\).
 (Note that \(\minlen(\pi)\le\tauNT\) need not hold.)
 \end{proof}
-
-\paragraph{Making the rules good.}
-A trim MCFG \(G\) whose rules need not be good can be converted into a good MCFG
-\(G'\) for the same language~\cite[Lemma~1]{Y11}. Replace each nonterminal \(A\)
-of fan-out \(d\) by copies \(A_I\), one for each set
-\(I\subseteq\{1,\ldots,d-1\}\). The copy \(A_I\) derives the tuples obtained
-from the yields of \(A\) by joining the \(i\)-th and \((i+1)\)-st components for
-all \(i\in I\). Its rules arise from the rules of \(A\) by joining components in
-the same way and then merging variables of the same child that have become
-adjacent. This determines the copy of each child. Finally remove the copies and
-rules that occur in no sentence tree.
-
-Thus \(|G'|\le2^{f-1}|G|\), and neither the rank nor \(\tauNT\) grows. By
-Lemma~\ref{lem:geometry}(b) the rule thickness of \(G'\) is at most
-\(2^{f-1}|G|(1+\taurule)\), where \(\taurule\) is that of \(G\). So for fixed
-\(f\), polynomial bounds in \(|G|,\taurule\) for good grammars also hold for
-general \(G\). In Corollary~\ref{cor:internal} the nonterminals are then those
-of \(G'\).
 
 \subsection{Transient idempotents}\label{sec:transient}
 

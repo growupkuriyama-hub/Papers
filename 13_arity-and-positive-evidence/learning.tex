@@ -16,9 +16,8 @@ put \(H:=\Op(K)\).
 The language \(\Lang(H)\) need not lie in \(\Promise{\holes}{s}\). Only the
 fixed-rank operator needs a rank cap in advance.
 
-Following \cite[\S4.2]{Y11}, we exhibit each rule with head \(A\) in
-the context \(E_A\) of Lemma~\ref{lem:geometry}(a). Each child needs
-a name for each type of its yields.
+Following \cite[\S4.2]{Y11}, we exhibit each rule in a short context of its
+head. Each child needs a name for each type of its yields.
 Theorem~\ref{th:completion} bounds the length of these names. The learner
 is given neither \(G\) nor the names.
 
@@ -69,8 +68,7 @@ Allowing all ranks defines \(\MRec_{f,s}(K)\).
 \end{definition}
 The tuples \(\uu y_i\) in (D) are observed. Filling the other variables
 of \(\rho\) in an observed context of \(\uu z\) gives a context of
-\(\uu y_i\), whose inner gaps are nonempty as in
-Lemma~\ref{lem:geometry}(a). For instance, \((\mathrm a,\mathrm c)\) is
+\(\uu y_i\), whose inner gaps are nonempty since \(\rho\) is good. For instance, \((\mathrm a,\mathrm c)\) is
 observed in \(\hole\mathrm b\#\hole\mathrm d\) if
 \(\mathrm{ab\#cd}\in K\). Each child consumes a letter of \(\uu z\), so
 the grammar is finite, also without a cap.
@@ -150,60 +148,72 @@ time polynomial in the size of the grammar and the length of the query. The word
 \subsection{Short characteristic samples}\label{sec:samples}
 
 Now fix a target \(L\in\Promise{\holes}{s}\) with a presentation \(G\) of
-fan-out at most \(f\le\holes\). For each nonterminal \(A\) fix a context
-\(E_A\) accepting all yields of \(A\), with \(E_{S_0}=\hole\).
-Lemma~\ref{lem:geometry}(a) provides short ones, but in this subsection any
-such choice is allowed.
+fan-out at most \(f\le\holes\). Some components of a yield can be empty, and two
+components can be adjacent in the sentence. We record this in the same way as
+the types.
 
-A pair \(X=(A,\uu t)\) with \(\uu t\in\M^{d_A}\) is \emph{realized} if some yield
-\(\uu u\in\Lang_G(A)\) has \(s(\uu u)=\uu t\). All such yields are accepted by
-\(E_A\), so by Definition~\ref{def:sub}(c) they lie in one
+\paragraph{Sorts.}
+Consider a node of a sentence tree with head \(A\) and yield
+\(\uu u\ne(\eps,\ldots,\eps)\). Delete the empty components of \(\uu u\) and join
+those consecutive remaining ones that have no letter between them in the
+sentence. The result is the \emph{trace} of the node. Its components are
+nonempty and are separated by nonempty words, so the rest of the sentence is a
+context accepting the trace. The \emph{sort} \(X\) of the node consists of
+\(A\), the set of empty components, the set of joined places and the type of the
+trace. In other words, an empty component receives the type
+\(\widehat s(\eps)=\mathbf 1_\sharp\). For each \(A\) there are at most
+\(4^f(|\M|+1)^f\) sorts. If \(G\) is good, a sort is just a pair \((A,\uu t)\)
+with \(\uu t\in\M^{d_A}\) that is the type of some yield of \(A\).
+
+The sorts are the nonterminals of a good MCFG for \(L\setminus\{\eps\}\).
+A rule of \(G\), the empty components of its children and the joined places of
+its head determine the joined places of the children. Deleting and joining
+components accordingly turns the rule into an \emph{annotated rule}
+\(X\to\rho(Y_1,\ldots,Y_k)\) with a good template \(\rho\) and \(k\le r_G\). It
+writes the same letters as the original rule. We keep the annotated rules that
+occur in sentence trees. In a sentence tree a subtree of sort \(X\) can be
+replaced by any other subtree of sort \(X\). So all traces of sort \(X\) are
+accepted by one context, and by Definition~\ref{def:sub}(c) they lie in one
 \(\disteq{L}{s}\)-class. We call the elements of this class
-\emph{representatives} of \(X\). They have type \(\uu t\) and are accepted by
-\(E_A\), but need not be derivable from \(A\). For each realized \(X\) choose a
-representative \(\uu x_X\), the \emph{name} of \(X\). An \emph{annotated rule}
-\(X\to\rho(Y_1,\ldots,Y_k)\) consists of a rule
-\(A\to\rho(B_1,\ldots,B_k)\) of \(G\) and realized
-\(Y_i=(B_i,\uu t_i)\). The types \(\uu t_i\) determine the type
-\(\uu t\) of the output, and \(X=(A,\uu t)\) is then realized.
+\emph{representatives} of \(X\). A representative need not be a trace. For each
+\(X\) choose a representative \(\uu x_X\), the \emph{name} of \(X\), and a context
+\(E_X\) accepting it. If \(X\) is a sort of \(S_0\), take \(E_X=\hole\).
 
 \begin{proposition}[Witnesses]\label{prop:witness}
-Take one word for each realized \(X=(A,\uu t)\) and one for each
-annotated rule \(X\to\rho(Y_1,\ldots,Y_k)\), namely
+Take one word for each sort \(X\) and one for each annotated rule
+\(X\to\rho(Y_1,\ldots,Y_k)\), namely
 \begin{equation}\label{eq:samples}
- E_A[\uu x_X],\qquad E_A[\rho[\uu x_{Y_1},\ldots,\uu x_{Y_k}]],
+ E_X[\uu x_X],\qquad E_X[\rho[\uu x_{Y_1},\ldots,\uu x_{Y_k}]],
 \end{equation}
 and add \(\eps\) if \(\eps\in L\). These words form a characteristic
 sample of \(L\) for \(\MRec_{f,s}\), for \(\MRec^{\le c}_{f,s}\) if \(r_G\le c\),
 and, by Lemma~\ref{lem:splits}, for \(\Rec{s}\) whenever
-\(f=1\). If \(|\uu x_X|\le\ell\) for all \(X\) and
-\(\ctxlen{E_A}\le\taurule\) for all \(A\), each word has length at most
-\(2\taurule+\max(1,r_G)\ell\).
+\(f=1\). If \(|\uu x_X|\le\ell\) and \(\ctxlen{E_X}\le\ell\) for all \(X\), each
+word has length at most \(\taurule+(1+\max(1,r_G))\ell\).
 \end{proposition}
 \begin{proof}
-Consider an annotated rule and yields \(\uu u_i\) of \(B_i\) of type
-\(\uu t_i\). By Lemma~\ref{lem:sound}(a), \(\uu z=\rho[\uu x_{Y_1},\ldots,\uu x_{Y_k}]\)
-is equivalent to the yield \(\rho[\uu u_1,\ldots,\uu u_k]\) of \(A\) of
-type \(\uu t\), and hence to \(\uu x_X\). So all words in \eqref{eq:samples}
-belong to \(L\).
+Consider an annotated rule and traces \(\uu u_i\) of sort \(Y_i\). By
+Lemma~\ref{lem:sound}(a), \(\uu z=\rho[\uu x_{Y_1},\ldots,\uu x_{Y_k}]\)
+is equivalent to the trace \(\rho[\uu u_1,\ldots,\uu u_k]\) of sort \(X\), and
+hence to \(\uu x_X\). So all words in \eqref{eq:samples} belong to \(L\).
 
 It suffices to consider the two tuple operators, since the case of
-\(\Rec{s}\) follows by Lemma~\ref{lem:splits}. Let a finite \(K\subseteq L\) contain the sample. By
-Lemma~\ref{lem:sound}(b) it remains to show \(L\subseteq \Lang(\Op(K))\).
-For an annotated rule, \(\uu x_X\) and \(\uu z\) have equal type and share the
-observed context \(E_A\). So (U) gives
+\(\Rec{s}\) follows by Lemma~\ref{lem:splits}. Let a finite \(K\subseteq L\)
+contain the sample. By Lemma~\ref{lem:sound}(b) it remains to show
+\(L\subseteq \Lang(\Op(K))\). For an annotated rule, \(\uu x_X\) and \(\uu z\)
+have equal type and share the observed context \(E_X\). So (U) gives
 \(\NT{\uu x_X}\to\NT{\uu z}\), and (D) gives
-\(\NT{\uu z}\to\rho(\NT{\uu x_{Y_1}},\ldots,\NT{\uu x_{Y_k}})\). Thus renaming each \(X\) to
-\(\NT{\uu x_X}\) turns every derivation tree of \(G\) into a derivation of the
-same word from a name of \(S_0\). This name belongs to \(K\), since
-\(E_{S_0}=\hole\), and (S) starts from it. If \(\eps\in L\), then \(\eps\in K\)
-and (S) contains \(\widehat S\to\eps\). Two different \(X\) may have
-the same name.
+\(\NT{\uu z}\to\rho(\NT{\uu x_{Y_1}},\ldots,\NT{\uu x_{Y_k}})\). Thus renaming
+each \(X\) to \(\NT{\uu x_X}\) turns every derivation of the grammar of sorts
+into a derivation of the same word from the name of a sort of \(S_0\). This name
+belongs to \(K\), since its context is \(\hole\), and (S) starts from it. If
+\(\eps\in L\), then \(\eps\in K\) and (S) contains \(\widehat S\to\eps\). Two
+different sorts may have the same name.
 
 For the lengths, a rule writes at most \(\taurule\) letters by
 Lemma~\ref{lem:geometry}(b).
 \end{proof}
-Shortest yields as names always give a finite characteristic sample, but
+Shortest traces as names always give a finite characteristic sample, but
 its cost need not be polynomial in \(|G|\) and \(\taurule\). With yields
 as names our rules correspond to Yoshinaka's \(\mathsf{SubstP}\)~\cite[p.~92]{Y15}, and Lemmas~2 and~3 there prove the
 two inclusions for the context-named \(\mathsf{SubstD}\). What is added
@@ -211,19 +221,70 @@ here is that a name need not be derived by the nonterminal it names.
 
 \begin{corollary}[Short representatives]\label{cor:internal}
 Assume \(\holes\ge2\) or \(\TC{s}\). There is a polynomial
-\(p_{s,f,\holes}\) such that every realized \(X=(A,\uu t)\) has a
-representative of length at most \(p_{s,f,\holes}(|G|,\taurule)\),
-uniformly in the rank of \(G\).
+\(p_{s,f,\holes}\) such that every sort \(X\) has a representative \(\uu x_X\)
+and a context \(E_X\) accepting it, both of length at most
+\(p_{s,f,\holes}(|G|,\taurule)\), with \(E_X=\hole\) for the sorts of \(S_0\).
+The bound is uniform in the rank of \(G\).
 \end{corollary}
 \begin{proof}
-Take the partial word \(Q=E_A[\slot{\uu t}]\) with the context \(E_A\) of
-Lemma~\ref{lem:geometry}(a). It has a completion in \(L\), since
-\(X\) is realized, and its size is at most \(\taurule+f\). By
-Theorem~\ref{th:completion}(ii) it has a completion \(E_A[\uu x]\) in \(L\) of
-polynomial length. The tuple \(\uu x\) has type \(\uu t\) and shares \(E_A\)
-with the yields of \(A\) of this type, so it is a representative by
-Definition~\ref{def:sub}(c).
+\emph{Step 1: a short surrounding of \(A\).} Let \(X\) be a sort of \(A\), and
+take a node of sort \(X\) in a sentence tree. As in
+Lemma~\ref{lem:geometry}(a) let \(v_0,\ldots,v_{d_A}\) be the words around the
+components of its yield. Two neighbouring components of the trace are separated
+by at least one nonempty \(v_j\). Choose one such \(j\) for each pair of
+neighbours, and one letter in \(v_j\). We shorten the tree outside the node but
+keep the chosen \(v_j\) nonempty.
+
+Follow the path from the root to the node. At each of its nodes record which
+inner gaps contain a chosen letter written further up. If a nonterminal
+occurs twice with the same recorded set, cut out the part in between. The path
+then has at most \(2^{f-1}|V|\) nodes. The other chosen letters are written on the
+path or lie in subtrees hanging from it. In a hanging subtree without chosen
+letters use a shortest yield. In the other hanging subtrees it suffices to keep
+certain components nonempty. Follow one letter of each of these components to
+the rule that writes it, cut out the part between repetitions of a nonterminal
+with the same set of components to be kept nonempty, and use shortest yields
+elsewhere. Since at most \(f-1\) letters were chosen, \(O_f(|V|)\) nodes remain
+on all these paths. Each contributes at most \(\taurule\) letters by
+Lemma~\ref{lem:geometry}(b), so the new words \(v_j\) have total length
+\(O_f(|V|\taurule)\). They accept every yield of \(A\).
+
+\emph{Step 2: a short representative.} Take a yield \(\uu u\) of \(A\) whose
+trace \(\uu y\) at a node of sort \(X\) has the type prescribed by \(X\). Then
+\(v_0u_1v_1\cdots u_{d_A}v_{d_A}\in L\) for the words of Step~1. The components
+separated in \(\uu y\) are separated by a nonempty word here as well, but
+components joined in \(\uu y\) may also be separated here. In that case write the
+component on the left as \(x^\circ a\) with a letter \(a\), and move \(a\) from the
+component to the word that follows it. If \(x^\circ=\eps\), the component
+disappears into the surrounding word. We obtain a context \(E'\) and a tuple
+\(\uu u^\circ\) of at most \(f\) nonempty words, with \(E'[\uu u^\circ]\in L\).
+Moreover \(\uu y=C(\uu u^\circ)\), where \(C\) puts the moved letters back between
+the components. If \(\uu u^\circ\) is the empty tuple, \(\uu y\) is short itself.
+
+The partial word \(E'[\slot{s(\uu u^\circ)}]\) has a completion in \(L\) and size
+\(O_f(|V|\taurule)\). By Theorem~\ref{th:completion}(ii) it has a completion
+\(E'[\uu z^\circ]\) in \(L\) of polynomial length. The tuples \(\uu u^\circ\) and
+\(\uu z^\circ\) have equal type and share \(E'\), so they are equivalent, since
+\(f\le\holes\). Let \(D\) be any context for \(\uu y\). Filling \(D\) with
+\(C(\uu u^\circ)\) is the same as filling a context with \(\uu u^\circ\), whose
+inner gaps contain a moved letter or a gap of \(D\). Hence
+\(\uu y=C(\uu u^\circ)\) and \(\uu x_X:=C(\uu z^\circ)\) are accepted by the same
+contexts. They have equal type, so \(\uu x_X\) is a representative of \(X\).
+
+\emph{Step 3: short contexts.} Put \(E_X=\hole\) for the sorts of \(S_0\). Every
+other sort is reached from one of these by a chain of annotated rules in which
+no sort occurs twice. If \(E_X\) accepts \(\uu x_X\) and
+\(X\to\rho(Y_1,\ldots,Y_k)\) is the next rule, let \(E_{Y_i}\) arise from
+\(E_X[\rho[\uu x_{Y_1},\ldots,\uu x_{Y_k}]]\) by turning the components of
+\(\uu x_{Y_i}\) into holes. It is a context, since \(\rho\) is good. By
+Lemma~\ref{lem:sound}(a) the tuple \(\rho[\uu x_{Y_1},\ldots,\uu x_{Y_k}]\) is
+a representative of \(X\), so \(E_{Y_i}\) accepts \(\uu x_{Y_i}\). Each step adds
+at most \(\taurule\) letters and \(r_G\) names, and the number of steps is
+\(O_{s,f}(|V|)\).
 \end{proof}
+The moved letter in Step~2 is needed because equivalence of pairs says nothing
+directly about contexts whose inner gap is empty.
+
 \begin{proposition}[Fixed rank]\label{prop:ordinary}
 Assume \(\holes\ge2\) or \(\TC{s}\), and fix a cap \(c\ge1\). Every
 target with a presentation \(G\) of rank at most \(c\) has a
@@ -231,16 +292,16 @@ characteristic sample for \(\MRec^{\le c}_{f,s}\) of \(O(|G|)\) words and
 cost polynomial in \(|G|,\taurule\).
 \end{proposition}
 \begin{proof}
-Use Proposition~\ref{prop:witness} with the names of
-Corollary~\ref{cor:internal}. A nonterminal has at most \(|\M|^f\)
-realized types, and a rule at most \(|\M|^{fc}\) annotations. For fixed
-\(s,f,c\) this gives \(O(|G|)\) words, each of polynomial length.
+Use Proposition~\ref{prop:witness} with the names
+and contexts of Corollary~\ref{cor:internal}. For fixed \(s,f,c\) a nonterminal
+has boundedly many sorts, and a rule gives boundedly many annotated rules. This
+gives \(O(|G|)\) words, each of polynomial length.
 \end{proof}
 \paragraph{The same language under two typings.}
 We return to \(W_n\), \(n\ge1\), with the typing \(s_{\mathrm B}\) of
 Section~\ref{sec:intro-price}, which sends all brackets to \(\zeta\). Put
 \(u_i=\lceil^i\mathrm a\rceil^i\). In the grammar for \(W_n\) every level
-now has a single realized type, \(1\) at level zero and \(\zeta\) above.
+now has a single sort, of type \(1\) at level zero and \(\zeta\) above.
 Take \(u_i\) as the name and
 \(\lceil^{n-i}\hole\rceil^{n-i}\) as the context at level \(i\). The
 examples for the names and for the leaf and unary rules in
@@ -270,30 +331,24 @@ A rule with \(k\) children can have
 number by \(|\M|^2\) per new rule. It is used only to choose the sample.
 The learner still applies \(\Rec{s}\) to the original data.
 
-For an arbitrary CFG use the size \(|G|\) of
-Section~\ref{sec:model}, allowing empty right sides. Let \(\tauruleG\) be the largest, over rules, of the least length of
-a sentence derived with that rule, with floor one. Count only rules
-used in sentence trees, since trimming preserves all their witnesses.
-As in Section~\ref{sec:model}, we set aside languages \(L\subseteq\{\eps\}\).
-
 Call a CFG \emph{binary} if every rule has the form \(A\to a\),
 \(A\to B\) or \(A\to BC\), with \(a\in\Sigma\) and nonterminals \(B,C\).
 In particular all its yields lie in \(\Sigma^+\).
 
 \begin{lemma}[A binary form with short yields]\label{lem:binary}
-For every CFG \(G\) with \(\Lang(G)\not\subseteq\{\eps\}\) there is a trim binary
+For every trim CFG \(G\) with \(\Lang(G)\not\subseteq\{\eps\}\) there is a trim binary
 CFG of size \(O(|G|)\) that generates \(\Lang(G)\setminus\{\eps\}\), in which every nonterminal
-has a yield of length at most \(\tauruleG\).
+has a yield of length at most \(\taurule\).
 \end{lemma}
 \begin{proof}
-Trim, isolate
+Isolate
 letters and split the right sides into at most two symbols, with fresh
 symbols for segments of old right sides. Empty right sides are still allowed. Every new rule is used when a derivation using the
 corresponding old rule is expanded, so the same quantity for the
-new grammar is at most \(\tauruleG\).
+new grammar is at most \(\taurule\).
 
 Every symbol with a yield in \(\Sigma^+\) has one of
-length at most \(\tauruleG\). The estimate \(\minlen(\pi)\le \tauruleG\) of Lemma~\ref{lem:geometry}(b)
+length at most \(\taurule\). The estimate \(\minlen(\pi)\le \taurule\) of Lemma~\ref{lem:geometry}(b)
 still holds with zero minima allowed, by the same additivity.
 In a derivation
 of a word in \(\Sigma^+\) follow a path to a letter, and let \(\pi\) be its first rule
@@ -313,35 +368,34 @@ forms above.
 \end{proof}
 
 \begin{proposition}[One word operator for all hole bounds]\label{prop:binary}
-Let \(L\in\Promise{\holes}{s}\) be generated by
-a CFG \(G\) of arbitrary rank, in which any right-hand side may be empty. If \(\holes\ge2\) or \(\TC{s}\), then
+Let \(L\in\Promise{\holes}{s}\) have a presentation by
+a CFG \(G\), of any rank and possibly with empty right-hand sides. If \(\holes\ge2\) or \(\TC{s}\), then
 \(\Rec{s}\) admits a characteristic sample for \(L\) of \(O_s(|G|)\) words
-and cost polynomial in \(|G|\) and \(\tauruleG\). If \(G\) is a presentation,
-\(\tauruleG=\taurule\).
+and cost polynomial in \(|G|\) and \(\taurule\).
 \end{proposition}
 \begin{proof}
 The binary form of Lemma~\ref{lem:binary} generates \(L\setminus\{\eps\}\)
 and has size \(O(|G|)\). If \(\eps\in L\), add a new start symbol with a rule to
 the old one and a rule to \(\eps\). This gives a presentation of \(L\). Its nonterminal
-thickness is at most \(\tauruleG\), so its rule thickness is
-\(O(|G|\tauruleG)\) by Lemma~\ref{lem:geometry}(b). Apply
+thickness is at most \(\taurule\), so its rule thickness is
+\(O(|G|\taurule)\) by Lemma~\ref{lem:geometry}(b). Apply
 Corollary~\ref{cor:internal} to this presentation with \(f=1\),
 retaining the original hole bound \(\holes\). The condition
 \(L\in\Promise{\holes}{s}\) does not depend on the grammar. This is the only step
 that needs the extra holes when \(\TC{s}\) fails. There are
-\(O_s(|G|)\) realized pairs and annotated rules, so
+\(O_s(|G|)\) sorts and annotated rules, so
 Proposition~\ref{prop:witness} gives the stated sample for \(\Rec{s}\).
 \end{proof}
-If \(\holes=1\) and \(\TC{s}\) fails, shortest yields of each realized
-type still serve as names. Chosen with fewest nodes, they have trees of
+If \(\holes=1\) and \(\TC{s}\) fails, shortest traces of each sort still serve as
+names. Chosen with fewest nodes, they have trees of
 height \(O_s(|G|)\) by contraction at repeated pairs \((A,t)\), so the cost
-is at most \(2^{O_s(|G|)}\mathrm{poly}(|G|,\tauruleG)\).
+is at most \(2^{O_s(|G|)}\mathrm{poly}(|G|,\taurule)\).
 The exponential scale is attained in Section~\ref{sec:lower}.
 
 \subsection{Unrestricted rank at higher fan-out}\label{sec:reduced}
 
-At rank \(k\) a single rule may have as many as \(|\M|^{fk}\)
-annotations, so the sample of Proposition~\ref{prop:witness} can have
+At rank \(k\) a single rule may give exponentially many in \(k\)
+annotated rules, so the sample of Proposition~\ref{prop:witness} can have
 exponentially many words. We send only their images under the map
 \(\nf_s\) of Theorem~\ref{th:test} below. This map preserves length and
 membership in every target. The range lies in \(\Bnd{s}\), which contains only
@@ -366,12 +420,12 @@ computable, and \(K\subseteq L'\) implies \(\overline K\subseteq L'\). Now apply
 Lemma~\ref{lem:sound}(b) to \(\overline K\).
 
 Let \(\Smp_0\) be the sample of Proposition~\ref{prop:witness} for
-\(\MRec_{f,s}\) with the names of Corollary~\ref{cor:internal}, and put
+\(\MRec_{f,s}\) with the names and contexts of Corollary~\ref{cor:internal}, and put
 \(\Smp=\nf_s(\Smp_0)\). If \(\Smp\subseteq K\subseteq L\),
 then \(\Smp_0\subseteq \overline K\subseteq L\), so
 \(\Lang(\MRec_{f,s}(\overline K))=L\). Thus \(\Smp\) is characteristic for the new
 operator. Its words have length at most
-\(n=2\taurule+\max(1,r_G)\,p_{s,f,\holes}(|G|,\taurule)\), which is
+\(n=\taurule+(1+\max(1,r_G))\,p_{s,f,\holes}(|G|,\taurule)\), which is
 polynomial since \(r_G\le|G|\). It lies in
 \((L\cap \Bnd{s}\cap\Sigma^{\le n})\cup\{\eps\}\), so
 \[
