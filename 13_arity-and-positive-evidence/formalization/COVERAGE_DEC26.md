@@ -26,7 +26,8 @@ in the current manuscript. The LaTeX labels are unchanged.
 | `lem:decomp` | 6.8 | 6.7 |
 
 All other numbers in the table are the current ones. Proposition 5.6
-(`prop:secondhole`) is new and has no Lean witness.
+(`prop:secondhole`) and Proposition 5.7 (`prop:fanout`) are new and have no
+Lean witness.
 
 The printed Theorem 2.7 has two assertions, (a) for operators and (b) for
 learners. They are the former (b) and (c), and correspond to `CharBound`
