@@ -682,32 +682,39 @@ a shortest word \(w\) of \(\Wuse{\pi}\), and let \(E_A\) be the context of a nod
 labelled \(\pi\) in a sentence tree for \(w\). Then
 \(\ctxlen{E_A}\le|w|\le\taurule\).
 
-(b) Each variable occurs once, so lengths add. Thus \(\minlen(\pi)\)
-is the shortest yield length with root rule \(\pi\), attained with
-shortest children. It dominates both \(a_\pi\) and the head minimum,
-and is at most the length of any sentence using \(\pi\). This gives
-the rule bounds and \(\tauNT\le\taurule\) by trimness.
+(b) By definition \(a_\pi\le\minlen(\pi)\). Each variable occurs once, so
+\(\minlen(\pi)\) is the least total yield length of a derivation tree with root
+rule \(\pi\). Hence \(\minlen(A)\le\minlen(\pi)\). Every sentence using \(\pi\)
+has length at least \(\minlen(\pi)\), so \(\minlen(\pi)\le\taurule\). Since
+\(G\) is trim, every \(A\in V\) has a rule, and \(\tauNT\le\taurule\) follows.
 
-For the reverse bound take a simple path from \(S_0\) to the head of
-\(\pi\) in the dependency graph (edges from heads to children).
-Use one witnessing rule per edge and finish with \(\pi\), giving all
-off-path children shortest yields. The rules on this path have distinct
-heads, and the letters and off-path yields at each rule \(\pi'\) cost at
-most \(\minlen(\pi')\). Hence
-\[
- \min_{w\in \Wuse{\pi}}|w|
- \le\sum_{\pi'\in P}\minlen(\pi')
- \le |G|(1+\tauNT),
-\]
-since \(|G|\) counts all written letters and child occurrences.
+For the last inequality fix \(\pi\in P\). Since \(G\) is trim, there is a
+sequence of rules \(\pi_0,\ldots,\pi_m=\pi\) such that \(\pi_0\) has head
+\(S_0\) and the head of \(\pi_l\) is a child of \(\pi_{l-1}\). In a shortest such
+sequence all heads are distinct. Arrange \(\pi_0,\ldots,\pi_m\) as successive
+nodes of a path and give every remaining child a derivation tree of least total
+yield length. This is a sentence tree using \(\pi\). At each \(\pi_l\) the letters
+and the yields of the remaining children have total length at most
+\(\minlen(\pi_l)\), so the sentence has length at most
+\(\sum_l\minlen(\pi_l)\le\sum_{\pi'\in P}\minlen(\pi')\). Since \(|G|\) counts the
+letters and the child positions of all rules, the right-hand side is at most
+\(|G|(1+\tauNT)\).
 \end{proof}
 
 \paragraph{Making the rules good.}
-This costs only a constant factor for fixed \(f\).
-Yoshinaka~\cite[Lemma~1]{Y11} removes adjacent components by joining them. It
-takes one copy of a nonterminal of fan-out \(d\) for each of the \(2^{d-1}\)
-ways to join neighbouring components. So the size grows by a factor of at most
-\(2^{f-1}\), while the rank does not grow and \(\tauNT\) is unchanged. By
-Lemma~\ref{lem:geometry}(b) all bounds in
-\(|G|,\taurule\) transfer to grammars whose rules are not good. In
-Corollary~\ref{cor:internal} the nonterminals are then those of the new grammar.
+A trim MCFG \(G\) whose rules need not be good can be converted into a good MCFG
+\(G'\) for the same language~\cite[Lemma~1]{Y11}. Replace each nonterminal \(A\)
+of fan-out \(d\) by copies \(A_I\), one for each set
+\(I\subseteq\{1,\ldots,d-1\}\). The copy \(A_I\) derives the tuples obtained
+from the yields of \(A\) by joining the \(i\)-th and \((i+1)\)-st components for
+all \(i\in I\). Its rules arise from the rules of \(A\) by joining components in
+the same way and then merging variables of the same child that have become
+adjacent. This determines the copy of each child. Finally remove the copies and
+rules that occur in no sentence tree.
+
+Thus \(|G'|\le2^{f-1}|G|\), and neither the rank nor \(\tauNT\) grows. By
+Lemma~\ref{lem:geometry}(b) the rule thickness of \(G'\) is at most
+\(2^{f-1}|G|(1+\taurule)\), where \(\taurule\) is that of \(G\). So for fixed
+\(f\), polynomial bounds in \(|G|,\taurule\) for good grammars also hold for
+general \(G\). In Corollary~\ref{cor:internal} the nonterminals are then those
+of \(G'\).
