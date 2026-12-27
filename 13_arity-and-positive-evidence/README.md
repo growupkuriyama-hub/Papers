@@ -55,7 +55,7 @@ Section 2 states both main theorems. The learning argument in Section 3 uses sho
 
 - **Learning.** Definition 3.1, Lemmas 3.2–3.3 and Propositions 3.4–3.5 give the common construction. Corollary 3.6 bounds names. Proposition 3.9 covers arbitrary CFGs using Lemma 3.8. Propositions 3.7 and 3.10 cover fixed and unrestricted ranks for tuples. Lemma 3.11 gives the common sequential update rule, Section 3.6 assembles the upper bound and Corollary 3.12 gives the update time.
 - **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
-- **What the second hole excludes.** Proposition 5.6 shows that no typing admits the language of all words a^n#a^n under the two-hole condition. It is not used in the proofs of the main theorems.
+- **What the second hole excludes.** Proposition 5.6 shows that no typing admits the language of all words a^n#a^n under the two-hole condition. Proposition 5.7 bounds fan-out and rank in terms of the typing. Neither is used in the proofs of the main theorems.
 - **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (4).
 - **One hole.** Lemmas 6.1–6.3 control transient types. Lemma 6.4 supplies both periodicity and a short change into the minimal ideal. Lemma 6.5 counts paths, Lemma 6.6 bounds the exponent and Lemma 6.7 decomposes a slot.
 - **Lower bounds.** Lemmas 7.1–7.4 give the obstructions. Section 7.6 draws consequences of Theorem 2.7.
