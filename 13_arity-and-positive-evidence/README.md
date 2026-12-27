@@ -47,7 +47,7 @@ The manuscript includes the relevant proofs from [Paper 11](../archive/11_sigma-
 
 On 27 December Corollary 6.4 moved to Section 7.6 as Corollary 7.5, so Lemmas 6.5 to 6.8 are now 6.4 to 6.7. The lemmas numbered 6.5 to 6.7 in the table are verified in Lean by the printed steps ([checkpoint 323](formalization/checkpoints/323-dec25-cut-records-and-paths.md)). The earlier proofs remain available. The finite checks in `checks/replay.py` test the cut-record algebra, forward paths and exchanges of single edge labels. They do not replace the general argument.
 
-**Lean status (26 December edition).** [Checkpoint 325](formalization/checkpoints/325-semantic-lock.md) records the full build, 317 regression files and 2672 axiom queries. The [crosswalk](formalization/COVERAGE_DEC26.md) covers the 31 statements, seven definitions and two examples in both editions at `074a65a2`, plus five further passages. The paragraph after Definition 2.5 now has a general proof of semantic lock existence. Time bounds count steps of the checked programs. AI systems matched the Lean declarations to the manuscript. Independent review remains open. Later revisions need a fresh comparison. Since 27 December the upper bounds of Theorems 2.7 and 2.9 are stated for arbitrary MCFGs, possibly with empty components. The Lean proofs cover good grammars only. Proposition 5.6 and the other changes of 27 December ([record](research/referee-revision-2026-12-27.ja.md)) are not covered by Lean. The crosswalk keeps the numbers of `074a65a2` and lists the current ones. The changes of 26 December are recorded in [symbols for semigroup elements](research/notation-2026-12-26.ja.md), [Greek letters](research/notation-2026-12-26b.ja.md), [letter clashes](research/notation-2026-12-26c.ja.md), [the referee checklist](research/referee-check-2026-12-26.ja.md) and [the Astra update](research/astra-update-2026-12-26.ja.md). Earlier editions are recorded in [COVERAGE_DEC25](formalization/COVERAGE_DEC25.md), [COVERAGE_DEC24](formalization/COVERAGE_DEC24.md), [COVERAGE_DEC19](formalization/COVERAGE_DEC19.md), [COVERAGE_STAGE9](formalization/COVERAGE_STAGE9.md) and [COVERAGE](formalization/COVERAGE.md).
+**Lean status (26 December edition).** [Checkpoint 325](formalization/checkpoints/325-semantic-lock.md) records the full build, 317 regression files and 2672 axiom queries. The [crosswalk](formalization/COVERAGE_DEC26.md) covers the 31 statements, seven definitions and two examples in both editions at `074a65a2`, plus five further passages. The paragraph after Definition 2.5 now has a general proof of semantic lock existence. Time bounds count steps of the checked programs. AI systems matched the Lean declarations to the manuscript. Independent review remains open. Later revisions need a fresh comparison. Since 27 December the upper bounds of Theorems 2.7 and 2.9 are stated for arbitrary MCFGs, possibly with empty components. The Lean proofs cover good grammars only. Propositions 8.2 and 8.3 (5.6 and 5.7 before Section 8 was split off) and the other changes of 27 December ([first record](research/referee-revision-2026-12-27.ja.md), [second record](research/referee-revision-2-2026-12-27.ja.md)) are not covered by Lean. The crosswalk keeps the numbers of `074a65a2` and lists the current ones. The changes of 26 December are recorded in [symbols for semigroup elements](research/notation-2026-12-26.ja.md), [Greek letters](research/notation-2026-12-26b.ja.md), [letter clashes](research/notation-2026-12-26c.ja.md), [the referee checklist](research/referee-check-2026-12-26.ja.md) and [the Astra update](research/astra-update-2026-12-26.ja.md). Earlier editions are recorded in [COVERAGE_DEC25](formalization/COVERAGE_DEC25.md), [COVERAGE_DEC24](formalization/COVERAGE_DEC24.md), [COVERAGE_DEC19](formalization/COVERAGE_DEC19.md), [COVERAGE_STAGE9](formalization/COVERAGE_STAGE9.md) and [COVERAGE](formalization/COVERAGE.md).
 
 ## How to check the proofs
 
@@ -55,7 +55,7 @@ Section 2 states both main theorems. The learning argument in Section 3 uses sho
 
 - **Learning.** Definition 3.1, Lemmas 3.2–3.3 and Propositions 3.4–3.5 give the common construction. Corollary 3.6 bounds names. Proposition 3.9 covers arbitrary CFGs using Lemma 3.8. Propositions 3.7 and 3.10 cover fixed and unrestricted ranks for tuples. Lemma 3.11 gives the common sequential update rule, Section 3.6 assembles the upper bound and Corollary 3.12 gives the update time.
 - **Both length proofs.** Lemmas 4.1–4.2 compare total lengths and bound parse height.
-- **What the second hole excludes.** Proposition 5.6 shows that no typing admits the language of all words a^n#a^n under the two-hole condition. Proposition 5.7 bounds fan-out and rank in terms of the typing. Neither is used in the proofs of the main theorems.
+- **What the second hole excludes.** Proposition 8.2 shows that no typing admits the language of all words a^n#a^n under the two-hole condition. Proposition 8.3 characterizes the languages with an MCFG by semilinear sets of exponents and bounds fan-out and rank in terms of the typing. Neither is used in the proofs of the main theorems.
 - **Two or more holes.** Theorem 5.1 bounds the number of images. Moving powers and Lemmas 5.3–5.4 bound the length in (4).
 - **One hole.** Lemmas 6.1–6.3 control transient types. Lemma 6.4 supplies both periodicity and a short change into the minimal ideal. Lemma 6.5 counts paths, Lemma 6.6 bounds the exponent and Lemma 6.7 decomposes a slot.
 - **Lower bounds.** Lemmas 7.1–7.4 give the obstructions. Section 7.6 draws consequences of Theorem 2.7.
@@ -68,14 +68,14 @@ Only the following two independent source sets are used for the current manuscri
 
 | Edition | Entry point | Included files (relative to its directory) |
 | --- | --- | --- |
-| English | [main.tex](main.tex) | `classification.tex`, `growth.tex`, `completion.tex`, `period.tex`, `obstruction.tex`, `learning.tex`, `comparison.tex`, `references.tex` |
-| Japanese | [japanese/main_JP.tex](japanese/main_JP.tex) | The same eight section filenames, under `japanese/`. |
+| English | [main.tex](main.tex) | `classification.tex`, `growth.tex`, `completion.tex`, `period.tex`, `obstruction.tex`, `admits.tex`, `learning.tex`, `comparison.tex`, `references.tex` |
+| Japanese | [japanese/main_JP.tex](japanese/main_JP.tex) | The same nine section filenames, under `japanese/`. |
 
 - [research/archive/](research/archive/): historical manuscript snapshots and unused proof fragments; not part of either current build.
 - [research/pre-astra-stage2/PROOF.tex](research/pre-astra-stage2/PROOF.tex): research-only alternative proof, preserved alongside its supporting reports; not an input to the current manuscript.
 - `formalization/` and `checks/`: separate Lean and finite-check sources; not TeX manuscript inputs.
 
-現行原稿の編集対象は英語版・日本語版の上記各9ファイルです。旧稿や代替証明は研究履歴として保持し、現行原稿には混ぜません。投稿用ソースを準備するときは対象言語版の9個の TeX を選び、`research/` を同梱する必要はありません。
+現行原稿の編集対象は英語版・日本語版の上記各10ファイルです。旧稿や代替証明は研究履歴として保持し、現行原稿には混ぜません。投稿用ソースを準備するときは対象言語版の10個の TeX を選び、`research/` を同梱する必要はありません。
 
 ## Reproduction
 

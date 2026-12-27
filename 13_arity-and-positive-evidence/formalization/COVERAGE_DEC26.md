@@ -19,15 +19,17 @@ in the current manuscript. The LaTeX labels are unchanged.
 | `th:main` | 2.6 | 2.7 |
 | `def:patterns` | 2.7 | 2.8 |
 | `th:completion` | 2.8 | 2.9 |
+| `ex:cross` | 5.5 | 8.1 |
 | `cor:letters` | 6.4 | 7.5 |
 | `lem:short` | 6.5 | 6.4 |
 | `lem:fewsites` | 6.6 | 6.5 |
 | `lem:powerbound` | 6.7 | 6.6 |
 | `lem:decomp` | 6.8 | 6.7 |
 
-All other numbers in the table are the current ones. Proposition 5.6
-(`prop:secondhole`) and Proposition 5.7 (`prop:fanout`) are new and have no
-Lean witness.
+All other numbers in the table are the current ones. Proposition 8.2
+(`prop:secondhole`) and Proposition 8.3 (`prop:fanout`) are new and have no
+Lean witness. The language `{ε}` is now a target with defined size and thickness;
+this case has not been compared with the Lean definitions.
 
 The printed Theorem 2.7 has two assertions, (a) for operators and (b) for
 learners. They are the former (b) and (c), and correspond to `CharBound`
