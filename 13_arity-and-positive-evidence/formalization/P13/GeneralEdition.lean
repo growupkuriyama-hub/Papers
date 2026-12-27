@@ -324,7 +324,8 @@ theorem evidence_lower [Encodable (Word A)] (I : MinimalIdeal S) (s : PosWord A 
     (bad : ¬(2 ≤ h ∨ FibreCondition I s)) :
     ∃ b : ℕ, ∀ n > 0, ∃ (N : Type) (_ : Fintype N) (G : Grammar A N) (P : Finset (N × Rule A N))
       (t : ℕ) (w : Word A),
-      Presents s f h G P t ∧ size P + t + 1 ≤ b*n ∧ w ∈ words (lang G) ∧ 2^n ≤ w.length ∧
+      Presents s f h G P t ∧ (∀ X, G.fan X = 1) ∧ (∀ X ρ, (X, ρ) ∈ G.rules → ρ.rank ≤ 2) ∧
+      size P + t + 1 ≤ b*n ∧ w ∈ words (lang G) ∧ 2^n ≤ w.length ∧
       (∀ v ∈ words (lang G), extendTyping s v = extendTyping s w → v = w) ∧
       (∀ {H : Type} (op : Finset (Word A) → H) (lan : H → Set (Word A)),
         (∀ L, IsTarget s f h L → ∃ F, OperatorTexts.Characteristic op lan L F) →
@@ -345,6 +346,10 @@ theorem evidence_lower [Encodable (Word A)] (I : MinimalIdeal S) (s : PosWord A 
   refine ⟨b, fun n hn => ?_⟩
   obtain ⟨G, T, w, hAdm, hR, hSize, hw, hType, hLen, hOnly, hOp, hLearn, _⟩ := hFam n hn
   refine ⟨_, inferInstance, embed G hAdm.1, embedTable G, T, w, embed_presents hAdm,
+    fun X => le_antisymm (hAdm.2.1 X) (G.grammar.fan_pos X), fun X ρ hρ => (by
+      obtain ⟨Y, q, hq, he⟩ := hρ
+      obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
+      exact hR _ q hq),
     (Nat.add_le_add_right (Nat.add_le_add_right embed_size _) _).trans hSize, ?_⟩
   rw [embed_lang]
   refine ⟨hw, hLen, ?_, ?_, ?_⟩
