@@ -5,6 +5,34 @@ Inventory: 40 numbered entries, namely 31 mathematical statements, seven
 definitions and two examples. See [checkpoint 325](checkpoints/325-semantic-lock.md)
 for the proof commit and the checks on this edition.
 
+## Numbering in the edition of 27 December
+
+The table below keeps the numbers of `074a65a2`, the edition that was
+checked. Section 2 was reordered on 27 December, so these numbers differ
+in the current manuscript. The LaTeX labels are unchanged.
+
+| Label | Number in this file | Current number |
+| --- | --- | --- |
+| `lem:geometry` | 2.9 | 2.4 |
+| `def:transient` | 2.4 | 2.5 |
+| `def:evidence` | 2.5 | 2.6 |
+| `th:main` | 2.6 | 2.7 |
+| `def:patterns` | 2.7 | 2.8 |
+| `th:completion` | 2.8 | 2.9 |
+
+All other numbers in the table are the current ones. Proposition 5.6
+(`prop:secondhole`) is new and has no Lean witness.
+
+The printed Theorem 2.7 has two assertions, (a) for operators and (b) for
+learners. They are the former (b) and (c), and correspond to `CharBound`
+and `LockBound` in `theorem_2_6`. The former (a) and (d), `RepBound` and
+`ForceBound`, are no longer part of the printed theorem. The Lean name
+`theorem_2_6` keeps the old number.
+
+This section only translates numbers. Lean was not rerun, and the
+statements reworded on 27 December have not been compared again with the
+Lean declarations.
+
 ## Changes since checkpoint 324
 
 Relative to [the earlier crosswalk](https://github.com/growupkuriyama-hub/Papers/blob/7e9d1a14d9cfbb8b97ce48b0b7655802af32380c/13_arity-and-positive-evidence/formalization/COVERAGE_DEC26.md)
