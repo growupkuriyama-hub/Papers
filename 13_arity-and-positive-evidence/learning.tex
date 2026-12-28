@@ -148,9 +148,10 @@ time polynomial in the size of the grammar and the length of the query. The word
 Fix a target \(L\in\Promise{\holes}{s}\) with a presentation \(G\) of
 fan-out at most \(f\le\holes\). We extend the witness set
 \(\WitnessSet(\widetilde G)\) of~\cite[Section~5.1]{KuriyamaTCS1} to tuples. It
-takes a shortest yield and a reaching context for each typed nonterminal, and
-contains one word for each symbol and one for each rule. We make one change: the
-shortest yield is replaced by a short equivalent tuple.
+takes a shortest yield \(\omega(X)\) and a shortest reaching context \(\chi(X)\) for
+each typed nonterminal \(X\), and contains one word for each symbol and one for each
+rule. We make one change: we minimize not over the yields of \(X\), but over the
+tuples equivalent to them. The subscript \(\equiv\) indicates this.
 
 \paragraph{The typed refinement \(\widetilde G\).}
 Suppose first that all rules of \(G\) are good. As
@@ -176,62 +177,69 @@ accepted by one common context. So they are \(\disteq{L}{s}\)-equivalent by
 Definition~\ref{def:sub}(c).
 \end{enumerate}
 
-\paragraph{Shortest yields are too long.}
-Shortest yields of the symbols \(X\) also give a characteristic sample, but their
-length need not be polynomial in \(|G|\) and \(\taurule\). The language \(L=\Gamma_{\mathrm{br}}^*\) is a target for
+\paragraph{Shortest yields \(\omega(X)\) are too long.}
+The shortest yields \(\omega(X)\) also give a characteristic sample, but their
+length need not be polynomial in \(|G|\) and \(\taurule\). The language
+\(L=\Gamma_{\mathrm{br}}^*\) is a target for
 every \(\holes\) and every typing. To a grammar for it add nonterminals \(A_i\) that
 generate the languages \(W_i\) of Section~\ref{sec:intro-price}, with their rules,
 and the rule \(S_0\to A_n\). The size and the rule thickness are \(O(n)\), but for
-the typing \(s_{\mathrm U}\) the only yield of \((A_n)_1\) is \(w_n^*\), of length
-\(3\cdot2^n-2\). In this \(L\), however, \(w_n^*\disteq{L}{s_{\mathrm U}}\mathrm a\),
-so we can use \(\mathrm a\) in place of \(w_n^*\).
+the typing \(s_{\mathrm U}\) the only yield of \((A_n)_1\) is \(w_n^*\), so
+\(|\omega((A_n)_1)|=3\cdot2^n-2\). In this \(L\), however,
+\(w_n^*\disteq{L}{s_{\mathrm U}}\mathrm a\), and the shortest equivalent words are
+single letters.
 
 \paragraph{The witness set.}
-For each \(X\in\widetilde V\) choose a tuple \(\omega(X)\) that is
-\(\disteq{L}{s}\)-equivalent to the yields of \(X\), and a context \(\chi(X)\)
-accepting it. We call \(\omega(X)\) the \emph{representative} of \(X\). It need not
-be a yield of \(X\). If \(X\) is a copy of \(S_0\), take \(\chi(X)=\hole\). For a rule
+Let \([X]\) be the \(\disteq{L}{s}\)-class of the yields of \(X\in\widetilde V\). Let
+\(\omegaeq(X)\) be the shortest element of \([X]\), and \(\chieq(X)\) the shortest
+context accepting \(\omegaeq(X)\), in both cases the first in a fixed lexicographic
+order among those of equal length. We call \(\omegaeq(X)\) the
+\emph{representative} of \(X\). All elements of \([X]\) are accepted by the same
+contexts, so \(\chieq(X)\) depends only on \([X]\). Since the yields of \(X\) belong
+to \([X]\), the representative is no longer than \(\omega(X)\). It need not be a
+yield of \(X\). If \(X\) is a copy of \(S_0\), then \(\chieq(X)=\hole\). For a rule
 \(\pi\colon X\to\rho(Y_1,\ldots,Y_k)\) put
-\(\omega(\pi)=\rho[\omega(Y_1),\ldots,\omega(Y_k)]\), and let
+\(\omegaeq(\pi)=\rho[\omegaeq(Y_1),\ldots,\omegaeq(Y_k)]\), and let
 \begin{equation}\label{eq:samples}
 \begin{split}
- \WitnessSet(\widetilde G)={}&\{\chi(X)\odot\omega(X):X\in\widetilde V\}\\
- &{}\cup\{\chi(X)\odot\omega(\pi):\pi=(X\to\rho(Y_1,\ldots,Y_k))\in\widetilde P\}
+ \Witeq(\widetilde G)={}&\{\chieq(X)\odot\omegaeq(X):X\in\widetilde V\}\\
+ &{}\cup\{\chieq(X)\odot\omegaeq(\pi):\pi=(X\to\rho(Y_1,\ldots,Y_k))\in\widetilde P\}
  \cup(L\cap\{\eps\}).
 \end{split}
 \end{equation}
-In~\cite[Section~5.1]{KuriyamaTCS1} \(\omega(X)\) is a shortest yield, and
-\(\omega(\pi)\) is written \(t_\rho\). The set \(K_G\) of~\cite[Section~4.2]{Y11}
-has the same form.
+Without the subscripts \(\equiv\), that is, with \(\omega(X)\) and \(\chi(X)\), and
+with \(f=1\), this is the form of the witness set
+of~\cite[Section~5.1]{KuriyamaTCS1}, where \(\omega(\pi)\) is written \(t_\rho\). The
+set \(K_G\) of~\cite[Section~4.2]{Y11} has the same form.
 
 \begin{proposition}[Witness sets]\label{prop:witness}
-The set \(\WitnessSet(\widetilde G)\) is a characteristic sample of \(L\) for
+The set \(\Witeq(\widetilde G)\) is a characteristic sample of \(L\) for
 \(\MRec_{f,s}\), for \(\MRec^{\le c}_{f,s}\) if \(r_G\le c\), and for \(\Rec{s}\) if
-\(f=1\). If \(|\omega(X)|\le\ell\) and \(\ctxlen{\chi(X)}\le\ell\) for all
+\(f=1\). If \(|\omegaeq(X)|\le\ell\) and \(\ctxlen{\chieq(X)}\le\ell\) for all
 \(X\in\widetilde V\), each word has length at most
 \(\taurule+(1+\max(1,r_G))\ell\).
 \end{proposition}
 \begin{proof}
 Let \(\pi\colon X\to\rho(Y_1,\ldots,Y_k)\) be a rule in \(\widetilde P\), and let
 \(\uu y_i\) be a yield of \(Y_i\). By Lemma~\ref{lem:sound}(a),
-\(\omega(\pi)\disteq{L}{s}\rho[\uu y_1,\ldots,\uu y_k]\). The right side is a yield
-of \(X\), so \(\omega(\pi)\disteq{L}{s}\omega(X)\). Hence
-\(\chi(X)\odot\omega(\pi)\in L\), and \(\WitnessSet(\widetilde G)\subseteq L\).
+\(\omegaeq(\pi)\disteq{L}{s}\rho[\uu y_1,\ldots,\uu y_k]\). The right side is a yield
+of \(X\), so \(\omegaeq(\pi)\disteq{L}{s}\omegaeq(X)\). Hence
+\(\chieq(X)\odot\omegaeq(\pi)\in L\), and \(\Witeq(\widetilde G)\subseteq L\).
 
-Let \(\WitnessSet(\widetilde G)\subseteq K\subseteq L\). By
+Let \(\Witeq(\widetilde G)\subseteq K\subseteq L\). By
 Lemmas~\ref{lem:splits} and~\ref{lem:sound}(b) it suffices to show
 \(L\subseteq\Lang(\Op(K))\) for the two tuple operators \(\Op\). Put
-\(\widehat X=\NT{\omega(X)}\) for \(X\in\widetilde V\). For \(\pi\) as above,
-\(\omega(X)\) and \(\omega(\pi)\) have equal type and share the observed context
-\(\chi(X)\), that is, \(\omega(X)\approx_{K,s}\omega(\pi)\). So by (U) and (D) the
+\(\widehat X=\NT{\omegaeq(X)}\) for \(X\in\widetilde V\). For \(\pi\) as above,
+\(\omegaeq(X)\) and \(\omegaeq(\pi)\) have equal type and share the observed context
+\(\chieq(X)\), that is, \(\omegaeq(X)\approx_{K,s}\omegaeq(\pi)\). So by (U) and (D) the
 grammar \(\Op(K)\) has the rules
 \[
- \widehat X\to\NT{\omega(\pi)},\qquad
- \NT{\omega(\pi)}\to\rho(\widehat{Y_1},\ldots,\widehat{Y_k}).
+ \widehat X\to\NT{\omegaeq(\pi)},\qquad
+ \NT{\omegaeq(\pi)}\to\rho(\widehat{Y_1},\ldots,\widehat{Y_k}).
 \]
 By induction on derivations, every yield of \(X\) in \(\widetilde G\) is a yield of
 \(\widehat X\). If \(X\) is a copy of \(S_0\), then
-\(\omega(X)=\hole\odot\omega(X)\in K\), and (S) gives \(\widehat S\to\widehat X\).
+\(\omegaeq(X)=\hole\odot\omegaeq(X)\in K\), and (S) gives \(\widehat S\to\widehat X\).
 Hence \(L\setminus\{\eps\}\subseteq\Lang(\Op(K))\). If \(\eps\in L\), then
 \(\eps\in K\) and (S) contains \(\widehat S\to\eps\).
 
@@ -285,18 +293,19 @@ node, so they share a context. This is (ii).
 
 \begin{corollary}[Short representatives]\label{cor:internal}
 Assume \(\holes\ge2\) or \(\TC{s}\). There is a polynomial
-\(p_{s,f,\holes}\) such that the representative \(\omega(X)\) and the context
-\(\chi(X)\) of every \(X\in\widetilde V\) can be chosen of length at most
-\(p_{s,f,\holes}(|G|,\taurule)\). The bound is uniform in the rank of \(G\).
+\(p_{s,f,\holes}\) such that \(|\omegaeq(X)|\) and \(\ctxlen{\chieq(X)}\) are at most
+\(p_{s,f,\holes}(|G|,\taurule)\) for every \(X\in\widetilde V\). The bound is
+uniform in the rank of \(G\).
 \end{corollary}
 \begin{proof}
-\emph{Step 1: a short representative.} Let \(X=A_{\uu t,J}\) and \(d=d_A\), and take
+\emph{Step 1: the representative.} It suffices to find one element of \([X]\) of
+polynomial length. Let \(X=A_{\uu t,J}\) and \(d=d_A\), and take
 \(\uu u\in\Lang_G(A)\) with \(\widehat s(\uu u)=\uu t\). Then
 \(\uu y=\operatorname{tr}_J(\uu u)\) is a yield of \(X\).
 Write each nonempty component as \(u_j=u_j^\circ a_j\) with a letter
 \(a_j\), and let \(\uu u^\circ\) consist of the nonempty words among the
-\(u_j^\circ\). If there are none, then \(|\uu y|\le f\), and we take
-\(\omega(X)=\uu y\). Otherwise in any word \(w_0u_1w_1\cdots u_dw_d\) with
+\(u_j^\circ\). If there are none, then \(|\uu y|\le f\), and
+\(\uu y\in[X]\) will do. Otherwise in any word \(w_0u_1w_1\cdots u_dw_d\) with
 \(w_0,\ldots,w_d\in\Sigma^*\) turn the components of \(\uu u^\circ\) into holes.
 The letter \(a_j\) follows the hole of \(u_j^\circ\), so all inner gaps are nonempty.
 We obtain a context, even if some of the words \(w_j\) are empty.
@@ -315,19 +324,17 @@ by those of \(\uu z^\circ\) and keeping the letters \(a_j\). By this equivalence
  w_0u_1w_1\cdots u_dw_d\in L\quad\Longleftrightarrow\quad
  w_0z_1w_1\cdots z_dw_d\in L\qquad(w_0,\ldots,w_d\in\Sigma^*).
 \]
-Put \(\omega(X)=\operatorname{tr}_J(\uu z)\). For every context \(E\) the word
+Put \(\uu x=\operatorname{tr}_J(\uu z)\). For every context \(E\) the word
 \(E\odot\uu y\) can be written as on the left with \(w_j=\eps\) for \(j\in J\), and
-\(E\odot\omega(X)\) is then the word on the right. The types agree as well, so
-\(\omega(X)\disteq{L}{s}\uu y\).
+\(E\odot\uu x\) is then the word on the right. The types agree as well, so
+\(\uu x\disteq{L}{s}\uu y\), that is, \(\uu x\in[X]\). Its length is polynomial.
 
-\emph{Step 2: a short context.} If \(X\) is a copy of \(S_0\), take
-\(\chi(X)=\hole\). Otherwise let \(E\) be a context accepting \(\uu y\), and hence
-\(\omega(X)\). In \(E\odot\omega(X)\) keep the letters of \(\omega(X)\) and replace
+\emph{Step 2: the context.} Let \(E\) be a context accepting \(\omegaeq(X)\). In \(E\odot\omegaeq(X)\) keep the letters of \(\omegaeq(X)\) and replace
 each nonempty word of \(E\) by a typed hole of its type. This partial word has the
-completion \(E\odot\omega(X)\) in \(L\) and size at most \(|\omega(X)|+f+1\). By
+completion \(E\odot\omegaeq(X)\) in \(L\) and size at most \(|\omegaeq(X)|+f+1\). By
 Theorem~\ref{th:completion} it has a completion of polynomial length. The words in
-its slots are nonempty, so they form a context \(\chi(X)\) that accepts
-\(\omega(X)\).
+its slots are nonempty, so they form a context of polynomial length that accepts
+\(\omegaeq(X)\).
 \end{proof}
 The moved letter in Step~1 is needed because equivalence of pairs says nothing
 directly about contexts whose inner gap is empty.
@@ -340,7 +347,7 @@ cost polynomial in \(|G|,\taurule\).
 \end{proposition}
 \begin{proof}
 Use Proposition~\ref{prop:witness} with the
-representatives and contexts of Corollary~\ref{cor:internal}. For fixed \(s,f,c\)
+bounds of Corollary~\ref{cor:internal}. For fixed \(s,f,c\)
 each nonterminal gives boundedly many elements of \(\widetilde V\), and each rule
 boundedly many elements of \(\widetilde P\). This gives \(O(|G|)\) words, each of polynomial length.
 \end{proof}
@@ -349,8 +356,9 @@ We return to \(W_n\), \(n\ge1\), with the typing \(s_{\mathrm B}\) of
 Section~\ref{sec:intro-price}, which sends all brackets to \(\zeta\). Put
 \(u_i=\lceil^i\mathrm a\rceil^i\). In the grammar for \(W_n\) every level
 now has a single type, \(1\) at level zero and \(\zeta\) above.
-Take \(u_i\) as the representative and
-\(\lceil^{n-i}\hole\rceil^{n-i}\) as the context at level \(i\). The
+At level \(i\) the representative is \(u_i\) and the context is
+\(\lceil^{n-i}\hole\rceil^{n-i}\), since \(\lceil^{n-i}x\rceil^{n-i}\in W_n\) if and only if
+\(x\in W_i\), and \(u_n\) is the only shortest word of \(W_n\). The
 words for the symbols and for the leaf and unary rules in
 \eqref{eq:samples} are all equal to \(u_n\). Adding those for the binary
 rules, we obtain the characteristic sample
@@ -434,8 +442,8 @@ that needs the extra holes when \(\TC{s}\) fails. We have
 \(|\widetilde V|+|\widetilde P|=O_s(|G|)\), so
 Proposition~\ref{prop:witness} gives the stated sample for \(\Rec{s}\).
 \end{proof}
-If \(\holes=1\) and \(\TC{s}\) fails, shortest yields of the symbols in
-\(\widetilde V\) still serve as representatives. Chosen with fewest nodes, they have trees of
+If \(\holes=1\) and \(\TC{s}\) fails, \(\omegaeq(X)\) is still no longer than a
+shortest yield of \(X\). Chosen with fewest nodes, shortest yields have trees of
 height \(O_s(|G|)\) by contraction at repeated symbols \(A_t\), so the cost
 is at most \(2^{O_s(|G|)}\mathrm{poly}(|G|,\taurule)\).
 The exponential scale is attained in Section~\ref{sec:lower}.
@@ -468,11 +476,11 @@ computable, and \(K\subseteq L'\) implies \(\overline K\subseteq L'\). Now apply
 Lemma~\ref{lem:sound}(b) to \(\overline K\).
 
 Let \(\Smp_0\) be the sample of Proposition~\ref{prop:witness} for
-\(\MRec_{f,s}\) with the representatives and contexts of Corollary~\ref{cor:internal}, and put
+\(\MRec_{f,s}\), and put
 \(\Smp=\nf_s(\Smp_0)\). If \(\Smp\subseteq K\subseteq L\),
 then \(\Smp_0\subseteq \overline K\subseteq L\), so
 \(\Lang(\MRec_{f,s}(\overline K))=L\). Thus \(\Smp\) is characteristic for the new
-operator. Its words have length at most
+operator. By Corollary~\ref{cor:internal} its words have length at most
 \(n=\taurule+(1+\max(1,r_G))\,p_{s,f,\holes}(|G|,\taurule)\), which is
 polynomial since \(r_G\le|G|\). It lies in
 \(L\cap \Bnd{s}\cap\Sigma^{\le n}\), so
