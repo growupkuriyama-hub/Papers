@@ -34,9 +34,19 @@ All names are in `P13.Printed`. Tuples are lists of words, and contexts are the 
 | Passage | Lean witness |
 | --- | --- |
 | Table in 1.2 and Prop. 8.2, {w#wᴿ} and {w#w}. Part (b) names {w#wᴿ} since a later revision of 28 December | (b) `palindromesOver_one_hole` for words over any set of letters without #; (a) `palindromes_no_typing`, `copies_no_typing` |
-| Section 2.2, the grammar with empty components | `EmptyParts.yields`, `second_empty`, `language`, `long_sentence`; `trim`, `thickness` (at most 6n+4) |
-| Section 3.2, "Why equivalent tuples?" | `Shorter.all_words`, `only_yield`, `yield_length` (2ⁿ), `representative` (ω_≡ is the letter a); `trim`, `thickness` (at most n+2) |
+| Section 2.2, the grammar with empty components | `EmptyParts.yields`, `second_empty`, `language`, `long_sentence`; `trim`, `thickness` (at most 6n+4), `size_linear` (at most 17n+9). Elimination, in G^M for every typing: `copy_yields` (a copy of A_n for an empty second component derives only w_n^*), `copy_rule` (the rule S₀ → (x₁#)(A_n') yields only w_n^*#), `copy_exists`, `copy_length` (3·2ⁿ-1) |
+| Section 3.2, "Why equivalent tuples?" | `Shorter.all_words`, `only_yield`, `yield_length` (2ⁿ), `representative` (ω_≡ is the letter a); `trim`, `thickness` (at most n+2), `size_linear` (at most 8n+16) |
 | Section 7.5, s_U and s_B | `semigroup_does_not_decide` |
+| Introduction, the sentences c and acb | `clark_eyraud`: Rec_s of the two sentences generates {aⁿcbⁿ} for the trivial typing; `two_sentences`: for every typing with s(c) = s(acb). `centered_one_hole`: the language is substitutable |
+| Section 1.1, the grammar of {a^{2ⁿ}} | `Power.lang_eq`, `size_linear` (at most 6n+3), `thickness` (exactly 2ⁿ), `sample_cost` (2ⁿ+1), `no_size_bound` (no polynomial in \|G\| suffices) |
+| Section 1.1, the grammar of W_n | `Brackets.lang_eq`, `size_linear` (at most 13n+3), `thickness` (at most 4n+1), `long_word` (one word without ⌈, of length 3·2ⁿ-2) |
+| After Definition 2.5, the algorithm for TC(s) | `tc_decision`, by the printed steps with at most (\|M\|+1)(\|M\|+2) product states |
+| After Proposition 3.8, evidence without TC(s) | `witness_exponential`: the cost of Wit is at most 2^{C\|G\|}, for every typing, fan-out and rank, with C depending on s and f. This implies the printed bound |
+| After Lemma 6.3 | `tc_iff_growth`, `minimal_ideal_formula` |
+| Section 7.5, rank one | `witness_linear`: cost at most C\|G\|³ for every typing. This proves the bound quoted from TCS #1, Theorem 8.3, for Wit_≡ |
+| LI ∨ Grp | `join_local_group`, `join_not_necessary` |
+| MIX | `mix_not_context_free` |
+| Conclusion, the table | `conclusion_table`: the four strict inclusions, C_{1,1} and C_{2,2} incomparable, TC(s_set) fails. `cls_identifiable`: C_{f,h} is identifiable for f ≤ h and every typing. `two_one_not_identifiable`: C_{2,1} is not, for every typing |
 
 W_n under two typings, L_*, the primitive roots and semantic locking sequences: see COVERAGE_DEC26.md.
 
@@ -50,11 +60,7 @@ W_n under two typings, L_*, the primitive roots and semantic locking sequences: 
 
 ## Not checked in Lean
 
-- The step-by-step algorithm for TC(s) after Definition 2.5. `tc_table_test` checks another test.
-- The bound 2^{O(\|G\|)}·poly after Proposition 3.8, for one hole without TC(s).
-- The size O(n) of the two example grammars in Sections 2.2 and 3.2, and the remark that eliminating
-  empty components in the first one needs a rule used only in an exponentially long sentence.
-- Results quoted from other papers: rank one (TCS #1, Theorem 8.3), LI ∨ Grp, fan-out two for MIX.
-- History, motivation and the comparison with other papers.
+- That MIX has an MCFG of fan-out two (Salvati), which the text quotes.
+- History, motivation, open questions and the comparison with other papers.
 
 The match between prose and Lean was made by an AI and has not been reviewed independently.
