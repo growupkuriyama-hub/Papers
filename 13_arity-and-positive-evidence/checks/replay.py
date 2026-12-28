@@ -366,7 +366,7 @@ def alignment():
         print(token, len(seq(a)))
     def displays(s):
         raw = re.findall(r"\\\[(.*?)\\\]|\\begin\{equation\}(.*?)\\end\{equation\}", s, re.S)
-        return [re.sub(r"\s+", "", re.sub(r"\\text\{[^}]+\}", "TEXT", x+y)).rstrip(".,").replace(r".\tag", r"\tag").replace(r".\end{split}", r"\end{split}")
+        return [re.sub(r"\s+", "", re.sub(r"\\text\{(?:[^{}]|\{[^{}]*\})+\}", "TEXT", x+y)).rstrip(".,").replace(r".\tag", r"\tag").replace(r".\end{split}", r"\end{split}")
                 for x, y in raw]
     assert displays(a) == displays(b), [(x,y) for x,y in zip(displays(a), displays(b)) if x != y]
     print("Aligned displays", len(displays(a)))
