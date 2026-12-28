@@ -508,3 +508,35 @@
   records linked to Lean is now 76, not 76 unique audited theorems.
   Updated the frozen Dec26 diagnostic's input hash; its ranks are unchanged.
   All 39 regression tests pass.
+
+## 2026-12-28: bounded private ingestion and CP325 edition linkage
+
+- Three connector PDFs passed SHA-256 verification against the unchanged
+  pinned 173-entry private catalog. Fresh restricted SQLite index: three
+  distinct byte hashes, 98 page observations (six textless), and 126
+  numbered-location candidates. Reopening and replaying all three source
+  keys preserved the aggregate counts. No private source, identifier,
+  extracted text, PDF or database is published. These are per-batch counts,
+  not cumulative coverage; textless pages remain unsearched.
+- Added the actual CP325 audited manuscript track at
+  `074a65a20be39792331b0e48a62ecedca1c60852`: all 18 active bilingual
+  TeX blob hashes equal those at the audit merge `ea24968e`.
+  The 40 numbered source locators match the pinned bilingual crosswalk
+  (31 mathematical statements, seven definitions, two examples).
+  Links attach only to the 31 mathematical rows, preserving the
+  recorded scope and limitations. Proof commit `805bed377473b1a5fdc46a929758637606fa5529`
+  and successful GitHub Actions run 51963834752 were checked.
+  The general semantic-lock existence theorem is a running-prose passage
+  in the audit, not a 41st numbered claim; it requires nonempty language,
+  encodable data and identification on every text, fixes the denoted
+  language rather than grammar and supplies no quantitative cost bound.
+  This is linkage to an existing AI-reviewed crosswalk, not a fresh Lean
+  execution or independent mathematical audit. Later versions get no
+  audit status by inheritance.
+- Added 35 explicit TeX edges; overall 632 public locators across 16
+  tracks, 442 edges, 107 edition-specific mathematical records with
+  audit pointers. These do not count unique mathematical theorems.
+  All 41 regression tests pass; regenerated records and edges match.
+- Next: independently label a fresh scanned mathematical PDF sample;
+  continue bounded private intake and compare newer manuscript changes
+  before indexing; do not confuse new source pins with proof audits.
