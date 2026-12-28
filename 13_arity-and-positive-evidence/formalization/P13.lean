@@ -884,3 +884,7 @@ import P13.PrintedSemigroup
 import P13.PrintedDecision
 import P13.PrintedClasses
 import P13.PrintedIntro
+import P13.MixLevels
+import P13.MixWinding
+import P13.MixSplit
+import P13.MixGrammar

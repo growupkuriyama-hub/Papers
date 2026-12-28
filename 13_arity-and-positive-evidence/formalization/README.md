@@ -5,6 +5,7 @@
 and their witnesses, with Section 3 in the printed form, the checked running text, and what is not checked.
 See [checkpoint 329](checkpoints/329-literal-section-3.md) and
 [checkpoint 330](checkpoints/330-remaining-items.md).
+[Checkpoint 331](checkpoints/331-mix.md) adds Salvati's theorem that MIX has an MCFG of fan-out two.
 
 **Edition of 28 December 2026: verified.**
 [COVERAGE_DEC28.md](COVERAGE_DEC28.md) lists the witness and the scope for each of the

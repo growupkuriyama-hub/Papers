@@ -11,6 +11,9 @@ statements between the two editions gives:
 - **Shortened only:** Definition 2.2, Lemma 2.4(a), Lemma 6.3. The former part (b) of Lemma 6.3 is now a remark.
 - **Unchanged up to wording or letters:** all others. Their witnesses in COVERAGE_DEC28.md remain valid.
 
+A later revision (#1050) changed no claim: Lemma 7.4 states the hypothesis that the smaller language is
+nonempty before both conclusions, and the bound after Proposition 3.8 lost a redundant factor.
+
 ## Entries that changed
 
 All names are in `P13.Printed`. Tuples are lists of words, and contexts are the lists v₀,…,v_d.
@@ -41,11 +44,11 @@ All names are in `P13.Printed`. Tuples are lists of words, and contexts are the 
 | Section 1.1, the grammar of {a^{2ⁿ}} | `Power.lang_eq`, `size_linear` (at most 6n+3), `thickness` (exactly 2ⁿ), `sample_cost` (2ⁿ+1), `no_size_bound` (no polynomial in \|G\| suffices) |
 | Section 1.1, the grammar of W_n | `Brackets.lang_eq`, `size_linear` (at most 13n+3), `thickness` (at most 4n+1), `long_word` (one word without ⌈, of length 3·2ⁿ-2) |
 | After Definition 2.5, the algorithm for TC(s) | `tc_decision`, by the printed steps with at most (\|M\|+1)(\|M\|+2) product states |
-| After Proposition 3.8, evidence without TC(s) | `witness_exponential`: the cost of Wit is at most 2^{C\|G\|}, for every typing, fan-out and rank, with C depending on s and f. This implies the printed bound |
+| After Proposition 3.8, evidence without TC(s) | `witness_exponential`: the cost of Wit is at most 2^{C\|G\|}, for every typing, fan-out and rank, with C depending on s and f, as printed since the revision of 28 December (#1050) |
 | After Lemma 6.3 | `tc_iff_growth`, `minimal_ideal_formula` |
 | Section 7.5, rank one | `witness_linear`: cost at most C\|G\|³ for every typing. This proves the bound quoted from TCS #1, Theorem 8.3, for Wit_≡ |
 | LI ∨ Grp | `join_local_group`, `join_not_necessary` |
-| MIX | `mix_not_context_free` |
+| After Prop. 8.2, MIX | `mix_not_context_free`. `Mix.lang_eq`: an MCFG of fan-out two and rank two generates MIX (Salvati's theorem). `Mix.mix_target`: for every typing and every number of holes MIX is in C_{2,h} and not in C_{1,h} |
 | Conclusion, the table | `conclusion_table`: the four strict inclusions, C_{1,1} and C_{2,2} incomparable, TC(s_set) fails. `cls_identifiable`: C_{f,h} is identifiable for f ≤ h and every typing. `two_one_not_identifiable`: C_{2,1} is not, for every typing |
 
 W_n under two typings, L_*, the primitive roots and semantic locking sequences: see COVERAGE_DEC26.md.
@@ -60,7 +63,6 @@ W_n under two typings, L_*, the primitive roots and semantic locking sequences: 
 
 ## Not checked in Lean
 
-- That MIX has an MCFG of fan-out two (Salvati), which the text quotes.
 - History, motivation, open questions and the comparison with other papers.
 
 The match between prose and Lean was made by an AI and has not been reviewed independently.
