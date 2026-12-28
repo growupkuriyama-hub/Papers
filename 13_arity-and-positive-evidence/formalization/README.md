@@ -1,5 +1,10 @@
 # Paper 13 Lean formalization
 
+**Current edition, `a5115ff` (28 December 2026, evening).**
+[COVERAGE_DEC28_LITERAL.md](COVERAGE_DEC28_LITERAL.md) lists the entries that changed since `6478503d`
+and their witnesses, with Section 3 in the printed form, and what is not checked.
+See [checkpoint 329](checkpoints/329-literal-section-3.md).
+
 **Edition of 28 December 2026: verified.**
 [COVERAGE_DEC28.md](COVERAGE_DEC28.md) lists the witness and the scope for each of the
 41 numbered entries at `6478503d`, and [checkpoint 328](checkpoints/328-dec28-printed-forms.md) the run.

@@ -238,17 +238,100 @@ theorem Fit.pass {R : ℕ} {ζ : ℕ → Tup A} {l l' : List (Sym A)} {ρ : List
     rw [hC i hi] at hs
     rw [hP]; exact h.child i hi hs
 
-theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A),
-    ∃ ρ : List (List (Sym A)), ∀ ζ, SameMask l ζ₀ ζ → Fit R ζ l ρ
-  | [] => ⟨[], fun ζ _ => ⟨rfl, by simp [vars, scanC], by simp [vars], rfl, by simp,
+/-! ### The template by a recursion
+
+One pass from the right: components and words with empty value are left out, the words around
+the head cut the rows, and a component of a child that is followed at once by a component of
+the same child is merged with it. The recursion looks only at the set of empty components. -/
+
+/-- Does an output component start here? -/
+def headOn (R : ℕ) (e : ℕ × ℕ → Bool) : List (Sym A) → Bool
+  | [] => false
+  | Sum.inl _ :: _ => true
+  | Sum.inr p :: l => if p.1 = R then e p && headOn R e l else !e p || headOn R e l
+
+/-- Does a component of child i start here? -/
+def childOn (i : ℕ) (e : ℕ × ℕ → Bool) : List (Sym A) → Bool
+  | [] => false
+  | Sum.inl _ :: _ => false
+  | Sum.inr p :: l => if e p then childOn i e l else decide (p.1 = i)
+
+/-- Put a symbol in front of the first row, or in a new row. -/
+def putSym (b : Bool) (x : Sym A) : List (List (Sym A)) → List (List (Sym A))
+  | row :: rows => if b then (x :: row) :: rows else [x] :: row :: rows
+  | [] => [[x]]
+
+/-- The template of an annotated rule. The words around the head have index R. -/
+def template (R : ℕ) (e : ℕ × ℕ → Bool) : List (Sym A) → List (List (Sym A))
+  | [] => []
+  | Sum.inl a :: l => putSym (headOn R e l) (Sum.inl a) (template R e l)
+  | Sum.inr p :: l =>
+    if e p || decide (p.1 = R) || childOn p.1 e l then template R e l
+    else putSym (headOn R e l) (Sum.inr (p.1, 0)) ((template R e l).map (List.map (shSym p.1)))
+
+/-- The empty components. -/
+def emp (ζ : ℕ → Tup A) (p : ℕ × ℕ) : Bool := (comp (ζ p.1) p.2).isEmpty
+
+theorem headOn_iff (R : ℕ) (ζ : ℕ → Tup A) : ∀ l : List (Sym A),
+    headOn R (emp ζ) l = true ↔ Starts (scanP R ζ l)
+  | [] => by
+    simp only [headOn, scanP, Bool.false_eq_true, false_iff]
+    rintro ⟨_, _, _, h⟩; simp at h
+  | Sum.inl a :: l => by
+    simp only [headOn, true_iff]
+    exact starts_add (List.cons_ne_nil a []) _
+  | Sum.inr p :: l => by
+    have ih := headOn_iff R ζ l
+    by_cases hR : p.1 = R <;> by_cases h0 : comp (ζ p.1) p.2 = []
+    · have he : emp ζ p = true := by simp [emp, h0]
+      rw [hR] at h0
+      simp only [headOn, scanP, hR, if_true, he, h0, Bool.true_and]
+      rw [preC_nil (scanP_wf _ ζ l).ne_nil]; exact ih
+    · have he : emp ζ p = false := by simpa [emp] using h0
+      simp only [headOn, scanP, hR, if_true, he, Bool.false_and, Bool.false_eq_true, false_iff]
+      exact not_starts_pre (by rw [← hR]; exact h0) _
+    · have he : emp ζ p = true := by simp [emp, h0]
+      simp only [headOn, scanP, hR, if_false, he, h0, Bool.not_true, Bool.false_or, add]
+      exact ih
+    · have he : emp ζ p = false := by simpa [emp] using h0
+      simp only [headOn, scanP, hR, if_false, he, Bool.not_false, Bool.true_or, true_iff]
+      exact starts_add h0 _
+
+theorem childOn_iff (i : ℕ) (ζ : ℕ → Tup A) : ∀ l : List (Sym A),
+    childOn i (emp ζ) l = true ↔ Starts (scanC i ζ l)
+  | [] => by
+    simp only [childOn, scanC, Bool.false_eq_true, false_iff]
+    rintro ⟨_, _, _, h⟩; simp at h
+  | Sum.inl a :: l => by
+    simp only [childOn, Bool.false_eq_true, false_iff]
+    exact not_starts_pre (List.cons_ne_nil a []) _
+  | Sum.inr p :: l => by
+    have ih := childOn_iff i ζ l
+    by_cases h0 : comp (ζ p.1) p.2 = []
+    · have he : emp ζ p = true := by simp [emp, h0]
+      simp only [childOn, scanC, he, if_true, h0]
+      split_ifs
+      · exact ih
+      · rw [preC_nil (scanC_wf _ ζ l).ne_nil]; exact ih
+    · have he : emp ζ p = false := by simpa [emp] using h0
+      simp only [childOn, scanC, he, Bool.false_eq_true, if_false, decide_eq_true_eq]
+      split_ifs with hi
+      · exact ⟨fun _ => starts_add h0 _, fun _ => hi⟩
+      · exact ⟨fun h => (hi h).elim, fun h => (not_starts_pre h0 _ h).elim⟩
+
+/-- The template fits every valuation with the same empty components. -/
+theorem template_fits (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A),
+    ∃ ρ : List (List (Sym A)), template R (emp ζ₀) l = ρ ∧ ∀ ζ, SameMask l ζ₀ ζ → Fit R ζ l ρ
+  | [] => ⟨[], rfl, fun ζ _ => ⟨rfl, by simp [vars, scanC], by simp [vars], rfl, by simp,
       by rintro ⟨_, _, _, h⟩; simp [scanP] at h, by rintro _ _ ⟨_, _, _, h⟩; simp [scanC] at h⟩⟩
   | Sum.inl a :: l => by
-    obtain ⟨ρ, hρ⟩ := exists_template R ζ₀ l
+    obtain ⟨ρ, hT, hρ⟩ := template_fits R ζ₀ l
     have hns : ∀ ζ i, ¬ Starts (scanC i ζ (Sum.inl a :: l)) := fun ζ i =>
       not_starts_pre (List.cons_ne_nil a []) _
     by_cases hs : Starts (scanP R ζ₀ l)
     · obtain ⟨x, row, rows, rfl, _⟩ := (hρ ζ₀ fun _ _ => rfl).start hs
-      refine ⟨(Sum.inl a :: x :: row) :: rows, fun ζ hζ => ?_⟩
+      refine ⟨(Sum.inl a :: x :: row) :: rows, by
+        simp only [template, hT, putSym, (headOn_iff R ζ₀ l).mpr hs, if_true], fun ζ hζ => ?_⟩
       have h := hρ ζ hζ
       obtain ⟨E, z, zs, hz⟩ := (scanP_alike R (l := l) hζ).starts hs
       have hv := h.val
@@ -266,7 +349,10 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
           have := (h.rows (x :: row) (by simp)).2
           exact List.chain'_cons.mpr ⟨fun _ _ _ h => by simp at h, this⟩
         · exact h.rows r (by simp [hr])
-    · refine ⟨[Sum.inl a] :: ρ, fun ζ hζ => ?_⟩
+    · have hs₀ : headOn R (emp ζ₀) l = false := by
+        rw [Bool.eq_false_iff]; exact fun h => hs ((headOn_iff R ζ₀ l).mp h)
+      refine ⟨[Sum.inl a] :: ρ, by
+        cases ρ <;> simp [template, hT, putSym, hs₀], fun ζ hζ => ?_⟩
       have h := hρ ζ hζ
       have hs' : ¬ Starts (scanP R ζ l) := fun h' => hs ((scanP_alike R (l := l) hζ).symm.starts h')
       refine ⟨?_, h.ord, h.own, ?_, ?_, fun _ => ⟨_, _, _, rfl, Or.inl ⟨a, rfl, fun i _ => hns ζ i⟩⟩,
@@ -280,7 +366,7 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
         · exact ⟨by simp, List.chain'_singleton _⟩
         · exact h.rows r hr
   | Sum.inr (i, k) :: l => by
-    obtain ⟨ρ, hρ⟩ := exists_template R ζ₀ l
+    obtain ⟨ρ, hT, hρ⟩ := template_fits R ζ₀ l
     have tl : ∀ {ζ}, SameMask (Sum.inr (i, k) :: l) ζ₀ ζ → SameMask l ζ₀ ζ :=
       fun h q hq => h q (by simp [vars, hq])
     have hd : ∀ {ζ}, SameMask (Sum.inr (i, k) :: l) ζ₀ ζ →
@@ -288,7 +374,7 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
       fun h => h (i, k) (by simp [vars])
     by_cases h0 : comp (ζ₀ i) k = []
     · -- an empty component or an empty word around
-      refine ⟨ρ, fun ζ hζ => (hρ ζ (tl hζ)).pass ?_ ?_ rfl⟩ <;>
+      refine ⟨ρ, by simp [template, emp, h0, hT], fun ζ hζ => (hρ ζ (tl hζ)).pass ?_ ?_ rfl⟩ <;>
         have hc : comp (ζ i) k = [] := by
           have := hd hζ
           rw [h0] at this
@@ -309,7 +395,7 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
       exact h0 (List.isEmpty_iff.mp this)
     by_cases hiR : i = R
     · -- a word around the head
-      refine ⟨ρ, fun ζ hζ => ?_⟩
+      refine ⟨ρ, by simp [template, hiR, hT], fun ζ hζ => ?_⟩
       have h := hρ ζ (tl hζ)
       have eP : scanP R ζ (Sum.inr (i, k) :: l) = preC (comp (ζ i) k) (scanP R ζ l) := by
         simp [scanP, hiR]
@@ -351,7 +437,8 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
         rcases hx with ⟨a, _, hx⟩ | ⟨j, _, hx, _, hj⟩
         · exact (hx i hiR hsC).elim
         · rw [hx, hj i hiR hsC]
-      refine ⟨(Sum.inr (i, 0) :: row) :: rows, fun ζ hζ => ?_⟩
+      refine ⟨(Sum.inr (i, 0) :: row) :: rows, by
+        simp [template, (childOn_iff i ζ₀ l).mpr hsC, hT], fun ζ hζ => ?_⟩
       have h := hρ ζ (tl hζ)
       obtain ⟨E, z, zs, hz⟩ := (scanP_alike R (l := l) (tl hζ)).starts hsP
       obtain ⟨F, u, us, hu⟩ := (scanC_alike i (l := l) (tl hζ)).starts hsC
@@ -412,6 +499,9 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
           rw [hord, eI, hu, hc, add_starts]; simp
         · rw [h.ord j hj, eC ζ j hji]; rfl
     · -- a new component of the child
+      have hc₀ : childOn i (emp ζ₀) l = false := by
+        rw [Bool.eq_false_iff]; exact fun h => hsC ((childOn_iff i ζ₀ l).mp h)
+      have he₀ : emp ζ₀ (i, k) = false := by simpa [emp] using h0
       have key : ∀ {ζ}, SameMask (Sum.inr (i, k) :: l) ζ₀ ζ →
           (scanC i ζ (Sum.inr (i, k) :: l)).2 = comp (ζ i) k :: (scanC i ζ l).2 := by
         intro ζ hζ
@@ -450,8 +540,8 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
             rows.map (List.map (shSym i))).flatten =
               Sum.inr (i, 0) :: (((x :: row) :: rows).flatten.map (shSym i)) := by
           simp [List.map_flatten]
-        refine ⟨(Sum.inr (i, 0) :: (x :: row).map (shSym i)) :: rows.map (List.map (shSym i)),
-          fun ζ hζ => ?_⟩
+        refine ⟨(Sum.inr (i, 0) :: (x :: row).map (shSym i)) :: rows.map (List.map (shSym i)), by
+          simp [template, hc₀, he₀, hiR, hT, putSym, (headOn_iff R ζ₀ l).mpr hsP], fun ζ hζ => ?_⟩
         have h := hρ ζ (tl hζ)
         obtain ⟨E, z, zs, hz⟩ := (scanP_alike R (l := l) (tl hζ)).starts hsP
         obtain ⟨a, c, hc⟩ := List.exists_cons_of_ne_nil (hne hζ)
@@ -489,7 +579,10 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
             exact ⟨by simpa using this.1, this.2.shift i⟩
       · have efl : ([Sum.inr (i, 0)] :: ρ.map (List.map (shSym i))).flatten =
             Sum.inr (i, 0) :: (ρ.flatten.map (shSym i)) := by simp [List.map_flatten]
-        refine ⟨[Sum.inr (i, 0)] :: ρ.map (List.map (shSym i)), fun ζ hζ => ?_⟩
+        have hs₀ : headOn R (emp ζ₀) l = false := by
+          rw [Bool.eq_false_iff]; exact fun h => hsP ((headOn_iff R ζ₀ l).mp h)
+        refine ⟨[Sum.inr (i, 0)] :: ρ.map (List.map (shSym i)), by
+          cases ρ <;> simp [template, hc₀, he₀, hiR, hT, putSym, hs₀], fun ζ hζ => ?_⟩
         have h := hρ ζ (tl hζ)
         have hn : ¬ Starts (scanP R ζ l) := fun h' =>
           hsP ((scanP_alike R (l := l) (tl hζ)).symm.starts h')
@@ -510,5 +603,34 @@ theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) : ∀ l : List (Sym A)
           · obtain ⟨m, hm, rfl⟩ := List.mem_map.mp hr
             have := h.rows m hm
             exact ⟨by simpa using this.1, this.2.shift i⟩
+
+theorem template_fit (R : ℕ) {ζ₀ ζ : ℕ → Tup A} {l : List (Sym A)} (h : SameMask l ζ₀ ζ) :
+    Fit R ζ l (template R (emp ζ₀) l) := by
+  obtain ⟨ρ, hT, hρ⟩ := template_fits R ζ₀ l
+  rw [hT]; exact hρ ζ h
+
+theorem exists_template (R : ℕ) (ζ₀ : ℕ → Tup A) (l : List (Sym A)) :
+    ∃ ρ : List (List (Sym A)), ∀ ζ, SameMask l ζ₀ ζ → Fit R ζ l ρ :=
+  ⟨_, fun _ h => template_fit R h⟩
+
+/-- The template depends on the components only through their emptiness. -/
+theorem template_congr (R : ℕ) {ζ ζ' : ℕ → Tup A} : ∀ {l : List (Sym A)}, SameMask l ζ ζ' →
+    template R (emp ζ) l = template R (emp ζ') l
+  | [], _ => rfl
+  | Sum.inl a :: l, h => by
+    have h1 : headOn R (emp ζ) l = headOn R (emp ζ') l := by
+      rw [Bool.eq_iff_iff, headOn_iff, headOn_iff]
+      exact ⟨(scanP_alike R (l := l) h).starts, (scanP_alike R (l := l) h).symm.starts⟩
+    simp only [template, h1, template_congr R (l := l) h]
+  | Sum.inr p :: l, h => by
+    have ht : SameMask l ζ ζ' := fun q hq => h q (by simp [vars, hq])
+    have hp : emp ζ p = emp ζ' p := h p (by simp [vars])
+    have h1 : headOn R (emp ζ) l = headOn R (emp ζ') l := by
+      rw [Bool.eq_iff_iff, headOn_iff, headOn_iff]
+      exact ⟨(scanP_alike R (l := l) ht).starts, (scanP_alike R (l := l) ht).symm.starts⟩
+    have h2 : childOn p.1 (emp ζ) l = childOn p.1 (emp ζ') l := by
+      rw [Bool.eq_iff_iff, childOn_iff, childOn_iff]
+      exact ⟨(scanC_alike p.1 (l := l) ht).starts, (scanC_alike p.1 (l := l) ht).symm.starts⟩
+    simp only [template, h1, h2, hp, template_congr R (l := l) ht]
 
 end P13.General

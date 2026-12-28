@@ -869,3 +869,12 @@ import P13.GeneralPostorder
 import P13.GeneralJoins
 import P13.GeneralGood
 import P13.GeneralLearnerTime
+import P13.PrintedSubstitution
+import P13.PrintedOperator
+import P13.PrintedRefinement
+import P13.PrintedWitness
+import P13.PrintedEdition
+import P13.PrintedCount
+import P13.PrintedExamples
+import P13.PrintedBoundary
+import P13.PrintedThickness
