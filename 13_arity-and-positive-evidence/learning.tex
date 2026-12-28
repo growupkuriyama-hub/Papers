@@ -7,32 +7,30 @@ in~\cite[Section~4.2]{KuriyamaTCS1}, an operator \(\Op\) gives a
 \emph{conservative} learner \(\Lrn_{\Op}\). It starts with \(K=\varnothing\) and a
 grammar \(H\) for the empty language. On each word \(w\) it puts
 \(K:=K\cup\{w\}\), then \(H:=\Op(K)\) if \(w\notin\Lang(H)\), and outputs \(H\).
-We use the operators of Table~\ref{tab:operators}. For CFGs the operator is
-\(\Rec{s}\) and the learner \(\Lrn_{\Rec{s}}\) is exactly that
-of~\cite{KuriyamaTCS1}. The language \(\Lang(H)\) need not lie in
-\(\Promise{\holes}{s}\). Only the fixed-rank operator needs a rank cap in advance.
+The language \(\Lang(H)\) need not lie in \(\Promise{\holes}{s}\).
+Table~\ref{tab:operators} lists the operators we use. For CFGs the learner
+\(\Lrn_{\Rec{s}}\) is exactly that of~\cite{KuriyamaTCS1}.
 
 Following \cite[\S4.2]{Y11}, we exhibit each rule in a short context of its
-head. Each child needs a representative for each type of its yields.
+head. But each child needs a representative for each type of its yields.
 Theorem~\ref{th:completion} bounds the length of these representatives. The learner
 is given neither \(G\) nor the representatives.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lllll@{}}
 \toprule
-Presentations & Reconstruction on \(K\) & Sample size & Update time\\
+Presentations & Reconstruction on \(K\) & Sample size & Update time & Reference\\
 \midrule
-CFG, any rank & \(\Rec{s}(K)\) & \(O(|G|)\) & polynomial\\
-Rank at most \(c\) & \(\MRec^{\le c}_{f,s}(K)\) & \(O(|G|)\) & polynomial\\
-\(f\ge2\), any rank & \(\MRec_{f,s}(\overline K)\) & polynomial & computable\\
+CFG, any rank & \(\Rec{s}(K)\) & \(O(|G|)\) & polynomial & Proposition~\ref{prop:binary}\\
+Rank at most \(c\) & \(\MRec^{\le c}_{f,s}(K)\) & \(O(|G|)\) & polynomial & Proposition~\ref{prop:ordinary}\\
+\(f\ge2\), any rank & \(\MRec_{f,s}(\overline K)\) & polynomial & computable & Proposition~\ref{prop:reduced}\\
 \bottomrule
 \end{tabular}
-\caption{Reconstruction on the polynomial side of Theorem~\ref{th:main}.
-Sample size counts words. Total cost is polynomial in \(|G|\) and rule
-thickness in every row. Update time is measured in the cost of the
-prefix read. Only the last row enlarges the data
-(Section~\ref{sec:reduced}). The constants in \(O(|G|)\) depend on
+\caption{Reconstruction when \(\holes\ge2\) or \(\TC{s}\) holds.
+Sample size counts words. The cost of the sample is polynomial in \(|G|\) and
+\(\taurule\) in every row. Update time is measured in the cost of the prefix read
+(Proposition~\ref{prop:time}). The constants in \(O(|G|)\) depend on
 \(|\M|\) and, in the second row, on \(f\) and \(c\).}\label{tab:operators}
 \end{table}
 
@@ -135,9 +133,8 @@ The grammar \(G(K\cap\Sigma^+)\) of~\cite[Section~4.1]{Y11} with \(p=f\) and
 \(r=c\) is computable in time polynomial in \(\|K\|\)~\cite[Lemma~6]{Y11}.
 Deleting its Type~II rules \(\NT{\uu x}\to\NT{\uu z}\) with
 \(s(\uu x)\ne s(\uu z)\) and adding \(\widehat S\to\eps\) if \(\eps\in K\) gives
-\(\MRec^{\le c}_{f,s}(K)\). For \(\Rec{s}(K)\),
-take \(f=1\), \(c=2\) and keep only the rules (D) of the forms \(\NT{a}\to a\)
-and \(\NT{yz}\to\NT{y}\NT{z}\). Both restrictions are checked in polynomial
+\(\MRec^{\le c}_{f,s}(K)\). The grammar \(\Rec{s}(K)\)
+is obtained for \(f=1\), \(c=2\) by restricting (D) as above. Both restrictions are checked in polynomial
 time. Membership of nonempty words is decided by~\cite[Proposition~4]{Y11}, in
 time polynomial in the size of the grammar and the length of the query. The word
 \(\eps\) is generated exactly when \(\eps\in K\).
@@ -168,8 +165,9 @@ nonterminals \(V^{\M}\) and rules \(P^{\M}\). The superscript of a nonterminal d
 In~\cite{KuriyamaTCS1} \(G^{\M}\) is written \(\widetilde G\), and \(A^t\) is
 written with a subscript. For general \(G\) we first
 delete the empty components of the yields and join the components that are adjacent
-in the sentence, and then add types. This construction follows
-Proposition~\ref{prop:witness}. In all cases the following hold.
+in the sentence, and then add types, as described after
+Proposition~\ref{prop:witness}. The symbols then carry a further index \(J\) and have
+the form \(A^{\uu t,J}\). We omit \(J\) unless it is needed. In all cases the following hold.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \(G^{\M}\) generates \(L\setminus\{\eps\}\). The rules in
 \(P^{\M}\) are good, have rank at most \(r_G\) and write at most \(\taurule\)
@@ -178,8 +176,6 @@ letters.
 accepted by one common context. So they are \(\disteq{L}{s}\)-equivalent by
 Definition~\ref{def:sub}(c).
 \end{enumerate}
-For general \(G\) the symbols carry a further index \(J\) and have the form
-\(A^{\uu t,J}\). We omit \(J\) and write \(A^{\uu t}\) unless \(J\) is needed.
 
 \paragraph{Why equivalent tuples?}
 The shortest yields \(\omega(A^{\uu t})\) can be exponentially long. Generate
@@ -209,8 +205,7 @@ context accepting \(\omegaeq(A^{\uu t})\), in both cases the first in a fixed le
 order among those of equal length. We call \(\omegaeq(A^{\uu t})\) the
 \emph{representative} of \(A^{\uu t}\). All elements of \([A^{\uu t}]\) are accepted by the same
 contexts, so \(\chieq(A^{\uu t})\) depends only on \([A^{\uu t}]\). Since the yields of \(A^{\uu t}\) belong
-to \([A^{\uu t}]\), the representative is no longer than \(\omega(A^{\uu t})\). It need not be a
-yield of \(A^{\uu t}\). For the start symbols, \(\chieq(S_0^t)=\hole\). For a rule
+to \([A^{\uu t}]\), the representative is no longer than \(\omega(A^{\uu t})\). For the start symbols, \(\chieq(S_0^t)=\hole\). For a rule
 \(\pi\colon A^{\uu t}\to\rho(B_1^{\uu t_1},\ldots,B_k^{\uu t_k})\) put
 \(\omegaeq(\pi)=\rho[\omegaeq(B_1^{\uu t_1}),\ldots,\omegaeq(B_k^{\uu t_k})]\), and let
 \begin{equation}\label{eq:samples}
@@ -468,12 +463,10 @@ The exponential scale is attained in Section~\ref{sec:lower}.
 A single rule of rank \(k\) may give a number of rules in \(P^{\M}\) that is
 exponential in \(k\), so the sample of Proposition~\ref{prop:witness} can have
 exponentially many words. We send only their images under the map
-\(\nf_s\) of Theorem~\ref{th:test} below. This map preserves length and
-membership in every target. The range lies in \(\Bnd{s}\), which contains only
-polynomially many words of length at most \(n\), namely at most
-\(\operatorname{cnt}_s(n)\), a polynomial fixed in the proof of that
-theorem. The learner recovers the original sample by
-enumerating preimages.
+\(\nf_s\) of Theorem~\ref{th:test}, and the learner recovers the original sample by
+enumerating preimages. The images lie in the bounded language \(\Bnd{s}\), which
+contains at most \(\operatorname{cnt}_s(n)\) words of length at most \(n\), for a
+polynomial \(\operatorname{cnt}_s\) fixed in the proof of that theorem.
 
 \begin{proposition}[Reduced characteristic samples]\label{prop:reduced}
 Assume \(\holes\ge2\), and put \(\overline K=K\cup\nf_s^{-1}(K)\) for finite
@@ -510,8 +503,7 @@ Computing \(\overline K\) and the hypothesis may take exponential time.
 
 An operator can output different grammars for successive supersets of
 a characteristic sample, even when all those grammars generate the
-same language. The conservative learner \(\Lrn_{\Op}\) recomputes only on a datum
-it fails to generate, and therefore stabilizes. The next lemma
+same language. The conservative learner \(\Lrn_{\Op}\) stabilizes. The next lemma
 is~\cite[Corollary~5.4]{KuriyamaTCS1} for general operators.
 
 \begin{lemma}[From operators to learners]\label{lem:texts}
@@ -536,11 +528,9 @@ of the prefix by Proposition~\ref{prop:time}.
 \subsection{Proof of the upper bounds}\label{sec:proof-main}
 
 \begin{proof}[Proof of Theorem~\ref{th:main}(a)]
-Assume \(\holes\ge2\) or \(\TC{s}\). Choose
-the operator by fan-out. At \(f=1\) use \(\Rec{s}\)
-for every \(\holes\) (Proposition~\ref{prop:binary}). At \(f\ge2\) we have
-\(\holes\ge f\ge2\), so use \(\MRec_{f,s}\) on enlarged data
-(Proposition~\ref{prop:reduced}). Neither choice needs a rank cap.
+Assume \(\holes\ge2\) or \(\TC{s}\). For \(f=1\) use the first row of
+Table~\ref{tab:operators}. For \(f\ge2\) we have \(\holes\ge f\ge2\), so use the third
+row. Neither needs a rank cap.
 \end{proof}
 
 \begin{corollary}[Update time]\label{cor:quant-main}
@@ -552,7 +542,6 @@ For CFGs, the operator \(\Rec{s}\) and the learner \(\Lrn_{\Rec{s}}\)
 of~\cite{KuriyamaTCS1} work for all such \(\holes\).
 \end{corollary}
 \begin{proof}
-Use Propositions~\ref{prop:binary} and~\ref{prop:ordinary} for the samples
-and Proposition~\ref{prop:time} for the time bounds. An update
-uses only the operator and one membership test.
+Use the first two rows of Table~\ref{tab:operators}. An update uses only the operator
+and one membership test, so Proposition~\ref{prop:time} gives the time bound.
 \end{proof}
