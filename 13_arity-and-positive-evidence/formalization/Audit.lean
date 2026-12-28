@@ -2999,6 +2999,7 @@ import P13
 #print axioms P13.Printed.palindromes_no_typing
 #print axioms P13.Printed.copies_no_typing
 #print axioms P13.Printed.palindromes_one_hole
+#print axioms P13.Printed.palindromesOver_one_hole
 #print axioms P13.Printed.Shorter.all_words
 #print axioms P13.Printed.Shorter.only_yield
 #print axioms P13.Printed.Shorter.yield_length
