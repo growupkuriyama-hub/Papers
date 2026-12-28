@@ -2,22 +2,22 @@
 % !TeX program = xelatex
 \section{正例からの文法の復元}\label{sec:learn}
 
-型付け \(s\) とファンアウトの上限 \(f\) を固定し、\(\holes\ge f\) とする。\cite[第4.2節]{KuriyamaTCS1} と同じく、作用素 \(\Op\) から\emph{保守的な}学習者 \(\Lrn_{\Op}\) を作る。\(K=\varnothing\) と空言語の文法 \(H\) から始め、語 \(w\) を読むたびに \(K:=K\cup\{w\}\) とし、\(w\notin\Lang(H)\) なら \(H:=\Op(K)\) として、\(H\) を出力する。作用素には表~\ref{tab:operators} のものを使う。CFG では作用素は \(\Rec{s}\) であり、学習者 \(\Lrn_{\Rec{s}}\) は~\cite{KuriyamaTCS1} の学習者そのものである。\(\Lang(H)\) は \(\Promise{\holes}{s}\) に属さなくてよい。ランクの上限を事前に要するのは固定ランクの作用素だけである。
+型付け \(s\) とファンアウトの上限 \(f\) を固定し、\(\holes\ge f\) とする。\cite[第4.2節]{KuriyamaTCS1} と同じく、作用素 \(\Op\) から\emph{保守的な}学習者 \(\Lrn_{\Op}\) を作る。\(K=\varnothing\) と空言語の文法 \(H\) から始め、語 \(w\) を読むたびに \(K:=K\cup\{w\}\) とし、\(w\notin\Lang(H)\) なら \(H:=\Op(K)\) として、\(H\) を出力する。\(\Lang(H)\) は \(\Promise{\holes}{s}\) に属さなくてよい。使う作用素を表~\ref{tab:operators} に示す。CFG では、学習者 \(\Lrn_{\Rec{s}}\) は~\cite{KuriyamaTCS1} の学習者そのものである。
 
-吉仲~\cite[第4.2節]{Y11} と同様に、各規則を左辺の短い文脈の中で示す。ここでは各子に、その産出の型ごとの代表が要る。その長さは定理~\ref{th:completion} で抑えられる。学習者は \(G\) も代表も知らない。
+吉仲~\cite[第4.2節]{Y11} と同様に、各規則を左辺の短い文脈の中で示す。ただし各子には、その産出の型ごとの代表が要る。その長さは定理~\ref{th:completion} で抑えられる。学習者は \(G\) も代表も知らない。
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lllll@{}}
 \toprule
-表示 & \(K\) からの復元 & 標本の語数 & 更新時間\\
+表示 & \(K\) からの復元 & 標本の語数 & 更新時間 & 根拠\\
 \midrule
-CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
-ランク \(c\) 以下 & \(\MRec^{\le c}_{f,s}(K)\) & \(O(|G|)\) & 多項式\\
-\(f\ge2\)、任意ランク & \(\MRec_{f,s}(\overline K)\) & 多項式個 & 計算可能\\
+CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式 & 命題~\ref{prop:binary}\\
+ランク \(c\) 以下 & \(\MRec^{\le c}_{f,s}(K)\) & \(O(|G|)\) & 多項式 & 命題~\ref{prop:ordinary}\\
+\(f\ge2\)、任意ランク & \(\MRec_{f,s}(\overline K)\) & 多項式個 & 計算可能 & 命題~\ref{prop:reduced}\\
 \bottomrule
 \end{tabular}
-\caption{定理~\ref{th:main} の多項式側での復元方法。どの行でも標本の総費用は \(|G|\) と規則の厚みの多項式であり、更新時間は読んだ接頭列の費用で測る。データを拡大するのは最終行だけである（第~\ref{sec:reduced}節）。\(O(|G|)\) の定数は \(|\M|\) に依存し、第二行では \(f\) と \(c\) にも依存する。}\label{tab:operators}
+\caption{\(\holes\ge2\) または \(\TC{s}\) のときの復元方法。どの行でも、標本の費用は \(|G|\) と \(\taurule\) の多項式である。更新時間は、読んだ接頭列の費用で測る（命題~\ref{prop:time}）。\(O(|G|)\) の定数は \(|\M|\) に依存し、第二行では \(f\) と \(c\) にも依存する。}\label{tab:operators}
 \end{table}
 
 \subsection{正例から文法へ}\label{sec:tuples}
@@ -41,7 +41,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 \begin{lemma}[ファンアウト一では二分割で十分である]\label{lem:splits}
 データに代入条件を課さなくても、任意の有限な \(K\subseteq\Sigma^*\) と \(c\ge2\) について
 \[
- \Lang(\Rec{s}(K))=\Lang(\MRec^{\le c}_{1,s}(K))=\Lang(\MRec_{1,s}(K)).
+ \Lang(\Rec{s}(K))=\Lang(\MRec^{\le c}_{1,s}(K))=\Lang(\MRec_{1,s}(K))
 \]
 が成り立つ。
 \end{lemma}
@@ -67,7 +67,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 \(f,c\) を固定する。どの型付け \(s\) についても、文法 \(\MRec^{\le c}_{f,s}(K)\) は \(\|K\|\) の多項式時間で計算でき、その所属問題は \(\|K\|\) と照会語の長さの多項式時間で解ける。\(\Rec{s}\) でも同様である。
 \end{proposition}
 \begin{proof}
-\(p=f\)、\(r=c\) とした~\cite[第4.1節]{Y11} の文法 \(G(K\cap\Sigma^+)\) は \(\|K\|\) の多項式時間で計算できる~\cite[補題6]{Y11}。そこから \(s(\uu x)\ne s(\uu z)\) である Type~II の規則 \(\NT{\uu x}\to\NT{\uu z}\) を除き、\(\eps\in K\) なら \(\widehat S\to\eps\) を加えたものが \(\MRec^{\le c}_{f,s}(K)\) である。\(\Rec{s}(K)\) については \(f=1\)、\(c=2\) とし、(D) のうち \(\NT{a}\to a\) と \(\NT{yz}\to\NT{y}\NT{z}\) の形の規則だけを残す。どちらの制限も多項式時間で検査できる。空でない語の所属は~\cite[命題4]{Y11} により、文法のサイズと照会語の長さの多項式時間で判定できる。\(\eps\) が生成されるのは \(\eps\in K\) のときに限る。
+\(p=f\)、\(r=c\) とした~\cite[第4.1節]{Y11} の文法 \(G(K\cap\Sigma^+)\) は \(\|K\|\) の多項式時間で計算できる~\cite[補題6]{Y11}。そこから \(s(\uu x)\ne s(\uu z)\) である Type~II の規則 \(\NT{\uu x}\to\NT{\uu z}\) を除き、\(\eps\in K\) なら \(\widehat S\to\eps\) を加えたものが \(\MRec^{\le c}_{f,s}(K)\) である。\(\Rec{s}(K)\) は、\(f=1\)、\(c=2\) として (D) を上のとおり制限したものである。どちらの制限も多項式時間で検査できる。空でない語の所属は~\cite[命題4]{Y11} により、文法のサイズと照会語の長さの多項式時間で判定できる。\(\eps\) が生成されるのは \(\eps\in K\) のときに限る。
 \end{proof}
 
 \subsection{短い特性標本}\label{sec:samples}
@@ -80,12 +80,11 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
  A^{\uu t}\to\rho\bigl(B_1^{\uu t_1},\ldots,B_k^{\uu t_k}\bigr),\qquad
  \uu t=s(\rho[\uu u_1,\ldots,\uu u_k])\quad(s(\uu u_i)=\uu t_i)
 \]
-を作る。\(S_0^t\) をすべて開始記号とし、文の導出に現れる記号と規則だけを残す。得られる文法を \(G^{\M}\)、その非終端記号と規則の集合を \(V^{\M},P^{\M}\) とする。非終端記号の右上の添字は型を表す。\cite{KuriyamaTCS1} では \(G^{\M}\) を \(\widetilde G\)、\(A^t\) を \(A_t\) のように書いている。一般の \(G\) では、産出の空の成分を除き、文の中で隣り合う成分をつないでから型を付ける。この構成は命題~\ref{prop:witness} の後で述べる。いずれの場合も次が成り立つ。
+を作る。\(S_0^t\) をすべて開始記号とし、文の導出に現れる記号と規則だけを残す。得られる文法を \(G^{\M}\)、その非終端記号と規則の集合を \(V^{\M},P^{\M}\) とする。非終端記号の右上の添字は型を表す。\cite{KuriyamaTCS1} では \(G^{\M}\) を \(\widetilde G\)、\(A^t\) を \(A_t\) のように書いている。一般の \(G\) では、産出の空の成分を除き、文の中で隣り合う成分をつないでから型を付ける（命題~\ref{prop:witness} の後で述べる）。記号には添字 \(J\) が加わって \(A^{\uu t,J}\) となるが、必要なとき以外は \(J\) を省く。いずれの場合も次が成り立つ。
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \(G^{\M}\) は \(L\setminus\{\eps\}\) を生成する。\(P^{\M}\) の規則は良く、ランクは \(r_G\) 以下で、直接書く文字は \(\taurule\) 個以下である。
 \item 各 \(A^{\uu t}\in V^{\M}\) の産出はすべて同じ型をもち、一つの共通の文脈に受理される。従って定義~\ref{def:sub}(c) により、それらは \(\disteq{L}{s}\) で互いに同値である。
 \end{enumerate}
-一般の \(G\) では記号に添字 \(J\) が加わって \(A^{\uu t,J}\) となるが、必要なとき以外は \(J\) を省いて \(A^{\uu t}\) と書く。
 
 \paragraph{なぜ同値な組まで広げるのか}
 \(\omega(A^{\uu t})\) は指数的に長くなりうるからである。\(L=\{\mathrm a,\mathrm b\}^*\) を次の文法で生成し、\(\mathrm b\) を含むかどうかを型とする。\(\mathrm b\) を含まない語の型を \(\mathbf 1\)、含む語の型を \(\zeta\) とする（\(\M=\Uone\)）。
@@ -102,7 +101,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 この型付けは \(\TC{s}\) を満たす。つまり、定理~\ref{th:main}(a) の場合でも \(\omega(A^{\uu t})\) では多項式費用の標本が得られない。
 
 \paragraph{証拠集合}
-\(A^{\uu t}\in V^{\M}\) の産出が属する \(\disteq{L}{s}\) 同値類を \([A^{\uu t}]\) とする。\([A^{\uu t}]\) の最短の元を \(\omegaeq(A^{\uu t})\)、\(\omegaeq(A^{\uu t})\) を受理する最短の文脈を \(\chieq(A^{\uu t})\) とする。同じ長さのものが複数あれば、固定した辞書式順序で最初のものをとる。\(\omegaeq(A^{\uu t})\) を \(A^{\uu t}\) の\emph{代表}と呼ぶ。\([A^{\uu t}]\) の元はすべて同じ文脈に受理されるので、\(\chieq(A^{\uu t})\) は \([A^{\uu t}]\) だけで決まる。\(A^{\uu t}\) の産出は \([A^{\uu t}]\) に属するので、\(\omegaeq(A^{\uu t})\) は \(\omega(A^{\uu t})\) より長くない。代表は \(A^{\uu t}\) の産出でなくてもよい。開始記号では \(\chieq(S_0^t)=\hole\) である。規則 \(\pi\colon A^{\uu t}\to\rho(B_1^{\uu t_1},\ldots,B_k^{\uu t_k})\) について \(\omegaeq(\pi)=\rho[\omegaeq(B_1^{\uu t_1}),\ldots,\omegaeq(B_k^{\uu t_k})]\) とおき、
+\(A^{\uu t}\in V^{\M}\) の産出が属する \(\disteq{L}{s}\) 同値類を \([A^{\uu t}]\) とする。\([A^{\uu t}]\) の最短の元を \(\omegaeq(A^{\uu t})\)、\(\omegaeq(A^{\uu t})\) を受理する最短の文脈を \(\chieq(A^{\uu t})\) とする。同じ長さのものが複数あれば、固定した辞書式順序で最初のものをとる。\(\omegaeq(A^{\uu t})\) を \(A^{\uu t}\) の\emph{代表}と呼ぶ。\([A^{\uu t}]\) の元はすべて同じ文脈に受理されるので、\(\chieq(A^{\uu t})\) は \([A^{\uu t}]\) だけで決まる。\(A^{\uu t}\) の産出は \([A^{\uu t}]\) に属するので、\(\omegaeq(A^{\uu t})\) は \(\omega(A^{\uu t})\) より長くない。開始記号では \(\chieq(S_0^t)=\hole\) である。規則 \(\pi\colon A^{\uu t}\to\rho(B_1^{\uu t_1},\ldots,B_k^{\uu t_k})\) について \(\omegaeq(\pi)=\rho[\omegaeq(B_1^{\uu t_1}),\ldots,\omegaeq(B_k^{\uu t_k})]\) とおき、
 \begin{equation}\label{eq:samples}
 \begin{split}
  \Witeq(G^{\M})={}&\{\chieq(A^{\uu t})\odot\omegaeq(A^{\uu t}):A^{\uu t}\in V^{\M}\}\\
@@ -214,7 +213,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 
 \subsection{ファンアウト二以上でランクの上限を外す}\label{sec:reduced}
 
-ランク \(k\) の規則からは \(k\) について指数個の \(P^{\M}\) の規則が生じうるので、命題~\ref{prop:witness} の標本は指数個の語を含みうる。そこで、後で示す定理~\ref{th:test} の写像 \(\nf_s\) による像だけを学習者に渡す。この写像は長さと、すべての対象への所属を保つ。像を含む有界言語 \(\Bnd{s}\) に含まれる長さ \(n\) 以下の語は多項式個、詳しくは \(\operatorname{cnt}_s(n)\) 個以下しかない。ここで \(\operatorname{cnt}_s\) は同定理の証明で定める多項式である。学習者は逆像を列挙して元の標本を復元する。
+ランク \(k\) の規則からは \(k\) について指数個の \(P^{\M}\) の規則が生じうるので、命題~\ref{prop:witness} の標本は指数個の語を含みうる。そこで、定理~\ref{th:test} の写像 \(\nf_s\) による像だけを学習者に渡し、学習者は逆像を列挙して元の標本を復元する。像は有界言語 \(\Bnd{s}\) に含まれ、そこには長さ \(n\) 以下の語が多項式個 \(\operatorname{cnt}_s(n)\) 以下しかない（\(\operatorname{cnt}_s\) は同定理の証明で定める）。
 
 \begin{proposition}[簡約した特性標本]\label{prop:reduced}
 \(\holes\ge2\) とし、有限な \(K\) について \(\overline K=K\cup\nf_s^{-1}(K)\) とおく。\(\Op(K)=\MRec_{f,s}(\overline K)\) で定まる作用素 \(\Op\) は計算可能で、有限な \(K\subseteq L'\in\Promise{\holes}{s}\) について \(K\subseteq \Lang(\Op(K))\subseteq L'\) を満たす。
@@ -234,7 +233,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 
 \subsection{作用素から学習者へ}\label{sec:texts}
 
-作用素は特性標本を含む標本に対し、同じ言語を生成する異なる文法を順に返しうる。保守的な学習者 \(\Lrn_{\Op}\) は、現在の仮説が生成しない語を読んだ場合だけ再計算するので、安定する。次の補題は、\cite[系5.4]{KuriyamaTCS1} を一般の作用素について述べたものである。
+作用素は、特性標本を含む標本に対しても、同じ言語の異なる文法を順に返しうる。保守的な学習者 \(\Lrn_{\Op}\) は安定する。次の補題は、\cite[系5.4]{KuriyamaTCS1} を一般の作用素について述べたものである。
 
 \begin{lemma}[作用素から学習者へ]\label{lem:texts}
 計算可能な作用素 \(\Op\) が、\(K\subseteq L'\in\Promise{\holes}{s}\) なら \(K\subseteq \Lang(\Op(K))\subseteq L'\) を満たすとする。\(\Smp\) を対象 \(L\in\Promise{\holes}{s}\) の特性標本とする。このとき \(\Lrn_{\Op}\) は \(L\) を同定する。テキストに \(\Smp\) が揃った後、その文法が変わるのは高々一回である。
@@ -248,12 +247,12 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式\\
 \subsection{上界の証明}\label{sec:proof-main}
 
 \begin{proof}[定理~\ref{th:main}(a) の証明]
-\(\holes\ge2\) または \(\TC{s}\) を仮定する。作用素はファンアウトで選ぶ。\(f=1\) ではどの \(\holes\) でも \(\Rec{s}\) を使う（命題~\ref{prop:binary}）。\(f\ge2\) では \(\holes\ge f\ge2\) なので拡大データ上の \(\MRec_{f,s}\) を使う（命題~\ref{prop:reduced}）。どちらもランクの上限を要しない。
+\(\holes\ge2\) または \(\TC{s}\) を仮定する。\(f=1\) では表~\ref{tab:operators} の第一行、\(f\ge2\) では \(\holes\ge f\ge2\) なので第三行を使う。どちらもランクの上限を要しない。
 \end{proof}
 
 \begin{corollary}[更新時間]\label{cor:quant-main}
 \(\holes\ge2\) または \(\TC{s}\) を仮定する。任意ランクの CFG と固定ランクの MCFG では、\(O(|G|)\) 語からなる多項式費用の特性標本をもつ作用素があり、保守的な学習者 \(\Lrn_{\Op}\) の更新時間はそれまでに読んだ接頭列の費用の多項式である。CFG では、この条件を満たすすべての穴数に対して、\cite{KuriyamaTCS1} の作用素 \(\Rec{s}\) と学習者 \(\Lrn_{\Rec{s}}\) を使える。
 \end{corollary}
 \begin{proof}
-標本には命題~\ref{prop:binary} と~\ref{prop:ordinary}、時間評価には命題~\ref{prop:time} を使う。一回の更新で使うのは作用素と一回の所属判定だけである。
+表~\ref{tab:operators} の第一行と第二行による。一回の更新で使うのは作用素と一回の所属判定だけなので、時間は命題~\ref{prop:time} から従う。
 \end{proof}

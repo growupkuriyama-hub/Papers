@@ -86,49 +86,47 @@ example, so every nonempty sample costs \(2^n+1\). The rule thickness of
 this grammar is \(2^n\), so the cost is polynomial once \(\taurule\) is
 also a parameter.
 
-Take \(\mathrm a,\lfloor,\rfloor\) as unmarked letters and
-\(\lceil,\rceil\) as marked letters, over
-\(\Gamma_{\mathrm{br}}=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\).
-Let \(s_{\mathrm U}\) record whether a word contains a marked letter. Its
-values form the semilattice \(\Uone=\{\mathbf 1,\zeta\}\): unmarked words have the
-type \(\mathbf 1\), the identity, and marked words the type \(\zeta\), the zero. Consider the family of~\cite[Proposition~6.4]{KuriyamaTCS1}:
+Over the alphabet
+\(\Gamma_{\mathrm{br}}=\{\mathrm a,\lfloor,\rfloor,\lceil,\rceil\}\) consider the family of~\cite[Proposition~6.4]{KuriyamaTCS1}:
 \[
  W_0=\{\mathrm a\},\qquad
  W_i=\lfloor W_{i-1}W_{i-1}\rfloor\ \cup\ \lceil W_{i-1}\rceil
  \qquad(i\ge1).
 \]
 For instance, \(W_1=\{\lfloor\mathrm{aa}\rfloor,\lceil\mathrm a\rceil\}\).
-The unique unmarked word \(w_n^*\) of \(W_n\) has length \(3\cdot2^n-2\), but the
+The only word \(w_n^*\) of \(W_n\) without \(\lceil\) has length \(3\cdot2^n-2\), but the
 grammar with one nonterminal for each \(W_i\) has size and rule thickness
-\(O(n)\). Both \(W_n\) and \(W_n\setminus\{w_n^*\}\), for \(n\ge1\), satisfy the
-one-hole condition for \(s_{\mathrm U}\) (Lemmas~\ref{lem:source}
-and~\ref{lem:delete}). So every characteristic sample for
-\(W_n\) must contain \(w_n^*\) if the same operator succeeds on the
-smaller target. Otherwise the union with a characteristic sample for
-the smaller language would require two different answers on the same
-input.
+\(O(n)\).
 
-The length is due to the typing, not to the language. Keep \(W_n\), its
-grammar and the semigroup \(\Uone\), and change only the letter
-assignment: let \(s_{\mathrm B}\) send all four brackets to \(\zeta\) and
-\(\mathrm a\) to \(\mathbf 1\). Now \(W_n\setminus\{w_n^*\}\) violates the one-hole
-condition for \(n\ge2\), so an operator no longer has to distinguish it from
-\(W_n\), and \(n+1\) words of length at most \(4n\) form a characteristic sample
-for \(W_n\) (Section~\ref{sec:samples}).
-
-The only transient idempotent of \(\Uone\) is \(\mathbf 1\). Under \(s_{\mathrm B}\) the
-words of type \(\mathbf 1\) are powers of a single letter, so they commute. Under
-\(s_{\mathrm U}\) they include \(\mathrm a\) and \(\lfloor\), which do not. Hence
-\(s_{\mathrm B}\) satisfies the commutation condition \(\TC{s}\) and
-\(s_{\mathrm U}\) does not.
+We keep this language and this grammar and compare two typings \(s_{\mathrm U}\) and
+\(s_{\mathrm B}\). Both have values in the semilattice
+\(\Uone=\{\mathbf 1,\zeta\}\) with zero \(\zeta\) and
+identity \(\mathbf 1\), its only transient idempotent. The
+letters not listed below are sent to \(\mathbf 1\).
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \(s_{\mathrm U}\) & \(s_{\mathrm B}\)\\
+\midrule
+Letters sent to \(\zeta\) & \(\lceil,\rceil\) & \(\lceil,\rceil,\lfloor,\rfloor\)\\
+Words of type \(\mathbf 1\) & include \(\mathrm a,\lfloor\), do not commute & powers of \(\mathrm a\), commute\\
+Condition \(\TC{s}\) & fails & holds\\
+One hole, \(W_n\setminus\{w_n^*\}\), \(n\ge2\) & holds (Lemma~\ref{lem:delete}) & fails (Section~\ref{sec:samples})\\
+Characteristic samples of \(W_n\) & must contain \(w_n^*\) & \(n+1\) words, length \(\le4n\) (Section~\ref{sec:samples})\\
+\bottomrule
+\end{tabular}
+\end{center}
+The language \(W_n\) itself satisfies the one-hole condition for both typings
+(Lemma~\ref{lem:source}). For \(s_{\mathrm U}\) the language \(W_n\setminus\{w_n^*\}\)
+is a target as well. If \(w_n^*\) were not needed, the union of characteristic
+samples for the two languages would require two different answers. For
+\(s_{\mathrm B}\) the operator need not distinguish the two languages. The length is due
+to the typing, not to the language.
 
 \subsection{The effect of a second hole}\label{sec:intro-second}
 
-A context with \(d\) holes is filled by a tuple of \(d\) nonempty words. As
-in~\cite[\S3.1]{Y11}, two neighbouring holes are separated by a nonempty word. We
-type tuples componentwise, and for each \(1\le d\le\holes\) we require that two
-\(d\)-tuples of the same type sharing an accepting context have equal
-distributions (Definition~\ref{def:sub}).
+From now on we require the same implication also for \(d\)-tuples of words and
+contexts with \(d\) holes, for each \(1\le d\le\holes\) (Definition~\ref{def:sub}).
 We consider MCFGs of fan-out at most \(f\le\holes\). In~\cite{Y11} the two
 bounds coincide and the rank is bounded as well. We keep them separate so
 that we can vary the number of holes even for context-free grammars.
@@ -155,9 +153,9 @@ short examples suffice.
 
 The amount of evidence is not determined by the strength of the grammars.
 Under the letter-set typing, polynomial evidence suffices for the class with
-\(f=\holes=2\), which contains the cross-serial language, whereas the class
-with \(f=\holes=1\), which contains only context-free languages, needs
-exponential evidence. Neither class contains the other (Section~\ref{sec:conclusion}).
+\(f=\holes=2\), whereas the class with \(f=\holes=1\), which contains only
+context-free languages, needs exponential evidence (see the table in
+Section~\ref{sec:conclusion}).
 
 The two-hole condition removes from the class the languages \(W_n\), which
 required exponentially long evidence with one hole. Indeed, for \(n\ge2\)
@@ -180,32 +178,33 @@ examples needs a further argument.
 
 \paragraph{The price of the second hole.}
 The two-hole condition shortens the evidence by removing languages from
-the class. Yoshinaka~\cite[Example~5]{Y11} observed that without types
-\(\{w\#w^R:w\in\{\mathrm a,\mathrm b\}^*\}\) satisfies the one-hole
-condition but not the two-hole condition. Clark and
-Yoshinaka~\cite[\S8.3]{CY16} consider the untyped condition too strong to
-be useful, for a variant that also allows empty gaps and components.
-Types do not remove the restriction. By Proposition~\ref{prop:secondhole},
-the language \(\{\mathrm a^n\#\mathrm a^n:n\ge0\}\) violates the two-hole
-condition for \emph{every} finite typing, although it satisfies the
-one-hole condition already without types, where \(\TC{s}\) holds and
-polynomial evidence suffices. The class retains the cross-serial language
-above under the letter-set typing and, under every typing, the language of
-all words with equally many letters \(\mathrm a\), \(\mathrm b\) and
-\(\mathrm c\). We therefore read the case \(\holes\ge2\) as a measure of what
-comparisons with several holes gain and cost, and not as a claim that they
-suit every language.
+the class.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Language & One hole & Two holes & Reference\\
+\midrule
+\(\{\mathrm a^n\#\mathrm a^n:n\ge0\}\) & holds untyped & fails for every typing & Prop.~\ref{prop:secondhole}\\
+\(\{w\#w^R:w\in\{\mathrm a,\mathrm b\}^*\}\) & holds untyped & fails for every typing & Prop.~\ref{prop:secondhole}, \cite[Ex.~5]{Y11}\\
+Cross-serial language above & holds, letter-set typing & holds, letter-set typing & Ex.~\ref{ex:cross}\\
+Equally many \(\mathrm a\), \(\mathrm b\) and \(\mathrm c\) & holds untyped & holds untyped & Prop.~\ref{prop:secondhole}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Clark and Yoshinaka~\cite[\S8.3]{CY16} consider the untyped condition too strong to
+be useful, for a variant that also allows empty gaps and components. The first two
+rows show that types do not remove the restriction. Without types \(\TC{s}\) holds, so
+one hole already gives polynomial evidence for these two languages. The
+case \(\holes\ge2\) measures what further holes gain and cost.
 
 \paragraph{Short completions.}
-The key to the upper bounds is to find a short accepted sentence in which
-only the types of some factors are prescribed. We write such a prescription
-as a \emph{typed partial word}, a sequence of letters and typed holes
-(Definition~\ref{def:patterns}), and call the sentence a
-\emph{completion}. Under the condition of Theorem~\ref{th:main}, that is,
-\(\holes\ge2\) or \(\TC{s}\), Theorem~\ref{th:completion} shows that if a
-completion exists, then one of polynomial length exists, however many
-factors have prescribed types. The examples shown to the learner are built
-from these completions.
+The key to the upper bounds is to prescribe only the types of some factors, by a
+\emph{typed partial word} (Definition~\ref{def:patterns}), and to find a short
+accepted sentence that fits, a \emph{completion}. Under the condition of
+Theorem~\ref{th:main}, that is, \(\holes\ge2\) or \(\TC{s}\),
+Theorem~\ref{th:completion} shows that if a completion exists, then one of polynomial
+length exists, however many types are prescribed. The examples shown to the learner
+are built from these completions.
 
 \subsection{Related work and organization}
 In Gold's model~\cite{Gold} a learner must eventually stabilize on a
@@ -344,11 +343,11 @@ rule \(S_0\to\eps\).
 Yoshinaka~\cite{Y11} works with MCFGs all of whose rules are good. This does not restrict the
 languages, apart from \(\eps\), since empty components can be eliminated and
 the rules made good~\cite{Seki,Y11}. But the elimination can increase the rule
-thickness defined below exponentially, even at rank two. For example, consider the sentences
-\(w\#\mathrm b^{|w|_{\lceil}}\) with \(w\) in the language \(W_n\) of
-Section~\ref{sec:intro-price}, where \(|w|_{\lceil}\) is the number of
-occurrences of \(\lceil\) in \(w\). They are generated by the following grammar
-with nonterminals \(A_0,\ldots,A_n\) of fan-out two and start symbol \(S_0\).
+thickness defined below exponentially, even at rank two. For example, the following
+grammar generates \(\{w\#\mathrm b^{|w|_{\lceil}}:w\in W_n\}\), where \(W_n\) is the
+language of Section~\ref{sec:intro-price} and \(|w|_{\lceil}\) is the number of
+occurrences of \(\lceil\) in \(w\). The nonterminals \(A_0,\ldots,A_n\) have fan-out
+two.
 \[
 \begin{aligned}
  A_0&\to(\mathrm a,\eps), &
@@ -358,16 +357,13 @@ with nonterminals \(A_0,\ldots,A_n\) of fan-out two and start symbol \(S_0\).
  \qquad(1\le i\le n)
 \end{aligned}
 \]
-The first component builds a word of \(W_i\) and the second counts its letters
-\(\lceil\), that is,
-\(\Lang_G(A_i)=\{(w,\mathrm b^{|w|_{\lceil}}):w\in W_i\}\). For instance,
+Indeed \(\Lang_G(A_i)=\{(w,\mathrm b^{|w|_{\lceil}}):w\in W_i\}\), for instance
 \(\Lang_G(A_1)=\{(\lfloor\mathrm{aa}\rfloor,\eps),(\lceil\mathrm a\rceil,\mathrm b)\}\).
 Each rule is used in a sentence of length \(O(n)\). But the second component of
-a yield of \(A_n\) is empty only if \(w\) contains no \(\lceil\), that is, if
-\(w=w_n^*\). Eliminating empty components requires a separate rule
-\(S_0\to(x_{1,1}\#)(A_n')\) for this case, where \(A_n'\) is a new nonterminal
-that derives only \(w_n^*\). This rule is used only for \(w_n^*\#\), a sentence
-of exponential length. We therefore measure the evidence by arbitrary
+a yield of \(A_n\) is empty only if \(w=w_n^*\). So eliminating empty components
+requires a new nonterminal \(A_n'\) that derives only \(w_n^*\) and a rule
+\(S_0\to(x_{1,1}\#)(A_n')\) that is used only for \(w_n^*\#\), a sentence of
+exponential length. We therefore measure the evidence by arbitrary
 presentations. Good rules appear in the reconstructed grammars and, in
 Section~\ref{sec:samples}, as an index for the examples.
 
@@ -394,15 +390,11 @@ The
  \taurule=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in \Wuse{\pi}}|w|\Bigr).
 \]
 \end{definition}
-Here \(\minlen(\pi)\) is the least total yield length of a derivation tree
-with \(\pi\) at its root, whereas \(\min_{w\in\Wuse{\pi}}|w|\) is the least
-length of a whole sentence using \(\pi\). Hence
-\(\minlen(\pi)\le\min_{w\in\Wuse{\pi}}|w|\) in general.
-If \(\Lang(G)=\{\eps\}\), all these minima are \(0\), so \(\tauNT=0\) and
-\(\taurule=1\). For the single rule \(S_0\to\eps\) we have \(|G|=2\). The lower
-bound \(1\) in \(\taurule\) matters only for this language: a grammar that
-generates a nonempty word has a rule writing a letter, and every sentence using
-that rule is nonempty.
+Since \(\minlen(\pi)\) is the least total yield length of a derivation tree
+with \(\pi\) at its root, \(\minlen(\pi)\le\min_{w\in\Wuse{\pi}}|w|\).
+The lower bound \(1\) in \(\taurule\) matters only if \(\Lang(G)=\{\eps\}\), and then
+\(\tauNT=0\). Every other grammar has a rule writing a letter, and the sentences using
+that rule are nonempty.
 Our \(\tauNT\) is \(\tau_G\) in~\cite[p.~269]{Y08} and \(t_G\)
 in~\cite[\S4.3]{Y11}, and our \(\taurule\) is \(\tau_G\) in~\cite{Y11}.
 By Lemma~\ref{lem:geometry}(b)
@@ -464,12 +456,12 @@ condition on the typing \(s\).
 The \emph{minimal ideal} \(\minideal\) is the intersection of all
 two-sided ideals of \(\M\). Values in \(\M\setminus\minideal\) are
 \emph{transient}. In general there may be several transient idempotents.
-\item The typing satisfies the \emph{commutation condition} \(\TC{s}\) if, for
-every transient idempotent \(e\), the words in \(s^{-1}(e)\), called the
-\emph{fibre} of \(e\), commute with one another:
+\item The typing satisfies the \emph{commutation condition} \(\TC{s}\) if the
+following holds.
 \begin{equation}\tag*{\(\TC{s}\)}\label{eq:TC}
  s(x)=s(y)=e=e^2\notin \minideal\quad\Longrightarrow\quad xy=yx .
 \end{equation}
+For an idempotent \(e\) we call \(s^{-1}(e)\) the \emph{fibre} of \(e\).
 \end{enumerate}
 \end{definition}
 
@@ -482,7 +474,7 @@ nonempty, equals the two-sided ideal
 generated by \(t_0\), and is the least two-sided ideal~\cite[Propositions~II.3.16 and~V.4.37, pp.~23 and~117]{Pin2025}. If \(\M\) is a
 group then \(\minideal=\M\) and no value is transient. For \(\Uone\) the
 minimal ideal is \(\{\zeta\}\), so the identity \(\mathbf 1\) is a transient
-idempotent, as used in Section~\ref{sec:intro-price}.
+idempotent.
 
 A word in \(\Sigma^+\) is \emph{primitive} if it is not a power of a shorter
 word. Every \(w\in\Sigma^+\) is a power of a unique primitive
@@ -493,14 +485,13 @@ so they are equal. Thus \(\TC{s}\)
 says that the fibre of each transient idempotent is contained in
 \(\{z^n:n\ge1\}\) for one primitive word \(z\).
 
-The condition \(\TC{s}\) can be tested in polynomial time from the
+In this form \(\TC{s}\) can be tested in polynomial time from the
 multiplication table of \(\M\) and the letter images. The formula above gives
-\(\minideal\) and hence the transient idempotents. For each of them, say \(e\),
-take a shortest word \(x\) of type \(e\) and its primitive root \(z\). The nonempty
-prefixes of \(x\) have distinct types, so \(|x|\le|\M|\). The condition says that
-\(s^{-1}(e)\subseteq\{z^n:n\ge1\}\) for every such \(e\). Both languages have
-deterministic automata of polynomial size, so the inclusion is tested with a
-product automaton.
+\(\minideal\) and hence the transient idempotents. For each of them, say \(e\), let
+\(z\) be the primitive root of a shortest word of type \(e\). The nonempty
+prefixes of this word have distinct types, so its length is at most \(|\M|\). Both
+\(s^{-1}(e)\) and \(\{z^n:n\ge1\}\) have deterministic automata of polynomial size,
+so the inclusion is tested with a product automaton.
 
 \subsection{The amount of evidence and the main theorem}\label{sec:evidence}
 
@@ -525,17 +516,15 @@ repetitions are arbitrary. Its prefixes are
 \(\Txt[n]=(w_1,\ldots,w_n)\).
 \item A \emph{learner} is a map \(\Lrn\) from finite sequences of
 words to grammars. It \emph{identifies} \(L\) if for every text \(\Txt\) for
-\(L\) there is \(n_0\) such that the grammar does not change after \(n_0\),
-that is, \(\Lrn(\Txt[n])=\Lrn(\Txt[n_0])\) for all \(n\ge n_0\), and it
-generates \(L\), that is, \(\Lang(\Lrn(\Txt[n_0]))=L\).
+\(L\) there is \(n_0\) with \(\Lang(\Lrn(\Txt[n_0]))=L\) and
+\(\Lrn(\Txt[n])=\Lrn(\Txt[n_0])\) for all \(n\ge n_0\).
 \item A finite sequence \(\phi\) of words of \(L\) is a \emph{semantic
 locking sequence}~\cite{BB75,JORS99} for \(L\) and a learner
 \(\Lrn\) if
 \[
  \Lang(\Lrn(\phi\psi))=L\qquad\text{for every finite sequence \(\psi\) of words of \(L\), including \(\psi=()\).}
 \]
-The grammar \(\Lrn(\phi\psi)\) may vary with \(\psi\); only its
-language is fixed.
+The grammar \(\Lrn(\phi\psi)\) may vary with \(\psi\).
 \item The \emph{cost} of a finite set \(\Smp\) is
 \(\|\Smp\|=\sum_{w\in\Smp}(|w|+1)\), and that of a finite sequence is defined in
 the same way.
@@ -579,9 +568,7 @@ condition for every typing: two factors with a common context contain both
 \(\mathrm b\) and \(\mathrm d\), or are equal, and the factor between them
 determines the sentence. No learner identifies an infinite language together
 with all its nonempty finite subsets, as the proof
-of~\cite[Theorem~I.8]{Gold} shows. In our terms, a semantic locking sequence
-\(\phi\) for \(L_*\) begins a text for the finite set of its own words. On
-this text the learner generates \(L_*\) at every step after \(\phi\).
+of~\cite[Theorem~I.8]{Gold} shows.
 
 \subsection{Short completions}\label{sec:patterns}
 
@@ -600,8 +587,7 @@ of the typed holes are the \emph{slots} of \(Q\). The \emph{size} of \(Q\) is
 belongs to \(\pwl Q\).
 \end{enumerate}
 \end{definition}
-So the entries of \(Q\) come from \(\Sigma\) and \(\M\), and the typing \(s\)
-determines which words fit. In the usual partial
+In the usual partial
 words~\cite{BB99} a hole stands for a single letter. Here the typed hole \(\slot t\)
 stands for any word of type \(t\). For instance, \(u\slot{t_1}v\slot{t_2}w\) with
 \(u,v,w\in\Sigma^*\) has the language \(u\,s^{-1}(t_1)\,v\,s^{-1}(t_2)\,w\).
@@ -609,9 +595,8 @@ stands for any word of type \(t\). For instance, \(u\slot{t_1}v\slot{t_2}w\) wit
 If \(E\) is a \(d\)-context and \(\uu t=(t_1,\ldots,t_d)\in\M^d\), let
 \(E\odot\slot{\uu t}\) be the partial word obtained by putting \(\slot{t_i}\) into the
 \(i\)-th hole. Its language is
-\(\pwl{E\odot\slot{\uu t}}=\{E\odot\uu x:\uu x\in(\Sigma^+)^d,\ s(\uu x)=\uu t\}\). A general partial word is less restricted than a context: its
-slots can be adjacent, and their number is not bounded, since \(\holes\) counts
-only the holes of contexts.
+\(\pwl{E\odot\slot{\uu t}}=\{E\odot\uu x:\uu x\in(\Sigma^+)^d,\ s(\uu x)=\uu t\}\). Unlike the
+holes of a context, slots can be adjacent, and their number is not bounded.
 
 A \emph{completion} of a partial word \(Q\) in a language
 \(L\subseteq\Sigma^*\) is a word of \(L\) that fits \(Q\), that is, an element
@@ -627,6 +612,3 @@ a completion in \(L\), then it has one of length at most \(p(|G|,\taurule,|Q|)\)
 
 The assumption cannot be dropped. In Theorem~\ref{th:main}(b) the word \(w_n\)
 will be the only completion of \(\slot{s(w_n)}\) in \(L_n\).
-
-Section~\ref{sec:learn} applies the theorem to partial words \(E\odot\slot{\uu t}\) with
-\(E\) a context, and so obtains the short tuples used in characteristic samples.
