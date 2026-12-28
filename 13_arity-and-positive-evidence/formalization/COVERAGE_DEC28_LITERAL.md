@@ -33,7 +33,7 @@ All names are in `P13.Printed`. Tuples are lists of words, and contexts are the 
 
 | Passage | Lean witness |
 | --- | --- |
-| Table in 1.2 and Prop. 8.2(a), {w#wᴿ} and {w#w} | `palindromes_one_hole`, `palindromes_no_typing`, `copies_no_typing` |
+| Table in 1.2 and Prop. 8.2, {w#wᴿ} and {w#w}. Part (b) names {w#wᴿ} since a later revision of 28 December | (b) `palindromesOver_one_hole` for words over any set of letters without #; (a) `palindromes_no_typing`, `copies_no_typing` |
 | Section 2.2, the grammar with empty components | `EmptyParts.yields`, `second_empty`, `language`, `long_sentence`; `trim`, `thickness` (at most 6n+4) |
 | Section 3.2, "Why equivalent tuples?" | `Shorter.all_words`, `only_yield`, `yield_length` (2ⁿ), `representative` (ω_≡ is the letter a); `trim`, `thickness` (at most n+2) |
 | Section 7.5, s_U and s_B | `semigroup_does_not_decide` |

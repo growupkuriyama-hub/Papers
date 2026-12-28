@@ -160,6 +160,51 @@ theorem palindromes_one_hole (s : PosWord A →ₙ* S) (c : A) : palindromes c �
   exact word_equiv.mpr ⟨by simpa [ty, typ] using ht, fun u' v' =>
     ⟨palindrome_exchange h1 h2, palindrome_exchange h2 h1⟩⟩
 
+/-- All words w#wᴿ with w over the letters in Γ. -/
+def palindromesOver (Γ : Set A) (c : A) : Set (List A) :=
+  {w | ∃ u : List A, (∀ a ∈ u, a ∈ Γ) ∧ w = u ++ c :: u.reverse}
+
+theorem palindromesOver_eq {Γ : Set A} {c : A} (hc : c ∉ Γ) :
+    palindromesOver Γ c = palindromes c ∩ {w | ∀ a ∈ w, a = c ∨ a ∈ Γ} := by
+  ext w
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    refine ⟨⟨u, fun h => hc (hu c h), rfl⟩, fun a ha => ?_⟩
+    simp only [List.mem_append, List.mem_cons, List.mem_reverse] at ha
+    rcases ha with h | h | h
+    · exact Or.inr (hu a h)
+    · exact Or.inl h
+    · exact Or.inr (hu a h)
+  · rintro ⟨⟨u, hu, rfl⟩, h⟩
+    exact ⟨u, fun a ha => (h a (by simp [ha])).resolve_left fun e => hu (e ▸ ha), rfl⟩
+
+/-- Proposition 8.2(b): for every set Γ of letters without #, the words w#wᴿ with w over Γ
+satisfy the one-hole condition for every typing. For Γ = {a} these are the words aⁿ#aⁿ. -/
+theorem palindromesOver_one_hole (s : PosWord A →ₙ* S) {Γ : Set A} {c : A} (hc : c ∉ Γ) :
+    palindromesOver Γ c ∈ Promise s 1 := by
+  rw [palindromesOver_eq hc]
+  intro d h0 hd
+  obtain rfl : d = 1 := by omega
+  intro x y hx hy _ _ ht ⟨E, hE, h1, h2⟩
+  obtain ⟨x, rfl⟩ := List.length_eq_one_iff.mp hx
+  obtain ⟨y, rfl⟩ := List.length_eq_one_iff.mp hy
+  obtain ⟨u, v, rfl⟩ := context_one hE.1
+  rw [fill_word] at h1 h2
+  have key : ∀ {x y u' v' : List A}, u ++ x ++ v ∈ palindromes c → u ++ y ++ v ∈ palindromes c →
+      (∀ a ∈ u ++ y ++ v, a = c ∨ a ∈ Γ) →
+      u' ++ x ++ v' ∈ palindromes c ∩ {w | ∀ a ∈ w, a = c ∨ a ∈ Γ} →
+      u' ++ y ++ v' ∈ palindromes c ∩ {w | ∀ a ∈ w, a = c ∨ a ∈ Γ} := by
+    intro x y u' v' p1 p2 p3 ⟨p4, p5⟩
+    refine ⟨palindrome_exchange p1 p2 p4, fun a ha => ?_⟩
+    have p5 : ∀ a ∈ u' ++ x ++ v', a = c ∨ a ∈ Γ := p5
+    simp only [List.mem_append] at ha p3 p5
+    rcases ha with (h | h) | h
+    · exact p5 a (Or.inl (Or.inl h))
+    · exact p3 a (Or.inl (Or.inr h))
+    · exact p5 a (Or.inr h)
+  exact word_equiv.mpr ⟨by simpa [ty, typ] using ht, fun u' v' =>
+    ⟨key h1.1 h2.1 h2.2, key h2.1 h1.1 h1.2⟩⟩
+
 end Marked
 
 /-! ### Rules of rank at most two -/
