@@ -55,8 +55,8 @@ The private totals above are historical reported totals, not independently
 reconciled by the later bounded connector checks in PROGRESS.md. Those
 checks report per-batch observations rather than a cumulative ledger.
 
-As of 2026-12-27, committed public artifacts contain 592 locators across
-15 pinned source tracks, with 407 explicit TeX edges and 76 records with
+As of 2026-12-28, committed public artifacts contain 632 locators across
+16 pinned source tracks, with 442 explicit TeX edges and 107 records with
 Lean mappings (edition-specific records, not distinct audited theorems).
 
 Candidate locators are automatic extraction results (numbered definitions,
@@ -344,3 +344,13 @@ pilot](benchmarks/bilingual-retrieval-results.json) improves eight
 targeted queries from 0/8 to 8/8 top-five correct label-and-edition
 hits (7/8 at rank one). These are not independent held-out judgments.
 The older #903 benchmark has its own hashed corpus manifest.
+
+### CP325 manuscript-specific audit lookup
+
+The source key `paper-13-cp325` refers only to manuscript `074a65a20be39792331b0e48a62ecedca1c60852`.
+Regenerate its records with `python3 KTI/paper13_cp325.py .` in a checkout
+containing the manuscript and audit commits. Use the coverage scope
+and the [CP325 checkpoint](https://github.com/growupkuriyama-hub/Papers/blob/ea24968e06c83a609c28c2a34543ed1598b3eb4d/13_arity-and-positive-evidence/formalization/checkpoints/325-semantic-lock.md)
+for the distinction between existing Lean verification and source matching.
+The general semantic locking existence theorem is documented there as a
+prose passage, not a numbered locator. Newer editorial tracks are separate.
