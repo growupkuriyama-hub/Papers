@@ -1,6 +1,6 @@
 # Paper 13: crosswalk for the edition at `a5115ff`
 
-Source edition: **`a5115ffb`** (28 December 2026, evening). It has 40 numbered entries. Proposition 3.7
+Source edition: **`a5115ff1`** (28 December 2026, evening). It has 40 numbered entries. Proposition 3.7
 (fixed rank) was absorbed into Corollary 3.11, so the former 3.8 to 3.12 are now 3.7 to 3.11.
 
 [COVERAGE_DEC28.md](COVERAGE_DEC28.md) treats the text at `6478503d`. A comparison of all numbered
