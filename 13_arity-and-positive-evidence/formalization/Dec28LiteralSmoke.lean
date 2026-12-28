@@ -1,4 +1,5 @@
 import P13.PrintedBoundary
+import P13.PrintedThickness
 
 /-! Definitions 2.1(b) and 3.1, Section 3.2 and Corollaries 3.12 and 7.5 in the wording of the
 manuscript at a5115ff. -/
@@ -91,3 +92,7 @@ example {A S : Type} [Semigroup S] (s : P11.FixedTyping.PosWord A →ₙ* S) (K 
 #print axioms P13.Printed.all_letter_assignments
 #print axioms P13.Printed.two_holes_suffice
 #print axioms P13.Printed.semigroup_does_not_decide
+#print axioms P13.Printed.Shorter.trim
+#print axioms P13.Printed.Shorter.thickness
+#print axioms P13.Printed.EmptyParts.trim
+#print axioms P13.Printed.EmptyParts.thickness

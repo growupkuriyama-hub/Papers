@@ -3012,3 +3012,7 @@ import P13
 #print axioms P13.Printed.two_holes_suffice
 #print axioms P13.Printed.semigroup_does_not_decide
 #print axioms P13.General.template_fit
+#print axioms P13.Printed.Shorter.trim
+#print axioms P13.Printed.Shorter.thickness
+#print axioms P13.Printed.EmptyParts.trim
+#print axioms P13.Printed.EmptyParts.thickness

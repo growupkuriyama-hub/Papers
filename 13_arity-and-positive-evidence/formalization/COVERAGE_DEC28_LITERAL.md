@@ -34,8 +34,8 @@ All names are in `P13.Printed`. Tuples are lists of words, and contexts are the 
 | Passage | Lean witness |
 | --- | --- |
 | Table in 1.2 and Prop. 8.2(a), {w#wᴿ} and {w#w} | `palindromes_one_hole`, `palindromes_no_typing`, `copies_no_typing` |
-| Section 2.2, the grammar with empty components | `EmptyParts.yields`, `second_empty`, `language`, `long_sentence` |
-| Section 3.2, "Why equivalent tuples?" | `Shorter.all_words`, `only_yield`, `yield_length` (2ⁿ), `representative` (ω_≡ is the letter a) |
+| Section 2.2, the grammar with empty components | `EmptyParts.yields`, `second_empty`, `language`, `long_sentence`; `trim`, `thickness` (at most 6n+4) |
+| Section 3.2, "Why equivalent tuples?" | `Shorter.all_words`, `only_yield`, `yield_length` (2ⁿ), `representative` (ω_≡ is the letter a); `trim`, `thickness` (at most n+2) |
 | Section 7.5, s_U and s_B | `semigroup_does_not_decide` |
 
 W_n under two typings, L_*, the primitive roots and semantic locking sequences: see COVERAGE_DEC26.md.
@@ -52,8 +52,8 @@ W_n under two typings, L_*, the primitive roots and semantic locking sequences: 
 
 - The step-by-step algorithm for TC(s) after Definition 2.5. `tc_table_test` checks another test.
 - The bound 2^{O(\|G\|)}·poly after Proposition 3.8, for one hole without TC(s).
-- Size and rule thickness O(n) of the two example grammars in Sections 2.2 and 3.2, and that every
-  elimination of empty components is expensive.
+- The size O(n) of the two example grammars in Sections 2.2 and 3.2, and the remark that eliminating
+  empty components in the first one needs a rule used only in an exponentially long sentence.
 - Results quoted from other papers: rank one (TCS #1, Theorem 8.3), LI ∨ Grp, fan-out two for MIX.
 - History, motivation and the comparison with other papers.
 

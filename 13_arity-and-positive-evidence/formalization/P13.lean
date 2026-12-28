@@ -877,3 +877,4 @@ import P13.PrintedEdition
 import P13.PrintedCount
 import P13.PrintedExamples
 import P13.PrintedBoundary
+import P13.PrintedThickness
