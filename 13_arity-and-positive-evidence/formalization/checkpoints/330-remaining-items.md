@@ -18,4 +18,6 @@ The new modules contain no `sorry` or `native_decide`. The axioms used are `prop
 
 ## Verification
 
-VERIFICATION_PENDING
+[Run 52298898498](https://github.com/growupkuriyama-hub/Papers/actions/runs/52298898498) at `bb664e5c`
+passed: `lake build P13` with warnings as errors, all 323 regression files and 2922 axiom queries. Only the
+three axioms above occur.
