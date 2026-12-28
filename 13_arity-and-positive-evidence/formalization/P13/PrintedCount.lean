@@ -132,26 +132,62 @@ theorem comp_pre (u : List A) (C : Tup A) (j : ℕ) : comp (pre u C) (j+1) = com
 
 variable [Semigroup S] {G : Grammar A N} {s : PosWord A →ₙ* S}
 
+theorem same_inner {X : N} {r : Rule A N} (hr : (X, r) ∈ G.rules) {vs ws : Tup A}
+    (hg : gaps vs (G.fan X) = gaps ws (G.fan X)) (ys : ℕ → Tup A) :
+    ∃ L : List (Sym A), join r.rank 0 r.body =
+        Sum.inr (r.rank, 0) :: (L ++ [Sum.inr (r.rank, 0 + r.body.length)]) ∧
+      SameMask L (Function.update ys r.rank vs) (Function.update ys r.rank ws) := by
+  have hb : r.body.length = G.fan X := G.rows _ _ hr
+  have hb0 : r.body ≠ [] := by
+    intro h; have := G.fan_pos X; rw [← hb, h] at this; exact absurd this (Nat.lt_irrefl 0)
+  obtain ⟨L, h1, h2⟩ := join_mid r.rank r.body 0 hb0
+  refine ⟨L, h1, ?_⟩
+  intro p hp
+  rcases h2 p hp with ⟨a, b, c⟩ | h
+  · rw [a, Function.update_self, Function.update_self]
+    have hm : p.2 ∈ gaps vs (G.fan X) ↔ p.2 ∈ gaps ws (G.fan X) := by rw [hg]
+    rw [mem_gaps, mem_gaps] at hm
+    have hin : 1 ≤ p.2 ∧ p.2 < G.fan X := ⟨b, by rw [← hb]; simpa using c⟩
+    rw [Bool.eq_iff_iff, List.isEmpty_iff, List.isEmpty_iff]
+    exact ⟨fun h => (hm.mp ⟨hin, h⟩).2, fun h => (hm.mpr ⟨hin, h⟩).2⟩
+  · have := (G.bound _ _ hr p h).ne
+    rw [Function.update_of_ne this, Function.update_of_ne this]
+
+/-- The set J of a child depends on the words around the head only through J. -/
+theorem down_gaps_words {X : N} {r : Rule A N} (hr : (X, r) ∈ G.rules) {vs ws : Tup A}
+    (hg : gaps vs (G.fan X) = gaps ws (G.fan X)) {ys : ℕ → Tup A}
+    (hk : ∀ i < r.rank, (ys i).length = G.fan (r.child i)) {i : ℕ} (hi : i < r.rank) :
+    gaps (down vs r i ys) (ys i).length = gaps (down ws r i ys) (ys i).length := by
+  obtain ⟨L, h1, hS⟩ := same_inner hr hg ys
+  have hne : i ≠ r.rank := hi.ne
+  have hlen : ∀ us : Tup A, (cut i (Function.update ys r.rank us) L).length = (ys i).length + 1 := by
+    intro us
+    have := down_length hr hi us ys
+    rw [down, h1] at this
+    simp only [cut, hne.symm, if_false] at this
+    rw [pre_length _ (cut_ne_nil _ _ _), cut_last hne, app_length] at this
+    rw [this, hk i hi]
+  have key : ∀ us : Tup A, ∀ j, 1 ≤ j → j < (ys i).length →
+      comp (down us r i ys) j = comp (cut i (Function.update ys r.rank us) L) j := by
+    intro us j h3 h4
+    obtain ⟨j, rfl⟩ : ∃ k, j = k+1 := ⟨j-1, by omega⟩
+    rw [down, h1]
+    simp only [cut, hne.symm, if_false]
+    rw [(comp_pre _ _ _).resolve_right (cut_ne_nil _ _ _), cut_last hne,
+      comp_app _ _ _ (by rw [hlen]; omega)]
+  ext j
+  rw [mem_gaps, mem_gaps]
+  refine and_congr_right fun hj => ?_
+  rw [key vs j hj.1 hj.2, key ws j hj.1 hj.2, ← List.isEmpty_iff, ← List.isEmpty_iff,
+    mask_comp (cut_mask i hS) j]
+
 /-- The rule of P^M depends on the words around the node only through J. -/
 theorem refRule_gaps {X : N} {r : Rule A N} (hr : (X, r) ∈ G.rules) {vs ws : Tup A}
     (hg : gaps vs (G.fan X) = gaps ws (G.fan X)) {ys : ℕ → Tup A}
     (hk : ∀ i < r.rank, (ys i).length = G.fan (r.child i)) :
     refRule s X r vs ys = refRule s X r ws ys := by
   have hb : r.body.length = G.fan X := G.rows _ _ hr
-  have hb0 : r.body ≠ [] := by
-    intro h; have := G.fan_pos X; rw [← hb, h] at this; exact absurd this (Nat.lt_irrefl 0)
-  obtain ⟨L, h1, h2⟩ := join_mid r.rank r.body 0 hb0
-  have hS : SameMask L (Function.update ys r.rank vs) (Function.update ys r.rank ws) := by
-    intro p hp
-    rcases h2 p hp with ⟨a, b, c⟩ | h
-    · rw [a, Function.update_self, Function.update_self]
-      have hm : p.2 ∈ gaps vs (G.fan X) ↔ p.2 ∈ gaps ws (G.fan X) := by rw [hg]
-      rw [mem_gaps, mem_gaps] at hm
-      have hin : 1 ≤ p.2 ∧ p.2 < G.fan X := ⟨b, by rw [← hb]; simpa using c⟩
-      rw [Bool.eq_iff_iff, List.isEmpty_iff, List.isEmpty_iff]
-      exact ⟨fun h => (hm.mp ⟨hin, h⟩).2, fun h => (hm.mpr ⟨hin, h⟩).2⟩
-    · have := (G.bound _ _ hr p h).ne
-      rw [Function.update_of_ne this, Function.update_of_ne this]
+  obtain ⟨L, h1, hS⟩ := same_inner hr hg ys
   have hT : rawTpl r vs ys = rawTpl r ws ys := by
     unfold rawTpl
     rw [h1]
@@ -160,29 +196,7 @@ theorem refRule_gaps {X : N} {r : Rule A N} (hr : (X, r) ∈ G.rules) {vs ws : T
       intro e l; simp [template]
     rw [e, e, template_last, template_last]
     exact template_agree hS
-  have hc : ∀ i < r.rank, gaps (down vs r i ys) (ys i).length = gaps (down ws r i ys) (ys i).length := by
-    intro i hi
-    have hne : i ≠ r.rank := hi.ne
-    have hlen : ∀ us : Tup A, (cut i (Function.update ys r.rank us) L).length = (ys i).length + 1 := by
-      intro us
-      have := down_length hr hi us ys
-      rw [down, h1] at this
-      simp only [cut, hne.symm, if_false] at this
-      rw [pre_length _ (cut_ne_nil _ _ _), cut_last hne, app_length] at this
-      rw [this, hk i hi]
-    have key : ∀ us : Tup A, ∀ j, 1 ≤ j → j < (ys i).length →
-        comp (down us r i ys) j = comp (cut i (Function.update ys r.rank us) L) j := by
-      intro us j h3 h4
-      obtain ⟨j, rfl⟩ : ∃ k, j = k+1 := ⟨j-1, by omega⟩
-      rw [down, h1]
-      simp only [cut, hne.symm, if_false]
-      rw [(comp_pre _ _ _).resolve_right (cut_ne_nil _ _ _), cut_last hne,
-        comp_app _ _ _ (by rw [hlen]; omega)]
-    ext j
-    rw [mem_gaps, mem_gaps]
-    refine and_congr_right fun hj => ?_
-    rw [key vs j hj.1 hj.2, key ws j hj.1 hj.2, ← List.isEmpty_iff, ← List.isEmpty_iff,
-      mask_comp (cut_mask i hS) j]
+  have hc := fun i (hi : i < r.rank) => down_gaps_words hr hg hk hi
   have he : symAt s X vs (r.eval ys) = symAt s X ws (r.eval ys) := by
     refine symAt_congr rfl ?_
     have : (r.eval ys).length = G.fan X := by simp [Rule.eval, hb]

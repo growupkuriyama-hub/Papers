@@ -878,3 +878,9 @@ import P13.PrintedCount
 import P13.PrintedExamples
 import P13.PrintedBoundary
 import P13.PrintedThickness
+import P13.PrintedGrowth
+import P13.PrintedUniform
+import P13.PrintedSemigroup
+import P13.PrintedDecision
+import P13.PrintedClasses
+import P13.PrintedIntro

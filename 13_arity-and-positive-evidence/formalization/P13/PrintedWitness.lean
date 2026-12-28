@@ -242,9 +242,10 @@ theorem wit_subset (hT : Target G s f h) : Wit G s ⊆ lang G := by
   · exact (chi_accepts_rule hT (σ := π.1) (ρ := π.2) hπ).2
   · exact hw.1
 
-/-- The length bound of Proposition 3.5: if the representatives and the contexts have length
-at most ℓ, then every word has length at most τ_rule + (1+max(1,r_G))ℓ. -/
-theorem wit_length (hT : Target G s f h) {t r ℓ : ℕ} (ht : ThickLE G t)
+/-- The length bound, with any bound t on the number of letters in a rule: if the representatives and the contexts have length
+at most ℓ, then every word has length at most t + (1+max(1,r_G))ℓ. -/
+theorem wit_length_letters (hT : Target G s f h) {t r ℓ : ℕ}
+    (ht : ∀ X ρ, (X, ρ) ∈ G.rules → letters ρ.body.flatten ≤ t)
     (hr : ∀ X ρ, (X, ρ) ∈ G.rules → ρ.rank ≤ r)
     (hℓ : ∀ σ ∈ VM G s, total (omega G s σ) ≤ ℓ ∧ total (chi G s σ) ≤ ℓ) :
     ∀ w ∈ Wit G s, w.length ≤ t + (1 + max 1 r) * ℓ := by
@@ -259,8 +260,8 @@ theorem wit_length (hT : Target G s f h) {t r ℓ : ℕ} (ht : ThickLE G t)
     have hTp := rule_tpl_omega hT hπ
     have h4 : total (omegaRule G s ρ) ≤ t + r * ℓ := by
       rw [omegaRule, Rule.eval, total_rows, sum_by_child _ ρ.rank _ hTp.bnd]
-      refine Nat.add_le_add (refined_letters ht hπ) ?_
-      obtain ⟨_, X, r', hr', h5, _⟩ := refined_rules hπ
+      obtain ⟨_, X, r', hr', h5, h6⟩ := refined_rules hπ
+      refine Nat.add_le_add (h6.le.trans (ht _ _ hr')) ?_
       calc _ ≤ ∑ _i ∈ range ρ.rank, ℓ := Finset.sum_le_sum fun i hi => by
             have hi := mem_range.mp hi
             rw [hTp.ord i hi, List.map_map]
@@ -271,6 +272,14 @@ theorem wit_length (hT : Target G s f h) {t r ℓ : ℕ} (ht : ThickLE G t)
     rw [length_fill (chi_accepts_rule hT hπ).1.1]; omega
   · have : w = [] := hw.2
     rw [this]; exact Nat.zero_le _
+
+/-- The length bound of Proposition 3.5: if the representatives and the contexts have length
+at most ℓ, then every word has length at most τ_rule + (1+max(1,r_G))ℓ. -/
+theorem wit_length (hT : Target G s f h) {t r ℓ : ℕ} (ht : ThickLE G t)
+    (hr : ∀ X ρ, (X, ρ) ∈ G.rules → ρ.rank ≤ r)
+    (hℓ : ∀ σ ∈ VM G s, total (omega G s σ) ≤ ℓ ∧ total (chi G s σ) ≤ ℓ) :
+    ∀ w ∈ Wit G s, w.length ≤ t + (1 + max 1 r) * ℓ :=
+  wit_length_letters hT (fun _ _ hρ => (ruleMu_le ht hρ).1.trans (ruleMu_le ht hρ).2) hr hℓ
 
 theorem omega_name (hT : Target G s f h) {K : Set (List A)} (hK : Wit G s ⊆ K) {σ : Symb N S}
     (hσ : σ ∈ VM G s) : ∃ hx, name K f (omega G s σ) = some ⟨omega G s σ, hx⟩ := by
