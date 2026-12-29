@@ -241,6 +241,20 @@ func init() {
 			}
 			return true, nil, w.resolve(s.ctx, a.Choice)
 		}),
+		"upgradeCheck": on(func(s *server, _ int64, _ none) (any, []byte, error) {
+			r, err := s.home.upgradeCheck(s.ctx)
+			return r, nil, err
+		}),
+		"upgradeContents": on(func(s *server, _ int64, a struct {
+			Contents string `json:"contents"`
+		}) (any, []byte, error) {
+			return true, nil, s.home.upgradeContents(s.ctx, a.Contents)
+		}),
+		"upgrade": on(func(s *server, id int64, a struct {
+			Version string `json:"version"`
+		}) (any, []byte, error) {
+			return true, nil, s.home.upgrade(s.ctx, a.Version, func(t string) { s.progress(id, t) })
+		}),
 		"openFolder": on(func(s *server, _ int64, a struct {
 			workArg
 			Kind string `json:"kind"`

@@ -1,4 +1,4 @@
-# KuriTexWork v1.0 操作説明書
+# KuriTexWork v1.2.0 操作説明書
 
 GitHub に接続できて、Chrome の複数タブで作品ごとに開ける、TeXworks 風の執筆環境です。
 導入方法は `INSTALL_JA.md` をご覧ください。
@@ -44,9 +44,30 @@ GitHub に接続できて、Chrome の複数タブで作品ごとに開ける、
 - force push の機能はありません。送信直前に「対象フォルダー以外が変わらないこと」を確認し、違えば中止します。
 - ローカルで誤って消したファイルは、次の「更新」で GitHub から戻ります。GitHub 側のファイルを消す機能はありません。
 
+## 「バージョン更新」（KuriTexWork 本体の更新）
+
+原稿の「更新」とは別のボタンです。**原稿・GitHub 未同期の変更・バックアップ・作品設定・表示位置には触れません。**
+
+押すと次の順に進みます。自動では動きません。
+
+1. 公式の置き場所（https://github.com/growupkuriyama-hub/Papers/tree/main/Software/KuriTexWork ）の正式版を確認し、今の版と比べる
+2. 新しければ変更点を表示し、確認を求める
+3. 取得して検証する（全ファイルの SHA-256、版番号、拡張機能の ID、新しい補助プログラムの試運転）
+4. 今の版を控えてから、拡張機能と補助プログラムの両方を入れ替える
+5. 開いていたタブを自動で開き直し、結果を知らせる（Chrome の再起動は不要）
+
+検証に1つでも通らなければ、今の版のまま何も変えません。入れ替えの途中で失敗したときは自動で元に戻します。
+更新後に不具合があった場合は、`C:\Users\（ユーザー名）\KuriTexWork\restore-previous.bat` を実行し、`chrome://extensions` で KuriTexWork の丸い矢印を押すと、1つ前の版に戻ります。
+
+真正性は「更新元をこの場所だけに固定し、GitHub と暗号化通信すること」で確保しています。電子署名はありません。つまり、**Papers リポジトリに書き込める人は新しい版を配れます**。GitHub の2段階認証を有効にし、書き込み権限を他の人に渡さないでください。
+
 ## 作品の追加方法
 
-`C:\Users\（ユーザー名）\KuriTexWork\config\contents.json` をメモ帳で開き、`contents` の中に1件足して保存します。Chrome の再起動は不要です。
+作品一覧の正本は GitHub の `Software/KuriTexWork/config/contents.json` です。ここが変わると、**「バージョン更新」を押すだけで届きます**（本体の版を上げる必要も、ビルドも不要です）。ChatGPT や Claude に次のように頼んでください。
+
+> growupkuriyama-hub/Papers の Software/KuriTexWork の「コンテンツ」に、（リポジトリとフォルダー）を「（表示名）」で追加してください。変更するのは config/contents.json だけです。
+
+このPCだけで使う作品は、`C:\Users\（ユーザー名）\KuriTexWork\config\contents.json` に同じ形で書けます。このファイルはバージョン更新で書き換わりません。同じ `id` が両方にあるときは GitHub の内容が使われます。
 
 ```json
 {
@@ -87,7 +108,7 @@ GitHub に接続できて、Chrome の複数タブで作品ごとに開ける、
 | `tools` | 自動検出できないときだけ、TeX の bin フォルダーと git.exe の場所を書く。`\` ではなく `/` で区切る |
 
 作品フォルダーと主原稿は、先に GitHub に置いておいてください。
-ChatGPT や Claude には、この表と現在の contents.json を渡して「○○を追加して」と頼めば十分です。書き間違えた項目は画面に日本語で表示され、ほかの作品には影響しません。
+書き間違えた項目は画面に日本語で表示され、ほかの作品には影響しません。
 
 ## データの場所（C:\Users\（ユーザー名）\KuriTexWork）
 
@@ -97,7 +118,8 @@ ChatGPT や Claude には、この表と現在の contents.json を渡して「�
 | `data\backups\kanazawa\` | 保存前の原稿の控え（5分間隔、直近100世代＋それ以前は1日1つ） |
 | `data\drafts\` | 編集中の未保存内容（約1秒ごと）。強制終了後も次回自動で復元 |
 | `data\conflicts\kanazawa\` | 競合時の双方の内容 |
-| `config\contents.json` | 作品の設定 |
+| `config\contents.json` | このPCだけの追加作品と、TeX・Git の場所の指定 |
+| `extension\contents.json` | GitHub から届いた作品一覧（直接編集しない） |
 
 「ファイル」メニューからも開けます。いずれも GitHub には送られません。
 
@@ -122,7 +144,7 @@ SyncTeX は、組版時の `-synctex=1` で作られる座標データを読ん�
 - 補助プログラムは、この拡張機能からの、決まった命令だけを受け付けます
 - ファイル操作は作品フォルダー内に限定し、リンク等で外へ出る操作を拒否します
 - TeX の外部コマンド実行（shell-escape）は常に無効です
-- 外部サーバー・テレメトリー・CDN は使いません。通信は「初回取得」と「更新」の GitHub だけです
+- 外部サーバー・テレメトリー・CDN は使いません。通信は「初回取得」「更新」「バージョン更新」の GitHub だけです
 
 ## 既知の制約
 
@@ -135,6 +157,38 @@ SyncTeX は、組版時の `-synctex=1` で作られる座標データを読ん�
 7. デベロッパー モードの拡張機能のため、Chrome が起動時に注意を表示することがあります
 8. Git Credential Manager の GitHub 許可は、リポジトリ全般への権限を求めます。範囲を絞りたい場合は、対象リポジトリだけの Fine-grained トークンを GitHub で作り、サインイン画面の「Token」で入力してください
 
-## ソースからのビルド（通常は不要）
+## GitHub が正本です
 
-Node.js 22 以降と Go 1.27 以降を入れ、`src\build.bat` を実行します。
+| 内容 | 場所（`Software/KuriTexWork`） |
+|---|---|
+| ソースコード | `src/` |
+| 作品一覧と各作品の設定 | `config/contents.json` |
+| 開発仕様書 | `SPEC_JA.md` |
+| バージョン履歴 | `CHANGELOG_JA.md` |
+| 配布するプログラム | `extension/`・`native-host/`・`release.json` |
+
+原稿そのものは各作品のリポジトリが保管場所で、「更新」ボタンで同期します。
+
+## 正式版の登録方法（改良を頼むとき）
+
+このフォルダー（`Software/KuriTexWork`）が、ソース兼・配布元です。`release.json` が「正式版の登録証」で、これを作り直して push したときだけ「バージョン更新」に現れます。ソースを直しただけでは配布されません。
+
+**ChatGPT や Claude への頼み方（例）**
+
+> https://github.com/growupkuriyama-hub/Papers の Software/KuriTexWork を改良してください。内容は「○○」。SPEC_JA.md を読み、README_JA.md の「正式版の登録方法」に従って次の版を正式版として登録してください。変更は Software/KuriTexWork 配下だけにしてください。
+
+**作業手順（AI・開発者向け）**
+
+1. `src/web/src`・`src/web/static`（画面）、`src/host`（補助プログラム）を直す。仕様が変わるときは `SPEC_JA.md` も直す。**作品の追加・変更だけなら `config/contents.json` を直して push するだけでよく、以下は不要**。`extension/` は生成物なので直接編集しない
+2. 版番号を3か所そろえて上げる: `src/host/main.go` の `version`、`src/web/static/manifest.json` の `version`、`CHANGELOG_JA.md` の先頭に `## 1.2.1（日付）` の項。箇条書き（`- `）が更新画面に表示される
+3. `src/build.sh`（Windows は `src\build.bat`）を実行する。`extension/`、`native-host/bin/kuritexwork-host.exe`、`LICENSES/npm`、`release.json` が作り直される。Node.js 22 以降と Go 1.27 以降が必要
+4. 試験する: `cd src/host && go test ./...`。ブラウザ試験は `tests/e2e/run.mjs`・`upgrade.mjs`、exe の試験は `tests/windows/wine_test.py`
+5. 作り直したファイルを**すべて一緒に** `main` へ push する。1つでも欠けたり変わったりすると、利用者側の検証で更新が止まる
+
+**変えてはいけないもの**
+
+- `src/web/static/manifest.json` の `key`（拡張機能の ID が変わり、ブックマークが使えなくなる。変えた版は更新時に拒否される）
+- `.gitattributes`（改行が変換されると検証に通らなくなる）
+- `src/host/upgrade.go` の更新元の場所、データの保存場所（`works`・`config`・`data`）と `contents.json` の既存項目
+- `config/contents.json` の既存作品の `id`（変えると、そのPCの原稿・閲覧位置と結び付かなくなる）
+- 版番号は必ず前より大きくする。不具合のある版を出した場合も、番号を戻さず、直した次の版を出す

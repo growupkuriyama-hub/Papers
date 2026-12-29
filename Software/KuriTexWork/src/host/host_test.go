@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"sort"
 	"strconv"
 	"strings"
 	"testing"
@@ -729,4 +730,200 @@ func TestRealGitHubReadOnly(t *testing.T) {
 		t.Fatalf("%+v", r)
 	}
 	t.Log(sh(t, w.repoDir(), "git", "count-objects", "-vH"))
+}
+
+// ---- バージョン更新 ----
+
+func upgradeFixture(t *testing.T, ver string, alter func(dir string, rel *release)) (*Home, func() string) {
+	f := newFixture(t)
+	gh := filepath.Join(filepath.Dir(filepath.Dir(f.remote)), "growupkuriyama-hub", "Papers.git")
+	wc := filepath.Join(t.TempDir(), "p")
+	must(t, os.MkdirAll(filepath.Dir(gh), 0o755))
+	sh(t, "/", "git", "init", "-q", "--bare", gh)
+	sh(t, gh, "git", "config", "uploadpack.allowFilter", "true")
+	sh(t, gh, "git", "config", "uploadpack.allowAnySHA1InWant", "true")
+	sh(t, "/", "git", "clone", "-q", gh, wc)
+	d := filepath.Join(wc, filepath.FromSlash(upgradeDir))
+	man := func(v, k string) string { return fmt.Sprintf(`{"version":%q,"key":%q}`, v, k) }
+	for _, n := range []string{"editor.html", "app.js", "background.js"} {
+		put(t, f.home.path("extension", n), "old "+n)
+		put(t, filepath.Join(d, "extension", n), "new "+n)
+	}
+	put(t, f.home.path("extension", "manifest.json"), man(version, "K"))
+	put(t, f.home.path("extension", "gone.txt"), "old")
+	put(t, f.home.path("app", hostExe), "old exe")
+	put(t, f.home.path("works", "kanazawa", "main.tex"), "未同期の原稿")
+	put(t, f.home.path("data", "backups", "kanazawa", "x.tex"), "控え")
+	put(t, f.home.path("data", "state", "kanazawa.json"), "{}")
+	put(t, filepath.Join(d, "extension", "manifest.json"), man(ver, "K"))
+	put(t, filepath.Join(d, filepath.FromSlash(hostInRepo)), "#!/bin/sh\necho KuriTexWork host "+ver+"\n")
+	put(t, filepath.Join(d, "config", "contents.json"), `{"contents":[{"id":"kanazawa","title":"金澤文法","repository":"o/r","directory":"d"},{"id":"new","title":"新作","repository":"o/r","directory":"e"}]}`)
+	r := &release{Version: ver, Notes: []string{"変更"}, Files: map[string]string{}}
+	filepath.Walk(d, func(p string, i os.FileInfo, _ error) error {
+		if n, _ := filepath.Rel(d, p); !i.IsDir() && !strings.HasPrefix(n, "config") {
+			b, _ := os.ReadFile(p)
+			r.Files[filepath.ToSlash(n)] = hashOf(b)
+		}
+		return nil
+	})
+	if alter != nil {
+		alter(d, r)
+	}
+	if r.Version != "" {
+		b, _ := json.Marshal(r)
+		put(t, filepath.Join(d, "release.json"), string(b))
+	}
+	sh(t, wc, "git", "add", "-A")
+	sh(t, wc, "git", "commit", "-qm", "r")
+	sh(t, wc, "git", "push", "-q", "origin", "HEAD:main")
+	snap := func() string {
+		var s strings.Builder
+		for _, x := range []string{"extension", "app", "works", "config"} {
+			for n, b := range readTree(f.home.path(x)) {
+				_ = b
+				s.WriteString(n + hashOf(b)[:8] + "\n")
+			}
+		}
+		l := strings.Split(s.String(), "\n")
+		sort.Strings(l)
+		return strings.Join(l, "\n")
+	}
+	return f.home, snap
+}
+
+func TestUpgrade(t *testing.T) {
+	h, _ := upgradeFixture(t, "9.0.0", nil)
+	i, err := h.upgradeCheck(bg)
+	must(t, err)
+	if !i.Newer || i.Latest != "9.0.0" || i.Notes[0] != "変更" {
+		t.Fatalf("%+v", i)
+	}
+	must(t, h.upgrade(bg, "9.0.0", quiet))
+	e := readTree(h.path("extension"))
+	x, _ := os.ReadFile(h.path("app", hostExe))
+	tex, _ := os.ReadFile(h.path("works", "kanazawa", "main.tex"))
+	bk, _ := os.ReadFile(h.path("data", "backups", "kanazawa", "x.tex"))
+	if string(e["app.js"]) != "new app.js" || e["gone.txt"] != nil || !strings.Contains(string(x), "9.0.0") || string(tex) != "未同期の原稿" || string(bk) != "控え" {
+		t.Fatal("更新結果が正しくない")
+	}
+	if p := readTree(h.path("data", "previous-version")); string(p["extension/app.js"]) != "old app.js" || string(p[hostExe]) != "old exe" {
+		t.Fatal("旧版の控えがない")
+	}
+}
+
+func TestUpgradeRefusals(t *testing.T) {
+	for name, c := range map[string]func(string, *release){
+		"改変": func(d string, _ *release) {
+			os.WriteFile(filepath.Join(d, "extension", "app.js"), []byte("evil"), 0o644)
+		},
+		"欠落": func(d string, _ *release) { os.Remove(filepath.Join(d, "extension", "app.js")) },
+		"ID変更": func(d string, r *release) {
+			b := []byte(`{"version":"9.0.0","key":"X"}`)
+			os.WriteFile(filepath.Join(d, "extension", "manifest.json"), b, 0o644)
+			r.Files["extension/manifest.json"] = hashOf(b)
+		},
+		"領域外": func(_ string, r *release) { r.Files["extension/../../config/contents.json"] = "x" },
+		"起動しない exe": func(d string, r *release) {
+			b := []byte("#!/bin/sh\nexit 1\n")
+			os.WriteFile(filepath.Join(d, filepath.FromSlash(hostInRepo)), b, 0o755)
+			r.Files[hostInRepo] = hashOf(b)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			h, snap := upgradeFixture(t, "9.0.0", c)
+			before := snap()
+			if err := h.upgrade(bg, "9.0.0", quiet); err == nil {
+				t.Fatal("拒否されるはず")
+			}
+			if snap() != before {
+				t.Fatal("今の版が変わった")
+			}
+		})
+	}
+	// 途中まで書けて失敗した場合は元に戻る
+	h, _ := upgradeFixture(t, "9.0.0", nil)
+	must(t, os.Remove(h.path("extension", "editor.html")))
+	must(t, os.MkdirAll(h.path("extension", "editor.html"), 0o755)) // 同名フォルダーで書き込みを失敗させる
+	if err := h.upgrade(bg, "9.0.0", quiet); err == nil {
+		t.Fatal("失敗するはず")
+	}
+	if b, _ := os.ReadFile(h.path("app", hostExe)); string(b) != "old exe" {
+		t.Fatal("補助プログラムが戻っていない")
+	}
+	if b, _ := os.ReadFile(h.path("extension", "app.js")); string(b) != "old app.js" {
+		t.Fatal("拡張機能が戻っていない")
+	}
+	// ソースだけ進み、正式版が未登録なら更新しない
+	h, _ = upgradeFixture(t, "9.0.0", func(_ string, r *release) { r.Version = "" })
+	if _, err := h.upgradeCheck(bg); code(err) != "norelease" {
+		t.Fatal(err)
+	}
+	for _, c := range [][2]string{{"1.10.0", "1.9.9"}, {"2.0.0", "1.1.0"}, {"1.1.1", "1.1"}} {
+		if !newerVersion(c[0], c[1]) || newerVersion(c[1], c[0]) || newerVersion(c[0], c[0]) {
+			t.Fatal(c)
+		}
+	}
+}
+
+func TestOfficialContents(t *testing.T) {
+	h := &Home{t.TempDir()}
+	e := func(id, title string) string {
+		return `{"id":"` + id + `","title":"` + title + `","repository":"o/r","directory":"d"}`
+	}
+	titles := func() string {
+		c, err := h.loadConfig()
+		must(t, err)
+		var s []string
+		for _, x := range c.Contents {
+			s = append(s, x.Title)
+		}
+		return strings.Join(s, ",") + fmt.Sprint(len(c.Problems)) + c.Tools.Git
+	}
+	put(t, h.path("extension", "contents.json"), `{"contents":[`+e("a", "公式A")+`,`+e("b", "公式B")+`]}`)
+	if s := titles(); s != "公式A,公式B0" {
+		t.Fatal(s)
+	}
+	put(t, h.path("config", "contents.json"), `{"contents":[`+e("x", "手元X")+`,`+e("a", "旧A")+`],"tools":{"git":"G"}}`)
+	if s := titles(); s != "公式A,公式B,手元X0G" {
+		t.Fatal(s)
+	}
+	put(t, h.path("config", "contents.json"), `{壊れた`)
+	if s := titles(); s != "公式A,公式B1" { // 手元の設定が壊れていても公式の作品は開ける
+		t.Fatal(s)
+	}
+	b, err := readConfig("../../config/contents.json") // 配布する一覧そのものの検査
+	must(t, err)
+	if len(b.Problems) > 0 || len(b.Contents) < 8 {
+		t.Fatalf("%v", b.Problems)
+	}
+}
+
+func TestUpgradeContentsOnly(t *testing.T) {
+	h, _ := upgradeFixture(t, version, nil) // 本体の版は同じ
+	put(t, h.path("extension", "contents.json"), `{"contents":[{"id":"kanazawa","title":"旧名","repository":"o/r","directory":"d"},{"id":"gone","title":"外す作品","repository":"o/r","directory":"g"}]}`)
+	mine, _ := os.ReadFile(h.path("config", "contents.json"))
+	i, err := h.upgradeCheck(bg)
+	must(t, err)
+	if i.Newer || i.Contents == "" || strings.Join(i.Works, "|") != "設定の変更: 金澤文法|追加: 新作|一覧から外す: 外す作品（原稿はこのPCに残ります）" {
+		t.Fatalf("%+v", i)
+	}
+	if h.upgradeContents(bg, "x") == nil {
+		t.Fatal("確認していない内容を取り込んだ")
+	}
+	must(t, h.upgradeContents(bg, i.Contents))
+	i, err = h.upgradeCheck(bg)
+	must(t, err)
+	tex, _ := os.ReadFile(h.path("works", "kanazawa", "main.tex"))
+	now, _ := os.ReadFile(h.path("config", "contents.json"))
+	app, _ := os.ReadFile(h.path("extension", "app.js"))
+	if i.Contents != "" || string(tex) != "未同期の原稿" || string(now) != string(mine) || string(app) != "old app.js" {
+		t.Fatal("一覧以外が変わったか、反映されていない")
+	}
+	// 誤りのある一覧は取り込まない
+	h, _ = upgradeFixture(t, version, func(d string, _ *release) {
+		os.WriteFile(filepath.Join(d, "config", "contents.json"), []byte(`{"contents":[{"id":"x","title":"x","repository":"o/r","directory":"../x"}]}`), 0o644)
+	})
+	if _, err := h.upgradeCheck(bg); code(err) != "upgrade" {
+		t.Fatal(err)
+	}
 }

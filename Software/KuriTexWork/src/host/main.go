@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	version       = "1.0.0"
+	version       = "1.2.0"
 	hostName      = "com.kuritexwork.host"
 	extensionID   = "apififlnmpgilpopjoefpaagagbgbplb"
 	allowedOrigin = "chrome-extension://" + extensionID + "/"
@@ -29,6 +29,7 @@ func main() {
 				fmt.Fprintln(os.Stderr, err)
 				os.Exit(1)
 			}
+			h.cleanOldHost()
 			serve(h, os.Stdin, os.Stdout)
 			return
 		}
@@ -37,6 +38,8 @@ func main() {
 			exitWith(install())
 		case "--uninstall":
 			exitWith(uninstall())
+		case "--restore":
+			exitWith(restorePrevious())
 		case "--check":
 			h, err := homeFromExe()
 			if err != nil {

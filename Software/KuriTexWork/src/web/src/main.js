@@ -321,6 +321,51 @@ async function update() {
     updating = false; $("tb-update").disabled = !writable;
   }
 }
+// ---------- KuriTexWork 自体のバージョン更新（押したときだけ） ----------
+const upgradeChannel = new BroadcastChannel("ktw-upgrade");
+upgradeChannel.onmessage = async ({ data }) => { // ほかのタブ: 編集内容を退避してから知らせる
+  if (data !== "prepare") return;
+  if (compiling || updating) return upgradeChannel.postMessage("busy");
+  rememberNow(); await flushDraft();
+  if (writable && dirty && !draftOK) upgradeChannel.postMessage("busy");
+};
+async function upgrade() {
+  if (compiling || updating) return say("組版または更新が終わってから押してください");
+  $("tb-upgrade").disabled = true;
+  try {
+    say("新しい版があるか確認しています", true);
+    const v = await host.call("upgradeCheck");
+    say("");
+    const list = a => a.map(n => "・" + n).join("\n") + "\n\n";
+    if (!v.newer && v.contents) { // 作品一覧だけの更新。タブを開き直さず、原稿にも触れない
+      if (!await ask({ title: "作品一覧の更新があります", body: list(v.works) + `KuriTexWork 本体は最新です（${v.current}）。`, buttons: [["やめる", null], ["更新する", true]] })) return;
+      await host.call("upgradeContents", { contents: v.contents });
+      await loadContents();
+      return void say("作品一覧を更新しました。「コンテンツ」から開けます", true);
+    }
+    if (!v.newer) return void await ask({ title: "バージョン更新", body: `最新の版です（${v.current}）。`, buttons: [["閉じる", null]] });
+    if (!await ask({ title: `新しい版 ${v.latest} があります（今の版: ${v.current}）`, body: (v.notes.length ? list(v.notes) : "") + (v.works.length ? "作品一覧\n" + list(v.works) : "") + "拡張機能と補助プログラムを更新し、開いている KuriTexWork のタブを自動で開き直します（Chrome の再起動は不要です）。\n原稿・作品の設定・未保存の編集はそのまま残ります。", buttons: [["やめる", null], ["更新する", true]] })) return;
+    if (writable && !await save()) return;
+    let busy = false;
+    const listen = ({ data }) => { if (data === "busy") busy = true; };
+    upgradeChannel.addEventListener("message", listen);
+    upgradeChannel.postMessage("prepare");
+    await new Promise(r => setTimeout(r, 1500));
+    upgradeChannel.removeEventListener("message", listen);
+    if (busy) return void await ask({ title: "バージョン更新", body: "ほかのタブが組版中か、保存できない状態です。終わってからもう一度押してください。", buttons: [["閉じる", null]] });
+    await host.call("upgrade", { version: v.latest }, t => say(t, true));
+    rememberNow(); await flushDraft();
+    // 拡張機能を読み直すとタブは閉じるため、同じ並びで開き直す（background.js）
+    const tabs = [];
+    for (const c of await chrome.runtime.getContexts({ contextTypes: ["TAB"] })) {
+      const t = await chrome.tabs.get(c.tabId).catch(() => null);
+      if (t) tabs.push({ url: c.documentUrl, windowId: t.windowId, index: t.index, active: t.active, pinned: t.pinned });
+    }
+    await chrome.storage.local.set({ reopen: { at: Date.now(), tabs }, upgraded: { from: v.current, to: v.latest } });
+    chrome.runtime.reload();
+  } catch (e) { say(""); await errorDialog(e); } finally { $("tb-upgrade").disabled = false; }
+}
+
 const names = l => l.length > 3 ? `${l.slice(0, 2).join("、")} ほか${l.length - 2}件` : l.join("、");
 async function takeFile(at) {
   const r = await host.call("read", { work: info.id });
@@ -486,9 +531,17 @@ async function openWork() {
     await loadPdf();
     await adoptPdf();
     editor.focus();
+    await afterUpgrade();
   } catch (e) {
     placeholder(e.message, el("div", { className: "detail" }, e.detail || ""), el("button", { onclick: () => { placeholder(); openWork(); } }, "再試行"));
   }
+}
+async function afterUpgrade() { // 更新後、最初の1タブだけで結果を知らせる
+  const { upgraded: u } = await chrome.storage.local.get("upgraded");
+  if (!u || document.hidden) return;
+  await chrome.storage.local.remove("upgraded");
+  if (u.to === VERSION) notice(`KuriTexWork を ${u.from} から ${u.to} に更新しました。不具合があれば KuriTexWork フォルダーの restore-previous.bat で前の版に戻せます。`, ["閉じる"]);
+  else notice(`${u.to} への更新が反映されていません。chrome://extensions で KuriTexWork の丸い矢印（再読み込み）を押してください。`, ["閉じる"]);
 }
 async function loadContents() {
   const r = await host.call("contents");
@@ -610,6 +663,7 @@ $("tb-undo").onclick = () => editor.undo();
 $("tb-redo").onclick = () => editor.redo();
 $("tb-find").onclick = () => ready && editor.find();
 $("tb-update").onclick = update;
+$("tb-upgrade").onclick = upgrade;
 $("pdf-in").onclick = () => pdf.zoom(1.1);
 $("pdf-out").onclick = () => pdf.zoom(1 / 1.1);
 $("pdf-fit").onclick = () => pdf.setScale("page-width");

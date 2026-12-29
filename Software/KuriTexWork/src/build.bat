@@ -8,5 +8,7 @@ set CGO_ENABLED=0
 set GOOS=windows
 set GOARCH=amd64
 go build -trimpath -ldflags "-s -w" -o ..\..\native-host\bin\kuritexwork-host.exe . || exit /b 1
+cd /d "%~dp0web" || exit /b 1
+node release.mjs ..\.. || exit /b 1
 echo Done. Run installer\install.bat next.
 pause

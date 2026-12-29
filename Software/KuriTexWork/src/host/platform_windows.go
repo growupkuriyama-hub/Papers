@@ -109,19 +109,6 @@ func copyFile(src, dst string) error {
 	return errors.Join(err, out.Close())
 }
 
-func copyTree(src, dst string) error {
-	return filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-		rel, _ := filepath.Rel(src, p)
-		if d.IsDir() {
-			return os.MkdirAll(filepath.Join(dst, rel), 0o755)
-		}
-		return copyFile(p, filepath.Join(dst, rel))
-	})
-}
-
 func installHome() (*Home, error) {
 	u, err := os.UserHomeDir()
 	if err != nil {
@@ -148,30 +135,29 @@ func install() error {
 
 	// 補助プログラム（使用中でも置き換えられるよう、旧版は改名して退避する）
 	host := h.path("app", "kuritexwork-host.exe")
-	os.Remove(host + ".old")
+	h.cleanOldHost()
 	if _, err := os.Stat(host); err == nil {
-		os.Remove(host + ".old")
-		if err := os.Rename(host, host+".old"); err != nil {
+		if err := os.Rename(host, host+".old-"+randHex()); err != nil {
 			return fmt.Errorf("旧版を置き換えられません。Chrome を終了してからやり直してください: %w", err)
 		}
 	}
 	if err := copyFile(exe, host); err != nil {
 		return err
 	}
-	os.Remove(host + ".old")
+	h.cleanOldHost()
 
 	// 拡張機能（場所を変えないので、更新しても同じ ID のまま使える）
-	if err := os.RemoveAll(h.path("extension")); err != nil {
-		return fmt.Errorf("拡張機能フォルダーを更新できません。Chrome を終了してからやり直してください: %w", err)
-	}
-	if err := copyTree(filepath.Join(pkg, "extension"), h.path("extension")); err != nil {
+	if err := os.MkdirAll(h.path("extension"), 0o755); err != nil {
 		return err
+	}
+	if err := h.writeExtension(readTree(filepath.Join(pkg, "extension"))); err != nil {
+		return fmt.Errorf("拡張機能を書き込めません。Chrome を終了してからやり直してください: %w", err)
 	}
 
 	// 作品の設定は、既にあれば決して上書きしない
 	conf := h.path("config", "contents.json")
 	if _, err := os.Stat(conf); errors.Is(err, fs.ErrNotExist) {
-		if err := copyFile(filepath.Join(pkg, "config", "contents.json"), conf); err != nil {
+		if err := writeFile(conf, []byte("{\r\n  \"contents\": [],\r\n  \"tools\": { \"texBin\": \"\", \"git\": \"\" }\r\n}\r\n")); err != nil {
 			return err
 		}
 	} else {
@@ -200,7 +186,7 @@ func install() error {
 	if err := os.WriteFile(h.path("uninstall.bat"), []byte(bat), 0o644); err != nil {
 		return err
 	}
-	for _, d := range []string{"README_JA.md", "INSTALL_JA.md"} {
+	for _, d := range []string{"README_JA.md", "INSTALL_JA.md", "CHANGELOG_JA.md"} {
 		copyFile(filepath.Join(pkg, d), h.path("docs", d))
 	}
 

@@ -97,12 +97,16 @@ func (c *Content) check() string {
 	return ""
 }
 
-func (h *Home) loadConfig() (*Config, error) {
-	file := h.path("config", "contents.json")
+// readConfig は設定ファイル1つを読む。誤りのある項目だけを除き、理由を Problems に残す。
+func readConfig(file string) (*Config, error) {
 	b, err := os.ReadFile(file)
 	if err != nil {
 		return nil, &AppError{Code: "config", Msg: "コンテンツ設定ファイルを読めません: " + file, Detail: err.Error()}
 	}
+	return parseConfig(b, file)
+}
+
+func parseConfig(b []byte, file string) (*Config, error) {
 	b = bytes.TrimPrefix(b, []byte("\xef\xbb\xbf"))
 	var c Config
 	if err := json.Unmarshal(b, &c); err != nil {
@@ -117,7 +121,7 @@ func (h *Home) loadConfig() (*Config, error) {
 		return nil, &AppError{Code: "config", Msg: fmt.Sprintf("コンテンツ設定ファイルの書式が正しくありません（%d行目付近）。", line), Detail: file + "\n" + err.Error()}
 	}
 	seen := map[string]bool{}
-	good := c.Contents[:0]
+	good := []Content{}
 	for i, x := range c.Contents {
 		p := x.check()
 		if p == "" && seen[x.ID] {
@@ -132,6 +136,40 @@ func (h *Home) loadConfig() (*Config, error) {
 	}
 	c.Contents = good
 	return &c, nil
+}
+
+// loadConfig は作品一覧を作る。
+//   - extension/contents.json … GitHub で管理する公式の一覧。「バージョン更新」で届く
+//   - config/contents.json    … このPCだけの追加分と tools。更新では決して書き換えない
+//
+// 同じ id は公式の内容を使い、このPCだけの作品は後ろに並べる。
+func (h *Home) loadConfig() (*Config, error) {
+	official, oerr := readConfig(h.path("extension", "contents.json"))
+	local, lerr := readConfig(h.path("config", "contents.json"))
+	if oerr != nil {
+		if _, err := os.Stat(h.path("extension", "contents.json")); err == nil && local != nil {
+			local.Problems = append(local.Problems, oerr.Error())
+		}
+		return local, lerr
+	}
+	if lerr != nil {
+		if _, err := os.Stat(h.path("config", "contents.json")); err == nil {
+			official.Problems = append(official.Problems, "このPCの設定ファイル: "+lerr.Error())
+		}
+		return official, nil
+	}
+	have := map[string]bool{}
+	for _, x := range official.Contents {
+		have[x.ID] = true
+	}
+	for _, x := range local.Contents {
+		if !have[x.ID] {
+			official.Contents = append(official.Contents, x)
+		}
+	}
+	official.Tools = local.Tools
+	official.Problems = append(official.Problems, local.Problems...)
+	return official, nil
 }
 
 // Work は登録済みの1作品。

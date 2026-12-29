@@ -246,15 +246,8 @@ func (w *Work) fetchInitial(ctx context.Context, progress func(string)) error {
 	if err != nil {
 		return err
 	}
-	for _, a := range [][]string{
-		{"init", "--quiet", "--bare"},
-		{"config", "remote.origin.url", w.remoteURL()},
-		{"config", "core.longPaths", "true"},
-		{"config", "core.autocrlf", "false"},
-	} {
-		if _, err := g.out(ctx, a...); err != nil {
-			return explainGit(err, "作業用リポジトリの準備")
-		}
+	if err := w.initRepo(ctx, g); err != nil {
+		return err
 	}
 	progress("GitHub に接続しています（初回はサインイン画面が開きます）")
 	if err := w.fetch(ctx, g); err != nil {
@@ -303,6 +296,20 @@ func (w *Work) fetchInitial(ctx context.Context, progress func(string)) error {
 	}
 	os.Remove(w.Dir())
 	return retry(func() error { return os.Rename(stage, w.Dir()) })
+}
+
+func (w *Work) initRepo(ctx context.Context, g *git) error {
+	for _, a := range [][]string{
+		{"init", "--quiet", "--bare"},
+		{"config", "remote.origin.url", w.remoteURL()},
+		{"config", "core.longPaths", "true"},
+		{"config", "core.autocrlf", "false"},
+	} {
+		if _, err := g.out(ctx, a...); err != nil {
+			return explainGit(err, "作業用リポジトリの準備")
+		}
+	}
+	return nil
 }
 
 func uniqueSHAs(ms ...map[string]entry) []string {

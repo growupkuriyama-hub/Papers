@@ -34,7 +34,7 @@ m = json.load(open(home + "/app/com.kuritexwork.host.json")); man = json.load(op
 import hashlib
 eid = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(base64.b64decode(man["key"])).hexdigest()[:32])
 ok("接続元を固定IDの拡張機能だけに限定", m["allowed_origins"] == [f"chrome-extension://{eid}/"], m)
-conf = home + "/config/contents.json"; s = open(conf).read().replace("金澤文法", "金澤文法（変更）"); open(conf, "w").write(s)
+conf = home + "/config/contents.json"; s = json.dumps({"contents": [dict(id="mine", title="手元の作品", repository="o/r", directory="d")]}); open(conf, "w").write(s)
 wine("cmd", "/c", r"C:\配布 フォルダー\KuriTexWork-v1.0\installer\install.bat", input=b"\r\n")
 ok("再インストールで作品設定を上書きしない", open(conf).read() == s)
 
@@ -55,7 +55,7 @@ class Host:
         return s.done.pop(i)
     def call(s, cmd, **a): return s.get(s.post(cmd, work="kanazawa", **a))
 h = Host()
-ok("通信とコンテンツ一覧", [c["title"] for c in h.call("contents")["result"]["contents"]] == ["金澤文法（変更）"])
+ok("通信とコンテンツ一覧", [c["title"] for c in h.call("contents")["result"]["contents"]] == [c["title"] for c in json.load(open(pkg_src + "/config/contents.json"))["contents"]] + ["手元の作品"])
 d = h.call("read")["result"]; ok("原稿の読み込み", d["text"] == open(tex_src, newline="").read())
 t = d["text"].replace("\n", "\r\n") + "% 日本語の追記\r\n"
 r = h.call("save", text=t, base=d["hash"]); ok("保存（CRLF・日本語をそのまま保持）", "result" in r and open(home + "/works/kanazawa/main.tex", newline="").read() == t, r)
@@ -76,6 +76,11 @@ h2 = Host(); r2 = h2.call("compile", engine="pdflatex"); ok("別プロセスと�
 t0 = time.time(); h.post("stop"); r = h.get(i); ok("組版の中断", r["result"]["stopped"] and time.time() - t0 < 10, r)
 ok("中断後も正常なPDFを保持", h.call("pdf", have="")["bin"][:4] == b"%PDF")
 os.rename(home + "/works/kanazawa", home + "/works/kanazawa-x"); r = h.call("fetchInitial"); os.rename(home + "/works/kanazawa-x", home + "/works/kanazawa"); ok("Git が無い場合の日本語案内", r.get("error", {}).get("code") == "nogit", r)
+r = wine("cmd", "/c", r"C:\配布 フォルダー\KuriTexWork-v1.0\installer\install.bat", input=b"\r\n"); ok("実行中の補助プログラムがあっても上書きインストールできる", r.returncode == 0 and "result" in h.call("hello") and open(home + "/works/kanazawa/main.tex", newline="").read() == "SLOW " + t, r.stdout.decode("utf8", "replace"))
+pv = home + "/data/previous-version"; shutil.copytree(home + "/extension", pv + "/extension"); shutil.copy(home + "/app/kuritexwork-host.exe", pv)
+open(pv + "/extension/app.js", "a").write("//old"); os.remove(home + "/extension/icon16.png"); open(home + "/extension/extra.txt", "w").close()
+r = wine(r"C:\users\%s\KuriTexWork\data\previous-version\kuritexwork-host.exe" % users[0], "--restore"); E = home + "/extension/"
+ok("実行中でも旧版へ復元できる", r.returncode == 0 and open(E + "app.js").read().endswith("//old") and os.path.exists(E + "icon16.png") and not os.path.exists(E + "extra.txt") and "result" in h.call("hello"), r.stdout.decode("utf8", "replace"))
 for x in (h, h2): x.p.stdin.close(); x.p.wait(20)
 ok("タブを閉じると補助プログラムが終了", h.p.returncode == 0)
 r = wine("cmd", "/c", r"C:\users\%s\KuriTexWork\uninstall.bat" % users[0], input=b"y\r\n\r\n"); q = wine("reg", "query", r"HKCU\Software\Google\Chrome\NativeMessagingHosts\com.kuritexwork.host")
