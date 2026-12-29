@@ -1,0 +1,72 @@
+name: 葛藤～禁断の果実～ PDF
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Literature/02_kattou-kindan-no-kajitsu/**'
+      - '!Literature/02_kattou-kindan-no-kajitsu/原稿.pdf'
+      - '.github/workflows/kattou.yml'
+concurrency:
+  group: kattou-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Literature/02_kattou-kindan-no-kajitsu
+    env:
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Literature/02_kattou-kindan-no-kajitsu
+      - name: Install Japanese TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-luatex texlive-latex-extra texlive-fonts-recommended latexmk poppler-utils
+      - name: Typeset and verify PDF
+        run: |
+          latexmk -interaction=nonstopmode -halt-on-error -file-line-error 原稿.tex
+          pdfinfo 原稿.pdf
+          pdfimages -list 原稿.pdf | tee images.txt
+          expected=$(grep -cF '\includegraphics' 原稿.tex)
+          actual=$(awk '$3=="image"{n++} END{print n+0}' images.txt)
+          test "$actual" -ge "$expected"
+          if grep -F 'Missing character:' 原稿.log; then echo '::warning::Missing glyphs'; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kattou
+          path: Literature/02_kattou-kindan-no-kajitsu/原稿.pdf
+          if-no-files-found: error
+  publish:
+    needs: pdf
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Literature/02_kattou-kindan-no-kajitsu
+      - uses: actions/download-artifact@v4
+        with:
+          name: kattou
+          path: Literature/02_kattou-kindan-no-kajitsu/
+      - name: Save PDF beside the source
+        working-directory: Literature/02_kattou-kindan-no-kajitsu
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- 原稿.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m '『葛藤～禁断の果実～』組版PDFを更新'
+          git fetch origin main
+          git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- . ../../.github/workflows/kattou.yml || exit 1
+          git rebase --onto FETCH_HEAD "$GITHUB_SHA"
+          git push origin HEAD:main
+
