@@ -62,7 +62,8 @@ class SyncFlow(private val a: Activity, private val end: () -> Unit) {
         d.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { open("https://github.com/settings/personal-access-tokens/new?name=KuriLine%20Data&description=KuriLine&target_name=growupkuriyama-hub&expires_in=365&contents=write") }
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val t = e.text.toString().trim()
-            Work.run(a, "鍵を確認しています…", { GitHub.examine(t); vault.save(t) }, { m -> a.tell("この鍵は登録できません", m) }) { d.dismiss(); a.tell("鍵を登録しました", "KuriLine-Data が非公開で、この鍵が Research-Library には届かないことを確かめました。", end) }
+            // 伏せ字の欄に前の文字が残ると、次に貼った鍵と混ざる
+            Work.run(a, "鍵を確認しています…", { GitHub.examine(t); vault.save(t) }, { m -> if ("貼って" in m || "正しくない" in m) e.setText(""); a.tell("この鍵は登録できません", m) }) { d.dismiss(); a.tell("鍵を登録しました", "KuriLine-Data が非公開で、この鍵が Research-Library には届かないことを確かめました。", end) }
         }
     }
     private fun open(u: String) { try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u))) } catch (_: android.content.ActivityNotFoundException) { } }

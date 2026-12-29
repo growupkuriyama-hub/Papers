@@ -60,7 +60,7 @@ def run(pkg, hub, d):
     tap("^新しい順$"); wait("ひみつの相談"); tap("^古い順$"); tap("ひみつ|おはよう 三角鉛筆"); tap("この発言は同期しない"); time.sleep(1); wait("同期しない"); tap("^‹$"); ok("時系列の並べ替えと、発言ごとの除外")
 
     back_home(pkg); tap("GitHubへ同期"); wait("同期の鍵を登録"); tap("github_pat_", cls="EditText"); sh("input text ghp_old"); tap("^登録する$"); wait("登録できません"); tap("^閉じる$")
-    hub.wide = True; tap("ghp|•|github", cls="EditText"); sh("input keyevent MOVE_END"); sh("input keyevent " + "DEL " * 12); sh("input text " + hub.KEY); tap("^登録する$"); wait("Research-Library にも届きます"); tap("^閉じる$")
+    hub.wide = True; tap("^github_pat_…", cls="EditText"); sh("input text " + hub.KEY); tap("^登録する$"); wait("Research-Library にも届きます"); tap("^閉じる$")
     hub.wide = False; hub.private = False; tap("^登録する$"); wait("非公開であることを確かめられません"); tap("^閉じる$"); hub.private = True; tap("^登録する$"); wait("鍵を登録しました"); tap("^閉じる$"); ok("旧式の鍵、広すぎる鍵、公開リポジトリを断る")
     tap("GitHubへ同期"); wait("送るものがありません"); tap("^閉じる$"); assert hub.head is None; ok("既定では何も送らない")
 
