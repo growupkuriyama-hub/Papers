@@ -1,0 +1,20 @@
+const assert = require("node:assert/strict");
+const buttons = [];
+let clip, msg;
+const el = () => ({style:{},append(){},after(){},focus(){},select(){},showModal(){},setAttribute(){},insertBefore(){}});
+global.document = {createElement(tag){const e=el(); if(tag==='button') buttons.push(e); return e},getElementById:el,body:el()};
+global.chrome={runtime:{sendNativeMessage:async (name,data)=>{assert.equal(data.action,'import');return {message:"OK"}}}};
+global.alert = s => msg=s;
+Object.defineProperty(global,'navigator',{value:{clipboard:{writeText:async s=>clip=s}}});
+require('../extension/manga-me.js');
+(async()=>{
+ const [copy,,,add,sync]=buttons;
+ copy.click=copy.onclick;
+ sync.onclick();
+ assert.match(clip,/KuriTexManga\/Me\/Inbox/);
+ navigator.clipboard.writeText=async()=>{throw Error()};
+ await copy.onclick();
+ await add.onclick();
+ assert.equal(msg,'OK');assert.equal(sync.disabled,false);
+ console.log('Clipboard, manual fallback, import dispatch OK');
+})();
