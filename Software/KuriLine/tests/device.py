@@ -15,7 +15,7 @@ def sh(cmd, **k):
 
 
 def nodes():
-    for _ in range(8):
+    for _ in range(12):
         out = adb("exec-out", "uiautomator dump /dev/tty", check=False)
         m = re.search(r"<\?xml.*</hierarchy>", out, re.S)
         if m:
@@ -23,6 +23,10 @@ def nodes():
             for n in ET.fromstring(m.group(0)).iter("node"):
                 x0, y0, x1, y1 = map(int, re.findall(r"-?\d+", n.get("bounds")))
                 res.append({"text": n.get("text") or n.get("content-desc") or "", "pkg": n.get("package"), "on": n.get("enabled") == "true", "checked": n.get("checked") == "true", "cls": n.get("class"), "at": ((x0 + x1) // 2, (y0 + y1) // 2)})
+            if any("isn't responding" in r["text"] for r in res):  # エミュレータが重いときに出る、ほかのアプリの警告
+                w = [r for r in res if r["text"] == "Wait"]
+                if w: sh("input tap %d %d" % w[0]["at"])
+                time.sleep(3); continue
             return res
         time.sleep(1)
     raise RuntimeError("画面を読み取れません")
