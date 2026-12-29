@@ -15,103 +15,122 @@ on:
       - "**/*.sty"
       - ".github/workflows/latex-build.yml"
   workflow_dispatch:
+    inputs:
+      scope:
+        description: "組版する範囲（current: 現行の論文／archive: 旧版だけ／all: 全部）"
+        type: choice
+        options: [current, archive, all]
+        default: current
 
 permissions:
   contents: read
 
+# 負担を抑えるための規則:
+#   - push・PR では、変更した論文だけを組版する（そのフォルダー直下の .tex/.cls/.sty が変わったとき）
+#   - 同じ論文を続けて送ったら、古い方の組版を中止する（別の論文の組版は止めない）
+#   - archive/ の旧版は、手動（Run workflow）で選んだときだけ組版する
+# 論文を増やすときは、plan の PAPERS に1行足す。
 jobs:
+  plan:
+    name: "変更した論文を調べる"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      papers: ${{ steps.pick.outputs.papers }}
+      extra: ${{ steps.pick.outputs.extra }}
+    steps:
+      - id: pick
+        shell: python3 {0}
+        env:
+          EVENT: ${{ github.event_name }}
+          SCOPE: ${{ inputs.scope }}
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          import json, os, posixpath, subprocess
+
+          PAPERS = [
+            {"name": "01 fixed-h CFG", "dir": "01_fixed-h-cfg", "root": "main.tex", "pdf": "main.pdf", "artifact": "01-fixed-h-cfg-pdf", "texlive": 2026},
+            {"name": "01 Response to Reviewers", "dir": "01_fixed-h-cfg/response", "root": "response_round1.tex", "pdf": "response_round1.pdf", "artifact": "01-fixed-h-cfg-response-pdf", "texlive": 2026},
+            {"name": "02-v4 #2 MCFG research compendium", "dir": "archive/02-v4-fixed-s-mcfg", "root": "main.tex", "pdf": "main.pdf", "artifact": "02-v4-fixed-s-mcfg-pdf", "texlive": 2026},
+            {"name": "02-v4 MCFG (v2 Plan A, frozen)", "dir": "archive/02-v4-fixed-s-mcfg/v2", "root": "main.tex", "pdf": "main.pdf", "artifact": "02-v4-fixed-s-mcfg-v2-pdf", "texlive": 2026},
+            {"name": "02 CFG typing classification (v3)", "dir": "archive/02-v3-cfg-typing-classification", "root": "main.tex", "pdf": "main.pdf", "artifact": "02-v3-cfg-typing-classification-pdf", "texlive": 2026},
+            {"name": "02-v5 MCFG regular skeletons", "dir": "02-v5-mcfg-regular-skeletons", "root": "main.tex", "pdf": "main.pdf", "artifact": "02-v5-mcfg-regular-skeletons-pdf", "texlive": 2026},
+            {"name": "03 SCL-Compression", "dir": "03_scl-compression", "root": "main.tex", "pdf": "main.pdf", "artifact": "03-scl-compression-pdf", "texlive": 2026},
+            {"name": "04 Relative Factorization", "dir": "04_relative-factorization", "root": "main.tex", "pdf": "main.pdf", "artifact": "04-relative-factorization-pdf", "texlive": 2026},
+            {"name": "05 JALC Occurrence Descriptors", "dir": "05_jalc-occurrence-descriptors", "root": "main.tex", "pdf": "main.pdf", "artifact": "05-jalc-occurrence-descriptors-pdf", "texlive": 2025},
+            {"name": "06 OFET", "dir": "06_ofet", "root": "main.tex", "pdf": "main.pdf", "artifact": "06-ofet-pdf", "texlive": 2026},
+            {"name": "07 Minimum Observer Size", "dir": "07_Minimal_Observation_Is_Not_Enough", "root": "main.tex", "pdf": "main.pdf", "artifact": "07-minimum-observer-size-pdf", "texlive": 2026},
+            {"name": "08 PAC_n fixed-h VC geometry", "dir": "08_pacn-fixed-h-distributional-learning", "root": "main.tex", "pdf": "main.pdf", "artifact": "08-pacn-fixed-h-vc-geometry-pdf", "texlive": 2026},
+            {"name": "09 Frames versus Exemplars (typed FCP/FKP)", "dir": "09_typed-fcp-fkp", "root": "main.tex", "pdf": "main.pdf", "artifact": "09-typed-fcp-fkp-pdf", "texlive": 2026},
+            {"name": "11 The Size of Positive Evidence in Typed Distributional Learning", "dir": "archive/11_sigma-grammar-quantitative-learning", "root": "main.tex", "pdf": "main.pdf", "artifact": "11-fixed-finite-typings-pdf", "texlive": 2026}
+          ]
+          # 専用の job を持つもの: 名前 → 変更を見る場所（フォルダーは直下だけ、.tex はそのファイル）
+          EXTRA = {
+              "ja-01": ["01_fixed-h-cfg/japanese"],
+              "ja-09": ["09_typed-fcp-fkp/japanese"],
+              "ja-11": ["archive/11_sigma-grammar-quantitative-learning/japanese"],
+              "marked-01": [
+                  "01_fixed-h-cfg/main.tex",
+                  "01_fixed-h-cfg/archive/tcs-round1-arxiv-v4/main.tex",
+                  "01_fixed-h-cfg/response/latexdiff_compat.tex",
+              ],
+          }
+
+          def changed_files():
+              """変更されたファイル名。調べられなければ None。中身は取得しない。"""
+              before, after = os.environ["BEFORE"], os.environ["AFTER"]
+              if not before.strip("0"):
+                  return None
+              def git(*a):
+                  return subprocess.run(["git", "-C", "names", *a], check=True, stdout=subprocess.PIPE).stdout
+              try:
+                  subprocess.run(["git", "init", "-q", "names"], check=True)
+                  git("remote", "add", "origin", os.environ["REPO"])
+                  git("config", "remote.origin.promisor", "true")
+                  git("fetch", "-q", "--no-tags", "--depth=1", "--filter=blob:none", "origin", before, after)
+                  out = git("diff", "--name-only", "--no-renames", "-z", before, after)
+              except subprocess.CalledProcessError:
+                  return None
+              return [x for x in out.decode().split("\0") if x.endswith((".tex", ".cls", ".sty"))]
+
+          archived = lambda place: place.startswith("archive/")
+          if os.environ["EVENT"] == "workflow_dispatch":
+              scope = os.environ["SCOPE"]
+              want = lambda places: scope == "all" or archived(places[0]) == (scope == "archive")
+          else:
+              files = changed_files()
+              if files is None:
+                  print("::notice::変更箇所を調べられないため、現行の論文をすべて組版します")
+                  want = lambda places: not archived(places[0])
+              else:
+                  hit = set(files) | {posixpath.dirname(x) for x in files}
+                  want = lambda places: not archived(places[0]) and any(p in hit for p in places)
+
+          papers = [p for p in PAPERS if want([p["dir"]])]
+          extra = [k for k, places in EXTRA.items() if want(places)]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("papers=" + json.dumps(papers), file=f)
+              print("extra=" + json.dumps(extra), file=f)
+          names = [p["name"] for p in papers] + extra
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              print("組版する論文: " + ("、".join(names) or "なし"), file=f)
+          print("\n".join(names) or "組版する論文はありません")
+
   build-pdflatex:
+    needs: plan
+    if: needs.plan.outputs.papers != '[]'
     name: "pdfLaTeX — ${{ matrix.name }}"
     runs-on: ubuntu-latest
+    concurrency:
+      group: latex-${{ github.event_name }}-${{ github.ref }}-${{ matrix.artifact }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        include:
-          - name: "01 fixed-h CFG"
-            dir: "01_fixed-h-cfg"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "01-fixed-h-cfg-pdf"
-            texlive: 2026
-          - name: "01 Response to Reviewers"
-            dir: "01_fixed-h-cfg/response"
-            root: "response_round1.tex"
-            pdf: "response_round1.pdf"
-            artifact: "01-fixed-h-cfg-response-pdf"
-            texlive: 2026
-          - name: "02-v4 #2 MCFG research compendium"
-            dir: "archive/02-v4-fixed-s-mcfg"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "02-v4-fixed-s-mcfg-pdf"
-            texlive: 2026
-          - name: "02-v4 MCFG (v2 Plan A, frozen)"
-            dir: "archive/02-v4-fixed-s-mcfg/v2"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "02-v4-fixed-s-mcfg-v2-pdf"
-            texlive: 2026
-          - name: "02 CFG typing classification (v3)"
-            dir: "archive/02-v3-cfg-typing-classification"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "02-v3-cfg-typing-classification-pdf"
-            texlive: 2026
-          - name: "02-v5 MCFG regular skeletons"
-            dir: "02-v5-mcfg-regular-skeletons"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "02-v5-mcfg-regular-skeletons-pdf"
-            texlive: 2026
-          - name: "03 SCL-Compression"
-            dir: "03_scl-compression"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "03-scl-compression-pdf"
-            texlive: 2026
-          - name: "04 Relative Factorization"
-            dir: "04_relative-factorization"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "04-relative-factorization-pdf"
-            texlive: 2026
-          - name: "05 JALC Occurrence Descriptors"
-            dir: "05_jalc-occurrence-descriptors"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "05-jalc-occurrence-descriptors-pdf"
-            texlive: 2025
-          - name: "06 OFET"
-            dir: "06_ofet"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "06-ofet-pdf"
-            texlive: 2026
-          - name: "07 Minimum Observer Size"
-            dir: "07_Minimal_Observation_Is_Not_Enough"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "07-minimum-observer-size-pdf"
-            texlive: 2026
-          - name: "08 PAC_n fixed-h VC geometry"
-            dir: "08_pacn-fixed-h-distributional-learning"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "08-pacn-fixed-h-vc-geometry-pdf"
-            texlive: 2026
-          - name: "09 Frames versus Exemplars (typed FCP/FKP)"
-            dir: "09_typed-fcp-fkp"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "09-typed-fcp-fkp-pdf"
-            texlive: 2026
-          - name: "11 The Size of Positive Evidence in Typed Distributional Learning"
-            dir: "archive/11_sigma-grammar-quantitative-learning"
-            root: "main.tex"
-            pdf: "main.pdf"
-            artifact: "11-fixed-finite-typings-pdf"
-            texlive: 2026
+        include: ${{ fromJSON(needs.plan.outputs.papers) }}
 
     steps:
       - name: Checkout repository
@@ -135,8 +154,13 @@ jobs:
           retention-days: 30
 
   build-japanese:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.extra), 'ja-01')
     name: "LuaLaTeX — 01 fixed-h CFG Japanese"
     runs-on: ubuntu-latest
+    concurrency:
+      group: latex-${{ github.event_name }}-${{ github.ref }}-ja-01
+      cancel-in-progress: true
 
     steps:
       - name: Checkout repository
@@ -162,8 +186,13 @@ jobs:
 
 
   build-japanese-09:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.extra), 'ja-09')
     name: "LuaLaTeX — 09 Frames versus Exemplars Japanese"
     runs-on: ubuntu-latest
+    concurrency:
+      group: latex-${{ github.event_name }}-${{ github.ref }}-ja-09
+      cancel-in-progress: true
 
     steps:
       - name: Checkout repository
@@ -188,8 +217,13 @@ jobs:
           retention-days: 30
 
   build-japanese-11:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.extra), 'ja-11')
     name: "XeLaTeX — 11 The Size of Positive Evidence in Typed Distributional Learning Japanese"
     runs-on: ubuntu-latest
+    concurrency:
+      group: latex-${{ github.event_name }}-${{ github.ref }}-ja-11
+      cancel-in-progress: true
 
     steps:
       - name: Checkout repository
@@ -219,8 +253,13 @@ jobs:
           retention-days: 30
 
   build-marked-up:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.extra), 'marked-01')
     name: "pdfLaTeX — 01 fixed-h CFG marked-up revision"
     runs-on: ubuntu-latest
+    concurrency:
+      group: latex-${{ github.event_name }}-${{ github.ref }}-marked-01
+      cancel-in-progress: true
 
     steps:
       - name: Checkout repository
