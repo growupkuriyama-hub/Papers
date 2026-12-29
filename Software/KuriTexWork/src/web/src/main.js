@@ -292,11 +292,11 @@ async function syncError(e) {
   report(e);
 }
 
-// ---------- GitHub との同期（「更新」を押したときだけ） ----------
+// ---------- GitHub との同期（「ファイル更新✨」を押したときだけ） ----------
 async function update() {
   if (!ready || updating) return;
   if (!writable) return say("閲覧専用のタブでは更新できません");
-  if (compiling) return say("組版が終わってから「更新」を押してください");
+  if (compiling) return say("組版が終わってから「ファイル更新✨」を押してください");
   updating = true; $("tb-update").disabled = true;
   try {
     const next = await serial(async () => {
@@ -343,7 +343,7 @@ async function upgrade() {
       await loadContents();
       return void say("作品一覧を更新しました。「コンテンツ」から開けます", true);
     }
-    if (!v.newer) return void await ask({ title: "バージョン更新", body: `最新の版です（${v.current}）。`, buttons: [["閉じる", null]] });
+    if (!v.newer) return void await ask({ title: "GrowUp🌱", body: `最新の版です（${v.current}）。`, buttons: [["閉じる", null]] });
     if (!await ask({ title: `新しい版 ${v.latest} があります（今の版: ${v.current}）`, body: (v.notes.length ? list(v.notes) : "") + (v.works.length ? "作品一覧\n" + list(v.works) : "") + "拡張機能と補助プログラムを更新し、開いている KuriTexWork のタブを自動で開き直します（Chrome の再起動は不要です）。\n原稿・作品の設定・未保存の編集はそのまま残ります。", buttons: [["やめる", null], ["更新する", true]] })) return;
     if (writable && !await save()) return;
     let busy = false;
@@ -352,7 +352,7 @@ async function upgrade() {
     upgradeChannel.postMessage("prepare");
     await new Promise(r => setTimeout(r, 1500));
     upgradeChannel.removeEventListener("message", listen);
-    if (busy) return void await ask({ title: "バージョン更新", body: "ほかのタブが組版中か、保存できない状態です。終わってからもう一度押してください。", buttons: [["閉じる", null]] });
+    if (busy) return void await ask({ title: "GrowUp🌱", body: "ほかのタブが組版中か、保存できない状態です。終わってからもう一度押してください。", buttons: [["閉じる", null]] });
     await host.call("upgrade", { version: v.latest }, t => say(t, true));
     rememberNow(); await flushDraft();
     // 拡張機能を読み直すとタブは閉じるため、同じ並びで開き直す（background.js）
@@ -391,7 +391,7 @@ async function conflict(r) {
   if (choice === "both") {
     const i = editor.doc.toString().search(/^<<<<<<< /m);
     if (i >= 0) editor.jump(i);
-    notice("両方の内容を原稿に入れました。「<<<<<<<」から「>>>>>>>」までを直し、目印の行を消してから、もう一度「更新」を押してください。", ["次の競合箇所へ", nextMarker], ["閉じる"]);
+    notice("両方の内容を原稿に入れました。「<<<<<<<」から「>>>>>>>」までを直し、目印の行を消してから、もう一度「ファイル更新✨」を押してください。", ["次の競合箇所へ", nextMarker], ["閉じる"]);
     say("");
   } else { updating = false; await update(); }
 }
@@ -566,7 +566,7 @@ new Menubar($("menubar"), [
     ["保存", "Ctrl+S", () => save(), W()],
     ["保存した内容に戻す", "", revert, W() && dirty],
     ["PDFを別名で保存", "", exportPdf, !!pdf.gen], null,
-    ["GitHub と更新", "", update, W()], null,
+    ["ファイル更新✨", "", update, W()], null,
     ["作品のフォルダーを開く", "", folder("work"), ready],
     ["自動バックアップを開く", "", folder("backup"), !!info],
     ["競合の控えを開く", "", folder("conflict"), !!info],
@@ -634,7 +634,7 @@ function help() {
     "Ctrl+H　　　　置換　　Ctrl+G / F3　次を検索",
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
-    "「更新」ボタン　GitHub と同期（押したときだけ通信）",
+    "「ファイル更新✨」ボタン　GitHub と同期（押したときだけ通信）",
   ].join("\n") });
 }
 async function revert() {
