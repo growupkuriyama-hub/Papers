@@ -12,7 +12,11 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.*
-import io.github.growupkuriyama.kuriline.data.*
+import io.github.growupkuriyama.kuriline.data.Filter
+import io.github.growupkuriyama.kuriline.data.Msg
+import io.github.growupkuriyama.kuriline.data.Person
+import io.github.growupkuriyama.kuriline.data.Store
+import io.github.growupkuriyama.kuriline.data.Target
 import io.github.growupkuriyama.kuriline.line.Kind
 import java.time.LocalDate
 
