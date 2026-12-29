@@ -1,0 +1,32 @@
+name: KuriTexWork seal browser check
+on:
+  push:
+    branches: [check/ktw-tab-122]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: Software/KuriTexWork/extension
+      - run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import os
+          root=os.path.abspath("Software/KuriTexWork/extension")
+          with sync_playwright() as p:
+              c=p.chromium.launch_persistent_context("",channel="chromium",headless=True,args=["--disable-extensions-except="+root,"--load-extension="+root])
+              w=c.service_workers[0] if c.service_workers else c.wait_for_event("serviceworker",timeout=12000)
+              pg=c.new_page()
+              pg.goto(w.url.rsplit("/",1)[0]+"/editor.html?id=kanazawa")
+              pg.wait_for_timeout(2500)
+              print("BUTTONS", pg.locator("#tb-update").text_content(),pg.locator("#tb-upgrade").text_content())
+              print("FAVICON",pg.evaluate("async()=> (await chrome.tabs.getCurrent()).favIconUrl"))
+              print("LINKS",pg.evaluate("async()=> Promise.all([...document.querySelectorAll('link[rel=icon]')].map(async l=>{const i=new Image();i.src=l.href;await i.decode();return i.width}))"))
+              c.close()
+          PY
