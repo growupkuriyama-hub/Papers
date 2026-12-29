@@ -10,9 +10,9 @@ $backup = Join-Path $root ('backup-me-' + (Get-Date -Format yyyyMMddHHmmss))
 New-Item -ItemType Directory -Path $backup | Out-Null
 $origin = "https://raw.githubusercontent.com/growupkuriyama-hub/Papers/$revision/Software/KuriTexWork"
 $hashes = @{
-  'me/MangaMe.cs' = '8e2049a9adaf5ebe2b44fdce9bac4cfd9be82e918e05d475ed208aa568bf8de3'
+  'me/MangaMe.cs' = 'a36229add81a9bd00fe7188227b83f0689ae0faafc44811879776e335a5eda12'
   'extension/editor.html' = '11b058d0db814c29ee723fee7083a055ada94b40537f8931699d42d14ad00971'
-  'extension/manga-me.js' = '02b6db0049cd60895018361c7174c23d3491c96b666d9f8437005cb9fa036947'
+  'extension/manga-me.js' = 'd57b5348ca3b6fc97b2fd9064e4abb1d7e2e1b02309878a9523eb1b93b986c27'
 }
 foreach ($rel in $hashes.Keys) {
   $file = Join-Path $bin (Split-Path $rel -Leaf)
@@ -23,13 +23,13 @@ $src = [IO.File]::ReadAllText("$bin\MangaMe.cs").Replace('"git.exe"', ('@"' + $g
 [IO.File]::WriteAllText("$bin\local.cs",$src,$utf8)
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if (!(Test-Path $compiler)) { $compiler = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" }
-& $compiler /nologo /codepage:65001 /target:exe /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll "/out:$bin\MangaMe.exe" "$bin\local.cs"
+& $compiler /nologo /codepage:65001 /target:exe /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll "/out:$bin\MangaMeProgress.exe" "$bin\local.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 $name = 'com.kuritexwork.manga_me'
 $manifest = @{
   name=$name
   description='KuriTexManga Me file picker'
-  path="$bin\MangaMe.exe"
+  path="$bin\MangaMeProgress.exe"
   type='stdio'
   allowed_origins=@('chrome-extension://apififlnmpgilpopjoefpaagagbgbplb/')
 }

@@ -46,17 +46,63 @@ KuriTexManga/Me/Inbox/ の未処理資料を確認し、画像は実際に見て
   toolbar.insertBefore(add,document.getElementById("pdf-tools"));
   add.after(sync);
   sync.onclick = () => { dialog.showModal(); copy.click(); };
-  add.onclick = async () => {
+  const stop = make("button","中止");
+  stop.className = "text";
+  stop.style.display = "none";
+  add.after(stop);
+  add.onclick = () => {
+    if (add.disabled) return;
     add.disabled = sync.disabled = true;
-    add.textContent = "資料を選択・保存中…";
-    try {
-      const result = await chrome.runtime.sendNativeMessage("com.kuritexwork.manga_me", {action:"import"});
-      if (result.message) alert(result.message);
-    } catch (e) {
-      alert("資料の保存を確認できません。再送前に GitHub の Inbox と補助ツールの導入を確認してください。\n" + e.message);
-    } finally {
-      add.disabled = sync.disabled = false;
+    stop.style.display = "inline-flex";
+    const started = Date.now();
+    let stage = "補助ツールを起動中", port, closed = false, stopping = false, deadline;
+    const tick = () => {
+      const seconds = Math.floor((Date.now()-started)/1000);
+      add.textContent = stage + " " + Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0");
+    };
+    tick();
+    const interval = setInterval(tick, 1000);
+    const finish = message => {
+      if (closed) return;
+      closed = true;
+      clearTimeout(deadline);
+      clearInterval(interval);
+      port?.disconnect();
+      stop.style.display = "none";
+      stop.disabled = add.disabled = sync.disabled = false;
       add.textContent = "Meを濃くする🧠";
-    }
+      if (message) alert(message);
+    };
+    const check = "送信中だった場合は再送前に GitHub の Inbox を確認してください。";
+    stop.onclick = () => {
+      stopping = stop.disabled = true;
+      const last = stage;
+      stage = "中止中";
+      tick();
+      clearTimeout(deadline);
+      deadline = setTimeout(() => finish(last + "で接続を閉じました。"+check), 5000);
+      try { port.postMessage({action:"cancel"}); } catch { finish(check); }
+    };
+    try {
+      port = chrome.runtime.connectNative("com.kuritexwork.manga_me");
+      port.onDisconnect.addListener(() => {
+        const err = chrome.runtime.lastError?.message;
+        finish(stage+"で切断されました。"+(err || "")+" "+check);
+      });
+      port.onMessage.addListener(result => {
+        if (closed) return;
+        if (result.done !== false) {
+          finish(result.message?.includes("件を保存しました") ? result.message :
+            stopping ? "中止しました。"+check : result.message ? result.message+" "+check : "");
+        } else if (!stopping) {
+          stage = result.message;
+          tick();
+          clearTimeout(deadline);
+          if (!stage.includes("待ち")) deadline = setTimeout(stop.onclick, 320000);
+        }
+      });
+      deadline = setTimeout(() => finish("補助ツールが応答しません。更新・再読み込みを確認してください。"), 20000);
+      port.postMessage({action:"import"});
+    } catch(e) { finish(e.message); }
   };
 })();
