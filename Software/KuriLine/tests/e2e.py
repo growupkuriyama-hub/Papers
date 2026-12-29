@@ -120,6 +120,9 @@ def grow(m, expect, start=True):
 def same(a, b): return a and b and a["page"] == b["page"] and abs(a["frac"] - b["frac"]) < .02 and str(a["scale"]) == str(b["scale"])
 
 
+if len(sys.argv) > 3:  # 取り込み・検索・同期だけを、最新版で素早く試す
+    import line_flow
+    adb("install", str(D / "new.apk")); launch(PKG); line_flow.run(PKG, Hub, D); assert not crashes(PKG), crashes(PKG); print("すべて合格"); sys.exit()
 # ---- 初版 ----
 adb("install", str(D / "old.apk")); launch(PKG)
 assert version(PKG) == "0.1.0"
@@ -166,7 +169,7 @@ grow("other-meta", "別のアプリの更新情報", False); ok("別アプリの
 grow("cut", "通信できませんでした"); ok("途中で切れた取得")
 grow("flipped", "SHA-256"); ok("破損を拒む"); grow("broken", "壊れています"); ok("APK として壊れたものを拒む")
 grow("other-key", "署名が今のアプリと一致しません"); shot("07-other-key"); ok("別の署名を拒む"); grow("other-app", "別のアプリのファイル"); ok("別のアプリを拒む"); grow("downgrade", "古い版"); ok("古い版を拒む")
-mode = "slow"; tap(GROW); wait("^・|・GrowUp"); shot("08-offer"); tap("ダウンロードして更新"); tap("^やめる$"); wait("更新をやめました"); tap("^閉じる$"); assert version(PKG) == "0.1.0"; ok("ダウンロードの中止")
+mode = "slow"; tap(GROW); wait(f"更新先: v{NEW}"); shot("08-offer"); tap("ダウンロードして更新"); tap("^やめる$"); wait("更新をやめました"); tap("^閉じる$"); assert version(PKG) == "0.1.0"; ok("ダウンロードの中止")
 
 # ---- 許可 → 取り消し → 更新 ----
 mode = "good"; tap(GROW); tap("ダウンロードして更新"); wait("最初の1回だけ"); shot("09-permission"); tap("設定を開く"); wait(".", pkg="settings"); shot("10-settings-screen")

@@ -21,7 +21,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 36]  # 34 は実機と同じ Android 14。36 は新しい WebView で PDF の閲覧まで通す
+        api: [34, 36]
+        only: [""]
+        include:
+          - {api: 36, only: line}  # 取り込みと同期だけを先に確かめる
+        # 34 は実機と同じ Android 14。36 は新しい WebView で PDF の閲覧まで通す
     defaults:
       run:
         working-directory: Software/KuriLine
@@ -69,6 +73,6 @@ jobs:
       - name: 更新を最初から最後まで通す
         run: |
           pip install --break-system-packages -q websocket-client pillow
-          python3 tests/e2e.py /tmp/apk "$NEW"
+          python3 tests/e2e.py /tmp/apk "$NEW" ${{ matrix.only }}
       - if: failure()
         run: adb logcat -b crash -d | tail -60; adb logcat -b events -d | grep -E "am_(crash|anr|kill|proc_died|focused)|wm_set_resumed" | tail -40; adb logcat -d -t 1500 | grep -E "AndroidRuntime|chromium|KuriLine|kuriline|PackageInstaller" | tail -80
