@@ -1,0 +1,75 @@
+name: KuriLine の試験
+# 試験用の鍵はこの場で作って捨てる。本番の鍵には触れない
+on:
+  workflow_dispatch:
+  push:
+    branches: ['kuriline/**']
+    paths:
+      - 'Software/KuriLine/**'
+      - 'Software/KuriTexWork/android/**'
+      - 'Software/KuriTexWork/src/common/**'
+      - '.github/workflows/kuriline-ci.yml'
+permissions:
+  contents: read
+concurrency:
+  group: kuriline-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]  # 34 は実機と同じ Android 14。36 は新しい WebView で PDF の閲覧まで通す
+    defaults:
+      run:
+        working-directory: Software/KuriLine
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Software
+            .github
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: 単独の PWA 版が変わっていないことを確かめる
+        working-directory: Software/KuriTexWork/android
+        run: |
+          npm ci
+          OUT=/tmp/site node build.mjs
+          for f in app.js app.css sw.js index.html; do cmp "/tmp/site/$f" "site/$f"; done
+      - run: tools/build_web.sh
+      - name: 単体試験とビルド
+        run: |
+          mkdir -p /tmp/apk
+          ./gradlew --no-daemon -q :app:testTrialReleaseUnitTest -PkurilineVersion=0.1.0
+          ./gradlew --no-daemon -q :app:assembleTrialRelease -PkurilineVersion=0.1.0
+          cp app/build/outputs/apk/trial/release/app-trial-release-unsigned.apk /tmp/apk/old.u
+          ./gradlew --no-daemon -q :app:assembleTrialRelease :app:assembleProdRelease -PkurilineVersion=0.1.1
+          cp app/build/outputs/apk/trial/release/app-trial-release-unsigned.apk /tmp/apk/new.u
+          cp app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk /tmp/apk/prod.u
+      - name: 使い捨ての鍵で署名
+        run: |
+          export KURILINE_KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
+          for k in a b; do keytool -genkeypair -keystore /tmp/$k.p12 -storetype PKCS12 -storepass:env KURILINE_KEYSTORE_PASSWORD -alias kuriline -keyalg RSA -keysize 2048 -validity 30 -dname "CN=KuriLine trial" 2>/dev/null; done
+          export KURILINE_KEYSTORE_FILE=/tmp/a.p12
+          tools/release_tool.py sign /tmp/apk/old.u /tmp/apk/old.apk
+          tools/release_tool.py sign /tmp/apk/new.u /tmp/apk/new.apk
+          tools/release_tool.py sign /tmp/apk/prod.u /tmp/apk/other-app.apk
+          KURILINE_KEYSTORE_FILE=/tmp/b.p12 tools/release_tool.py sign /tmp/apk/new.u /tmp/apk/other-key.apk
+          tools/release_tool.py meta /tmp/apk/other-app.apk /tmp/meta /tmp/notes.md; cat /tmp/meta/*.json; ls -l /tmp/apk
+      - name: エミュレータの起動
+        run: tests/emulator.sh ${{ matrix.api }}
+      - name: 更新を最初から最後まで通す
+        run: |
+          pip install --break-system-packages -q websocket-client pillow
+          python3 tests/e2e.py /tmp/apk
+      - if: failure()
+        run: adb logcat -b crash -d | tail -60; adb logcat -b events -d | grep -E "am_(crash|anr|kill|proc_died|focused)|wm_set_resumed" | tail -40; adb logcat -d -t 1500 | grep -E "AndroidRuntime|chromium|KuriLine|kuriline|PackageInstaller" | tail -80

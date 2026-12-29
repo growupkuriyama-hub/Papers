@@ -32,6 +32,7 @@
 
 - 作品一覧は Windows 版と共通の `../config/contents.json`。作品の追加だけなら、ここを変えれば GrowUp🌱 で届く（Android 版の版上げは不要）
 - プログラムを変えたとき: `release.json` の版と変更点を書く → `npm ci` → `npm run build` → `npm test`（要 playwright）→ `site/` ごとコミット。`site/` は生成物なので直接編集しない
+- 同じソースから、Android アプリ KuriLine（`../../KuriLine`）の左タブ用も作る（`EMBED=1`。`static/embed.css` と `main.js` の `EMBED` の部分だけが違う）。単独版の動作は変えない。ここを直したら、KuriLine の試験も通す
 - `site/` を GitHub Pages の `/Papers/KuriTexWork/` に置く。`site/` 以外（論文など）を Pages に載せない
 - 鍵を扱うのは `src/main.js` の `pullPrivate`・`askKey` と、コメントの `src/notes-store.js` だけ。外部のスクリプトを足さない。`static/index.html` の Content-Security-Policy の通信先を増やさない
 - コメントの画面とデータ形式は `../src/common/` にあり、PC 版と共通。変えたら両方の版を上げ、`../tests/e2e/notes.mjs` で往復を確かめる
