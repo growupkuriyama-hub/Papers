@@ -32,7 +32,13 @@ jobs:
         name: まだ配布していない版を調べる
         env:
           GH_TOKEN: ${{ github.token }}
+          HAS_KEY: ${{ secrets.KURILINE_KEYSTORE_BASE64 != '' && secrets.KURILINE_KEYSTORE_PASSWORD != '' }}
         run: |
+          if [ "$HAS_KEY" != true ]; then
+            m="署名鍵が未登録のため、何も配布していません。Software/KuriLine/docs/SIGNING_JA.md の手順で2つの Secret を登録し、Run workflow を押してください。"
+            if [ "$GITHUB_EVENT_NAME" = push ]; then echo "::warning::$m"; exit 0; fi
+            echo "::error::$m"; exit 1
+          fi
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]|select(.draft==false)|.tag_name' > /tmp/tags
           v="$(python3 tools/release_tool.py missing /tmp/tags | xargs)"
           p="$(grep -E '^kuriline-v[0-9]+\.[0-9]+\.[0-9]+$' /tmp/tags | sed 's/^kuriline-v//' | sort -V | tail -1 || true)"
