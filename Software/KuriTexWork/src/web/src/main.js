@@ -99,7 +99,62 @@ let queue = Promise.resolve(); // 保存・更新・読み直しを順番に行�
 function serial(f) { const p = queue.then(f, f); queue = p.catch(() => {}); return p; }
 
 let draftTimer = 0, draftSince = 0;
+// Keep one document for undo, drafts, save, sync and compilation.
+const plotMarker = "\n% KuriTexManga: Markdown\n";
+let plotBox, plotBar, plotSwitch, plotMode = false;
+function plotOffset() {
+  const at = editor.doc.toString().indexOf(plotMarker);
+  return at < 0 ? -1 : at + plotMarker.length;
+}
+function showPlot(on) {
+  const offset = plotOffset();
+  plotMode = on && offset >= 0;
+  plotBar.hidden = offset < 0;
+  plotBox.hidden = !plotMode;
+  $("editor").hidden = plotMode;
+  plotSwitch.textContent = plotMode ? "TeXソースを編集" : "プロット（MD）に戻る";
+  if (plotMode) {
+    plotBox.value = editor.doc.sliceString(offset);
+    plotBox.readOnly = !writable;
+    plotBox.focus();
+  } else {
+    editor.view.requestMeasure();
+    editor.focus();
+  }
+}
+function refreshPlot() {
+  if (!plotBox) return;
+  const start = plotOffset();
+  if (start < 0 && plotMode) return showPlot(false);
+  plotBar.hidden = start < 0;
+  if (plotMode) {
+    const text = editor.doc.sliceString(start);
+    if (plotBox.value !== text) plotBox.value = text;
+  }
+}
+function setupPlot() {
+  if (!plotBox && plotOffset() < 0) return;
+  if (!plotBox) {
+    plotBar = document.createElement("div");
+    plotBar.style.cssText = "padding:6px 10px;background:#eff4fa;border-bottom:1px solid #ccd6df";
+    plotSwitch = document.createElement("button");
+    plotSwitch.onclick = () => showPlot(!plotMode);
+    plotBar.append(plotSwitch,"　## で4コマに区切り、台詞は「」内に各18字まで");
+    plotBox = document.createElement("textarea");
+    plotBox.setAttribute("aria-label","プロット（Markdown）");
+    plotBox.style.cssText = "flex:1;min-height:0;width:100%;box-sizing:border-box;padding:18px;resize:none;border:0;font:16px/1.85 'Yu Gothic',sans-serif";
+    plotBox.oninput = () => {
+      const start = plotOffset();
+      if (!writable || !plotMode || start < 0) return;
+      editor.view.dispatch({changes:{from:start,to:editor.doc.length,insert:editor.state.toText(plotBox.value.replace(/\n/g,editor.eol === "CRLF" ? "\r\n" : "\n"))}});
+    };
+    $("editor").before(plotBar,plotBox);
+  }
+  showPlot(true);
+}
+
 function changed() {
+  refreshPlot();
   if (!ready) return;
   const now = !editor.doc.eq(savedDoc);
   if (now !== dirty) { dirty = now; say(dirty ? "未保存" : "", true); }
@@ -209,6 +264,7 @@ async function ktwFirstAid(result, snapshot) {
     await chrome.storage.local.set({["firstAid:"+info.id]:{text:editor.text, time:Date.now()}});
     if (!valid()) return say("処理を中止しました。もう一度組版してください");
     editor.setReadOnly(true);
+    if (plotBox) plotBox.readOnly = true;
     editor.view.dispatch({changes:edits});
     trial = editor.doc;
     const attempt = {};
@@ -225,6 +281,7 @@ async function ktwFirstAid(result, snapshot) {
   } finally {
     ktwTreating = false;
     if (ready) editor.setReadOnly(!writable);
+    if (plotBox) plotBox.readOnly = !writable;
   }
 }
 async function run(_event, firstAidAttempt) {
@@ -530,6 +587,7 @@ async function reloadReadOnly() {
 }
 function setWritable(on) {
   writable = on; editor.setReadOnly(!on);
+  if (plotBox) plotBox.readOnly = !on;
   for (const id of ["tb-save", "tb-run", "tb-update", "tb-upload"]) $(id).disabled = !on;
   showPos();
 }
@@ -561,6 +619,7 @@ async function openText(canWrite) {
   editor.view.dispatch({ selection: { anchor: Math.min(c[0], len), head: Math.min(c[1], len) } });
   if (s) editor.setScroll(s);
   setWritable(canWrite);
+  setupPlot();
   document.fonts?.ready.then(() => s && editor.setScroll(s));
 }
 let pendingBaseline = null;
@@ -718,6 +777,7 @@ new Menubar($("menubar"), [
     ["補助ファイルを削除する", "", async () => { try { await host.call("clean", { work: info.id }); say("補助ファイルを削除しました"); } catch (e) { errorDialog(e); } }, W() && !compiling],
   ]],
   ["コンテンツ", () => taggedMenu("content")],
+  ["TexManga✍", () => taggedMenu("manga")],
   ["論文精読📖", () => taggedMenu("reading")],
   ["原典精読🌈", () => taggedMenu("original")],
   ["ウィンドウ", () => [

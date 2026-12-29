@@ -6,35 +6,44 @@
 \usepackage{fontspec}
 \IfFontExistsTF{Yu Gothic}{\setmainfont[BoldFont={Yu Gothic Bold}]{Yu Gothic}}{\setmainfont{HaranoAjiGothic-Medium.otf}}
 \pagestyle{empty}
-% 各コマの左下が原点。位置と寸法の単位は mm。
-\newcommand{\koma}[2]{%
+\newcommand{\speechfont}{\bfseries\fontsize{11}{12}\selectfont}
+\newcommand{\panelimage}[4]{%
   \begin{scope}[shift={(12,#1)}]
-  \node[anchor=south west,inner sep=0pt] at (0,0)
-    {\includegraphics[width=124mm,height=44mm]{#2}};
-  \draw[line width=.95pt] (0,0) rectangle (124,44);
-  \end{scope}}
-% 吹き出しの中心 x, y とセリフ。行替えは \\ で指定。
-\newcommand{\fuki}[3]{%
-  \draw[fill=white,line width=.8pt] (#1,#2) ellipse (19mm and 16mm);
-  \draw[fill=white,line width=.8pt] (#1-18.8,#2+3) -- (#1-24,#2-3) -- (#1-18.8,#2-2);
-  \node[align=center,font=\bfseries\fontsize{11}{16}\selectfont] at (#1,#2) {#3};}
+  \clip (0,0) rectangle (124,#2);
+  \node[anchor=west,inner sep=0pt] at (0,#3) {\includegraphics[width=124mm]{#4.jpg}};
+  \end{scope}
+  \draw[line width=.95pt] (12,#1) rectangle ++(124,#2);}
 \begin{document}
+\directlua{manga=dofile("manga.lua")}
 \noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
 \begin{scope}[shift={(current page.south west)}]
-\node[anchor=west,inner sep=0pt,font=\bfseries\Large] at (12,202) {漫画試作品A};
+\node[anchor=west,inner sep=0pt,font=\bfseries\Large] at (12,202) {\directlua{tex.sprint(-2,manga.title or "")}};
 \node[anchor=east,inner sep=0pt] at (136,202) {数学の時間　／　円の内部};
-% １コマ目
-\koma{153}{1.jpg}
-\fuki{103}{175}{円の内部に\\点を一つ\\とります。}
-% ２コマ目
-\koma{106}{2.jpg}
-\fuki{103}{128}{ニャ。}
-% ３コマ目（絵だけ）
-\koma{59}{3.jpg}
-\node[font=\bfseries\LARGE] at (108,81) {あっ。};
-% ４コマ目
-\koma{12}{4.jpg}
-\fuki{103}{34}{すみません。\\先に猫を\\とります。}
+\panelimage{153}{44}{22}{1}
+\directlua{manga.say(1,113,175)}
+\panelimage{113}{37}{23}{2}
+\directlua{manga.say(2,111,132)}
+\panelimage{61}{49}{24.5}{3}
+\directlua{manga.say(3,111,85)}
+\panelimage{12}{45}{22.5}{4}
+\directlua{manga.say(4,111,34)}
 \end{scope}
 \end{tikzpicture}
 \end{document}
+% KuriTexManga: Markdown
+# 漫画試作品A
+
+## 1　授業中
+黒板に円を描く。いつもの調子で。
+栗山「円の内部に点を一つとります。」
+
+## 2　返事
+足元から声がする。
+猫「ニャ。」
+
+## 3　間
+円の中に猫が入っていく。栗山は黙って見送る。
+
+## 4　訂正
+上半身を黒板に突っ込んだまま、生徒に断る。
+栗山「すみません。先に猫をとります。」
