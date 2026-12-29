@@ -14,7 +14,9 @@
 
 ## PDFを入手する
 
-[GitHub Actions「神バイトの方法 PDF」](https://github.com/growupkuriyama-hub/Papers/actions/workflows/kami-baito.yml) で、main の直近の成功した実行を開き、Artifacts の **kami-baito** をダウンロードします。ZIPの中に `kami-baito.pdf` があります。ダウンロードには GitHub へのログインが必要です。
+[原稿.pdf を読む](原稿.pdf)（ログイン不要）
+
+main では [GitHub Actions](https://github.com/growupkuriyama-hub/Papers/actions/workflows/kami-baito.yml) が組版後に原稿と同じフォルダへ PDF を保存します。
 
 このフォルダの更新時に自動で組版します。書き込み権限があれば、同じ画面の **Run workflow** から再実行できます。奥付の日付には日本時間を使います。
 
@@ -22,6 +24,6 @@
 
 初回登録時の原稿とスタイルファイルは著者提供のままです。改訂履歴は Git で管理します。
 
-日本語対応の TeX Live（LuaTeX-ja、pxrubrica を含む）で、このディレクトリから `latexmk -lualatex 原稿.tex` を実行します。原稿の用紙指定は A5、奥付の日付は組版当日です。冒頭に残る『吾輩は猫である』の書誌設定は本文の扉には使われていません。
+日本語対応の TeX Live（LuaTeX-ja、pxrubrica を含む）で、このディレクトリから `latexmk 原稿.tex` を実行します。`.latexmkrc` で LuaLaTeX を既定に設定しています。原稿の用紙指定は A5、奥付の日付は組版当日です。冒頭に残る『吾輩は猫である』の書誌設定は本文の扉には使われていません。
 
 本文の無断転載はご遠慮ください。各スタイルファイルの利用・再配布条件はそれぞれのファイルの記載に従ってください。
