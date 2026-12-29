@@ -72,4 +72,4 @@ jobs:
           pip install --break-system-packages -q websocket-client pillow
           python3 tests/e2e.py /tmp/apk
       - if: failure()
-        run: adb logcat -d -t 1500 | grep -E "AndroidRuntime|chromium|KuriLine|kuriline|PackageInstaller" | tail -80
+        run: adb logcat -b crash -d | tail -60; adb logcat -b events -d | grep -E "am_(crash|anr|kill|proc_died|focused)|wm_set_resumed" | tail -40; adb logcat -d -t 1500 | grep -E "AndroidRuntime|chromium|KuriLine|kuriline|PackageInstaller" | tail -80

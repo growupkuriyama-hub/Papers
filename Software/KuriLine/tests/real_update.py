@@ -3,7 +3,7 @@
 import sys, time
 from device import adb, launch, sh, shot, tap, version, wait
 PKG, (apk, old, new) = "io.github.growupkuriyama.kuriline", sys.argv[1:4]
-GROW = "GrowUp.*バージョン更新"
+GROW = "^GrowUp🌱 バージョン更新$"
 adb("install", apk); sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow"); launch(PKG)
 assert version(PKG) == old; tap("^KuriLine$"); wait(f"^v{old}$")
 tap("同期対象管理"); tap("^追加$"); tap("相手やトークの名前", cls="EditText"); sh("input text Kakuu%sTaro"); tap("^登録$"); wait("Kakuu Taro"); tap("^閉じる$")

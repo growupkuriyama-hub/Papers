@@ -74,8 +74,16 @@ def version(pkg):
 
 
 def launch(pkg):
-    sh(f"am start -W -n {pkg}/io.github.growupkuriyama.kuriline.MainActivity")
-    time.sleep(2)
+    for n in range(4):  # エミュレータのホームが応答遅延で再起動すると、前に出てくることがある。アプリの異常終了とは crashes() で区別する
+        sh(f"am start -W -n {pkg}/io.github.growupkuriyama.kuriline.MainActivity"); time.sleep(6)
+        if pkg + "/" in sh("dumpsys window | grep mCurrentFocus", check=False): return
+        assert not crashes(pkg), crashes(pkg); print("前に出し直します", n, sh("dumpsys window | grep mCurrentFocus", check=False).strip(), flush=True)
+    raise AssertionError("アプリが前に出ません")
+
+
+def crashes(pkg):
+    log = sh("logcat -b crash -d", check=False)
+    return log[:3000] if pkg in log else ""
 
 
 class Page:

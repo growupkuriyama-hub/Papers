@@ -4,7 +4,7 @@
 """
 import hashlib, json, pathlib, re, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from device import Page, absent, adb, launch, nodes, sh, shot, tap, version, wait
+from device import Page, absent, adb, crashes, launch, nodes, sh, shot, tap, version, wait
 
 PKG, D = "io.github.growupkuriyama.kuriline.trial", pathlib.Path(sys.argv[1])
 APK = {k: (D / (k + ".apk")).read_bytes() for k in ("old", "new", "other-key", "other-app")}
@@ -55,7 +55,7 @@ class H(BaseHTTPRequestHandler):
 
 threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 8099), H).serve_forever, daemon=True).start()
 ok = lambda t: print("OK", t, flush=True)
-GROW, LEFT, RIGHT = "GrowUp.*バージョン更新", "^KuriTexWork$", "^KuriLine$"
+GROW, LEFT, RIGHT = "^GrowUp🌱 バージョン更新$", "^KuriTexWork$", "^KuriLine$"
 WORK = "grammar-derivative"
 POS = f"JSON.parse(localStorage.getItem('ktw-pos-{WORK}'))"
 READY = "!document.querySelector('#view').hidden && !!document.querySelector('.page canvas') && /^\\d+ \\/ \\d+$/.test(document.querySelector('#page').textContent)"
@@ -143,4 +143,5 @@ if PDF:
     p3 = w.js(POS); assert p3["page"] == p2["page"] and abs(p3["frac"] - p2["frac"]) < .03 and str(p3["scale"]) == str(p2["scale"]), (p2, p3); shot("15-pdf-after"); ok("通信なしで、更新前と同じ PDF・ページ・倍率")
 else:
     assert w.js(POS)["page"] == 3 and w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)") == 1; ok("更新後も、保存した PDF と読んだ位置のデータが残る")
+assert not crashes(PKG), crashes(PKG); ok("アプリの異常終了なし")
 print("すべて合格")
