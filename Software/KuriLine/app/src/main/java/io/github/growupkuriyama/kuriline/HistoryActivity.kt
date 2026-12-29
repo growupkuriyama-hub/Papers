@@ -95,7 +95,7 @@ class HistoryActivity : Activity() {
             return LinearLayout(this@HistoryActivity).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(dp(10), dp(3), dp(10), dp(3)); gravity = if (p == null) Gravity.CENTER_HORIZONTAL else if (mine) Gravity.END else Gravity.START
                 if (n == 0 || rows[n - 1].day != m.day) addView(label(m.day, 13f).apply { gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(6)) }, LinearLayout.LayoutParams(-1, -2))
-                addView(label((if (p == null) "" else name(p) + "　") + m.time + (if (f.target == null) "　" + (talks.find { it.id == m.target }?.name ?: "") else "") + (if (m.excluded) "　🔒同期しない" else ""), 12f))
+                addView(label((if (p == null) "" else name(p) + "　") + m.time + (if (f.target == null) "　" + (talks.find { it.id == m.target }?.name ?: "") else "") + (if (m.excluded) "　🔒同期しない" else ""), 12f), LinearLayout.LayoutParams(-2, -2))
                 addView(label(m.body, 15f).apply { maxWidth = dp(290); setPadding(dp(10), dp(6), dp(10), dp(6)); background = GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(if (p == null) 0xFFFFFFFF.toInt() else if (mine) 0xFFD8F0C8.toInt() else 0xFFECECEC.toInt()) }; if (m.kind != Kind.TEXT) setTextColor(0xFF777777.toInt()) }, LinearLayout.LayoutParams(-2, -2))
                 setOnClickListener { act(m) }
             }
