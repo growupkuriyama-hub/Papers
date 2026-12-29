@@ -65,9 +65,9 @@ async function home() {
     b.append(s); b.onclick = () => { location.hash = w.id; }; li.append(b); return li;
   })));
 }
-async function keep(id, buf, from, etag = "") {
+async function keep(id, buf, from, etag = "", time = Date.now()) {
   if (!new TextDecoder("latin1").decode(buf.slice(0, 1024)).includes("%PDF-")) throw new Error("PDF ではないファイルでした");
-  await (await caches.open(PDFS)).put(pdfKey(id), new Response(buf, { headers: { "Content-Type": "application/pdf", "x-time": String(Date.now()), "x-from": from, "x-etag": etag } }));
+  await (await caches.open(PDFS)).put(pdfKey(id), new Response(buf, { headers: { "Content-Type": "application/pdf", "x-time": String(time), "x-from": from, "x-etag": etag } }));
   navigator.storage?.persist?.();
 }
 // 戻り値: "new"（取り込んだ）・"same"（変更なし）・"private"（公開されていない）
@@ -77,22 +77,25 @@ async function pull(w) {
   const hidden = r.status === 404 && w.repository.startsWith(OWNER + "/");
   if (r.status === 404 && !(hidden && keyOf())) return "private";
   if (!r.ok && !hidden) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
-  const etag = r.headers.get("etag") || "", buf = hidden ? await pullPrivate(w) : await r.arrayBuffer();
+  const was = old?.headers.get("x-from") === "github" ? old.headers.get("x-etag") || "" : "";
+  const p = hidden ? await pullPrivate(w, was) : r; if (p.status === 304) return "same"; // 変わっていなければ PDF は届かない
+  const etag = p.headers.get("etag") || "", buf = await p.arrayBuffer();
   if (old && old.headers.get("x-from") === "github") {
     const a = new Uint8Array(await old.arrayBuffer()), b = new Uint8Array(buf);
-    if (a.length === b.length && a.every((x, i) => x === b[i])) return "same";
+    if (a.length === b.length && a.every((x, i) => x === b[i])) { if (etag !== was) await keep(w.id, buf, "github", etag, old.headers.get("x-time")); return "same"; }
   }
   await keep(w.id, buf, "github", etag); return "new";
 }
 // 非公開の作品を読むための鍵（読み取り専用のトークン）。端末内だけに置き、api.github.com 以外へ送らない
 const OWNER = "growupkuriyama-hub", keyOf = () => store.get("key") || "";
-async function pullPrivate(w) {
+async function pullPrivate(w, etag = "") {
   const path = [w.directory, w.pdf].join("/").split("/").filter(Boolean).map(encodeURIComponent).join("/");
-  const r = await fetch(`https://api.github.com/repos/${w.repository}/contents/${path}?ref=${encodeURIComponent(w.branch)}`, { cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + keyOf() } });
-  if (r.status === 401) throw Object.assign(new Error("鍵が正しくないか、期限が切れています。新しい鍵を登録してください。"), { key: true });
+  const r = await fetch(`https://api.github.com/repos/${w.repository}/contents/${path}?ref=${encodeURIComponent(w.branch)}`, { cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + keyOf(), ...(etag ? { "If-None-Match": etag } : {}) } });
+  if (r.status === 304) return r;
+  if (r.status === 401) throw Object.assign(new Error("鍵が正しくないか、期限が切れています。新しい鍵を登録してください。"), { key: true, bad: true });
   if (r.status === 404 || r.status === 403) throw Object.assign(new Error("この鍵では PDF を読めませんでした。鍵を作るときに「" + w.repository.split("/")[1] + "」を選んだか、PDF が GitHub にあるかをご確認ください。"), { key: true });
   if (!r.ok) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
-  return r.arrayBuffer();
+  return r;
 }
 // コメントを送る鍵。書き込めるのはコメント専用リポジトリだけ。読む鍵とは分ける
 const ckeyOf = () => store.get("ckey") || "";
@@ -162,9 +165,39 @@ $("refresh").onclick = async () => {
   } catch (e) { $("toast").hidden = true; if (e.key) { if (await askKey(e.message) === "saved") toast("鍵を登録しました。もう一度「ファイル更新✨」を押してください"); } else await ask(reason(e) + "\n表示中の PDF はそのままです。", [["閉じる", 0]]); }
   finally { busy = false; $("refresh").disabled = false; }
 };
+// 「全刷新」: 作品一覧と全作品の PDF を GitHub の最新版にそろえる（受け取るだけ）。コメント・読んだ位置・アプリ本体には触れない
+const lock = on => { busy = on; for (const k of ["renew", "grow"]) $(k).disabled = on; };
+async function renewAll() { // 戻り値: 鍵を登録し直して、もう一度行うなら true
+  toast("作品一覧を確認しています…");
+  const r = await fetch(LIST, { cache: "no-cache", credentials: "omit" }); if (!r.ok) throw new Error("作品一覧を取得できませんでした（" + r.status + "）");
+  const j = await r.json(), next = check(j);
+  if (JSON.stringify(next) !== JSON.stringify(works)) { await (await caches.open(META)).put(listKey, Response.json(j)); works = next; }
+  const queue = [...works], all = queue.length, fresh = [], hidden = [], failed = []; let done = 0, stop = null;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let w; !stop && (w = queue.shift());) {
+      try { const s = await pull(w); if (s === "new") fresh.push(w); else if (s === "private") hidden.push(w); }
+      catch (e) { if (e.bad || e instanceof TypeError) stop ||= e; else failed.push(`・${w.title}`); }
+      if (!stop) toast(`全刷新 ${++done} / ${all}`);
+    }
+  }));
+  $("toast").hidden = true; await home();
+  if (open && fresh.some(w => w.id === open.id)) { flush(); await render(open); }
+  if (stop?.bad) return await askKey(stop.message) === "saved";
+  if (stop) throw new Error(`${reason(stop)}\n${done} / ${all} 件まで確認しました。残りは前のままです。`);
+  const sum = fresh.length ? `${fresh.length}件の PDF を新しくしました` : "すべて最新です";
+  if (failed.length) await ask(`${fresh.length}件の PDF を新しくしました。\n次の${failed.length}件は取得できず、前のままです。\n${failed.join("\n")}`, [["閉じる", 0]]);
+  else if (hidden.length) return !!await ask(`公開の作品は最新です（新しくした PDF ${fresh.length}件）。\n非公開の${hidden.length}件には鍵が必要です。`, [["鍵を登録する", 1], ["閉じる", 0]]) && await askKey() === "saved";
+  else toast(sum);
+  return false;
+}
+$("renew").onclick = async () => {
+  if (busy) return; lock(true);
+  try { while (await renewAll()); } catch (e) { $("toast").hidden = true; await ask(reason(e), [["閉じる", 0]]); }
+  finally { lock(false); }
+};
 // 「GrowUp🌱」: アプリ本体と作品一覧だけを更新する。保存済みの PDF と読んだ位置には触れない
 $("grow").onclick = async () => {
-  if (busy) return; busy = true; $("grow").disabled = true;
+  if (busy) return; lock(true);
   try {
     toast("新しい版を確認しています…");
     const cur = (await current())?.version || VERSION, v = await latest(), up = newer(v.version, cur);
@@ -181,7 +214,7 @@ $("grow").onclick = async () => {
     if (up) { store.set("updated", v.version); location.reload(); return; }
     works = next; await home(); toast("作品一覧を更新しました");
   } catch (e) { $("toast").hidden = true; await ask(reason(e) + "\n今の版のまま、何も変えていません。", [["閉じる", 0]]); }
-  finally { busy = false; $("grow").disabled = false; }
+  finally { lock(false); }
 };
 $("plus").onclick = () => pane.zoom(1.25); $("minus").onclick = () => pane.zoom(.8); $("fit").onclick = () => pane.fit();
 $("page").onclick = () => { const n = parseInt(prompt("移動先のページ番号") || "", 10), all = pane.cur?.viewer.pagesCount; if (n >= 1 && n <= all) pane.goto(n); };
