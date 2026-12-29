@@ -1,6 +1,6 @@
 % !TeX program = lualatex
 \documentclass{article}
-\usepackage[a5paper,margin=0mm]{geometry}
+\usepackage[paperwidth=257mm,paperheight=364mm,margin=0mm]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric}
 \usepackage{fontspec}
@@ -17,8 +17,15 @@
 \directlua{manga=dofile("manga.lua")}
 \noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
 \begin{scope}[shift={(current page.south west)}]
-\node[anchor=west,inner sep=0pt,font=\bfseries\Large] at (12,202) {\directlua{tex.sprint(-2,manga.title or "")}};
-\node[anchor=east,inner sep=0pt] at (136,202) {数学の時間　／　円の内部};
+% JIS B4、仕上がり220×310mm。四隅のトンボは仕上がりの外側のみ。
+\foreach \x/\sx in {18.5/-1,238.5/1}{
+  \foreach \y/\sy in {27/-1,337/1}{
+    \draw[black!45,line width=.25pt] (\x,\y) ++({\sx*3},0) -- ++({\sx*7},0);
+    \draw[black!45,line width=.25pt] (\x,\y) ++(0,{\sy*3}) -- ++(0,{\sy*7});
+  }}
+\node[inner sep=0pt,font=\large] at (128.5,36) {\thepage};
+% 元のコマの縦横比を保ち、高さ270mmで中央配置
+\begin{scope}[shift={(128.5,182)},scale=1.45946,transform shape,shift={(-74,-104.5)}]
 \panelimage{153}{44}{22}{1}
 \directlua{manga.say(1,113,175)}
 \panelimage{113}{37}{23}{2}
@@ -27,6 +34,7 @@
 \directlua{manga.say(3,111,85)}
 \panelimage{12}{45}{22.5}{4}
 \directlua{manga.say(4,111,34)}
+\end{scope}
 \end{scope}
 \end{tikzpicture}
 \end{document}
