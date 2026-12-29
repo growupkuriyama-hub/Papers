@@ -49,12 +49,11 @@ jobs:
       - name: 単体試験とビルド
         run: |
           mkdir -p /tmp/apk
-          ./gradlew --no-daemon -q :app:testTrialReleaseUnitTest -PkurilineVersion=0.1.0
-          ./gradlew --no-daemon -q :app:assembleTrialRelease -PkurilineVersion=0.1.0
-          cp app/build/outputs/apk/trial/release/app-trial-release-unsigned.apk /tmp/apk/old.u
-          ./gradlew --no-daemon -q :app:assembleTrialRelease :app:assembleProdRelease -PkurilineVersion=0.1.1
-          cp app/build/outputs/apk/trial/release/app-trial-release-unsigned.apk /tmp/apk/new.u
-          cp app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk /tmp/apk/prod.u
+          ./gradlew --no-daemon -q :app:testTrialReleaseUnitTest
+          new="$(ls releases | sed 's/.json$//' | sort -V | tail -1)"; echo "NEW=$new" >> "$GITHUB_ENV"
+          tools/build_version.sh 0.1.0 trial /tmp/apk/old.u  # いちばん古い版から、いちばん新しい版へ
+          tools/build_version.sh "$new" trial /tmp/apk/new.u
+          tools/build_version.sh "$new" prod /tmp/apk/prod.u
       - name: 使い捨ての鍵で署名
         run: |
           export KURILINE_KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
@@ -70,6 +69,6 @@ jobs:
       - name: 更新を最初から最後まで通す
         run: |
           pip install --break-system-packages -q websocket-client pillow
-          python3 tests/e2e.py /tmp/apk
+          python3 tests/e2e.py /tmp/apk "$NEW"
       - if: failure()
         run: adb logcat -b crash -d | tail -60; adb logcat -b events -d | grep -E "am_(crash|anr|kill|proc_died|focused)|wm_set_resumed" | tail -40; adb logcat -d -t 1500 | grep -E "AndroidRuntime|chromium|KuriLine|kuriline|PackageInstaller" | tail -80

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""試験用アプリで、v0.1.0 → v0.1.1 の更新を最初から最後まで通す。
-使い方: e2e.py DIR   DIR に old.apk new.apk（同じ鍵） other-key.apk（別の鍵の新版） other-app.apk（別のアプリ）を置く
+"""試験用アプリで、v0.1.0 から最新版への更新と、取り込み・検索・同期を最初から最後まで通す。
+使い方: e2e.py DIR 新しい版   DIR に old.apk new.apk（同じ鍵） other-key.apk（別の鍵の新版） other-app.apk（別のアプリ）を置く
 """
-import hashlib, json, pathlib, re, sys, threading, time
+import base64, hashlib, json, pathlib, re, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from device import Page, absent, adb, crashes, launch, nodes, sh, shot, tap, version, wait
 
-PKG, D = "io.github.growupkuriyama.kuriline.trial", pathlib.Path(sys.argv[1])
+PKG, D, NEW = "io.github.growupkuriyama.kuriline.trial", pathlib.Path(sys.argv[1]), sys.argv[2]
+INFO = json.loads((pathlib.Path(__file__).parent.parent / f"releases/{NEW}.json").read_text("utf-8"))
 APK = {k: (D / (k + ".apk")).read_bytes() for k in ("old", "new", "other-key", "other-app")}
 mode, asked = "none", []
 
@@ -22,24 +23,71 @@ def serve_apk():
     return APK["new"]
 
 
+class Hub:
+    """非公開リポジトリのまね。KEY 以外の鍵、公開設定、割り込みを試せる"""
+    KEY = "github_pat_" + "A" * 40
+    private, wide, commits, trees, parent, head = True, False, {}, {}, {}, None
+
+    @staticmethod
+    def sha(s): b = s.encode(); return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
+
+    @classmethod
+    def files(c): return c.commits.get(c.head, {})
+
+    @classmethod
+    def set(c, m): k = f"c{len(c.commits)}"; c.commits[k] = m; c.head = k
+
+    @classmethod
+    def call(c, method, path, auth, q):
+        if auth != "Bearer " + c.KEY: return 401, {}
+        if path == "/repos/growupkuriyama-hub/Research-Library": return (200 if c.wide else 404), {}
+        r = "/repos/growupkuriyama-hub/KuriLine-Data"; assert path.startswith(r), path
+        p = path[len(r):].split("?")[0]
+        if p == "": return 200, {"full_name": r[7:], "private": c.private}
+        if p == "/git/ref/heads/main": return (200, {"object": {"sha": c.head}}) if c.head else (409, {})
+        if p.startswith("/contents/"): c.set({p[10:]: base64.b64decode(q["content"]).decode()}); return 201, {}
+        if method == "GET" and p.startswith("/git/trees/"): return 200, {"tree": [{"path": k, "type": "blob", "sha": c.sha(v)} for k, v in c.commits[p[11:]].items()]}
+        if method == "GET" and p.startswith("/git/commits/"): return 200, {"tree": {"sha": "T" + p[13:]}}
+        if p == "/git/trees":
+            m = dict(c.commits[q["base_tree"][1:]])
+            for e in q["tree"]:
+                if "content" in e: m[e["path"]] = e["content"]
+                else: assert e["sha"] is None; m.pop(e["path"])
+            k = f"t{len(c.trees)}"; c.trees[k] = m; return 201, {"sha": k}
+        if p == "/git/commits": k = f"n{len(c.commits)}"; c.commits[k] = c.trees[q["tree"]]; c.parent[k] = q["parents"][0]; return 201, {"sha": k}
+        if p == "/git/refs/heads/main":
+            assert q["force"] is False
+            if c.parent[q["sha"]] != c.head: return 422, {}
+            c.head = q["sha"]; return 200, {}
+        raise AssertionError(method + path)
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
+    def api(self):
+        n = int(self.headers.get("Content-Length") or 0); q = json.loads(self.rfile.read(n)) if n else None
+        code, j = Hub.call(self.command, self.path[4:], self.headers.get("Authorization"), q); b = json.dumps(j).encode()
+        self.send_response(code); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+
+    do_POST = do_PUT = do_PATCH = api
+
     def do_GET(self):
+        if self.path.startswith("/api/"): return self.api()
         asked.append(self.path); body = b""; code = 200; cut = 0
         if self.path.startswith("/releases"):
             page = int(re.search(r"[?&]page=(\d+)", self.path).group(1))
             others = [rel(f"ktw-v9.{i}.0", "KuriLine-9.9.9.apk", "KuriLine-9.9.9.json") for i in range(97)] + [
                 rel("kuriline-v0.9.0", "KuriLine-0.9.0.apk", "KuriLine-0.9.0.json", draft=True), rel("kuriline-v0.8.0", "KuriLine-0.8.0.apk", "KuriLine-0.8.0.json", pre=True), rel("kuriline-v0.7.0", "KuriLine-0.7.0.apk")]
-            mine = [rel("kuriline-v0.1.0", "KuriLine-0.1.0.apk", "KuriLine-0.1.0.json"), rel("kuriline-v0.1.1", "KuriLine-0.1.1.apk", "KuriLine-0.1.1.json")]
+            mine = [rel("kuriline-v0.1.0", "KuriLine-0.1.0.apk", "KuriLine-0.1.0.json"), rel(f"kuriline-v{NEW}", f"KuriLine-{NEW}.apk", f"KuriLine-{NEW}.json")]
             if mode == "error": code = 500
             elif mode == "limit": code = 403
             else: body = json.dumps(others if page == 1 else mine if page == 2 and mode != "others" else []).encode()
-        elif self.path == "/download/kuriline-v0.1.1/KuriLine-0.1.1.json":
+        elif self.path == f"/download/kuriline-v{NEW}/KuriLine-{NEW}.json":
             a = serve_apk()
-            body = json.dumps({"package": "app.other" if mode == "other-meta" else PKG, "version": "0.1.1", "versionCode": 101, "apk": "KuriLine-0.1.1.apk", "size": len(a), "sha256": hashlib.sha256(a).hexdigest(),
-                               "notes": json.loads((pathlib.Path(__file__).parent.parent / "releases/0.1.1.json").read_text("utf-8"))["notes"]}).encode()
-        elif self.path == "/download/kuriline-v0.1.1/KuriLine-0.1.1.apk":
+            body = json.dumps({"package": "app.other" if mode == "other-meta" else PKG, "version": NEW, "versionCode": INFO["versionCode"], "apk": f"KuriLine-{NEW}.apk", "size": len(a), "sha256": hashlib.sha256(a).hexdigest(),
+                               "notes": INFO["notes"]}).encode()
+        elif self.path == f"/download/kuriline-v{NEW}/KuriLine-{NEW}.apk":
             body = serve_apk()
             if mode == "flipped": body = body[:5000] + bytes([body[5000] ^ 1]) + body[5001:]
             if mode in ("cut", "slow"): cut = len(body) // 3
@@ -128,20 +176,24 @@ wait("^(Update|更新)$", pkg=INST); shot("11-installer"); ok("許可して戻�
 tap("^(Cancel|キャンセル)$", pkg=INST); wait("取り消されました"); wait("何も変えていません"); tap("^閉じる$"); assert version(PKG) == "0.1.0"; ok("確認画面での取り消し")
 tap(GROW); tap("ダウンロードして更新"); tap("^(Update|更新)$", pkg=INST)
 for _ in range(60):
-    if version(PKG) == "0.1.1": break
+    if version(PKG) == NEW: break
     time.sleep(1)
-assert version(PKG) == "0.1.1"; time.sleep(3); launch(PKG)
-wait("更新できました"); wait("v0.1.0 から v0.1.1"); wait("同じであることを確認"); shot("12-updated"); tap("^閉じる$"); ok("上書き更新と、結果の表示")
+assert version(PKG) == NEW; time.sleep(3); launch(PKG)
+wait("更新できました"); wait(f"v0.1.0 から v{NEW}"); wait("同じであることを確認"); shot("12-updated"); tap("^閉じる$"); ok("上書き更新と、結果の表示")
 
 # ---- 更新後 ----
-wait("試験 v0.1.1"); tap(RIGHT); wait("KuriLine v0.1.1.*GrowUp"); wait("同期対象: 1 件"); shot("13-right-after"); tap("同期対象管理"); wait("Kakuu Taro"); tap("^閉じる$"); tap("設定$"); assert not wait("未読のトーク")["checked"]; tap("^閉じる$"); ok("右: 新版の表示、対象者と設定が残る")
+wait(f"試験 v{NEW}"); tap(RIGHT); wait(f"KuriLine v{NEW}"); wait("同期対象: 1 件"); shot("13-right-after"); tap("同期対象管理"); wait("Kakuu Taro"); tap("^閉じる$"); tap("設定$"); assert not wait("未読のトーク")["checked"]; tap("^閉じる$"); ok("右: 新版の表示、対象者と設定が残る")
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("右から押して最新版")
-tap(LEFT); w = Page(PKG); w.until("(document.querySelector('#shell')?.textContent || '').includes('v0.1.1')"); shot("14-left-after"); ok("左: 新版の表示")
+tap(LEFT); w = Page(PKG); w.until("(document.querySelector('#shell')?.textContent || '').includes('v" + NEW + "')"); shot("14-left-after"); ok("左: 新版の表示")
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("左から押して最新版")
 if PDF:
     sh("svc wifi disable; svc data disable"); time.sleep(4); w.js(f"location.hash = '{WORK}'"); w.until(READY); time.sleep(2.5); w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1)
     p3 = w.js(POS); assert p3["page"] == p2["page"] and abs(p3["frac"] - p2["frac"]) < .03 and str(p3["scale"]) == str(p2["scale"]), (p2, p3); shot("15-pdf-after"); ok("通信なしで、更新前と同じ PDF・ページ・倍率")
 else:
     assert w.js(POS)["page"] == 3 and w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)") == 1; ok("更新後も、保存した PDF と読んだ位置のデータが残る")
+sh("svc wifi enable; svc data enable"); time.sleep(5)
+if PDF: w.js("location.hash = ''"); w.until("!document.querySelector('#home').hidden")
+tap(LEFT); wait("全刷新"); assert sum(n["text"].startswith("GrowUp🌱 バージョン更新") for n in nodes()) == 1; shot("20-left-new"); ok("左タブの「全刷新」が使え、GrowUp は二重にならない")
+import line_flow; line_flow.run(PKG, Hub, D)
 assert not crashes(PKG), crashes(PKG); ok("アプリの異常終了なし")
 print("すべて合格")

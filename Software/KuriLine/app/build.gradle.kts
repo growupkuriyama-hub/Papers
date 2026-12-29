@@ -39,6 +39,7 @@ android {
             buildConfigField("String", "APK_PREFIX", "\"KuriLine-\"")
             buildConfigField("String", "API", "\"https://api.github.com/repos/growupkuriyama-hub/Papers/releases\"")
             buildConfigField("String", "DOWNLOAD", "\"https://github.com/growupkuriyama-hub/Papers/releases/download/\"")
+            buildConfigField("String", "GITHUB", "\"https://api.github.com\"")
         }
         create("trial") { // 試験。別のアプリとして入り、模擬の配布元（エミュレータの親機）だけを見る
             dimension = "channel"
@@ -48,6 +49,7 @@ android {
             buildConfigField("String", "APK_PREFIX", "\"KuriLine-\"")
             buildConfigField("String", "API", "\"http://10.0.2.2:8099/releases\"")
             buildConfigField("String", "DOWNLOAD", "\"http://10.0.2.2:8099/download/\"")
+            buildConfigField("String", "GITHUB", "\"http://10.0.2.2:8099/api\"")
         }
     }
     buildTypes { release { isMinifyEnabled = false } } // 署名は tools/release_tool.py が apksigner で行う。Gradle には鍵を渡さない
