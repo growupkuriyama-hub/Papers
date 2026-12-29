@@ -223,7 +223,15 @@ func init() {
 			file, line, ok := st.edit(a.Page, a.X, a.Y)
 			return map[string]any{"found": ok, "file": file, "line": line, "main": file == w.Tex}, nil, nil
 		}),
-		"update": on(func(s *server, id int64, a workArg) (any, []byte, error) {
+		"refresh": on(func(s *server, id int64, a workArg) (any, []byte, error) {
+			w, err := s.home.work(a.Work)
+			if err != nil {
+				return nil, nil, err
+			}
+			r, err := w.syncFiles(s.ctx, func(t string) { s.progress(id, t) }, false)
+			return r, nil, err
+		}),
+		"upload": on(func(s *server, id int64, a workArg) (any, []byte, error) {
 			w, err := s.home.work(a.Work)
 			if err != nil {
 				return nil, nil, err
