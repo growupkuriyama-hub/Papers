@@ -65818,7 +65818,7 @@ async function run() {
         label = p;
         say(p, true);
       });
-    } finally {
+    } catch (e) { r = {ok:false,errors:[{msg:e.message+" "+(e.detail||"")}]}; } finally {
       clearInterval(tick);
     }
     if (r.stopped) {
@@ -65906,6 +65906,7 @@ function showErrors(r) {
     el("button", { onclick: () => toggleLog(pre) }, "ログを表示"),
     el("button", { onclick: hideOutput, title: "閉じる" }, "×")
   ), list, pre);
+  globalThis.KTWDiagnostics.attach({host,info:info2,engine:r.engine||ui.engine,errors:r.errors,version:VERSION,pre,bar:o.firstElementChild,say});
 }
 async function toggleLog(pre) {
   if (!pre.hidden) return void (pre.hidden = true);
@@ -66424,6 +66425,7 @@ new Menubar($("menubar"), [
     ...[...$("tb-engine").options].map((o) => [o.textContent, "", () => setEngine(o.value), ready, ui.engine === o.value]),
     null,
     ["ログの表示", "", showLog, ready],
+    ["診断設定", "", () => globalThis.KTWDiagnostics.settings(), true],
     ["補助ファイルを削除する", "", async () => {
       try {
         await host.call("clean", { work: info2.id });

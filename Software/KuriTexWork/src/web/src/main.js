@@ -181,6 +181,7 @@ async function run() {
     const t0 = Date.now(), tick = setInterval(() => say(`${label}　${((Date.now() - t0) / 1000).toFixed(0)}秒`, true), 1000);
     let label = "組版中", r;
     try { r = await host.call("compile", { work: info.id, engine: ui.engine }, p => { label = p; say(p, true); }); }
+    catch (e) { r = {ok:false,errors:[{msg:e.message+" "+(e.detail||"")}]}; }
     finally { clearInterval(tick); }
     if (r.stopped) { editor.untrack(source); say("組版を中止しました"); return; }
     if (!r.ok) {
@@ -239,6 +240,7 @@ function showErrors(r) {
       catch (e) { errorDialog(e); }
     } }, "このままPDFを表示")] : []),
     el("button", { onclick: () => toggleLog(pre) }, "ログを表示"), el("button", { onclick: hideOutput, title: "閉じる" }, "×")), list, pre);
+  globalThis.KTWDiagnostics.attach({host,info,engine:r.engine||ui.engine,errors:r.errors,version:VERSION,pre,bar:o.firstElementChild,say});
 }
 async function toggleLog(pre) {
   if (!pre.hidden) return void (pre.hidden = true);
@@ -630,6 +632,7 @@ new Menubar($("menubar"), [
     [compiling ? "タイプセットの中止" : "タイプセット", "Ctrl+Enter", run, W()], null,
     ...[...$("tb-engine").options].map(o => [o.textContent, "", () => setEngine(o.value), ready, ui.engine === o.value]), null,
     ["ログの表示", "", showLog, ready],
+    ["診断設定", "", () => globalThis.KTWDiagnostics.settings(), true],
     ["補助ファイルを削除する", "", async () => { try { await host.call("clean", { work: info.id }); say("補助ファイルを削除しました"); } catch (e) { errorDialog(e); } }, W() && !compiling],
   ]],
   ["コンテンツ", () => taggedMenu("content")],

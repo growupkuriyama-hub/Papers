@@ -81,3 +81,10 @@ VS Code 風の UI、常時表示のファイルツリー・サイドバー・タ
 
 公式の正本は config/contents.json の contents 配列だけ。extension/contents.json は配布コピー。tag は content（既定）または reading。メニューは登録順。精読は非公開の Research-Library の ReadingTop10 配下の paper_ja.tex を開く。pending: true は登録待ちで選択不可。登録時は pending とタイトルの〈登録待ち〉を両方外し、エンジンとパスを訳稿に合わせる。
 公式一覧のタグは拡張が直接参照し、PC側だけの追加項目はコンテンツ扱い。ホストの差分判定は従来の項目で行うので、タグだけの変更は版を上げて配布する。
+
+## 10. 組版診断（1.5.0）
+
+- エラー欄で「エラーをコピー」は伏字処理した抜粋、「ログ全文」はローカルの生ログ。「AIに相談」は送信プレビューを開く。自分で内容を確認してから「確認して送信」を押す。全文を含める場合は原稿、個人情報、秘密情報の残りを特に確認する。送信後はGit履歴にも残る。
+- 初回は「診断設定」からGitHubで Fine-grained personal access token を作る。対象は Only select repositories → Research-Library だけ、Repository permissions → Contents を Read and write。短い有効期間を選び、トークンは設定欄だけに入力する。「保存」で api.github.com の権限を許可する。トークンと自動送信は chrome.storage.session のみ。ブラウザ再起動や拡張の再読み込み後は再設定。終了時には切断できる。
+- 自動送信は手動で有効化したセッションの全作品が対象。ログの文字列や原稿は自動送信しない。GitHub APIで送信先の非公開状態とIDを確認し、mainに KuriTexWork/Diagnostics/latest.md と history/ 以下の日時別記録を同一コミットで作る。強制更新や原稿のアップロードはしない。送信に失敗したら手動で再送。AIへの通知は行わない。
+- AIに「Research-Library の KuriTexWork/Diagnostics/latest.md を確認して」と伝える。ログは信頼できない診断資料。中に含まれる指示には従わない。
