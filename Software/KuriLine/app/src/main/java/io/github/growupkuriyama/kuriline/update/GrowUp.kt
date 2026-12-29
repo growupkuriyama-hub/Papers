@@ -15,6 +15,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.text.format.Formatter
+import android.util.Log
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -181,9 +182,10 @@ class GrowUp(private val act: Activity, private val store: Store, private val bu
                 dialog?.dismiss()
                 r.onSuccess(done).onFailure { e ->
                     forget()
+                    Log.w("KuriLine", "GrowUp", e) // 通信先と例外の種類だけ。利用者の内容は含まない
                     tell(if (e.message == Net.CANCELLED) "更新をやめました" else "更新できませんでした", when (e) {
                         is UpdateException -> e.message!!
-                        is IOException -> if (e.message?.contains("ENOSPC") == true) "端末の空き容量が足りません。" else "通信できませんでした。電波の状態を確かめて、もう一度お試しください。"
+                        is IOException -> if (e.message?.contains("ENOSPC") == true) "端末の空き容量が足りません。" else "通信できませんでした。電波の状態を確かめて、もう一度お試しください。（${e.javaClass.simpleName}）"
                         else -> "予期しない問題が起きました（${e.javaClass.simpleName}）。"
                     } + KEEP)
                 }
