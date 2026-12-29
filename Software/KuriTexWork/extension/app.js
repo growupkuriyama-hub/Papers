@@ -66329,6 +66329,34 @@ async function openContent(id) {
 }
 var folder = (kind) => () => host.call("openFolder", { work: info2.id, kind }).catch(errorDialog);
 var W = () => ready && writable;
+async function taggedMenu(tag) {
+  try {
+    const res = await fetch(chrome.runtime.getURL("contents.json"), { cache: "no-store" });
+    if (!res.ok) throw new Error("contents.json: " + res.status);
+    const catalog = (await res.json()).contents;
+    const byId = new Map(catalog.map(c => [c.id, c]));
+    let entries;
+    try {
+      await loadContents();
+      entries = contents.map(c => ({ ...byId.get(c.id), ...c }));
+    } catch (e) {
+      if (tag !== "reading") throw e;
+      entries = catalog;
+    }
+    return entries.filter(c => (c.tag || "content") === tag).map(c => {
+      if (c.format === "pdf") {
+        const path = [c.repository, "blob", c.branch || "main", c.directory, c.pdf]
+          .join("/").split("/").map(encodeURIComponent).join("/");
+        const href = "https://github.com/" + path;
+        return { label: c.title, href, run: () => chrome.tabs.create({ url: href }) };
+      }
+      return { label: c.title, href: "editor.html?id=" + encodeURIComponent(c.id),
+        run: () => openContent(c.id), checked: c.id === info2?.id };
+    });
+  } catch (e) {
+    return [["設定ファイルを読めません", "", () => errorDialog(e), true]];
+  }
+}
 new Menubar($("menubar"), [
   ["ファイル", () => [
     ["保存", "Ctrl+S", () => save(), W()],
@@ -66405,14 +66433,8 @@ new Menubar($("menubar"), [
       }
     }, W() && !compiling]
   ]],
-  ["コンテンツ", async () => {
-    try {
-      await loadContents();
-    } catch (e) {
-      return [["設定ファイルを読めません", "", () => errorDialog(e), true]];
-    }
-    return contents.map((c) => ({ label: c.title, href: "editor.html?id=" + encodeURIComponent(c.id), run: () => openContent(c.id), checked: c.id === info2?.id }));
-  }],
+  ["コンテンツ", () => taggedMenu("content")],
+  ["論文精読📖", () => taggedMenu("reading")],
   ["ウィンドウ", () => [
     ["原稿とPDF", "", () => setLayout("both"), !!info2, ui.layout === "both"],
     ["原稿のみ", "", () => setLayout("tex"), !!info2, ui.layout === "tex"],
