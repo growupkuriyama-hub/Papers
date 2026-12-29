@@ -67410,6 +67410,7 @@ new Menubar($("menubar"), [
     }, W() && !compiling]
   ]],
   ["コンテンツ", () => taggedMenu("content")],
+  ["KuriTexEhon👦", () => taggedMenu("ehon")],
   ["TexManga✍", () => taggedMenu("manga")],
   ["論文精読📖", () => taggedMenu("reading")],
   ["原典精読🌈", () => taggedMenu("original")],
