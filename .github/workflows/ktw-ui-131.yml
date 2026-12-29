@@ -1,0 +1,62 @@
+name: KuriTexWork sync build
+on:
+  push:
+    branches: [build/ktw-ui-131]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Software/KuriTexWork
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: Software/KuriTexWork
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          bash src/build.sh
+          (cd src/host && go test ./...)
+          for n in 16 32 48; do cmp extension/icon$n.png extension/kuriyama-tab-$n.png; done
+          grep -q 'リフレッシュ✨' extension/editor.html
+          grep -q 'GrowUp🌱' extension/editor.html
+          python -m pip install playwright
+          python -m playwright install chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import os
+          root=os.path.abspath("extension")
+          with sync_playwright() as p:
+              c=p.chromium.launch_persistent_context("",channel="chromium",headless=True,args=["--disable-extensions-except="+root,"--load-extension="+root])
+              w=c.service_workers[0] if c.service_workers else c.wait_for_event("serviceworker",timeout=12000)
+              pg=c.new_page()
+              pg.goto(w.url.rsplit("/",1)[0]+"/editor.html?id=kanazawa")
+              pg.wait_for_timeout(2500)
+              for key,label in [('update','リフレッシュ✨'),('upload','Up決定🔥'),('upgrade','GrowUp🌱')]:
+                  btn=pg.locator("#tb-"+key)
+                  assert btn.text_content()==label
+                  for width in (800,1024,1280,1920):
+                      pg.set_viewport_size(dict(width=width,height=800))
+                      assert btn.evaluate("(b)=>b.scrollWidth<=b.clientWidth && b.getBoundingClientRect().right<=innerWidth")
+                  print("BUTTON OK",label)
+              for width in (480,640,800,1024,1280,1920):
+                  pg.set_viewport_size(dict(width=width,height=800))
+                  b=pg.locator('#tb-upload')
+                  r=b.bounding_box()
+                  assert abs(width-r['x']-r['width'])<=6, r
+                  assert b.evaluate("b=>getComputedStyle(b).backgroundColor==='rgb(255, 228, 196)'")
+                  assert b.evaluate("b=>{let u=b.getBoundingClientRect(),r=document.querySelector('#tb-update').getBoundingClientRect();return u.left-r.right>=50 || u.top>=r.bottom}")
+                  print('LAYOUT OK',width)
+              c.close()
+          PY
+          git add -f extension native-host/bin/kuritexwork-host.exe release.json LICENSES/npm
+          git diff --cached --stat
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build KuriTexWork 1.3.1'
+          git push origin HEAD:refs/heads/build/ktw-ui-131
