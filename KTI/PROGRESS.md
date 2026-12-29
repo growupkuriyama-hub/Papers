@@ -540,3 +540,49 @@
 - Next: independently label a fresh scanned mathematical PDF sample;
   continue bounded private intake and compare newer manuscript changes
   before indexing; do not confuse new source pins with proof audits.
+
+## 2026-12-29: private scan gap and two edition-specific Paper 13 tracks
+
+- Three connector PDFs matched the unchanged pinned private catalog
+  hashes. Fresh private database: three distinct byte hashes, 26 page
+  observations, 17 textless pages, 12 numbered candidate locators.
+  Reopening and replaying preserved all aggregate counts.
+- On two selected image-only pages of one Japanese mathematical source,
+  visually labelled one numbered lemma and no other numbered mathematical
+  headings (excluding the unnumbered example and section heading).
+  The native text extractor had zero searchable pages and no headings
+  on this sample: 0/1 recall, zero false positives, no OCR claim.
+  Local Tesseract has only English and orientation detection data; no
+  Japanese OCR evaluation was performed. This is a two-page diagnostic,
+  not corpus-wide recall. No private metadata, PDF, text, image or
+  database is published; all counts are batch observations.
+- Added `paper-13-cp328` at `6478503df2ff7044eccd56785632e63f6b06ba73`.
+  All 20 active EN/JA TeX blob hashes match audit merge `acf7990b`.
+  Its 41 numbered entries match the historical crosswalk; 32 mathematical
+  records point to its existing verification. Verified prior successful
+  run 52152273146 on proof `5fb7656b0a61b46779ee38942128d5efe94313bb`.
+  The arbitrary trim MCFG scope includes empty components; section 5.2
+  constants and the unnumbered table test have documented limitations.
+  This is not a fresh Lean run or independent audit.
+- The newly revised TeX is materially different from CP328. At main
+  checkout `812e5469772b378ad6bcfeabdb029c3ef0720317`, all 20 active
+  TeX blobs exactly match CP331 proof commit
+  `0c49f5b72f1aba272bf33b72d706c451c59ae792`. Added the distinct source
+  `paper-13-dec29` at that proof commit: 40 bilingual numbered locators.
+  CP331's successful CI run 52306535804 (324 regressions, 2996 axiom
+  queries) is confirmed. Its literal crosswalk names the earlier source
+  `a5115ff1` and describes later changes; no per-record Lean links are
+  attached to the new KTI track yet. The existing Lean verification
+  record remains intact. Next check its composite crosswalk and exact
+  changes claim by claim rather than copying CP328 links.
+- Edition controls distinguish CP325 2.7 (patterns) from CP328 2.7
+  (Evidence); CP328 3.7 (fixed-rank proposition) from latest 3.7
+  (binary form). Both current tracks locate 8.2, not the retired 8.3
+  research result, and the earlier track still carries its own scope.
+  Added 68 explicit TeX edges overall. Public index now 713 locators,
+  18 edition tracks, 510 edges, 139 edition-specific mathematical
+  records linked to audits. All 43 tests passed and four regenerated
+  artifacts match byte for byte.
+- Next: verify CP331 claim-specific links using the literal crosswalk,
+  older crosswalk and exact newer TeX; pursue Japanese scan coverage
+  only with available authorized OCR, and continue bounded private intake.
