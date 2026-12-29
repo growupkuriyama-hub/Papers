@@ -6,7 +6,7 @@ const at = p => new URL(p, document.baseURI).href;
 pdfjsLib.GlobalWorkerOptions.workerSrc = at("pdf.worker.mjs");
 
 export class Pane {
-  constructor(root, onpage, onfind) { this.root = root; this.onpage = onpage; this.onfind = onfind; }
+  constructor(root, onpage, onfind, onopen) { this.root = root; this.onpage = onpage; this.onfind = onfind; this.onopen = onopen; }
   async open(data, pos) {
     this.close();
     const box = document.createElement("div"), inner = document.createElement("div");
@@ -18,16 +18,17 @@ export class Pane {
       for (const a of await e.source.pdfPage.getAnnotations()) if (a.setOCGState) e.source.div.querySelector(`.annotationLayer [data-annotation-id="${a.id}"]`)?.classList.add("toggle");
     });
     const task = pdfjsLib.getDocument({ data, cMapUrl: at("cmaps/"), cMapPacked: true, standardFontDataUrl: at("standard_fonts/"), wasmUrl: at("wasm/"), iccUrl: at("iccs/"), enableXfa: false });
-    const me = this.cur = { box, inner, bus, viewer, task };
+    const me = this.cur = { box, inner, bus, eventBus: bus, viewer, task };
     const doc = await task.promise;
     if (this.cur !== me) return;
+    me.doc = doc;
     const ready = new Promise(r => bus.on("pagesinit", r, { once: true }));
     viewer.setDocument(doc); links.setDocument(doc);
     await ready;
     if (this.cur !== me) return;
     viewer.currentScaleValue = pos?.scale || "page-width";
     if (pos?.page) { await viewer.pagesPromise; if (this.cur !== me) return; this.#restore(pos); }
-    me.ready = true;
+    me.ready = true; this.onopen(me);
     const tell = () => { if (this.cur === me) this.onpage(viewer.currentPageNumber, doc.numPages); };
     bus.on("pagechanging", tell); box.addEventListener("scroll", tell, { passive: true }); tell();
     const found = e => { if (this.cur === me) this.onfind(e.matchesCount, e.state); };

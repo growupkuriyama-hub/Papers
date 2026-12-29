@@ -11,7 +11,7 @@ const rep = (p, a, b) => { const s = fs.readFileSync(p, "utf8"); if (!s.includes
 const cur = JSON.parse(fs.readFileSync(path.join(ext, "manifest.json"))).version;
 rep(path.join(D, "extension/manifest.json"), `"version": "${cur}"`, '"version": "9.0.1"'); rep(path.join(D, "src/host/main.go"), `"${cur}"`, '"9.0.1"');
 rep(path.join(D, "CHANGELOG_JA.md"), "# 変更履歴", "# 変更履歴\n\n## 9.0.1\n\n- 試験の変更点\n"); fs.writeFileSync(path.join(D, "extension/new.txt"), "new");
-{ const p = path.join(D, "config/contents.json"), j = JSON.parse(fs.readFileSync(p)); j.contents.push({ ...j.contents[0], id: "added", title: "追加された作品" }); fs.writeFileSync(p, JSON.stringify(j)); } fs.rmSync(path.join(D, "extension/icon16.png")); rep(path.join(D, "extension/manifest.json"), '"16": "icon16.png", ', "");
+{ const p = path.join(D, "config/contents.json"), j = JSON.parse(fs.readFileSync(p)); j.contents.push({ ...j.contents[0], id: "added", title: "追加された作品" }); fs.writeFileSync(p, JSON.stringify(j)); } fs.rmSync(path.join(D, "extension/icon16.png")); rep(path.join(D, "extension/manifest.json"), '"16":"icon16.png",', "");
 fs.rmSync(path.join(D, "native-host/bin"), { recursive: true }); fs.mkdirSync(path.join(D, "native-host/bin"));
 sh(path.join(D, "src/host"), "go", "build", "-o", path.join(D, "native-host/bin/kuritexwork-host"), ".");
 sh(D, "node", path.join(pkg, "src/web/release.mjs"), D);

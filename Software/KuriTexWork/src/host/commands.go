@@ -249,6 +249,22 @@ func init() {
 			}
 			return true, nil, w.resolve(s.ctx, a.Choice)
 		}),
+		"notes": on(func(s *server, _ int64, a workArg) (any, []byte, error) {
+			r, err := s.home.notesList(a.Work)
+			return r, nil, err
+		}),
+		"noteSave": on(func(s *server, _ int64, a struct {
+			Doc json.RawMessage `json:"doc"`
+		}) (any, []byte, error) {
+			r, err := s.home.noteSave(a.Doc)
+			return r, nil, err
+		}),
+		"notesSync": on(func(s *server, _ int64, a struct {
+			Quiet bool `json:"quiet"`
+		}) (any, []byte, error) {
+			r, err := s.home.notesSync(context.WithoutCancel(s.ctx), a.Quiet) // タブを閉じても、書いたコメントは送り終える
+			return r, nil, err
+		}),
 		"fullRefresh": on(func(s *server, id int64, _ none) (any, []byte, error) {
 			r, err := s.home.fullRefresh(s.ctx, func(t string) { s.progress(id, t) })
 			return r, nil, err

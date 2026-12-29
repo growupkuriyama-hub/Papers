@@ -282,9 +282,9 @@ var Text = class _Text {
   deserialized again via [`Text.of`](https://codemirror.net/6/docs/ref/#state.Text^of)).
   */
   toJSON() {
-    let lines = [];
-    this.flatten(lines);
-    return lines;
+    let lines2 = [];
+    this.flatten(lines2);
+    return lines2;
   }
   /**
   @internal
@@ -342,11 +342,11 @@ var TextLeaf = class _TextLeaf extends Text {
     if (!(text instanceof _TextLeaf))
       return super.replace(from, to, text);
     [from, to] = clip(this, from, to);
-    let lines = appendText(this.text, appendText(text.text, sliceText(this.text, 0, from)), to);
+    let lines2 = appendText(this.text, appendText(text.text, sliceText(this.text, 0, from)), to);
     let newLen = this.length + text.length - (to - from);
-    if (lines.length <= 32)
-      return new _TextLeaf(lines, newLen);
-    return TextNode.from(_TextLeaf.split(lines, []), newLen);
+    if (lines2.length <= 32)
+      return new _TextLeaf(lines2, newLen);
+    return TextNode.from(_TextLeaf.split(lines2, []), newLen);
   }
   sliceString(from, to = this.length, lineSep = "\n") {
     [from, to] = clip(this, from, to);
@@ -466,10 +466,10 @@ var TextNode = class _TextNode extends Text {
     }
   }
   static from(children, length = children.reduce((l, ch) => l + ch.length + 1, -1)) {
-    let lines = 0;
+    let lines2 = 0;
     for (let ch of children)
-      lines += ch.lines;
-    if (lines < 32) {
+      lines2 += ch.lines;
+    if (lines2 < 32) {
       let flat = [];
       for (let ch of children)
         ch.flatten(flat);
@@ -477,7 +477,7 @@ var TextNode = class _TextNode extends Text {
     }
     let chunk = Math.max(
       32,
-      lines >> 5
+      lines2 >> 5
       /* Tree.BranchShift */
     ), maxChunk = chunk << 1, minChunk = chunk >> 1;
     let chunked = [], currentLines = 0, currentLen = -1, currentChunk = [];
@@ -1817,8 +1817,8 @@ var StateField = class _StateField {
   way it is initialized. Can be useful when you need to provide a
   non-default starting value for the field.
   */
-  init(create) {
-    return [this, initField.of({ field: this, create })];
+  init(create2) {
+    return [this, initField.of({ field: this, create: create2 })];
   }
   /**
   State field instances can be used as
@@ -3640,7 +3640,7 @@ var StyleModule = class {
 };
 function splitSelector(selector) {
   if (/^@/.test(selector)) return [selector];
-  let result = [], depth2 = 0, inStr = null, lastNonSpace = 0, cut = 0;
+  let result = [], depth2 = 0, inStr = null, lastNonSpace = 0, cut2 = 0;
   for (let i2 = 0; i2 < selector.length; i2++) {
     let next = selector[i2];
     if (next == "\\") {
@@ -3653,13 +3653,13 @@ function splitSelector(selector) {
     } else if ((next == "]" || next == ")") && !inStr) {
       depth2--;
     } else if (next == "," && !depth2 && !inStr) {
-      result.push(selector.slice(cut, lastNonSpace));
-      cut = i2 + 1;
+      result.push(selector.slice(cut2, lastNonSpace));
+      cut2 = i2 + 1;
     }
     if (/\S/.test(next)) lastNonSpace = i2 + 1;
-    else if (i2 == cut) cut++;
+    else if (i2 == cut2) cut2++;
   }
-  result.push(selector.slice(cut, lastNonSpace));
+  result.push(selector.slice(cut2, lastNonSpace));
   return result;
 }
 var adoptedSet = /* @__PURE__ */ new Map();
@@ -4229,7 +4229,7 @@ var BlockWrapper = class _BlockWrapper extends RangeValue {
 BlockWrapper.prototype.startSide = BlockWrapper.prototype.endSide = -1;
 var isElt = (node) => node.nodeType == 1;
 var isText = (node) => node.nodeType == 3;
-function getSelection(root) {
+function getSelection2(root) {
   let target;
   if (root.nodeType == 11) {
     target = root.getSelection ? root : root.ownerDocument;
@@ -5064,9 +5064,9 @@ var viewPlugin = /* @__PURE__ */ Facet.define({
   }
 });
 var ViewPlugin = class _ViewPlugin {
-  constructor(id, create, domEventHandlers, domEventObservers, buildExtensions) {
+  constructor(id, create2, domEventHandlers, domEventObservers, buildExtensions) {
     this.id = id;
-    this.create = create;
+    this.create = create2;
     this.domEventHandlers = domEventHandlers;
     this.domEventObservers = domEventObservers;
     this.baseExtensions = buildExtensions(this);
@@ -5082,9 +5082,9 @@ var ViewPlugin = class _ViewPlugin {
   Define a plugin from a constructor function that creates the
   plugin's value, given an editor view.
   */
-  static define(create, spec) {
+  static define(create2, spec) {
     const { eventHandlers, eventObservers, provide, decorations: deco } = spec || {};
-    return new _ViewPlugin(nextPluginID++, create, eventHandlers, eventObservers, (plugin) => {
+    return new _ViewPlugin(nextPluginID++, create2, eventHandlers, eventObservers, (plugin) => {
       let ext = [];
       if (deco)
         ext.push(decorations.of((view) => {
@@ -5466,8 +5466,8 @@ var Tile = class {
   }
   domPosFor(off, side) {
     let index = domIndex(this.dom);
-    let after = this.length ? off > 0 : side > 0;
-    return new DOMPos(this.parent.dom, index + (after ? 1 : 0), off == 0 || off == this.length);
+    let after2 = this.length ? off > 0 : side > 0;
+    return new DOMPos(this.parent.dom, index + (after2 ? 1 : 0), off == 0 || off == this.length);
   }
   markDirty(attrs) {
     this.flags &= -3;
@@ -5595,7 +5595,7 @@ var DocTile = class extends CompositeTile {
   // such widgets (used for selection drawing, which needs to be able
   // to get coordinates for positions that aren't valid cursor positions).
   resolveBlock(pos, side) {
-    let before, beforeOff = -1, after, afterOff = -1;
+    let before, beforeOff = -1, after2, afterOff = -1;
     this.blockTiles((tile, off) => {
       let end = off + tile.length;
       if (pos >= off && pos <= end) {
@@ -5609,15 +5609,15 @@ var DocTile = class extends CompositeTile {
           before = tile;
           beforeOff = pos - off;
         }
-        if ((end > pos || pos == off && (side > 1 ? tile.length : tile.covers(-1))) && (!after || !tile.isWidget() && after.isWidget())) {
-          after = tile;
+        if ((end > pos || pos == off && (side > 1 ? tile.length : tile.covers(-1))) && (!after2 || !tile.isWidget() && after2.isWidget())) {
+          after2 = tile;
           afterOff = pos - off;
         }
       }
     });
-    if (!before && !after)
+    if (!before && !after2)
       throw new Error("No tile at position " + pos);
-    return before && side < 0 || !after ? { tile: before, offset: beforeOff } : { tile: after, offset: afterOff };
+    return before && side < 0 || !after2 ? { tile: before, offset: beforeOff } : { tile: after2, offset: afterOff };
   }
 };
 var BlockWrapperTile = class _BlockWrapperTile extends CompositeTile {
@@ -5669,15 +5669,15 @@ var LineTile = class _LineTile extends CompositeTile {
   // returned to be before (-2) or after (2) widgets that would always
   // be after/before a cursor position.
   resolveInline(pos, side, forCoords = false) {
-    let before = null, beforeOff = -1, after = null, afterOff = -1;
+    let before = null, beforeOff = -1, after2 = null, afterOff = -1;
     function scan(tile, pos2) {
       for (let i2 = 0, off = 0; i2 < tile.children.length && off <= pos2; i2++) {
         let child = tile.children[i2], end = off + child.length;
         if (end >= pos2) {
           if (child.isComposite()) {
             scan(child, pos2 - off);
-          } else if ((!after || forCoords && after.isHidden && (side > 0 && !(after.flags & 32) || forCoords && onSameLine(after, child))) && (end > pos2 || child.flags & 32 && side <= 1)) {
-            after = child;
+          } else if ((!after2 || forCoords && after2.isHidden && (side > 0 && !(after2.flags & 32) || forCoords && onSameLine(after2, child))) && (end > pos2 || child.flags & 32 && side <= 1)) {
+            after2 = child;
             afterOff = pos2 - off;
           } else if (off < pos2 || child.flags & 16 && !(forCoords && child.isHidden) && side >= -1) {
             before = child;
@@ -5688,7 +5688,7 @@ var LineTile = class _LineTile extends CompositeTile {
       }
     }
     scan(this, pos);
-    let target = (side < 0 ? before : after) || before || after;
+    let target = (side < 0 ? before : after2) || before || after2;
     return target ? { tile: target, offset: target == before ? beforeOff : afterOff } : null;
   }
   coordsIn(pos, side, rtl) {
@@ -6806,7 +6806,7 @@ var DocView = class {
           dom.blur();
           dom.focus({ preventScroll: true });
         }
-        let rawSel = getSelection(view.root);
+        let rawSel = getSelection2(view.root);
         if (!rawSel) ;
         else if (main.empty) {
           if (browser.gecko) {
@@ -6856,7 +6856,7 @@ var DocView = class {
     if (this.hasComposition)
       return;
     let { view } = this, cursor = view.state.selection.main;
-    let sel = getSelection(view.root);
+    let sel = getSelection2(view.root);
     let { anchorNode, anchorOffset } = view.observer.selectionRange;
     if (!sel || !cursor.empty || !cursor.assoc || !sel.modify)
       return;
@@ -6866,8 +6866,8 @@ var DocView = class {
     let lineStart = line.posAtStart;
     if (cursor.head == lineStart || cursor.head == lineStart + line.length)
       return;
-    let before = this.coordsAt(cursor.head, -1), after = this.coordsAt(cursor.head, 1);
-    if (!before || !after || before.bottom > after.top)
+    let before = this.coordsAt(cursor.head, -1), after2 = this.coordsAt(cursor.head, 1);
+    if (!before || !after2 || before.bottom > after2.top)
       return;
     let dom = this.domAtPos(cursor.head + cursor.assoc, cursor.assoc);
     sel.collapse(dom.node, dom.offset);
@@ -6883,9 +6883,9 @@ var DocView = class {
       return this.tile.dom.compareDocumentPosition(node) & 2 ? 0 : this.view.state.doc.length;
     let start2 = tile.posAtStart;
     if (tile.isComposite()) {
-      let after;
+      let after2;
       if (node == tile.dom) {
-        after = tile.dom.childNodes[offset];
+        after2 = tile.dom.childNodes[offset];
       } else {
         let bias = maxOffset(node) == 0 ? 0 : offset == 0 ? -1 : 1;
         for (; ; ) {
@@ -6901,19 +6901,19 @@ var DocView = class {
           node = parent;
         }
         if (bias < 0)
-          after = node;
+          after2 = node;
         else
-          after = node.nextSibling;
+          after2 = node.nextSibling;
       }
-      if (after == tile.dom.firstChild)
+      if (after2 == tile.dom.firstChild)
         return start2;
-      while (after && !Tile.get(after))
-        after = after.nextSibling;
-      if (!after)
+      while (after2 && !Tile.get(after2))
+        after2 = after2.nextSibling;
+      if (!after2)
         return start2 + tile.length;
       for (let i2 = 0, pos = start2; ; i2++) {
         let child = tile.children[i2];
-        if (child.dom == after)
+        if (child.dom == after2)
           return pos;
         pos += child.length + child.breakAfter;
       }
@@ -6931,7 +6931,7 @@ var DocView = class {
   }
   inlineDOMNearPos(pos, side) {
     let before, beforeOff = -1, beforeBad = false;
-    let after, afterOff = -1, afterBad = false;
+    let after2, afterOff = -1, afterBad = false;
     this.tile.blockTiles((tile, off) => {
       if (tile.isWidget()) {
         if (tile.flags & 32 && off >= pos)
@@ -6945,22 +6945,22 @@ var DocView = class {
           beforeOff = pos - off;
           beforeBad = end < pos;
         }
-        if (end >= pos && !after) {
-          after = tile;
+        if (end >= pos && !after2) {
+          after2 = tile;
           afterOff = pos - off;
           afterBad = off > pos;
         }
-        if (off > pos && after)
+        if (off > pos && after2)
           return true;
       }
     });
-    if (!before && !after)
+    if (!before && !after2)
       return this.domAtPos(pos, side);
-    if (beforeBad && after)
+    if (beforeBad && after2)
       before = null;
     else if (afterBad && before)
-      after = null;
-    return before && side < 0 || !after ? before.domIn(beforeOff, side) : after.domIn(afterOff, side);
+      after2 = null;
+    return before && side < 0 || !after2 ? before.domIn(beforeOff, side) : after2.domIn(afterOff, side);
   }
   // Get the coord of the element at the given side of the given
   // position. If rtl is given, flatten it using that text direction.
@@ -7686,9 +7686,9 @@ var DOMReader = class {
     this.text += LineBreakPlaceholder;
     this.afterBreak = true;
   }
-  readRange(start2, after, end) {
+  readRange(start2, after2, end) {
     for (let cur = start2; cur; ) {
-      if (after) {
+      if (after2) {
         let next = cur.nextSibling;
         if (!next) {
           cur = cur.parentNode;
@@ -7702,7 +7702,7 @@ var DOMReader = class {
           break;
         } else {
           cur = next;
-          after = false;
+          after2 = false;
         }
       } else {
         this.findPointBefore(cur);
@@ -7733,7 +7733,7 @@ var DOMReader = class {
             this.lineBreak();
           }
         }
-        after = true;
+        after2 = true;
       }
     }
     return this;
@@ -7866,15 +7866,15 @@ var DOMChange = class {
   }
 };
 function domBoundsFor(docTile, from, to) {
-  let before = null, after = null;
+  let before = null, after2 = null;
   let scan = (tile, off) => {
-    for (let i2 = 0; i2 < tile.children.length && !after; i2++) {
+    for (let i2 = 0; i2 < tile.children.length && !after2; i2++) {
       let next = tile.children[i2], end = off + next.length;
       if (next.dom.parentNode == tile.dom) {
         if (end < from)
           before = next;
         else if (off > to)
-          after = next;
+          after2 = next;
         else if (off < from || end > to)
           scan(next, off);
       }
@@ -7884,9 +7884,9 @@ function domBoundsFor(docTile, from, to) {
   scan(docTile, 0);
   return {
     from: before ? before.posAtEnd + before.breakAfter : 0,
-    to: after ? after.posAtStart : docTile.length,
+    to: after2 ? after2.posAtStart : docTile.length,
     startDOM: before ? before.dom : null,
-    endDOM: after ? after.dom : null
+    endDOM: after2 ? after2.dom : null
   };
 }
 function applyDOMChange(view, domChange) {
@@ -7900,14 +7900,14 @@ function applyDOMChange(view, domChange) {
       preferredPos = sel.to;
       preferredSide = "end";
     }
-    let cmp = state.doc.sliceString(from, to, LineBreakPlaceholder), selEnd, diff2;
-    if (!sel.empty && sel.from >= from && sel.to <= to && (domChange.typeOver || cmp != domChange.text) && cmp.slice(0, sel.from - from) == domChange.text.slice(0, sel.from - from) && cmp.slice(sel.to - from) == domChange.text.slice(selEnd = domChange.text.length - (cmp.length - (sel.to - from)))) {
+    let cmp2 = state.doc.sliceString(from, to, LineBreakPlaceholder), selEnd, diff2;
+    if (!sel.empty && sel.from >= from && sel.to <= to && (domChange.typeOver || cmp2 != domChange.text) && cmp2.slice(0, sel.from - from) == domChange.text.slice(0, sel.from - from) && cmp2.slice(sel.to - from) == domChange.text.slice(selEnd = domChange.text.length - (cmp2.length - (sel.to - from)))) {
       change = {
         from: sel.from,
         to: sel.to,
         insert: Text.of(domChange.text.slice(sel.from - from, selEnd).split(LineBreakPlaceholder))
       };
-    } else if (diff2 = findDiff(cmp, domChange.text, preferredPos - from, preferredSide)) {
+    } else if (diff2 = findDiff(cmp2, domChange.text, preferredPos - from, preferredSide)) {
       if (browser.chrome && lastKey == 13 && diff2.toB == diff2.from + 2 && domChange.text.slice(diff2.from, diff2.toB) == LineBreakPlaceholder + LineBreakPlaceholder)
         diff2.toB--;
       change = {
@@ -7985,8 +7985,8 @@ function applyDefaultInsert(view, change, newSel) {
     };
   } else if (change.from >= sel.from && change.to <= sel.to && change.to - change.from >= (sel.to - sel.from) / 3 && (!newSel || newSel.main.empty && newSel.main.from == change.from + change.insert.length) && view.inputState.composing < 0) {
     let before = sel.from < change.from ? startState.sliceDoc(sel.from, change.from) : "";
-    let after = sel.to > change.to ? startState.sliceDoc(change.to, sel.to) : "";
-    tr = startState.replaceSelection(view.state.toText(before + change.insert.sliceString(0, void 0, view.state.lineBreak) + after));
+    let after2 = sel.to > change.to ? startState.sliceDoc(change.to, sel.to) : "";
+    tr = startState.replaceSelection(view.state.toText(before + change.insert.sliceString(0, void 0, view.state.lineBreak) + after2));
   } else {
     let changes = startState.changes(change);
     let mainSel = newSel && newSel.main.to <= changes.newLength ? newSel.main : void 0;
@@ -8447,7 +8447,7 @@ function isInPrimarySelection(view, event) {
   let { main } = view.state.selection;
   if (main.empty)
     return false;
-  let sel = getSelection(view.root);
+  let sel = getSelection2(view.root);
   if (!sel || sel.rangeCount == 0)
     return true;
   let rects = sel.getRangeAt(0).getClientRects();
@@ -8938,16 +8938,16 @@ var HeightOracle = class {
     this.lineLength = 30;
   }
   heightForGap(from, to) {
-    let lines = this.doc.lineAt(to).number - this.doc.lineAt(from).number + 1;
+    let lines2 = this.doc.lineAt(to).number - this.doc.lineAt(from).number + 1;
     if (this.lineWrapping)
-      lines += Math.max(0, Math.ceil((to - from - lines * this.lineLength * 0.5) / this.lineLength));
-    return this.lineHeight * lines;
+      lines2 += Math.max(0, Math.ceil((to - from - lines2 * this.lineLength * 0.5) / this.lineLength));
+    return this.lineHeight * lines2;
   }
   heightForLine(length) {
     if (!this.lineWrapping)
       return this.lineHeight;
-    let lines = 1 + Math.max(0, Math.ceil((length - this.lineLength) / Math.max(1, this.lineLength - 5)));
-    return lines * this.lineHeight;
+    let lines2 = 1 + Math.max(0, Math.ceil((length - this.lineLength) / Math.max(1, this.lineLength - 5)));
+    return lines2 * this.lineHeight;
   }
   setDoc(doc2) {
     this.doc = doc2;
@@ -9123,10 +9123,10 @@ var HeightMap = class _HeightMap {
   static of(nodes) {
     if (nodes.length == 1)
       return nodes[0];
-    let i2 = 0, j = nodes.length, before = 0, after = 0;
+    let i2 = 0, j = nodes.length, before = 0, after2 = 0;
     for (; ; ) {
       if (i2 == j) {
-        if (before > after * 2) {
+        if (before > after2 * 2) {
           let split = nodes[i2 - 1];
           if (split.break)
             nodes.splice(--i2, 1, split.left, null, split.right);
@@ -9134,25 +9134,25 @@ var HeightMap = class _HeightMap {
             nodes.splice(--i2, 1, split.left, split.right);
           j += 1 + split.break;
           before -= split.size;
-        } else if (after > before * 2) {
+        } else if (after2 > before * 2) {
           let split = nodes[j];
           if (split.break)
             nodes.splice(j, 1, split.left, null, split.right);
           else
             nodes.splice(j, 1, split.left, split.right);
           j += 2 + split.break;
-          after -= split.size;
+          after2 -= split.size;
         } else {
           break;
         }
-      } else if (before < after) {
+      } else if (before < after2) {
         let next = nodes[i2++];
         if (next)
           before += next.size;
       } else {
         let next = nodes[--j];
         if (next)
-          after += next.size;
+          after2 += next.size;
       }
     }
     let brk = false;
@@ -9260,15 +9260,15 @@ var HeightMapGap = class _HeightMapGap extends HeightMap {
   }
   heightMetrics(oracle, offset) {
     let firstLine = oracle.doc.lineAt(offset).number, lastLine = oracle.doc.lineAt(offset + this.length).number;
-    let lines = lastLine - firstLine + 1;
+    let lines2 = lastLine - firstLine + 1;
     let perLine, perChar = 0;
     if (oracle.lineWrapping) {
-      let totalPerLine = Math.min(this.height, oracle.lineHeight * lines);
-      perLine = totalPerLine / lines;
-      if (this.length > lines + 1)
-        perChar = (this.height - totalPerLine) / (this.length - lines - 1);
+      let totalPerLine = Math.min(this.height, oracle.lineHeight * lines2);
+      perLine = totalPerLine / lines2;
+      if (this.length > lines2 + 1)
+        perChar = (this.height - totalPerLine) / (this.length - lines2 - 1);
     } else {
-      perLine = this.height / lines;
+      perLine = this.height / lines2;
     }
     return { firstLine, lastLine, perLine, perChar };
   }
@@ -9315,13 +9315,13 @@ var HeightMapGap = class _HeightMapGap extends HeightMap {
     }
   }
   replace(from, to, nodes) {
-    let after = this.length - to;
-    if (after > 0) {
+    let after2 = this.length - to;
+    if (after2 > 0) {
       let last2 = nodes[nodes.length - 1];
       if (last2 instanceof _HeightMapGap)
-        nodes[nodes.length - 1] = new _HeightMapGap(last2.length + after);
+        nodes[nodes.length - 1] = new _HeightMapGap(last2.length + after2);
       else
-        nodes.push(null, new _HeightMapGap(after - 1));
+        nodes.push(null, new _HeightMapGap(after2 - 1));
     }
     if (from > 0) {
       let first = nodes[0];
@@ -9499,9 +9499,9 @@ var HeightMapBranch = class extends HeightMap {
   }
 };
 function mergeGaps(nodes, around) {
-  let before, after;
-  if (nodes[around] == null && (before = nodes[around - 1]) instanceof HeightMapGap && (after = nodes[around + 1]) instanceof HeightMapGap)
-    nodes.splice(around - 1, 3, new HeightMapGap(before.length + 1 + after.length));
+  let before, after2;
+  if (nodes[around] == null && (before = nodes[around - 1]) instanceof HeightMapGap && (after2 = nodes[around + 1]) instanceof HeightMapGap)
+    nodes.splice(around - 1, 3, new HeightMapGap(before.length + 1 + after2.length));
 }
 var relevantWidgetHeight = 5;
 var NodeBuilder = class _NodeBuilder {
@@ -10769,7 +10769,7 @@ var DOMObserver = class {
   }
   readSelectionRange() {
     let { view } = this;
-    let selection = view.dom.isConnected ? getSelection(view.root) : null;
+    let selection = view.dom.isConnected ? getSelection2(view.root) : null;
     if (!selection)
       return false;
     let range = browser.safari && view.root.nodeType == 11 && view.root.activeElement == this.dom && safariSelectionRangeHack(this.view, selection) || selection;
@@ -11179,7 +11179,7 @@ var EditContextManager = class {
     for (let event in this.handlers)
       context.addEventListener(event, this.handlers[event]);
     this.measureReq = { read: (view2) => {
-      let sel = getSelection(view2.root);
+      let sel = getSelection2(view2.root);
       if (sel && sel.rangeCount)
         this.editContext.updateSelectionBounds(sel.getRangeAt(0).getBoundingClientRect());
     } };
@@ -13226,7 +13226,7 @@ var gutterView = /* @__PURE__ */ ViewPlugin.fromClass(class {
     this.prevViewport = update2.view.viewport;
   }
   syncGutters(detach) {
-    let after = this.dom.nextSibling;
+    let after2 = this.dom.nextSibling;
     if (detach) {
       this.dom.remove();
       if (this.domAfter)
@@ -13263,7 +13263,7 @@ var gutterView = /* @__PURE__ */ ViewPlugin.fromClass(class {
     for (let cx of contexts)
       cx.finish();
     if (detach) {
-      this.view.scrollDOM.insertBefore(this.dom, after);
+      this.view.scrollDOM.insertBefore(this.dom, after2);
       if (this.domAfter)
         this.view.scrollDOM.appendChild(this.domAfter);
     }
@@ -13316,8 +13316,8 @@ var gutterView = /* @__PURE__ */ ViewPlugin.fromClass(class {
     if (!value || value.gutters.length == 0 || !value.fixed)
       return null;
     let before = value.dom.getBoundingClientRect();
-    let after = (_a2 = value.domAfter) === null || _a2 === void 0 ? void 0 : _a2.getBoundingClientRect();
-    return view.textDirection == Direction.LTR ? { left: before.right, right: after === null || after === void 0 ? void 0 : after.left, elt: value.dom } : { right: before.left, left: after === null || after === void 0 ? void 0 : after.right, elt: value.dom };
+    let after2 = (_a2 = value.domAfter) === null || _a2 === void 0 ? void 0 : _a2.getBoundingClientRect();
+    return view.textDirection == Direction.LTR ? { left: before.right, right: after2 === null || after2 === void 0 ? void 0 : after2.left, elt: value.dom } : { right: before.left, left: after2 === null || after2 === void 0 ? void 0 : after2.right, elt: value.dom };
   })
 });
 function asArray2(val) {
@@ -13468,9 +13468,9 @@ var GutterElement = class {
         let next = this.markers[iOld++];
         if (next.toDOM) {
           next.destroy(domPos);
-          let after = domPos.nextSibling;
+          let after2 = domPos.nextSibling;
           domPos.remove();
-          domPos = after;
+          domPos = after2;
         }
       }
       if (!marker)
@@ -13567,9 +13567,9 @@ function lineNumbers(config = {}) {
     lineNumberGutter
   ];
 }
-function maxLineNumber(lines) {
+function maxLineNumber(lines2) {
   let last2 = 9;
-  while (last2 < lines)
+  while (last2 < lines2)
     last2 = last2 * 10 + 9;
   return last2;
 }
@@ -14079,12 +14079,12 @@ var BaseNode = class {
   cursor(mode = 0) {
     return new TreeCursor(this, mode);
   }
-  getChild(type, before = null, after = null) {
-    let r = getChildren(this, type, before, after);
+  getChild(type, before = null, after2 = null) {
+    let r = getChildren(this, type, before, after2);
     return r.length ? r[0] : null;
   }
-  getChildren(type, before = null, after = null) {
-    return getChildren(this, type, before, after);
+  getChildren(type, before = null, after2 = null) {
+    return getChildren(this, type, before, after2);
   }
   resolve(pos, side = 0) {
     return resolveNode(this, pos, side, false);
@@ -14255,7 +14255,7 @@ var TreeNode = class _TreeNode extends BaseNode {
     return this._tree.toString();
   }
 };
-function getChildren(node, type, before, after) {
+function getChildren(node, type, before, after2) {
   let cur = node.cursor(), result = [];
   if (!cur.firstChild())
     return result;
@@ -14266,12 +14266,12 @@ function getChildren(node, type, before, after) {
         return result;
     }
   for (; ; ) {
-    if (after != null && cur.type.is(after))
+    if (after2 != null && cur.type.is(after2))
       return result;
     if (cur.type.is(type))
       result.push(cur.node);
     if (!cur.nextSibling())
-      return after == null ? result : [];
+      return after2 == null ? result : [];
   }
 }
 function matchNodeContext(node, context, i2 = context.length - 1) {
@@ -14372,9 +14372,9 @@ var BufferNode = class _BufferNode extends BaseNode {
   }
   get nextSibling() {
     let { buffer } = this.context;
-    let after = buffer.buffer[this.index + 3];
-    if (after < (this._parent ? buffer.buffer[this._parent.index + 3] : buffer.buffer.length))
-      return new _BufferNode(this.context, this._parent, after);
+    let after2 = buffer.buffer[this.index + 3];
+    if (after2 < (this._parent ? buffer.buffer[this._parent.index + 3] : buffer.buffer.length))
+      return new _BufferNode(this.context, this._parent, after2);
     return this.externalSibling(1);
   }
   get prevSibling() {
@@ -14415,21 +14415,21 @@ var BufferNode = class _BufferNode extends BaseNode {
 function iterStack(heads) {
   if (!heads.length)
     return null;
-  let pick = 0, picked = heads[0];
+  let pick = 0, picked2 = heads[0];
   for (let i2 = 1; i2 < heads.length; i2++) {
     let node = heads[i2];
-    if (node.from > picked.from || node.to < picked.to) {
-      picked = node;
+    if (node.from > picked2.from || node.to < picked2.to) {
+      picked2 = node;
       pick = i2;
     }
   }
-  let next = picked instanceof TreeNode && picked.index < 0 ? null : picked.parent;
+  let next = picked2 instanceof TreeNode && picked2.index < 0 ? null : picked2.parent;
   let newHeads = heads.slice();
   if (next)
     newHeads[pick] = next;
   else
     newHeads.splice(pick, 1);
-  return new StackIterator(newHeads, picked);
+  return new StackIterator(newHeads, picked2);
 }
 var StackIterator = class {
   constructor(heads, node) {
@@ -14621,9 +14621,9 @@ var TreeCursor = class {
           /* Side.DontCare */
         ));
     } else {
-      let after = buffer.buffer[this.index + 3];
-      if (after < (d < 0 ? buffer.buffer.length : buffer.buffer[this.stack[d] + 3]))
-        return this.yieldBuf(after);
+      let after2 = buffer.buffer[this.index + 3];
+      if (after2 < (d < 0 ? buffer.buffer.length : buffer.buffer[this.stack[d] + 3]))
+        return this.yieldBuf(after2);
     }
     return d < 0 ? this.yield(this.buffer.parent.nextChild(this.buffer.index + dir, dir, 0, 4, this.mode)) : false;
   }
@@ -15130,13 +15130,13 @@ var TreeFragment = class _TreeFragment {
       let nextPos = nextC ? nextC.fromA : 1e9;
       if (nextPos - pos >= minGap)
         while (nextF && nextF.from < nextPos) {
-          let cut = nextF;
-          if (pos >= cut.from || nextPos <= cut.to || off) {
-            let fFrom = Math.max(cut.from, pos) - off, fTo = Math.min(cut.to, nextPos) - off;
-            cut = fFrom >= fTo ? null : new _TreeFragment(fFrom, fTo, cut.tree, cut.offset + off, cut.openStart || cI > 0, cut.openEnd || !!nextC);
+          let cut2 = nextF;
+          if (pos >= cut2.from || nextPos <= cut2.to || off) {
+            let fFrom = Math.max(cut2.from, pos) - off, fTo = Math.min(cut2.to, nextPos) - off;
+            cut2 = fFrom >= fTo ? null : new _TreeFragment(fFrom, fTo, cut2.tree, cut2.offset + off, cut2.openStart || cI > 0, cut2.openEnd || !!nextC);
           }
-          if (cut)
-            result.push(cut);
+          if (cut2)
+            result.push(cut2);
           if (nextF.to > nextPos)
             break;
           nextF = fI < fragments.length ? fragments[fI++] : null;
@@ -16560,8 +16560,8 @@ function bracketedAligned(context) {
   }
 }
 function delimitedStrategy(context, align, units, closing, closedAt) {
-  let after = context.textAfter, space = after.match(/^\s*/)[0].length;
-  let closed = closing && after.slice(space, space + closing.length) == closing || closedAt == context.pos + space;
+  let after2 = context.textAfter, space = after2.match(/^\s*/)[0].length;
+  let closed = closing && after2.slice(space, space + closing.length) == closing || closedAt == context.pos + space;
   let aligned = align ? bracketedAligned(context) : null;
   if (aligned)
     return closed ? context.column(aligned.from) : context.column(aligned.to);
@@ -17018,8 +17018,8 @@ var HistEvent = class _HistEvent {
     this.startSelection = startSelection;
     this.selectionsAfter = selectionsAfter;
   }
-  setSelAfter(after) {
-    return new _HistEvent(this.changes, this.effects, this.mapped, this.startSelection, after);
+  setSelAfter(after2) {
+    return new _HistEvent(this.changes, this.effects, this.mapped, this.startSelection, after2);
   }
   toJSON() {
     var _a2, _b, _c;
@@ -17482,9 +17482,9 @@ function isBetweenBrackets(state, pos) {
   if (/\(\)|\[\]|\{\}/.test(state.sliceDoc(pos - 1, pos + 1)))
     return { from: pos, to: pos };
   let context = syntaxTree(state).resolveInner(pos);
-  let before = context.childBefore(pos), after = context.childAfter(pos), closedBy;
-  if (before && after && before.to <= pos && after.from >= pos && (closedBy = before.type.prop(NodeProp.closedBy)) && closedBy.indexOf(after.name) > -1 && state.doc.lineAt(before.to).from == state.doc.lineAt(after.from).from && !/\S/.test(state.sliceDoc(before.to, after.from)))
-    return { from: before.to, to: after.from };
+  let before = context.childBefore(pos), after2 = context.childAfter(pos), closedBy;
+  if (before && after2 && before.to <= pos && after2.from >= pos && (closedBy = before.type.prop(NodeProp.closedBy)) && closedBy.indexOf(after2.name) > -1 && state.doc.lineAt(before.to).from == state.doc.lineAt(after2.from).from && !/\S/.test(state.sliceDoc(before.to, after2.from)))
+    return { from: before.to, to: after2.from };
   return null;
 }
 var insertNewlineAndIndent = /* @__PURE__ */ newlineAndIndent(false);
@@ -18948,11 +18948,11 @@ function normalize(a, b, changes) {
     mergeAdjacent(changes, 1);
     let moved = false;
     for (let i2 = 0; i2 < changes.length; i2++) {
-      let ch = changes[i2], pre, post;
+      let ch = changes[i2], pre, post2;
       if (pre = commonPrefix(a, ch.fromA, ch.toA, b, ch.fromB, ch.toB))
         ch = changes[i2] = new Change(ch.fromA + pre, ch.toA, ch.fromB + pre, ch.toB);
-      if (post = commonSuffix(a, ch.fromA, ch.toA, b, ch.fromB, ch.toB))
-        ch = changes[i2] = new Change(ch.fromA, ch.toA - post, ch.fromB, ch.toB - post);
+      if (post2 = commonSuffix(a, ch.fromA, ch.toA, b, ch.fromB, ch.toB))
+        ch = changes[i2] = new Change(ch.fromA, ch.toA - post2, ch.fromB, ch.toB - post2);
       let lenA = ch.toA - ch.fromA, lenB = ch.toB - ch.fromB;
       if (lenA && lenB)
         continue;
@@ -19207,10 +19207,10 @@ var TexEditor = class {
   }
   command(name2) {
     const { state } = this, toggle = name2 === "comment";
-    const lines = /* @__PURE__ */ new Set();
-    for (const r of state.selection.ranges) for (let n = state.doc.lineAt(r.from).number; n <= state.doc.lineAt(r.to).number; n++) lines.add(n);
+    const lines2 = /* @__PURE__ */ new Set();
+    for (const r of state.selection.ranges) for (let n = state.doc.lineAt(r.from).number; n <= state.doc.lineAt(r.to).number; n++) lines2.add(n);
     const changes = [];
-    for (const n of lines) {
+    for (const n of lines2) {
       const l = state.doc.line(n);
       if (toggle) changes.push({ from: l.from, insert: "%" });
       else {
@@ -19634,14 +19634,14 @@ var a_weak_map_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => 
 });
 var add_to_unscopables_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var wellKnownSymbol = well_known_symbol_namespaceFn();
-  var create = object_create_namespaceFn();
+  var create2 = object_create_namespaceFn();
   var defineProperty = object_define_property_namespaceFn().f;
   var UNSCOPABLES = wellKnownSymbol("unscopables");
   var ArrayPrototype = Array.prototype;
   if (ArrayPrototype[UNSCOPABLES] === void 0) {
     defineProperty(ArrayPrototype, UNSCOPABLES, {
       configurable: true,
-      value: create(null)
+      value: create2(null)
     });
   }
   module.exports = function(key) {
@@ -19903,18 +19903,18 @@ var array_includes_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   var toAbsoluteIndex = to_absolute_index_namespaceFn();
   var lengthOfArrayLike = length_of_array_like_namespaceFn();
   var createMethod = function(IS_INCLUDES) {
-    return function($this, el2, fromIndex) {
+    return function($this, el3, fromIndex) {
       var O = toIndexedObject($this);
       var length = lengthOfArrayLike(O);
       if (length === 0) return !IS_INCLUDES && -1;
       var index = toAbsoluteIndex(fromIndex, length);
       var value;
-      if (IS_INCLUDES && el2 !== el2) while (length > index) {
+      if (IS_INCLUDES && el3 !== el3) while (length > index) {
         value = O[index++];
         if (value !== value) return true;
       }
       else for (; length > index; index++) {
-        if ((IS_INCLUDES || index in O) && O[index] === el2) return IS_INCLUDES || index || 0;
+        if ((IS_INCLUDES || index in O) && O[index] === el3) return IS_INCLUDES || index || 0;
       }
       return !IS_INCLUDES && -1;
     };
@@ -20764,7 +20764,7 @@ var iterator_close_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
 });
 var iterator_create_proxy_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var call = function_call_namespaceFn();
-  var create = object_create_namespaceFn();
+  var create2 = object_create_namespaceFn();
   var createNonEnumerableProperty = create_non_enumerable_property_namespaceFn();
   var defineBuiltIns = define_built_ins_namespaceFn();
   var wellKnownSymbol = well_known_symbol_namespaceFn();
@@ -20783,7 +20783,7 @@ var iterator_create_proxy_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((
   var setInternalState = InternalStateModule.set;
   var createIteratorProxyPrototype = function(IS_ITERATOR) {
     var getInternalState = InternalStateModule.getterFor(IS_ITERATOR ? WRAP_FOR_VALID_ITERATOR : ITERATOR_HELPER);
-    return defineBuiltIns(create(IteratorPrototype), {
+    return defineBuiltIns(create2(IteratorPrototype), {
       next: function next() {
         var state = getInternalState(this);
         if (IS_ITERATOR) return state.nextHandler();
@@ -20876,7 +20876,7 @@ var iterators_core_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   var fails = fails_namespaceFn();
   var isCallable = is_callable_namespaceFn();
   var isObject = is_object_namespaceFn();
-  var create = object_create_namespaceFn();
+  var create2 = object_create_namespaceFn();
   var getPrototypeOf = object_get_prototype_of_namespaceFn();
   var defineBuiltIn = define_built_in_namespaceFn();
   var wellKnownSymbol = well_known_symbol_namespaceFn();
@@ -20897,7 +20897,7 @@ var iterators_core_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
     return IteratorPrototype[ITERATOR].call(test) !== test;
   });
   if (NEW_ITERATOR_PROTOTYPE) IteratorPrototype = {};
-  else if (IS_PURE) IteratorPrototype = create(IteratorPrototype);
+  else if (IS_PURE) IteratorPrototype = create2(IteratorPrototype);
   if (!isCallable(IteratorPrototype[ITERATOR])) {
     defineBuiltIn(IteratorPrototype, ITERATOR, function() {
       return this;
@@ -21065,7 +21065,7 @@ var object_create_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) 
     return NullProtoObject();
   };
   hiddenKeys[IE_PROTO] = true;
-  module.exports = Object.create || function create(O, Properties) {
+  module.exports = Object.create || function create2(O, Properties) {
     var result;
     if (O !== null) {
       EmptyConstructor[PROTOTYPE] = anObject(O);
@@ -21604,9 +21604,9 @@ var shared_store_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) =
 });
 var shared_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var store = shared_store_namespaceFn();
-  var create = Object.create || Object;
+  var create2 = Object.create || Object;
   module.exports = function(key, value) {
-    return store[key] || (store[key] = value || create(null));
+    return store[key] || (store[key] = value || create2(null));
   };
 });
 var symbol_constructor_detection_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -21974,8 +21974,8 @@ var es_array_includes_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() =>
     return [, 1].includes(void 0, 1);
   });
   $2({ target: "Array", proto: true, forced: BROKEN_ON_SPARSE || BROKEN_ON_SPARSE_WITH_FROM_INDEX }, {
-    includes: function includes(el2) {
-      return $includes(this, el2, arguments.length > 1 ? arguments[1] : void 0);
+    includes: function includes(el3) {
+      return $includes(this, el3, arguments.length > 1 ? arguments[1] : void 0);
     }
   });
   addToUnscopables("includes");
@@ -22703,7 +22703,7 @@ var es_json_stringify_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() =>
   var isArray = is_array_namespaceFn();
   var isCallable = is_callable_namespaceFn();
   var isObject = is_object_namespaceFn();
-  var create = object_create_namespaceFn();
+  var create2 = object_create_namespaceFn();
   var isRawJSON = is_raw_json_namespaceFn();
   var isSymbol = is_symbol_namespaceFn();
   var classof = classof_raw_namespaceFn();
@@ -22765,7 +22765,7 @@ var es_json_stringify_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() =>
     if (!isArray(replacer)) return;
     var rawLength = replacer.length;
     var propertyList = [];
-    var addedKeys = create(null);
+    var addedKeys = create2(null);
     for (var i2 = 0; i2 < rawLength; i2++) {
       var element = replacer[i2];
       var key;
@@ -22818,7 +22818,7 @@ var es_json_stringify_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() =>
     return "";
   };
   var createOrderedObject = function(value, propertyList, keyPrefix) {
-    var ordered = create(null);
+    var ordered = create2(null);
     for (var i2 = 0, length = propertyList.length; i2 < length; i2++) {
       var key = propertyList[i2];
       ordered[keyPrefix + key] = createElementHolder(value, key);
@@ -24915,8 +24915,8 @@ var XfaLayer = class {
         childHtml.append(node);
       }
     }
-    for (const el2 of rootDiv.querySelectorAll(".xfaNonInteractive input, .xfaNonInteractive textarea")) {
-      el2.setAttribute("readOnly", true);
+    for (const el3 of rootDiv.querySelectorAll(".xfaNonInteractive input, .xfaNonInteractive textarea")) {
+      el3.setAttribute("readOnly", true);
     }
     return {
       textDivs
@@ -25107,8 +25107,8 @@ var PDFDateString = class {
     const year = parseInt(matches[1], 10);
     let month = parseInt(matches[2], 10);
     month = month >= 1 && month <= 12 ? month - 1 : 0;
-    let day = parseInt(matches[3], 10);
-    day = day >= 1 && day <= 31 ? day : 1;
+    let day2 = parseInt(matches[3], 10);
+    day2 = day2 >= 1 && day2 <= 31 ? day2 : 1;
     let hour = parseInt(matches[4], 10);
     hour = hour >= 0 && hour <= 23 ? hour : 0;
     let minute = parseInt(matches[5], 10);
@@ -25127,7 +25127,7 @@ var PDFDateString = class {
       hour -= offsetHour;
       minute -= offsetMinute;
     }
-    return new Date(Date.UTC(year, month, day, hour, minute, second));
+    return new Date(Date.UTC(year, month, day2, hour, minute, second));
   }
 };
 function getColorValues(colors) {
@@ -25197,9 +25197,9 @@ function renderRichText({
   if (typeof html === "string") {
     const p = document.createElement("p");
     p.dir = dir || "auto";
-    const lines = html.split(/\r\n?|\n/);
-    for (let i2 = 0, ii = lines.length; i2 < ii; ++i2) {
-      const line = lines[i2];
+    const lines2 = html.split(/\r\n?|\n/);
+    for (let i2 = 0, ii = lines2.length; i2 < ii; ++i2) {
+      const line = lines2[i2];
       p.append(document.createTextNode(line));
       if (i2 < ii - 1) {
         p.append(document.createElement("br"));
@@ -25755,7 +25755,7 @@ var CommandManager = class {
   add({
     cmd: cmd2,
     undo: undo2,
-    post,
+    post: post2,
     mustExec,
     type = NaN,
     overwriteIfSameType = false,
@@ -25770,7 +25770,7 @@ var CommandManager = class {
     const save2 = {
       cmd: cmd2,
       undo: undo2,
-      post,
+      post: post2,
       type
     };
     if (this.#position === -1) {
@@ -25806,10 +25806,10 @@ var CommandManager = class {
     this.#locked = true;
     const {
       undo: undo2,
-      post
+      post: post2
     } = this.#commands[this.#position];
     undo2();
-    post?.();
+    post2?.();
     this.#locked = false;
     this.#position -= 1;
   }
@@ -25819,10 +25819,10 @@ var CommandManager = class {
       this.#locked = true;
       const {
         cmd: cmd2,
-        post
+        post: post2
       } = this.#commands[this.#position];
       cmd2();
-      post?.();
+      post2?.();
       this.#locked = false;
     }
   }
@@ -26041,12 +26041,12 @@ var AnnotationEditorUIManager = class _AnnotationEditorUIManager {
     const proto = _AnnotationEditorUIManager.prototype;
     const arrowChecker = (self2) => self2.#container.contains(document.activeElement) && document.activeElement.tagName !== "BUTTON" && self2.hasSomethingToControl();
     const textInputChecker = (_self, {
-      target: el2
+      target: el3
     }) => {
-      if (el2 instanceof HTMLInputElement) {
+      if (el3 instanceof HTMLInputElement) {
         const {
           type
-        } = el2;
+        } = el3;
         return type !== "text" && type !== "number";
       }
       return true;
@@ -26063,12 +26063,12 @@ var AnnotationEditorUIManager = class _AnnotationEditorUIManager {
       checker: textInputChecker
     }], [["Enter"], proto.addNewEditorFromKeyboard, {
       checker: (self2, {
-        target: el2
-      }) => !(el2 instanceof HTMLButtonElement) && self2.#container.contains(el2) && !self2.isEnterHandled
+        target: el3
+      }) => !(el3 instanceof HTMLButtonElement) && self2.#container.contains(el3) && !self2.isEnterHandled
     }], [["Space"], proto.addNewEditorFromKeyboard, {
       checker: (self2, {
-        target: el2
-      }) => !(el2 instanceof HTMLButtonElement) && self2.#container.contains(document.activeElement)
+        target: el3
+      }) => !(el3 instanceof HTMLButtonElement) && self2.#container.contains(document.activeElement)
     }], [["Escape"], proto.unselectAll], [["ArrowLeft"], proto.translateSelectedEditors, {
       args: [-small, 0],
       checker: arrowChecker
@@ -29740,10 +29740,10 @@ var AnnotationEditor = class _AnnotationEditor {
       right
     } = this.getClientDimensions();
     const {
-      innerHeight,
-      innerWidth
+      innerHeight: innerHeight2,
+      innerWidth: innerWidth2
     } = window;
-    return left < innerWidth && right > 0 && top2 < innerHeight && bottom > 0;
+    return left < innerWidth2 && right > 0 && top2 < innerHeight2 && bottom > 0;
   }
   #addFocusListeners() {
     if (this.#focusAC || !this.div) {
@@ -45253,7 +45253,7 @@ var AnnotationLayer = class _AnnotationLayer {
     return element;
   }
   removeAnnotation(id) {
-    const index = this.#elements.findIndex((el2) => el2.data.id === id);
+    const index = this.#elements.findIndex((el3) => el3.data.id === id);
     if (index < 0) {
       return;
     }
@@ -48494,14 +48494,14 @@ var InkDrawOutline = class extends Outline {
   #parentScale;
   #rotation;
   #thickness;
-  build(lines, parentWidth, parentHeight, parentScale, rotation, thickness, innerMargin) {
+  build(lines2, parentWidth, parentHeight, parentScale, rotation, thickness, innerMargin) {
     this.#parentWidth = parentWidth;
     this.#parentHeight = parentHeight;
     this.#parentScale = parentScale;
     this.#rotation = rotation;
     this.#thickness = thickness;
     this.#innerMargin = innerMargin ?? 0;
-    this.#lines = lines;
+    this.#lines = lines2;
     this.#computeBbox();
   }
   get thickness() {
@@ -48594,7 +48594,7 @@ var InkDrawOutline = class extends Outline {
   }
   static deserialize(pageX, pageY, pageWidth, pageHeight, innerMargin, {
     paths: {
-      lines,
+      lines: lines2,
       points
     },
     rotation,
@@ -48632,20 +48632,20 @@ var InkDrawOutline = class extends Outline {
         sy = -1 / pageWidth;
         break;
     }
-    if (!lines) {
-      lines = [];
+    if (!lines2) {
+      lines2 = [];
       for (const point of points) {
         const len = point.length;
         if (len === 2) {
-          lines.push(new Float32Array([NaN, NaN, NaN, NaN, point[0], point[1]]));
+          lines2.push(new Float32Array([NaN, NaN, NaN, NaN, point[0], point[1]]));
           continue;
         }
         if (len === 4) {
-          lines.push(new Float32Array([NaN, NaN, NaN, NaN, point[0], point[1], NaN, NaN, NaN, NaN, point[2], point[3]]));
+          lines2.push(new Float32Array([NaN, NaN, NaN, NaN, point[0], point[1], NaN, NaN, NaN, NaN, point[2], point[3]]));
           continue;
         }
         const line = new Float32Array(3 * len);
-        lines.push(line);
+        lines2.push(line);
         let [x1, y1, x2, y2] = point.subarray(0, 4);
         line.set([NaN, NaN, NaN, NaN, x1, y1], 0);
         for (let i2 = 4; i2 <= len; i2 += 2) {
@@ -48657,9 +48657,9 @@ var InkDrawOutline = class extends Outline {
         }
       }
     }
-    for (let i2 = 0, ii = lines.length; i2 < ii; i2++) {
+    for (let i2 = 0, ii = lines2.length; i2 < ii; i2++) {
       newLines.push({
-        line: rescaleFn(lines[i2].map((x) => x ?? NaN), tx, ty, sx, sy),
+        line: rescaleFn(lines2[i2].map((x) => x ?? NaN), tx, ty, sx, sy),
         points: rescaleFn(points[i2].map((x) => x ?? NaN), tx, ty, sx, sy)
       });
     }
@@ -49114,7 +49114,7 @@ var InkEditor = class _InkEditor extends DrawingEditor {
       return this.serializeDeleted();
     }
     const {
-      lines,
+      lines: lines2,
       points
     } = this.serializeDraw(isForCopying);
     const {
@@ -49129,7 +49129,7 @@ var InkEditor = class _InkEditor extends DrawingEditor {
       opacity,
       thickness,
       paths: {
-        lines,
+        lines: lines2,
         points
       }
     });
@@ -49589,7 +49589,7 @@ var SignatureExtractor = class {
     });
   }
   static processDrawnLines({
-    lines,
+    lines: lines2,
     pageWidth,
     pageHeight,
     rotation,
@@ -49604,8 +49604,8 @@ var SignatureExtractor = class {
       curves,
       width,
       height
-    } = lines;
-    const thickness = lines.thickness ?? 0;
+    } = lines2;
+    const thickness = lines2.thickness ?? 0;
     const linesAndPoints = [];
     const ratio = Math.min(pageWidth / width, pageHeight / height);
     const xScale = ratio / pageWidth;
@@ -49900,7 +49900,7 @@ var SignatureEditor = class _SignatureEditor extends DrawingEditor {
     if (this._drawId === null) {
       if (this.#signatureData) {
         const {
-          lines,
+          lines: lines2,
           mustSmooth,
           areContours,
           description,
@@ -49915,7 +49915,7 @@ var SignatureEditor = class _SignatureEditor extends DrawingEditor {
           rotation
         } = this.parent.viewport;
         const outline = SignatureExtractor.processDrawnLines({
-          lines,
+          lines: lines2,
           pageWidth,
           pageHeight,
           rotation,
@@ -50107,7 +50107,7 @@ var SignatureEditor = class _SignatureEditor extends DrawingEditor {
       return null;
     }
     const {
-      lines,
+      lines: lines2,
       points
     } = this.serializeDraw(isForCopying);
     const {
@@ -50124,13 +50124,13 @@ var SignatureEditor = class _SignatureEditor extends DrawingEditor {
     this.addComment(serialized);
     if (isForCopying) {
       serialized.paths = {
-        lines,
+        lines: lines2,
         points
       };
       serialized.uuid = this.#signatureUUID;
       serialized.isCopy = true;
     } else {
-      serialized.lines = lines;
+      serialized.lines = lines2;
     }
     if (this.#description) {
       serialized.accessibilityData = {
@@ -52169,9 +52169,9 @@ var TextLayerImages = class _TextLayerImages {
     const container = document.createElement("div");
     container.className = "textLayerImages";
     for (let i2 = 0; i2 < this.#coordinates.length; i2 += 6) {
-      const el2 = this.#createImagePlaceholder(this.#coordinates.subarray(i2, i2 + 6));
-      if (el2) {
-        container.append(el2);
+      const el3 = this.#createImagePlaceholder(this.#coordinates.subarray(i2, i2 + 6));
+      if (el3) {
+        container.append(el3);
       }
     }
     container.addEventListener("contextmenu", (event) => {
@@ -52530,14 +52530,14 @@ var a_weak_map_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((module) =
 });
 var add_to_unscopables_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((module) => {
   var wellKnownSymbol = well_known_symbol_namespaceFn2();
-  var create = object_create_namespaceFn2();
+  var create2 = object_create_namespaceFn2();
   var defineProperty = object_define_property_namespaceFn2().f;
   var UNSCOPABLES = wellKnownSymbol("unscopables");
   var ArrayPrototype = Array.prototype;
   if (ArrayPrototype[UNSCOPABLES] === void 0) {
     defineProperty(ArrayPrototype, UNSCOPABLES, {
       configurable: true,
-      value: create(null)
+      value: create2(null)
     });
   }
   module.exports = function(key) {
@@ -52738,18 +52738,18 @@ var array_includes_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((modul
   var toAbsoluteIndex = to_absolute_index_namespaceFn2();
   var lengthOfArrayLike = length_of_array_like_namespaceFn2();
   var createMethod = function(IS_INCLUDES) {
-    return function($this, el2, fromIndex) {
+    return function($this, el3, fromIndex) {
       var O = toIndexedObject($this);
       var length = lengthOfArrayLike(O);
       if (length === 0) return !IS_INCLUDES && -1;
       var index = toAbsoluteIndex(fromIndex, length);
       var value;
-      if (IS_INCLUDES && el2 !== el2) while (length > index) {
+      if (IS_INCLUDES && el3 !== el3) while (length > index) {
         value = O[index++];
         if (value !== value) return true;
       }
       else for (; length > index; index++) {
-        if ((IS_INCLUDES || index in O) && O[index] === el2) return IS_INCLUDES || index || 0;
+        if ((IS_INCLUDES || index in O) && O[index] === el3) return IS_INCLUDES || index || 0;
       }
       return !IS_INCLUDES && -1;
     };
@@ -53536,7 +53536,7 @@ var iterator_close_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((modul
 });
 var iterator_create_proxy_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((module) => {
   var call = function_call_namespaceFn2();
-  var create = object_create_namespaceFn2();
+  var create2 = object_create_namespaceFn2();
   var createNonEnumerableProperty = create_non_enumerable_property_namespaceFn2();
   var defineBuiltIns = define_built_ins_namespaceFn2();
   var wellKnownSymbol = well_known_symbol_namespaceFn2();
@@ -53555,7 +53555,7 @@ var iterator_create_proxy_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw
   var setInternalState = InternalStateModule.set;
   var createIteratorProxyPrototype = function(IS_ITERATOR) {
     var getInternalState = InternalStateModule.getterFor(IS_ITERATOR ? WRAP_FOR_VALID_ITERATOR : ITERATOR_HELPER);
-    return defineBuiltIns(create(IteratorPrototype), {
+    return defineBuiltIns(create2(IteratorPrototype), {
       next: function next() {
         var state = getInternalState(this);
         if (IS_ITERATOR) return state.nextHandler();
@@ -53648,7 +53648,7 @@ var iterators_core_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((modul
   var fails = fails_namespaceFn2();
   var isCallable = is_callable_namespaceFn2();
   var isObject = is_object_namespaceFn2();
-  var create = object_create_namespaceFn2();
+  var create2 = object_create_namespaceFn2();
   var getPrototypeOf = object_get_prototype_of_namespaceFn2();
   var defineBuiltIn = define_built_in_namespaceFn2();
   var wellKnownSymbol = well_known_symbol_namespaceFn2();
@@ -53669,7 +53669,7 @@ var iterators_core_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((modul
     return IteratorPrototype[ITERATOR].call(test) !== test;
   });
   if (NEW_ITERATOR_PROTOTYPE) IteratorPrototype = {};
-  else if (IS_PURE) IteratorPrototype = create(IteratorPrototype);
+  else if (IS_PURE) IteratorPrototype = create2(IteratorPrototype);
   if (!isCallable(IteratorPrototype[ITERATOR])) {
     defineBuiltIn(IteratorPrototype, ITERATOR, function() {
       return this;
@@ -53811,7 +53811,7 @@ var object_create_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((module
     return NullProtoObject();
   };
   hiddenKeys[IE_PROTO] = true;
-  module.exports = Object.create || function create(O, Properties) {
+  module.exports = Object.create || function create2(O, Properties) {
     var result;
     if (O !== null) {
       EmptyConstructor[PROTOTYPE] = anObject(O);
@@ -54339,9 +54339,9 @@ var shared_store_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((module)
 });
 var shared_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((module) => {
   var store = shared_store_namespaceFn2();
-  var create = Object.create || Object;
+  var create2 = Object.create || Object;
   module.exports = function(key, value) {
-    return store[key] || (store[key] = value || create(null));
+    return store[key] || (store[key] = value || create2(null));
   };
 });
 var string_pad_namespaceFn = /* @__PURE__ */ __webpack_require__2.cw((module) => {
@@ -54604,8 +54604,8 @@ var es_array_includes_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw(() 
     return [, 1].includes(void 0, 1);
   });
   $2({ target: "Array", proto: true, forced: BROKEN_ON_SPARSE || BROKEN_ON_SPARSE_WITH_FROM_INDEX }, {
-    includes: function includes(el2) {
-      return $includes(this, el2, arguments.length > 1 ? arguments[1] : void 0);
+    includes: function includes(el3) {
+      return $includes(this, el3, arguments.length > 1 ? arguments[1] : void 0);
     }
   });
   addToUnscopables("includes");
@@ -55139,7 +55139,7 @@ var es_json_stringify_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw(() 
   var isArray = is_array_namespaceFn2();
   var isCallable = is_callable_namespaceFn2();
   var isObject = is_object_namespaceFn2();
-  var create = object_create_namespaceFn2();
+  var create2 = object_create_namespaceFn2();
   var isRawJSON = is_raw_json_namespaceFn2();
   var isSymbol = is_symbol_namespaceFn2();
   var classof = classof_raw_namespaceFn2();
@@ -55201,7 +55201,7 @@ var es_json_stringify_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw(() 
     if (!isArray(replacer)) return;
     var rawLength = replacer.length;
     var propertyList = [];
-    var addedKeys = create(null);
+    var addedKeys = create2(null);
     for (var i2 = 0; i2 < rawLength; i2++) {
       var element = replacer[i2];
       var key;
@@ -55254,7 +55254,7 @@ var es_json_stringify_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw(() 
     return "";
   };
   var createOrderedObject = function(value, propertyList, keyPrefix) {
-    var ordered = create(null);
+    var ordered = create2(null);
     for (var i2 = 0, length = propertyList.length; i2 < length; i2++) {
       var key = propertyList[i2];
       ordered[keyPrefix + key] = createElementHolder(value, key);
@@ -55705,15 +55705,15 @@ function isWordBreakAt(content2, pos) {
     granularity: "grapheme"
   });
   const graphemes = graphemeSegmenter.segment(content2);
-  const after = graphemes.containing(pos);
-  if (after.index !== pos) {
+  const after2 = graphemes.containing(pos);
+  if (after2.index !== pos) {
     return false;
   }
   wordSegmenter ||= new Intl.Segmenter(void 0, {
     granularity: "word"
   });
   const before = graphemes.containing(pos - 1).segment;
-  return wordSegmenter.segment(before + after.segment).containing(before.length).index === before.length;
+  return wordSegmenter.segment(before + after2.segment).containing(before.length).index === before.length;
 }
 function isEntireWord(content2, startIdx, length) {
   const endIdx = startIdx + length;
@@ -65263,6 +65263,7 @@ var PdfPane = class {
       })).size > 1) this.#scroll(me, this.view);
     });
     if (this.query) this.find(this.query.text, this.query);
+    this.on.onShow(me);
     moved();
   }
   get pages() {
@@ -65323,9 +65324,9 @@ var PdfPane = class {
     this.on.onMove();
   }
   #under(x, y) {
-    for (const el2 of this.cur.box.querySelectorAll(".page")) {
-      const r = el2.getBoundingClientRect();
-      if (y >= r.top - 8 && y <= r.bottom + 8) return { div: el2, fx: (x - r.left) / r.width, fy: (y - r.top) / r.height };
+    for (const el3 of this.cur.box.querySelectorAll(".page")) {
+      const r = el3.getBoundingClientRect();
+      if (y >= r.top - 8 && y <= r.bottom + 8) return { div: el3, fx: (x - r.left) / r.width, fy: (y - r.top) / r.height };
     }
   }
   rotate(d) {
@@ -65351,22 +65352,22 @@ var PdfPane = class {
     return { page: n, x: px - x0, y: y1 - py, context: textAround(div, e) };
   }
   /** SyncTeX の範囲へ移動して強調する。near: 原稿側の前後の文字 */
-  async reveal(boxes, near) {
+  async reveal(boxes, near2) {
     const me = this.cur;
     if (!me || !boxes.length) return false;
     let main = -1;
-    if (near && boxes.length > 1) main = await this.#refine(me, boxes, near);
+    if (near2 && boxes.length > 1) main = await this.#refine(me, boxes, near2);
     const target = boxes[Math.max(0, main)];
     const place = (b, cls) => {
       const div = this.#page(me, b.page);
       if (!div) return null;
       const vp = me.viewer.getPageView(b.page - 1).viewport, [x0, , , y1] = vp.viewBox;
       const [a, b1] = vp.convertToViewportPoint(x0 + b.x, y1 - b.y), [c, d] = vp.convertToViewportPoint(x0 + b.x + b.w, y1 - b.y - b.h);
-      const el2 = document.createElement("div"), pc = (v2, t2) => 100 * v2 / t2 + "%";
-      el2.className = "sync-box " + cls;
-      Object.assign(el2.style, { left: pc(Math.min(a, c), vp.width), top: pc(Math.min(b1, d), vp.height), width: pc(Math.abs(c - a), vp.width), height: pc(Math.abs(d - b1), vp.height) });
-      div.append(el2);
-      return el2;
+      const el3 = document.createElement("div"), pc = (v2, t2) => 100 * v2 / t2 + "%";
+      el3.className = "sync-box " + cls;
+      Object.assign(el3.style, { left: pc(Math.min(a, c), vp.width), top: pc(Math.min(b1, d), vp.height), width: pc(Math.abs(c - a), vp.width), height: pc(Math.abs(d - b1), vp.height) });
+      div.append(el3);
+      return el3;
     };
     const first = place(target, "");
     if (!first) return false;
@@ -65381,7 +65382,7 @@ var PdfPane = class {
     return true;
   }
   // 1つの長い段落は複数行に対応するため、SyncTeX の範囲内に限って、前後の文字から行を絞る
-  async #refine(me, boxes, near) {
+  async #refine(me, boxes, near2) {
     const chars = [];
     for (const p of [...new Set(boxes.map((b) => b.page))].slice(0, 4)) {
       const page = await me.doc.getPage(p), tc = await page.getTextContent(), [x0, , , y1] = page.view;
@@ -65392,7 +65393,7 @@ var PdfPane = class {
         if (i2 >= 0) for (const c of it.str.replace(/\s/g, "")) chars.push([c, i2]);
       }
     }
-    const at = locate(near, chars.map((c) => c[0]).join(""));
+    const at = locate(near2, chars.map((c) => c[0]).join(""));
     return at < 0 ? -1 : [...chars][codeIndex(chars, at)][1];
   }
 };
@@ -65426,9 +65427,9 @@ function textAround(pageDiv, e) {
     nodes.push(w.currentNode.data);
   }
   if (i2 < 0) return null;
-  const strip = (s) => s.replace(/\s/g, "");
-  const before = strip(nodes.slice(Math.max(0, i2 - 40), i2).join("") + nodes[i2].slice(0, c.offset)), after = strip(nodes[i2].slice(c.offset) + nodes.slice(i2 + 1, i2 + 40).join(""));
-  const b = before.slice(-24), text = b + after.slice(0, 24);
+  const strip2 = (s) => s.replace(/\s/g, "");
+  const before = strip2(nodes.slice(Math.max(0, i2 - 40), i2).join("") + nodes[i2].slice(0, c.offset)), after2 = strip2(nodes[i2].slice(c.offset) + nodes.slice(i2 + 1, i2 + 40).join(""));
+  const b = before.slice(-24), text = b + after2.slice(0, 24);
   return text ? { text, at: Math.min(b.length, text.length - 1) } : null;
 }
 
@@ -65571,6 +65572,511 @@ function ask({ title, body, detail, buttons }) {
   });
 }
 
+// ../common/notes-model.js
+var reId = /^[a-z0-9][a-z0-9-]{7,39}$/;
+var reWork = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+var cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+var strip = (s) => s.replace(/\s/g, "");
+var cut = (s, n) => Array.from(s).slice(0, n).join("").toWellFormed();
+var tail = (s, n) => Array.from(s).slice(-n).join("").toWellFormed();
+var flag = (f) => ({ v: !!f?.v, at: String(f?.at || "") });
+var post = (p) => ({
+  id: String(p.id),
+  by: String(p.by || ""),
+  at: String(p.at || ""),
+  deleted: flag(p.deleted),
+  versions: p.versions.map((v) => ({ at: String(v.at), text: String(v.text) })).sort((a, b) => cmp(a.at, b.at) || cmp(a.text, b.text))
+});
+function normal(d) {
+  if (d?.v !== 1 || !reId.test(d.id) || !reWork.test(d.work) || !["text", "page", "work"].includes(d.anchor?.kind) || !d.posts?.length || d.posts.some((p) => !p.id || !p.versions?.length)) throw new Error("コメントの形式が正しくありません");
+  const a = d.anchor, anchor = { kind: a.kind };
+  if (a.kind !== "work") anchor.page = Math.max(1, Math.trunc(+a.page) || 1);
+  if (a.kind === "text") Object.assign(anchor, { y: +a.y || 0, quote: String(a.quote || ""), pre: String(a.pre || ""), post: String(a.post || "") });
+  return { v: 1, id: d.id, work: d.work, anchor, posts: d.posts.map(post).sort((x, y) => cmp(x.at, y.at) || cmp(x.id, y.id)), resolved: flag(d.resolved), deleted: flag(d.deleted) };
+}
+var textOf = (p) => p.versions.at(-1).text;
+var rand = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (x) => x.toString(16).padStart(2, "0")).join("");
+var after = (seen, now = Date.now()) => new Date(Math.max(now, seen ? Date.parse(seen) + 1 : 0)).toISOString();
+var newPost = (text, by, at = after()) => ({ id: rand(), by, at, versions: [{ at, text }] });
+var create = (work2, anchor, text, by) => normal({ v: 1, id: Date.now().toString(36) + "-" + rand(), work: work2, anchor, posts: [newPost(text, by)] });
+var reply = (d, text, by) => normal({ ...d, posts: [...d.posts, newPost(text, by, after(d.posts.at(-1).at))] });
+var edited = (d, id, f) => normal({ ...d, posts: d.posts.map((p) => p.id === id ? { ...p, ...f(p) } : p) });
+var edit = (d, id, text) => edited(d, id, (p) => ({ versions: [...p.versions, { at: after(p.versions.at(-1).at), text }] }));
+var removePost = (d, id) => edited(d, id, (p) => ({ deleted: { v: true, at: after(p.deleted.at) } }));
+var setFlag = (d, k, v) => normal({ ...d, [k]: { v, at: after(d[k].at) } });
+var textAnchor = (page, y, quote, before, behind) => ({ kind: "text", page, y: Math.round(y * 1e3) / 1e3, quote: cut(quote, 1500), pre: tail(strip(before), 24), post: cut(strip(behind), 24) });
+function near(a, hay, from, to) {
+  let n = 0, m = 0;
+  while (n < a.pre.length && hay[from - 1 - n] === a.pre[a.pre.length - 1 - n]) n++;
+  while (m < a.post.length && hay[to + m] === a.post[m]) m++;
+  return n + m;
+}
+function findQuote(a, hay) {
+  const q = strip(a.quote), n = q.length;
+  if (!n) return null;
+  const search2 = (s) => {
+    let best = null;
+    for (let i2 = hay.indexOf(s); i2 >= 0; i2 = hay.indexOf(s, i2 + 1)) {
+      const score = near(a, hay, i2, i2 + s.length);
+      if (!best || score > best.score) best = { from: i2, to: i2 + s.length, score };
+    }
+    return best;
+  };
+  const hit = search2(q);
+  if (hit) return hit;
+  if (n >= 16) for (const s of [q.slice(0, n >> 1), q.slice(n >> 1)]) {
+    const h = search2(s);
+    if (h) return { ...h, part: true };
+  }
+  return null;
+}
+async function locateAnchor(a, pages, textOfPage) {
+  const own = a.page <= pages ? findQuote(a, await textOfPage(a.page)) : null, ctx = Math.min(8, a.pre.length + a.post.length);
+  if (own && !own.part && own.score >= ctx) return { page: a.page, ...own };
+  const all = own ? [{ page: a.page, ...own }] : [];
+  for (let d = 1; d < pages + a.page; d++) for (const p of [a.page + d, a.page - d]) {
+    if (p < 1 || p > pages) continue;
+    const h = findQuote(a, await textOfPage(p));
+    if (h && !h.part && h.score >= ctx && !(own && !own.part)) return { page: p, ...h };
+    if (h) all.push({ page: p, ...h });
+  }
+  const ok = all.filter((h) => h.page === a.page && !h.part || strip(a.quote).length >= 10 || h.score >= Math.min(4, ctx));
+  const rank = (h) => [h.part ? 0 : 1, h.score, -Math.abs(h.page - a.page)];
+  return ok.sort((x, y) => {
+    const p = rank(x), q = rank(y);
+    return q[0] - p[0] || q[1] - p[1] || q[2] - p[2];
+  })[0] || null;
+}
+
+// ../common/notes.js
+var el2 = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+var btn = (label, onclick, props = {}) => el2("button", { type: "button", onclick, ...props }, label);
+var day = (t2) => {
+  const d = new Date(t2);
+  return isNaN(d) ? "" : d.toLocaleString("ja-JP", { year: d.getFullYear() === (/* @__PURE__ */ new Date()).getFullYear() ? void 0 : "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
+};
+var memo = { get(k) {
+  try {
+    return JSON.parse(localStorage.getItem(k));
+  } catch {
+    return null;
+  }
+}, set(k, v) {
+  try {
+    v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k);
+  } catch {
+  }
+} };
+function pack(layer) {
+  const w = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT), at = [];
+  let s = "";
+  while (w.nextNode()) {
+    const n = w.currentNode, t2 = n.data;
+    for (let i2 = 0; i2 < t2.length; i2++) if (!/\s/.test(t2[i2])) {
+      s += t2[i2];
+      at.push([n, i2]);
+    }
+  }
+  return { s, at };
+}
+var Notes = class {
+  /** store: list(work)・put(doc)・sync(auto)。opt: by（"スマホ"/"PC"）・onCount・onToggle(開いているか)・popAt（選択のそばにボタンを出す） */
+  constructor(panel, store, opt) {
+    this.panel = panel;
+    this.store = store;
+    this.opt = opt;
+    this.docs = [];
+    this.where = /* @__PURE__ */ new Map();
+    this.work = "";
+    this.me = null;
+    this.compose = null;
+    this.status = "";
+    this.showDone = false;
+    this.turn = 0;
+    this.pop = btn("💬 コメント", () => {
+      const a = this.picked;
+      this.hidePop();
+      getSelection().removeAllRanges();
+      if (a) this.write({ type: "new", anchor: a });
+    }, { id: "note-pop", hidden: true, onpointerdown: (e) => e.preventDefault() });
+    document.body.append(this.pop);
+    let timer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => this.#picked(), 250);
+    });
+    this.list = el2("div", { className: "note-list" });
+    this.state = el2("div", { className: "note-state" });
+    this.state.setAttribute("role", "status");
+    this.head = el2("b");
+    panel.append(
+      el2("div", { className: "note-head" }, this.head, btn("同期", () => this.sync(false), { className: "note-sync", title: "GitHub とコメントを同期します" }), btn("×", () => this.toggle(false), { className: "note-close", title: "閉じる", ariaLabel: "コメントを閉じる" })),
+      this.state,
+      el2("div", { className: "note-new" }, btn("このページに書く", () => this.write({ type: "new", anchor: { kind: "page", page: this.#page() } }), { className: "note-page" }), btn("作品全体に書く", () => this.write({ type: "new", anchor: { kind: "work" } }), { className: "note-work" })),
+      this.list
+    );
+  }
+  get isOpen() {
+    return !this.panel.hidden;
+  }
+  #page() {
+    return this.me?.viewer.currentPageNumber || 1;
+  }
+  #live() {
+    return this.docs.filter((d) => !d.deleted.v);
+  }
+  async open(work2) {
+    this.work = work2;
+    this.docs = [];
+    this.where.clear();
+    this.compose = null;
+    this.status = "";
+    this.hidePop();
+    if (!work2) return;
+    const d = memo.get("ktw-note-draft-" + work2);
+    if (d?.text && d.compose) this.compose = d.compose;
+    await this.reload();
+    this.sync(true);
+  }
+  async reload() {
+    const work2 = this.work;
+    if (!work2) return;
+    const docs = await this.store.list(work2);
+    if (work2 !== this.work) return;
+    this.docs = docs.flatMap((d) => {
+      try {
+        return [normal(d)];
+      } catch {
+        return [];
+      }
+    });
+    if (this.compose && this.compose.type !== "new" && !this.#live().some((d) => d.id === this.compose.id)) this.compose = { type: "new", anchor: { kind: "page", page: this.#page() } };
+    this.render();
+    await this.#locate();
+  }
+  /** auto: 画面を開いたときなどの自動同期。失敗しても一覧に理由を出すだけ */
+  async sync(auto) {
+    const work2 = this.work;
+    if (!work2) return;
+    this.#say("同期しています…");
+    let text;
+    try {
+      text = await this.store.sync(auto) || "同期済み " + day(Date.now());
+    } catch (e) {
+      text = "この端末に保存済みです。まだ同期できていません: " + e.message.split("\n")[0];
+    }
+    if (work2 !== this.work) return;
+    this.#say(text);
+    await this.reload();
+  }
+  #say(t2) {
+    this.status = t2;
+    this.state.replaceChildren(t2, ...this.opt.extra?.() || []);
+  }
+  toggle(on = !this.isOpen, quiet = false) {
+    if (on === this.isOpen) return;
+    this.panel.hidden = !on;
+    if (!quiet) this.opt.onToggle?.(on);
+    if (on) {
+      this.render(true);
+      if (this.compose) this.box?.focus();
+    }
+  }
+  write(c) {
+    if (this.compose && this.box?.value.trim() && JSON.stringify(c) !== JSON.stringify(this.compose)) {
+      this.toggle(true);
+      this.box.focus();
+      return this.#say("書きかけのコメントがあります。先に保存するか、やめるを押してください。");
+    }
+    this.compose = c;
+    this.toggle(true);
+    this.render(true);
+    this.box.focus();
+    this.box.scrollIntoView({ block: "nearest" });
+  }
+  #finish() {
+    memo.set("ktw-note-draft-" + this.work, null);
+    this.compose = this.box = null;
+    this.render(true);
+  }
+  async #save() {
+    const text = this.box.value.trim(), c = this.compose, work2 = this.work, d = this.docs.find((x) => x.id === c.id);
+    if (!text) return this.box.focus();
+    const doc2 = c.type === "new" ? create(work2, c.anchor, text, this.opt.by) : c.type === "reply" ? reply(d, text, this.opt.by) : edit(d, c.post, text);
+    if (await this.#put(doc2)) this.#finish();
+  }
+  async #put(doc2) {
+    try {
+      const r = normal(await this.store.put(doc2));
+      this.docs = [...this.docs.filter((d) => d.id !== r.id), r];
+    } catch (e) {
+      this.#say("保存できませんでした: " + e.message);
+      return false;
+    }
+    this.render();
+    this.#locate();
+    this.sync(true);
+    return true;
+  }
+  #composer() {
+    const old = memo.get("ktw-note-draft-" + this.work), c = this.compose, mine = old && JSON.stringify(old.compose) === JSON.stringify(c);
+    const now = c.type === "edit" ? textOf(this.docs.find((d) => d.id === c.id).posts.find((p) => p.id === c.post)) : "";
+    this.box = el2("textarea", { rows: 4, value: mine ? old.text : now, placeholder: c.type === "reply" ? "返信を書く" : "思いついたことを書く", ariaLabel: "コメント" });
+    this.box.oninput = () => memo.set("ktw-note-draft-" + this.work, { compose: c, text: this.box.value });
+    this.box.onkeydown = (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.#save();
+      }
+    };
+    const a = c.anchor;
+    return el2(
+      "div",
+      { className: "note-write" },
+      ...c.type === "new" ? [el2("div", { className: "note-where" }, a.kind === "work" ? "作品全体" : a.page + "ページ"), ...a.quote ? [el2("blockquote", {}, cut(a.quote, 120))] : []] : [],
+      this.box,
+      el2("div", { className: "note-acts" }, btn("保存", () => this.#save(), { className: "note-save" }), btn("やめる", () => this.#finish(), { className: "note-cancel" }))
+    );
+  }
+  /** 入力中は一覧を作り直さない（変換中の文字や入力位置を壊さないため） */
+  render(force = false) {
+    const live = this.#live(), open = live.filter((d) => !d.resolved.v), done = live.length - open.length;
+    this.head.textContent = `コメント ${open.length}件`;
+    this.opt.onCount?.(open.length);
+    if (!force && this.compose && this.box?.isConnected) return;
+    const key = (d) => {
+      const w = this.where.get(d.id);
+      return d.anchor.kind === "work" ? [0, 0] : d.anchor.kind === "page" ? [d.anchor.page, -1] : w ? [w.page, w.from] : w === null ? [1e9, d.anchor.page] : [d.anchor.page, d.anchor.y];
+    };
+    const shown = (this.showDone ? live : open).map((d) => [key(d), d]).sort(([a, x], [b, y]) => a[0] - b[0] || a[1] - b[1] || (x.posts[0].at < y.posts[0].at ? -1 : 1)).map((x) => x[1]);
+    const c = this.compose, top2 = this.list.scrollTop;
+    if (c && c.type !== "new" && !shown.some((d) => d.id === c.id)) shown.unshift(this.docs.find((d) => d.id === c.id));
+    this.list.replaceChildren(
+      ...c?.type === "new" ? [this.#composer()] : [],
+      ...shown.map((d) => this.#item(d)),
+      ...!shown.length && !c ? [el2("p", { className: "note-empty" }, "まだコメントはありません。PDF の文字を選ぶと、その場所に書けます。")] : [],
+      ...done ? [btn(this.showDone ? "解決済みを隠す" : `解決済みも表示（${done}件）`, () => {
+        this.showDone = !this.showDone;
+        this.render(true);
+      }, { className: "note-done" })] : []
+    );
+    this.list.scrollTop = top2;
+  }
+  #item(d) {
+    const a = d.anchor, w = this.where.get(d.id), c = this.compose, lost = a.kind === "text" && w === null;
+    const label = a.kind === "work" ? "作品全体" : lost ? `位置不明（元は${a.page}ページ）` : (w?.page || a.page) + "ページ" + (w?.part ? "（文章が変わっています）" : "");
+    const erase = (p, f) => {
+      const key = d.id + p.id, asked = this.asked === key;
+      return btn(asked ? "本当に削除" : "削除", (e) => {
+        if (this.asked === key) {
+          this.asked = "";
+          return f();
+        }
+        this.asked = key;
+        e.currentTarget.textContent = "本当に削除";
+        clearTimeout(this.askTimer);
+        this.askTimer = setTimeout(() => {
+          this.asked = "";
+          this.render();
+        }, 5e3);
+      });
+    };
+    const post2 = (p, i2) => c?.type === "edit" && c.id === d.id && c.post === p.id ? this.#composer() : el2(
+      "div",
+      { className: i2 ? "note-post note-reply" : "note-post" },
+      el2("div", { className: "note-text" }, textOf(p)),
+      el2(
+        "div",
+        { className: "note-meta" },
+        `${day(p.at)}　${p.by}${p.versions.length > 1 ? "　編集済み" : ""}`,
+        btn("編集", () => this.write({ type: "edit", id: d.id, post: p.id })),
+        erase(p, () => this.#put(i2 ? removePost(d, p.id) : setFlag(d, "deleted", true)))
+      )
+    );
+    const box = el2(
+      "article",
+      { className: "note-item" + (d.resolved.v ? " done" : "") },
+      a.kind === "work" ? el2("div", { className: "note-where" }, label) : btn(label, () => this.jump(d), { className: "note-where", title: "PDF のこの場所へ" }),
+      ...a.quote ? [el2("blockquote", { onclick: () => this.jump(d) }, cut(a.quote, 120))] : [],
+      ...d.posts.filter((p, i2) => !i2 || !p.deleted.v).map(post2),
+      c?.type === "reply" && c.id === d.id ? this.#composer() : el2("div", { className: "note-acts" }, btn("返信", () => this.write({ type: "reply", id: d.id })), btn(d.resolved.v ? "未解決に戻す" : "解決済みにする", () => this.#put(setFlag(d, "resolved", !d.resolved.v))))
+    );
+    box.dataset.id = d.id;
+    return box;
+  }
+  focus(id) {
+    const d = this.docs.find((x) => x.id === id);
+    if (d?.resolved.v) this.showDone = true;
+    this.toggle(true);
+    this.render();
+    const e = this.list.querySelector(`[data-id="${id}"]`);
+    if (!e) return;
+    e.scrollIntoView({ block: "center" });
+    e.classList.add("flash");
+    setTimeout(() => e.classList.remove("flash"), 1600);
+  }
+  // ---------- PDF ----------
+  /** me: { viewer, box, doc, eventBus }。PDF を開いた・入れ替えたときに呼ぶ */
+  attach(me) {
+    this.me = me;
+    this.where.clear();
+    for (const n of ["textlayerrendered", "pagerendered"]) me.eventBus.on(n, (e) => {
+      if (this.me === me) this.#draw(e.pageNumber);
+    });
+    me.box.addEventListener("click", (e) => {
+      if (this.me !== me || e.ctrlKey || e.metaKey || !getSelection().isCollapsed || e.target.closest("a, .toggle")) return;
+      const hit = [...e.target.closest(".page")?.querySelectorAll(".note-mark") || []].find((m) => {
+        const r = m.getBoundingClientRect();
+        return e.clientX >= r.left - 3 && e.clientX <= r.right + 3 && e.clientY >= r.top - 3 && e.clientY <= r.bottom + 3;
+      });
+      if (hit) this.focus(hit.dataset.id);
+    });
+    this.#locate();
+  }
+  detach() {
+    this.me = null;
+    this.hidePop();
+  }
+  async #locate() {
+    const me = this.me, turn = ++this.turn;
+    if (!me) return;
+    me.noteText ||= /* @__PURE__ */ new Map();
+    const text = (n) => {
+      let t2 = me.noteText.get(n);
+      if (!t2) me.noteText.set(n, t2 = me.doc.getPage(n).then((p) => p.getTextContent()).then((c) => strip(c.items.map((i2) => i2.str || "").join(""))));
+      return t2;
+    };
+    try {
+      for (const d of this.#live()) {
+        if (d.anchor.kind !== "text" || this.where.has(d.id)) continue;
+        const w = await locateAnchor(d.anchor, me.doc.numPages, text);
+        if (this.me !== me || turn !== this.turn) return;
+        this.where.set(d.id, w);
+      }
+    } catch (e) {
+      if (this.me === me) console.warn("notes", e);
+      return;
+    }
+    this.render();
+    for (let i2 = 1; i2 <= me.doc.numPages; i2++) this.#draw(i2);
+  }
+  #draw(n) {
+    const me = this.me, div = me?.viewer.getPageView(n - 1)?.div;
+    if (!div) return;
+    div.querySelectorAll(":scope > .note-mark, :scope > .note-badge").forEach((e) => e.remove());
+    if (!div.querySelector("canvas")) return;
+    const docs = this.#live().filter((d) => !d.resolved.v), here = docs.filter((d) => d.anchor.kind === "page" && d.anchor.page === n);
+    if (here.length) div.append(btn("💬" + (here.length > 1 ? here.length : ""), (e) => {
+      e.stopPropagation();
+      this.focus(here[0].id);
+    }, { className: "note-badge", ariaLabel: "このページのコメント" }));
+    const layer = div.querySelector(".textLayer"), mine = docs.filter((d) => this.where.get(d.id)?.page === n);
+    if (!layer || !mine.length) return;
+    const { s, at } = pack(layer), b = div.getBoundingClientRect();
+    if (!s) return;
+    const k = b.width / div.offsetWidth, W2 = div.clientWidth * k, H = div.clientHeight * k, X = b.left + div.clientLeft * k, Y = b.top + div.clientTop * k, pc = (v) => 100 * v + "%";
+    for (const d of mine) {
+      const h = findQuote(d.anchor, s);
+      if (!h) continue;
+      for (const r of lines(at.slice(h.from, h.to))) {
+        const m = el2("div", { className: "note-mark" });
+        m.dataset.id = d.id;
+        Object.assign(m.style, { left: pc((r.left - X) / W2), top: pc((r.top - Y) / H), width: pc((r.right - r.left) / W2), height: pc((r.bottom - r.top) / H) });
+        div.append(m);
+      }
+    }
+    if (this.going && this.where.get(this.going)?.page === n) this.#reveal();
+  }
+  jump(d) {
+    const me = this.me;
+    if (!me) return;
+    const w = this.where.get(d.id), page = Math.min(w?.page || d.anchor.page, me.doc.numPages), div = me.viewer.getPageView(page - 1).div;
+    this.opt.onJump?.();
+    me.box.scrollTop += div.getBoundingClientRect().top - me.box.getBoundingClientRect().top + (w?.page === d.anchor.page ? Math.max(0, d.anchor.y * div.offsetHeight - me.box.clientHeight / 3) : 0);
+    this.going = w ? d.id : "";
+    this.#reveal();
+    clearTimeout(this.goingTimer);
+    this.goingTimer = setTimeout(() => {
+      this.going = "";
+    }, 5e3);
+  }
+  #reveal() {
+    const ms = [...this.me.box.querySelectorAll(`.note-mark[data-id="${this.going}"]`)];
+    if (!ms.length) return;
+    const r = ms[0].getBoundingClientRect(), v = this.me.box.getBoundingClientRect();
+    if (r.top < v.top + 30 || r.bottom > v.bottom - 30) this.me.box.scrollTop += r.top - v.top - v.height / 3;
+    this.going = "";
+    ms.forEach((m) => m.classList.add("flash"));
+    setTimeout(() => ms.forEach((m) => m.classList.remove("flash")), 1600);
+  }
+  // ---------- 文字の選択 ----------
+  hidePop() {
+    this.pop.hidden = true;
+    this.picked = null;
+  }
+  #picked() {
+    const s = getSelection(), me = this.me;
+    if (!me || !s.rangeCount || s.isCollapsed) return this.hidePop();
+    const r = s.getRangeAt(0), c = r.commonAncestorContainer;
+    if (!me.box.contains(c)) return this.hidePop();
+    const inside = [...me.box.querySelectorAll(".page")].find((p) => {
+      const l = p.querySelector(".textLayer");
+      return l && r.intersectsNode(l) && picked(l, r).length;
+    });
+    if (!inside) return this.hidePop();
+    const { s: all, at } = pack(inside.querySelector(".textLayer")), idx = picked(null, r, at), from = idx[0], to = idx.at(-1) + 1;
+    const rs = lines(at.slice(from, to)), b = inside.getBoundingClientRect();
+    if (!rs.length) return this.hidePop();
+    let quote = "", prev = null;
+    for (const [n, i2] of at.slice(from, to)) {
+      if (prev && (prev[0] !== n ? /[!-~]/.test(quote.at(-1)) && /[!-~]/.test(n.data[i2]) && (/\s$/.test(prev[0].data) || /^\s/.test(n.data) || apart(prev[0], n)) : i2 > prev[1] + 1)) quote += " ";
+      quote += n.data[i2];
+      prev = [n, i2];
+    }
+    this.picked = textAnchor(+inside.dataset.pageNumber, (rs[0].top - b.top) / b.height, quote, all.slice(Math.max(0, from - 60), from), all.slice(to, to + 60));
+    this.pop.hidden = false;
+    if (this.opt.popAt) {
+      const l = rs.at(-1), w = this.pop.offsetWidth, h = this.pop.offsetHeight;
+      Object.assign(this.pop.style, { left: Math.max(4, Math.min(innerWidth - w - 4, l.right - w / 2)) + "px", top: (l.bottom + h + 12 < innerHeight ? l.bottom + 6 : Math.max(4, rs[0].top - h - 6)) + "px" });
+    }
+  }
+};
+function picked(layer, r, at = pack(layer).at) {
+  const out = [];
+  let node = null, a = 0, b = 0;
+  at.forEach(([n, i2], k) => {
+    if (n !== node) {
+      node = n;
+      const on = r.intersectsNode(n);
+      a = !on ? 1 : n === r.startContainer ? r.startOffset : 0;
+      b = !on ? 0 : n === r.endContainer ? r.endOffset : n.length;
+    }
+    if (i2 >= a && i2 < b) out.push(k);
+  });
+  return out;
+}
+var apart = (a, b) => Math.abs(a.parentElement.getBoundingClientRect().top - b.parentElement.getBoundingClientRect().top) > 3;
+function lines(at) {
+  const out = [], r = document.createRange();
+  for (let i2 = 0, j; i2 < at.length; i2 = j) {
+    for (j = i2 + 1; j < at.length && at[j][0] === at[i2][0]; j++) ;
+    r.setStart(at[i2][0], at[i2][1]);
+    r.setEnd(at[j - 1][0], at[j - 1][1] + 1);
+    for (const q of r.getClientRects()) {
+      if (q.width < 0.5 || q.height < 1) continue;
+      const p = out.at(-1), over = p && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 0.5 * Math.min(p.bottom - p.top, q.height);
+      if (over && q.left < p.right + q.height && q.right > p.left - q.height) Object.assign(p, { left: Math.min(p.left, q.left), right: Math.max(p.right, q.right), top: Math.min(p.top, q.top), bottom: Math.max(p.bottom, q.bottom) });
+      else out.push({ left: q.left, right: q.right, top: q.top, bottom: q.bottom });
+    }
+  }
+  return out;
+}
+
 // src/main.js
 var VERSION = chrome.runtime.getManifest().version;
 var host = new Host();
@@ -65595,7 +66101,37 @@ var editor = new TexEditor($("editor"), { onChange: changed, onCursor: showPos, 
 var pdf = new PdfPane($("pdf"), { onMove: () => {
   showPdf();
   remember();
-}, onJump: jumpToTex, onFind: showFind });
+}, onJump: jumpToTex, onFind: showFind, onShow: (me) => notes.attach(me) });
+var notesChannel = new BroadcastChannel("ktw-notes");
+var notes = new Notes($("notes"), {
+  list: (work2) => host.call("notes", { work: work2 }),
+  put: async (doc2) => {
+    const r = await host.call("noteSave", { doc: doc2 });
+    notesChannel.postMessage(doc2.work);
+    return r;
+  },
+  sync: async (auto) => {
+    notesSynced = Date.now();
+    const r = await host.call("notesSync", { quiet: auto });
+    if (r.pulled) notesChannel.postMessage("");
+  }
+}, {
+  by: "PC",
+  popAt: true,
+  onCount: (n) => {
+    $("tb-notes").textContent = "💬" + (n ? " " + n : "");
+  },
+  onToggle: (on) => {
+    if (on && ui.layout === "tex") setLayout("both");
+    ui.notes = on;
+    $("tb-notes").classList.toggle("on", on);
+    remember();
+  }
+});
+var notesSynced = 0;
+notesChannel.onmessage = ({ data }) => {
+  if (!data || data === info2?.id) notes.reload().catch(report);
+};
 var msgTimer = 0;
 function say(text, keep = false) {
   $("st-msg").textContent = text;
@@ -65658,7 +66194,7 @@ function rememberNow() {
   memLast = s;
   host.call("state", { work: info2.id, state: ui }).catch((e) => console.warn("state", e));
 }
-var DEFAULTS = { cursor: [0, 0], scroll: { pos: 0, frac: 0 }, split: 50, fontSize: 15, numbers: false, wrap: true, layout: "both", engine: "", pdf: null };
+var DEFAULTS = { cursor: [0, 0], scroll: { pos: 0, frac: 0 }, split: 50, fontSize: 15, numbers: false, wrap: true, layout: "both", engine: "", pdf: null, notes: false };
 function applyLayout() {
   document.body.classList.toggle("only-tex", ui.layout === "tex");
   document.body.classList.toggle("only-pdf", ui.layout === "pdf");
@@ -65945,8 +66481,8 @@ async function jumpToPdf(pos) {
   try {
     const r = await host.call("syncView", { work: info2.id, gen: pdf.gen, line: line.number });
     if (!r.boxes?.length) return say("この行に対応する場所は PDF にありません");
-    const strip = (s) => s.replace(/\s/g, ""), k = then - line.from;
-    const before = strip(line.text.slice(0, k)).slice(-24), text = before + strip(line.text.slice(k)).slice(0, 24);
+    const strip2 = (s) => s.replace(/\s/g, ""), k = then - line.from;
+    const before = strip2(line.text.slice(0, k)).slice(-24), text = before + strip2(line.text.slice(k)).slice(0, 24);
     await pdf.reveal(r.boxes, text ? { text, at: Math.min(before.length, text.length - 1) } : null);
     say(compiled.changed ? "PDFの対応位置へ移動しました（原稿は組版後に変更されています）" : `PDF ${r.boxes[0].page}ページへ移動しました`);
   } catch (e) {
@@ -66338,6 +66874,11 @@ async function openWork() {
     await loadPdf();
     await adoptPdf();
     editor.focus();
+    if (ui.notes) {
+      $("tb-notes").classList.add("on");
+      notes.toggle(true, true);
+    }
+    notes.open(info2.id).catch(report);
     await afterUpgrade();
   } catch (e) {
     placeholder(e.message, el("div", { className: "detail" }, e.detail || ""), el("button", { onclick: () => {
@@ -66479,6 +67020,7 @@ new Menubar($("menubar"), [
     ["原稿とPDF", "", () => setLayout("both"), !!info2, ui.layout === "both"],
     ["原稿のみ", "", () => setLayout("tex"), !!info2, ui.layout === "tex"],
     ["PDFのみ", "", () => setLayout("pdf"), !!info2, ui.layout === "pdf"],
+    ["コメント💬", "", () => notes.toggle(), ready, ui.notes],
     ["左右を同じ幅にする", "", () => {
       ui.split = 50;
       setLayout("both");
@@ -66518,6 +67060,7 @@ function help() {
     "Ctrl+H　　　　置換　　Ctrl+G / F3　次を検索",
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
+    "PDFの文字を選ぶ　「💬 コメント」でその場所にメモ（スマホ版と同期。原稿は変えません）",
     "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
     "「全刷新」でPCの Papers と Research-Library を GitHub の最新版で上書き"
   ].join("\n") });
@@ -66567,6 +67110,7 @@ $("tb-find").onclick = () => ready && editor.find();
 $("tb-update").onclick = () => update(false);
 $("tb-upload").onclick = () => update(true);
 $("tb-upgrade").onclick = upgrade;
+$("tb-notes").onclick = () => ready && notes.toggle();
 $("pdf-in").onclick = () => pdf.zoom(1.1);
 $("pdf-out").onclick = () => pdf.zoom(1 / 1.1);
 $("pdf-fit").onclick = () => pdf.setScale("page-width");
@@ -66632,6 +67176,7 @@ document.addEventListener("focusin", (e) => {
 window.addEventListener("keydown", (e) => {
   if (e.isComposing || e.keyCode === 229 || $("dialog").open) return;
   if (!e.ctrlKey || e.altKey) return;
+  if (e.key === "Enter" && e.target.closest?.("#notes")) return;
   const k = e.key.toLowerCase(), go = (f) => {
     e.preventDefault();
     e.stopPropagation();
@@ -66670,6 +67215,7 @@ window.addEventListener("focus", () => {
   memLast = "";
   remember();
   checkOutside();
+  if (ready && Date.now() - notesSynced > 6e4) notes.sync(true);
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {

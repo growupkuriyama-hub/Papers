@@ -4,6 +4,7 @@ import { TexEditor } from "./editor.js";
 import { PdfPane, FindState, locate } from "./pdfview.js";
 import { icons } from "./icons.js";
 import { Menubar, ask, $, el } from "./ui.js";
+import { Notes } from "../../common/notes.js";
 
 const VERSION = chrome.runtime.getManifest().version;
 const host = new Host();
@@ -19,7 +20,20 @@ let compiling = null, updating = false, savePending = false;
 let failedCompile = null;
 
 const editor = new TexEditor($("editor"), { onChange: changed, onCursor: showPos, onScroll: remember, onJump: pos => jumpToPdf(pos) });
-const pdf = new PdfPane($("pdf"), { onMove: () => { showPdf(); remember(); }, onJump: jumpToTex, onFind: showFind });
+const pdf = new PdfPane($("pdf"), { onMove: () => { showPdf(); remember(); }, onJump: jumpToTex, onFind: showFind, onShow: me => notes.attach(me) });
+// ---------- コメント（スマホ版と共通。原稿とは別のリポジトリに置く） ----------
+const notesChannel = new BroadcastChannel("ktw-notes");
+const notes = new Notes($("notes"), {
+  list: work => host.call("notes", { work }),
+  put: async doc => { const r = await host.call("noteSave", { doc }); notesChannel.postMessage(doc.work); return r; },
+  sync: async auto => { notesSynced = Date.now(); const r = await host.call("notesSync", { quiet: auto }); if (r.pulled) notesChannel.postMessage(""); },
+}, {
+  by: "PC", popAt: true,
+  onCount: n => { $("tb-notes").textContent = "💬" + (n ? " " + n : ""); },
+  onToggle: on => { if (on && ui.layout === "tex") setLayout("both"); ui.notes = on; $("tb-notes").classList.toggle("on", on); remember(); },
+});
+let notesSynced = 0;
+notesChannel.onmessage = ({ data }) => { if (!data || data === info?.id) notes.reload().catch(report); };
 
 // ---------- 状態表示 ----------
 let msgTimer = 0;
@@ -70,7 +84,7 @@ function rememberNow() {
   memLast = s;
   host.call("state", { work: info.id, state: ui }).catch(e => console.warn("state", e));
 }
-const DEFAULTS = { cursor: [0, 0], scroll: { pos: 0, frac: 0 }, split: 50, fontSize: 15, numbers: false, wrap: true, layout: "both", engine: "", pdf: null };
+const DEFAULTS = { cursor: [0, 0], scroll: { pos: 0, frac: 0 }, split: 50, fontSize: 15, numbers: false, wrap: true, layout: "both", engine: "", pdf: null, notes: false };
 
 function applyLayout() {
   document.body.classList.toggle("only-tex", ui.layout === "tex");
@@ -553,6 +567,8 @@ async function openWork() {
     await loadPdf();
     await adoptPdf();
     editor.focus();
+    if (ui.notes) { $("tb-notes").classList.add("on"); notes.toggle(true, true); }
+    notes.open(info.id).catch(report);
     await afterUpgrade();
   } catch (e) {
     placeholder(e.message, el("div", { className: "detail" }, e.detail || ""), el("button", { onclick: () => { placeholder(); openWork(); } }, "再試行"));
@@ -655,6 +671,7 @@ new Menubar($("menubar"), [
     ["原稿とPDF", "", () => setLayout("both"), !!info, ui.layout === "both"],
     ["原稿のみ", "", () => setLayout("tex"), !!info, ui.layout === "tex"],
     ["PDFのみ", "", () => setLayout("pdf"), !!info, ui.layout === "pdf"],
+    ["コメント💬", "", () => notes.toggle(), ready, ui.notes],
     ["左右を同じ幅にする", "", () => { ui.split = 50; setLayout("both"); }, !!info], null,
     ["PDFを幅に合わせる", "", () => pdf.setScale("page-width"), !!pdf.gen, isNaN(pdf.view.scale)],
     ["PDFを100%で表示", "", () => pdf.setScale("1"), !!pdf.gen, pdf.view.scale === "1"],
@@ -681,6 +698,7 @@ function help() {
     "Ctrl+H　　　　置換　　Ctrl+G / F3　次を検索",
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
+    "PDFの文字を選ぶ　「💬 コメント」でその場所にメモ（スマホ版と同期。原稿は変えません）",
     "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
     "「全刷新」でPCの Papers と Research-Library を GitHub の最新版で上書き",
   ].join("\n") });
@@ -713,6 +731,7 @@ $("tb-find").onclick = () => ready && editor.find();
 $("tb-update").onclick = () => update(false);
 $("tb-upload").onclick = () => update(true);
 $("tb-upgrade").onclick = upgrade;
+$("tb-notes").onclick = () => ready && notes.toggle();
 $("pdf-in").onclick = () => pdf.zoom(1.1);
 $("pdf-out").onclick = () => pdf.zoom(1 / 1.1);
 $("pdf-fit").onclick = () => pdf.setScale("page-width");
@@ -752,6 +771,7 @@ document.addEventListener("focusin", e => { if (e.target.closest?.("#editor")) i
 window.addEventListener("keydown", e => {
   if (e.isComposing || e.keyCode === 229 || $("dialog").open) return; // 変換中は何もしない
   if (!e.ctrlKey || e.altKey) return;
+  if (e.key === "Enter" && e.target.closest?.("#notes")) return; // コメントの入力欄では「保存」
   const k = e.key.toLowerCase(), go = f => { e.preventDefault(); e.stopPropagation(); f(); };
   if (k === "enter" && !e.shiftKey) go(run);
   else if (k === "s" && !e.shiftKey) go(() => save());
@@ -770,7 +790,7 @@ $("divider").addEventListener("pointerdown", e => {
   d.addEventListener("lostpointercapture", up, { once: true });
 });
 
-window.addEventListener("focus", () => { memLast = ""; remember(); checkOutside(); });
+window.addEventListener("focus", () => { memLast = ""; remember(); checkOutside(); if (ready && Date.now() - notesSynced > 60000) notes.sync(true); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { rememberNow(); flushDraft(); } });
 window.addEventListener("pagehide", () => { rememberNow(); flushDraft(); });
 window.addEventListener("beforeunload", e => { if (writable && dirty && !draftOK) { flushDraft(); e.preventDefault(); } });

@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 const out = process.env.OUT || "site", pj = "node_modules/pdfjs-dist/", rel = JSON.parse(readFileSync("release.json", "utf8")), version = process.env.VERSION || rel.version;
 rmSync(out, { recursive: true, force: true }); mkdirSync(out + "/cmaps", { recursive: true });
 cpSync("static", out, { recursive: true });
+writeFileSync(out + "/app.css", readFileSync("static/app.css", "utf8") + readFileSync("../src/common/notes.css", "utf8"));
 cpSync("../config/contents.json", out + "/contents.json");
 const opt = { bundle: true, target: "chrome128", minify: true, charset: "utf8", legalComments: "none", define: { VERSION: JSON.stringify(version) } };
 await build({ ...opt, entryPoints: ["src/main.js"], outfile: out + "/app.js", format: "esm" });

@@ -78,6 +78,7 @@ export class PdfPane {
       if (this.cur === me && doc.numPages > 1 && new Set([...Array(doc.numPages).keys()].map(i => { const v = viewer.getPageView(i).viewport; return v.width.toFixed() + "x" + v.height.toFixed(); })).size > 1) this.#scroll(me, this.view);
     });
     if (this.query) this.find(this.query.text, this.query);
+    this.on.onShow(me);
     moved();
   }
 

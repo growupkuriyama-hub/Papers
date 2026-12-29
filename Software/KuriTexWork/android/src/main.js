@@ -1,5 +1,7 @@
-// KuriTexWork Android 版（閲覧専用）の画面全体の制御
+// KuriTexWork Android 版（PDF の閲覧とコメント）の画面全体の制御
 import { Pane } from "./pdfview.js";
+import { Notes } from "../../src/common/notes.js";
+import * as store2 from "./notes-store.js";
 import { BASE, META, current, install, latest, newer } from "./shared.js";
 const $ = id => document.getElementById(id), LIST = "https://raw.githubusercontent.com/growupkuriyama-hub/Papers/main/Software/KuriTexWork/config/contents.json";
 const PDFS = "kuritexwork-pdf", listKey = BASE + "__contents", pdfKey = id => BASE + "__pdf/" + encodeURIComponent(id);
@@ -15,7 +17,19 @@ function ask(text, buttons) {
     d.onclose = () => res(v); d.showModal();
   });
 }
-const pane = new Pane($("pane"), (n, all) => { $("page").textContent = `${n} / ${all}`; savePos(); }, (m, s) => $("count").textContent = m?.total ? `${m.current}/${m.total}` : s === 1 ? "なし" : "");
+const pane = new Pane($("pane"), (n, all) => { $("page").textContent = `${n} / ${all}`; savePos(); }, (m, s) => $("count").textContent = m?.total ? `${m.current}/${m.total}` : s === 1 ? "なし" : "", me => notes.attach(me));
+// ---------- コメント（PC 版と共通の画面。まずこの端末に保存し、つながったときに GitHub と同期する） ----------
+const notes = new Notes($("notes"), { list: store2.list, put: store2.put, sync: async () => { if (!ckeyOf()) return "この端末だけに保存しています。鍵を登録すると PC 版と同期します。"; if (!navigator.onLine) throw new Error("通信できません。つながったときに送ります。"); try { await store2.sync(ckeyOf()); } catch (e) { throw e instanceof TypeError ? new Error("通信できませんでした。") : e; } } }, {
+  by: "スマホ", onCount: n => { $("memo").textContent = "💬" + (n || ""); },
+  onToggle: on => { if (on) history.pushState({ notes: 1 }, ""); else if (history.state?.notes) history.back(); }, // Android の「戻る」で一覧だけを閉じる
+  onJump: () => notes.toggle(false),
+  extra: () => { if (ckeyOf() && !/鍵/.test(notes.status)) return []; const b = document.createElement("button"); b.textContent = "鍵を登録する"; b.onclick = async () => { if (await askKey("", "write") === "saved") notes.sync(false); }; return [" ", b]; },
+});
+$("memo").onclick = () => notes.toggle(true);
+if (history.state?.notes) history.replaceState(null, ""); // 一覧を開いたまま終了した後の起動
+addEventListener("popstate", () => { if (notes.isOpen) notes.toggle(false, true); });
+addEventListener("online", () => notes.sync(true));
+addEventListener("visibilitychange", () => { if (!document.hidden && open) notes.sync(true); });
 let posTimer; const savePos = () => { clearTimeout(posTimer); posTimer = setTimeout(flush, 400); };
 const flush = () => { clearTimeout(posTimer); const p = pane.position(); if (open && p) store.set("pos-" + open.id, p); };
 addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
@@ -40,8 +54,8 @@ const day = t => new Date(+t).toLocaleString("ja-JP", { month: "numeric", day: "
 
 async function home() {
   $("works").replaceChildren(...await Promise.all(works.map(async w => {
-    const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small"), r = await saved(w.id);
-    b.textContent = w.title; s.textContent = r ? `${r.headers.get("x-from") === "file" ? "端末から取り込み" : "取得"} ${day(r.headers.get("x-time"))}` : "未取得";
+    const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small"), r = await saved(w.id), n = await store2.count(w.id).catch(() => 0);
+    b.textContent = w.title; s.textContent = r ? `${r.headers.get("x-from") === "file" ? "端末から取り込み" : "取得"} ${day(r.headers.get("x-time"))}` : "未取得"; if (n) s.textContent += `　💬${n}`;
     b.append(s); b.onclick = () => { location.hash = w.id; }; li.append(b); return li;
   })));
 }
@@ -74,23 +88,34 @@ async function pullPrivate(w) {
   if (!r.ok) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
   return r.arrayBuffer();
 }
-function askKey(err = "") { // 戻り値: "saved"・"deleted"・null
+// コメントを送る鍵。書き込めるのはコメント専用リポジトリだけ。読む鍵とは分ける
+const ckeyOf = () => store.get("ckey") || "";
+const KEYS = {
+  read: { at: "key", name: "非公開の作品を読む鍵", repo: "Research-Library", token: "KuriTexWork Android", about: "Research-Library の PDF を携帯で読む（読み取り専用）", note: "" },
+  write: { at: "ckey", name: "コメントを同期する鍵", repo: "KuriTexWork-Comments", token: "KuriTexWork Comments", about: "携帯で書いたコメントを同期する（コメント専用リポジトリだけに書き込む）", note: "この鍵で書き込めるのは、コメント専用のリポジトリだけです。" },
+};
+function askKey(err = "", kind = "read") { // 戻り値: "saved"・"deleted"・null
   return new Promise(res => {
-    const d = $("kdlg"); let v = null;
-    $("make").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({ name: "KuriTexWork Android", description: "Research-Library の PDF を携帯で読む（読み取り専用）", target_name: OWNER, expires_in: "365", contents: "read" });
-    $("kval").value = ""; $("kerr").textContent = err; $("kdel").hidden = !keyOf();
-    $("ksave").onclick = () => {
+    const d = $("kdlg"), K = KEYS[kind]; let v = null; $("kname").textContent = K.name; $("krepo").textContent = K.repo; $("knote").textContent = K.note;
+    $("make").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({ name: K.token, description: K.about, target_name: OWNER, expires_in: "365", contents: kind });
+    $("kval").value = ""; $("kerr").textContent = err; $("kdel").hidden = !store.get(K.at);
+    $("ksave").onclick = async () => {
       const k = $("kval").value.trim();
       if (!/^github_pat_\w{20,}$/.test(k)) { $("kerr").textContent = /^gh[a-z]_/.test(k) ? "これは権限の広い旧式の鍵です。上のリンクから作った「github_pat_」で始まる鍵を貼ってください。" : "「github_pat_」で始まる文字列を、そのまま全部貼ってください。"; return; }
-      store.set("key", k); v = "saved"; d.close();
+      if (kind === "write") { // 強すぎる鍵・届かない鍵は登録しない
+        $("ksave").disabled = true; $("kerr").textContent = "確認しています…";
+        const bad = await store2.checkKey(k).catch(reason); $("ksave").disabled = false;
+        if (bad || !d.open) return void ($("kerr").textContent = bad || "");
+      }
+      store.set(K.at, k); v = "saved"; d.close();
     };
-    $("kdel").onclick = () => { try { localStorage.removeItem("ktw-key"); } catch { } v = "deleted"; d.close(); };
+    $("kdel").onclick = () => { try { localStorage.removeItem("ktw-" + K.at); } catch { } v = "deleted"; d.close(); };
     $("kcancel").onclick = () => d.close();
-    d.onclose = () => { $("kval").value = ""; if (v === "saved" && !keyOf()) { v = null; toast("この端末に保存できませんでした"); } res(v); };
+    d.onclose = () => { $("kval").value = ""; if (v === "saved" && !store.get(K.at)) { v = null; toast("この端末に保存できませんでした"); } res(v); };
     d.showModal();
   });
 }
-$("key").onclick = async () => { const v = await askKey(); if (v) toast(v === "saved" ? "鍵を登録しました" : "鍵を消しました"); };
+$("key").onclick = async () => { const kind = await ask("どちらの鍵を登録・変更しますか？", [["非公開の作品を読む鍵", "read"], ["コメントを同期する鍵", "write"], ["やめる", null]]); if (!kind) return; const v = await askKey("", kind); if (v) toast(v === "saved" ? "鍵を登録しました" : "鍵を消しました"); };
 const choose = () => new Promise(res => { const f = $("file"); f.value = ""; f.onchange = () => res(f.files[0] || null); f.oncancel = () => res(null); f.click(); });
 async function importFile(w) {
   const a = await ask(`「${w.title}」は非公開です。\n鍵を1回登録すると、次からは自動で取得します。`, [["鍵を登録する", 1], ["端末に保存した PDF を選ぶ", 2], ["やめる", 0]]);
@@ -108,7 +133,7 @@ async function render(w) { const r = await saved(w.id); if (r && open === w) awa
 async function route() {
   flush(); for (const d of [$("dlg"), $("kdlg")]) if (d.open) d.close();
   const w = works.find(x => x.id === location.hash.slice(1));
-  pane.close(); open = w || null; $("findbar").hidden = true; $("count").textContent = "";
+  pane.close(); notes.detach(); if (notes.isOpen) notes.toggle(false, true); open = w || null; notes.open(w?.id || "").catch(e => toast(reason(e))); $("findbar").hidden = true; $("count").textContent = "";
   $("home").hidden = !!w; $("view").hidden = !w; document.title = w ? w.title + " - KuriTexWork" : "KuriTexWork";
   if (!w) return home();
   $("title").textContent = w.title; $("page").textContent = "–";

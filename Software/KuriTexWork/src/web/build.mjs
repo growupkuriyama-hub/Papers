@@ -5,6 +5,7 @@ const out = process.argv[2] || "../../dist/extension", pj = "node_modules/pdfjs-
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync("static", out, { recursive: true });
+writeFileSync(out + "/app.css", readFileSync("static/app.css", "utf8") + readFileSync("../common/notes.css", "utf8"));
 cpSync("../../config/contents.json", out + "/contents.json"); // 公式の作品一覧
 const r = await build({ entryPoints: { app: "src/main.js" }, outdir: out, bundle: true, format: "esm", target: "chrome128", minify: false, charset: "utf8", legalComments: "none", metafile: true });
 cpSync(pj + "legacy/build/pdf.worker.min.mjs", out + "/pdf.worker.mjs");
