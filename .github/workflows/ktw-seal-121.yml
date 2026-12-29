@@ -1,0 +1,30 @@
+name: KuriTexWork seal build
+on:
+  push:
+    branches: [build/kuritexwork-seal-121]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Software/KuriTexWork
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: Software/KuriTexWork
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          bash src/build.sh
+          (cd src/host && go test ./...)
+          git add -f extension native-host/bin/kuritexwork-host.exe release.json LICENSES/npm
+          git diff --cached --stat
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build KuriTexWork 1.2.1'
+          git push origin HEAD:refs/heads/build/kuritexwork-seal-121
