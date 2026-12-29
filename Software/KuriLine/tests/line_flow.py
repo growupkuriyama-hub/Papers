@@ -19,7 +19,7 @@ def pick(name):
 
 def share(name):
     """ファイルアプリから、ほかのアプリとして KuriLine に共有する（LINE の代わり）"""
-    sh("am start -W -n com.google.android.documentsui/com.android.documentsui.files.FilesActivity"); time.sleep(3)
+    sh("am force-stop com.google.android.documentsui"); sh("am start -W -n com.google.android.documentsui/com.android.documentsui.files.FilesActivity"); time.sleep(3)
     n = wait(name, pkg="documentsui"); sh("input swipe %d %d %d %d 1200" % (*n["at"], *n["at"])); time.sleep(1.5)
     tap("^(Share|共有)$", pkg="documentsui"); time.sleep(3); 
     for _ in range(5):  # 送り先が画面の下に隠れていれば、上へ送る
@@ -57,7 +57,7 @@ def run(pkg, hub, d):
     tap("^発言者:"); tap("^自分$"); wait("^4 件$"); tap("^発言者:"); tap("^架空 花子$"); wait("^5 件$"); tap("^発言者:"); tap("^全員$"); ok("人物別の検索")
     tap("言葉で探す", cls="EditText"); sh("input text 50%"); sh("input keyevent ENTER"); time.sleep(1); wait("^1 件$"); wait("50%引き_セール"); shot("25-search"); ok("言葉で検索（% を文字として扱う）")
     tap("50%", cls="EditText"); sh("input keyevent MOVE_END; input keyevent DEL DEL DEL"); sh("input keyevent ENTER"); wait("^10 件$")
-    tap("^新しい順$"); wait("ひみつの相談"); tap("^古い順$"); tap("ひみつ|おはよう 三角鉛筆"); tap("この発言は同期しない"); time.sleep(1); wait("同期しない"); tap("^戻る$"); ok("時系列の並べ替えと、発言ごとの除外")
+    tap("^新しい順$"); wait("ひみつの相談"); tap("^古い順$"); tap("ひみつ|おはよう 三角鉛筆"); tap("この発言は同期しない"); time.sleep(1); wait("同期しない"); tap("^‹$"); ok("時系列の並べ替えと、発言ごとの除外")
 
     back_home(pkg); tap("GitHubへ同期"); wait("同期の鍵を登録"); tap("github_pat_", cls="EditText"); sh("input text ghp_old"); tap("^登録する$"); wait("登録できません"); tap("^閉じる$")
     hub.wide = True; tap("ghp|•|github", cls="EditText"); sh("input keyevent MOVE_END"); sh("input keyevent " + "DEL " * 12); sh("input text " + hub.KEY); tap("^登録する$"); wait("Research-Library にも届きます"); tap("^閉じる$")
@@ -65,7 +65,7 @@ def run(pkg, hub, d):
     tap("GitHubへ同期"); wait("送るものがありません"); tap("^閉じる$"); assert hub.head is None; ok("既定では何も送らない")
 
     scope("自分の発言だけを送る"); wait("自分の発言だけを送る"); shot("26-scope"); tap("^閉じる$"); tap("GitHubへ同期"); wait("この内容を GitHub に送ります"); shot("27-preview"); tap("^送る$"); wait("同期しました"); tap("^閉じる$")
-    f = hub.files(); body = "".join(v for k, v in f.items() if k != "README.md"); assert "三角鉛筆" not in body or "ひみつ" not in body
+    f = hub.files(); body = "".join(v for k, v in f.items() if k != "README.md"); assert "三角鉛筆" not in body
     assert "花子" not in body and "ひみつ" not in body and "二行" not in body and "はい" in body, body
     rows = [json.loads(x) for k, v in f.items() if k.endswith(".jsonl") for x in v.splitlines()]; assert rows and all(r["is_self"] and r["by"] == "self" for r in rows); ok(f"自分の発言だけを送る。相手の言葉も名前も出ない（{len(rows)} 件）")
     hub.private = False; before = hub.head; tap("GitHubへ同期"); tap("^送る$"); wait("何も送っていません"); tap("^閉じる$"); assert hub.head == before; hub.private = True; ok("途中で公開に変わったら止まる")
@@ -80,6 +80,6 @@ def run(pkg, hub, d):
     hub.set({**hub.files(), k: hub.commits[head][k]})  # 元に戻す
     tap("同期対象管理"); tap("架空 花子"); tap("GitHub へ送る範囲"); tap("端末のみ"); tap("^決定$"); wait("これからは送りません"); tap("次の同期で消す"); tap("^閉じる$"); sync("同期しました"); tap("^閉じる$")
     assert not [x for x in hub.files() if x.startswith("conversations/")] and "interpretations/x.md" in hub.files() and json.loads(hub.files()["index.json"])["conversations"] == []; ok("GitHub から消しても、AI の解釈と端末の記録は残る")
-    tap("^📚 トーク履歴"); wait("^10 件$"); tap("^戻る$")
+    tap("^📚 トーク履歴"); wait("^10 件$"); tap("^‹$")
     log = sh("logcat -d"); assert "ひみつの相談" not in log and hub.KEY not in log and "三角鉛筆" not in log; ok("端末のログに、本文と鍵が出ない")
     shot("29-home")
