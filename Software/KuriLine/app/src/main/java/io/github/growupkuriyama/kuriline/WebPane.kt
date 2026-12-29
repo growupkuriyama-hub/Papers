@@ -7,10 +7,12 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.text.InputType
+import android.view.Gravity
 import android.view.ViewGroup
 import android.webkit.*
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.TextView
 import java.io.ByteArrayInputStream
 import java.io.IOException
 
@@ -38,7 +40,7 @@ class WebPane(private val act: Activity, private val onReading: (Boolean) -> Uni
         }
         CookieManager.getInstance().setAcceptCookie(false)
         w.webViewClient = client; w.webChromeClient = chrome
-        addView(w, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        addView(w, 0, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         w.loadUrl(HOME + if (id.isEmpty()) "" else "#$id")
     }
 
@@ -102,7 +104,18 @@ class WebPane(private val act: Activity, private val onReading: (Boolean) -> Uni
         override fun onPermissionRequest(request: PermissionRequest) = request.deny()
     }
 
-    init { build("") } // client と chrome が用意できてから
+    init { build(""); old()?.let { addView(it, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM)) } } // client と chrome が用意できてから
+
+    /** PDF の表示に必要な部品（Android System WebView）が古いときの案内。KuriTexWork は Chrome 128 相当以上が必要 */
+    private fun old(): TextView? {
+        val v = WebView.getCurrentWebViewPackage()?.versionName ?: return null
+        if ((v.substringBefore('.').toIntOrNull() ?: return null) >= NEEDS) return null
+        return TextView(act).apply {
+            text = "PDF を表示するには「Android System WebView」の更新が必要です（今は $v）。ここを押すと Google Play が開きます。"
+            textSize = 14f; setTextColor(0xFF683000.toInt()); setBackgroundColor(0xFFFFE4C4.toInt()); setPadding(act.dp(16), act.dp(10), act.dp(16), act.dp(10))
+            setOnClickListener { try { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.google.android.webview"))) } catch (_: ActivityNotFoundException) { } }
+        }
+    }
 
     private fun asset(path: String): WebResourceResponse {
         if (!path.startsWith("/ktw/") || ".." in path) return deny(404)
@@ -116,6 +129,7 @@ class WebPane(private val act: Activity, private val onReading: (Boolean) -> Uni
     companion object {
         const val HOST = "appassets.androidplatform.net" // Google が組み込み用に確保している、外部には存在しないドメイン。変えると保存済みの PDF と鍵が見えなくなる
         const val HOME = "https://$HOST/ktw/index.html"
+        private const val NEEDS = 128
         private val GITHUB = setOf("raw.githubusercontent.com", "api.github.com")
         private val WORK = Regex("[a-z0-9_-]+")
         private val TEXT = setOf("html", "js", "mjs", "css", "json", "svg", "txt")

@@ -18,6 +18,10 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]  # 34 は実機と同じ Android 14。36 は新しい WebView で PDF の閲覧まで通す
     defaults:
       run:
         working-directory: Software/KuriLine
@@ -62,7 +66,7 @@ jobs:
           KURILINE_KEYSTORE_FILE=/tmp/b.p12 tools/release_tool.py sign /tmp/apk/new.u /tmp/apk/other-key.apk
           tools/release_tool.py meta /tmp/apk/other-app.apk /tmp/meta /tmp/notes.md; cat /tmp/meta/*.json; ls -l /tmp/apk
       - name: エミュレータの起動
-        run: tests/emulator.sh
+        run: tests/emulator.sh ${{ matrix.api }}
       - name: 更新を最初から最後まで通す
         run: |
           pip install --break-system-packages -q websocket-client pillow

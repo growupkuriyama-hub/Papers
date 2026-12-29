@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# GitHub Actions 上で Android 14 のエミュレータを起動する
+# GitHub Actions 上でエミュレータを起動する。使い方: emulator.sh [API レベル]（既定は Android 14 の 34）
 set -euo pipefail
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 [ -z "${GITHUB_PATH:-}" ] || echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-img="system-images;android-34;google_apis;x86_64"
+img="system-images;android-${1:-34};google_apis;x86_64"
 yes | sdkmanager --licenses >/dev/null 2>&1 || true
 sdkmanager --install emulator platform-tools "$img" >/dev/null
 echo no | avdmanager create avd -n k -k "$img" -d pixel_6 --force >/dev/null

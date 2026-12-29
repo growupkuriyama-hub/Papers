@@ -82,22 +82,28 @@ assert w.js("typeof window.Android === 'undefined' && Object.keys(window).every(
 assert w.js("fetch('https://example.com/').then(() => 'open', () => 'blocked')") == "blocked" and w.js("fetch('/etc/x').then(r => r.status)") == 404; ok("決めた場所以外へ通信できない")
 tap("^鍵$"); w.until("document.querySelector('#dlg').open"); w.js("[...document.querySelectorAll('#btns button')].find(b => b.textContent === 'やめる').click()"); ok("下の「鍵」が働く")
 
-print("通信", w.js("fetch('https://raw.githubusercontent.com/growupkuriyama-hub/Papers/main/misc/grammar-derivative/main.pdf').then(async r => r.status + ' ' + (await r.arrayBuffer()).byteLength, e => e.message)"))
-w.js(f"location.hash = '{WORK}'")
-try: w.until(READY, 60)
-except AssertionError:
-    print("保存", w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)")); w.js("location.hash = ''"); time.sleep(2); w.explain(f"location.hash = '{WORK}'"); raise
-time.sleep(2)
-w.js("document.querySelector('#plus').click()"); time.sleep(1.5)
-w.js("(() => { const s = document.querySelector('.scroll'); s.scrollTop = s.scrollHeight * .55; })()"); time.sleep(2)
-p0 = w.js(POS); assert p0 and p0["page"] > 1, p0; shot("02-pdf"); absent(GROW); ok(f"PDF の取得と表示、拡大、移動 {p0}")
-tap(RIGHT); wait("LINEを開く"); wait(GROW); time.sleep(1); shot("03-right"); tap(LEFT); time.sleep(1.5); w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1)
-assert same(p0, w.js(POS)), w.js(POS); ok("右へ行って戻っても、同じページと倍率")
-sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); shot("04-landscape"); sh("settings put system user_rotation 0"); time.sleep(3)
-w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1); p1 = w.js(POS); assert p1["page"] == p0["page"], (p0, p1); ok("画面の回転でページが変わらない")
-tap(RIGHT); sh("input keyevent HOME"); time.sleep(2); sh("am kill " + PKG); time.sleep(1); assert not sh("pidof " + PKG, check=False).strip(); launch(PKG)
-wait("LINEを開く"); tap(LEFT); w = Page(PKG); w.until(READY); time.sleep(2); p2 = w.js(POS); assert p2["page"] == p0["page"] and abs(p2["frac"] - p1["frac"]) < .03, (p1, p2); ok("アプリが裏で終わっても、右タブと読んでいた作品に戻る")
-sh("input keyevent BACK"); w.until("!document.querySelector('#home').hidden"); wait(GROW); ok("戻る操作で一覧へ")
+PDF = int(w.js("navigator.userAgent").split("Chrome/")[1].split(".")[0]) >= 128
+if PDF:
+    print("通信", w.js("fetch('https://raw.githubusercontent.com/growupkuriyama-hub/Papers/main/misc/grammar-derivative/main.pdf').then(async r => r.status + ' ' + (await r.arrayBuffer()).byteLength, e => e.message)"))
+    w.js(f"location.hash = '{WORK}'")
+    try: w.until(READY, 60)
+    except AssertionError:
+        print("保存", w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)")); w.js("location.hash = ''"); time.sleep(2); w.explain(f"location.hash = '{WORK}'"); raise
+    time.sleep(2)
+    w.js("document.querySelector('#plus').click()"); time.sleep(1.5)
+    w.js("(() => { const s = document.querySelector('.scroll'); s.scrollTop = s.scrollHeight * .55; })()"); time.sleep(2)
+    p0 = w.js(POS); assert p0 and p0["page"] > 1, p0; shot("02-pdf"); absent(GROW); ok(f"PDF の取得と表示、拡大、移動 {p0}")
+    tap(RIGHT); wait("LINEを開く"); wait(GROW); time.sleep(1); shot("03-right"); tap(LEFT); time.sleep(1.5); w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1)
+    assert same(p0, w.js(POS)), w.js(POS); ok("右へ行って戻っても、同じページと倍率")
+    sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); shot("04-landscape"); sh("settings put system user_rotation 0"); time.sleep(3)
+    w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1); p1 = w.js(POS); assert p1["page"] == p0["page"], (p0, p1); ok("画面の回転でページが変わらない")
+    tap(RIGHT); sh("input keyevent HOME"); time.sleep(2); sh("am kill " + PKG); time.sleep(1); assert not sh("pidof " + PKG, check=False).strip(); launch(PKG)
+    wait("LINEを開く"); tap(LEFT); w = Page(PKG); w.until(READY); time.sleep(2); p2 = w.js(POS); assert p2["page"] == p0["page"] and abs(p2["frac"] - p1["frac"]) < .03, (p1, p2); ok("アプリが裏で終わっても、右タブと読んでいた作品に戻る")
+    sh("input keyevent BACK"); w.until("!document.querySelector('#home').hidden"); wait(GROW); ok("戻る操作で一覧へ")
+else:  # Android 14 のエミュレータは WebView が古く、PDF.js が動かない。案内が出ることと、保存した内容が残ることを確かめる
+    wait("Android System WebView.*更新が必要"); ok("WebView が古いときの案内")
+    w.js(f"location.hash = '{WORK}'"); w.until("document.querySelector('#dlg').open"); w.js("document.querySelector('#btns button').click()"); w.until("!document.querySelector('#home').hidden")
+    w.js(f"localStorage.setItem('ktw-pos-{WORK}', JSON.stringify({{page: 3, frac: .5, left: 0, scale: 1.5}}))"); assert w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)") == 1; time.sleep(3)
 
 tap(RIGHT); tap("LINEを開く"); wait("LINE が見つかりません"); tap("^閉じる$"); ok("LINE がないときの案内")
 off = [n["text"] for n in nodes() if "対応予定" in n["text"]]; assert len(off) == 3 and not any(n["on"] for n in nodes() if "対応予定" in n["text"]); ok("未実装のボタンは押せない")
@@ -132,6 +138,9 @@ wait("試験 v0.1.1"); tap(RIGHT); wait("KuriLine v0.1.1.*GrowUp"); wait("同期
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("右から押して最新版")
 tap(LEFT); w = Page(PKG); w.until("(document.querySelector('#shell')?.textContent || '').includes('v0.1.1')"); shot("14-left-after"); ok("左: 新版の表示")
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("左から押して最新版")
-sh("svc wifi disable; svc data disable"); time.sleep(4); w.js(f"location.hash = '{WORK}'"); w.until(READY); time.sleep(2.5); w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1)
-p3 = w.js(POS); assert p3["page"] == p2["page"] and abs(p3["frac"] - p2["frac"]) < .03 and str(p3["scale"]) == str(p2["scale"]), (p2, p3); shot("15-pdf-after"); ok("通信なしで、更新前と同じ PDF・ページ・倍率")
+if PDF:
+    sh("svc wifi disable; svc data disable"); time.sleep(4); w.js(f"location.hash = '{WORK}'"); w.until(READY); time.sleep(2.5); w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1)
+    p3 = w.js(POS); assert p3["page"] == p2["page"] and abs(p3["frac"] - p2["frac"]) < .03 and str(p3["scale"]) == str(p2["scale"]), (p2, p3); shot("15-pdf-after"); ok("通信なしで、更新前と同じ PDF・ページ・倍率")
+else:
+    assert w.js(POS)["page"] == 3 and w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)") == 1; ok("更新後も、保存した PDF と読んだ位置のデータが残る")
 print("すべて合格")
