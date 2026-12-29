@@ -31,11 +31,11 @@ class HistoryActivity : Activity() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state); store = Store.of(this); f = Filter(target = intent.getStringExtra("target"))
-        fun b(tap: () -> Unit) = Button(this).apply { isAllCaps = false; textSize = 14f; maxLines = 1; setOnClickListener { tap() } }
+        fun b(tap: () -> Unit) = Button(this).apply { isAllCaps = false; textSize = 14f; maxLines = 1; setOnClickListener { hideKeyboard(); tap() } }
         talkButton = b(::pickTalk); whoButton = b(::pickWho); whenButton = b(::pickWhen); orderButton = b { f = f.copy(newest = !f.newest); load() }
         held = b { f = f.copy(held = !f.held); load() }
         val word = EditText(this).apply { hint = "言葉で探す"; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_SEARCH
-            setOnEditorActionListener { v, _, _ -> getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(v.windowToken, 0); true }
+            setOnEditorActionListener { _, _, _ -> hideKeyboard(); true }
             addTextChangedListener(object : TextWatcher { // 打つたびに絞り込む。続けて打っている間は待つ
                 private val go = Runnable { if (f.word != text.toString()) { f = f.copy(word = text.toString()); load() } }
                 override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
@@ -43,7 +43,11 @@ class HistoryActivity : Activity() {
                 override fun afterTextChanged(s: Editable?) { removeCallbacks(go); postDelayed(go, 300) }
             }) }
         count = label("", 13f)
-        list = ListView(this).apply { divider = null; adapter = Rows() }
+        list = ListView(this).apply { divider = null; adapter = Rows()
+            setOnScrollListener(object : AbsListView.OnScrollListener { // 一覧を動かし始めたら、キーボードで隠さない
+                override fun onScrollStateChanged(v: AbsListView, state: Int) { if (state == AbsListView.OnScrollListener.SCROLL_STATE_TOUCH_SCROLL) hideKeyboard() }
+                override fun onScroll(v: AbsListView, first: Int, visible: Int, all: Int) {}
+            }) }
         fun row(vararg v: View) = LinearLayout(this).apply { v.forEach { addView(it, LinearLayout.LayoutParams(0, dp(46), 1f)) } }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.WHITE)
@@ -55,6 +59,8 @@ class HistoryActivity : Activity() {
         })
         load()
     }
+
+    private fun hideKeyboard() { getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(list.windowToken, 0) }
 
     private fun load() {
         talks = store.targets(); people = store.people().associateBy { it.id }; rows = ArrayList(store.search(f, PAGE, 0)); total = store.count(f)

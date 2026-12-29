@@ -40,12 +40,6 @@ def scope(label, agree=True, real=False):
     tap("^決定$")
 
 
-def hide_keyboard():
-    for _ in range(4):
-        if "mInputShown=true" not in sh("dumpsys input_method", check=False): return
-        sh("input keyevent ESCAPE"); time.sleep(1)
-
-
 def sync(expect):
     tap("GitHubへ同期"); tap("^送る$", secs=90); wait(expect, secs=90)
 
@@ -62,7 +56,7 @@ def run(pkg, hub, d):
     tap("確認待ち 1 件"); tap("なおした"); tap("別の発言として足す"); wait("^0 件$"); tap("確認待ちを閉じる"); wait("^10 件$"); ok("確認待ちを本人が決める")
     tap("^発言者:"); tap("^自分$"); wait("^4 件$"); tap("^発言者:"); tap("^架空 花子$"); wait("^5 件$"); tap("^発言者:"); tap("^全員$"); ok("人物別の検索")
     tap("言葉で探す", cls="EditText"); sh("input text 50%"); sh("input keyevent ENTER"); time.sleep(1); wait("^1 件$"); wait("50%引き_セール"); shot("25-search"); ok("言葉で検索（% を文字として扱う）")
-    tap("50%", cls="EditText"); sh("input keyevent MOVE_END; input keyevent DEL DEL DEL"); sh("input keyevent ENTER"); wait("^10 件$"); hide_keyboard()
+    tap("50%", cls="EditText"); sh("input keyevent MOVE_END; input keyevent DEL DEL DEL"); sh("input keyevent ENTER"); wait("^10 件$")
     tap("^新しい順$"); wait("ひみつの相談"); tap("^古い順$"); tap("ひみつ|おはよう 三角鉛筆"); tap("この発言は同期しない"); time.sleep(1); wait("同期しない"); tap("^‹$"); ok("時系列の並べ替えと、発言ごとの除外")
 
     back_home(pkg); tap("GitHubへ同期"); wait("同期の鍵を登録"); tap("github_pat_", cls="EditText"); sh("input text ghp_old"); tap("^登録する$"); wait("登録できません"); tap("^閉じる$")
