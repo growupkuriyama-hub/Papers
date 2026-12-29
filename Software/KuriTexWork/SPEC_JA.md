@@ -79,5 +79,5 @@ VS Code 風の UI、常時表示のファイルツリー・サイドバー・タ
 
 ## 9. 精読と執筆（1.4.0）
 
-公式の正本は config/contents.json の contents 配列だけ。extension/contents.json は配布コピー。tag は content（既定）または reading。メニューは登録順。format が pdf なら repository・branch・directory・pdf を使い、GitHub の原典を別タブで開く。非公開原典はChromeで権限のあるアカウントにログインして読む。原典自体を配布物へ入れない。翻訳TeXを登録する場合は reading のまま format を省き、既存のTeX作品と同じ設定を与える。
+公式の正本は config/contents.json の contents 配列だけ。extension/contents.json は配布コピー。tag は content（既定）または reading。メニューは登録順。精読は非公開の Research-Library の ReadingTop10 配下の paper_ja.tex を開く。pending: true は登録待ちで選択不可。登録時は pending とタイトルの〈登録待ち〉を両方外し、エンジンとパスを訳稿に合わせる。
 公式一覧のタグは拡張が直接参照し、PC側だけの追加項目はコンテンツ扱い。ホストの差分判定は従来の項目で行うので、タグだけの変更は版を上げて配布する。

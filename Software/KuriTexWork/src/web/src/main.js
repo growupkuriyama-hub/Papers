@@ -582,12 +582,7 @@ async function taggedMenu(tag) {
       entries = catalog;
     }
     return entries.filter(c => (c.tag || "content") === tag).map(c => {
-      if (c.format === "pdf") {
-        const path = [c.repository, "blob", c.branch || "main", c.directory, c.pdf]
-          .join("/").split("/").map(encodeURIComponent).join("/");
-        const href = "https://github.com/" + path;
-        return { label: c.title, href, run: () => chrome.tabs.create({ url: href }) };
-      }
+      if (c.pending) return [c.title, "", () => {}, false];
       return { label: c.title, href: "editor.html?id=" + encodeURIComponent(c.id),
         run: () => openContent(c.id), checked: c.id === info?.id };
     });
