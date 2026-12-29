@@ -47,7 +47,9 @@ for (const t of tags.slice(1)) await pg.click(`#works details[data-tag=${t}] sum
 await pg.click("#works details[data-tag=content] summary"); await shot("1-home-open");
 for (const w of all.filter(w => existsSync(`${repo}${w.directory}/${w.pdf}`))) { await pg.locator("#works button", { hasText: w.title }).click(); await painted(); await pg.waitForTimeout(500); await shot("pdf-" + w.id); await pg.click("#back"); await pg.waitForSelector("#home:not([hidden])"); ok("表示 " + w.title); }
 const T = "TCS#1日本語版", openT = async () => { await pg.locator("#works button", { hasText: T }).click(); await painted(); };
-await openT();
+const footers = async (h, sel) => { const st = await pg.addStyleTag({ content: `section{height:${h}}` }); const v = await pg.evaluate(s => document.querySelector(s).getBoundingClientRect().bottom <= innerHeight, sel); await st.evaluate(e => e.remove()); return v; }, tall = readFileSync("static/app.css", "utf8").match(/section\{height:([^;]+);/)[1].replace("100dvh", "calc(100dvh + 56px)");
+assert.equal(await footers("calc(100dvh + 56px)", "#home footer"), false); assert.ok(await footers(tall, "#home footer"));
+await openT(); assert.ok(await footers(tall, "#view footer")); ok("dvh がアドレスバー分ずれても、下のボタンが隠れない");
 pg.once("dialog", d => d.accept("5")); await pg.click("#page"); await pg.waitForFunction(() => document.querySelector("#page").textContent.startsWith("5 /")); ok("ページ移動");
 const width = () => pg.evaluate(() => document.querySelector(".page").offsetWidth), w0 = await width();
 const cdp = await ctx.newCDPSession(pg), touch = (type, a) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: a.map(([x, y], id) => ({ x, y, id })) });
