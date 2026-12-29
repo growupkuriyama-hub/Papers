@@ -1,0 +1,51 @@
+name: KTW local integration
+on:
+  push:
+    branches: [check/ktw-sync-130]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: Software/KuriTexWork
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - working-directory: Software/KuriTexWork
+        run: |
+          (cd src/web && npm ci && node build.mjs ../../extension ../../LICENSES/npm)
+          npm install --prefix /tmp/check playwright
+          /tmp/check/node_modules/.bin/playwright install chromium
+          sudo install -d -o "$USER" /etc/opt/chrome_for_testing/native-messaging-hosts
+          export PLAYWRIGHT_DIR=/tmp/check/package.json
+          cat > tests/e2e/sync-check.mjs <<'EOF'
+          import {setup,url,DIR} from "./lib.mjs";
+          import assert from "node:assert/strict";
+          const f=setup("tests/sample"),c=await f.launch(),p=await c.newPage();
+          try {
+            await p.goto(url("kanazawa"));
+            await p.waitForSelector("#editor .cm-content",{timeout:20000});
+            await p.click("#editor .cm-content");
+            await p.keyboard.press("Control+End");
+            await p.keyboard.insertText("\n%local-change\n");
+            f.otherEdit("article","report");
+            const h=f.head();
+            await p.click("#tb-update");
+            await p.waitForFunction(()=>document.querySelector("#st-msg").textContent.includes("未送信"),null,{timeout:12000});
+            assert.equal(f.head(),h);
+            await p.click("#tb-upload");
+            await p.waitForFunction(()=>document.querySelector("#st-msg").textContent.includes("反映しました"),null,{timeout:12000});
+            const out=f.show(DIR+"/main.tex");
+            assert(out.includes("local-change") && out.includes("report"));
+            console.log("PASS refresh and upload");
+          } finally {console.log((await p.innerText('body')).slice(-400));await c.close()}
+          EOF
+          node tests/e2e/sync-check.mjs
