@@ -7,12 +7,14 @@
 \IfFontExistsTF{Yu Gothic}{\setmainfont[BoldFont={Yu Gothic Bold}]{Yu Gothic}}{\setmainfont{HaranoAjiGothic-Medium.otf}}
 \pagestyle{empty}
 \newcommand{\speechfont}{\bfseries\fontsize{11}{12}\selectfont}
-\newcommand{\panelimage}[4]{%
-  \begin{scope}[shift={(12,#1)}]
-  \clip (0,0) rectangle (124,#2);
-  \node[anchor=west,inner sep=0pt] at (0,#3) {\includegraphics[width=124mm]{#4.jpg}};
+% 枠の位置・幅・高さと絵の倍率を別々に指定する。
+\newcommand{\panelimage}[8]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \clip (0,0) rectangle (#3,#4);
+    \node[anchor=south west,inner sep=0pt] at (#5,#6)
+      {\includegraphics[width=#7mm]{#8.jpg}};
   \end{scope}
-  \draw[line width=.95pt] (12,#1) rectangle ++(124,#2);}
+  \draw[line width=.95pt] (#1,#2) rectangle ++(#3,#4);}
 \begin{document}
 \directlua{manga=dofile("manga.lua")}
 \noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
@@ -26,14 +28,15 @@
 \node[inner sep=0pt,font=\large] at (128.5,36) {\thepage};
 % 元のコマの縦横比を保ち、高さ270mmで中央配置
 \begin{scope}[shift={(128.5,182)},scale=1.45946,transform shape,shift={(-74,-104.5)}]
-\panelimage{153}{44}{22}{1}
-\directlua{manga.say(1,113,175)}
-\panelimage{113}{37}{23}{2}
-\directlua{manga.say(2,111,132)}
-\panelimage{61}{49}{24.5}{3}
-\directlua{manga.say(3,111,85)}
-\panelimage{12}{45}{22.5}{4}
-\directlua{manga.say(4,111,34)}
+% 上段：授業。中段は右の返事から左の無言へ。下段で授業に戻る。
+\panelimage{12}{136}{124}{61}{-9}{-1}{174}{1}
+\directlua{manga.say(1,117,167)}
+\panelimage{96}{86}{40}{46}{-53}{-0.3}{168}{2}
+\directlua{manga.say(2,123,117)}
+\panelimage{12}{86}{81}{46}{0}{-0.2}{130}{3}
+\directlua{manga.say(3,76,109)}
+\panelimage{12}{12}{124}{67}{-15}{-0.1}{188}{4}
+\directlua{manga.say(4,117,46)}
 \end{scope}
 \end{scope}
 \end{tikzpicture}
