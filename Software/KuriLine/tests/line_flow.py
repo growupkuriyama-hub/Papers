@@ -21,7 +21,11 @@ def share(name):
     """ファイルアプリから、ほかのアプリとして KuriLine に共有する（LINE の代わり）"""
     sh("am start -W -n com.google.android.documentsui/com.android.documentsui.files.FilesActivity"); time.sleep(3)
     n = wait(name, pkg="documentsui"); sh("input swipe %d %d %d %d 1200" % (*n["at"], *n["at"])); time.sleep(1.5)
-    tap("^(Share|共有)$", pkg="documentsui"); time.sleep(3); shot("21-share"); tap("^KuriLine 試験$")
+    tap("^(Share|共有)$", pkg="documentsui"); time.sleep(3); 
+    for _ in range(5):  # 送り先が画面の下に隠れていれば、上へ送る
+        if any(n["text"] == "KuriLine 試験" for n in nodes()): break
+        sh("input swipe 540 2000 540 900 400"); time.sleep(1.5)
+    shot("21-share"); tap("^KuriLine 試験$")
 
 
 def back_home(pkg):
