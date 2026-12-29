@@ -1,0 +1,49 @@
+package io.github.growupkuriyama.kuriline
+
+import io.github.growupkuriyama.kuriline.line.*
+import org.junit.Assert.*
+import org.junit.Test
+
+/** すべて架空の会話 */
+class LineTest {
+    private val text = "[LINE] 架空 花子とのトーク履歴\n保存日時：2026/12/30 01:00\n\n2026/12/28(月)\n9:05\t架空 花子\tおはよう😀\n09:05\t栗山\tおはよう\n09:05\t栗山\tおはよう\n23:59\t架空 花子\t\"一行目\n\n三行目 10:00 に集合\"\n\n2026/12/29(火)\n00:00\t栗山\t[スタンプ]\n00:01\t架空 花子がメッセージの送信を取り消しました\n午後1:02\t栗山\t☎ 通話時間 0:07\n13:03\t架空 花子\t\"引用だけ\"\n13:04\t栗山\t囲みのない\n続き\n"
+    @Test fun `書き出しを読む`() {
+        val t = LineText.parse(text)
+        assertEquals("架空 花子", t.title); assertEquals(listOf("架空 花子", "栗山"), t.names); assertEquals(9, t.said.size)
+        assertEquals("09:05", t.said[0].time); assertEquals("おはよう😀", t.said[0].body)
+        assertEquals("一行目\n\n三行目 10:00 に集合", t.said[3].body); assertEquals("2026-12-28", t.said[3].day)
+        assertEquals(Kind.STICKER, t.said[4].kind); assertEquals("2026-12-29", t.said[4].day)
+        assertEquals(Kind.UNSENT, t.said[5].kind); assertNull(t.said[5].name)
+        assertEquals("13:02", t.said[6].time); assertEquals(Kind.CALL, t.said[6].kind)
+        assertEquals("\"引用だけ\"", t.said[7].body); assertEquals("囲みのない\n続き", t.said[8].body)
+    }
+    @Test fun `複数行の発言が続く場合`() {
+        val t = LineText.parse("2026/12/28(月)\n10:00\ta\t\"x\ny\"\n10:01\tb\t\"p\nq\"\n10:02\ta\t\"閉じない\n次の行\n10:03\tb\tz")
+        assertEquals(listOf("x\ny", "p\nq", "\"閉じない\n次の行", "z"), t.said.map { it.body })
+    }
+    @Test fun `文字コードと改行`() {
+        val crlf = text.replace("\n", "\r\n")
+        assertEquals(LineText.parse(text), LineText.parse(LineText.decode(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + crlf.toByteArray())))
+        assertEquals("日本語", LineText.decode("日本語".toByteArray(charset("windows-31j"))))
+        for (bad in listOf("", "ただの文章", "2026.12.28 月曜日\n10:00 a b")) assertThrows(LineFormatException::class.java) { LineText.parse(bad) }
+        assertThrows(LineFormatException::class.java) { LineText.decode(byteArrayOf(1, 0, 2, 0)) }
+    }
+
+    private var n = 0
+    private fun olds(vararg s: String) = s.map { x -> val (t, p, b) = x.split("|"); Old("m${n++}", "2026-12-28", t, p, Kind.TEXT, b) }
+    private fun news(vararg s: String) = s.map { x -> val (t, p, b) = x.split("|"); New("2026-12-28", t, p, Kind.TEXT, b) }
+    private fun check(m: Merged, added: Int, held: Int, same: Int, missing: Int) = assertEquals(listOf(added, held, same, missing), listOf(m.added, m.held, m.same, m.missing))
+    @Test fun `同じ履歴なら追加はゼロ`() { val s = arrayOf("10:00|a|はい", "10:00|a|はい", "10:01|b|うん"); check(Merge.of(olds(*s), news(*s)), 0, 0, 3, 0) }
+    @Test fun `同じ分の同じ文は回数どおりに残す`() = check(Merge.of(olds("10:00|a|はい"), news("10:00|a|はい", "10:00|a|はい", "10:00|a|はい")), 2, 0, 1, 0)
+    @Test fun `間に入った発言の順番を守る`() {
+        val o = olds("10:00|a|1", "10:00|a|3"); val m = Merge.of(o, news("10:00|a|1", "10:00|b|2", "10:00|a|3"))
+        assertEquals(listOf(o[0].id, null, o[1].id), m.groups.values.single().map { it.old })
+    }
+    @Test fun `短くなった履歴で記録を消さない`() { check(Merge.of(olds("09:00|a|古い", "10:00|a|x", "10:05|a|消えた", "11:00|b|y"), news("10:00|a|x", "11:00|b|y", "12:00|a|z")), 1, 0, 2, 1) }
+    @Test fun `取り消しや編集かもしれないものは保留する`() = check(Merge.of(olds("10:00|a|まちがい"), news("10:00|a|なおした")), 0, 1, 0, 1)
+    @Test fun `話した人が違えば別の発言`() = check(Merge.of(olds("10:00|a|x"), news("10:00|a|x", "10:00|b|x")), 1, 0, 1, 0)
+    @Test fun `改名を見つける`() {
+        val o = olds("10:00|p1|こんにちは", "10:01|p2|やあ", "10:02|p1|元気？"); val s = listOf(Said("2026-12-28", "10:00", "新しい名前", Kind.TEXT, "こんにちは"), Said("2026-12-28", "10:02", "新しい名前", Kind.TEXT, "元気？"))
+        assertEquals("p1", Merge.renamed(o, s, "新しい名前")); assertNull(Merge.renamed(o, s.take(1), "新しい名前"))
+    }
+}

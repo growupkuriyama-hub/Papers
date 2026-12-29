@@ -26,7 +26,7 @@ class MainActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         if (BuildConfig.TRIAL) WebView.setWebContentsDebuggingEnabled(true)
-        val store = Store(this)
+        val store = Store.of(this)
         val bar = getColor(R.color.bar)
         tabs = listOf("KuriTexWork", "KuriLine").mapIndexed { n, t -> TextView(this).apply {
             text = t; textSize = 17f; gravity = Gravity.CENTER; setTextColor(Color.BLACK); isClickable = true; isFocusable = true; maxLines = 1
