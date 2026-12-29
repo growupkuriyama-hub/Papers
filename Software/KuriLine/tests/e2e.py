@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""試験用アプリで、v0.1.0 → v0.1.1 の更新を最初から最後まで通す。
+使い方: e2e.py DIR   DIR に old.apk new.apk（同じ鍵） other-key.apk（別の鍵の新版） other-app.apk（別のアプリ）を置く
+"""
+import hashlib, json, pathlib, re, sys, threading, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from device import Page, absent, adb, launch, nodes, sh, shot, tap, version, wait
+
+PKG, D = "io.github.growupkuriyama.kuriline.trial", pathlib.Path(sys.argv[1])
+APK = {k: (D / (k + ".apk")).read_bytes() for k in ("old", "new", "other-key", "other-app")}
+mode, asked = "none", []
+
+
+def rel(tag, *names, draft=False, pre=False):
+    return {"tag_name": tag, "draft": draft, "prerelease": pre, "assets": [{"name": n, "state": "uploaded"} for n in names]}
+
+
+def serve_apk():
+    if mode in ("other-key", "other-app"): return APK[mode]
+    if mode == "downgrade": return APK["old"]
+    if mode == "broken": return APK["new"][:len(APK["new"]) // 2]  # ハッシュは合うが、APK として壊れている
+    return APK["new"]
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+    def do_GET(self):
+        asked.append(self.path); body = b""; code = 200; cut = 0
+        if self.path.startswith("/releases"):
+            page = int(re.search(r"[?&]page=(\d+)", self.path).group(1))
+            others = [rel(f"ktw-v9.{i}.0", "KuriLine-9.9.9.apk", "KuriLine-9.9.9.json") for i in range(97)] + [
+                rel("kuriline-v0.9.0", "KuriLine-0.9.0.apk", "KuriLine-0.9.0.json", draft=True), rel("kuriline-v0.8.0", "KuriLine-0.8.0.apk", "KuriLine-0.8.0.json", pre=True), rel("kuriline-v0.7.0", "KuriLine-0.7.0.apk")]
+            mine = [rel("kuriline-v0.1.0", "KuriLine-0.1.0.apk", "KuriLine-0.1.0.json"), rel("kuriline-v0.1.1", "KuriLine-0.1.1.apk", "KuriLine-0.1.1.json")]
+            if mode == "error": code = 500
+            elif mode == "limit": code = 403
+            else: body = json.dumps(others if page == 1 else mine if page == 2 and mode != "others" else []).encode()
+        elif self.path == "/download/kuriline-v0.1.1/KuriLine-0.1.1.json":
+            a = serve_apk()
+            body = json.dumps({"package": "app.other" if mode == "other-meta" else PKG, "version": "0.1.1", "versionCode": 101, "apk": "KuriLine-0.1.1.apk", "size": len(a), "sha256": hashlib.sha256(a).hexdigest(),
+                               "notes": json.loads((pathlib.Path(__file__).parent.parent / "releases/0.1.1.json").read_text("utf-8"))["notes"]}).encode()
+        elif self.path == "/download/kuriline-v0.1.1/KuriLine-0.1.1.apk":
+            body = serve_apk()
+            if mode == "flipped": body = body[:5000] + bytes([body[5000] ^ 1]) + body[5001:]
+            if mode in ("cut", "slow"): cut = len(body) // 3
+        else: code = 404
+        self.send_response(code); self.send_header("Content-Length", str(len(body))); self.end_headers()
+        try:
+            if mode == "slow":
+                for i in range(0, len(body), 65536): self.wfile.write(body[i:i + 65536]); time.sleep(.3)
+            elif cut: self.wfile.write(body[:cut]); self.wfile.flush(); self.connection.close()
+            else: self.wfile.write(body)
+        except OSError: pass
+
+
+threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 8099), H).serve_forever, daemon=True).start()
+ok = lambda t: print("OK", t, flush=True)
+GROW, LEFT, RIGHT = "GrowUp.*バージョン更新", "^KuriTexWork$", "^KuriLine$"
+WORK = "grammar-derivative"
+POS = f"JSON.parse(localStorage.getItem('ktw-pos-{WORK}'))"
+READY = "!document.querySelector('#view').hidden && !!document.querySelector('.page canvas') && /^\\d+ \\/ \\d+$/.test(document.querySelector('#page').textContent)"
+
+
+def grow(m, expect, start=True):
+    global mode
+    mode = m; tap(GROW)
+    if start: tap("ダウンロードして更新")
+    wait(expect); absent("^インストール$"); tap("^閉じる$")
+    assert version(PKG) == "0.1.0"
+
+
+def same(a, b): return a and b and a["page"] == b["page"] and abs(a["frac"] - b["frac"]) < .02 and str(a["scale"]) == str(b["scale"])
+
+
+# ---- 初版 ----
+adb("install", str(D / "old.apk")); launch(PKG)
+assert version(PKG) == "0.1.0"
+wait(GROW); wait("^鍵$"); wait("試験 v0.1.0"); w = Page(PKG)
+w.until("document.querySelectorAll('#works button').length > 5"); shot("01-left"); ok("左タブに作品一覧、共通の GrowUp、鍵、版番号")
+assert w.js("getComputedStyle(document.querySelector('#home>header')).display") == "none" and "v0.1.0" in w.js("document.querySelector('#shell').textContent"); ok("見出しが二重に出ない")
+assert w.js("typeof window.Android === 'undefined' && Object.keys(window).every(k => !/kuriline|bridge/i.test(k))"); ok("ページから端末を操作する入口がない")
+assert w.js("fetch('https://example.com/').then(() => 'open', () => 'blocked')") == "blocked" and w.js("fetch('/etc/x').then(r => r.status)") == 404; ok("決めた場所以外へ通信できない")
+tap("^鍵$"); w.until("document.querySelector('#dlg').open"); w.js("[...document.querySelectorAll('#btns button')].find(b => b.textContent === 'やめる').click()"); ok("下の「鍵」が働く")
+
+w.js(f"location.hash = '{WORK}'"); w.until(READY, 90); time.sleep(2)
+w.js("document.querySelector('#plus').click()"); time.sleep(1.5)
+w.js("(() => { const s = document.querySelector('.scroll'); s.scrollTop = s.scrollHeight * .55; })()"); time.sleep(2)
+p0 = w.js(POS); assert p0 and p0["page"] > 1, p0; shot("02-pdf"); absent(GROW); ok(f"PDF の取得と表示、拡大、移動 {p0}")
+tap(RIGHT); wait("LINEを開く"); wait(GROW); time.sleep(1); shot("03-right"); tap(LEFT); time.sleep(1.5); w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1)
+assert same(p0, w.js(POS)), w.js(POS); ok("右へ行って戻っても、同じページと倍率")
+sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); shot("04-landscape"); sh("settings put system user_rotation 0"); time.sleep(3)
+w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1); p1 = w.js(POS); assert p1["page"] == p0["page"], (p0, p1); ok("画面の回転でページが変わらない")
+tap(RIGHT); sh("input keyevent HOME"); time.sleep(2); sh("am kill " + PKG); time.sleep(1); assert not sh("pidof " + PKG, check=False).strip(); launch(PKG)
+wait("LINEを開く"); tap(LEFT); w = Page(PKG); w.until(READY); time.sleep(2); p2 = w.js(POS); assert p2["page"] == p0["page"] and abs(p2["frac"] - p1["frac"]) < .03, (p1, p2); ok("アプリが裏で終わっても、右タブと読んでいた作品に戻る")
+sh("input keyevent BACK"); w.until("!document.querySelector('#home').hidden"); wait(GROW); ok("戻る操作で一覧へ")
+
+tap(RIGHT); tap("LINEを開く"); wait("LINE が見つかりません"); tap("^閉じる$"); ok("LINE がないときの案内")
+off = [n["text"] for n in nodes() if "対応予定" in n["text"]]; assert len(off) == 3 and not any(n["on"] for n in nodes() if "対応予定" in n["text"]); ok("未実装のボタンは押せない")
+tap("同期対象管理"); tap("^追加$"); wait("同期対象を追加"); tap("相手やトークの名前", cls="EditText"); sh("input text Kakuu%sTaro"); tap("^登録$"); wait("Kakuu Taro"); wait("端末のみ"); shot("05-targets"); tap("^閉じる$")
+tap("設定$"); n = tap("未読のトーク"); assert n["checked"]; assert not wait("未読のトーク")["checked"]; wait("KuriTexWork: v"); shot("06-settings"); tap("^閉じる$"); ok("架空の対象者と設定を保存")
+
+# ---- 更新してはいけない場合 ----
+grow("others", "まだ配布されている版がありません", False); assert any("page=2" in a for a in asked); ok("他作品・下書き・プレリリース・配布物不足を選ばない（2ページ目まで確認）")
+grow("error", "GitHub から取得できませんでした", False); grow("limit", "上限に達しています", False); ok("取得失敗を区別して知らせる")
+sh("svc wifi disable; svc data disable"); time.sleep(4); grow("good", "通信できませんでした", False); sh("svc wifi enable; svc data enable"); time.sleep(8); ok("通信なし")
+grow("other-meta", "別のアプリの更新情報", False); ok("別アプリの更新情報を拒む")
+grow("cut", "通信できませんでした"); ok("途中で切れた取得")
+grow("flipped", "SHA-256"); ok("破損を拒む"); grow("broken", "壊れています"); ok("APK として壊れたものを拒む")
+grow("other-key", "署名が今のアプリと一致しません"); shot("07-other-key"); ok("別の署名を拒む"); grow("other-app", "別のアプリのファイル"); ok("別のアプリを拒む"); grow("downgrade", "古い版"); ok("古い版を拒む")
+mode = "slow"; tap(GROW); wait("^・|・GrowUp"); shot("08-offer"); tap("ダウンロードして更新"); tap("^やめる$"); wait("更新をやめました"); tap("^閉じる$"); assert version(PKG) == "0.1.0"; ok("ダウンロードの中止")
+
+# ---- 許可 → 取り消し → 更新 ----
+mode = "good"; tap(GROW); tap("ダウンロードして更新"); wait("最初の1回だけ"); shot("09-permission"); tap("設定を開く"); wait(".", pkg="settings"); shot("10-settings-screen")
+sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow"); sh("input keyevent BACK")
+INST = "packageinstaller"
+wait("^(Update|更新)$", pkg=INST); shot("11-installer"); ok("許可して戻ると、続きから確認画面が開く")
+tap("^(Cancel|キャンセル)$", pkg=INST); wait("取り消されました"); wait("何も変えていません"); tap("^閉じる$"); assert version(PKG) == "0.1.0"; ok("確認画面での取り消し")
+tap(GROW); tap("ダウンロードして更新"); tap("^(Update|更新)$", pkg=INST)
+for _ in range(60):
+    if version(PKG) == "0.1.1": break
+    time.sleep(1)
+assert version(PKG) == "0.1.1"; time.sleep(3); launch(PKG)
+wait("更新できました"); wait("v0.1.0 から v0.1.1"); wait("同じであることを確認"); shot("12-updated"); tap("^閉じる$"); ok("上書き更新と、結果の表示")
+
+# ---- 更新後 ----
+wait("試験 v0.1.1"); tap(RIGHT); wait("KuriLine v0.1.1.*GrowUp"); wait("同期対象: 1 件"); shot("13-right-after"); tap("同期対象管理"); wait("Kakuu Taro"); tap("^閉じる$"); tap("設定$"); assert not wait("未読のトーク")["checked"]; tap("^閉じる$"); ok("右: 新版の表示、対象者と設定が残る")
+tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("右から押して最新版")
+tap(LEFT); w = Page(PKG); w.until("(document.querySelector('#shell')?.textContent || '').includes('v0.1.1')"); shot("14-left-after"); ok("左: 新版の表示")
+tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("左から押して最新版")
+sh("svc wifi disable; svc data disable"); time.sleep(4); w.js(f"location.hash = '{WORK}'"); w.until(READY); time.sleep(2.5); w.js("document.querySelector('.scroll').dispatchEvent(new Event('scroll'))"); time.sleep(1)
+p3 = w.js(POS); assert p3["page"] == p2["page"] and abs(p3["frac"] - p2["frac"]) < .03 and str(p3["scale"]) == str(p2["scale"]), (p2, p3); shot("15-pdf-after"); ok("通信なしで、更新前と同じ PDF・ページ・倍率")
+print("すべて合格")

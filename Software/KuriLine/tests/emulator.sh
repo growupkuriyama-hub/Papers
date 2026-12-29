@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# GitHub Actions 上で Android 14 のエミュレータを起動する
+set -euo pipefail
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+img="system-images;android-34;google_apis;x86_64"
+yes | sdkmanager --licenses >/dev/null 2>&1 || true
+sdkmanager --install emulator platform-tools "$img" >/dev/null
+echo no | avdmanager create avd -n k -k "$img" -d pixel_6 --force >/dev/null
+nohup emulator -avd k -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 4 >/tmp/emulator.log 2>&1 &
+timeout 600 adb wait-for-device || { tail -50 /tmp/emulator.log; exit 1; }
+timeout 600 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done'
+adb shell 'settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; input keyevent 82'
+adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true

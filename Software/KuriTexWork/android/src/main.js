@@ -195,4 +195,18 @@ $("ver").textContent = VERSION;
 works = await loadList();
 await route();
 if (store.get("updated") === VERSION) { store.set("updated", null); toast(`${VERSION} に更新しました`); }
-navigator.serviceWorker?.register("sw.js").catch(() => { });
+if (EMBED) await embedded(); else navigator.serviceWorker?.register("sw.js").catch(() => { });
+// KuriLine に組み込んだときだけ動く。プログラムは APK と一緒に入れ替わるので、ここでは作品一覧だけを新しくする
+async function embedded() {
+  const p = document.createElement("p"), k = await fetch(BASE + "kuriline.json").then(r => r.json()).catch(() => null);
+  if (k) { p.id = "shell"; p.textContent = `KuriLine v${k.version}　${k.notes[0] || ""}`; $("home").prepend(p); }
+  const renew = async () => {
+    try {
+      const r = await fetch(LIST, { cache: "no-cache", credentials: "omit" }); if (!r.ok) return;
+      const j = await r.json(), next = check(j); if (JSON.stringify(next) === JSON.stringify(works)) return;
+      await (await caches.open(META)).put(listKey, Response.json(j)); works = next;
+      if (!open) { await home(); toast("作品一覧を新しくしました"); }
+    } catch { } // 通信できないときは、保存済みの一覧のまま使う
+  };
+  addEventListener("online", renew); await renew();
+}
