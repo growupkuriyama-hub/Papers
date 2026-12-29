@@ -15,13 +15,10 @@ await a.waitForFunction(() => /全\d/.test(document.getElementById("st-pos").tex
 const file = path.join(pc, "Papers/a.tex"), read = () => fs.readFileSync(file, "utf8"), B = "#menubar >> text=全刷新";
 const until = re => a.waitForFunction(s => new RegExp(s).test(document.getElementById("st-msg").textContent), re, { timeout: 20000 });
 ok(await a.$eval("#menubar", m => m.lastElementChild.textContent === "全刷新" && !!m.lastElementChild.querySelector("svg") && m.lastElementChild.previousElementSibling.textContent === "ヘルプ"), "メニューの右端（ヘルプの右）に白紙アイコン付きで表示");
-await a.click(B); await until("すでに GitHub の最新版"); ok(!await a.$("dialog[open]"), "最新なら確認なしで知らせる");
+await a.click(B); await until("すでに GitHub の最新版"); ok(!await a.$("dialog[open]"), "最新ならそう知らせる");
 push("v2"); fs.writeFileSync(file, "手元の変更");
 await a.click("#editor .cm-line >> nth=0"); await a.keyboard.press("End"); await a.keyboard.insertText("%編集中");
-await a.click(B); await a.waitForSelector("dialog[open]"); const t = await a.textContent("dialog"); await a.screenshot({ path: "/tmp/fullrefresh.png" });
-ok(/新しい変更 1件/.test(t) && /未コミットの変更 1件/.test(t) && t.includes("a.tex") && /すでに最新/.test(t), "届く変更と破棄される変更を表示");
-await a.click("dialog >> text=キャンセル"); await a.waitForTimeout(300); ok(read() === "手元の変更", "キャンセルなら何も変えない");
-await a.click(B); await a.waitForSelector("dialog[open]"); await a.click('dialog button:text-is("全刷新する")'); await until("全刷新が完了");
+await a.click(B); await until("全刷新が完了しました（上書き: 未コミットの変更 1件）"); ok(!await a.$("dialog[open]"), "確認画面を出さずに完了し、上書きした件数を表示"); await a.screenshot({ path: "/tmp/fullrefresh.png" });
 ok(read() === "v2" && sh(path.join(pc, "Papers"), "git", "rev-parse", "HEAD") === sh(gh, "git", "rev-parse", "main"), "GitHub の最新版になった");
 ok((await a.textContent("#editor")).includes("%編集中") && !await a.isDisabled("#tb-update") && !await a.isDisabled(B), "編集中の原稿はそのまま、ボタンは再び使える");
 await a.click("#menubar >> text=ヘルプ"); await a.waitForSelector(".menu"); await a.keyboard.press("ArrowRight"); await a.waitForTimeout(200); ok(await a.$eval("#menubar", m => m.firstElementChild.classList.contains("open")), "矢印キーでのメニュー移動は従来どおり");

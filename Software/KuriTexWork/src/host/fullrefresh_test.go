@@ -50,9 +50,9 @@ func slurp(t *testing.T, p ...string) string {
 
 func TestFullRefresh(t *testing.T) {
 	h, pc, other := cloneFixture(t)
-	plan, _, err := h.planFullRefresh(bg, true, quiet)
+	plan, err := h.fullRefresh(bg, quiet)
 	must(t, err)
-	if !plan.Clones[0].Latest || !plan.Clones[1].Latest {
+	if !plan[0].Latest || !plan[1].Latest {
 		t.Fatalf("最新のはず: %+v", plan)
 	}
 	P, R := filepath.Join(pc, "Papers"), filepath.Join(pc, "Research-Library")
@@ -65,31 +65,15 @@ func TestFullRefresh(t *testing.T) {
 	put(t, filepath.Join(R, "b.tex"), "local\n")
 	sh(t, R, "git", "commit", "-qam", "local")
 
-	plan, _, err = h.planFullRefresh(bg, true, quiet)
+	plan, err = h.fullRefresh(bg, quiet)
 	must(t, err)
-	p, r := plan.Clones[0], plan.Clones[1]
+	p, r := plan[0], plan[1]
 	if p.Incoming != 1 || p.Branch != "main" || strings.Join(p.Dirty, ",") != "原稿.tex" || strings.Join(p.Overwrite, ",") != "new.tex" || p.Unpushed != 0 || p.Latest {
 		t.Fatalf("Papers: %+v", p)
 	}
 	if r.Branch != "work" || r.Unpushed != 1 || len(r.Dirty) != 0 || r.Latest {
 		t.Fatalf("Research-Library: %+v", r)
 	}
-	if slurp(t, P, "原稿.tex") != "手元\n" || slurp(t, R, "b.tex") != "local\n" {
-		t.Fatal("確認だけで書き換えた")
-	}
-
-	// 確認後に状態が変わったら、何もしない
-	put(t, filepath.Join(P, "b.tex"), "追加の編集\n")
-	if err := h.fullRefresh(bg, plan.Token, quiet); code(err) != "changed" {
-		t.Fatal(err)
-	}
-	if slurp(t, P, "b.tex") != "追加の編集\n" || slurp(t, R, "b.tex") != "local\n" {
-		t.Fatal("中止したのに書き換えた")
-	}
-
-	plan, _, err = h.planFullRefresh(bg, true, quiet)
-	must(t, err)
-	must(t, h.fullRefresh(bg, plan.Token, quiet))
 	if slurp(t, P, "原稿.tex") != "v2\n" || slurp(t, P, "new.tex") != "github\n" || slurp(t, P, "b.tex") != "b1\n" || slurp(t, R, "b.tex") != "b1\n" {
 		t.Fatal("最新版になっていない")
 	}
@@ -101,9 +85,9 @@ func TestFullRefresh(t *testing.T) {
 			t.Fatal(n + " が GitHub と違う")
 		}
 	}
-	plan, _, err = h.planFullRefresh(bg, true, quiet)
+	plan, err = h.fullRefresh(bg, quiet)
 	must(t, err)
-	if !plan.Clones[0].Latest || !plan.Clones[1].Latest {
+	if !plan[0].Latest || !plan[1].Latest {
 		t.Fatalf("最新のはず: %+v", plan)
 	}
 }
@@ -111,21 +95,20 @@ func TestFullRefresh(t *testing.T) {
 func TestFullRefreshRefusals(t *testing.T) {
 	h, pc, _ := cloneFixture(t)
 	P, R := filepath.Join(pc, "Papers"), filepath.Join(pc, "Research-Library")
+	fr := func() error { _, err := h.fullRefresh(bg, quiet); return err }
 	sh(t, R, "git", "remote", "set-url", "origin", "https://github.com/someone/Research-Library.git")
-	if _, _, err := h.planFullRefresh(bg, true, quiet); code(err) != "noclone" {
+	if err := fr(); code(err) != "noclone" {
 		t.Fatal(err)
 	}
 	sh(t, R, "git", "remote", "set-url", "origin", "https://github.com/growupkuriyama-hub/Research-Library.git")
 	// ほかのアプリが git を使用中
 	put(t, filepath.Join(P, "b.tex"), "x\n")
-	plan, _, err := h.planFullRefresh(bg, true, quiet)
-	must(t, err)
 	put(t, filepath.Join(P, ".git", "index.lock"), "")
-	if err := h.fullRefresh(bg, plan.Token, quiet); code(err) != "git" || slurp(t, P, "b.tex") != "x\n" {
+	if err := fr(); code(err) != "git" || slurp(t, P, "b.tex") != "x\n" {
 		t.Fatal(err)
 	}
 	must(t, os.RemoveAll(R))
-	if _, _, err := h.planFullRefresh(bg, true, quiet); code(err) != "noclone" {
+	if err := fr(); code(err) != "noclone" {
 		t.Fatal(err)
 	}
 	for u, want := range map[string]bool{

@@ -330,24 +330,10 @@ async function fullRefresh() {
   updating = true; fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
   try {
     say("GitHub に接続しています", true);
-    const plan = await host.call("fullRefreshCheck", {}, t => say(t, true));
-    say("");
-    if (plan.clones.every(c => c.latest)) return void say("Papers と Research-Library は、すでに GitHub の最新版です", true);
-    const list = a => a.slice(0, 5).map(n => "　　" + n).join("\n") + (a.length > 5 ? `\n　　ほか${a.length - 5}件` : "");
-    let lost = false;
-    const lines = plan.clones.map(c => {
-      const l = [c.incoming ? `・GitHub の新しい変更 ${c.incoming}件を反映します` : c.latest ? "・すでに最新です" : "・GitHub の main に戻します"];
-      if (c.latest) return `【${c.name}】\n` + l[0];
-      if (c.branch !== "main") l.push(`・今のブランチは「${c.branch || "なし"}」です。その位置が main の内容に変わります`);
-      if (c.dirty.length) l.push(`・破棄: 未コミットの変更 ${c.dirty.length}件\n` + list(c.dirty));
-      if (c.unpushed) l.push(`・破棄: GitHub に未送信のコミット ${c.unpushed}件`);
-      if (c.overwrite.length) l.push(`・上書き: 未登録のファイル ${c.overwrite.length}件\n` + list(c.overwrite));
-      lost ||= !!(c.dirty.length || c.unpushed || c.overwrite.length);
-      return `【${c.name}】\n` + l.join("\n");
-    });
-    if (!await ask({ title: "全刷新", body: `${plan.folder} の Papers と Research-Library を GitHub の最新版で上書きします。\n\n${lines.join("\n\n")}\n\n${lost ? "「破棄」「上書き」の内容は元に戻せません。" : "失われる変更はありません。"}\nKuriTexWork で編集中の原稿には触れません。`, buttons: [["キャンセル", null], ["全刷新する", true]] })) return;
-    await host.call("fullRefresh", { token: plan.token }, t => say(t, true));
-    say("全刷新が完了しました。Papers と Research-Library は GitHub の最新版です", true);
+    const clones = await host.call("fullRefresh", {}, t => say(t, true));
+    if (clones.every(c => c.latest)) return void say("Papers と Research-Library は、すでに GitHub の最新版です", true);
+    const sum = f => clones.reduce((n, c) => n + f(c), 0), lost = [["未コミットの変更", c => c.dirty.length], ["未送信のコミット", c => c.unpushed], ["未登録ファイル", c => c.overwrite.length]].map(([n, f]) => [n, sum(f)]).filter(x => x[1]);
+    say("全刷新が完了しました" + (lost.length ? `（上書き: ${lost.map(x => x.join(" ") + "件").join("、")}）` : ""), true);
   } catch (e) { say(""); await errorDialog(e); } finally {
     updating = false; fullButton.disabled = false; $("tb-update").disabled = $("tb-upload").disabled = !(ready && writable);
   }
@@ -683,7 +669,7 @@ new Menubar($("menubar"), [
   ["全刷新", null, fullRefresh, icons.blank],
 ], () => ready && editor.focus());
 const fullButton = $("menubar").lastElementChild;
-fullButton.title = "PC の Papers と Research-Library を GitHub の最新版で上書きします（確認画面が出ます）";
+fullButton.title = "PC の Papers と Research-Library を GitHub の最新版で上書きします（確認なしで、すぐ動きます）";
 
 function help() {
   return ask({ title: "操作の一覧", buttons: [["閉じる", null]], body: [
