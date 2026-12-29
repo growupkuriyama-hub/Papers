@@ -66213,6 +66213,7 @@ async function openText(canWrite) {
   draftOK = true;
   $("st-eol").textContent = editor.eol;
   ready = true;
+  if (info2.id === "kanazawa" && !info2.state?.kanazawaEngineMigrated) remember();
   const saved = editor.track();
   if (canWrite && r.draft && r.draft.text !== r.text) {
     if (r.draft.base === r.hash) {
@@ -66277,6 +66278,10 @@ async function start() {
   document.title = info2.title;
   ui = { ...DEFAULTS, engine: info2.engine, ...info2.state };
   if (!$("tb-engine").querySelector(`[value="${ui.engine}"]`)) ui.engine = info2.engine;
+  if (info2.id === "kanazawa" && !ui.kanazawaEngineMigrated) {
+    if (ui.engine === "xelatex") ui.engine = "pdflatex";
+    ui.kanazawaEngineMigrated = true;
+  }
   $("tb-engine").value = ui.engine;
   if (ui.pdf) Object.assign(pdf.view, ui.pdf);
   applyLayout();
@@ -66506,7 +66511,7 @@ async function exportPdf() {
 function setEngine(v) {
   ui.engine = v;
   $("tb-engine").value = v;
-  remember();
+  rememberNow();
 }
 $("tb-run").onclick = run;
 $("tb-engine").onchange = (e) => {

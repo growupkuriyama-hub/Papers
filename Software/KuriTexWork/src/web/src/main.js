@@ -462,6 +462,7 @@ async function openText(canWrite) {
   base = r.hash; savedDoc = editor.doc; dirty = false; draftOK = true;
   $("st-eol").textContent = editor.eol;
   ready = true;
+  if (info.id === "kanazawa" && !info.state?.kanazawaEngineMigrated) remember();
   const saved = editor.track(); // 組版済み PDF との対応づけの起点（保存済みの内容）
   if (canWrite && r.draft && r.draft.text !== r.text) {
     if (r.draft.base === r.hash) {
@@ -513,6 +514,10 @@ async function start() {
   document.title = info.title;
   ui = { ...DEFAULTS, engine: info.engine, ...info.state };
   if (!$("tb-engine").querySelector(`[value="${ui.engine}"]`)) ui.engine = info.engine;
+  if (info.id === "kanazawa" && !ui.kanazawaEngineMigrated) {
+    if (ui.engine === "xelatex") ui.engine = "pdflatex";
+    ui.kanazawaEngineMigrated = true;
+  }
   $("tb-engine").value = ui.engine;
   if (ui.pdf) Object.assign(pdf.view, ui.pdf);
   applyLayout();
@@ -680,7 +685,7 @@ async function exportPdf() {
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   } catch (e) { errorDialog(e); }
 }
-function setEngine(v) { ui.engine = v; $("tb-engine").value = v; remember(); }
+function setEngine(v) { ui.engine = v; $("tb-engine").value = v; rememberNow(); }
 
 // ---------- 操作の割り当て ----------
 $("tb-run").onclick = run;
