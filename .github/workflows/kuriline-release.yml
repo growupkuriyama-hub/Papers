@@ -1,0 +1,149 @@
+name: KuriLine の配布
+# Software/KuriLine/releases/ に新しい版の JSON を足して main へ入れると、署名して GitHub Releases に出す。
+# 本番の鍵は Actions Secrets だけにあり、「署名して配布」の中の1手順でしか使わない
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Software/KuriLine/releases/**'
+permissions:
+  contents: read
+concurrency:
+  group: kuriline-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      versions: ${{ steps.plan.outputs.versions }}
+      previous: ${{ steps.plan.outputs.previous }}
+    defaults:
+      run:
+        working-directory: Software/KuriLine
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: Software
+      - id: plan
+        name: まだ配布していない版を調べる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]|select(.draft==false)|.tag_name' > /tmp/tags
+          v="$(python3 tools/release_tool.py missing /tmp/tags | xargs)"
+          p="$(grep -E '^kuriline-v[0-9]+\.[0-9]+\.[0-9]+$' /tmp/tags | sed 's/^kuriline-v//' | sort -V | tail -1 || true)"
+          echo "versions=$v" >> "$GITHUB_OUTPUT"; echo "previous=$p" >> "$GITHUB_OUTPUT"
+          echo "これから配布: ${v:-なし} / 今の正式版: ${p:-なし}"
+      - if: steps.plan.outputs.versions != ''
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - if: steps.plan.outputs.versions != ''
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - if: steps.plan.outputs.versions != ''
+        name: ビルド（署名なし）
+        env:
+          VERSIONS: ${{ steps.plan.outputs.versions }}
+        run: |
+          tools/build_web.sh
+          ./gradlew --no-daemon -q :app:testProdReleaseUnitTest
+          mkdir unsigned
+          for v in $VERSIONS; do
+            ./gradlew --no-daemon -q :app:assembleProdRelease -PkurilineVersion="$v"
+            cp app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk "unsigned/$v.apk"
+          done
+      - if: steps.plan.outputs.versions != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuriline-unsigned
+          path: Software/KuriLine/unsigned
+          retention-days: 3
+  publish:
+    name: 署名して配布
+    needs: build
+    if: needs.build.outputs.versions != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSIONS: ${{ needs.build.outputs.versions }}
+      PREVIOUS: ${{ needs.build.outputs.previous }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    defaults:
+      run:
+        working-directory: Software/KuriLine
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: Software/KuriLine
+      - uses: actions/download-artifact@v4
+        with:
+          name: kuriline-unsigned
+          path: Software/KuriLine/unsigned
+      - name: 本番の鍵で署名
+        env:
+          KEY_DATA: ${{ secrets.KURILINE_KEYSTORE_BASE64 }}
+          KURILINE_KEYSTORE_PASSWORD: ${{ secrets.KURILINE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEY_DATA" ] || [ -z "$KURILINE_KEYSTORE_PASSWORD" ]; then
+            echo "::error::署名鍵が未登録です。Software/KuriLine/docs/SIGNING_JA.md の手順で、2つの Secret を登録してください。何も配布していません。"; exit 1
+          fi
+          umask 077; export KURILINE_KEYSTORE_FILE="$RUNNER_TEMP/k.p12"; trap 'rm -f "$KURILINE_KEYSTORE_FILE"' EXIT
+          printf %s "$KEY_DATA" | tr -d ' \r\n' | base64 -d > "$KURILINE_KEYSTORE_FILE" || { echo "::error::KURILINE_KEYSTORE_BASE64 の内容が正しくありません"; exit 1; }
+          unset KEY_DATA; mkdir signed
+          for v in $VERSIONS; do tools/release_tool.py sign "unsigned/$v.apk" "signed/$v.apk"; done
+      - name: 前の版と同じ鍵かを確かめる
+        run: |
+          want="$(cat docs/signing-cert-sha256.txt 2>/dev/null | tr -d ' \r\n' || true)"
+          if [ -n "$PREVIOUS" ]; then
+            gh release download "kuriline-v$PREVIOUS" -p "KuriLine-$PREVIOUS.apk" -O /tmp/previous.apk
+            prev="$(tools/release_tool.py cert /tmp/previous.apk)"; [ -z "$want" ] || [ "$want" = "$prev" ]; want="$prev"
+          fi
+          for v in $VERSIONS; do
+            got="$(tools/release_tool.py cert "signed/$v.apk")"; echo "v$v の署名の指紋: $got"
+            if [ -n "$want" ] && [ "$want" != "$got" ]; then echo "::error::これまでと違う鍵です。配布すると誰も更新できなくなるため、中止しました。"; exit 1; fi
+          done
+      - name: GitHub Releases に出す
+        run: |
+          for v in $VERSIONS; do
+            tools/release_tool.py meta "signed/$v.apk" "out/$v" "out-$v.md"
+            # 下書きで全部そろえてから公開する。途中の状態がアプリから見えないようにするため
+            gh release delete "kuriline-v$v" --yes 2>/dev/null || true
+            gh release create "kuriline-v$v" --draft --latest=false --target "$GITHUB_SHA" --title "KuriLine v$v" --notes-file "out-$v.md" "out/$v/KuriLine-$v.apk" "out/$v/KuriLine-$v.json"
+            gh release edit "kuriline-v$v" --draft=false --latest=false
+            cat "out/$v/KuriLine-$v.json"
+          done
+  verify:
+    name: 本物の配布先から更新できるかを確かめる
+    needs: [build, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Software/KuriLine
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: Software/KuriLine
+      - run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]|select(.draft==false)|.tag_name' | grep -E '^kuriline-v[0-9.]+$' | sed 's/^kuriline-v//' | sort -V | tail -2 > /tmp/two
+          if [ "$(wc -l < /tmp/two)" -lt 2 ]; then echo "まだ1つの版しかないため、省略します"; exit 0; fi
+          old="$(head -1 /tmp/two)"; new="$(tail -1 /tmp/two)"
+          gh release download "kuriline-v$old" -p "KuriLine-$old.apk" -O /tmp/old.apk
+          pip install --break-system-packages -q pillow
+          tests/emulator.sh; export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          python3 tests/real_update.py /tmp/old.apk "$old" "$new"
