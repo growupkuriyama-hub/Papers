@@ -25,7 +25,7 @@ def serve_apk():
 
 class Hub:
     """非公開リポジトリのまね。KEY 以外の鍵、公開設定、割り込みを試せる"""
-    KEY = "github_pat_" + "A" * 40
+    KEY = "github_pat_" + "Ab3dEf7hJk" * 3
     private, wide, commits, trees, parent, head = True, False, {}, {}, {}, None
 
     @staticmethod
@@ -39,7 +39,7 @@ class Hub:
 
     @classmethod
     def call(c, method, path, auth, q):
-        if auth != "Bearer " + c.KEY: return 401, {}
+        if auth != "Bearer " + c.KEY: print("架空の鍵が違う", repr(auth), flush=True); return 401, {}
         if path == "/repos/growupkuriyama-hub/Research-Library": return (200 if c.wide else 404), {}
         r = "/repos/growupkuriyama-hub/KuriLine-Data"; assert path.startswith(r), path
         p = path[len(r):].split("?")[0]
