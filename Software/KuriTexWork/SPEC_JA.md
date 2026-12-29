@@ -84,7 +84,7 @@ VS Code 風の UI、常時表示のファイルツリー・サイドバー・タ
 ## 9. 精読と執筆（1.4.0）
 
 公式の正本は config/contents.json の contents 配列だけ。extension/contents.json は配布コピー。tag は content（既定）、ehon（KuriTexEhon👦）、manga（TexManga✍）、reading（論文精読📖、日本語版）、original（原典精読🌈、英語版）のどれか。メニューは登録順。精読は非公開の Research-Library の ReadingTop10 配下の paper_ja.tex を開く。原典精読🌈は、同じフォルダーの英語版 paper_en.tex を、日本語版の id に -en を付けた別の id で開く（1.8.0、2026-12-30 本人の指示）。先頭の 00 は「金澤文法」の英語原文（id は kanazawa-en、main_en.tex、pdfLaTeX）。pending: true は登録待ちで選択不可。登録時は pending とタイトルの〈登録待ち〉を両方外し、エンジンとパスを訳稿に合わせる。
-公式一覧のタグは拡張が直接参照し、PC側だけの追加項目はコンテンツ扱い。ホストの差分判定は従来の項目で行うので、タグだけの変更は版を上げて配布する。
+公式一覧のタグは拡張が直接参照し、PC側だけの追加項目はコンテンツ扱い。スマホ版の最初の画面も同じ分類・順番の見出しで開閉する（Android 版 1.5.0）。知らない tag はコンテンツに入れる。ホストの差分判定は従来の項目で行うので、タグだけの変更は版を上げて配布する。
 
 ## 10. 組版診断（1.5.0）
 

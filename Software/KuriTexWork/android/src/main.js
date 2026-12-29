@@ -58,12 +58,22 @@ async function loadList() {
 const saved = async id => (await caches.open(PDFS)).match(pdfKey(id));
 const day = t => new Date(+t).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
 
+// 最初の画面の分類。PC 版のメニューと同じ名前と順番。開閉はこの端末に覚える
+const GROUPS = [["content", "コンテンツ"], ["ehon", "KuriTexEhon👦"], ["manga", "TexManga✍"], ["reading", "論文精読📖"], ["original", "原典精読🌈"]];
+const groupOf = w => GROUPS.some(g => g[0] === w.tag) ? w.tag : "content";
 async function home() {
-  $("works").replaceChildren(...await Promise.all(works.map(async w => {
+  const opened = store.get("groups") || {}, total = {}, rows = await Promise.all(works.map(async w => {
     const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small"), r = await saved(w.id), n = await store2.count(w.id).catch(() => 0);
-    b.textContent = w.title; s.textContent = r ? `${r.headers.get("x-from") === "file" ? "端末から取り込み" : "取得"} ${day(r.headers.get("x-time"))}` : "未取得"; if (n) s.textContent += `　💬${n}`;
+    b.textContent = w.title; s.textContent = r ? `${r.headers.get("x-from") === "file" ? "端末から取り込み" : "取得"} ${day(r.headers.get("x-time"))}` : "未取得"; if (n) s.textContent += `　💬${n}`; total[groupOf(w)] = (total[groupOf(w)] || 0) + n;
     b.append(s); b.onclick = () => { location.hash = w.id; }; li.append(b); return li;
-  })));
+  }));
+  $("works").replaceChildren(...GROUPS.flatMap(([tag, name]) => {
+    const list = rows.filter((_, i) => groupOf(works[i]) === tag); if (!list.length) return [];
+    const d = document.createElement("details"), h = document.createElement("summary"), c = document.createElement("small"), ul = document.createElement("ul");
+    d.dataset.tag = tag; d.open = opened[tag] ?? tag === "content"; h.textContent = name; c.textContent = `${total[tag] ? `💬${total[tag]}　` : ""}${list.length}件`;
+    d.ontoggle = () => { const g = store.get("groups") || {}; if (d.isConnected && g[tag] !== d.open) store.set("groups", { ...g, [tag]: d.open }); };
+    h.append(c); ul.append(...list); d.append(h, ul); return [d];
+  }));
 }
 async function keep(id, buf, from, etag = "", time = Date.now()) {
   if (!new TextDecoder("latin1").decode(buf.slice(0, 1024)).includes("%PDF-")) throw new Error("PDF ではないファイルでした");
