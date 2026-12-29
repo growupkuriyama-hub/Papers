@@ -292,19 +292,19 @@ async function syncError(e) {
   report(e);
 }
 
-// ---------- GitHub との同期（「ファイル更新✨」を押したときだけ） ----------
-async function update() {
+// ---------- GitHub との同期（送信は「Up決定🔥」だけ） ----------
+async function update(upload = false) {
   if (!ready || updating) return;
   if (!writable) return say("閲覧専用のタブでは更新できません");
-  if (compiling) return say("組版が終わってから「ファイル更新✨」を押してください");
-  updating = true; $("tb-update").disabled = true;
+  if (compiling) return say("組版が終わってからお試しください");
+  updating = true; $("tb-update").disabled = $("tb-upload").disabled = true;
   try {
     const next = await serial(async () => {
       if (!await saveNow({ silent: true })) return;
       const at = editor.track(savedDoc); // 通信中の編集を保つため、保存時点からの変更を追跡
       at.changes = editorDiff(savedDoc);
       try {
-        const r = await host.call("update", { work: info.id }, p => say(p, true));
+        const r = await host.call(upload === true ? "upload" : "refresh", { work: info.id }, p => say(p, true));
         if (r.texChanged) await takeFile(at);
         return r;
       } finally { editor.untrack(at); }
@@ -312,13 +312,14 @@ async function update() {
     if (!next) return;
     if (next.status === "conflict") { say("競合があります。原稿も GitHub も変更していません", true); await conflict(next); return; }
     say({
+      pending: (next.pulled.length ? "GitHub の変更を取り込みました。" : "新しい変更はありません。") + "PC の変更は未送信です。送信するには「Up決定🔥」を押してください。",
       uptodate: "GitHub と同じ内容です（変更はありません）",
       pushed: `GitHub に反映しました（${names(next.pushed)}）`,
       pulled: `GitHub の変更を取り込みました（${names(next.pulled)}）`,
       merged: `GitHub の変更を取り込み、こちらの変更も反映しました（${names([...new Set([...next.pushed, ...next.pulled])])}）`,
     }[next.status], true);
   } catch (e) { say(""); await errorDialog(e); } finally {
-    updating = false; $("tb-update").disabled = !writable;
+    updating = false; $("tb-update").disabled = $("tb-upload").disabled = !writable;
   }
 }
 // ---------- KuriTexWork 自体のバージョン更新（押したときだけ） ----------
@@ -391,9 +392,9 @@ async function conflict(r) {
   if (choice === "both") {
     const i = editor.doc.toString().search(/^<<<<<<< /m);
     if (i >= 0) editor.jump(i);
-    notice("両方の内容を原稿に入れました。「<<<<<<<」から「>>>>>>>」までを直し、目印の行を消してから、もう一度「ファイル更新✨」を押してください。", ["次の競合箇所へ", nextMarker], ["閉じる"]);
+    notice("両方の内容を原稿に入れました。「<<<<<<<」から「>>>>>>>」までを直し、目印の行を消してから、「Up決定🔥」を押してください。", ["次の競合箇所へ", nextMarker], ["閉じる"]);
     say("");
-  } else { updating = false; await update(); }
+  } else { say("競合を解消しました。PC の変更を送信するには「Up決定🔥」を押してください。", true); }
 }
 function nextMarker() {
   const s = editor.doc.toString(), re = /^<<<<<<< /gm;
@@ -447,7 +448,7 @@ async function reloadReadOnly() {
 }
 function setWritable(on) {
   writable = on; editor.setReadOnly(!on);
-  for (const id of ["tb-save", "tb-run", "tb-update"]) $(id).disabled = !on;
+  for (const id of ["tb-save", "tb-run", "tb-update", "tb-upload"]) $(id).disabled = !on;
   showPos();
 }
 
@@ -493,7 +494,7 @@ function placeholder(...kids) { const p = $("placeholder"); p.hidden = !kids.len
 async function start() {
   setRunIcon(false);
   Object.entries({ "tb-save": "save", "tb-undo": "undo", "tb-redo": "redo", "tb-find": "find", "pdf-search": "find" }).forEach(([id, i]) => { $(id).innerHTML = icons[i]; });
-  for (const id of ["tb-save", "tb-run", "tb-update", "tb-undo", "tb-redo"]) $(id).disabled = true;
+  for (const id of ["tb-save", "tb-run", "tb-update", "tb-upload", "tb-undo", "tb-redo"]) $(id).disabled = true;
   ui = { ...DEFAULTS };
   try {
     const hello = await host.call("hello");
@@ -566,7 +567,7 @@ new Menubar($("menubar"), [
     ["保存", "Ctrl+S", () => save(), W()],
     ["保存した内容に戻す", "", revert, W() && dirty],
     ["PDFを別名で保存", "", exportPdf, !!pdf.gen], null,
-    ["ファイル更新✨", "", update, W()], null,
+    ["リフレッシュ✨", "", () => update(false), W()], ["Up決定🔥", "", () => update(true), W()], null,
     ["作品のフォルダーを開く", "", folder("work"), ready],
     ["自動バックアップを開く", "", folder("backup"), !!info],
     ["競合の控えを開く", "", folder("conflict"), !!info],
@@ -634,7 +635,7 @@ function help() {
     "Ctrl+H　　　　置換　　Ctrl+G / F3　次を検索",
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
-    "「ファイル更新✨」ボタン　GitHub と同期（押したときだけ通信）",
+    "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
   ].join("\n") });
 }
 async function revert() {
@@ -662,7 +663,8 @@ $("tb-save").onclick = () => { save(); editor.focus(); };
 $("tb-undo").onclick = () => editor.undo();
 $("tb-redo").onclick = () => editor.redo();
 $("tb-find").onclick = () => ready && editor.find();
-$("tb-update").onclick = update;
+$("tb-update").onclick = () => update(false);
+$("tb-upload").onclick = () => update(true);
 $("tb-upgrade").onclick = upgrade;
 $("pdf-in").onclick = () => pdf.zoom(1.1);
 $("pdf-out").onclick = () => pdf.zoom(1 / 1.1);

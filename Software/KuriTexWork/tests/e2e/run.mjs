@@ -192,29 +192,29 @@ await test("10d 検索・置換・正規表現", async () => {
   await a.click(".cm-search button[name=replaceAll]"); await a.keyboard.press("Escape"); await a.focus("#editor .cm-content"); await a.keyboard.press("Control+s"); await a.waitForTimeout(500); ok(disk().includes("%置換テ済"), "置換されない");
 });
 await test("16 GitHub同期（送信・取り込み）", async () => {
-  const h = f.head(); await a.click("#tb-update"); await until(a, /反映しました/, 30000);
+  const h = f.head(); await a.click("#tb-update"); await until(a, /未送信/, 30000); ok(h === f.head(), "取り込みで送信された"); await a.click("#tb-upload"); await until(a, /反映しました/, 30000);
   ok(sh(f.remote, "git", "rev-parse", "main^") === h, "履歴"); const d = sh(f.remote, "git", "diff", "--name-only", "main^", "main"); ok(d === DIR + "/main.tex", "変更: " + d); ok(f.show(DIR + "/main.tex") === disk().trim(), "内容");
-  await a.click("#tb-update"); await until(a, /同じ内容/, 30000);
-  f.otherEdit("\\newtheorem{lemma}[theorem]{補題}", "\\newtheorem{lemma}[theorem]{補題}%GitHub側"); await endType(a, 1500, "%こちら側"); await a.click("#tb-update"); await until(a, /取り込み、こちらの変更も/, 30000);
+  await a.click("#tb-upload"); await until(a, /同じ内容/, 30000);
+  f.otherEdit("\\newtheorem{lemma}[theorem]{補題}", "\\newtheorem{lemma}[theorem]{補題}%GitHub側"); await endType(a, 1500, "%こちら側"); await a.click("#tb-upload"); await until(a, /取り込み、こちらの変更も/, 30000);
   ok(disk().includes("%GitHub側") && disk().includes("%こちら側") && f.show(DIR + "/main.tex") === disk().trim(), "統合"); 
-  await a.click("#tb-update"); await until(a, /同じ内容/, 30000); return "main.tex だけを1コミットで送信。離れた箇所の双方変更は統合";
+  await a.click("#tb-upload"); await until(a, /同じ内容/, 30000); return "main.tex だけを1コミットで送信。離れた箇所の双方変更は統合";
 });
 await test("17 Git競合時のデータ保護", async () => {
   f.otherEdit("% 見出し", "% GitHubの問題 見出し");
   const n = disk().split("\n").findIndex(l => l.startsWith("% 見出し")) + 1; await endType(a, n, "%PCの変更"); const h = f.head();
-  await a.click("#tb-update"); await a.waitForSelector("dialog[open]", { timeout: 30000 }); await a.screenshot({ path: "/tmp/conflict.png" });
+  await a.click("#tb-upload"); await a.waitForSelector("dialog[open]", { timeout: 30000 }); await a.screenshot({ path: "/tmp/conflict.png" });
   ok(f.head() === h && disk().includes("%PCの変更") && !disk().includes("<<<<"), "勝手に変更された");
   await a.click("dialog >> text=両方を原稿に入れて自分で直す"); await a.waitForFunction(() => /両方の内容/.test(document.getElementById("notice").textContent)); const t = disk(); ok(t.includes("GitHubの問題") && t.includes("%PCの変更") && t.includes("<<<<<<<"), "両方の内容がない");
-  await a.click("#tb-update"); await a.waitForSelector("dialog[open]"); ok(/目印/.test(await a.textContent("dialog")), "目印のまま送信しようとした"); await a.click("dialog >> text=閉じる >> nth=-1");
+  await a.click("#tb-upload"); await a.waitForSelector("dialog[open]"); ok(/目印/.test(await a.textContent("dialog")), "目印のまま送信しようとした"); await a.click("dialog >> text=閉じる >> nth=-1");
   // 目印を消して解決
   const L = t.split("\n"), i = L.findIndex(l => l.startsWith("<<<<<<<")), j = L.findIndex(l => l.startsWith(">>>>>>>")), eq = L.findIndex(l => l.startsWith("======="));
   for (const k of [j, eq, i]) { await goto(a, k + 1); await a.focus("#editor .cm-content"); await a.keyboard.press("Home"); await a.keyboard.press("Shift+End"); await a.keyboard.press("Delete"); await a.keyboard.press("Delete"); }
-  await a.click("#tb-update"); await until(a, /反映しました/, 30000); const g = f.show(DIR + "/main.tex"); ok(g.includes("GitHubの問題") && g.includes("%PCの変更") && !g.includes("<<<<<<<"), "解決結果");
+  await a.click("#tb-upload"); await until(a, /反映しました/, 30000); const g = f.show(DIR + "/main.tex"); ok(g.includes("GitHubの問題") && g.includes("%PCの変更") && !g.includes("<<<<<<<"), "解決結果");
   ok(f.show(DIR + "/README.md") && f.show("secret.txt") === "TOP-SECRET", "他資料");
 });
 await test("18 オフライン執筆", async () => {
   fs.renameSync(f.remote, f.remote + ".off"); await a.reload(); await idle(a); await endType(a, 11, "%オフライン"); await a.keyboard.press("Control+s"); await until(a, /保存しました/); const m = await compile(a); ok(/完了/.test(m), m);
-  await a.click("#tb-update"); await a.waitForSelector("dialog[open]", { timeout: 30000 }); const t = await a.textContent("dialog"); await a.click("dialog >> text=閉じる >> nth=-1"); ok(disk().includes("%オフライン"), "消えた"); fs.renameSync(f.remote + ".off", f.remote); return "編集・保存・組版は通常どおり。更新だけがエラー表示";
+  await a.click("#tb-upload"); await a.waitForSelector("dialog[open]", { timeout: 30000 }); const t = await a.textContent("dialog"); await a.click("dialog >> text=閉じる >> nth=-1"); ok(disk().includes("%オフライン"), "消えた"); fs.renameSync(f.remote + ".off", f.remote); return "編集・保存・組版は通常どおり。更新だけがエラー表示";
 });
 await test("19 同一作品を複数タブで開いた場合", async () => {
   const d = await open("kanazawa"); await d.waitForFunction(() => /閲覧専用/.test(document.getElementById("notice").textContent)); await idle(d);

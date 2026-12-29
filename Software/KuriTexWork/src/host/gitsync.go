@@ -117,7 +117,7 @@ func explainGit(err error, what string) error {
 	case has("Could not resolve host", "Failed to connect", "Couldn't connect", "Connection timed out", "Connection reset", "Network is unreachable", "unable to connect", "Recv failure", "Send failure"):
 		msg, code = "GitHub に接続できません（オフラインの可能性があります）。執筆と組版はこのまま続けられます。", "offline"
 	case has("Authentication failed", "could not read Username", "could not read Password", "terminal prompts disabled", "Invalid username"):
-		msg, code = "GitHub の認証ができませんでした。もう一度「更新」を押し、表示される GitHub のサインイン画面で許可してください。", "auth"
+		msg, code = "GitHub の認証ができませんでした。同じ操作をもう一度行い、表示される GitHub のサインイン画面で許可してください。", "auth"
 	case has("Repository not found", "not found", "returned error: 404"):
 		msg, code = "リポジトリが見つかりません。GitHub にサインインしたアカウントに閲覧権限があるか確認してください。", "notfound"
 	case has("couldn't find remote ref"):
@@ -551,6 +551,10 @@ func (w *Work) openRepo(ctx context.Context) (*git, error) {
 }
 
 func (w *Work) update(ctx context.Context, progress func(string)) (*updateResult, error) {
+	return w.syncFiles(ctx, progress, true)
+}
+
+func (w *Work) syncFiles(ctx context.Context, progress func(string), upload bool) (*updateResult, error) {
 	unlock, err := w.lock("sync", 200*time.Millisecond)
 	if err != nil {
 		return nil, fail("busy", "この作品は別のタブで更新中です。")
@@ -579,11 +583,16 @@ func (w *Work) update(ctx context.Context, progress func(string)) (*updateResult
 			}
 			return &updateResult{Status: "conflict", Pushed: []string{}, Pulled: []string{}, Conflicts: pl.conflicts}, nil
 		}
+		// 取り込み時の比較基準はリモートのまま。未送信分は次回も差分になる。
+		pendingLocal := !upload && len(pl.push) > 0
+		if !upload {
+			pl.push = nil
+		}
 		if err := w.guard(pl); err != nil {
 			return nil, err
 		}
 		tip := remote
-		if len(pl.push) > 0 {
+		if upload && len(pl.push) > 0 {
 			progress("GitHub へ送信しています")
 			tip, err = w.commit(ctx, g, remote, pl)
 			if err != nil {
@@ -614,6 +623,8 @@ func (w *Work) update(ctx context.Context, progress func(string)) (*updateResult
 			return nil, explainGit(err, "同期情報の記録")
 		}
 		switch {
+		case pendingLocal:
+			res.Status = "pending"
 		case len(res.Pushed) > 0 && len(res.Pulled) > 0:
 			res.Status = "merged"
 		case len(res.Pushed) > 0:
@@ -629,7 +640,7 @@ func (w *Work) update(ctx context.Context, progress func(string)) (*updateResult
 func (w *Work) guard(pl *plan) error {
 	for p, b := range pl.push {
 		if isText(b) && hasMarkers(b) {
-			return fail("markers", "%s に競合の目印（<<<<<<< と >>>>>>>）が残っています。該当箇所を直してから、もう一度「更新」を押してください。", p)
+			return fail("markers", "%s に競合の目印（<<<<<<< と >>>>>>>）が残っています。該当箇所を直してから、「Up決定🔥」を押してください。", p)
 		}
 		if p == w.Tex && len(bytes.TrimSpace(b)) == 0 {
 			return fail("empty", "原稿が空のため、GitHub への送信を中止しました。")
@@ -721,11 +732,11 @@ func (w *Work) apply(ctx context.Context, g *git, cs []change) error {
 		}
 		if err == nil && !bytes.Equal(cur, c.old) {
 			if c.data == nil || !isText(cur) || !isText(c.data) {
-				return fail("retry", "更新中に %s が変更されました。もう一度「更新」を押してください。", c.rel)
+				return fail("retry", "更新中に %s が変更されました。もう一度お試しください。", c.rel)
 			}
 			m, clean, err := w.merge3(ctx, g, cur, c.old, c.data)
 			if err != nil || !clean {
-				return fail("retry", "更新中に %s が変更されました。もう一度「更新」を押してください。", c.rel)
+				return fail("retry", "更新中に %s が変更されました。もう一度お試しください。", c.rel)
 			}
 			c.data = m
 		}

@@ -927,3 +927,27 @@ func TestUpgradeContentsOnly(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestRefreshNeverPushes(t *testing.T) {
+	f := newFixture(t)
+	must(t, f.w.fetchInitial(bg, quiet))
+	f.edit("Paragraph 50 ", "LOCAL50 ")
+	for i := 0; i < 3; i++ {
+		if i == 1 {
+			f.otherEdit("Paragraph 10 ", "REMOTE10 ")
+		}
+		before := f.show(testDir + "/main.tex")
+		r, err := f.w.syncFiles(bg, quiet, false)
+		must(t, err)
+		text, _, _ := f.w.readTex()
+		if r.Status != "pending" || len(r.Pushed) != 0 || f.show(testDir+"/main.tex") != before || !strings.Contains(text, "LOCAL50") || (i > 0 && !strings.Contains(text, "REMOTE10")) {
+			t.Fatalf("refresh %d: %+v", i, r)
+		}
+	}
+	r, err := f.w.update(bg, quiet)
+	must(t, err)
+	got := f.show(testDir + "/main.tex")
+	if r.Status != "pushed" || !strings.Contains(got, "LOCAL50") || !strings.Contains(got, "REMOTE10") {
+		t.Fatalf("upload: %+v", r)
+	}
+}
