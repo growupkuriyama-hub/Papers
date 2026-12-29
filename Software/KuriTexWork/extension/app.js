@@ -67128,7 +67128,7 @@ async function taggedMenu(tag) {
       await loadContents();
       entries = contents.map((c) => ({ ...byId.get(c.id), ...c }));
     } catch (e) {
-      if (tag !== "reading") throw e;
+      if (tag === "content") throw e;
       entries = catalog;
     }
     return entries.filter((c) => (c.tag || "content") === tag).map((c) => {
@@ -67224,6 +67224,7 @@ new Menubar($("menubar"), [
   ]],
   ["コンテンツ", () => taggedMenu("content")],
   ["論文精読📖", () => taggedMenu("reading")],
+  ["原典精読🌈", () => taggedMenu("original")],
   ["ウィンドウ", () => [
     ["原稿とPDF", "", () => setLayout("both"), !!info2, ui.layout === "both"],
     ["原稿のみ", "", () => setLayout("tex"), !!info2, ui.layout === "tex"],

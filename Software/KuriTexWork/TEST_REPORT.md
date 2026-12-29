@@ -96,3 +96,7 @@ install.bat、再インストール時の設定保持、TeX Live の自動検出
 ## 1.7.1・Android 1.3.0（吹き出し）
 
 `tests/e2e/notes.mjs` を、タップで書く操作に作り直して合格。続けてのタップでの自動保存、書く状態でのスクロール、余白、拡大後の印の位置、PC 版での同じ位置への表示を含む。Android 実機のキーボードと長押し選択は未確認。
+
+## 1.8.0（原典精読🌈）
+
+代用リポジトリと実ブラウザ（Linux）で確認。「論文精読📖」の右に「原典精読🌈」が並び、論文精読は日本語版11件、原典精読は英語版11件。11 Yoshinaka (2008) の英語版を開いて LuaLaTeX で組版（エラーなし）。`tests/e2e/upgrade.mjs` は合格。単体試験のうち組版と SyncTeX の3件（TestCompileCycle、TestOtherEngines、TestSyncTeXAgainstOfficial）は、この回の環境では 1.7.1 でも同じく不合格（環境による）。Windows 実機と、ほかの10件の Windows での組版は未確認。
