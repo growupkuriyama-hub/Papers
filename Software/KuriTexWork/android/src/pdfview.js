@@ -14,6 +14,9 @@ export class Pane {
     const bus = new EventBus(), links = new PDFLinkService({ eventBus: bus, externalLinkTarget: 2, externalLinkRel: "noopener noreferrer" });
     const viewer = new PDFViewer({ container: box, viewer: inner, eventBus: bus, linkService: links, findController: new PDFFindController({ eventBus: bus, linkService: links }), annotationEditorMode: -1, annotationMode: 1, removePageBorders: true });
     links.setViewer(viewer);
+    bus.on("annotationlayerrendered", async e => { // 原文などの開閉ボタンに印を付ける（押せる範囲を広げるため）
+      for (const a of await e.source.pdfPage.getAnnotations()) if (a.setOCGState) e.source.div.querySelector(`.annotationLayer [data-annotation-id="${a.id}"]`)?.classList.add("toggle");
+    });
     const task = pdfjsLib.getDocument({ data, cMapUrl: at("cmaps/"), cMapPacked: true, standardFontDataUrl: at("standard_fonts/"), wasmUrl: at("wasm/"), iccUrl: at("iccs/"), enableXfa: false });
     const me = this.cur = { box, inner, bus, viewer, task };
     const doc = await task.promise;
@@ -30,6 +33,12 @@ export class Pane {
     const found = e => { if (this.cur === me) this.onfind(e.matchesCount, e.state); };
     bus.on("updatefindcontrolstate", found); bus.on("updatefindmatchescount", found);
     this.#pinch(me);
+    box.addEventListener("click", e => { // ボタンが密集している所では、指にいちばん近いものを開閉する
+      const hit = e.isTrusted && e.detail && e.target.closest?.(".toggle"); if (!hit) return;
+      const gap = t => { const r = t.getBoundingClientRect(); return Math.abs(e.clientY - (r.top + r.bottom) / 2); };
+      const near = [...hit.parentElement.querySelectorAll(".toggle")].reduce((p, t) => gap(t) < gap(p) ? t : p, hit);
+      if (near !== hit) { e.preventDefault(); e.stopPropagation(); near.querySelector("a").click(); }
+    }, true);
     let w = box.clientWidth;
     me.ro = new ResizeObserver(() => { // 端末を回転したとき
       if (box.clientWidth === w || !box.clientWidth) return;

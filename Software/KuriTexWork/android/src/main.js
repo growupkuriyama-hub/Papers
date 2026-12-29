@@ -54,25 +54,59 @@ async function keep(id, buf, from, etag = "") {
 async function pull(w) {
   const old = await saved(w.id), path = [w.repository, w.branch, w.directory, w.pdf].join("/").split("/").filter(Boolean).map(encodeURIComponent).join("/");
   const r = await fetch("https://raw.githubusercontent.com/" + path, { cache: "no-cache", credentials: "omit" });
-  if (r.status === 404) return "private";
-  if (!r.ok) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
-  const etag = r.headers.get("etag") || "", buf = await r.arrayBuffer();
+  const hidden = r.status === 404 && w.repository.startsWith(OWNER + "/");
+  if (r.status === 404 && !(hidden && keyOf())) return "private";
+  if (!r.ok && !hidden) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
+  const etag = r.headers.get("etag") || "", buf = hidden ? await pullPrivate(w) : await r.arrayBuffer();
   if (old && old.headers.get("x-from") === "github") {
     const a = new Uint8Array(await old.arrayBuffer()), b = new Uint8Array(buf);
     if (a.length === b.length && a.every((x, i) => x === b[i])) return "same";
   }
   await keep(w.id, buf, "github", etag); return "new";
 }
+// 非公開の作品を読むための鍵（読み取り専用のトークン）。端末内だけに置き、api.github.com 以外へ送らない
+const OWNER = "growupkuriyama-hub", keyOf = () => store.get("key") || "";
+async function pullPrivate(w) {
+  const path = [w.directory, w.pdf].join("/").split("/").filter(Boolean).map(encodeURIComponent).join("/");
+  const r = await fetch(`https://api.github.com/repos/${w.repository}/contents/${path}?ref=${encodeURIComponent(w.branch)}`, { cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + keyOf() } });
+  if (r.status === 401) throw Object.assign(new Error("鍵が正しくないか、期限が切れています。新しい鍵を登録してください。"), { key: true });
+  if (r.status === 404 || r.status === 403) throw Object.assign(new Error("この鍵では PDF を読めませんでした。鍵を作るときに「" + w.repository.split("/")[1] + "」を選んだか、PDF が GitHub にあるかをご確認ください。"), { key: true });
+  if (!r.ok) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
+  return r.arrayBuffer();
+}
+function askKey(err = "") { // 戻り値: "saved"・"deleted"・null
+  return new Promise(res => {
+    const d = $("kdlg"); let v = null;
+    $("make").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({ name: "KuriTexWork Android", description: "Research-Library の PDF を携帯で読む（読み取り専用）", target_name: OWNER, expires_in: "365", contents: "read" });
+    $("kval").value = ""; $("kerr").textContent = err; $("kdel").hidden = !keyOf();
+    $("ksave").onclick = () => {
+      const k = $("kval").value.trim();
+      if (!/^github_pat_\w{20,}$/.test(k)) { $("kerr").textContent = /^gh[a-z]_/.test(k) ? "これは権限の広い旧式の鍵です。上のリンクから作った「github_pat_」で始まる鍵を貼ってください。" : "「github_pat_」で始まる文字列を、そのまま全部貼ってください。"; return; }
+      store.set("key", k); v = "saved"; d.close();
+    };
+    $("kdel").onclick = () => { try { localStorage.removeItem("ktw-key"); } catch { } v = "deleted"; d.close(); };
+    $("kcancel").onclick = () => d.close();
+    d.onclose = () => { $("kval").value = ""; if (v === "saved" && !keyOf()) { v = null; toast("この端末に保存できませんでした"); } res(v); };
+    d.showModal();
+  });
+}
+$("key").onclick = async () => { const v = await askKey(); if (v) toast(v === "saved" ? "鍵を登録しました" : "鍵を消しました"); };
 const choose = () => new Promise(res => { const f = $("file"); f.value = ""; f.onchange = () => res(f.files[0] || null); f.oncancel = () => res(null); f.click(); });
 async function importFile(w) {
-  if (!await ask(`「${w.title}」は公開リポジトリに PDF がないため、自動では取得できません。\nGitHub アプリやブラウザで PDF を端末に保存してから、そのファイルを選んでください。選んだ PDF はこの端末の中だけに保存されます。`, [["端末の PDF を選ぶ", 1], ["やめる", 0]])) return false;
+  const a = await ask(`「${w.title}」は非公開です。\n鍵を1回登録すると、次からは自動で取得します。`, [["鍵を登録する", 1], ["端末に保存した PDF を選ぶ", 2], ["やめる", 0]]);
+  if (!a) return false;
+  if (a === 1) return await askKey() === "saved" && fetchWithKey(w);
   const f = await choose(); if (!f) return false;
   await keep(w.id, await f.arrayBuffer(), "file"); return true;
+}
+async function fetchWithKey(w) { // 鍵が合わないときは、その場で入れ直せるようにする
+  for (;;) try { toast("PDF を取得しています…"); return await pull(w) !== "private"; }
+  catch (e) { if (!e.key) throw e; $("toast").hidden = true; if (await askKey(e.message) !== "saved") return false; }
 }
 async function render(w) { const r = await saved(w.id); if (r && open === w) await pane.open(new Uint8Array(await r.arrayBuffer()), store.get("pos-" + w.id)); }
 
 async function route() {
-  flush(); if ($("dlg").open) $("dlg").close();
+  flush(); for (const d of [$("dlg"), $("kdlg")]) if (d.open) d.close();
   const w = works.find(x => x.id === location.hash.slice(1));
   pane.close(); open = w || null; $("findbar").hidden = true; $("count").textContent = "";
   $("home").hidden = !!w; $("view").hidden = !w; document.title = w ? w.title + " - KuriTexWork" : "KuriTexWork";
@@ -81,7 +115,7 @@ async function route() {
   try {
     if (!await saved(w.id)) { toast("PDF を取得しています…"); const s = await pull(w); $("toast").hidden = true; if (s === "private" && open === w && !await importFile(w)) { if (open === w) leave(); return; } }
     await render(w);
-  } catch (e) { if (open === w) { await ask(reason(e), [["閉じる", 0]]); if (open === w) leave(); } }
+  } catch (e) { $("toast").hidden = true; if (open === w && e.key) { if (await askKey(e.message) === "saved" && open === w) return route(); if (open === w) leave(); } else if (open === w) { await ask(reason(e), [["閉じる", 0]]); if (open === w) leave(); } }
 }
 const leave = () => { location.hash = ""; };
 addEventListener("hashchange", route);
@@ -94,7 +128,7 @@ $("refresh").onclick = async () => {
     toast("確認しています…");
     let s = await pull(w); if (s === "private") { $("toast").hidden = true; s = await importFile(w) ? "new" : ""; }
     if (s === "new") { flush(); await render(w); toast("新しい PDF に入れ替えました"); } else if (s === "same") toast("すでに最新です");
-  } catch (e) { $("toast").hidden = true; await ask(reason(e) + "\n表示中の PDF はそのままです。", [["閉じる", 0]]); }
+  } catch (e) { $("toast").hidden = true; if (e.key) { if (await askKey(e.message) === "saved") toast("鍵を登録しました。もう一度「ファイル更新✨」を押してください"); } else await ask(reason(e) + "\n表示中の PDF はそのままです。", [["閉じる", 0]]); }
   finally { busy = false; $("refresh").disabled = false; }
 };
 // 「GrowUp🌱」: アプリ本体と作品一覧だけを更新する。保存済みの PDF と読んだ位置には触れない
