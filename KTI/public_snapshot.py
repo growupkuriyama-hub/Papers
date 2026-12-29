@@ -21,6 +21,8 @@ SOURCES = {
     "paper-13-dec20": "13_arity-and-positive-evidence/main.tex",
     "paper-13-dec27": "13_arity-and-positive-evidence/main.tex",
     "paper-13-cp325": "13_arity-and-positive-evidence/main.tex",
+    "paper-13-cp328": "13_arity-and-positive-evidence/main.tex",
+    "paper-13-dec29": "13_arity-and-positive-evidence/main.tex",
     "paper-13-dec26": "13_arity-and-positive-evidence/main.tex",
     "paper-13-dec23": "13_arity-and-positive-evidence/main.tex",
     "paper-13-formal-exposition": "13_arity-and-positive-evidence/main.tex",
