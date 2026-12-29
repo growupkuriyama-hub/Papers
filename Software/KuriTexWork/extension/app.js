@@ -66037,7 +66037,7 @@ async function upgrade() {
       await loadContents();
       return void say("作品一覧を更新しました。「コンテンツ」から開けます", true);
     }
-    if (!v.newer) return void await ask({ title: "GrowUp🌱", body: `最新の版です（${v.current}）。`, buttons: [["閉じる", null]] });
+    if (!v.newer) return void await ask({ title: "KuriTexWorkをGrowUp🌱", body: `最新の版です（${v.current}）。`, buttons: [["閉じる", null]] });
     if (!await ask({ title: `新しい版 ${v.latest} があります（今の版: ${v.current}）`, body: (v.notes.length ? list(v.notes) : "") + (v.works.length ? "作品一覧\n" + list(v.works) : "") + "拡張機能と補助プログラムを更新し、開いている KuriTexWork のタブを自動で開き直します（Chrome の再起動は不要です）。\n原稿・作品の設定・未保存の編集はそのまま残ります。", buttons: [["やめる", null], ["更新する", true]] })) return;
     if (writable && !await save()) return;
     let busy = false;
@@ -66048,7 +66048,7 @@ async function upgrade() {
     upgradeChannel.postMessage("prepare");
     await new Promise((r) => setTimeout(r, 1500));
     upgradeChannel.removeEventListener("message", listen);
-    if (busy) return void await ask({ title: "GrowUp🌱", body: "ほかのタブが組版中か、保存できない状態です。終わってからもう一度押してください。", buttons: [["閉じる", null]] });
+    if (busy) return void await ask({ title: "KuriTexWorkをGrowUp🌱", body: "ほかのタブが組版中か、保存できない状態です。終わってからもう一度押してください。", buttons: [["閉じる", null]] });
     await host.call("upgrade", { version: v.latest }, (t2) => say(t2, true));
     rememberNow();
     await flushDraft();
