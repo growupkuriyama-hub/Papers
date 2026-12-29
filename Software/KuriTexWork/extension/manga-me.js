@@ -47,6 +47,68 @@ KuriTexManga/Me/Inbox/ の未処理資料を確認し、画像は実際に見て
   add.after(sync);
   sync.onclick = () => { dialog.showModal(); copy.click(); };
   const stop = make("button","中止");
+  const usage = make("button","GitHub容量");
+  usage.className="text";
+  sync.after(usage);
+  const panel=make("dialog","");
+  panel.style.cssText="width:min(480px,85vw);border-radius:12px";
+  const refresh=make("button","GitHubから再取得");
+  const back=make("button","閉じる");
+  const hint=make("p","リポジトリごとの推奨目安は10 GB。契約上の残量とは異なります。");
+  const report=make("div","");
+  const notice=make("p","");
+  panel.append(make("strong","GitHub 容量"),hint,report,
+    make("p","1ファイル 100 MiB未満で取り込み ／ 1 push 上限2 GB ／ 1階層の推奨3,000項目。送信量は圧縮前の目安です。"),
+    notice,refresh,back);
+  document.body.append(panel);
+  back.onclick=()=>panel.close();
+  const repos=["Research-Library","Papers"];
+  let cache={};
+  function draw() {
+    report.replaceChildren();
+    for(const name of repos) {
+      const item=cache[name];
+      if(!item) {report.append(make("p",name+"　未取得")); continue;}
+      const gb=item.kb*1024/1e9;
+      const bar=make("progress","");
+      bar.max=10;bar.value=Math.min(10,gb);
+      bar.style.cssText="width:100%;height:18px;accent-color:"+(gb>=8?"#bc5124":"#14735e");
+      bar.setAttribute("aria-label",name);
+      report.append(make("p",name+"　約 "+gb.toFixed(3)+" GB / 10 GB（"+(gb*10).toFixed(1)+"%）"),bar,
+        make("small",item.at+" 時点のGitHub報告値（反映に遅れあり）"));
+    }
+  }
+  usage.onclick=async()=>{
+    panel.showModal();
+    try { cache=(await chrome.storage.local.get("ktwUsage")).ktwUsage || {}; } catch {}
+    if(!cache[repos[0]]) {
+      try {
+        const seed=await (await fetch(chrome.runtime.getURL("usage-local.json"))).json();
+        for(const name of repos) if(!cache[name] && Number.isFinite(seed[name])) cache[name]={kb:seed[name],at:seed.date};
+      } catch {}
+    }
+    draw();
+    await refresh.onclick();
+  };
+  refresh.onclick=async()=>{
+    if(refresh.disabled)return;
+    refresh.disabled=true;
+    notice.textContent="GitHub CLIで照会中…";
+    let timer;
+    try {
+      const r=await Promise.race([chrome.runtime.sendNativeMessage("com.kuritexwork.manga_me",{action:"capacity"}),
+        new Promise((_,reject)=>{timer=setTimeout(reject,22000)})]);
+      const result=JSON.parse(r.message);
+      const fresh=repos.filter(name=>Number.isFinite(result[name]));
+      for(const name of fresh)cache[name]={kb:result[name],at:new Date().toLocaleString("ja-JP")};
+      draw();
+      if(fresh.length) await chrome.storage.local.set({ktwUsage:cache});
+      if(fresh.length!==2) throw Error();
+      notice.textContent="取得しました。";
+    } catch {
+      notice.textContent="取得できない項目は前回値または未取得です。再取得には GitHub CLI（gh auth login）が必要です。";
+    } finally {clearTimeout(timer);refresh.disabled=false;}
+  };
   stop.className = "text";
   stop.style.display = "none";
   add.after(stop);

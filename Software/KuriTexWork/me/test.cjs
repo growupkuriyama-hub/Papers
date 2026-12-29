@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const buttons = [];
 let clip, msg;
-const el = () => ({style:{},append(){},after(){},focus(){},select(){},showModal(){},setAttribute(){},insertBefore(){}});
+const el = () => ({style:{},append(){},replaceChildren(){},after(){},focus(){},select(){},showModal(){},setAttribute(){},insertBefore(){}});
 global.document = {createElement(tag){const e=el(); if(tag==='button') buttons.push(e); return e},getElementById:el,body:el()};
 let receive, disconnect, sent;
 global.chrome={runtime:{connectNative:()=>({
@@ -34,5 +34,13 @@ require('../extension/manga-me.js');
  assert.match(msg,/中止/);
  add.onclick();disconnect();assert.match(msg,/切断/);
  assert.equal(add.disabled,false);
+ global.chrome.storage={local:{get:async()=>({ktwUsage:{"Research-Library":{kb:1,at:"test"}}}),set:async data=>{msg=data}}};
+ chrome.runtime.sendNativeMessage=async()=>({message:JSON.stringify({Papers:200,"Research-Library":300})});
+ await buttons[6].onclick();
+ assert.equal(msg.ktwUsage.Papers.kb,200);
+ assert.equal(msg.ktwUsage["Research-Library"].kb,300);
+ chrome.runtime.sendNativeMessage=async()=>{throw Error()};
+ await buttons[7].onclick();assert.equal(buttons[7].disabled,false);
+ console.log('Capacity read and fallback OK');
  console.log('Clipboard, stages, elapsed, finish, cancel and disconnect OK');
 })();
