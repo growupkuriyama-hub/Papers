@@ -117,3 +117,17 @@ class Page:
                 shot("timeout-web")
                 raise AssertionError(f"{code} が成り立ちません: " + str(self.js("document.body.innerText.slice(0,800)")))
             time.sleep(.5)
+
+    def explain(self, code, secs=25):
+        """code を実行し、その間に投げられた例外（握りつぶされたものも）を表示する"""
+        for m in ("Debugger.enable", "Debugger.setPauseOnExceptions"):
+            self.n += 1; self.ws.send(json.dumps({"id": self.n, "method": m, "params": {"state": "all"} if "Pause" in m else {}}))
+        self.n += 1; self.ws.send(json.dumps({"id": self.n, "method": "Runtime.evaluate", "params": {"expression": code}}))
+        end = time.time() + secs; self.ws.settimeout(3); seen = 0
+        while time.time() < end and seen < 25:
+            try: m = json.loads(self.ws.recv())
+            except Exception: continue
+            if m.get("method") == "Debugger.paused":
+                f = m["params"]["callFrames"][0]; print("EXC", m["params"].get("data", {}).get("description", "")[:600].replace("\n", " | "), f["url"][-30:], f["location"], flush=True); seen += 1
+                self.n += 1; self.ws.send(json.dumps({"id": self.n, "method": "Debugger.resume"}))
+        self.ws.settimeout(60)

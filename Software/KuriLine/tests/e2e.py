@@ -82,7 +82,12 @@ assert w.js("typeof window.Android === 'undefined' && Object.keys(window).every(
 assert w.js("fetch('https://example.com/').then(() => 'open', () => 'blocked')") == "blocked" and w.js("fetch('/etc/x').then(r => r.status)") == 404; ok("決めた場所以外へ通信できない")
 tap("^鍵$"); w.until("document.querySelector('#dlg').open"); w.js("[...document.querySelectorAll('#btns button')].find(b => b.textContent === 'やめる').click()"); ok("下の「鍵」が働く")
 
-w.js(f"location.hash = '{WORK}'"); w.until(READY, 90); time.sleep(2)
+print("通信", w.js("fetch('https://raw.githubusercontent.com/growupkuriyama-hub/Papers/main/misc/grammar-derivative/main.pdf').then(async r => r.status + ' ' + (await r.arrayBuffer()).byteLength, e => e.message)"))
+w.js(f"location.hash = '{WORK}'")
+try: w.until(READY, 60)
+except AssertionError:
+    print("保存", w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)")); w.js("location.hash = ''"); time.sleep(2); w.explain(f"location.hash = '{WORK}'"); raise
+time.sleep(2)
 w.js("document.querySelector('#plus').click()"); time.sleep(1.5)
 w.js("(() => { const s = document.querySelector('.scroll'); s.scrollTop = s.scrollHeight * .55; })()"); time.sleep(2)
 p0 = w.js(POS); assert p0 and p0["page"] > 1, p0; shot("02-pdf"); absent(GROW); ok(f"PDF の取得と表示、拡大、移動 {p0}")
