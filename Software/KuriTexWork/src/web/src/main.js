@@ -1,0 +1,675 @@
+// KuriTexWork 編集画面
+import { Host } from "./host.js";
+import { TexEditor } from "./editor.js";
+import { PdfPane, FindState, locate } from "./pdfview.js";
+import { icons } from "./icons.js";
+import { Menubar, ask, $, el } from "./ui.js";
+
+const VERSION = chrome.runtime.getManifest().version;
+const host = new Host();
+const params = new URLSearchParams(location.search);
+let work = params.get("id") || "";
+let info = null;            // { id, title, engine, tex }
+let ui = null;              // 作品ごとの表示状態
+let contents = [], lastWork = "";
+let ready = false, writable = false;
+let base = "", savedDoc = null, dirty = false, draftOK = true;
+let compiled = null;        // 表示中の PDF を作ったときの原稿（Tracker）
+let compiling = null, updating = false, savePending = false;
+let failedCompile = null;
+
+const editor = new TexEditor($("editor"), { onChange: changed, onCursor: showPos, onScroll: remember, onJump: pos => jumpToPdf(pos) });
+const pdf = new PdfPane($("pdf"), { onMove: () => { showPdf(); remember(); }, onJump: jumpToTex, onFind: showFind });
+
+// ---------- 状態表示 ----------
+let msgTimer = 0;
+function say(text, keep = false) {
+  $("st-msg").textContent = text;
+  clearTimeout(msgTimer);
+  if (text && !keep) msgTimer = setTimeout(() => { $("st-msg").textContent = dirty ? "未保存" : ""; }, 8000);
+}
+function showPos() {
+  const l = editor.doc.lineAt(editor.cursor);
+  $("st-pos").textContent = `全${editor.doc.lines}行の${l.number}行目、${editor.cursor - l.from}文字目`;
+  $("tb-undo").disabled = !writable || !editor.canUndo;
+  $("tb-redo").disabled = !writable || !editor.canRedo;
+  remember();
+}
+function showPdf() {
+  const n = pdf.pages;
+  if (document.activeElement !== $("pdf-page")) $("pdf-page").value = n ? pdf.view.page : "";
+  $("pdf-count").textContent = "/ " + n;
+  $("pdf-zoom").textContent = pdf.percent + "%";
+}
+function showGeneration() { $("st-sync").textContent = pdf.gen && (!compiled || compiled.changed) ? "PDFは変更前の原稿のものです" : ""; }
+function notice(text, ...buttons) {
+  const n = $("notice");
+  n.replaceChildren(); n.hidden = !text;
+  if (text) n.append(el("span", {}, text), ...buttons.map(([label, run]) => el("button", { onclick: () => { notice(""); run?.(); } }, label)));
+}
+function report(e, where = "") {
+  console.warn(where, e);
+  say(e.message.split("\n")[0], true);
+  return e;
+}
+async function errorDialog(e) {
+  report(e);
+  await ask({ title: "KuriTexWork", body: e.message, detail: e.detail, buttons: [["閉じる", null]] });
+}
+
+// ---------- 画面状態の記憶 ----------
+// 補助プログラム側のファイルに残すので、Chrome の強制終了や拡張機能の入れ直しでも失われない
+let memTimer = 0, memLast = "";
+function remember() { if (ready) { clearTimeout(memTimer); memTimer = setTimeout(rememberNow, 700); } }
+function rememberNow() {
+  if (!ready || !info) return;
+  if (!document.body.classList.contains("only-pdf")) { ui.cursor = [editor.state.selection.main.anchor, editor.cursor]; ui.scroll = editor.getScroll(); }
+  if (pdf.cur) ui.pdf = { ...pdf.view };
+  const s = JSON.stringify(ui);
+  if (s === memLast) return;
+  memLast = s;
+  host.call("state", { work: info.id, state: ui }).catch(e => console.warn("state", e));
+}
+const DEFAULTS = { cursor: [0, 0], scroll: { pos: 0, frac: 0 }, split: 50, fontSize: 15, numbers: false, wrap: true, layout: "both", engine: "", pdf: null };
+
+function applyLayout() {
+  document.body.classList.toggle("only-tex", ui.layout === "tex");
+  document.body.classList.toggle("only-pdf", ui.layout === "pdf");
+  $("left").style.flexBasis = ui.split + "%";
+}
+function setLayout(v) { const s = editor.getScroll(); ui.layout = v; applyLayout(); if (v !== "pdf") editor.setScroll(s); remember(); }
+function setFont(px) { ui.fontSize = Math.max(8, Math.min(40, px)); editor.setFont(ui.fontSize); remember(); say(`文字の大きさ: ${ui.fontSize}px`); }
+
+// ---------- 保存と下書き ----------
+let queue = Promise.resolve(); // 保存・更新・読み直しを順番に行う
+function serial(f) { const p = queue.then(f, f); queue = p.catch(() => {}); return p; }
+
+let draftTimer = 0, draftSince = 0;
+function changed() {
+  if (!ready) return;
+  const now = !editor.doc.eq(savedDoc);
+  if (now !== dirty) { dirty = now; say(dirty ? "未保存" : "", true); }
+  showGeneration();
+  draftOK = false;
+  draftSince ||= Date.now();
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(flushDraft, Math.max(0, Math.min(800, 4000 - (Date.now() - draftSince))));
+  remember();
+}
+async function flushDraft() {
+  clearTimeout(draftTimer); draftSince = 0;
+  if (!writable || draftOK) return;
+  const doc = editor.doc;
+  try {
+    if (dirty) await host.call("draft", { work: info.id, text: editor.text, base });
+    else await host.call("dropDraft", { work: info.id });
+    if (editor.doc === doc) draftOK = true;
+  } catch (e) { report(e, "draft"); }
+}
+
+/** ローカルへ保存する（GitHub には書かない） */
+function save(opt = {}) {
+  if (!writable) return Promise.resolve(true);
+  if (compiling?.running) { savePending = true; flushDraft(); say("組版が終わりしだい保存します", true); return Promise.resolve(false); }
+  if (updating) say("更新が終わりしだい保存します", true);
+  return serial(() => saveNow(opt));
+}
+async function saveNow({ force = false, silent = false } = {}) {
+  if (!dirty && !force) { if (!silent) say("保存しました"); return true; }
+  const doc = editor.doc;
+  try {
+    const r = await host.call("save", { work: info.id, text: editor.text, base, force });
+    base = r.hash; savedDoc = doc; dirty = !editor.doc.eq(doc);
+    if (dirty) { draftOK = false; flushDraft(); } else { clearTimeout(draftTimer); draftSince = 0; draftOK = true; }
+    say(dirty ? "未保存" : "保存しました", dirty);
+    channel?.postMessage({ type: "saved" });
+    return true;
+  } catch (e) {
+    if (e.code === "changed") { outsideChanged(); report(e); } else await errorDialog(e);
+    return false;
+  }
+}
+function outsideChanged() {
+  notice("原稿ファイルが、このタブの外で変更されています。どちらの内容も失われません（選ばなかった方はバックアップに残ります）。",
+    ["この画面の内容で保存", () => save({ force: true })],
+    ["ファイルの内容を読み込む", () => serial(async () => {
+      try {
+        const r = await host.call("read", { work: info.id }), mine = editor.text;
+        // 画面側の内容を世代バックアップへ残してから、ファイルの内容に戻す
+        if (dirty) { const s = await host.call("save", { work: info.id, text: mine, base: r.hash }); await host.call("save", { work: info.id, text: r.text, base: s.hash, force: true }); }
+        replaceWith(r.text, r.hash);
+      } catch (e) { await errorDialog(e); }
+    })]);
+}
+function replaceWith(text, hash) {
+  const t = editor.track();
+  editor.absorb(t, text); editor.untrack(t);
+  base = hash; savedDoc = editor.doc; dirty = false; draftOK = false; flushDraft();
+  say("ファイルの内容を読み込みました");
+}
+async function whenIdle() { while (editor.composing) await new Promise(r => setTimeout(r, 100)); } // 変換中の文字を壊さない
+
+async function checkOutside() {
+  if (!ready || !writable || compiling || updating) return;
+  await serial(async () => {
+    try {
+      const { hash } = await host.call("hash", { work: info.id });
+      if (hash === base) return;
+      if (dirty) return outsideChanged();
+      const r = await host.call("read", { work: info.id });
+      await whenIdle();
+      if (dirty) return outsideChanged();
+      replaceWith(r.text, r.hash);
+    } catch (e) { report(e, "check"); }
+  });
+}
+
+// ---------- 組版 ----------
+async function run() {
+  if (!ready) return;
+  if (compiling) { if (compiling.running) { say("組版を中止しています", true); host.call("stop").catch(report); } return; }
+  if (!writable) return say("閲覧専用のタブでは組版できません");
+  compiling = { running: false };
+  setRunIcon(true);
+  let ok = false;
+  try {
+    ok = await serial(() => saveNow({ silent: true }));
+    if (!ok) return;
+    const source = editor.track(savedDoc === editor.doc ? editor.doc : savedDoc);
+    if (savedDoc !== editor.doc) { source.changes = editorDiff(savedDoc); }
+    compiling.running = true;
+    const t0 = Date.now(), tick = setInterval(() => say(`${label}　${((Date.now() - t0) / 1000).toFixed(0)}秒`, true), 1000);
+    let label = "組版中", r;
+    try { r = await host.call("compile", { work: info.id, engine: ui.engine }, p => { label = p; say(p, true); }); }
+    finally { clearInterval(tick); }
+    if (r.stopped) { editor.untrack(source); say("組版を中止しました"); return; }
+    if (!r.ok) {
+      if (failedCompile) editor.untrack(failedCompile);
+      failedCompile = source;
+      say(`組版エラー: ${r.errors.length}件${pdf.gen ? "（直前の正常なPDFを表示しています）" : ""}`, true);
+      showErrors(r);
+      return;
+    }
+    hideOutput();
+    if (compiled) editor.untrack(compiled);
+    compiled = source;
+    await loadPdf();
+    channel?.postMessage({ type: "compiled" });
+    say(`組版が完了しました（${(r.ms / 1000).toFixed(1)}秒${r.passes > 1 ? `・${r.passes}回処理` : ""}）`);
+  } catch (e) { await errorDialog(e); } finally {
+    compiling = null;
+    setRunIcon(false); showGeneration();
+    if (savePending) { savePending = false; save(); }
+  }
+}
+import { ChangeSet } from "@codemirror/state";
+function editorDiff(from) { // 保存の応答を待つ間に入力があった場合の対応づけ
+  const a = from.toString(), b = editor.doc.toString();
+  let i = 0, j = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+  return ChangeSet.of({ from: i, to: a.length - j, insert: editor.doc.slice(i, b.length - j) }, a.length);
+}
+function setRunIcon(on) {
+  $("tb-run").innerHTML = on ? icons.stop : icons.run;
+  $("tb-run").title = on ? "タイプセットの中止 (Ctrl+Enter)" : "タイプセット (Ctrl+Enter)";
+  $("tb-run").classList.toggle("running", on);
+}
+async function loadPdf() {
+  const { result: m, bin } = await host.send("pdf", { work: info.id, have: pdf.gen });
+  if (!m.gen) { $("pdf-empty").textContent = "まだ組版していません。\n緑色のボタン（Ctrl+Enter）を押すと、ここに PDF が表示されます。"; return null; }
+  if (bin) await pdf.show(bin, m.gen);
+  $("pdf-empty").textContent = "";
+  showPdf(); showGeneration();
+  return m;
+}
+
+function hideOutput() { $("output").hidden = true; }
+function showErrors(r) {
+  const o = $("output"); o.hidden = false;
+  const list = el("ul", {}, ...r.errors.map(e => el("li", {}, el("button", { onclick: () => {
+    if (!e.main || !e.line) return say(e.file ? `${e.file} の ${e.line} 行目です` : "行番号のないエラーです。ログを確認してください");
+    const l = failedCompile.doc.line(Math.min(e.line, failedCompile.doc.lines));
+    editor.jump(failedCompile.toNow(l.from));
+  } }, el("span", { className: "no" }, e.line ? `${e.main ? "" : e.file + " "}${e.line}行目` : "－"), e.ja || e.msg, e.ja ? el("small", {}, e.msg) : ""))));
+  const pre = el("pre", { hidden: true });
+  o.replaceChildren(el("div", { className: "head" }, el("b", {}, `組版エラー ${r.errors.length}件`),
+    ...(r.hasPdf ? [el("button", { onclick: async () => {
+      try { await host.call("publishFailed", { work: info.id }); if (compiled) editor.untrack(compiled); compiled = failedCompile; failedCompile = null; await loadPdf(); say("エラーのある状態のPDFを表示しています"); }
+      catch (e) { errorDialog(e); }
+    } }, "このままPDFを表示")] : []),
+    el("button", { onclick: () => toggleLog(pre) }, "ログを表示"), el("button", { onclick: hideOutput, title: "閉じる" }, "×")), list, pre);
+}
+async function toggleLog(pre) {
+  if (!pre.hidden) return void (pre.hidden = true);
+  try { pre.textContent = (await host.call("log", { work: info.id })).log || "（ログはありません）"; } catch (e) { pre.textContent = e.message; }
+  pre.hidden = false; pre.scrollTop = pre.scrollHeight;
+}
+function showLog() {
+  const o = $("output"), pre = el("pre", { hidden: true });
+  o.replaceChildren(el("div", { className: "head" }, el("b", {}, "ログ"), el("button", { onclick: hideOutput, title: "閉じる" }, "×")), pre);
+  o.hidden = false; toggleLog(pre);
+}
+
+// ---------- SyncTeX ----------
+async function jumpToPdf(pos) {
+  if (!pdf.gen) return say("先に組版してください");
+  if (!compiled) return needCompile();
+  const then = compiled.toThen(pos), line = compiled.doc.lineAt(then);
+  try {
+    const r = await host.call("syncView", { work: info.id, gen: pdf.gen, line: line.number });
+    if (!r.boxes?.length) return say("この行に対応する場所は PDF にありません");
+    const strip = s => s.replace(/\s/g, ""), k = then - line.from;
+    const before = strip(line.text.slice(0, k)).slice(-24), text = before + strip(line.text.slice(k)).slice(0, 24);
+    await pdf.reveal(r.boxes, text ? { text, at: Math.min(before.length, text.length - 1) } : null);
+    say(compiled.changed ? "PDFの対応位置へ移動しました（原稿は組版後に変更されています）" : `PDF ${r.boxes[0].page}ページへ移動しました`);
+  } catch (e) { syncError(e); }
+}
+async function jumpToTex(hit) {
+  if (!compiled) return needCompile();
+  try {
+    const r = await host.call("syncEdit", { work: info.id, gen: pdf.gen, page: hit.page, x: hit.x, y: hit.y });
+    if (!r.found) return say("この場所に対応する原稿が見つかりません");
+    if (!r.main) return say(`対応箇所は別のファイル ${r.file} の ${r.line} 行目です（この版では主原稿だけを編集できます）`);
+    const doc = compiled.doc, n = Math.max(1, Math.min(r.line, doc.lines)), line = doc.line(n);
+    let pos = line.from;
+    if (hit.context) { // SyncTeX が示した行の中（隣接行まで）で、クリックした文字の位置を絞る
+      const from = doc.line(Math.max(1, n - 1)).from, to = doc.line(Math.min(doc.lines, n + 1)).to;
+      const src = doc.sliceString(from, to), map = [];
+      let packed = "";
+      for (let i = 0; i < src.length; i++) if (!/\s/.test(src[i])) { packed += src[i]; map.push(i); }
+      const at = locate(hit.context, packed);
+      if (at >= 0) pos = from + map[at];
+    }
+    if (ui.layout === "pdf") setLayout("both");
+    editor.jump(compiled.toNow(pos));
+    say(compiled.changed ? "原稿の対応位置へ移動しました（原稿は組版後に変更されています）" : `原稿 ${doc.lineAt(pos).number}行目へ移動しました`);
+  } catch (e) { syncError(e); }
+}
+function needCompile() { notice("PDF が現在の原稿より古いため、対応位置を正確に示せません。", ["組版する", run], ["閉じる"]); }
+async function syncError(e) {
+  if (e.code === "stale") { compiled = null; await loadPdf().catch(() => {}); return needCompile(); }
+  report(e);
+}
+
+// ---------- GitHub との同期（「更新」を押したときだけ） ----------
+async function update() {
+  if (!ready || updating) return;
+  if (!writable) return say("閲覧専用のタブでは更新できません");
+  if (compiling) return say("組版が終わってから「更新」を押してください");
+  updating = true; $("tb-update").disabled = true;
+  try {
+    const next = await serial(async () => {
+      if (!await saveNow({ silent: true })) return;
+      const at = editor.track(savedDoc); // 通信中の編集を保つため、保存時点からの変更を追跡
+      at.changes = editorDiff(savedDoc);
+      try {
+        const r = await host.call("update", { work: info.id }, p => say(p, true));
+        if (r.texChanged) await takeFile(at);
+        return r;
+      } finally { editor.untrack(at); }
+    });
+    if (!next) return;
+    if (next.status === "conflict") { say("競合があります。原稿も GitHub も変更していません", true); await conflict(next); return; }
+    say({
+      uptodate: "GitHub と同じ内容です（変更はありません）",
+      pushed: `GitHub に反映しました（${names(next.pushed)}）`,
+      pulled: `GitHub の変更を取り込みました（${names(next.pulled)}）`,
+      merged: `GitHub の変更を取り込み、こちらの変更も反映しました（${names([...new Set([...next.pushed, ...next.pulled])])}）`,
+    }[next.status], true);
+  } catch (e) { say(""); await errorDialog(e); } finally {
+    updating = false; $("tb-update").disabled = !writable;
+  }
+}
+const names = l => l.length > 3 ? `${l.slice(0, 2).join("、")} ほか${l.length - 2}件` : l.join("、");
+async function takeFile(at) {
+  const r = await host.call("read", { work: info.id });
+  await whenIdle();
+  editor.absorb(at, r.text);
+  base = r.hash; savedDoc = editor.state.toText(r.text); dirty = !editor.doc.eq(savedDoc); draftOK = false; flushDraft();
+}
+async function conflict(r) {
+  const canBoth = r.conflicts.some(c => c.text);
+  const choice = await ask({
+    title: "GitHub とこのPCで、同じ箇所が変更されています",
+    body: `対象: ${r.conflicts.map(c => c.path + (c.deleted ? "（GitHub では削除）" : "")).join("、")}\n\nまだ何も変更していません。両方の内容は「競合の控え」フォルダーに保存しました。\nどのように進めますか？`,
+    buttons: [["あとで決める", null], ["控えを開く", "folder"], ["GitHub の内容にする", "theirs"], ["このPCの内容にする", "mine"], ...(canBoth ? [["両方を原稿に入れて自分で直す", "both"]] : [])],
+  });
+  if (choice === "folder") { await host.call("openFolder", { work: info.id, kind: "conflict" }).catch(report); return conflict(r); }
+  if (!choice) return;
+  await serial(async () => {
+    if (!await saveNow({ silent: true })) return;
+    const at = editor.track(savedDoc);
+    at.changes = editorDiff(savedDoc);
+    try { await host.call("resolve", { work: info.id, choice }); await takeFile(at); } finally { editor.untrack(at); }
+  });
+  if (choice === "both") {
+    const i = editor.doc.toString().search(/^<<<<<<< /m);
+    if (i >= 0) editor.jump(i);
+    notice("両方の内容を原稿に入れました。「<<<<<<<」から「>>>>>>>」までを直し、目印の行を消してから、もう一度「更新」を押してください。", ["次の競合箇所へ", nextMarker], ["閉じる"]);
+    say("");
+  } else { updating = false; await update(); }
+}
+function nextMarker() {
+  const s = editor.doc.toString(), re = /^<<<<<<< /gm;
+  re.lastIndex = editor.cursor + 1;
+  const m = re.exec(s) || (re.lastIndex = 0, re.exec(s));
+  if (!m) return say("競合の目印はもうありません");
+  editor.jump(m.index);
+  notice("「<<<<<<<」から「>>>>>>>」までを直し、目印の行を消してください。", ["次の競合箇所へ", nextMarker], ["閉じる"]);
+}
+
+// ---------- 同じ作品を複数のタブで開いた場合 ----------
+let channel = null, release = null;
+function takeLock() {
+  channel = new BroadcastChannel("ktw:" + info.id);
+  channel.onmessage = async ({ data }) => {
+    if (data.type === "handover" && writable) { // 別のタブから編集を引き継ぐ依頼
+      if (compiling || updating || !await save()) return channel.postMessage({ type: "refuse" });
+      rememberNow(); setWritable(false); release?.(); lockQueue();
+    }
+    if (data.type === "refuse" && !writable) say("編集中のタブが処理中か、保存できない状態のため、切り替えられません", true);
+    if (data.type === "saved" && !writable) reloadReadOnly();
+    if (data.type === "compiled" && !writable) { compiled = null; await loadPdf().catch(report); await adoptPdf(); }
+  };
+  return new Promise(done => navigator.locks.request("ktw:" + info.id, { ifAvailable: true }, lock => {
+    if (!lock) { done(false); lockQueue(); return; }
+    done(true);
+    return new Promise(r => { release = r; });
+  }));
+}
+function lockQueue() { // 編集中のタブが閉じられるか譲ってくれたら、このタブで編集できるようにする
+  notice("この作品は別のタブで編集中のため、このタブは閲覧専用です。", ["編集中のタブへ移動", focusOther], ["このタブで編集する", () => { channel.postMessage({ type: "handover" }); setTimeout(() => { if (!writable) readOnlyNotice(); }, 1500); }]);
+  setTimeout(() => navigator.locks.request("ktw:" + info.id, async () => {
+    await openText(true); await loadPdf().catch(report); await adoptPdf();
+    notice(""); say("このタブで編集できます");
+    return new Promise(r => { release = r; });
+  }), 300);
+}
+function readOnlyNotice() {
+  notice("この作品は別のタブで編集中のため、このタブは閲覧専用です。", ["編集中のタブへ移動", focusOther], ["このタブで編集する", () => channel.postMessage({ type: "handover" })]);
+}
+async function focusOther() {
+  readOnlyNotice();
+  const me = await chrome.tabs.getCurrent();
+  const all = await chrome.runtime.getContexts({ contextTypes: ["TAB"] });
+  const t = all.find(c => c.tabId !== me.id && new URL(c.documentUrl).searchParams.get("id") === info.id);
+  if (t) { await chrome.tabs.update(t.tabId, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); }
+}
+async function reloadReadOnly() {
+  const r = await host.call("read", { work: info.id }).catch(report);
+  if (r?.text != null && !writable) { const t = editor.track(); editor.absorb(t, r.text); editor.untrack(t); savedDoc = editor.doc; base = r.hash; dirty = false; }
+}
+function setWritable(on) {
+  writable = on; editor.setReadOnly(!on);
+  for (const id of ["tb-save", "tb-run", "tb-update"]) $(id).disabled = !on;
+  showPos();
+}
+
+// ---------- 作品を開く ----------
+async function openText(canWrite) {
+  const r = await host.call("read", { work: info.id });
+  ready = false;
+  const s = ui.scroll, c = ui.cursor;
+  editor.load(r.text, { readOnly: !canWrite, numbers: ui.numbers, wrap: ui.wrap, fontSize: ui.fontSize });
+  compiled = failedCompile = null;
+  base = r.hash; savedDoc = editor.doc; dirty = false; draftOK = true;
+  $("st-eol").textContent = editor.eol;
+  ready = true;
+  const saved = editor.track(); // 組版済み PDF との対応づけの起点（保存済みの内容）
+  if (canWrite && r.draft && r.draft.text !== r.text) {
+    if (r.draft.base === r.hash) {
+      editor.absorb(saved, r.draft.text);
+      say(`${r.draft.time} の未保存の編集を復元しました（Ctrl+S で保存）`, true);
+    } else {
+      const text = r.draft.text, t = editor.track();
+      notice(`${r.draft.time} の未保存の編集がありますが、その後にファイルが変更されています。`,
+        ["未保存の編集を表示する", () => { editor.absorb(t, text); editor.untrack(t); }], ["破棄してファイルの内容で続ける", () => { draftOK = false; flushDraft(); }]);
+    }
+  }
+  pendingBaseline = saved;
+  const len = editor.doc.length;
+  editor.view.dispatch({ selection: { anchor: Math.min(c[0], len), head: Math.min(c[1], len) } });
+  if (s) editor.setScroll(s);
+  setWritable(canWrite);
+  document.fonts?.ready.then(() => s && editor.setScroll(s));
+}
+let pendingBaseline = null;
+async function adoptPdf() { // 表示する PDF が保存済み原稿から作られたものなら、SyncTeX をすぐ使える
+  const m = await host.call("pdf", { work: info.id, have: pdf.gen }).catch(() => null);
+  if (m?.gen && m.gen === pdf.gen && m.texHash === base && pendingBaseline && !compiled) {
+    compiled = writable ? pendingBaseline : editor.track();
+  }
+  showGeneration();
+}
+
+function placeholder(...kids) { const p = $("placeholder"); p.hidden = !kids.length; p.replaceChildren(...kids); }
+
+async function start() {
+  setRunIcon(false);
+  Object.entries({ "tb-save": "save", "tb-undo": "undo", "tb-redo": "redo", "tb-find": "find", "pdf-search": "find" }).forEach(([id, i]) => { $(id).innerHTML = icons[i]; });
+  for (const id of ["tb-save", "tb-run", "tb-update", "tb-undo", "tb-redo"]) $(id).disabled = true;
+  ui = { ...DEFAULTS };
+  try {
+    const hello = await host.call("hello");
+    if (hello.version !== VERSION) notice(`拡張機能（${VERSION}）と補助プログラム（${hello.version}）の版が異なります。install.bat を実行し、chrome://extensions で KuriTexWork を再読み込みしてください。`, ["閉じる"]);
+    await loadContents();
+    if (!work) {
+      work = lastWork;
+      if (!contents.some(c => c.id === work)) work = contents[0]?.id || "";
+      if (!work) return placeholder("登録された作品がありません。設定ファイル config\\contents.json を確認してください。");
+      history.replaceState(null, "", "editor.html?id=" + encodeURIComponent(work));
+    }
+    info = await host.call("open", { work });
+  } catch (e) {
+    return placeholder(e.message, el("div", { className: "detail" }, e.detail || ""), el("button", { onclick: () => location.reload() }, "再試行"));
+  }
+  document.title = info.title;
+  ui = { ...DEFAULTS, engine: info.engine, ...info.state };
+  if (!$("tb-engine").querySelector(`[value="${ui.engine}"]`)) ui.engine = info.engine;
+  $("tb-engine").value = ui.engine;
+  if (ui.pdf) Object.assign(pdf.view, ui.pdf);
+  applyLayout();
+  await openWork();
+}
+async function openWork() {
+  try {
+    if (!info.ready) {
+      const p = el("div", {}, "準備しています");
+      placeholder(`「${info.title}」を GitHub から取得します（初回のみ）。\nこの作品のフォルダーだけを取得し、ほかの資料は取得しません。`, p);
+      await host.call("fetchInitial", { work: info.id }, t => { p.textContent = t; });
+      info.ready = true;
+    }
+    const mine = await takeLock();
+    await openText(mine);
+    placeholder();
+    await loadPdf();
+    await adoptPdf();
+    editor.focus();
+  } catch (e) {
+    placeholder(e.message, el("div", { className: "detail" }, e.detail || ""), el("button", { onclick: () => { placeholder(); openWork(); } }, "再試行"));
+  }
+}
+async function loadContents() {
+  const r = await host.call("contents");
+  contents = r.contents; lastWork = r.last?.id || "";
+  if (r.problems?.length) notice("作品設定に誤りがあります: " + r.problems.join(" ／ "), ["閉じる"]);
+}
+
+/** 作品の切り替え。未保存の内容は先にローカルへ保存する */
+async function openContent(id) {
+  if (id === info?.id) return;
+  if (compiling?.running || updating) return say("組版または更新が終わってから切り替えてください");
+  if (ready && writable && dirty && !await save()) return;
+  rememberNow();
+  location.href = "editor.html?id=" + encodeURIComponent(id);
+}
+
+// ---------- メニュー ----------
+const folder = kind => () => host.call("openFolder", { work: info.id, kind }).catch(errorDialog);
+const W = () => ready && writable;
+new Menubar($("menubar"), [
+  ["ファイル", () => [
+    ["保存", "Ctrl+S", () => save(), W()],
+    ["保存した内容に戻す", "", revert, W() && dirty],
+    ["PDFを別名で保存", "", exportPdf, !!pdf.gen], null,
+    ["GitHub と更新", "", update, W()], null,
+    ["作品のフォルダーを開く", "", folder("work"), ready],
+    ["自動バックアップを開く", "", folder("backup"), !!info],
+    ["競合の控えを開く", "", folder("conflict"), !!info],
+  ]],
+  ["編集", () => [
+    ["元に戻す", "Ctrl+Z", () => editor.undo(), W() && editor.canUndo],
+    ["やり直し", "Ctrl+Y", () => editor.redo(), W() && editor.canRedo], null,
+    ["切り取り", "Ctrl+X", () => { editor.focus(); document.execCommand("cut"); }, W()],
+    ["コピー", "Ctrl+C", () => { editor.focus(); document.execCommand("copy"); }, ready],
+    ["貼り付け", "Ctrl+V", paste, W()], null,
+    ["すべて選択", "Ctrl+A", () => { editor.view.dispatch({ selection: { anchor: 0, head: editor.doc.length } }); editor.focus(); }, ready],
+  ]],
+  ["検索", () => [
+    ["検索", "Ctrl+F", () => editor.find(), ready],
+    ["次を検索", "Ctrl+G", () => editor.findNext(), ready],
+    ["前を検索", "Ctrl+Shift+G", () => editor.findPrevious(), ready],
+    ["置換", "Ctrl+H", () => editor.replacePanel(), W()],
+    ["行を指定して移動", "Alt+G", () => editor.gotoLinePanel(), ready], null,
+    ["PDF内を検索", "", openFind, !!pdf.gen],
+    ["PDFの対応位置を表示", "Ctrl+'", () => jumpToPdf(editor.cursor), !!pdf.gen],
+  ]],
+  ["フォーマット", () => [
+    ["行番号表示", "", () => { ui.numbers = !ui.numbers; editor.setNumbers(ui.numbers); remember(); }, ready, ui.numbers],
+    ["行の折り返し", "", () => { ui.wrap = !ui.wrap; editor.setWrap(ui.wrap); remember(); }, ready, ui.wrap], null,
+    ["文字を大きく", "Ctrl+ホイール", () => setFont(ui.fontSize + 1), ready],
+    ["文字を小さく", "Ctrl+ホイール", () => setFont(ui.fontSize - 1), ready],
+    ["標準の大きさ", "", () => setFont(DEFAULTS.fontSize), ready], null,
+    ["コメントアウト", "", () => editor.command("comment"), W()],
+    ["コメントアウトの解除", "", () => editor.command("uncomment"), W()],
+  ]],
+  ["タイプセット", () => [
+    [compiling ? "タイプセットの中止" : "タイプセット", "Ctrl+Enter", run, W()], null,
+    ...[...$("tb-engine").options].map(o => [o.textContent, "", () => setEngine(o.value), ready, ui.engine === o.value]), null,
+    ["ログの表示", "", showLog, ready],
+    ["補助ファイルを削除する", "", async () => { try { await host.call("clean", { work: info.id }); say("補助ファイルを削除しました"); } catch (e) { errorDialog(e); } }, W() && !compiling],
+  ]],
+  ["コンテンツ", async () => {
+    try { await loadContents(); } catch (e) { return [["設定ファイルを読めません", "", () => errorDialog(e), true]]; }
+    return contents.map(c => ({ label: c.title, href: "editor.html?id=" + encodeURIComponent(c.id), run: () => openContent(c.id), checked: c.id === info?.id }));
+  }],
+  ["ウィンドウ", () => [
+    ["原稿とPDF", "", () => setLayout("both"), !!info, ui.layout === "both"],
+    ["原稿のみ", "", () => setLayout("tex"), !!info, ui.layout === "tex"],
+    ["PDFのみ", "", () => setLayout("pdf"), !!info, ui.layout === "pdf"],
+    ["左右を同じ幅にする", "", () => { ui.split = 50; setLayout("both"); }, !!info], null,
+    ["PDFを幅に合わせる", "", () => pdf.setScale("page-width"), !!pdf.gen, isNaN(pdf.view.scale)],
+    ["PDFを100%で表示", "", () => pdf.setScale("1"), !!pdf.gen, pdf.view.scale === "1"],
+    ["PDFを右に回転", "", () => pdf.rotate(90), !!pdf.gen],
+    ["PDFを左に回転", "", () => pdf.rotate(-90), !!pdf.gen],
+  ]],
+  ["ヘルプ", () => [
+    ["操作の一覧", "", help, true],
+    ["動作環境の確認", "", async () => { try { say("確認しています", true); const { text } = await host.call("environment"); say(""); await ask({ title: "動作環境", body: text, buttons: [["閉じる", null]] }); } catch (e) { errorDialog(e); } }, true], null,
+    ["KuriTexWorkについて", "", () => ask({ title: "KuriTexWork " + VERSION, body: "Chrome のタブで使う、TeXworks 風の LaTeX 執筆環境です。\nTeXworks 本体は含まず、画面と操作を独自に再実装しています。\n\n使用部品: CodeMirror 6（MIT）、PDF.js（Apache License 2.0）\nTeXworks は TeXworks 開発チームの著作物です。", buttons: [["閉じる", null]] }), true],
+  ]],
+], () => ready && editor.focus());
+
+function help() {
+  return ask({ title: "操作の一覧", buttons: [["閉じる", null]], body: [
+    "Ctrl+Enter　　タイプセット／中止（Ctrl+T は Chrome の新規タブのため）",
+    "Ctrl+S　　　　ローカルに保存（GitHub には書き込みません）",
+    "Ctrl+クリック　原稿 ⇔ PDF の対応位置へ移動（SyncTeX）",
+    "Ctrl+'　　　　カーソル位置を PDF で表示",
+    "Ctrl+F　　　　検索（PDF側をクリックした後なら PDF 内を検索）",
+    "Ctrl+H　　　　置換　　Ctrl+G / F3　次を検索",
+    "Alt+G　　　　 行を指定して移動",
+    "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
+    "「更新」ボタン　GitHub と同期（押したときだけ通信）",
+  ].join("\n") });
+}
+async function revert() {
+  if (!await ask({ title: "保存した内容に戻す", body: "最後に保存した後の編集を取り消します。（取り消した後も Ctrl+Z で戻せます）", buttons: [["やめる", null], ["戻す", true]] })) return;
+  const t = editor.track(); editor.absorb(t, savedDoc.sliceString(0, savedDoc.length, editor.state.lineBreak)); editor.untrack(t);
+}
+async function paste() {
+  editor.focus();
+  try { const t = (await navigator.clipboard.readText()).replace(/\r\n?/g, "\n"); if (t) editor.view.dispatch(editor.state.replaceSelection(t.replace(/\n/g, editor.state.lineBreak)), { userEvent: "input.paste", scrollIntoView: true }); }
+  catch { say("貼り付けは Ctrl+V をお使いください"); }
+}
+async function exportPdf() {
+  try {
+    const { bin } = await host.send("pdf", { work: info.id, have: "" });
+    const a = el("a", { href: URL.createObjectURL(new Blob([bin], { type: "application/pdf" })), download: info.title.replace(/[\\/:*?"<>|]/g, "_") + ".pdf" });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch (e) { errorDialog(e); }
+}
+function setEngine(v) { ui.engine = v; $("tb-engine").value = v; remember(); }
+
+// ---------- 操作の割り当て ----------
+$("tb-run").onclick = run;
+$("tb-engine").onchange = e => { setEngine(e.target.value); editor.focus(); };
+$("tb-save").onclick = () => { save(); editor.focus(); };
+$("tb-undo").onclick = () => editor.undo();
+$("tb-redo").onclick = () => editor.redo();
+$("tb-find").onclick = () => ready && editor.find();
+$("tb-update").onclick = update;
+$("pdf-in").onclick = () => pdf.zoom(1.1);
+$("pdf-out").onclick = () => pdf.zoom(1 / 1.1);
+$("pdf-fit").onclick = () => pdf.setScale("page-width");
+$("pdf-search").onclick = openFind;
+$("pdf-page").onfocus = e => e.target.select();
+$("pdf-page").onkeydown = e => {
+  if (e.key !== "Enter") return;
+  const n = parseInt(e.target.value.normalize("NFKC"), 10);
+  e.target.blur();
+  if (n >= 1 && n <= pdf.pages) pdf.goto(n); else showPdf();
+};
+$("pdf-page").onblur = showPdf;
+
+function openFind() { if (!pdf.gen) return; $("pdf-findbar").hidden = false; $("pf-text").select(); $("pf-text").focus(); if ($("pf-text").value) doFind(); }
+function closeFind() { $("pdf-findbar").hidden = true; pdf.find(""); $("pf-count").textContent = ""; }
+let findTimer = 0;
+function doFind(o = {}) { pdf.find($("pf-text").value, { caseSensitive: $("pf-case").checked, ...o }); if (!$("pf-text").value) $("pf-count").textContent = ""; }
+$("pf-text").oninput = e => { if (e.isComposing) return; clearTimeout(findTimer); findTimer = setTimeout(doFind, 200); };
+$("pf-text").addEventListener("compositionend", () => { clearTimeout(findTimer); findTimer = setTimeout(doFind, 50); });
+$("pf-text").onkeydown = e => {
+  if (e.isComposing) return;
+  if (e.key === "Enter") { e.preventDefault(); doFind({ again: true, prev: e.shiftKey }); }
+  if (e.key === "Escape") closeFind();
+};
+$("pf-next").onclick = () => doFind({ again: true });
+$("pf-prev").onclick = () => doFind({ again: true, prev: true });
+$("pf-case").onchange = () => doFind();
+$("pf-close").onclick = closeFind;
+function showFind(state, count) {
+  if (!$("pf-text").value) return;
+  $("pf-count").textContent = state === FindState.NOT_FOUND ? "見つかりません" : count?.total ? `${count.current} / ${count.total}件` : "";
+}
+
+let inPdf = false;
+document.addEventListener("pointerdown", e => { inPdf = !!e.target.closest?.("#right"); }, true);
+document.addEventListener("focusin", e => { if (e.target.closest?.("#editor")) inPdf = false; });
+window.addEventListener("keydown", e => {
+  if (e.isComposing || e.keyCode === 229 || $("dialog").open) return; // 変換中は何もしない
+  if (!e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(), go = f => { e.preventDefault(); e.stopPropagation(); f(); };
+  if (k === "enter" && !e.shiftKey) go(run);
+  else if (k === "s" && !e.shiftKey) go(() => save());
+  else if (k === "'" || (e.shiftKey && e.code === "Digit7")) go(() => ready && jumpToPdf(editor.cursor));
+  else if (k === "f" && !e.shiftKey) go(() => inPdf && pdf.gen ? openFind() : ready && editor.find());
+}, true);
+$("editor").addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); if (ready && e.deltaY) setFont(ui.fontSize + (e.deltaY < 0 ? 1 : -1)); } }, { passive: false });
+
+$("divider").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  const d = $("divider"), box = $("panes").getBoundingClientRect(), s = editor.getScroll();
+  d.setPointerCapture(e.pointerId); document.body.classList.add("dragging");
+  const move = m => { ui.split = Math.max(10, Math.min(90, 100 * (m.clientX - box.left) / box.width)); $("left").style.flexBasis = ui.split + "%"; };
+  const up = () => { d.removeEventListener("pointermove", move); document.body.classList.remove("dragging"); editor.setScroll(s); remember(); };
+  d.addEventListener("pointermove", move);
+  d.addEventListener("lostpointercapture", up, { once: true });
+});
+
+window.addEventListener("focus", () => { memLast = ""; remember(); checkOutside(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { rememberNow(); flushDraft(); } });
+window.addEventListener("pagehide", () => { rememberNow(); flushDraft(); });
+window.addEventListener("beforeunload", e => { if (writable && dirty && !draftOK) { flushDraft(); e.preventDefault(); } });
+
+start();
