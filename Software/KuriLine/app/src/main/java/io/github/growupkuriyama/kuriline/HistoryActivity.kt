@@ -6,6 +6,8 @@ import android.app.DatePickerDialog
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +35,13 @@ class HistoryActivity : Activity() {
         talkButton = b(::pickTalk); whoButton = b(::pickWho); whenButton = b(::pickWhen); orderButton = b { f = f.copy(newest = !f.newest); load() }
         held = b { f = f.copy(held = !f.held); load() }
         val word = EditText(this).apply { hint = "言葉で探す"; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_SEARCH
-            setOnEditorActionListener { v, _, _ -> f = f.copy(word = v.text.toString()); getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(v.windowToken, 0); load(); true } }
+            setOnEditorActionListener { v, _, _ -> getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(v.windowToken, 0); true }
+            addTextChangedListener(object : TextWatcher { // 打つたびに絞り込む。続けて打っている間は待つ
+                private val go = Runnable { if (f.word != text.toString()) { f = f.copy(word = text.toString()); load() } }
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun afterTextChanged(s: Editable?) { removeCallbacks(go); postDelayed(go, 300) }
+            }) }
         count = label("", 13f)
         list = ListView(this).apply { divider = null; adapter = Rows() }
         fun row(vararg v: View) = LinearLayout(this).apply { v.forEach { addView(it, LinearLayout.LayoutParams(0, dp(46), 1f)) } }
