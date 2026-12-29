@@ -65349,12 +65349,15 @@ var PdfPane = class {
     const r = div.getBoundingClientRect(), w = r.width - 2 * div.clientLeft, h = r.height - 2 * div.clientTop;
     const [px, py] = vp.convertToPdfPoint((e.clientX - r.left - div.clientLeft) * vp.width / w, (e.clientY - r.top - div.clientTop) * vp.height / h);
     const [x0, , , y1] = vp.viewBox;
-    return { page: n, x: px - x0, y: y1 - py, context: textAround(div, e) };
+    return { page: n, x: px - x0, y: y1 - py, context: syncGlyph(div,e) || textAround(div, e) };
   }
   /** SyncTeX の範囲へ移動して強調する。near: 原稿側の前後の文字 */
   async reveal(boxes, near2) {
     const me = this.cur;
     if (!me || !boxes.length) return false;
+    const glyph=near2 && await this.#glyphBox(me,boxes,near2).catch(()=>null);
+    if(me!==this.cur) return false;
+    if(glyph) boxes=[glyph];
     let main = -1;
     if (near2 && boxes.length > 1) main = await this.#refine(me, boxes, near2);
     const target = boxes[Math.max(0, main)];
@@ -65382,6 +65385,34 @@ var PdfPane = class {
     return true;
   }
   // 1つの長い段落は複数行に対応するため、SyncTeX の範囲内に限って、前後の文字から行を絞る
+  async #glyphBox(me,boxes,near) {
+    const hits=[];
+    for(const p of [...new Set(boxes.map(b=>b.page))].slice(0,4)){
+      const page=await me.doc.getPage(p), tc=await page.getTextContent();
+      const chars=[];
+      let text="";
+      for(const it of tc.items){
+        if(!it.str?.trim()) continue;
+        const [a,b,,,tx,ty]=it.transform, size=Math.hypot(a,b);
+        if(!size) continue;
+        const vertical=tc.styles[it.fontName]?.vertical;
+        const dx=(vertical?b:a)/size, dy=(vertical?a:-b)/size;
+        const letters=Array.from(it.str), step=(vertical?it.height:it.width)/letters.length;
+        if(!Number.isFinite(step)||step<=0) continue;
+        letters.forEach((ch,i)=>{
+          if(/\s/.test(ch)) return;
+          const x=tx-page.view[0]+dx*step*(i+.5)+(vertical?0:dy*size*.35);
+          const y=page.view[3]-ty+dy*step*(i+.5)-(vertical?0:dx*size*.35);
+          const w=Math.abs(dx)*step+Math.abs(dy)*size,h=Math.abs(dy)*step+Math.abs(dx)*size;
+          for(let j=0;j<ch.length;j++) chars.push({page:p,x:x-w/2,y:y-h/2,w,h});
+          text+=ch;
+        });
+      }
+      const at=uniqueSyncOffset(near,text);
+      if(at>=0) hits.push(chars[at]);
+    }
+    return hits.length===1?hits[0]:null;
+  }
   async #refine(me, boxes, near2) {
     const chars = [];
     for (const p of [...new Set(boxes.map((b) => b.page))].slice(0, 4)) {
@@ -65413,6 +65444,49 @@ function locate({ text, at }, hay) {
       const i2 = hay.indexOf(text.slice(s, s + len));
       if (i2 >= 0 && hay.indexOf(text.slice(s, s + len), i2 + 1) < 0) return i2 + at - s;
     }
+  return -1;
+}
+function uniqueSyncOffset({text,at},hay) {
+  // Require unambiguous context including the clicked character.
+  for(let len=Math.min(24,text.length); len>=8; --len) {
+    const offsets=new Set();
+    for(let i=Math.max(0,at-len+1);i<=Math.min(at,text.length-len);i++){
+      const key=text.slice(i,i+len), j=hay.indexOf(key);
+      if(j>=0 && hay.indexOf(key,j+1)<0) offsets.add(j+at-i);
+    }
+    if(offsets.size) return offsets.size===1 ? [...offsets][0] : -1;
+  }
+  return -1;
+}
+function syncGlyph(pageDiv,e) {
+  const layer=pageDiv.querySelector(".textLayer");
+  if(!layer) return null;
+  const walker=document.createTreeWalker(layer,NodeFilter.SHOW_TEXT), range=document.createRange();
+  let text="", at=-1, best=Infinity;
+  const distance=r=>Math.hypot(Math.max(0,r.left-e.clientX,e.clientX-r.right),Math.max(0,r.top-e.clientY,e.clientY-r.bottom));
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(distance(node.parentElement.getBoundingClientRect())>4){
+      text+=node.data.replace(/\s/g,""); continue;
+    }
+    let i=0;
+    for(const ch of node.data){
+      const start=i; i+=ch.length;
+      if(/\s/.test(ch)) continue;
+      range.setStart(node,start); range.setEnd(node,i);
+      const r=range.getBoundingClientRect(), d=distance(r);
+      const score=d*100+Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+      if(r.width && r.height && d<=4 && score<best){best=score;at=text.length;}
+      text+=ch;
+    }
+  }
+  const start=Math.max(0,at-24);
+  return at<0?null:{text:text.slice(start,at+25),at:at-start};
+}
+function syncSource(doc,context){
+  const raw=doc.toString(), packed=raw.replace(/\s/g,"");
+  let at=uniqueSyncOffset(context,packed);
+  if(at>=0) for(let i=0;i<raw.length;i++) if(!/\s/.test(raw[i]) && at--===0) return i;
   return -1;
 }
 function textAround(pageDiv, e) {
@@ -66814,8 +66888,9 @@ async function jumpToTex(hit) {
     if (!r.found) return say("この場所に対応する原稿が見つかりません");
     if (!r.main) return say(`対応箇所は別のファイル ${r.file} の ${r.line} 行目です（この版では主原稿だけを編集できます）`);
     const doc2 = compiled.doc, n = Math.max(1, Math.min(r.line, doc2.lines)), line = doc2.line(n);
-    let pos = line.from;
-    if (hit.context) {
+    const matched=hit.context ? syncSource(doc2,hit.context) : -1;
+    let pos = matched>=0 ? matched : line.from;
+    if (hit.context && matched<0) {
       const from = doc2.line(Math.max(1, n - 1)).from, to = doc2.line(Math.min(doc2.lines, n + 1)).to;
       const src = doc2.sliceString(from, to), map = [];
       let packed = "";
