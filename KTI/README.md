@@ -55,8 +55,8 @@ The private totals above are historical reported totals, not independently
 reconciled by the later bounded connector checks in PROGRESS.md. Those
 checks report per-batch observations rather than a cumulative ledger.
 
-As of 2026-12-28, committed public artifacts contain 632 locators across
-16 pinned source tracks, with 442 explicit TeX edges and 107 records with
+As of 2026-12-29, committed public artifacts contain 713 locators across
+18 pinned source tracks, with 510 explicit TeX edges and 139 records with
 Lean mappings (edition-specific records, not distinct audited theorems).
 
 Candidate locators are automatic extraction results (numbered definitions,
@@ -354,3 +354,15 @@ and the [CP325 checkpoint](https://github.com/growupkuriyama-hub/Papers/blob/ea2
 for the distinction between existing Lean verification and source matching.
 The general semantic locking existence theorem is documented there as a
 prose passage, not a numbered locator. Newer editorial tracks are separate.
+
+### CP328 and CP331-era source lookup
+
+Use `paper-13-cp328` for the 41-entry audited source `6478503d`,
+and `paper-13-dec29` for the separate 40-entry source `0c49f5b7`
+whose TeX matched main on 29 December. Regenerate using
+`python3 KTI/paper13_cp328.py .` and
+`python3 KTI/paper13_dec29.py .`, respectively. The latter's KTI
+locators are not yet individually linked to the compound CP331 crosswalk,
+even though its proof commit passed CI; consult
+[CP331](https://github.com/growupkuriyama-hub/Papers/blob/812e5469772b378ad6bcfeabdb029c3ef0720317/13_arity-and-positive-evidence/formalization/checkpoints/331-mix.md).
+Do not transfer CP328 mappings to the revised numbering or scope.
