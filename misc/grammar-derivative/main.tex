@@ -1,0 +1,1520 @@
+% !TeX program = xelatex
+% Papers 特別編「文法微分」 — XeLaTeX (UTF-8)
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFontExistsTF{Noto Serif CJK JP}
+  {\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=0.15}]}
+  {\IfFontExistsTF{HaranoAjiMincho-Regular.otf}
+    {\setmainfont{HaranoAjiMincho-Regular.otf}[BoldFont=HaranoAjiMincho-Bold.otf]}
+    {\setmainfont{Yu Mincho}}}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{242mm}
+\setlength{\oddsidemargin}{-0.4mm}
+\setlength{\topmargin}{-10mm}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{概要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{証明}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{question}[theorem]{問}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\newtheorem{observation}[theorem]{観察}
+\newtheorem{assumption}[theorem]{仮定}
+
+\newcommand{\keywords}[1]{\smallskip\noindent{\bfseries キーワード:} #1}
+
+% 論文固有のマクロ（jalcクラスから移植）
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prof}{\mathrm{Prof}}
+\newcommand{\Der}{\mathrm{D}}
+\newcommand{\Occ}{\mathrm{Occ}}
+\newcommand{\Bas}{\mathrm{bas}}
+\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\OpSig}{\mathrm{OpSig}}
+\newcommand{\OccSig}{\mathrm{OccSig}}
+\newcommand{\MOccSig}{\mathrm{MOccSig}}
+\newcommand{\RHS}{\mathrm{RHS}}
+\newcommand{\newagg}{\mathrm{new,agg}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\YY}{\mathbb Y}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\OSig}{\mathsf{OSig}}
+\newcommand{\one}{1_M}
+\newcommand{\lhs}{\mathrm{lhs}}
+\newcommand{\rhs}{\mathrm{rhs}}
+\newcommand{\Eval}[2]{[\![#1]\!]_{#2}}
+
+\title{\vspace{-1.5cm}%
+文法微分\\[.45em]
+\large 有限モノイド文脈自由文法編集プロファイルの正規逆ファイバー}
+\author{栗山 貴之}
+\date{\vspace{-5ex}}
+
+\begin{document}
+
+
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{0pt}
+
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+文脈自由文法に単一の生成規則を追加すると、言語レベルでの効果は無限になりうる。
+本稿では、この編集を固定された有限モノイド射 \(h:\Sigma^*\to M\) を通して観測したときの逆問題を研究する。
+固定された文法提示 \(G\) と左辺 \(A\) に対して、各候補右辺 \(\alpha\in(N\cup\Sigma)^*\) は、生成型と両側文脈型の有限な正の導関数 \(\Delta_A(\alpha)\) を誘導する。
+主定理は、すべての逆ファイバー \(\Delta_A^{-1}(D)\) が正規言語である、というものである。
+
+非自明な点は、有限モノイド射の逆像が正規であるという標準事実を最後に用いること自体ではない。
+核心は、導関数の色分け \(\Delta_A\) を認識する有限モノイド射を明示的に構成することである。
+古い右辺評価データだけでは不十分である。
+最小不動点飽和の過程では、生成型割り当てが拡大され、その拡大された割り当てのもとで新しい右辺が再評価されるからである。
+そこで本稿では、有限空間 \((\mathcal P(M))^N\) 上の各割り当てにおける右辺の値と出現作用を記録する演算子シグネチャを導入する。
+このシグネチャは明示的な有限モノイド射によって認識され、編集後の飽和作用素を決定する。
+さらに、導関数の色分けから誘導される標準的な編集構文合同を取り出し、有界出現右辺に対する直接 DFA 境界を与える。
+輸送プロファイルについては、同じ方法で扱える有限値拡張として付録で述べる。
+
+\keywords{文脈自由文法、文法編集、有限モノイド、正規言語、逆ファイバー、演算子シグネチャ、構文モノイド、記述的複雑性}
+\end{abstract}
+
+\section{序論}
+\label{sec:introduction}
+
+文脈自由文法提示への正の局所編集は、言語レベルでは無限の効果を持ちうる。
+本稿は、固定された有限モノイド観測を通すと、その逆問題が有限状態的になることを示す。
+文法提示 \(G=(N,\Sigma,P,S)\)、有限モノイドへの射 \(h:\Sigma^*\to M\)、および左辺 \(A\in N\) を固定する。
+各候補右辺 \(\alpha\in(N\cup\Sigma)^*\) は、規則追加 \(+(A\to\alpha)\) によって、基本生成・両側文脈プロファイルの正の有限導関数
+\[
+  \Delta_A(\alpha)=\Der^h_{+(A\to\alpha),\Bas}(G)
+\]
+を定める。
+主定理は、各導関数値 \(D\) に対するファイバー \(\Delta_A^{-1}(D)\) が \(N\cup\Sigma\) 上の正規言語である、というものである。
+
+したがって本稿の対象は、完全な言語差分 \(L(G+(A\to\alpha))\setminus L(G)\) ではない。
+対象は、固定された有限モノイド観測のもとで得られる有限な影である。
+特殊な場合 \(D=\varnothing\) は、選ばれた有限プロファイルに対して見えない編集を問う。
+非空の \(D\) は、具体的な有限プロファイル変化を指定する。
+どちらの場合も、その変化を実現する右辺全体が正規言語として有限状態探索可能であることを示す。
+
+本稿の中心は、正規性そのものではなく、導関数の色分け \(\Delta_A\) が明示的に構成された有限モノイド射を通じて分解することである。
+新しい右辺は、古いプロファイルで一度だけ評価される値ではない。
+最小不動点飽和の全過程を通じて作用する有限作用素として扱う必要がある。
+規則 \(A\to\alpha\) を追加した後、生成型割り当ては飽和の途中で拡大されうる。
+すると同じ右辺 \(\alpha\) が、古い割り当てではなく、これら拡大された割り当てのもとで再評価される。
+以下で導入する演算子シグネチャは、この作用をすべての生成型割り当て \(Y\in(\Pow(M))^N\) 上で記録する。
+
+この視点により、有限状態的候補規則探索定理が得られる。
+すなわち、所望の有限プロファイル変化を指定すると、それを実現する候補右辺の探索空間は正規言語になる。
+本稿は学習アルゴリズムそのものを与えるものではない。
+むしろ、固定された文法提示と有限観測のもとで、候補右辺集合が有限状態的に制御できることを示す逆有限プロファイル定理である。
+
+演算子モノイドは普遍的な認識被覆として構成される。
+これは正規性を一様に証明するための十分な有限モノイドであり、最小化された実装を意図したものではない。
+主定理の後では、導関数の色分けから誘導される標準的な編集構文合同を取り出し、普遍的被覆と比較する。
+さらに、追加右辺に現れる非終端記号の数が有界な場合には、終端ブロックの \(h\)-値と非終端記号列だけを記録する、より小さい直接 DFA 認識器を与える。
+
+\medskip
+\noindent\textbf{主な貢献。}
+第一に、正の単一規則追加に対する有限プロファイル逆問題を定式化し、基本生成・両側文脈プロファイルを計算する有限束飽和定理を与える。
+第二に、古い評価済み右辺シグネチャが飽和のもとで安定でないことを示し、導関数の色分けが分解する明示的な有限モノイド射として、割り当てごとの演算子シグネチャを構成する。
+第三に、有限状態逆定理を証明し、導関数の色分けから誘導される標準的な編集構文合同を取り出し、有界出現右辺に対するより小さい直接 DFA 境界を与える。
+第四に、古い出現を出現添字付きのまま保ち、新しい輸送データを目標非終端記号ごとに集約する有限値の約束のもとで、同じ有限状態的方法が輸送プロファイルにも適用できることを付録で記録する。
+\section{関連研究}
+\label{sec:related}
+
+Brzozowski 導関数は、正規表現の語商を記述し、正規言語に対する有限商オートマトンへ導く古典的な構成である~\cite{Brzozowski1964}。
+本稿で扱う導関数はこれとは異なる。
+これは語による言語の商ではなく、文法編集によって生じる有限プロファイルの正の変化である。
+類比は、どちらの場合も有限代数的制御によって無限的な振る舞いを有限状態的対象へ落とす点にある。
+しかし本稿の導関数は、言語の商ではなく、文法提示に付随する有限観測プロファイルの変化である。
+
+有限モノイドは正規言語の認識器として標準的であり、代数的オートマトン理論の古典的文献に体系化されている~\cite{Eilenberg1974,Pin1986,Straubing1994,Almeida1994}。
+Eilenberg、Pin、Straubing、Almeida は、モノイド射による認識、構文商、有限指数合同、有限半群的背景に関する標準的な枠組みを与える。
+本稿でのこの背景の使用は意図的に控えめである。
+標準的な逆像議論を適用する前に、まず編集プロファイルの色分け自体が有限な演算子シグネチャモノイドを通じて分解することを構成する。
+ここで固定された射 \(h:\Sigma^*\to M\) は、対象となる文脈自由言語を認識するために使われるのではない。
+これは文法提示を有限に観測する装置であり、生成語と両側文脈をその \(h\)-型を通して記録するために使われる。
+
+文法変換やグラフ変換の理論は、より広い規則ベースの書換えシステムを扱う~\cite{Engelfriet1997ContextFreeGraphGrammars,Rozenberg1997GraphGrammars}。
+これに対して本稿の対象は意図的に狭く、通常の文脈自由文法提示への正の単一規則追加を、固定有限モノイドを通して観測する場合に限られる。
+したがって本稿は一般的な変換計算法ではなく、有限プロファイル導関数の逆ファイバーが正規であることを示すものである。
+
+文法推論との関係もある。
+Gold の極限同定~\cite{Gold1967}、特徴的サンプルと文法推論の標準的枠組み~\cite{delaHiguera2010}、文脈自由言語の代入可能性に基づく学習~\cite{ClarkEyraud2007,Yoshinaka2008} は、有限の局所情報が適切な仮定のもとで無限言語を制御できることを示している。
+著者の先行する関係代入可能性および固定 \(h\) 文脈自由文法研究~\cite{kuriyama2014prototype,kuriyamaCFG} は、本稿で用いるプロファイルの観点を動機づける。
+これらの研究では、有限の局所情報は主として正方向に用いられる。
+すなわち、正データや局所観測から文法提示を再構成する方向である。
+本稿では方向を逆にし、有限プロファイル変化を指定したとき、それを実現する候補右辺の正規言語を問う。
+文法推論文献では、この逆有限プロファイル問題は通常、明示的な中心問題として扱われていないように思われる。
+
+正規言語の能動学習では、Angluin の \(L^*\) アルゴリズム~\cite{Angluin1987} 以来、有限商が本質的な役割を果たす。
+ただしこれは照会学習の枠組みであり、対象は正規言語である。
+本稿の構成は oracle への照会を用いない意味で受動的であり、また有限商が制御するのは正規対象言語の状態ではなく、固定された文脈自由文法提示に対する候補右辺である。
+
+以上の意味で、本稿の主結果は、正の文法編集の有限代数的観測に対する逆像正規性定理である。
+
+\section{基本的な有限モノイドプロファイルと飽和}
+\label{sec:background}
+
+本稿で必要な背景のみを想起する。
+有限モノイドプロファイルの観点は、著者の先行する固定 $h$ 枠組み~\cite{kuriyama2014prototype,kuriyamaCFG} に動機づけられている。
+しかし、ここで必要な有限飽和の事実は有限束上の単調作用素の基本的な帰結であり、
+以下において本稿で使用する形で証明する。
+
+\begin{definition}[文脈自由提示]
+文脈自由文法とは組 $G=(N,\Sigma,P,S)$ であり、
+$N$ は非終端記号の有限集合、$\Sigma$ は終端アルファベットの有限集合、
+$P$ はラベル付き生成規則の有限集合、$S\in N$ は開始記号である。
+生成規則ラベル $r\in P$ は左辺 $\lhs(r)\in N$ と右辺 $\rhs(r)\in(N\cup\Sigma)^*$ を持つ。
+$\lhs(r)=A$ かつ $\rhs(r)=\alpha$ のとき $r:A\to\alpha$ と書く。
+提示は明示的に述べない限り整刈りされていないとする。
+\end{definition}
+
+単位元 $\one$ を持つ有限モノイド $M$ と射 $h:\Sigma^*\to M$ を固定する。
+
+\begin{definition}[生成型集合と文脈型集合]
+$A\in N$ に対して、生成 $h$ 型集合を
+$Y_G(A)=\{h(w)\mid A\Rightarrow_G^* w,\ w\in\Sigma^*\}\subseteq M$
+と定義する。
+両側文脈型集合を
+\[
+C_G(A)=\{(h(u),h(v))\mid S\Rightarrow_G^* uAv,\ u,v\in\Sigma^*\}\subseteq M\times M
+\]
+と定義する。
+終端記号については $Y_G(a)=\{h(a)\}$ とし、空語については $Y_G(\eps)=\{\one\}$ とする。
+語 $\alpha=X_1\cdots X_k\in(N\cup\Sigma)^*$ に対して、
+$Y_G(\alpha)$ は部分集合積 $Y_G(X_1)\cdots Y_G(X_k)$ を表す。
+\end{definition}
+
+\begin{definition}[基本プロファイル]
+$G$ の基本 $h$ プロファイルを
+$\Prof_h^{\Bas}(G)=\bigl((Y_G(A),C_G(A))\bigr)_{A\in N}$
+と定義する。
+\end{definition}
+
+\begin{definition}[輸送文脈集合]
+$o=(r,j)$ を規則 $r:A\to X_1\cdots X_k$ 内の非終端記号出現とし、$X_j=B\in N$ とする。
+$\alpha_{<j}=X_1\cdots X_{j-1}$、$\alpha_{>j}=X_{j+1}\cdots X_k$ と書く。
+$o$ の輸送文脈集合を
+\[
+T_G(o)=\{(\ell p,q\rho)\mid (\ell,\rho)\in C_G(A),\ p\in Y_G(\alpha_{<j}),\ q\in Y_G(\alpha_{>j})\}
+\]
+と定義する。
+輸送プロファイル $\Prof_h^{\Tr}(G)$ は基本プロファイルに加えて、
+$\Occ(P)$ 内のすべての非終端記号出現 $o$ に対する集合 $T_G(o)$ から成る。
+\end{definition}
+
+\begin{definition}[規則追加と正の導関数]
+規則追加 $e=+(A\to\alpha)$ は、$P$ に新しいラベル付き生成規則 $r_e:A\to\alpha$ を追加し、
+$N$、$\Sigma$、$S$ は固定したままにする。
+結果として得られる文法を $G+e$ と表す。
+
+正の基本導関数を
+\[
+\Der^h_{e,\Bas}(G)=\bigl((Y_{G+e}(B)\setminus Y_G(B),\ C_{G+e}(B)\setminus C_G(B))\bigr)_{B\in N}
+\]
+と定義する。
+正の輸送導関数はさらに、古い出現に対する $T_{G+e}(o)\setminus T_G(o)$ と、
+$r_e$ によって導入された出現に対する新しい輸送集合を記録する。
+\end{definition}
+
+\begin{remark}[出現ごとの輸送データと集約された輸送データ]
+\label{rem:transported-scope}
+固定された編集後文法では、新しい規則の出現数は有限であるから、生の出現添字付き輸送集合は有限データである。
+しかし無界な逆問題では、右辺 $\alpha$ が $(N\cup\Sigma)^*$ 全体を動くため、新しい出現数は固定されない。
+したがって、後で述べる輸送情報に対する正規逆ファイバー定理では、新しい輸送集合を目標非終端記号ごとに集約するという有限値の約束を用いる。
+古い出現は旧文法が持つ固定有限個の出現なので、出現添字付きのまま扱う。
+このため、基本導関数が Sections~\ref{sec:inverse-edit-problem}--\ref{sec:bounded-rhs} の主対象であり、Section~\ref{sec:transported} で古い出現と集約された新しい出現を合わせた輸送拡張を述べる。
+\end{remark}
+
+
+\begin{definition}[基本飽和束と作用素]
+\label{def:saturation-operator}
+\[
+\mathcal L=(\Pow(M))^N\times(\Pow(M\times M))^N
+\]
+とする。
+$\mathcal L$ の要素を $(Y,C)$ と書き、$Y:N\to\Pow(M)$ および $C:N\to\Pow(M\times M)$ とする。
+割り当て $Y$ は、$a\in\Sigma$ に対して $Y(a)=\{h(a)\}$、空語に対して $Y(\eps)=\{\one\}$ によって終端記号・空語へ拡張され、
+$N\cup\Sigma$ 上の語に対しては部分集合積によって拡張される。
+
+$D\subseteq M\times M$ および $P,Q\subseteq M$ に対して
+$D\cdot(P,Q)=\{(\ell p,q\rho)\mid (\ell,\rho)\in D,\ p\in P,\ q\in Q\}$
+と書く。
+固定された集合 $N$ および $\Sigma$ 上の文法 $H=(N,\Sigma,R,S)$ に対して、
+$F_H:\mathcal L\to\mathcal L$ を $F_H(Y,C)=(Y',C')$ によって定義する。ここで
+\[
+Y'(B)=Y(B)\cup\bigcup_{r:B\to\beta\in R}Y(\beta)
+\]
+（$B\in N$）、および
+\[
+\begin{aligned}
+C'(B)
+&=C(B)\cup\bigl(\{(\one,\one)\}\text{（$B=S$ のとき、そうでなければ }\varnothing\text{）}\bigr)\\
+&\quad\cup
+\bigcup_{\substack{r:E\to\beta\in R\\ \beta_j=B}}
+C(E)\cdot\bigl(Y(\beta_{<j}),Y(\beta_{>j})\bigr).
+\end{aligned}
+\]
+\end{definition}
+
+\begin{lemma}[マーク付き文脈不変量]
+\label{lem:marked-context-invariant}
+定義~\ref{def:saturation-operator} の作用素 $F_H$ を束の底元から反復して得られる列を
+$((Y_i,C_i))_{i\ge 0}$ とする。
+すべての段階 $i$ とすべての $B\in N$ について、$m\in Y_i(B)$ ならば、ある終端語 $w$ が存在して
+$B\Rightarrow_H^* w$ かつ $h(w)=m$ である。
+また、$(\ell,\rho)\in C_i(B)$ ならば、ある終端語 $u,v$ が存在して
+$S\Rightarrow_H^* uBv$、$h(u)=\ell$、$h(v)=\rho$ である。
+逆に、$B\Rightarrow_H^* w$ かつ $w\in\Sigma^*$ ならば、ある有限段階 $i$ で $h(w)\in Y_i(B)$ となる。
+また、$S\Rightarrow_H^* uBv$ かつ $u,v\in\Sigma^*$ ならば、ある有限段階 $i$ で $(h(u),h(v))\in C_i(B)$ となる。
+\end{lemma}
+
+\begin{proof}
+生成成分の健全性は飽和段階に関する帰納法による。
+底段階は空である。
+要素がすでに段階 $i$ に存在するなら帰納法の仮定を用いる。
+要素が段階 $i+1$ で規則 $r:B\to X_1\cdots X_k$ によって導入される場合、それは $X_j$ のうち非終端記号であるものからすでに実現されている要素と、固定された終端値 $h(a)$ との積である。
+これらの実現する終端導出をこの規則に代入すれば、要求される $h$ 値を持つ $B$ からの終端導出が得られる。
+完全性は $B\Rightarrow_H^* w$ の導出木の高さに関する逆向きの帰納法である。
+根の生成規則を選ぶと、その子はより小さい導出高さを持つため有限段階で現れる。
+さらに一回 $F_H$ を適用すれば積 $h(w)$ が導入される。
+
+文脈についても底段階は空であり、開始記号に対する種 $(\one,\one)$ は、空の左右終端文脈を持つマーク付き文形式 $S$ を実現する。
+$B$ の文脈対が規則 $r:E\to\beta$ 内の出現 $\beta_j=B$ によって導入されたとする。
+帰納法の仮定により、$(\ell,\rho)\in C_i(E)$ は $h(u)=\ell$ および $h(v)=\rho$ を満たすマーク付き導出
+$S\Rightarrow_H^* uEv$ によって実現される。
+前置および後置から選ばれた値 $Y_i(\beta_{<j})$、$Y_i(\beta_{>j})$ は、すでに示した生成成分により、対応する前置・後置文形式の終端導出によって実現される。
+$E$ を規則 $\beta$ で置き換え、マークされた $B$ の出現以外のすべての記号を終端的に実現すると、型がちょうど輸送対 $(\ell p,q\rho)$ である導出 $S\Rightarrow_H^* u'Bv'$ が得られる。
+これで文脈健全性が示される。
+
+逆に、任意のマーク付き文形式導出 $S\Rightarrow_H^* uBv$ を取る。
+マークされた出現の上にある生成規則適用の個数に関して帰納法を行う。
+マークされた出現が最初の開始記号である場合、$B=S$ かつ $u=v=\eps$ であるから、種 $(\one,\one)$ が最初の非自明な段階で寄与する。
+そうでなければ、マークされた出現へ至る経路上の最後の生成規則は $E\to\beta$ の形を持ち、マークされた $B$ は出現 $\beta_j$ である。
+周囲の $E$ の出現はより短いマーク付き文脈導出を持つので、帰納法の仮定によって有限段階でその文脈対を寄与する。
+マークされた出現の外側にある $\beta_{<j}$ と $\beta_{>j}$ の部分は有限導出によって終端的に実現されるので、生成成分は有限段階で現れる。
+文脈輸送節をさらに一回適用すれば、$(h(u),h(v))$ が $C(B)$ に導入される。
+
+整刈り仮定は用いない。
+非終端記号が開始記号から到達不能ならば、それに到達するマーク付き導出は存在せず、その文脈集合は空のままである。
+空右辺は約束 $Y(\eps)=\{\one\}$ によって扱われ、空の前置または後置はモノイド単位元を寄与する。
+\end{proof}
+
+\begin{theorem}[有限基本プロファイル飽和]
+\label{thm:finite-profile-saturation}
+固定された集合 $N$ および $\Sigma$ 上のすべての文法 $H$ に対して、$F_H$ の最小不動点は基本プロファイル $\Prof_h^{\Bas}(H)$ である。
+特に、基本プロファイルは有限かつ計算可能である。
+さらに、$H'$ が $H$ に生成規則を追加して得られるならば、
+\[
+\Prof_h^{\Bas}(H)\subseteq\Prof_h^{\Bas}(H')
+\]
+が成分ごとに成り立つ。
+したがって、規則追加のもとでのすべての正の基本導関数は有限かつ計算可能である。
+輸送プロファイルもまた、基本プロファイルが計算されれば有限かつ計算可能である。
+\end{theorem}
+
+\begin{proof}
+束 $\mathcal L$ は成分ごとの包含のもとで有限である。
+作用素 $F_H$ は単調である。なぜなら、その節はすべて合併と部分集合積から構成されており、部分集合積は両引数において単調だからである。
+したがって底元からの反復は有限回のステップで最小不動点に到達する。
+
+ここで補題~\ref{lem:marked-context-invariant} は、有限導出に対する段階ごとの健全性・完全性主張としてのみ用いられる。
+その証明は反復列の収束を仮定していない。
+各固定された終端導出またはマーク付き導出について、対応するプロファイル要素が有限回の \(F_H\) の適用後に導入されることを、導出木に関する帰納法で示している。
+したがって、最小不動点への収束は有限束上の単調作用素という一般事実から従い、補題はその最小不動点の意味内容を同定するために使われる。
+
+補題~\ref{lem:marked-context-invariant} により、この反復の間に導入されるすべての生成型は対応する非終端記号からの終端導出によって実現され、逆にすべての終端導出はその $h$ 型をある有限段階で寄与する。
+したがって最小不動点の生成成分は正確に $Y_H$ である。
+
+同じ補題により文脈成分も正確である。
+種 $(\one,\one)$ は開始記号の周りの空文脈を記録し、文脈輸送節は生成規則出現を通じて非終端記号のマーク付き出現へ到達するときに何が起こるかを正確に記録する。
+逆に、すべてのマーク付き文形式導出 $S\Rightarrow_H^*uBv$ は、マークされた出現へ至る経路上の最後の生成規則に沿って分解されるため、有限飽和段階で現れる。
+したがって最小不動点の文脈成分は正確に $C_H$ であり、最小不動点は $\Prof_h^{\Bas}(H)$ である。
+到達不能な非終端記号は単に空の文脈成分を受け取り、整刈り条件は不要である。
+
+有限性と計算可能性は、束が有限であり、$M$ の乗算表と有限な生成規則集合からすべての演算が効果的であることから従う。
+$H'$ が $H$ に生成規則を追加して得られるならば、$F_H$ のすべての節は $F_{H'}$ の節でもあり、追加の節がある可能性がある。
+したがって最小不動点は成分ごとに拡大し、正の規則追加に対する単調性が証明される。
+正の基本導関数は有限な計算可能集合の差分である。
+
+最後に、固定された提示に対して生成規則出現の集合は有限である。
+$Y_H$ と $C_H$ が計算されれば、規則 $r:A\to\alpha$ 内の出現 $o=(r,j)$ に対する各輸送集合
+$T_H(o)=C_H(A)\cdot\bigl(Y_H(\alpha_{<j}),Y_H(\alpha_{>j})\bigr)$
+は $M\times M$ の有限かつ効果的に計算可能な部分集合である。
+固定された規則追加の後も古い出現と新しい出現の数は有限であるから、正の輸送導関数も有限かつ計算可能である。
+\end{proof}
+\section{逆編集問題}
+\label{sec:inverse-edit-problem}
+
+文法提示 \(G=(N,\Sigma,P,S)\)、有限モノイド射 \(h:\Sigma^*\to M\)、および左辺 \(A\in N\) を固定する。
+\(\Gamma=N\cup\Sigma\) と置く。
+正の単一規則追加は \(+(A\to\alpha)\) の形をとり、ここで \(\alpha\in\Gamma^*\) である。
+本稿で研究する導関数の色分けは
+\[
+  \Delta_A(\alpha)=\Der^h_{+(A\to\alpha),\Bas}(G)
+\]
+である。
+その値は固定された有限型 \((\Pow(M)\times\Pow(M\times M))^N\) に属する。
+ただし、この有限型のすべての元が実際に導関数として到達可能であるとは限らない。
+
+この有限な周囲型の候補導関数値 \(D\) に対して、逆右辺ファイバーを
+\[
+  \RHS_D=\Delta_A^{-1}(D)
+  =\{\alpha\in\Gamma^*\mid \Der^h_{+(A\to\alpha),\Bas}(G)=D\}
+\]
+と定義する。
+\(D\) が到達不能であれば、このファイバーは空である。
+主な正規性問題は、到達可能か否かにかかわらず、すべての \(\RHS_D\) が正規であることを示すことである。
+明示的なメンバーシップ問題は、具体的な \(\alpha\) が与えられたとき \(\alpha\in\RHS_D\) かどうかを問う。
+関連する有限制御問題は、\(\RHS_D\) を認識するためにどの程度の大きさの認識器が必要か、また右辺に構文的制限を課すとより小さな認識器が得られるか、という問題である。
+
+本稿の主定理は基本プロファイルについて述べる。
+古い出現を出現添字付きで保ち、新しい輸送データを目標非終端記号ごとに集約する有限値の輸送拡張は、付録~\ref{app:transported} で扱う。
+\section{古いシグネチャは不十分である}
+\label{sec:counterexample}
+
+最初の推測として、新しい規則 \(A\to\alpha\) の編集効果は、\(G\) の古いプロファイルにおける右辺 \(\alpha\) の評価によって制御されるはずだと考えられる。
+この節では、この推測が誤りであることを示す。
+失敗の原因は、規則追加後の飽和過程が古い割り当て \(Y_G\) より大きな生成型割り当てで \(\alpha\) を評価しうる点にある。
+
+\begin{definition}[古い評価済みシグネチャ]
+\(\alpha=X_1\cdots X_k\in\Gamma^*\) に対して、
+\[
+\mathrm{sig}_{G,h}(\alpha)=\bigl(Y_G(\alpha),(\OccSig_B(\alpha))_{B\in N}\bigr)
+\]
+と定義する。ここで
+\[
+\OccSig_B(\alpha)=\{(Y_G(X_1\cdots X_{j-1}),Y_G(X_{j+1}\cdots X_k))\mid X_j=B\}
+\]
+である。
+集合 \(\OccSig_B(\alpha)\) は多重度を忘れ、\(B\) の出現における古い前置・後置型対の集合のみを記録する。
+\end{definition}
+
+このシグネチャは意図的に集合値である。
+付録~\ref{app:multiset-counterexample} では、対応する多重集合値の古いシグネチャに置き換えても、なお導関数を決定できないことを示す。
+
+\begin{conjecture}[素朴な古いシグネチャ予想]
+\label{conj:naive}
+固定された \(G\)、\(h\)、および \(A\in N\) に対して、規則追加 \(+(A\to\alpha)\) のもとでの正の基本 \(h\)-導関数は \(\mathrm{sig}_{G,h}(\alpha)\) のみに依存する。
+\end{conjecture}
+
+この予想は偽である。
+
+\begin{proposition}[古いシグネチャ予想の反例]
+\label{prop:counterexample}
+予想~\ref{conj:naive} は偽である。
+\end{proposition}
+
+\begin{proof}
+\(\Sigma=\{c,d\}\) とする。
+\(M\) を \(\{x,y\}\) 上の長さ高々 \(6\) の語と吸収元 \(\Omega\) から成る有限モノイドとする。
+乗算は切り捨て連接であり、
+\[
+u\cdot v=\begin{cases}
+uv, & |uv|\le 6,\\
+\Omega, & |uv|>6,
+\end{cases}
+\]
+かつすべての \(u\) に対して \(\Omega u=u\Omega=\Omega\) とする。
+単位元は空語であり、\(\one\) と書く。
+この演算は、長さ \(6\) より大きい語から成るイデアルを吸収元に潰すことで自由モノイドから得られるので結合的である。
+\(h(c)=x\)、\(h(d)=y\) と定義する。
+
+\(G\) は一つの非終端記号 \(A\) と一つの生成規則 \(A\to\eps\) を持つとする。
+このとき \(Y_G(A)=\{\one\}\) である。
+\[
+  \alpha=cAd,
+  \qquad
+  \beta=cAAd
+\]
+を比較する。
+\(Y_G(A)=\{\one\}\) より、\(Y_G(cAd)=\{xy\}=Y_G(cAAd)\) である。
+また \(\alpha=cAd\) の唯一の \(A\) の出現は前置型 \(\{x\}\) と後置型 \(\{y\}\) を持つ。
+\(\beta=cAAd\) では二つの \(A\) の出現があるが、どちらも古い割り当てでは同じ前置・後置型対 \((\{x\},\{y\})\) を寄与する。
+したがって \(\mathrm{sig}_{G,h}(\alpha)=\mathrm{sig}_{G,h}(\beta)\) である。
+
+一方で、\(A\to cAd\) を追加すると、生成言語は \(\{c^n d^n\mid n\ge 0\}\) である。
+非吸収な \(h\)-像は
+\[
+\one,
+\quad xy,
+\quad x^2y^2,
+\quad x^3y^3
+\]
+のみであり、四回以上の再帰的使用では長さが \(6\) を超えて \(\Omega\) になる。
+
+これに対して \(A\to cAAd\) を追加すると、
+\[
+A\Rightarrow cAAd\Rightarrow c(cAAd)(cAAd)d\Rightarrow c(cd)(cd)d=ccdcdd
+\]
+を導出する。
+その \(h\)-像は \(xxyxyy\) であり、長さ \(6\) なので吸収元には潰れない。
+これは上の非吸収像のリストには含まれない。
+したがって
+\[
+xxyxyy\in Y_{G+(A\to cAAd)}(A)
+\quad\text{だが}\quad
+xxyxyy\notin Y_{G+(A\to cAd)}(A)
+\]
+である。
+古いシグネチャが一致しているにもかかわらず生成型導関数は異なる。
+よって正の基本導関数は \(\mathrm{sig}_{G,h}(\alpha)\) によって決定されない。
+\end{proof}
+
+この失敗は、最後の有限モノイド逆像議論にあるのではない。
+それ以前に、編集後の最小不動点飽和過程が \(Y_G\) より大きな生成型割り当てへ到達し、同じ右辺をそこで再評価する点にある。
+付録~\ref{app:multiset-counterexample} では、古い前置・後置出現対を多重度付きで記録してもこの問題が解消されないことを示す。
+次節では、古い割り当てデータを、すべての生成型割り当て上の演算子不変量で置き換える。
+\section{演算子シグネチャとその有限モノイド}
+\label{sec:opsig}
+
+反例は、古い生成型割り当て $Y_G$ が新しい右辺を評価する正しい水準ではないことを示している。
+規則 $A\to\alpha$ が追加された後、有限飽和作用素が反復される。
+その反復の間に現在の生成型割り当て $Y:N\to\Pow(M)$ は拡大しうるため、同じ右辺 $\alpha$ はこれら拡大された割り当てのもとで再評価される。
+したがって、二つの右辺が $Y_G$ では一致し、古い前置・後置出現対を多重度付きで数えても一致する場合でさえ、飽和過程がより大きい割り当てに到達すると区別されうる。
+
+このため、評価済みシグネチャから演算子シグネチャへ移る。
+重要なのは $\alpha$ の古い値だけではなく、$\alpha$ が生成型割り当てに誘導する作用と、各割り当てでの対応する前置・後置出現データである。
+以下で導入する演算子シグネチャは、この情報を $\YY=(\Pow(M))^N$ のすべての $Y$ に対して一様に記録する。
+ここで $\YY$ 全体を使うのは一様な有限十分領域としてであり、すべての固定インスタンスで各割り当てが必要であると主張するものではない。
+
+\begin{definition}[生成型割り当て]
+\[
+\YY=(\Pow(M))^N
+\]
+をすべての生成型割り当て $Y:N\to\Pow(M)$ の有限集合とする。
+すべての $Y\in\YY$ は、$a\in\Sigma$ に対して $Y(a)=\{h(a)\}$、
+空語に対して $Y(\eps)=\{\one\}$ によって終端記号・空語へ拡張される。
+語 $\alpha=X_1\cdots X_k\in\Gamma^*$ に対して
+$\Eval{\alpha}{Y}=Y(X_1)\cdots Y(X_k)$
+と定義し、$M$ での部分集合積をとる。
+特に $\Eval{\eps}{Y}=\{\one\}$ である。
+\end{definition}
+
+\begin{definition}[演算子シグネチャ]
+$\alpha\in\Gamma^*$ に対して、$\OpSig_{G,h}(\alpha)$ を各 $Y\in\YY$ に対して組
+\[
+\OpSig_{G,h}(\alpha)(Y)=\bigl(\Eval{\alpha}{Y},(\OccSig_B^Y(\alpha))_{B\in N}\bigr)
+\]
+を割り当てる関数と定義する。ここで
+\[
+\OccSig_B^Y(\alpha)=\{(\Eval{\alpha_{<j}}{Y},\Eval{\alpha_{>j}}{Y})\mid \alpha_j=B\}
+\]
+である。
+$\alpha_{<j}$ と $\alpha_{>j}$ は位置 $j$ の周りの $\alpha$ の前置と後置を表す。
+\end{definition}
+
+記法 $\OpSig_{G,h}$ は、固定された周囲の文法提示を想起させるためのものである。
+ただしこの構成自体は、$G$ の生成規則集合を用いるのではなく、固定されたアルファベット $N$ と $\Sigma$ のみを用いる。
+古い生成規則は後で、演算子シグネチャによって与えられる新規則の寄与を含む飽和作用素を通じて現れる。
+
+出現成分は集合値であり、多重集合値ではない。
+これは基本プロファイルに対して十分である。
+飽和節は合併で定義されるので、同じ前置・後置型対を持つ重複出現は結果の生成集合や文脈集合を変えない。
+古い多重集合データが失敗する理由は、多重度の喪失そのものではなく、それらのデータが古い割り当てでしか計算されないことにある。
+演算子シグネチャは、同じ集合値の出現作用をすべての生成型割り当てで記録する。
+
+演算子シグネチャを認識する有限モノイドを構成する。
+
+\begin{definition}[演算子シグネチャモノイド $\OSig$]
+$\TT$ を $f:\YY\to\Pow(M)$ なるすべての関数の集合とする。
+$\TT$ 上の乗算を点ごとに
+$(fg)(Y)=f(Y)g(Y)$
+と定義する。ここで右辺の積は $M$ での部分集合積である。
+単位元は定数関数 $\mathbf 1(Y)=\{\one\}$ である。
+
+\[
+\OSig=\TT\times\prod_{B\in N}\Pow(\YY\times\Pow(M)\times\Pow(M))
+\]
+と定義する。
+$\OSig$ の要素を $(f,(O_B)_{B\in N})$ と書く。
+二つの要素 $(f,O)$ と $(g,O')$ に対して
+$(f,O)\star(g,O')=(fg,O'')$
+と定義する。各 $B\in N$ に対して
+\[
+O''_B=\bigl\{(Y,P,Qg(Y))\mid (Y,P,Q)\in O_B\bigr\}
+\cup
+\bigl\{(Y,f(Y)P',Q')\mid (Y,P',Q')\in O'_B\bigr\}.
+\]
+単位元は $(\mathbf 1,(\varnothing)_{B\in N})$ である。
+ここで記号 \(\eta^{\mathrm{op}}\) の上付き \(\mathrm{op}\) は operator signature を表すための記号であり、反対モノイドを意味するものではない。
+\end{definition}
+
+要素 $(f,(O_B)_{B\in N})\in\OSig$ と割り当て $Y\in\YY$ に対して
+\[
+O_B[Y]=\{(P,Q)\in\Pow(M)\times\Pow(M)\mid (Y,P,Q)\in O_B\}
+\]
+と書く。
+したがって $O_B[Y]$ は現在の生成型割り当て $Y$ 上の出現成分のファイバーである。
+
+\begin{lemma}[$\star$ の結合性]
+\label{lem:assoc}
+演算 $\star$ は $\OSig$ を有限モノイドにする。
+\end{lemma}
+
+\begin{proof}
+有限性は、$M$、$N$、$\YY$ が有限であることから直ちに従う。
+述べられた単位元は明らかに両側単位元である：
+それによって乗算すると全体関数は変わらず、出現の三重組も追加されない。
+因子 $\mathbf 1(Y)=\{\one\}$ は前置または後置の積を変えない。
+
+結合性を証明する。
+$(f,O)$、$(g,O')$、$(r,O'')$ を $\OSig$ の三つの要素とする。
+全体成分は結合的である。なぜなら $\TT$ での乗算は点ごとの部分集合積であり、
+$M$ での部分集合積は結合的だからである。
+
+出現成分について、$B\in N$ を固定する。
+$((f,O)\star(g,O'))\star(r,O'')$ を計算する。
+結果として得られる $B$ 成分は三つの族の合併である：
+\[
+\{(Y,P,Qg(Y)r(Y))\mid (Y,P,Q)\in O_B\},
+\]
+\[
+\{(Y,f(Y)P',Q'r(Y))\mid (Y,P',Q')\in O'_B\},
+\]
+および
+\[
+\{(Y,f(Y)g(Y)P'',Q'')\mid (Y,P'',Q'')\in O''_B\}.
+\]
+ここで $Qg(Y)r(Y)$ のような積は部分集合積を意味し、部分集合積の結合性が括弧を除去する（因子の順序は変えない）。
+$(f,O)\star((g,O')\star(r,O''))$ を計算すると同じ三つの族が得られる：
+最初の因子にもともとあった出現は、両方の後の全体型が右の後置に乗じられる。
+二番目の因子にもともとあった出現は、最初の全体型が左の前置に乗じられ、三番目の全体型が右の後置に乗じられる。
+三番目の因子にもともとあった出現は、両方の前の全体型が左の前置に乗じられる。
+したがって二つの括弧付けはすべての $B$ について一致し、$\star$ は結合的である。
+可換性は使われない：すべての積は対応する語の連接と同じ左から右の順序で書かれる。
+\end{proof}
+
+\begin{theorem}[演算子シグネチャの有限モノイド認識]
+\label{thm:opsig-morphism}
+写像 $\alpha\mapsto\OpSig_{G,h}(\alpha)$ は有限モノイド射
+$\eta^{\mathrm{op}}:\Gamma^*\to\OSig$
+によって認識される。
+\end{theorem}
+
+\begin{proof}
+各文字 $X\in\Gamma$ に対して $f_X\in\TT$ を
+\[
+f_X(Y)=\begin{cases}
+Y(X), & X\in N,\\
+\{h(X)\}, & X\in\Sigma
+\end{cases}
+\]
+と定義する。
+各 $B\in N$ に対して
+\[
+O_B^X=\begin{cases}
+\{(Y,\{\one\},\{\one\})\mid Y\in\YY\}, & X=B\in N,\\
+\varnothing, & \text{そうでなければ}
+\end{cases}
+\]
+と定義する。
+\[
+\eta^{\mathrm{op}}(X)=(f_X,(O_B^X)_{B\in N})
+\]
+と置き、$\OSig$ のモノイド演算を使って $\Gamma^*$ 上へ積の形で拡張する。
+
+$\eta^{\mathrm{op}}(\alpha)=(f,(O_B)_B)$ であれば $f(Y)=\Eval{\alpha}{Y}$ かつ
+\[
+O_B=\{(Y,\Eval{\alpha_{<j}}{Y},\Eval{\alpha_{>j}}{Y})\mid \alpha_j=B\}
+\]
+がすべての $Y\in\YY$ と $B\in N$ に対して成り立つことを $|\alpha|$ に関する帰納法で証明する。
+$\alpha=\eps$ のとき、射の値は単位元 $(\mathbf 1,(\varnothing)_{B\in N})$ である。
+したがって $f(Y)=\{\one\}=\Eval{\eps}{Y}$ がすべての $Y$ に対して成り立ち、
+$\eps$ は非終端記号出現を持たないから要求通りすべての出現成分は空である。
+一文字語のときはこれはまさに $\eta^{\mathrm{op}}(X)$ の定義である。
+
+主張が $\alpha$ と $\beta$ について成り立つとする。
+$\alpha\beta$ について、全体型は $\Eval{\alpha}{Y}\Eval{\beta}{Y}$ であり、これは二つの全体成分の積である。
+$\alpha\beta$ 内の $B$ の出現は、$\alpha$ 内の出現（その後置は $\alpha$ 内の古い後置に右から $\Eval{\beta}{Y}$ を乗じたもの）か、
+$\beta$ 内の出現（その前置は $\alpha$ 内の古い前置に左から $\Eval{\alpha}{Y}$ を乗じたもの）かのいずれかである。
+これはまさに $\star$ を定義する乗算規則である。したがって帰納法は閉じる。
+
+したがって $\eta^{\mathrm{op}}(\alpha)$ は $\alpha$ の演算子シグネチャを正確に含み、写像は有限モノイド射である。
+\end{proof}
+\section{演算子シグネチャによって決定される導関数}
+\label{sec:main}
+
+$G=(N,\Sigma,P,S)$、$h:\Sigma^*\to M$、左辺 $A\in N$ を固定する。
+$e=+(A\to\alpha)$ とする。
+定義~\ref{def:saturation-operator} の飽和束と作用素 $F_H$ を使う。
+したがって $G+e$ の基本プロファイルは $F_{G+e}$ の最小不動点であり、
+定理~\ref{thm:finite-profile-saturation} による。
+この作用素、したがってその最小不動点が $\alpha$ の演算子シグネチャによって決定されることを示す。
+
+次の補題は点ごとの主張である。
+すなわち、任意の飽和状態における新しい規則の寄与を記述する。
+これは固定点構成には十分である。
+なぜなら、編集後の飽和作用素は、固定された旧作用素にこれらの点ごとの新規則節を加えたものだからである。
+したがって、演算子シグネチャの一致は、一つの選ばれた飽和段階での一致ではなく、単調作用素全体の一致を与える。
+
+\begin{lemma}[新しい規則の寄与は演算子シグネチャによって決定される]
+\label{lem:new-rule-contribution}
+$\eta^{\mathrm{op}}(\alpha)=(f,(O_B)_B)$ とする。
+状態 $(Y,C)\in\mathcal L$ において、新しい規則 $A\to\alpha$ によって寄与される追加の節（$G$ の古い節を超えるもの）は
+$(f,(O_B)_B)$ と現在の状態 $(Y,C)$ によって決定される。
+\end{lemma}
+
+\begin{proof}
+新しい規則の生成の寄与は、$Y(\alpha)$ を $Y(A)$ に追加し、$B\ne A$ の $Y(B)$ には直接何も追加しないことである。
+$f(Y)=\Eval{\alpha}{Y}=Y(\alpha)$ であるから、この寄与は $f$ と現在の生成型割り当て $Y$ によって決定される。
+
+文脈について、$B\in N$ を固定する。
+新しい規則は $\alpha$ 内の $B$ の各出現に対して集合
+$C(A)\cdot\bigl(Y(\alpha_{<j}),Y(\alpha_{>j})\bigr)$
+を $C(B)$ に寄与する。
+定理~\ref{thm:opsig-morphism} により、ファイバー $O_B[Y]$ は正確に、現在の割り当て $Y$ のもとで計算された出現 $\alpha_j=B$ に対して
+$P=Y(\alpha_{<j})$、$Q=Y(\alpha_{>j})$
+として生じるすべての対 $(P,Q)$ の集合である。
+したがって $C(B)$ への新しい文脈の寄与の合計は
+\[
+\bigcup_{(P,Q)\in O_B[Y]} C(A)\cdot(P,Q)
+\]
+である。
+同じ対 $(P,Q)$ を持つ複数の出現の多重度はここでは無関係である。
+飽和節は集合の合併を取るため、同一の和集合項が繰り返されても結果の文脈成分は変わらない。
+これは上の反例と矛盾しない。
+古い多重集合データが失敗するのは、それが古い割り当てでのみ計算されているからであり、演算子シグネチャはすべての生成型割り当てにおける集合値の出現作用を記録している。
+この式は演算子シグネチャ成分 $O_B$ と現在の状態成分 $C(A)$ によって決定される。
+$\alpha$ に関する他の情報は飽和規則によって使われない。
+\end{proof}
+
+\begin{theorem}[演算子シグネチャによって決定される生成導関数]
+\label{thm:generated}
+固定された $G$、$h$、$A$ に対して、正の生成型導関数
+\[
+\bigl(Y_{G+(A\to\alpha)}(B)\setminus Y_G(B)\bigr)_{B\in N}
+\]
+は $\OpSig_{G,h}(\alpha)$ のみに依存する。
+\end{theorem}
+
+\begin{proof}
+$\alpha,\beta\in\Gamma^*$ が同じ演算子シグネチャを持つとする。
+等価的に、定理~\ref{thm:opsig-morphism} により、
+$\eta^{\mathrm{op}}(\alpha)=\eta^{\mathrm{op}}(\beta)=(f,(O_B)_B)$ とする。
+補題~\ref{lem:new-rule-contribution} により、すべての状態 $(Y,C)$ において、$A\to\alpha$ によって寄与される新しい生成節とすべての新しい文脈節は共通のシグネチャ値によって決定される。
+生成節は共通の全体成分 $f(Y)$ を使い、文脈節は共通のファイバー $O_B[Y]$ と現在の状態成分 $C(A)$ を使う。
+集合 $C(A)$ はシグネチャの一部ではないが、二つの飽和作用素を比較している共通状態の一部である。
+すべての古い節は固定された文法 $G$ の節である。
+したがって
+\[
+F_{G+(A\to\alpha)}=F_{G+(A\to\beta)}
+\]
+が結合された有限束 $\mathcal L$ 上の単調作用素として成り立つ。
+
+定理~\ref{thm:finite-profile-saturation} により、最終的な基本プロファイルはこれらの有限単調作用素の最小不動点である。
+作用素が一致するから、その最小不動点も一致する。
+したがってすべての $B\in N$ に対して $Y_{G+(A\to\alpha)}(B)=Y_{G+(A\to\beta)}(B)$ であり、固定された古い集合 $Y_G(B)$ を引くと同じ正の生成型導関数が得られる。
+
+$\alpha$ が $A$ を含む場合、または新しい規則のために生成型が拡大する非終端記号を含む場合でも、この議論は影響を受けない。
+演算子シグネチャは初期割り当て $Y_G$ における $\alpha$ の値ではなく、可能なすべての現在の割り当て $Y$ における $\alpha$ の値を与える関数である。
+したがって再帰的な増幅は、外部的な循環定義ではなく、生成成分と文脈成分を同時に更新する同じ有限単調最小不動点計算の内部で処理される。
+\end{proof}
+
+\begin{theorem}[演算子シグネチャによって決定される文脈導関数]
+\label{thm:context}
+固定された $G$、$h$、$A$ に対して、正の文脈型導関数
+\[
+\bigl(C_{G+(A\to\alpha)}(B)\setminus C_G(B)\bigr)_{B\in N}
+\]
+は $\OpSig_{G,h}(\alpha)$ のみに依存する。
+\end{theorem}
+
+\begin{proof}
+$\alpha$ と $\beta$ が同じ演算子シグネチャを持つとし、共通の値を
+$\eta^{\mathrm{op}}(\alpha)=\eta^{\mathrm{op}}(\beta)=(f,(O_B)_B)$ と書く。
+古い節は固定されている。
+新しい生成節は共通の全体成分 $f$ によって決定される。
+文脈節については、補題~\ref{lem:new-rule-contribution} が示すように、すべての状態 $(Y,C)$ において各 $C(B)$ への新しい寄与は
+\[
+\bigcup_{(P,Q)\in O_B[Y]} C(A)\cdot(P,Q)
+\]
+であり、$O_B[Y]$ は現在の生成型割り当て $Y$ 上の共通出現成分のファイバーである。
+現在の集合 $C(A)$ はシグネチャにエンコードされていないが、共通の飽和作用素が適用される状態の一部である。
+したがって、右辺が $A$ を再帰的に含む場合でも、$\alpha$ または $\beta$ に関する追加情報は不要である。
+再帰は単調反復の間にどの状態が到達されるかにだけ影響し、その各状態で二つの新規則寄与は同一である。
+
+したがって $F_{G+(A\to\alpha)}=F_{G+(A\to\beta)}$ が結合された有限束 $\mathcal L$ 上の単調作用素として成り立つ。
+定理~\ref{thm:finite-profile-saturation} によりその最小不動点は等しい。
+したがってすべての $B\in N$ に対して $C_{G+(A\to\alpha)}(B)=C_{G+(A\to\beta)}(B)$ であり、固定された古い集合 $C_G(B)$ を引くと同じ正の文脈型導関数が得られる。
+\end{proof}
+
+\begin{corollary}[基本導関数の有限性]
+\label{cor:finitely-many-basic}
+固定された $G$、$h$、$A$ に対して、単一規則追加 $+(A\to\alpha)$ から生じうる正の基本 $h$ 導関数は有限個しかない。
+\end{corollary}
+
+\begin{proof}
+定理~\ref{thm:opsig-morphism} により、すべての右辺 $\alpha$ は有限モノイド $\OSig$ に写像される。
+定理~\ref{thm:generated} と~\ref{thm:context} により、基本導関数はこの有限値にのみ依存する。
+したがって生じうる基本導関数は有限個しかない。
+\end{proof}
+\section{正規性と有効な決定帰結}
+\label{sec:regularity}
+
+主要な正規性定理を証明し、有効な有限制御上の決定帰結を導き、固定された左辺を持つすべてのファイバーに関連する有限制御を分離し、一つの明示的に与えられた右辺に対する直接的なメンバーシップ検査と対比する。
+
+定理~\ref{thm:generated} と定理~\ref{thm:context} により、導関数の色分けは有限像を通じて次のように分解する：
+\[
+  \Gamma^* \xrightarrow{\eta^{\mathrm{op}}} I
+  \xrightarrow{\widehat{\Delta}_A}
+  (\Pow(M)\times\Pow(M\times M))^N,
+  \qquad
+  \Delta_A=\widehat{\Delta}_A\circ\eta^{\mathrm{op}} .
+\]
+ここで \(I=\eta^{\mathrm{op}}(\Gamma^*)\) である。
+
+\begin{theorem}[逆基本導関数ファイバーの正規性]
+\label{thm:regularity}
+$G$、$h$、$A\in N$ を固定する。任意の候補導関数値 $D$ に対して、ファイバー $\Delta_A^{-1}(D)$ は $\Gamma=N\cup\Sigma$ 上の正規言語である。$D$ が到達不能であれば、この言語は空である。
+\end{theorem}
+
+\begin{proof}
+定理~\ref{thm:opsig-morphism} の有限モノイド射 $\eta^{\mathrm{op}}:\Gamma^*\to\OSig$ を取る。
+$I=\eta^{\mathrm{op}}(\Gamma^*)$ をその有限な像とする。
+$s\in I$ に対して $\eta^{\mathrm{op}}(\alpha_s)=s$ となる任意の $\alpha_s\in\Gamma^*$ を選び、
+$\Delta(s)=\Der^h_{+(A\to\alpha_s),\Bas}(G)$ と定義する。
+これは定理~\ref{thm:generated} と~\ref{thm:context} により well-defined である。
+実際、同じ演算子シグネチャを持つ二つの右辺は同じ正の基本導関数を持つ。
+すると
+\[
+\RHS_D=(\eta^{\mathrm{op}})^{-1}\bigl(\{s\in I\mid \Delta(s)=D\}\bigr)
+\]
+となる。
+処方された導関数 $D$ が到達不能ならば、受理部分集合 $\{s\in I\mid \Delta(s)=D\}$ は空であり、したがって $\RHS_D=\varnothing$ である。
+そうでなければ、それは有限モノイド $\OSig$ の部分集合である。
+同値に、有限像 $I$ の右 Cayley オートマトンで、$\Delta(s)=D$ を満たす状態を受理状態にしたものが $\RHS_D$ を認識する。
+有限モノイドの部分集合のモノイド射のもとでの逆像は正規言語であるから、$\RHS_D$ は正規言語である。
+\end{proof}
+
+以下の帰結は正規性定理から従う有効な有限制御上の帰結である。
+これらは効率的アルゴリズムとして意図されたものではない。
+一般の構成では演算子シグネチャ射の有限像を構成する必要があり、それは非常に大きくなりうる。
+以下の有効性に関する主張では、有限モノイド $M$ は乗算表によって与えられ、各 $a\in\Sigma$ に対する値 $h(a)$ が与えられ、$\OSig$ の元は $\YY=(\Pow(M))^N$ 上の有限表として表されていると仮定する。
+目的は、原理的な決定可能性と、第~\ref{sec:bounded-rhs}~節で扱う有界出現制限下のより小さい直接認識器とを分離することである。
+
+\begin{proposition}[逆基本導関数ファイバーの決定問題]
+\label{prop:decision-problems-basic-fibers}
+$G$、$h$、$A\in N$ を固定する。
+$D$ を明示的に表現された正の基本導関数とする。
+このとき、次の問題は決定可能である。
+\begin{enumerate}
+\item $\RHS_D=\varnothing$ かどうか；
+\item $\RHS_D$ が有限かどうか；
+\item $\RHS_D=\Gamma^*$ かどうか；
+\item 正規言語 $R\subseteq\Gamma^*$ が与えられたとき、$R\cap\RHS_D\ne\varnothing$ かどうか。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+定理~\ref{thm:regularity} により、$\RHS_D$ は有限モノイド射 $\eta^{\mathrm{op}}$ のもとで、有限像 $I=\eta^{\mathrm{op}}(\Gamma^*)$ の部分集合の逆像である。
+この像は、生成元値 $\eta^{\mathrm{op}}(X)$（$X\in\Gamma$）の有限集合を $\OSig$ の乗算で閉じることにより効果的に得られる。
+この構成の間、$I$ の各元に対する代表語を保持しておくことができる。
+$s\in I$ に対して、$\Delta_A(s)$ を $s$ の任意の代表右辺を追加して得られる正の基本導関数とする。
+定理~\ref{thm:generated} と~\ref{thm:context} により、これは well-defined である。
+代表語に有限飽和手続きを適用して $\Delta_A(s)$ を計算する。
+したがって受理集合 $F_D=\{s\in I\mid \Delta_A(s)=D\}$ は効果的に決定される。
+
+$I$ の右 Cayley オートマトンを構成する。
+初期状態は $\eta^{\mathrm{op}}(\eps)$ であり、$X\in\Gamma$ 上の遷移は $s$ を $s\eta^{\mathrm{op}}(X)$ に送る。
+受理状態を $F_D$ とする。
+この有限オートマトンは $\RHS_D$ を認識する。
+空性は受理状態の到達可能性であり、有限性は初期状態から受理状態へ至る経路上に有向閉路が存在しないことである。
+普遍性は補オートマトンの空性である。
+最後に、正規言語 $R$ が与えられた場合には、$R$ の認識器と上の Cayley オートマトンの直積をとればよい。
+この直積に受理状態が到達可能であることと $R\cap\RHS_D\ne\varnothing$ は同値である。
+\end{proof}
+
+\begin{proposition}[到達可能な導関数分割]
+\label{prop:reachable-derivative-partition}
+$G$、$h$、左辺 $A\in N$ を固定する。
+$I=\eta^{\mathrm{op}}(\Gamma^*)$ を演算子シグネチャ射の到達可能な像とする。
+$\Delta_A:I\to \mathfrak D_A$ を $\Delta_A(s)=\Der^h_{+(A\to\alpha),\Bas}(G)$（$\eta^{\mathrm{op}}(\alpha)=s$ となる任意の $\alpha\in\Gamma^*$ に対して）と定義する。
+ここで $\mathfrak D_A$ は左辺 $A$ を持つ追加から生じる正の基本導関数の有限集合を表す。
+この写像は well-defined である。
+$s\equiv_A t$ を $\Delta_A(s)=\Delta_A(t)$ によって定義する。
+すると、すべての逆導関数ファイバーは、有限分割 $I/{\equiv_A}$ のブロックの合併の $\eta^{\mathrm{op}}$ のもとでの逆像である。
+特に、左辺 $A$ を持つすべての逆基本導関数ファイバーに関連する有限制御はこの分割のブロック数を超えず、したがって $|I|\le |\OSig|$ を超えない。
+\end{proposition}
+
+\begin{proof}
+$\OSig$ が有限であるから $I$ は有限である。
+写像 $\Delta_A$ は定理~\ref{thm:generated} と~\ref{thm:context} により well-defined である。
+すべての導関数 $D$ に対して
+\[
+\RHS_D=(\eta^{\mathrm{op}})^{-1}\bigl(\{s\in I\mid \Delta_A(s)=D\}\bigr)
+\]
+である。
+集合 $\{s\in I\mid \Delta_A(s)=D\}$ は $\equiv_A$ のブロックの合併である。
+$\eta^{\mathrm{op}}$ のもとでの逆像をとることで主張が得られる。
+この命題は $\equiv_A$ がモノイド合同であることを主張せず、表示された分割が任意の個別ファイバーの最小 DFA 商であることも主張しない。
+\end{proof}
+
+\begin{proposition}[直接飽和による明示的メンバーシップ]
+\label{prop:explicit-membership}
+$G$、$h$、$A\in N$ を固定する。
+明示的な右辺 $\alpha\in(N\cup\Sigma)^*$ と明示的に表現された正の基本導関数 $D$ が与えられたとき、定義~\ref{def:saturation-operator} の有限飽和作用素を使って $G$ と $G+(A\to\alpha)$ の基本プロファイルを計算することにより、$\Der^h_{+(A\to\alpha),\Bas}(G)=D$ かどうかを決定できる。
+この手続きは $\OSig$ または完全な演算子シグネチャ $\eta^{\mathrm{op}}(\alpha)$ を構成することを必要としない。
+\end{proposition}
+
+\begin{proof}
+飽和状態は $B\in N$ に対する集合 $Y(B)\subseteq M$ と $C(B)\subseteq M\times M$ のみから成る。
+各集合 $Y(B)\subseteq M$ は $|M|$ 個のメンバーシップビットで表現され、各集合 $C(B)\subseteq M\times M$ は $|M|^2$ 個のメンバーシップビットで表現される。
+したがって飽和状態全体は $|N||M|+|N||M|^2$ 個の可能なメンバーシップビットを持つ。
+底元から出発して、すべての真の反復はある $Y(B)$ または $C(B)$ に少なくとも一つの以前に存在しなかったメンバーシップビットを追加するから、真の反復の回数は高々 $|N||M|+|N||M|^2$ 回である。
+各反復は有限な規則集合を走査し、$M$ 上の部分集合積によって右辺を評価する。
+編集された文法 $G+(A\to\alpha)$ に対して、新しい右辺 $\alpha$ は通常の明示的な右辺として扱われる。
+したがって $G$ と $G+(A\to\alpha)$ の基本プロファイルは直接かつ有限に計算可能である。
+それらの成分ごとの正の差分と $D$ を比較することで所望のメンバーシップ問題が決定される。
+\end{proof}
+
+完全な演算子シグネチャは、$\YY=(\Pow(M))^N$ のすべての割り当てを一様な十分領域として用いる。
+固定されたインスタンスでは、より少ない割り当てで十分な場合がある。
+次の精緻化は正規性の証明には用いない。
+これは、ある飽和計算の間に実際に到達可能な割り当てだけが関係するという、より精密な観察を記録するものである。
+
+\begin{definition}[到達可能な生成型割り当て]
+\label{def:reachable-generated-assignments}
+$G=(N,\Sigma,P,S)$、$h:\Sigma^*\to M$、$A\in N$ を固定する。
+$\bot$ を飽和束 $\mathcal L=(\Pow(M))^N\times(\Pow(M\times M))^N$ の底元とする。
+\[
+  \YY_A^{\mathrm{reach}}
+  =
+  \{\,Y\in(\Pow(M))^N
+  \mid
+  \exists \gamma\in\Gamma^*,\ \exists k\ge 0,\ \exists C:
+  F_{G+(A\to\gamma)}^k(\bot)=(Y,C)\,\}
+\]
+と定義する。
+すなわち $\YY_A^{\mathrm{reach}}$ は、ある右辺 $\gamma$ に対する $G+(A\to\gamma)$ の底元開始飽和計算の途中で、生成成分として現れる生成型割り当て全体の集合である。
+\end{definition}
+
+\begin{proposition}[到達可能割り当ての十分性]
+\label{prop:reachable-assignment-sufficiency}
+$G$、$h$、$A\in N$ を固定する。
+$\alpha,\beta\in\Gamma^*$ とする。
+すべての $Y\in\YY_A^{\mathrm{reach}}$ とすべての $B\in N$ に対して
+\[
+  \Eval{\alpha}{Y}=\Eval{\beta}{Y}
+  \quad\text{かつ}\quad
+  \OccSig_B^Y(\alpha)=\OccSig_B^Y(\beta)
+\]
+が成り立つと仮定する。
+このとき $\Der^h_{+(A\to\alpha),\Bas}(G)=\Der^h_{+(A\to\beta),\Bas}(G)$ である。
+\end{proposition}
+
+\begin{proof}
+すべての $k\ge 0$ に対して $F_{G+(A\to\alpha)}^k(\bot)=F_{G+(A\to\beta)}^k(\bot)$ であることを帰納法で示す。
+$k=0$ は両辺が $\bot$ なので明らかである。
+$k$ 段階で両者が共通の状態 $(Y^k,C^k)$ にあるとする。
+$(Y^k,C^k)=F_{G+(A\to\alpha)}^k(\bot)$ であるから、$Y^k\in\YY_A^{\mathrm{reach}}$ である。
+したがって仮定により、$\Eval{\alpha}{Y^k}=\Eval{\beta}{Y^k}$ であり、すべての $B\in N$ に対して $\OccSig_B^{Y^k}(\alpha)=\OccSig_B^{Y^k}(\beta)$ である。
+古い節は固定された文法 $G$ のものなので一致する。
+新しい生成寄与と文脈寄与も、これらの等式と現在の $C^k(A)$ によって一致する。
+よって一段後の状態も一致する。
+束 $\mathcal L$ は有限なので、両方の単調反復列は最小不動点で停止し、その不動点は一致する。
+定理~\ref{thm:finite-profile-saturation} により、それらは $G+(A\to\alpha)$ と $G+(A\to\beta)$ の基本プロファイルである。
+固定された古いプロファイルを引くと、正の基本導関数が一致する。
+\end{proof}
+
+\begin{remark}[精緻化であり必要性定理ではない]
+\label{rem:reachable-refinement}
+命題~\ref{prop:reachable-assignment-sufficiency} は、完全な演算子シグネチャによる十分条件を精緻化する。
+固定されたインスタンス $(G,h,A)$ に対しては、左辺 $A$ を持つ何らかの飽和計算の間に実際に現れうる割り当て上で右辺の振る舞いを比較すれば十分である。
+$\YY=(\Pow(M))^N$ 全体にわたる完全な演算子シグネチャは、この到達可能集合を計算しないための一様な十分不変量である。
+$\YY_A^{\mathrm{reach}}$ の外の割り当てが導関数決定に必要であるとは主張しない。
+\end{remark}
+
+\begin{example}[二状態射影オートマトン]
+\label{ex:two-state}
+$M=\mathbb Z/2\mathbb Z$（加法モジュロ $2$）とし、$h(a)=1$、$h(b)=0$ とする。
+\[
+G:\quad S\to aA\mid b,\qquad A\to a,\qquad B\to bb
+\]
+とする。
+すると $Y_G(A)=\{1\}$、$Y_G(B)=\{0\}$、$Y_G(S)=\{0\}$ である。
+左辺 $S$ と右辺 $\alpha\in\{S,A,B,a,b\}^*$ を持つ新しい規則を考える。
+射影されたイベント $1\in Y_{G+(S\to\alpha)}(S)\setminus Y_G(S)$ は $\alpha$ の古いパリティ値が奇数のときに生じる。
+$S$、$B$、$b$ は古い型 $0$ を持ち、$A$ と $a$ は古い型 $1$ を持つから、この射影されたイベントは状態 $q_0,q_1$、開始状態 $q_0$、受理状態 $q_1$、遷移関数
+\[
+\delta(q_i,X)=\begin{cases}
+q_{1-i}, & X\in\{A,a\},\\
+q_i, & X\in\{S,B,b\}
+\end{cases}
+\]
+を持つ二状態 DFA によって認識される。
+このオートマトンは射影されたイベントのみを認識し、必ずしも完全な基本導関数を認識するわけではない。
+完全な導関数ファイバーには定理~\ref{thm:opsig-morphism} の完全な有限モノイド射 $\eta^{\mathrm{op}}$ を使う。
+\end{example}
+
+\section{編集構文モノイド}
+\label{sec:edit-syntactic-monoid}
+
+前節では、演算子シグネチャ射を有限認識被覆として用いて正規性を証明した。
+この被覆は一般には必要以上に大きい。
+本節では、導関数の色分けそのものから定まる標準的な二側有限代数を取り出す。
+
+到達可能な導関数分割は、どの右辺が同じ導関数を生むかを記録する。
+しかしこの分割は連接に関して安定であるとは限らず、したがって一般にはモノイド商ではない。
+標準的な代数を得る通常の方法は、すべての左右文脈のもとで色分けを安定化することである。
+
+\begin{definition}[編集構文合同]
+\label{def:edit-syntactic-congruence}
+\(G\)、\(h\)、\(A\in N\) を固定し、\(\Gamma=N\cup\Sigma\) とおく。
+\(\Delta_A:\Gamma^*\to\mathfrak D_A\) を
+\[
+\Delta_A(\alpha)=\Der^h_{+(A\to\alpha),\Bas}(G)
+\]
+によって定まる導関数の色分けとする。
+\(\Gamma^*\) 上の関係 \(\equiv^{\mathrm{ed}}_{G,h,A}\) を
+\[
+\alpha\equiv^{\mathrm{ed}}_{G,h,A}\beta
+\quad\Longleftrightarrow\quad
+\Delta_A(u\alpha v)=\Delta_A(u\beta v)
+\text{ for all }u,v\in\Gamma^*
+\]
+によって定義する。
+商モノイド
+\[
+\mathrm{Syn}^{\mathrm{ed}}_{G,h,A}
+=
+\Gamma^*/{\equiv^{\mathrm{ed}}_{G,h,A}}
+\]
+を、この導関数色分けの\emph{編集構文モノイド}と呼ぶ。
+\end{definition}
+
+この合同は到達可能な導関数分割そのものではない。
+それはその分割の二側安定化であり、任意の左連接・右連接の後にも導関数色を保存するためにちょうど必要な情報を記憶する。
+
+\begin{theorem}[編集構文モノイドの有限性]
+\label{thm:edit-syntactic-congruence-finite}
+固定された \(G\)、\(h\)、\(A\in N\) に対して、関係
+\(\equiv^{\mathrm{ed}}_{G,h,A}\) は \(\Gamma^*\) 上の有限指数モノイド合同である。
+したがって \(\mathrm{Syn}^{\mathrm{ed}}_{G,h,A}\) は有限モノイドである。
+さらに、すべての逆基本導関数ファイバー \(\RHS_D\) は
+\(\equiv^{\mathrm{ed}}_{G,h,A}\) の同値類の合併であり、
+\(\mathrm{Syn}^{\mathrm{ed}}_{G,h,A}\) は到達可能な演算子シグネチャ像
+\(I=\eta^{\mathrm{op}}(\Gamma^*)\) の商によって誘導される。
+\end{theorem}
+
+\begin{proof}
+この関係は定義により二側合同である。
+実際、\(\alpha\equiv^{\mathrm{ed}}_{G,h,A}\beta\) ならば、すべての
+\(p,q,u,v\in\Gamma^*\) に対して
+\[
+\Delta_A(u(p\alpha q)v)=\Delta_A(u(p\beta q)v)
+\]
+である。
+したがって \(p\alpha q\equiv^{\mathrm{ed}}_{G,h,A}p\beta q\) である。
+
+次に有限指数性を示す。
+\(\eta^{\mathrm{op}}(\alpha)=\eta^{\mathrm{op}}(\beta)\) とする。
+\(\eta^{\mathrm{op}}\) はモノイド射なので、すべての \(u,v\in\Gamma^*\) に対して
+\[
+\eta^{\mathrm{op}}(u\alpha v)=\eta^{\mathrm{op}}(u\beta v)
+\]
+である。
+定理~\ref{thm:generated} と~\ref{thm:context} により、等しい演算子シグネチャは等しい正の基本導関数を決定する。
+よってすべての \(u,v\) に対して \(\Delta_A(u\alpha v)=\Delta_A(u\beta v)\) であり、
+\(\ker\eta^{\mathrm{op}}\subseteq\equiv^{\mathrm{ed}}_{G,h,A}\) である。
+\(\eta^{\mathrm{op}}\) は有限像を持つから、編集構文合同は有限指数を持つ。
+
+定義で \(u=v=\eps\) とおくと、同値な語は同じ導関数色を持つことがわかる。
+したがって各ファイバー \(\RHS_D\) は \(\equiv^{\mathrm{ed}}_{G,h,A}\) の同値類の合併である。
+最後に、包含 \(\ker\eta^{\mathrm{op}}\subseteq\equiv^{\mathrm{ed}}_{G,h,A}\) は、\(\Gamma^*\) から
+\(\mathrm{Syn}^{\mathrm{ed}}_{G,h,A}\) への商写像が到達可能像
+\(I=\eta^{\mathrm{op}}(\Gamma^*)\) を通って因子化することを意味する。
+同値に、\(\mathrm{Syn}^{\mathrm{ed}}_{G,h,A}\) は \(I\) のモノイド商によって誘導される。
+\end{proof}
+
+\begin{example}[非自明な編集構文商]
+\label{ex:nontrivial-edit-syntactic}
+\(N=\{S,A\}\)、\(\Sigma=\{a\}\) とし、\(G\) は生成規則 \(S\to A\) と \(A\to\eps\) を持つとする。
+\(M=\mathbb Z/2\mathbb Z\) をパリティの加法モノイドとし、\(h(a)=1\) とする。
+左辺を \(A\) に固定した追加を考える。
+
+右辺 \(aA\) と \(Aa\) は同じ古い全体値を持つ。
+実際、古い割り当て \(Y_G(A)=\{0\}\) のもとでは、どちらも \(\{1\}\) に評価される。
+また、どちらも \(A\) に対して新しい生成型、すなわち奇パリティを生む。
+しかし文脈への効果は異なる。
+追加 \(A\to aA\) では、再帰的な \(A\) の出現は左型 \(1\)、右型 \(0\) で到達されるため、\(A\) の文脈集合は \((1,0)\) を獲得する。
+一方、追加 \(A\to Aa\) で得られる対応する新しい文脈型は \((0,1)\) である。
+したがって、二つの右辺が同じ全体パリティ情報を持つにもかかわらず、\(\Delta_A(aA)\ne\Delta_A(Aa)\) である。
+
+合同の二側性もこの例で見える。
+右辺 \(A\) と \(\eps\) は、孤立して見るとどちらも空の正導関数を生むが、左文脈 \(a(\cdot)\) に入れると、それぞれ \(aA\) と \(a\) になる。
+追加 \(A\to aA\) は \(A\) に対して新しい文脈型 \((1,0)\) を寄与するが、\(A\to a\) は寄与しない。
+したがって、両者が同じ孤立導関数を持つにもかかわらず、\(A\not\equiv^{\mathrm{ed}}_{G,h,A}\eps\) である。
+このように、編集構文的な見方は、孤立した右辺の導関数値だけではなく、文脈のもとでの二側的な振る舞いを記録する。
+\end{example}
+
+\begin{remark}[有限制御の階層]
+\label{rem:finite-control-hierarchy}
+本稿の構成は、有限制御の四つの水準を分離する。
+周囲の演算子モノイド \(\OSig\) は普遍的な有限被覆である。
+その到達可能像 \(I=\eta^{\mathrm{op}}(\Gamma^*)\) は到達不能な演算子シグネチャを取り除く。
+編集構文モノイド \(\mathrm{Syn}^{\mathrm{ed}}_{G,h,A}\) は、すべての文脈のもとで導関数の色分けを保存する標準的な二側商である。
+最後に、\(\mathfrak D_A\) は到達可能な導関数値の有限集合にすぎない。
+写像 \(\mathrm{Syn}^{\mathrm{ed}}_{G,h,A}\to\mathfrak D_A\) は有限の色分けであり、一般にはモノイド射ではない。
+\end{remark}
+
+\section{有界非終端記号右辺と直接認識器}
+\label{sec:bounded-rhs}
+
+完全な演算子モノイド $\OSig$ は任意の右辺に対する一様な有限制御の証人を与えるが、非常に大きくなりうる。
+追加される右辺に現れる非終端記号出現数があらかじめ有界である場合には、より小さい認識器が得られる。
+線形右辺の結果は、以下のブロックデータ構成の $k=1$ の特殊例である。
+
+\begin{definition}[$k$-非終端記号有界右辺]
+\label{def:k-nonterminal-bounded-rhs}
+$k\ge 0$ に対して、語 $\alpha\in(N\cup\Sigma)^*$ が\emph{$k$-非終端記号有界}であるとは、非終端記号の出現数が高々 $k$ であることをいう。
+同値に、
+\[
+  \alpha=u_0B_1u_1\cdots B_tu_t
+\]
+と書ける。ただし $0\le t\le k$、$B_i\in N$、$u_i\in\Sigma^*$ である。
+\end{definition}
+
+このような右辺に対して、その\emph{ブロックデータ}を
+$(h(u_0),B_1,h(u_1),\ldots,B_t,h(u_t))$ とする。
+ここで各 $h(u_i)$ は終端ブロック部分モノイド $H_h=h(\Sigma^*)$ に属する。
+ブロックデータは非終端記号列と、その間に挟まる終端ブロックの $h$ 値を記録する。
+
+\begin{lemma}[ブロックデータは演算子シグネチャを決定する]
+\label{lem:block-data-determine-opsig}
+$k\ge 0$ を固定する。
+二つの $k$-非終端記号有界右辺
+\[
+  \alpha=u_0B_1u_1\cdots B_tu_t,
+  \qquad
+  \beta=v_0C_1v_1\cdots C_sv_s
+\]
+が同じブロックデータを持つとする。
+すなわち、$t=s$、すべての $i$ について $B_i=C_i$、かつすべての $i$ について $h(u_i)=h(v_i)$ とする。
+このとき $\OpSig_{G,h}(\alpha)=\OpSig_{G,h}(\beta)$ である。
+\end{lemma}
+
+\begin{proof}
+任意の生成型割り当て $Y$ に対して、$\alpha$ の全体値は
+\[
+  \{h(u_0)\}Y(B_1)\{h(u_1)\}\cdots Y(B_t)\{h(u_t)\}
+\]
+である。
+同じ式が $\beta$ に対しても成り立つ。
+非終端記号列と終端ブロックの $h$ 値が同じだから、すべての $Y$ で全体成分は一致する。
+
+出現データについても比較する。
+$i$ 番目の非終端記号出現の前置は、左側の部分ブロック
+$\{h(u_0)\}Y(B_1)\{h(u_1)\}\cdots\{h(u_{i-1})\}$
+を掛け合わせることで得られる。
+その出現の後置は、右側の部分ブロック
+$\{h(u_i)\}Y(B_{i+1})\cdots Y(B_t)\{h(u_t)\}$
+を掛け合わせることで得られる。
+これらの積は、同じブロックデータと割り当て $Y$ によって完全に決定される。
+したがって、すべての $B\in N$ とすべての $Y$ に対して、$B$ の出現が寄与する前置・後置対の集合は $\alpha$ と $\beta$ で一致する。
+よって演算子シグネチャは等しい。
+\end{proof}
+
+\begin{proposition}[$k$-非終端記号有界右辺に対する直接認識器]
+\label{prop:k-bounded-rhs-dfa}
+$G$、$h$、$A$、$k\ge 0$ を固定し、追加 $+(A\to\alpha)$ を $k$-非終端記号有界右辺に制限する。
+すべての正の基本導関数 $D$ に対して、制限された逆ファイバーは高々
+\[
+  1+\sum_{t=0}^{k}|N|^t|H_h|^{t+1}
+  \le
+  1+\sum_{t=0}^{k}|N|^t|M|^{t+1}
+\]
+状態の DFA によって認識される。
+ここで $H_h=h(\Sigma^*)$ は終端値が生成する $M$ の部分モノイドである。
+\end{proposition}
+
+\begin{proof}
+オートマトンはこれまでに読んだブロックデータを記録する。
+ちょうど $t\le k$ 個の非終端記号出現を持つ非 sink 状態は
+$(m_0,B_1,m_1,\ldots,B_t,m_t)$ の形を持つ。
+ここで各 $m_i\in H_h$ であり、各 $B_i\in N$ である。
+初期状態は $(\one)$ である。
+空の終端ブロックは値 $\one$ によって表される。
+終端記号 $a\in\Sigma$ を読むと、オートマトンは最後の成分 $m_t$ を $m_th(a)$ に置き換える。
+非終端記号 $B\in N$ を読むと、$t<k$ の場合には $B$ と新しい終端ブロック成分 $\one$ を追加する。
+$t=k$ の場合には bad sink へ移る。
+この bad sink は吸収的である。
+
+各 $t$ に対して、ちょうど $t$ 個の非終端記号出現を持つ非 sink 状態の数は $|N|^t|H_h|^{t+1}$ である。
+bad sink を加えると主張の上界が得られ、表示された $|M|$ による上界は $H_h\subseteq M$ から従う。
+最終的な非 sink 状態は入力のブロックデータを決定する。
+明確性のため、各 $m\in H_h$ に対して $h(w_m)=m$ を満たす代表終端語 $w_m\in\Sigma^*$ を一つずつ固定する。
+非 sink 状態
+$(m_0,B_1,m_1,\ldots,B_t,m_t)$
+には、右辺
+$w_{m_0}B_1w_{m_1}\cdots B_tw_{m_t}$
+から得られる導関数を割り当てる。
+この割り当ては代表の選び方に依存しない。
+実際、補題~\ref{lem:block-data-determine-opsig} により、同じブロックデータを持つすべての右辺は同じ演算子シグネチャを持ち、定理~\ref{thm:generated} と~\ref{thm:context} により、その演算子シグネチャは正の基本導関数を決定する。
+したがって、固定された導関数 $D$ に対して、ちょうど $D$ を誘導するブロックデータを持つ非 sink 状態を受理状態とし、bad sink は非受理状態とする。
+Bad sink は $k$ 個を超える非終端記号出現を持つ入力を処理する。
+したがって得られる $\Gamma^*$ 上の完全 DFA は、$k$-非終端記号有界右辺に制限された逆ファイバーを正確に認識する。
+この DFA の最小性は主張しない。
+\end{proof}
+
+\begin{corollary}[線形右辺]
+\label{cor:linear-rhs-dfa}
+右辺が終端語のみであるか、あるいは $u,v\in\Sigma^*$ と $B\in N$ に対して $uBv$ の形を持つ場合、すべての逆基本導関数ファイバーは高々
+$|H_h|+|N||H_h|^2+1\le |M|+|N||M|^2+1$
+状態の DFA によって認識される。
+\end{corollary}
+
+\begin{proof}
+これは命題~\ref{prop:k-bounded-rhs-dfa} の $k=1$ の場合である。
+$t=0$ の項は $|H_h|$ 個の終端語のみの状態を与え、$t=1$ の項は $|N||H_h|^2$ 個の一非終端記号状態を与える。
+さらに、一つの sink 状態が一個を超える非終端記号出現を持つ語を拒否する。
+$H_h\subseteq M$ であるから、これは粗い上界 $|M|+|N||M|^2+1$ 以下である。
+\end{proof}
+
+\begin{corollary}[$k$-非終端記号有界右辺に対する決定問題]
+\label{cor:k-bounded-rhs-decision}
+$k$-非終端記号有界右辺への制限のもとでは、逆導関数ファイバーのメンバーシップ、空性、有限性は命題~\ref{prop:k-bounded-rhs-dfa} の直接 DFA 上で決定可能である。
+受理状態が決まった後、メンバーシップは一回の DFA 実行で判定され、空性は受理状態の到達可能性であり、有限性は初期状態から受理状態へ至る経路上に閉路が存在しないことである。
+\end{corollary}
+
+\begin{proof}
+これらは DFA に対する標準的なグラフ理論的決定手続きである。
+この系は、導関数計算なしに受理状態が決まると主張しているわけではない。
+いったん受理状態が固定されれば、制限された逆ファイバーの問題が直接ブロックデータオートマトン上のグラフ検査に帰着される、という主張である。
+\end{proof}
+
+非終端記号出現数が無界になると、上の有限ブロックデータ構成は固定された有限状態空間を与えない。
+その場合には、主正規性定理で用いた完全な演算子モノイド $\OSig$ が一様な認識器を与える。
+\section{有限値輸送拡張}
+\label{sec:transported}
+
+本節の内容は主定理の証明には不要である。
+ここでは、同じ演算子シグネチャの方法が、単純な有限値輸送プロファイルの約束にも適用できることだけを記録する。
+詳細は付録~\ref{app:transported} に置く。
+そこでの約束では、古い生成規則出現は出現添字付きのまま扱い、新しい規則によって生じる輸送データは目標非終端記号ごとに集約する。
+この有限値化により、候補右辺の長さが無界であっても、導関数値の空間は有限に保たれる。
+\section{結論}
+\label{sec:conclusion}
+
+本稿では、固定された有限モノイド観測のもとで、文脈自由文法提示への正の単一規則追加が誘導する基本生成・両側文脈プロファイル導関数の逆問題を研究した。
+主な構成は、導関数の色分け \(\Delta_A\) を有限な演算子シグネチャモノイドを通じて分解することである。
+この有限分解から、各逆ファイバー \(\Delta_A^{-1}(D)\) が正規言語であることが従う。
+
+演算子シグネチャが必要になる理由は、右辺が古いプロファイルで一度だけ評価される値ではないからである。
+規則追加後の最小不動点飽和の全過程を通じて、同じ右辺は拡大された生成型割り当てのもとで再評価される。
+したがって、右辺は有限飽和過程全体に作用する有限作用素として扱う必要がある。
+演算子シグネチャは、この作用をすべての生成型割り当て上で記録する。
+
+構成された演算子シグネチャモノイドは普遍的な認識被覆であり、最小化された実装を意図するものではない。
+そのため本稿では、導関数の色分けから得られる標準的な編集構文合同も取り出した。
+また、右辺中の非終端記号出現数が有界である場合には、終端ブロック値と非終端記号列に基づくより小さい直接認識器を与えた。
+この場合、状態数は \(1+\sum_{t=0}^{k}|N|^t|H_h|^{t+1}\) で抑えられる。
+
+さらに、古い出現を出現添字付きで保ち、新しい輸送データを目標非終端記号ごとに集約する有限値の約束のもとでは、同じ方法が輸送プロファイルにも適用できる。
+この拡張は主定理には不要であるが、演算子シグネチャ法が基本プロファイルに限られないことを示している。
+
+以上により、所望の有限プロファイル変化を実現する候補右辺の集合は、正規言語として有限状態的に探索可能である。
+この意味で、本稿の結果は、文法提示に対する有限観測的な候補規則探索定理と見ることができる。
+
+\appendix
+
+
+\section{有限値輸送プロファイル}
+\label{app:transported}
+
+輸送プロファイルは、個々の非終端記号出現を通じた局所的な文脈輸送を記録する。
+この付録は本文の主定理には不要な有限値拡張を記録する。
+古い出現については、出現集合が旧文法によって固定されているため、出現ごとの輸送差分は固定有限余域を持つ。
+新しい出現については、出現数が可変右辺 $\alpha$ に依存する。
+したがって有限値の逆ファイバー定理では、以下で導入する集約された新しい輸送成分を用いる。
+生の出現ごとの列を保持する問題は、別の位置依存的な問題である。
+
+\begin{theorem}[古い出現の輸送導関数]
+\label{thm:old-transport}
+$o=(r,j)\in\Occ(P)$ を固定された古い規則 $r:D\to\beta$（$\beta_j=B$）内の古い出現とする。
+規則追加 $e=+(A\to\alpha)$ に対して、輸送差分
+$T_{G+e}(o)\setminus T_G(o)$
+は $\OpSig_{G,h}(\alpha)$ と固定された文法 $G$ によって決定される。
+\end{theorem}
+
+\begin{proof}
+古い出現 $o=(r,j)$ に対して
+\[
+T_{G+e}(o)=C_{G+e}(D)\cdot\bigl(Y_{G+e}(\beta_{<j}),Y_{G+e}(\beta_{>j})\bigr)
+\]
+が成り立つ。
+規則 $r:D\to\beta$ と位置 $j$ は $G$ の固定されたデータである。
+定理~\ref{thm:generated} と~\ref{thm:context} により、最終的な基本プロファイル $\Prof_h^{\Bas}(G+e)$ は $\OpSig_{G,h}(\alpha)$ によって決定される。
+したがって集合 $C_{G+e}(D)$、$Y_{G+e}(\beta_{<j})$、$Y_{G+e}(\beta_{>j})$ は決定される。
+よって $T_{G+e}(o)$ は決定され、固定された古い集合 $T_G(o)$ を引くことで決定された輸送差分が得られる。
+\end{proof}
+
+\begin{definition}[集約された新しい輸送導関数]
+\label{def:agg-new}
+$e=+(A\to X_1\cdots X_k)$ とし、$r_e$ を新しいラベル付き規則とする。
+$B\in N$ に対して、集約された新しい輸送集合を
+\[
+T^{\newagg}_{G+e}(B)=\bigcup_{j:X_j=B}T_{G+e}(o_{e,j})
+\]
+と定義する。ここで $o_{e,j}$ は新しい規則における位置 $j$ での $B$ の出現である。
+\end{definition}
+
+\begin{remark}[集約の意味と情報の損失]
+定義~\ref{def:agg-new} における集約は、生の出現添字付き輸送プロファイルを保持することを意図しない。
+その意味は、各目標非終端記号 $B$ に対して、追加された規則を通じて新しく利用可能になった輸送文脈型を記録することである。
+したがって基本文脈成分 $C(B)$ と同じ非終端記号ごとの粒度を持つ。
+
+これは出現の同一性を失う。
+たとえば新しい規則が $A\to BcB$ であれば、$B$ の最初の出現は前置型 $\{\one\}$ と後置型 $h(c)Y^+(B)$ を使った輸送文脈を受け取りうる一方、二番目の出現は前置型 $Y^+(B)h(c)$ と後置型 $\{\one\}$ を受け取りうる。
+集約されたプロファイルは $B$ に対して新しく利用可能になった輸送文脈型の合併を記憶するが、どの出現がどの要素を生成したか、また出現の左右順序は記憶しない。
+その情報が必要な場合、自然な無界定式化は有限値導関数ではなく正規トランスダクションか、または有界長の位置解決プロファイルである。
+\end{remark}
+
+\begin{theorem}[集約された新しい輸送導関数]
+\label{thm:agg-new}
+固定された $G$、$h$、$A$ に対して、族
+\[
+\bigl(T^{\newagg}_{G+(A\to\alpha)}(B)\bigr)_{B\in N}
+\]
+は $\OpSig_{G,h}(\alpha)$ によって決定される。
+\end{theorem}
+
+\begin{proof}
+$e=+(A\to\alpha)$ とし、$\eta^{\mathrm{op}}(\alpha)=(f,(O_B)_B)$ とし、$Y^+=Y_{G+e}$ および $C^+=C_{G+e}$ とする。
+定理~\ref{thm:generated} と~\ref{thm:context} により、最終的な基本プロファイル $(Y^+,C^+)$ は $\OpSig_{G,h}(\alpha)$ によって決定される。
+固定された $B\in N$ に対して
+\[
+T^{\newagg}_{G+e}(B)= \bigcup_{(P,Q)\in O_B[Y^+]} C^+(A)\cdot(P,Q)
+\]
+である。
+実際、$O_B[Y^+]=\OccSig_B^{Y^+}(\alpha)$ は定理~\ref{thm:opsig-morphism} による。
+集合 $C^+(A)$ は決定された最終的な基本プロファイルの一部であり、ファイバー $O_B[Y^+]$ は決定された割り当て $Y^+$ において評価された演算子シグネチャの一部である。
+新しい輸送成分は同じ目標非終端記号の出現にわたる合併として集約されているので、この有限値対象には出現の同一性や多重度は不要である。
+したがって $T^{\newagg}_{G+e}(B)$ はすべての $B\in N$ に対して決定される。
+\end{proof}
+
+\begin{corollary}[集約された輸送データによる正規性]
+\label{cor:regular-agg}
+新しい輸送成分が定義~\ref{def:agg-new} のように集約される場合、基本導関数、古い出現の輸送導関数、集約された新しい輸送導関数から成る結合されたオブジェクトに対するすべての逆ファイバーは正規言語である。
+\end{corollary}
+
+\begin{proof}
+定理~\ref{thm:old-transport} と~\ref{thm:agg-new} により、結合された導関数オブジェクトは $\eta^{\mathrm{op}}(\alpha)\in\OSig$ の有限関数である。
+定理~\ref{thm:regularity} と同じ逆像の議論が適用される。
+\end{proof}
+
+\begin{remark}[新しい輸送データを集約する理由]
+固定された文法では、輸送プロファイルは出現添字付きの有限データである。
+しかし逆問題では、新しい右辺が $\Gamma^*$ 全体を動くので、新しい出現数は無界である。
+集約された新しい輸送導関数は、各目標非終端記号 $B$ に対して、新しい規則中の $B$ の出現を通じて導入される輸送文脈型の合併を記録する。
+これにより固定有限余域が回復され、正規逆ファイバー定理が得られる。
+生の出現ごとの列を保持したい場合、自然な無界定式化は正規トランスダクションであり、明示的な長さまたは出現数の境界のもとでのみ有限値プロファイルとなる。
+\end{remark}
+
+\section{強化された古いシグネチャ反例}
+\label{app:multiset-counterexample}
+
+この付録では、古い出現データを多重集合値に精密化しても、正の基本導関数は一般には決定されないことを示す。
+
+\begin{definition}[割り当てにおける多重集合出現シグネチャ]
+\label{def:multiset-occurrence-signature}
+$Y:N\to\Pow(M)$ を生成型割り当てとする。
+$Y$ を終端記号には $Y(a)=\{h(a)\}$（$a\in\Sigma$）、空語には $Y(\eps)=\{\one\}$ として拡張し、$N\cup\Sigma$ 上の語には部分集合積によって拡張する。
+$\alpha=X_1\cdots X_k\in\Gamma^*$ と $B\in N$ に対して、$\MOccSig_B^Y(\alpha)$ を、$Y$ のもとで計算される $\alpha$ 内の $B$ の出現における前置・後置型対の有限多重集合と定義する。
+同値に、$(P,Q)\in\Pow(M)\times\Pow(M)$ の $\MOccSig_B^Y(\alpha)$ における多重度は
+\[
+  \bigl|
+  \{\,j\mid 1\le j\le k,
+  X_j=B,
+  \Eval{X_1\cdots X_{j-1}}{Y}=P,
+  \Eval{X_{j+1}\cdots X_k}{Y}=Q\,\}
+  \bigr|
+\]
+である。
+したがって $\MOccSig_B^Y(\alpha)$ は、集合値の出現シグネチャを多重度を保持する形で精密化するが、出現の実際の位置や左右順序までは記録しない。
+\end{definition}
+
+
+\begin{proposition}[多重集合値の古い出現データの不十分性]
+\label{prop:multiset-old-signature-insufficiency}
+文脈自由提示 $G=(N,\Sigma,P,S)$、有限モノイド射 $h:\Sigma^*\to M$、非終端記号 $A\in N$、および右辺 $\alpha,\beta\in\Gamma^*$ であって、次を満たすものが存在する。
+\begin{enumerate}
+\item[(i)] $\Eval{\alpha}{Y_G}=\Eval{\beta}{Y_G}$；
+\item[(ii)] すべての $X\in N$ に対して $\MOccSig_X^{Y_G}(\alpha)=\MOccSig_X^{Y_G}(\beta)$；
+\item[(iii)] $\Der^h_{+(A\to\alpha),\Bas}(G)\ne\Der^h_{+(A\to\beta),\Bas}(G)$。
+\end{enumerate}
+したがって、右辺の古い生成値と多重集合値の古い前置・後置出現データを合わせても、一般には正の基本導関数を決定しない。
+\end{proposition}
+
+\begin{proof}
+$\Sigma=\{c,d\}$ とする。
+$M$ を $\{x,y\}$ 上の切り捨て語モノイドとし、切り捨て長を $4$ とする。
+すなわち、$M$ の元は長さ高々 $4$ の語と吸収元 $\Omega$ であり、積は連接後の長さが高々 $4$ ならその連接、長さが $4$ を超えれば $\Omega$ とする。
+単位元は空語 $\one$ である。
+$h(c)=x$、$h(d)=y$ と定義する。
+
+$N=\{S,A,B\}$ とし、$G$ は生成規則
+\[
+  S\to A,
+  \qquad A\to\eps,
+  \qquad B\to\eps
+\]
+を持つとする。
+開始記号は $S$ である。
+このとき $Y_G(S)=Y_G(A)=Y_G(B)=\{\one\}$ であり、$B$ は開始記号から到達可能な文形式には現れないので $C_G(B)=\varnothing$ である。
+固定された左辺を $A$ とし、$\alpha=cABd$ と $\beta=cBAd$ を比較する。
+
+古い割り当て $Y_G$ のもとでは、両方の右辺は同じ生成値を持つ：
+\[
+  \Eval{cABd}{Y_G}=\{x\}\{\one\}\{\one\}\{y\}=\{xy\}
+  =\Eval{cBAd}{Y_G}.
+\]
+次に多重集合出現データを比較する。
+$cABd$ における $A$ の出現の前置型は $\{x\}$、後置型は $Y_G(Bd)=\{y\}$ である。
+$cBAd$ における $A$ の出現の前置型は $Y_G(cB)=\{x\}$、後置型は $\{y\}$ である。
+したがって $\MOccSig_A^{Y_G}(cABd)=\MOccSig_A^{Y_G}(cBAd)$ であり、どちらも $(\{x\},\{y\})$ を一回含む多重集合である。
+同様に、$B$ についても両右辺の多重集合出現データは $(\{x\},\{y\})$ を一回含む。
+$S$ はどちらの右辺にも現れない。
+よって (i) と (ii) が成り立つ。
+
+差が生じることを示す。
+$G_\alpha=G+(A\to cABd)$ とする。
+$B$ の左辺を持つ規則は $B\to\eps$ のみなので $Y_{G_\alpha}(B)=\{\one\}$ である。
+$A$ の生成型は、$Y(A)\supseteq\{\one\}$ と $Y(A)\supseteq\{x\}Y(A)\{y\}$ の最小解であり、切り捨てモノイドでは
+\[
+  Y_{G_\alpha}(A)=\{\one,xy,xxyy,\Omega\}
+\]
+となる。
+また、$S\to A$ による $A$ の出現から $(\one,\one)\in C_{G_\alpha}(A)$ である。
+新規則 $A\to cABd$ における $A$ の出現は前置型 $\{x\}$、後置型 $\{y\}$ を持つので、$C_{G_\alpha}(A)$ は対応する反復文脈を含む。
+新規則中の $B$ の出現を見ると、その前置は $cA$、後置は $d$ である。
+最終生成割り当てでは $Y_{G_\alpha}(cA)=\{x\}Y_{G_\alpha}(A)=\{x,xxy,\Omega\}$ であり、$xxy\in Y_{G_\alpha}(cA)$ である。
+したがって $(\one,\one)\in C_{G_\alpha}(A)$ と後置型 $\{y\}$ から、文脈輸送節により $(xxy,y)\in C_{G_\alpha}(B)$ が得られる。
+$C_G(B)=\varnothing$ であるから、この対は $A\to cABd$ の追加に対する $B$ の正の文脈導関数に属する。
+
+一方、$G_\beta=G+(A\to cBAd)$ とする。
+同様に $Y_{G_\beta}(A)=\{\one,xy,xxyy,\Omega\}$ である。
+しかし、新規則中の $B$ の出現は前置型 $Y_{G_\beta}(c)=\{x\}$ と後置型 $Y_{G_\beta}(Ad)=Y_{G_\beta}(A)\{y\}=\{y,xyy,\Omega\}$ を持つ。
+したがって $C_{G_\beta}(B)$ への寄与は $C_{G_\beta}(A)\cdot(\{x\},\{y,xyy,\Omega\})$ に含まれる。
+$(xxy,y)$ がこの集合に含まれるためには、ある $(\ell,\rho)\in C_{G_\beta}(A)$ が $\ell x=xxy$ を満たす必要がある。
+しかし $C_{G_\beta}(A)$ の非吸収な左成分は $x^k$ の形であり、$x^k x=x^{k+1}$ は決して $xxy$ ではない。
+$\ell=\Omega$ なら左成分は $\Omega$ になる。
+よって $(xxy,y)\notin C_{G_\beta}(B)$ である。
+
+したがって二つの規則追加に対する正の文脈導関数は異なる。
+
+この種の切り捨てモノイド計算では、\(\Omega\) は吸収元であるため、ある側が一度 \(\Omega\) になれば、その後の乗算でもその側は \(\Omega\) のままである。
+また、対称的な再帰連鎖では左右の成長が同期している。
+吸収が起こる前の対は \((x^k,y^k)\) の形であり、切り捨て境界を超えない限り、次の輸送はこれを \((x^{k+1},y^{k+1})\) に送る。
+したがって吸収は左右で同じ段階に起こり、\((\Omega,y^i)\) や \((x^i,\Omega)\) のような片側だけ吸収された対は生成されない。
+これで (iii) が従う。
+\end{proof}
+
+\begin{remark}[強化反例の範囲]
+\label{rem:scope-multiset-counterexample}
+命題~\ref{prop:multiset-old-signature-insufficiency} は、命題~\ref{prop:counterexample} を限定された意味で強化する。
+すなわち、古い前置・後置出現対を多重度付きで数えても、なお正の基本導関数を決定しないことを示す。
+これは、古い右辺から計算されるすべての不変量が失敗するという主張ではない。
+たとえば、非終端記号出現の正確な左右順序や位置を記録する不変量なら $cABd$ と $cBAd$ を区別できる。
+また、すべての固定インスタンスで $\YY=(\Pow(M))^N$ 全体にわたる完全な演算子シグネチャが必要だと主張しているわけでもない。
+要点は、古い割り当てでの評価データは、多重度を含めても、飽和の間に生成型割り当てが成長した後の右辺の作用を捉えないということである。
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Angluin1987}
+Angluin, D.
+\newblock Learning regular sets from queries and counterexamples.
+\newblock \textit{Information and Computation}, 75(2):87--106, 1987.
+
+
+\bibitem{Brzozowski1964}
+Brzozowski, J.~A.
+\newblock Derivatives of regular expressions.
+\newblock \textit{Journal of the ACM}, 11(4):481--494, 1964.
+
+\bibitem{ClarkEyraud2007}
+Clark, A. and Eyraud, R.
+\newblock Polynomial identification in the limit of substitutable context-free
+  languages.
+\newblock \textit{Journal of Machine Learning Research}, 8:1725--1745, 2007.
+
+\bibitem{delaHiguera2010}
+de~la~Higuera, C.
+\newblock \textit{Grammatical Inference: Learning Automata and Grammars}.
+\newblock Cambridge University Press, 2010.
+
+\bibitem{Eilenberg1974}
+Eilenberg, S.
+\newblock \textit{Automata, Languages, and Machines. Vol.~A}.
+\newblock Academic Press, 1974.
+
+\bibitem{Engelfriet1997ContextFreeGraphGrammars}
+Engelfriet, J.
+\newblock Context-free graph grammars.
+\newblock In G.~Rozenberg and A.~Salomaa, editors,
+  \textit{Handbook of Formal Languages, Vol.~3: Beyond Words},
+  pages 125--213. Springer, 1997.
+
+\bibitem{Gold1967}
+Gold, E.~M.
+\newblock Language identification in the limit.
+\newblock \textit{Information and Control}, 10(5):447--474, 1967.
+
+\bibitem{kuriyama2014prototype}
+Kuriyama, T.
+\newblock Learning algorithm for relation-substitutable context-free languages.
+\newblock arXiv preprint arXiv:1409.6247, version~3, 2014.
+
+\bibitem{kuriyamaCFG}
+Kuriyama, T.
+\newblock Distributional learning of context-free languages under fixed finite-monoid typing.
+\newblock HAL preprint hal-05597706v1, 2026.
+\newblock Available at \texttt{https://hal.science/hal-05597706}.
+
+\bibitem{Pin1986}
+Pin, J.-{\'E}.
+\newblock \textit{Varieties of Formal Languages}.
+\newblock North Oxford Academic, London, 1986.
+
+\bibitem{Rozenberg1997GraphGrammars}
+Rozenberg, G., editor.
+\newblock \textit{Handbook of Graph Grammars and Computing by Graph
+  Transformation, Vol.~1: Foundations}.
+\newblock World Scientific, 1997.
+
+\bibitem{Straubing1994}
+Straubing, H.
+\newblock \textit{Finite Automata, Formal Logic, and Circuit Complexity}.
+\newblock Birkh{\"a}user, Boston, 1994.
+
+\bibitem{Almeida1994}
+Almeida, J.
+\newblock \textit{Finite Semigroups and Universal Algebra}.
+\newblock World Scientific, Singapore, 1994.
+
+\bibitem{Yoshinaka2008}
+Yoshinaka, R.
+\newblock Identification in the limit of $k,\ell$-substitutable context-free
+  languages.
+\newblock In \textit{Grammatical Inference: Algorithms and Applications},
+  Lecture Notes in Computer Science, vol.~5278, pages 266--279.
+  Springer, 2008.
+
+\end{thebibliography}
+
+
+\end{document}
