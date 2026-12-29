@@ -42,14 +42,16 @@ func (w *Work) remoteRef() string { return "refs/remotes/origin/" + w.Branch }
 
 const baseRef = "refs/ktw/base"
 
-func (w *Work) git(dir string) (*git, error) {
-	bin := findGit(w.conf)
+func (w *Work) git(dir string) (*git, error) { return w.home.newGit(w.conf, dir) }
+
+func (h *Home) newGit(conf *Config, dir string) (*git, error) {
+	bin := findGit(conf)
 	if bin == "" {
 		return nil, &AppError{Code: "nogit", Msg: "Git for Windows が見つかりません。インストール後に Chrome を再起動してください。", Detail: "https://gitforwindows.org/\nまたはコマンドプロンプトで: winget install --id Git.Git -e"}
 	}
 	g := &git{bin: bin, dir: dir, extra: []string{
 		"-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "core.fsmonitor=false",
-		"-c", "core.hooksPath=" + w.home.path("data", "nohooks"), // リポジトリ内外のフックを実行しない
+		"-c", "core.hooksPath=" + h.path("data", "nohooks"), // リポジトリ内外のフックを実行しない
 		"-c", "commit.gpgSign=false", "-c", "core.quotePath=false",
 	}}
 	if runtime.GOOS == "windows" {

@@ -6,11 +6,19 @@ export function el(tag, props = {}, ...kids) {
   return e;
 }
 
-/** items() が返す項目: null=区切り、[表示, キー, 処理, 有効, チェック]、または {label, href, run, checked}（リンク） */
+/** menus は [表示, items]、または押すとすぐ動く [表示, null, 処理, アイコン]（末尾に置く）。
+    items() が返す項目: null=区切り、[表示, キー, 処理, 有効, チェック]、または {label, href, run, checked}（リンク） */
 export class Menubar {
   constructor(bar, menus, onClose) {
     this.bar = bar; this.menus = menus; this.onClose = onClose; this.open = -1;
-    menus.forEach(([label], i) => bar.append(el("button", {
+    this.count = menus.filter(m => m[1]).length;
+    menus.forEach(([label, items, run, icon], i) => {
+      if (items) return;
+      const b = el("button", { className: "action", onclick: () => { this.close(false); run(); } }, label);
+      b.setAttribute("role", "menuitem"); b.insertAdjacentHTML("beforeend", icon);
+      menus[i].button = b;
+    });
+    menus.forEach(([label], i) => bar.append(menus[i].button || el("button", {
       textContent: label, role: "menuitem",
       onpointerdown: e => { if (e.button) return; e.preventDefault(); this.open === i ? this.close() : this.show(i); },
       onpointerenter: () => { if (this.open >= 0 && this.open !== i) this.show(i); },
@@ -63,7 +71,7 @@ export class Menubar {
   }
   key(e) {
     if (this.open < 0 || !this.menu) return;
-    const list = [...this.menu.querySelectorAll("[role=menuitem]:not([aria-disabled=true])")], i = list.findIndex(b => b.classList.contains("hl")), n = this.menus.length;
+    const list = [...this.menu.querySelectorAll("[role=menuitem]:not([aria-disabled=true])")], i = list.findIndex(b => b.classList.contains("hl")), n = this.count;
     const act = {
       Escape: () => this.close(), ArrowLeft: () => this.show((this.open + n - 1) % n), ArrowRight: () => this.show((this.open + 1) % n),
       ArrowDown: () => list.length && this.mark(list[(i + 1) % list.length]), ArrowUp: () => list.length && this.mark(list[(i + list.length) % list.length === i ? list.length - 1 : (i <= 0 ? list.length : i) - 1]),

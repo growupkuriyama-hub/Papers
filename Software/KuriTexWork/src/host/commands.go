@@ -249,6 +249,15 @@ func init() {
 			}
 			return true, nil, w.resolve(s.ctx, a.Choice)
 		}),
+		"fullRefreshCheck": on(func(s *server, id int64, _ none) (any, []byte, error) {
+			r, _, err := s.home.planFullRefresh(s.ctx, true, func(t string) { s.progress(id, t) })
+			return r, nil, err
+		}),
+		"fullRefresh": on(func(s *server, id int64, a struct {
+			Token string `json:"token"`
+		}) (any, []byte, error) {
+			return true, nil, s.home.fullRefresh(s.ctx, a.Token, func(t string) { s.progress(id, t) })
+		}),
 		"upgradeCheck": on(func(s *server, _ int64, _ none) (any, []byte, error) {
 			r, err := s.home.upgradeCheck(s.ctx)
 			return r, nil, err

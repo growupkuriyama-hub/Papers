@@ -65439,6 +65439,7 @@ var icons = {
   run: svg(`<circle cx="9" cy="9" r="8" fill="#2fa32f"/><path d="M6.800 4.800 13 9l-6.200 4.200z" fill="#fff"/>`),
   stop: svg(`<circle cx="9" cy="9" r="8" fill="#cc2a2a"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2.200"/>`),
   save: svg(`<path d="M2 2h11l3 3v11H2z" fill="#4a6fa5"/><path d="M5 2h7v5H5z" fill="#e8eef7"/><path d="M4.500 10h9v6h-9z" fill="#fff"/><path d="M9.500 3h1.500v3H9.500z" fill="#4a6fa5"/>`),
+  blank: svg(`<path d="M3.500 1.500h7l4 4v11h-11z" fill="#fff" stroke="#666"/><path d="M10.500 1.500v4h4" fill="#e6e6e6" stroke="#666"/>`),
   undo: svg(arrow),
   redo: svg(`<g transform="matrix(-1 0 0 1 18 0)">${arrow}</g>`),
   find: svg(`<circle cx="7.500" cy="7.500" r="4.700" fill="#eaf3fb" stroke="#555" stroke-width="1.700"/><path d="m11 11 5 5" stroke="#555" stroke-width="2.400"/>`)
@@ -65457,7 +65458,18 @@ var Menubar = class {
     this.menus = menus;
     this.onClose = onClose;
     this.open = -1;
-    menus.forEach(([label], i2) => bar.append(el("button", {
+    this.count = menus.filter((m) => m[1]).length;
+    menus.forEach(([label, items, run2, icon], i2) => {
+      if (items) return;
+      const b = el("button", { className: "action", onclick: () => {
+        this.close(false);
+        run2();
+      } }, label);
+      b.setAttribute("role", "menuitem");
+      b.insertAdjacentHTML("beforeend", icon);
+      menus[i2].button = b;
+    });
+    menus.forEach(([label], i2) => bar.append(menus[i2].button || el("button", {
       textContent: label,
       role: "menuitem",
       onpointerdown: (e) => {
@@ -65529,7 +65541,7 @@ var Menubar = class {
   }
   key(e) {
     if (this.open < 0 || !this.menu) return;
-    const list = [...this.menu.querySelectorAll("[role=menuitem]:not([aria-disabled=true])")], i2 = list.findIndex((b) => b.classList.contains("hl")), n = this.menus.length;
+    const list = [...this.menu.querySelectorAll("[role=menuitem]:not([aria-disabled=true])")], i2 = list.findIndex((b) => b.classList.contains("hl")), n = this.count;
     const act = {
       Escape: () => this.close(),
       ArrowLeft: () => this.show((this.open + n - 1) % n),
@@ -65818,7 +65830,9 @@ async function run() {
         label = p;
         say(p, true);
       });
-    } catch (e) { r = {ok:false,errors:[{msg:e.message+" "+(e.detail||"")}]}; } finally {
+    } catch (e) {
+      r = { ok: false, errors: [{ msg: e.message + " " + (e.detail || "") }] };
+    } finally {
       clearInterval(tick);
     }
     if (r.stopped) {
@@ -65906,7 +65920,7 @@ function showErrors(r) {
     el("button", { onclick: () => toggleLog(pre) }, "ログを表示"),
     el("button", { onclick: hideOutput, title: "閉じる" }, "×")
   ), list, pre);
-  globalThis.KTWDiagnostics.attach({host,info:info2,engine:r.engine||ui.engine,errors:r.errors,version:VERSION,pre,bar:o.firstElementChild,say});
+  globalThis.KTWDiagnostics.attach({ host, info: info2, engine: r.engine || ui.engine, errors: r.errors, version: VERSION, pre, bar: o.firstElementChild, say });
 }
 async function toggleLog(pre) {
   if (!pre.hidden) return void (pre.hidden = true);
@@ -66015,6 +66029,49 @@ async function update(upload = false) {
   } finally {
     updating = false;
     $("tb-update").disabled = $("tb-upload").disabled = !writable;
+  }
+}
+async function fullRefresh() {
+  if (compiling || updating) return say("組版または更新が終わってから押してください");
+  updating = true;
+  fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
+  try {
+    say("GitHub に接続しています", true);
+    const plan = await host.call("fullRefreshCheck", {}, (t2) => say(t2, true));
+    say("");
+    if (plan.clones.every((c) => c.latest)) return void say("Papers と Research-Library は、すでに GitHub の最新版です", true);
+    const list = (a) => a.slice(0, 5).map((n) => "　　" + n).join("\n") + (a.length > 5 ? `
+　　ほか${a.length - 5}件` : "");
+    let lost = false;
+    const lines = plan.clones.map((c) => {
+      const l = [c.incoming ? `・GitHub の新しい変更 ${c.incoming}件を反映します` : c.latest ? "・すでに最新です" : "・GitHub の main に戻します"];
+      if (c.latest) return `【${c.name}】
+` + l[0];
+      if (c.branch !== "main") l.push(`・今のブランチは「${c.branch || "なし"}」です。その位置が main の内容に変わります`);
+      if (c.dirty.length) l.push(`・破棄: 未コミットの変更 ${c.dirty.length}件
+` + list(c.dirty));
+      if (c.unpushed) l.push(`・破棄: GitHub に未送信のコミット ${c.unpushed}件`);
+      if (c.overwrite.length) l.push(`・上書き: 未登録のファイル ${c.overwrite.length}件
+` + list(c.overwrite));
+      lost ||= !!(c.dirty.length || c.unpushed || c.overwrite.length);
+      return `【${c.name}】
+` + l.join("\n");
+    });
+    if (!await ask({ title: "全刷新", body: `${plan.folder} の Papers と Research-Library を GitHub の最新版で上書きします。
+
+${lines.join("\n\n")}
+
+${lost ? "「破棄」「上書き」の内容は元に戻せません。" : "失われる変更はありません。"}
+KuriTexWork で編集中の原稿には触れません。`, buttons: [["キャンセル", null], ["全刷新する", true]] })) return;
+    await host.call("fullRefresh", { token: plan.token }, (t2) => say(t2, true));
+    say("全刷新が完了しました。Papers と Research-Library は GitHub の最新版です", true);
+  } catch (e) {
+    say("");
+    await errorDialog(e);
+  } finally {
+    updating = false;
+    fullButton.disabled = false;
+    $("tb-update").disabled = $("tb-upload").disabled = !(ready && writable);
   }
 }
 var upgradeChannel = new BroadcastChannel("ktw-upgrade");
@@ -66340,19 +66397,24 @@ async function taggedMenu(tag) {
     const res = await fetch(chrome.runtime.getURL("contents.json"), { cache: "no-store" });
     if (!res.ok) throw new Error("contents.json: " + res.status);
     const catalog = (await res.json()).contents;
-    const byId = new Map(catalog.map(c => [c.id, c]));
+    const byId = new Map(catalog.map((c) => [c.id, c]));
     let entries;
     try {
       await loadContents();
-      entries = contents.map(c => ({ ...byId.get(c.id), ...c }));
+      entries = contents.map((c) => ({ ...byId.get(c.id), ...c }));
     } catch (e) {
       if (tag !== "reading") throw e;
       entries = catalog;
     }
-    return entries.filter(c => (c.tag || "content") === tag).map(c => {
-      if (c.pending) return [c.title, "", () => {}, false];
-      return { label: c.title, href: "editor.html?id=" + encodeURIComponent(c.id),
-        run: () => openContent(c.id), checked: c.id === info2?.id };
+    return entries.filter((c) => (c.tag || "content") === tag).map((c) => {
+      if (c.pending) return [c.title, "", () => {
+      }, false];
+      return {
+        label: c.title,
+        href: "editor.html?id=" + encodeURIComponent(c.id),
+        run: () => openContent(c.id),
+        checked: c.id === info2?.id
+      };
     });
   } catch (e) {
     return [["設定ファイルを読めません", "", () => errorDialog(e), true]];
@@ -66465,8 +66527,11 @@ new Menubar($("menubar"), [
     }, true],
     null,
     ["KuriTexWorkについて", "", () => ask({ title: "KuriTexWork " + VERSION, body: "Chrome のタブで使う、TeXworks 風の LaTeX 執筆環境です。\nTeXworks 本体は含まず、画面と操作を独自に再実装しています。\n\n使用部品: CodeMirror 6（MIT）、PDF.js（Apache License 2.0）\nTeXworks は TeXworks 開発チームの著作物です。", buttons: [["閉じる", null]] }), true]
-  ]]
+  ]],
+  ["全刷新", null, fullRefresh, icons.blank]
 ], () => ready && editor.focus());
+var fullButton = $("menubar").lastElementChild;
+fullButton.title = "PC の Papers と Research-Library を GitHub の最新版で上書きします（確認画面が出ます）";
 function help() {
   return ask({ title: "操作の一覧", buttons: [["閉じる", null]], body: [
     "Ctrl+Enter　　タイプセット／中止（Ctrl+T は Chrome の新規タブのため）",
@@ -66477,7 +66542,8 @@ function help() {
     "Ctrl+H　　　　置換　　Ctrl+G / F3　次を検索",
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
-    "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信"
+    "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
+    "「全刷新」でPCの Papers と Research-Library を GitHub の最新版で上書き"
   ].join("\n") });
 }
 async function revert() {

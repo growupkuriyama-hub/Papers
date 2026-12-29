@@ -324,6 +324,34 @@ async function update(upload = false) {
     updating = false; $("tb-update").disabled = $("tb-upload").disabled = !writable;
   }
 }
+// ---------- 全刷新（PC の Papers と Research-Library を GitHub の main に戻す。works/ には触れない） ----------
+async function fullRefresh() {
+  if (compiling || updating) return say("組版または更新が終わってから押してください");
+  updating = true; fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
+  try {
+    say("GitHub に接続しています", true);
+    const plan = await host.call("fullRefreshCheck", {}, t => say(t, true));
+    say("");
+    if (plan.clones.every(c => c.latest)) return void say("Papers と Research-Library は、すでに GitHub の最新版です", true);
+    const list = a => a.slice(0, 5).map(n => "　　" + n).join("\n") + (a.length > 5 ? `\n　　ほか${a.length - 5}件` : "");
+    let lost = false;
+    const lines = plan.clones.map(c => {
+      const l = [c.incoming ? `・GitHub の新しい変更 ${c.incoming}件を反映します` : c.latest ? "・すでに最新です" : "・GitHub の main に戻します"];
+      if (c.latest) return `【${c.name}】\n` + l[0];
+      if (c.branch !== "main") l.push(`・今のブランチは「${c.branch || "なし"}」です。その位置が main の内容に変わります`);
+      if (c.dirty.length) l.push(`・破棄: 未コミットの変更 ${c.dirty.length}件\n` + list(c.dirty));
+      if (c.unpushed) l.push(`・破棄: GitHub に未送信のコミット ${c.unpushed}件`);
+      if (c.overwrite.length) l.push(`・上書き: 未登録のファイル ${c.overwrite.length}件\n` + list(c.overwrite));
+      lost ||= !!(c.dirty.length || c.unpushed || c.overwrite.length);
+      return `【${c.name}】\n` + l.join("\n");
+    });
+    if (!await ask({ title: "全刷新", body: `${plan.folder} の Papers と Research-Library を GitHub の最新版で上書きします。\n\n${lines.join("\n\n")}\n\n${lost ? "「破棄」「上書き」の内容は元に戻せません。" : "失われる変更はありません。"}\nKuriTexWork で編集中の原稿には触れません。`, buttons: [["キャンセル", null], ["全刷新する", true]] })) return;
+    await host.call("fullRefresh", { token: plan.token }, t => say(t, true));
+    say("全刷新が完了しました。Papers と Research-Library は GitHub の最新版です", true);
+  } catch (e) { say(""); await errorDialog(e); } finally {
+    updating = false; fullButton.disabled = false; $("tb-update").disabled = $("tb-upload").disabled = !(ready && writable);
+  }
+}
 // ---------- KuriTexWork 自体のバージョン更新（押したときだけ） ----------
 const upgradeChannel = new BroadcastChannel("ktw-upgrade");
 upgradeChannel.onmessage = async ({ data }) => { // ほかのタブ: 編集内容を退避してから知らせる
@@ -652,7 +680,10 @@ new Menubar($("menubar"), [
     ["動作環境の確認", "", async () => { try { say("確認しています", true); const { text } = await host.call("environment"); say(""); await ask({ title: "動作環境", body: text, buttons: [["閉じる", null]] }); } catch (e) { errorDialog(e); } }, true], null,
     ["KuriTexWorkについて", "", () => ask({ title: "KuriTexWork " + VERSION, body: "Chrome のタブで使う、TeXworks 風の LaTeX 執筆環境です。\nTeXworks 本体は含まず、画面と操作を独自に再実装しています。\n\n使用部品: CodeMirror 6（MIT）、PDF.js（Apache License 2.0）\nTeXworks は TeXworks 開発チームの著作物です。", buttons: [["閉じる", null]] }), true],
   ]],
+  ["全刷新", null, fullRefresh, icons.blank],
 ], () => ready && editor.focus());
+const fullButton = $("menubar").lastElementChild;
+fullButton.title = "PC の Papers と Research-Library を GitHub の最新版で上書きします（確認画面が出ます）";
 
 function help() {
   return ask({ title: "操作の一覧", buttons: [["閉じる", null]], body: [
@@ -665,6 +696,7 @@ function help() {
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
     "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
+    "「全刷新」でPCの Papers と Research-Library を GitHub の最新版で上書き",
   ].join("\n") });
 }
 async function revert() {
