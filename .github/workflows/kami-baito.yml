@@ -1,0 +1,36 @@
+name: 神バイトの方法 PDF
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Literature/01_kami-baito-no-houhou/**'
+      - '.github/workflows/kami-baito.yml'
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Literature/01_kami-baito-no-houhou
+    env:
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Literature/01_kami-baito-no-houhou
+      - name: Install Japanese TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-luatex texlive-latex-extra texlive-fonts-recommended latexmk poppler-utils
+      - name: Typeset and verify PDF
+        run: |
+          latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname=kami-baito 原稿.tex
+          pdfinfo kami-baito.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kami-baito
+          path: Literature/01_kami-baito-no-houhou/kami-baito.pdf
+          if-no-files-found: error

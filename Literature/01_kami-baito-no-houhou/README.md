@@ -12,6 +12,12 @@
 - 第２部　「神正社員」の探し方
 - おわりに・本当の神仕事を見つけよう
 
+## PDFを入手する
+
+[GitHub Actions「神バイトの方法 PDF」](https://github.com/growupkuriyama-hub/Papers/actions/workflows/kami-baito.yml) で、main の直近の成功した実行を開き、Artifacts の **kami-baito** をダウンロードします。ZIPの中に `kami-baito.pdf` があります。ダウンロードには GitHub へのログインが必要です。
+
+このフォルダの更新時に自動で組版します。書き込み権限があれば、同じ画面の **Run workflow** から再実行できます。奥付の日付には日本時間を使います。
+
 ## 原稿と組版
 
 初回登録時の原稿とスタイルファイルは著者提供のままです。改訂履歴は Git で管理します。
