@@ -1,0 +1,57 @@
+name: KuriTexWork label build
+on:
+  push:
+    branches: [build/kuritexwork-label-123]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Software/KuriTexWork
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: Software/KuriTexWork
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          bash src/build.sh
+          (cd src/host && go test ./...)
+          for n in 16 32 48; do cmp extension/icon$n.png extension/kuriyama-tab-$n.png; done
+          grep -q 'ファイル更新✨' extension/editor.html
+          grep -q 'KuriTexWorkをGrowUp🌱' extension/editor.html
+          python -m pip install playwright
+          python -m playwright install chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import os
+          root=os.path.abspath("extension")
+          with sync_playwright() as p:
+              c=p.chromium.launch_persistent_context("",channel="chromium",headless=True,args=["--disable-extensions-except="+root,"--load-extension="+root])
+              w=c.service_workers[0] if c.service_workers else c.wait_for_event("serviceworker",timeout=12000)
+              pg=c.new_page()
+              pg.goto(w.url.rsplit("/",1)[0]+"/editor.html?id=kanazawa")
+              pg.wait_for_timeout(2500)
+              print("BUTTONS", pg.locator("#tb-update").text_content(),pg.locator("#tb-upgrade").text_content())
+              print("FAVICON",pg.evaluate("async()=> (await chrome.tabs.getCurrent()).favIconUrl"))
+              print("LINKS",pg.evaluate("async()=> Promise.all([...document.querySelectorAll('link[rel=icon]')].map(async l=>{const i=new Image();i.src=l.href;await i.decode();return i.width}))"))
+              btn=pg.locator("#tb-upgrade")
+              assert btn.text_content()=="KuriTexWorkをGrowUp🌱"
+              for width in (1024,1280,1920):
+                  pg.set_viewport_size(dict(width=width,height=800))
+                  assert btn.evaluate("(b)=>b.scrollWidth<=b.clientWidth && b.getBoundingClientRect().right<=innerWidth")
+                  print("OK width",width)
+              c.close()
+          PY
+
+          git add -f extension native-host/bin/kuritexwork-host.exe release.json LICENSES/npm
+          git diff --cached --stat
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build KuriTexWork 1.2.3'
+          git push origin HEAD:refs/heads/build/kuritexwork-label-123

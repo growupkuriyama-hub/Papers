@@ -44,7 +44,7 @@ GitHub に接続できて、Chrome の複数タブで作品ごとに開ける、
 - force push の機能はありません。送信直前に「対象フォルダー以外が変わらないこと」を確認し、違えば中止します。
 - ローカルで誤って消したファイルは、次の「ファイル更新✨」で GitHub から戻ります。GitHub 側のファイルを消す機能はありません。
 
-## 「GrowUp🌱」（KuriTexWork 本体の更新）
+## 「KuriTexWorkをGrowUp🌱」（KuriTexWork 本体の更新）
 
 原稿の「ファイル更新✨」とは別のボタンです。**原稿・GitHub 未同期の変更・バックアップ・作品設定・表示位置には触れません。**
 
@@ -63,7 +63,7 @@ GitHub に接続できて、Chrome の複数タブで作品ごとに開ける、
 
 ## 作品の追加方法
 
-作品一覧の正本は GitHub の `Software/KuriTexWork/config/contents.json` です。ここが変わると、**「GrowUp🌱」を押すだけで届きます**（本体の版を上げる必要も、ビルドも不要です）。ChatGPT や Claude に次のように頼んでください。
+作品一覧の正本は GitHub の `Software/KuriTexWork/config/contents.json` です。ここが変わると、**「KuriTexWorkをGrowUp🌱」を押すだけで届きます**（本体の版を上げる必要も、ビルドも不要です）。ChatGPT や Claude に次のように頼んでください。
 
 > growupkuriyama-hub/Papers の Software/KuriTexWork の「コンテンツ」に、（リポジトリとフォルダー）を「（表示名）」で追加してください。変更するのは config/contents.json だけです。
 
@@ -144,7 +144,7 @@ SyncTeX は、組版時の `-synctex=1` で作られる座標データを読ん�
 - 補助プログラムは、この拡張機能からの、決まった命令だけを受け付けます
 - ファイル操作は作品フォルダー内に限定し、リンク等で外へ出る操作を拒否します
 - TeX の外部コマンド実行（shell-escape）は常に無効です
-- 外部サーバー・テレメトリー・CDN は使いません。通信は「初回取得」「ファイル更新✨」「GrowUp🌱」の GitHub だけです
+- 外部サーバー・テレメトリー・CDN は使いません。通信は「初回取得」「ファイル更新✨」「KuriTexWorkをGrowUp🌱」の GitHub だけです
 
 ## 既知の制約
 
@@ -171,7 +171,7 @@ SyncTeX は、組版時の `-synctex=1` で作られる座標データを読ん�
 
 ## 正式版の登録方法（改良を頼むとき）
 
-このフォルダー（`Software/KuriTexWork`）が、ソース兼・配布元です。`release.json` が「正式版の登録証」で、これを作り直して push したときだけ「GrowUp🌱」に現れます。ソースを直しただけでは配布されません。
+このフォルダー（`Software/KuriTexWork`）が、ソース兼・配布元です。`release.json` が「正式版の登録証」で、これを作り直して push したときだけ「KuriTexWorkをGrowUp🌱」に現れます。ソースを直しただけでは配布されません。
 
 **ChatGPT や Claude への頼み方（例）**
 
