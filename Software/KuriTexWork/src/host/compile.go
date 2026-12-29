@@ -210,11 +210,25 @@ func (w *Work) compile(ctx context.Context, engID string, progress func(string))
 func (w *Work) passes(ctx context.Context, tb *texTools, eng *engine, bin string, res *compileResult, progress func(string)) (broken bool, err error) {
 	job := w.jobname()
 	args := []string{"-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-no-shell-escape", "-output-directory=" + buildDir, "-jobname=" + job, w.Tex}
+	miktex, began := isMiKTeX(bin), time.Now()
+	if miktex {
+		// 足りないパッケージだけを、その場で自動導入する。この組版だけの指定で、MiKTeX の設定は変えない。
+		// 指定しないと MiKTeX は途中で確認画面を出そうとし、補助プログラムからでは異常終了することがある
+		args = append([]string{"--enable-installer"}, args...)
+	}
 	os.Remove(w.buildPath(job + ".pdf"))
 	before := w.auxState()
 	for res.Passes = 1; ; res.Passes++ {
-		progress(fmt.Sprintf("%s で組版中（%d回目）", eng.name, res.Passes))
+		label := fmt.Sprintf("%s で組版中（%d回目）", eng.name, res.Passes)
+		progress(label)
+		stopNote := func() bool { return true }
+		if miktex {
+			stopNote = time.AfterFunc(15*time.Second, func() {
+				progress(label + "　足りないパッケージを導入していることがあります。そのままお待ちください")
+			}).Stop
+		}
 		out, code, err := w.run(ctx, tb, w.Dir(), nil, bin, args...)
+		stopNote()
 		if ctx.Err() != nil {
 			return false, nil
 		}
@@ -225,7 +239,13 @@ func (w *Work) passes(ctx context.Context, tb *texTools, eng *engine, bin string
 		if code != 0 {
 			res.Errors, broken = w.parseErrors(log)
 			if len(res.Errors) == 0 {
-				res.Errors = []texError{{Msg: tail(out, 600), Ja: "組版が異常終了しました。ログを確認してください。"}}
+				msg := tail(out, 600)
+				if miktex {
+					if f := miktexFatal(eng.cmd, began); f != "" {
+						msg += "\nMiKTeX の記録:\n" + f
+					}
+				}
+				res.Errors = []texError{{Msg: msg, Ja: "組版が異常終了しました。ログを確認してください。"}}
 			}
 			return broken, nil
 		}

@@ -66546,49 +66546,50 @@ async function checkOutside() {
     }
   });
 }
-// Local first aid: change only standalone paragraph breaks pinpointed by LuaLaTeX.
-function ktwBreaks(doc, errors) {
-  const changes = new Map();
+function ktwBreaks(doc2, errors) {
+  const changes = /* @__PURE__ */ new Map();
   for (const e of errors) {
-    if (!e.main || !Number.isInteger(e.line) || e.line < 2 || e.line > doc.lines ||
-        !/there's no line here to end/i.test(e.msg || "")) return [];
+    if (!e.main || !Number.isInteger(e.line) || e.line < 2 || e.line > doc2.lines || !/there's no line here to end/i.test(e.msg || "")) return [];
     let n = e.line;
-    if (!doc.line(n).text.trim()) n--;
-    const l = doc.line(n);
-    if (n < 2 || doc.line(n-1).text.trim() || !/^[ \t]*\\{2,3}[ \t]*$/.test(l.text)) return [];
-    changes.set(n, {from:l.from, to:l.to, insert:"\\vspace{\\baselineskip}"});
+    if (!doc2.line(n).text.trim()) n--;
+    const l = doc2.line(n);
+    if (n < 2 || doc2.line(n - 1).text.trim() || !/^[ \t]*\\{2,3}[ \t]*$/.test(l.text)) return [];
+    changes.set(n, { from: l.from, to: l.to, insert: "\\vspace{\\baselineskip}" });
   }
-  return [...changes.values()].sort((a,b) => a.from-b.from);
+  return [...changes.values()].sort((a, b) => a.from - b.from);
 }
-let ktwTreating = false;
+var ktwTreating = false;
 async function ktwFirstAid(result, snapshot) {
   if (ktwTreating || compiling || updating || !ready || !writable || editor.composing)
     return say("編集可能な状態で、処理が終わってから押してください");
   const original = editor.doc;
-  const valid = () => snapshot && snapshot === failedCompile && !dirty &&
-    editor.doc === original && original.eq(snapshot.doc) && writable && !compiling && !updating;
+  const valid = () => snapshot && snapshot === failedCompile && !dirty && editor.doc === original && original.eq(snapshot.doc) && writable && !compiling && !updating;
   if (!valid()) return say("原稿が変わっています。もう一度組版してください", true);
   const edits = ktwBreaks(original, result.errors);
   if (!edits.length) return say("安全に自動修正できる改行エラーではありません。原稿は変更していません", true);
   ktwTreating = true;
   let trial = null;
   try {
-    await chrome.storage.local.set({["firstAid:"+info2.id]:{text:editor.text, time:Date.now()}});
+    await chrome.storage.local.set({ ["firstAid:" + info2.id]: { text: editor.text, time: Date.now() } });
     if (!valid()) return say("処理を中止しました。もう一度組版してください");
     editor.setReadOnly(true);
-    editor.view.dispatch({changes:edits});
+    editor.view.dispatch({ changes: edits });
     trial = editor.doc;
     const attempt = {};
-    try { await run(null, attempt); } catch (err) { console.warn("First aid compile interrupted", err); }
-    if (attempt.verified) return say("応急処置完了　改行 "+edits.length+"か所を修正・再組版しました", true);
+    try {
+      await run(null, attempt);
+    } catch (err) {
+      console.warn("First aid compile interrupted", err);
+    }
+    if (attempt.verified) return say("応急処置完了　改行 " + edits.length + "か所を修正・再組版しました", true);
     if (editor.doc !== trial || !writable || updating || compiling)
       return say("原稿の状態が変わったため自動復元を停止しました。バックアップを確認してください", true);
-    editor.view.dispatch({changes:{from:0,to:trial.length,insert:original}});
+    editor.view.dispatch({ changes: { from: 0, to: trial.length, insert: original } });
     hideOutput();
-    const restored = await save({silent:true});
+    const restored = await save({ silent: true });
     say(restored ? "組版できなかったため元の原稿に戻しました" : "元の原稿に戻しましたが未保存です。保存状態を確認してください", true);
   } catch (err) {
-    say((trial ? "応急処置中にエラー。バックアップを確認してください " : "応急処置を中止しました ")+err.message,true);
+    say((trial ? "応急処置中にエラー。バックアップを確認してください " : "応急処置を中止しました ") + err.message, true);
   } finally {
     ktwTreating = false;
     if (ready) editor.setReadOnly(!writable);

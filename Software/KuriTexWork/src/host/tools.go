@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -70,6 +71,42 @@ func (t *texTools) find(name string) string {
 	return ""
 }
 
+// isMiKTeX は、エンジンと同じ場所に MiKTeX だけが持つ initexmf があるかで判定する（起動はしない）。
+func isMiKTeX(bin string) bool {
+	return isExec(filepath.Join(filepath.Dir(bin), "initexmf"+exeExt))
+}
+
+// miktexFatal は、MiKTeX 自身の記録から、since 以後の異常終了の理由を取り出す。
+func miktexFatal(cmd string, since time.Time) string {
+	base := os.Getenv("LOCALAPPDATA")
+	if base == "" {
+		return ""
+	}
+	p := filepath.Join(base, "MiKTeX", "miktex", "log", cmd+".log")
+	fi, err := os.Stat(p)
+	if err != nil || fi.ModTime().Before(since.Add(-2*time.Second)) {
+		return ""
+	}
+	f, err := os.Open(p)
+	if err != nil {
+		return ""
+	}
+	defer f.Close()
+	const size = 64 << 10
+	if fi.Size() > size {
+		f.Seek(-size, io.SeekEnd)
+	}
+	b, _ := io.ReadAll(io.LimitReader(f, size))
+	from := since.Add(-2 * time.Second).Format("2006-01-02 15:04:05")
+	var out []string
+	for _, l := range strings.Split(strings.ToValidUTF8(string(b), "?"), "\n") {
+		if l = strings.TrimSpace(l); strings.Contains(l, " FATAL ") && l >= from {
+			out = append(out, l)
+		}
+	}
+	return strings.Join(out[max(len(out)-8, 0):], "\n")
+}
+
 // newestFirst は texlive\2024, texlive\2025 … を新しい順に並べる。
 func newestFirst(pattern string) []string {
 	m, _ := filepath.Glob(pattern)
@@ -119,6 +156,9 @@ func environmentReport(h *Home) string {
 		return b.String()
 	}
 	p("○ TeX: %s", t.dirs[0])
+	if isMiKTeX(filepath.Join(t.dirs[0], "pdflatex"+exeExt)) {
+		p("○ MiKTeX: 組版で足りないパッケージだけを自動導入します（MiKTeX の設定は変えません）")
+	}
 	for _, id := range []string{"pdflatex", "lualatex", "xelatex", "uplatex"} {
 		if bin := t.find(engines[id].cmd); bin != "" {
 			p("○ %s: %s", engines[id].name, firstLine(capture(bin, "--version")))
