@@ -28,7 +28,7 @@ func notesFixture(t *testing.T) (h *Home, phone string) {
 }
 
 func aNote(id, at, text string) *note {
-	return &note{V: 1, ID: id, Work: "kanazawa", Anchor: noteAnchor{Kind: "text", Page: 3, Y: .25, Quote: "弱生成力 <G>", Pre: "この", Post: "は"},
+	return &note{V: 1, ID: id, Work: "kanazawa", Anchor: noteAnchor{Kind: "point", Page: 3, X: .5, Y: .25, Quote: "弱生成力 <G>", Pre: "この", Post: "は"},
 		Posts: []notePost{{ID: "p1", By: "スマホ", At: at, Versions: []noteVersion{{at, text}}}}}
 }
 

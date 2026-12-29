@@ -20,12 +20,18 @@ function ask(text, buttons) {
 const pane = new Pane($("pane"), (n, all) => { $("page").textContent = `${n} / ${all}`; savePos(); }, (m, s) => $("count").textContent = m?.total ? `${m.current}/${m.total}` : s === 1 ? "なし" : "", me => notes.attach(me));
 // ---------- コメント（PC 版と共通の画面。まずこの端末に保存し、つながったときに GitHub と同期する） ----------
 const notes = new Notes($("notes"), { list: store2.list, put: store2.put, sync: async () => { if (!ckeyOf()) return "この端末だけに保存しています。鍵を登録すると PC 版と同期します。"; if (!navigator.onLine) throw new Error("通信できません。つながったときに送ります。"); try { await store2.sync(ckeyOf()); } catch (e) { throw e instanceof TypeError ? new Error("通信できませんでした。") : e; } } }, {
-  by: "スマホ", onCount: n => { $("memo").textContent = "💬" + (n || ""); },
+  by: "スマホ", bubble: $("pane"), tell: toast, onCount: n => { $("memo").textContent = "💬" + (n || ""); }, onState: () => memobar(), onMode: () => memobar(),
   onToggle: on => { if (on) history.pushState({ notes: 1 }, ""); else if (history.state?.notes) history.back(); }, // Android の「戻る」で一覧だけを閉じる
-  onJump: () => notes.toggle(false),
   extra: () => { if (ckeyOf() && !/鍵/.test(notes.status)) return []; const b = document.createElement("button"); b.textContent = "鍵を登録する"; b.onclick = async () => { if (await askKey("", "write") === "saved") notes.sync(false); }; return [" ", b]; },
 });
-$("memo").onclick = () => notes.toggle(true);
+function memobar() { // 💬 を押している間だけ出す細い帯。PDF はそのまま動かせる
+  $("memobar").hidden = !notes.mode; $("memo").classList.toggle("on", notes.mode); $("memo").ariaPressed = notes.mode;
+  const bad = !ckeyOf() || /鍵/.test(notes.status); $("memokey").hidden = !bad;
+  $("memostate").textContent = bad ? "タップして書く（未同期）" : /まだ同期|保存できません/.test(notes.status) ? "タップして書く（未送信あり）" : "タップした所に書けます";
+}
+$("memo").onclick = () => { if (!pane.cur?.ready) return; if (notes.isOpen) notes.toggle(false); notes.setMode(!notes.mode); };
+$("memolist").onclick = () => notes.toggle(true);
+$("memokey").onclick = async () => { if (await askKey("", "write") === "saved") notes.sync(false); };
 if (history.state?.notes) history.replaceState(null, ""); // 一覧を開いたまま終了した後の起動
 addEventListener("popstate", () => { if (notes.isOpen) notes.toggle(false, true); });
 addEventListener("online", () => notes.sync(true));
@@ -133,7 +139,7 @@ async function render(w) { const r = await saved(w.id); if (r && open === w) awa
 async function route() {
   flush(); for (const d of [$("dlg"), $("kdlg")]) if (d.open) d.close();
   const w = works.find(x => x.id === location.hash.slice(1));
-  pane.close(); notes.detach(); if (notes.isOpen) notes.toggle(false, true); open = w || null; notes.open(w?.id || "").catch(e => toast(reason(e))); $("findbar").hidden = true; $("count").textContent = "";
+  notes.detach(); pane.close(); if (notes.isOpen) notes.toggle(false, true); open = w || null; notes.open(w?.id || "").catch(e => toast(reason(e))); $("findbar").hidden = true; $("count").textContent = "";
   $("home").hidden = !!w; $("view").hidden = !w; document.title = w ? w.title + " - KuriTexWork" : "KuriTexWork";
   if (!w) return home();
   $("title").textContent = w.title; $("page").textContent = "–";

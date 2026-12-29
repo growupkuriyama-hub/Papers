@@ -19,13 +19,32 @@ h2{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;whit
 #back{font-size:26px;line-height:1;border:0;background:none}
 #refresh{font-size:14px}
 #pane{flex:1;position:relative;background:#a0a0a0;min-height:0}
-.scroll{position:absolute;inset:0;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.scroll{position:absolute;inset:0;z-index:0;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
 .pdfViewer{--page-margin:4px auto;--page-border:none;transform-origin:0 0}
 #view footer{justify-content:space-between}#view footer button{padding:0 8px}
 #page{min-width:76px;font-variant-numeric:tabular-nums}
-#notes{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:#fff;font-size:15px}
-#notes .note-head{padding-top:max(4px,env(safe-area-inset-top))}.note-state,.note-meta{font-size:13px}
-#notes textarea{font-size:16px}
+/* コメント: 一覧は下半分に重ね、PDF を隠しきらない */
+#notes{position:absolute;inset:auto 0 0;height:55%;z-index:6;display:flex;flex-direction:column;background:#fff;font-size:15px;border-top:1px solid #a8a8a8;box-shadow:0 -2px 8px #0004}
+.note-state,.note-meta{font-size:13px}#notes .note-page{display:none}#notes .note-list{padding:0 0 24px}
+.note-row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e2e2e2;border-radius:0;padding:8px 16px;white-space:normal;overflow-wrap:anywhere}
+.note-row small{display:block;color:#683000;font-size:13px}.note-row.done{color:#666}.note-empty{padding:8px 16px}
+#pane{overflow:hidden}
+.note-bubble{position:absolute;z-index:4;width:min(250px,calc(100% - 12px));background:#fff;border:1px solid #a85a00;border-radius:8px;box-shadow:0 2px 8px #0005;font-size:15px}
+.note-bubble::before{content:"";position:absolute;left:var(--tail);width:12px;height:12px;margin-left:-6px;background:#fff;border:solid #a85a00;border-width:1px 0 0 1px;display:none}
+.note-bubble[data-tail=up]::before{display:block;top:-7px;transform:rotate(45deg)}
+.note-bubble[data-tail=down]::before{display:block;bottom:-7px;transform:rotate(225deg)}
+.note-bubble>.note-item,.note-bubble>.note-write{position:relative;border:0;margin:0;padding:6px;max-height:inherit;overflow:auto;background:none;overscroll-behavior:contain}
+.note-bubble .note-where,.note-bubble blockquote{display:none}
+.note-bubble .note-item>.note-post:first-of-type .note-text{padding-right:36px}
+.note-bubble .note-write textarea{display:block;font-size:16px;line-height:1.5;margin:0;padding:4px 6px;height:auto;min-height:58px;max-height:34dvh;field-sizing:content;resize:none;border:0;outline:0}
+.note-bubble button{min-height:40px}.note-bubble .note-meta button{border:0;background:none;color:#0b57a4;padding:0 8px}
+.note-bubble .note-acts{margin-top:4px}.note-bubble .note-write .note-acts{justify-content:flex-end}
+.note-bubble .note-cancel{order:-1;border:0;background:none;color:#555}
+.note-bubble .note-save{background:#ffe4c4;border-color:#dc9b58;color:#683000}
+.note-x{position:absolute;right:0;top:0;z-index:1;border:0;background:none}
+#memobar{display:flex;align-items:center;gap:6px;padding:2px 8px;background:#ffe4c4;color:#683000;font-size:14px;flex:none}
+#memobar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#memobar button{min-height:40px;border-color:#dc9b58}
+#memo.on{background:#ffa63d;border-color:#a85a00}
 #note-pop{position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:#ffe4c4;border-color:#dc9b58;color:#683000;box-shadow:0 2px 6px #0005;padding:0 18px}
 #view{position:relative}
 #q{flex:1;min-width:0;height:44px;font:inherit;padding:0 8px;border:1px solid #b8b8b8;border-radius:4px}
@@ -61,3 +80,7 @@ dialog::backdrop{background:#0006}
 .note-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 #notes button.note-save{background:#ffe4c4;border-color:#dc9b58;color:#683000}
 .note-empty{color:#555;padding:8px 4px}
+.note-pin{position:absolute;z-index:5;width:18px;height:14px;margin:-19px 0 0 -9px;background:#ffa63d;border:1px solid #a85a00;border-radius:4px;pointer-events:none;opacity:.8}
+.note-pin::before{content:"";position:absolute;left:3px;right:3px;top:3px;height:1.5px;background:#683000;box-shadow:0 4px #683000}
+.note-pin::after{content:"";position:absolute;left:5px;top:11px;width:6px;height:6px;background:#ffa63d;border:solid #a85a00;border-width:0 1px 1px 0;transform:rotate(45deg) skew(12deg,12deg)}
+.note-pin.flash{background:#ff7a00}

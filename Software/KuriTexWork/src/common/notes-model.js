@@ -18,10 +18,12 @@ const post = p => ({
 });
 /** 決まった形にそろえる。読めない内容なら例外 */
 export function normal(d) {
-  if (d?.v !== 1 || !reId.test(d.id) || !reWork.test(d.work) || !["text", "page", "work"].includes(d.anchor?.kind) || !d.posts?.length || d.posts.some(p => !p.id || !p.versions?.length)) throw new Error("コメントの形式が正しくありません");
+  if (d?.v !== 1 || !reId.test(d.id) || !reWork.test(d.work) || !["text", "point", "page", "work"].includes(d.anchor?.kind) || !d.posts?.length || d.posts.some(p => !p.id || !p.versions?.length)) throw new Error("コメントの形式が正しくありません");
   const a = d.anchor, anchor = { kind: a.kind };
   if (a.kind !== "work") anchor.page = Math.max(1, Math.trunc(+a.page) || 1);
   if (a.kind === "text") Object.assign(anchor, { y: +a.y || 0, quote: String(a.quote || ""), pre: String(a.pre || ""), post: String(a.post || "") });
+  // 点: ページ内の割合（x, y）と、その下の文字。PDF が変わったら文字で探し直す
+  if (a.kind === "point") Object.assign(anchor, { x: +a.x || 0, y: +a.y || 0, quote: String(a.quote || ""), pre: String(a.pre || ""), post: String(a.post || "") });
   return { v: 1, id: d.id, work: d.work, anchor, posts: d.posts.map(post).sort((x, y) => cmp(x.at, y.at) || cmp(x.id, y.id)), resolved: flag(d.resolved), deleted: flag(d.deleted) };
 }
 /** b（GitHub 側・保存済みの側）に a を合わせる */
@@ -52,6 +54,8 @@ export const setFlag = (d, k, v) => normal({ ...d, [k]: { v, at: after(d[k].at) 
 
 // ---------- 位置 ----------
 export const textAnchor = (page, y, quote, before, behind) => ({ kind: "text", page, y: Math.round(y * 1000) / 1000, quote: cut(quote, 1500), pre: tail(strip(before), 24), post: cut(strip(behind), 24) });
+
+export const pointAnchor = (page, x, y, quote, before, behind) => ({ ...textAnchor(page, y, quote, before, behind), kind: "point", x: Math.round(x * 1000) / 1000 });
 
 function near(a, hay, from, to) { // 前後の文字が何文字合うか
   let n = 0, m = 0;

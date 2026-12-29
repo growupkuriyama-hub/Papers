@@ -46,6 +46,7 @@ type notePost struct {
 type noteAnchor struct {
 	Kind  string  `json:"kind"`
 	Page  int     `json:"page,omitempty"`
+	X     float64 `json:"x,omitempty"`
 	Y     float64 `json:"y,omitempty"`
 	Quote string  `json:"quote,omitempty"`
 	Pre   string  `json:"pre,omitempty"`
@@ -82,7 +83,7 @@ func parseNote(b []byte, work, id string) (*note, error) {
 	if err := json.Unmarshal(b, &n); err != nil {
 		return nil, err
 	}
-	ok := len(b) <= maxNote && n.V == 1 && n.ID == id && n.Work == work && reID.MatchString(work) && reNote.MatchString(id) && len(n.Posts) > 0 && slices.Contains([]string{"text", "page", "work"}, n.Anchor.Kind)
+	ok := len(b) <= maxNote && n.V == 1 && n.ID == id && n.Work == work && reID.MatchString(work) && reNote.MatchString(id) && len(n.Posts) > 0 && slices.Contains([]string{"text", "point", "page", "work"}, n.Anchor.Kind)
 	for _, p := range n.Posts {
 		ok = ok && p.ID != "" && len(p.Versions) > 0
 	}
