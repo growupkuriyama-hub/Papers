@@ -1,0 +1,2334 @@
+%---------------------------------------------
+%  コンパイラ指定：pdflatex（Overleaf の Menu で指定）
+%---------------------------------------------
+\documentclass[a5paper]{article}
+
+%---------------------------------------------
+%  ページ設定
+%---------------------------------------------
+\usepackage[top=15mm, bottom=20mm, left=12mm, right=12mm]{geometry}
+\renewcommand{\baselinestretch}{2.2} % 行間を2.2倍に
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+
+%---------------------------------------------
+%  日本語対応設定（pdflatex 用）
+%---------------------------------------------
+\usepackage[whole]{bxcjkjatype} % 日本語文書に対応
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}             % UTF-8 入力に対応
+
+%---------------------------------------------
+%  数式関連
+%---------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{physics}              % \dv, \pdv など
+\usepackage{siunitx}              % SI単位系表記
+\sisetup{detect-weight=true, detect-family=true}
+
+%---------------------------------------------
+%  TikZ関連（図・ベクトル図など）
+%---------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{
+  calc, intersections, arrows.meta, decorations.markings,
+  angles, math
+}
+\tikzset{
+  >={Latex[length=4,width=4]}, % 矢印の形状
+  midarr/.style={decoration={markings,mark=at position #1 with {\arrow{stealth}}},postaction={decorate}},
+  midarr/.default=0.5
+}
+% 軸目盛りマクロ
+\def\xtick#1#2{\draw[thick] (#1)++(0,.1)--++(0,-.2) node[below=-.5pt,scale=0.9]{#2};}
+\def\ytick#1#2{\draw[thick] (#1)++(.1,0)--++(-.2,0) node[left=-.5pt,scale=0.9]{#2};}
+
+% PV図などで使用
+\usepackage{mathtools}
+\tikzset{decoration={markings, mark=at position 0.5 with {\arrow{stealth}}}}
+\def\V{10}
+\def\p{7}
+
+%---------------------------------------------
+%  色設定
+%---------------------------------------------
+\usepackage{xcolor}
+\colorlet{mylightblue}{blue!20}
+\colorlet{myblue}{blue!80!black}
+\colorlet{mydarkblue}{blue!30!black}
+\colorlet{mylightred}{red!10}
+\colorlet{myred}{red!80!black}
+\colorlet{mydarkred}{red!60!black}
+\colorlet{mydarkgreen}{green!30!black}
+
+%---------------------------------------------
+%  図・表関連
+%---------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ascmac}     % itembox など
+\usepackage{tcolorbox}  % 囲み枠用
+
+%---------------------------------------------
+%  番号付け（セクション・問題番号）
+%---------------------------------------------
+\newcounter{ExerciseNo}
+\setcounter{ExerciseNo}{0}
+\newcommand{\PrintExerciseNo}{\stepcounter{ExerciseNo}{\,\scalebox{1.3}{\theExerciseNo}\,}}
+
+\newcounter{ShoNo}
+\setcounter{ShoNo}{0}
+\newcommand{\PrintShoNo}{\stepcounter{ShoNo}{\,\scalebox{1.3}{\theShoNo}\,}}
+\newcommand{\SNo}{{\Huge\bfseries \raisebox{0.3ex}{§}\PrintShoNo\hsp{-5}.\hsp{0}}}
+
+%---------------------------------------------
+%  enumerate 環境カスタマイズ
+%---------------------------------------------
+\usepackage{enumitem}
+\newenvironment{enumeratemy}{
+  \begin{enumerate}[
+    label=(\arabic*),
+    leftmargin=2em,
+    labelwidth=2em,
+    labelsep=0.5em,
+    itemindent=0.5em
+  ]
+}{
+  \end{enumerate}
+}
+
+%---------------------------------------------
+%  スペース調整用コマンド
+%---------------------------------------------
+\usepackage{etoolbox}
+\newcommand{\vsp}[1]{\vspace*{#1truept}} % 垂直スペース
+\newcommand{\hsp}[1]{\hspace*{#1truept}} % 水平スペース
+
+%---------------------------------------------
+%  数式カスタムコマンド
+%---------------------------------------------
+\newcommand{\intmy}{\scalebox{1.5}{$\int$}} % 中間サイズの積分記号
+\newcommand{\cfracmy}[2]{\scalebox{1.3}{\ensuremath{\frac{#1}{#2}}}}
+\newcommand{\cfracmysmall}[2]{\scalebox{0.9}{\ensuremath{\frac{#1}{#2}}}}
+\newcommand{\fracfrac}[4]{%
+  {\scalebox{1.4}{$($}}\cfracmy{#1}{#2}{\scalebox{1.4}{$)$}}%
+  ^{\scalebox{0.9}{$\cfracmy{#3}{#4}$}}%
+}
+\newcommand{\frackakko}[3]{%
+  {\scalebox{1.4}{$($}}\cfracmy{#1}{#2}{\scalebox{1.4}{$)$}}^{#3}%
+}
+\newcommand{\fdseq}{\fallingdotseq}
+\newcommand{\QED}{\tikz \draw[fill=black, draw=black] (0,0) rectangle (0.5em,1em);} % QED記号
+
+%---------------------------------------------
+%  汎用コマンド
+%---------------------------------------------
+\DeclareRobustCommand{\bankae}[1]{\addtocounter{ExerciseNo}{#1}} % 問題番号を進める
+\newcommand{\np}{\newpage}
+\newcommand{\centeringB}[1]{%
+  \begin{center}
+    \vsp{-10}
+    \scalebox{1}{#1}
+  \end{center}
+  \vsp{-2}
+}
+
+%---------------------------------------------
+%  表紙デザイン用カラー
+%---------------------------------------------
+\definecolor{coverbg}{HTML}{1C1C1C}     % 背景：ダークグレー
+\definecolor{titlecolor}{HTML}{FFCC00}  % タイトル：金色
+\definecolor{subcolor}{HTML}{CCCCCC}    % サブタイトル：淡グレー
+
+%---------------------------------------------
+%  ルビ（ふりがな）マクロ（pdflatex対応）
+%---------------------------------------------
+%  使い方：\ruby{漢字}{かんじ}
+%---------------------------------------------
+\newcommand{\rubysize}{\scriptsize} % ルビのサイズ
+
+\makeatletter
+\newcommand{\ruby}[2]{%
+  \leavevmode
+  % 基底文字を箱に格納
+  \setbox0=\hbox{#1}%
+  % ルビ文字を箱に格納
+  \setbox1=\hbox{\rubysize #2}%
+  % 幅を比較して中央揃え
+  \ifdim\wd1>\wd0
+    \setbox0=\hbox to\wd1{\hfil#1\hfil}%
+  \fi
+  \ifdim\wd0>\wd1
+    \setbox1=\hbox to\wd0{\hfil\rubysize #2\hfil}%
+  \fi
+  % 縦に並べて出力
+  \vbox{\offinterlineskip
+    \hbox{\box1}%
+    \hbox{\box0}%
+  }%
+}
+\makeatother
+
+%---------------------------------------------
+%  本文開始
+%---------------------------------------------
+
+\begin{document}
+
+%% 表紙デザイン（カラー版）
+% \begin{tikzpicture}[remember picture,overlay]
+%   % 背景
+%   \fill[coverbg] (current page.south west) rectangle (current page.north east);
+%
+%   % タイトル（縦組み風）
+%   \node[anchor=center] at (current page.center) {
+%     \begin{minipage}{0.8\textwidth}
+%       \centering
+%       {\fontsize{36}{42}\selectfont\color{titlecolor}
+%       禁断の熱力学}\\[2em]
+%       {\fontsize{16}{20}\selectfont\color{subcolor}
+%       神速の大学入試攻略のテクニック}\\[1em]
+%       {\fontsize{12}{16}\selectfont\color{subcolor}
+%       学習塾グロウアップ出版}
+%     \end{minipage}
+%   };
+% \end{tikzpicture}
+
+
+
+\begin{tikzpicture}[remember picture,overlay]
+  % モノクロ背景（淡いグレー）
+  %\fill[gray!10] (current page.south west) rectangle (current page.north east);
+
+  % タイトル（縦組み風）
+  \node[anchor=center] at (current page.center) {
+    \begin{minipage}{0.8\textwidth}
+      \centering
+      {\fontsize{26}{42}\selectfont\color{black}
+      禁断の熱力学}\\[2em]
+      {\fontsize{14}{20}\selectfont%\color{gray!100}
+      神速の大学入試攻略のテクニック}\\[1em]
+      {\fontsize{12}{16}\selectfont%\color{gray!100}
+      学習塾グロウアップ出版}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\thispagestyle{empty}
+
+\np
+
+\fancyhf{} % ヘッダー・フッターを初期化
+\renewcommand{\headrulewidth}{0pt} % ヘッダーの横線を消す
+
+
+\begin{center}
+    {}
+\end{center}
+
+\np
+
+%ページ番号を復活
+\fancyfoot[C]{\thepage} 
+% フッター中央にページ番号を表示
+
+
+
+\vsp{-20}
+
+\fontsize{12pt}{12pt}\selectfont
+
+\begin{center}
+       { はじめに. ---}    
+\end{center}
+
+\,\, 時間のない受験生のために, 削りに削った大学入試熱力学の問題集です. 逆に, ほかの参考書に書いてない（大学範囲の）事実も話を分かりやすくするために書いてあります. 基本的な内容から説明はしていますが, 「全部で１３問（簡単な問題も含めて）」で高校の熱力学を征服できる画期的な問題集です.
+
+
+\begin{flushright}
+{\bf 練馬区にある情熱の理数系塾}
+
+\vsp{-10}
+
+学習塾グロウアップ
+
+\end{flushright}
+
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+ 
+\np
+
+
+
+\fontsize{11pt}{9pt}\selectfont
+
+\hsp{-20}\SNo{\bf \fontsize{14pt}{8pt}「理想気体」の種類.}
+
+
+「理想気体」 は実在の気体を真似した\underline{\ruby{数}{お}\ruby{理}{も}\ruby{モ}{ち}\ruby{デ}{ゃ}ル}です. 結論は以下なので, まず
+は以下の表をしっかりと写して, 一度読んでみて下さい.
+
+
+\hsp{25}\fbox{（この表は教科書や参考書にはのっていません）}
+
+
+
+\begin{table}[htbp]
+  \centering
+  \small % フォントサイズを小さめに
+ {\bf 理想気体モデルの比較}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{|p{2.6cm}|p{1.4cm}|p{3.8cm}|p{3.2cm}|p{3.5cm}|}
+    \hline
+    \vsp{0}\hsp{20}モデル & \vsp{0}分子の例 & \vsp{0}\hsp{41}特徴 &\vsp{0}\hsp{17}内部エネルギー & \vsp{0}\hsp{30}モル比熱 \\
+    \hline
+    \vsp{8}\hsp{8}単原子分子の\newline\hsp{8}理想気体モデル &  \vsp{13}\hsp{5}He, Ar &
+    \vsp{0}「$PV = nRT$」. 分子は「粒」で並進運動のみ. \newline 高校の気体分子運動論で内部エネルギーを計算. &
+    \vsp{6}\hsp{4}$U = \cfrac{3}{2}PV = \cfrac{3}{2}nRT$. &
+    \vsp{6}\hsp{6}$C_P = \cfrac{5}{2}R$, $C_V = \cfrac{3}{2}R$. \\
+    \hline
+    \vsp{9}\hsp{8}二原子分子の\newline\hsp{8}理想気体モデル & \vsp{15}\hsp{5}O$_2$, N$_2$ &
+    \vsp{0}「$PV = nRT$」. 分子は「球」で回転運動もする. \newline大学の気体分子運動論で内部エネルギーを計算. &
+    \vsp{0}$U = \cfrac{5}{2}PV = \cfrac{5}{2}nRT$（回転で $+nR/2$, 分子間力で $+nR/2$） &
+    \vsp{0}$C_P = \cfrac{7}{2}R$, $C_V = \cfrac{5}{2}R$（回転で $+R/2$, 分子間力で $+R/2$）. \\
+    \hline
+    \vsp{19}\hsp{8}多原子分子の\newline\hsp{8}理想気体モデル & \vsp{12}\hsp{7}H$_2$O,\newline\hsp{7} CO$_2$,\newline\hsp{7} CH$_4$ &
+    \vsp{0}「$PV = nRT$」. 分子は「球と玉がばねでつながったもの」. 回転・伸縮運動あり. 内部エネルギーは複雑すぎて計算不可. &
+    \vsp{19}\hsp{2}$U = \alpha T$（$\alpha = nC_V$）, $PV$との関係は不明. &
+    \vsp{7}\hsp{8}
+    $C_V$は不明. \newline\hsp{10}$C_P - C_V = R$\newline\hsp{8}（マイヤーの関係式）. \newline\hsp{8}$C_P$は実験で測定. \\
+    \hline
+    \hsp{7}混合気体の\newline\hsp{7}理想気体モデル & 空気など（混合物） &
+    \vsp{0}\hsp{43}同上. & \vsp{0}\hsp{37}同上. & \vsp{0}\hsp{40}同上. \\
+    \hline
+  \end{tabular}
+  }
+\end{table}
+
+
+上の表で, 「内部エネルギー」とは気体がもつ全運動エネルギー（熱のエネルギー）のことです. また, $R$は気体定数といって$8.31[{\rm J\cdot K^{-1}\cdot mol^{-1}}]$という定数です. ここでJはジュールで{\bf エネルギーの単位}です. 
+
+\vsp{20}
+
+\hspace*{2cm}\hrulefill\hspace*{2cm}
+
+
+
+\vsp{10}
+
+
+\hsp{-20}{\bf 計算問題\PrintExerciseNo．} \hsp{-10}$20$${}^\circ$C, $2$モルのO$_2$気体が持つ内部エネルギーは？
+
+{\bf ヒント：}熱力学では温度はすべてケルビンで計算する.
+
+\vsp{0}
+
+\begin{flushright}
+    （解答は次のページにあります. 考えてみましょう）
+\end{flushright}
+
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-40}
+
+\bankae{-1}\hsp{-20}{\bf 計算問題\PrintExerciseNoの解答．}  $U=\cfracmy{5}{2}nRT=2.5\cdot2\cdot8.31\cdot(273.1+20)$であり, これを電卓で計算すると（やってみてください！）$\fallingdotseq12178.3\mathrm{J}=12.2\mathrm{kJ}$. \QED
+
+\vsp{-10}
+
+\hspace*{0cm}\hrulefill\hspace*{2cm}
+
+
+\vsp{10}
+
+\hsp{-20}\SNo\vsp{3}{\bf  \fontsize{14pt}{8pt} 「物体」の「内部エネルギー」の定義.}
+
+\vsp{-5}
+
+\begin{center}
+    \fbox{このセクションの内容もあまり書いていない書き方です.}
+\end{center}
+
+\vsp{-3}
+
+重要な事実として, すべての「物体」は, ``温度を貯金する''ことができます. これを「内部エネルギー」といいます. 内部Ｅの正体は「分子運動」です. 「ある物体」の内部Ｅを$U$として, {\bf 気体でも液体でも固体でも}（気体の場合は袋などに入った気体だとする）, $N$を分子の数として, 
+
+\vsp{-35}
+
+\begin{align*}
+U &= \sum_{k=1}^N (k\text{番目の分子の並進運動Ｅ}) \\
+  &\quad + \sum_{k=1}^N (k\text{番目の分子の回転運動のE}) \\&\quad  + \sum_{k=1}^N(k\text{番目の分子を構成する原子どうしの伸縮運動のＥ})\\
+    &\quad + \sum_{k=1}^N\sum_{l=1}^N  (k\text{番目の分子と}l\text{番目の分子の相互作用のE})
+\end{align*}
+
+\vsp{-15}
+
+
+で定義されます（Eはエネルギーの略記）. 
+そのうち１つめの
+
+\vsp{-20}
+
+$$\sum_{k=1}^N (k\text{番目の分子の並進運動Ｅ})$$
+
+\vsp{-10}
+
+のみ, $N$を分子の個数, １個の分子の質量を$m[{\rm kg}]$, 分子の速さを$v[{\rm m/s}]$, そして新しい記号$\langle v^2\rangle$を「分子の$v^2$の全分子の平均」として, 
+\vsp{-20}
+$$\sum_{k=1}^N (k\text{番目の分子の並進運動Ｅ})= N \cdot \frac{1}{2}m\langle v^2 \rangle$$
+\vsp{-25}
+
+と書くことができます（つまり「シグマがはずせる」）. {\bf 実は, それ以外のうざい3個のシグマをゼロ近似する}と「単原子」分子理想「気体」モデルになります. これが「高校の気体分子運動論」のまとめです. \QED
+
+
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-35}
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt}「$C_V$」とは「１モルあたりの比熱」のこと.}
+
+\vsp{-0}
+
+\begin{center}
+    \fbox{この内容はほかのテキストにないものです.}
+\end{center}
+
+\vsp{-6}
+
+{\bf ある物体の「比熱」}とは, {\bf 内部エネルギーの温度微分}のことです. つまり, 目の前にある物体$X$の内部エネルギーが温度の関数 $U = U(T)$ の形をしているとき, 
+
+\vsp{-25}
+\[
+\text{比熱} = \frac{dU(T)}{dT}
+\]
+
+\vsp{-10}
+
+で定義されます. 「理想気体」の場合は$U=\alpha T$という{\bf １次関数}になるという「公式」があり, $U'(T)=\alpha$で{\bf 定数になり}ます. 例えば$n$ モルの{\bf 単原子分子理想気体}では$\alpha=\cfracmy{3}{2}nR$となり, 内部エネルギーは $U =\alpha T = \cfracmy{3}{2}nRT$です. 逆に微分すれば,
+
+\vsp{-12}
+
+\[
+\text{比熱} = \frac{dU(T)}{dT} = \frac{d}{dT} \left( \frac{3}{2}nRT \right) = \frac{3}{2}nR
+\]
+
+です. このように, 比熱は物体の分子の数（$n$モル）に依存します. 
+一般には, 
+\underline{分子にはライトなものとヘビーなものがある}ので, ``モルあたりの比熱''$C_{V}$ を,
+
+\vsp{-27}
+
+\[
+C_{V} = \frac{\text{ 比熱}}{n}
+\]
+
+で定義します. とくに「単原子」分子理想気体では, 
+
+\vsp{-10}
+
+\[
+C_{V} = \frac{\text{ 比熱}}{n} = \frac{3}{2}R
+\]
+
+ですね. 一般の気体 $X$ の場合, 内部エネルギーが $U = \alpha T$ の形になるので, 
+
+\vsp{-30}
+
+\[
+C_{V} = \frac{\text{ 比熱}}{n}= \frac{1}{n} \frac{dU(T)}{dT} = \frac{\alpha}{n}
+\]
+
+となり, 「$\alpha = n C_{V}$」が分かりました. つまり, 
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{$U=n C_{V}T$}
+\end{center}
+
+\vsp{-5}
+
+が{\bf 一般の理想気体の比熱の公式}です. 
+\QED
+
+\np
+
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} 「温度変化なし＝内部\ruby{Ｅ}{エネルギー}変化なし」の公式.}
+
+\vsp{10}
+
+さきのセクションで「$n$モルの理想気体」が温度$T$ケルビンのときに持つ内部エネルギーは \fbox{$U=nC_VT$} ジュールであるという公式を学びました（ここで「$C_V$」は``１モル当たりの比熱''であると説明しました）.
+
+\vsp{10}
+
+続きの話として, 
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{$\Delta T=0\Rightarrow\Delta U=0$}
+\end{center}
+
+\vsp{-10}
+
+という「公式」が成立します. この公式の意味の説明も含めて, 証明してみましょう.
+
+
+\vsp{10}
+
+この\underline{「$\Delta$（デルタとよむ）」という記号は. 「状態変化」を表し}ています. つまり「$\Delta T=0$」は「{\bf 気体の状態変化で温度が変化しないとき}」という意味です. 
+
+\vsp{10}
+
+例としては, 圧力$P$と体積$V$の積が$PV=\text{一定}$となる変化では「ボイルの法則」といって温度変化しません（証明：$PV=nRT$のため）. 
+
+\vsp{10}
+
+さて, 公式「$U=nC_VT$」により内部Ｅは温度に正比例するので, 「$\Delta T=0$」ならば「内部Ｅも変化しない」が分かります. これを式「$\Delta{U}=0$」で表すのです. \QED
+
+
+\np
+
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt}比熱の表.}
+
+
+「理科便覧」などには「$C_{P}$」（定積モル比熱という名前） が掲載されており, 「{\bf 比熱比}」$\gamma = C_{P} / C_{V}$ から, さっきの``モルあたりの比熱''$C_{V}$ も求められます. （下の表はまったく覚える必要はありません.）
+
+\vsp{0}
+
+\begin{table}[h]
+\centering
+{\bf 各種気体の比熱表}
+\scriptsize % さらに小さめフォント
+\renewcommand{\arraystretch}{0.95} % 行間を少し詰める
+\begin{tabularx}{110mm}{ % ← 幅を130mmに変更
+@{} l l
+S[table-format=2.6]
+S[table-format=3.0]
+S[table-format=1.3]
+S[table-format=1.2] @{}
+}
+\toprule
+名称 & 化学式 &
+\shortstack{分子量\\(\si{g\cdot mol^{-1}})} &
+{計測温度 (°C)} &
+{比熱比 $\gamma = C_{P}/C_{V\rm }$} &
+\shortstack{定圧モル比熱$C_P$\\(\si{J\cdot mol^{-1} K^{-1}})} \\
+\midrule
+ヘリウム & He & 4.003 & -180 & 1.66 & 20.94 \\
+アルゴン & Ar & 39.948 & 15 & 1.67 & 20.9 \\
+\midrule
+水素 & H$_2$ & 2.0159 & 0 & 1.410 & 28.61 \\
+窒素 & N$_2$ & 28.0134 & 16 & 1.405 & 28.97 \\
+酸素 & O$_2$ & 31.9988 & 16 & 1.396 & 29.50 \\
+一酸化炭素 & CO & 28.0101 & 15 & 1.404 & 28.79 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.6em}
+\begin{flushleft}
+\scriptsize % 同じフォントサイズに合わせる
+理論値：気体定数 $\displaystyle R = 8.31\ \si{J\cdot mol^{-1} K^{-1}}$, \quad
+単原子分子 $\displaystyle \frac{5R}{2} = 20.79\ \si{J\cdot mol^{-1} K^{-1}}$, \quad
+二原子分子 $\displaystyle \frac{7R}{2} = 29.10\ \si{J\cdot mol^{-1} K^{-1}}$.
+\end{flushleft}
+\end{table}
+
+
+
+
+
+
+\vsp{30}
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{１回だけ計算しておくことは有益なので}
+
+        \fbox{電卓で, 以下の計算練習をしてみてください.}
+\end{center}
+
+\vsp{-10}
+
+
+\vsp{10}
+
+
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 計算問題\PrintExerciseNo．} \hsp{-10}「各種気体の比熱表」を見ながら, 次の計算せよ.
+\item ヘリウムの$C_V$を計算せよ.（{\bf ヒント：}比熱比と$C_P$を使う.）
+\item ヘリウムで$C_V=\cfracmy{3}{2}R$は成り立つか？それは何を意味するか？
+\item 温度$-10$°C, $5$モルのヘリウムのもつ内部Ｅは何kJか.
+\item 一酸化炭素の$C_V$と$C_P$の差は何と近いか？
+\end{enumeratemy}
+
+\begin{flushright}
+    （解答は次のページにあります. 計算してみましょう. ）
+\end{flushright}
+
+
+\np
+
+\bankae{-1}
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 計算問題\PrintExerciseNoの解答}
+\item 計測温度$-180{}^\circ$Cは関係ないです. ヘリウムの定圧モル比熱が$C_{P}=20.94[{\rm J\cdot mol^{-1}}K^{-1}]$であり比熱比$\gamma$が$1.66$であるので,
+
+$20.94/1.66\fdseq12.614[{\rm J\cdot g^{-1}K^{-1}}]$がヘリウムの$C_V$です. \QED 
+
+
+\item $C_V/R=12.614/8.31\fdseq1.518\fdseq\cfracmy{3}{2}$. 従ってヘリウムでは「単原子」理想気体モデルが成り立つ. \QED
+
+\item 温度$T[{\rm K}]$, $n$モルのヘリウムのもつ内部Ｅが
+$U=n\cdot12.614\cdot T[{\rm J}]$なので, 
+温度$-10$°C, $5$モルのヘリウムのもつ内部Ｅは, $-10$°Cは$263.1[{\rm K}]$であるから,  $U=5\cdot12.614\cdot 263.1{\rm J}\fdseq16593.7{\rm J}\fdseq16.6{\rm kJ}$. \QED
+\item まず一酸化炭素の$C_{V}$は$C_{V}=28.79/1.404=20.51$であり, $C_{P}-C_{V}=(\gamma-1)C_{V}=(1.404-1)20.51\fdseq 8.29$は気体定数の値$8.31$にかなり近い. （よって, マイヤーの関係式$C_{P}-C_{V}=R$は一般の気体でも精度よく成り立つ.）\QED
+\end{enumeratemy}
+
+\vsp{0}
+
+\begin{table}[h]
+\centering
+{\bf （再掲）}
+{\bf 各種気体の比熱表}
+\scriptsize % さらに小さめフォント
+\renewcommand{\arraystretch}{0.95} % 行間を少し詰める
+\begin{tabularx}{110mm}{ % ← 幅を130mmに変更
+@{} l l
+S[table-format=2.6]
+S[table-format=3.0]
+S[table-format=1.3]
+S[table-format=1.2] @{}
+}
+\toprule
+名称 & 化学式 &
+\shortstack{分子量\\(\si{g\cdot mol^{-1}})} &
+{計測温度 (°C)} &
+{比熱比 $\gamma = C_{P}/C_{V\rm }$} &
+\shortstack{定圧モル比熱$C_P$\\(\si{J\cdot mol^{-1} K^{-1}})} \\
+\midrule
+ヘリウム & He & 4.003 & -180 & 1.66 & 20.94 \\
+アルゴン & Ar & 39.948 & 15 & 1.67 & 20.9 \\
+\midrule
+水素 & H$_2$ & 2.0159 & 0 & 1.410 & 28.61 \\
+窒素 & N$_2$ & 28.0134 & 16 & 1.405 & 28.97 \\
+酸素 & O$_2$ & 31.9988 & 16 & 1.396 & 29.50 \\
+一酸化炭素 & CO & 28.0101 & 15 & 1.404 & 28.79 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.6em}
+\begin{flushleft}
+\scriptsize % 同じフォントサイズに合わせる
+理論値：気体定数 $\displaystyle R = 8.31\ \si{J\cdot mol^{-1} K^{-1}}$, \quad
+単原子分子 $\displaystyle \frac{5R}{2} = 20.79\ \si{J\cdot mol^{-1} K^{-1}}$, \quad
+二原子分子 $\displaystyle \frac{7R}{2} = 29.10\ \si{J\cdot mol^{-1} K^{-1}}$.
+\end{flushleft}
+\end{table}
+
+
+
+\np
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt}「定積モル比熱」と「定圧モル比熱」の定義.}
+
+状態量$(V,P)$の $n$モルの 「一般の理想気体」の
+$(V,P)\Rightarrow(V'_*,P'_*)$
+の
+状態変化（ 温度変化は$T\Rightarrow T+\Delta T$とし, $\Delta T<0$でもいいとする）を考えます.
+これを「$PV$図」で座標平面として図示すると,  たとえば温度上昇$\Delta T>0$で図を描くと, 
+
+\vsp{-10}
+\begin{figure}[h]
+\hsp{110}\includegraphics[scale=0.20]{__fig1.pdf} \end{figure}
+
+\vsp{-30}
+
+のように, 
+垂直な変化「$(V,P)\Rightarrow(V,P'_1)$」と水平な変化「 $(V,P)\Rightarrow(V'_2,P)$」と, 「それ以外」である「$(V,P)\Rightarrow(V'_*,P'_*)$」に分類できます. 垂直な変化を 定積変化（constant volume change）といい, 水平な変化を 定圧変化（constant
+pressure change）といいます.
+
+\begin{center}
+    {\bf 熱量$Q$の定義（この書き方ほかの本にはないものです）.}
+\end{center}
+
+\vsp{-15}
+ 
+\begin{screen}
+     $(V, P)\Rightarrow(V', P')$で気体が外部とやり取りしたＥを[{\bf 奪う/与える]熱量}$Q$ とよびます.
+「$Q = Q_{\mathrm{IN}} - Q_{\mathrm{OUT}}$」であり, 
+「$
+Q_{\mathrm{IN}} \geq 0$かつ$ Q_{\mathrm{OUT}} \geq 0
+$」とします.
+
+\underline{ただし}, $Q_{\mathrm{IN}} > 0 $ならば「吸熱」で$ Q_{\mathrm{OUT}} = 0$であり, $
+Q_{\mathrm{OUT}} > 0 $ならば「熱放出」で$Q_{\mathrm{IN}} = 0$とし, {\bf  両方は同時には起こらない}とします. \QED
+\end{screen}
+
+\np
+
+\hsp{-20}\SNo\hsp{10}{\bf  \fontsize{14pt}{8pt} 熱量$Q$の重要な３つの公式.}
+
+
+先ほどの話の続きとして, $Q$には重要な公式があります.
+
+
+\vsp{-15}
+\begin{figure}[h]
+\hsp{105}\includegraphics[scale=0.20]{__fig1.pdf} \end{figure}
+
+\vsp{-20}
+
+それは, 
+「定積変化」および「定圧変化」の２つの場合のみ[奪う/与える]熱量 $Q$を計算する公式が存在します. 「$C_{V}$」を定数として,
+
+「定積変化」の場合は,
+
+\vsp{-30}
+
+$$Q=nC_{V}\Delta T,$$
+
+\vsp{-20}
+
+「定圧変化」の場合は,
+
+\vsp{-20}
+
+$$Q=nC_{P}\Delta T,$$
+
+\vsp{-15}
+
+という公式です.
+さらに「マイヤーの関係式」とよばれる,
+
+\vsp{-15}
+
+$$C_{P}=C_{V}+R$$
+
+\vsp{-15}
+という公式が存在するので, 
+{\bf 実は「$C_{P}$」という定数は不要}です. 
+公式
+「$C_{P}=C_{V}+R$」 からわかるように, 吸熱の最大は「定圧変化」であり, 常に圧力を下げないように熱がた
+くさん必要, 最小は「定積変化」で起きます.
+
+つまり, {\bf 「定積」＝「フタにストッパーをつけて加熱」＝「圧力なべ」
+と同じ＝ 効率的に温度上昇できる＝比熱が小さい}, ですね. \QED
+
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-30}
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} 気体がする「仕事」の定義.}
+
+フタが動くシリンダーに封入された気体が, 状態変化
+\vsp{-27}
+\[
+(V,P) \rightarrow (V + \Delta V , P'_*)
+\]
+
+\vsp{-25}
+をするとき, [外部へする／される]仕事を $W$ で表します.「$\Delta V > 0$ 」のときはピストンを押し出す（外部へ仕事をする）場合で, 「$\Delta V < 0$」 のときはピストンを押し込まれる（外部から仕事をされる）場合です. この本では, 
+
+\vsp{-35}
+\[
+W = W_{\text{IN}} - W_{\text{OUT}}
+\]
+
+\vsp{-17}
+という表記をします. $W_{\text{IN}} \geq 0$ かつ$W_{\text{OUT}} \geq 0$であると約束します.
+つまり, 「$W_{\text{IN}} > 0$ のときは $W_{\text{OUT}} = 0$」, 
+「$W_{\text{OUT}} > 0$ のときは $W_{\text{IN}} = 0$」とします. \underline{重要な公式として}, 
+とくに{\bf 定圧変化}$(V , P) \rightarrow (V + \Delta V , P)$
+における仕事は, 
+
+\vsp{-35}
+\[
+W = -P \Delta V
+\]
+
+\vsp{-15}
+となります. [証明] 圧力は$P>0$である. $\Delta V<0$のときは「押し込まれた場合」であり, $W=W_{\rm IN}=P(-\Delta V)$. $\Delta V>0$のときは「押し出る場合」であり, $W_{\rm OUT}=P\Delta V$のため$W=-W_{\rm OUT}=-P\Delta V$. （証明終） 
+
+\vsp{10}
+
+さらに, {\bf 任意の微小変化の場合}, つまり, 
+$(P, V) \rightarrow (P + dP, V + dV$
+では, 近似的に定圧変化とみなせるため, 微小仕事は\fbox{$dW = -P\,dV$}とできます. 従って, {\bf 一般の変化の場合}は, 「微小変化」の場合を積分し,  $(P, V_1) \rightarrow (P'_*, V_2)$
+における仕事 $W$ は, 微分形式「$dW = -P\,dV$」を積分して, 
+
+\vsp{-20}
+
+\[
+W = -\int_{V_1}^{V_2} P\,dV
+\]
+
+\vsp{-5}
+
+が{\bf 仕事の公式}です. とくに $W_{\text{IN}} = 0$ のときは, 「$W = -W_{\text{OUT}} = -\int_{V_1}^{V_2} P\,dV
+$」となり, 
+
+\vsp{-35}
+
+$$W_{\text{OUT}} = \int_{V_1}^{V_2} P\,dV$$
+
+\vsp{-5}
+
+という{\bf 正の仕事の公式}も成り立ちます. $W_{\rm OUT}$は「正の定積分」ですので{\bf PV図の面積に対応します}. \fbox{ただし$P$が$y$軸です}. \QED
+
+
+\np
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} 熱力学第１法則という「公理」.}
+
+\underline{ 気体が変化する時の}仕事$W$と熱量$Q$である, 
+
+\vsp{-10}
+
+\begin{center}
+    [される/する]仕事：$W = W_{\text{IN}} - W_{\text{OUT}}$
+    
+  [奪う/与える]熱量：$Q = Q_{\text{IN}} - Q_{\text{OUT}}$
+\end{center}
+
+\vsp{-10}
+
+は, 外部からの「手ごたえ」で測定されます. このとき, 「直接みれない」物理量である内部エネルギーの変化量 $\Delta U$が決定されます.  この$(\Delta U,W,Q)$をしばる方程式が, {\bf 熱力学第１法則}である, 
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{$\Delta U = Q + W$} , 
+\end{center}
+
+\vsp{-10}
+
+つまり
+
+\vsp{-20}
+
+\begin{center}
+    \fbox{$\Delta U = Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}})$}
+\end{center}
+
+\vsp{-0}
+
+です. 計算練習してみましょう.
+
+
+\vsp{10}
+
+\hspace*{2cm}\hrulefill\hspace*{2cm}
+
+
+
+\vsp{0}
+
+
+\hsp{-20}{\bf 練習問題\PrintExerciseNo．} \hsp{-5}気体が $200\,\mathrm{J}$ の熱を吸収し, 外へ $100\,\mathrm{J}$ の仕事をした. $\Delta U$ は？
+
+\vsp{10}
+
+\hsp{-20}[解答] $Q_{\text{IN}} = 200\,\mathrm{J},\, Q_{\text{OUT}} = 0,\, W_{\text{IN}} = 0,\, W_{\text{OUT}} = 100\,\mathrm{J}$であるから, 熱力学第１法則より, $\Delta U = Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}})
+= 200 + 0 - (0 + 100) = 100\,\mathrm{J}$. \QED
+
+\vsp{10}
+
+
+\hsp{-20}{\bf 練習問題\PrintExerciseNo．} 気体が $300\,\mathrm{J}$ の仕事をされ, 内部エネルギーが $200\,\mathrm{J}$ 増加した. このとき, 熱を吸収したか？放出したか？またその量はいくらか？
+
+\begin{flushright}
+    （解答は右のページにありますが, 自分で計算してみましょう. ）
+\end{flushright}
+
+\np
+
+\hsp{-20}\addtocounter{ExerciseNo}{-1}{\bf 練習問題\PrintExerciseNoの解答.}\,\, $W_{\text{IN}} = 300\,\mathrm{J},\quad W_{\text{OUT}} = 0\,\mathrm{J},\quad \Delta U = 200\,\mathrm{J}$です. 
+熱力学第１法則は
+$
+\Delta U = Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}})$ですので,
+「$
+200 = Q_{\text{\rm IN}} + 300 - (Q_{\text{\rm OUT}} + 0)$」つまり「$
+0 = Q_{\text{\rm IN}} +100 - Q_{\text{\rm OUT}}$」. $Q_\text{IN}$も$Q_\text{OUT}$も$\geq0$ですので, 「$Q_{\text{\rm IN}}=0,\,  Q_{\text{\rm OUT}}=100$」. 答えは「100Jの熱を放出」. \QED
+
+\vsp{120}
+
+\begin{center}
+
+簡単だったでしょうか？それでは, 
+
+    \fbox{少し骨のある問題で思考を整理してみましょう. }
+
+        \fbox{ある程度考えたら解答をみて構いません. }
+\end{center}
+
+\vsp{0}
+
+{\bf 入試チャレンジ\PrintExerciseNo.} $n$ モルの一般の理想気体を温度 $T_0$ に保ち, 体積を $V_0$ から $V_1$ までゆっくりと膨張させる（$V_0 < V_1$）とき, 外部にする仕事 $W_{\text{OUT}}$ と吸収する熱量 $Q_{\text{IN}}$ を求めよ.
+
+\vsp{0}
+
+\hspace*{2cm}\hrulefill\hspace*{2cm}
+
+\vsp{0}
+
+{\bf ヒント：} 気体の状態方程式と, 「正の仕事の公式」を使う. そのとき積分公式「$\intmy\cfracmy{1}{x}dx=\log_e{x}$」による, $\intmy\cfracmy{1}{V}dV=\log_e{V}$をつかう.
+\begin{flushright}
+    （解答は次のページにあります. ）
+\end{flushright}
+
+
+\np
+
+
+
+\bankae{-1}\hsp{-20}{\bf 入試チャレンジ\PrintExerciseNoの解答.} 状態eqより（eq＝方程式）, $PV = nRT_0 $なので$ P = \frac{nRT_0}{V}$. 「正の仕事の公式」をつかうのですが,
+
+積分公式「$\intmy\cfracmy{1}{x}dx=\log_e{x}$」より$\intmy\cfracmy{1}{V}dV=\log_e{V}$なので, 
+
+\vsp{-20}
+
+\[
+W_{\text{OUT}} = \int_{V_0}^{V_1} P\,dV = \int_{V_0}^{V_1} \cfracmy{nRT_0}{V}\,dV = nRT_0 (\log_e{V_1}-\log_e{V_0}).
+\]
+
+\vsp{-30}
+
+\[= nRT_0 \log_e\left(\frac{V_1}{V_0}\right).\]
+
+ここで$x>1$のとき対数関数は$\log_e{x}>0$なので,  $\cfracmy{V_1}{V_0}>1$により, 「$W_{\text{OUT}} > 0$」となり,  「$W_{\text{IN}} = 0$」とわかります.
+
+また, \fbox{\bf 温度変化なし＝内部Ｅ変化なし}, つまり, $\Delta T=0$だと, 「$\Delta U = \alpha \Delta T = 0$」となるので,
+
+熱力学の第１法則である
+
+\vsp{-20}
+
+$$
+\Delta U = Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}})$$
+
+\vsp{-10}
+
+により, 
+
+\vsp{-35}
+
+$$
+0 = Q_{\text{IN}} - Q_{\text{OUT}} - W_{\text{OUT}}$$
+
+\vsp{-0}
+
+となり, $Q_{\text{OUT}} = 0$ かつ $Q_{\text{IN}} = W_{\text{OUT}} = nRT_0 \log_e\left(\cfracmy{V_1}{V_0}\right)$. \QED
+
+\vsp{10}
+
+\begin{center}
+    \fbox{「等温膨張」の場合は仕事と吸熱量を計算できる, という問題でした. }
+\end{center}
+
+\vsp{0}
+
+\np
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} 定積/定圧変化でない例.}
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 練習問題\PrintExerciseNo．} \hsp{-10}「一般の理想気体」の圧力と体積の比を一定に保って温める変化を「Ａ変化」と呼ぼう. $n$ モルの理想気体が Ａ変化により温度 $\Delta T$ 上昇するとき,吸熱量を$Q_{\text{IN}} = nC_A \Delta T$とする$C_A$ を「Ａ変化モル比熱」と呼ぶ. 始状態を$(V_0,P_0)$とする.
+\item 当然ながら, A変化は$PV$図上では正比例の直線となる. 式を「$P=\beta V$」とおくとき 傾き$\beta$を求めよ. 
+
+{\bf ヒント：} Ａ変化で状態量が $(V_0,P_0)\Rightarrow(V,P)$と変化したと考える.
+
+\item 以下, 
+A変化で状態量が $(V_0,P_0; T_0)\Rightarrow(V,P; T_0+\Delta T)$と変化したとする. 圧力 $P$ を $P_0, V_0, V$ で表せ. ヒント:(1)を使う.
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{$\uparrow$温度は「$; T$」で書きます.}
+\end{center}
+
+\vsp{-10}
+
+\item $\Delta T = \frac{P V - P_0 V_0}{nR}$を証明せよ. ヒント: $PV=nRT$を２回使う.
+
+\item 仕事 $W_{\text{out}} = \int_{V_0}^{V} P\,dV$を$P=\beta V$で計算し, $W_{\rm OUT}=\cfracmy{1}{2}nR\Delta T$を示せ.
+
+\item 内部Ｅの変化 $\Delta U$を, $C_{V}$と$n$と$\Delta T$であらわせ. ヒント：$\Delta U = nC_V \Delta T$.
+
+\item Ａ変化モル比熱$C_{\rm A}$つまり$\Delta U=nC_{\rm A}\Delta T$となる$C_{\rm A}$を, $C_V$と$R$であらわせ. 
+\end{enumeratemy}
+
+\begin{flushright}
+    （この問題で思考を整理してみましょう. 解答は次のページ. ）
+\end{flushright}
+
+
+
+\np
+\bankae{-1}
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 練習問題\PrintExerciseNoの解答．} 
+\item $(V_0,P_0)\Rightarrow(V,P)$かつ$P=\beta V$
+とする. $P_0=\beta V_0$なので$\beta=P_0/V_0$. \QED
+\item $(V_0,P_0 ; T_0)\Rightarrow(V,P ; T_0+\Delta T)$とする. $P=\beta V$なので（温度は「$; T$」で書きます）, $P=\beta V=\cfracmy{P_0}{V_0}V$. \QED
+
+\item $PV=nRT$より, $P_0V_0=nRT_0$かつ$PV=nR(T_0+\Delta T)$なので, 引き算すれば, 
+$PV-P_0V_0=nR(T-T_0)=nR\Delta T$. よって$\Delta T=\cfracmy{PV-P_0V_0}{nR}$（この等式はいつでも成り立つ）. \QED
+
+\item $P=\beta V$を使う.「正の仕事の公式」より $W_{\text{OUT}} = \int_{V_0}^{V} P\,dV= \int_{V_0}^{V} \beta V\,dV=\cfracmy{1}{2}\beta(V^2-V_0^2)=\cfracmy{1}{2}\beta V^2-\cfracmy{1}{2}\beta V_0^2$ であるが, $\beta V=P$かつ$\beta V_0=P_0$により, $=\cfracmy{PV-P_0V_0}{2}$と変形できる. これは(3)により$=\cfracmy{1}{2}nR\Delta T$. \QED
+
+\item 熱力学第１法則である
+$
+\Delta U = Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}})$において, $W_{\rm IN}=0$かつ$\Delta U=nC_V\Delta T$（一般の理想気体の内部Ｅの公式）だから, 
+
+\vsp{-30}
+
+$$
+nC_V\Delta T = Q_{\text{IN}}  - Q_{\text{OUT}} - \cfracmy{1}{2}nR\Delta T.$$
+
+\vsp{-10}
+
+よって$Q_{\rm IN}>0$かつ$Q_{\rm OUT}=0$であり, $Q_{\rm IN}=n(C_V+\cfracmy{1}{2}R)\Delta T$. \QED
+
+\item $Q_{\rm IN}=n(C_V+\cfracmy{1}{2}R)\Delta T$であった. 一方で「Ａ変化モル比熱」の定義は $Q_{\rm IN}=nC_A\Delta T$である.  よって$C_A=C_V+\cfracmy{1}{2}R$. \QED
+\end{enumeratemy}
+
+\vsp{-10}
+
+\begin{center}
+
+\fbox{$C_P=C_V+R$なので, }
+
+\fbox{$C_A$は$C_V$と$C_A$の平均（アヴェレッジ）になっています.}
+
+\fbox{つまり, $C_V<C_A<C_P$.}
+    
+\end{center}
+
+\vsp{-10}
+
+
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-30}
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt}「一般の気体」での$C_V$ と$U$ の公式.}
+
+今までもう何度も使いまくっている公式ですが, 
+
+\begin{center}
+    {\bf $C_V$の公式.}
+\end{center}
+
+\vsp{-10}
+
+
+\begin{screen}
+    定積モル比熱が$C_V$ である「一般の理想気体」が $n$ モルあるとき,
+    
+    内部エネルギーは $U = \alpha T$であり,
+「$\alpha$」は $\alpha = nC_V$である.
+
+よって, 
+\underline{定積でも定圧でもどんな変化で温度を上げても}, 
+
+\vsp{-20}
+
+$$\Delta U = \alpha \Delta T = nC_V \Delta T$$
+
+\vsp{-10}
+
+である. \QED
+\end{screen}
+
+
+は今一度, 整理して覚えておきましょう. 
+
+以下の問題でこの「$C_V$の公式」, $\alpha = nC_V$ を証明してみましょう. 
+
+
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 練習問題\PrintExerciseNo．} \hsp{-10} 定積モル比熱 $C_V$ である「一般の理想気体」が $n$ モルあるとする. 温度を $\Delta T$ 上昇させる. 気体定数を $R$ とする.
+  \item 定積変化で温度を $\Delta T$ 上げるとき, 内部Ｅの変化 $\Delta U$ を求めよ. \\
+  {\bf ヒント：}定積モル比熱の定義により, $Q_{\text{IN}} = nC_V \Delta T$
+  
+  \item 「任意の変化で温度を$\Delta T$ 上げるとき$\Delta U=nC_V\Delta T$」を示せ.
+  
+  \item 一般の理想気体で「マイヤーの関係式」$C_P = C_V + R$ を証明せよ. \\
+  {\bf ヒント：}  この気体が「低圧変化」で
+
+  
+\hsp{-10}$W_\text{IN} =  \int_{V_0}^{V_0+\Delta V} P \, dV =  P_0\int_{V_0}^{V_0+\Delta V} 1 \, dV=P_0\{(V_0+\Delta V)-V_0\} = P_0 \Delta V$
+  
+  の仕事を「されて」, 温度が$\Delta T>0$上昇したとする. 
+  一方, 気体の状態方程式 $P_0 V_0 = nRT_0$ と $P_0(V_0 + \Delta V) = nR(T_0 + \Delta T)$ を引き算すると, $  P_0 \Delta V = nR \Delta T$とわかるので, $  W_\text{IN} = nR \Delta T$とわかる. ここから$Q_\text{IN}=n(C_V+R)\Delta T$を示す. 
+\end{enumeratemy}
+
+\vsp{-20}
+
+\begin{flushright}
+    （解答は次のページにあります.）
+\end{flushright}
+
+
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-53}
+
+\bankae{-1}
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 練習問題\PrintExerciseNoの解答.} 
+
+  \vsp{-10}
+  \item 
+熱力学第１法則により $Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}}) = \Delta U$.
+定積変化はピストンが動かないので$W_{\text{IN}} = W_{\text{OUT}} = 0$ となり, $Q_{\text{IN}} = Q_{\text{OUT}} + \Delta U$. もし$Q_{\text{OUT}} > 0$だと$Q_{\text{IN}} = 0$になっておかしいので$Q_{\text{IN}} > 0$. よって  $Q_{\text{OUT}} = 0$ となり, $Q_{\text{IN}} = \Delta U$. ところで, 定積モル比熱の定義より, $Q_{\text{IN}} = nC_V \Delta T$. よって $\Delta U = nC_V \Delta T$. \QED\\
+
+\vsp{-25}
+
+\item 一般の気体の内部Ｅを$U = \alpha T$とする. $\Delta U = \alpha(T + \Delta T) - \alpha T = \alpha \Delta T$.
+\underline{よって, どんな変化の種類でも$\Delta U = \alpha \Delta T$.} とくに「定積変化」の場合にはピストンが動かないので$W = 0$かつ$Q_\text{IN}=nC_V\Delta T$（および$Q_\text{OUT}=0$）なので, 熱力学第１法則「$\Delta U=W_\text{IN}+Q_\text{IN}-W_\text{OUT}-Q_\text{OUT}$」より$\alpha \Delta T = nC_V \Delta T$となる. $\Delta T>0$なので, 割り算し, 「$\alpha = nC_V$」で定数 $\alpha$ が決定された. \QED\\
+
+\vsp{-32}
+
+\begin{center}
+    \fbox{これが公式「$\Delta U = nC_V \Delta T$」の証明です.}
+\end{center}
+
+\vsp{-16}
+
+
+
+\item 定圧変化でも内部Ｅの変化は$\Delta U = nC_V \Delta T$. 仕事はというと, 理想気体が$(P_0, V_0, T_0) \rightarrow (P_0, V_0 + \Delta V, T_0 + \Delta T)$で定圧変化したとき, 外部に対して[された]仕事は$W_\text{IN} =  \int_{V_0}^{V_0+\Delta V} P \, dV =  P_0\int_{V_0}^{V_0+\Delta V} 1\, dV =P_0\{(V_0+\Delta V)-V_0\}  = P_0 \Delta V$. 一方で, 気体の状態eqである$P_0 V_0 = nRT_0$ と $P_0(V_0 + \Delta V) = nR(T_0 + \Delta T)$ を引き算すると, $P_0 \Delta V = nR \Delta T$. よって, $W_\text{IN} = nR \Delta T$.  これを熱力学第１法則$Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}}) = \Delta U$
+に代入する. $W_\text{OUT}=0$なので, $Q_{\text{IN}} - Q_{\text{OUT}} + nR\Delta T = \Delta U$. (2)より $Q_{\text{IN}} - Q_{\text{OUT}} -nR\Delta T=nC_V\Delta T$. もし$Q_{\text{OUT}} > 0$だと$Q_{\text{IN}} = 0$になっておかしいので$Q_{\text{IN}} > 0$. $Q_{\text{OUT}} = 0$ となり, $Q_{\text{IN}} = n(C_V + R)\Delta T$. 一方, 「定圧モル比熱」の定義は$Q_{\text{IN}} = nC_P \Delta T$なので, $n(C_V + R)\Delta T = nC_P \Delta T$を $n \Delta T$ で割ると「$C_p = C_V + R$」を得る. \QED 
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{これが「$C_P = C_V + R$」の「一般の理想気体」での証明.}
+\end{center}
+\end{enumeratemy}
+
+\np
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} 断熱変化の「ポワソンの公式.」}
+
+復習します. フタが動くシリンダーに封入された $n$ モルの「一般の気体」の $(P, V, T) \rightarrow (P', V + \Delta V, T + \Delta T)$ という状態変化の熱力学第１法則は,
+
+\vsp{-30}
+
+
+\[
+Q_{\text{IN}} + W_{\text{IN}} - (Q_{\text{OUT}} + W_{\text{OUT}}) = \Delta U
+\]
+
+\vsp{-10}
+
+です. 内部エネルギー $U = nC_V T$でした. これより$U_1 = nC_V T_1$および$U_2 = nC_V T_2$なので, 引き算して, 内部エネルギーの変化量は \fbox{$\Delta U = nC_V\Delta T$}である, という公式も証明できました.
+
+
+\begin{center}
+    {\bf 断熱変化の定義.}
+\end{center}
+
+\vsp{-15}
+
+\begin{screen}
+   $Q_{\text{IN}} = Q_{\text{OUT}} = 0$ である変化を「断熱変化」と呼ぶ. \QED
+
+\end{screen}
+
+断熱変化では, 熱力学第１法則は, \fbox{$W = \Delta U$} となります. なぜなら, $Q_\text{IN}=Q_\text{OUT}=0$を熱力学第１法則に代入し, 復習すると仕事は$W = W_{\text{IN}} - W_{\text{OUT}}$だからです. 
+
+\begin{center}
+    {\bf ポワソンの公式の証明.}
+\end{center}
+
+\vsp{-5}
+
+断熱変化の場合で成り立つ「ポワソンの公式」というものを証明します. 微小の変化（$\Delta V = dV \fdseq 0$, $\Delta T = dT \fdseq 0$）を考えると, 断熱変化「$W=\Delta U$」は微分形式で「$dW = dU$」と書けます.  左辺の微小の仕事 $dW$ は, 「$dW = -PdV$」です. この理由は以前に証明したとおりですが, 
+
+\begin{itemize}
+  \item 押し込まれる場合：$dV < 0$ のとき $dW_{\text{IN}} = P(-dV) = -PdV$
+  \item 押し出す場合：$dV > 0$ のとき $dW_{\text{OUT}} = PdV$ より $dW = -PdV$
+\end{itemize}
+
+だからです. よって, 断熱変化では「$-PdV=dU$」がわかりました. 
+ここで公式「$U = nC_V T$」の両辺を微分すると$dU = nC_V dT$ですので, 代入すれば, $ -PdV=nC_V dT $となります. 両辺を$PV=nRT$で割ると,
+
+\vsp{-15}
+
+\[
+-\cfracmy{1}{V}dV=\cfracmy{C_V}{R}dT
+\]
+
+\vsp{-10}
+
+となりますが, 左辺を $V_0 \rightarrow V$, 右辺を $T_0 \rightarrow T$ で定積分すると,
+
+公式「$\intmy\cfracmy{1}{x}dx=\log_e{x}$」により（以後$\log_e$は$\log$と略記します）, 
+
+\vsp{-10}
+
+\[
+ -\{\log V - \log V_0\}=\frac{C_V}{R} \cdot \{\log T - \log T_0\}  
+\]
+
+\vsp{-10}
+
+つまり
+
+\vsp{-20}
+
+\[
+ -\log V-\frac{C_V}{R}\log T=\log V_0-\frac{C_V}{R} \log T_0  
+\]
+
+\vsp{-10}
+
+となります. 右辺は定数なので, 
+
+\vsp{-10}
+
+\[
+-\log V-\frac{C_V}{R} \log T =\text{定数}.
+\]
+
+\vsp{-10}
+
+両辺に $-\cfracmy{R}{C_V}$ をかけて, 
+
+\vsp{-10}
+
+\[
+\frac{R}{C_V} \log V+\log T=\text{定数}.
+\]
+
+\vsp{-10}
+
+{\bf 比熱比}を \[\gamma = \frac{C_P}{C_V} = \frac{C_V + R}{C_V} = 1 + \frac{R}{C_V}\] とおくと, $  \gamma - 1=\frac{R}{C_V}$ なので, 
+
+$
+(\gamma - 1) \log V+\log T = \text{一定}$, つまり$
+\log{V^{\gamma-1}T} = \text{一定}$とわかり, $
+V^{\gamma - 1}T =\text{一定}
+$とわかります. 結果として, 「断熱変化のとき成り立つ公式」である, 
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{$TV^{\gamma-1}=\text{一定}$}
+\end{center}
+
+\vsp{-10}
+
+が証明できました（ポワソンの公式といいます）. {\bf （覚え方：「テレビを我慢マイナスー時間」）}. \QED
+
+
+\np
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 練習問題\PrintExerciseNo．} \hsp{-10} 「ポワソンの公式」である, 断熱変化（断熱圧縮／断熱膨張）の場合に成り立つ式$TV^{\gamma - 1} = \text{Const}$, ここで$\gamma = \cfracmy{C_P}{C_V} = \cfracmy{C_V + R}{C_V}$とする, を用いて, 以下の問いに答えよ.
+  \item  $n$モルの「一般の」理想気体を{\bf 断熱圧縮}し, 温度が \(\Delta T\) 変化した. 温度は上がるか下がるか？ 
+
+  \vsp{-5}
+
+    {\bf ヒント：} 一般に$\gamma-1>0$なので$V_0/V_1<1$のとき$(V_0/V_1)^{\gamma-1}<1$となる. 
+  
+  
+  \item 続けて, 「一般の」理想気体における{\bf 断熱圧縮}の$W_\text{IN}$はいくらか？ ただし, 気体定数を$R$とし, 定積モル比熱を$C_V$とする. 
+  
+
+  \item 今度は「単原子」分子理想気体を{\bf 断熱膨張}して体積を8倍にした. 圧力と温度は何倍になったか？ 
+
+  \vsp{-5}
+  
+  {\bf ヒント：}単原子気体は$C_V=\cfracmy{3}{2}R$.
+\end{enumeratemy}
+
+\begin{flushright}
+（解答は次のページにあります.）
+\end{flushright}
+
+
+\np
+
+
+\begin{enumeratemy}
+\bankae{-1}
+  \item[]\hsp{-30}{\bf 練習問題\PrintExerciseNoの解答} 
+
+\vsp{-10}
+  
+  \item  ポワソンの公式より, $V^{\gamma -1} T = \text{const}$なので, 
+
+  \vsp{-20}
+
+\[
+V_0^{\gamma -1} T_0 = V_1^{\gamma -1} T_1
+\quad \Rightarrow \quad
+\left( \frac{V_0}{V_1} \right)^{\gamma -1} = \frac{T_1}{T_0}.
+\]
+
+\vsp{-10}
+
+断熱圧縮では \( V_1 < V_0 \) つまり\( \frac{V_0}{V_1} > 1 \), また{\bf 一般に}比熱比が \( \gamma = \frac{C_P}{C_V} > 1 \) より \( \gamma -1 > 0 \). したがって（$x>0$なら$(1.01)^{x}>1$のように）, 
+
+\vsp{-13}
+
+\[
+\left( \frac{V_0}{V_1} \right)^{\gamma -1} > 1 \quad \text{となり, } \quad T_1 > T_0.
+\]
+
+\vsp{-10}
+
+よって, 「\textbf{温度は上昇する}」が答え. \QED
+
+\item 断熱変化では \( Q_\text{IN}=Q_\text{OUT} = 0 \) なので, 熱力学第一法則より,
+
+\vsp{-20}
+
+\[
+W = \Delta U = n C_V \Delta T.
+\]
+
+\vsp{-10}
+
+$W=W_\text{IN}-W_\text{OUT}$なので, $W_\text{OUT}=0$となり$W_{\text{IN}} = n \cdot C_V \cdot (T_1 - T_0)$. \QED\\
+
+  \item ポワソンの公式より,
+
+  \vsp{-30}
+  
+\[
+V^{\gamma -1} T = \text{一定} \quad \text{なので, } \quad T_1 = T_0 \left( \frac{V_0}{V_1} \right)^{\gamma -1}
+\]
+
+\vsp{-10}
+
+体積比 \( \frac{V_1}{V_0} = 8 \), 「単原子」気体は$C_V=\cfracmy{3}{2}R$, $C_P=\cfracmy{5}{2}R$より比熱比は \( \gamma=\cfracmy{C_P}{C_V}=(5/2)/(3/2) = \frac{5}{3} \) より,
+
+\vsp{-20}
+
+
+\[
+T_1 = T_0 \cdot 8^{-(\gamma -1)} = T_0 \cdot 8^{-2/3} = T_0 \cdot \cfracmy{1}{8^{2/3} }= T_0 \cdot \frac{1}{4}.
+\]
+
+\vsp{-10}
+
+
+よって, \textbf{温度は1/4倍}.
+
+理想気体の状態方程式$PV=nRT$より, 
+
+\vsp{-20}
+
+
+\[
+\frac{P_1 V_1}{T_1} = \frac{P_0 V_0}{T_0}
+\quad \text{, よって} \quad
+\frac{P_1}{P_0} = \frac{V_0}{V_1} \cdot \frac{T_1}{T_0} = \frac{1}{8} \cdot \frac{1}{4} = \frac{1}{32}.
+\]
+
+\vsp{-10}
+
+従って,  \textbf{圧力は1/32倍}. \QED
+\end{enumeratemy}
+
+
+
+
+\np
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNo（断熱膨張の仕事）．} \hsp{-10} 「一般の」理想気体が状態 \( (P_0, V_0) \) から \( (P_1, V_1) \) へ{\bf 断熱的にゆっくり膨張する}ときの仕事 \( W_\text{OUT} \) を求めよ. ただし定積モル比熱を \( C_V \), 気体定数を \( R \) とする.
+  
+  {\bf ヒント：} ポワソンの公式のバージョン２である, \fbox{$PV^\gamma = \text{一定}$}を使って解いてください. 
+  「正の仕事の公式」\( W_\text{OUT} =  \int_{V_0}^{V_1} P d{V} \)も使います.
+\end{enumeratemy}
+
+\begin{flushright}
+（解答は次のページにあります.）
+\end{flushright}
+
+\np
+
+\begin{enumeratemy}
+\bankae{-1}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNoの解答．} \hsp{-10} 理想気体の状態方程式より, 
+
+
+\vsp{-20}
+
+\[
+PV = nRT \quad \Rightarrow \quad P = \frac{nRT}{V}.
+\]
+
+\vsp{-10}
+
+しかし, $T$も$V$も変数だと積分できません. そこで, 断熱変化におけるポワソンの公式を用います.
+
+ここでポワソンの公式 Ver.2というものを証明してみましょう.
+
+[証明] ポワソンの公式と状態方程式$PV=nRT$より, 
+
+\vsp{-20}
+
+\[
+V^{\gamma -1} T = \text{一定}, \quad T = \frac{PV}{nR}
+\quad \Rightarrow \quad PV^\gamma = \text{一定}.\text{（証明終）}
+\]
+
+\vsp{-10}
+
+よって, 「ポワソンの公式 Ver.２」である \fbox{$PV^\gamma = \text{一定}$}
+{\bf（覚え方：「ピンクビデオを我慢しろ」）}    
+が証明できました. 
+
+さて, 「正の仕事の公式」は,
+
+\vsp{-20}
+
+\[
+W_\text{OUT} = \int_{V_0}^{V_1} P \dd{V}
+\]
+
+\vsp{-10}
+
+
+でしたので, ここにポワソンの公式２「$P = P_0 V_0^\gamma \cdot V^{-\gamma}$」を代入し, 
+
+\vsp{-20}
+
+\[
+W_\text{OUT} =  \int_{V_0}^{V_1} P_0 V_0^\gamma \cdot V^{-\gamma} \dd{V}
+=  P_0 V_0^\gamma \int_{V_0}^{V_1} V^{-\gamma} \dd{V}.
+\]
+
+\vsp{-10}
+
+\hsp{-20}公式$\intmy{x^{-\gamma}}dx=\cfracmy{x^{-\gamma+1}}{-\gamma+1}$により$\intmy_{\hsp{-5}V_0}^{V_1}V^{-\gamma}\,dV=\cfracmy{(V_1)^{-\gamma+1}-(V_0)^{-\gamma+1}}{-\gamma+1}$なので, もう１回ポワソンの公式２「$P_1(V_1)^\gamma=P_0(V_0)^\gamma$」とあわせれば, 
+
+
+\vsp{-20}
+
+\[
+W_\text{OUT} =  \frac{P_1 V_1 - P_0 V_0}{-\gamma + 1}.
+\]
+
+\vsp{-10}
+
+ここで比熱比が\( \gamma = \frac{C_P}{C_V} \) なので, 
+
+\vsp{-10}
+
+\[
+-\gamma + 1 = \frac{-C_P + C_V}{C_V} = \frac{-R}{C_V}
+\quad \Rightarrow \quad
+\frac{1}{-\gamma + 1} = -\frac{C_V}{R}.
+\]
+
+\vsp{-10}
+
+
+
+よって, 仕事は, $W_\text{OUT} =\frac{C_V}{R} (P_0 V_0 - P_1 V_1)$. \QED
+
+\end{enumeratemy}
+
+\vsp{-10}
+
+\begin{center}
+    \fbox{ちなみに「断熱」で「ズドン」と一気に膨張する仕事は$W_\text{OUT}=0$です.}
+
+\end{center}
+
+
+\if0
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-30}
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt}（参考）ボルツマン定数 \( k \) の定義.}
+
+
+「単原子」理想気体の内部Ｅの公式は, 「分子の回転運動」と「分子同士の相互作用のＥ」をゼロで近似したモデルなので, 
+
+\vsp{-35}
+
+\[
+U = \sum_{k=1}^N (k\text{番目の分子の並進運動Ｅ})= N \cdot \frac{1}{2}m\langle v^2 \rangle=N\cdot\frac{3}{2}m\langle (v_x)^2 \rangle
+\]
+
+\vsp{-10}
+
+が内部Ｅです（「公式」$\langle (v_x)^2 \rangle=\langle (v_y)^2 \rangle=\langle (v_z)^2 \rangle=\langle v^2 \rangle/3$を使いました）. ところで, 分子の数を$N$個とすると, 
+高校の気体分子運動論の計算結果で, なぜか「$\cfracmy{1}{2} N m \langle v^2 \rangle=\cfracmy{3}{2}PV$」という式が成り立つので, 
+
+\vsp{-17}
+
+\[U = \frac{3}{2} PV\]
+
+\vsp{-10}
+
+という公式が「単原子」分子理想気体では成立します. 
+この公式を少し書き換えてみます. 分子数 \( N \) はモル数 \( n \) とアボガドロ定数 \( N_A=6\times10^{23} \) により, 
+
+\vsp{-35}
+
+\[N = n \cdot N_A\]
+
+\vsp{-10}
+
+が成り立ちます（たとえば$2$モルなら$N=2N_A[\text{個}]$）.
+
+
+よって, 理想気体の状態方程式は「$PV = nRT = \frac{N}{N_A}\cdot R \cdot T$」になりますが, ここで, ボルツマン定数 \( k \) を,
+
+
+\vsp{5}
+
+
+\hsp{120} $\displaystyle k = \frac{R}{N_A}\text{\,（定数}R\text{と定数}N_A\text{の商）}$
+
+\vsp{0}
+
+
+で定義すると, 
+
+
+「単原子」分子理想気体の内部Ｅは分子数 \( N \) を用いて, 
+
+\vsp{-20}
+
+\[
+U = \frac{3}{2} N k T
+\]
+
+\vsp{-10}
+
+となります. 「$U=N \cdot \frac{3}{2}m\langle (v_x)^2 \rangle$」なのでさらに「$\times\cfracmy{1}{3N}$」すると, 
+「分子１個の１方向あたりの運動エネルギー」は, 
+
+\vsp{-20}
+
+\[
+\frac{1}{2} m \overline{v_x^2} = \frac{1}{2} k T
+\]
+
+\vsp{-10}
+
+
+です. これは「エネルギー等分配則」と呼ばれ, 温度から分子の平均速度を計算できてしまうのです. \QED
+
+
+\fi
+
+
+\np
+
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} 「熱サイクル」の説明.}
+
+熱力学で花形の入試問題はエンジンの熱効率の計算問題です.
+
+\begin{center}
+    {\bf 熱サイクルの定義}
+\end{center}
+
+\vsp{-10}
+
+\begin{screen}
+    PV図上で, 状態$(V_0,P_0 ; T_0)$からスタートし, {\bf 時計回り}の 単純閉曲線（交差しない閉じた
+輪の経路）で, また状態$(V_0,P_0 ; T_0)$に帰ってくる変化である, $(V_0,P_0 ; T_0)\Rightarrow(V_1,P_1 ; T_1)\Rightarrow(V_2,P_2 ; T_2)\Rightarrow\cdots$
+
+$\cdots\Rightarrow(V_*,P_* ; T_*)\Rightarrow(V_0,P_0 ; T_0)$を「熱サイクル」という. \QED
+\end{screen}
+
+たとえば図にすると下のようになります.
+
+\begin{tikzpicture}[thick, scale=0.9]
+  \draw[->] (0, 0) -- (0, \p) node[right] {$P$};
+  \draw[->] (0, 0) -- (\V, 0) node[right] {$V$};
+
+  \draw[dashed] (0, 0.9*\p) node[left] {$P_\text{max}$} -| (0.2*\V, 0) node[below] {$V_\text{min}$};
+
+  \draw[dashed] (0, 0.2*\p) node[left] {$P_\text{min}$} -| (0.9*\V, 0) node[below] {$V_\text{max}$};
+
+\coordinate[label=right:{$0=(V_0,P_0;T_0)$}] (a) at (0.2*\V, 0.9*\p);
+
+  \coordinate[label=right:{$1=(V_1,P_1;T_1)$}] (b) at (0.9*\V, 0.5*\p);
+  \coordinate[label=right:2] (c) at (0.9*\V, 0.2*\p);
+  \coordinate[label=left:3] (d) at (0.2*\V, 0.45*\p);
+
+  \foreach \point in {a, b, c, d}
+  \fill (\point) circle (3pt);
+
+  \draw[ultra thick,] (a) edge[out=-40, in=180, looseness=0.7, postaction={decorate}]
+  node[midway, above=3px] {$\Delta Q = 0$} (b) (b) -- (c)
+  node[midway, right, blue] {$\Rightarrow Q_\text{OUT}$} (c)
+  edge[out=180, in=-40, looseness=0.7, postaction={decorate}]
+  node[midway, above=2px] {$\Delta Q = 0$} (d) (d) -- (a)
+  node[midway, left, red] {$Q_\text{IN} \Rightarrow$};
+
+\end{tikzpicture}
+
+\begin{center}
+    \fbox{$\uparrow$PV図上で温度は「$; T$」で書きます.}
+\end{center}
+
+上の図は Otto Cycle（オットーサイクル）という実際のガソリンエンジンの動作原理を理論化した熱サイクルのPV図で, よく大学入試に出題されます. \QED
+
+
+\np
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt}「正味の仕事」の定義.}
+
+熱サイクルはエンジンの数理モデルなので, 外部から押される瞬間と, 外部にピストンを押し出す瞬間がありますが, 「サイクル（１周）」としては外部に正の仕事をしているので, それを{\bf 正味の仕事}という呼び方をします. 
+
+\begin{center}
+    {\bf 熱サイクルのする「正味の仕事」の定義.}
+\end{center}
+
+\vsp{-10}
+
+\begin{screen}
+熱サイクルの{\bf 閉曲線が囲む
+PV図上の面積}を「正味の仕事」といい, $W_\text{net}$であらわす. \QED
+    
+\end{screen}
+
+図にすれば, 下のようになります. 
+
+\vsp{-15}
+\begin{figure}[h]
+\hsp{75}\includegraphics[scale=0.28]{__fig2.pdf} \end{figure}
+
+\vsp{-20}
+
+上の図は Carnot Cycle（カルノーサイクル）という理論上最高熱効率のエンジンのPV図です.
+
+\np
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-30}
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} エンジンの「熱効率」の定義.}
+
+たとえば４状態をとる熱サイクル,
+
+
+\vsp{-35}
+
+\[(V_0,P_0 ; T_0)\overset{\text{(\,I\,)}}{\Rightarrow}(V_1,P_1 ; T_1)\overset{\text{(\,II\,)}}{\Rightarrow}(V_2,P_2 ; T_2)\overset{\text{(\,III\,)}}{\Rightarrow}(V_3,P_3 ; T_3)\overset{\text{(\,IV\,)}}{\Rightarrow}(V_0,P_0,T_0)\]
+
+\vsp{-15}
+
+があるとします. これを図にすると下のようになります.
+
+\vsp{-10}
+\begin{figure}[h]
+\hsp{50}\includegraphics[scale=0.30]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-30}
+
+
+
+この変化(I)～(IV)の熱力学第１法則を書くと,
+
+
+$Q_\text{IN}^\text{(\,I\,)}-Q_\text{OUT}^\text{(\,I\,)}+W_\text{IN}^\text{(\,I\,)}-W_\text{OUT}^\text{(\,I\,)}=\Delta U^\text{(\,I\,)}$
+
+$Q_\text{IN}^\text{(\,II\,)}-Q_\text{OUT}^\text{(\,II\,)}+W_\text{IN}^\text{(\,II\,)}-W_\text{OUT}^\text{(\,II\,)}=\Delta U^\text{(\,II\,)}$
+
+$Q_\text{IN}^\text{(\,III\,)}-Q_\text{OUT}^\text{(\,III\,)}+W_\text{IN}^\text{(\,III\,)}-W_\text{OUT}^\text{(\,III\,)}=\Delta U^\text{(\,III\,)}$
+
+$Q_\text{IN}^\text{(\,IV\,)}-Q_\text{OUT}^\text{(\,IV\,)}+W_\text{IN}^\text{(\,IV\,)}-W_\text{OUT}^\text{(\,IV\,)}=\Delta U^\text{(\,IV\,)}$
+
+になり, すべて合計すると, 右辺の合計は$0$（理由： 始状態と終状態で温度変化がないため. つまり, $\Delta U^\text{(\,I\,)}+\Delta U^\text{(\,II\,)}+\Delta U^\text{(\,III\,)}+\Delta U^\text{(\,IV\,)}=nC_V(T_1-T_0+T_2-T_1+T_3-T_2+T_3-T_0)=0$のため）なので,  
+
+\vsp{-20}
+
+\[\sum Q_\text{IN}-\sum Q_\text{OUT}=\sum W_\text{OUT}-\sum W_\text{IN}\]
+
+\vsp{-10}
+
+です. この右辺を「正味の仕事」$W_\text{net}:=\sum W_\text{OUT}-\sum W_\text{IN}$と定義します. $\sum W_\text{OUT}-\sum W_\text{IN}$が「囲まれた面積になる」ことが確認できますか？ そして, このエンジンの{\bf 熱効率}を, $e=\cfracmy{W_\text{net}}{\sum Q_\text{IN}}$で定義します. \QED
+
+
+
+\np
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} $\Delta(PV)$の公式.}
+
+受験テクニックとして有用な公式があります. 例えば「単原子」分子理想気体の内部Ｅは$E=\cfracmy{3}{2}nRT$ですので, 状態eqが$PV=nRT$ですから, 内部Ｅは「$P$と$V$」を使って, 
+
+\vsp{-10}
+
+\begin{center}
+
+\fbox{$U=\cfracmy{3}{2}PV$}
+    
+\end{center}
+
+\vsp{-5}
+
+と書けますが（これだけでも重要な公式です）, これにより,
+
+\vsp{-5}
+
+\begin{center}
+
+\fbox{$\Delta U=\cfracmy{3}{2}\Delta(PV)$}
+    
+\end{center}
+
+\vsp{0}
+
+
+という公式も成り立ちます. 例えば
+
+\vsp{-20}
+
+\[(V,P)\overset{\text{(\,I\,)}}{\Rightarrow}(3V,3P)\overset{\text{(\,II\,)}}{\Rightarrow}(V,2P)\]
+
+\vsp{-10}
+
+という状態変化があったときの「内部Ｅ変化量」は,
+
+\vsp{0}
+
+\begin{center}
+    \fbox{$\Delta (PV)$は$P$と$V$の両方が増える微分（\ruby{全}{ぜん}\ruby{微}{び}\ruby{分}{ぶん}という）なので, }
+\end{center}
+
+
+\vsp{-10}
+
+\underline{変化（Ⅰ）では}, $\Delta U^\text{(\,I\,)}=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(3P3V-PV)=\cfracmy{3}{2}\cdot8PV=12PV$, と計算できます.
+つまり, 「$\Delta(PV)$」は,
+
+\vsp{-5}
+
+\begin{center}
+
+\fbox{$\Delta(PV)=P_1V_1-P_0V_0$}
+    
+\end{center}
+
+\vsp{0}
+
+
+として計算する, ということですね.
+
+\vsp{10}
+
+\underline{変化（Ⅱ）では}, $\Delta U^\text{(\,II\,)}=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(2PV-3P3V)=\cfracmy{3}{2}\cdot(-7PV)=-\cfracmy{21}{2}PV$, と計算できます. 
+
+\vsp{10}
+
+この計算法（全微分）はちょっと特殊ですが重要ですので, ぜひ覚えてください. ここからの練習問題でも使います. \QED
+
+
+\np
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-30}
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} 熱機関の入試問題集.}
+
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNo．} \hsp{-10} 下の図のように「単原子」理想気体を(Ｉ)$\rightarrow$（Ⅱ）$\rightarrow$(Ⅲ)で１サイクルさせる.
+
+\vsp{-10}
+\begin{figure}[h]
+\hsp{60}\includegraphics[page=4,scale=0.30]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-30}
+  
+  \item  変化(Ｉ)で吸収した熱量$Q_\text{IN}^\text{(\,I\,)}$を$P_0,V_0$の式で書きなさい.
+  
+  {\bf ヒント：} 「単原子」理想気体なので$U=\cfracmy{3}{2}PV$である. \\
+
+\vsp{-30}
+
+  \item 変化（Ⅱ）を等温変化とする. $Q_\text{IN}^\text{(\,II\,)}=Q_2$とする（問題はなし）. 
+
+  \item 変化（Ⅲ）は吸収か？熱放出か？吸収なら$Q_\text{IN}^\text{(\,III\,)}$を求めよ.
+
+  \item サイクルで吸収した熱量$Q_\text{IN}=Q_\text{IN}^\text{(\,I\,)}+Q_\text{IN}^\text{(\,II\,)}+Q_\text{IN}^\text{(\,III\,)}$を求めよ.
+
+  \item $W_\text{OUT}^\text{(\,I\,)}$を求めよ.
+
+  \item $W_\text{OUT}^\text{(\,II\,)}$を求めよ.
+
+\item $W_\text{IN}^\text{(\,III\,)}$を求めよ.
+
+\item $W_\text{net}$を求めよ.
+
+\item このエンジンの熱効率$e=\cfracmy{W_\text{net}}{Q_\text{IN}}$を$Q_2, P_0, V_0$の式であらわせ.
+  
+\end{enumeratemy}
+
+\begin{flushright}
+（解答は次のページにあります.）
+\end{flushright}
+
+
+\np
+
+\bankae{-1}
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNoの解答．} \hsp{-10} 下の図のように「単原子」理想気体を(Ｉ)$\rightarrow$（Ⅱ）$\rightarrow$(Ⅲ)で１サイクルさせる.
+
+\vsp{-10}
+\begin{figure}[h]
+\hsp{80}\includegraphics[page=4,scale=0.25]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-30}
+  
+  \item  {\bf 変化(I): 定積加熱 :}
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 「単原子」理想気体なので$U=\cfracmy{3}{2}nRT$なので$U=\cfracmy{3}{2}PV$.
+  \item 内部エネルギー変化：$\Delta U=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(4P_0V_0-P_0V_0)=\cfracmy{9}{2}P_0V_0$.
+  \item 定積変化なので, $W=0$.
+  \item 吸熱量：熱力学第１法則より, 
+  
+  $Q_\text{IN}^\text{(\,I\,)}=\Delta U=\cfracmy{9}{2}P_0V_0$である（$Q_\text{OUT}^\text{(\,I\,)}=0$である）. \QED
+\end{itemize}
+  
+  
+  \vsp{0}
+
+  \item {\bf 変化（II）}を「等温変化」とする. $Q_\text{IN}^\text{(\,II\,)}=Q_2$とする. 
+
+
+  \item  {\bf 変化(III): 定圧圧縮 :}
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 内部エネルギー変化：$U=\cfracmy{3}{2}PV$なので$\Delta U=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(P_0V_0-4P_0V_0)=-\cfracmy{9}{2}P_0V_0<0$.
+  \item 仕事は, $W=W_\text{IN}=\text{定積分}=\text{面積}=3V_0P_0$.
+  \item 吸熱量：「仕事をされたのに, 内部Ｅが下がる」ため「外に熱を捨てている」ことがわかる. よって$Q_\text{IN}^\text{(\,III\,)}=0$. 放出熱は興味がないため求めない（エンジンの熱効率$e$には関係ないから）. \QED
+\end{itemize}
+
+
+  \item サイクルで吸収した熱量は, 
+  $Q_\text{IN}=Q_\text{IN}^\text{(\,I\,)}+Q_\text{IN}^\text{(\,II\,)}+Q_\text{IN}^\text{(\,III\,)}=\cfracmy{9}{2}P_0V_0+Q_2$. \QED
+
+  \item 変化（Ⅰ）ではピストンが動かないため$W_\text{OUT}^\text{(\,I\,)}=0$. \QED
+
+\item 変化（Ⅱ）では{\bf 面積が変な形のため長方形では求まらない}. こういう時は熱力学第１法則の式をかく. 
+
+$Q_\text{IN}^\text{(\,II\,)}-Q_\text{OUT}^\text{(\,II\,)}+W_\text{IN}^\text{(\,II\,)}-W_\text{OUT}^\text{(\,II\,)}=\Delta U^\text{(\,II\,)}$
+
+であるが, 等温変化のため$\Delta U=0$, 吸熱量は$Q_\text{IN}=Q_2$で$Q_\text{OUT}=0$, 明らかに外部に仕事をしているので$W_\text{IN}=0$. よって, 
+
+$Q_2-0+0-W_\text{OUT}^\text{(\,II\,)}=0$. よって, $W_\text{OUT}^\text{(\,II\,)}=Q_2$. \QED
+
+\item $W_\text{IN}^\text{(\,III\,)}=\text{長方形の面積}=3P_0V_0$（下の図の色の部分です）. \QED
+
+\vsp{-10}
+\begin{figure}[h]
+\hsp{55}\includegraphics[page=5,scale=0.30]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-35}
+
+\item $W_\text{net}=\sum W_\text{OUT}-\sum W_\text{IN}=Q_2-3P_0V_0$. \QED
+
+\item このエンジンの熱効率は, $e=\cfracmy{W_\text{net}}{Q_\text{IN}}=\cfracmy{\sum W_\text{OUT}-\sum W_\text{IN}}{\sum Q_\text{IN}}$
+
+$=\cfracmy{Q_2-3P_0V_0}{\cfracmysmall{9}{2}P_0V_0+Q_2}=\cfracmy{2Q_2-6P_0V_0}{9P_0V_0+2Q_2}$. \QED
+  
+\end{enumeratemy}
+
+\newpage
+
+\begin{center}
+    --- MEMO ---
+\end{center}
+
+
+\np
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNo．} \hsp{-10} 下の図のように「単原子」理想気体を(Ｉ)$\rightarrow$（Ⅱ）$\rightarrow$(Ⅲ)$\rightarrow$(Ⅳ)で１サイクルさせる. 熱効率$e$を計算しなさい.
+
+  \vsp{-5}
+\begin{figure}[h]
+\hsp{60}\includegraphics[scale=0.30]{__fig3.pdf} \end{figure}
+
+\vsp{-30}
+\end{enumeratemy}
+
+\begin{flushright}
+（解答は次のページにあります.）
+\end{flushright}
+
+\np
+\bankae{-1}
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNoの解答．} \hsp{-10} 下の図のように「単原子」理想気体を(Ｉ)$\rightarrow$（Ⅱ）$\rightarrow$(Ⅲ)$\rightarrow$(Ⅳ)で１サイクルさせる. 熱効率$e$を計算したい.
+
+  \vsp{-15}
+\begin{center}
+    \begin{figure}[h]
+\hsp{115}\includegraphics[scale=0.20]{__fig3.pdf} \end{figure}
+\end{center}
+
+\vsp{-60}
+
+{\bf 変化(0$\rightarrow$1):定積加熱: }
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 体積一定のため, 仕事 \( W = 0 \).
+  \item 内部エネルギー変化：$\Delta U=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(3PV-PV)=3PV$.
+  \item 吸熱量：熱力学第１法則$Q_\text{IN}^\text{(\,I\,)}-Q_\text{OUT}^\text{(\,I\,)}+W_\text{IN}^\text{(\,I\,)}-W_\text{OUT}^\text{(\,I\,)}=\Delta U^\text{(\,I\,)}$より, $Q_\text{IN}^\text{(\,I\,)}=3PV$
+\end{itemize}
+
+{\bf 変化(1$\rightarrow$2) 定圧膨張 :}
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 仕事は定積分なので$W_\text{OUT}^\text{(\,II\,)}=3P\times(4V-V)=9PV$.
+  \item 内部エネルギー変化：$\Delta U=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(12PV-3PV)=\cfracmy{27}{2}PV$.
+  \item 吸熱量：熱力学第１法則より$Q_\text{IN}^\text{(\,II\,)}=\cfracmy{27}{2}PV+9PV=\cfracmy{45}{2}PV$.
+\end{itemize}
+
+{\bf 変化(2$\rightarrow$3) 定積冷却 :}
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 体積一定のため, 仕事 \( W = 0 \).
+  \item 内部エネルギー変化：$\Delta U=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(4PV-12PV)=-12PV$. 
+  \item 吸熱量：熱力学第１法則より$Q_\text{OUT}^\text{(\,III\,)}=12PV>0$で, 興味がある吸熱量は$Q_\text{IN}^\text{(\,III\,)}=0$.
+\end{itemize}
+
+\np
+
+  \vsp{-15}
+\begin{center}
+    \begin{figure}[h]
+\hsp{115}\includegraphics[scale=0.20]{__fig3.pdf} \end{figure}
+\end{center}
+
+\vsp{-60}
+
+{\bf 変化(3$\rightarrow$0): 定圧圧縮 :}
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 体積一定のため, 仕事 \( W = 0 \).
+  \item 内部エネルギー変化：$\Delta U=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(4PV-12PV)=-12PV$. 
+  \item 吸熱量：熱力学第１法則より$Q_\text{OUT}^\text{(\,III\,)}=12PV>0$で, 興味がある吸熱量は$Q_\text{IN}^\text{(\,III\,)}=0$.
+\end{itemize}
+
+
+
+{\bf 変化(3$\Rightarrow$0)}では, 仕事は定積分である$W_\text{IN}^\text{(\,IV\,)}=P\times(4V-V)=3PV$であり, 内部Ｅの変化は$\Delta U=\cfracmy{3}{2}\Delta(PV)=\cfracmy{3}{2}(PV-4PV)=-\cfracmy{9}{2}PV$. 仕事をされてもエネルギーが下がっているので, $Q_\text{OUT}^\text{(\,III\,)}>0$であり$Q_\text{IN}^\text{(\,III\,)}=0$. 
+
+\vsp{0}
+
+\hsp{-5}以上により熱効率は, $e=\cfracmy{W_\text{net}}{\sum Q_\text{IN}}=\cfracmy{\sum W_\text{OUT}-\sum W_\text{IN}}{\sum Q_\text{IN}}=\cfracmy{9PV-3PV}{3PV+\cfracmysmall{45}{2}PV}$
+
+\vsp{-2}
+
+$=\cfracmy{12}{6+45}=12/51\fallingdotseq23.5\%$
+
+
+（大学入試問題の場合は分数で解答してください）. \QED
+\end{enumeratemy}
+
+\newpage
+
+\begin{center}
+    --- MEMO ---
+\end{center}
+
+
+
+
+\np
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNo．} \hsp{-10} 下の図のように「単原子」理想気体を(Ｉ)$\rightarrow$（Ⅱ）$\rightarrow$(Ⅲ)で１サイクルさせる. 熱効率$e$を計算しなさい.
+
+  \vsp{-5}
+\begin{figure}[h]
+\hsp{50}\includegraphics[page=6,scale=0.30]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-30}
+\end{enumeratemy}
+
+\begin{flushright}
+（解答は次のページにあります.）
+\end{flushright}
+
+\np
+\begin{enumeratemy}
+\bankae{-1}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNoの解答．} \hsp{-10} 下の図のように「単原子」理想気体を(Ｉ)$\rightarrow$（Ⅱ）$\rightarrow$(Ⅲ)で１サイクルさせる. 熱効率$e$を計算してみよう.
+
+  \vsp{-10}
+\begin{figure}[h]
+\hsp{70}\includegraphics[page=6,scale=0.25]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-30}
+
+{\bf 変化(I): 定積加熱（点A → 点B）：}
+
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 体積一定のため, 仕事 \( W = 0 \).
+  \item 内部エネルギー変化：\(\Delta U = \Delta(PV) = \cfracmy{3}{2}(32PV - PV) = \cfracmy{93}{2}PV\).
+  \item 吸熱量：熱力学第１法則より\( Q_{\text{IN}}^\text{(\,I\,)} = \Delta U = \cfracmy{93}{2}PV. \)
+\end{itemize}
+
+{\bf 変化(II): 断熱膨張（点B → 点C）：}
+
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 断熱変化のため, \( Q = 0 \).
+  \item 内部エネルギー変化：\(\Delta U = \cfracmy{3}{2}(8PV - 32PV) = -36PV \).
+  \item 仕事：熱力学第１法則より\( W_{\text{OUT}}^\text{(\,II\,)} = -\Delta U = 36PV \).
+\end{itemize}
+
+{\bf 変化(III): 定圧圧縮（点C → 点A）：}
+
+
+\vsp{-10}
+
+\begin{itemize}
+  \item 圧力一定, 体積変化：\( \Delta V = V - 8V = -7V \).
+  \item 仕事：\( W_{\text{IN}}^\text{(\,III\,)} = P \cdot (-\Delta V) = 7PV \).
+  \item 内部エネルギー変化：\(\Delta U = \cfracmy{3}{2}( PV - 8PV) = -\cfracmy{21}{2}PV \)
+  \item 吸熱量：仕事をされても内部Ｅが減少しているので, 熱力学第１法則より熱を捨てている. \( Q_{\text{IN}} =0 \).
+\end{itemize}
+
+{\bf 正味の仕事と熱効率：}
+
+\vsp{-20}
+
+$$W_{\text{net}} = \sum W_{\text{OUT}} - \sum W_{\text{IN}} = 36PV - 7PV = 29PV.$$
+
+\vsp{-35}
+
+$$ \sum Q_{\text{IN}} = (\cfracmy{93}{2}+0+0)PV=\cfracmy{93}{2}PV.$$
+
+\vsp{-5}
+なので, 熱効率は, $ e = \cfracmy{W_{\text{net}}}{\sum Q_\text{IN}} = \cfracmy{29PV}{\cfracmysmall{93}{2}PV} = \cfracmy{58}{93} \fallingdotseq 63\%.$
+
+（大学入試問題の場合は分数で解答してください）. \QED
+
+
+
+
+\vsp{10}
+
+（ちなみに, 熱効率$50\%$以上は現実のエンジンでは達成困難な値だそうです. ）
+
+\end{enumeratemy}
+
+
+
+\vsp{0}
+
+\begin{center}
+\fbox{%
+\begin{minipage}{0.7\linewidth}
+\centering
+{\bf メインの内容は以上です．お疲れ様でした．}\\[4pt]
+以上の１２問をよく復習してみてください．\\[6pt]
+附録にもう１問だけ問題をつけますが，\\
+これは意欲のある方向けの問題です．
+\end{minipage}
+}
+\end{center}
+
+
+\newpage
+
+\begin{center}
+    --- MEMO ---
+\end{center}
+
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第三部
+                   {\LARGE \bf 付録編}
+
+\vsp{10}
+        
+      {\LARGE \bf カルノーサイクルの入試問題.}
+           
+  
+              
+    \end{center}
+\newpage
+
+
+\hsp{-20}\SNo\hsp{3}{\bf  \fontsize{14pt}{8pt} カルノーサイクルの入試問題.}
+
+
+\vsp{10}
+
+「カルノーサイクル」が熱機関の最高効率である証明は大学の範囲ですが, 「熱効率の計算」は高校物理の範囲内です.
+
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNo．} \hsp{-10} 下の図のように「単原子」理想気体を(Ｉ)$\rightarrow$（Ⅱ）$\rightarrow$(Ⅲ)$\rightarrow$(Ⅳ)でサイクルさせる. 熱効率$e$を計算してみよう.
+
+  \vsp{-10}
+\begin{figure}[h]
+\hsp{50}\includegraphics[page=7,scale=0.30]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-20}
+
+各点の状態は以下のように定義する：
+
+\vsp{-20}
+
+\[
+\begin{aligned}
+  &\text{点A} = (V_A, P_A; T_+) \quad &\text{点B} = (V_B, P_B ; T_-) \\
+  &\text{点C} = (V_C, P_C ;  T_-) \quad &\text{点D} = (V_D, P_D ; T_+)
+\end{aligned}
+\]
+
+\vsp{-10}
+
+また, 体積と圧力の関係は以下の通りとする：
+
+\vsp{-25}
+
+\[
+V_D < V_C < V_A < V_B, \quad P_D > P_A > P_C > P_B
+\]
+
+\vsp{-20}
+
+  \item 等温変化の条件から「$  P_A V_A = P_D V_D, \quad P_B V_B = P_C V_C$」を示せ.
+
+  \item 変化A $\rightarrow$ B（断熱膨張）における熱力学第１法則より, 仕事 $W_{\text{OUT}}^\text{(I)}$ を求めよ. 
+
+  \item 変化B $\rightarrow$ C（等温圧縮）における熱力学第１法則より, 仕事 $W_{\text{OUT}}^\text{(II)}$ を求めよ. 
+
+  \item 変化C $\rightarrow$ D（断熱圧縮）における熱力学第１法則より, 仕事 $W_{\text{OUT}}^\text{(III)}$ を求めよ. 
+
+  \item 変化D $\rightarrow$ A（等温膨張）における熱力学第１法則より, 仕事 $W_{\text{OUT}}^\text{(IV)}$ を求めよ. 
+
+  \item ポワソンの公式 $TV^{\gamma -1} = \text{一定}$ を用いて, 上下体積比が一定であること, つまり
+
+\vsp{-20}
+  
+  \[
+  \frac{V_A}{V_D} = \frac{V_B}{V_C}
+  \]
+  を証明せよ. ただし, $\gamma = \cfracmy{5}{3}$（単原子理想気体）とする. 
+
+  \item 熱効率 $e$ が「$  e = 1 - \cfracmy{T_-}{T_+}$」を示せ.
+
+\end{enumeratemy}
+
+\begin{flushright}
+（解答は次のページにあります.）
+\end{flushright}
+
+
+\np
+
+\bankae{-1}
+\begin{enumeratemy}
+  \item[]\hsp{-30}{\bf 入試チャレンジ\PrintExerciseNoの解答．} \hsp{-10} 下の図のように「単原子」理想気体を１サイクルさせる. 
+  
+  \vsp{-10}
+\begin{figure}[h]
+\hsp{50}\includegraphics[page=7,scale=0.30]{__CycleFigures.pdf} \end{figure}
+
+\vsp{-20}
+
+「単原子」理想気体なので, 内部エネルギーは \( U = \frac{3}{2}PV \) です.
+
+\vsp{0}
+
+\item $P_A V_A = P_D V_D,\quad P_C V_C = P_B V_B$を示す. これは, 変化(II)および(IV)は等温変化なので, \(\Delta U = 0\), つまり内部Ｅが$U^A=U^D$, $U^C=U^B$であるため. \QED
+
+\item 変化(I)における熱力学第１法則「$Q_{\text{IN}} - Q_{\text{OUT}} + W_{\text{IN}} - W_{\text{OUT}} = \Delta U$」において, 
+断熱変化より \( Q_{\text{IN}} = Q_{\text{OUT}} = 0 \), 図より \( W_{\text{OUT}}^\text{(I)} > 0 \). よって, 
+$-W_{\text{OUT}} = \Delta U = \frac{3}{2}(P_B V_B - P_A V_A)
+$なので, $ W_{\text{OUT}}^\text{(I)} = \frac{3}{2}(P_A V_A - P_B V_B)$. \QED
+
+\item 変化(II)は等温圧縮（放熱）であり, 「等温操作」であるため, $\Delta U = 0$であるため, 熱力学第１法則より, 
+
+$Q_{\text{OUT}}^\text{(II)} = W_{\text{IN}}^\text{(II)}  = nRT_- \log\left(\frac{V_B}{V_C}\right)$であり, $Q_\text{IN}^\text{(II)}=0$. \QED
+
+
+\item 変化(III)は断熱圧縮であり, $Q_{\text{IN}}^\text{(III)} = Q_{\text{OUT}} ^\text{(III)}= 0,\quad W_{\text{IN}}^\text{(III)} > 0$. 図から $W_\text{IN}^\text{(III)}>0$なので$ W_{\text{IN}}^\text{(III)}  = \frac{3}{2}(P_D V_D - P_C V_C)$. \QED
+
+\item 変化(IV)は等温操作だから$\Delta U = 0$. 図から$W_\text{OUT}^\text{(IV)}>0$なので熱力学第１法則より$Q_\text{IN}>0$とわかり, 「等温吸熱」だとわかる.
+
+$Q_{\text{IN}}^\text{(IV)}  = W_{\text{OUT}}^\text{(IV)}  = nRT_+ \log\left(\frac{V_A}{V_D}\right)$. \QED
+
+\item 断熱変化におけるポワソンの関係式より, $TV^{\gamma - 1} = \text{一定}$なので
+$
+T_+ V_A^{\gamma - 1} = T_- V_B^{\gamma - 1},\quad T_- V_C^{\gamma - 1} = T_+ V_D^{\gamma - 1}$. カルノーサイクルの条件 \( T_A = T_D = T_+,\ T_B = T_C = T_- \) より, $\cfracmy{V_A}{V_D} = \cfracmy{V_B}{V_C}$. \QED
+
+\item 「正味の仕事」は, 
+
+\vsp{-40}
+
+\begin{align*}
+W_{\text{net}} &= \left\{ \frac{3}{2}(P_A V_A - P_B V_B) + nRT_+ \log\left(\frac{V_A}{V_D}\right) \right\} \\
+&\quad - \left\{ nRT_- \log\left(\frac{V_B}{V_C}\right) + \frac{3}{2}(P_D V_D - P_C V_C) \right\}.
+\end{align*}
+
+\vsp{-20}
+
+等温条件より \( P_A V_A = P_D V_D,\ P_C V_C = P_B V_B \) なので, 
+
+\vsp{-20}
+
+\[
+W_{\text{net}} = nRT_+ \log\left(\frac{V_A}{V_D}\right) - nRT_- \log\left(\frac{V_B}{V_C}\right).
+\]
+
+\vsp{-10}
+
+ポワソンの関係より \( \cfracmy{V_A}{V_D} = \cfracmy{V_B}{V_C} \) なので,
+
+\vsp{-20}
+
+\[
+W_{\text{net}} = nR(T_+ - T_-) \log\left(\frac{V_A}{V_D}\right).
+\]
+
+\vsp{-10}
+
+一方で, 吸熱量の合計は,
+
+\vsp{-30}
+
+\[
+\sum Q_{\text{IN}} =Q_{\text{IN}}^\text{(IV)}= nRT_+ \log\left(\frac{V_A}{V_D}\right).
+\]
+
+\vsp{-10}
+
+従って, 熱効率は, $e = \cfracmy{W_{\text{net}}}{\sum Q_{\text{IN}}}=\cfracmy{T_+-T_-}{T_+} = 1 - \cfracmy{T_-}{T_+}$. \QED
+
+\end{enumeratemy}
+
+
+
+{\bf 数値例}としては, たとえば \( T_+ = 373\,\mathrm{K},\ T_- = 273\,\mathrm{K} \) のとき,
+
+\vsp{-15}
+
+\[
+e = 1 - \frac{273}{373} \fdseq 0.268 \Rightarrow 26.8\%.
+\]
+
+
+
+
+
+
+\begin{center}
+\fbox{\bf  内容は以上です. お疲れ様でした.}     
+\end{center}
+
+
+
+\np
+\fancyhf{} % ヘッダー・フッターを初期化
+\renewcommand{\headrulewidth}{0pt} % ヘッダーの横線を消す
+\begin{center}
+    {}
+\end{center}
+
+
+
+\begin{flushleft}
+       { \bf 謝辞  (Acknowledgements.)}
+\end{flushleft}
+
+
+\vsp{-10}
+
+\begin{large}
+\quad {\bf 松本和彦先生.竹内耕太先輩.春日遼太君.}
+\end{large}
+
+\vsp{380}
+
+\begin{center}
+著者：学習塾グロウアップ
+
+練馬区石神井町４－８－３    
+\end{center}
+
+
+\end{document}

@@ -1,0 +1,5089 @@
+\documentclass[uplatex,12pt,b6j,dvipdfmx,twoside]{jsarticle} % ★twosideを追加
+
+% --- 1. 用紙・レイアウト設定 ---
+\usepackage[
+  paperwidth=128mm,   % B6サイズ
+  paperheight=182mm,
+  top=22mm,           % 上余白
+  bottom=25mm,        % 下余白
+  inner=22mm,         % 綴じ代側
+  outer=22mm,         % 外側余白
+  headheight=15pt,    % ヘッダーの高さを確保
+  headsep=5pt,        % 本文とヘッダーの距離
+  footskip=5mm        % ★10mmから5mmに縮小（本文とフッターの基本距離を詰める）
+]{geometry}
+\setlength\parindent{0pt}
+\usepackage{setspace}
+\setstretch{0.78}
+
+% --- 2. 数学・科学記号 ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{physics}
+
+% --- 3. 図・画像・まわりこみ ---
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage[stable]{footmisc}
+\usepackage{ascmac}
+\usepackage{pxrubrica}
+
+% --- 4. TikZ (描画) ---
+\usepackage{tikz}
+\usetikzlibrary{intersections, calc, arrows.meta, math, decorations.markings, angles}
+
+% --- 5. ヘッダー・フッター設定（下部中央・内側寄り） ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+
+% ★ \raisebox{1.5em} でページ番号をさらに上（内側）へ押し上げる
+% （1.5em の数字を大きくするとさらに上へ、小さくすると下へ移動します）
+\fancyfoot[C]{\raisebox{1.5em}{\thepage}}
+
+% ページスタイルが強制的に plain になるページ（タイトル等）も適用
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\raisebox{1.5em}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% --- 6. 定理環境の設定 ---
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem*{theorem*}{定理}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem*{definition*}{定義}
+\newtheorem{lemma}[theorem]{補題}
+
+% --- 7. 特殊マクロ (全角変換・カウンター) ---
+\usepackage{refcount}
+\usepackage{etoolbox}
+
+\makeatletter
+\count@\z@
+\@tfor\temp:=０１２３４５６７８９\do{%
+  \expandafter\edef\csname zen@\the\count@\endcsname{\temp}%
+  \advance\count@\@ne
+}
+\DeclareRobustCommand{\NumToZenkaku}[1]{%
+  \edef\@arg{#1}%
+  \let\@temp\@empty
+  \expandafter\@tfor\expandafter\Num\expandafter:\expandafter=\@arg\do{%
+    \edef\@temp{\@temp\@nameuse{zen@\Num}}%
+  }%
+  \@temp
+}
+
+\newcounter{ExerciseNo}
+\setcounter{ExerciseNo}{0}
+\newcommand{\PrintExerciseNo}{\stepcounter{ExerciseNo}\NumToZenkaku{\theExerciseNo}}
+\DeclareRobustCommand{\Zref}[1]{\NumToZenkaku{\getrefnumber{#1}}}
+\renewcommand{\footnotesize}{\small}
+\interfootnotelinepenalty=10000
+\makeatother
+
+% --- 8. 便利コマンド ---
+\newcommand{\vsp}[1]{\vspace*{#1truept}}
+\newcommand{\hsp}[1]{\hspace*{#1truept}}
+\newcommand{\QED}{%
+  \tikz \draw[fill=black, draw=black] (0,0) rectangle (0.5em,1em);
+}
+
+% --- 9. 書誌情報 ---
+\title{test1}
+\date{\today}
+\begin{document}
+%数式ディスプレイスタイル
+\everymath{\displaystyle}
+\begin{titlepage}
+    \begin{center}
+
+        \vspace*{40truept}
+
+{\fontsize{20pt}{20pt}\selectfont デデキントの切断キャンプ}
+
+
+        
+        {\fontsize{20pt}{20pt}\selectfont 実数論について}
+
+               \vspace*{10truept}
+
+
+               
+                {\fontsize{16pt}{16pt}\selectfont\bf やさしい大学数学への入門ガイド}
+
+     
+
+\vsp{20}
+
+%省略 
+\includegraphics[width=50mm]{_ded_hyoushi.png}
+
+        \vsp{16}
+
+        {\fontsize{12pt}{12pt}\selectfont 学習塾グロウアップ} 
+        
+                { \fontsize{12pt}{12pt}\selectfont（練馬区石神井町４－８－３）} 
+             
+
+                    
+
+
+    \end{center}
+\end{titlepage}
+
+
+\begin{titlepage}
+\begin{center}
+    %タイトルうら
+\end{center}
+\end{titlepage}
+
+\newpage
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-20}
+
+\begin{center}
+       {\large はじめに.}    
+\end{center}
+
+\setstretch{1.1}
+%このあとずっと行間
+
+\vsp{-5}
+    
+\normalsize
+\quad 主に数学を趣味で始めようとする人に向けて, 「簡単な数学書」があってもいいと思って書きました.
+
+\quad $\sqrt{2}$が無理数（分数でない数のことです）であることの証明は高校の授業で習うことになっていますが, 「$x$が実数である」という言い方の{\bf 定義}は通常は習わない筈です. 「数直線上のすべての数」という説明だと「数直線」の定義に「実数の全体集合」なので定義が循環していますし, 「実数とは無限小数の全体である」という説明ならば正しいですが今度は「無限小数」を定義する必要が生じます\footnote{この本と違う方法では, 「集合と位相」（内田伏一）に別の実数の定義があります.}. つまり, 
+みなさんは実数の``正確な意味''を知らずに実数を使っているわけですね.
+
+\vsp{10}
+
+\quad 本書は, 大学の数学の入り口まで案内する冊子として書かれたものです.
+
+\quad 実数の全体集合を「デデキントの切断」という歴史的に重要な方法で定義することで, 実数の全体集合には「連続性」と呼ばれる顕著な性質があることを見てゆきます.
+
+
+\vsp{10}
+
+
+\quad この本を一冊読めば, 書店に並んでいる数学書で読めるものが, 
+``徐々に''出てくるようになります. なぜなら大学数学の基本的な論理展開は実数論にでてくるからです. 数学書を一冊読むのはだいぶ時間をつぶせますから, 人生で暇な時間ができたときのお金を使わない趣味を今回見てみるのはいかがでしょうか. 近所の大人や子供に数学を教えるのも楽しいかもしれません.
+
+
+\vsp{10}
+
+\quad さて人類は紀元前2000年ごろには数学をしていたそうです\footnote{「モノグラフ 数学史」（矢野健太郎）に四大文明発生からの人類の数学の歴史が書かれています．}.
+数学は自明な事柄を緻密に組み立てて非自明な命題の成立の達成を楽しむ知的遊戯です.本書は,
+ふつう直感的に明らかとされることがらにも筆者にできる限りの説明を尽くしました.また, 読んでいるうちに前の内容を忘れても最後まで読めるように工夫も凝らしました.また大切な事柄は繰り返しを厭わず何度も書いています.
+
+\vsp{10}
+
+
+\quad 本書を, 順を追って一行一行読んでいただければ, 「数とは何か」という子供からの質問に対するあなた自身の説明が見つかると思います.
+
+\vsp{10}
+
+\quad また, この本を学生の方にも本書を自主セミナーや自学自習に使ってもらえれば, 幸甚です. 
+
+\setstretch{1}
+%このあとずっと行間
+ 
+      \newpage
+
+
+
+
+\begin{center}
+       {\bf \large $\sqrt{2}$が無理数である証明を復習してみよう.}    
+\end{center}
+
+
+
+
+{\normalsize 結論を否定して「$\sqrt{2}$が有理数である」と仮定してスタートする.この種の証明スタイルを背理法（はいりほう）と呼ぶ. つまり, 「もし私が犯人ならばこの時間この場所にはいられないから私は犯人ではない」形式で証明を行おう.
+
+\vsp{10}
+
+有理数というのは分数で書ける数のことである. 従って$\sqrt{2}=\frac{M}{N}$かつ$M$および$N$が整数だと仮定する（$N\neq0$）. この
+$M$と$N$を選んだあと, 約分して, 
+
+\vsp{-10}
+
+$$\sqrt{2}=\cfrac{M}{N}=\cfrac{m}{n}$$
+
+として$m$と$n$に共通する約数を持たないようにする（$\frac{m}{n}$を既約分数にする）ことも可能である.{\bf ・・・(＊)}
+
+\vsp{20}
+
+ところで, $\sqrt{2}=\frac{m}{n}$の両辺を2乗すれば$2=\frac{m^2}{n^2}$
+であるから, 
+
+\vsp{-10}
+
+$$2n^2=m^2$$
+
+\vsp{-10}
+
+という式を得る.よって$m^2$は$2$で割れる.{\bf ・・・(＊)'}
+
+\vsp{20}
+
+すべての整数は素因数分解ができるので, $m$を素因数分解したとき, 上述の{\bf (＊)'}により, 
+$m$の約数にすでに$2$が含まれることがわかる（もし$m$の約数に$2$が含まれれないなら$m^2$の約数にも$2$が含まれない.プチ背理法）.よって, $m=2m'$となる整数$m'$が存在する.式「$2n^2=m^2$」に$m=2m'$を代入すれば$2n^2=4(m')^2$なので今度は
+
+\vsp{-10}
+
+$$n^2=2(m')^2$$
+
+となり, やはり$2$は素数でかつ$n^2$が$2$で割れるから, 今度は$n$の約数に$2$が含まれる.しかしこの時点で$m$と$n$が$2$という共通の約数をもつことになり{\bf (＊)}とのあいだに矛盾が発生した.
+
+\vsp{10}
+
+唯一した仮定は「$\sqrt{2}$が有理数である」のみであるので, 背理法によりこの仮定が偽であることが示された.つまり$\sqrt{2}$が分数で書けない数であることが証明された. \QED}
+
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+                   {\LARGE \bf 第０部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 自然数, 整数, 有理数}
+
+            {\LARGE （記法の確認をふくめて）}
+        
+    \end{center}
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+\setstretch{0.9}
+%このあとずっと行間
+
+\normalsize
+
+
+
+\quad  この本で使う数学的記法および議論の前提を確認しよう. $\mathbb{N}=\left\{0,1,2,3,\cdots\right\}$を自然数の全体集合とし, また$\mathbb{N}_+=\left\{1,2,3,\cdots\right\}$とする.整数は$\mathbb{Z}=\{0,+1,-1,+2,-2,\cdots\}$, 有理数は$\mathbb{Q}=\left\{\cfrac{m}{n}: n\in\mathbb{Z}\land m\in\mathbb{N}_+\right\}$で全体集合をあらわす（$\land$は「かつ」の記号）.周知のように有理数同士の等号関係$=$は, 分母と分子を約分して等しいときに$=$であると定義されるが, $p,q,r$を任意の有理数とするとき, 
+
+
+\vsp{-7}
+
+\begin{quote}
+
+ $(1^\circ)$\quad $p=q$かつ$q=r$ならば$p=r$である.
+
+$(2^\circ)$\quad  $p=p$である.
+
+\end{quote}
+
+\vsp{-7}
+
+
+という性質を満たしている.さらに, 
+有理数$p,q,r$の間に定義された加法と乗法が, 
+
+
+\vsp{-7}
+
+\begin{quote}
+$(1^\circ)$\, $p+q=q+p$\quad\quad\quad\,\,（加法の交換法則）
+
+$(2^\circ)$\, $pq=qp$ \quad\quad\quad\quad\quad\,\,（乗法の交換法則）
+
+$(3^\circ)$\, $(p+q)+r=p+(q+r)$\,\,（加法の結合法則）
+
+$(4^\circ)$\, $p(qr)=(pq)r$ \quad\quad\,\,\,\,（乗法の結合法則）
+
+$(5^\circ)$\, $(p+q)r=pr+qr$ \quad\quad\,\,\,\,（分配法則）
+\end{quote}
+
+
+\vsp{-7}
+
+をみたすことも含めて, 自然数同士の等号, 加法 , および乗法の定義から形式的に証明できる\footnote{彌永 昌吉,彌永 健一（1990）．「集合と位相」.岩波基礎数学選書 ． }.
+また, 
+$\mathbb{Q}$には順序「$<$」が定義されていて, 
+
+
+\vsp{-7}
+
+\begin{quote}
+
+$(1^\circ)$\, $p<q$かつ$q<r$ならば$p<r$である.
+
+$(2^\circ)$\, $p<p$でない.
+    
+\end{quote}
+
+
+\vsp{-7}
+
+という性質も整数に対して定義される「$<$」の定義から形式的に証明できる.さて, 有理数同士の順序は決定するという, 次の命題を「要請」したい.
+
+\vsp{10}
+
+\refstepcounter{ExerciseNo}\label{３１律}
+\addtocounter{ExerciseNo}{-1}
+{\bf [要請\PrintExerciseNo}]\, 任意の$p,q\in\mathbb{Q}$に対して$p=q$,\,$p>q$,\,または$p<q$の１つのみが必ず成り立つ.
+
+\vsp{10}
+
+\quad この命題は有理数における``\ruby{三}{さん}\ruby{一}{いつ}\ruby{律}{りつ}''とよばれる. 分数同士の話だから直感的には自明であるが, この命題も自然数にたいする不等号の定義から出発して形式的に証明できる. しかし, この本では証明しないので「要請」とする.
+この[要請\Zref{３１律}]によって, つぎの3つの命題が成立することを証明しておきたい（馬鹿馬鹿しいくらい自明に見えるかもしれないが・・・）.
+
+
+\vsp{-10}
+
+\hspace*{0cm}\hrulefill\hspace*{3cm}
+
+ただし「$p,q\in\mathbb{Q}$」は
+「$p$と$q$が集合$\mathbb{Q}$に属する」という意味である.
+
+\vsp{-10}
+
+\hspace*{0cm}\hrulefill\hspace*{1cm}
+
+\vsp{0}
+
+\refstepcounter{ExerciseNo}\label{not(p>=q)はp<qと同値}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo}]\, 任意の$p,q\in\mathbb{Q}$に対して「$p\geq q$」を「$p>q$または$p=q$」で定義する.このとき, $p\geq q$でない」は「$p<q$」と同値であり, 「$p<q$でない」は「$p\geq q$」と同値である.
+
+\medskip
+
+[証明] 要請\Zref{３１律}により「$p>q$または$p=q$または$p<q$」が真である.（$\Rightarrow$:）「$p>q$または$p=q$」の可能性を消せば「$p< q$」が残る.（$\Leftarrow$:）「$p< q$」の可能性を消せば「$p>q$または$p=q$」の可能性が残る. \QED
+
+
+\medskip
+
+\vsp{10}
+
+\refstepcounter{ExerciseNo}\label{not(p>=q)はp<qと同値}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo}]\, 任意の$p,q\in\mathbb{Q}$に対して「$p\geq q$」を「$p>q$または$p=q$」で定義する.このとき, $p\geq q$でない」は「$p<q$」と同値であり, 「$p<q$でない」は「$p\geq q$」と同値である.
+
+\medskip
+[証明] 要請\Zref{３１律}により「$p>q$または$p=q$または$p<q$」が常に真であるので, 「$p= q$の可能性が消えた状況」は「$p>q$または$p<q$が成り立つ状況」である. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{p>qならばp!=q}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo}]\, 任意の$p,q\in\mathbb{Q}$に対して「$p>q$」ならば「$p\neq q$」である. ただし「$p=q$でない」を「$p\neq q$」と表記する.
+
+\medskip
+
+[証明] 要請\Zref{３１律}により「$p\neq q$」は「$p>q$または$p<q$」と同値であった.従って任意の$p,q\in\mathbb{Q}$に対して「$p>q$」ならば「$p\neq q$」が成り立つ. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{p<pはありえない}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo}]\, 任意の$p\in\mathbb{Q}$に対して$p<p$は矛盾する.
+
+\medskip
+
+[証明] 補題\Zref{p>qならばp!=q}によりもし$p<p$ならば$p\neq p$となり, これは「$p=p$でない」だから規則$p=p$に反する. \QED
+
+\vsp{-10}
+
+\begin{center}
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+また, 自然数の集合に対してつぎの公理を認める.    
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+\vsp{-10}
+
+\refstepcounter{ExerciseNo}\label{自然数の部分集合には最小数が存在する}
+\addtocounter{ExerciseNo}{-1}
+{\bf [公理\PrintExerciseNo]} 任意の空でない, 要素を自然数のみとする集合$S$に対して, 順序$\geq$を基準とした$S$の最小要素（最小数）である自然数$n_0$が存在する.これを$\min{S}$と表記する. ---
+
+\vsp{-13}
+
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+ここで$n_0$が$S$の最小数であるというのは, 
+
+「$n_0\in S$かつ任意の$s\in S$に対して$s\geq n_0$となる」ことと定義する.
+これを数学記号で書けば, 
+
+\vsp{-25}
+
+$$n_0=\min{S}\,\,\Leftrightarrow\,\, n_0\in S\land (\forall s\in S)\left[s\geq n_0\right]$$
+
+\vsp{-5}
+
+と書ける. $\forall $は「任意の・・・に対して」という意味の記号.
+
+\vsp{-10}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\vsp{-10}
+
+\quad この公理\Zref{自然数の部分集合には最小数が存在する}を使って$n$が平方数でない場合の$\sqrt{n}$の無理性を証明しておきたい.まだ$\sqrt{n}$の定義をしていないとして, 「$q^2=n$となる有理数は存在しない」という命題としてこの時点では証明する.
+
+
+
+
+\refstepcounter{ExerciseNo}\label{ルートが有理数ならば平方数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]}  $2$以上の自然数$n$に対して$n=q^2$となる有理数$q$が存在するとき$n$は平方数に限る.
+
+
+
+ \vspace{10truept}
+
+[証明] 実は, 公理\Zref{自然数の部分集合には最小数が存在する}から背理法を使わず証明できる. いったん証明は飛ばして, この命題を応用して意味を理解してみよう. \QED
+
+
+
+
+\vsp{20}
+
+   \quad [補題\Zref{ルートが有理数ならば平方数}]の対偶\footnote{「$P$ならば$Q$」に対して「$Q$でないならば$P$でない」を対偶という.元の命題が正しいならば対偶も正しいことが知られている.}をとれば, 次のことがわかった.
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{平方数でないならルートは無理数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo]} 
+   $2$以上の自然数$n$が平方数でないならば$n=q^2$となる有理数$q$も（分数も）存在しない.
+
+\vsp{-10}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\vsp{-5}
+
+たとえば次の例が成り立つ.
+
+\vsp{-10}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\vsp{-10}
+
+
+\vsp{5}
+
+\refstepcounter{ExerciseNo}\label{2の平方根は有理数ではない}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} 
+   $2$の平方根, つまり$2=q^2$となる有理数$q$は存在しない.
+
+\medskip
+
+[証明] $2$が平方数でないことを示せばよい（当たり前かもしれないが, 示す）.まず, $2^2>2$は計算結果による.そして, 任意の$2$以上の任意の自然数$n$で$n^2>2$の計算結果を仮定するならば, $n^2+2n+1>n^2$とあわせれば（これは$2n+1>0$による）, $(n+1)^2>2$の計算結果をえる.よって, 数学的帰納法により, 任意の$2$以上の自然数$n$について$n^2>2$が成り立つ.[補題\Zref{p>qならばp!=q}]により$n^2>2$は$n^2\neq2$を含意するので, $0^2\neq 2$および$1^2\neq 2$とあわせれば, 
+$(\forall n\in\mathbb{N})\left[n^2\neq 2\right]$が成り立ち, $2$は平方数でない.よって, [定理\Zref{平方数でないならルートは無理数}]により, $2=q^2$となる有理数$q$も存在しない. \QED
+
+\vsp{-10}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\vsp{-5}
+
+{\bf [補題\Zref{ルートが有理数ならば平方数}] の証明は, 面白いが脇道にそれる話なので, この本の最後のページに乗せました. 興味のある人は読んでみてください.}
+
+
+\vsp{-10}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+\newpage
+
+
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第一部
+                   {\LARGE \bf 第Ⅰ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 実数の全体集合の構成}
+           
+       {\LARGE （Dedekindの切断）}   
+    
+    \end{center}
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+\setstretch{0.85}
+%このあとずっと行間
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-25}
+
+\quad $\sqrt{2}$が無理数の証明は高校で習っても, 
+実数全部の集合をつくる方法は習わないので, ``$x$を実数とする''という言明の意味は高校数学では未定義概念である.
+もちろん, 人類が色々考えた結果がすでにあり, 
+有理数の集合の部分集合からなる集合$\{A: A\subsetneq Q\}$をある条件で制限したものを
+「実数の全体集合」と定義すればその要素が実数らしく振る舞うことが150年くらいまえにわかっている.どういうことか？要するに1つの$A$は``有理数の群れ''をあらわし, 1つの群れはその``先端部分''の実数を指定すると考えるのである. たとえば無理数$\sqrt{2}$を定義したければ, {\bf 有理数の半直線である}$\{q\in\mathbb{Q}: -\infty<q\leq 0\lor q^2<2\}$という１個の集合（これを$\left(-\infty,\sqrt{2}\right)_{\mathbb{Q}}$と書くことがある, ここで記号「$\lor$」を「または」の意）でもって無理数$\sqrt{2}$を指定できる, というのがDedekind(1872)の発想である.ほかにも, 例えば無理数$e$は$\{q\in\mathbb{Q}:\text{ある} n\in\mathbb{N}\text{に対して}\,q<(1+1/n)^n\}$で定義できて, これを$(-\infty,e)_{\mathbb{Q}}$と書く（高校数学Ⅲの教科書にある$\lim\limits_{n\to\infty}(1+1/n)^n=e$という公式を思い出してほしい）.
+
+\vsp{-15}
+
+\begin{center}
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+以下で, $\phi$は空集合つまり要素を持たない集合の表記であり, 
+
+$\forall $は「任意の・・・に対して」, 
+
+$\exists$は「ある・・・があって」をあらわす記号として用いる.
+
+\vsp{5}
+
+また論理展開のルールとして, ${\rm P}(x)$が変数$x$を含んだ命題のとき, $\neg$を「でない」の記号として, 
+
+$(\forall x\in X)\left[{\rm P}(x)\right]$の否定は$(\exists x\in X)\left[\neg{\rm P}(x)\right]$であり, $(\exists x\in X)\left[{\rm P}(x)\right]$の否定は$(\forall  x\in X)\left[\neg{\rm P}(x)\right]$であるというルールで命題の否定は記号的に処理できる（つまり$X$だけは変わってはいけない）.
+
+\vsp{5}
+
+たとえば$(\forall a\in A)(\forall a'\in A^{\rm c}\left[a<a'\right])$の否定は$(\exists a\in A)(\exists a'\in A^{\rm c}\left[a\geq a'\right])$であり, 
+
+$(\forall a\in A)(\exists \bar{a}\in A\left[a<\bar{a}\right])$の否定は
+
+$(\exists a\in A)(\forall \bar{a}\in A\left[a\geq a'\right])$である.    
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\end{center}
+
+
+\quad 前置きが長くなったが, 要するにわれわれは次のように「実数」を定義する.
+
+
+\vsp{10}
+
+\refstepcounter{ExerciseNo}\label{実数の定義}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定義\PrintExerciseNo, \,Dedekindによる実数]} 要素を有理数とする集合$A$つまり$A\subseteq\mathbb{Q}$が, ４条件$(1^\circ)$\,$A\neq\phi$, $(2^\circ)$補集合$A^{\rm c}=\{a'\in\mathbb{Q}:a'\notin A\}$が$A^{\rm c}\neq\phi$, $(3^\circ)$\,$(\forall a\in A)(\forall a'\in A^{\rm c})[a<a']$, $(4^\circ)$\, $A$に最大数がない, という$(1^\circ)\sim(4^\circ)$を満たすとき, $A$を{\bf 実数}と呼ぶ\footnote{「現代解析学」（W.ルディン著, 近藤元吉, 柳原二郎共訳）に従い, 切断の下組を実数と定義した.}.歴史的な呼び方として, 順序対$(A,A^{\rm c})$を{\bf 有理数の切断}と呼び, $A|A^{\rm c}$で表記する（$A$を{\bf 下組}と呼び, $A^{\rm c}$を{\bf 上組}と呼ぶ）.---
+
+\vsp{15}
+
+\quad この定義はどういう意味だろう？要するに, ``いわゆる実数''$x$に対して切断は「$(-\infty,x)_{\mathbb{Q}}\,|\,[x,\infty)_{\mathbb{Q}}$」ないし「$(-\infty,x)_{\mathbb{Q}}\,|\,(x,\infty)_{\mathbb{Q}}$」のどちらかと思ってよい（前者は$x$が有理数の場合で, 後者は$x$が無理数の場合でそうなる, ただし$[x,\infty)_{\mathbb{Q}}$は$\{q\in\mathbb{Q}:x\leq q<+\infty\}$である）.とはいっても, 肝心の任意の実数$x$に対しての$(-\infty,x)_{\mathbb{Q}}$の定義が存在しないので（$e$や$\sqrt{2}$以外にも無名の実数$x$は無数にある）, 一個一個切断を手作り（？）せず, いわば``初めに切断ありき''として[定義\Zref{実数の定義}]の４条件を満たすものを実数としたのである.
+
+\vsp{-10}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+まずは最初に, この「実数は``下半直線''である」
+
+（resp. $\text{実数}^{\rm c}$は``上半直線''である）という
+
+ビジュアルなイメージが実際に正しいという, 
+
+２つの補題を証明してみよう.
+
+（「resp.」は「respectively＝並びに」の略記）
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+
+
+\refstepcounter{ExerciseNo}\label{半直線}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo, \,実数は下半直線である]} 実数$A$は下半直線である.つまり, $a\in A$かつ$s\in \mathbb{Q}$かつ$s\leq a$のとき$s\in A$となる.同様に, 上組$A^{\rm c}$は上半直線である.つまり, $a'\in A^{\rm c}$かつ$s\in \mathbb{Q}$かつ$a'\leq s$のとき$s\in A^{\rm c}$となる.ただし, $x\leq y$とは$x<y$または$x=y$であり, 「$x>y$の否定」である.
+
+\medskip
+
+
+[証明] 排中律\footnote{任意の命題$P$で, $P$または$\neg P$は必ず真となる原理を排中律という.いわば場合分けの公理である.}により$s\in A$または$s\notin A$のどちらかは真であるので（$s\notin A$の定義は「$s\in A$でない」である）, 補集合の定義により任意の有理数$s$は$s\in A$か$s\in A^{\rm c}$のどちらかが真となる.さて, 任意の$a\in A$と, 任意の$s\in\mathbb{Q}$ s.t. $a\geq s$に対して（「s.t.」は such that の略である）, もし$s\in A^{\rm c}$ならば$(\forall a\in A)(\forall s\in A^{\rm c})[a<s]$に反する（[補題\Zref{not(p>=q)はp<qと同値}]により「$a\geq s$」$\Leftrightarrow$「$a<s$でない」である）.よって$s\in A$とわかる.同様に, 任意の$a'\in A^{\rm c}$と, 任意の$s\in\mathbb{Q}$ s.t. $s\geq a'$に対して, もし$s\in A$ならば$(\forall s\in A)(\forall a'\in A^{\rm c})[s<a']$に反する（[補題\Zref{not(p>=q)はp<qと同値}]により「$s\geq a'$」$\Leftrightarrow$「$s<a'$でない」である）.よって$s\in A^{\rm c}$. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{半直線ならば}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 下半直線ならば条件$(3^\circ)$は満たされる]} 逆に, $A\neq\phi$かつ$A^{\rm c}\neq\phi$である$\mathbb{Q}$の部分集合$A$が, 下半直線の条件$(\forall a\in A)(\forall s\in\mathbb{Q})\left[s\leq a\Rightarrow s\in A\right]$をみたすとき, 条件$(\forall a\in A)(\forall a'\in A^{\rm c})\left[a<a'\right]$をみたす.
+
+\medskip
+
+[証明] $A$が実数の条件を満たすかまだ不明な, $A\neq\phi$かつ$A^{\rm c}\neq\phi$である$\mathbb{Q}$の部分集合であるとする.任意の$a\in A$および任意の$a'\in A^{\rm c}$をとる.もし$a\geq a'$ならば, この命題の仮定により$A\ni a'$となってしまい, $a'\in A\cap A^{\rm c}=\phi$となり空集合の定義に矛盾する.よって「$a\geq a'$でない」なので[補題\Zref{not(p>=q)はp<qと同値}]により$a<a'$. \QED
+
+\vsp{20}
+
+\quad さて, 切断が半直線である, というイメージは持てたと思うが, 具体的な例として, 有理数$r$があったとき$r$を切断の下組（＝実数）と見る方法は必要である.これはすでに述べた通りで, $A=\{q\in\mathbb{Q} : q<r\}$として切断の下組を定義すればよい.この$A$を有理数$r$を実数の全体集合に埋め込んだ（imbedding）という意味で$i(r)$と表記する（上に述べた記法でいえば$(-\infty,r)_{\mathbb{Q}}$は$i(r)$とまったく同一である）.
+
+この$i(r)$を{\bf 有理切断}と呼ぶ, まずは, $i(r)$がちゃんと「実数」であることを練習もかねて証明してみよう.
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{有理切断は実数である}
+\addtocounter{ExerciseNo}{-1}
+\refstepcounter{ExerciseNo}\label{i(r)は実数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 有理切断]} 任意の有理数$r$に対して$i(r)=\{q\in\mathbb{Q}:q＜r\}$は実数の定義をみたす. つまり, 有理切断は実数である.
+
+\medskip
+
+
+[証明] $(1^\circ)$\, まず$r-1\in i(r)$なので$i(r)\neq\phi$である.$(2^\circ)$\, 次に, $r+1\notin i(r)$なので$i(r)\neq\mathbb{Q}$であり, 従って$i(r)^{\rm c}\neq \phi$である.$(3^\circ)$\,  $q\in i(r)$および$q'\in i(r)^{\rm c}$を任意にとる.$q'\in i(r)^{\rm c}$ということは$\neg(q'<r)$であるが（$\neg$は否定の記号である）, （[補題\Zref{not(p>=q)はp<qと同値}]により
+$\neg(q'<r)\Leftrightarrow q'\geq r$である.$q<r$かつ$q'\geq r$なので$q<q'$である.従って, $(\forall q\in i(r))(\forall q'\in i(r)^{\rm c})\left[q<q'\right]$が成立する.$(4^\circ)$\, 任意の $q\in i(r)$をとる.このとき$q<r$である.$q$にたいして$\bar{q}=\cfrac{q+r}{2}$とおけば, $\bar{q}=\cfrac{q+r}{2}<r$なので$\bar{q}\in i(r)$となり, $q<\bar{q}$かつ$\bar{q}\in i(r)$であるから, 命題$(\forall q\in i(r))(\exists \bar{q}\in i(r))\left[q<\bar{q}\right]$が成立する.これが
+「$i(r)$に最大数は存在しない」を意味する命題である. \QED
+
+\vsp{-10}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+このように集合$A$が実数であることを証明してゆく.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\quad 次の話として, 「実数の大小」はどう定義すればよいか？がある.この答えこそ``集合ならでわ''であり, 包含関係$\subseteq$で「$\leq$」を定めればよい.
+
+\vsp{10}
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{実数の順序の定義}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定義\PrintExerciseNo, \,実数の大小, 等号, 不等号]} 実数（つまり切断の下組）$A$と$B$があったとき, 「$A$は$B$の部分集合である」つまり「任意の有理数$q$に対して$q\in A$ならば$q\in B$」で順序$A\subseteq B$を定義し, 「$A$と$B$の要素が一致する」つまり「任意の有理数$q$に対して$q\in A$と$q\in B$は同値」で等号$A= B$を定義する.「$A\neq B$」は「要素の不一致」すなわち「ある有理数$q$があって$A$と$B$のどちらかに属していてもう一方には属さない」ことと定義する.「$A\subsetneq B$」は$A\subseteq B$かつ$A\neq B$で定義する.
+
+
+\vsp{15}
+
+
+\quad\, 実は, のちに証明するように, この順序$\subseteq$を「\,$\leq$\,」とみて実数の全体は全順序集合となる（i.e., すべての実数$A$と$B$の間に順序が決定する）.この実数における順序の決定則ををDedekindの原則という（Dedekindの原則はのちの[補題\Zref{Dedekindの原則}]で証明しよう）.
+
+\vsp{10}
+
+\quad 以下で, この順序が少なくとも有理切断$i(r)$については正しく機能していることは証明しておこう.
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{有理切断では大小が保存する}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\,有理切断では大小が保存する]} 有理数$r,s$の間で, 
+
+\vsp{-30}
+\begin{align*}
+  (1^\circ) \quad r=s &\Leftrightarrow i(r)=i(s) \\
+  (2^\circ) \quad r<s &\Leftrightarrow i(r)\subsetneq i(s)
+\end{align*}
+\vsp{-20}
+
+が成り立つ（上の$1^\circ$と$2^\circ$をあわせれば$r\leq s\Leftrightarrow i(r)\subseteq i(s)$である）.
+
+\medskip
+
+
+[証明] 有理数$r,s$に関して, $(1^\circ)$を示す. $i(r)=i(s)$つまり$(\forall q\in\mathbb{Q})\left[q<r\Leftrightarrow q<s\right]$とする.もし$r\neq s$ならば[要請\Zref{３１律}]により$r<s$または$r>s$のどちらかであるので, 前者なら$r<r$後者なら$s<s$となりどちらの場合も[系\Zref{p<pはありえない}]により矛盾するので, $r=s$となる.逆に$r=s$ならば$(\forall q\in\mathbb{Q})\left[q<r\Leftrightarrow q<s\right]$は明らか.
+$(2^\circ)$を示す.「$i(r)\subsetneq i(s)$」つまり 「$q\in i(r)\Rightarrow q\in  i(s)$かつ$i(r)\neq i(s)$」とする.もし$r<s$でないならば[補題\Zref{not(p>=q)はp<qと同値}]より$r=s$または$r>s$のどちらかであるが, 前者は$i(r)\neq i(s)$に反し, 後者は$s\in i(r)$となり$s\in i(s)$つまり$s<s$となってしまい[系\Zref{p<pはありえない}]により矛盾する.
+よって, $r<s$である.逆に, $r<s$ならば$(\forall q\in\mathbb{Q})\left[q\in i(r)\Rightarrow q\in  i(s)\right]$が成立する（なぜなら$(\forall q\in\mathbb{Q})\left[q<r\text{ かつ }r<s\text{ ならば }q<s\right]$なので）.なおかつ$i(r)\neq i(s)$は$r\notin i(r)$であるが$r\in i(s)$なので正しい.つまり$i(r)\subsetneq i(s)$である.以上で$r<s\Rightarrow i(r)\subsetneq i(s)$も示された. \QED
+
+
+\begin{center}
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+この命題により, 「$\subseteq$」は実数の順序になりそうな雰囲気はわかるが, 任意の$2$つの実数のあいだで順序が決定することは, 
+
+後述する[補題\Zref{Dedekindの原則}]で証明することにする.現時点では, [要請\Zref{３１律}]と
+[補題\Zref{有理切断では大小が保存する}]より, 任意の有理切断$i(p)$と$i(q)$の間では
+
+順序が決定することはわかった.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+\end{center}
+
+
+\quad ここで, 「無理数」が存在することも証明しておこう.実数$A$が無理数とは, 
+$(\forall q\in \mathbb{Q})\left[A\neq i(q)\right]$であることとする.
+
+
+\medskip
+
+%補題８
+\refstepcounter{ExerciseNo}\label{無理数の存在}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\,無理数の存在性]} どんな有理数$r$でも$i(r)=A$とできない実数$A$が存在する.
+
+
+\medskip
+
+
+[証明] $\sqrt{2}=i(0)\cup\{0\}\cup\{q\in\mathbb{Q}_+:  q^2<2\}$とおく（ただし$\mathbb{Q}_+=\{q\in\mathbb{Q}:q>0\}$とする）.まずこれが実数となることを証明する.$(1^\circ)$\, $0\in \sqrt{2}$なので$\sqrt{2}\neq\phi$である.$(2^\circ)$\, $2\notin \sqrt{2}$なので$\sqrt{2}\neq\mathbb{Q}$である.従って$\sqrt{2}^{\rm c}\neq \phi$である.$(3^\circ)$\,  $q\in \sqrt{2}$および$q'\in \sqrt{2}^{\rm c}$を任意にとる.$q'\in \sqrt{2}^{\rm c}$ということは$\neg((q')^2<2)\Leftrightarrow (q')^2\geq 2$である.いま, $q^2<2$かつ$(q')^2\geq 2$なので$(q)^2<(q')^2$である.もし$q\geq q'$ならば$(q)^2\geq (q')^2$となるので$q< q'$を得る.$(4^\circ)$\, 最後に$\sqrt{2}$に最大数がないことをしめす.正数$q$が$q^2<2$のとき, 
+
+$$q^2<\left(\cfrac{10^N+1}{10^N}\right)^2q^2<2$$となる十分大きい自然数$N$をとることができる（$10^{N}>{3}/{\left(\cfrac{2}{q^2}-1\right)}$となる$N$をとればよい.これは$\left(\cfrac{10^N+1}{10^N}\right)^2=\left(1+\cfrac{1}{10^N}\right)^2<3\cdot\cfrac{1}{10^N}+1$を$<\cfrac{2}{q^2}$として評価した\footnote{これは$xy$平面上の$y=x^2$のグラフは下に凸だから, 点$(1,1)$と$(2,4)$を結んだ直線$y=3x-2$で$x^2<3x-2$つまり$(1+\delta)^2<3\delta+1$で評価し, $\delta=\cfrac{1}{10^N}$としたものである. カンニングして「発見」したこの式は$\delta-1<0$から$\delta>0$の条件で到達できる.}）.$\left(\cfrac{10^N+1}{10^N}\right)q\in \sqrt{2}$なので$\sqrt{2}$に最大数はない.
+
+次に, この$\sqrt{2}$がどんな有理数$r$に対しても$\sqrt{2}=i(r)$になりえないことを証明する.$q\leq0$に関しては$q\in \sqrt{2}\Leftrightarrow q\in i(r)$は両方とも恒真命題なので成立している.
+
+よって以下では$q>0$の場合を考える.$q>0$のときは, 
+
+$(\forall q\in\mathbb{Q}_+)\left[q\in \sqrt{2}\Leftrightarrow0<q^2<2\right]$であるから, 仮にもし有理数$r$があって$\sqrt{2}=i(r)$となるならば, 
+$(\forall q\in\mathbb{Q}_+)\left[0\leq q <2\Leftrightarrow0\leq q <r^2\right]$
+となる有理数$r$が存在するが, $r^2<2$でも$r^2>2$でもそれは起きないので$r^2=2$となる.しかし, $2$は平方数ではないので, $r^2=2$となる$r$は[例\Zref{2の平方根は有理数ではない}]により有理数の範囲には存在しない. \QED
+
+
+
+\vsp{20}
+
+%例９
+{\bf [例\PrintExerciseNo]} 上で定義した無理数$\sqrt{2}$は, このセクションの最初で$(-\infty,\sqrt{2})_\mathbb{Q}=i(0)\cup\{0\}\cup\{q\in \sqrt{2}: q^2<2\}$と定義していたものである.この補集合は$((-\infty,\sqrt{2})_\mathbb{Q})^{\rm c}=\{a\in \mathbb{Q}: q^2>2\}$であるが, これを$(\sqrt{2},\infty)_\mathbb{Q}$と表記することは妥当であり, そう表記すれば
+$(-\infty,\sqrt{2})_\mathbb{Q}\,|\,(\sqrt{2},\infty)_\mathbb{Q}$が切断になる（とくに$(-\infty,\sqrt{2})_\mathbb{Q}\cup(\sqrt{2},\infty)_\mathbb{Q}$が有理切断の全体集合になる）.いいかえれば, 上組は$``[\sqrt{2},\infty)_\mathbb{Q}$''にはならない（いわば, 「$\sqrt{2}$が有理数ではない」ため）.詞的な表現としては``$\mathbb{Q}$には$\sqrt{2}$という穴\footnote{この「穴」は解析概論では「飛び（gap）」と呼んでいる.}が開いている''といえる（正確には, ``有理切断の全体集合$i(\mathbb{Q})=\{i(q) : q\in\mathbb{Q}\}$には$\sqrt{2}$という穴が開いている''というべきだが）.
+
+\begin{center}
+    ***
+\end{center}
+
+
+\quad さて, 実数の構成の最後の話として, 実数の間で大小が必ず決定するという命題の証明しよう.実はこれは簡単に証明することができる.
+念のために１点確認しておくと, $\mathbb{Q}$の任意の部分集合$A,B$の間では$A=B$でも$A\subsetneq B$でも$A\supsetneq B$でもない可能性が一般にはあるが（当たり前. $A=\{1,2\}$および$B=\{2,3\}$など）, $A,B$が切断の下界だとそんなことは起きない, つまり, $\subseteq$は「$\leq$」のようにふるまう, というのが次のDedekindの原則である.つまり実数の全体集合は全順序集合になる\footnote{集合$X$と順序$\leq$の組$(X,\leq)$が全順序集合になるとは順序$\leq$が$(\forall x\in X)(\forall y\in X)\left[x\leq y\lor y\leq x\right]$となるという定義である. $x<y$を$x\leq y\land x\neq y$と定めれば$(\forall x\in X)(\forall y\in X)\left[x=y\lor x<y\lor y<x \right]$と同値条件であり, これが``三一律''である.なお, 「$x>y$」は$y<x$の別表記とする. 全順序集合$(X,\leq )$は適宜$X$と省略して表記する.}, という命題である.
+
+\vsp{20}
+
+%補題１３
+\refstepcounter{ExerciseNo}\label{Dedekindの原則}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo,\,Dedekindの原則]}（解析概論；附録Ⅰ, 定理１） 実数と実数の間の大小は決定する.つまり, 実数$A,B$があるとき$A=B$, $A\supsetneq B$, または$A\subsetneq B$のどれかのみ成り立つ（i.e., 実数における``三一律''が成立する）.
+
+\medskip
+
+[証明] ビジュアルイメージからすれば, 実数は下半直線になるから当たり前である.具体的に証明すると, まず, $A\neq B$の場合を考える.これは$A$と$B$の要素の不一致で定義されるから, $(\exists a'\notin A)\left[a'\in B\right]$つまり「$B\cap A^{\rm c}\neq\phi$」, または$(\exists b'\notin B)\left[b'\in A\right]$つまり「$A\cap B^{\rm c}\neq\phi$」のどちらかは最低でも成り立つ.$(1^\circ)$\,$B\cap A^{\rm c}\neq\phi$のときは$B\cap A^{\rm c}\ni a'$を適当にとる.$A^{\rm c}\ni a'$により, 任意の$a\in A$に対して$a<a'$となり, 一方で$a'\in B$なので[補題\NumToZenkaku{\getrefnumber{半直線}}]より$a\in B$となる.よって$A\subsetneq B$である.$(2^\circ)$\,そうでない場合は$A\cap B^{\rm c}\ni b'$を適当にとる.
+$B^{\rm c}\ni b'$により任意の$b\in B$に対して, $b<b'$となり, 一方で$b'\in A$だから[補題\NumToZenkaku{\getrefnumber{半直線}}]より$b\in A$となる.よって$B\subsetneq A$である.$(3^\circ)$\,よって, 残ったケースは$A=B$の場合のみである.以上により, $A=B$または$A\supsetneq B$または$A\subsetneq B$の場合のみが起きる.
+
+\vsp{5}
+
+また, ２つの場合が同時に起きないことは, $(1^\circ)$\, $A\subsetneq B$の定義は$A\subseteq B$かつ$A\neq B$であるから, $A\subsetneq B$かつ$A=B$は起きない.同様に, $A\supsetneq B$かつ$A=B$も起きない.$(2^\circ)$\, もし$A\subsetneq B$かつ$B\subsetneq A$ならば$A\subsetneq A$となるが, これは「$A\neq A$」を含意する.つまり$a\in A$かつ$a\notin A$となる$a$が存在するということだから, ありえない. \QED
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+\medskip
+
+\quad よって, 実数全体の集合を$\mathbf{R}=\{ A\subsetneq\mathbb{Q} : A\neq\phi\land(\forall a\in A)(\forall a'\in A^{\rm c})[a<a']\land (\forall a\in A)(\exists \bar{a}\in A)[a< \bar{a}]\}$で定義すれば, [定理\Zref{Dedekindの原則}]により$\mathbf{R}$は全順序集合になる.さらに, $\mathbf{R}$は$\mathbb{Q}$を$i(\mathbb{Q})=\{i(q):q\in\mathbb{Q}\}\subsetneq \mathbb{R}$というかたちで「順序同型的に」含む（[補題\Zref{有理切断では大小が保存する}]により$p<q$は$i(p)\subsetneq i(q)$と同値であったが, さらに第Ⅲ部と第Ⅳ部で定義する四則演算の結果は一致する.つまり, $i(p)\pm i(q)=i(p\pm q)$であり, $i(p)i(q)=i(pq)$が任意の$p,q\in\mathbb{Q}$で成立する）.
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+\quad 最後に, ひとつ指摘しておきたい.[定理\Zref{Dedekindの原則}]により$\mathbf{R}$は全順序集合とわかったので, 「さらに$\mathbf{R}$を切断する」ことができるようになったのである.つまり, 
+「実数の」切断（このセクションで定義したのは有理数の, であった）というものを全く同じように定義することができるのである.その話こそ（一部の人たちの間で）有名な, 
+
+「実数の連続性」といわれるものである.これを次のセクションで議論しよう.
+
+\begin{center}
+    ***
+\end{center}
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第一部
+                   {\LARGE \bf 第Ⅱ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 実数の連続性の証明}
+           
+       {\LARGE （Dedekindの定理）}   
+        
+    \end{center}
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\vsp{5}
+
+ここからは実数のあいだの真の包含関係である, 
+
+「$A\subsetneq B$」に着目してゆくことになる.
+
+$A\subsetneq B$の定義は$A\subseteq B$かつ$A\neq B$であり, 要素による定義では, 
+
+$(\forall q\in \mathbb{Q})\left[q\in A\Rightarrow q\in B\right]$かつ$(\exists q\in \mathbb{Q})\left[q\in A\land q\notin B\right]$である.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\quad さて, われわれは無理数$\sqrt{2}$の存在を知ったので, 「実数全体の集合」が有理数全体の集合に比べて拡大されたことはわかったが, $\sqrt{2}$が実数とわかっても果たして``数直線上のすべての数''が{\bf 実数なのか}は定かではない.たとえば直径$1$の円の全周長で定義される$\pi=3.1415...$は（素朴な概念としての, 中学や高校で学んだ）{\bf 図形としての数直線上}には確実に存在するが（円周を切って広げれば線になるため）, われわれの定義で実数なのか, は非自明な命題である.また, 実数$A$は有理数の``群れ''が集まる先の数$x$を指す, と説明したが, 今度は実数列$A_0,A_1,A_2,\cdots$が集まる先の数は実数なのだろうか？図形としての数直線上の点（実数）$A_0$, $A_1$,$A_2,\, \cdots$の先には「点」はあるだろうが, その「点」$A_\infty$は実数なのか？（$A_\infty\in \mathbf{R}$なのか？）.これは, 「$\mathbf{R}$をさらに切断する必要があるのか？」という疑問ともいえる（$\mathbf{R}$をもう一回切断すれば``さらに充実''した順序集合が得られる可能性がある）.上の$2$つの疑問をビジュアル的に総括すれば, 「{\bf $\mathbf{R}$は図形としてつながった一本の左右に無限に長い直線であるのか.}」に集約される.その答えは「Yes.」であり, それこそが, 実数全体の集合のもつ性質である「連続性」と呼ばれる性質なのである.
+
+\vsp{10}
+
+\quad その証明のために, 強力な補題を用意したい.実数$A$と$B$の関係を議論するとき, 実数は本質的に``本体''がないため, その実数を挟む両隣の有理数$q,r,s$ s.t. $i(q)\subsetneq A\subsetneq i(r)\subsetneq B\subsetneq i(s)$（これは``$q<A<r<B<s$''という意味である）を``ツマんできて'', この$q,r,s$のどれかを使って証明を進めることになる（「s.t.」は「such that」の略である）.そのための補題を２つ証明しよう.１つめは「中間に有理数をとれる」という補題, すなわち「$A\subsetneq B\Rightarrow \exists q\in\mathbb{Q}$ s.t. $A\subsetneq i(q)\subsetneq B$」という命題であり, ２つめが「両サイドに有理数をとれる」という補題, すなわち「$A\text{が実数}\Rightarrow \exists q,r\in\mathbb{Q}$ s.t. $i(q)\subsetneq A\subsetneq i(r)$」という命題である.
+
+\vsp{20}
+
+%補題３
+\refstepcounter{ExerciseNo}\label{中間有理数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 中間に有理数をとれる補題]} 実数と実数の間に有理数をとれる.つまり, 実数$A, B$があり$A\subsetneq B$のとき, ある有理数$r$があって$A\subsetneq i(r)\subsetneq B$とできる.---
+
+\medskip
+
+[証明] $A\subsetneq B$なので$A^{\rm c}\cap B\ni a'$という有理数$a'$をとる.実はこの$a'$自体だと, 
+$A\subseteq i\left(a'\right)\subsetneq  B$までしかいかない（$A=i(a')$の可能性は常にある！）ので, $a'$より「少しだけ上」をとる必要がある.
+
+\vsp{5}
+
+
+まず, $B\ni a'$であるが, 実数である実数$B$には最大数がないため, $a'<\bar{a'}\in B$となる有理数$\bar{a'}$が存在し, $i(\bar{a'})\subsetneq B$となる（$i(\bar{a'})\subseteq B$の理由は$q\in i(\bar{a'})$つまり$q<\bar{a'}$ならば$\bar{a'}\in B$とあわせれば[補題\Zref{半直線}]により$q\in B$のため.$i(\bar{a'})\neq B$の理由は, $\bar{a'}\in B$であるが$\bar{a'}\notin i(\bar{a'})$（$\bar{a'}<\bar{a'}$でない）ため）.
+
+\vsp{5}
+
+次に, $A\subseteq i(\bar{a'})$となる.なぜなら, $a'\in A^{\rm c}$により$(\forall a\in A)\left[a<a'\right]$が成り立つから, 式$a'<\bar{a}'$と合わせれば$(\forall a\in A)\left[a<\bar{a}'\right]$であり, これは$A\subseteq i(\bar{a'})$である.
+
+\vsp{5}
+
+
+最後に, $A\neq i(\bar{a}')$を示す.$a'<\bar{a'}$により$a'\in i(\bar{a}')$であるが, $a'\notin A$であった. \QED
+\medskip
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\vsp{5}
+
+[{\bf 注意}]この証明は$A,B$が有理数$i(a),i(b)$である場合も構わない.
+
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+
+\quad 今度は, 左右を有理数で挟む（近似する）, しかも「精度」を任意にチューニングできるという性能の補題を証明しておこう.以下で, 「$c$」は「近似の度合い」をあらわすパラメータである.
+
+\medskip
+
+%補題１６
+\refstepcounter{ExerciseNo}\label{両側有理数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 両サイドを精度つき有理数で挟む補題]} 任意の実数$A$と正の有理数$c$に対しある有理数$r$があり$i(r)\subsetneq A\subsetneq i(r+c)$とできる.
+
+\medskip
+
+[証明] この命題は$A$が有理切断である場合と無理数である場合に場合分けして証明するのが有効である.$A=i(q)$となる有理数$q$がある場合は$r=q-c/2$にとればよい.以下では$A=i(q)$となる有理数$q$が存在しない場合（つまり$A$が無理数）を考える.
+
+$(1^\circ)$\,切断の下組である$A$は$A\neq\phi$なので, 適当な有理数$t\in A$をとれば, $i(t)\subsetneq A$にできる.
+
+$(2^\circ)$\,この$t$をスタート地点にして, 任意の有理数幅$c>0$に対して, $t+mc\in A^{\rm c}$となる最小の自然数$m$を$m_0$とおく（[公理\Zref{自然数の部分集合には最小数が存在する}]により, $m_0=\min\{m\in\mathbb{N}:t+mc\in A^{\rm c}\}$をとれる）.
+
+$(3^\circ)$\,実は, $A\subseteq i(t+m_0c)$となる.なぜなら, $t+m_0c\in A^{\rm c}$であるので, 任意の$a\in A$に対して, $a<t+m_0c$となり, $a\in i(t+m_0c)$となって$A\subseteq i(t+m_0c)$とわかるため.
+
+$(4^\circ)$\,また, $t+m_0c-c\in A$が成り立つ.なぜなら, $m_0$の最小性により$t+(m_0-1)c\notin A^{\rm c}$のため.
+
+$(5^\circ)$\,さて, 任意の有理数$q$ s.t. $q<t+m_0c-c$をとったとき, $t+m_0c-c\in A$により, [補題\Zref{半直線}]を使えば$q\in A$となる.従って, $i(t+m_0c-c)\subseteq A$とわかる（「s.t.」は「such that」の略である）.
+
+$(6^\circ)$\,以上により, 
+$i(t+m_0c-c)\subseteq A\subseteq i(t+m_0c)$が成り立つが, 今は$A=i(r)$となる有理数$r$が存在しない場合を考えているので, イコールはなくせる（$t+m_0c-c$も$t+m_0c$も有理数）.
+
+最後に$r=t+m_0-c$とおけば$i(r)\subsetneq A\subsetneq i(r+c)$という式になった.$c$は任意の幅であった. \QED
+
+\medskip
+
+\vsp{10}
+
+
+
+\quad 実数全体の集合の定義は$\mathbf{R}=\{ A\subsetneq\mathbb{Q} : A\neq\phi\land(\forall a\in A)(\forall a'\in A^{\rm c})[a<a']\land (\forall a\in A)(\exists \bar{a}\in A)[a< \bar{a}]\}$であったが, この２つめ補題の帰結として, 当たり前の話であるが, $\mathbf{R}$には順序$\subseteq$基準で最小元も最大元も存在しないということは一応示しておこう.
+
+
+\medskip
+%補題１４
+\refstepcounter{ExerciseNo}\label{実数に最小数は存在しない}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} （解析入門；第１章, 式(1.6)）実数全体の集合$\mathbf{R}$には順序$\subseteq$で最大元も最小元も存在しない.
+
+\medskip
+
+
+[証明] 任意の実数$A\in \mathbf{R}$に対して, [補題\Zref{両側有理数}]を適用すれば有理数幅$1$に対してある有理数$q$があって$i(q)\subsetneq A\subsetneq i(q+1)$とできるため. \QED
+
+\medskip
+
+\vsp{-15}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+この[補題\Zref{実数に最小数は存在しない}]は, ビジュアルには, 
+
+「$\mathbf{R}$は左右に無限に長い線（点線？）」は正しい, という命題である.
+
+「ズームしたら穴だらけ」かどうか（連続性）は未確認である.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\quad さて, 「実数の連続性」というのは, 実数全体の集合$\mathbf{R}$を順序集合としてさらに切断すると, 実数の切断は$(-\infty,A)_{\mathbf{R}}\,|\,[A,\infty)_{\mathbf{R}}$のかたちに必ずなり, 実数$A$は$A=\min[A,\infty)_{\mathbf{R}}$としてあらわせる, という命題である.どういうことか？つまり, 有理数の切断のときのような$(-\infty,A)_{\mathbf{R}}\,|\,(A,\infty)_{\mathbf{R}}$という場合が起きない, と言っているのである！実数に対する切断を以下で定義しよう.
+$\mathbf{R}$を包含関係$\subsetneq$による順序集合として「さらに切断」することを考えるとき, 
+実数の切断$\mathbf{D}|\mathbf{D}^{\rm c}$とは, $\mathbf{D}\subseteq\mathbf{R} $であり, ４つの条件$(1^\circ)$\,$\mathbf{D}\neq\phi$, $(2^\circ)$\,$\mathbf{D}^{\rm c}\neq\phi$, $(3^\circ)$\,$(\forall D\in \mathbf{D})(\forall D'\in \mathbf{D}^{\rm c})[D\subsetneq D']$, $(4^\circ)$\,$(\forall D\in \mathbf{D})(\exists \bar{D}\in \mathbf{D})[D\subsetneq \bar{D}]$の$(1^\circ)\sim(4^\circ)$を満たすものと定義する.
+
+
+\vsp{-10}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+次の命題が, 実数論における中核的定理である.
+
+証明が長くて難しくて大変申し訳ない.
+
+これがそのまま「実数とは何か」の要諦である.
+
+\vsp{-10}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\end{center}
+
+%補題１４
+\refstepcounter{ExerciseNo}\label{Dedekindの定理}
+\addtocounter{ExerciseNo}{-1}
+\refstepcounter{ExerciseNo}\label{minA'}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo,\, Dedekindの定理]} 実数の切断$\mathbf{D}|\mathbf{D}^{\rm c}$があるとき$\supseteq$を順序とした$\min{\mathbf{D}^{\rm c}}$が存在し, $\min{\mathbf{D}^{\rm c}}$は実数となる.
+
+
+
+\medskip
+
+
+[証明] 実数$\mathbf{R}$の切断$\mathbf{D}|\mathbf{D}^{\rm c}$があるとする.この証明は結局, 有理数の切断の議論に帰着させる以外に方法はない.$\mathbf{D}\ni i(r)$となる有理数$r$の全体を$A$とおく（つまり, $A=\{q\in\mathbb{Q}: i(q)\in \mathbf{D}\}$とおく.これを$A=i^{-1}(\mathbf{D})$と表記する）.じつは, この$A=i^{-1}(\mathbf{D})$が上組$\mathbf{D}^{\rm c}$の最小数の正体である.以下でこのことを証明してみよう.まずは$A$が実数を証明する.
+
+\vsp{10}
+
+$(1^\circ)$\,まず, $A^{\rm c}=i^{-1}(\mathbf{D}^{\rm c})$が成り立つ.これは$q\in i^{-1}(\mathbf{D}^{\rm c})$$\Leftrightarrow $ $i(q)\in\mathbf{D}^{\rm c}$ $\Leftrightarrow $ $i(q)\notin\mathbf{D}$ $\Leftrightarrow $  $q\notin A$ $\Leftrightarrow $  $q\in A^{\rm c}$のためである.
+
+\vsp{5}
+
+$(2^\circ)$\,次に, $A$は有理数の集合であるが, 実は, $A|A^{\rm c}$は一つの有理数の切断になっている.そのことを以下で示す.
+
+
+\vsp{5}
+
+
+$(2-1^\circ)$\,$\mathbf{D}\neq\phi$なので$\mathbf{D}\ni D,\bar{D}$ s.t. $D\subsetneq \bar{D}$をとれば\footnote{実数からなる集合$\mathbf{D}$からは$2$個以上の実数をとれる.なぜなら$\mathbf{D}$空でないという条件から$\bar{D}\in \mathbf{D}$をとり, 実数に最小元が存在しないという[補題\Zref{実数に最小数は存在しない}]から$D\subsetneq \bar{D}$ s.t. $D\in \mathbf{D}$をとれる.}
+%%%%%%%%%%%%%%%%%%%
+[補題\Zref{中間有理数}]により$D\subsetneq i(q)\subsetneq \bar{D}$となる有理数$q$が存在し, $i(q)\subsetneq \bar{D}$と$\bar{D}\in\mathbf{D}$をあわせれば, 実数の切断の下界である$\mathbf{D}$は[補題\Zref{半直線}]とまったく同様の証明により下半直線なので, $i(q)\in\mathbf{D}$となる.従って, $q\in \{q\in\mathbb{Q}:i(q)\in\mathbf{D}\}=i^{-1}(\mathbf{D})=A$となり, $A\neq\phi$である.
+
+
+\vsp{5}
+
+
+$(2-2^\circ)$\,$\mathbf{D}^{\rm c}\neq\phi$なので$\mathbf{D}^{\rm c}\ni D',\bar{D}'$ s.t. $D'\subsetneq \bar{D}'$をとれば[補題\Zref{中間有理数}]と同様の証明により$D'\subsetneq i(q')\subsetneq \bar{D}'$となる有理数$q'$が存在する.$D' \subsetneq i(q')$と$D'\in\mathbf{D}^{\rm c}$をあわせれば, 実数の切断の上界である$\mathbf{D}^{\rm c}$は[補題\Zref{半直線}]により上半直線なので, $i(q')\in\mathbf{D}^{\rm c}$となる.従って, $q'\in
+\{q\in\mathbb{Q}:i(q)\in\mathbf{D}^{\rm c}\}=i^{-1}(\mathbf{D}^{\rm c})=(i^{-1}(\mathbf{D}))^{\rm c}= A^{\rm c}$となり, $A^{\rm c}\neq\phi$である.
+
+
+\vsp{5}
+
+
+$(2-3^\circ)$\,仮にもし$(\forall a\in A)(\forall a'\in A^{\rm c})[a<a']$が偽であるとすると, $(\exists a_0\in A)(\exists a'_0\in A^{\rm c})[a_0\geq a'_0]$になるが, 
+$i$は順序を保つ写像なので, 
+$(\exists i(a_0)\in \mathbf{D})(\exists i(a'_0)\in \mathbf{D}^{\rm c})[i(a_0)\supseteq i(a'_0)]$となり, $(\forall D\in \mathbf{D})(\forall D'\in \mathbf{D}^{\rm c})[D\subsetneq D']$が偽となる.
+
+対偶をとれば, $(\forall D\in \mathbf{D})(\forall D'\in \mathbf{D}^{\rm c})[D\subsetneq D']$が真ならば$(\forall a\in A)(\forall a'\in A^{\rm c})[a<a']$も真である.
+
+
+\vsp{5}
+
+
+$(2-4^\circ)$\,もし仮に$(\forall a\in A)(\exists \bar{a}\in A)[a<\bar{a}]$が偽であれば, $(\exists a_{\rm max}\in A)(\forall a\in A)[a_{\rm max}\geq a]$が真であるので, 
+順序を保つ写像$i$を適用すれば, $(\exists i(a_{\rm max})\in \mathbf{D})(\forall a\in A)[a_{\rm max}\supseteq i(a)]$が真となる.任意の実数$D\in\mathbf{D}$に対してある$\bar{D}\in\mathbf{D}$ s.t. $D\subsetneq \bar{D}$をとって, 
+[補題\Zref{中間有理数}]を使えば$D\subsetneq i(a_D)\subsetneq \bar{D}$となる有理数$a_D$をとれるが, この$a_D$は$i(a_D)\subsetneq \bar{D}\in \mathbf{D}$により$i(a_D)\in\mathbf{D}$すなわち$a_D\in \{r\in\mathbb{Q}:i(r)\in\mathbf{D}\}=A$（これは$A$の定義である）であるから, 
+$(\exists i(a_{\rm max})\in \mathbf{D})(\forall D\in \mathbf{D})(\exists a_D\in A)[i(a_{\rm max})\supseteq i(a_D)\supsetneq D]$が真となる.つまり$\mathbf{D}$に$i(a_{\rm max})$をこえる要素は存在しない.
+従って, 
+$(\forall D\in \mathbf{D})(\exists \bar{D}\in \mathbf{D})[D\subsetneq\bar{D}]$が
+偽となる.
+
+以上の対偶を取れば, 
+$(\forall D\in \mathbf{D})(\exists \bar{D}\in \mathbf{D})[D\subsetneq \bar{D}]$が真ならば$(\forall a\in A)(\exists \bar{a}\in A)[a<\bar{a}]$は真である.
+
+\vsp{5}
+
+以上の$(2-1^\circ)\sim(2-4^\circ)$により, $A$は実数だとわかった.
+
+
+\vsp{10}
+
+
+$(3^\circ)$\,さて, この実数$A$と実数の集合$\mathbf{D}$の関係性にについて, $A\in \mathbf{D}$または$A\in \mathbf{D}^{\rm c}$のどちらなのだろうか.
+
+\vsp{5}
+
+
+$(3-1^\circ)$\,もしも$A\in \mathbf{D}$であれば$A$は$\mathbf{D}$の最大元となってしまう（なぜなら$A$を超える実数$\bar{A}\in\mathbf{D}$ s.t. $A\subsetneq \bar{A}$がもし仮にあれば
+[補題\NumToZenkaku{\getrefnumber{中間有理数}}]よりある有理数$r$があって$A\subsetneq i(r)\subsetneq \bar{A}$とできるが, 
+$\mathbf{D}$は下半直線なので$i(r)\subsetneq \bar{A}\in\mathbf{D}$により$i(r)\in\mathbf{D}$となり, 
+$r\in \{r\in\mathbb{Q}:i(r)\in\mathbf{D}\}=i^{-1}(\mathbf{D})=A$となるが, $A\subsetneq i(r)$をあわせれば$r\in i(r)$つまり$r<r$となり矛盾するため）.
+
+しかし, 実数の場合も切断の下組$\mathbf{D}$は最大元を持たないと要請しているので, $A\in \mathbf{D}$はあり得ないことになる.
+
+
+\vsp{5}
+
+
+$(3-2^\circ)$\,よって, $A\in \mathbf{D}^{\rm c}$が成立するが, その場合は, 上の理由と同様にして$A$は$\mathbf{D}^{\rm c}$の最小元となる（$A$より小の実数$A_0\in\mathbf{D}^{\rm c}$ s.t. $A_0\subsetneq A$がもし仮にあれば[補題\NumToZenkaku{\getrefnumber{中間有理数}}]を使ってある有理数$r$があって$A_0\subsetneq i(r)\subsetneq  A$とできるが, $\mathbf{D}^{\rm c}$は上半直線なので$i(r)\supsetneq A_0\in\mathbf{D}^{\rm c}$により$i(r)\in\mathbf{D}^{\rm c}$となり, 
+$r\in \{r\in\mathbb{Q}:i(r)\in\mathbf{D}^{\rm c}\}=i^{-1}(\mathbf{D}^{\rm c})=i^{-1}(\mathbf{D})^{\rm c}=A^{\rm c}$つまり$r\in A^{\rm c}$となる.
+このとき切断の条件$(\forall a\in A)(\forall a'\in A^{\rm c})\left[a<a'\right]$により$i(r)=\{a\in\mathbb{Q}:a<r]\}\supseteq A$つまり$i(r)\supseteq A$となるが, これは$i(r)\subsetneq A$に矛盾する.）
+
+
+
+
+\vsp{5}
+
+
+$(4^\circ)$\,以上により, $A=\min{\mathbf{D}^{\rm c}}$であるから, $\min{\mathbf{D}^{\rm c}}$は$\min{\mathbf{D}^{\rm c}}\in\mathbf{D}^{\rm c}\subseteq\mathbf{R}$により実数となる. \QED
+
+\vsp{-15}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+この[定理\Zref{Dedekindの定理}]により, 次のように, 
+
+「$\mathbf{R}$の数直線には穴がない」ことがわかる.
+
+\vsp{-10}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\end{center}
+
+
+
+\refstepcounter{ExerciseNo}\label{実数の切断の上組には最小元が存在する}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo]} 任意の実数の切断$\mathbf{D}|\mathbf{D}^{\rm c}$に対して, ある実数$D'$が存在して$\mathbf{D}=(-\infty,D')_\mathbf{R}$かつ$\mathbf{D}^{\rm c}=[D',\infty)_\mathbf{R}$となる.ただし$(-\infty,D')_\mathbf{R}=\{X\in\mathbf{R}:X\subsetneq D'\}$であり, $「D',\infty)_\mathbf{R}=\{X\in\mathbf{R}:D'\subseteq X\}$で定義する.
+
+    
+\medskip
+
+[証明] 定理\Zref{Dedekindの定理}により任意の実数の切断の下組$\mathbf{D}$に対して$D'=\min\mathbf{D}^{\rm c}$が存在する.$D'\in \mathbf{D}^{\rm c}$であるから, 任意の$X\in\mathbf{D}$に対して$X\subsetneq D'$となるし, 逆に$X\subsetneq D'$となる任意の実数$X$は, $D'$は$\mathbf{D}^{\rm c}$の最小元なので, $X\notin\mathbf{D}^{\rm c}$になり, $X\in\mathbf{D}$である.従って$\mathbf{D}=\{X\in\mathbf{D}:X\subsetneq D'\}$は正しい.このとき$\mathbf{D}^{\rm c}=\{X\in\mathbf{R}:\neg(X\subsetneq D')\}=\{X\in\mathbf{R}:X\supseteq D'\}=「D',\infty)_\mathbf{R}$となる. \QED
+
+\vsp{-10}
+
+\begin{center}
+    \hspace*{1cm}\hrulefill\hspace*{3cm}
+
+このセクションの最初で触れた, 
+
+円周率$\pi=3.141592...$が実数なのか, 
+
+収束する条件をみたす
+実数列の収束先は実数になるのか, は
+
+両方とも実数列の収束を定義をしたうえで
+
+簡単に証明できるので第Ⅶ部で証明しよう.
+
+今回は, 一括で「図形としての数直線が埋まったか」の
+
+``幾何的な一般論''を証明した.
+
+（もし実数の切断$(-\infty, A)_{\mathbf{R}}|(A,\infty)_{\mathbf{R}}$が存在するなら
+
+「数直線は埋まっていない」.）
+
+\vsp{-10}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+\end{center}
+
+\quad いま証明したDedekindの切断による実数の連続性の定理を整理すれば, 実は, 次の「$\mathbf{R}$をさらに切断しても$\mathbf{R}$と順序集合としては同一（同型という）になる」という事実を含意している.
+
+これは実数つまり左半直線と, その上端点を対応させることなので[系\Zref{Dedekindの定理}]を踏まえれば図形的には自明な命題といえるが, 証明を書くなら下のようになる（{\bf この説明で意味が分かれば証明はとりあえず飛ばしてもOK.です}）.
+
+\vsp{10}
+\refstepcounter{ExerciseNo}\label{デデキントの定理が成り立てば同型}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo]} 実数の切断の下組の集合である, $\widetilde{\mathbf{R}}:=$
+
+$\{\mathbf{D}\subsetneq\mathbf{R} : \mathbf{D}\neq\phi\land (\forall D\in \mathbf{D})(\forall D'\in \mathbf{D}^{\rm c})[D\subsetneq D']\land (\forall D\in \mathbf{D})(\exists \bar{D}\in \mathbf{D})[D\subsetneq \bar{D}]\}$
+は$\mathbf{R}$と順序同型になる.すなわち, 実数を切断しても新しい数の集合は生まれない.
+\medskip
+
+[証明] 定理\Zref{Dedekindの定理}により, 任意の実数の切断の下組$\mathbf{D}$に対して, $\mathbf{D}^{\rm c}$に最小元（最小の実数）がかならず存在するので, 
+$\varphi(\mathbf{D})=\min{\mathbf{D}^{\rm c}}$で$\widetilde{\mathbf{R}}$から$\mathbf{R}$への写像を定義できる.さらに, これは順序埋め込み写像（i.e., $\varphi(\mathbf{D}_1)\subsetneq \varphi(\mathbf{D}_2)\Leftrightarrow \mathbf{D}_1\subsetneq \mathbf{D}_2$）になっている.これは
+$\varphi(\mathbf{D}_1)\subsetneq \varphi(\mathbf{D}_2)\Leftrightarrow \min(\mathbf{D}_1)^{\rm c}\subsetneq \min(\mathbf{D}_1)^{\rm c}\Leftrightarrow (\mathbf{D}_1)^{\rm c}\supsetneq (\mathbf{D}_1)^{\rm c}\Leftrightarrow   \mathbf{D}_1\subsetneq \mathbf{D}_2$
+であることから確認できる.
+
+もしさらに$\varphi$が全射であり単射であることを言えるのなら, $\varphi$は順序同型写像となって$\widetilde{\mathbf{R}}$は$\mathbf{R}$と同一の順序集合であるとみなすことができる.よって, $\varphi$が全射であり単射であることを以下で証明しよう.それには, $\varphi$の逆写像$j$を定義できれば良い.
+
+\vsp{5}
+
+任意の$A\in\mathbf{R}$に対して$j(A)=\{X\in \mathbf{R} : X\subsetneq A\}$とおけば（これは$i(r)=\{q\in\mathbb{Q}:q<r\}$のアナロジーである）, 有理切断$i(r)$が実数である証明（[補題\Zref{有理切断は実数である}]）と似た感じで$j(A)$が実数の切断の下組の条件をみたすことを言えるので\footnote{$(1^\circ)$\,まず$A\ni t$をとれば$i(t)\subsetneq A$なので$j(A)\neq\phi$である.$(2^\circ)$\,$A^{\rm c}\ni s$をとれば$A\subsetneq i(s)$なので$j(A)^{\rm c}\neq \phi$である.$(3^\circ)$\,$X\in j(A)$かつ$Y\subseteq X$ならば$Y\subseteq X$かつ$X\subsetneq A$なので$Y\subsetneq A$つまり$Y\in j(A)$となる.つまり$j(A)$は下半直線. $(4^\circ)$\,最後に, $X\subsetneq A$ならば$X\subsetneq i(c)\subsetneq A $となる有理数$c$を[補題\Zref{中間有理数}]よりとれるから$j(A)$には最大数はない.}, $j(A)\in\widetilde{\mathbf{R}}$とわかる.つまり, $j(A)$は実数からなる下半直線であり, かつ最大の実数を含まない集合である.実数の順序の三一律であるDedekindの原則（[補題\Zref{Dedekindの原則}]）を「$\neg(X\subsetneq A)\Leftrightarrow X\supseteq A$」として適用すれば, $(j(A))^{\rm c}=\{X\in \mathbf{R} : \neg(X\subsetneq A)\}=\{X\in \mathbf{R} : X\supseteq A\}$となり, $\varphi(j(A))=\min{j(A)^{\rm c}}=\min\{X\in\mathbf{R}:A\subseteq X\}=A$なので, $\varphi:\widetilde{\mathbf{R}}\to\mathbf{R}$は全射（i.e., $(\forall A\in\mathbf{R})(\exists j(A)\in\widetilde{\mathbf{R}})\left[A=\varphi(j(A))\right]$）である.さらに単射性（i.e., $\varphi(\mathbf{D}_1)=\varphi(\mathbf{D}_2)$ならば$\mathbf{D}_1=\mathbf{D}_2$）も成り立つ.というのは, 
+仮に$\mathbf{D}_1\neq\mathbf{D}_2$であるとする.このとき実数の三一律であるDedekindの原則（[補題\Zref{Dedekindの原則}]）により$\mathbf{D}_1\supsetneq\mathbf{D}_2$または$\mathbf{D}_1\subsetneq\mathbf{D}_2$になる.
+
+$\mathbf{D}_1\subsetneq\mathbf{D}_2$の場合は, 実数$A,B$の間に有理切断$i(c)$をとれる[補題\Zref{中間有理数}]とまったく同様の証明で, ``中間の実数''$A$ s.t. $\mathbf{D}_1\subsetneq j(A)\subsetneq\mathbf{D}_2$をとれる.これを順序埋め込み写像$\varphi()$で飛ばせば$\varphi(\mathbf{D}_1)\subsetneq \varphi(j(A))\subsetneq\varphi(\mathbf{D}_2)$つまり$\varphi(\mathbf{D}_1)\subsetneq\varphi(\mathbf{D}_2)$という式が得られる.以上の対偶をとれば, $\varphi(\mathbf{D}_1)\supseteq\varphi(\mathbf{D}_2)$ならば$\mathbf{D}_1\supseteq\mathbf{D}_2$である.$\mathbf{D}_1$と$\mathbf{D}_2$を入れ替えれば$\varphi(\mathbf{D}_2)\supseteq\varphi(\mathbf{D}_1)$ならば$\mathbf{D}_2\supseteq\mathbf{D}_1$なので, $\varphi(\mathbf{D}_1)=\varphi(\mathbf{D}_2)$ならば$\mathbf{D}_1=\mathbf{D}_2$がわかった.つまり$\varphi$は単射である.
+
+\vsp{5}
+
+以上により, $\varphi:\widetilde{\mathbf{R}}\to\mathbf{R}$は単射かつ全射かつ順序埋め込み, つまり順序同型写像とわかった.このとき$\mathbf{R}$と$\widetilde{\mathbf{R}}$は順序集合として同一とみなせる. \QED
+
+
+\begin{center}
+    ***
+\end{center}
+
+
+
+\medskip
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第一部
+                   {\LARGE \bf 第Ⅲ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 加法と減法, 最大数と最小数, }
+
+            {\LARGE  絶対値}
+           
+       {\LARGE （Dedekindの切断による定義）}   
+        
+    \end{center}
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+%補題１７
+\quad さて, 以上で実数の全体集合$\mathbf{R}$は構成できたが, しかしまだ$\mathbf{R}$は算数ができないただの集合なので, 加法を定義する.つまり$A,B\in\mathbf{R}$にたいして加法$A+B$を$A+B=\{a+b : a\in A\land b\in B\}$）で定義する（$\land$は「かつ」の意味の記号）.まずは練習として有理数の場合で定義を確認してみよう.
+
+\vsp{15}
+
+%補題９
+{\bf [例\PrintExerciseNo]} $p,q$を有理数として, $i(p)+i(q)=i(p+q)$になる.
+
+\medskip
+
+[証明] $i(p)+i(q)=\{a+b:a\in i(p)\land b\in i(q)\}$
+
+$=\{a+b\in\mathbb{Q}:a<p\land b<q\}$
+
+$\subseteq \{a+b\in\mathbb{Q}:a+b<p+q\}=\{c\in\mathbb{Q}:c<p+q\}=i(p+q)$となるが（$a<p$かつ$b<q$ならば$a+b<p+q$のため）, 逆に, 任意の$s\in i(p+q)$に対して, $s<p+q$のとき, $s<p+q_2<p+q$となる$q_2\in i(q)$をとる（これは$q_2=\cfrac{(s-p)+q}{2}$にとればよい.このとき$q_2<q$となり, $q_2\in i(q)$となる）.このとき, $s<p+q_2<p+q$により
+$s-q_2<p$となるから, $s-p_2\in i(p)$となり, なおかつ$s=(s-q_2)+q_2\in i(p)+i(q)$となるので, $i(p+q)\subseteq i(p)+i(q)$も正しい. \QED
+
+
+\vsp{-10}
+
+\begin{center}
+    \hspace*{1cm}\hrulefill\hspace*{3cm}
+
+この$A+B$が``実数''の加法としてOKであることを,
+
+以下で確認してみよう.
+
+\vsp{-10}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+
+\end{center}
+
+
+%補題９
+{\bf [補題\PrintExerciseNo]} 実数$A,B$にたいして$A+B$は実数となる.
+
+\medskip
+
+[証明] $(1^\circ)$\,$A\neq\phi$かつ$B\neq\phi$により$a\in A$と$b\in B$をとれば$a+b\in A+B\neq\phi$である.
+
+$(2^\circ)$\,$A^{\rm c}\neq\phi$かつ$B^{\rm c}\neq\phi$により
+$a'\in A^{\rm c}$および$b'\in B^{\rm c}$をとれば, どんな$a\in A$と$b\in B$をとっても$a'+b'>a+b$となるため, $a'+b'\notin A+B$である.従って, $(A+B)^{\rm c}\neq \phi$である.
+
+$(3^\circ)$\,任意の$a+b\in A+B$と任意の有理数$m<a+b$をとったとき, $a_1=m-b$とすれば$a_1<a$なので$a_1\in A$であり, なおかつ$m=a_1+b$となるので, $m\in A+B$となる.すなわち$A+B$に属するある$a+b$より小さい有理数はすべて$A+B$に属する.
+
+$(4^\circ)$\,$A$にも$B$にも最大数はないので$A+B$にも最大数はない.
+
+なぜならば, 
+任意の$a+b\in{A+B}$ s.t. $a\in A$かつ$b\in B$に対して, $a<\bar{a}$ s.t. $\bar{a}\in A$をとれば（下組$A$に最大数はないのでとれる）, $a+b<\bar{a}+b\in A+B$となり$a+b$より大きい数$\bar{a}+b$が$A+B$にあるからである.
+以上により, $A+B$は実数とわかった. \QED
+
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{加法の交換法則}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 実数の加法は交換法則を満たす.つまり$A+B=B+A$となる.
+
+\medskip
+
+[証明] 有理数の加法では交換法則$a+b=b+a$が成り立つ.従って, $A+B=\{a+b : a\in A\land b\in B\}=\{b+a : b\in B\land a\in A\}=B+A$である. \QED
+
+
+\vsp{20}
+
+
+\refstepcounter{ExerciseNo}\label{結合法則of加法}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $(A+B)+C=A+(B+C)$となる（結合法則）.
+
+\medskip
+
+[証明] 有理数の加法では結合法則$(a+b)+c=a+(b+c)$が成り立つ.$(A+B)+C=\{(a+b)+c : a+b\in A+B\land c\in C\}$
+
+$=\{(a+b)+c : a\in A\land b\in B\land c\in C\}=\{a+(b+c) : a\in A\land b\in B\land c\in C\}$
+
+$=\{a+(b+c) : a\in A\land b+c\in B+C\}=A+(B+C)$になる.よってこれを以後$A+B+C$と表記することを許すことにする. \QED
+
+
+\vsp{20}
+
+
+%補題２３
+\refstepcounter{ExerciseNo}\label{加法の単調性}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\,加法の単調性]}（解析概論；付録Ⅰ,定理９） $A\subsetneq B$かつ$C\subseteq D$ならば$A+C\subsetneq B+D$.
+
+\medskip
+
+[証明] $A+C\subseteq B+D$は自明であるが$A+C\subsetneq B+D$は異様に難しい.($1^\circ$) まず$A+C\subsetneq B+C$を示す.$A+C\subseteq B+C$は$(\forall a\in A)(\forall c\in C)\left[a+c\in B+C\right]$なので正しい（$a\in A$ならば$b\in B$のため）.
+以下で$A+C\neq B+C$を示そう.
+よく考えると以下の証明しかありえないことがわかる.
+まず, $A\subsetneq B$に対して[補題\Zref{中間有理数}]を2回使って$A\subsetneq i(a'_1)\subset i(a'_2)\subsetneq B$となる有理数$a'_1,a'_2$をとり, さらに, [補題\Zref{両側有理数}]を使って, 幅$(a'_2-a'_1)/2$に対して$i(\bar{c})\subsetneq C\subsetneq i(\bar{c}+(a'_2-a'_1)/2)$と囲う有理数$\bar{c}\in C$をとれば, $a'_2+\bar{c}\in B+C$に明らかになっているが, 実は$a'_2+\bar{c}\notin A+C$が示せる.このことを以下で示す.
+まず, $(\forall a\in A)\left[a<a'_1\right]$かつ$(\forall c\in C)\left[c<\bar{c}+(a'_2-a'_1)/2\right]$は正しい.これらを足せば, $(\forall a\in A)(\forall c\in C)\left[a+c<a'_1+\bar{c}+(a'_2-a'_1)/2\right]$が正しい.ここで, $a'_1+\bar{c}+(a'_2-a'_1)/2=(a_2'+a_1')/2+\bar{c}<a_2'+\bar{c}$となるため, $(\forall a\in A)(\forall c\in C)\left[a+c<a'_2+\bar{c}\right]$が得られる.これは$a_2'+\bar{c}\notin A+C$である.従って$A+C\subsetneq B+C$が正しい.
+
+\vsp{5}
+
+$(2^\circ)$\,あとは加法の交換法則（[補題\Zref{加法の交換法則}]）により$A+C\subsetneq B+C=C+B\subseteq D+B=B+D$である. \QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A+i(0)=A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\,零元の存在]} 任意の実数$A$に対し$A+i(0)=i(0)+A=A$.
+
+\medskip
+
+[証明]  $A+i(0)=A+\{-q\in\mathbb{Q} : -q<0\}$
+
+$=\{a+(-q)\in\mathbb{Q} : a\in A\land -q<0\}$である.
+
+$(1^\circ)$ \,実数$A$は下半直線のため（[補題\Zref{半直線}]）, $a\in A$かつ$-q\in\mathbb{Q}$かつ$-q<0$のとき$a-q\in A$である.従って$A+i(0)\subseteq A$である.
+$(2^\circ)$実数$A$に最大数がない（実数の定義$4^\circ$による）ので任意の$a\in A$に対して十分小さい有理数$q>0$が存在して$a+q\in A$とできるので, $a=(a+q)+(-q)\in A+i(0)$である.よって$A\subseteq A+i(0)$である.
+以上により, $A+i(0)=A$を得た.さらに加法の交換法則（[補題\Zref{加法の交換法則}]）により$i(0)+A=A+i(0)$である. \QED
+
+\newpage
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-40}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+実数のマイナスを以下で定義しよう.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+%補題２８
+\refstepcounter{ExerciseNo}\label{反数の存在}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 反数の存在]} 任意の実数$A$に対してある実数$B$が存在し$A+B=i(0)$となる.
+
+\medskip
+
+[証明] $B=\{-a'\in\mathbb{Q} : A\subsetneq i(a')\}$とおくと$B$は実数になることを以下で示す.
+
+
+\vsp{5}
+
+$(1^\circ)$ \,$A^{\rm c}\neq\phi$だから$A^{\rm c}\ni a'_1,a_2'$ s.t. $a'_1<a_2'$をとれば$A\subsetneq i(a'_2)$となる（$a'_1\notin A$かつ$a'_1\in i(a_2')$のため$A=i(a'_2)$とはならない）.$A\subsetneq i(a'_2)$なので$-a'_2\in B$となり, $B\neq\phi$がわかる.
+
+
+\vsp{5}
+
+$(2^\circ)$ \,$A\neq\phi$により$A\ni a_1,a_2$ s.t. $a_1<a_2$をとれば$i(a_1)\subsetneq A$なので$\neg(A\subsetneq i(a_1))$である.よって$-a_1\notin B$により, $B^{\rm c}\neq \phi$である.
+
+
+\vsp{5}
+
+$(3^\circ)$ \,$B$が下半直線を示す.任意の$-a'\in B$と任意の有理数$-s$ s.t. $-s<-a'$に対して, $a'<s$となるので, $i(a')\subsetneq i(s)$となり, 一方$-a'\in B$により$A\subsetneq i(a')$なので$i(a')\subsetneq i(s)$とあわせると$A\subsetneq i(s)$となり, $-s\in B$である.
+
+
+\vsp{5}
+
+$(4^\circ)$ \,$B$に最大数はない.なぜなら任意の$-a'\in B$に対して, 条件より$A\subsetneq i(a')$となるので[補題\Zref{中間有理数}]により中間の有理数$a_2'$をとって$A\subsetneq i(a_2')\subsetneq i(a')$とでき, このとき$-a'<-a'_2$となるから, $-a_2'\in B$かつ$-a'<-a'_2$とできる.従って$-a'$は$B$の最大数ではない.
+
+\vsp{5}
+
+よって$B$が実数であることを確認できた.
+このとき, $A+B=\{a+(-a')\in\mathbb{Q} : a\in A\land -a'\in B\}$
+
+$=\{a-a'\in\mathbb{Q} : a\in A\land B\subsetneq i(a')\land a'\in\mathbb{Q}\}$であるが, これが$=i(0)$を示したい.
+
+\vsp{5}
+
+$(1^\circ)$\,まず任意の$a+(-a')\in A+B$ s.t. $a\in A$かつ$-a'\in B$（このとき$A\subseteq i(a')$）に対して, 
+$a'\in A^{\rm c}$なので（もし$a'\in A$なら$a'\in i(a')$となり$a'<a'$となり矛盾）, 
+$a<a'$つまり$a-a'<0$となり, $a-a'\in i(0)$である.以上により, $A+B\subseteq i(0)$とわかった.
+
+\vsp{5}
+
+$(2^\circ)$\,逆に, 任意に$-r\in i(0)$をとったとき, $a+(-a')=-r$となる$a\in A$および$-a'\in B$
+を見つけたい.有理数幅$r>0$に対して[補題\Zref{両側有理数}]をつかえば, $i(a)\subsetneq A\subsetneq i(a+r)$となる有理数$a$（$a\in A$となる）が存在する.このとき, $a'=a+r$とおけば, $A\subsetneq i(a+r)$により$-a'\in B$なので, 
+$-r=a-a'=a+(-a')\in A+B$となる.従って$A+B\supseteq i(0)$もわかった.
+
+\vsp{5}
+
+以上により, $A+B=i(0)$となる. \QED
+
+\vsp{-10}
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+
+よって, 実数$A$に対して反数を, 
+
+$-A=\{-a' \in\mathbb{Q}: A\subsetneq i(a')\}$で定義する.
+これは, $-A=\{-a' \in\mathbb{Q}: A\subseteq i(a')\land a'\neq\min A^{\rm c}\}$とも書ける\footnote{$A\subsetneq i(a')$ならば[補題\Zref{中間有理数}]により$A\subsetneq i(a'_2)\subsetneq i(a')$とできるから$a'$は$A^{\rm c}$の最小数でない.逆に, $A\subseteq i(a')$かつ$a'$が$A^{\rm c}$の最小数でないとき, $a'_2<a'$となる$a'_2\in A^{\rm c}$をとれる.このとき$A\subseteq i(s'_2)\subsetneq i(a')$だから$A\subsetneq i(a')$.}.
+
+\vsp{10}
+
+ 見やすさのために$-A$の別記として$(-A)$もＯＫとする.
+ 
+ 例えば, 
+ $A+B$の反数は$-(A+B)$と表記することにし, 
+
+また, $A$と$-B$の和は$A+(-B)$と表記することにする.
+
+$A+(-B)$は「$A-B$」の別記もＯＫとする.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+    
+\end{center}
+
+
+\refstepcounter{ExerciseNo}\label{-A-B}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]}  $-i(2)=i(-2)$である.
+
+\medskip
+
+[証明] 定義によれば$-i(2)=\{-a'\in\mathbb{Q}:i(2)\subsetneq i(a')\}$であるが, 有理数については$i(2)\subsetneq i(a')\Leftrightarrow 2<a'$であるので, 
+
+$=\{-a'\in\mathbb{Q}:2<a'\}=\{-a'\in\mathbb{Q}:-a'<-2\}=i(-2)$となる. \QED
+
+\vsp{20}
+
+
+%補題１７
+\refstepcounter{ExerciseNo}\label{-A-B}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]}  実数$A,B$に対して, $-(A+B)=(-A)+(-B)$となる.これを$-A-B$と略記する.
+
+\medskip
+
+[証明] 補題\Zref{A+i(0)=A}より任意の実数$X$に対して$X+i(0)=i(0)+X=X$であるので, 
+
+$-(A+B)$
+
+$=(i(0)+i(0))+(-(A+B))$
+
+$=((A+(-A))+(B+(-B)))+(-(A+B))$
+
+であるが, 加法の結合法則（[補題\Zref{結合法則of加法}]）により$X+(Y+Z)=(X+Y)+Z$が実数$X,Y,Z$で成り立ち, また加法の交換法則（[補題\Zref{加法の交換法則}]）によって$X+Y=Y+X$も成り立つので, 
+
+$=((-A)+(-B))+((A+B)+(-(A+B)))$
+
+$=((-A)+(-B))+i(0)$
+
+$=((-A)+(-B))$
+となり, $=(-A)+(-B)$となる.そして, これを$-A-B$と略記する. \QED
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+有限個の実数の最大数と最小数を定義しよう.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+    
+\end{center}
+
+%補題２８
+{\bf [補題\PrintExerciseNo]}  実数$A_0,\cdots,A_{n-1}$に対して,
+
+$\max\{A_0,\cdots,A_{n-1}\}=A_0\cup\cdots \cup A_{n-1}$は実数になる.
+
+\medskip
+
+[証明] デデキントの原則（[補題\Zref{Dedekindの原則}]）によりどの$i,j$でも$A_i=A_j$または$A_i\subsetneq A_j$または$A_i\supsetneq A_j$のどれかであるから, 高々$\dbinom{n}{2}=\cfrac{n!}{(n-2)!2!}$回\footnote{これはいわゆる${}_n \mathrm{C}_2 $のこと（日本含む数か国でしか使われない記号であり, 日本でも大学数学では世界標準となるためこの記号は使わない）}以下の互換（2か所の入れ替え）によって
+$A_0,\cdots,A_{n-1}$は$A_{j_0}\subseteq \cdots\subseteq A_{j_{n-1}}$へと整列できる\footnote{クイックソートと呼ばれる並べ替えの方法を使えば高々$n\log n$回の並べ替えで済む.}.従って, 
+$A_0\cup\cdots \cup A_{n-1}=A_{j_{n-1}}$となり, 実数となる. \QED
+
+\vsp{20}
+
+%補題２９
+{\bf [補題\PrintExerciseNo]}   実数$A_0,\cdots,A_{n-1}$に対して, 
+
+$\min\{A_0,\cdots,A_{n-1}\}=A_0\cap\cdots \cap A_{n-1}$は実数になる.
+
+\medskip
+
+[証明] デデキントの原則（[補題\Zref{Dedekindの原則}]）によりどの$i,j$でも$A_i=A_j$または$A_i\subsetneq A_j$または$A_i\supsetneq A_j$のどれかであるから, 
+高々$\dbinom{n}{2}$回の互換（2か所の入れ替え）によって
+$A_0,\cdots,A_{n-1}$は$A_{j_0}\subseteq \cdots\subseteq A_{j_{n-1}}$と並べ替えできる.従って, 
+$A_0\cap\cdots \cap A_{n-1}=A_{j_{0}}$となり, 実数となる. \QED
+
+\vsp{-10}
+
+\begin{center}
+    \hspace*{0.5cm}\hrulefill\hspace*{3cm}
+
+最後に, 絶対値を定義して三角不等式$|x+y|\leq|x|+|y|$を示そう.
+
+\vsp{-5}
+
+\hspace*{0.5cm}\hrulefill\hspace*{1cm}
+
+
+\end{center}
+
+%補題３６
+\refstepcounter{ExerciseNo}\label{-(-A)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $A$が実数のとき, $-(-A)=A$となる.
+\medskip
+
+[証明]  補題\Zref{A+i(0)=A}より任意の実数$X$に対して$X+i(0)=i(0)+X=X$であり, また[補題\Zref{結合法則of加法}]より$X+(Y+Z)=(Z+Y)+Z$が実数$X,Y,Z$で成り立つ.
+従って, $-(-A)=i(0)+(-(-A))=(A+(-A))+(-(-A))=A+((-A)+(-(-A)))=A+i(0)=A$である. \QED
+
+\vsp{20}
+
+%補題３７
+{\bf [補題\PrintExerciseNo]} 絶対値を ${\rm abs}(A)=A\cup-A$で定義すると
+${\rm abs}(A)$は実数となる.
+
+\medskip
+
+[証明] $A$が実数であるとき$-A$は実数となり, $A\cup-A$も実数となる. \QED
+
+\vsp{20}
+
+
+%補題３８
+{\bf [補題\PrintExerciseNo]} 任意の実数$A$に対して$A\subseteq {\rm abs}(A)$となる.
+
+\medskip
+
+[証明] $A\subseteq A\cup -A={\rm abs}(A)$による. \QED
+
+\vsp{20}
+
+
+%補題３９
+\refstepcounter{ExerciseNo}\label{abs(-A)=abs(A)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A$に対して${\rm abs}(-A)={\rm abs}(A)$となる.
+
+\medskip
+
+[証明] 補題\Zref{-(-A)}により$-(-A)=A$であるので, ${\rm abs}(-A)=-A\cup(-(-A))=-A\cup A=A\cup-A={\rm abs}(A)$である. \QED
+
+
+\vsp{20}
+
+
+%補題３２
+\medskip
+\refstepcounter{ExerciseNo}\label{三角不等式}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,}\,$|x+y|\leq|x|+|y|${\bf の三角不等式 ]} 
+${\rm abs}(A+B)\subseteq {\rm abs}(A)
++{\rm abs}(B)$となる.
+
+\medskip
+
+[証明] ${\rm abs}(A)
++{\rm abs}(B)=(A\cup-A)+(B\cup-B)$について, 
+
+${\rm abs}(A)
++{\rm abs}(B)\supseteq A+B$および${\rm abs}(A)
++{\rm abs}(B)\supseteq (-A)+(-B)$であるため, 
+
+${\rm abs}(A)
++{\rm abs}(B)\supseteq (A+B)\cup((-A)+(-B))$である.
+
+
+ところで, [補題\Zref{-A-B}]より$(-A)+(-B)=-(A+B)$であるので, 
+
+${\rm abs}(A)
++{\rm abs}(B)\supseteq (A+B)\cup-(A+B)={\rm abs}(A+B)$である. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A-B=-(B-A)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $X+(-Y)$を$X-Y$で略記すると$A-B=-(B-A)$となる.
+
+\medskip
+
+[証明] $-(B+(-A))=-(B+(-A))+i(0)+i(0)=-(B+(-A))+A+(-A)+B+(-B)$
+
+$=-(B+(-A))+B+(-A)+A+(-B)=-(B-A)+(B-A)+A+(-B)$
+
+$=i(0)+A+(-B)=A+(-B)$であるがこれを$-(B-A)=A-B$と略記する. \QED
+
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{三角不等式２}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\,}$||x|-|y||\leq |x-y|${\bf の三角不等式 ]} \, 
+${\rm abs}({\rm abs}(A)-{\rm abs}(B))\subseteq {\rm abs}(A-B)$である.
+
+\medskip
+
+[証明] $(1^\circ)$\,まず[補題\Zref{三角不等式}]である${\rm abs}(X+Y)\subseteq {\rm abs}(X)
++{\rm abs}(Y)$において$X=A-B$, $Y=B$とおけば
+${\rm abs}(A)\subseteq {\rm abs}(A-B)
++{\rm abs}(B)$を得る.両辺に$-{\rm abs}(B)\subseteq -{\rm abs}(B)$を足せば加法の単調性（[補題\Zref{加法の単調性}]）により${\rm abs}(A)-{\rm abs}(B)\subseteq {\rm abs}(A-B)$を得る.
+
+\vsp{5}
+
+$(2^\circ)$\,次に, $(1^\circ)$の結果である${\rm abs}(X)-{\rm abs}(Y)\subseteq {\rm abs}(X-Y)$で$X=B$, $Y=A$とすれば${\rm abs}(B)-{\rm abs}(A)\subseteq {\rm abs}(B-A)$を得る.
+
+\vsp{5}
+
+$(3^\circ)$\,[補題\Zref{A-B=-(B-A)}]である$B-A=-(A-B)$および[補題\Zref{abs(-A)=abs(A)}]による${\rm abs}(-(A-B))={\rm abs}(B-A)$により, 
+$-({\rm abs}(A)-{\rm abs}(B))\subseteq {\rm abs}(A-B)$を得る.
+
+\vsp{5}
+
+$(4^\circ)$\,$1^\circ$と$3^\circ$により, 
+$({\rm abs}(A)-{\rm abs}(B))\cup-({\rm abs}(A)-{\rm abs}(B))\subseteq {\rm abs}(A-B)$を得る.この左辺は定義により${\rm abs}({\rm abs}(A)-{\rm abs}(B))$である. \QED
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+
+
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第一部
+                   {\LARGE \bf 第Ⅳ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 乗法と除法, 実数の整数乗}
+           
+       {\LARGE （Dedekindの切断による定義）}   
+         
+         
+    \end{center}
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+
+
+\quad いよいよ, 実数の間に乗法を定義する.
+実数$A,B$にたいして, $AB=\{ab:a\in A\land b\in B\}$と定義するとなぜダメかというと, $10^N$を非常に大きい自然数として, $A$も$B$も実数の切断の下組であるから左半直線であり, $A,B\ni-10^N$により$AB\ni (-10^N)(-10^N)=10^{2N}$となってしまい, $AB$の右先端部が無限大に行ってしまうためである.これを回避するには, $A$および$B$のいわば「先端の近傍」だけで掛け算を行えばよい.
+
+
+\vsp{5}
+
+
+\quad 具体的には, まず, $A\supsetneq i(0)$かつ$B\supsetneq i(0)$のときのみ掛け算を定義する.この条件で, $AB=i(0)\cup\{0\}\cup\{ab\in\mathbb{Q}_+ : a\in A_+\land b\in B_+\}$で乗法を定義する.ただし$A_+=\{a\in A:a>0\}$, $B_+=\{b\in B:b>0\}$, および$\mathbb{Q}_+=\{q\in \mathbb{Q}:q>0\}$とする.
+
+\vsp{20}
+
+%補題３２
+\refstepcounter{ExerciseNo}\label{sqrt(2)sqrt(2)=i(2)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} $\sqrt{2}\sqrt{2}=i(2)$になる.ただし$\sqrt{2}=i(0)\cup\{0\}\cup\{q\in \mathbb{Q}_+:q^2<2\}$とする.
+\medskip
+
+[証明] まず, $\sqrt{2}\supseteq i(0)$かつ$\sqrt{2}\ni 0$なので$\sqrt{2}\supsetneq i(0)$である.よって$\sqrt{2}\sqrt{2}$は定義できる.
+
+乗法の定義により, $\sqrt{2}\sqrt{2}=i(0)\cup\{0\}\cup\{ab\in\mathbb{Q}_+:a\in\sqrt{2}_+\land b\in\sqrt{2}_+\}$
+
+$=i(0)\cup\{0\}\cup\{ab\in\mathbb{Q}_+:a^2<2\land b^2<2\land a>0\land b>0\}$であるが, これは
+
+$=i(0)\cup\{0\}\cup\{ab\in\mathbb{Q}_+:a^2b^2<4\land b^2<2\land a>0\land b>0\}$
+
+$
+=i(0)\cup\{0\}\cup\{ab\in\mathbb{Q}_+:ab<2\}=i(2)$になる. \QED
+
+\vsp{-10}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+どうやら我々の乗法はうまく機能しそうである！
+
+しかも$\sqrt{2}\sqrt{2}$が$i(2)$にちゃんとなっている.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+%補題３２
+{\bf [補題\PrintExerciseNo]} $A\supsetneq i(0)$かつ$B\supsetneq i(0)$のとき$AB$は実数になる.
+\medskip
+
+[証明] $(1^\circ)$\, まず, 定義により$AB\ni 0$であるので, $AB\neq\phi$である.
+
+\vsp{5}
+
+$(2^\circ)$\, 次に, $A^{\rm c}\neq\phi$かつ$B^{\rm c}\neq \phi$なので$A^{\rm c}\ni a'$および$B^{\rm c}\ni b'$をとれば, $(\forall a\in A)(\forall b\in B)\left[ab<a'b'\right]$であるため, $a'b'\notin AB$である.従って$a'b'\in (AB)^{\rm c}$により$(AB)^{\rm c}$は空集合ではない.
+
+
+\vsp{5}
+
+
+$(3^\circ)$\, $AB$が下半直線を示す.任意の$r\in AB$と任意の$k\leq r$に対して, $k\leq 0$の場合は$AB$の定義により$k\in AB$である.$k>0$の場合は, $r\in AB$も正数となるが, このときは$r=ab$となる$a\in A_+$および$b\in B_+$が存在して, $k$に対しては$k\leq ab$となっている.よって, $k/b\leq a$であるから, $A$は実数により下半直線であるため, $k/b\in A$である.従って, $k=(k/b)b\in AB$が分かった.
+
+
+\vsp{5}
+
+
+$(4^\circ)$\, 最後に, $AB$に最大数がないことを示す.任意の$k\in AB$ s.t. $k\leq 0$に対しては$0\in AB$であるため$k$は最大数になりえない.よって以下では, $q\in AB$ s.t. $q>0$に対して最大数が存在しないことを証明する.
+
+$a\in A_+$かつ$b\in B_+$かつ$q=ab$とする.$A$は実数でないので$A$に最大数はなく$a<a_2$となる$a_2\in A$が存在するので, $q_2=a_2b$とおけば, $q_2\in AB$かつ$q<q_2$となっている. \QED
+
+\vsp{-10}
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+負の実数に対しては, 乗法は$i(2)i(-3)=-i(2)i(3)$のように定義する.
+
+ つまり, 
+$A\supsetneq i(0)$かつ$ B\supsetneq i(0)$の場合は$AB=i(0)\cup\{0\}\cup\{ab:a\in A_+\land b\in B_+\}$, 
+
+
+$A\supsetneq i(0)$かつ$ B\subsetneq i(0)$の場合は$AB=-(A(-B))$, 
+
+
+$A\subsetneq i(0)$かつ$ B\supsetneq i(0)$の場合は$AB=-(-A)B$, 
+
+
+$A\subsetneq i(0)$かつ$B\subsetneq i(0)$の場合は$AB=(-A)(-B)$, 
+
+
+$A=i(0)$または$B=i(0)$の場合は$AB=i(0)$で, 
+
+
+すべての実数のあいだに乗法を定義する. ---
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+    
+\end{center}
+
+
+
+
+
+
+
+\refstepcounter{ExerciseNo}\label{A>0 iff -A<0}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A$に対し$A\supsetneq i(0)$と$-A\subsetneq i(0)$は同値である.
+
+\medskip
+
+[証明] 加法の単調性（[補題\Zref{加法の単調性}]）により, 
+$A\supsetneq i(0)$のとき$-A\supseteq -A$を足せば$i(0)\supsetneq -A$を得る.逆に, $i(0)\supsetneq -A$のとき$A\supseteq A$を足せば$A\supsetneq i(0)$を得る.
+
+この命題により, 実数の積$AB$は$A,B$の符号がどの場合でも定義できていることがわかる. \QED
+
+
+\vsp{10}
+
+%補題３７
+\refstepcounter{ExerciseNo}\label{AB=BA}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]}（交換律） 任意の実数$A,B$に対し$AB=BA$となる.
+
+\medskip
+
+[証明]  有理数の乗法では交換法則$ab=ba$が成り立つ.従って, $A,B\supsetneq i(0)$の場合は$AB=i(0)\cup\{0\}\cup\{ab\in\mathbb{Q}_+ : a\in A_+\land b\in B_+\}=i(0)\cup\{0\}\cup\{ba\in\mathbb{Q}_+ : b\in B_+\land a\in A_+\}=BA$である.$A\supsetneq i(0)$かつ$A\subsetneq i(0)$の場合は$AB=-((-A)B)=-(B(-A))=BA$である.ほかの場合も同様である. \QED
+
+\vsp{20}
+
+%補題３８
+\refstepcounter{ExerciseNo}\label{i(1)は乗法の単位元である}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $i(1)$は乗法の単位元である.すなわち, 任意の実数$A$に対し$A\, i(1)=i(1)A=A$となる.
+
+\medskip
+
+[証明]  $A\supsetneq i(0)$の場合で考える.$A\, i(1)=i(0)\cup\{0\}\cup\{aq\in\mathbb{Q}_+ : a\in A_+\land 0<q<1\land q\in\mathbb{Q}\}\subseteq A$は明らかである.逆に任意の$a\in A_+$に対して$\bar{a}\in A$ s.t. $a<\bar{a}$をとり, $q=a/\bar{a}$とおけば, $0<q<1$であるから, $a=\bar{a}q\in A\,i(1)$である.
+
+\vsp{5}
+
+$A\subsetneq i(0)$の場合は
+$A\, i(1)=-((-A)i(1))=-(-A)$であるが, これは[補題\NumToZenkaku{\getrefnumber{-(-A)}}]により$A$である.$Ai(1)=i(1)A$は[補題\Zref{AB=BA}]による. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A>0, B<0ならばAB<0}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A,B$に対し, $A\supsetneq i(0)$かつ$B\supsetneq i(0)$ならば$AB\supsetneq i(0)$であり, $A\supsetneq i(0)$かつ$B\subsetneq i(0)$ならば$AB\subsetneq i(0)$であり, $A\subsetneq i(0)$かつ$B\subsetneq i(0)$ならば$AB\supsetneq i(0)$となる.
+
+\medskip
+
+[証明]  $A\supsetneq i(0)$かつ$B\supsetneq i(0)$の場合は$a\in A_+$および$b\in B_+$をとれば$ab\in AB$であり$ab>0$なので$AB\supsetneq i(0)$となる.$A\supsetneq i(0)$かつ$i(0)\supsetneq B$の場合は, [補題\Zref{加法の単調性}]を使って両辺に$-B\supseteq -B$を足せば$A\supsetneq i(0)$かつ$-B\supsetneq i(0)$の場合になるので$A(-B)\supsetneq i(0)$となり, さらに[補題\Zref{加法の単調性}]を使って両辺に$-(A(-B))\supseteq -(A(-B))$を足せば$i(0)\supsetneq -(A(-B))$となる.この右辺は定義により$AB$である.$i(0)\supsetneq A$かつ$i(0)\supsetneq B$の場合も, [補題\Zref{加法の単調性}]を使えば$-A\supsetneq i(0)$かつ$-B\supsetneq i(0)$の場合になり, $(-A)(-B)\supsetneq i(0)$になる.この左辺は乗法の定義により$AB$である. \QED
+
+
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{結合法則of乗法}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]}（結合律） 任意の実数$A,B,C$に対し$(AB)C=AB(C)$となる.
+
+\medskip
+
+[証明]  有理数の乗法では結合法則$(ab)c=a(bc)$が成り立つ.従って, $A,B,C\supsetneq i(0)$の場合は$(AB)C=i(0)\cup\{0\}\cup\{(ab)c\in\mathbb{Q}_+ :a\in A_+\land b\in B_+\land c\in C_+\}=i(0)\cup\{0\}\cup\{a(bc)\in\mathbb{Q}_+ :a\in A_+\land b\in B_+\land c\in C_+\}=A(BC)$である.よってこれを以後$ABC$と表記することを許す.$A,B\supsetneq i(0)$かつ$C\subsetneq i(0)$の場合は, 上の場合により
+$(AB)(-C)=A(B(-C))$であるが, 一方で, 乗法の定義により$BC=-(B(-C))$なので$-BC=(B(-C))$となり（[補題\Zref{-(-A)}]により$-(-X)=X$であった）, あわせれば, $(AB)(-C)=A(B(-C))=A(-BC)$がわかる.従って, 
+$(AB)C=-((AB)(-C))=-(A(-BC)))$となる.最後に[補題\Zref{A>0, B<0ならばAB<0}]により$BC\subsetneq i(0)$となるので, これは$=A(BC)$になる.ほかの場合も同様. \QED
+
+
+\vsp{20}
+
+{\bf [補題\PrintExerciseNo]}（分配律） 任意の実数$A,B,C$に対し$(A+B)C=AB+BC$となる.
+
+\medskip
+
+[証明]  有理数の加法と乗法のあいだで分配法則$(a+b)c=ac+bc$が成り立つ.
+
+従って, $(1^\circ)$\,$A,B,C\supsetneq i(0)$の場合は, 
+
+$(A+B)C$
+
+$=i(0)\cup\{0\}\cup\{(a+b)c\in\mathbb{Q}_+:a+b\in (A+B)_+\land c\in C_+\}$
+
+$=i(0)\cup\{0\}\cup\{ac+bc\in\mathbb{Q}_+:a\in A_+\land b\in B_+\land c\in C_+\}$
+
+$=\{ac+bc\in\mathbb{Q}_+:ac\in AC\land bc\in BC\}$
+
+$\subseteq \{ac_1+bc_2\in\mathbb{Q}_+:ac_1\in AC\land bc_2\in BC\}$であるが, これは$=$になり\footnote{$C\ni c_1,c_2$を独立にとった$ac_1+bc_2$に対して, $c_1,c_2$の順序を$c_1\leq c_2$と決定すれば, $ac_2+bc_2\in\text{(上の集合)}$かつ$ac_1+bc_2\leq ac_2+bc_2$により$ac_1+bc_2\in\text{(上の集合)}$を得る（上の集合も実数ではあるので下半直線になっている）.}, 
+
+$=AB+BC$で一致する.
+
+$(2^\circ)$\,$A,B\supsetneq i(0)$かつ$C\subsetneq i(0)$の場合は$(A+B)C=-((A+B)(-C))=-(A(-C)+B(-C))$であるが, 補題\NumToZenkaku{\getrefnumber{-A-B}}によりこれは$(-A(-C))+(-B(-C))$であるので, $=AC+BC$となる.
+
+$(3^\circ)$\,$A\supsetneq i(0)$かつ$B\subsetneq i(0)$かつ$A+B\supsetneq i(0)$かつ$C\subsetneq i(0)$の場合は$(A+B)C=-((A+B)(-C))=-(A(-C)+B(-C))=-(A(-C)-(-B)(-C))$であるが, 補題\NumToZenkaku{\getrefnumber{-A-B}}によりこれは$-(A(-C))+(-B)(-C)$であるので, $=AC+BC$となる.
+
+$(4^\circ)$\,$A\subsetneq i(0)$かつ$B\supsetneq i(0)$かつ$A+B\supsetneq i(0)$かつ$C\subsetneq i(0)$の場合は$3^\circ$と同様に$(A+B)C=(B+A)C=BC+AC=AC+BC$となる.
+
+$(5^\circ)$\,$A+B\subsetneq i(0)$かつ$C\supsetneq i(0)$の場合は$(A+B)C=-((-(A+B))C)=-(((-A)+(-B))C)=-((-A)C+(-B)C)$であるが, 補題\NumToZenkaku{\getrefnumber{-A-B}}によりこれは$(-(-A)C)+(-(-B)C)$であるので, $=AC+BC$となる.
+
+$(6^\circ)$\,$A+B\subsetneq i(0)$かつ$C\subsetneq i(0)$の場合は$(A+B)C=-((-(A+B))C)=-(((-A)+(-B))(-C))=-((-A)(-C)+(-B)(-C))$であるが, 補題\NumToZenkaku{\getrefnumber{-A-B}}によりこれは$(-(-A)(-C))+(-(-B)(-C))$であるので, $=AC+BC$となる. \QED
+
+\vsp{20}
+
+{\bf [補題\PrintExerciseNo]} $i(0)i(0)=i(0)$となる.もっといえば, $Ai(0)=i(0)$が任意の実数$A$で成り立つ.
+
+\medskip
+
+[証明]  これは片方が$i(0)$のときの実数の乗法の定義そのまま. \QED
+
+
+\vsp{20}
+
+{\bf [補題\PrintExerciseNo]} $A\supsetneq i(0)$かつ$B\supsetneq i(0)$ならば$AB\supsetneq i(0)$となる.
+
+\medskip
+
+[証明]  $A\supsetneq i(0)$だから$a>0$となる有理数$a\in A$がある（$0\in A$ならば$A$最大数はないから$A$は正の数を含み, $A$が負の数のみならば$A\subseteq i(0)$となってしまう）.同様に$B$にも正の数$b\in B$がある.よって, $ab\in AB$となる.よって, $AB$も実数であり切断の下組であるから$AB$は$0$以下の数をすべて含むので, $AB\supseteq i(0)$となる.ところで$AB$は正の数$0$を含むが$i(0)$は$0$を含まないから$AB\supsetneq i(0)$となる. \QED
+
+\begin{center}
+    ***
+\end{center}
+
+\quad 四則演算の最後は, 実数の間に除法を定義しよう.実数$A$に対して単純に$A$を裏返して$1/A=\{1/a:a\in A\land a\neq 0\}$としてしまうと例えば$A=i(2)$とすれば$1/i(2)=\{1/q:q<2\land q\neq0\}$は無限大を含んでしまう.
+
+従って, 実数のマイナスと乗法のアイデアをミックスして, 
+まず, 正の実数$A\supsetneq i(0)$のとき
+$1/A=i(0)\cup\{0\}\cup\{1/a'\in\mathbb{Q}_+ :A\subsetneq i(a')\}$で乗法逆元を定義する.ただし$\mathbb{Q}_+=\{q\in\mathbb{Q}:q>0\}$である.そして, 負の実数$A\subsetneq i(0)$に対しては$1/A=-(1/(-A))$で乗法逆元を定義する.除法は, 乗法を用いて, $A/B=A(1/B)$で定義すればよい.
+
+
+\vsp{20}
+
+{\bf [注意\PrintExerciseNo]} 上記の定義で, 条件$1/a'\in 1/A$は$a'\in A^{\rm c}$かつ$a'$が$A^{\rm c}$の最小数ではないことと同値である.
+つまり, $1/A=i(0)\cup\{0\}\cup\{1/a':a'\in A^{\rm c}\land a'\neq\min{A^{\rm c}}\}$という定義もできる.
+
+\medskip
+
+[証明] $A\subsetneq i(a')$のとき, [補題\Zref{中間有理数}]を使えば$A\subsetneq i(c)\subsetneq i(a')$という有理数$c$をとれて$c\in A^{\rm c}$とできるから, $a'$が$A^{\rm c}$の最小数となることはあり得ない.逆に, $a'\in A^{\rm c}$かつ$a'$が最小数でないとき, $c\in A^{\rm c}$ s.t. $c<a'$をとれるから, $A\subseteq i(c)\subsetneq i(a')$が成り立ち, $A\subsetneq i(a')$である. \QED
+
+\vsp{20}
+
+\medskip
+\refstepcounter{ExerciseNo}\label{1/i(2)=i(0.5)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} $1/i(2)=i(0.5)$である.
+
+\medskip
+
+[証明] 定義の確認をしてみよう.$1/i(2)=i(0)\cup \{0\}\cup\{1/a'\in\mathbb{Q}_+:i(2)\subsetneq i(a')\}$となるが, 
+
+[補題\Zref{有理切断では大小が保存する}]により$i(2)\in i(a')\Leftrightarrow 2<a'$であった.従って, 
+
+$1/i(2)=i(0)\cup \{0\}\cup\{1/a'\in\mathbb{Q}_+:i(2)\subsetneq i(a')\}=i(0)\cup\{0\}\cup\{1/a'\in\mathbb{Q}_+:2<a'\}$
+
+$=i(0)\cup\{0\}\cup\{1/a'\in\mathbb{Q}_+:1/a'<1/2\}=i(0.5)$となる.定義はOKのようだ. \QED
+
+
+\vsp{20}
+
+
+%補題４１
+\refstepcounter{ExerciseNo}\label{A>0なら1/Aは実数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 実数$A\supsetneq i(0)$に対して$1/A$は実数になる.
+
+\medskip
+
+[証明]  $(1^\circ)$\,$0\in 1/A$であるから$1/A\neq\phi$である.
+
+\vsp{5}
+
+$(2^\circ)$\,$A\supsetneq i(0)$なので$A\ni a>0$をとると, $A\subsetneq i(a)$ではない.したがって, $1/a\notin 1/A$となり, $1/A\neq\mathbb{Q}$となる.
+
+\vsp{5}
+
+
+$(3^\circ)$\,$1/A$が下半直線を確認する.任意の正数$1/a'\in 1/A$ s.t. $a'\in A^{\rm c}$をとる.有理数$m$を$0<m<1/a'$としたとき, $m\in 1/A$を示したい.$0<m<1/a'$の間に有理数$s$をとって$0<m<s<1/a'$としておく（$s=(m+1/a')/2$にとる）.このとき, $a'<1/s<1/m$であるから, $A^{\rm c}$は切断の上組なので, $1/m\in A^{\rm c}$かつ$1/s\in A^{\rm c}$となる.よって, $A\subseteq i(1/s)\subsetneq i(1/m)$であり, $A\subsetneq i(1/m)$となるから, $m=1/(1/m)\in 1/A$とわかる.また$m\leq 0$の場合は乗法逆元の定義により$m\in 1/A$である.
+
+\vsp{5}
+
+
+$(4^\circ)$\,$1/A$に最大数がないことを証明する.いま$A\supsetneq i(0)$なので, 任意の$1/a'\in 1/A$ s.t. $A\subsetneq i(a')$に対して, [補題\NumToZenkaku{\getrefnumber{中間有理数}}]により$A\subsetneq i(a'')\subsetneq i(a')$という数をとれるから, $A\supsetneq i(0)$とあわせて$i(a')\supsetneq i(a'')\supsetneq i(0)$つまり$a'>a''>0$もわかり, $1/a'<1/a''$となり, $1/A$に最大数がないことがわかる.
+
+\vsp{5}
+
+
+以上により, $A\supsetneq i(0)$のとき, $1/A$は実数とわかった. \QED
+
+\vsp{20}
+
+{\bf [補題\PrintExerciseNo]} 実数$A\subsetneq i(0)$でも$1/A=-(1/(-A))$と定義すれば$1/A$は実数になる.
+
+\medskip
+
+[証明] 補題\Zref{A>0 iff -A<0}により$A\subsetneq i(0)$ならば$-A\supsetneq i(0)$である.よって[補題\Zref{A>0なら1/Aは実数}]により$1/(-A)$は実数である.そのマイナスである$-(1/(-A))$も, [補題\Zref{反数の存在}]により実数でなる. \QED
+
+\vsp{20}
+
+{\bf [補題\PrintExerciseNo]} 実数$A\neq i(0)$に対して$A(1/A)=(1/A)A=i(1)$となる.
+
+\medskip
+
+[証明]  $(1^\circ)$\,まず$A\supsetneq i(0)$の場合で$A(1/A)=i(1)$を証明する.この場合$1/A\supsetneq i(0)$であり\footnote{任意の$1/a'\in 1/A$をとったとき, $A\subsetneq i(a')$であるから$i(0)\subsetneq i(a')$により$0<a'$であり$0<1/a'$であるため.}, 
+
+$A(1/A)=i(0)\cup\{0\}\cup\{a/a'\in\mathbb{Q}_+ : a\in A_+\land A\subsetneq i(a')\land a'\in\mathbb{Q}\}$である.
+
+任意の正の有理数$q\in i(1)$つまり$0<q<1$に対して, $q=a/a'$となる$a<a'$ s.t. 正の$a\in A$および正の$a'\in A^{\rm c}$を取ることは可能である.これはなぜかというと, 
+
+まず[補題\Zref{両側有理数}]を使って幅$\cfrac{1}{10^1}$に対して$i(a)\subsetneq A\subsetneq i(a+\cfrac{1}{10^1})$となる有理数$a$をとり, $a_1=a$および$a_1'=a+\cfrac{1}{10}$で定義する.
+
+次に, [補題\Zref{両側有理数}]を使って幅$\cfrac{1}{10^2}$に対して$i(q)\subsetneq A\subsetneq i(q+\cfrac{1}{10^2})$となる有理数$q$をとり, $a_2=\max\{a_1,q\}$および$a_2'=\min\{a'_1,q+\cfrac{1}{10^2}\}$で$a_2,a_2'$定義する.
+
+その次は, [補題\Zref{両側有理数}]を使って幅$\cfrac{1}{10^3}$に対して$i(r)\subsetneq A\subsetneq i(r+\cfrac{1}{10^3})$となる有理数$r$をとり, $a_3=\max\{a_2,r\}$および$a_3'=\min\{a_2',r+\cfrac{1}{10^2}\}$で$a_3,a'_3$定義する.
+
+・・・というステップを続けると, 
+
+任意の番号$k$で
+$i(a_k)\subsetneq  A\subsetneq i(a_k')$となり, 常に$\cfrac{1}{a_k'}\in 1/A$になっている.
+
+どうしてこういう構成をしたかというと, $a_1'\geq a'_2\geq\cdots\geq a'_n\geq\cdots$という広義減少列に$a_n'$をしたかったからである（各$n$で$a_n'$を自由にとると$(a_n')_{n=1}^{\infty}$の上界が（$\infty$に行くわけではないが）うまく評価できない.なぜなら[補題\Zref{中間有理数}]は取ってくる有理数を自由に選べるわけではないので）
+
+
+さて, 任意の$k$番目で, $a_k'-a_k\leq \cfrac{1}{10^{k}}$であるので, 十分大きい自然数$N$をとれば, $q<\cfrac{a_{N}}{a_{N}'}$とできる（これは$10^{N}>\cfrac{1}{a_1(1/q-1)}$となる$N$をとれば$a_1\geq a_N$なので$10^{N}>\cfrac{1}{a_N(1/q-1)}$になるため）.
+よって, $q\cdot a_N'<a_N$であるから, 
+$a_N\in A$と合わせれば, 
+$A$は下半直線なので（[補題\Zref{半直線}]）, 
+$q\cdot a_{N}'\in A$となる.
+
+この式と$\cfrac{1}{a_{N}'}\in 1/A$を合わせれば, 
+$q=q\cdot a_{N}'\cdot\cfrac{1}{a_{N}'}\in A(1/A)$となる.よって$i(1)\subseteq A(1/A)$は示された.
+
+
+逆に, 任意の$0<a\in A$と$0<a'\in A^{\rm c}$について$a/a'\in i(1)$となることは$(\forall a\in A)(\forall a'\in A^{\rm c})\left[a<a'\right]$による.
+以上により$A(1/A)=i(1)$がわかった.
+
+\vsp{5}
+
+$(2^\circ)$\, $A(1/A)=(1/A)A$は乗法の可換性による.
+
+\vsp{5}
+
+
+$(3^\circ)$\,$A\subsetneq i(0)$の場合は, $A$と$1/A=-(1/(-A))$の積は乗法の定義により, 
+$A(1/A)=(-A)(-(-(1/(-A))))=(-A)(1/(-A))$となり, これは証明の前半より$i(1)$となる.
+\QED
+
+\vsp{20}
+
+{\bf [補題\PrintExerciseNo]} 実数$A,B$に対し$AB= i(0)$ならば$A=i(0)$または$B=i(0)$である.
+
+\medskip
+
+[証明] $A\neq i(0)$ならば両辺に$1/A$をかけて$B=i(0)$となる. \QED
+
+\vsp{-10}
+
+
+\begin{center}
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+さて, $A^n$がもう定義できる.
+
+$A\supsetneq i(0)$に対し, 
+まず$n\geq 1$のとき, 
+
+$A^n=i(0)\cup\{0\}\cup\{q_0\cdots q_{n-1}: q_i\in A_+\text{ for }i<n\}$で定義する. そして, 
+$n=0$のとき, $A^0=i(1)$で定義する.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+%補題５７   
+\refstepcounter{ExerciseNo}\label{実数の自然数乗}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\,実数の自然数乗]} 任意の自然数$n$と実数$A\supsetneq i(0)$に対し$A^n$は実数となる. また, $n\geq 1$のとき, $A(n)=\underbrace{A\cdots A}_{n\text{ copies of } A}$とすれば, $A(n)=A^n$となる.
+
+
+\medskip
+
+[証明] $(1^\circ)$\,$A(0)= i(1)$, $A(1)= A$, および$A(2)=AA$と定義する. $n\geq 2$のとき$A({n+1})=(A(n))A$と定義する.このとき乗法の結合測（[補題\Zref{結合法則of乗法}]）により$A(n)$は任意の自然数$n$に対して一意に定義され, なおかつ実数になる.
+
+\vsp{5}
+
+
+$(2^\circ)$\, $A\supsetneq i(0)$のとき, $AA$が$A^2=i(0)\cup\{0\}\cup\{q_0q_1: q_i\in A_+\text{ for }i=0,1\}$と一致することは乗法の定義による.
+
+
+\vsp{5}
+
+
+
+$(3^\circ)$\, $A^1=i(0)\cup\{0\}\cup\{q_0: q_0\in A_+\}=A=A(1)$も正しい.
+
+
+\vsp{5}
+
+
+
+$(4^\circ)$\, 数学的帰納法の仮定として$A(n)=i(0)\cup\{0\}\cup\{q_0\cdots q_{n-1}: q_i\in A_+\text{ for }i<n\})$であるとする.このとき, 
+$A({n+1})=(A(n))A=(i(0)\cup\{0\}\cup\{q_0\cdots q_{n-1}: q_i\in A_+\text{ for }i=0,\cdots,n-1\})A$は, 乗法の定義により$=i(0)\cup\{0\}\cup\{q_0\cdots q_{n}: q_i\in A_+\text{ for }i<n\}$となる.従って$A({n+1})=i(0)\cup\{0\}\cup\{q_0\cdots q_{n}: q_i\in A_+\text{ for }i<n+1\})=A^{n+1}$になり, 数学的帰納法によりすべての自然数$n$で$A(n)=A^n$になる.
+
+任意の自然数$n$で$A(n)$は実数なので, $A^n$も実数になる. \QED
+
+
+
+\vsp{20}
+
+{\bf [注意\PrintExerciseNo,\,実数の自然数乗のダメな表記]} 
+$A^n=i(0)\cup\{0\}\cup\{a^n:a\in A_+\}$とはならない.
+
+\medskip
+
+[証明] $A^n=i(0)\cup\{0\}\cup\{a^n:a\in A_+\}$だと, $a^n$とあらわせない有理数が抜けてしまい, 下半直線とならないためである. \QED
+
+
+\vsp{-10}
+
+\begin{center}
+    \hspace*{1cm}\hrulefill\hspace*{3cm}
+
+それでは, $A^n$を自然数乗から整数乗へ拡張しよう.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+
+\end{center}
+
+%補題４８
+\refstepcounter{ExerciseNo}\label{1/A=i(1)/A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]}実数$A\neq i(0)$に対して, 
+$1/A=i(1)/A$になる.
+
+\medskip
+
+[証明] 「$B/A$」の定義が$B(1/A)$なので, $i(1)/A$の定義は$i(1)(1/A)$である.[補題\Zref{i(1)は乗法の単位元である}]により$i(1)$は乗法の単位元なので, $i(1)/A=i(1)(1/A)=1/A$である. \QED
+
+\vsp{20}
+
+%補題４９
+\refstepcounter{ExerciseNo}\label{1/(1/A)=A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]}実数$A\neq i(0)$に対して, 
+$1/(1/A)=A$になる.
+
+\medskip
+
+[証明] $1/(1/A)$は実数になるので$B$とおく.$1/(1/A)=B$に$(1/A)$をかければ$(1/A)B=i(1)$である.さらに$A$をかければ$B=i(1)A=A$となる.従って,  $1/(1/A)=A$とわかった. \QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{1/i(1)=i(1)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 
+$1/i(1)=i(1)$である.
+
+\medskip
+
+[証明] $1/i(1)=\{1/q'\in\mathbb{Q}:i(1)\subsetneq i(q')\}=\{1/q'\in\mathbb{Q}:1<q'\}=\{1/q'\in\mathbb{Q}:1/q'< 1\}=i(1)$である. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{(1/A)^n=1/A^n}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の自然数$n$,任意の実数$A\neq i(0)$に対し
+$(1/A)^n=1/A^n$である.
+
+\medskip
+
+[証明] $n=0$の場合は$A^0=i(1)$および$(1/A)^0=i(1)$が定義なので一致する.$n=1$の場合も, $(1/A)^1=1/A$および$A^1=A$が定義なので一致する.
+$k$を$2$以上の任意の自然数として, 
+$(1/A)^k=1/A^k$を仮定すれば, 
+
+$(1/A)^{k+1}=(1/A)^{k}(1/A)=(1/A^{k})(1/A)=(1/A^{k})i(1)(1/A)$
+
+$=(1/A^{k})A^{k+1}(1/A^{k+1})(1/A)$
+
+$=A(1/A^{k+1})(1/A)$
+
+$=(1/A^{k+1})A(1/A)$
+
+$=(1/A^{k+1})=1/A^{k+1}$となる.
+よって, 数学的帰納法により$(\forall k\in \mathbb{N})\left[(1/A)^k=1/A^k\right]$. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{1/((1/A)^n)=A^n}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の自然数$n$と実数$A$で, 
+$1/((1/A)^n)=A^n$である.
+
+\medskip
+
+[証明] 補題\Zref{(1/A)^n=1/A^n}により$(1/A)^n=1/A^n$であり, [補題\Zref{1/(1/A)=A}]により$1/(1/X)=X$なので, 
+$1/((1/A)^n)=1/((1/A^n))=A^n$を得る. \QED
+
+
+\vsp{20}
+
+\medskip
+%補題６２
+\refstepcounter{ExerciseNo}\label{(1/A)(1/B)=1/AB}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A,B\neq i(0)$について, 
+$(1/A)(1/B)=1/(AB)$である.
+
+\medskip
+
+[証明] $i(1)$は乗法の単位元($Xi(1)=i(1)X=X$)
+であり, 乗法は交換（$XY=YX$）し, 結合$X(YZ)=(XY)Z$するので, 
+$(1/A)(1/B)=(1/A)(1/B)i(1)=(1/A)(1/B)BA(1/(BA))=(1/A)A(1/(BA))=(1/(BA))=1/(AB)$である. \QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{実数の整数乗}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 実数の整数乗]} 任意の$n\in\mathbb{Z}$と実数$A\supsetneq i(0)$に対し, 
+$n\geq 1$のときは, $A^n=i(0)\cup\{0\}\cup\{a_0\cdots a_{n-1}:a_i\in A_+\}$は$A^n=\underbrace{A\cdots A}_{n\text{ copies of } A}$と一致し, 
+$n= 0$のときは$A^0=i(1)$で定義した.
+さらに, $-k\leq -1$のときは, $A^{-k}=1/\underbrace{A\cdots A}_{k\text{ copies of } A}$と定義すれば$A^nA^m=A^{n+m}$が$n,m\in\mathbb{Z}$で成り立つ.
+
+
+\medskip
+
+[証明] $n\geq 1$の場合は[補題\Zref{実数の自然数乗}]で示した通り, $A^n$は$A^n=\underbrace{A\cdots A}_{n\text{ copies of } A}$に一致する.よって, 任意の$n,m\in\mathbb{N}_+$に対して指数法則$A^nA^m
+=\underbrace{A\cdots A}_{n\text{ copies of } A}\underbrace{A\cdots A}_{\,\,\,\,m\text{ copies of } A}=\underbrace{A\cdots A}_{(n+m)\text{ copies of } A}=A^{n+m}$が成立する.
+さらに, $A^0=i(1)$が定義であるので, 
+$A^0A^0=A^0$であり, $A^nA^0=A^n$であるので, 
+任意の$n,m\in\mathbb{N}$に対して指数法則$A^nA^m=A^{n+m}$が成立することがわかった.
+
+$-k\leq -1$のとき, 実数$X\supsetneq i(0)$に対して, $X^{-k}=1/\underbrace{X\cdots X}_{k\text{ copies of } A}$と定義すれば, 任意の実数$A,B\supsetneq i(0)$に対して, 
+[補題\Zref{(1/A)^n=1/A^n}]により$(1/A)^k=1/A^k$であったから, 任意の$k,l\in\mathbb{N}_+$に対して$(A^{-1})^k=(1/A)^k=1/A^k=A^{-k}$であり
+, なおかつ[補題\Zref{(1/A)(1/B)=1/AB}]により$(1/Z)(1/W)=1/(ZW)$なので$A^{-k}A^{-l}=(1/\underbrace{X\cdots X}_{k\text{ copies of } A})(1/\underbrace{X\cdots X}_{l\text{ copies of } A})=1/\underbrace{X\cdots X}_{(k+l)\text{ copies of } A}=A^{-(k+l)}=A^{-k-l}$も成り立っている.さらに[補題\Zref{1/((1/A)^n)=A^n}]により$1/A^{-k}=1/(1/A^k)=A^k$も成り立っているし, [補題\Zref{(1/A)(1/B)=1/AB}]による$(AB)^{-1}=A^{-1}B^{-1}$とあわせれば, $(AB)^{-k}=\underbrace{(AB)^{-1}\cdots (AB)^{-1}}_{k\text{ copies of } (AB)^{-1}}=\underbrace{B^{-1}A^{-1}\cdots B^{-1}A^{-1}}_{k\text{ copies of } B^{-1}A^{-1}}=\underbrace{A^{-1}\cdots A^{-1}}_{k\text{ copies of } A^{-1}}\underbrace{B^{-1}\cdots B^{-1}}_{k\text{ copies of } B^{-1}}=A^{-k}B^{-k}$も成立している.最後に, 指数が正負にまたぐ場合も, $n,m\in\mathbb{N}$に対して指数法則である$A^nA^{-m}=A^{n-m}$が$A^nA^{-m}=A^n(1/A^m)=A^{n-m}$（$n\geq m$の場合）, または$A^nA^{-m}=A^n(1/A^m)=1/A^{m-n}=A^{n-m}$（$n< m$の場合）で成立している. \QED
+
+
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+最後に$A^n$の単調増大性を確認しよう.$A\supsetneq i(1)$のとき, 
+
+$A^n$は指数部（$n$）と底（$A$）の２種類の引数に対して増大する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\refstepcounter{ExerciseNo}\label{0<A<1と1/A>1は同値}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 条件$i(1)\supsetneq A\supsetneq i(0)$と条件$1/A\supsetneq i(1)$は任意の実数$A\supsetneq i(0)$について同値である.
+
+\medskip
+
+[証明] 対偶を取って, 任意の実数$A\supsetneq i(0)$について$i(1)\subseteq A$と$1/A\subseteq i(1)$の同値を示そう.
+
+（十分性）$1/A\subseteq i(1)$であるとする.このとき任意の$a'$ s.t. $A\subsetneq i(a')$について$1/a'\in i(1)$ i.e., $1/a'<1$, すなわち$i(1)\subsetneq i(a')$になる.
+まとめると$(\forall a'\in\mathbb{Q})\left[A\subsetneq i(a')\Rightarrow i(1)\subsetneq i(a')\right]$
+ということだが, 対偶をとれば$(\forall a'\in\mathbb{Q})\left[i(a')\subseteq i(1)\Rightarrow i(a')\subseteq A\right]$となり, $a'=1$にすれば
+$i(1)\subseteq A$.
+
+\vsp{5}
+
+（必要性）$i(1)\subseteq A$であるとする.任意の$1/a'\in 1/A$に対して, 
+ $A\subsetneq i(a')$なので, $i(1)\subseteq A$とあわせれば$i(1)\subsetneq i(a')$であるから, $1<a'$すなわち$1>1/a'$となる.従って$1/a'\in i(1)$であり, $1/A\subseteq i(1)$. \QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{B>1かつA>0ならばAB>A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$i(1)\subsetneq A$と$i(0)\subsetneq B$に対し, 
+$B\subsetneq BA$になる.
+
+\medskip
+
+[証明] $i(1)\subsetneq A$であるから$1\in A$である.従って, $B\subseteq BA$は明らかである.以下で$BA\neq B$を示す.適当に$a\in A$ s.t. $1<a$をとる.また適当に$b\in B_+$をとる.このとき, [公理\Zref{自然数の部分集合には最小数が存在する}]により
+自然数$N$を$N=\min\{k\in\mathbb{N}:ba^{k+1}\notin B\}$で定義する.このとき$ba^{N}\in B$かつ$ba^{N+1}\notin B$となる.$b_1=ba^N$とおけば, $b_1\in B$かつ$b_1a\notin B$となるので, $BA\neq B$は示された. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A>B>0ならば0<1/A<1/B}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A,B$ s.t. $i(1)\subsetneq A\subsetneq B$に対し, 
+$i(1)\subsetneq 1/B\subsetneq 1/A$になる.
+
+\medskip
+
+[証明] $1/B=i(0)\cup\{0\}\cup\{1/q\in\mathbb{Q}_+:B\subsetneq i(q)\}\subsetneq i(0)\cup\{0\}\cup\{1/q\in\mathbb{Q}_+:A\subsetneq i(q)\}=1/A $であるため. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{実数の整数乗は単調増大 of n}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 指数に対する単調増大性]} 任意の$n,m\in\mathbb{Z}$ s.t. $n<m$と実数$i(1)\subsetneq A$に対し, 
+$A^n\subsetneq A^m$になる.
+
+\medskip
+
+[証明] $(1^\circ)$\,$0<n<m$の場合で考える.$i(1)\subsetneq A$および$i(0)\subsetneq i(1)$であるから, [補題\Zref{B>1かつA>0ならばAB>A}]を使って$A$を$i(1)$に$n$回かければ$i(1)\subsetneq i(1)A^{n}=A^{n}$を得る.さらに$i(1)\subsetneq A$を$i(0)\subsetneq A^{n}$に$m$回かければ$A^n\subsetneq A^{m}$を得る.
+
+
+\vsp{5}
+
+ $(2^\circ)$\,$0>-m>-n$の場合を考える.$0<m<n$のため$1^\circ$のケースにより$A^m\subsetneq A^n$とわかるが, [補題\Zref{A>B>0ならば0<1/A<1/B}]より一般的に$i(0)\subsetneq X\subsetneq Y$ならば$1/X\supsetneq 1/Y\supsetneq i(0)$が成り立つため, 
+ この式は$A^{-m}=1/A^{m}\supsetneq 1/A^n=A^{-n}$になっている.
+
+ \vsp{5}
+
+ $(3^\circ)$\,$n=0$かつ$n<m$の場合は, $A\supsetneq i(1)$により$A\ni 1$のため, $A^0=i(1)\subsetneq \underbrace{A\cdots A}_{m\text{ copies of } A}=A^m$.
+
+  \vsp{5}
+
+ $(4^\circ)$\,$m=0$かつ$-n<0$の場合は, $3^\circ$の場合により$i(1)\subsetneq A^n$であるが, [補題\Zref{A>B>0ならば0<1/A<1/B}]より一般的に$i(0)\subsetneq X\subsetneq Y$ならば$1/X\supsetneq 1/Y\supsetneq i(0)$が成り立つため, $i(1)=1/i(1)\supsetneq 1/A^n=A^{-n}$により$A^0\supsetneq A^{-n}$となる.
+\QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^n<A^mならばn<m}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 逆に, 任意の$n,m\in\mathbb{Z}$と実数$A\supsetneq i(1)$に対し, 
+$A^n\subsetneq A^m$ならば$n<m$になる.
+
+\medskip
+
+[証明] 補題\Zref{実数の整数乗は単調増大 of n}により, もし$n> m$ならば$A^n\supsetneq A^m$となり, 
+なおかつもし$n= m$ならば$A^n= A^m$なので, 「もし$n\geq  m$ならば$A^n\supseteq A^m$」とわかる.対偶を取れば, $A^n\subsetneq A^m$ならば$n<m$になる. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{実数の整数乗は単調増大of A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, 底に対する単調増大性]} 任意の$n\in\mathbb{N}_+$と実数$A,B\supsetneq i(1)$ s.t. $A\subsetneq B$に対し, 
+$A^n\subsetneq B^n$になる.
+
+\medskip
+
+[証明] $A^n=\{q_0\cdots q_{n-1}:q_i\in A\}\subseteq\{q_0\cdots q_{n-1}:q_i\in B\}= B^n$であるが$a'\in B\cap A^{\rm c}$をとれば$(a')^n\in B^n\cap (A^n)^{\rm c}$である（なぜなら$(\forall a\in A)\left[a^n<(a')^n\right]$であるため）. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^n<B^nならばA<B}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 逆に, 任意の$n\in\mathbb{N}_+$と実数$A,B\supsetneq i(1)$に対し, 
+$A^n\subsetneq B^n$ならばs.t. $A\subsetneq B$になる.
+
+\medskip
+
+[証明] もし$A=B$ならば$A^n=B^n$になってしまう.もし$A\supsetneq B$ならば[補題\Zref{実数の整数乗は単調増大of A}]により$A^n\supsetneq B^n$となってしまう. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{i(4)^3=i(64)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} $i(4)^3=i(64)$である.
+\medskip
+
+[証明] $i(4)^3=i(0)\cup\{0\}\cup\{q_0q_1q_2\in\mathbb{Q}_+:q_i\in i(4)\}$
+
+$=i(0)\cup\{0\}\cup\{q_0q_1q_2\in\mathbb{Q}_+:q_i<4\}$
+
+$\subseteq i(0)\cup\{0\}\cup\{q\in\mathbb{Q}_+:q<64\}$であるが, これは$\supseteq$も正しい（任意の$q<64$に対して$q<\left((10^N+1)/10^N\right)^{3L}<64$となる十分おおきな自然数$N$と適切な自然数$L$を取れば, $(10^N+1/10^{N})^L<4$であるので$q<\left((10^N+1)/10^N\right)^{3L}\in i(4)^3$となり$q\in i(4)^3$がわかる）
+従って$i(4)^3=i(64)$である. \QED
+
+
+\medskip
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad\quad\quad\quad \quad\quad 同様の計算で, 以下の命題も成立する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{i(q)^n=i(q^n)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題 
+\PrintExerciseNo]} 任意の$q\in\mathbb{Q}_+$および$n\in\mathbb{Z}$に対して$i(q)^n=i(q^n)$となる.
+
+\medskip
+
+[証明] この証明は読者への練習問題とする. \QED
+
+\begin{center}
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+ここまでで, 
+
+$i(p\pm q)=i(p)\pm i(q)$, 
+
+$i(p)i(q)=i(pq)$, および
+
+$i(q)^n=i(q^n)$
+
+が証明できた. ---
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+    
+\end{center}
+
+
+
+\begin{center}
+    ***
+\end{center}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第一部
+                   {\LARGE \bf 第Ⅴ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 実数の実数乗の定義}
+           
+       {\LARGE （Dedekindの切断による）}   
+         
+
+        \vspace{160truept}
+        \vspace{70truept}
+
+        \vspace{10truept}
+        \vspace{30truept}           
+    \end{center}
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+\quad 実数$A$の実数$B$乗をDedekindの切断から定義しよう.「$A^B$」と書きたいが, 「$A\uparrow B$」というクヌース記号\footnote{クヌース記号は矢印２個以上, $a\uparrow{\uparrow{b}}=\underbrace{a\uparrow{a\uparrow{\cdots\uparrow{a}}}}_{b\text{\,copies of }a}=\underbrace{a^{a^{\cdot^{\cdot^{\cdot^{a}}}}}}_{b\text{\,copies of }a}$などを表現するためにある.}で書くことにしよう（$3\uparrow2=3\times 3=9$などで書く記法）.なぜなら, 集合$A,B$に対しての$A^B$は集合$A$から$B$への写像の全体集合という用法があるためである.さて, 周知のように, 有理数$a>1$と$b$に対して「$a^b$」は$a,b$について単調増大となるため$A\uparrow B=\bigcup\limits_{a\in A_{>1}}\bigcup\limits_{b\in B}i(a^b)$と定義したくなるが, 肝心の$a^b$が無理数になりえるので, この定義はできない.従って, まずは以下のように「$A\uparrow{m/n}$」を定義して, のちに$A\uparrow{B}:=\bigcup\limits_{m/n\in B_+}A\uparrow{m/n}$と定義する方針をとる.
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^q定義}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $A\supsetneq i(1)$とする.正の有理数$m/n$に対して, 
+
+$A\uparrow{m}/{n}=i(0)\cup \{0\}\cup\left\{r\in\mathbb{Q}_{+}: r^n\in A^{m}\right\}$は実数になる.ただし$\mathbb{Q}_{+}=\{q\in \mathbb{Q}:q>0\}$とする.
+なお, $A^m$の定義は$A^m=i(0)\cup\{0\}\cup\{a_0\cdots a_{m-1}:a_i\in A_+\}$であった.
+
+\medskip
+
+[証明] $(1^\circ)$\, 定義により$0\in A\uparrow{m}/{n}$なので$A\uparrow{m}/{n}\neq\phi$である.
+
+
+\vsp{10}
+
+
+$(2^\circ)$\,$A$は実数なので$A^{\rm c}$は空でない.どれでもよい$a'\in A^{\rm c}$に対して$(a')^m\leq (2^N)^n$となる自然数$2^N$をとる.$(a')^m$は$(\forall a_0\cdots a_{m-1}\in A^m)\left[a_0\cdots a_{m-1}<(a')^m\right]$であるから$(a')^m\in (A^m)^{\rm c}$とわかる.なおかつ$(A^m)^{\rm c}$は上半直線であるから（$A^m$が実数のため）, $(2^N)^n\in (A^{m})^{\rm c}$となり, $2^N\in (A\uparrow{m}/{n})^{\rm c}$となる.従って
+$(A\uparrow{m}/{n})^{\rm c}\neq\phi$とわかった.
+
+
+\vsp{10}
+
+
+$(3^\circ)$\, $A\uparrow{m}/{n}$が下半直線を示す.任意の$r\in A\uparrow{m}/{n}$をとる（ 
+$r^n\in A^m$になる）.
+さらに, 任意の$k\in\mathbb{Q}_+$ s.t. $k\leq r$をとる.以下では$A^m$が実数であるため下半直線であることを用いる.
+
+また$A\supsetneq i(1)$のため$A\ni 1$である\footnote{$A\supsetneq i(1)$のためある$c>1$が存在して$A\supsetneq i(c)\supsetneq i(1)$のため.}ことも用いる.
+
+$0<k\leq 1$のときは, $k^n\leq1^n=1\in A^m$であるので$k^n\in A^m$であり, 
+$k\in A\uparrow{m/n}$である.$k\leq 0$のときは定義により$k\in A\uparrow{m/n}$である.
+
+$k>1$のときは, $k<r\Rightarrow k^n\leq r^n$となるから, $r^n\in A^m$により$k^n\in A^m$となり, 
+$k\in A\uparrow{m}/{n}$となる.
+
+\vsp{10}
+
+$(4^\circ)$\, $A\uparrow{m}/{n}$に最大数がないことを示す.任意の$r\in A\uparrow{m}/{n}$をとる.まずは$r>0$の場合を考える.このとき
+$r^n\in A^m$になる.
+実数である
+$A^m$には最大数はないので, ある$s\in A^m$ s.t. $r^n<s$が存在するが, 
+この$s$
+に対して十分大きい自然数$N$をとれば, 
+$\left(\cfrac{10^N+1}{10^N}\right)^nr^n<s$とできる（$\cfrac{2^n-1}{s/r^n-1}  <10^N$となる$N$をとればよい\footnote{xy平面上で$y=x^n$のグラフは下に凸なので$(1,1)$から$(2,2^n)$に直線$y=(2^n-1)x+2-2^n$を引けば, $x^n\leq(2^n-1)x+2-2^n$になる.すなわち, $(1+\delta)^n<(2^n-1)\delta+1$ for $\delta>0$になるから$\delta=\cfrac{1}{10^N}$として, 右辺である$(2^n-1)\cfrac{1}{10^N}+1$
+が$s/r^n$未満となればよい.この式が$(2^n-1)\cfrac{1}{10^N}+1<s/r^n$である.}）.このとき$\left(\cfrac{10^N+1}{10^N}\right)^nr^n\in A^m$となる.従って, 
+$\left(\cfrac{10^N+1}{10^N}\right)r\in A\uparrow{m}/{n}$とできる.
+
+$r< 0$については, $0\in A\uparrow{m/n}$であり, $r$より大きい数$0$が$A\uparrow{m/n}$にはあるので$r$は最大数にはなりえない. \QED
+
+
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{r^k<A^k -> r<A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の$k\in\mathbb{N}_+$, $r\in \mathbb{Q}_+$, $A\supsetneq i(0)$に対して, $r^k\in A^k$と$r\in A$は同値である.
+
+\medskip
+
+[証明] $r\in A_+$ならば$r^k\in A^k$は$A^k$の定義が$A^k=i(0)\cup\{0\}\cup\{a_0\cdots a_{k-1}:a_i\in A_+\}$であるため.逆に, 正の有理数$r$が$r\notin A$のとき, $(\forall a_0\cdots a_{k-1}\in A^k)\left[a_0\cdots a_{k-1}<r^k\right]$であるから$r^k\in (A^k)^{\rm c}$である.
+つまり, $r^k\notin A^k$である.対偶を取れば$r^k\in A^k$ならば$r\in A$. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{i^m/n=i^m'/n'}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo]} $A\supsetneq i(1)$とする.$m/n=m'/n'$が正の有理数のとき, 
+
+$A\uparrow{m/n}=A\uparrow{m'/n'}$である.
+
+\medskip
+
+[証明] $mn'=m'n\in\mathbb{N}_+$であるが, 補題\Zref{r^k<A^k -> r<A}により$r^k\in A^k$と$r\in A$は任意の$k\in\mathbb{N}_+$で同値なので, $(A\uparrow{m/n})_+=\{r\in\mathbb{Q}_+:r^n\in A^m\}=\{r\in\mathbb{Q}_+:r^{nn'}\in A^{mn'}\}=\{r\in\mathbb{Q}_+:r^{nn'}\in A^{m'n}\}=\{r\in\mathbb{Q}_+:r^{n'}\in A^{m'}\}=(A\uparrow{m'/n'})_+$である. \QED
+
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^1=A, A>1のとき}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $A\supsetneq i(1)$のとき, $A\uparrow{1}$は整合性をもって定義され, $A\uparrow{1}=A$となる.
+
+\medskip
+
+[証明] 任意の$k\in\mathbb{N}_+$について, [系\Zref{i^m/n=i^m'/n'}]により$A\uparrow{k/k}=A\uparrow{1/1}$となるので, これを$A\uparrow{1}$と定義する.
+そして, $A\uparrow{1}/{1}=i(0)\cup \{0\}\cup\left\{r\in\mathbb{Q}_{+}: r^1\in A^1\right\}=A$である. \QED
+
+
+\vsp{20}
+
+{\bf [例\PrintExerciseNo]} $i(4)\uparrow{3/2}=i(8)$となる.
+
+\medskip
+
+[証明] 定義によれば, $i(4)\uparrow{3/2}=i(0)\cup \{0\}\cup
+\{r\in\mathbb{Q}_{+}:r^2\in i(4)^3\}$となるが, $i(4)^3$は
+
+[例\Zref{i(4)^3=i(64)}]により$i(4)^3=i(64)$なので, 
+
+$=i(0)\cup \{0\}\cup
+\{r\in\mathbb{Q}_{+}:r^2\in i(64)\}$
+
+$=i(0)\cup \{0\}\cup
+\{r\in\mathbb{Q}_{+}:r^2<64\}$
+
+$=i(0)\cup \{0\}\cup
+\{r\in\mathbb{Q}_{+}:r<8\}=i(8)$となる. \QED
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+$A\supsetneq i(1)$のとき, 正の有理数$m/n$に対しては, 
+
+$A\uparrow{m}/{n}=i(0)\cup \{0\}\cup\left\{r\in\mathbb{Q}_{+}: r^n\in A^m\right\}$で定義した.
+
+$m/n=0$に対しては, 任意の実数$A\neq i(0)$で$A\uparrow0=i(1)$とする.
+
+$i(0)\subsetneq A\subsetneq i(1)$かつ$m/n>0$のときは, 
+
+$A\uparrow {m}/{n}=1/((1/A)\uparrow{}{m}/{n})$で定義し, 
+
+ $A\supsetneq i(0)$かつ$-m/n<0$のときは, 
+ 
+ $A\uparrow{-m}/{n}=1/(A\uparrow{m}/{n})$で定義する.
+
+
+$A=i(1)$の場合は, 任意の有理数$m/n$で$i(1)\uparrow{m}/{n}=i(1)$で定義する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+\refstepcounter{ExerciseNo}\label{A^q=1/((1/A)^q)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の$A\supsetneq i(0)$および$m/n\neq 0$について, 常に$A\uparrow{m}/{n}=1/((1/A)\uparrow{m}/{n})$.
+
+\medskip
+
+[証明] $(1^\circ)$\,$m/n>0$かつ$A\supsetneq i(1)$の場合は定義により$(1/A)\uparrow{m/n}=1/(A\uparrow{m/n})$なので$1/((1/A)\uparrow{m/n})=1/(1/(A\uparrow{m/n}))=A\uparrow{m/n}$となり（[補題\Zref{1/(1/A)=A}]より$1/(1/X)=X$なので）, 正しい.
+
+$m/n>0$かつ$i(0)\subsetneq A\subsetneq i(1)$の場合も定義により$(1/A)\uparrow{m}/{n}=1/((1/(1/A))\uparrow{m}/{n})=1/(A\uparrow{m/n})$になり, $1/X$をとれば, $A\uparrow{m}/{n}=1/((1/A)\uparrow{m}/{n})$がやはり成立する.
+
+\vsp{5}
+
+$(2^\circ)$\,
+$m/n<0$の場合は, 定義により$A\uparrow{m/n}=1/(A\uparrow{-m/n})$であるが, この$(A\uparrow{-m/n})$は
+上の場合により, $(A\uparrow{-m/n})=1/((1/A)\uparrow{-m/n})$である.よって, 
+$A\uparrow{m/n}=1/(A\uparrow{-m/n})=1/(1/((1/A)\uparrow{-m/n}))=(1/A)\uparrow{-m/n}$
+であるが, これは$m/n<0$の場合の定義により$1/((1/A)\uparrow{m/n})$と一致する. \QED
+
+\vsp{20}
+
+
+%例５４
+\refstepcounter{ExerciseNo}\label{A^1=A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A\neq i(0)$でも, $A\uparrow{1}=A$となる.
+
+\medskip
+
+[証明] $A\supsetneq i(1)$の場合に$A\uparrow{1}=A$となることは[補題\Zref{A^1=A, A>1のとき}]で示した.$A= i(1)$の場合は, $A\uparrow{1}=i(1)$は定義による.
+$i(1)\supsetneq A\supsetneq i(0)$の場合は, [補題\Zref{0<A<1と1/A>1は同値}]を使えば$1/A\supsetneq i(1)$となるので, 
+$A\uparrow{1}=1/((1/A)\uparrow{1})=1/(1/A)$であるが, 
+これは
+[補題\Zref{1/(1/A)=A}]により$1/(1/A)=A$. \QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{1/i(m/n)=i(n/m)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の有理数$m/n\neq 0$で, 
+$1/i(m/n)=i(n/m)$である.
+
+\medskip
+
+[証明] $(1^\circ)$\,まず, $m/n>0$の場合で考える.$1/i(m/n)=\{1/q'\in\mathbb{Q}_+:i(m/n)\subsetneq i(q')\}$
+
+$=\{1/q'\in\mathbb{Q}_+:m/n<q'\}=\{1/q'\in\mathbb{Q}:1/q'<n/m\}=i(n/m)$である.
+
+\vsp{5}
+
+$(2^\circ)$\,次に, $m/n<0$つまり$i(m/n)\subsetneq i(0)$の場合は, 
+任意の有理数$q$で, 
+
+$-i(q)=\{-a'\in\mathbb{Q}:i(q)\subsetneq i(a')\}=\{-a'\in\mathbb{Q}:q<a'\}=\{-a'\in\mathbb{Q}:-a'<-q\}=i(-q)$なので, 
+$1/i(m/n)=-(1/(-i(m/n)))=-(1/i(-m/n))=-(i(n/-m))=i(-n/-m)=i(n/m)$.
+\QED
+
+\vsp{20}
+
+{\bf [例\PrintExerciseNo]} $i(2)\uparrow{-1}=i(0.5)$となる.
+
+\medskip
+
+[証明] 指数が負の有理数の$X\uparrow{m/n}$の定義により$i(2)\uparrow{-1}=1/(i(2)\uparrow{1})=1/i(2)$である.
+
+[補題\Zref{1/i(m/n)=i(n/m)}]により$1/i(m/n)=i(n/m)$なので, $1/i(2)=i(0.5)$となる. \QED
+
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+さて, 以下の$3$命題で, 
+
+$A\uparrow{n}$が$A^n$の整合的な拡張であることを示そう.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^-1=1/A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $A\supsetneq i(0)$を実数として$A\uparrow{-1}=1/A$となる.
+
+\medskip
+
+[証明] 補題\Zref{A^1=A}により任意の実数$X\neq i(0)$で$X\uparrow{1}=X$であった.
+$A\supsetneq i(1)$の場合は定義により$A\uparrow{-1}=1/(A\uparrow{1})=1/A$である.
+$i(1)\supsetneq  A\supsetneq i(0)$の場合は定義により$A\uparrow{-1}=1/(A\uparrow{1})=1/(1/((1/A)\uparrow{1}))$
+であるが, [補題\Zref{1/(1/A)=A}]により$1/(1/X)=X$なので$1/(1/((1/A)\uparrow{1}))=(1/A)\uparrow{1}=1/A$である. \QED
+
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^n=A^n, n>=1のとき}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 実数$A\supsetneq i(0)$と$1$以上の自然数$n$に対して$A\uparrow{n}=A^n$となる.
+
+ただし$A\uparrow{n}$は$A\uparrow{n/1}$のこととする.
+
+\medskip
+
+[証明] $(1^\circ)$\,$A\supsetneq i(1)$の場合は, 
+$A\uparrow{n}=A\uparrow{n/1}=i(0)\cup \{0\}\left\{r\in\mathbb{Q}_{+}: r^1<A^n\right\}=A^n$である.
+
+$(2^\circ)$\,$i(1)\supseteq A\supsetneq i(0)$の場合は$A\uparrow{}n=1/((1/A)\uparrow{}n)=1/((1/A)^n)$
+
+であるが, [補題\Zref{1/((1/A)^n)=A^n}]によって$1/((1/A)^n)=A^n$
+である. \QED
+
+\vsp{20}
+
+{\bf [系\PrintExerciseNo]} $n\leq0$でも$A^n=1/A^{-n}$と定義すれば, 実数$A\supsetneq i(0)$と任意の整数$n$に対して$A\uparrow{n}=A^n$となる.
+
+\medskip
+
+[証明] $n=0$および$n<0$の場合がまだ残っている.$A^0$は$A^0=i(1)$と定義していた.一方で, $A\uparrow{0}$も$i(1)$で定義していたので$n=0$の場合は$A\uparrow{0}=A^0$である.
+
+$n<0$の場合は, 定義により$A\uparrow{n}=1/(A\uparrow{-n})$であるが, [補題\Zref{A^n=A^n, n>=1のとき}]により$1/(A\uparrow{-n})=1/A^{-n}$となる.$A^{n}=1/A^{-n}$とここで定義すれば$A\uparrow{n}=A^n$にできる. \QED
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+以上の準備をもって, 実数$A,B$に対して
+
+$A\uparrow B$（$A$の$B$乗）を定義してみよう.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+%補題５２
+\refstepcounter{ExerciseNo}\label{A^Bは実数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 実数$A\supsetneq i(1)$と実数$B\supsetneq i(0)$に対して, 
+$A\uparrow B=\bigcup\limits_{m/n\in B_+}A\uparrow{m/n}$は実数になる.ここで記号「$\bigcup\limits_{m/n\in B_+}$」は「条件$m/n\in B_+$」で「または」をとる和集合の記号であり, 
+
+$$q\in \bigcup\limits_{m/n\in B_+}A\uparrow{m/n}\,\,\Leftrightarrow\,\, (\exists m/n\in B_+)\left[q\in A\uparrow{m/n}\right]$$
+
+で定義される有理数の集合である.
+
+\medskip
+
+[証明] $(1^\circ)$\,$A\uparrow{B}\neq\phi$は$A\uparrow{m/n}\ni0$による. $(2^\circ)$\,$A\uparrow{B}\neq\mathbb{Q}$は$B$の最大数を超える有理数かつ自然数$N$および$a^{N}\notin A$となる$a\in A$をとれば後述する$A\uparrow{m/n}$の$m/n$に対する増大性を示す[補題\Zref{p<qのときA^p<A^q}]により
+任意の有理数$m'/n'\in B_+$に対して$a^N\notin A\uparrow{m'/n'}$となるため.
+$(3^\circ)$\,
+$A\uparrow{B}$が下半直線であることは各$A\uparrow{m/n}$が下半直線であることによる.$(4^\circ)$\,$A\uparrow{B}$に最大数がないことは, 
+もし仮に有理数$\max({A\uparrow{B}})=q$があれば, ある$m/n\in B_+$に対して$q\in A\uparrow{m/n}$となるが, $A\uparrow{B}\supseteq A\uparrow{m/n}$のため$A\uparrow{m/n}$でも$q$が最大数となってしまうからである. \QED
+
+\vsp{20}
+
+
+\refstepcounter{ExerciseNo}\label{p<qのときA^p<A^q}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(1)$と正の有理数$m/n,m'/n'$ s.t. $m/n\leq m'/n'$に対して,  $A\uparrow{m/n}\subseteq A\uparrow{m'/n'}$である.
+
+\medskip
+
+[証明] $0<m/n\leq m'/n'$つまり
+$0<mn'\leq m'n$のとき, 
+$A\uparrow{m/n}$
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:r^n\in A^m\}$
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:r^{nn'}\in A^{mn'}\}$（[補題\Zref{r^k<A^k -> r<A}]より$r^k\in A^k\Leftrightarrow r\in A$なので）
+
+$\subseteq i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:r^{nn'}\in A^{m'n}\}$（$mn'\leq m'n$と[補題\Zref{実数の整数乗は単調増大 of n}]より$A^{mn'}\subseteq A^{m'n}$）
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:r^{n'}\in A^{m'}\}$（[補題\Zref{r^k<A^k -> r<A}]より$r^{nn'}\in A^{m'n}\Leftrightarrow r^{n'}\in A^{m'}$なので）
+
+$=A\uparrow{m'/n'}$
+である. \QED
+
+
+
+\vsp{20}
+\refstepcounter{ExerciseNo}\label{A^i(1)=A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(1)$に対して,  $A\uparrow{}i(1)=A$である.
+
+\medskip
+
+[証明] 
+$A\supsetneq i(1)$の条件では, 定義により, 
+
+$A\uparrow i(1)=\bigcup\limits_{m/n\in i(1)_+}A\uparrow{m/n}=i(0)\cup \{0\}\cup\bigcup\limits_{0<m/n<1}\{r\in \mathbb{Q}_{+}:r^n\in A^m\}$
+
+\vsp{5}
+
+
+
+$=i(0)\cup \{0\}\cup\bigcup\limits_{0<m<n}\{r\in \mathbb{Q}_{+}:
+(r^n\in A^m\land r=1)$
+
+$\lor(r^m<r^n\land r^n\in A^m\land r>1)\lor(r^n\in A^m\land r<1)\}$
+
+\vsp{5}
+
+であるが, $A\supsetneq i(1)$により$A\supsetneq i(1)\cup\{1\}$なので, 
+
+
+\vsp{5}
+
+
+$=i(1)\cup \{1\}\cup\bigcup\limits_{0<m<n}\{r\in \mathbb{Q}_{+}:
+r^m<r^n<\land r^n\in A^m\land r>1\}$
+
+$=i(1)\cup\{1\}\cup\bigcup\limits_{m\in\mathbb{N}_+}\{r\in \mathbb{Q}_{+}:r^m\in A^m\lor r>1\}$となり, [補題\Zref{r^k<A^k -> r<A}]より$r^m\in A^m\Leftrightarrow r\in A$なので, 
+
+$=i(1)\cup\{1\}\cup\{r\in \mathbb{Q}_{+}:r\in A\lor r>1\}=A$である. \QED
+
+
+\vsp{20}
+\refstepcounter{ExerciseNo}\label{A^i(2)=A^2 for A>1}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(1)$に対して,  $A\uparrow{}i(2)=A^2$である.
+
+\medskip
+
+[証明] $A\supsetneq i(1)$の条件では定義により, $A\uparrow i(2)=\bigcup\limits_{m/n\in i(2)_+}A\uparrow{m/n}$
+
+\vsp{10}
+
+$=i(0)\cup \{0\}\cup\bigcup\limits_{0<m<2n}\{r\in \mathbb{Q}_{+}:r^n<A^m\}$
+
+\vsp{-10}
+
+\begin{align*}
+  &= i(1) \cup \{1\} \cup \bigcup_{0<m<2n} \Bigl\{ r \in \mathbb{Q}_{+} : \\
+  &\qquad \qquad \qquad (r^m < r^{2n} \land r^{2n} \in A^{2m} \land r > 1) \Bigr\}
+\end{align*}
+
+\vsp{5}
+
+$=i(1)\cup \{1\}\cup\bigcup\limits_{m\in\mathbb{N}_+}\{r\in \mathbb{Q}_{+}:r^m\in A^{2m}\land r>1\}$であるが, [補題\Zref{r^k<A^k -> r<A}]より$r^m\in (A^2)^m\Leftrightarrow r\in A^2$なので, 
+
+
+\vsp{5}
+
+$=i(1)\cup\{1\}\cup\{r\in \mathbb{Q}_{+}:r\in A^2\land r>1\}=A^2$である. \QED
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+$A\supsetneq i(1)$および$B\supsetneq i(0)$に対して, 
+
+$A\uparrow B=\bigcup\limits_{m/n\in B_+}A\uparrow{m/n}$で定義した.
+
+（$A\supsetneq i(1)$かつ$m/n>0$で$A\uparrow{m}/{n}=i(0)\cup \{0\}\cup\left\{r\in\mathbb{Q}_{+}: r^n\in A^m\right\}$であった）
+
+$A=i(1)$かつ$B\supseteq i(0)$のときは$A\uparrow{B}=i(1)$で定義し, 
+
+$i(1)\supsetneq A\supsetneq i(0)$かつ$B\supseteq i(0)$のときは
+
+$A\uparrow{B}=1/((1/A)\uparrow{B)}$で定義し, 
+
+$A\supsetneq i(0)$かつ$B\subsetneq i(0)$のときは
+
+$A\uparrow{B}=(1/A)\uparrow{-B}$で定義することにする.
+
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+    
+\end{center}
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^i(1)=A for A>0}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(0)$に対して,  $A\uparrow{}i(1)=A$である.
+
+\medskip
+
+[証明] $i(0)\subseteq A\subsetneq i(1)$の場合は, 定義により
+$A\uparrow{}i(1)=1/((1/A)\uparrow{}i(1))$であるが, $1/A\supsetneq i(1)$なので[例\Zref{A^i(1)=A}]を使えば
+$=1/((1/A))$
+であり（$1/A\supsetneq i(1)$は[補題\Zref{0<A<1と1/A>1は同値}]により$i(0)\subseteq A\subsetneq i(1)\Leftrightarrow1/A\supsetneq i(1)$のため）, さらに[補題\Zref{1/((1/A)^n)=A^n}]により$1/(1/A)=A$である. \QED
+
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^i(2)=A^2}
+\addtocounter{ExerciseNo}{-1}
+
+{\bf [例\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(0)$に対して,  $A\uparrow{}i(2)=A^2$である.
+
+\medskip
+
+[証明] $i(0)\subseteq A\subsetneq i(1)$の場合は定義により$A\uparrow{}i(2)=1/((1/A)\uparrow{}i(2))$であるが, $1/A\supsetneq i(1)$なので[例\Zref{A^i(2)=A^2 for A>1}]を使えば
+$=1/((1/A)^2)$であり, さらに[補題\Zref{1/((1/A)^n)=A^n}]により$1/((1/A)^2)=A^2$. \QED
+
+\vsp{20}
+
+%補題６３
+\refstepcounter{ExerciseNo}\label{A^i(-1)=1/A}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(0)$に対して,  $A\uparrow{}i(-1)=1/A$である.
+
+\medskip
+
+[証明] 定義により$A\uparrow{}i(-1)=1/(A\uparrow{}(-i(-1)))$であるが, $-i(-1)=i(1)$であるので, $=1/(A\uparrow{}i(1))$であり, これは[例\Zref{A^i(1)=A for A>0}]により
+$=1/A$である. \QED
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+ここからは, 種々の指数公式（$a^{x+y}=a^xa^y$や$(a^x)^y=a^{xy}$, $y=a^x$の増大性など）を証明する.本書では$A\uparrow{B}$をいわば
+
+``場合分けで折り返して''定義しているので, 
+
+次の``公式''が必要となり, これは対数の性質の証明にも使う.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+\refstepcounter{ExerciseNo}\label{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [公式\PrintExerciseNo]} 任意の実数$A,B$ s.t. $A\supsetneq i(0)$に対して, 
+$A\uparrow{B}=1/((1/A)\uparrow{B})=1/(A\uparrow{-B})=(1/A)\uparrow{-B}$が成り立つ.
+
+
+
+\medskip
+
+[証明] $(1^\circ)$\,まず$A\supsetneq i(1)$かつ$B\supsetneq i(0)$の場合で$A\uparrow{B}=1/((1/A)\uparrow{B})$を示す.[補題\Zref{A^q=1/((1/A)^q)}]により
+任意の$A\supsetneq i(0)$および$m/n\neq 0$について, $A\uparrow{m}/{n}=1/((1/A)\uparrow{m/n})$になっているので, 
+
+$(A\uparrow{m/n})((1/A)\uparrow{m/n})=i(1)$
+が任意の$A\supsetneq i(1)$および$m/n>0$について成り立つ.
+従って, 
+$(A\uparrow{B})((1/A)\uparrow{B})=\bigcup\limits_{m/n\in B_+}\bigcup\limits_{m'/n'\in B_+}(A\uparrow{m/n})((1/A)\uparrow{m'/n'})$
+
+$\supseteq
+\bigcup\limits_{m/n\in B_+}(A\uparrow{m/n})((1/A)\uparrow{m/n})= i(1)$
+がなりたつ.
+
+逆に, 任意の
+
+
+$q\in \left(\bigcup\limits_{m/n\in B_+}\bigcup\limits_{m'/n'\in B_+}(A\uparrow{m/n})((1/A)\uparrow{m'/n'})\right)_+$に対して, 
+
+$q\in (A\uparrow{m/n})((1/A)\uparrow{m'/n'})$とする.
+
+$\max\{m/n,m'/n'\}=m''/n''$とおけば, 
+
+$A\uparrow{m/n}$の$m/n$に対する増大性を示す[補題\Zref{p<qのときA^p<A^q}]により
+
+$q\in(A\uparrow{m''/n''})((1/A)\uparrow{m''/n''})$である.
+よって$\bigcup\limits_{m/n\in B_+}\bigcup\limits_{m'/n'\in B_+}(A\uparrow{m/n})((1/A)\uparrow{m'/n'})\subseteq
+\bigcup\limits_{m''/n''\in B_+}(A\uparrow{m''/n''})((1/A)\uparrow{m''/n''})$も成り立つ.
+
+以上により
+$A\uparrow{B}=1/((1/A)\uparrow{B})$が$A\supsetneq i(1)$かつ$B\supsetneq i(0)$の場合で成り立つ.
+
+\vsp{5}
+
+$(2^\circ)$\,次に$A= i(1)$かつ$B\supsetneq i(0)$の場合でも$A\uparrow{B}=1/((1/A)\uparrow{B})$が$=i(1)$で成り立つ.
+
+\vsp{5}
+
+$(3^\circ)$\,$i(1)\supsetneq A\supsetneq i(0)$かつ$B\supsetneq i(0)$の場合は$A\uparrow{B}=1/((1/A)\uparrow{B})$は定義である.
+
+\vsp{5}
+
+$(4^\circ)$\,$ A\supsetneq i(0)$かつ$B\subsetneq i(0)$の場合は定義により$A\uparrow{B}=(1/A)\uparrow{-B}$であるが, これは$1^\circ$または$3^\circ$の場合により$(1/A)\uparrow{-B}=1/((1/(1/A))\uparrow{-B})$となる.これは$1/A$に対する$B\subsetneq i(0)$の場合の定義により
+$=1/((1/A)\uparrow{B})$である（定義により$(1/(1/A))\uparrow{-B}=(1/A)\uparrow{B}$である）.
+
+\vsp{5}
+
+$(5^\circ)$\,$A\uparrow{B}=(1/A)\uparrow{-B}$
+は$B\supsetneq i(0)$の場合も$B\subsetneq i(0)$の場合も定義により正しい.
+
+\vsp{5}
+
+$(6^\circ)$\,最後に$A\uparrow{B}=1/(A\uparrow{-B})$を示そう.左辺に$5^\circ$を使えば$(1/A)\uparrow{-B}=1/(A\uparrow{-B})$が証明できればよい.これは$B\subsetneq i(0)$の場合も$B\supsetneq i(0)$の場合も$1^\circ\sim 4^\circ$で示した.
+\QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{(r1<p)(r2<q)=(r<pq)のため}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $X,Y\supsetneq i(1)$が実数で$k$が正の自然数のとき, 
+$(XY)\uparrow{1/k}=(X\uparrow{1/k})(Y\uparrow{1/k})$.
+
+\medskip
+
+[証明] $(XY)\uparrow{1/k}=i(0)\cup\{0\}\cup\{q\in\mathbb{Q}_+:q^k\in (XY)_+\}$
+
+$\supseteq i(0)\cup\{0\}\cup\{q_1q_2\in\mathbb{Q}_+:(q_1)^k\in X_+\land (q_2)^k\in Y_+\}$
+
+$=(i(0)\cup\{0\}\cup\{q_1\in\mathbb{Q}_+:(q_1)^k\in X_+\})(i(0)\cup\{0\}\cup\{q_2\in\mathbb{Q}_+:(q_2)^k\in Y_+\})$
+
+$=(X\uparrow{1/k})(Y\uparrow{1/k})$は明らかなので逆を証明する.
+
+任意の正の有理数$q\in (XY)\uparrow{1/k}$をとる.このとき $q^k\in (XY)_+$であり, ある有理数$s,t$があって$q^k=st$ かつ$s\in X_+$かつ$t\in Y_+$となっている.この$s,t$にたいして$s<\left(\cfrac{10^{N_1}+1}{10^{N_1}}\right)^{kN_2}$かつ$\left(\cfrac{10^{N_1}+1}{10^{N_1}}\right)^{kN_2}\in X_+$かつ$t<\left(\cfrac{10^{N_3}+1}{10^{N_3}}\right)^{kN_4}$かつ$\left(\cfrac{10^{N_3}+1}{10^{N_3}}\right)^{kN_4}\in Y_+$となる十分大きな自然数$N_1,N_3$と適切な大きさの自然数$N_2,N_4$をとる.このとき, 
+
+$\left(\cfrac{10^{N_1}+1}{10^{N_1}}\right)^{N_2}\in X\uparrow{1/k}$であり
+$\left(\cfrac{10^{N_3}+1}{10^{N_3}}\right)^{N_4}\in Y\uparrow{1/k}$となる.
+
+そして, 
+$q^k<\left(\cfrac{10^{N_1}+1}{10^{N_1}}\right)^{kN_2}\cdot\left(\cfrac{10^{N_3}+1}{10^{N_3}}\right)^{kN_4}$
+
+$=\left(\left(\cfrac{10^{N_1}+1}{10^{N_1}}\right)^{N_2}\cdot\left(\cfrac{10^{N_3}+1}{10^{N_3}}\right)^{N_4}\right)^k$により, 
+
+$q<\left(\cfrac{10^{N_1}+1}{10^{N_1}}\right)^{N_2}\cdot\left(\cfrac{10^{N_3}+1}{10^{N_3}}\right)^{N_4}\in (X\uparrow{1/k})(Y\uparrow{1/k})$となるが, $ (X\uparrow{1/k})(Y\uparrow{1/k})$は実数であり下半直線なので, 
+$q\in (X\uparrow{1/k})(Y\uparrow{1/k})$とわかる. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{(r1<p)(r2<q)=(r<pq)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $X,Y\supsetneq i(1)$が実数で$k$が正の自然数のとき, 
+
+$\{r\in\mathbb{Q}_+:r^k\in XY\}=\{r_1\in\mathbb{Q}_+:r_1^k\in X\}\{r_2\in\mathbb{Q}_+:r_2^k\in Y\}$となっている.ただし集合の積を$XY=\{pq:p\in X\land q\in Y\}$で表記している.
+
+\medskip
+
+[証明] 補題\Zref{(r1<p)(r2<q)=(r<pq)のため}において$r$を正に限った場合にも$r\in (XY)\uparrow{1/k}$と$r\in (X\uparrow{1/k})(Y\uparrow{1/k})$が同値になることによる. \QED
+
+
+\vsp{20}
+
+
+%例７４
+\refstepcounter{ExerciseNo}\label{A^{p+q}=(A^p)(A^q)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(0)$と正の有理数$m/n,m'/n'$に対して,  $A\uparrow{(m/n+m'/n')}=(A\uparrow{m/n})(A\uparrow{m'/n'})$である.
+
+\medskip
+
+[証明] $(1^\circ)$\,$A\supsetneq i(1)$のときは, 
+$A\uparrow{(m/n+m'/n')}=A\uparrow{((mn'+m'n)/nn')}$
+
+$=i(0)\cup\{0\}\cup\{r\in \mathbb{Q}_{+}:r^{nn'}\in A^{mn'+m'n}\}$であり, [補題\Zref{実数の整数乗}]により$A^{k+l}=A^kA^l$なので, 
+
+$=i(0)\cup\{0\}\cup\{r\in \mathbb{Q}_{+}:r^{nn'}\in A^{mn'}A^{m'n}\}$となり, [補題\Zref{(r1<p)(r2<q)=(r<pq)}]により, 
+
+
+$=i(0)\cup\{0\}\cup\{r_1\in \mathbb{Q}_{+}:(r_1)^{nn'}\in A^{mn'}\}
+\{r_2\in \mathbb{Q}_{+}:(r_2)^{nn'}\in A^{nm'}\}$となり, [補題\Zref{r^k<A^k -> r<A}]より
+
+$=i(0)\cup\{0\}\cup\{r_1\in \mathbb{Q}_{+}:(r_1)^n\in A^m\}
+\{r_2\in \mathbb{Q}_{+}:(r_2)^{n'}\in A^{m'}\}$となる.これは, 
+
+$=(A\uparrow{m/n})(A\uparrow{m'/n'})$である.
+
+\vsp{5}
+
+$(2^\circ)$\,$i(1)\supsetneq  A\supsetneq i(0)$のときは, [補題\Zref{0<A<1と1/A>1は同値}]により, $1/A\supsetneq i(1)$となるので, 定義より$A\uparrow{(m/n+m'/n')}=1/((1/A)\uparrow{(m/n+m'/n')})$
+となるが, これは$1^\circ$に場合により
+$=1/((1/A)\uparrow{m/n})((1/A)\uparrow{m'/n'}))$
+となり, [補題\Zref{(1/A)(1/B)=1/AB}]である$1/(XY)=(1/X)(1/Y)$を使って, 
+$=(1/(1/A)\uparrow{m/n}))(1/((1/A)\uparrow{m'/n'}))=(A\uparrow{m/n})(A\uparrow{m'/n'})$である. \QED
+
+\vsp{20}
+
+
+%補題８０
+\refstepcounter{ExerciseNo}\label{A^BA^C=A^(B+C)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo,\,$a^{x+y}=a^xa^y$の指数法則]} 実数$A\supsetneq i(0)$と実数$B,C$に対して, 
+
+$A\uparrow{}{(B+C)}=(A\uparrow{}B)(A\uparrow{}C)$になる.
+
+\medskip
+
+[証明] $(1^\circ)$\,$A\supsetneq i(1)$かつ$B,C\supsetneq i(0)$の場合は, 補題\Zref{A^{p+q}=(A^p)(A^q)}である, $A\uparrow{(b+c)}=(A\uparrow{b})(A\uparrow{c})$により, 
+
+$A\uparrow{}{(B+C)}=\bigcup\limits_{b+c\in (B+C)_+}A\uparrow{(b+c)}$
+
+$=\bigcup\limits_{b+c\in (B+C)_+}(A\uparrow{b})(A\uparrow{c})=\bigcup\limits_{b\in B_+}\bigcup\limits_{c\in C_+}
+(A\uparrow{b})(A\uparrow{c})$
+
+$=(A\uparrow{B})(A\uparrow{C})$である.
+
+\vsp{5}
+
+$(2^\circ)$\,$i(1)\supsetneq A\supsetneq i(0)$かつ$B,C\supsetneq i(0)$の場合は, 定義により, $A\uparrow{(B+C)}$であるが, これは$1^\circ$の場合により
+$=1/((1/A)\uparrow{(B+C)})=1/((1/A\uparrow{B})(1/A\uparrow{C}))$となる.[補題\Zref{(1/A)(1/B)=1/AB}]つまり公式$1/(XY)=(1/X)(1/Y)$により, $=(1/(1/A\uparrow{B}))(1/(1/A\uparrow{C}))=(A\uparrow{B})(A\uparrow{C})$となる.
+
+\vsp{5}
+
+$(3^\circ)$\,$A=i(1)$かつ$B,C\neq i(0)$の場合は, $A\uparrow{(B+C)}=(A\uparrow{B})(A\uparrow{C})$は$=i(1)$で一致する.
+
+\vsp{5}
+
+$(4^\circ)$\,$A\supsetneq i(0)$かつ$B,C\subsetneq i(0)$の場合は, 定義により$A\uparrow{(B+C)}=(1/A)\uparrow{(-B-C)}$であるがこれは$1^\circ$または$2^\circ$の場合により$(1/A)\uparrow{(-B-C)}=(1/A\uparrow{-B})(1/A\uparrow{-C})$であり, これは指数が負の場合の定義により
+$=
+(A\uparrow{B})(A\uparrow{C})$である.
+
+\vsp{5}
+
+$(5^\circ)$\,$A\supsetneq i(0)$かつ$C\subsetneq i(0)\subsetneq B$かつ$B+C\supsetneq i(0)$の場合は, $1^\circ$または$2^\circ$の場合により$A\uparrow{((B+C)+(-C))}=(A\uparrow{B+C})(A\uparrow{-C})$であり, つまり$A\uparrow{B}=(A\uparrow{B+C})(A\uparrow{-C})$である.ここで[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$C$の符号を問わず$(A\uparrow{-C})=1/(A\uparrow{C})$であるから, $(A\uparrow{B})(A\uparrow{C})=A\uparrow{B+C}$が示された.
+
+\vsp{5}
+
+$(6^\circ)$\,$A\supsetneq i(0)$かつ$C\subsetneq i(0)\subsetneq B$かつ$B+C\subsetneq i(0)$の場合は, 
+$4^\circ$の場合により$A\uparrow{((B+C)+(-B))}=(A\uparrow{B+C})(A\uparrow{-B})$であり, つまり$A\uparrow{C}=(A\uparrow{B+C})(A\uparrow{-B})$である.ここで[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により指数の符号を問わず$(A\uparrow{-B})=1/(A\uparrow{B})$であるから, $(A\uparrow{B})(A\uparrow{C})=A\uparrow{(B+C)}$が示された. \QED
+
+\newpage
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+    次に, 指数関数の狭義単調性である, 
+    
+    $x< y$ならば$a^x< a^y$ if $a>1$を証明する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+
+
+\refstepcounter{ExerciseNo}\label{A^Bの単調性 for B}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo,\, 指数の狭義単調性]} 実数$A$ s.t. $A\supsetneq i(1)$に対して, 任意の実数$B,C$が $B\subsetneq C$のとき, $A\uparrow{B}\subsetneq A\uparrow{C}$であり, $(1/A)\uparrow{B}\supsetneq (1/A)\uparrow{C}$となる.
+
+\medskip
+
+[証明] $(1^\circ)$\,$i(0)\subsetneq B\subsetneq C$の場合は, 補題\Zref{p<qのときA^p<A^q}により$0<p<q$ならば$A\uparrow{p}\subsetneq A\uparrow{q}$なので, 
+
+$A\uparrow{B}=\bigcup\limits_{q\in B_+}A\uparrow{q}\subsetneq \bigcup\limits_{q\in C_+}A\uparrow{q}=A\uparrow{C}$である.
+
+さらに, $A\uparrow{B}\subsetneq A\uparrow{C}$により$1/(A\uparrow{B})\supsetneq 1/(A\uparrow{C})$となるので, 
+$(1/A)\uparrow{B}=1/(A\uparrow{B})\supsetneq 1/(A\uparrow{C})=(1/A)\uparrow{B}$もわかった.
+
+\vsp{5}
+
+$(2^\circ)$\,$ B\subsetneq C\subsetneq i(0)$の場合は, $-B\supsetneq -C\supsetneq i(0)$であるから, $1^\circ$の$1/A$の場合により, $(1/A)\uparrow{-B}\subsetneq (1/A)\uparrow{-C})$となり, 
+[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]である$(1/X)\uparrow{-Y}=X\uparrow{Y}$とあわせれば, 
+$A\uparrow{B}=(1/A)\uparrow{-B}\subsetneq (1/A)\uparrow{-C})=A\uparrow{C}$である.
+
+\vsp{10}
+
+$(3^\circ)$\,$ B\subsetneq i(0)\subsetneq C$の場合は, 
+まず, 任意の$X\supsetneq i(0)$について$A\uparrow{X}\supsetneq i(1)$を示す{\bf (＊)}.これは, $A\uparrow{X}=\bigcup\limits_{m/n\in X_+}A\uparrow{m/n}$は$A\uparrow{q}=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:r^n\in A^m\}$なので$A\uparrow{X}\ni0$であるため正しい.さらに[補題\Zref{0<A<1と1/A>1は同値}]を使えば, $X\supsetneq i(0)$の条件で$(1/A)\uparrow{X}=1/(A\uparrow{X})\subsetneq i(1)$もわかる{\bf (＊')}.
+
+$-B\supsetneq i(0)$であるから, {\bf (＊')}により, $(1/A)\uparrow{-B}\,\subsetneq i(1)$となる.
+
+一方で$i(0)\subsetneq C$により, {\bf (＊)}を使えば, $i(1)\subsetneq A\uparrow{C}$である.以上により, 
+
+$A\uparrow{B}=(1/A)\uparrow{-B}\subsetneq i(1)\subsetneq  A\uparrow{C}$である（[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]による$A\uparrow{B}=(1/A)\uparrow{-B}$を使った）.
+
+\vsp{5}
+
+$(4^\circ)$\, $B=i(0)$かつ$B\subsetneq C$の場合および$C=i(0)$かつ$B\subsetneq C$の場合はすでに$3^\circ$で示した. \QED
+
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+\vsp{0}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\qquad\quad\qquad\quad 公式$(a^x)^y=a^{xy}$を証明しよう.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{(A^p)^q=A^pq}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 実数$A\supsetneq i(0)$と正の有理数$m/n,m'/n'$に対して, 
+
+$(A\uparrow{}{m/n})\uparrow{m'/n'}=A\uparrow{}{mm'/nn'}$になる.
+
+\medskip
+
+[証明] $A\supsetneq i(1)$の場合は, $(A\uparrow{}{m/n})\uparrow{m'/n'}=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:r^{n'}\in (A\uparrow{m/n})^{m'}\}$であるが, これは, 
+
+\vsp{5}
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:
+r_0\cdots r_{m'-1}=r^{n'}\land 
+r_i\in A\uparrow{m/n}\}$
+
+
+\vsp{5}
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:
+r_0\cdots r_{m'-1}=r^{n'}\land 
+(r_i)^n\in A^m\}$
+
+\vsp{5}
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:
+(r_0\cdots r_{m'-1})^n=r^{n'n}\land 
+(r_0)^{n}\cdots (r_{m'-1})^n\in A^{mm'}\}$
+
+\vsp{5}
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:
+(r_0\cdots r_{m'-1})^n=r^{n'n}\land 
+(r_0\cdots r_{m'-1})^n\in A^{mm'}\}$
+
+
+\vsp{5}
+
+$=i(0)\cup\{0\}\cup\{r\in\mathbb{Q}_+:
+r^{n'n}\in A^{mm'}\}$
+
+$=A\uparrow{mm'/nn'}$である.
+
+\vsp{5}
+
+$i(1)\supsetneq A\supsetneq i(0)$の場合は, $1^\circ$の場合により$((1/A)\uparrow{m/n})\uparrow{m'/n'}=(1/A)\uparrow{mm'/nn'}$である.
+
+定義により$A\uparrow{m/n}=1/((1/A)\uparrow{m/n})$であるから, 
+
+
+$(A\uparrow{m/n})\uparrow{m'/n'}=1/((1/A)\uparrow{m/n}\uparrow{m'/n'})=1/((1/A)\uparrow{mm'/nn'})$
+
+$=A\uparrow{mm'/nn'}$である. \QED
+
+\vsp{20}
+
+
+\refstepcounter{ExerciseNo}\label{(A^B)^C=A^BC}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo,\, $(a^x)^y=a^{xy}$の指数法則]]} 実数$A\supsetneq i(0)$と実数$B,C$に対して, 
+$(A\uparrow{}{B})\uparrow{C}=A\uparrow{}{BC}$になる.
+
+\medskip
+
+[証明] $(1^\circ)$\,まず$A\supsetneq i(1)$かつ$B\supsetneq i(0)$かつ$C\supsetneq i(0)$の場合で証明する.任意の正の有理数$b,c$に対して, [補題\Zref{(A^p)^q=A^pq}]により$(A\uparrow{b})\uparrow{c}=A\uparrow{bc}$であるので, 
+
+$(A\uparrow{}{B})\uparrow{C}=
+i(0)\cup\{0\}\cup\bigcup\limits_{b\in B_+}\bigcup\limits_{c\in C_+}(A\uparrow{}{b})\uparrow{c}$
+
+$=i(0)\cup\{0\}\cup\bigcup\limits_{b\in B_+}\bigcup\limits_{c\in C_+}(A\uparrow{}{bc})$
+
+$=i(0)\cup\{0\}\cup\bigcup\limits_{bc\in (BC)_+}(A\uparrow{}{bc})=A\uparrow{BC}$である.
+
+\vsp{5}
+
+$(2^\circ)$\,次に, $A\supsetneq i(1)$かつ$B\supsetneq i(0)$かつ$C\subsetneq i(0)$の場合は, 
+[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$(A\uparrow{B})\uparrow{C}=1/((A\uparrow{B})\uparrow{-C})$であり, これは$1^\circ$の場合により$=1/(A\uparrow{-BC})$であるが, これは[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$=A\uparrow{BC}$である.
+
+
+
+
+\vsp{5}
+
+
+$(3^\circ)$\,$A\supsetneq i(1)$かつ$B\subsetneq i(0)$かつ$C\supsetneq i(0)$の場合は, [公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$A\uparrow{B}=1/(A\uparrow{-B})$であり, さらに[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$(1/(A\uparrow{-B}))\uparrow{C}=(A\uparrow{-B})\uparrow{-C}$である（これは$(1/X)\uparrow{C}=X\uparrow{-C}$のため）.
+これは$2^\circ$の場合により, 
+$=A\uparrow{(-B)(-C)}=A\uparrow{BC}$である.
+
+
+\vsp{5}
+
+
+$(4^\circ)$\,$A\supsetneq i(1)$かつ$B\subsetneq i(0)$かつ$C\subsetneq i(0)$の場合は, [公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$A\uparrow{B}=1/(A\uparrow{-B})$であり$(1/(A\uparrow{-B}))\uparrow{C}=(1/(1/(A\uparrow{-B})))\uparrow{-C}$がなりたつが, 
+[補題\Zref{1/(1/A)=A}]より$1/(1/X)=X$
+なので, $=(A\uparrow{-B})\uparrow{-C}$となり, 
+$1^\circ$の場合により$=A\uparrow{(-B)(-C)}=A\uparrow{BC}$となる.
+
+\vsp{5}
+
+$(5^\circ)$\,最後に, $i(1)\supsetneq A\supsetneq i(0)$の場合は, [公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$A\uparrow{B}=(1/A)\uparrow{-B}$であるので, $2^\circ$および$3^\circ$の場合により, $(A\uparrow{B})\uparrow{C}=((1/A)\uparrow{-B})\uparrow{C}=(1/A)\uparrow{-BC}=A\uparrow{BC}$.
+\QED
+
+\vsp{20}
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+このセクションのエピローグとして, 
+
+無理数の無理数乗は必ず無理数になるのか？という疑問に対する有名な定理を紹介しよう.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+    
+\end{center}
+
+
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{sqrt(2)^sqrt(2)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo]}\, $A\uparrow{B}$が有理切断になる無理数$A,B$が存在する.
+
+
+\medskip
+
+[証明] 数学では排中律によって, 任意の命題${\rm P}$は, ${\rm P}$か${\rm P}$でないかのどちらかが必ず成立する.従って, 実数$\sqrt{2}\uparrow{\sqrt{2}}$は有理切断か無理数かのどちらかである.$\sqrt{2}\uparrow{\sqrt{2}}$が有理切断となる場合は$A=B=\sqrt{2}$にとればよい.$\sqrt{2}\uparrow{\sqrt{2}}$が無理数となる場合は, 
+
+[系\Zref{(A^B)^C=A^BC}]によって$(A\uparrow{B})\uparrow{C}=A\uparrow{BC}$であるから, $A=\sqrt{2}\uparrow{\sqrt{2}}$, $B=\sqrt{2}$にとれば, $(\sqrt{2}\uparrow{\sqrt{2}})\uparrow{\sqrt{2}}=\sqrt{2}\uparrow{\sqrt{2}\sqrt{2}}$となるが, 
+[例\Zref{sqrt(2)sqrt(2)=i(2)}]により$\sqrt{2}\sqrt{2}=i(2)$であったので, 
+$=\sqrt{2}\uparrow{i(2)}$となる.
+
+\vsp{5}
+
+$\sqrt{2}\uparrow{i(2)}$は
+[例\Zref{A^i(2)=A^2}]により
+$=\sqrt{2}^2=\sqrt{2}\sqrt{2}=i(2)$となる. \QED
+
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\vsp{2}
+
+実は${\sqrt{2}}^{\sqrt{2}}$は「Gelfond–Schneiderの定理」を使えば, 
+一瞬で無理数とわかる.
+このGelfond–Schneiderの定理というのは当時, 
+Riemann予想を超える難問といわれた, 
+ヒルベルトの第７問題に対する1934年に提出された解答であった.
+ちなみに, $e^\pi=23.14069...$はGelfondの定数とよばれる無理数かつ超越数であるが, 
+$e^e, \pi^e\, \pi^\pi$等は有理数か無理数か超越数かも不明で, これらは有名な未解決問題である. ---
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+
+\begin{center}
+    ***
+\end{center}
+
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第一部
+                   {\LARGE \bf 第Ⅵ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 対数の定義と性質の証明}
+           
+       {\LARGE （Dedekindの切断による）}   
+                  
+    \end{center}
+\newpage
+
+\begin{center}
+    --- MEMO ---
+\end{center}
+
+\newpage
+
+
+
+\quad 対数のDedekindの切断による定義を行う.$a>1$および$b>0$が有理数だとしても, 対数$\log_a(b)$は無理数となりえるので$A\uparrow{}B=\bigcup\limits_{a\in A_{>1}}\bigcup\limits_{b\in B_+}i(\log_ab)$
+とすることはできない.よって以下のような定義をする.
+
+\vsp{20}
+
+
+%補題６４ ログの定義
+{\bf [補題\PrintExerciseNo]} 実数$A,B$が$A\supsetneq i(1)$かつ$B\supseteq i(1)$のとき, 
+
+${\rm LOG}[A](B)=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}\in\mathbb{Q}_+:A^m\subsetneq B^n\right\}$は実数になる.
+
+ただし$A\supsetneq i(0)$および$n\in\mathbb{N}_+$に対して$A^n$は$A^n=i(0)\cup\{0\}\cup\{a_0\cdots a_{n-1}:a_i\in A_+\}$で定義したものである.
+
+
+\medskip
+
+[証明] $(1^\circ)$\, $0\in {\rm LOG}[A](B)$により${\rm LOG}[A](B)\neq\phi$である.
+
+$(2^\circ)$\, 適当な$a\in A$ s.t. $a>1$をとる.
+十分大きな自然数$N$ s.t. $a^N\notin B$をとる.このとき, 
+$N=N/1\notin{\rm LOG}[A](B)$となる（$a^N\in A^N$のせいで$A^N\subsetneq B^1$ではないから）.
+
+$(3^\circ)$\, ${\rm LOG}[A](B)$が下半直線を示す.任意の$\cfrac{m}{n}\in {\rm LOG}[A](B)_+$をとる.さらに任意の$\cfrac{m_1}{n_1}\in \mathbb{Q}$ s.t. $\cfrac{m_1}{n_1}<\cfrac{m}{n}$ をとる（つまり$m_1n<mn_1$）.$\cfrac{m_1}{n_1}\leq0$のときは定義により$\cfrac{m_1}{n_1}\in {\rm LOG}[A](B)$となるので, 以下では$\cfrac{m_1}{n_1}>0$の場合を考える.
+$\cfrac{m}{n}\in {\rm LOG}[A](B)$により, $A^m\subsetneq B^n$となるから, [補題\Zref{実数の整数乗は単調増大of A}]により$A^{mn_1}\subsetneq B^{nn_1}$となるが, $m_1n<mn_1$なので[補題\Zref{実数の整数乗は単調増大 of n}]を使えば$A^{m_1n}\subsetneq A^{mn_1}$なので, $A^{m_1n}\subsetneq  B^{nn_1}$となり, [補題\Zref{A^n<B^nならばA<B}]を使えば$A^{m_1}\subsetneq  B^{n_1}$
+となる.
+
+$(4^\circ)$\, 任意の$\cfrac{m}{n}\in {\rm LOG}[A](B)_+$ をとる.$A^m\subsetneq B^n$になる.[補題\Zref{中間有理数}]を２回使って$A^m\subsetneq i(s)\subsetneq i(t)\subsetneq B^n$となる有理数$s,t$をとる.
+このとき, 任意の自然数$N$にたいして, [補題\Zref{実数の整数乗は単調増大 of n}]を使えば$A^{m\cdot(10^N)}\subsetneq i(s^{10^N})\subsetneq i(t^{10^N})\subsetneq B^{n\cdot 10^N}$となるが, 
+$1<s<t$であるから, $s<(t/s)^{10^N}$となる十分大きな自然数$N$をとれるので, $s^{10^N+1}<t^{10^N}$となる自然数$N$をとれる.$A^m\subsetneq i(s)$とあわせれば, $A^{m\cdot(10^N+1)}\subsetneq i(s^{10^N+1})\subsetneq i(t^{10^N})\subsetneq B^{n\cdot 10^N}$とできるから, 
+話をまとめれば, 十分大きな自然数$N$をとって, $A^{m\cdot(10^N+1)}\subsetneq B^{n\cdot 10^N}$とできる.
+すなわち, $\left(\cfrac{10^N+1}{10^N}\right)\cfrac{m}{n}\in{\rm LOG}[A](B)$とできる.ここで$\cfrac{m}{n}<\left(\cfrac{10^N+1}{10^N}\right)\cfrac{m}{n}$であるので, ${\rm LOG}[A](B)$に最大数はない. \QED
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+$i(1)\supsetneq A\supsetneq i(0)$かつ$B\supsetneq i(1)$では, 
+
+
+${\rm LOG}[A](B)=-{\rm LOG}[1/A](B)$で定義し, 
+
+$A\supsetneq i(0)$かつ$i(1)\supsetneq B\supsetneq i(0)$では, 
+
+${\rm LOG}[A](B)=-{\rm LOG}[A](1/B)$で定義し, 
+
+$A\supsetneq i(0)$かつ$ B= i(1)$では, 
+
+${\rm LOG}[A](i(1))=i(0)$で定義する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+%例６６
+{\bf [例\PrintExerciseNo]} 
+${\rm LOG}[i(2)](i(8))=i(3)$となる.
+\medskip
+
+[証明] 定義によれば, ${\rm LOG}[i(2)](i(8))$
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}\in\mathbb{Q}_+:(i(2))^m\subsetneq (i(8))^n\right\}$
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}\in\mathbb{Q}_+:(i(2))^m\subsetneq (i(2))^{3n}\right\}$（[補題\Zref{i(q)^n=i(q^n)}]により$i(8)=i(2)^3$.）
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}\in\mathbb{Q}_+:m<3n\right\}=i(3)$となる（$i(2)\supsetneq i(0)$なので[補題\Zref{A^n<A^mならばn<m}]により$(i(2))^n\subsetneq (i(2))^m\Rightarrow m<m$を使った）. \QED
+
+
+
+\vsp{20}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad\quad さて, 以下で対数公式$\log_a(a^b)=b$を証明していこう.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+
+\medskip
+
+
+%補題７７
+\refstepcounter{ExerciseNo}\label{log(1/X)=-log(X)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $A\supsetneq i(0)$かつ$X\supsetneq  i(0)$のとき, ${\rm LOG}[A](1/X)=-{\rm LOG}[A](X)$となる.
+
+\medskip
+
+[証明] $A\supsetneq i(1)$かつ$X\supsetneq  i(1)$のときは, 
+
+$(-{\rm LOG}[A](X))_+$
+
+$=\left\{-\cfrac{m'}{n'}\in\mathbb{Q}_+:{\rm LOG}[A](X)\subsetneq i\left(\cfrac{m'}{n'}\right)\right\}_+$
+
+
+\begin{align*}
+  &= \Biggl\{ -\cfrac{m'}{n'} \in \mathbb{Q}_+ : (\forall m/n \in \mathbb{Q}_+) \\
+  &\qquad \qquad \left[ A^m \subsetneq X^n \Rightarrow \cfrac{m}{n} < \cfrac{m'}{n'} \right] \land A^{m'} \neq X^{n'} \Biggr\}
+\end{align*}
+
+であるが, 集合のの条件部分は, 
+
+$(\forall m/n\in\mathbb{Q}_+)\left[A^m\subsetneq X^n\Rightarrow\cfrac{m}{n}<\cfrac{m'}{n'}\right]\land A^{m'}\neq X^{n'}$
+
+$\Leftrightarrow\,\,(\forall m/n\in\mathbb{Q}_+)\left[A^{mn'}\subsetneq X^{nn'}\Rightarrow mn'<m'n\right]\land A^{m'n}\neq X^{n'n}$
+
+$\Leftrightarrow\,\,(\forall m/n\in\mathbb{Q}_+)\left[A^{mn'}\subsetneq X^{nn'}\Rightarrow A^{mn'}\subsetneq A^{m'n}\right]\land A^{m'n}\neq X^{n'n}$
+
+$\Leftrightarrow\,\,(\forall m/n\in\mathbb{Q}_+)\left[X^{nn'}\subseteq A^{m'n}\right]\land A^{m'n}\neq X^{n'n}$
+
+
+$\Leftrightarrow\,\,(\forall m/n\in\mathbb{Q}_+)\left[X^{nn'}\subsetneq A^{m'n}\right]$
+
+
+
+$\Leftrightarrow\,\,X^{n'}\subsetneq A^{m'}$
+
+$\Leftrightarrow\,\,(1/X)^{-n'}\subsetneq A^{m'}$
+
+なので, 集合は
+
+$=\left\{\cfrac{m'}{-n'}\in\mathbb{Q}_+:(1/X)^{-n'}\subsetneq A^{m'}\right\}$
+
+
+$={\rm LOG}[A](1/X)_+$になる.
+
+\vsp{10}
+$i(1)\supsetneq A\supsetneq  i(0)$かつ
+$X\supsetneq  i(1)$のときは, 定義より${\rm LOG}[A](1/X)=-{\rm LOG}[A](X)$
+となる.
+
+
+\vsp{10}
+$A\supsetneq i(0)$かつ
+$i(1)\supsetneq X\supsetneq  i(0)$のときは, 定義が${\rm LOG}[A](X)=-{\rm LOG}[A](1/X)$なので${\rm LOG}[A](1/X)=-{\rm LOG}[A](X)$となる.
+\QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{A^p^n=A^pn}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 
+$A\supsetneq i(0)$のとき, 
+$(A\uparrow{m/n})^{n'}=A\uparrow{mn'/n  }$が任意の正の有理数$m/n$と$n'\in\mathbb{N}_+$で成り立つ.
+\medskip
+
+[証明] $(A\uparrow{m/n})^{n'}=i(0)\cup\{0\}\cup\{q_0\cdots q_{n'-1}\in\mathbb{Q}_+:q_i\in A\uparrow{m/n}\}$は$A\uparrow{m/n}$の定義から, 
+
+$=i(0)\cup\{0\}\cup\{q_0\cdots q_{n'-1}\in\mathbb{Q}_+:(q_i)^n\in A^m\}$
+
+$\subseteq i(0)\cup\{0\}\cup\{q_0\cdots q_{n'-1}\in\mathbb{Q}_+:(q_0\cdots q_{n'-1})^n\in A^{mn'}\}$
+
+$=i(0)\cup\{0\}\cup\{q\in\mathbb{Q}_+:q^n\in A^{mn'}\}=A\uparrow{mn'/n}$
+となるが, 逆に, 任意の$q^n\in (A^{mn'})_+$に対して$q^n<\left(\cfrac{10^N+1}{10^N}\right)^{Lmnn'}\in A^{mn'}$となる十分大きな自然数$N,L$をとれば, [補題\Zref{r^k<A^k -> r<A}]である$r^{n'}\in X^{n'}\Rightarrow r\in X$により$\left(\cfrac{10^N+1}{10^N}\right)^{Lmn}\in A^{m}$となり, $q_0=q_1=\cdots q_{n'-1}=\left(\cfrac{10^N+1}{10^N}\right)^{Lm}$とおけば$(q_i)^n=\left(\cfrac{10^N+1}{10^N}\right)^{Lmn}\in A^m$となり, なおかつ$q^n<\left(\cfrac{10^N+1}{10^N}\right)^{Lmnn'}=(q_0)^n\cdots (q_{n'-1})^n$により
+$q<q_0\cdots q_{n'-1}$となり, $q\in\text{上の集合}$を得る. \QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{一般に集合は左右に広がるため}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 一般的な集合は左右に広がるため$X\subsetneq \bigcup\limits_{b\in B}Y_b\Rightarrow (\exists b\in B)\left[X\subsetneq Y_b\right]$は必ずしも成立しないが, 実数に限れば下半直線になるため, $A\subsetneq \bigcup\limits_{b\in B}Y_b\Rightarrow (\exists b\in B)\left[A\subsetneq Y_b\right]$が$A,B$, および$\bigcup\limits_{b\in B}Y_b$が実数であるときに成り立つ.
+
+\medskip
+
+[証明] 実数$A,B$および$\bigcup\limits_{b\in B}Y_b$が実数とする.
+$A\subsetneq \bigcup\limits_{b\in B}Y_b$ならば[補題\Zref{中間有理数}]によりある有理数$c$が存在し$A\subsetneq i(c) \subsetneq \bigcup\limits_{b\in B}Y_b$
+とできる.従って$c\in\bigcup\limits_{b\in B}Y_b$であるから$(\exists b\in B)\left[c\in Y_b\right]$とできる.すなわち, $(\exists b\in B)\left[i(c)\subsetneq  Y_b\right]$となる.$A\subsetneq i(c) $とあわせれば, $(\exists b\in B)\left[A\subsetneq Y_b\right]$を得る. \QED
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{べきをユニオンの外に出す}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $B$が実数であり, なおかつ各$b\in B$について$Y_b$が実数のとき, 
+任意の正の自然数$n'$で$\left(\bigcup\limits_{b\in B}Y_b\right)^{n'}=\bigcup\limits_{b\in B}(Y_b)^{n'}$が成り立つ.
+
+\medskip
+
+[証明] $\left(\bigcup\limits_{b\in B}Y_b\right)^{n'}=\{q_0\cdots q_{n'-1}:q_i\in \bigcup\limits_{b\in B}Y_b\}\supseteq \bigcup\limits_{b\in B}\{q_0\cdots q_{n'-1}:q_i\in Y_b\}=\bigcup\limits_{b\in B}(Y_b)^{n'}$であるが, 逆に$q\in \left(\bigcup\limits_{b\in B}Y_b\right)^{n'}$つまり$(\exists q_i\in \bigcup\limits_{b\in B}Y_b)\left[q=q_0\cdots q_{n'-1}\right]$のとき, $(\exists b_i\in B)\left[q_i\in Y_{b_i}\land q=q_0\cdots q_{n'-1}\right]$であるが, ここで$\max\{b_0,\cdots b_{n'-1}\}$を$\bar{b}$とおけば, $\bar{b}\in B$なので$(\exists \bar{b}\in B)\left[q_i\in Y_{\bar{b}}\land q=q_0\cdots q_{n'-1}\right]$
+となって$q\in  \bigcup\limits_{\bar{b}\in B}(Y_{\bar{b}})^{n'}=\bigcup\limits_{b\in B}(Y_{b})^{n'}$を得る. \QED
+
+\vsp{20}
+
+{\bf [定理\PrintExerciseNo,\,$\log_a(a^b)=b$の公式]} 任意の実数$A,B$ s.t. $A\supsetneq i(0)$に対して, 
+${\rm LOG}[A](A\uparrow{B})=B$となる.
+\medskip
+
+[証明]  $(1^\circ)$ $A\supsetneq i(1)$かつ$B\supsetneq i(0)$のときは, 
+
+${\rm LOG}[A](A\uparrow{B})={\rm LOG}[A](\bigcup\limits_{m/n\in B}A\uparrow{m/n})$
+
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m'}{n'}\in\mathbb{Q}_+:A^{m'}\subsetneq \left(\bigcup\limits_{m/n\in B_+}A\uparrow{m/n}\right)^{n'}\right\}$
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m'}{n'}\in\mathbb{Q}_+:A^{m'}\subsetneq \bigcup\limits_{m/n\in B_+}(A\uparrow{m/n})^{n'}\right\}$
+
+（[補題\Zref{べきをユニオンの外に出す}]を使った）
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m'}{n'}\in\mathbb{Q}_+:A^{m'}\subsetneq \bigcup\limits_{m/n\in B_+}(A\uparrow{mn'/n})\right\}$
+
+（[補題\Zref{A^p^n=A^pn}]を使った）
+
+\vsp{-20}
+
+\begin{align*}
+  &= i(0) \cup \{0\} \cup \Biggl\{ \cfrac{m'}{n'} \in \mathbb{Q}_+ : (\exists m/n \in B_+) \\
+  &\qquad \qquad \left[ A^{m'} \subsetneq (A\uparrow{mn'/n}) \right] \Biggr\}
+\end{align*}
+
+\vsp{-10}
+
+（[補題\Zref{一般に集合は左右に広がるため}]を使った）
+
+\vsp{-20}
+
+\begin{align*}
+  &= i(0) \cup \{0\} \cup \Biggl\{ \cfrac{m'}{n'} \in \mathbb{Q}_+ : (\exists m/n \in B_+) \\
+  &\qquad \qquad \left[ A^{m'n} \subsetneq (A\uparrow{mn'/n})^{n} \right] \Biggr\} \\
+\end{align*}
+
+\vsp{-20}
+
+（[補題\Zref{実数の整数乗は単調増大of A}]を使った）
+
+\vsp{-20}
+
+\begin{align*}
+  &= i(0) \cup \{0\} \cup \Biggl\{ \cfrac{m'}{n'} \in \mathbb{Q}_+ : (\exists m/n \in B_+) \\
+  &\qquad \qquad \left[ A^{m'n} \subsetneq A^{mn'} \right] \Biggr\}
+\end{align*}
+
+（[補題\Zref{A^p^n=A^pn}]を使った）
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m'}{n'}\in\mathbb{Q}_+:(\exists m/n\in B_+)\left[m'n<mn'\right]\right\}$
+
+（[補題\Zref{実数の整数乗は単調増大 of n}]を使った）
+
+$=i(0)\cup\{0\}\cup\left\{\cfrac{m'}{n'}\in\mathbb{Q}_+:(\exists m/n\in B_+)\left[\cfrac{m}{n}<\cfrac{m'}{n'}\right]\right\}$であるが, $B$に最大数はないので, 
+
+$=B$となる.
+
+\vsp{5}
+
+$(2^\circ)$ $i(1)\supsetneq A\supsetneq i(0)$かつ$B\supsetneq i(0)$のときは, 
+底が$i(1)\supsetneq A\supsetneq i(0)$である場合の定義により${\rm LOG}[A](A\uparrow{B})=-{\rm LOG}[1/A](A\uparrow{B})$であるが, [公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]による$A\uparrow{B}=1/((1/A)\uparrow{B})$を使えば, $-{\rm LOG}[1/A](A\uparrow{B})=-{\rm LOG}[1/A](1/(1/A)\uparrow{B})$になり, さらに
+[補題\Zref{log(1/X)=-log(X)}]である${\rm LOG}[A](1/X)=-{\rm LOG}[A](X)$を使えば, $-{\rm LOG}[1/A](1/(1/A)\uparrow{B})=-(-{\rm LOG}[1/A]((1/A)\uparrow{B}))={\rm LOG}[1/A]((1/A)\uparrow{B})$
+となる.これは$1^\circ$の場合により$=B$である.
+
+\vsp{5}
+
+$(3^\circ)$ $ A\supsetneq i(0)$かつ$B\subsetneq i(0)$のときは, 
+[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$A\uparrow{B}=1/(A\uparrow{-B})$であるから, 
+${\rm LOG}[A](A\uparrow{B})={\rm LOG}[A](1/(A\uparrow{-B}))=-{\rm LOG}[A](A\uparrow{-B})$
+
+$=-(-B)=B$である. \QED
+
+\vsp{10}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad\quad \quad\quad\quad さらに, 以下で, 公式$a^{\log_a(b)}=b$を証明する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+\refstepcounter{ExerciseNo}\label{A^logAB=B}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo]} 任意の実数$A$ s.t. $A\supsetneq i(1)$と任意の実数$B$に対して, 
+$A\uparrow{}{{\rm LOG}[A](B)}=B$となる.
+
+\medskip
+
+[証明] $(1^\circ)$ まず, $A\supsetneq i(1)$かつ$B\supsetneq i(1)$の場合で考える.定義を確認すると, 
+
+${\rm LOG}[A](B)=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}:A^m\subsetneq B^n\right\}$
+であり, また, 
+
+$A\uparrow{X}=\bigcup\limits_{m/n\in X}A\uparrow{m/n}=i(0)\cup \{0\}\cup\bigcup\limits_{{m}/{n}\in X}\left\{r\in\mathbb{Q}_{+}: r^{n}\in A^{m}\right\}$であった.
+
+よって, $A\uparrow{}{{\rm LOG}[A](B)}$
+
+$=i(0)\cup \{0\}\cup\bigcup\limits_{{m}/{n}\in {\rm LOG}[A](B)}\left\{r\in\mathbb{Q}_{+}:r^n\in A^m\right\}$
+
+$=i(0)\cup \{0\}\cup\bigcup\limits_{{m}/{n}\in \mathbb{Q}_+}\left\{r\in\mathbb{Q}_{+}:r^n\in A^m\land A^m\subsetneq B^n\right\}$
+
+$=i(0)\cup \{0\}\cup\bigcup\limits_{n\in \mathbb{N}_+}\left\{r\in\mathbb{Q}_{+}:r^n\in B^n\right\}$
+
+$=i(0)\cup \{0\}\cup\left\{r\in\mathbb{Q}_{+}:r\in B\right\}=B$となる.
+
+\vsp{10}
+
+$(2^\circ)$ 次に, $i(1)\supsetneq A\supsetneq i(0)$かつ$B\supsetneq i(1)$の場合の場合は, 
+
+$A\uparrow{}{{\rm LOG}[A](B)}=1/(1/A\uparrow{}-{\rm LOG}[1/A](B))$
+
+であるが, [公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]より$1/(X\uparrow{}-Y)=X\uparrow{}Y$であるので, $1/(1/A\uparrow{}-{\rm LOG}[1/A](B))=1/A\uparrow{}{\rm LOG}[1/A](B)=B$となる.
+
+\vsp{5}
+
+$(3^\circ)$ $ A\supsetneq i(1)$かつ$i(1)\supsetneq  B\supsetneq i(0)$の場合は, [公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により
+$A\uparrow{-X}=1/(A\uparrow{X})$であり, 
+なおかつ[補題\Zref{1/(1/A)=A}]により$1/(1/B)=B$であるから, 
+
+$A\uparrow{}{{\rm LOG}[A](B)}=A\uparrow{{-{\rm LOG}[A](1/B)}}=1/(A\uparrow{{{\rm LOG}[A](1/B)}})=1/(1/B)=B$である.
+
+\vsp{5}
+
+$(4^\circ)$ $i(1)\supsetneq  A\supsetneq i(1)$かつ$i(1)\supsetneq  B\supsetneq i(1)$の場合は, 
+[公式\Zref{A^B=1/(1/A)^B=A^-B=(1/A)^(-B)}]により$1/(X\uparrow{-Y})=X\uparrow{Y}$であるから, 
+$A\uparrow{}{{\rm LOG}[A](B)}=1/((1/A)\uparrow{}{-{\rm LOG}[1/A](B)})=(1/A)\uparrow{}{{\rm LOG}[1/A](B)}$であるが, これは$(3^\circ)$の場合であるから$=B$である.
+\QED
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+\qquad 以上により, 指数関数と対数関数が逆関数の関係となっていることが（実数上の関数の定義および逆関数の定義はしていないが・・・）, 示された.
+
+\medskip
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad\quad\quad\quad  以下で, 公式${\log_a(b^c)}=c\cdot{\log_ab}$を証明する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+
+
+
+%補題６１
+\refstepcounter{ExerciseNo}\label{log_a(b^c)=clog_a(b)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 実数$A,B\supsetneq i(0)$と実数$C$に対して, ${\rm LOG}[A](B\uparrow{}C)=C({\rm LOG}[A](B))$になる.
+
+\medskip
+
+[証明] 定義を確認すると, ${\rm LOG}[A](B\uparrow{}C)=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}:A^m\subsetneq (B\uparrow{C})^n\right\}$
+であり, $B\uparrow{}C=i(0)\cup \{0\}\cup\bigcup\limits_{m'/n'\in C_+}\left\{s_i\in\mathbb{Q}_{+}: (s_i)^{n'}\in B^{m'}\right\}$であるから任意の$n\in\mathbb{N}_+$に対して
+
+$(B\uparrow{}C)^n=i(0)\cup \{0\}\cup\bigcup\limits_{m'/n'\in C_+}\left\{s\in\mathbb{Q}_{+}: s^{n'}\in B^{m'n}\right\}$
+である.
+
+従って, 集合の積を$XY=\{pq:p\in X\land q\in Y\}$で表記すれば, ${\rm LOG}[A](B\uparrow{}C)$
+
+$=i(0)\cup\{0\}\cup\bigcup\limits_{m'/n'\in C_+}
+\left\{\cfrac{m}{n}\in\mathbb{Q}_+:A^{mn'}\subsetneq B^{m'n}\right\}$
+
+\begin{align*}
+  &= i(0) \cup \{0\} \cup \bigcup_{m'/n' \in C_+} \left\{ \cfrac{mn'}{nm'} \in \mathbb{Q}_+ : A^{mn'} \subsetneq B^{m'n} \right\} \\
+  &\qquad \qquad \qquad \qquad \left\{ \cfrac{m'}{n'} \in \mathbb{Q}_+ : \text{True} \right\} \\[1.5em]
+  &= i(0) \cup \{0\} \cup \left\{ \cfrac{m_2}{n_2} \in \mathbb{Q}_+ : A^{m_2} \subsetneq B^{n_2} \right\} \\
+  &\qquad \qquad \qquad \qquad \bigcup_{m'/n' \in C_+} \left\{ \cfrac{m'}{n'} \in \mathbb{Q}_+ : \text{True} \right\}
+\end{align*}
+
+
+$=({\rm LOG}[A](B))C=C({\rm LOG}[A](B))$となる. \QED
+
+\vsp{-10}
+
+\begin{center}
+    
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+以下は, 公式${\log_a(a)}=1$である.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+
+\end{center}
+
+%補題７３
+{\bf [補題\PrintExerciseNo]} $A\supsetneq i(0)$のとき, ${\rm LOG}[A](A)=i(1)$になる.
+
+\medskip
+
+[証明] 補題\Zref{A^n<A^mならばn<m}により$A\supsetneq i(1)$のとき$A^m\subsetneq A^n\Rightarrow m<n$であるから, 
+$A\supsetneq i(1)$の場合は, 
+
+${\rm LOG}[A](A)=i(0)\cup\{0\}\cup\{m/n\in\mathbb{Q}_+:A^m\subsetneq A^n\}$
+
+$=i(0)\cup\{0\}\cup\{m/n\in\mathbb{Q}_+:m<n\}=i(1)$となる.
+$i(1)\supsetneq A\supsetneq i(0)$の場合は, 対数の定義により, 
+${\rm LOG}[A](A)=-{\rm LOG}[A](1/A)=-(-{\rm LOG}[1/A](1/A))=-(-i(1))=i(1)$である.
+\QED
+
+
+
+\newpage
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad \quad\quad   以下は, 公式${\log_abc}={\log_ab}+{\log_ac}$である.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+%補題７５
+{\bf [補題\PrintExerciseNo]} 実数$A\supsetneq i(0)$と実数$B,C\neq i(0)$に対して, ${\rm LOG}[A](BC)={\rm LOG}[A](B)+{\rm LOG}[A](C)$になる.
+
+\medskip
+
+[証明] 系\Zref{(A^B)^C=A^BC}による指数公式$A\uparrow{(X+Y)}=(A\uparrow{X})(A\uparrow{Y})$により, $A\uparrow{}({{\rm LOG}[A](B)+{\rm LOG}[A](C)})$
+
+$=(A\uparrow{}{{\rm LOG}[A](B)})(A\uparrow{}{{\rm LOG}[A](C)})$
+であるが, 既に示した公式$A\uparrow{{\rm LOG}[A](X)}=X$（[定理\Zref{A^logAB=B}]）により, 
+
+$(A\uparrow{}{{\rm LOG}[A](B)})(A\uparrow{}{{\rm LOG}[A](C)})=BC=A\uparrow{}{{\rm LOG}[A](BC)}$なので, 再び[定理\Zref{A^logAB=B}により両辺のログ${\rm LOG}[A](\,\cdot\,)$をとれば${\rm LOG}[A](B)+{\rm LOG}[A](C)={\rm LOG}[A](BC)$になる. \QED
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+以下で, 対数関数の狭義単調性である, 
+
+$a>1$かつ$x<y$ならば$\log_ax<\log_ay$を証明する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+%補題７６
+\refstepcounter{ExerciseNo}\label{LOGの単調性（Aが>1のとき）}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo,\, 底が1より大の対数関数は単調増大]} 実数$A\supsetneq i(1)$と実数$B,C$ s.t. $B,C\supsetneq i(0)$に対して, 
+$B\subsetneq C$ならば
+${\rm LOG}[A](B)\subsetneq {\rm LOG}[A](C)$になる.とくに$B\supsetneq i(1)$ならば${\rm LOG}[A](B)\supsetneq i(0)$であり, $i(0)\subsetneq C\subsetneq i(1)$ならば${\rm LOG}[A](C)\subsetneq i(0)$である.
+
+\medskip
+
+[証明] $(1^\circ)$\,まず$i(1)\subsetneq B\subsetneq C$の場合は, 定義から明らかである.というのは, 
+
+${\rm LOG}[A](B)=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}:A^{m}\subsetneq B^{n}\right\}$
+
+
+$\subsetneq {\rm LOG}[A](B)=i(0)\cup\{0\}\cup\left\{\cfrac{m}{n}:A^{m}\subsetneq C^{n}\right\}={\rm LOG}[A](C)$
+であるため.
+
+$(2^\circ)$\,次に, $i(0)\subsetneq B\subsetneq C\subsetneq i(1)$の場合は, $i(1)\subsetneq 1/C\subsetneq 1/B$であるから$1^\circ$の場合により${\rm LOG}[A](1/C)\subsetneq {\rm LOG}[A](1/B)$である.よって, $-{\rm LOG}[A](1/B)\supsetneq -{\rm LOG}[A](1/C)$である.LOGの定義により, ${\rm LOG}[A](B)=-{\rm LOG}[A](1/B)\subsetneq -{\rm LOG}[A](1/C)={\rm LOG}[A](C)$となる.
+
+$(3^\circ)$\,最後に, $i(0)\subsetneq B\subsetneq i(1)\subsetneq C$の場合は, 定義より${\rm LOG}[A](B)=-{\rm LOG}[A](1/B)$であるから, 一般論として任意の$X\supsetneq i(1)$および$A\supsetneq i(1)$で
+${\rm LOG}[A](X)\supsetneq i(0)$が正しいことを示せばよい.これは
+十分大きな自然数$N$ をとれば$A\subsetneq X^N$とできるから, $\cfrac{1}{N}\in{\rm LOG}[A](X)$となるので正しい. \QED
+
+\vsp{20}
+
+
+%補題７７
+\refstepcounter{ExerciseNo}\label{LOGの単調性（Aが<1のとき）}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo]} 実数$i(1)\supsetneq A\supsetneq i(0)$と実数$B,C$に対して, 
+$i(0)\subsetneq B\subsetneq C$ならば
+${\rm LOG}[A](B)\supsetneq {\rm LOG}[A](C)$になる.
+
+\medskip
+
+[証明] 補題\Zref{LOGの単調性（Aが>1のとき）}により${\rm LOG}[1/A](B)\subsetneq {\rm LOG}[1/A](C)$となる.$X\subsetneq Y\Leftrightarrow -X\supsetneq -Y$なので（両辺から$X+Y$を引けば得られる）, ${\rm LOG}[A](B)=-{\rm LOG}[1/A](B)\supsetneq -{\rm LOG}[1/A](C)={\rm LOG}[A](C)$である. \QED
+
+\newpage
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad 最後に, 底の変換公式${\log_ab}=\cfrac{\log_cb}{\log_ca}$を証明する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+
+\medskip
+
+%補題６３
+\refstepcounter{ExerciseNo}\label{log_a(b)=1/log_b(a)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 任意の実数$A,B\supsetneq i(0)$に対して, 
+${\rm LOG}[A](B)= 1/{\rm LOG}[B](A)$になる.
+
+\medskip
+
+[証明] 見やすさのために実数の積$XY$を$X\cdot Y$で表記する.
+
+${\rm LOG}[A](B)={\rm LOG}[A](B)\cdot i(1)$
+
+$={\rm LOG}[A](B)\cdot {\rm LOG}[B](A)\cdot 1/{\rm LOG}[B](A)$であるが, 
+
+ここに[補題\Zref{log_a(b^c)=clog_a(b)}]による${\rm LOG}[A](B)\cdot X={\rm LOG}[A](B\uparrow{X})$を, 
+
+$X={\rm LOG}[B](A)$として用いれば, 
+
+$={\rm LOG}[A](B\uparrow{{\rm LOG}[B](A)})\cdot 1/{\rm LOG}[B](A)$となり, 
+
+$={\rm LOG}[A](A)\cdot 1/{\rm LOG}[B](A)=i(1)\cdot 1/{\rm LOG}[B](A)=1/{\rm LOG}[B](A)$となる. \QED
+
+
+\vsp{20}
+
+
+%補題８１
+\refstepcounter{ExerciseNo}\label{底の変換公式}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo,\,底の変換公式]} 任意の実数$A,B,C\supsetneq i(0)$に対して, 
+
+${\rm LOG}[A](B)= {\rm LOG}[C](B)/{\rm LOG}[C](A)$になる.
+
+\medskip
+
+[証明] 補題\Zref{log_a(b)=1/log_b(a)}により$1/{\rm LOG}[C](A)={\rm LOG}[A](C)$であるから, 右辺から初めて, 
+
+${\rm LOG}[C](B)/{\rm LOG}[C](A)$
+
+$={\rm LOG}[C](B)\cdot{\rm LOG}[A](C)$
+
+$={\rm LOG}[A](C)\cdot{\rm LOG}[C](B)$であり, ここに[補題\Zref{log_a(b^c)=clog_a(b)}]による${\rm LOG}[A](C)\cdot X={\rm LOG}[A](C\uparrow{X})$を, 
+$X={\rm LOG}[C](B)$として用いれば, 
+
+$={\rm LOG}[A](C\uparrow{}{\rm LOG}[C](B))$
+
+$={\rm LOG}[A](B)$となり, これは左辺である. \QED
+
+\medskip
+
+
+
+
+
+\begin{center}
+    ***
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newpage
+
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第一部
+                   {\LARGE \bf 第Ⅶ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 有界な単調数列の収束性}
+           
+       {\LARGE （Dedekindの切断における）}   
+         
+      
+    \end{center}
+\newpage
+
+\begin{center}
+    --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+\quad 実数の全体集合では, 上に有界な単調増大実数列は必ずある実数に収束することが知られているが, この定理はDedekindの切断をつかうととても簡単に証明することができる.
+
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{単調増大列の収束（デデキント）}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo]} 実数の系列$A_0\subsetneq A_1\subsetneq A_2\subsetneq\cdots$を$\subsetneq M$とある実数$M$で抑えられるとき, $\bigcup\limits_{k=0}^{\infty}A_k$は実数となり, なおかつ$\bigcup\limits_{k=0}^{\infty}A_k\subseteq M$となる（$\subsetneq M$まではいえない）.
+
+すなわち, 上に有界な教義単調増大な実数列は, 収束する.$\lim\limits_{k\to\infty}A_k$を$\bigcup\limits_{k=0}^{\infty}A_k$で定義する.
+
+\medskip
+
+[証明] $(1^\circ)$\,まず, $(\forall k\in\mathbb{N})\left[A_k\subsetneq M\right]$なので$\bigcup\limits_{k=0}^{\infty}A_k\subseteq M$が成り立つ.
+
+なぜなら, $a\in\bigcup\limits_{k=0}^{\infty}A_k$のとき$(\exists k\in\mathbb{N})\left[a\in A_k\right]$となり, $A_k\subsetneq M$とあわせれば$a\in M$となるため.
+
+以下では, $\bigcup\limits_{k=0}^{\infty}A_k$が実数になることを示す.
+
+$(2-1^\circ)$\,$\bigcup\limits_{k=0}^{\infty}A_k\neq\phi$は, $\bigcup\limits_{k=0}^{\infty}A_k\supsetneq A_0\neq\phi$による.
+
+$(2-2^\circ)$\,$\bigcup\limits_{k=0}^{\infty}A_k\subseteq M\Leftrightarrow \left(\bigcup\limits_{k=0}^{\infty}A_k\right)^{\rm c}\supseteq M^{\rm c}\neq\phi$なので, $\left(\bigcup\limits_{k=0}^{\infty}A_k\right)^{\rm c}\neq\phi$が成立する.
+
+
+$(2-3^\circ)$\,$\bigcup\limits_{k=0}^{\infty}A_k$が下半直線となることを示す.$a\in \bigcup\limits_{k=0}^{\infty}A_k$かつ$q\in\mathbb{Q}$が$q\leq a$だとする.このとき, ある番号$N$で$a\in A_N$なので, その番号で$q\in A_N$となり, $q\in \bigcup\limits_{k=0}^{\infty}A_k$とわかる.従って$\bigcup\limits_{k=0}^{\infty}A_k$は下半直線とわかった.
+
+$(2-4^\circ)$\,$\bigcup\limits_{k=0}^{\infty}A_k$がもし最大数$a$を持つならばある番号$k$ s.t. $A_k\ni a$で$a$が$A_k$の最大数になってしまう（$a$は$A_k$より広い$\bigcup\limits_{k=0}^{\infty}A_k$で最大数なので）.従って$\bigcup\limits_{k=0}^{\infty}A_k$に最大数はない.
+
+以上により, $\bigcup\limits_{k=0}^{\infty}A_k$は実数となり, さらに$\bigcup\limits_{k=0}^{\infty}A_k\subseteq M$ともわかった. \QED
+
+\begin{center}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+$A_k\subsetneq M$かつ$\bigcup\limits_{k=0}^{\infty}A_k= M$となる例は, 
+
+たとえば$A_k=i(1-1/k)$と$M=i(1)$.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+{\bf [例\PrintExerciseNo,\,自然対数の底の定義]} 第$n$項が$E_n=i\left(\left(1+\cfrac{1}{n}\right)^n\right)=\left\{q\in\mathbb{Q}:q<\left(1+\cfrac{1}{n}\right)^n\right\}$で定義される実数列は教義単調増大となり, 収束する.
+
+\medskip
+
+[証明] $(1^\circ)$\,実は, $\left(1+\cfrac{1}{n}\right)^n<\left(1+\cfrac{1}{n+1}\right)^{n+1}$
+になる（後述する[例\Zref{eの定義}]より）.よって$E_k\subsetneq E_{k+1}$の増大列になる.
+
+$(2^\circ)$\,実は, $(\forall n\in\mathbb{N})\left[\left(1+\cfrac{1}{n}\right)^n<3\right]$が成り立つので（後述する[例\Zref{eの定義}]より）, $(\forall k\in\mathbb{N})\left[E_k\subsetneq i(3)\right]$が成り立つ.従って, $\bigcup\limits_{k=0}^{\infty}E_k\subseteq i(3)$となり, $\bigcup\limits_{k=0}^{\infty}E_k\in\mathbf{R}$になる. \QED
+
+\vsp{20}
+
+
+\quad さて, 教義単調増大（$<$）を広義単調増大（$\leq$）に置き換えても上記の定理は成立する.証明はほぼ同じになる.
+
+\vsp{20}
+
+%補題６０
+\refstepcounter{ExerciseNo}\label{単調増大列の収束（デデキント）2}
+{\bf [定理\PrintExerciseNo]} ある実数$M$と広義単調増大する実数の系列$(A_k)_{k=0}^\infty$があり, $A_0\subseteq A_1\subseteq\cdots \subseteq M$と抑えられるとき, $\bigcup\limits_{k=0}^{\infty}A_k$は実数となり, なおかつ$\bigcup\limits_{k=0}^{\infty}A_k\subseteq M$となる.
+
+すなわち, 上に有界な広義単調増大列の収束する.
+
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+\medskip
+
+\quad 狭義単調減少列（$\supsetneq $）および単調減少列（$\supseteq$）の極限は, たとえば, $A_m=\left(-\infty,2+\cfrac{1}{m}\right)_\mathbb{Q}$を考えると, $\bigcap\limits_{ｍ=0}^{\infty}A_m=(-\infty,2]_\mathbb{Q}$となるので下組に最大数が存在してしまい, 我々の定義の実数にはならない.
+
+しかし, $-A_m=\left(-\infty,-2-\cfrac{1}{m}\right)_\mathbb{Q}$を考えば, $\bigcup\limits_{ｍ=0}^{\infty}(-A_m)=(-\infty,-2)_\mathbb{Q}$となるので, $-\bigcup\limits_{ｍ=0}^{\infty}(-A_m)=(-\infty,2)_\mathbb{Q}$を$A_m$の収束値と定義すれば下に有界な減少列の場合も収束する.よって減少列の場合は$\lim\limits_{k\to\infty}A_k$を$-\bigcup\limits_{k=0}^{\infty}(-A_k)$で定義する.
+
+
+
+
+
+\vsp{20}
+
+{\bf [定理\PrintExerciseNo]} 実数の系列$A_0\supsetneq A_1\supsetneq A_2\supsetneq\cdots を$を$\supsetneq M$とある実数$M$で下から抑えられるとき, 
+増大列$-A_0\subsetneq -A_1\subsetneq -A_2\subsetneq\cdots \subsetneq-M$と考えれば, [定理\Zref{単調増大列の収束（デデキント）}]により
+$-\bigcup\limits_{k=0}^{\infty}(-A_k)$は実数となり, $\bigcup\limits_{k=0}^{\infty}(-A_k)\subseteq -M$つまり
+$-\bigcup\limits_{k=0}^{\infty}(-A_k)\supseteq M$となる.
+
+
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+
+\qquad 広義単調減少も同様の命題が成り立つ.
+
+\vsp{10}
+
+{\bf [定理\PrintExerciseNo]} 実数の系列$A_0\supseteq A_1\supseteq A_2\supseteq\cdots を$を$\supsetneq M$とある実数$M$で下から抑えられるとき, 
+増大列$-A_0\subseteq -A_1\subseteq -A_2\subseteq\cdots \subseteq-M$と考えれば, 
+$-\bigcup\limits_{k=0}^{\infty}(-A_k)$は実数となり, $\bigcup\limits_{k=0}^{\infty}(-A_k)\subseteq -M$つまり
+$-\bigcup\limits_{k=0}^{\infty}(-A_k)\supseteq M$となる.
+
+\begin{center}
+    ***
+\end{center}
+
+\vsp{20}
+
+\quad 逆に（？）, 任意の実数は広義単調増大有理数列で収束できるという命題を証明しよう.この命題を使って実数どうしの四則演算を定義することもできる（解析概論は乗法からそのやり方をしている.本書でも, 最後の命題である異なる実数の集合の同型を示す[定理\Zref{Rの同型定理}]でそれをして見せる）.
+
+\vsp{10}
+
+\refstepcounter{ExerciseNo}\label{実数の単調増大近似}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo,\, 実数の単調増大近似]} 任意の実数$A$に対して有利切断の系列である
+$i(r_0)\subseteq i(r_1)\subseteq i(r_2)\subseteq \cdots\subsetneq A$が存在し, $\bigcup\limits_{n=1}^\infty i(r_n)=A$とできる.
+
+\medskip
+
+[証明] 幅$1$で[補題\Zref{両側有理数}]を使えばある有理数$r_0$があって$i(r_0)\subsetneq A\subsetneq i(r_0+1)$とできる.次に, 幅$1/10$で[補題\Zref{両側有理数}]を使えばある有理数$s_1$があって$i(s_1)\subsetneq A\subsetneq i(s_1+1/10)$とできる.
+$r_1$を$r_1=\max\{r_0,s_1\}$と定義すれば$i(r_0)\subseteq i(r_1)$となる.この操作を続けて, 任意の$n$ステップ目では, 幅$1/10^n$で[補題\Zref{両側有理数}]を使えばある有理数$s_n$があって$i(s_n)\subsetneq A\subsetneq i(s_n+1/10^n)$とできる.
+$r_n$を$r_n=\max\{r_{n-1},s_n\}$と定義すれば$i(r_{n-1})\subseteq i(r_n)$となる.
+
+以下で, $\bigcup\limits_{n=1}^\infty i(r_n)=A$を示そう.任意の$n$番目で$i(r_n)\subsetneq A$なので$\bigcup\limits_{n=1}^\infty i(r_n)\subseteq A$は明らかである.逆に, 任意の$q\in A$をとる.$A$は最大数をもたないのである$\bar{q}\in A$があって$q<\bar{q}$とできる.
+
+任意の$n$番目で$i(r_n)\subsetneq A\subsetneq i(r_n+1/10^n)$なので, 
+$q<\bar{q}<r_n+1/10^n$が成立する.従って, ある番号$N$ s.t. $\bar{q}-q>1/10^N$で$q<r_N$となる.したがってこの番号$N$で$q\in i(r_N)$となる. \QED
+
+\vsp{20}
+
+
+{\bf [系\PrintExerciseNo,\, 十進数展開]}（解析概論；付録Ⅰ,定理１２） 任意の実数$A$に対して, ある整数$a^{(0)}$と自然数列$(a^{(k)})_{k=1}^{\infty}$が存在して$A=\bigcup\limits_{j=1}^\infty i(a^{(0)}.a^{(1)}a^{(2)}a^{(3)}\cdots a^{(j-1)})$と十進法で無限小数展開できる.
+
+\medskip
+
+[証明] 任意の有理数$r=\cfrac{m}{n}$は$m\divisionsymbol n$により十進法の無限小数で表せる.従って, [定理\Zref{実数の単調増大近似}]で構成した有利切断の近似列$i(r_0)\subseteq i(r_1)\subseteq \cdots\to A$における, 各有理数$r_n$が$r_n=a_n^{(0)}.a_n^{(1)}a_n^{(2)}\cdots $と無限小数展開できる.
+以下でまず$A\supsetneq i(0)$の場合で証明する.正の実数$A$の大きさによっては, 取ってこられた$r_0,r_1,\cdots , r_{N-1}$がマイナスになっている可能性があるので, 
+自然数$N$を[公理\Zref{自然数の部分集合には最小数が存在する}]を使って$N=\min\{n\in\mathbb{N}:i(1/10^{n})\subsetneq A)\}$とおいて, 
+
+自然数列$a^{(j)}$を, 
+$j\leq N-1$（$N=0$の場合は偽の前提）では$a^{(j)}=0$で定義し, 
+$j\geq N$では
+$a^{(j)}=a^{(j)}_j$で
+定義する.このとき, 定理\Zref{実数の単調増大近似}作り方での$r_j$は$j\leq k$で$r_k-r_j\leq1/10^j$なので（これは$i(r_j)\subseteq i(r_k)\subsetneq A\subsetneq i(r_j+1/10^j)$のため）, $j\leq k$で$r_j$と$r_k$は小数第$j-1$位までは一致する.
+よって, 
+$a^{(0)}.a^{(1)}\cdots a^{(j-1)}\leq a^{(0)}.a^{(1)}\cdots a^{(j-1)}a_j^{(j)}a_j^{(j+1)}\cdots = r_{j}$となり, 
+$\bigcup\limits_{j=1}^\infty i(a^{(0)}.a^{(1)}\cdots a^{(j-1)})\subseteq \bigcup\limits_{j=1}^\infty i(r_j)$が成り立つが, 逆に, 任意の$q\in\bigcup\limits_{j=1}^\infty i(r_j)$に対して$q\in i(r_N)$ i.e., $q<r_N$となる番号$N$をとり, $r_N-q>1/10^{L-1}$となる番号$L$をとれば, $1/10^{L-1}\geq r_{L}-a^{(0)}.a^{(1)}\cdots a^{(L-1)}$なので（これは$r_{L}$と$a^{(0)}.a^{(1)}\cdots a^{(L-1)}$は小数第$L-1$位までは一致するため）, このとき$q\in i(a^{(0)}.a^{(1)}\cdots a^{(L-1)})$となる.従って$\bigcup\limits_{j=1}^\infty i(a^{(0)}.a^{(1)}\cdots a^{(j-1)})= \bigcup\limits_{j=1}^\infty i(r_j)=A$がわかった.
+$A\subsetneq i(0)$の場合は, $-A=\bigcup\limits_{j=1}^\infty i(a^{(0)}.a^{(1)}a^{(2)}a^{(3)}\cdots a^{(j-1)})$とすれば,
+
+\vsp{-20}
+\begin{align*}
+  A &= \bigcup_{j=1}^\infty i(-a^{(0)}.a^{(1)}a^{(2)}a^{(3)}\cdots a^{(j-1)}) \\
+    &= \bigcup_{j=1}^\infty i((-a^{(0)}).a^{(1)}a^{(2)}a^{(3)}\cdots a^{(j-1)})
+\end{align*}になる（$-i(q)=i(-q)$を使った）. $A=i(0)$の場合は$i(0)$自体を小数展開とみることにしよう. \QED
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+円周率$\pi$の話を一か所出したので, 
+
+$\pi$が「実数になる」という証明を一応書いておく.
+
+この証明は平面上の弧長の定義を含むので, 
+
+不本意ながら, 完全な証明にはなっていない.
+
+\vsp{-5}
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+{\bf [事実\PrintExerciseNo,\, 円周率]} 直径$1$の円の全周長を$\pi$と定義すれば
+
+$\pi$は実数である.
+
+\medskip
+
+[証明のスケッチ] 直径$1$の円が平面上にあるとする.数列$(r_n)_{n=0}^\infty$の初項$r_0$を内接する正六角形の全周長である$3$で定義する.
+
+ステップ
+$1$として, $\overline{P_{k}^{(1)}P_{k+1}^{(1)}}=1/10$となる一周を超えない最大長の点列$P_0^{(1)},...,P_{n(1)}^{(1)}$
+を円周上にとって, 弦の長さ$\overline{P_{k}^{(1)}P_{k+1}^{(1)}}$の総和を$r_1$とおく（このとき$n(1)=31$で$r_1=3.1$となる）.
+
+ステップ
+$2$として, $\overline{P_{k}^{(2)}P_{k+1}^{(2)}}=1/10^2$となる一周を超えない最大長の点列$P_0^{(2)},...,P_{n(2)}^{(2)}$
+を円周上にとって, 弦の長さ$\overline{P_{k}^{(2)}P_{k+1}^{(2)}}$の総和を$r_2$とおく（このとき$n(2)=314$で$r_2=3.14$となる）.
+
+\vsp{5}
+
+このステップを続けたとき生み出される$(r_n)_{n=1}^\infty$に無数に新しい有理数$r_n$が出てくること（つまり$\pi$が無理数であること）は証明を要するものであるが, それは本命題では必要ではない.とにかく広義単調増大有理数列$r_0\leq r_1\leq \cdots$は生成されるが, 各$r_j$は円に外接する正方形の全周長$4$をこえないことは幾何的には明らかである.従って$i(r_0)\subseteq i(r_1)\subseteq \cdots i(4)$となるので, [定理\Zref{単調増大列の収束（デデキント）2}]により$\bigcup\limits_{k=1}^\infty i(r_k)$は実数になる.$\bigcup\limits_{k=1}^\infty i(r_k)$が円の全周長と一致することは幾何的には明らか.つまり, 円周率$\pi$はわれわれの数直線$\mathbf{R}$上に存在する数なのである. \QED
+
+\vsp{10}
+
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad\quad 円周率では$32$桁目に$0$があらわれるので常には$r_j<r_{j+1}$ではない.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\begin{center}
+    ***
+\end{center}
+
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+
+                   {\LARGE\bf 第Ⅷ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE「数」としてみた実数列の収束性}
+           
+       {\LARGE （Weierstrassの定理, 単調増大列,}   
+
+              {\LARGE 等比級数, eの無理数性）}   
+         
+         
+    \end{center}
+\newpage
+
+\begin{center}
+    --- MEMO ---
+\end{center}
+
+
+\newpage
+
+
+
+\quad さて, ここからは実数をあらわす記号としては$x,y,z,\cdots $などを主に用い, $x\subsetneq y$は$x<y$で書き, ${\rm abs}(x)$は$|x|$で書く. ${\rm LOG}[x](y)$は$\log_xy$と書き, 指数$x\uparrow{}y$は$x^y$とかく. 
+さらに, すべての有理数$q$に対して$i(q)$を$q$と書く. 例えば, $i(0)=0$, $i(1)=1$である.このように「記号を変更」した$\mathbf{R}$を$\mathbb{R}$で書いて区別することにする.記号を変更しただけなので$\mathbf{R}$と$\mathbb{R}$は順序同型である.
+
+めでたく, 「実数の公理」を要請をせず, 集合的な操作だけで実数の全体集合$\mathbb{R}$が完成した. $\mathbf{R}$に実数の全体集合という名前を付けただけだが, 四則演算と絶対値も導入され, しかも$\mathbb{R}\supseteq\mathbb{Q}$である\footnote{正確には$\mathbf{R}\supseteq i(\mathbb{Q})$だが$i(\mathbb{Q})$とは$\mathbb{Q}$順序同型なので四則演算も一致する（証明は最後の定理\Zref{Rの同型定理}を見てほしい）.}ので, われわれの$\mathbb{R}$は数の集合といって差支えはない（？）といえる.
+
+\vsp{10}
+
+\quad それでは, 数としての, 実数の世界に入ろう. まず, 実数の全体集合$\mathbb{R}$では, 以下の[定理\Zref{Dedekindの定理2}]成立していることを確認することからスタートする. これを「原理」として, 実数上の解析学を始めてみよう. ただし, $\mathbb{D}$を$\mathbb{R}$の部分集合として, $\mathbb{D}|\mathbb{D}^{\rm c}$が「広義の切断」であるということを, $(1^\circ)$, $\mathbb{D}\neq\phi$である, $(2^\circ)$, $\mathbb{D}^{\rm c}\neq\phi$である, $(3^\circ)$, $(\forall d\in\mathbb{D})(\forall d'\in\mathbb{D}^{\rm c})\left[d<d'\right]$である, の$(1^\circ)\sim(3^\circ)$の3条件を満たすものと定義する（切断の下組に最大数があってもなくてもよい）.
+
+実数の切断の下組$\mathbb{D}$に最大数がない場合に$\mathbb{D}^{\rm c}=[\max\mathbb{D},\infty)$をすでに証明したが, 
+広義の実数の切断の下組$\mathbb{D}$に最大数がある場合に$\mathbb{D}=(-\infty,\max\mathbb{D}]$となることは$\mathbb{D}$が下半直線となることから明らかなので[定理\Zref{Dedekindの定理}]の証明ですでに証明が済んでいるといえる. またこの場合は$\mathbb{D}^{\rm c}=(\max\mathbb{D},+\infty)$となっている. よって以下の[定理\Zref{Dedekindの定理2}]はわれわれが構成した$\mathbb{R}$においてはすでに証明できている.
+
+
+\vsp{20}
+\refstepcounter{ExerciseNo}\label{Dedekindの定理2}
+\addtocounter{ExerciseNo}{-1}
+{\bf [原理\PrintExerciseNo]} （Dedekindの定理；解析概論, 定理１）
+$\mathbb{R}$に対する, 任意の広義の切断$\mathbb{D}|\mathbb{D}^{\rm c}$に対して, 
+ある実数$d_1\in\mathbb{R}$が存在し$\mathbb{D}=(-\infty,d_1)$かつ$\mathbb{D}^{\rm c}=[d_1,+\infty)$となるか, 
+
+またはある実数$d_2\in\mathbb{R}$が存在し$\mathbb{D}=(-\infty,d_2]$かつ$\mathbb{D}^{\rm c}=(d_2,+\infty)$となる. \QED
+
+\vsp{20}
+
+\quad このDedekindの定理を使えば, 「有界な実数の集合には上限と下限がある」というかたちの実数の連続性であるWeierstrassの定理を証明することができる.これは数列$(a_n)_{n=1}^\infty$の収束$\lim\limits_{n\to\infty}a_n=\alpha$を議論するための道具と思っていいと思う.
+
+
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\vsp{5}
+
+いちおう上界および下界という言葉について説明する.
+
+全順序集合$(X\geq)$において, ある部分集合$S\subseteq X$があったとき, 
+ 
+元$u$が$X$の上界であるとは, 
+ $(\forall x\in S)\left[u\geq x\right]$であること, 
+
+元$l$が$X$の下界であるとは, $(\forall x\in S)\left[x\geq l\right]$であることと定義する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+%定理１６
+\refstepcounter{ExerciseNo}\label{Weierstrassの定理}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo, Weierstrassの定理]} 空集合でない, 下に（resp. 上に）有界な, 実数のみを要素とする集合$\mathbb{S}$に対して, 下限 i.e., 最大の下界（resp. 上限 i.e., 最小の上界）が実数として存在する.
+
+\medskip
+
+[証明] Dedekindの定理（[定理\Zref{Dedekindの定理2}]）を使って証明してみよう.要素を実数のみとする空でない集合$\mathbb{S}$に対する下界の集合$\mathbb{L}=\{l\in\mathbb{R}:(\forall s\in\mathbb{S})\left[l\leq s\right]\}$が仮定により空集合でないとする.このとき, $\max{\mathbb{L}}$が実数として存在することを以下で証明する.
+
+実は, $\mathbb{L}|\mathbb{L}^{\rm c}$は「広義の実数の切断」になっている.というのは, まず$\mathbb{L}\neq\phi$および$\mathbb{L}^{\rm c}\neq\phi$はよい.また「下界である$l$は下界でない$l'$より常に小さい\footnote{$l\in\mathbb{L}$ならば$(\forall s\in \mathbb{S})\left[l\leq s\right]$である.一方で, $l'\notin\mathbb{L}$ならば$(\exists s\in \mathbb{S})\left[l>s\right]$である.従って, ある$s\in\mathbb{S}$をとれば, $(\forall l\in\mathbb{L})(\forall l'\in\mathbb{L}^{\rm c})\left[l\leq s<l'\right]$つまり$(\forall l\in\mathbb{L})(\forall l'\in\mathbb{L}^{\rm c})\left[l<l'\right]$になる.}」ので$(\forall l\in\mathbb{L})(\forall l'\in\mathbb{L}^{\rm c})\left[l<l'\right]$は正しい.従って, $\mathbb{L}|\mathbb{L}^{\rm c}$は広義の実数の切断になっている.よって, [定理\Zref{Dedekindの定理2}]を使えば, ある実数$l_0$が存在して, $\mathbb{L}=(-\infty,l_0]$または$(-\infty,l_0)$となっている.実は, 前者のケース$l_0\in\mathbb{L}$, i.e., 下界の集合$\mathbb{L}$が$\mathbb{L}=(-\infty,l_0]$のみが正しい（後者の場合は起こらない）.というのは, まず, どちらのケースにしても「任意の有理数$q$は, もし$q<l_0$ならば$q\in\mathbb{L}$となる, i.e., $q$は$\mathbb{S}$の下界となる」（{\bf＊}）は正しい.それを確認した上で, $(1^\circ)$\, まず, $\mathbb{S}$に最小数$s_0$が存在する場合はその$s_0$でもって$s_0=\max{\mathbb{L}}$となるので\footnote{任意の下界$l\in\mathbb{L}$に対して, $s_0$も$s_0\in\mathbb{S}$なのだから$s_0\geq l_0$となる.よって$s_0=\max\mathbb{L}$（今回は$s_0\in\mathbb{L}$なので）.}, $\mathbb{L}=(-\infty,s_0]$となりちゃんと前者の場合にっている.
+$(2^\circ)$\, $\mathbb{S}$に最小数$s_0$が存在しない場合は, 
+実は, $l_0$に対して「$(\exists s_0\in\mathbb{S})\left[s_0<l_0 \right]$でない」が真となる.というのは, もし$(\exists s_0\in\mathbb{S})\left[s_0<l_0 \right]$なら上述の（{\bf ＊}）により$s_0$が下界となり$\mathbb{S}$の最小数となってしまうためである.よって, 「$(\exists s_0\in\mathbb{S})\left[s_0<l_0 \right]$でない」つまり$(\forall s\in\mathbb{S})\left[s\geq l_0 \right]$が真になる.これは$l_0$が下界であることを意味する.つまり, $l_0\in\mathbb{L}$, i.e., 前者の場合である$\mathbb{L}=(-\infty,l_0]$を意味する.なぜなら上述の（{\bf ＊}）により任意の有理数$q$ s.t. $q<l_0$は$q\in\mathbb{L}$となるからである. \QED
+
+
+
+\begin{center}
+    ***
+\end{center}
+
+
+\quad さて, 実数$\alpha$に対して実数列$a_0,a_1,a_2,\cdots$が収束する, というのを, 
+
+$(\forall \epsilon\in\mathbb{R}_+)(\exists N\in\mathbb{N})[n\in\mathbb{N}\land n\geq N\Rightarrow |a_n-\alpha|<\epsilon]$
+で定義する（ただし$\mathbb{R}_+=\{x\in\mathbb{R}:x>0\}$で略記）.これを$\lim\limits_{n\to \infty}a_n=\alpha$と表記する.
+
+\vsp{20}
+
+%補題３７
+\refstepcounter{ExerciseNo}\label{増大j(N)}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 狭義単調増大する自然数列$j(0)<j(1)<j(2)<\cdots $は任意の自然数$N$にたいし, ある番号$n$で$N<j(n)$となる.
+
+\medskip
+
+[証明] この当たり前の命題は, 鳩ノ巣論法で証明するしかない.仮に命題が偽であるとして, $(\forall n\in\mathbb{N})[j(n)\leq N]$であるとすると, $\{0,1,2,\cdots,N\}$という基数$N+1$の有限集合に, $\{j(0),j(1),j(2),\cdots ,j(N),\cdots\}$という序数$N+1$以上の部分集合があることによりある番号$n,m$ s.t. $n<m$で$j(n)=j(m)$となる.これは$(j(n))_{n<\infty}$の狭義単調増大性に矛盾. \QED
+
+\vsp{20}
+
+%補題３８
+\refstepcounter{ExerciseNo}\label{収束数列の部分数列は}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} （解析概論, 定理３）収束数列の部分数列は, もとの極限値に収束する.
+
+\medskip
+
+[証明] この言明の定式化を含めて証明すると, $j(0)< j(1)< j(2)<\cdots $を狭義単調増大する自然数列として, 
+ある実数$\alpha$に対して$\lim\limits_{n\to\infty}a_n=\alpha$ならば$\lim\limits_{n\to\infty}a_{j(n)}=\alpha$ということを言っている.これは, 任意の正数$\epsilon>0$に対して, $(\forall n\geq N)[|a_n-\alpha|<\epsilon]$となる自然数$N(\epsilon)$をとり, [補題\NumToZenkaku{\getrefnumber{増大j(N)}}]により$N(\epsilon)<j(N_2)$となる自然数$N_2$をとれば, $(\forall n\in\mathbb{N})\left[n\geq N_2\Rightarrow |a_{j(n)}-\alpha|<\epsilon\right]$となるので正しい. \QED
+
+
+
+\vsp{20}
+
+%補題４２
+\refstepcounter{ExerciseNo}\label{単調増大sup}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo]} 単調増大列$a_0<a_1<a_2<\cdots$は,  値の集合$\{a_n : n\in\mathbb{N}\}$が上に有界ならば, その上界の最小数を$\sup\{a_n:n\in\mathbb{N}\}$書くと, $\lim\limits_{n\to\infty}a_n=\sup\{a_n:n\in\mathbb{N}\}$となる.これを数列$(a_n)_{n=1}^\infty$の上限という.
+さらに, $(\forall n\in\mathbb{N})\left[a_n\leq\sup\{a_n:n\in\mathbb{N}\}\right]$も成立する.
+
+\medskip
+
+[証明] 数列の値の集合$\{a_n : n\in\mathbb{N}\}$が上に有界ならば, その上界の集合を$\mathbb{U}$とおくと, Weierstrassの定理（定理\NumToZenkaku{\getrefnumber{Weierstrassの定理}}）により実数の順序に関して「最小の上界」である実数$\min{\mathbb{U}}\in\mathbb{R}$が存在する.このとき, 任意の正の数$\epsilon$に対して, $\min{\mathbb{U}}-\epsilon$は$\min{\mathbb{U}}$を下回るので値の集合$\{a_n : n\in\mathbb{N}\}$の上界ではなくなるからある$a_p\in\{a_n : n\in\mathbb{N}\}$があって$a_p>\min{\mathbb{U}}-\epsilon$となる.$p$以降の番号$n$では数列は単調増大するから$a_n>a_p>\min{\mathbb{U}}-\epsilon$となる.よって, $(\forall n\geq p)[|a_n-\min{\mathbb{U}}|<\epsilon]$となり, $\lim\limits_{n\to\infty}a_n=\min{\mathbb{U}}\in\mathbb{R}$となる.
+また, $\min{\mathbb{U}}=\sup\{a_n : n\in\mathbb{N}\}$は「最小の上界を$\sup$と書く」という定義そのままである.
+
+さらに, 任意の
+$\{a_n:n\in\mathbb{N}\}$の上界$u$に対して$(\forall n\in\mathbb{N})\left[a_n\leq u\right]$だから, とくにそういう$u$の中で最小を$\sup\{a_n:n\in\mathbb{N}\}$と表記するのだから$(\forall n\in\mathbb{N})\left[a_n\leq\sup\{a_n:n\in\mathbb{N}\}\right]$が成立する. \QED
+
+\vsp{10}
+
+広義の増大列$a_0\leq a_1\leq a_2\leq\cdots$でも証明はほぼ変わらず, 
+また減少列$a_0\geq a_1\geq a_2\geq\cdots$でも同じなので, 
+まとめると, 以下の定理になる.
+
+\vsp{10}
+
+
+%補題４３
+\refstepcounter{ExerciseNo}\label{有界なる単調数列は収束する.}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo]} （解析概論,定理６）有界なる単調数列は収束する（下界の最小数は下限といい$\inf\{a_n:n\in\mathbb{N}\}$と書く）.
+
+
+
+\begin{center}
+    \hspace*{1cm}\hrulefill\hspace*{3cm}
+
+この定理から以下の系が得られる.
+
+下の命題はよく使われる割に説明が省略されることが多い不遇な命題である.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\end{center}
+
+
+%補題４３
+\refstepcounter{ExerciseNo}\label{左右の極限をとる}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo]} $(1^\circ)$\, 増大する数列$(a_n)_{n=1}^\infty$が$(\forall n\in\mathbb{N})\left[a_n<u\right]$ないし$(\forall n\in\mathbb{N})\left[a_n\leq u\right]$のとき, $\lim\limits_{n\to\infty}a_n\leq u$であり, 
+$(2^\circ)$\, 増大する数列$(a_n)_{n=1}^\infty$が$(\forall n\in\mathbb{N})\left[l<a_n\right]$ないし$(\forall n\in\mathbb{N})\left[l\leq a_n\right]$のとき, $l\leq \lim\limits_{n\to\infty}a_n$であり, 
+$(3^\circ)$\, 減少する数列$(b_n)_{n=1}^\infty$が$(\forall n\in\mathbb{N})\left[l<b_n\right]$ないし$(\forall n\in\mathbb{N})\left[l\leq b_n\right]$のとき, $l\leq \lim\limits_{n\to\infty}b_n$であり, 
+$(4^\circ)$\, 減少する数列$(b_n)_{n=1}^\infty$が$(\forall n\in\mathbb{N})\left[b_n<u\right]$ないし$(\forall n\in\mathbb{N})\left[b_n\leq u\right]$のとき, $\lim\limits_{n\to\infty}b_n\leq u$である.
+
+
+\medskip
+
+[証明] このなかで$2^\circ$と$4^\circ$は自明であるともいえるが一度は疑問を持たれることも多いので一応証明する.$(1^\circ)$\, 増大する数列$(a_n)_{n=1}^\infty$が$(\forall n\in\mathbb{N})\left[a_n<u\right]$ないし$(\forall n\in\mathbb{N})\left[a_n\leq u\right]$であるとする.これは$u$が数列$(a_n)_{n=1}^\infty$の上界ということになるが, [定理\Zref{単調増大sup}]より存在する$\sup\{a_n:n\in\mathbb{N}\}$は最小の上界なので, $\sup\{a_n:n\in\mathbb{N}\}\leq u$が成立する.
+
+\vsp{5}
+
+$(2^\circ)$\, 増大する数列$(a_n)_{n=1}^\infty$が$(\forall n\in\mathbb{N})\left[l<a_n\right]$ないし$(\forall n\in\mathbb{N})\left[l\leq a_n\right]$であるとする.[定理\Zref{単調増大sup}]より$(\forall n\in\mathbb{N})\left[a_n\leq\sup\{a_n:n\in\mathbb{N}\}\right]$であるから, $l\leq \sup\{a_n:n\in\mathbb{N}\}$が成り立つ.
+
+減少列$(b_n)_{n=1}^\infty$に関する$(3^\circ)$と$(4^\circ)$の場合も同様である. \QED
+
+
+
+
+
+
+\begin{center}
+    ***
+\end{center}
+
+
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+ここからは自然対数の底$e$の無理数性の証明に向かおう.
+
+そのために, 等比級数の和の公式を証明しておこう.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+
+\refstepcounter{ExerciseNo}\label{等比級数}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} $0\leq r<1$のとき$S_n=1+r+r^2+\cdots r^n$は収束し, $\lim_{n\rightarrow}S_n=\cfrac{1}{1-r}$である.
+\medskip
+
+[証明] $S_n<S_{n+1}$であるから単調増大で, $(\forall n\in\mathbb{N})\left[S_n<\cfrac{1}{1-r}\right]$であるから（これは, $1+r+\cdots+r^n<\cfrac{1}{1-r}$
+
+$\Leftrightarrow\cfrac{(1+r+\cdots+r^n)-r(1+r+\cdots+r^n)-1}{1-r}<0$
+
+$\Leftrightarrow\cfrac{-r^n}{1-r}<0\Leftrightarrow\text{真}$のためである）, 
+
+単調増大で上に有界なので[定理\Zref{単調増大sup}]により$\lim\limits_{n\to\infty}S_n$は収束する.上の式変形で, $\left|\cfrac{1}{1-r}-S_n\right|=\left|\cfrac{r^n}{1-r}\right|$も示されているので, 
+
+$(\forall \epsilon\in\mathbb{R}_+)\left[n\geq\log_r\epsilon(1-r)\rightarrow\left|\cfrac{1}{1-r}-S_n\right|<\epsilon\right]$. \QED
+
+
+\vsp{20}
+
+%５０
+\refstepcounter{ExerciseNo}\label{階乗を等比で}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 補助的な式として, $n\geq2$ならば$\cfrac{1}{n!}<\cfrac{1}{2^{n-1}}$となる.
+\medskip
+
+[証明] もし$2$以上の自然数$n$で$n!>2^{n-1}$が成立するならば$(n+1)!=(n+1)\cdot n!>(n+1)\cdot2^{n-1}\geq 2\cdot2^{n-1}=2^{(n+1)-1}$となるので, $2!\geq 2^{2-1}$とあわせれば, 数学的帰納法により, 任意の$2$以上の自然数$n$で$n!>2^{n-1}$となり, $1/n!<1/2^{n-1}$. \QED
+
+\newpage
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+じつは$e$はマクローリン級数の収束のほうが先に証明できる.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+
+\refstepcounter{ExerciseNo}\label{eのマクローリン展開}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]} （$e$のマクローリン級数）$n$項目を$e'_n=1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}$とする数列$(e'_n)_{n=1}^\infty$は収束する.
+\medskip
+
+[証明] 補題\NumToZenkaku{\getrefnumber{階乗を等比で}}より$n\geq2$で$\cfrac{1}{n!}<\cfrac{1}{2^{n-1}}$であるので, $e'_n<1+1+\cfrac{1}{2}+\cfrac{1}{2^2}+\cdots+\cfrac{1}{2^{n-1}}<3$である（$1+\cfrac{1}{2}+\cfrac{1}{2^2}+\cdots+\cfrac{1}{2^{n-1}}=\cfrac{1-\cfrac{1}{2^n}}{1-\cfrac{1}{2}}<2$であるため）.$e'_n<e'_{n+1}$より単調増大で$3$を上界にもつから[定理\Zref{単調増大sup}]により$(e'_n)_{n=1}^\infty$は収束列である. \QED
+
+
+\vsp{20}
+
+%例１１０
+\refstepcounter{ExerciseNo}\label{eの定義}
+\addtocounter{ExerciseNo}{-1}
+{\bf [例\PrintExerciseNo]}（$e$の定義）数列$e_n=\left(1+\cfrac{1}{n}\right)^n$は収束する.よって実数$e$を$\lim\limits_{n\to\infty}\left(1+\cfrac{1}{n}\right)^n=e$で定義する.
+
+\medskip
+
+[証明] $(1^\circ)$\,まず, 先に
+$\{e_n\}_{n<\infty}$が上に有界のことを言おう.これは, $e_n$を二項展開すれば, 
+
+$e_n=1+\cfrac{n}{1!}\cdot\cfrac{1}{n}+\cfrac{n(n-1)}{2!}\cdot\cfrac{1}{n^2}+\cfrac{n(n-1)(n-2)}{3!}\cdot\cfrac{1}{n^3}+\cdots+\cfrac{1}{n^n}$
+
+$=1+\cfrac{1}{1!}+\cfrac{(1-1/n)}{2!}+\cfrac{(1-1/n)(1-2/n)}{3!}$
+
+$+\cdots+\cfrac{(1-1/n)(1-2/n)\cdots(1-(n-1)/n)}{n!}$
+
+であるが\footnote{$(1-1/n)(1-2/n)\cdots(1-(n-1)/n)=\cfrac{(n-1)!}{n^{n-1}}$であるので, 最後の項は$(1-1/n)(1-2/n)\cdots(1-(n-1)/n)/n!=\cfrac{1}{n^{n-1}}\cdot\cfrac{1}{n}=\cfrac{1}{n^n}$である.}, これは$<1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}=e'_n$
+
+であり, さきの[例\Zref{eのマクローリン展開}]により, 
+$<1+1+\cfrac{1}{2}+\cfrac{1}{2^2}+\cdots+\cfrac{1}{2^{n-1}}＜3$であるためである.
+
+$(2^\circ)$\,次に, $e_n$の単調増大をいう.これは, 
+$e_n=1+\cfrac{1}{1!}+\cfrac{(1-1/n)}{2!}+\cfrac{(1-1/n)(1-2/n)}{3!}+\cdots$
+
+$+\cfrac{(1-1/n)(1-2/n)\cdots(1-(n-1)/n)}{n!}$であり, $e_{n+1}$
+
+$=1+\cfrac{1}{1!}+\cfrac{(1-1/(n+1))}{2!}$
+
+$+\cfrac{(1-1/(n+1))(1-2/(n+1))}{3!}+\cdots$
+
+$\cdots+\cfrac{(1-1/(n+1))(1-2/(n+1))\cdots(1-n/(n+1))}{(n+1)!}$であるので, 項の数がふえ, しかも項それぞれが増大しているので, $e_n<e_{n+1}$となっている.
+
+従って, 数列$(e_n)_{n<\infty}$は単調増大で$3$を上界にもつから収束数列である. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{ca_n->ca}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 数列$(a_n)_{n=1}^\infty$が$\lim\limits_{n\to\infty}a_n=\alpha$ならば, 任意の実数$c$にたいして, 数列$(ca_n)_{n=1}^\infty$は収束し, $\lim\limits_{n\to\infty}ca_n=c\alpha$である.
+\medskip
+
+[証明] $\lim\limits_{n\to\infty}a_n=\alpha$, つまり, 
+
+$(\forall \epsilon'\in\mathbb{R}_+)(\exists N\in\mathbb{N})(\forall n\in\mathbb{N}) \left[n\geq N\Rightarrow |a_n-\alpha|<\epsilon'\right]$であるとする.
+任意の正数$\epsilon$にたいして$\epsilon'_\epsilon=\epsilon/|c|$をとれば,
+
+
+\vsp{-35}
+\begin{align*}
+  &(\forall \epsilon \in \mathbb{R}_+)(\exists N \in \mathbb{N})(\forall n \in \mathbb{N}) \\
+  &\qquad \left[ n \geq N \Rightarrow |ca_n - c\alpha| < |c|\epsilon'_\epsilon = \epsilon \right]
+\end{align*}となる. \QED
+
+
+\medskip
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad\quad\quad\quad つまり, $\lim\limits_{n\to\infty}(ca_n)=c\cdot\lim\limits_{n\to\infty}a_n$である.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+
+%例１１０
+\refstepcounter{ExerciseNo}\label{a1+...+am->a1+...am}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]}数列$(a_n^{(1)})_{n=1}^\infty,\cdots ,(a_n^{(m)})_{n=1}^\infty$について, もし任意の$k\in\mathbb{N}$ s.t. $1\leq k\leq m$で$\lim\limits_{n\to\infty}a_n^{(k)}=\alpha_k$ならば, 数列$(a_n^{(1)}+\cdots+a_n^{(m)})_{n=1}^\infty$は, $\lim\limits_{n\to\infty}(a_n^{(1)}+\cdots+a_n^{(m)})=\alpha^{(1)}+\cdots+\alpha^{(m)}$.
+
+\medskip
+
+[証明] 任意の$k\in\mathbb{N}$ s.t. $1\leq k\leq m$で
+$\lim\limits_{n\to\infty}a_n^{(k)}=\alpha_k$つまり
+
+\vsp{-30}
+
+\begin{align*}
+  &(\forall \epsilon'_k \in \mathbb{R}_+)(\exists N^{(k)} \in \mathbb{N})(\forall n \in \mathbb{N}) \\
+  &\qquad \left[ n \geq N^{(k)} \Rightarrow |a^{(k)}_n - \alpha^{(k)}| < \epsilon'_k \right]
+\end{align*}
+
+\vsp{0}
+であるとする.
+任意の正数$\epsilon$に対して, 
+$\epsilon'_k=\epsilon/m$にとれば, 
+
+\begin{align*}
+  &(\forall \epsilon \in \mathbb{R}_+)(\exists N^{(k)} \in \mathbb{N})(\forall n \in \mathbb{N}) \\
+  &\qquad \left[ n \geq N^{(k)} \Rightarrow |a^{(k)}_n - \alpha^{(k)}| < \epsilon'_k = \epsilon/m \right]
+\end{align*}とできる.
+
+したがって, 
+$(\forall \epsilon\in\mathbb{R}_+)(\exists \max\{N^{(1)},\cdots ,N^{(m)}\}\in\mathbb{N})(\forall n\in\mathbb{N}) [n\geq \max\{N^{(1)},\cdots ,N^{(m)}\}$
+
+$\Rightarrow |(a^{(1)}_n+\cdots+a^{(m)}_n)-(\alpha^{(1)}+\cdots+\alpha^{(m)})|\leq\sum\limits_{k=1}^m|a_n^{(k)}-\alpha^{(k)}|<\epsilon/m+\cdots+\epsilon/m=\epsilon]$が成り立つ. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{a_n+-b_n->a+b}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo]} 数列$(a_n)_{n=1}^\infty$および$(b_n)_{n=1}^\infty$が$\lim\limits_{n\to\infty}a_n=\alpha$および$\lim\limits_{n\to\infty}b_n=\beta$ならば, $(a_n\pm b_n)_{n=1}^\infty$は収束し, $\lim\limits_{n\to\infty}(a_n\pm b_n)=\alpha\pm \beta$である.
+\medskip
+
+[証明] 補題\Zref{ca_n->ca}において$c=\pm1$とすれば, $(\pm  b_n)_{n=1}^\infty$は収束し, $\lim\limits_{n\to\infty}(\pm  b_n)=\pm \beta$である.さらに項数を$m=2$として補題\Zref{a1+...+am->a1+...am}を数列$(  a_n)_{n=1}^\infty$と$(\pm  b_n)_{n=1}^\infty$を足し算すれば$\lim\limits_{n\to\infty}(a_n\pm b_n)=\alpha\pm \beta$がわかる. \QED
+
+\medskip
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+\quad\quad つまり, $\lim\limits_{n\to\infty}(a_n\pm b_n)=\lim\limits_{n\to\infty}a_n\pm \lim\limits_{n\to\infty}b_n$である.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\medskip
+
+
+\refstepcounter{ExerciseNo}\label{a_nb_n->ab}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo]} 数列$(a_n^{(1)})_{n=1}^\infty$および$(a_n^{(2)})_{n=1}^\infty$について, もし$k=1,2$で$\lim\limits_{n\to\infty}a_n^{(k)}=\alpha^{(k)}$ならば, 数列$(a_n^{(1)} a_n^{(2)})_{n=1}^\infty$は収束し, $\lim\limits_{n\to\infty}(a_n^{(1)} a_n^{(2)})=\alpha^{(1)}\alpha^{(2)}$である.
+\medskip
+
+[証明] $k=1,2$で, 
+$\lim\limits_{n\to\infty}a_n^{(k)}=\alpha_k$つまり
+
+\vsp{-10}
+
+\begin{align*}
+  &(\forall \epsilon' \in \mathbb{R}_+)(\exists N^{(k)} \in \mathbb{N})(\forall n \in \mathbb{N}) \\
+  &\qquad \left[ n \geq N^{(k)} \Rightarrow |a^{(k)}_n - \alpha^{(k)}| < \epsilon' \right]
+\end{align*}であるとする.
+
+任意の正数$\epsilon$にたいして$\epsilon'=\min\{\sqrt{\epsilon/3},\,\epsilon/(3\cdot\alpha^{(1)}),\,\epsilon/(3\cdot\alpha^{(2)})\}$として, 
+$k=1,2$で, 
+
+$(\forall \epsilon\in\mathbb{R}_+)(\exists N^{(k)}_\epsilon\in\mathbb{N})(\forall n\in\mathbb{N}) [n\geq N^{(k)}_\epsilon\Rightarrow |a^{(k)}_n-\alpha^{(k)}|$
+
+$<\min\{\sqrt{\epsilon/3},\,\epsilon/(3\cdot\alpha^{(k)})\}]$とできる.
+
+ここで, $|(a_n^{(1)} a_n^{(2)})-(\alpha^{(1)}\alpha^{(2)}))|
+=|(a_n^{(1)}-\alpha^{(1)})( a_n^{(2)}-\alpha^{(2)})
++\alpha^{(1)}(a_n^{(2)}-\alpha^{(2)})
++(a_n^{(1)}-\alpha^{(1)})\alpha^{(2)}|$であるから, 
+$(\forall \epsilon\in\mathbb{R}_+)(\exists \max\{N^{(1)}_\epsilon,N^{(2)}_\epsilon\}\in\mathbb{N})(\forall n\in\mathbb{N}) [n\geq \max\{N^{(1)}_\epsilon,N^{(2)}_\epsilon\}
+\Rightarrow$
+
+$ |(a^{(1)}_na^{(2)}_n)-(\alpha^{(1)}\alpha^{(2)})|<\sqrt{\epsilon}\cdot\sqrt{\epsilon}/3+\alpha^{(1)}\cdot\epsilon/(3\cdot\alpha^{(1)})+\alpha^{(2)}\cdot\epsilon/(3\cdot\alpha^{(2)})=\epsilon/3+\epsilon/3+\epsilon/3=\epsilon$とわかる. \QED
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+ 下の命題は, $\lim\limits_{n\to\infty}(a_nb_nc_n)=\lim\limits_{n\to\infty}a_n\cdot\lim\limits_{n\to\infty}b_n\cdot\lim\limits_{n\to\infty}c_n$の数列が$m$個の場合である.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+
+\vsp{10}
+
+\refstepcounter{ExerciseNo}\label{a_1,,,a_m->a1,,,am}
+\addtocounter{ExerciseNo}{-1}
+{\bf [系\PrintExerciseNo]} $m$個の数列$(a_n^{(1)})_{n=1}^\infty,\,\cdots,\,(a_n^{(m)})_{n=1}^\infty$について, もし任意の$k\in\mathbb{N}$ s.t. $1\leq k\leq m$で$\lim\limits_{n\to\infty}a_n^{(k)}=\alpha^{(k)}$ならば, 数列$(a_n^{(1)}\cdot \cdots\cdot a_n^{(m)})_{n=1}^\infty$は収束し, $\lim\limits_{n\to\infty}(a_n^{(1)}\cdots a_n^{(m)})=\alpha^{(1)}\cdots\alpha^{(m)}$である.
+\medskip
+
+[証明] 補題\Zref{a_nb_n->ab}を$m$回適用すれば, 数列$(a_n^{(1)}\cdot \cdots\cdot a_n^{(m)})_{n=1}^\infty$が収束することがわかる.というのは, $(a_n^{(1)})_n^\infty$と$(a_n^{(2)})_n^\infty$収束$\Rightarrow$
+$(a_n^{(1)}a_n^{(2)})_n^\infty$収束$\Rightarrow$$(a_n^{(1)}a_n^{(2)}a_n^{(3)})_n^\infty$収束$\Rightarrow\cdots\Rightarrow$$(a_n^{(1)}\cdot \cdots\cdot a_n^{(m)})_{n=1}^\infty$収束, であるため.そして収束値は, $\lim\limits_{n\to\infty}(a_n^{(1)}\cdots a_n^{(m)})
+=\lim\limits_{n\to\infty}(a_n^{(1)}\cdots a_n^{(m-1)})\cdot\lim\limits_{n\to\infty}( a_n^{(m)})$
+
+$
+=\lim\limits_{n\to\infty}(a_n^{(1)}\cdots a_n^{(m-2)})\cdot\lim\limits_{n\to\infty}( a_n^{(m-1)})\cdot\lim\limits_{n\to\infty}( a_n^{(m)})$
+
+$=\cdots=\lim\limits_{n\to\infty}(a_n^{(1)})\cdot\lim\limits_{n\to\infty}(a_n^{(2)})\cdots\lim\limits_{n\to\infty}( a_n^{(m-1)})\cdot\lim\limits_{n\to\infty}( a_n^{(m)})=\alpha^{(1)}\cdots\alpha^{(m)}$である. \QED
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+さて, $e$とマクローリン展開$\lim\limits_{n\to\infty}e'_n$がと一致していることも
+
+示したいのだが, 
+これは普通の教科書では微分を定義し, 
+
+指数関数の微分を証明し, 
+
+テイラーの定理を証明して, 
+
+$1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}+\cdots= e$を証明する.
+
+実はこれを数列のみの範囲で証明することも可能である.
+
+これは以下のようにややトリッキーな証明になる.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\medskip
+
+{\bf [例\PrintExerciseNo]} $\lim\limits_{n\to\infty}\left(1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}\right)= e$である.
+\medskip
+
+[証明] 前述のように, $\left(1+\cfrac{1}{n}\right)^n=1+n\cdot\cfrac{1}{n}+\cfrac{n(n-1)}{2!}\cdot\cfrac{1}{n^2}+\cfrac{n(n-1)(n-2)}{3!}\cdot\cfrac{1}{n^3}+\cdots+\cfrac{n!}{n!}\cdot\cfrac{1}{n^n}<1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}$
+であるから, 左辺を単調増大数列の第$n$項とみて[系\Zref{左右の極限をとる}]を使って極限をとれば$e=\displaystyle{\lim\limits_{n\to\infty}}\left(1+\cfrac{1}{n}\right)^n\leq\left(1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}\right)$である.さらに右辺を単調増大数列の第$n$項とみて[系\Zref{左右の極限をとる}]を使って極限をとれば, $e\leq\lim\limits_{n\to\infty}\left(1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}\right)$である.
+
+逆の$e\geq\lim\limits_{n\to\infty}\left(1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}\right)$がやや非自明である.まず, 実は$\displaystyle{\lim\limits_{n\to\infty}}{\displaystyle \sum_{k=1}^{m} }\dbinom{n}{k}\cfrac{1}{n^k}={\displaystyle \sum_{k=0}^{m} }\cfrac{1}{k!}$が成り立っていることを示す.これは, まず$\dbinom{n}{k}\cfrac{1}{n^k}=\cfrac{n!}{(n-k)!\cdot k!}\cdot\cfrac{1}{n^k}$
+
+$=\cfrac{n(n-1)\cdots(n-k+2)(n-k+1)}{ k!}\cdot\cfrac{1}{n^k}$
+
+$=\cfrac{1\cdot(1-1/n)\cdots(1-(k-2)/n)(1-(k-1)/n)}{ k!}$であるから, 
+[補題\Zref{ca_n->ca}]および[補題\Zref{a_1,,,a_m->a1,,,am}]を使えば, 
+
+$\displaystyle{\lim\limits_{n\to\infty}}\dbinom{n}{k}\cfrac{1}{n^k}=\cfrac{1\cdot(1-0)\cdots(1-0)(1-0)}{ k!}=\cfrac{1}{k!}$になる.
+
+さらに, [補題\Zref{a1+...+am->a1+...am}]により, $\displaystyle{\lim\limits_{n\to\infty}}{\displaystyle \sum_{k=1}^{m} }\dbinom{n}{k}\cfrac{1}{n^k}={\displaystyle \sum_{k=1}^{m} }\displaystyle{\lim\limits_{n\to\infty}}\dbinom{n}{k}\cfrac{1}{n^k}$なので, 
+
+$\displaystyle{\lim\limits_{n\to\infty}}{\displaystyle \sum_{k=1}^{m} }\dbinom{n}{k}\cfrac{1}{n^k}={\displaystyle \sum_{k=1}^{m} }\displaystyle{\lim\limits_{n\to\infty}}\dbinom{n}{k}\cfrac{1}{n^k}$
+
+$={\displaystyle \sum_{k=1}^{m} }\cfrac{1}{k!}$となる.以上により, 
+
+$$\displaystyle{\lim\limits_{n\to\infty}}{\displaystyle \sum_{k=1}^{m} }\dbinom{n}{k}\cfrac{1}{n^k}={\displaystyle \sum_{k=0}^{m} }\cfrac{1}{k!}$$を得た.これを式{\bf (＊)}とおく.
+
+
+さて, 自然数$m,n$ s.t. $n\geq m$に対して, $\left(1+\cfrac{1}{n}\right)^n\geq {\displaystyle \sum_{k=0}^{m} }\dbinom{n}{k}\cfrac{1}{n^k}$であるが, この右辺を単調増大数列の第$n$項とみて[系\Zref{左右の極限をとる}]を使って極限をとれば, $\left(1+\cfrac{1}{n}\right)^n\geq \displaystyle{\lim\limits_{n\to\infty}}{\displaystyle \sum_{k=0}^{m} }\dbinom{n}{k}\cfrac{1}{n^k}$となり, 上で示した式{\bf (＊)}により任意の自然数$m$に対して$n\geq m$となる$n$で$\left(1+\cfrac{1}{n}\right)^n\geq {\displaystyle \sum_{k=0}^{m} }\cfrac{1}{k!}$となる.左辺を単調増大数列の第$n$項とみて[系\Zref{左右の極限をとる}]を使って極限をとれば$e\geq {\displaystyle \sum_{k=0}^{m} }\cfrac{1}{k!}$が任意の自然数$m$で成立する.最後に右辺を単調増大数列の第$m$項とみて[系\Zref{左右の極限をとる}]を使って極限をとれば$e\geq \lim\limits_{m\to\infty}{\displaystyle \sum_{k=0}^{m} }\cfrac{1}{k!}$. \QED
+
+\vsp{-10}
+
+\begin{center}
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+最後に$e$が無理数であることを証明しよう.
+
+これは, $\sqrt{n}$の無理性とは別の証明パターンの例であり, 
+
+（本書では証明しないが）Niven による円周率$\pi$の無理性の証明\footnote{IVAN NIVEN (1946). ``A SIMPLE PROOF THAT $\pi$ IS IRRATIONAL''. Bull. Amer. Math. Soc. 53(6): 509-509}も, これとやや似ている.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+\refstepcounter{ExerciseNo}\label{e-e'_n評価}
+\addtocounter{ExerciseNo}{-1}
+{\bf [補題\PrintExerciseNo,\, W.ルディン.現代解析学.定理3.31]} 任意の自然数$n$で$0<e-e'_n<\cfrac{1}{n!\cdot n}$になる.
+\medskip
+
+[証明] $e-e'_n=\cfrac{1}{(n+1)!}+\cfrac{1}{(n+2)!}+\cdots$
+
+$<\cfrac{1}{(n+1)!}\left(1+\cfrac{1}{(n+1)}+\cfrac{1}{(n+1)^2}+\cdots\right)$
+
+となるが, 右辺の右部は公比$r=\cfrac{1}{n+1}$の等比級数であるため, [補題\Zref{等比級数}]により$1+\cfrac{1}{n+1}+\left(\cfrac{1}{n+1}\right)^2+\cdots$
+
+$=\cfrac{1}{1-\cfrac{1}{n+1}}=\cfrac{n+1}{n}$となる. 従って, 右辺は
+$=\cfrac{1}{(n+1)!}\cdot\cfrac{n+1}{n}=\cfrac{1}{n!\cdot n}$となる. \QED
+
+\vsp{20}
+
+{\bf [定理\PrintExerciseNo]} $e$は無理数である.
+\medskip
+
+[証明] 任意の$n\in\mathbb{N}_+$に対して, [補題\Zref{e-e'_n評価}]により, $0<e-e'_n<\cfrac{1}{n!\cdot n}$であるから, $0<n!\cdot n\cdot e-n!\cdot n\cdot e'_n<1$が成り立つ.ここで, $n!\cdot n\cdot e'_n=n!\cdot n\cdot \left(1+1+\cfrac{1}{2!}+\cfrac{1}{3!}+\cdots+\cfrac{1}{n!}\right)\in \mathbb{N}$である. $n!\cdot n\cdot e-n!\cdot n\cdot e'_n$が$0$と$1$の間の小数であることとあわせれば, $n!\cdot n\cdot e$は任意の$n\in\mathbb{N}_+$に対して整数にはならないので, $e$は分数にはなりえない.
+\QED
+
+
+
+
+\newpage
+ \begin{center}
+\end{center}
+    \begin{center}
+
+        \vspace{10truept}
+
+        \vspace*{160truept}
+
+        %{\Large Part I.}
+%第三部
+                   {\LARGE \bf 第Ⅸ部}
+
+                \vspace*{20truept}
+        
+      {\LARGE 区間縮小法, 異なる実数の同型性}
+
+            {\LARGE （実数の連続性の同値性）}
+           
+  
+              
+    \end{center}
+\newpage
+
+\begin{center}
+    --- MEMO ---
+\end{center}
+
+\newpage
+
+
+\quad 「区間縮小法」というCantor\footnote{Georg Cantor (1845 –1918).}が証明した有名な定理があり, これはわれわれの構成した$\mathbb{R}$で成り立つ性質であるが, 有名な話として, これを逆に
+これを「実数の公理」の１つにとることができる.
+ 以下では, 
+
+\begin{center}
+
+
+①我々の$\mathbb{R}$（有理数の切断の下組全体 ）では区間縮小法がなりたつ.
+
+ \vspace{10truept}
+
+②逆に, 区間縮小法がなりたつ任意の数の集合$\widetilde{\mathbb{R}}$ s.t. $\widetilde{\mathbb{R}}\supseteq\mathbb{Q}$では, 
+
+Dedekindの定理（[原理\Zref{Dedekindの定理2}]のほう）が成り立つ.
+    
+\end{center}
+
+の２つを証明してみよう.
+
+\vsp{20}
+
+
+\refstepcounter{ExerciseNo}\label{区間縮小法}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo,\,Dedekindの定理から区間縮小法]}（解析概論, 定理７）$\widetilde{\mathbb{R}}$を, $\mathbb{Q}$と順序同型な$\widetilde{\mathbb{Q}}$をふくむ, $\widetilde{\mathbb{R}}$の順序と整合的な加減乗除と絶対値の定義された任意の全順序集合とする.$\widetilde{\mathbb{R}}$でDedekindの定理が成り立つとき, 閉区間の系列$[a_0,b_0]\supseteq[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$が条件$\lim_{n\rightarrow}|a_n-b_n|=0$を満たすならば, ある共通の実数$\alpha$が存在し, 
+$\bigcap_{n=1}^\infty[a_n,b_n]=\{\alpha\}$となる（ただし$[a_n,b_n]=\{x\in\mathbb{R}: a_n\leq x\leq b_n\}$である）.
+
+\begin{center}
+
+\hspace*{1cm}\hrulefill\hspace*{3cm}
+
+我々の$\mathbb{R}$ではDedekindの定理（[定理\Zref{Dedekindの定理2}]）が成り立つ.
+ 
+（この証明は[定理\Zref{Dedekindの定理}]の証明でほぼ証明できている.）
+
+Dedekindの定理（[定理\Zref{Dedekindの定理2}]）から, 
+
+Weierstrassの定理（[定理\Zref{Weierstrassの定理}]）を証明した.
+ 
+ Weierstrassの定理（[定理\Zref{Weierstrassの定理}]）から, 
+ 
+ 「上に（resp. 下に）有界な広義単調増大（resp. 広義
+単調減少）数列が収束すること」（[定理\Zref{有界なる単調数列は収束する.}]）を示せるので
+
+（じっさい証明したのは狭義単    
+調増大の場合である[定理\Zref{単調増大sup}]であったが, 
+証明はほぼ同様である）, 
+  
+   その[定理\Zref{有界なる単調数列は収束する.}]から区間縮小法を証明する.
+
+\hspace*{1cm}\hrulefill\hspace*{1cm}
+    
+\end{center}
+
+[証明] 閉区間の系列$[a_0,b_0]\supseteq[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$について, $(a_n)_{n<\infty}$は上に有界な広義単調増大列
+$a_0\leq a_1\leq a_2\leq\cdots\leq b_m$ (for all $m\in\mathbb{N}$)であり, また, $(b_n)_{n<\infty}$は下に有界な広義単調減少列
+$b_0\geq b_1\geq b_2\geq\cdots\geq a_m$ (for all $m\in\mathbb{N}$)である（任意の番号$k$において, $[a_k,b_k]\subseteq [a_{k+1},b_{k+1}]$は「$(\forall x\in\widetilde{\mathbb{R}})\left[a_k\leq x\leq b_k\Rightarrow a_{k+1}\leq x\leq b_{k+1}\right]$」であるが, これは$a_k\leq a_{k+1}$かつ$b_{k+1}\leq b_{k}$と同値である）.$\widetilde{\mathbb{R}}$ではDedekindの定理（[定理\Zref{Dedekindの定理2}]）の成立を仮定しているので, その系である有界な単調数列の収束（[定理\Zref{有界なる単調数列は収束する.}]）は定理として使うことができる.よって, ある実数$\alpha,\beta$が存在し, $\lim\limits_{n\to\infty}a_n=\alpha$かつ$\lim\limits_{n\to\infty}b_n=\beta$となる.
+
+仮にもし$\beta<\alpha$ならば, $\epsilon_1=\alpha-\beta$となる正数$\epsilon_1$をとれば, $\lim\limits_{n\to\infty}a_n=\alpha$によりある番号$N_1$で $|\alpha-a_{N_1}|<\epsilon_1$, i.e., $\alpha-\epsilon_1<a_{N_1}$とできるので, $\beta<a_{N_1}$となる.
+さらに, $\lim\limits_{n\to\infty}b_n=\beta$により$\beta<\beta+(a_{N_1}-\beta)$に対してある番号$N_2$ s.t. $N_2\geq N_1$が存在して$b_{N_2}<\beta+(a_{N_1}-\beta)$つまり$b_{N_2}<a_{N_1}$とできるので, 
+ある番号$N_1,N_2$で$b_{N_2}<a_{N_1}$と順序が逆転してしまい, $a_{N_1}\leq a_{N_2}$とあわせれば$b_{N_2}<a_{N_2}$となるから, 
+$\bigcap_{n=1}^\infty[a_n,b_n]\subseteq\bigcap_{n=N_2}^\infty[a_n,b_n]=\phi$となってしまう.よって, $\alpha\leq \beta$である.
+
+[定理\Zref{有界なる単調数列は収束する.}]において$\alpha,\beta$は$\alpha=\sup\{a_n:n\in\mathbb{N}\}$および$\beta=\inf\{b_n:n\in\mathbb{N}\}$であったから, $a_n\leq\alpha$および$\beta\leq b_n$が任意の番号$n$で成り立つ.従って, $(\forall n\in\mathbb{N})\left[a_n\leq \alpha\leq \beta\leq b_n\right]$なので, 条件$\lim_{n\rightarrow}|a_n-b_n|=0$により, $(\forall\epsilon\in\mathbb{R}_+)\left[|\alpha-\beta|\leq|a_n-b_n|<\epsilon\right]$つまり$(\forall\epsilon\in\mathbb{R}_+)\left[|\alpha-\beta|<\epsilon\right]$となるので, $\alpha=\beta$となる. \QED
+
+\vsp{20}
+
+\refstepcounter{ExerciseNo}\label{区間縮小法からDedekindの定理}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo,\,区間縮小法からDedekindの定理]} （解析概論, 定理７証明後の記述）$\widetilde{\mathbb{R}}$を, $\mathbb{Q}$と順序同型な$\widetilde{\mathbb{Q}}$をふくむ, $\widetilde{\mathbb{R}}$の順序と整合的な加減乗除と絶対値の定義された任意の全順序集合とする.$\widetilde{\mathbb{R}}$が, 「$\widetilde{\mathbb{R}}$の部分集合である任意の閉区間の系列$[a_0,b_0]\supseteq[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$が条件$\lim_{n\rightarrow}|a_n-b_n|=0$を満たすならば, ある共通の$\alpha\in\widetilde{\mathbb{R}}$が存在し, 
+$\bigcap_{n=1}^\infty[a_n,b_n]=\{\alpha\}$となる」という性質をもつとき, $\widetilde{\mathbb{R}}$における任意の「広義の実数の切断」（下組は最大数をもってもよい）$\mathbb{D}|\mathbb{D}^{\rm c}$に対して, 
+
+ある$\alpha\in\widetilde{\mathbb{R}}$が存在し$\mathbb{D}=\{x\in\widetilde{\mathbb{R}}:-\infty<x<\alpha\}$かつ$\mathbb{D}^{\rm c}=\{x\in\widetilde{\mathbb{R}}:\alpha\leq x<+\infty\}$となるか, 
+ある$\alpha\in\widetilde{\mathbb{R}}$が存在し$\mathbb{D}=\{x\in\widetilde{\mathbb{R}}:-\infty<x\leq\alpha\}$かつ$\mathbb{D}^{\rm c}=\{x\in\widetilde{\mathbb{R}}:\alpha< x<+\infty\}$となる.
+
+\medskip
+
+[証明] $\mathbb{D}\neq\phi$かつ$\mathbb{D}^{\rm c}\neq\phi$により$\mathbb{D}\ni a_0$および$\mathbb{D}^{\rm c}\ni b_0$をとる.
+$\cfrac{a_0+b_0}{2}\in\mathbb{D}\cup\mathbb{D}^{\rm c}=\widetilde{\mathbb{R}}$であるので, もし$\cfrac{a_0+b_0}{2}\in\mathbb{D}$ならば$a_1=\cfrac{a_0+b_0}{2}$かつ$b_1=b_0$とし, $\cfrac{a_0+b_0}{2}\in\mathbb{D}^{\rm c}$ならば$b_1=\cfrac{a_0+b_0}{2}$かつ$a_1=a_0$とする.
+
+同様の手順で, すでに$a_n,b_n$が定義されているとき, もし
+$\cfrac{a_n+b_n}{2}\in\mathbb{D}$ならば$a_{n+1}=\cfrac{a_n+b_n}{2}$かつ$b_{n+1}=b_n$とし, $\cfrac{a_n+b_n}{2}\in\mathbb{D}^{\rm c}$ならば$b_{n+1}=\cfrac{a_n+b_n}{2}$かつ$a_{n+1}=a_n$で$a_{n+1},b_{n+1}$を定める.
+
+この構成の仕方から$a_n$は広義の単調増大$a_0\leq a_1\leq\cdots$つまり不増大の可能性があり, 同じく$b_n$は不減少の可能性はある.ただ, $|a_n-b_n|=\cfrac{|a_0-b_0|}{2^n}$なので$\lim\limits_{n\to\infty}|a_n-b_n|=0$となり, 両者の幅は確実に狭まってゆく.また条件$(\forall n\in\mathbb{N})\left[[a_n,b_n]\supseteq[a_{n+1},b_{n+1}]\right]$もみたされるので, 区間縮小法によりある$\alpha\in\widetilde{\mathbb{R}}$が存在して$\bigcap_{n=1}^\infty[a_n,b_n]=\{\alpha\}$という共通の１点が存在する.このとき$\alpha$は広義単調減少する数列$b_m$の下限となっている（もしある$\delta>0$で$(\forall n\in\mathbb{N})\left[\alpha+\delta\leq b_n\right]$とひっかかるならば$a_n$は$(\forall n\in\mathbb{N})\left[a_n\leq \alpha\right]$であるので$[\alpha,\alpha+\delta]\subseteq\bigcap_{n=1}^\infty[a_n,b_n]$となってしまう）.
+
+同様に, $\alpha$は広義単調増大する数列$a_n$の下限となっている（もしある$\delta>0$で$(\forall n\in\mathbb{N})\left[a_n\leq \alpha-\delta\right]$とひっかかるならば$b_m$は$(\forall n\in\mathbb{N})\left[ \alpha\leq b_m\right]$であるので$[\alpha-\delta,\alpha]\subseteq\bigcap_{n=1}^\infty[a_n,b_n]$となってしまう）.
+
+ここまでで有界な単調数列の収束（[定理\Zref{有界なる単調数列は収束する.}]）の成立が$\widetilde{\mathbb{R}}$において証明されたことになる.
+
+\vsp{5}
+
+このとき, $\mathbb{D}\cup\mathbb{D}^{\rm c}=\widetilde{\mathbb{R}}$のため$\alpha\in\mathbb{D}$または$\alpha\in \mathbb{D^{\rm c}}$であるが, 
+もし$\alpha\in\mathbb{D}^{\rm c}$ならば, 
+$\alpha$は$\mathbb{D}^{\rm c}$の最小数となっている（なぜなら任意の実数$d'$ s.t. $d'<\alpha$に対して, $\alpha$は単調増大する数列$a_n$の上限であったからある番号$N$があって$d'<a_N<\alpha$となり, $d'<a_N\in\mathbb{D}$から$d'\in \mathbb{D}$つまり$d'\notin\mathbb{D}^{\rm c}$となるため）.
+この場合は, $\mathbb{D}^{\rm c}$は切断の上組であるため, 上半直線なので, 
+$\mathbb{D}^{\rm c}=\{x\in\widetilde{\mathbb{R}}:\alpha\leq x<+\infty\}$
+となる（$\alpha\leq x$ならば$x\in\mathbb{D}^{\rm c}$であるため.また$x<\alpha$は$\neg(x\geq\alpha)$だから$x\notin\mathbb{D}^{\rm c}$のため）.よって, 
+$\mathbb{D}=(\mathbb{D}^{\rm c})^{\rm c}=\{x\in\widetilde{\mathbb{R}}:-\infty<x< \alpha\}$となる.
+
+同様の理由で, $\alpha\in\mathbb{D}$の場合は, $\mathbb{D}=\{x\in\widetilde{\mathbb{R}}:-\infty<x\leq \alpha\}$となり, $\mathbb{D}^{\rm c}=\{x\in\widetilde{\mathbb{R}}:\alpha< x< \infty\}$となる. \QED
+
+\begin{center}
+    ***
+\end{center}
+
+
+\refstepcounter{ExerciseNo}\label{Rの同型定理}
+\addtocounter{ExerciseNo}{-1}
+{\bf [定理\PrintExerciseNo]} $\widetilde{\mathbb{R}}$を, $\mathbb{Q}$と順序同型な$\widetilde{\mathbb{Q}}$をふくむ, $\widetilde{\mathbb{R}}$の順序と整合的な加減乗除と絶対値の定義された任意の全順序集合とする.この$\widetilde{\mathbb{R}}$が, 
+
+\vsp{5}
+
+
+$(1^\circ)$\, 区間縮小法.
+$(2^\circ)$\, Dedekindの定理.
+$(3^\circ)$\, Weierstrassの定理.
+$(4^\circ)$\, 有界な単調数列が必ず収束する.
+
+\vsp{5}
+
+のいずれかを満たす集合であるとき, $\widetilde{\mathbb{R}}$は有理数の切断の下組全体である$\mathbb{R}$と順序集合として同型になり, さらに, 四則演算, 実数の実数乗, 対数計算その他の計算結果もその同型写像で対応する.
+
+
+
+\medskip
+
+[証明] この証明は「順序写像は計算を保存するのか？」がテーマとなる. 
+$\widetilde{\mathbb{R}}\supsetneq \widetilde{\mathbb{Q}}$および$\mathbb{R}\supsetneq \mathbb{Q}$（$i(q)$を$q$と略記する）とする.
+$\varphi:\mathbb{Q}\to\widetilde{\mathbb{Q}}$を順序同型写像とする.
+
+$(1^\circ)$\,まず, つまり任意の有理数$p,q$にたいして$\varphi(p\pm q)=\varphi(p)\pm\varphi(q)$および$\varphi(pq)=\varphi(p)\varphi(q)$を示す.
+任意の$k\in\mathbb{N}_+$に対して, $\varphi$を, 
+
+\vsp{-20}
+
+\begin{align*}
+  S_{1/k} &= \{ \cdots, -1, -(k-1)/k, -(k-2)/k, \cdots, -1/k, \\
+  &\qquad \quad 0, 1/k, 2/k, \cdots, 1, (k+1)/k, \cdots \}
+\end{align*}
+
+\vsp{-5}
+に制限すれば$S_{1/k}$と$\varphi(S_{1/k})$も順序同型となる（$\varphi$は制限しても順序写像であり単射であるため）. $S_{1/k}$において$m/k$の次は$(m+1)/k$であり, $m/k$の1つ前は$(m-1)/k$であるが, $\varphi$は順序写像のため
+    $\varphi(S_{1/k})$において $\varphi(m/k)$の次の数が$\varphi((m+1)/k)$となり, $\varphi(m/k)$の1つ前の数が$\varphi((m-1)/k)$となる.ここで$\widetilde{\mathbb{Q}}$における加法および減法が$\widetilde{\mathbb{Q}}$の順序それ自体により定義されたものと要請すれば（e.g., 「$2$番目＋$3$番目＝$5$番目, $2$番目－$7$番目＝$2$番目の$7$個前」, etc...）, 
+$\varphi((m\pm l)/k)=\varphi(m/k)\pm\varphi(l/k)$が任意の$m,l\in\mathbb{Z}$で成立する.また, $S_k$において$0$の$1$個まえの数が$-1/k$であることから$\varphi(S_{1/k})$においても$\varphi(0)$の$1$個前の数が$-\varphi(1/k)$となり, $\varphi(-1/k)=-\varphi(1/k)$が成立する.さらに
+    $\varphi(S_k)$において$\varphi(1/k)$を$k$回足した$\underbrace{\varphi(1/k)+\cdots +\varphi(1/k)}_{k\text{ copies of } A}$は, 加法の定義により$\varphi(1/k)$から$\varphi(S_{1/k})$において$k-1$個進んだ数であり, これは$\varphi(1)$に一致する.一方で$\underbrace{\varphi(1/k)+\cdots +\varphi(1/k)}_{k\text{ copies of } A}$は$\widetilde{\mathbb{Q}}$における乗法の定義として$\varphi(1/k)\varphi(k)$であり, $\varphi(1/k)\varphi(k)=\varphi(1)$つまり$\varphi(1/k)=\varphi(1)/\varphi(k)$がわかった（$\widetilde{\mathbb{Q}}$における除法は乗法の成立で定義されるため）.また$\varphi(-1)=-\varphi(1)$であるので（$-1$は$0$の$k$個まえの数なので$\varphi(0)$の$k$個まえの数である$-\varphi(1)$は$\varphi(-1)$に一致する）, したがって$\varphi(-1/k)=-\varphi(1/k)=-\varphi(1)/\varphi(k)=\varphi(-1)/\varphi(k)$もわかる.以上により, $\varphi(\pm1/k)=\varphi(\pm1)/\varphi(k)$が成立するが, この両辺を任意の$m\in\mathbb{N}$に対して$m$回足せば, 
+$\varphi(\pm m/k)=\varphi(\pm m)/\varphi(k)=\pm\varphi(m)/\varphi(k)$がわかった.以上は$k\in\mathbb{N}_+$が任意で成り立つ.
+
+
+\vsp{5}
+
+
+従って, 
+任意の有理数$m/n,k/l$に対して, 
+
+$\varphi(m/n\pm k/l)=\varphi((ml\pm n k)/nl)=\varphi(ml\pm n k)/\varphi(nl)$
+
+$=\varphi(ml)/\varphi(nl)\pm\varphi(nk)/\varphi(nl)=\varphi(m/n)\pm \varphi(n/k)$
+
+および$\varphi((m/n)(k/l))
+=\varphi(mk/nl)$
+
+$=\varphi(m)\varphi(k)/\varphi(n)\varphi(l)=\varphi(m/n)\varphi(k/l)$が成り立つ.つまり任意の有理数$p,q$にたいして$\varphi(p\pm q)=\varphi(p)\pm\varphi(q)$および$\varphi(pq)=\varphi(p)\varphi(q)$である.
+
+\vsp{10}
+
+$(2^\circ)$\,さて, $\mathbb{R}$では[定理\Zref{実数の単調増大近似}]が成立するので
+任意の実数$x\in\mathbb{R}$に対して単調増大する有理数列$q_0\leq q_1\leq \cdots<m$ s.t. $\lim\limits_{n\to \infty}q_n=x$および上界$m$をとれる.このとき, 有理数については順序同型なので, $\varphi(q_0)\leq \varphi(q_1)\leq \cdots<\varphi(m)$となるが, {\bf ここにおいて本命題の仮定$(3^\circ)$を使用して}, $\widetilde{\mathbb{R}}$における単調増大数列の収束性によって, ある$\widetilde{y}\in\widetilde{\mathbb{R}}$があって$\lim\limits_{n\to\infty}\varphi(q_n)=\widetilde{y}$となる.この$\widetilde{y}$は任意の収束列$(q_n)_{n=1}^\infty$の選び方によらない\footnote{なぜなら別の単調増大に限らない$(p_n)_{n=1}^\infty$も$\lim\limits_{n\to\infty}p_n=x$であるとき, [補題\Zref{a_n+-b_n->a+b}]により$\lim\limits_{n\to\infty}\varphi(p_n)-\lim\limits_{n\to\infty}\varphi(p_n)=\lim\limits_{n\to\infty}(\varphi(q_n)-\varphi(p_n))$であるから, $=\lim\limits_{n\to\infty}\varphi(q_n-p_n)=\varphi(\lim\limits_{n\to\infty}(q_n-p_n))=\varphi(0)$となるため.}.この$\widetilde{y}$を$\widetilde{\varphi}(x)$であると定義する.これは収束する$(p_n)_{n=1}^\infty$に対して $\widetilde{\varphi}(\lim\limits_{n\to\infty}p_n)=\lim\limits_{n\to\infty}\varphi(p_n)$となる定義である.
+
+\vsp{10}
+
+$(3^\circ)$\,任意の実数$x,y\in\mathbb{R}$に対して, $x<y$ならば$\widetilde{\varphi}(x)<\widetilde{\varphi}(y)$が成り立つことは, 
+[補題\Zref{中間有理数}]を2回使って$x<c_1<c_2<y$となる有理数$c_1,\, c_2$をとれば, 
+$p_0\leq p_1\leq p_2\leq \cdots \to  x$および$q_0\leq q_1\leq q_2\leq\cdots \to y$となる任意の$(p_n)_{n=1}^\infty$および$(q_n)_{n=1}^\infty$に対して, ある番号$N$以降の任意の$n$番目で$q_n\leq x<c_1<c_2<p_n<y$とできる.従って$(\forall n\in\mathbb{N})\left[n\geq N\Rightarrow \varphi(q_n)<\varphi(c_1)<\varphi(c_2)<\varphi(p_n)\right]$となり, [系\Zref{左右の極限をとる}]により極限をとれば$\widetilde{\varphi}(x)\leq \varphi(c_1)<\varphi(c_2)\leq \widetilde{\varphi}(y)$つまり$\widetilde{\varphi}(x)<\widetilde{\varphi}(y)$とわかり, 実数でも順序を保存することがわかった.さらに, 加法・減法・乗法の極限について, [補題\Zref{a_n+-b_n->a+b}]により
+$\lim\limits_{n\to\infty}(\alpha_n\pm \beta_n)=\lim\limits_{n\to\infty}(\alpha_n)\pm\lim\limits_{n\to\infty}(\beta_n)$であり, また$m=2$の場合の[補題\Zref{a_1,,,a_m->a1,,,am}]により$\lim\limits_{n\to\infty}(\alpha_n \beta_n)=\lim\limits_{n\to\infty}(\alpha_n)\lim\limits_{n\to\infty}(\beta_n)$となるから, 
+
+\vsp{10}
+
+$\widetilde{\varphi}(x\pm y)=\widetilde{\varphi}(x)\pm\widetilde{\varphi}(y)$および$\widetilde{\varphi}(xy)=\widetilde{\varphi}(x)\widetilde{\varphi}(y)$が成り立つ\footnote{$\widetilde{\varphi}(x\pm y)=\varphi(\lim\limits_{n\to\infty}(p_n\pm q_n))=\lim\limits_{n\to\infty}\varphi(p_n\pm q_n)=\lim\limits_{n\to\infty}\varphi(p_n)\pm\lim\limits_{n\to\infty}\varphi( q_n)=\widetilde{\varphi}(x)\pm\widetilde{\varphi}(y)$および$\widetilde{\varphi}(x y)=\varphi(\lim\limits_{n\to\infty}(p_n q_n))=\lim\limits_{n\to\infty}\varphi(p_n q_n)=\lim\limits_{n\to\infty}\varphi(p_n)\lim\limits_{n\to\infty}\varphi(q_n)=\widetilde{\varphi}(x)\widetilde{\varphi}(y)$のため.}.従って四則演算はすべて順序同型対応する.
+
+\vsp{10}
+
+
+$(4^\circ)$\,指数は, $x>1,y>0$の場合は, 
+
+$\widetilde{\varphi}(x^y)=\varphi\left(\sup\limits_{r<x , }\sup\limits_{m/n<y}\{r\in\mathbb{Q}_+:r\geq0\lor r^m<y^n\}\right)$
+
+\vsp{-10}
+
+\begin{align*}
+  &= \varphi \Biggl( \sup_{\varphi(r)<\varphi(x) , } \sup_{\varphi(m)/\varphi(n)<\varphi(y)} \\
+  &\qquad \qquad \qquad \{r \in \mathbb{Q}_+ : \varphi(r) \geq \varphi(0) \lor \varphi(r)^m < \varphi(y)^n\} \Biggr)
+\end{align*}
+
+\vsp{5}
+
+であるが, 定義により順序写像$\varphi$は上限を上限に対応させるので（とくに広義単調増大有理数列$(p_n)_{n=1}^\infty$に対して$\widetilde{\varphi}(\sup\limits_{n\to\infty}p_n):=\sup\limits_{n\to\infty}\varphi(p_n)$が定義であったので）, 
+
+\vsp{5}
+
+$=\sup\limits_{\varphi(r)^m<\varphi(x)^m , }\sup\limits_{\varphi(m)/\varphi(n)<\varphi(y)}\{\varphi(r)\in\mathbb{Q}:\varphi(r)\geq\varphi(0)\lor \varphi(r)^m<\varphi(y)^n\}=\widetilde{\varphi}(x)^{\widetilde{\varphi}(y)}$となり\footnote{$\varphi(r)<\widetilde{\varphi}(x)$となる$r$および$\varphi(m)/\varphi(n)<\widetilde{\varphi}(y)$となる$m/n$の全体は可附番集合であるため, 小さい順に番号$k=k(r,m,n)$をふりなおす.このとき各$i(r_k)=(-\infty,0]_{\mathbb{Q}}\cup\{r\in\mathbb{Q}_+:\varphi(r)\geq\varphi(0)\lor \varphi(r)^m<\varphi(y)^n\}$は有理切断であり$k<k+1$で$i(r_k)\subseteq i(r_{k+1})$となるため, $\widetilde{\varphi}(\sup\limits_{k\to\infty}i(r_k))＝\widetilde{\varphi}(\lim\limits_{k\to\infty}i(r_k))=\lim\limits_{k\to\infty}\varphi(i(r_k))=\sup\limits_{k\to\infty}\varphi(i(r_k))$となる.}正しい.$1>x>0,y>0$の場合は, $\widetilde{\varphi}(x^y)=\widetilde{\varphi}(1/(x^{-1})^y)=\varphi(1)/\widetilde{\varphi}((x^{-1})^y)=\varphi(1)/\widetilde{\varphi}(x^{-1})^{\widetilde{\varphi}(y)}=\varphi(1)/(\widetilde{\varphi}(x)^{-1})^{\widetilde{\varphi}(y)}=\varphi(1)/\widetilde{\varphi}(x)^{-\widetilde{\varphi}(y)}=\widetilde{\varphi}(x)^{\widetilde{\varphi}(y)}$により同型対応している.$x>0,y<0$の場合は, $\widetilde{\varphi}(x^y)=\widetilde{\varphi}(1/(x^{-y}))=1/\widetilde{\varphi}(x)^{-\widetilde{\varphi}(y)}=\widetilde{\varphi}(x)^{\widetilde{\varphi}(y)}$により正しい.$x=1$または$y=0$の場合は$\widetilde{\varphi}(x^y)=\widetilde{\varphi}(x)^{\widetilde{\varphi}(y)}=\varphi(1)$でやはり同型対応している.
+
+\vsp{5}
+
+$(6^\circ)$\,対数は指数の逆関数であるから, 任意の実数$y>0$および$z>0$に対して, $x=\log_yz$のとき, $y^x=z$であるから, $\widetilde{\varphi}(y)^{\widetilde{\varphi}(x)}=\widetilde{\varphi}(z)$であり, $\widetilde{\varphi}(x)=\log_{\widetilde{\varphi}(y)}\widetilde{\varphi}(z)$である. \QED
+
+\medskip
+
+\begin{center}
+    ***
+\end{center}
+
+\newpage
+
+\begin{center}
+      --- MEMO ---
+\end{center}
+
+
+
+\newpage
+
+\begin{center}
+    {}
+\end{center}
+
+\vsp{-45}
+
+\begin{center}
+ {\bf  [補題\Zref{ルートが有理数ならば平方数}] の証明.}
+\end{center}
+
+
+\vsp{0}
+
+ 平前直也氏およびSanwich\_tom氏のアイデア@tritter(現X)による背理法を使わない証明を紹介しよう. これは「無限降下法」とよばれる証明方式である.
+
+\vsp{10}
+
+    [証明] $2$以上の自然数$n$に対してある有理数$q$が存在して$n=q^2$とできるなら, 別のある自然数$M$を使って$n=(M+1)^2$と表せることを以下で証明する.
+
+\vsp{5}
+
+まず, $q\neq0$であり, なおかつ$q>0$としてもよい（$(-q)^2=q^2$であるため）.
+従って, $n$を分数の二乗で表せる正の有理数の集合$S(n)$を, 
+
+\vsp{-15}
+
+$$S(n)=\left\{(a,b)\in\mathbb{N}_+\times\mathbb{N}_+\,:\,n=\cfrac{b^2}{a^2}\right\}$$
+
+\vsp{-10}
+
+で定義すれば, $S(n)$は空集合ではない.さらにその分母と分子の和の集合$T(n)$を, 
+
+\vsp{-15}
+
+$$T(n)=\{a+b\in\mathbb{N}\,:\,(a,b)\in S(n))\}$$
+
+\vsp{-10}
+
+で定義する.このとき, $T(n)$も空でない,要素を自然数のみとする集合となるので, [公理\Zref{自然数の部分集合には最小数が存在する}]により, $T(n)$には最小の自然数$\alpha+\beta$が存在する.このさい$(\alpha,\beta)\in S(n)$により$\alpha,\beta\in \mathbb{N}_+$という性質も満たしつつ, 
+
+\vsp{-10}
+
+$$n=\cfrac{\beta^2}{\alpha^2}$$
+
+となっている. ところで, $n$に対して, 
+$M^2<n\leq (M+1)^2$となる自然数$M$をとってみよう（[公理\Zref{自然数の部分集合には最小数が存在する}]を使って$M=\min\{m\in\mathbb{N}:n\leq (m+1)^2\}$とおけばよい.$n\geq2$より$M\geq1$あり\footnote{$n\geq2$の条件では, 式$n\leq (m+1)^2$より$2\leq(m+1)^2$になるが, この式で$m=0$は不適である.また$m\geq1$ならば$(m+1)^2\geq4$だから適合している.よって集合$\{m\in\mathbb{N}:n\leq(m+1)^2\}$の最小数は$1$以上である.もちろんこの最小数は$n$による.}, $M$の最小性により「$n\leq((M-1)+1)^2$でない」なので$n>M^2$となる）.じつは$n=(M+1)^2$になっている.以下でこのことを示す. まず, 
+$\cfrac{\beta^2}{\alpha^2}=n\leq (M+1)^2$により$\cfrac{\beta}{\alpha}-M\leq 1$である.従って, $\left(\cfrac{\beta}{\alpha}-M\right)(\alpha+\beta)\leq \alpha+\beta$であるが, もしこの左辺$\left(\cfrac{\beta}{\alpha}-M\right)(\alpha+\beta)$が$T(n)$に属するのならば{\bf （＊）}, $\alpha+\beta$の最小性により$\left(\cfrac{\beta}{\alpha}-M\right)(\alpha+\beta)=\alpha+\beta$すなわち$\cfrac{\beta}{\alpha}-M=1$となり, $n=\cfrac{\beta^2}{\alpha^2}=(M+1)^2$であることが示される.以下でこの{\bf （＊）}つまり$\left(\cfrac{\beta}{\alpha}-M\right)(\alpha+\beta)\in T(n)$を示してみよう.まず$n$に対して$M$の取り方は, 
+
+$$M^2<n\leq (M+1)^2$$
+
+であった.
+$n=\cfrac{\beta^2}{\alpha^2}$なので$\cfrac{\beta^2}{\alpha^2}>M^2$により$\cfrac{\beta}{\alpha}-M>0$となり, 
+「$\beta-M\alpha>0$」およびその両辺に$\cfrac{\beta}{\alpha}$をかけた「$n\alpha-M\beta>0$」が成り立つ.このとき, 
+$\cfrac{n\alpha-M\beta}{\beta-M\alpha}=\cfrac{\beta}{\alpha}$
+という式が立てられる.
+この分母（$\in\mathbb{N}_+$）と分子（$\in\mathbb{N}_+$）の和は$(n\alpha-M\beta)+(\beta-M\alpha)=n\alpha+\beta-M(\alpha+\beta)=\beta+\cfrac{\beta^2}{\alpha}-M(\alpha+\beta)=\left(\cfrac{\beta}{\alpha}-M\right)(\alpha+\beta)$である.従って$\left(\cfrac{\beta}{\alpha}-M\right)(\alpha+\beta)\in T(n)$である. \QED
+
+\begin{center}
+\fbox{\bf \large 内容は以上です.お疲れ様でした.}    
+  
+\end{center}
+
+\newpage
+
+\begin{center}
+    {}
+\end{center}
+
+ \vspace{100truept}
+
+\begin{center}
+\fbox{\bf \large お読みいただきありがとうございました.}    
+  
+\end{center}
+
+ \vspace{160truept}
+
+\begin{flushleft}
+       {\Large \bf 謝辞  (Acknowledgements.)}
+\end{flushleft}
+
+
+\begin{large}
+\quad {\bf 青木寛先生. 城南の石田先生. 松本和彦先生. 金澤誠先生. 竹内耕太先輩. 春日遼太君. 石田和君.}
+\end{large}
+
+\begin{flushright}
+    \large  著者：学習塾グロウアップ
+
+    練馬区石神井町４－８－３
+\end{flushright}
+
+\end{document}

@@ -777,6 +777,7 @@ new Menubar($("menubar"), [
     ["補助ファイルを削除する", "", async () => { try { await host.call("clean", { work: info.id }); say("補助ファイルを削除しました"); } catch (e) { errorDialog(e); } }, W() && !compiling],
   ]],
   ["コンテンツ", () => taggedMenu("content")],
+  ["数学教育👑", () => taggedMenu("matheducation")],
   ["文芸作品🌸", () => taggedMenu("literature")],
   ["KuriTexEhon👦", () => taggedMenu("ehon")],
   ["TexManga✍", () => taggedMenu("manga")],

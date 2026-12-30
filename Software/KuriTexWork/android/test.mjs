@@ -41,9 +41,9 @@ const dlg = t => pg.locator("#btns button", { hasText: t }).click();
 await pg.goto(url);
 await pg.waitForFunction(async () => (await navigator.serviceWorker.ready) && navigator.serviceWorker.controller, null, { timeout: 60000 });
 const all = JSON.parse(list).contents; assert.equal(await pg.locator("#works button").count(), all.length); await shot("1-home"); ok("一覧");
-const heads = () => pg.$$eval("#works details", a => a.map(d => [d.dataset.tag, d.open, d.querySelectorAll("li").length])), tags = ["content", "literature", "ehon", "manga", "reading", "original"];
+const heads = () => pg.$$eval("#works details", a => a.map(d => [d.dataset.tag, d.open, d.querySelectorAll("li").length])), tags = ["content", "matheducation", "literature", "ehon", "manga", "reading", "original"];
 assert.deepEqual(await heads(), tags.map(t => [t, t === "content", all.filter(w => (w.tag || "content") === t).length])); ok("分類ごとに並び、最初はコンテンツだけ開く");
-for (const t of tags.slice(1)) await pg.click(`#works details[data-tag=${t}] summary`); await pg.click("#works details[data-tag=content] summary"); await pg.waitForTimeout(200); await pg.reload(); await pg.waitForSelector("#works details"); assert.deepEqual((await heads()).map(h => h[1]), [false, true, true, true, true]); ok("開閉を覚える");
+for (const t of tags.slice(1)) await pg.click(`#works details[data-tag=${t}] summary`); await pg.click("#works details[data-tag=content] summary"); await pg.waitForTimeout(200); await pg.reload(); await pg.waitForSelector("#works details"); assert.deepEqual((await heads()).map(h => h[1]), tags.map(t => t !== "content")); ok("開閉を覚える");
 await pg.click("#works details[data-tag=content] summary"); await shot("1-home-open");
 for (const w of all.filter(w => existsSync(`${repo}${w.directory}/${w.pdf}`))) { await pg.locator("#works button", { hasText: w.title }).click(); await painted(); await pg.waitForTimeout(500); await shot("pdf-" + w.id); await pg.click("#back"); await pg.waitForSelector("#home:not([hidden])"); ok("表示 " + w.title); }
 const T = "TCS#1日本語版", openT = async () => { await pg.locator("#works button", { hasText: T }).click(); await painted(); };

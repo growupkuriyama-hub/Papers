@@ -11,7 +11,7 @@ const rep = (p, a, b) => { const s = fs.readFileSync(p, "utf8"); if (!s.includes
 const cur = JSON.parse(fs.readFileSync(path.join(ext, "manifest.json"))).version;
 rep(path.join(D, "extension/manifest.json"), `"version": "${cur}"`, '"version": "9.0.1"'); rep(path.join(D, "src/host/main.go"), `"${cur}"`, '"9.0.1"');
 rep(path.join(D, "CHANGELOG_JA.md"), "# 変更履歴", "# 変更履歴\n\n## 9.0.1\n\n- 試験の変更点\n"); fs.writeFileSync(path.join(D, "extension/new.txt"), "new");
-{ const p = path.join(D, "config/contents.json"), j = JSON.parse(fs.readFileSync(p)); j.contents.push({ ...j.contents[0], id: "added", title: "追加された作品" }); fs.writeFileSync(p, JSON.stringify(j)); } fs.rmSync(path.join(D, "extension/icon16.png")); rep(path.join(D, "extension/manifest.json"), '"16":"icon16.png",', "");
+{ const p = path.join(D, "config/contents.json"), j = JSON.parse(fs.readFileSync(p)); j.contents.push({ ...j.contents.find(c => c.id === "kanazawa"), id: "added", title: "追加された作品" }); fs.writeFileSync(p, JSON.stringify(j)); } fs.rmSync(path.join(D, "extension/icon16.png")); rep(path.join(D, "extension/manifest.json"), '"16":"icon16.png",', "");
 fs.rmSync(path.join(D, "native-host/bin"), { recursive: true }); fs.mkdirSync(path.join(D, "native-host/bin"));
 sh(path.join(D, "src/host"), "go", "build", "-o", path.join(D, "native-host/bin/kuritexwork-host"), ".");
 sh(D, "node", path.join(pkg, "src/web/release.mjs"), D);
@@ -27,7 +27,7 @@ const s0 = state(), conf = fs.readFileSync(path.join(f.home, "config/contents.js
 await a.click("#tb-upgrade"); await a.waitForSelector("dialog[open]"); await a.screenshot({ path: "/tmp/up.png" }); const t = await a.textContent("dialog");
 ok(t.includes("9.0.1") && t.includes("試験の変更点") && t.includes(cur), "新しい版と変更点を表示");
 await a.click("dialog button:text-is(\"更新する\")"); await a.waitForFunction(() => /一致しません/.test(document.getElementById("dialog").textContent), null, { timeout: 20000 }).catch(async e => { console.log(await a.textContent("dialog"), "/", await a.textContent("#st-msg"), "/", await b.textContent("#st-msg")); throw e; });
-ok(state() === s0, "壊れた版は取り込まず、今の版のまま"); await a.click("dialog >> text=閉じる >> nth=-1");
+ok(state() === s0, "壊れた版は取り込まず、今の版のまま"); await a.click("dialog[open] >> text=閉じる >> nth=-1");
 fs.writeFileSync(path.join(D, "extension/app.js"), good); push("fixed");
 await a.click("#tb-upgrade"); await a.waitForSelector("dialog[open]"); await a.click("dialog button:text-is(\"更新する\")");
 await a.waitForEvent("close", { timeout: 30000 }); 
@@ -42,7 +42,7 @@ ok(fs.readFileSync(path.join(f.home, "config/contents.json"), "utf8") === conf, 
 await na.click("#menubar >> text=コンテンツ"); await na.waitForSelector(".menu a"); ok((await na.textContent(".menu")).includes("追加された作品"), "更新だけで新しい作品が「コンテンツ」に現れる"); await na.screenshot({ path: "/tmp/menu2.png" }); await na.keyboard.press("Escape");
 await na.click("#tb-upgrade"); await na.waitForSelector("dialog[open]"); ok(/最新の版です（9.0.1）/.test(await na.textContent("dialog")), "更新後は「最新」と表示"); await na.screenshot({ path: "/tmp/up2.png" }); await na.click("dialog button");
 // 設定だけの変更（版はそのまま）
-{ const p = path.join(D, "config/contents.json"), j = JSON.parse(fs.readFileSync(p)); j.contents.push({ ...j.contents[0], id: "later", title: "設定だけで追加" }); fs.writeFileSync(p, JSON.stringify(j)); } push("list");
+{ const p = path.join(D, "config/contents.json"), j = JSON.parse(fs.readFileSync(p)); j.contents.push({ ...j.contents.find(c => c.id === "kanazawa"), id: "later", title: "設定だけで追加" }); fs.writeFileSync(p, JSON.stringify(j)); } push("list");
 await na.bringToFront(); await na.click("#editor .cm-line >> nth=5"); await na.keyboard.press("End"); await na.keyboard.insertText("%編集中"); await na.click("#tb-upgrade"); await na.waitForSelector("dialog[open]"); const lt = await na.textContent("dialog"); await na.screenshot({ path: "/tmp/list.png" }); await na.click('dialog button:text-is("更新する")');
 await na.waitForFunction(() => /作品一覧を更新/.test(document.getElementById("st-msg").textContent)); await na.click("#menubar >> text=コンテンツ"); await na.waitForSelector(".menu a");
 ok(/追加: 設定だけで追加/.test(lt) && (await na.textContent(".menu")).includes("設定だけで追加") && (await na.textContent("#editor")).includes("%編集中"), "設定だけの変更も反映され、編集中の原稿はそのまま");
