@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"time"
 )
@@ -317,6 +318,9 @@ func (s *server) synctex(work, gen string) (*syncTeX, *Work, error) {
 	defer s.smu.Unlock()
 	if s.st == nil || s.stGen != work+"/"+gen {
 		st, err := loadSyncTeX(w.previewFile(gen, ".synctex.gz"), w.ID, w.projectFiles())
+		if err != nil && m.Engine == "uplatex" && errors.Is(err, os.ErrNotExist) {
+			return nil, nil, &AppError{Code: "nosynctex", Msg: "この作品では原稿とPDFの対応位置へ移動できません（MiKTeX の upLaTeX が SyncTeX の指定に対応していないため）。", Detail: err.Error()}
+		}
 		if err != nil {
 			return nil, nil, &AppError{Code: "nosynctex", Msg: "SyncTeXデータがありません。もう一度組版してください。", Detail: err.Error()}
 		}

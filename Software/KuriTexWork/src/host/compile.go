@@ -12,6 +12,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -215,6 +216,10 @@ func (w *Work) passes(ctx context.Context, tb *texTools, eng *engine, bin string
 		// 足りないパッケージだけを、その場で自動導入する。この組版だけの指定で、MiKTeX の設定は変えない。
 		// 指定しないと MiKTeX は途中で確認画面を出そうとし、補助プログラムからでは異常終了することがある
 		args = append([]string{"--enable-installer"}, args...)
+		if eng.cmd == "uplatex" {
+			// MiKTeX の upLaTeX（e-upTeX）には -synctex がなく、付けると "unknown option" で起動しない
+			args = slices.DeleteFunc(args, func(a string) bool { return strings.HasPrefix(a, "-synctex") })
+		}
 	}
 	os.Remove(w.buildPath(job + ".pdf"))
 	before := w.auxState()
@@ -263,7 +268,12 @@ func (w *Work) passes(ctx context.Context, tb *texTools, eng *engine, bin string
 			return false, fail("notex", "dvipdfmx が見つかりません。")
 		}
 		progress("dvipdfmx で PDF に変換中")
-		out, code, err := w.run(ctx, tb, w.Dir(), nil, dp, "-o", buildDir+"/"+job+".pdf", buildDir+"/"+job+".dvi")
+		dargs := []string{"-o", buildDir + "/" + job + ".pdf", buildDir + "/" + job + ".dvi"}
+		if isMiKTeX(dp) {
+			// 組版と同じ理由。TeX エンジン以外では、この名前の指定になる
+			dargs = append([]string{"--miktex-enable-installer"}, dargs...)
+		}
+		out, code, err := w.run(ctx, tb, w.Dir(), nil, dp, dargs...)
 		if ctx.Err() != nil {
 			return false, nil
 		}
