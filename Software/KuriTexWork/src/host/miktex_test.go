@@ -75,9 +75,11 @@ func TestMiKTeXUpLaTeX(t *testing.T) {
 		t.Skip("uplatex か dvipdfmx がない")
 	}
 	dir, _ := fakeMiKTeX(t, "exit 1\n")
+	cfg := t.TempDir() // 日本語フォントの対応表（kanjix.map）を読まない設定。実機の MiKTeX と同じ状態
+	must(t, os.WriteFile(filepath.Join(cfg, "dvipdfmx.cfg"), []byte("f pdftex.map\n"), 0o644))
 	must(t, os.WriteFile(filepath.Join(dir, "uplatex"), []byte("#!/bin/sh\ncase \"$*\" in *-synctex*) echo 'unknown option'; exit 1;; esac\n[ \"$1\" = --enable-installer ] || exit 3\nshift\nexec '"+up+"' \"$@\"\n"), 0o755))
-	must(t, os.WriteFile(filepath.Join(dir, "dvipdfmx"), []byte("#!/bin/sh\n[ \"$1\" = --miktex-enable-installer ] || exit 3\nshift\nexec '"+dp+"' \"$@\"\n"), 0o755))
-	w := compileWork(t, "uplatex", "\\documentclass[uplatex,dvipdfmx]{jsarticle}\\begin{document}切断\\end{document}")
+	must(t, os.WriteFile(filepath.Join(dir, "dvipdfmx"), []byte("#!/bin/sh\n[ \"$1\" = --miktex-enable-installer ] || exit 3\nshift\nexport DVIPDFMXINPUTS='"+cfg+"'\nexec '"+dp+"' \"$@\"\n"), 0o755))
+	w := compileWork(t, "uplatex", "\\documentclass[uplatex,dvipdfmx]{jsarticle}\\begin{document}切断「実数」\\textbf{定理}\\end{document}")
 	w.conf.Tools.TexBin = dir
 	r, err := w.compile(bg, "uplatex", quiet)
 	must(t, err)

@@ -63,7 +63,25 @@ type previewMeta struct {
 const (
 	maxPasses = 6
 	jobStamp  = "ktw-last.json"
+	jaMapFile = "ktw-ja.map"
 )
+
+// jaFontMap は pTeX・upTeX の標準和文フォントを原ノ味フォントに対応づける（ptex-fontmaps の haranoaji と同じ内容）。
+const jaFontMap = `rml H HaranoAjiMincho-Regular.otf
+rmlv V HaranoAjiMincho-Regular.otf
+gbm H HaranoAjiGothic-Medium.otf
+gbmv V HaranoAjiGothic-Medium.otf
+urml UniJIS-UTF16-H HaranoAjiMincho-Regular.otf
+urmlv UniJIS-UTF16-V HaranoAjiMincho-Regular.otf
+ugbm UniJIS-UTF16-H HaranoAjiGothic-Medium.otf
+ugbmv UniJIS-UTF16-V HaranoAjiGothic-Medium.otf
+uprml-h UniJIS-UTF16-H HaranoAjiMincho-Regular.otf
+uprml-v UniJIS-UTF16-V HaranoAjiMincho-Regular.otf
+upgbm-h UniJIS-UTF16-H HaranoAjiGothic-Medium.otf
+upgbm-v UniJIS-UTF16-V HaranoAjiGothic-Medium.otf
+uprml-hq UniJIS-UCS2-H HaranoAjiMincho-Regular.otf
+upgbm-hq UniJIS-UCS2-H HaranoAjiGothic-Medium.otf
+`
 
 func (w *Work) jobname() string {
 	return strings.TrimSuffix(path.Base(w.Tex), path.Ext(w.Tex))
@@ -272,6 +290,12 @@ func (w *Work) passes(ctx context.Context, tb *texTools, eng *engine, bin string
 		if isMiKTeX(dp) {
 			// 組版と同じ理由。TeX エンジン以外では、この名前の指定になる
 			dargs = append([]string{"--miktex-enable-installer"}, dargs...)
+			// MiKTeX には日本語フォントの対応表が用意されていないことがあり、そのままでは
+			// "Could not locate ... uprml-h" で止まる。設定は変えず、この変換だけに対応表を渡す
+			if err := os.WriteFile(w.buildPath(jaMapFile), []byte(jaFontMap), 0o644); err != nil {
+				return false, err
+			}
+			dargs = append(dargs[:1:1], append([]string{"-f", "./" + buildDir + "/" + jaMapFile}, dargs[1:]...)...)
 		}
 		out, code, err := w.run(ctx, tb, w.Dir(), nil, dp, dargs...)
 		if ctx.Err() != nil {
