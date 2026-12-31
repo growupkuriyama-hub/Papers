@@ -62,7 +62,7 @@ object Export {
     val README = """
 # KuriLine-Data ｜ 栗山さんが選んで送った LINE の会話
 
-**非公開。** KuriLine（Android）が、本人が選んだトークの、選んだ範囲だけを置く。公開リポジトリや原稿へ写さない。
+**非公開。** `Research-Library` の中の、KuriLine 専用のフォルダー。KuriLine（Android）が、本人が選んだトークの、選んだ範囲だけを置く。公開リポジトリや原稿へ写さない。
 
 ## 原文と解釈を分ける
 

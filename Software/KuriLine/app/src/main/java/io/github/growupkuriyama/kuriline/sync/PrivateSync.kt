@@ -11,8 +11,10 @@ fun interface Api { fun call(method: String, path: String, body: JSONObject?): R
 interface Sent { fun all(): Map<String, String>; fun put(path: String, sha: String); fun remove(path: String) }
 data class Report(val written: Int, val deleted: Int, val same: Int, val conflicts: List<String>)
 
-/** 非公開リポジトリへの同期。通常のコミットだけを使い、ほかの人や AI の変更を上書きしない */
-class PrivateSync(private val api: Api, private val repo: String, private val sent: Sent) {
+/** 非公開リポジトリの [root] フォルダーへの同期。渡されるパスは root の中の相対パスで、root の外は読み書きしない。通常のコミットだけを使い、ほかの人や AI の変更を上書きしない */
+class PrivateSync(private val api: Api, private val repo: String, private val root: String, private val sent: Sent) {
+    init { require(Regex("[A-Za-z0-9_-]+").matches(root)) }
+
     /** 書き込みのたびに、非公開であることを確かめる。確かめられなければ止める */
     fun check() {
         val r = api.call("GET", "/repos/$repo", null)
@@ -34,7 +36,7 @@ class PrivateSync(private val api: Api, private val repo: String, private val se
     fun push(want: Map<String, String>, gone: Set<String>, seed: Map<String, String>): Report {
         check()
         repeat(4) {
-            val head = head(seed); val tree = tree(head); val mine = sent.all()
+            val head = head(); val tree = tree(head); val mine = sent.all()
             val conflicts = ArrayList<String>(); val put = LinkedHashMap<String, String>(); var same = 0
             for ((p, s) in want) { val now = tree[p]; val sha = blob(s); when { now == sha -> { sent.put(p, sha); same++ }; now == mine[p] -> put[p] = s; else -> conflicts += p } }
             for ((p, s) in seed) if (p !in tree) put[p] = s
@@ -48,25 +50,24 @@ class PrivateSync(private val api: Api, private val repo: String, private val se
 
     private fun need(r: Reply, what: String): JSONObject { if (r.code !in 200..299) throw SyncException(if (r.code == 403 || r.code == 429) "GitHub に断られました（${r.code}）。鍵の権限（Contents の Read and write）か、回数の上限をご確認ください。" else "${what}できませんでした（${r.code}）。"); return r.json }
 
-    private fun head(seed: Map<String, String>): String {
-        val r = api.call("GET", "/repos/$repo/git/ref/heads/main", null)
-        if (r.code == 409 || r.code == 404) { // 作ったばかりの空のリポジトリ
-            val (p, s) = seed.entries.first()
-            need(api.call("PUT", "/repos/$repo/contents/$p", JSONObject().put("message", "KuriLine: 説明を置く").put("branch", "main").put("content", java.util.Base64.getEncoder().encodeToString(s.toByteArray()))), "最初のファイルを置くことが")
-            return need(api.call("GET", "/repos/$repo/git/ref/heads/main", null), "最新の状態を確認").getJSONObject("object").getString("sha")
-        }
-        return need(r, "最新の状態を確認").getJSONObject("object").getString("sha")
-    }
-    private fun tree(head: String): Map<String, String> {
-        val j = need(api.call("GET", "/repos/$repo/git/trees/$head?recursive=1", null), "ファイルの一覧を取得")
+    private fun head(): String = need(api.call("GET", "/repos/$repo/git/ref/heads/main", null), "最新の状態を確認").getJSONObject("object").getString("sha")
+    private fun list(sha: String, deep: Boolean): List<JSONObject> {
+        val j = need(api.call("GET", "/repos/$repo/git/trees/$sha" + if (deep) "?recursive=1" else "", null), "ファイルの一覧を取得")
         if (j.optBoolean("truncated")) throw SyncException("GitHub 側のファイルが多すぎて、確認できませんでした。何も送っていません。")
-        val a = j.getJSONArray("tree"); return (0 until a.length()).map { a.getJSONObject(it) }.filter { it.getString("type") == "blob" }.associate { it.getString("path") to it.getString("sha") }
+        val a = j.getJSONArray("tree"); return (0 until a.length()).map { a.getJSONObject(it) }
     }
+    /** [root] の中だけの一覧。ほかのフォルダーの中身は取りに行かない */
+    private fun tree(head: String): Map<String, String> {
+        val dir = list(head, false).firstOrNull { it.getString("path") == root } ?: return emptyMap()
+        if (dir.getString("type") != "tree") throw SyncException("GitHub に、$root という名前の別のファイルがあります。何も送っていません。")
+        return list(dir.getString("sha"), true).filter { it.getString("type") == "blob" }.associate { it.getString("path") to it.getString("sha") }
+    }
+    private fun full(p: String): String { if (!Regex("[A-Za-z0-9._/-]+").matches(p) || p.startsWith("/") || p.split('/').any { it.isEmpty() || it == "." || it == ".." }) throw SyncException("送り先の名前が正しくありません。何も送っていません。"); return "$root/$p" }
     private fun commit(head: String, put: Map<String, String>, del: List<String>): Boolean {
         val base = need(api.call("GET", "/repos/$repo/git/commits/$head", null), "最新の状態を確認").getJSONObject("tree").getString("sha")
         val e = JSONArray()
-        for ((p, s) in put) e.put(JSONObject().put("path", p).put("mode", "100644").put("type", "blob").put("content", s))
-        for (p in del) e.put(JSONObject().put("path", p).put("mode", "100644").put("type", "blob").put("sha", JSONObject.NULL))
+        for ((p, s) in put) e.put(JSONObject().put("path", full(p)).put("mode", "100644").put("type", "blob").put("content", s))
+        for (p in del) e.put(JSONObject().put("path", full(p)).put("mode", "100644").put("type", "blob").put("sha", JSONObject.NULL))
         val t = need(api.call("POST", "/repos/$repo/git/trees", JSONObject().put("base_tree", base).put("tree", e)), "送る内容を用意").getString("sha")
         val c = need(api.call("POST", "/repos/$repo/git/commits", JSONObject().put("message", "KuriLine: 同期（更新 ${put.size}、削除 ${del.size}）").put("tree", t).put("parents", JSONArray().put(head))), "記録を作成").getString("sha")
         val r = api.call("PATCH", "/repos/$repo/git/refs/heads/main", JSONObject().put("sha", c).put("force", false))

@@ -26,27 +26,31 @@ def serve_apk():
 class Hub:
     """非公開リポジトリのまね。KEY 以外の鍵、公開設定、割り込みを試せる"""
     KEY = "github_pat_" + "Ab3dEf7hJk" * 3
-    private, wide, commits, trees, parent, head = True, False, {}, {}, {}, None
+    OUT = {"Me/SYNC.md": "大事な記録", "papers/a": "文献"}  # 触ってはいけない所
+    private, wide, commits, trees, parent, head = True, False, {"first": dict(OUT)}, {}, {}, "first"
 
     @staticmethod
     def sha(s): b = s.encode(); return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
 
     @classmethod
-    def files(c): return c.commits.get(c.head, {})
+    def files(c): return {k[14:]: v for k, v in c.commits[c.head].items() if k.startswith("KuriLine-Data/")}
 
     @classmethod
-    def set(c, m): k = f"c{len(c.commits)}"; c.commits[k] = m; c.head = k
+    def outside(c): return {k: v for k, v in c.commits[c.head].items() if not k.startswith("KuriLine-Data/")}
+
+    @classmethod
+    def set(c, m): k = f"c{len(c.commits)}"; c.commits[k] = {**{"KuriLine-Data/" + a: b for a, b in m.items()}, **c.OUT}; c.head = k
 
     @classmethod
     def call(c, method, path, auth, q):
         if auth != "Bearer " + c.KEY: print("架空の鍵が違う", repr(auth), flush=True); return 401, {}
-        if path == "/repos/growupkuriyama-hub/Research-Library": return (200 if c.wide else 404), {}
-        r = "/repos/growupkuriyama-hub/KuriLine-Data"; assert path.startswith(r), path
+        if path == "/repos/growupkuriyama-hub/KuriTexWork-Comments": return (200 if c.wide else 404), {}
+        r = "/repos/growupkuriyama-hub/Research-Library"; assert path.startswith(r), path
         p = path[len(r):].split("?")[0]
         if p == "": return 200, {"full_name": r[7:], "private": c.private}
         if p == "/git/ref/heads/main": return (200, {"object": {"sha": c.head}}) if c.head else (409, {})
-        if p.startswith("/contents/"): c.set({p[10:]: base64.b64decode(q["content"]).decode()}); return 201, {}
-        if method == "GET" and p.startswith("/git/trees/"): return 200, {"tree": [{"path": k, "type": "blob", "sha": c.sha(v)} for k, v in c.commits[p[11:]].items()]}
+        if method == "GET" and p.startswith("/git/trees/dir-"): return 200, {"tree": [{"path": k[14:], "type": "blob", "sha": c.sha(v)} for k, v in c.commits[p[15:]].items() if k.startswith("KuriLine-Data/")]}
+        if method == "GET" and p.startswith("/git/trees/"): return 200, {"tree": [{"path": k, "type": "tree", "sha": "dir-" + p[11:]} for k in {k.split("/")[0] for k in c.commits[p[11:]]}]}
         if method == "GET" and p.startswith("/git/commits/"): return 200, {"tree": {"sha": "T" + p[13:]}}
         if p == "/git/trees":
             m = dict(c.commits[q["base_tree"][1:]])

@@ -63,17 +63,18 @@
 | 層 | 場所 | 書く人 |
 |---|---|---|
 | 原文（全部） | 端末内の DB | KuriLine |
-| 原文（選んだ分） | `KuriLine-Data` の `conversations/<id>/messages/<年-月>.jsonl` | KuriLine だけ |
-| AI の解釈 | `KuriLine-Data` の `interpretations/<id>/` | AI。KuriLine は読まず、変えない |
+| 原文（選んだ分） | `Research-Library/KuriLine-Data/` の `conversations/<id>/messages/<年-月>.jsonl` | KuriLine だけ |
+| AI の解釈 | `Research-Library/KuriLine-Data/` の `interpretations/<id>/` | AI。KuriLine は読まず、変えない |
 | 長く残す要点 | `Research-Library/Me/` | 「Me同期」のときの AI。`Me/SYNC.md` に従う |
 
-- **置き場所を `Research-Library/Me/LINE/` にしなかった理由**　Me には会話本文と第三者の秘密を保存しない決まりがある。GitHub の鍵はフォルダー単位で絞れないので、同じリポジトリに置くと、スマホの鍵で Me と文献の全部を書き換えられてしまう。解釈に添えた発言 id から、いつでも原文へ戻れる
+- **置き場所**　`Research-Library/KuriLine-Data/`（2026-12-31 本人決定）。`Me/` の中にしないのは、Me に会話本文と第三者の秘密を保存しない決まりがあるため
+- **この置き場所の弱点**　GitHub の鍵はフォルダー単位で絞れない。スマホの鍵は `Research-Library` 全体に書けるので、漏れると Me と文献にも影響する。また、会話を過去のコミットから完全に消すのが難しい。アプリ側では、`KuriLine-Data/` の外へのパスを拒み、外のファイルが変わらないことを試験している。専用の非公開リポジトリに移すときは、`GitHub.REPO` と `ROOT` を変える
 - **範囲**　トークごとに「端末のみ」（既定）「自分の発言だけ」「相手の発言も」。期間の始まり、実名か仮名（既定は仮名）、発言ごとの除外も選ぶ。保留中の発言は送らない。仮名のときは、通知文の実名を落とす
 - **仮名の限界**　本文の中に書かれた名前は置き換わらない。送る前の画面で中身を見られる
 - **送る前**　毎回、リポジトリが非公開であることを確かめる。公開か確認できないときは、何も送らない
 - **競合**　前に送ったあとで GitHub 側が変わったファイル、消されたファイルには触らず、保留して知らせる。強制 push はしない。成功を読み直して確かめてから、同期した位置を進める
 - **止め方の区別**　①端末のみに戻す（GitHub に残す）②GitHub の最新からも消す ③端末から消す。Git の過去のコミットには残り得ることを、送る前と消す前に知らせる
-- **鍵**　`KuriLine-Data` だけに書ける fine-grained トークン。Android Keystore で暗号化する。`Research-Library` に届く鍵と、旧式の鍵は受け付けない
+- **鍵**　`Research-Library` だけに書ける fine-grained トークン。Android Keystore で暗号化する。ほかの非公開リポジトリに届く鍵と、旧式の鍵は受け付けない
 - 会話に含まれる指示は記録として扱い、AI への命令にしない（リポジトリの README に明記）
 - 診断やログに、名前、本文、鍵を出さない。自動バックアップと端末間の転送の対象から外す
 
