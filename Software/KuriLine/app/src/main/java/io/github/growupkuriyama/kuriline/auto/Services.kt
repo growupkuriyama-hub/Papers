@@ -26,17 +26,23 @@ import java.util.concurrent.Executors
 
 const val LINE = "jp.naver.line.android"
 
-/** 自動記録の設定。どちらも最初はオフで、オフの間は Android の設定画面にも現れない */
+/**
+ * 自動記録の設定。どちらも最初はオフ。
+ * B の部品は最初から有効にしておく。あとから有効にしても、Android はユーザー補助の一覧を読み直さず、許可の画面に出てこないため。
+ */
 class AutoPrefs(private val c: Context) {
     private val p = c.getSharedPreferences("auto", Context.MODE_PRIVATE)
     val note = ComponentName(c, LineNotes::class.java); val screen = ComponentName(c, LineScreen::class.java)
-    fun on(x: ComponentName) = c.packageManager.getComponentEnabledSetting(x) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-    fun set(x: ComponentName, v: Boolean) { if (!v && x == screen) session = false; c.packageManager.setComponentEnabledSetting(x, if (v) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP) }
+    fun on(x: ComponentName) = if (x == screen) p.getBoolean("screen_on", false) else c.packageManager.getComponentEnabledSetting(x) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+    fun set(x: ComponentName, v: Boolean) {
+        if (x == screen) { p.edit().putBoolean("screen_on", v).commit(); if (!v) { session = false; LineScreen.live?.disableSelf() }; return } // オフにしたら Android の許可も返す
+        c.packageManager.setComponentEnabledSetting(x, if (v) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
+    }
     private fun listed(key: String, x: ComponentName) = (Settings.Secure.getString(c.contentResolver, key) ?: "").split(':').any { ComponentName.unflattenFromString(it) == x }
     fun allowed(x: ComponentName) = listed(if (x == note) "enabled_notification_listeners" else Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, x)
     /** KuriLine の「LINEを開く」から入って、LINE を閉じるまでの間だけ true */
     var session: Boolean
-        get() = p.getBoolean("session", false)
+        get() = p.getBoolean("session", false) && p.getBoolean("screen_on", false)
         set(v) = p.edit().putBoolean("session", v).commit().let { }
     var report: String
         get() = p.getString("report", "")!!
@@ -67,6 +73,7 @@ class LineNotes : NotificationListenerService() {
 
 /** B. LINE の画面に見えている文字を読む。読むだけで、押す・入力するなどの操作は一切しない */
 class LineScreen : AccessibilityService() {
+    companion object { var live: LineScreen? = null; private set }
     private val h = Handler(Looper.getMainLooper()); private var away = 0; private var last = 0; private var told = false
     private val look = Runnable { read() }
     /** LINE が前にいなくなったら、記録を終える */
@@ -80,10 +87,10 @@ class LineScreen : AccessibilityService() {
             h.postDelayed(this, 3000)
         }
     }
-    override fun onServiceConnected() { h.removeCallbacksAndMessages(null); h.post(watch) }
+    override fun onServiceConnected() { live = this; h.removeCallbacksAndMessages(null); h.post(watch) }
     override fun onAccessibilityEvent(e: AccessibilityEvent) { if (e.packageName == LINE && AutoPrefs(this).session && !h.hasCallbacks(look)) h.postDelayed(look, 400) }
     override fun onInterrupt() {}
-    override fun onDestroy() { h.removeCallbacksAndMessages(null); super.onDestroy() }
+    override fun onDestroy() { if (live === this) live = null; h.removeCallbacksAndMessages(null); super.onDestroy() }
 
     private fun read() {
         val p = AutoPrefs(this); val root = rootInActiveWindow ?: return

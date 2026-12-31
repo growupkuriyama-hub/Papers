@@ -1,5 +1,5 @@
 """履歴の取り込み → 重複なし → 差分 → 検索 → 非公開リポジトリへの同期。会話はすべて架空"""
-import json, re, time
+import json, time
 from device import adb, nodes, sh, shot, tap, wait
 
 HEAD = "[LINE] 架空 花子とのトーク履歴\n保存日時：2026/12/30 01:00\n\n"
@@ -45,20 +45,10 @@ def auto_flow(pkg, d, hub):
     tap("^💚 LINEを開く$"); time.sleep(5); back_home(pkg); tap("^🧪"); wait("たまった記録: 0 件"); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; shot("30-auto-off"); ok("自動記録は最初はオフで、LINE を開いても何もたまらない")
     tap("^A. 届いた通知"); wait("LINE 以外の通知を中身を見ずに捨てます"); tap("^オンにする$"); wait("許可の画面を開く"); tap("^B. 開いたトーク"); wait("断言できません"); tap("^オンにする$"); time.sleep(1); shot("31-auto-on")
     sh(f"cmd notification allow_listener {note}"); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(6)
-    def state(tag):
-        a = sh("dumpsys accessibility", check=False); q = sh("cmd package query-services --brief -a android.accessibilityservice.AccessibilityService", check=False)
-        print("報告", tag, "一覧の数", re.findall(r"installedServiceCount=(\d+)", a), "接続", re.findall(r"(?:Bound|Binding|Crashed|Enabled) services:.{0,160}", a), "パッケージ側", "LineScreen" in q, "PID", sh(f"pidof {pkg}", check=False).strip(), flush=True)
-    def rebind():
-        sh("settings put secure enabled_accessibility_services ''"); time.sleep(2); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(5)
-    state("初"); rebind(); state("入れ直し後")
-    print("報告 記録", sh(f"dumpsys accessibility | head -60 | cut -c1-900; appops get {pkg}; settings get secure enabled_accessibility_services; settings get secure accessibility_enabled; logcat -d -b all | grep -E 'Accessib|{pkg}' | grep -v ForTestAutomation | tail -40 | cut -c1-260", check=False).replace(chr(10), chr(10) + "報告 "))
     sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4); sh("input keyevent HOME"); time.sleep(2)
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
     back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 2; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
-    tap("^💚 LINEを開く$"); time.sleep(2); state("前")
-    # uiautomator が外したサービスを、Android がつなぎ直さないことがある（試験だけの事情）
-    sh("settings put secure enabled_accessibility_services ''"); time.sleep(1); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(3)
-    state("後"); time.sleep(8); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); back_home(pkg); tap("^🧪");
+    tap("^💚 LINEを開く$"); time.sleep(12); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); back_home(pkg); tap("^🧪")
     wait("たまった記録: 5 件（通知 1、画面 4）"); wait("架空 花子: 5 件のうち、原文と一致 3"); wait("自分と相手が逆 0、日付違い 0、途中で切れ 0、原文にない 2"); shot("32-auto-score"); ok("画面から自分と相手を読み分け、原文と比べて数える")
     tap("^記録を見る"); t = " ".join(n["text"] for n in nodes()); assert "自分: おはよう 三角鉛筆の話" in t and "2026-12-01 10:00" in t and "とどいた知らせ" in t and "打ちかけ" not in t and "秘密の中身" not in t, t; tap("^閉じる$"); ok("打ちかけの文字と、LINE 以外の通知は記録しない")
     tap("^画面の作りの報告"); t = " ".join(n["text"] for n in nodes()); assert "時刻" in t and not any(x in t for x in ("三角鉛筆", "花子", "なおした", "とどいた")), t; shot("33-report"); tap("^閉じる$"); ok("報告に会話の文字が入らない")
