@@ -1,0 +1,54 @@
+% breakfbox.sty - 上下罫線付きの二重アンダーラインボックスを定義するパッケージ
+% バージョン: 0.2 (2021/02/17)
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{breakfbox}[2021/02/17 v0.2]
+
+% 二重アンダーラインを描画するためのパッケージを読み込む
+\RequirePackage[usetype1]{myuline--}
+
+% 内部寸法・ボックスの定義
+\newdimen\bfbox@lineposition % アンダーラインの基準位置
+\newdimen\bfbox@linegap      % アンダーライン間の間隔
+\newdimen\bfbox@height       % 上下罫線の高さ
+\newdimen\bfbox@depth        % 上下罫線の深さ
+\newbox\bfbox@content        % 内容を一時的に格納するボックス
+
+% breakfbox コマンド定義
+% 引数 #1 に与えられた内容を、上下罫線＋二重アンダーライン付きで表示
+\def\breakfbox#1{%
+  % 内容を水平ボックスに格納
+  \setbox\bfbox@content\hbox{#1}%
+
+  % アンダーラインの基準位置を計算（内容の高さ＋余白＋罫線の半分）
+  \bfbox@lineposition=\dimexpr\ht\bfbox@content + \fboxsep + .5\fboxrule\relax
+
+  % アンダーライン間の間隔（内容の高さ＋深さ＋上下の余白）
+  \bfbox@linegap=\dimexpr\ht\bfbox@content + \dp\bfbox@content + 2\fboxsep\relax
+
+  % 上下罫線の高さ（内容＋余白＋罫線の厚み）
+  \bfbox@height=\dimexpr\bfbox@linegap + 2\fboxrule\relax
+
+  % 上下罫線の深さ（内容の深さ＋余白＋罫線）
+  \bfbox@depth=\dimexpr -\dp\bfbox@content - \fboxrule - \fboxsep\relax
+
+  % 上罫線（高さに合わせて描画）
+  \rule[\bfbox@depth]{\fboxrule}{\bfbox@height}%
+  \nobreak
+
+  % 二重アンダーライン付きの内容表示
+  \uline[
+    lines=2,
+    position=\bfbox@lineposition,
+    linegap=\bfbox@linegap,
+    width=\fboxrule
+  ]{%
+    \hspace{\fboxsep}#1\nobreak\hspace{\fboxsep}%
+  }%
+  \nobreak
+
+  % 下罫線（上と同じ高さで描画）
+  \rule[\bfbox@depth]{\fboxrule}{\bfbox@height}%
+}
+
+\endinput

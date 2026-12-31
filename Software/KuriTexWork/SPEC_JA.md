@@ -22,7 +22,7 @@ TeXworks の簡潔さ・軽さ・操作感・外観を保つことを、機能�
 5. 拡張機能の `key`（ID）、作品の `id`、データの保存場所を変えない
 6. 認証は Git Credential Manager に任せ、トークンを扱わない・保存しない（例外: Android 版だけは、非公開の作品を読むための読み取り専用の鍵を端末内に保存してよい。2026-12-29 本人承認。詳細は `android/README_JA.md`。加えて、コメント専用リポジトリだけに書き込める鍵も、別に1本保存してよい。同日本人承認）
 7. 補助プログラムは列挙した命令だけを受け付ける。任意コマンドの実行手段を作らない。shell-escape は無効
-8. 外部サーバー・テレメトリー・CDN を使わない（例外: MiKTeX のときだけ、組版に `--enable-installer` を付け、足りないパッケージの取得を MiKTeX に任せる。一括導入・定期更新・MiKTeX の設定変更はしない。2026-12-30 本人承認）
+8. 外部サーバー・テレメトリー・CDN を使わない（例外: MiKTeX のときだけ、組版に `--enable-installer`（dvipdfmx には `--miktex-enable-installer`）を付け、足りないパッケージの取得を MiKTeX に任せる。一括導入・定期更新・MiKTeX の設定変更はしない。2026-12-30 本人承認）
 
 ## 3. 作らないもの
 
@@ -30,7 +30,7 @@ VS Code 風の UI、常時表示のファイルツリー・サイドバー・タ
 
 ## 4. 画面
 
-- メニュー: ファイル／編集／検索／フォーマット／タイプセット／コンテンツ／論文精読📖／原典精読🌈／ウィンドウ／ヘルプ／全刷新（白紙アイコン。メニューを開かず、すぐ動く）
+- メニュー: ファイル／編集／検索／フォーマット／タイプセット／コンテンツ／数学教育👑／文芸作品🌸／KuriTexEhon👦／TexManga✍／論文精読📖／原典精読🌈／ウィンドウ／ヘルプ／全刷新（白紙アイコン。メニューを開かず、すぐ動く）
 - ツールバー: 組版ボタン、エンジン選択、保存、元に戻す、やり直し、検索、リフレッシュ✨、GrowUp🌱、PDF の操作、右端に独立した淡いオレンジ色の Up決定🔥
 - 左に原稿、右に PDF、下に1行のステータスバー。白地に黒文字、日本語
 - 「コンテンツ」には登録済みの作品名だけを出す。Chrome の1タブ＝1作品。`editor.html?id=<id>` をブックマークできる
@@ -83,7 +83,7 @@ VS Code 風の UI、常時表示のファイルツリー・サイドバー・タ
 
 ## 9. 精読と執筆（1.4.0）
 
-公式の正本は config/contents.json の contents 配列だけ。extension/contents.json は配布コピー。tag は content（既定）、ehon（KuriTexEhon👦）、manga（TexManga✍）、reading（論文精読📖、日本語版）、original（原典精読🌈、英語版）のどれか。メニューは登録順。精読は非公開の Research-Library の ReadingTop10 配下の paper_ja.tex を開く。原典精読🌈は、同じフォルダーの英語版 paper_en.tex を、日本語版の id に -en を付けた別の id で開く（1.8.0、2026-12-30 本人の指示）。先頭の 00 は「金澤文法」の英語原文（id は kanazawa-en、main_en.tex、pdfLaTeX）。pending: true は登録待ちで選択不可。登録時は pending とタイトルの〈登録待ち〉を両方外し、エンジンとパスを訳稿に合わせる。
+公式の正本は config/contents.json の contents 配列だけ。extension/contents.json は配布コピー。tag は content（既定）、matheducation（数学教育👑）、literature（文芸作品🌸）、ehon（KuriTexEhon👦）、manga（TexManga✍）、reading（論文精読📖、日本語版）、original（原典精読🌈、英語版）のどれか。メニューは登録順。精読は非公開の Research-Library の ReadingTop10 配下の paper_ja.tex を開く。原典精読🌈は、同じフォルダーの英語版 paper_en.tex を、日本語版の id に -en を付けた別の id で開く（1.8.0、2026-12-30 本人の指示）。先頭の 00 は「金澤文法」の英語原文（id は kanazawa-en、main_en.tex、pdfLaTeX）。pending: true は登録待ちで選択不可。登録時は pending とタイトルの〈登録待ち〉を両方外し、エンジンとパスを訳稿に合わせる。
 公式一覧のタグは拡張が直接参照し、PC側だけの追加項目はコンテンツ扱い。スマホ版の最初の画面も同じ分類・順番の見出しで開閉する（Android 版 1.5.0）。知らない tag はコンテンツに入れる。ホストの差分判定は従来の項目で行うので、タグだけの変更は版を上げて配布する。
 
 ## 10. 組版診断（1.5.0）

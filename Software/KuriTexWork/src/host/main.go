@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	version       = "1.8.4"
+	version       = "1.8.9"
 	hostName      = "com.kuritexwork.host"
 	extensionID   = "apififlnmpgilpopjoefpaagagbgbplb"
 	allowedOrigin = "chrome-extension://" + extensionID + "/"

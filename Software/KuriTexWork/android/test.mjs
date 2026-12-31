@@ -41,13 +41,15 @@ const dlg = t => pg.locator("#btns button", { hasText: t }).click();
 await pg.goto(url);
 await pg.waitForFunction(async () => (await navigator.serviceWorker.ready) && navigator.serviceWorker.controller, null, { timeout: 60000 });
 const all = JSON.parse(list).contents; assert.equal(await pg.locator("#works button").count(), all.length); await shot("1-home"); ok("一覧");
-const heads = () => pg.$$eval("#works details", a => a.map(d => [d.dataset.tag, d.open, d.querySelectorAll("li").length])), tags = ["content", "ehon", "manga", "reading", "original"];
+const heads = () => pg.$$eval("#works details", a => a.map(d => [d.dataset.tag, d.open, d.querySelectorAll("li").length])), tags = ["content", "matheducation", "literature", "ehon", "manga", "reading", "original"];
 assert.deepEqual(await heads(), tags.map(t => [t, t === "content", all.filter(w => (w.tag || "content") === t).length])); ok("分類ごとに並び、最初はコンテンツだけ開く");
-for (const t of tags.slice(1)) await pg.click(`#works details[data-tag=${t}] summary`); await pg.click("#works details[data-tag=content] summary"); await pg.waitForTimeout(200); await pg.reload(); await pg.waitForSelector("#works details"); assert.deepEqual((await heads()).map(h => h[1]), [false, true, true, true, true]); ok("開閉を覚える");
+for (const t of tags.slice(1)) await pg.click(`#works details[data-tag=${t}] summary`); await pg.click("#works details[data-tag=content] summary"); await pg.waitForTimeout(200); await pg.reload(); await pg.waitForSelector("#works details"); assert.deepEqual((await heads()).map(h => h[1]), tags.map(t => t !== "content")); ok("開閉を覚える");
 await pg.click("#works details[data-tag=content] summary"); await shot("1-home-open");
 for (const w of all.filter(w => existsSync(`${repo}${w.directory}/${w.pdf}`))) { await pg.locator("#works button", { hasText: w.title }).click(); await painted(); await pg.waitForTimeout(500); await shot("pdf-" + w.id); await pg.click("#back"); await pg.waitForSelector("#home:not([hidden])"); ok("表示 " + w.title); }
 const T = "TCS#1日本語版", openT = async () => { await pg.locator("#works button", { hasText: T }).click(); await painted(); };
-await openT();
+const footers = async (h, sel) => { const st = await pg.addStyleTag({ content: `section{height:${h}}` }); const v = await pg.evaluate(s => document.querySelector(s).getBoundingClientRect().bottom <= innerHeight, sel); await st.evaluate(e => e.remove()); return v; }, tall = readFileSync("static/app.css", "utf8").match(/section\{height:([^;]+);/)[1].replace("100dvh", "calc(100dvh + 56px)");
+assert.equal(await footers("calc(100dvh + 56px)", "#home footer"), false); assert.ok(await footers(tall, "#home footer"));
+await openT(); assert.ok(await footers(tall, "#view footer")); ok("dvh がアドレスバー分ずれても、下のボタンが隠れない");
 pg.once("dialog", d => d.accept("5")); await pg.click("#page"); await pg.waitForFunction(() => document.querySelector("#page").textContent.startsWith("5 /")); ok("ページ移動");
 const width = () => pg.evaluate(() => document.querySelector(".page").offsetWidth), w0 = await width();
 const cdp = await ctx.newCDPSession(pg), touch = (type, a) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: a.map(([x, y], id) => ({ x, y, id })) });

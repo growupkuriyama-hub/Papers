@@ -1,4 +1,4 @@
-# いやな正月
+# いや〜な正月
 
 [原稿を編集する](https://github.com/growupkuriyama-hub/Papers/edit/main/Literature/03_iyana-shogatsu/原稿.tex) ｜ [PDFで読む](原稿.pdf)
 

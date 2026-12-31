@@ -100,3 +100,11 @@ install.bat、再インストール時の設定保持、TeX Live の自動検出
 ## 1.8.0（原典精読🌈）
 
 代用リポジトリと実ブラウザ（Linux）で確認。「論文精読📖」の右に「原典精読🌈」が並び、論文精読は日本語版11件、原典精読は英語版11件。11 Yoshinaka (2008) の英語版を開いて LuaLaTeX で組版（エラーなし）。`tests/e2e/upgrade.mjs` は合格。単体試験のうち組版と SyncTeX の3件（TestCompileCycle、TestOtherEngines、TestSyncTeXAgainstOfficial）は、この回の環境では 1.7.1 でも同じく不合格（環境による）。Windows 実機と、ほかの10件の Windows での組版は未確認。
+
+## 1.8.7（MiKTeX の upLaTeX）
+
+利用者の実機の記録（`optionError="unknown option"`）と MiKTeX 本体のソース（`texapp.cpp`。`-synctex` は pdfTeX と XeTeX だけに登録）から原因を特定。`-synctex` を拒否する MiKTeX の代役で修正前の失敗と修正後の成功を確認し（`src/host/miktex_test.go`）、中身は本物の upLaTeX・dvipdfmx（TeX Live 2023）で組版。「デデキントの切断キャンプ」の実原稿も同じ指定で169ページ、エラーなし。その後、実機の MiKTeX 26.2 で upLaTeX の段階の完走を確認（dvipdfmx は 1.8.8 で対応）。
+
+## 1.8.8（MiKTeX の日本語フォント）
+
+実機の記録（`Could not locate a virtual/physical font for TFM "uprml-h"`）を、対応表 `kanjix.map` を読まない dvipdfmx で再現し、修正後の成功を確認（`src/host/miktex_test.go`）。同じ状態で「デデキントの切断キャンプ」の実原稿を変換し、169ページ、原ノ味明朝・原ノ味角ゴシックの埋め込みを確認。**実機 Windows の MiKTeX での PDF 変換とフォントの自動導入は未確認**。

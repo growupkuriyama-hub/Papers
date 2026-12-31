@@ -4,4 +4,7 @@
 
 1. [神バイトの方法](01_kami-baito-no-houhou/)　文庫エッセー（初著作）
 2. [葛藤～禁断の果実～](02_kattou-kindan-no-kajitsu/)　挿絵入りエッセー
-3. [いやな正月](03_iyana-shogatsu/)　執筆中
+3. [いや〜な正月](03_iyana-shogatsu/)　執筆中
+5. [金子君_怒りのたかゆき](05_kanekokun/)
+6. [ケアレスミス禁止令](06_careless-mistake/)　挿絵入りエッセー
+7. [おいしくない料理を作る人の特徴](07_oishikunai-ryouri/)　エッセー
