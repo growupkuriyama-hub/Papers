@@ -34,6 +34,11 @@ await ctx.route("https://api.github.com/**", async r => {
   h.etag = '"v1"';
   return r.fulfill(good && keyState === 200 ? { body: readFileSync(process.env.PRIVATE_PDF || repo + "misc/grammar-derivative/main.pdf"), headers: h } : { status: good ? keyState : 401, headers: h });
 });
+await ctx.addInitScript(() => { // 共有画面の代わり
+  window.__shared = []; window.__fail = "";
+  navigator.canShare = d => !!d.files?.length;
+  navigator.share = async d => { if (window.__fail) { const n = window.__fail; window.__fail = ""; throw new DOMException("x", n); } if (!navigator.userActivation.isActive) throw new DOMException("x", "NotAllowedError"); const f = d.files[0]; window.__shared.push([d.files.length, f.name, f.type, f.size, await f.slice(0, 5).text()]); };
+});
 const pg = await ctx.newPage(); pg.on("console", m => /Content Security Policy/.test(m.text()) && errors.push(m.text())); pg.on("pageerror", e => errors.push(e.message));
 const shot = n => shots && pg.screenshot({ path: `${shots}/${n}.png` }), ok = n => console.log("OK", n);
 const painted = () => pg.waitForFunction(() => document.querySelector(".page canvas") && document.querySelector(".textLayer span"), null, { timeout: 30000 });
@@ -50,6 +55,12 @@ const T = "TCS#1日本語版", openT = async () => { await pg.locator("#works bu
 const footers = async (h, sel) => { const st = await pg.addStyleTag({ content: `section{height:${h}}` }); const v = await pg.evaluate(s => document.querySelector(s).getBoundingClientRect().bottom <= innerHeight, sel); await st.evaluate(e => e.remove()); return v; }, tall = readFileSync("static/app.css", "utf8").match(/section\{height:([^;]+);/)[1].replace("100dvh", "calc(100dvh + 56px)");
 assert.equal(await footers("calc(100dvh + 56px)", "#home footer"), false); assert.ok(await footers(tall, "#home footer"));
 await openT(); assert.ok(await footers(tall, "#view footer")); ok("dvh がアドレスバー分ずれても、下のボタンが隠れない");
+await pg.click("#send"); await pg.waitForFunction(() => window.__shared.length === 1); const wT = all.find(w => w.title === T);
+assert.deepEqual(await pg.evaluate(() => window.__shared[0]), [1, "TCS＃1日本語版.pdf", "application/pdf", readFileSync(`${repo}${wT.directory}/${wT.pdf}`).length, "%PDF-"]); ok("PDFを送る: 表示中の PDF を作品名で渡す");
+await pg.evaluate(() => { window.__fail = "AbortError"; }); await pg.click("#send"); await pg.waitForTimeout(400); assert.equal(await pg.locator("#dlg[open]").count(), 0); ok("PDFを送る: やめたら何も出さない");
+await pg.evaluate(() => { window.__fail = "NotAllowedError"; }); await pg.click("#send"); await pg.locator("#msg", { hasText: "共有画面を開けません" }).waitFor(); await dlg("もう一度"); await pg.waitForFunction(() => window.__shared.length === 2);
+await pg.evaluate(() => { window.__fail = "NotAllowedError"; }); await pg.click("#send"); const dl = pg.waitForEvent("download"); await dlg("端末に保存する"); assert.equal((await dl).suggestedFilename(), "TCS＃1日本語版.pdf"); ok("PDFを送る: 開けないときは、やり直しか端末に保存");
+await pg.setViewportSize({ width: 360, height: 700 }); await shot("2-send-360"); assert.ok(await pg.evaluate(() => document.querySelector("#refresh").getBoundingClientRect().right <= innerWidth && document.querySelector("#title").offsetWidth >= 80)); await pg.setViewportSize(devices["Pixel 7"].viewport); await pg.waitForTimeout(500); ok("PDFを送る: 幅 360 でも収まる");
 pg.once("dialog", d => d.accept("5")); await pg.click("#page"); await pg.waitForFunction(() => document.querySelector("#page").textContent.startsWith("5 /")); ok("ページ移動");
 const width = () => pg.evaluate(() => document.querySelector(".page").offsetWidth), w0 = await width();
 const cdp = await ctx.newCDPSession(pg), touch = (type, a) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: a.map(([x, y], id) => ({ x, y, id })) });

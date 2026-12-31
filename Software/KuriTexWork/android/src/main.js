@@ -175,6 +175,21 @@ $("refresh").onclick = async () => {
   } catch (e) { $("toast").hidden = true; if (e.key) { if (await askKey(e.message) === "saved") toast("鍵を登録しました。もう一度「ファイル更新✨」を押してください"); } else await ask(reason(e) + "\n表示中の PDF はそのままです。", [["閉じる", 0]]); }
   finally { busy = false; $("refresh").disabled = false; }
 };
+// 「PDFを送る」: 表示中の PDF を Android の共有画面へ渡す。送り先は本人がそこで選び、アプリからは何も送信しない
+// KuriLine の画面（WebView）には共有機能がないので、出さない
+const fileName = t => (t.normalize("NFC").replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").replace(/#/g, "＃").replace(/%/g, "％").replace(/^[.\s]+/, "").slice(0, 60).trim() || "KuriTexWork") + ".pdf";
+$("send").hidden = EMBED || !navigator.canShare?.({ files: [new File(["%PDF-"], "a.pdf", { type: "application/pdf" })] });
+$("send").onclick = async () => {
+  const w = open, r = w && await saved(w.id); if (!r) return void toast("PDF を取得してから、もう一度押してください");
+  const f = new File([await r.arrayBuffer()], fileName(w.title), { type: "application/pdf" });
+  for (;;) try { return await navigator.share({ files: [f] }); }
+  catch (e) {
+    if (e.name === "AbortError" || e.name === "InvalidStateError") return; // 送るのをやめた・すでに共有画面が開いている
+    const a = await ask("共有画面を開けませんでした。\n端末に保存すると、LINE やメールから添付できます。", [["もう一度", 1], ["端末に保存する", 2], ["やめる", 0]]);
+    if (a === 2) { const l = document.createElement("a"), u = URL.createObjectURL(f); l.href = u; l.download = f.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+    if (a !== 1) return;
+  }
+};
 // 「全刷新」: 作品一覧と全作品の PDF を GitHub の最新版にそろえる（受け取るだけ）。コメント・読んだ位置・アプリ本体には触れない
 const lock = on => { busy = on; for (const k of ["renew", "grow"]) $(k).disabled = on; };
 async function renewAll() { // 戻り値: 鍵を登録し直して、もう一度行うなら true
