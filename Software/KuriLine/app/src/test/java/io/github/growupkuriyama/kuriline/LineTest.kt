@@ -59,4 +59,8 @@ class LineTest {
         val o = olds("10:00|a|1", "10:01|b|2"); fun s(vararg b: String) = b.mapIndexed { i, x -> Said("2026-12-28", "10:0$i", "n", Kind.TEXT, x) }
         assertEquals(true, Merge.overlaps(o, s("1", "2"))); assertEquals(false, Merge.overlaps(o, s("x", "y"))); assertNull(Merge.overlaps(emptyList(), s("1")))
     }
+    @Test fun `通話の記録と、通話の話を区別する`() {
+        for (c in listOf("通話時間 0:07", "通話時間 1:02:03", "不在着信", "通話をキャンセルしました。", "通話に応答がありませんでした。", "☎ 通話時間 0:07")) assertEquals(c, Kind.CALL, Kind.of("a", c))
+        for (t in listOf("通話しよう", "通話時間 長いね", "不在着信あったよ", "きのうの通話時間 0:07")) assertEquals(t, Kind.TEXT, Kind.of("a", t))
+    }
 }

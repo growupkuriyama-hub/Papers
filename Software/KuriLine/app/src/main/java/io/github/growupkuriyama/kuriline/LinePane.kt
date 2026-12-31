@@ -39,7 +39,7 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
     }
 
     private fun guide() {
-        AlertDialog.Builder(act).setTitle("履歴を取り込む").setMessage("1. LINE で、相手とのトークを開く\n2. 右上の「≡」→「設定」→「トーク履歴を送信」\n3. 送り先で KuriLine を選ぶ\n\n前に取り込んだ分は重複しません。相手に通知は届きません。写真やスタンプの中身は、LINE の書き出しに含まれません。\n\n送り先は、必ず KuriLine であることを確かめてください。\n塾の生徒さんや保護者の方との会話は、取り込まないでください。")
+        AlertDialog.Builder(act).setTitle("履歴を取り込む").setMessage("1. LINE で、相手とのトークを開く\n2. 右上の「≡」→「設定」→「トーク履歴を送信」\n3. 送り先で KuriLine を選ぶ\n\n前に取り込んだ分は重複しません。相手に通知は届きません。写真やスタンプの中身は、LINE の書き出しに含まれません。\n\n送り先は、必ず KuriLine であることを確かめてください。")
             .setPositiveButton("LINEを開く") { _, _ -> openLine() }.setNeutralButton("保存したファイルから") { _, _ -> act.startActivity(Intent(act, ImportActivity::class.java).setAction(ImportActivity.PICK)) }.setNegativeButton("閉じる", null).show()
     }
 
@@ -54,7 +54,6 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
         b.addView(text("「全同期」ができたときに使う設定です。", 13f))
         b.addView(Switch(act).apply { text = "取り込んだら、自動で GitHub へ同期"; textSize = 16f; isChecked = store.autoSync; minHeight = dp(48); setOnCheckedChangeListener { _, v -> store.autoSync = v } })
         b.addView(text("一度送った相手の、増えた分だけを自動で送ります。初めての相手は、送る前に確認します。", 13f))
-        b.addView(Switch(act).apply { text = "相手の名前を仮名（相手1など）で送る"; textSize = 16f; isChecked = store.pseudonym; minHeight = dp(48); setOnCheckedChangeListener { _, v -> store.pseudonym = v } })
         b.addView(Button(act).apply { isAllCaps = false; text = if (SyncFlow.ready(act)) "同期の鍵（登録済み）" else "同期の鍵を登録"; setOnClickListener { SyncFlow(act) { refresh() }.key() } })
         val k = json("ktw/embed.json")
         val signer = act.packageManager.getPackageInfo(act.packageName, PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES.toLong())).signingInfo!!.apkContentsSigners[0]
