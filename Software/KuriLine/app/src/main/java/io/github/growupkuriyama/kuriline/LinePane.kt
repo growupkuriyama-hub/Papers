@@ -85,7 +85,7 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
         fun gate() { d.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = radios[0].isChecked || ok.isChecked }
         group.setOnCheckedChangeListener { _, _ -> gate() }; ok.setOnCheckedChangeListener { _, _ -> gate() }; gate()
     }
-    private fun stopped(t: Target) = AlertDialog.Builder(act).setTitle("これからは送りません").setMessage("すでに GitHub に送った分は、どうしますか？\n\n消しても、過去のコミットには残ることがあります。完全になくすには、リポジトリごと削除が必要です。").setPositiveButton("GitHub に残す") { _, _ -> targets() }
+    private fun stopped(t: Target) = AlertDialog.Builder(act).setTitle("これからは送りません").setMessage("すでに GitHub に送った分は、どうしますか？\n\n消しても、過去のコミットには残ります。そこからも完全になくすには、別の作業が必要です。").setPositiveButton("GitHub に残す") { _, _ -> targets() }
         .setNegativeButton("次の同期で消す") { _, _ -> store.forgetRemote(t); refresh(); targets() }.setCancelable(false).show()
     private fun delete(t: Target) {
         val sent = store.all().keys.any { it.startsWith("conversations/${t.anon}/") }

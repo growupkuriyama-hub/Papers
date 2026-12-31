@@ -60,9 +60,9 @@ def run(pkg, hub, d):
     tap("^新しい順$"); wait("ひみつの相談"); tap("^古い順$"); tap("ひみつ|おはよう 三角鉛筆"); tap("この発言は同期しない"); time.sleep(1); wait("同期しない"); tap("^‹$"); ok("時系列の並べ替えと、発言ごとの除外")
 
     back_home(pkg); tap("GitHubへ同期"); wait("同期の鍵を登録"); tap("github_pat_", cls="EditText"); sh("input text ghp_old"); tap("^登録する$"); wait("登録できません"); tap("^閉じる$")
-    hub.wide = True; tap("^github_pat_…", cls="EditText"); sh("input text " + hub.KEY); tap("^登録する$"); wait("Research-Library にも届きます"); tap("^閉じる$")
+    hub.wide = True; tap("^github_pat_…", cls="EditText"); sh("input text " + hub.KEY); tap("^登録する$"); wait("ほかの非公開リポジトリにも届きます"); tap("^閉じる$")
     hub.wide = False; hub.private = False; tap("^登録する$"); wait("非公開であることを確かめられません"); tap("^閉じる$"); hub.private = True; tap("^登録する$"); wait("鍵を登録しました"); tap("^閉じる$"); ok("旧式の鍵、広すぎる鍵、公開リポジトリを断る")
-    tap("GitHubへ同期"); wait("送るものがありません"); tap("^閉じる$"); assert hub.head is None; ok("既定では何も送らない")
+    tap("GitHubへ同期"); wait("送るものがありません"); tap("^閉じる$"); assert hub.head == "first"; ok("既定では何も送らない")
 
     scope("自分の発言だけを送る"); wait("自分の発言だけを送る"); shot("26-scope"); tap("^閉じる$"); tap("GitHubへ同期"); wait("この内容を GitHub に送ります"); shot("27-preview"); tap("^送る$"); wait("同期しました"); tap("^閉じる$")
     f = hub.files(); body = "".join(v for k, v in f.items() if k != "README.md"); assert "三角鉛筆" not in body
@@ -77,9 +77,10 @@ def run(pkg, hub, d):
 
     k = next(k for k in hub.files() if k.endswith("2026-12.jsonl")); hub.set({**hub.files(), k: "AI が直した\n", "interpretations/x.md": "解釈"})
     scope("相手の発言も送る", real=True); tap("^閉じる$"); sync("一部を保留しました"); shot("28-conflict"); tap("^閉じる$"); assert hub.files()[k] == "AI が直した\n" and hub.files()["interpretations/x.md"] == "解釈"; assert "架空 花子" in "".join(hub.files().values()); ok("ほかの変更を上書きしない。AI の解釈に触れない")
-    hub.set({**hub.files(), k: hub.commits[head][k]})  # 元に戻す
+    hub.set({**hub.files(), k: hub.commits[head]["KuriLine-Data/" + k]})  # 元に戻す
     tap("同期対象管理"); tap("架空 花子"); tap("GitHub へ送る範囲"); tap("端末のみ"); tap("^決定$"); wait("これからは送りません"); tap("次の同期で消す"); tap("^閉じる$"); sync("同期しました"); tap("^閉じる$")
     assert not [x for x in hub.files() if x.startswith("conversations/")] and "interpretations/x.md" in hub.files() and json.loads(hub.files()["index.json"])["conversations"] == []; ok("GitHub から消しても、AI の解釈と端末の記録は残る")
     tap("^📚 トーク履歴"); wait("^10 件$"); tap("^‹$")
+    assert hub.outside() == hub.OUT; ok("KuriLine-Data の外のファイルは、何も変わらない")
     log = sh("logcat -d"); assert "ひみつの相談" not in log and hub.KEY not in log and "三角鉛筆" not in log; ok("端末のログに、本文と鍵が出ない")
     shot("29-home")

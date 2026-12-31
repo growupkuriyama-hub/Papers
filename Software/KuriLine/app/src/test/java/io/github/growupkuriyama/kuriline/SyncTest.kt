@@ -11,16 +11,18 @@ import java.time.ZoneId
 /** GitHub のまね。コミットごとに、ファイルの中身を覚える */
 class FakeHub(var private: Any? = true) : Api {
     val commits = LinkedHashMap<String, Map<String, String>>(); val trees = HashMap<String, Map<String, String>>(); var head: String? = null; var writes = 0; var race: (() -> Unit)? = null; var failPatch = 0
-    fun files() = commits[head] ?: emptyMap()
-    fun set(m: Map<String, String>) { val c = "c${commits.size}"; commits[c] = m; head = c }
+    fun files() = (commits[head] ?: emptyMap()).filterKeys { it.startsWith("D/") }.mapKeys { it.key.removePrefix("D/") }
+    fun set(m: Map<String, String>) { val c = "c${commits.size}"; commits[c] = m.mapKeys { "D/" + it.key } + OUT; head = c }
+    init { commits["c-first"] = OUT; head = "c-first" }
+    fun outside() = commits[head]!!.filterKeys { !it.startsWith("D/") }
     override fun call(method: String, path: String, body: JSONObject?): Reply {
         val p = path.removePrefix("/repos/o/data"); if (method != "GET") writes++
         fun ok(j: JSONObject) = Reply(200, j)
         return when {
             p == "" -> ok(JSONObject().put("full_name", "o/data").apply { private?.let { put("private", it) } })
             p == "/git/ref/heads/main" -> head?.let { ok(JSONObject().put("object", JSONObject().put("sha", it))) } ?: Reply(409, JSONObject())
-            p.startsWith("/contents/") -> { set(mapOf(p.removePrefix("/contents/") to String(java.util.Base64.getDecoder().decode(body!!.getString("content"))))); Reply(201, JSONObject()) }
-            p.startsWith("/git/trees/") -> ok(JSONObject().put("tree", JSONArray(commits[p.removePrefix("/git/trees/").substringBefore('?')]!!.map { JSONObject().put("path", it.key).put("type", "blob").put("sha", PrivateSync.blob(it.value)) })))
+            p.startsWith("/git/trees/dir:") -> ok(JSONObject().put("tree", JSONArray(commits[p.removePrefix("/git/trees/dir:").substringBefore('?')]!!.filterKeys { it.startsWith("D/") }.map { JSONObject().put("path", it.key.removePrefix("D/")).put("type", "blob").put("sha", PrivateSync.blob(it.value)) })))
+            p.startsWith("/git/trees/") -> { assertFalse("ほかのフォルダーの中まで取りに行かない", "recursive" in p); val c = p.removePrefix("/git/trees/"); ok(JSONObject().put("tree", JSONArray(commits[c]!!.keys.map { it.substringBefore('/') }.distinct().map { JSONObject().put("path", it).put("type", "tree").put("sha", "dir:$c") }))) }
             p.startsWith("/git/commits/") -> ok(JSONObject().put("tree", JSONObject().put("sha", "T" + p.removePrefix("/git/commits/"))))
             p == "/git/trees" -> { val m = LinkedHashMap(commits[body!!.getString("base_tree").drop(1)]!!); val a = body.getJSONArray("tree"); for (i in 0 until a.length()) a.getJSONObject(i).let { if (it.has("content")) m[it.getString("path")] = it.getString("content") else m.remove(it.getString("path")) }; val id = "t${trees.size}"; trees[id] = m; ok(JSONObject().put("sha", id)) }
             p == "/git/commits" -> { val id = "n${commits.size}"; commits[id] = trees[body!!.getString("tree")]!!; race?.let { race = null; it() }; ok(JSONObject().put("sha", id).also { parent[id] = body.getJSONArray("parents").getString(0) }) }
@@ -30,16 +32,19 @@ class FakeHub(var private: Any? = true) : Api {
     }
     private val parent = HashMap<String, String>()
 }
+/** 触ってはいけない、ほかのフォルダー */
+val OUT = mapOf("Me/SYNC.md" to "大事な記録", "papers/a" to "文献", "KuriLine-Data2/x" to "別物")
 class Memory : Sent { val m = HashMap<String, String>(); override fun all() = HashMap(m); override fun put(path: String, sha: String) { m[path] = sha }; override fun remove(path: String) { m.remove(path) } }
 
 class SyncTest {
-    private val hub = FakeHub(); private val sent = Memory(); private val s = PrivateSync(hub, "o/data", sent); private val seed = mapOf("README.md" to "説明")
-    @Test fun `空のリポジトリから始めて差分だけ送る`() {
-        assertEquals(2, s.push(mapOf("a" to "1", "b" to "日本語"), emptySet(), seed).written); assertEquals(mapOf("README.md" to "説明", "a" to "1", "b" to "日本語"), hub.files())
+    private val hub = FakeHub(); private val sent = Memory(); private val s = PrivateSync(hub, "o/data", "D", sent); private val seed = mapOf("README.md" to "説明")
+    @Test fun `フォルダーがない所から始めて差分だけ送る`() {
+        assertEquals(3, s.push(mapOf("a" to "1", "b" to "日本語"), emptySet(), seed).written); assertEquals(mapOf("README.md" to "説明", "a" to "1", "b" to "日本語"), hub.files())
         val w = hub.writes; assertEquals(Report(0, 0, 2, emptyList()), s.push(mapOf("a" to "1", "b" to "日本語"), emptySet(), seed)); assertEquals(w, hub.writes)
-        assertEquals(1, s.push(mapOf("a" to "2", "b" to "日本語"), emptySet(), seed).written)
+        assertEquals(1, s.push(mapOf("a" to "2", "b" to "日本語"), emptySet(), seed).written); assertEquals(OUT, hub.outside())
     }
-    @Test fun `公開か不明なら何も書かない`() { for (v in listOf(false, null, "true")) { val h = FakeHub(v); assertThrows(SyncException::class.java) { PrivateSync(h, "o/data", Memory()).push(mapOf("a" to "1"), emptySet(), seed) }; assertEquals(0, h.writes) } }
+    @Test fun `フォルダーの外には書けない`() { for (bad in listOf("../Me/SYNC.md", "/a", "a/../../b", "a//b", "")) { val w = hub.head; assertThrows(SyncException::class.java) { s.push(mapOf(bad to "x"), emptySet(), emptyMap()) }; assertEquals(w, hub.head) }; assertThrows(IllegalArgumentException::class.java) { PrivateSync(hub, "o/data", "Me/..", Memory()) }; assertEquals(OUT, hub.outside()) }
+    @Test fun `公開か不明なら何も書かない`() { for (v in listOf(false, null, "true")) { val h = FakeHub(v); assertThrows(SyncException::class.java) { PrivateSync(h, "o/data", "D", Memory()).push(mapOf("a" to "1"), emptySet(), seed) }; assertEquals(0, h.writes) } }
     @Test fun `ほかの人の変更を上書きしない`() {
         s.push(mapOf("a" to "1", "b" to "1"), emptySet(), seed); hub.set(hub.files() + mapOf("a" to "AIが直した", "interpretations/x.md" to "解釈"))
         val r = s.push(mapOf("a" to "2", "b" to "2"), emptySet(), seed); assertEquals(listOf("a"), r.conflicts); assertEquals("AIが直した", hub.files()["a"]); assertEquals("2", hub.files()["b"]); assertEquals("解釈", hub.files()["interpretations/x.md"])
@@ -50,7 +55,7 @@ class SyncTest {
         s.push(mapOf("a" to "1"), emptySet(), seed); val before = HashMap(sent.m); hub.failPatch = 1; assertThrows(SyncException::class.java) { s.push(mapOf("a" to "2"), emptySet(), seed) }; assertEquals(before, sent.m); assertEquals("1", hub.files()["a"])
         assertEquals(1, s.push(mapOf("a" to "2"), emptySet(), seed).written)
     }
-    @Test fun `頼まれたものだけ消す`() { s.push(mapOf("a" to "1", "b" to "1"), emptySet(), seed); assertEquals(1, s.push(emptyMap(), setOf("a"), seed).deleted); assertEquals(setOf("README.md", "b"), hub.files().keys) }
+    @Test fun `頼まれたものだけ消す`() { s.push(mapOf("a" to "1", "b" to "1"), emptySet(), seed); assertEquals(1, s.push(emptyMap(), setOf("a"), seed).deleted); assertEquals(OUT, hub.outside()); assertEquals(setOf("README.md", "b"), hub.files().keys) }
 
     private fun conv(share: Share, real: Boolean = false, from: String? = null) = Conversation("c-abcd1234", "架空 花子", share, from, real, listOf(Speaker("x", "栗山", true), Speaker("y", "架空 花子", false)),
         listOf(Line("m1", "2026-11-30", "10:00", "y", Kind.TEXT, "相手の\"話\"\n改行"), Line("m2", "2026-12-01", "10:01", "x", Kind.TEXT, "自分の話"), Line("m3", "2026-12-01", "10:02", null, Kind.UNSENT, "架空 花子がメッセージの送信を取り消しました")), "2026-12-30")

@@ -52,13 +52,14 @@ class GitHub(private val token: String) : Api {
     }
 
     companion object {
-        const val REPO = "growupkuriyama-hub/KuriLine-Data"
+        const val REPO = "growupkuriyama-hub/Research-Library"
+        const val ROOT = "KuriLine-Data" // Me/ には会話本文を置かない決まりなので、独立したフォルダーにする
         private val SHAPE = Regex("github_pat_[A-Za-z0-9_]{20,}")
         /** 登録の前の確認。強すぎる鍵、届かない鍵は受け付けない */
         fun examine(token: String) {
             if (!SHAPE.matches(token)) throw SyncException("「github_pat_」で始まる文字列を、そのまま全部貼ってください。権限の広い旧式の鍵（ghp_ など）は使えません。")
-            val g = GitHub(token); PrivateSync(g, REPO, NONE).check()
-            if (g.call("GET", "/repos/growupkuriyama-hub/Research-Library", null).code == 200) throw SyncException("この鍵は Research-Library にも届きます。KuriLine-Data だけを選んだ鍵を作ってください。")
+            val g = GitHub(token); PrivateSync(g, REPO, ROOT, NONE).check()
+            if (g.call("GET", "/repos/growupkuriyama-hub/KuriTexWork-Comments", null).code == 200) throw SyncException("この鍵は、ほかの非公開リポジトリにも届きます。Research-Library だけを選んだ鍵を作ってください。")
         }
         private val NONE = object : Sent { override fun all() = emptyMap<String, String>(); override fun put(path: String, sha: String) {}; override fun remove(path: String) {} }
     }
