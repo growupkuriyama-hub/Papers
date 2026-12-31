@@ -108,6 +108,7 @@ local function scene(i,x,y,w,h,offset)
 end
 -- Source rectangles in pixels, measured independently of output dimensions.
 local sheets={
+ morning={1254,1254,{{0,0,1254,1254}}},
  backdrops={1254,1254,{{14,14,614,614},{639,14,1240,614},{14,639,614,1240},{639,639,1240,1240}}},
 
  inserts={1024,1536,{{29,49,495,505},{523,49,989,505},{29,539,495,995},{523,539,989,995},{29,1028,495,1484},{523,1028,989,1484}}},
@@ -296,7 +297,7 @@ t("books",25,230,9,214,true)
 v("error",376,115,13,130,true,nil,25)
 t("aside",24,269,10,368)
 band(pages[p].bet:gsub("|",""),282,13.3)
-scene(5,92,318,232,232)
+panel("morning",1,94,320,228,228)
 v("crowd",359,352,16,175,true)
 frame(18,318,384,232)
 v("note",52,348,14,185,true)
