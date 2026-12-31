@@ -22,6 +22,6 @@ class Main : Activity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); note(i) }
     private fun note(i: Intent) {
         val b = i.getStringExtra("note") ?: return; val m = getSystemService(NotificationManager::class.java); m.createNotificationChannel(NotificationChannel("c", "c", NotificationManager.IMPORTANCE_DEFAULT))
-        m.notify(1, Notification.Builder(this, "c").setSmallIcon(android.R.drawable.ic_dialog_email).setContentTitle("架空 花子").setContentText(b).setWhen(1000L * 60 * 60 * 24 * 20000).setShowWhen(true).build())
+        m.notify(1, Notification.Builder(this, "c").setSmallIcon(android.R.drawable.ic_dialog_email).setContentTitle("架空 花子").setContentText(b).setWhen(System.currentTimeMillis()).setShowWhen(true).build())
     }
 }
