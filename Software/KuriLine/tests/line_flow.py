@@ -44,7 +44,8 @@ def auto_flow(pkg, d, hub):
     fake = "am start -W -n jp.naver.line.android/fake.Main"
     tap("^💚 LINEを開く$"); time.sleep(5); back_home(pkg); tap("^🧪"); wait("たまった記録: 0 件"); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; shot("30-auto-off"); ok("自動記録は最初はオフで、LINE を開いても何もたまらない")
     tap("^A. 届いた通知"); wait("LINE 以外の通知を中身を見ずに捨てます"); tap("^オンにする$"); wait("許可の画面を開く"); tap("^B. 開いたトーク"); wait("断言できません"); tap("^オンにする$"); time.sleep(1); shot("31-auto-on")
-    sh(f"cmd notification allow_listener {note}"); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(3)
+    sh(f"cmd notification allow_listener {note}"); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(6)
+    print("報告 初", sh("dumpsys accessibility | grep -i -E 'bound serv|binding|crash|installed' | cut -c1-300; logcat -d | grep -i -E 'AccessibilityMan|AccessibilityServiceInfo|AccessibilityUserState|LineScreen|AbstractAccess' | tail -25 | cut -c1-330", check=False).replace(chr(10), chr(10) + "報告 "))
     sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4); sh("input keyevent HOME"); time.sleep(2)
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
     back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 2; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
