@@ -55,14 +55,20 @@ local function art(n,x,y,w,a,b,r,d,path)
  for i=1,#path,2 do clip=clip..string.format("%.3f %.3f %s ",path[i]*scale,(1120-path[i+1])*scale,i==1 and "m" or "l") end
  out("\\art{%f}{%f}{%s h}{%d}{%f}",u,v,clip,n,794*scale)
 end
+-- Hand-drawn single-digit folios, in bp, centered below the page.
+local folios={
+ "2 9 m 4.2 10 5 12 6 13 c 5.6 9 6.3 3 6 0 c",
+ "0 10 m 2 15 10 14 9 10 c 8 6 3 4 0 0 c 2 0 7 .5 10 .2 c",
+ "0 11 m 4 14 9 14 8 10 c 7 8 5 7 3 7 c 12 8 11 -3 0 1 c",
+ "6 13 m 4 10 1 6 0 4 c 4 4 8 4.6 10 5 c 7 10 m 7 7 8 3 7.6 0 c",
+ "9 13 m 2 12.4 l 1 7 l 11 11 12 -3 0 1 c",
+ "8 13 m 3 11 -2 4 2 1 c 6 -2 12 2 9 6 c 7 8 3 7 1 4 c",
+ "0 10 m 0 13 l 3 12.6 6 13 10 13 c 8 10 5 6 4 0 c"
+}
 local function page(i)
  p=i
  tex.sprint("\\noindent\\begin{picture}(0,594)")
- if i>1 then txt(pages[1].title,21,20,8,140,true,red) end
- if i==5 or i==6 then txt("作中の未来　／　フィクション",264,20,8,134,true,red) end
- if i>1 then line(21,27,399,27,.7) end
- line(21,571,399,571,.6)
- txt("0"..i,205,585,9,30,true,red)
+ raw("0 G 1 J 1 j 1.65 w 1 0.035 -0.02 1 205 10 cm "..folios[i].." S")
 end
 local function finish() tex.sprint("\\end{picture}\\par\\newpage") end
 local function balloon(x,y,w,h,tail)
@@ -105,7 +111,7 @@ local sheets={
  backdrops={1254,1254,{{14,14,614,614},{639,14,1240,614},{14,639,614,1240},{639,639,1240,1240}}},
 
  inserts={1024,1536,{{29,49,495,505},{523,49,989,505},{29,539,495,995},{523,539,989,995},{29,1028,495,1484},{523,1028,989,1484}}},
- ending={1254,1254,{{12,12,615,614},{638,12,1240,614},{12,639,615,1242},{638,639,1240,1242}}}
+ finale={1254,1254,{{0,0,622,626},{631,0,1253,626},{0,630,622,1254},{631,630,1253,1254}}}
 }
 local function panel(sheet,i,x,y,w,h,bias)
  local atlas=sheets[sheet]
@@ -258,7 +264,8 @@ t("readers",210,493,11.5,186)
 panel("inserts",5,18,367,188,183) frame(18,367,188,183)
 finish()
 page(5)
-black(14,36,392,527)
+black(14,31,392,532)
+txt("ここからはフィクションです。",28,45,8.5,300,true,white)
 t("year",28,70,18.5,367,true,white)
 box(25,86,370,165,white)
 panel("inserts",6,25,86,180,165,.64)
@@ -305,13 +312,13 @@ local function narration(s,x,y,w,h,z)
  vertical(s,x+w-z-5,y+6,z,h-10)
 end
 local function shot(i,x,y,w,h)
- panel("ending",i,x,y,w,h)
+ panel("finale",i,x,y,w,h)
  frame(x,y,w,h)
 end
-shot(1,197,39,164,138)
-say(pages[p].voice,347,33,55,118,13,361)
+shot(1,200,34,151,143)
+say(pages[p].voice,344,29,55,118,13,361)
 narration(words[1]:gsub("長く","長く|"),163,35,36,147,11)
-shot(2,17,39,144,138)
+shot(2,17,34,144,143)
 narration(words[2],12,89,24,95,10)
 shot(3,226,190,140,140)
 narration(words[3],370,184,29,149,11)
