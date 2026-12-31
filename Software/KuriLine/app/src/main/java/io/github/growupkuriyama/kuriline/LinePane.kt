@@ -39,7 +39,7 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
     }
 
     private fun guide() {
-        AlertDialog.Builder(act).setTitle("履歴を取り込む").setMessage("1. LINE で、相手とのトークを開く\n2. 右上の「≡」→「設定」→「トーク履歴を送信」\n3. 送り先で KuriLine を選ぶ\n\n前に取り込んだ分は重複しません。相手に通知は届きません。写真やスタンプの中身は、LINE の書き出しに含まれません。\n\n送り先は、必ず KuriLine であることを確かめてください。")
+        AlertDialog.Builder(act).setTitle("履歴を取り込む").setMessage("1. LINE で、相手とのトークを開く\n2. 右上の「≡」→「設定」→「トーク履歴を送信」\n3. 送り先で KuriLine を選ぶ\n\n前に取り込んだ分は重複しません。相手に通知は届きません。写真やスタンプの中身は、LINE の書き出しに含まれません。\n\n送り先は、必ず KuriLine であることを確かめてください。\n塾の生徒さんや保護者の方との会話は、取り込まないでください。")
             .setPositiveButton("LINEを開く") { _, _ -> openLine() }.setNeutralButton("保存したファイルから") { _, _ -> act.startActivity(Intent(act, ImportActivity::class.java).setAction(ImportActivity.PICK)) }.setNegativeButton("閉じる", null).show()
     }
 

@@ -46,4 +46,17 @@ class LineTest {
         val o = olds("10:00|p1|こんにちは", "10:01|p2|やあ", "10:02|p1|元気？"); val s = listOf(Said("2026-12-28", "10:00", "新しい名前", Kind.TEXT, "こんにちは"), Said("2026-12-28", "10:02", "新しい名前", Kind.TEXT, "元気？"))
         assertEquals("p1", Merge.renamed(o, s, "新しい名前")); assertNull(Merge.renamed(o, s.take(1), "新しい名前"))
     }
+    private fun talk(title: String?, vararg n: String) = Talk(title, n.map { Said("2026-12-28", "10:00", it, Kind.TEXT, "x") })
+    @Test fun `自分を尋ねずに決める`() {
+        assertEquals("栗山", Merge.myName(talk("花子", "花子", "栗山"), emptySet())) // 題が相手
+        assertEquals("栗山", Merge.myName(talk("グループ", "a", "栗山", "b"), setOf("栗山"))) // 前の答え
+        assertNull(Merge.myName(talk("グループ", "a", "b", "c"), emptySet())); assertNull(Merge.myName(talk("あだ名", "花子", "栗山"), emptySet())); assertNull(Merge.myName(talk(null, "花子", "栗山"), emptySet()))
+        assertNull(Merge.myName(talk("花子", "花子", "新名"), setOf("栗山", "花子")).takeIf { it != "新名" }) // 相手を自分と取り違えない
+        assertNull(Merge.myName(talk("グループ", "栗山", "旧名"), setOf("栗山", "旧名"))) // 手がかりが2つ
+        assertNull(Merge.myName(talk("花子", "花子"), emptySet()))
+    }
+    @Test fun `別人と改名を見分ける`() {
+        val o = olds("10:00|a|1", "10:01|b|2"); fun s(vararg b: String) = b.mapIndexed { i, x -> Said("2026-12-28", "10:0$i", "n", Kind.TEXT, x) }
+        assertEquals(true, Merge.overlaps(o, s("1", "2"))); assertEquals(false, Merge.overlaps(o, s("x", "y"))); assertNull(Merge.overlaps(emptyList(), s("1")))
+    }
 }
