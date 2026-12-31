@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.text.InputType
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ScrollView
 import io.github.growupkuriyama.kuriline.data.Store
@@ -27,14 +28,26 @@ class SyncFlow(private val a: Activity, private val end: () -> Unit) {
         return Plan(active, files, store.gone(files.keys, active))
     }
 
+    /** 取り込んだ全員を、選ばれた状態で見せる。外した人は、次からも外れたまま */
     fun start() {
         if (!vault.has) return key()
-        Work.run(a, "送る内容をまとめています…", { plan() }, ::fail) { p ->
-            if (p.want.isEmpty() && p.gone.isEmpty()) return@run a.tell("送るものがありません", "「同期対象管理」でトークを選び、送る範囲を決めてください。最初はどのトークも「端末のみ」です。", end)
-            val lines = p.active.map { c -> val s = Export.chosen(c); val mine = c.speakers.filter { it.self }.map { it.id }.toSet(); "・${c.title}（GitHub では「${if (c.real) c.title else "トーク " + c.anon.takeLast(4)}」）\n　自分 ${s.count { it.speaker in mine }} 件、相手など ${s.count { it.speaker !in mine }} 件" + if (s.isEmpty()) "" else "、${s.first().day}〜${s.last().day}" }
-            AlertDialog.Builder(a).setTitle("この内容を GitHub に送ります").setMessage("送り先: Research-Library/${GitHub.ROOT}（非公開）\n\n" + lines.joinToString("\n") + (if (p.gone.isNotEmpty()) "\n\nGitHub から消すファイル: ${p.gone.size}" else "") +
-                "\n\n・このリポジトリを見られる AI は、本文を読めます\n・本文の中に出てくる名前や事情は、そのまま送られます\n・あとで GitHub から消しても、過去のコミットには残ることがあります\n・変わった分だけを送ります")
-                .setPositiveButton("送る") { _, _ -> send(p) }.setNeutralButton("中身を見る") { _, _ -> sample(p) }.setNegativeButton("やめる") { _, _ -> end() }.setOnCancelListener { end() }.show()
+        Work.run(a, "送る内容をまとめています…", { store.conversations(all = true).filter { it.lines.isNotEmpty() } }, ::fail) { all ->
+            if (all.isEmpty() && store.gone(emptySet(), emptyList()).isEmpty()) return@run a.tell("送るものがありません", "先に「履歴を取り込む」で、LINE の会話を取り込んでください。", end)
+            val boxes = all.map { c ->
+                val mine = c.speakers.filter { it.self }.map { it.id }.toSet()
+                CheckBox(a).apply { text = "${c.title}\n自分 ${c.lines.count { it.speaker in mine }} 件、相手など ${c.lines.count { it.speaker !in mine }} 件（${c.lines.first().day}〜${c.lines.last().day}）"; textSize = 15f; isChecked = c.share != Share.DEVICE; setPadding(0, a.dp(6), 0, a.dp(6)) }
+            }
+            val note = a.label("\n送り先: Research-Library/${GitHub.ROOT}（非公開）\n相手の名前: ${if (store.pseudonym) "仮名（相手1など）" else "そのまま"}（「設定」で変えられます）\n\n・双方の発言を送ります。リポジトリを見られる AI は、本文を読めます\n・塾の生徒さんや保護者の方は、チェックを外してください\n・あとで消しても、過去のコミットには残ります\n・変わった分だけを送ります", 13f)
+            fun chosen(then: () -> Unit) {
+                val by = store.targets().associateBy { it.anon }
+                val off = all.filterIndexed { i, c -> !boxes[i].isChecked && c.share != Share.DEVICE && store.wasSent(c.anon) }
+                all.forEachIndexed { i, c -> val to = if (!boxes[i].isChecked) Share.DEVICE else if (c.share == Share.DEVICE) Share.BOTH else c.share; if (to != c.share) store.share(by.getValue(c.anon).id, to) }
+                if (off.isEmpty()) return then()
+                AlertDialog.Builder(a).setTitle("外した人の、送信済みの分は？").setMessage(off.joinToString("、") { it.title } + "\n\nこれからは送りません。GitHub の最新の状態から消しても、過去のコミットには残ります。")
+                    .setPositiveButton("GitHub に残す") { _, _ -> then() }.setNegativeButton("GitHub からも消す") { _, _ -> off.forEach { store.forgetRemote(by.getValue(it.anon)) }; then() }.setCancelable(false).show()
+            }
+            AlertDialog.Builder(a).setTitle("GitHub に送ります").setView(ScrollView(a).apply { addView(a.column(*boxes.toTypedArray(), note)) })
+                .setPositiveButton("送る") { _, _ -> chosen { send() } }.setNeutralButton("中身を見る") { _, _ -> chosen { Work.run(a, "まとめています…", { plan() }, ::fail) { sample(it) } } }.setNegativeButton("やめる") { _, _ -> end() }.setOnCancelListener { end() }.show()
         }
     }
     /** 取り込みのあとの自動の同期。範囲は、本人が前に決めたとおり */
@@ -44,7 +57,7 @@ class SyncFlow(private val a: Activity, private val end: () -> Unit) {
         val t = p.want.filterKeys { it.endsWith(".jsonl") }.values.flatMap { it.lines() }.filter { it.isNotEmpty() }
         AlertDialog.Builder(a).setTitle("送る中身（最後の ${minOf(30, t.size)} 件 / 全 ${t.size} 件）").setView(ScrollView(a).apply { addView(a.column(a.label(t.takeLast(30).joinToString("\n\n"), 12f))) }).setPositiveButton("戻る") { _, _ -> start() }.setOnCancelListener { start() }.show()
     }
-    private fun send(p: Plan) = Work.run(a, "GitHub へ同期しています…", { push(p) }, ::fail) { result(it) }
+    private fun send() = Work.run(a, "GitHub へ同期しています…", { push(plan()) }, ::fail) { result(it) }
     private fun push(p: Plan): Report {
         val token = vault.load() ?: run { vault.clear(); throw SyncException("保存した鍵を読めませんでした。もう一度登録してください。") }
         val r = PrivateSync(GitHub(token), GitHub.REPO, GitHub.ROOT, store).push(p.want, p.gone, mapOf("README.md" to Export.README))

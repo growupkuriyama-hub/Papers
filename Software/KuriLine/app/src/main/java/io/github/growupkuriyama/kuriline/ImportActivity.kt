@@ -94,7 +94,7 @@ class ImportActivity : Activity() {
         val text = "「${t.name}」\n追加: ${r.added} 件\nすでにあったもの: ${r.same} 件（重複して入れていません）" +
             (if (r.held > 0) "\n確認待ち: ${r.held} 件\n　取り消しか編集かもしれないので、保留しました。「トーク履歴」の「確認待ち」で選べます。" else "") + (if (r.missing > 0) "\n今回の履歴にないもの: ${r.missing} 件（端末の記録は残しています）" else "")
         val auto = store.autoSync && t.share != Share.DEVICE && r.added > 0 && SyncFlow.ready(this)
-        AlertDialog.Builder(this).setTitle("取り込みました").setMessage(text).setPositiveButton("閉じる") { _, _ -> if (auto) SyncFlow(this) { finish() }.auto() else finish() }
+        AlertDialog.Builder(this).setTitle("取り込みました").setMessage(text).setPositiveButton("閉じる") { _, _ -> if (auto) SyncFlow(this) { finish() }.let { if (store.wasSent(t.anon)) it.auto() else it.start() } else finish() }
             .setNeutralButton("履歴を見る") { _, _ -> startActivity(Intent(this, HistoryActivity::class.java).putExtra("target", id)); finish() }.setCancelable(false).show()
     }
     companion object { const val PICK = "io.github.growupkuriyama.kuriline.PICK" }
