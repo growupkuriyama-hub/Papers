@@ -32,14 +32,6 @@ def back_home(pkg):
     sh(f"am start -W -n {pkg}/io.github.growupkuriyama.kuriline.MainActivity"); time.sleep(3); tap("^KuriLine$")
 
 
-def scope(label, agree=True, real=False):
-    tap("同期対象管理"); tap("架空 花子"); tap("GitHub へ送る範囲"); tap(label)
-    ok_ = wait("^決定$")
-    if agree: assert not ok_["on"], "配慮の確認なしで決定できてしまう"; tap("塾の生徒さん")
-    if real: tap("相手の名前を実名で送る")
-    tap("^決定$")
-
-
 def sync(expect):
     tap("GitHubへ同期"); tap("^送る$", secs=90); wait(expect, secs=90)
 
@@ -62,25 +54,22 @@ def run(pkg, hub, d):
     back_home(pkg); tap("GitHubへ同期"); wait("同期の鍵を登録"); tap("github_pat_", cls="EditText"); sh("input text ghp_old"); tap("^登録する$"); wait("登録できません"); tap("^閉じる$")
     hub.wide = True; tap("^github_pat_…", cls="EditText"); sh("input text " + hub.KEY); tap("^登録する$"); wait("ほかの非公開リポジトリにも届きます"); tap("^閉じる$")
     hub.wide = False; hub.private = False; tap("^登録する$"); wait("非公開であることを確かめられません"); tap("^閉じる$"); hub.private = True; tap("^登録する$"); wait("鍵を登録しました"); tap("^閉じる$"); ok("旧式の鍵、広すぎる鍵、公開リポジトリを断る")
-    tap("GitHubへ同期"); wait("送るものがありません"); tap("^閉じる$"); assert hub.head == "first"; ok("既定では何も送らない")
-
-    scope("自分の発言だけを送る"); wait("自分の発言だけを送る"); shot("26-scope"); tap("^閉じる$"); tap("GitHubへ同期"); wait("この内容を GitHub に送ります"); shot("27-preview"); tap("^送る$"); wait("同期しました"); tap("^閉じる$")
-    f = hub.files(); body = "".join(v for k, v in f.items() if k != "README.md"); assert "三角鉛筆" not in body
-    assert "花子" not in body and "ひみつ" not in body and "二行" not in body and "はい" in body, body
-    rows = [json.loads(x) for k, v in f.items() if k.endswith(".jsonl") for x in v.splitlines()]; assert rows and all(r["is_self"] and r["by"] == "self" for r in rows); ok(f"自分の発言だけを送る。相手の言葉も名前も出ない（{len(rows)} 件）")
-    hub.private = False; before = hub.head; tap("GitHubへ同期"); tap("^送る$"); wait("何も送っていません"); tap("^閉じる$"); assert hub.head == before; hub.private = True; ok("途中で公開に変わったら止まる")
-
-    scope("相手の発言も送る"); tap("^閉じる$"); sync("同期しました"); tap("^閉じる$")
-    body = "".join(v for k, v in hub.files().items() if k != "README.md"); assert "なおした" in body and "相手1" in body and "花子" not in body, body
-    n = len([1 for k, v in hub.files().items() if k.endswith(".jsonl") for _ in v.splitlines()]); assert n == 9, n; ok("双方の発言を仮名で送る。除外した1件は送らない")
+    assert hub.head == "first"; ok("鍵を登録しただけでは、何も送らない")
+    tap("GitHubへ同期"); n = wait("架空 花子"); assert n["checked"], "最初から選ばれていない"; wait("自分 3 件、相手など 6 件"); shot("27-preview"); tap("中身を見る"); wait("送る中身"); tap("^戻る$"); wait("架空 花子"); assert hub.head == "first"
+    tap("^やめる$"); assert hub.head == "first"; ok("全員が最初から選ばれ、「送る」までは送らない")
+    hub.private = False; tap("GitHubへ同期"); tap("^送る$"); wait("何も送っていません"); tap("^閉じる$"); assert hub.head == "first"; hub.private = True; ok("公開になっていたら止まる")
+    sync("同期しました"); tap("^閉じる$")
+    data = lambda: {k: v for k, v in hub.files().items() if k != "README.md"}
+    rows = [json.loads(x) for k, v in data().items() if k.endswith(".jsonl") for x in v.splitlines()]; body = "".join(data().values())
+    assert len(rows) == 9 and sum(r["is_self"] for r in rows) == 3 and all(r["is_self"] == (r["by"] == "self") for r in rows), rows; assert "架空 花子" in body and "三角鉛筆" not in body, body; ok("双方の発言を送り、本人の発言を区別できる。除外した1件は送らない")
     head = hub.head; sync("すでに最新"); tap("^閉じる$"); assert hub.head == head; ok("変更がなければ、何も書かない")
-
     k = next(k for k in hub.files() if k.endswith("2026-12.jsonl")); hub.set({**hub.files(), k: "AI が直した\n", "interpretations/x.md": "解釈"})
-    scope("相手の発言も送る", real=True); tap("^閉じる$"); sync("一部を保留しました"); shot("28-conflict"); tap("^閉じる$"); assert hub.files()[k] == "AI が直した\n" and hub.files()["interpretations/x.md"] == "解釈"; assert "架空 花子" in "".join(hub.files().values()); ok("ほかの変更を上書きしない。AI の解釈に触れない")
-    hub.set({**hub.files(), k: hub.commits[head]["KuriLine-Data/" + k]})  # 元に戻す
-    tap("同期対象管理"); tap("架空 花子"); tap("GitHub へ送る範囲"); tap("端末のみ"); tap("^決定$"); wait("これからは送りません"); tap("次の同期で消す"); tap("^閉じる$"); sync("同期しました"); tap("^閉じる$")
-    assert not [x for x in hub.files() if x.startswith("conversations/")] and "interpretations/x.md" in hub.files() and json.loads(hub.files()["index.json"])["conversations"] == []; ok("GitHub から消しても、AI の解釈と端末の記録は残る")
-    tap("^📚 トーク履歴"); wait("^10 件$"); tap("^‹$")
+    tap("設定$"); tap("仮名"); tap("^閉じる$"); sync("一部を保留しました"); shot("28-conflict"); tap("^閉じる$"); assert hub.files()[k] == "AI が直した\n" and hub.files()["interpretations/x.md"] == "解釈"; ok("ほかの変更を上書きしない。AI の解釈に触れない")
+    hub.set({**hub.files(), k: hub.commits[head]["KuriLine-Data/" + k]}); sync("同期しました"); tap("^閉じる$"); body = "".join(v for a, v in data().items() if a.startswith("conversations/")); assert "花子" not in body and "相手1" in body, body; ok("仮名に切り替えて送り直す")
+    tap("GitHubへ同期"); tap("架空 花子"); tap("^送る$"); wait("送信済みの分は"); tap("GitHub からも消す"); wait("同期しました", secs=90); tap("^閉じる$")
+    assert not [x for x in hub.files() if x.startswith("conversations/")] and "interpretations/x.md" in hub.files() and json.loads(hub.files()["index.json"])["conversations"] == []; ok("外した人を GitHub から消しても、AI の解釈は残る")
+    tap("GitHubへ同期"); assert not wait("架空 花子")["checked"]; tap("^やめる$"); ok("外した人は、次も外れたまま")
+    tap("^📚 トーク履歴"); wait("^10 件$"); tap("^相手: "); tap("^架空 花子$"); tap("^⋮$"); tap("この相手を消す"); tap("^消す$"); wait("^0 件$"); tap("^‹$"); ok("端末の会話を、相手ごとに消せる")
     assert hub.outside() == hub.OUT; ok("KuriLine-Data の外のファイルは、何も変わらない")
     log = sh("logcat -d"); assert "ひみつの相談" not in log and hub.KEY not in log and "三角鉛筆" not in log; ok("端末のログに、本文と鍵が出ない")
     shot("29-home")

@@ -136,7 +136,7 @@ class GrowUp(private val act: Activity, private val store: Store, private val bu
         val r = load(); val before = prefs.getString("before", null)
         if (BuildConfig.VERSION_CODE > prefs.getLong("fromCode", Long.MAX_VALUE)) {
             forget()
-            val kept = if (before == store.digest()) "登録した内容と設定が、更新前と同じであることを確認しました。" else "登録した内容か設定が、更新前と異なっています。「同期対象管理」と「設定」をご確認ください。"
+            val kept = if (before == store.digest()) "登録した内容と設定が、更新前と同じであることを確認しました。" else "登録した内容か設定が、更新前と異なっています。「トーク履歴」と「設定」をご確認ください。"
             tell("更新できました🌱", "v$from から v${BuildConfig.VERSION_NAME} になりました。\n$kept\n\n" + (r?.notes?.joinToString("\n") { "・$it" } ?: ""))
         } else if (r != null && !prefs.getBoolean("waiting", false)) {
             forget(); tell("更新は完了していません", "もう一度「GrowUp🌱 バージョン更新」を押すと、やり直せます。$KEEP")
