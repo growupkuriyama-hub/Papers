@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.view.Gravity
 import android.widget.*
+import io.github.growupkuriyama.kuriline.auto.AutoPrefs
 import io.github.growupkuriyama.kuriline.data.Filter
 import io.github.growupkuriyama.kuriline.data.Store
 import io.github.growupkuriyama.kuriline.update.hex
@@ -28,6 +29,7 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
         button("🔄 全同期", "v0.3 以降で対応予定")
         button("📚 トーク履歴", "") { act.startActivity(Intent(act, HistoryActivity::class.java)) }
         button("☁️ GitHubへ同期", "") { SyncFlow(act) { refresh() }.start() }
+        button("🧪 自動記録（試し用）", "") { act.startActivity(Intent(act, AutoActivity::class.java)) }
         button("⚙️ 設定", "") { settings() }
         refresh()
     }
@@ -45,7 +47,7 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
 
     private fun openLine() {
         val i = act.packageManager.getLaunchIntentForPackage("jp.naver.line.android")
-        if (i != null) act.startActivity(i) else tell("LINE が見つかりません", "公式LINEアプリがこの端末に入っていないか、無効になっています。Google Play で入れてから、もう一度押してください。")
+        if (i != null) { AutoPrefs(act).let { if (it.on(it.screen) && it.allowed(it.screen)) it.session = true }; act.startActivity(i) } else tell("LINE が見つかりません", "公式LINEアプリがこの端末に入っていないか、無効になっています。Google Play で入れてから、もう一度押してください。")
     }
 
     private fun settings() {

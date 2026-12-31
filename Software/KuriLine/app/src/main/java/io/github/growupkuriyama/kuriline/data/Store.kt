@@ -21,7 +21,7 @@ data class Imported(val added: Int, val same: Int, val held: Int, val missing: I
 data class Filter(val target: String? = null, val person: String? = null, val self: Boolean? = null, val word: String = "", val from: String? = null, val to: String? = null, val held: Boolean = false, val newest: Boolean = true)
 
 /** 端末内だけに置く登録内容、会話、設定。版を上げても消さない。表を変えるときは onUpgrade と移行の試験を必ず足す */
-class Store private constructor(context: Context) : SQLiteOpenHelper(context, "kuriline.db", null, 4), Sent {
+class Store private constructor(context: Context) : SQLiteOpenHelper(context, "kuriline.db", null, 5), Sent {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     var skipUnread: Boolean
@@ -39,7 +39,7 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
         set(v) = prefs.edit().putBoolean("dirty", v).apply()
 
     override fun onConfigure(db: SQLiteDatabase) = db.setForeignKeyConstraintsEnabled(true)
-    override fun onCreate(db: SQLiteDatabase) { db.execSQL("CREATE TABLE targets(id TEXT PRIMARY KEY, name TEXT NOT NULL, scope TEXT NOT NULL, created INTEGER NOT NULL)"); onUpgrade(db, 1, 4) }
+    override fun onCreate(db: SQLiteDatabase) { db.execSQL("CREATE TABLE targets(id TEXT PRIMARY KEY, name TEXT NOT NULL, scope TEXT NOT NULL, created INTEGER NOT NULL)"); onUpgrade(db, 1, 5) }
     override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) {
         if (old < 2) { // v0.2.0。前の版の「選択した要約を同期」は機能がなかったので、どれも「端末のみ」から始める
             db.execSQL("ALTER TABLE targets ADD COLUMN title TEXT")
@@ -63,6 +63,8 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
             if (fix.isNotEmpty()) dirty = true
             fix.forEach { db.execSQL("UPDATE messages SET kind = 'call' WHERE id = ?", arrayOf(it)) }
         }
+        // v0.3.0。自動記録（試し用）。取り込んだ会話とは別に置き、外へ送らない
+        if (old < 5) db.execSQL("CREATE TABLE auto(id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, talk TEXT NOT NULL, day TEXT, time TEXT NOT NULL, sender TEXT, self INTEGER NOT NULL, body TEXT NOT NULL, n INTEGER NOT NULL, seen TEXT NOT NULL, at INTEGER NOT NULL)")
     }
 
     private fun <T> list(sql: String, args: Array<String> = emptyArray(), f: (Cursor) -> T): List<T> = readableDatabase.rawQuery(sql, args).use { c -> buildList { while (c.moveToNext()) add(f(c)) } }
@@ -124,6 +126,24 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
     fun exclude(id: String, v: Boolean) { writableDatabase.update("messages", ContentValues().apply { put("excluded", if (v) 1 else 0) }, "id=?", arrayOf(id)); dirty = true }
     fun wasSent(anon: String): Boolean = all().keys.any { it.startsWith("conversations/$anon/") }
     fun lastImport(): Pair<String, Imported>? = list("SELECT at, added, same, held, missing FROM imports ORDER BY id DESC LIMIT 1") { c -> c.getString(0) to Imported(c.getInt(1), c.getInt(2), c.getInt(3), c.getInt(4)) }.firstOrNull()
+
+    // ---------- 自動記録（試し用） ----------
+    fun autoNote(talk: String, sender: String, body: String, day: String, time: String, at: Long) = tx { db ->
+        if (list("SELECT 1 FROM auto WHERE source='N' AND talk=? AND sender=? AND body=? AND at=$at", arrayOf(talk, sender, body)) { 1 }.isEmpty())
+            db.execSQL("INSERT INTO auto(source, talk, day, time, sender, self, body, n, seen, at) VALUES('N',?,?,?,?,0,?,1,?,?)", arrayOf<Any?>(talk, day, time, sender, body, day, at))
+    }
+    /** 同じ画面を何度も読むので、同じ発言は増やさない。同じ分の同じ文は、同時に見えた数を覚える。日付はあとから分かれば埋める */
+    fun autoSeen(talk: String, seen: List<Seen>, today: String) = tx { db ->
+        for ((k, v) in seen.groupBy { it }) {
+            val self = if (k.self) 1 else 0
+            val row = list("SELECT id, day, n FROM auto WHERE source='S' AND talk=? AND time=? AND body=? AND self=$self AND (day=? OR day IS NULL OR ?='') AND seen=? ORDER BY day IS NULL, id", arrayOf(talk, k.time, k.body, k.day ?: "", k.day ?: "", today)) { Triple(it.getLong(0), it.getString(1), it.getInt(2)) }.firstOrNull()
+            if (row == null) db.execSQL("INSERT INTO auto(source, talk, day, time, sender, self, body, n, seen, at) VALUES('S',?,?,?,?,?,?,?,?,0)", arrayOf<Any?>(talk, k.day, k.time, k.sender, self, k.body, v.size, today))
+            else if (v.size > row.third || (row.second == null && k.day != null)) db.execSQL("UPDATE auto SET n=?, day=? WHERE id=?", arrayOf<Any?>(maxOf(v.size, row.third), row.second ?: k.day, row.first))
+        }
+    }
+    fun autos(): List<Auto> = list("SELECT id, source, talk, day, time, sender, self, body, n, seen FROM auto ORDER BY id") { c -> Auto(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getInt(6) == 1, c.getString(7), c.getInt(8), c.getString(9)) }
+    fun autoClear() { writableDatabase.delete("auto", null, null) }
+    fun autoScores(): Map<String, Score> { val ts = targets(); return autos().groupBy { it.talk }.mapNotNull { (talk, a) -> ts.singleOrNull { it.title == talk }?.let { t -> talk to AutoCheck.of(a, olds(t.id), people(t.id).find { it.self }?.id) } }.toMap() }
 
     // ---------- 外へ出すもの ----------
     /** 保留と、除外した発言は、ここで外れる。[all] なら、送らないと決めたトークも返す */

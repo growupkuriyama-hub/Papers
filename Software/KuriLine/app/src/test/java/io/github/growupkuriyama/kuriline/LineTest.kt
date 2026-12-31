@@ -63,4 +63,24 @@ class LineTest {
         for (c in listOf("通話時間 0:07", "通話時間 1:02:03", "不在着信", "通話をキャンセルしました。", "通話に応答がありませんでした。", "☎ 通話時間 0:07")) assertEquals(c, Kind.CALL, Kind.of("a", c))
         for (t in listOf("通話しよう", "通話時間 長いね", "不在着信あったよ", "きのうの通話時間 0:07")) assertEquals(t, Kind.TEXT, Kind.of("a", t))
     }
+    private val today = java.time.LocalDate.of(2026, 12, 31)
+    private fun n(t: String, l: Int, y: Int, r: Int, b: Int, id: String = "", cls: String = "TextView", e: Boolean = false) = Node(t, id, cls, l, y, r, b, e)
+    private val frame = listOf(n("架空 花子(3)", 200, 100, 600, 160, "header_title"), n("", 0, 2200, 900, 2300, "input", "EditText", true))
+    @Test fun `画面から読み取る`() {
+        val s = ScreenText.parse(frame + listOf(n("12月30日(水)", 400, 300, 700, 340), n("こんにちは", 120, 400, 500, 460), n("21:00", 510, 430, 600, 460),
+            n("自分の話\n二行", 500, 500, 1000, 620), n("既読", 400, 560, 480, 590), n("午後9:01", 400, 590, 490, 620), n("今日", 400, 700, 700, 740), n("はい", 700, 800, 1000, 860), n("既読\n9:02", 600, 800, 690, 860),
+            n("花", 120, 900, 200, 930, "row_sender"), n("時刻が見えない", 120, 2100, 500, 2160)), today, 2400)!!
+        assertEquals("架空 花子", s.talk); assertEquals(1, s.unsure)
+        assertEquals(listOf(Seen("2026-12-30", "21:00", false, null, "こんにちは"), Seen("2026-12-30", "21:01", true, null, "自分の話\n二行"), Seen("2026-12-31", "09:02", true, null, "はい")), s.seen)
+    }
+    @Test fun `トーク画面でなければ読まない`() {
+        assertNull(ScreenText.parse(listOf(n("検索", 0, 100, 900, 160, "", "EditText", true), n("花子", 100, 300, 400, 340), n("21:00", 900, 300, 1000, 340)), today, 2400))
+        assertNull(ScreenText.day("3.14", today)); assertNull(ScreenText.day("1/2", today)); assertEquals("2025-12-31", ScreenText.day("2025/12/31(水)", today).toString()); assertEquals("2026-01-05", ScreenText.day("1月5日(月)", today).toString())
+    }
+    @Test fun `報告に文字を入れない`() { val r = ScreenText.shape(frame + n("ひみつ", 100, 500, 300, 540, "msg"), today, 1080, 2400); assertFalse("ひみつ" in r || "花子" in r); assertTrue("msg" in r) }
+    @Test fun `自動記録を原文と比べる`() {
+        fun a(day: String?, t: String, self: Boolean, b: String) = Auto(0, "S", "x", day, t, null, self, b, 1, "2026-12-31")
+        val o = olds("10:00|me|はい", "10:01|you|これはとても長い文章なので途中で切れます", "10:02|you|うん")
+        assertEquals(Score(6, 2, 1, 1, 1, 1), AutoCheck.of(listOf(a("2026-12-28", "10:00", true, "はい"), a(null, "10:02", false, "うん"), a(null, "10:00", false, "はい"), a("2026-12-01", "10:02", false, "うん"), a("2026-12-28", "10:01", false, "これはとても長い文章なので…"), a(null, "11:00", false, "ない")), o, "me"))
+    }
 }
