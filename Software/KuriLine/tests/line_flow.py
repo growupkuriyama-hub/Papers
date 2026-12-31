@@ -48,7 +48,10 @@ def auto_flow(pkg, d, hub):
     sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4); sh("input keyevent HOME"); time.sleep(2)
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
     back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 2; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
-    tap("^💚 LINEを開く$"); time.sleep(10); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); back_home(pkg); tap("^🧪"); print("報告", sh(f"dumpsys accessibility | grep -A3 -i 'Enabled services\\|Bound services'")[:600])
+    tap("^💚 LINEを開く$"); time.sleep(2); print("報告 前", sh("dumpsys accessibility | grep -i -E 'kuriline|suppress|bound' | cut -c1-400", check=False))
+    # uiautomator が外したサービスを、Android がつなぎ直さないことがある（試験だけの事情）
+    sh("settings put secure enabled_accessibility_services ''"); time.sleep(1); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(3)
+    print("報告 後", sh("dumpsys accessibility | grep -i -E 'kuriline|suppress|bound' | cut -c1-400", check=False)); time.sleep(8); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); back_home(pkg); tap("^🧪");
     wait("たまった記録: 5 件（通知 1、画面 4）"); wait("架空 花子: 5 件のうち、原文と一致 3"); wait("自分と相手が逆 0、日付違い 0、途中で切れ 0、原文にない 2"); shot("32-auto-score"); ok("画面から自分と相手を読み分け、原文と比べて数える")
     tap("^記録を見る"); t = " ".join(n["text"] for n in nodes()); assert "自分: おはよう 三角鉛筆の話" in t and "2026-12-01 10:00" in t and "とどいた知らせ" in t and "打ちかけ" not in t and "秘密の中身" not in t, t; tap("^閉じる$"); ok("打ちかけの文字と、LINE 以外の通知は記録しない")
     tap("^画面の作りの報告"); t = " ".join(n["text"] for n in nodes()); assert "時刻" in t and not any(x in t for x in ("三角鉛筆", "花子", "なおした", "とどいた")), t; shot("33-report"); tap("^閉じる$"); ok("報告に会話の文字が入らない")
