@@ -37,22 +37,25 @@ def sync(expect):
 
 
 def auto_flow(pkg, d, hub):
-    """自動記録。にせの LINE を使う。uiautomator は画面を読むサービスを一時的に止めるので、記録中は画面を調べない"""
+    """自動記録。にせの LINE を使う。uiautomator と画面を読むサービスは同時に使えないので、画面を調べる間はサービスを外す"""
     base = "io.github.growupkuriyama.kuriline.auto."; note, screen = f"{pkg}/{base}LineNotes", f"{pkg}/{base}LineScreen"
     put(d, "talk2.txt", HEAD + NEXT); back_home(pkg); pick("talk2.txt"); wait("追加: "); tap("^閉じる$"); back_home(pkg)
     adb("install", str(d / "fakeline.apk")); sh("pm grant jp.naver.line.android android.permission.POST_NOTIFICATIONS")
+    def service(on):
+        sh("settings put secure enabled_accessibility_services " + (f"{screen}; settings put secure accessibility_enabled 1" if on else "''")); time.sleep(5)
+        assert ("LineScreen" in sh("dumpsys accessibility | grep -A3 'Bound services'", check=False).split("Enabled services")[0]) == on, "サービスの接続が期待と違います"
     fake = "am start -W -n jp.naver.line.android/fake.Main"
     tap("^💚 LINEを開く$"); time.sleep(5); back_home(pkg); tap("^🧪"); wait("たまった記録: 0 件"); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; shot("30-auto-off"); ok("自動記録は最初はオフで、LINE を開いても何もたまらない")
     tap("^A. 届いた通知"); wait("LINE 以外の通知を中身を見ずに捨てます"); tap("^オンにする$"); wait("許可の画面を開く"); tap("^B. 開いたトーク"); wait("断言できません"); tap("^オンにする$"); time.sleep(1); shot("31-auto-on")
-    sh(f"cmd notification allow_listener {note}"); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(6)
+    sh(f"cmd notification allow_listener {note}"); service(True)
     sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4); sh("input keyevent HOME"); time.sleep(2)
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
-    back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 2; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
-    tap("^💚 LINEを開く$"); time.sleep(12); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); back_home(pkg); tap("^🧪")
+    service(False); back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 1; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
+    at = wait("^💚 LINEを開く$")["at"]; service(True); sh("input tap %d %d" % at); time.sleep(12); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); service(False); back_home(pkg); tap("^🧪")
     wait("たまった記録: 5 件（通知 1、画面 4）"); wait("架空 花子: 5 件のうち、原文と一致 3"); wait("自分と相手が逆 0、日付違い 0、途中で切れ 0、原文にない 2"); shot("32-auto-score"); ok("画面から自分と相手を読み分け、原文と比べて数える")
     tap("^記録を見る"); t = " ".join(n["text"] for n in nodes()); assert "自分: おはよう 三角鉛筆の話" in t and "2026-12-01 10:00" in t and "とどいた知らせ" in t and "打ちかけ" not in t and "秘密の中身" not in t, t; tap("^閉じる$"); ok("打ちかけの文字と、LINE 以外の通知は記録しない")
     tap("^画面の作りの報告"); t = " ".join(n["text"] for n in nodes()); assert "時刻" in t and not any(x in t for x in ("三角鉛筆", "花子", "なおした", "とどいた")), t; shot("33-report"); tap("^閉じる$"); ok("報告に会話の文字が入らない")
-    tap("^記録を全部消す$"); tap("^消す$"); wait("たまった記録: 0 件"); tap("^B. 開いたトーク"); tap("^A. 届いた通知"); time.sleep(1); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; tap("^戻る$")
+    tap("^記録を全部消す$"); tap("^消す$"); wait("たまった記録: 0 件"); at = wait("^B. 開いたトーク")["at"]; service(True); sh("input tap %d %d" % at); time.sleep(3); assert "LineScreen" not in sh("settings get secure enabled_accessibility_services"), "オフにしても許可が残っています"; tap("^A. 届いた通知"); time.sleep(1); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; tap("^戻る$")
     assert "とどいた" not in "".join(hub.files().values()); sh("pm uninstall jp.naver.line.android"); sh("settings put secure enabled_accessibility_services ''"); ok("消去と停止。GitHub には何も送っていない")
 
 
