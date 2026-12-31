@@ -71,9 +71,21 @@ local function page(i)
  raw("0 G 1 J 1 j 1.65 w 1 0.035 -0.02 1 205 10 cm "..folios[i].." S")
 end
 local function finish() tex.sprint("\\end{picture}\\par\\newpage") end
-local function balloon(x,y,w,h,tail)
- local r=12
- raw(string.format("1 g 0 G 1.4 w %f %f m %f %f l %f %f %f %f v %f %f l %f %f %f %f v %f %f l %f %f l %f %f l %f %f l %f %f %f %f v %f %f l %f %f %f %f v h B",x+r,594-y,x+w-r,594-y,x+w,594-y,x+w,594-y-r,x+w,594-y-h+r,x+w,594-y-h,x+w-r,594-y-h,tail+10,594-y-h,tail-5,594-y-h-11,tail,594-y-h,x+r,594-y-h,x,594-y-h,x,594-y-h+r,x,594-y-r,x,594-y,x+r,594-y))
+-- Coordinates local to each balloon. Speech tails are part of the outline.
+local voices={
+ quote={10,423,104,137,10.2,
+ "54 2 m 87 -1 101 20 101 64 c 101 72 100 80 99 85 c 122 82 l 98 94 l 93 123 77 136 53 135 c 22 137 5 118 4 80 c 1 39 11 5 54 2 c"},
+ hugh={315,382,96,147,11.7,
+ "50 2 m 78 2 93 30 92 74 c 91 117 74 146 48 145 c 20 145 8 117 6 88 c -16 84 l 5 77 l 3 40 16 3 50 2 c"},
+ free={8,395,98,136,12,
+ "45 3 m 74 0 91 20 93 57 c 114 77 l 94 66 l 94 103 78 132 49 133 c 16 135 5 104 4 72 c 2 37 17 7 45 3 c"},
+ god={12,263,48,59,15,
+ "21 5 m 27 0 39 5 39 12 c 48 14 49 25 44 30 c 50 38 44 48 37 48 c 35 58 24 59 19 54 c 9 57 2 49 5 41 c -1 36 1 25 6 22 c 2 13 12 3 21 5 c"},
+ voice={341,24,67,133,13,
+ "38 2 m 59 3 65 34 63 68 c 62 101 53 128 32 130 c 13 130 2 105 3 68 c 4 30 14 1 38 2 c"}
+}
+local function outline(x,y,path,w)
+ raw(string.format("1 0 0 -1 %f %f cm 1 g 0 G 1 J 1 j %f w %s h B",x,594-y,w,path))
 end
 local originals={
 {1,285,146,678,349,{285,146,676,146,676,347,285,347}},
@@ -151,10 +163,27 @@ local function frame(x,y,w,h) box(x,y,w,h) end
 local function black(x,y,w,h) box(x,y,w,h,"0 0 0") end
 local function tag(s,x,y,w) black(x,y,w,19) txt(s,x+5,y+14,10,w-10,true,white) end
 local function strip(s,x,y,w,h,z) box(x,y,w,h,white) frame(x,y,w,h) vertical(s,x+w-z-6,y+7,z,h-12) end
-local function say(s,x,y,w,h,z,tail)
- balloon(x,y,w,h,tail)
- local _,n=s:gsub("|","")
- vertical(s,x+(w+z*1.4*n-z)/2,y+9,z,h-17,true)
+local function say(key)
+ local x,y,w,h,z,path=table.unpack(voices[key])
+ outline(x,y,path,1.38)
+ if key=="god" then
+  outline(x+40,y+50,"0 4 m -1 -1 8 -2 9 3 c 10 8 1 10 0 4 c",1.1)
+  outline(x+52,y+59,"0 2 m 0 -1 5 -1 5 2 c 5 5 0 5 0 2 c",1)
+ end
+ local s=pages[p][key]
+ if key=="hugh" then s=s:gsub("中心テーマ|なんだ。","中心|テーマなんだ。") end
+ local cols={}
+ for part in s:gmatch("[^|]+") do cols[#cols+1]=part end
+ local pitch=z*1.32
+ for j,part in ipairs(cols) do
+  local mid=(#cols+1)/2-j
+  local edge=math.abs(mid)
+  local size=math.min(z,(h-26-10*edge)/utf8.len(part))
+  local slack=h-size*utf8.len(part)
+  local top=y+slack*.5
+  if j==#cols and #cols>1 then top=top-math.max(0,slack-42)*.25 end
+  vertical(part,x+w/2+mid*pitch-size/2,top,size,h,true)
+ end
 end
 local function band(s,y,z)
  black(18,y,384,z+14) txt(s,27,y+z+4,z,366,true,white)
@@ -197,7 +226,7 @@ foreground(1,104,434,141,9,358,238,564,{
 frame(18,428,384,134)
 strip(pages[p].date,371,422,27,144,11)
 t("hil",250,449,9.3,117)
-say(pages[p].quote,13,433,91,118,10.3,92)
+say("quote")
 t("david",252,516,8,115,true) t("student",252,528,8,115) t("tokyo",252,542,7.8,115)
 finish()
 page(2)
@@ -215,7 +244,7 @@ band(pages[p].letter,211,21)
 t("aside",24,260,9.2,365)
 scene(1,234,269,168,150) frame(234,269,168,150)
 scene(2,18,269,208,150,.27) frame(18,269,208,150)
-say(pages[p].god,18,262,32,55,15,38)
+say("god")
 frame(18,428,384,121)
 scene(3,19,429,155,119,.66)
 v("setup",382,436,11.5,104,true)
@@ -237,8 +266,8 @@ t("year",21,379,10.8,380,true)
 panel("inserts",2,111,396,199,138,.64)
 frame(111,396,199,138)
 frame(18,396,384,138)
-say(pages[p].hugh,322,388,82,135,12,333)
-say(pages[p].free,13,391,84,126,12,82)
+say("hugh")
+say("free")
 t("names",73,546,9.6,315,true)
 t("fields",45,559,8.2,345)
 finish()
@@ -317,7 +346,7 @@ local function shot(i,x,y,w,h)
  frame(x,y,w,h)
 end
 shot(1,200,34,151,143)
-say(pages[p].voice,344,29,55,118,13,361)
+say("voice")
 narration(words[1]:gsub("長く","長く|"),163,35,36,147,11)
 shot(2,17,34,144,143)
 narration(words[2],12,89,24,95,10)
