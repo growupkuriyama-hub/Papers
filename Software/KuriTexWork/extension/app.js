@@ -67338,7 +67338,7 @@ new Menubar($("menubar"), [
   ["コンテンツ", () => taggedMenu("content")],
   ["数学教育👑", () => taggedMenu("matheducation")],
   ["文芸作品🌸", () => taggedMenu("literature")],
-  ["KuriTexEhon👦", () => taggedMenu("ehon")],
+  ["TexEhon💎", () => taggedMenu("ehon")],
   ["TexManga✍", () => taggedMenu("manga")],
   ["論文精読📖", () => taggedMenu("reading")],
   ["原典精読🌈", () => taggedMenu("original")],
