@@ -39,7 +39,7 @@ class Memory : Sent { val m = HashMap<String, String>(); override fun all() = Ha
 class SyncTest {
     private val hub = FakeHub(); private val sent = Memory(); private val s = PrivateSync(hub, "o/data", "D", sent); private val seed = mapOf("README.md" to "説明")
     @Test fun `フォルダーがない所から始めて差分だけ送る`() {
-        assertEquals(2, s.push(mapOf("a" to "1", "b" to "日本語"), emptySet(), seed).written); assertEquals(mapOf("README.md" to "説明", "a" to "1", "b" to "日本語"), hub.files())
+        assertEquals(3, s.push(mapOf("a" to "1", "b" to "日本語"), emptySet(), seed).written); assertEquals(mapOf("README.md" to "説明", "a" to "1", "b" to "日本語"), hub.files())
         val w = hub.writes; assertEquals(Report(0, 0, 2, emptyList()), s.push(mapOf("a" to "1", "b" to "日本語"), emptySet(), seed)); assertEquals(w, hub.writes)
         assertEquals(1, s.push(mapOf("a" to "2", "b" to "日本語"), emptySet(), seed).written); assertEquals(OUT, hub.outside())
     }
