@@ -89,7 +89,11 @@ class HistoryActivity : Activity() {
     /** 選んでいる相手の、名前の変更と削除 */
     private fun menu() {
         val t = talks.find { it.id == f.target } ?: return
-        AlertDialog.Builder(this).setTitle(t.name).setItems(arrayOf("名前を変える", "この相手を消す")) { _, n -> if (n == 0) rename(t) else delete(t) }.show()
+        AlertDialog.Builder(this).setTitle(t.name).setItems(arrayOf("名前を変える", "どれが自分かを選び直す", "この相手を消す")) { _, n -> when (n) { 0 -> rename(t); 1 -> self(t); else -> delete(t) } }.show()
+    }
+    private fun self(t: Target) {
+        val ps = store.people(t.id)
+        AlertDialog.Builder(this).setTitle("自分はどれですか？").setItems((ps.map { it.name + if (it.self) "（今の設定）" else "" } + "この中にいない").toTypedArray()) { _, n -> store.setSelf(t.id, ps.getOrNull(n)?.id); load() }.setNegativeButton("やめる", null).show()
     }
     private fun rename(t: Target) {
         val e = EditText(this).apply { setText(t.name); isSingleLine = true }

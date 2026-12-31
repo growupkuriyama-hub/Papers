@@ -43,4 +43,23 @@ object Merge {
         val hit = said.filter { it.name == name && it.kind == Kind.TEXT }.mapNotNull { by[Triple(it.day, it.time, it.body)] }.groupingBy { it }.eachCount()
         return hit.maxByOrNull { it.value }?.takeIf { it.value >= 2 }?.key
     }
+
+    /** 同じ時期の同じ発言が半分以上あるか。比べられる発言がなければ null */
+    fun overlaps(old: List<Old>, said: List<Said>): Boolean? {
+        val from = said.first().day; val to = said.last().day
+        val over = old.filter { it.day in from..to && it.kind == Kind.TEXT }; if (over.isEmpty()) return null
+        val now = said.map { Triple(it.day, it.time, it.body) }.toHashSet()
+        return over.count { Triple(it.day, it.time, it.body) in now } * 2 >= over.size
+    }
+
+    /**
+     * 自分の表示名を、尋ねずに決められるときだけ返す。
+     * 1対1の履歴の題は相手の名前なので、2人のうち題と違うほうが自分。前に自分と決めた名前も手がかりにする。手がかりが食い違えば null
+     */
+    fun myName(talk: Talk, known: Set<String>): String? {
+        val c = HashSet<String>(); val names = talk.names
+        names.filter { it in known && it != talk.title }.let { if (it.size > 1) return null; c += it }
+        if (names.size == 2 && talk.title in names) c += names.first { it != talk.title }
+        return c.singleOrNull()
+    }
 }

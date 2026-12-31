@@ -6,14 +6,13 @@ import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.widget.EditText
 import io.github.growupkuriyama.kuriline.data.Imported
 import io.github.growupkuriyama.kuriline.data.Store
 import io.github.growupkuriyama.kuriline.line.*
 import io.github.growupkuriyama.kuriline.sync.Share
 import java.io.ByteArrayOutputStream
 
-/** LINE の「トーク履歴を送信」を受け取る。2回目からは、相手がはっきりしていれば何も尋ねずに取り込む */
+/** LINE の「トーク履歴を送信」を受け取る。相手と自分がはっきりしていれば、何も尋ねずに取り込む */
 class ImportActivity : Activity() {
     private lateinit var store: Store
     private lateinit var talk: Talk
@@ -44,46 +43,37 @@ class ImportActivity : Activity() {
         LineText.parse(s)
     }, ::stop) { talk = it; pickTarget() }
 
-    // ---------- 1. どのトークか ----------
+    // ---------- 1. どのトークか。はっきりしていれば尋ねない ----------
     private fun pickTarget() {
-        val all = store.targets(); val hit = all.filter { it.title != null && it.title == talk.title }
-        if (hit.size == 1 && natural(hit[0].id)) return people(hit[0].id)
-        val order = hit + all.filter { t -> t !in hit && t.title == null && t.name == talk.title } + all.filter { t -> t !in hit && !(t.title == null && t.name == talk.title) }
-        val title = talk.title ?: "名前のないトーク"
-        val items = listOf("＋ 新しいトークとして登録") + order.map { it.name + if (it.title != null) "（取り込み済み）" else "（登録だけ）" }
-        AlertDialog.Builder(this).setTitle("「$title」の履歴です。どのトークに入れますか？").setItems(items.toTypedArray()) { _, n -> if (n == 0) name(title) else people(order[n - 1].id) }
+        val all = store.targets(); val title = talk.title ?: "名前のないトーク"; val hit = all.filter { it.title != null && it.title == talk.title }
+        if (hit.size == 1 && store.olds(hit[0].id).let { it.isEmpty() || Merge.overlaps(it, talk.said) == true }) return people(hit[0].id)
+        if (hit.isEmpty()) {
+            all.singleOrNull { it.title == null && it.name == talk.title }?.let { return people(it.id) } // 名前だけ登録してあったもの
+            if (all.none { Merge.overlaps(store.olds(it.id), talk.said) == true }) return people(null)
+        }
+        // 題が同じなのに中身が重ならない（同名の別人かもしれない）、または題が違うのに中身が重なる（相手が名前を変えたかもしれない）
+        val order = hit + all.filter { it !in hit }
+        AlertDialog.Builder(this).setTitle("「$title」の履歴です。どれに入れますか？").setItems((listOf("＋ 別の人として、新しく登録") + order.map { it.name }).toTypedArray()) { _, n -> people(if (n == 0) null else order[n - 1].id) }
             .setNegativeButton("やめる") { _, _ -> finish() }.setOnCancelListener { finish() }.show()
     }
-    /** 表示名が同じでも、重なる時期に同じ発言が1つもなければ、別の人の可能性がある */
-    private fun natural(id: String): Boolean {
-        val old = store.olds(id); if (old.isEmpty()) return true
-        val from = talk.said.first().day; val to = talk.said.last().day
-        val over = old.filter { it.day in from..to && it.kind == Kind.TEXT }; if (over.isEmpty()) return false
-        val now = talk.said.map { Triple(it.day, it.time, it.body) }.toHashSet()
-        return over.count { Triple(it.day, it.time, it.body) in now } * 2 >= over.size
-    }
-    private fun name(title: String) {
-        val e = EditText(this).apply { setText(title); isSingleLine = true }
-        AlertDialog.Builder(this).setTitle("登録する名前").setMessage("端末の中だけで使う名前です。塾の生徒さんや保護者の方との会話は、取り込まないでください。").setView(column(e))
-            .setPositiveButton("登録") { _, _ -> self(e.text.toString().trim().ifEmpty { title }) }.setNegativeButton("やめる") { _, _ -> finish() }.setOnCancelListener { finish() }.show()
-    }
-    // ---------- 2. 誰の発言か。自分を取り違えると全部が狂うので、最初は必ず本人に確かめる ----------
-    private fun self(newName: String?, target: String? = null) {
-        val names = talk.names; if (names.isEmpty()) return stop("発言した人が、1人も書かれていませんでした。")
-        val known = store.selfNames(); var at = names.indexOfFirst { it in known }
+    // ---------- 2. 誰の発言か。題と前の答えから決められないときだけ尋ねる ----------
+    private fun ask(done: (String?) -> Unit) {
+        val names = talk.names; var at = -1
         AlertDialog.Builder(this).setTitle("あなたの発言は、どの名前ですか？").setSingleChoiceItems((names + "この中に自分はいない").toTypedArray(), at) { _, n -> at = n }
-            .setPositiveButton("決定") { _, _ ->
-                if (at < 0) self(newName, target) else {
-                    val id = target ?: store.add(newName!!, talk.title)
-                    names.forEachIndexed { i, n -> store.person(id, n, i == at) }; finishImport(id)
-                }
-            }.setNegativeButton("やめる") { _, _ -> finish() }.setOnCancelListener { finish() }.show()
+            .setPositiveButton("決定") { _, _ -> if (at < 0) ask(done) else done(names.getOrNull(at)) }.setNegativeButton("やめる") { _, _ -> finish() }.setOnCancelListener { finish() }.show()
     }
-    private fun people(id: String) {
-        val known = store.names(id); if (known.isEmpty()) return self(null, id)
-        val new = talk.names.firstOrNull { it !in known } ?: return finishImport(id)
-        val ps = store.people(id); val guess = Merge.renamed(store.olds(id), talk.said, new)
-        val order = ps.sortedByDescending { it.id == guess }
+    /** [id] が null なら新しく登録する。途中でやめたときに空の登録を残さないよう、自分が決まってから作る */
+    private fun people(id: String?) {
+        val names = talk.names; if (names.isEmpty()) return stop("発言した人が、1人も書かれていませんでした。")
+        val known = if (id == null) emptyMap() else store.names(id); val me = Merge.myName(talk, store.selfNames())
+        if (id == null || known.isEmpty()) {
+            fun go(self: String?) { val t = id ?: store.add(talk.title ?: "名前のないトーク", talk.title); names.forEach { store.person(t, it, it == self) }; finishImport(t) }
+            return if (me != null || names == listOf(talk.title)) go(me) else ask(::go)
+        }
+        val new = names.firstOrNull { it !in known } ?: return finishImport(id)
+        val ps = store.people(id)
+        if (new == me && ps.none { it.self }) { store.person(id, new, true); return people(id) } // 前は相手しか話していなかった
+        val guess = Merge.renamed(store.olds(id), talk.said, new); val order = ps.sortedByDescending { it.id == guess }
         AlertDialog.Builder(this).setTitle("「$new」は誰ですか？").setItems((order.map { (if (it.self) "自分" else "「${it.name}」") + "が名前を変えた" + if (it.id == guess) "（同じ発言あり）" else "" } + "新しく加わった人").toTypedArray()) { _, n ->
             if (n < order.size) store.alias(id, new, order[n].id) else store.person(id, new, false); people(id)
         }.setNegativeButton("やめる") { _, _ -> finish() }.setOnCancelListener { finish() }.show()
@@ -91,7 +81,8 @@ class ImportActivity : Activity() {
     // ---------- 3. 取り込む ----------
     private fun finishImport(id: String) = Work.run(this, "照合しています…", { store.import(id, talk.said).also { store.update(id, title = talk.title) } }, ::stop) { r: Imported ->
         val t = store.targets().first { it.id == id }
-        val text = "「${t.name}」\n追加: ${r.added} 件\nすでにあったもの: ${r.same} 件（重複して入れていません）" +
+        val ps = store.people(id); val others = ps.filter { !it.self }
+        val text = "自分: ${ps.find { it.self }?.name ?: "（発言なし）"}\n相手: ${others.take(3).joinToString("、") { it.name }.ifEmpty { "（発言なし）" }}${if (others.size > 3) " ほか${others.size - 3}人" else ""}\n\n追加: ${r.added} 件\nすでにあったもの: ${r.same} 件（重複して入れていません）" +
             (if (r.held > 0) "\n確認待ち: ${r.held} 件\n　取り消しか編集かもしれないので、保留しました。「トーク履歴」の「確認待ち」で選べます。" else "") + (if (r.missing > 0) "\n今回の履歴にないもの: ${r.missing} 件（端末の記録は残しています）" else "")
         val auto = store.autoSync && t.share != Share.DEVICE && r.added > 0 && SyncFlow.ready(this)
         AlertDialog.Builder(this).setTitle("取り込みました").setMessage(text).setPositiveButton("閉じる") { _, _ -> if (auto) SyncFlow(this) { finish() }.let { if (store.wasSent(t.anon)) it.auto() else it.start() } else finish() }

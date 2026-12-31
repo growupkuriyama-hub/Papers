@@ -82,6 +82,7 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
     fun person(target: String, name: String, self: Boolean): String = tx { db ->
         val id = newId("p"); db.insertOrThrow("people", null, ContentValues().apply { put("id", id); put("target", target); put("name", name); put("self", if (self) 1 else 0) }); alias(target, name, id); id
     }
+    fun setSelf(target: String, person: String?) = tx { db -> db.execSQL("UPDATE people SET self = (id = ?) WHERE target = ?", arrayOf(person ?: "", target)); dirty = true }
     /** 改名。前の名前で書かれた発言も同じ人のまま */
     fun alias(target: String, name: String, person: String) { writableDatabase.insertWithOnConflict("names", null, ContentValues().apply { put("target", target); put("name", name); put("person", person) }, SQLiteDatabase.CONFLICT_REPLACE); writableDatabase.update("people", ContentValues().apply { put("name", name) }, "id=?", arrayOf(person)) }
     /** 前に「自分」と決めた表示名。次に選ぶときの候補にだけ使う */
