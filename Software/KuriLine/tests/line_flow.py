@@ -49,7 +49,8 @@ def auto_flow(pkg, d, hub):
     tap("^💚 LINEを開く$"); time.sleep(5); back_home(pkg); tap("^🧪"); wait("たまった記録: 0 件"); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; shot("30-auto-off"); ok("自動記録は最初はオフで、LINE を開いても何もたまらない")
     tap("^A. 届いた通知"); wait("LINE 以外の通知を中身を見ずに捨てます"); tap("^オンにする$"); wait("許可の画面を開く"); tap("^B. 開いたトーク"); wait("断言できません"); tap("^オンにする$"); time.sleep(1); shot("31-auto-on")
     sh(f"cmd notification allow_listener {note}"); service(True)
-    sh("am force-stop jp.naver.line.android"); sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4); sh("input keyevent HOME"); time.sleep(2)
+    sh("am force-stop jp.naver.line.android"); sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4)
+    print("報告 通知", sh("dumpsys notification | grep -E 'NotificationRecord\\(|LineNotes|Live notification' | cut -c1-260 | head -40; dumpsys activity services | grep -A12 LineNotes | cut -c1-200 | head -30; logcat -d | grep -E 'NotificationListeners|NotificationService|naver' | tail -25 | cut -c1-260", check=False).replace(chr(10), chr(10) + "報告 ")); sh("input keyevent HOME"); time.sleep(2)
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
     service(False); back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 1; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
     at = wait("^💚 LINEを開く$")["at"]; service(True); sh("input tap %d %d" % at); time.sleep(12); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); service(False); back_home(pkg); tap("^🧪")
