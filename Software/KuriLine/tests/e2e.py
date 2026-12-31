@@ -189,7 +189,7 @@ assert version(PKG) == NEW; time.sleep(3); launch(PKG)
 wait("更新できました"); wait(f"v0.1.0 から v{NEW}"); wait("同じであることを確認"); shot("12-updated"); tap("^閉じる$"); ok("上書き更新と、結果の表示")
 
 # ---- 更新後 ----
-wait(f"試験 v{NEW}"); tap(RIGHT); wait(f"KuriLine v{NEW}"); wait("登録したトーク: 1 件"); absent("同期対象管理"); shot("13-right-after"); tap("設定$"); assert not wait("未読のトーク")["checked"]; tap("^閉じる$"); ok("右: 新版の表示、対象者と設定が残る")
+wait(f"試験 v{NEW}"); tap(RIGHT); wait(f"KuriLine v{NEW}"); wait("登録したトーク: 1 件"); absent("^📋"); shot("13-right-after"); tap("設定$"); assert not wait("未読のトーク")["checked"]; tap("^閉じる$"); ok("右: 新版の表示、対象者と設定が残る")
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("右から押して最新版")
 tap(LEFT); w = Page(PKG); w.until("(document.querySelector('#shell')?.textContent || '').includes('v" + NEW + "')"); shot("14-left-after"); ok("左: 新版の表示")
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("左から押して最新版")
