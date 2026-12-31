@@ -57,18 +57,19 @@ local function art(n,x,y,w,a,b,r,d,path)
 end
 -- Hand-drawn single-digit folios, in bp, centered below the page.
 local folios={
- "2 9 m 4.2 10 5 12 6 13 c 5.6 9 6.3 3 6 0 c",
- "0 10 m 2 15 10 14 9 10 c 8 6 3 4 0 0 c 2 0 7 .5 10 .2 c",
- "0 11 m 4 14 9 14 8 10 c 7 8 5 7 3 7 c 12 8 11 -3 0 1 c",
- "6 13 m 4 10 1 6 0 4 c 4 4 8 4.6 10 5 c 7 10 m 7 7 8 3 7.6 0 c",
- "9 13 m 2 12.4 l 1 7 l 11 11 12 -3 0 1 c",
- "8 13 m 3 11 -2 4 2 1 c 6 -2 12 2 9 6 c 7 8 3 7 1 4 c",
- "0 10 m 0 13 l 3 12.6 6 13 10 13 c 8 10 5 6 4 0 c"
+ "4.1 12.9 m 4.8 8.2 5 7.6 5.1 4.3 c 5.2 2.5 5.4 1.2 5.1 .5 c",
+ ".3 10.3 m -.4 14.2 5.4 13.4 8.2 11.3 c 11.6 8.8 7 3.1 2.7 1.7 c 4.4 .5 8.3 .9 10.7 .4 c",
+ "-.5 11.6 m .1 14.9 10.3 13.5 9.4 9.8 c 9 7.7 8.3 6.6 2.1 7.2 c 6.3 7.3 10.4 6.2 10.3 3.1 c 10.2 .5 5.2 -.2 1.8 .7 c",
+ "5.7 13.1 m 4.1 10.1 1.3 7.3 -.1 4.8 c 2.4 4.2 7.5 4.9 10.6 4.7 c 7.5 10.3 m 7.1 8.3 8.2 1.5 8 .2 c",
+ "9.3 13.1 m 7.2 12.8 4.6 13.2 1.9 12.5 c 1.6 10.1 1.1 8.8 1.2 7.1 c 5.7 9.3 10.7 7 9.4 3.2 c 8.5 -.2 3.4 -.1 .3 1.5 c",
+ "8.1 13 m 4.8 12.3 .1 7 .8 3.2 c 1.5 -.5 8.5 -.9 9.3 2.5 c 10.3 6.3 4.7 8.4 1.1 4.9 c",
+ ".4 9.8 m .4 11.3 -.1 12 .1 12.9 c 3.2 12.5 7.4 13.2 10.1 12.6 c 7.4 9.1 4.3 4.5 4.3 .3 c"
 }
+local tilt={.02,-.052,.023,.065,-.012,.056,.034}
 local function page(i)
  p=i
  tex.sprint("\\noindent\\begin{picture}(0,594)")
- raw("0 G 1 J 1 j 1.65 w 1 0.035 -0.02 1 205 10 cm "..folios[i].." S")
+ raw(string.format("0 G 1 J 1 j 1.82 w .80 %f %f .78 206 11.5 cm %s S",tilt[i],-tilt[i],folios[i]))
 end
 local function finish() tex.sprint("\\end{picture}\\par\\newpage") end
 -- Coordinates local to each balloon. Speech tails are part of the outline.
