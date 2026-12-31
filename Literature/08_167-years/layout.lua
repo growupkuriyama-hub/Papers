@@ -140,8 +140,12 @@ end
 page(1)
 if pages[1].title=="１６７年の孤独" and pages[1].series=="本当の仲間" then art(1,21,10,208,274,58,465,134,{274,58,465,58,465,132,274,132})
 else t("series",20,30,12,180,true) t("title",20,71,28,215,true) end
-t("author",267,67,9,131,true)
-line(236,76,401,76,1)
+if pages[1].author=="Leonald Kuriyama　2026. Nov." then
+ tex.sprint("\\put(250,536){\\raisebox{0pt}[0pt][0pt]{\\resizebox{144bp}{!}{\\MeSignature}}}")
+ art(1,297,62,82,482,116.6,577,135.2)
+else
+ t("author",267,67,9,131,true)
+end
 pic(1,28,114,269)
 frame(18,102,384,178)
 tag(pages[p].year,19,103,78)
