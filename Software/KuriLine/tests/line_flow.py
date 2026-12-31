@@ -50,8 +50,8 @@ def auto_flow(pkg, d, hub):
         print("報告", tag, "一覧の数", re.findall(r"installedServiceCount=(\d+)", a), "接続", re.findall(r"(?:Bound|Binding|Crashed|Enabled) services:.{0,160}", a), "パッケージ側", "LineScreen" in q, "PID", sh(f"pidof {pkg}", check=False).strip(), flush=True)
     def rebind():
         sh("settings put secure enabled_accessibility_services ''"); time.sleep(2); sh(f"settings put secure enabled_accessibility_services {screen}; settings put secure accessibility_enabled 1"); time.sleep(5)
-    state("初"); rebind(); state("入れ直し後"); sh(f"pm disable {screen}", check=False); time.sleep(12); sh(f"pm enable {screen}", check=False); time.sleep(12); state("部品を入れ直し後"); rebind(); state("両方の後")
-    print("報告 記録", sh("logcat -d -b all | grep -E 'LineScreen|line_screen|AccessibilityServiceInfo|AccessibilitySecurity|package_changed' | tail -25 | cut -c1-300", check=False).replace(chr(10), chr(10) + "報告 "))
+    state("初"); rebind(); state("入れ直し後")
+    print("報告 記録", sh(f"dumpsys accessibility | head -60 | cut -c1-900; appops get {pkg}; settings get secure enabled_accessibility_services; settings get secure accessibility_enabled; logcat -d -b all | grep -E 'Accessib|{pkg}' | grep -v ForTestAutomation | tail -40 | cut -c1-260", check=False).replace(chr(10), chr(10) + "報告 "))
     sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4); sh("input keyevent HOME"); time.sleep(2)
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
     back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 2; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
