@@ -75,6 +75,7 @@ class LineScreen : AccessibilityService() {
             val p = AutoPrefs(this@LineScreen); if (!p.session) { told = false; h.postDelayed(this, 3000); return }
             val front = rootInActiveWindow?.packageName?.toString()
             away = if (front == LINE || front == null) 0 else away + 1
+            if (front == LINE) read() // 中身がそろう前の知らせしか来ないことがあるので、見に行く
             if (away >= 4) { p.session = false; away = 0; told = false; last = 0 }
             h.postDelayed(this, 3000)
         }
@@ -97,7 +98,8 @@ class LineScreen : AccessibilityService() {
         }
         walk(root, 0)
         val m = resources.displayMetrics; root.getBoundsInScreen(box); val height = maxOf(box.bottom, m.heightPixels); val today = LocalDate.now()
-        val s = ScreenText.parse(ns, today, height) ?: return
+        val s = ScreenText.parse(ns, today, height)
+        if (s == null) { if (p.report.isEmpty() || p.report.startsWith("トーク画面と判断できず")) p.report = "トーク画面と判断できず（部品 ${ns.size}）\n" + ScreenText.shape(ns, today, m.widthPixels, height); return }
         val key = s.seen.hashCode(); if (key == last) return; last = key
         p.report = "発言と判断: ${s.seen.size}（自分 ${s.seen.count { it.self }}、日付不明 ${s.seen.count { it.day == null }}）、判断できず: ${s.unsure}\n" + ScreenText.shape(ns, today, m.widthPixels, height)
         if (!told) { told = true; Toast.makeText(this, "KuriLine: このトークを記録しています", Toast.LENGTH_SHORT).show() }
