@@ -126,7 +126,7 @@ def same(a, b): return a and b and a["page"] == b["page"] and abs(a["frac"] - b[
 
 if len(sys.argv) > 3:  # 取り込み・検索・同期だけを、最新版で素早く試す
     import line_flow
-    adb("install", str(D / "new.apk")); launch(PKG); line_flow.run(PKG, Hub, D); assert not crashes(PKG), crashes(PKG); print("すべて合格"); sys.exit()
+    adb("install", str(D / "new.apk")); launch(PKG); (line_flow.auto_flow(PKG, D, Hub) if sys.argv[3] == "auto" else line_flow.run(PKG, Hub, D)); assert not crashes(PKG), crashes(PKG); print("すべて合格"); sys.exit()
 # ---- 初版 ----
 adb("install", str(D / "old.apk")); launch(PKG)
 assert version(PKG) == "0.1.0"

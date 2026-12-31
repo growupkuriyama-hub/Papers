@@ -25,6 +25,8 @@ jobs:
         only: [""]
         include:
           - {api: 36, only: line}  # 取り込みと同期だけを先に確かめる
+          - {api: 34, only: auto}  # 自動記録だけを、実機と同じ Android 14 で
+          - {api: 36, only: auto}
           - {api: 34, only: real}  # 本番用アプリから、本物の GitHub に届くか
           - {api: 36, only: real}
         # 34 は実機と同じ Android 14。36 は新しい WebView で PDF の閲覧まで通す
@@ -60,6 +62,7 @@ jobs:
           tools/build_version.sh 0.1.0 trial /tmp/apk/old.u  # いちばん古い版から、いちばん新しい版へ
           tools/build_version.sh "$new" trial /tmp/apk/new.u
           tools/build_version.sh "$new" prod /tmp/apk/prod.u
+          ./gradlew --no-daemon -q :fakeline:assembleDebug; cp fakeline/build/outputs/apk/debug/fakeline-debug.apk /tmp/apk/fakeline.apk
       - name: 使い捨ての鍵で署名
         run: |
           export KURILINE_KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
@@ -78,4 +81,4 @@ jobs:
           if [ "${{ matrix.only }}" = real ]; then python3 tests/real_check.py /tmp/apk/other-app.apk; exit; fi
           python3 tests/e2e.py /tmp/apk "$NEW" ${{ matrix.only }}
       - if: failure()
-        run: adb logcat -b crash -d | tail -60; adb logcat -b events -d | grep -E "am_(crash|anr|kill|proc_died|focused)|wm_set_resumed" | tail -40; adb logcat -d -t 1500 | grep -E "AndroidRuntime|chromium|KuriLine|kuriline|PackageInstaller" | tail -80
+        run: adb root; sleep 3; adb shell cat /data/data/io.github.growupkuriyama.kuriline.trial/shared_prefs/auto.xml | head -c 3000; adb logcat -b crash -d | tail -60; adb logcat -b events -d | grep -E "am_(crash|anr|kill|proc_died|focused)|wm_set_resumed" | tail -40; adb logcat -d -t 1500 | grep -E "AndroidRuntime|chromium|KuriLine|kuriline|PackageInstaller" | tail -80
