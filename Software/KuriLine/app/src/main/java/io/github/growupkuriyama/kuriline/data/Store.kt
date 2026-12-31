@@ -21,7 +21,7 @@ data class Imported(val added: Int, val same: Int, val held: Int, val missing: I
 data class Filter(val target: String? = null, val person: String? = null, val self: Boolean? = null, val word: String = "", val from: String? = null, val to: String? = null, val held: Boolean = false, val newest: Boolean = true)
 
 /** 端末内だけに置く登録内容、会話、設定。版を上げても消さない。表を変えるときは onUpgrade と移行の試験を必ず足す */
-class Store private constructor(context: Context) : SQLiteOpenHelper(context, "kuriline.db", null, 3), Sent {
+class Store private constructor(context: Context) : SQLiteOpenHelper(context, "kuriline.db", null, 4), Sent {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     var skipUnread: Boolean
@@ -30,10 +30,6 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
     var autoSync: Boolean
         get() = prefs.getBoolean("auto_sync", false)
         set(v) = prefs.edit().putBoolean("auto_sync", v).apply()
-    /** 相手の名前を「相手1」のように置き換えて送る */
-    var pseudonym: Boolean
-        get() = prefs.getBoolean("pseudonym", false)
-        set(v) { prefs.edit().putBoolean("pseudonym", v).apply(); dirty = true }
     var lastSync: String
         get() = prefs.getString("last_sync", "")!!
         set(v) = prefs.edit().putString("last_sync", v).apply()
@@ -43,7 +39,7 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
         set(v) = prefs.edit().putBoolean("dirty", v).apply()
 
     override fun onConfigure(db: SQLiteDatabase) = db.setForeignKeyConstraintsEnabled(true)
-    override fun onCreate(db: SQLiteDatabase) { db.execSQL("CREATE TABLE targets(id TEXT PRIMARY KEY, name TEXT NOT NULL, scope TEXT NOT NULL, created INTEGER NOT NULL)"); onUpgrade(db, 1, 3) }
+    override fun onCreate(db: SQLiteDatabase) { db.execSQL("CREATE TABLE targets(id TEXT PRIMARY KEY, name TEXT NOT NULL, scope TEXT NOT NULL, created INTEGER NOT NULL)"); onUpgrade(db, 1, 4) }
     override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) {
         if (old < 2) { // v0.2.0。前の版の「選択した要約を同期」は機能がなかったので、どれも「端末のみ」から始める
             db.execSQL("ALTER TABLE targets ADD COLUMN title TEXT")
@@ -61,6 +57,12 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
             db.execSQL("CREATE TABLE gone(path TEXT PRIMARY KEY)") // GitHub からも消すと本人が決めたファイル
         }
         if (old < 3) db.execSQL("UPDATE targets SET share = 'BOTH', share_from = NULL") // v0.2.2。全員分を送るのが既定（2026-12-31 本人決定）。送る前の確認画面で外せる
+        if (old in 2..3) { // v0.2.4。通話の記録が文章に入っていた。種類が食い違うと、次の取り込みで二重になるので、前の分も同じ規則で直す
+            val fix = ArrayList<String>()
+            db.rawQuery("SELECT id, person, body FROM messages WHERE kind = 'text' AND (body LIKE '通話%' OR body = '不在着信')", null).use { c -> while (c.moveToNext()) if (Kind.of(c.getString(1), c.getString(2)) == Kind.CALL) fix += c.getString(0) }
+            if (fix.isNotEmpty()) dirty = true
+            fix.forEach { db.execSQL("UPDATE messages SET kind = 'call' WHERE id = ?", arrayOf(it)) }
+        }
     }
 
     private fun <T> list(sql: String, args: Array<String> = emptyArray(), f: (Cursor) -> T): List<T> = readableDatabase.rawQuery(sql, args).use { c -> buildList { while (c.moveToNext()) add(f(c)) } }
@@ -126,7 +128,7 @@ class Store private constructor(context: Context) : SQLiteOpenHelper(context, "k
     // ---------- 外へ出すもの ----------
     /** 保留と、除外した発言は、ここで外れる。[all] なら、送らないと決めたトークも返す */
     fun conversations(all: Boolean = false): List<Conversation> = targets().filter { all || it.share != Share.DEVICE }.map { t ->
-        Conversation(t.anon, t.name, t.share, t.from, !pseudonym, people(t.id).map { Speaker(it.id, it.name, it.self) },
+        Conversation(t.anon, t.name, t.share, t.from, true, people(t.id).map { Speaker(it.id, it.name, it.self) },
             list("SELECT id, day, time, person, kind, body FROM messages WHERE target=? AND state=$OK AND excluded=0 ORDER BY day, time, ord", arrayOf(t.id)) { c -> Line(c.getString(0), c.getString(1), c.getString(2), c.getString(3), Kind.byKey(c.getString(4)), c.getString(5)) },
             list("SELECT max(at) FROM imports WHERE target=? AND added > 0", arrayOf(t.id)) { it.getString(0) ?: "" }[0].take(10))
     }

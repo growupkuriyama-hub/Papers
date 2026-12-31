@@ -11,7 +11,9 @@ enum class Kind(val key: String, private vararg val marks: String) {
     FILE("file", "[ファイル]", "[File]"), ALBUM("album", "[アルバム]", "[Album]"), NOTE("note", "[ノート]", "[Notes]"), LOCATION("location", "[位置情報]", "[Location]"), CONTACT("contact", "[連絡先]", "[Contact]"),
     CALL("call", "☎"), UNSENT("unsent", "メッセージの送信を取り消しました"), SYSTEM("system");
     companion object {
-        fun of(name: String?, body: String): Kind = entries.firstOrNull { k -> k.marks.any { body.startsWith(it) } || (k == UNSENT && body.endsWith("メッセージの送信を取り消しました")) } ?: if (name == null) SYSTEM else TEXT
+        /** Android 版の LINE が書き出す、通話の記録。文の途中に「通話」がある普通の発言とは区別する */
+        private val calls = Regex("""通話時間 [\d:]+|不在着信|通話をキャンセルしました。?|通話に応答がありませんでした。?""")
+        fun of(name: String?, body: String): Kind = if (calls.matches(body)) CALL else entries.firstOrNull { k -> k.marks.any { body.startsWith(it) } || (k == UNSENT && body.endsWith("メッセージの送信を取り消しました")) } ?: if (name == null) SYSTEM else TEXT
         fun byKey(k: String) = entries.firstOrNull { it.key == k } ?: TEXT
     }
 }

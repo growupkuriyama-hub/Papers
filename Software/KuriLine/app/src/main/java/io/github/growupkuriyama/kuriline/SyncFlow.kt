@@ -37,7 +37,7 @@ class SyncFlow(private val a: Activity, private val end: () -> Unit) {
                 val mine = c.speakers.filter { it.self }.map { it.id }.toSet()
                 CheckBox(a).apply { text = "${c.title}\n自分 ${c.lines.count { it.speaker in mine }} 件、相手など ${c.lines.count { it.speaker !in mine }} 件（${c.lines.first().day}〜${c.lines.last().day}）"; textSize = 15f; isChecked = c.share != Share.DEVICE; setPadding(0, a.dp(6), 0, a.dp(6)) }
             }
-            val note = a.label("\n送り先: Research-Library/${GitHub.ROOT}（非公開）\n相手の名前: ${if (store.pseudonym) "仮名（相手1など）" else "そのまま"}（「設定」で変えられます）\n\n・双方の発言を送ります。リポジトリを見られる AI は、本文を読めます\n・塾の生徒さんや保護者の方は、チェックを外してください\n・あとで消しても、過去のコミットには残ります\n・変わった分だけを送ります", 13f)
+            val note = a.label("\n送り先: Research-Library/${GitHub.ROOT}（非公開）\n\n・双方の発言を、実名のまま送ります。リポジトリを見られる AI は、本文を読めます\n・送りたくない人は、チェックを外せます\n・あとで消しても、過去のコミットには残ります\n・変わった分だけを送ります", 13f)
             fun chosen(then: () -> Unit) {
                 val by = store.targets().associateBy { it.anon }
                 val off = all.filterIndexed { i, c -> !boxes[i].isChecked && c.share != Share.DEVICE && store.wasSent(c.anon) }
