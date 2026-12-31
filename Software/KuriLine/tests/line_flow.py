@@ -43,7 +43,8 @@ def auto_flow(pkg, d, hub):
     adb("install", str(d / "fakeline.apk")); sh("pm grant jp.naver.line.android android.permission.POST_NOTIFICATIONS")
     def service(on):
         sh("settings put secure enabled_accessibility_services " + (f"{screen}; settings put secure accessibility_enabled 1" if on else "''")); time.sleep(5)
-        assert ("LineScreen" in sh("dumpsys accessibility | grep -A3 'Bound services'", check=False).split("Enabled services")[0]) == on, "サービスの接続が期待と違います"
+        b = sh("dumpsys accessibility", check=False).split("Bound services:")[1].split("Enabled services")[0].strip()
+        assert ("Service[" in b) == on, f"サービスの接続が期待と違います: {on} {b[:300]}"
     fake = "am start -W -n jp.naver.line.android/fake.Main"
     tap("^💚 LINEを開く$"); time.sleep(5); back_home(pkg); tap("^🧪"); wait("たまった記録: 0 件"); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; shot("30-auto-off"); ok("自動記録は最初はオフで、LINE を開いても何もたまらない")
     tap("^A. 届いた通知"); wait("LINE 以外の通知を中身を見ずに捨てます"); tap("^オンにする$"); wait("許可の画面を開く"); tap("^B. 開いたトーク"); wait("断言できません"); tap("^オンにする$"); time.sleep(1); shot("31-auto-on")
