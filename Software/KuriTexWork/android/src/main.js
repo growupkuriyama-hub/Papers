@@ -60,8 +60,8 @@ const saved = async id => (await caches.open(PDFS)).match(pdfKey(id));
 const day = t => new Date(+t).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
 
 // 最初の画面の分類。PC 版のメニューと同じ名前と順番。開閉はこの端末に覚える
-const GROUPS = [["content", "コンテンツ"], ["matheducation", "数学教育👑"], ["literature","文芸作品🌸"],["ehon", "TexEhon💎"], ["manga", "TexManga✍"], ["reading", "論文精読📖"], ["original", "原典精読🌈"]];
-const groupOf = w => GROUPS.some(g => g[0] === w.tag) ? w.tag : "content";
+const GROUPS = [["content", "コンテンツ"], ["juku", "塾"], ["matheducation", "数学教育👑"], ["literature","文芸作品🌸"],["ehon", "TexEhon💎"], ["manga", "TexManga✍"], ["reading", "論文精読📖"], ["original", "原典精読🌈"]];
+const groupOf = w => w.id?.startsWith("juku-") ? "juku" : GROUPS.some(g => g[0] === w.tag) ? w.tag : "content";
 async function home() {
   const opened = store.get("groups") || {}, total = {}, rows = await Promise.all(works.map(async w => {
     const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small"), r = await saved(w.id), n = await store2.count(w.id).catch(() => 0);

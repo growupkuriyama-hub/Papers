@@ -724,7 +724,7 @@ async function taggedMenu(tag) {
       if (tag === "content") throw e;
       entries = catalog;
     }
-    return entries.filter(c => (c.tag || "content") === tag).map(c => {
+    return entries.filter(c => (c.id?.startsWith("juku-") ? "juku" : c.tag || "content") === tag).map(c => {
       if (c.pending) return [c.title, "", () => {}, false];
       return { label: c.title, href: "editor.html?id=" + encodeURIComponent(c.id),
         run: () => openContent(c.id), checked: c.id === info?.id };
@@ -777,6 +777,7 @@ new Menubar($("menubar"), [
     ["補助ファイルを削除する", "", async () => { try { await host.call("clean", { work: info.id }); say("補助ファイルを削除しました"); } catch (e) { errorDialog(e); } }, W() && !compiling],
   ]],
   ["コンテンツ", () => taggedMenu("content")],
+  ["塾", () => taggedMenu("juku")],
   ["数学教育👑", () => taggedMenu("matheducation")],
   ["文芸作品🌸", () => taggedMenu("literature")],
   ["TexEhon💎", () => taggedMenu("ehon")],
