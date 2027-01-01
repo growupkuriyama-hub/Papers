@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.webkit.WebView
@@ -15,7 +16,7 @@ import io.github.growupkuriyama.kuriline.sync.Sender
 import io.github.growupkuriyama.kuriline.sync.SyncJob
 import io.github.growupkuriyama.kuriline.update.GrowUp
 
-/** 上に二つのタブ、下に共通の GrowUp🌱。タブを替えても両方の画面を生かしておき、読みかけの位置を保つ */
+/** 上に三つのタブ、下に共通の GrowUp🌱。「KuriLine」は画面を持たず、押すとすぐ公式LINEを開く。タブを替えても両方の画面を生かしておき、読みかけの位置を保つ */
 class MainActivity : Activity() {
     private lateinit var web: WebPane
     private lateinit var line: LinePane
@@ -30,15 +31,16 @@ class MainActivity : Activity() {
         if (BuildConfig.TRIAL) WebView.setWebContentsDebuggingEnabled(true)
         val store = Store.of(this)
         val bar = getColor(R.color.bar)
-        tabs = listOf("KuriTexWork", "KuriLine").mapIndexed { n, t -> TextView(this).apply {
-            text = t; textSize = 17f; gravity = Gravity.CENTER; setTextColor(Color.BLACK); isClickable = true; isFocusable = true; maxLines = 1
-            setPadding(dp(8), 0, dp(8), 0); setOnClickListener { select(n == 1) }
+        tabs = listOf("KuriTexWork", "KuriLine", "KuriLine設定").mapIndexed { n, t -> TextView(this).apply {
+            text = t; setAutoSizeTextTypeUniformWithConfiguration(11, 17, 1, TypedValue.COMPLEX_UNIT_SP); gravity = Gravity.CENTER; setTextColor(Color.BLACK); isClickable = true; isFocusable = true; maxLines = 1
+            setPadding(dp(4), 0, dp(4), 0); setOnClickListener { if (n == 1) line.openLine() else select(n == 2) }
         } }
         val head = LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(bar); setPadding(dp(8), dp(2), dp(8), dp(2))
-            addView(ImageView(context).apply { setImageResource(R.drawable.sticker); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(dp(36), dp(36)))
-            tabs.forEach { addView(it, LinearLayout.LayoutParams(0, dp(48), 1f)) }
-            addView(TextView(context).apply { text = (if (BuildConfig.TRIAL) "試験 " else "") + "v" + BuildConfig.VERSION_NAME; textSize = 13f; setTextColor(if (BuildConfig.TRIAL) 0xFFC00000.toInt() else 0xFF555555.toInt()) })
+            addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+                addView(ImageView(context).apply { setImageResource(R.drawable.sticker); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(dp(30), dp(30)))
+                addView(TextView(context).apply { text = (if (BuildConfig.TRIAL) "試験 " else "") + "v" + BuildConfig.VERSION_NAME; textSize = 10f; maxLines = 1; setTextColor(if (BuildConfig.TRIAL) 0xFFC00000.toInt() else 0xFF555555.toInt()) }, LinearLayout.LayoutParams(-2, -2)) })
+            tabs.forEachIndexed { n, t -> addView(t, LinearLayout.LayoutParams(0, dp(52), if (n == 1) .8f else 1.1f)) }
         }
         val growButton = Button(this).apply { text = "GrowUp🌱 バージョン更新"; isAllCaps = false; textSize = 15f; setOnClickListener { grow.start() } }
         key = Button(this).apply { text = "鍵"; textSize = 15f; setOnClickListener { web.key() } }
@@ -66,7 +68,7 @@ class MainActivity : Activity() {
         web.visibility = if (r) View.INVISIBLE else View.VISIBLE
         line.visibility = if (r) View.VISIBLE else View.GONE
         tabs.forEachIndexed { n, t ->
-            val on = (n == 1) == r
+            val on = n == (if (r) 2 else 0)
             t.typeface = if (on) Typeface.DEFAULT_BOLD else Typeface.DEFAULT; t.isSelected = on
             t.paintFlags = if (on) t.paintFlags or Paint.UNDERLINE_TEXT_FLAG else t.paintFlags and Paint.UNDERLINE_TEXT_FLAG.inv()
         }

@@ -43,7 +43,7 @@ class AutoPrefs(private val c: Context) {
     }
     private fun listed(key: String, x: ComponentName) = (Settings.Secure.getString(c.contentResolver, key) ?: "").split(':').any { ComponentName.unflattenFromString(it) == x }
     fun allowed(x: ComponentName) = listed(if (x == note) "enabled_notification_listeners" else Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, x)
-    /** KuriLine の「LINEを開く」から入って、LINE を閉じるまでの間だけ true */
+    /** 「KuriLine」タブから入って、LINE を閉じるまでの間だけ true */
     var session: Boolean
         get() = p.getBoolean("session", false) && p.getBoolean("screen_on", false)
         set(v) = p.edit().putBoolean("session", v).commit().let { }

@@ -25,7 +25,7 @@ class AutoActivity : Activity() {
         fun b(s: String, tap: () -> Unit) = put(Button(this).apply { text = s; isAllCaps = false; textSize = 15f; setOnClickListener { tap() } })
         put(label("自動記録", 20f)); put(label("読んだ発言は「仮」の印を付けて「トーク履歴」に並べ、GitHub にも送ります。原文を取り込むと、原文に置き換わります。LINE の操作はしません。\n", 14f))
         part("A. 届いた通知を読む", p.note, "LINE の通知から、届いたメッセージを記録します。\n\nAndroid の許可は「すべての通知を読む」という広いものですが、KuriLine は LINE 以外の通知を中身を見ずに捨てます。自分の発言は記録できません。", ::put, ::b)
-        part("B. 開いたトークの画面を読む", p.screen, "KuriLine の「LINEを開く」から入って LINE を閉じるまでの間、開いたトークに見えている文字を記録します。自分の発言も入ります。\n\nAndroid の許可は「画面の内容を読む」「操作する」という強いものです。KuriLine が受け取るのは LINE の画面だけで、押す・入力するなどの操作は組み込んでいません。打ちかけの文字は読みません。\n\nLINE の規約で問題ないとは断言できません。", ::put, ::b)
+        part("B. 開いたトークの画面を読む", p.screen, "上の「KuriLine」タブから入って LINE を閉じるまでの間、開いたトークに見えている文字を記録します。自分の発言も入ります。\n\nAndroid の許可は「画面の内容を読む」「操作する」という強いものです。KuriLine が受け取るのは LINE の画面だけで、押す・入力するなどの操作は組み込んでいません。打ちかけの文字は読みません。\n\nLINE の規約で問題ないとは断言できません。", ::put, ::b)
         val all = store.autos(); put(label("\nたまった記録: ${all.size} 件（通知 ${all.count { it.source == "N" }}、画面 ${all.count { it.source == "S" }}）", 15f))
         val wait = store.settle(); if (wait.undated + wait.unknown > 0) put(label("このうち、履歴にまだ並べていないもの: 日付が分からない ${wait.undated} 件、誰の発言か分からない ${wait.unknown} 件", 13f))
         val cover = store.autoCover()

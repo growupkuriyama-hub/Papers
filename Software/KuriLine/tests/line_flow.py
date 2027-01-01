@@ -29,7 +29,7 @@ def share(name):
 
 
 def back_home(pkg):
-    sh(f"am start -W -n {pkg}/io.github.growupkuriyama.kuriline.MainActivity"); time.sleep(3); tap("^KuriLine$")
+    sh(f"am start -W -n {pkg}/io.github.growupkuriyama.kuriline.MainActivity"); time.sleep(3); tap("^KuriLine設定$")
 
 
 def sync(expect):
@@ -46,14 +46,14 @@ def auto_flow(pkg, d, hub, send=False):
         b = sh("dumpsys accessibility", check=False).split("Bound services:")[1].split("Enabled services")[0].strip()
         assert ("Service[" in b) == on, f"サービスの接続が期待と違います: {on} {b[:300]}"
     fake = "am start -W -n jp.naver.line.android/fake.Main"
-    tap("^💚 LINEを開く$"); time.sleep(5); back_home(pkg); tap("^🧪"); wait("たまった記録: 0 件"); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; shot("30-auto-off"); ok("自動記録は最初はオフで、LINE を開いても何もたまらない")
+    tap("^KuriLine$"); time.sleep(5); assert "jp.naver.line.android/" in sh("dumpsys window | grep mCurrentFocus"), "「KuriLine」を押しても LINE が開かない"; back_home(pkg); tap("^🧪"); wait("たまった記録: 0 件"); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; shot("30-auto-off"); ok("自動記録は最初はオフで、LINE を開いても何もたまらない")
     tap("^A. 届いた通知"); wait("LINE 以外の通知を中身を見ずに捨てます"); tap("^オンにする$"); wait("許可の画面を開く"); tap("^B. 開いたトーク"); wait("断言できません"); tap("^オンにする$"); time.sleep(1); shot("31-auto-on")
     sh(f"cmd notification allow_listener {note}"); service(True)
     sh("am force-stop jp.naver.line.android"); sh(f"{fake} --es note とどいた知らせ"); sh("cmd notification post -t よその知らせ x 秘密の中身"); time.sleep(4)
     sh("input keyevent HOME"); time.sleep(2)
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
     service(False); back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 1; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
-    at = wait("^💚 LINEを開く$")["at"]; service(True); sh("input tap %d %d" % at); time.sleep(12); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); service(False); back_home(pkg); tap("^🧪")
+    at = wait("^KuriLine$")["at"]; service(True); sh("input tap %d %d" % at); time.sleep(12); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); service(False); back_home(pkg); tap("^🧪")
     wait("たまった記録: 5 件（通知 1、画面 4）"); wait("架空 花子: 5 件のうち、原文と一致 3"); wait("自分と相手が逆 0、日付違い 0、途中で切れ 0、原文にない 2\n.*原文 3 件のうち、記録できた 3 件"); shot("32-auto-score"); ok("画面から自分と相手を読み分け、原文と比べて数える")
     tap("^記録を見る"); t = " ".join(n["text"] for n in nodes()); assert "自分: おはよう 三角鉛筆の話" in t and "2026-12-01 10:00" in t and "とどいた知らせ" in t and "打ちかけ" not in t and "秘密の中身" not in t, t; tap("^閉じる$"); ok("打ちかけの文字と、LINE 以外の通知は記録しない")
     tap("^画面の作りの報告"); t = " ".join(n["text"] for n in nodes()); assert "時刻" in t and not any(x in t for x in ("三角鉛筆", "花子", "なおした", "とどいた")), t; shot("33-report"); tap("^閉じる$"); ok("報告に会話の文字が入らない")

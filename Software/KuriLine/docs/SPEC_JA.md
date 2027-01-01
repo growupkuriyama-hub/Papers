@@ -22,9 +22,9 @@
 
 | 部分 | 場所 |
 |---|---|
-| 二つのタブと下の帯 | `MainActivity.kt` |
+| 三つのタブ（KuriTexWork、LINE を開く KuriLine、KuriLine設定）と下の帯 | `MainActivity.kt` |
 | 左タブ（同梱した KuriTexWork） | `WebPane.kt`、PDF の共有は `ShareOut.kt`、画面は `../KuriTexWork/android` を `EMBED=1` でビルド |
-| 右タブ | `LinePane.kt` |
+| KuriLine設定のタブ | `LinePane.kt` |
 | 更新 | `update/`（選ぶ `Release.kt`、取得 `Net.kt`、進行 `GrowUp.kt`） |
 | 登録内容と設定 | `data/Store.kt` |
 
@@ -48,7 +48,7 @@
 - LINE の履歴、通知、署名鍵、Me同期のトークンを渡さない
 - 読んでいる間は下の帯を隠す
 
-## 右タブと履歴
+## KuriLine設定と履歴
 
 公式LINEの「トーク履歴を送信」で作られるテキストを、共有（ACTION_SEND）かファイル選択で受け取る。公式LINEの改変、内部 DB の抜き出し、通知の取得はしない。
 
@@ -83,7 +83,7 @@
 本人の了承（2026-12-31）で試し、実機の2トーク13件がすべて原文と一致した（2027-01-01）。
 
 - **A. 通知**（`auto/Services.kt` の `LineNotes`）　LINE 以外の通知は中身を見ずに捨てる。自分の発言と、通知オフのトークは入らない
-- **B. 画面**（`LineScreen` と `line/ScreenText.kt`）　KuriLine の「LINEを開く」から入り、LINE が前からいなくなるまでの間だけ、見えている文字を読む。操作の機能（`performAction`、ジェスチャー）は使わない。打ちかけの文字は読まない。時刻が吹き出しの左なら自分、右なら相手と判断する。本物の LINE には発言の部品名（`chat_ui_message_text`）があり、それだけを読む。返信の中の引用は読まない。日付の区切りが見えない発言の日付は、前後の画面とのつながりで決める（`DayChain`）
+- **B. 画面**（`LineScreen` と `line/ScreenText.kt`）　「KuriLine」タブから入り、LINE が前からいなくなるまでの間だけ、見えている文字を読む。操作の機能（`performAction`、ジェスチャー）は使わない。打ちかけの文字は読まない。時刻が吹き出しの左なら自分、右なら相手と判断する。本物の LINE には発言の部品名（`chat_ui_message_text`）があり、それだけを読む。返信の中の引用は読まない。日付の区切りが見えない発言の日付は、前後の画面とのつながりで決める（`DayChain`）
 - どちらも最初はオフ。B の部品だけは最初から登録しておき、オン・オフは KuriLine の設定で持つ。あとから部品を有効にしても、Android（14 で確認）はユーザー補助の一覧を読み直さず、許可の画面に出ないため。オフにすると、Android の許可も返す
 - LINE が画面を書き換えている途中に読むと、新しい発言に前の発言の時刻が付くことがある（2027-01-01 に実機で1件）。0.7秒以上あけて2回同じに見えた発言だけを記録し、まだ来ていない時刻のものは捨てる（`Steady`）
 - 読んだものは `auto` の表に置く。そこから「仮の記録」（`messages.prov = 1`）を `Store.settle()` が作り直す。規則は `line/Provisional.kt`
