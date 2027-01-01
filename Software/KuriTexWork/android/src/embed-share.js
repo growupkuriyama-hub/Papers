@@ -2,7 +2,7 @@
 // 共有を使う機能は、navigator.canShare / navigator.share を使って書けば、KuriLine でもそのまま動く（PDF 1件まで）
 if (EMBED) {
   let port, wait; const ready = new Promise(r => wait = r);
-  addEventListener("message", e => { if (e.data === "share-port" && e.ports[0] && !port) { port = e.ports[0]; wait(); } });
+  addEventListener("message", e => { if (e.data === "share-port" && e.ports[0]) { port = e.ports[0]; wait(); } }); // 作品を開くたびに新しい口が来て、前の口は閉じる
   const ok = d => d?.files?.length === 1 && d.files[0].type === "application/pdf";
   const share = async d => {
     if (!ok(d)) throw new TypeError("PDF 1件だけを送れます");
