@@ -73,6 +73,28 @@ class LineTest {
         assertEquals("架空 花子", s.talk); assertEquals(1, s.unsure)
         assertEquals(listOf(Seen("2026-12-30", "21:00", false, null, "こんにちは"), Seen("2026-12-30", "21:01", true, null, "自分の話\n二行"), Seen("2026-12-31", "09:02", true, null, "はい")), s.seen)
     }
+    /** 実機の「画面の作りの報告」（2027-01-01）と同じ並び。会話は架空 */
+    @Test fun `本物の部品名があれば発言だけを読み、引用を発言にしない`() {
+        fun x(t: String, l: Int, top: Int, r: Int, b: Int, id: String, c: String = "TextView") = Node(t, id, c, l, top, r, b, c == "EditText")
+        val s = ScreenText.parse(listOf(x("戻る", 0, 100, 100, 200, "header_up_button_bg", "LinearLayout"), x("架空 花子", 110, 110, 500, 190, "header_title"),
+            x("既読", 220, 1180, 300, 1210, "chat_ui_row_read_count"), x("10:00", 220, 1215, 310, 1250, "chat_ui_row_timestamp"),
+            x("架空 花子のアイコン", 340, 980, 400, 1040, "chat_ui_sender_avatar", "ImageView"), x("架空 花子", 430, 980, 900, 1015, "chat_ui_sender_name"), x("引用された文", 430, 1020, 900, 1060, "chat_ui_content_text"), x("返信の本文です", 340, 1090, 1000, 1240, "chat_ui_message_text"),
+            x("1月1日(金)", 440, 1680, 640, 1720, "chat_ui_date_indicator_text"),
+            x("架空 花子", 110, 1740, 300, 1770, "chat_ui_sender_name"), x("引用", 110, 1772, 300, 1800, "chat_ui_content_text"), x("おめでとう", 110, 1810, 400, 1880, "chat_ui_message_text"), x("0:01", 410, 1850, 500, 1880, "chat_ui_row_timestamp"),
+            x("", 330, 2000, 800, 2100, "chat_ui_message_edit", "EditText")), LocalDate.of(2027, 1, 1), 2400)!!
+        assertEquals(0, s.unsure); assertEquals(listOf(Seen(null, "10:00", true, null, "返信の本文です"), Seen("2027-01-01", "00:01", false, null, "おめでとう")), s.seen); assertEquals(2, s.parts.size)
+    }
+    @Test fun `日付の区切りが見えない発言の日付を、つながりから決める`() {
+        fun m(t: String, b: String, d: String? = null) = Seen(d, t, true, null, b)
+        fun scr(vararg p: List<Seen>, talk: String = "花子") = Screen(talk, p.toList().flatten(), 0, p.toList())
+        val c = DayChain(); val a = m("10:00", "ひとつめの話"); val b = m("10:05", "ふたつめの話"); val z = m("10:09", "みっつめの話"); val d = "2026-12-30"
+        assertEquals(listOf(b, z), c.add(scr(listOf(b, z)))); assertEquals(listOf(a, b), c.add(scr(listOf(a, b))))
+        assertEquals(setOf(a.copy(day = d), b.copy(day = d), z.copy(day = d)), c.add(scr(listOf(a.copy(day = d)))).toSet()) // 区切りが見えたら、通り過ぎた分にも付く
+        assertEquals(listOf(z.copy(day = d)), c.add(scr(listOf(z))))
+        assertEquals(listOf(a.copy(day = "2026-12-29")), c.add(scr(listOf(a.copy(day = "2026-12-29"))))) // 食い違えば、見えた日付だけを信じる
+        val k = m("11:00", "はい"); c.add(scr(listOf(k.copy(day = d)))); assertEquals(listOf(k), c.add(scr(listOf(k)))) // 短い文ではつながない
+        assertEquals(listOf(z), c.add(scr(listOf(z), talk = "太郎")))
+    }
     @Test fun `トーク画面でなければ読まない`() {
         assertNull(ScreenText.parse(listOf(n("検索", 0, 100, 900, 160, "", "EditText", true), n("花子", 100, 300, 400, 340), n("21:00", 900, 300, 1000, 340)), today, 2400))
         assertNull(ScreenText.day("3.14", today)); assertNull(ScreenText.day("1/2", today)); assertEquals("2025-12-31", ScreenText.day("2025/12/31(水)", today).toString()); assertEquals("2026-01-05", ScreenText.day("1月5日(月)", today).toString())

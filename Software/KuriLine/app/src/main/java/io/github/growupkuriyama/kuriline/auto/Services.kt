@@ -16,6 +16,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import io.github.growupkuriyama.kuriline.data.Store
+import io.github.growupkuriyama.kuriline.line.DayChain
 import io.github.growupkuriyama.kuriline.line.Node
 import io.github.growupkuriyama.kuriline.line.ScreenText
 import java.time.Instant
@@ -74,7 +75,7 @@ class LineNotes : NotificationListenerService() {
 /** B. LINE の画面に見えている文字を読む。読むだけで、押す・入力するなどの操作は一切しない */
 class LineScreen : AccessibilityService() {
     companion object { var live: LineScreen? = null; private set }
-    private val h = Handler(Looper.getMainLooper()); private var away = 0; private var last = 0; private var told = false
+    private val h = Handler(Looper.getMainLooper()); private var away = 0; private var last = 0; private var told = false; private val chain = DayChain()
     private val look = Runnable { read() }
     /** LINE が前にいなくなったら、記録を終える */
     private val watch = object : Runnable {
@@ -108,8 +109,9 @@ class LineScreen : AccessibilityService() {
         val s = ScreenText.parse(ns, today, height)
         if (s == null) { if (p.report.isEmpty() || p.report.startsWith("トーク画面と判断できず")) p.report = "トーク画面と判断できず（部品 ${ns.size}）\n" + ScreenText.shape(ns, today, m.widthPixels, height); return }
         val key = s.seen.hashCode(); if (key == last) return; last = key
-        p.report = "発言と判断: ${s.seen.size}（自分 ${s.seen.count { it.self }}、日付不明 ${s.seen.count { it.day == null }}）、判断できず: ${s.unsure}\n" + ScreenText.shape(ns, today, m.widthPixels, height)
+        val got = chain.add(s)
+        p.report = "発言と判断: ${s.seen.size}（自分 ${s.seen.count { it.self }}、日付不明 ${got.count { it.day == null }}）、判断できず: ${s.unsure}\n" + ScreenText.shape(ns, today, m.widthPixels, height)
         if (!told) { told = true; Toast.makeText(this, "KuriLine: このトークを記録しています", Toast.LENGTH_SHORT).show() }
-        val c = applicationContext; io.execute { Store.of(c).autoSeen(s.talk, s.seen, today.toString()) }
+        val c = applicationContext; io.execute { Store.of(c).autoSeen(s.talk, got, today.toString()) }
     }
 }
