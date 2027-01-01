@@ -11,33 +11,20 @@ import android.widget.EditText
 import android.widget.ScrollView
 import io.github.growupkuriyama.kuriline.data.Store
 import io.github.growupkuriyama.kuriline.sync.*
-import java.time.LocalDateTime
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 /** 非公開リポジトリへの同期の画面。何を送るかを見せてから送る */
 class SyncFlow(private val a: Activity, private val end: () -> Unit) {
     private val store = Store.of(a); private val vault = Vault(a)
-    private class Plan(val active: List<Conversation>, val want: Map<String, String>, val gone: Set<String>)
-
-    private fun plan(): Plan {
-        val active = store.conversations(); val zone = ZoneId.systemDefault(); val files = HashMap<String, String>()
-        active.forEach { files += Export.files(it, zone) }
-        // 「端末のみ」に戻しただけのトークは GitHub に残るが、一覧からは外れる
-        if (files.isNotEmpty() || "index.json" in store.all()) files["index.json"] = Export.index(active)
-        return Plan(active, files, store.gone(files.keys, active))
-    }
-
     /** 取り込んだ全員を、選ばれた状態で見せる。外した人は、次からも外れたまま */
     fun start() {
         if (!vault.has) return key()
-        Work.run(a, "送る内容をまとめています…", { store.conversations(all = true).filter { it.lines.isNotEmpty() } }, ::fail) { all ->
+        Work.run(a, "送る内容をまとめています…", { store.settle(); store.conversations(all = true).filter { it.lines.isNotEmpty() } }, ::fail) { all ->
             if (all.isEmpty() && store.gone(emptySet(), emptyList()).isEmpty()) return@run a.tell("送るものがありません", "先に「履歴を取り込む」で、LINE の会話を取り込んでください。", end)
             val boxes = all.map { c ->
                 val mine = c.speakers.filter { it.self }.map { it.id }.toSet()
                 CheckBox(a).apply { text = "${c.title}\n自分 ${c.lines.count { it.speaker in mine }} 件、相手など ${c.lines.count { it.speaker !in mine }} 件（${c.lines.first().day}〜${c.lines.last().day}）"; textSize = 15f; isChecked = c.share != Share.DEVICE; setPadding(0, a.dp(6), 0, a.dp(6)) }
             }
-            val note = a.label("\n送り先: Research-Library/${GitHub.ROOT}（非公開）\n\n・双方の発言を、実名のまま送ります。リポジトリを見られる AI は、本文を読めます\n・送りたくない人は、チェックを外せます\n・あとで消しても、過去のコミットには残ります\n・変わった分だけを送ります", 13f)
+            val note = a.label("\n送り先: Research-Library/${GitHub.ROOT}（非公開）\n\n・双方の発言を、実名のまま送ります。リポジトリを見られる AI は、本文を読めます\n・送りたくない人は、チェックを外せます\n・あとで消しても、過去のコミットには残ります\n・自動記録から作った「仮の記録」も、印を付けて送ります\n・一度送ると、次からは増えた分を自動で送ります。新しく増えた相手も入ります。「設定」で止められます", 13f)
             fun chosen(then: () -> Unit) {
                 val by = store.targets().associateBy { it.anon }
                 val off = all.filterIndexed { i, c -> !boxes[i].isChecked && c.share != Share.DEVICE && store.wasSent(c.anon) }
@@ -47,23 +34,14 @@ class SyncFlow(private val a: Activity, private val end: () -> Unit) {
                     .setPositiveButton("GitHub に残す") { _, _ -> then() }.setNegativeButton("GitHub からも消す") { _, _ -> off.forEach { store.forgetRemote(by.getValue(it.anon)) }; then() }.setCancelable(false).show()
             }
             AlertDialog.Builder(a).setTitle("GitHub に送ります").setView(ScrollView(a).apply { addView(a.column(*boxes.toTypedArray(), note)) })
-                .setPositiveButton("送る") { _, _ -> chosen { send() } }.setNeutralButton("中身を見る") { _, _ -> chosen { Work.run(a, "まとめています…", { plan() }, ::fail) { sample(it) } } }.setNegativeButton("やめる") { _, _ -> end() }.setOnCancelListener { end() }.show()
+                .setPositiveButton("送る") { _, _ -> chosen { send() } }.setNeutralButton("中身を見る") { _, _ -> chosen { Work.run(a, "まとめています…", { Sender.plan(store) }, ::fail) { sample(it) } } }.setNegativeButton("やめる") { _, _ -> end() }.setOnCancelListener { end() }.show()
         }
     }
-    /** 取り込みのあとの自動の同期。範囲は、本人が前に決めたとおり */
-    fun auto() = Work.run(a, "GitHub へ同期しています…", { push(plan()) }, ::fail) { result(it) }
-
-    private fun sample(p: Plan) {
+    private fun sample(p: Sender.Plan) {
         val t = p.want.filterKeys { it.endsWith(".jsonl") }.values.flatMap { it.lines() }.filter { it.isNotEmpty() }
         AlertDialog.Builder(a).setTitle("送る中身（最後の ${minOf(30, t.size)} 件 / 全 ${t.size} 件）").setView(ScrollView(a).apply { addView(a.column(a.label(t.takeLast(30).joinToString("\n\n"), 12f))) }).setPositiveButton("戻る") { _, _ -> start() }.setOnCancelListener { start() }.show()
     }
-    private fun send() = Work.run(a, "GitHub へ同期しています…", { push(plan()) }, ::fail) { result(it) }
-    private fun push(p: Plan): Report {
-        val token = vault.load() ?: run { vault.clear(); throw SyncException("保存した鍵を読めませんでした。もう一度登録してください。") }
-        val r = PrivateSync(GitHub(token), GitHub.REPO, GitHub.ROOT, store).push(p.want, p.gone, mapOf("README.md" to Export.README))
-        store.dirty = r.conflicts.isNotEmpty(); store.lastSync = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")) + if (r.conflicts.isEmpty()) "" else "（保留 ${r.conflicts.size}）"
-        return r
-    }
+    private fun send() = Work.run(a, "GitHub へ同期しています…", { Sender.push(a) }, ::fail) { result(it) }
     private fun result(r: Report) = a.tell(if (r.conflicts.isEmpty()) "同期しました" else "一部を保留しました", (if (r.written + r.deleted == 0) "GitHub はすでに最新でした。" else "更新 ${r.written} ファイル、削除 ${r.deleted} ファイル。GitHub の内容と一致することを確かめました。") +
         if (r.conflicts.isEmpty()) "" else "\n\n次のファイルは、GitHub 側で変更か削除がされていたので、上書きしていません。\n" + r.conflicts.joinToString("\n") { "・$it" } + "\n\nClaude か ChatGPT に、この画面の文章を伝えてください。", end)
     private fun fail(m: String) = a.tell("同期できませんでした", "$m\n\n端末の記録は変えていません。続きは、次の同期で送ります。", end)

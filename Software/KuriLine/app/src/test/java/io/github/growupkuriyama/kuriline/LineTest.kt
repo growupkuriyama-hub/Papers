@@ -101,6 +101,24 @@ class LineTest {
         assertNull(ScreenText.day("3.14", today)); assertNull(ScreenText.day("1/2", today)); assertEquals("2025-12-31", ScreenText.day("2025/12/31(水)", today).toString()); assertEquals("2026-01-05", ScreenText.day("1月5日(月)", today).toString())
     }
     @Test fun `報告に文字を入れない`() { val r = ScreenText.shape(frame + n("ひみつ", 100, 500, 300, 540, "msg"), today, 1080, 2400); assertFalse("ひみつ" in r || "花子" in r); assertTrue("msg" in r) }
+    private fun au(day: String?, t: String, self: Boolean, b: String, src: String = "S", n: Int = 1, seen: String = "2026-12-31", who: String? = null) = Auto(0, src, "花子", day, t, who, self, b, n, seen)
+    private fun old(day: String, t: String, p: String?, b: String) = Old("m", day, t, p, Kind.TEXT, b)
+    @Test fun `原文のない発言だけを、仮の記録にする`() {
+        val d = "2026-12-28"; val o = listOf(old(d, "10:00", "me", "はい"), old(d, "10:05", "you", "うん"))
+        val p = Provisional.of(listOf(au(d, "10:00", true, "はい"), au(d, "10:03", false, "原文にない"), au(d, "10:05", false, "うん", n = 2), au(d, "10:05", true, "うん"), au(d, "11:00", true, "あと"), au(d, "11:00", true, "あと", seen = "2027-01-01"), au("2026-12-27", "09:00", false, "前の日")), o, "me")
+        assertEquals(listOf(Prov("2026-12-27", "09:00", false, null, "前の日", 0), Prov(d, "10:05", false, null, "うん", 1), Prov(d, "10:05", true, null, "うん", 0), Prov(d, "11:00", true, null, "あと", 0)), p.items); assertEquals(0, p.undated)
+        assertEquals(listOf(Prov(d, "11:00", true, null, "あと", 0)), Provisional.of(listOf(au(d, "11:00", true, "あと")), emptyList(), null).items)
+    }
+    @Test fun `通知と画面の同じ発言を、1件にする`() {
+        val d = "2026-12-28"; val long = "これはとても長い文章なので途中で切れます"
+        val p = Provisional.of(listOf(au(d, "10:00", false, long), au(d, "10:01", false, "これはとても長い文章なので…", "N", who = "花子"), au(null, "10:10", false, "日付なし"), au(d, "10:10", false, "日付なし", "N", who = "花子"), au(null, "10:20", true, "自分の日付なし"), au(d, "10:30", false, "花子がスタンプを送信しました", "N", who = "花子"), au(d, "10:40", false, "通知だけ", "N", who = "花子")), emptyList(), null)
+        assertEquals(listOf(long, "日付なし", "通知だけ"), p.items.map { it.body }); assertEquals(1, p.undated)
+        assertTrue(Provisional.of(listOf(au(d, "10:06", false, "うん", "N"), au(null, "10:05", false, "うん")), listOf(old(d, "10:05", "you", "うん")), "me").let { it.items.isEmpty() && it.undated == 0 })
+    }
+    @Test fun `読み落としを数える`() {
+        val d = "2026-12-28"; val o = (0..5).map { old(d, "10:0$it", "me", "話$it") }
+        assertEquals(4 to 3, AutoCheck.cover(listOf(au(d, "10:01", true, "話1"), au(d, "10:02", true, "話2"), au(d, "10:04", true, "話4"), au(d, "10:09", true, "ない")), o)); assertEquals(0 to 0, AutoCheck.cover(emptyList(), o))
+    }
     @Test fun `自動記録を原文と比べる`() {
         fun a(day: String?, t: String, self: Boolean, b: String) = Auto(0, "S", "x", day, t, null, self, b, 1, "2026-12-31")
         val o = olds("10:00|me|はい", "10:01|you|これはとても長い文章なので途中で切れます", "10:02|you|うん")

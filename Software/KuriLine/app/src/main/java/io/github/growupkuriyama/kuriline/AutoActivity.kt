@@ -23,15 +23,17 @@ class AutoActivity : Activity() {
     private fun draw() {
         box.removeAllViews(); fun put(v: View) = box.addView(v, LinearLayout.LayoutParams(-1, -2))
         fun b(s: String, tap: () -> Unit) = put(Button(this).apply { text = s; isAllCaps = false; textSize = 15f; setOnClickListener { tap() } })
-        put(label("自動記録（試し用）", 20f)); put(label("記録はこの端末の中だけに置き、GitHub へは送りません。取り込んだ会話とも混ぜません。LINE の操作はしません。\n", 14f))
+        put(label("自動記録", 20f)); put(label("読んだ発言は「仮」の印を付けて「トーク履歴」に並べ、GitHub にも送ります。原文を取り込むと、原文に置き換わります。LINE の操作はしません。\n", 14f))
         part("A. 届いた通知を読む", p.note, "LINE の通知から、届いたメッセージを記録します。\n\nAndroid の許可は「すべての通知を読む」という広いものですが、KuriLine は LINE 以外の通知を中身を見ずに捨てます。自分の発言は記録できません。", ::put, ::b)
         part("B. 開いたトークの画面を読む", p.screen, "KuriLine の「LINEを開く」から入って LINE を閉じるまでの間、開いたトークに見えている文字を記録します。自分の発言も入ります。\n\nAndroid の許可は「画面の内容を読む」「操作する」という強いものです。KuriLine が受け取るのは LINE の画面だけで、押す・入力するなどの操作は組み込んでいません。打ちかけの文字は読みません。\n\nLINE の規約で問題ないとは断言できません。", ::put, ::b)
         val all = store.autos(); put(label("\nたまった記録: ${all.size} 件（通知 ${all.count { it.source == "N" }}、画面 ${all.count { it.source == "S" }}）", 15f))
-        for ((talk, s) in store.autoScores()) put(label("・$talk: ${s.total} 件のうち、原文と一致 ${s.right}\n　自分と相手が逆 ${s.swapped}、日付違い ${s.wrongDay}、途中で切れ ${s.cut}、原文にない ${s.missing}", 13f))
+        val wait = store.settle(); if (wait.undated + wait.unknown > 0) put(label("このうち、履歴にまだ並べていないもの: 日付が分からない ${wait.undated} 件、誰の発言か分からない ${wait.unknown} 件", 13f))
+        val cover = store.autoCover()
+        for ((talk, s) in store.autoScores()) put(label("・$talk: ${s.total} 件のうち、原文と一致 ${s.right}\n　自分と相手が逆 ${s.swapped}、日付違い ${s.wrongDay}、途中で切れ ${s.cut}、原文にない ${s.missing}${cover[talk]?.let { (a, b) -> if (a > 0) "\n　画面で見た範囲の原文 $a 件のうち、記録できた $b 件" else "" }.orEmpty()}", 13f))
         if (all.isNotEmpty()) {
             put(label("原文との比較は、同じトークを「履歴を取り込む」で入れたあとに出ます。\n", 13f))
             b("記録を見る（新しい順に 100 件）") { AlertDialog.Builder(this).setTitle("記録").setView(ScrollView(this).apply { addView(column(label(all.takeLast(100).reversed().joinToString("\n\n") { a -> "${a.day ?: "日付不明"} ${a.time}　${a.talk}\n${if (a.self) "自分" else a.sender ?: "相手"}: ${a.body}${if (a.n > 1) "　×${a.n}" else ""}" }, 13f))) }).setPositiveButton("閉じる", null).show() }
-            b("記録を全部消す") { AlertDialog.Builder(this).setMessage("自動でためた記録を全部消しますか？取り込んだ会話は消えません。").setPositiveButton("消す") { _, _ -> store.autoClear(); draw() }.setNegativeButton("やめる", null).show() }
+            b("記録を全部消す") { AlertDialog.Builder(this).setMessage("自動でためた記録と、「仮」の発言を全部消しますか？次の同期で、GitHub の最新からも消えます。取り込んだ原文は消えません。").setPositiveButton("消す") { _, _ -> store.autoClear(); draw() }.setNegativeButton("やめる", null).show() }
         }
         b("画面の作りの報告をコピー") {
             val t = "KuriLine v${BuildConfig.VERSION_NAME}\n[通知] 許可 ${p.allowed(p.note)}\n${p.noteReport}\n[画面] 許可 ${p.allowed(p.screen)}\n${p.report}"

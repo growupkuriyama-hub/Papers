@@ -104,4 +104,10 @@ object AutoCheck {
         }
         return Score(autos.size, right, swapped, wrongDay, cut, missing)
     }
+    /** 画面で見た範囲にある原文の文字の発言の数と、そのうち記録できた数。途中を飛ばして見た所も、範囲に入る */
+    fun cover(autos: List<Auto>, olds: List<Old>): Pair<Int, Int> {
+        val o = olds.filter { it.kind == Kind.TEXT }; val at = o.indices.groupBy { Triple(o[it].day, o[it].time, o[it].body) }; val all = HashSet<Int>(); val got = HashSet<Int>()
+        autos.filter { it.source == "S" && it.day != null }.groupBy { it.seenOn }.values.forEach { v -> val hit = v.flatMap { a -> at[Triple(a.day!!, a.time, a.body)].orEmpty().take(a.n) }; if (hit.isNotEmpty()) { all += hit.min()..hit.max(); got += hit } }
+        return all.size to got.size
+    }
 }

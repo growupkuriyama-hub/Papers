@@ -36,7 +36,7 @@ def sync(expect):
     tap("GitHubへ同期"); tap("^送る$", secs=90); wait(expect, secs=90)
 
 
-def auto_flow(pkg, d, hub):
+def auto_flow(pkg, d, hub, send=False):
     """自動記録。にせの LINE を使う。uiautomator と画面を読むサービスは同時に使えないので、画面を調べる間はサービスを外す"""
     base = "io.github.growupkuriyama.kuriline.auto."; note, screen = f"{pkg}/{base}LineNotes", f"{pkg}/{base}LineScreen"
     put(d, "talk2.txt", HEAD + NEXT); back_home(pkg); pick("talk2.txt"); wait("追加: "); tap("^閉じる$"); back_home(pkg)
@@ -54,11 +54,28 @@ def auto_flow(pkg, d, hub):
     sh(fake); time.sleep(6)  # KuriLine を通らずに開いた場合
     service(False); back_home(pkg); tap("^🧪"); wait("たまった記録: 1 件（通知 1、画面 0）"); assert sum("動いています" in n["text"] for n in nodes()) == 1; tap("^戻る$"); ok("LINE の通知だけを記録する。KuriLine から開いていなければ、画面は読まない")
     at = wait("^💚 LINEを開く$")["at"]; service(True); sh("input tap %d %d" % at); time.sleep(12); sh("input keyevent HOME"); time.sleep(16); sh(fake); time.sleep(5); service(False); back_home(pkg); tap("^🧪")
-    wait("たまった記録: 5 件（通知 1、画面 4）"); wait("架空 花子: 5 件のうち、原文と一致 3"); wait("自分と相手が逆 0、日付違い 0、途中で切れ 0、原文にない 2"); shot("32-auto-score"); ok("画面から自分と相手を読み分け、原文と比べて数える")
+    wait("たまった記録: 5 件（通知 1、画面 4）"); wait("架空 花子: 5 件のうち、原文と一致 3"); wait("自分と相手が逆 0、日付違い 0、途中で切れ 0、原文にない 2\n.*原文 3 件のうち、記録できた 3 件"); shot("32-auto-score"); ok("画面から自分と相手を読み分け、原文と比べて数える")
     tap("^記録を見る"); t = " ".join(n["text"] for n in nodes()); assert "自分: おはよう 三角鉛筆の話" in t and "2026-12-01 10:00" in t and "とどいた知らせ" in t and "打ちかけ" not in t and "秘密の中身" not in t, t; tap("^閉じる$"); ok("打ちかけの文字と、LINE 以外の通知は記録しない")
     tap("^画面の作りの報告"); t = " ".join(n["text"] for n in nodes()); assert "時刻" in t and not any(x in t for x in ("三角鉛筆", "花子", "なおした", "とどいた")), t; shot("33-report"); tap("^閉じる$"); ok("報告に会話の文字が入らない")
+    tap("^戻る$"); tap("^📚 トーク履歴"); wait("^7 件$"); t = [n["text"] for n in nodes()]; assert sum("　仮" in x for x in t) == 2 and "原文にない発言" in t and "とどいた知らせ" in t and t.count("なおした") == 1, t; shot("34-provisional"); tap("^‹$"); ok("原文のない2件だけが、「仮」として履歴に並ぶ")
+    assert "とどいた" not in "".join(hub.files().values()), "送らないと決めた人、または一度も送っていない端末から送られた"; ok("送らないと決めた人の分は、自動でも送らない")
+    if send:
+        tap("^⚙️ 設定"); tap("自動で GitHub へ送る"); tap("^閉じる$"); tap("GitHubへ同期"); n = wait("架空 花子"); assert not n["checked"], "消す前に外した人が、選ばれて戻った"; tap("架空 花子"); tap("^送る$", secs=90); wait("同期しました", secs=90); tap("^閉じる$")
+        rows = lambda: [json.loads(x) for k, v in hub.files().items() if k.startswith("conversations/") and k.endswith(".jsonl") for x in v.splitlines()]
+        assert {r["text"] for r in rows() if r.get("source") == "auto"} == {"原文にない発言", "とどいた知らせ"} and len(rows()) == 7, rows(); ok("仮の記録に印を付けて送る")
+        def until(f, what):
+            for n in range(40):
+                if f(): return
+                if n == 20: print("Android が待たせているので、予定を早める", sh(f"cmd jobscheduler run -f {pkg} 7", check=False), flush=True)
+                time.sleep(3)
+            raise AssertionError(what + ": " + sh(f"dumpsys jobscheduler {pkg} | head -60", check=False))
+        sh("am force-stop jp.naver.line.android"); sh(f"{fake} --es note もう一つの知らせ"); sh("input keyevent HOME"); until(lambda: any(r["text"] == "もう一つの知らせ" for r in rows()), "自動で送られません"); ok("画面を開かず、ボタンも押さずに、届いた発言が GitHub へ届く")
+        hub.private = False; sh("am force-stop jp.naver.line.android"); sh(f"{fake} --es note 公開中の知らせ"); sh("input keyevent HOME"); time.sleep(25); back_home(pkg); wait("自動の送信: .*何も送っていません"); assert not any(r["text"] == "公開中の知らせ" for r in rows()); hub.private = True; ok("公開になっていたら、自動でも送らず、画面で知らせる")
+        put(d, "talk4.txt", HEAD + NEXT + "10:09\t架空 花子\t原文にない発言\n"); pick("talk4.txt"); wait("追加: 1 件"); wait("自動で送ります"); tap("^閉じる$"); until(lambda: sum(r["text"] == "原文にない発言" for r in rows()) == 1 and all("source" not in r for r in rows() if r["text"] == "原文にない発言") and any(r["text"] == "公開中の知らせ" for r in rows()), "原文に置き換わりません"); ok("原文を取り込むと、仮の記録が原文に置き換わり、自動で送られる")
+    back_home(pkg); tap("^🧪")
     tap("^記録を全部消す$"); tap("^消す$"); wait("たまった記録: 0 件"); at = wait("^B. 開いたトーク")["at"]; service(True); sh("input tap %d %d" % at); time.sleep(3); assert "LineScreen" not in sh("settings get secure enabled_accessibility_services"), "オフにしても許可が残っています"; tap("^A. 届いた通知"); time.sleep(1); assert sum(n["text"].startswith("オフ") for n in nodes()) == 2; tap("^戻る$")
-    assert "とどいた" not in "".join(hub.files().values()); sh("pm uninstall jp.naver.line.android"); sh("settings put secure enabled_accessibility_services ''"); ok("消去と停止。GitHub には何も送っていない")
+    if send: until(lambda: not any("source" in r for r in rows()) and len(rows()) == 6, "消した仮の記録が GitHub に残っています"); ok("仮の記録を消すと、GitHub の最新からも消え、原文は残る")
+    sh("pm uninstall jp.naver.line.android"); sh("settings put secure enabled_accessibility_services ''"); ok("消去と停止")
 
 
 def run(pkg, hub, d):
@@ -83,6 +100,7 @@ def run(pkg, hub, d):
     hub.wide = True; tap("^github_pat_…", cls="EditText"); sh("input text " + hub.KEY); tap("^登録する$"); wait("ほかの非公開リポジトリにも届きます"); tap("^閉じる$")
     hub.wide = False; hub.private = False; tap("^登録する$"); wait("非公開であることを確かめられません"); tap("^閉じる$"); hub.private = True; tap("^登録する$"); wait("鍵を登録しました"); tap("^閉じる$"); ok("旧式の鍵、広すぎる鍵、公開リポジトリを断る")
     assert hub.head == "first"; ok("鍵を登録しただけでは、何も送らない")
+    tap("^⚙️ 設定"); assert wait("自動で GitHub へ送る")["checked"]; tap("自動で GitHub へ送る"); tap("^閉じる$")  # しばらく手で送る試験をする
     tap("GitHubへ同期"); n = wait("架空 花子"); assert n["checked"], "最初から選ばれていない"; wait("自分 3 件、相手など 6 件"); shot("27-preview"); tap("中身を見る"); wait("送る中身"); tap("^戻る$"); wait("架空 花子"); assert hub.head == "first"
     tap("^やめる$"); assert hub.head == "first"; ok("全員が最初から選ばれ、「送る」までは送らない")
     hub.private = False; tap("GitHubへ同期"); tap("^送る$"); wait("何も送っていません"); tap("^閉じる$"); assert hub.head == "first"; hub.private = True; ok("公開になっていたら止まる")
@@ -99,7 +117,7 @@ def run(pkg, hub, d):
     assert not [x for x in hub.files() if x.startswith("conversations/")] and "interpretations/x.md" in hub.files() and json.loads(hub.files()["index.json"])["conversations"] == []; ok("外した人を GitHub から消しても、AI の解釈は残る")
     tap("GitHubへ同期"); assert not wait("架空 花子")["checked"]; tap("^やめる$"); ok("外した人は、次も外れたまま")
     tap("^📚 トーク履歴"); wait("^11 件$"); tap("^相手: "); tap("^架空 花子$"); tap("^⋮$"); tap("この相手を消す"); tap("^消す$"); wait("^0 件$"); tap("^‹$"); ok("端末の会話を、相手ごとに消せる")
-    auto_flow(pkg, d, hub)
+    auto_flow(pkg, d, hub, True)
     assert hub.outside() == hub.OUT; ok("KuriLine-Data の外のファイルは、何も変わらない")
     log = sh("logcat -d"); assert "ひみつの相談" not in log and hub.KEY not in log and "三角鉛筆" not in log; ok("端末のログに、本文と鍵が出ない")
     shot("29-home")

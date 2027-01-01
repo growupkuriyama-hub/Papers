@@ -58,7 +58,7 @@ class HistoryActivity : Activity() {
             addView(column(row(talkButton, whoButton), row(whenButton, orderButton), word, held).apply { setPadding(dp(8), dp(4), dp(8), 0) })
             addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
         })
-        load()
+        load(); Thread { store.settle(); runOnUiThread { if (!isDestroyed) load() } }.start()
     }
 
     private fun hideKeyboard() { getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(list.windowToken, 0) }
@@ -106,7 +106,7 @@ class HistoryActivity : Activity() {
         b.show()
     }
     private fun act(m: Msg) {
-        val b = AlertDialog.Builder(this).setTitle("${m.day} ${m.time}　${name(people[m.person])}").setMessage(m.body)
+        val b = AlertDialog.Builder(this).setTitle("${m.day} ${m.time}　${name(people[m.person])}").setMessage(m.body + if (m.prov) "\n\n（自動で読んだ、仮の記録です。原文を取り込むと置き換わります）" else "")
         if (m.state == Store.HOLD) b.setPositiveButton("別の発言として足す") { _, _ -> store.state(m.id, Store.OK); load() }.setNegativeButton("足さない") { _, _ -> store.state(m.id, Store.DROPPED); load() }.setNeutralButton("あとで", null)
         else b.setPositiveButton("閉じる", null).setNeutralButton(if (m.excluded) "同期に含める" else "この発言は同期しない") { _, _ -> store.exclude(m.id, !m.excluded); load() }
         b.show()
@@ -122,7 +122,7 @@ class HistoryActivity : Activity() {
             return LinearLayout(this@HistoryActivity).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(dp(10), dp(3), dp(10), dp(3)); gravity = if (p == null) Gravity.CENTER_HORIZONTAL else if (mine) Gravity.END else Gravity.START
                 if (n == 0 || rows[n - 1].day != m.day) addView(label(m.day, 13f).apply { gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(6)) }, LinearLayout.LayoutParams(-1, -2))
-                addView(label((if (p == null) "" else name(p) + "　") + m.time + (if (f.target == null) "　" + (talks.find { it.id == m.target }?.name ?: "") else "") + (if (m.excluded) "　🔒同期しない" else ""), 12f), LinearLayout.LayoutParams(-2, -2))
+                addView(label((if (p == null) "" else name(p) + "　") + m.time + (if (f.target == null) "　" + (talks.find { it.id == m.target }?.name ?: "") else "") + (if (m.prov) "　仮" else "") + (if (m.excluded) "　🔒同期しない" else ""), 12f), LinearLayout.LayoutParams(-2, -2))
                 addView(label(m.body, 15f).apply { maxWidth = dp(290); setPadding(dp(10), dp(6), dp(10), dp(6)); background = GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(if (p == null) 0xFFFFFFFF.toInt() else if (mine) 0xFFD8F0C8.toInt() else 0xFFECECEC.toInt()) }; if (m.kind != Kind.TEXT) setTextColor(0xFF777777.toInt()) }, LinearLayout.LayoutParams(-2, -2))
                 setOnClickListener { act(m) }
             }
