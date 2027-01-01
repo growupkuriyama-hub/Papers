@@ -12,3 +12,4 @@
 9. [退屈でない自慢話](09_taikutsu-denai-jimanbanashi/)　挿絵入りエッセー
 10. [Get Back](10_get-back/)　挿絵入りエッセー
 11. [無になる時間](11_mu-ni-naru-jikan/)　挿絵入りエッセー
+12. [聖なる絵画](12_seinaru-kaiga/)　短編漫画（TexManga）
