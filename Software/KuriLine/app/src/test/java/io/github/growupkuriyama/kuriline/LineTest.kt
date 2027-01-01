@@ -3,6 +3,7 @@ package io.github.growupkuriyama.kuriline
 import io.github.growupkuriyama.kuriline.line.*
 import org.junit.Assert.*
 import org.junit.Test
+import java.time.LocalDate
 
 /** すべて架空の会話 */
 class LineTest {
