@@ -9,7 +9,9 @@ import android.os.Bundle
 import io.github.growupkuriyama.kuriline.data.Imported
 import io.github.growupkuriyama.kuriline.data.Store
 import io.github.growupkuriyama.kuriline.line.*
+import io.github.growupkuriyama.kuriline.sync.Sender
 import io.github.growupkuriyama.kuriline.sync.Share
+import io.github.growupkuriyama.kuriline.sync.SyncJob
 import java.io.ByteArrayOutputStream
 
 /** LINE の「トーク履歴を送信」を受け取る。相手と自分がはっきりしていれば、何も尋ねずに取り込む */
@@ -65,6 +67,7 @@ class ImportActivity : Activity() {
     /** [id] が null なら新しく登録する。途中でやめたときに空の登録を残さないよう、自分が決まってから作る */
     private fun people(id: String?) {
         val names = talk.names; if (names.isEmpty()) return stop("発言した人が、1人も書かれていませんでした。")
+        if (id != null && store.names(id).isNotEmpty() && store.olds(id).isEmpty()) store.forgetGuess(id)
         val known = if (id == null) emptyMap() else store.names(id); val me = Merge.myName(talk, store.selfNames())
         if (id == null || known.isEmpty()) {
             fun go(self: String?) { val t = id ?: store.add(talk.title ?: "名前のないトーク", talk.title); names.forEach { store.person(t, it, it == self) }; finishImport(t) }
@@ -79,13 +82,13 @@ class ImportActivity : Activity() {
         }.setNegativeButton("やめる") { _, _ -> finish() }.setOnCancelListener { finish() }.show()
     }
     // ---------- 3. 取り込む ----------
-    private fun finishImport(id: String) = Work.run(this, "照合しています…", { store.import(id, talk.said).also { store.update(id, title = talk.title) } }, ::stop) { r: Imported ->
+    private fun finishImport(id: String) = Work.run(this, "照合しています…", { store.import(id, talk.said).also { store.update(id, title = talk.title); store.settle() } }, ::stop) { r: Imported ->
         val t = store.targets().first { it.id == id }
         val ps = store.people(id); val others = ps.filter { !it.self }
         val text = "自分: ${ps.find { it.self }?.name ?: "（発言なし）"}\n相手: ${others.take(3).joinToString("、") { it.name }.ifEmpty { "（発言なし）" }}${if (others.size > 3) " ほか${others.size - 3}人" else ""}\n\n追加: ${r.added} 件\nすでにあったもの: ${r.same} 件（重複して入れていません）" +
             (if (r.held > 0) "\n確認待ち: ${r.held} 件\n　取り消しか編集かもしれないので、保留しました。「トーク履歴」の「確認待ち」で選べます。" else "") + (if (r.missing > 0) "\n今回の履歴にないもの: ${r.missing} 件（端末の記録は残しています）" else "")
-        val auto = store.autoSync && t.share != Share.DEVICE && r.added > 0 && SyncFlow.ready(this)
-        AlertDialog.Builder(this).setTitle("取り込みました").setMessage(text).setPositiveButton("閉じる") { _, _ -> if (auto) SyncFlow(this) { finish() }.let { if (store.wasSent(t.anon)) it.auto() else it.start() } else finish() }
+        val auto = store.dirty && t.share != Share.DEVICE && Sender.ready(this); if (auto) SyncJob.later(this, 2)
+        AlertDialog.Builder(this).setTitle("取り込みました").setMessage(text + if (auto) "\n\nGitHub へは、自動で送ります。" else "").setPositiveButton("閉じる") { _, _ -> finish() }
             .setNeutralButton("履歴を見る") { _, _ -> startActivity(Intent(this, HistoryActivity::class.java).putExtra("target", id)); finish() }.setCancelable(false).show()
     }
     companion object { const val PICK = "io.github.growupkuriyama.kuriline.PICK" }

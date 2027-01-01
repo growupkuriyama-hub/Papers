@@ -19,6 +19,7 @@ import io.github.growupkuriyama.kuriline.data.Store
 import io.github.growupkuriyama.kuriline.line.DayChain
 import io.github.growupkuriyama.kuriline.line.Node
 import io.github.growupkuriyama.kuriline.line.ScreenText
+import io.github.growupkuriyama.kuriline.sync.SyncJob
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -68,7 +69,7 @@ class LineNotes : NotificationListenerService() {
         val got = if (ms.isNotEmpty()) ms.filter { it.senderPerson != null }.map { Triple(it.senderPerson?.name?.toString() ?: title, it.text?.toString().orEmpty(), it.timestamp) }
             else listOf(Triple(title, (x.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: x.getCharSequence(Notification.EXTRA_TEXT))?.toString().orEmpty(), if (n.`when` > 0) n.`when` else s.postTime))
         val c = applicationContext
-        io.execute { for ((who, body, at) in got) if (who.isNotEmpty() && body.isNotBlank()) { val t = LocalDateTime.ofInstant(Instant.ofEpochMilli(at), ZoneId.systemDefault()); Store.of(c).autoNote(group ?: who, who, body, t.toLocalDate().toString(), "%02d:%02d".format(t.hour, t.minute), at) } }
+        io.execute { for ((who, body, at) in got) if (who.isNotEmpty() && body.isNotBlank()) { val t = LocalDateTime.ofInstant(Instant.ofEpochMilli(at), ZoneId.systemDefault()); Store.of(c).autoNote(group ?: who, who, body, t.toLocalDate().toString(), "%02d:%02d".format(t.hour, t.minute), at).let { if (it) SyncJob.later(c) } } }
     }
 }
 
@@ -84,7 +85,7 @@ class LineScreen : AccessibilityService() {
             val front = rootInActiveWindow?.packageName?.toString()
             away = if (front == LINE || front == null) 0 else away + 1
             if (front == LINE) read() // 中身がそろう前の知らせしか来ないことがあるので、見に行く
-            if (away >= 4) { p.session = false; away = 0; told = false; last = 0 }
+            if (away >= 4) { p.session = false; away = 0; told = false; last = 0; SyncJob.later(applicationContext, 20) }
             h.postDelayed(this, 3000)
         }
     }
@@ -112,6 +113,6 @@ class LineScreen : AccessibilityService() {
         val got = chain.add(s)
         p.report = "発言と判断: ${s.seen.size}（自分 ${s.seen.count { it.self }}、日付不明 ${got.count { it.day == null }}）、判断できず: ${s.unsure}\n" + ScreenText.shape(ns, today, m.widthPixels, height)
         if (!told) { told = true; Toast.makeText(this, "KuriLine: このトークを記録しています", Toast.LENGTH_SHORT).show() }
-        val c = applicationContext; io.execute { Store.of(c).autoSeen(s.talk, got, today.toString()) }
+        val c = applicationContext; io.execute { if (Store.of(c).autoSeen(s.talk, got, today.toString())) SyncJob.later(c) }
     }
 }

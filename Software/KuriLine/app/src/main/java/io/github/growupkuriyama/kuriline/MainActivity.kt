@@ -11,6 +11,8 @@ import android.view.View
 import android.webkit.WebView
 import android.widget.*
 import io.github.growupkuriyama.kuriline.data.Store
+import io.github.growupkuriyama.kuriline.sync.Sender
+import io.github.growupkuriyama.kuriline.sync.SyncJob
 import io.github.growupkuriyama.kuriline.update.GrowUp
 
 /** 上に二つのタブ、下に共通の GrowUp🌱。タブを替えても両方の画面を生かしておき、読みかけの位置を保つ */
@@ -76,7 +78,7 @@ class MainActivity : Activity() {
         foot.visibility = if (web.work.isEmpty() || right) View.VISIBLE else View.GONE
     }
 
-    override fun onResume() { super.onResume(); line.refresh(); grow.resume() }
+    override fun onResume() { super.onResume(); line.refresh(); if (Sender.ready(this) && Store.of(this).dirty) SyncJob.later(this, 5); grow.resume() }
     override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putBoolean("right", right); out.putString("work", web.work) }
     override fun onDestroy() { grow.close(); web.destroy(); super.onDestroy() }
 

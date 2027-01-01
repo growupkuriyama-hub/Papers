@@ -26,10 +26,9 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
         box.addView(status.apply { setPadding(0, dp(12), 0, dp(8)) })
         button("💚 LINEを開く", "") { openLine() }
         button("👤 履歴を取り込む（1人ずつ）", "") { guide() }
-        button("🔄 全同期", "v0.3 以降で対応予定")
         button("📚 トーク履歴", "") { act.startActivity(Intent(act, HistoryActivity::class.java)) }
         button("☁️ GitHubへ同期", "") { SyncFlow(act) { refresh() }.start() }
-        button("🧪 自動記録（試し用）", "") { act.startActivity(Intent(act, AutoActivity::class.java)) }
+        button("🧪 自動記録", "") { act.startActivity(Intent(act, AutoActivity::class.java)) }
         button("⚙️ 設定", "") { settings() }
         refresh()
     }
@@ -37,7 +36,7 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
     fun refresh() {
         val i = store.lastImport(); val held = store.count(Filter(held = true))
         status.text = "最後の取り込み: " + (i?.let { "${it.first.replace('T', ' ').take(16)}（追加 ${it.second.added} 件）" } ?: "まだありません") +
-            "\n確認待ち: $held 件\nGitHub への同期: " + store.lastSync.ifEmpty { "まだありません" } + (if (store.dirty && store.lastSync.isNotEmpty()) "（未送信の変更あり）" else "") + "\n登録したトーク: ${store.targets().size} 件"
+            "\n確認待ち: $held 件\nGitHub への同期: " + store.lastSync.ifEmpty { "まだありません" } + (if (store.dirty && store.lastSync.isNotEmpty()) "（未送信の変更あり）" else "") + store.autoResult.let { if (it.isEmpty()) "" else "\n自動の送信: $it" } + "\n登録したトーク: ${store.targets().size} 件"
     }
 
     private fun guide() {
@@ -53,9 +52,9 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
     private fun settings() {
         val b = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
         b.addView(Switch(act).apply { text = "未読のトークは開かずに飛ばす"; textSize = 16f; isChecked = store.skipUnread; minHeight = dp(48); setOnCheckedChangeListener { _, v -> store.skipUnread = v } })
-        b.addView(text("「全同期」ができたときに使う設定です。", 13f))
-        b.addView(Switch(act).apply { text = "取り込んだら、自動で GitHub へ同期"; textSize = 16f; isChecked = store.autoSync; minHeight = dp(48); setOnCheckedChangeListener { _, v -> store.autoSync = v } })
-        b.addView(text("一度送った相手の、増えた分だけを自動で送ります。初めての相手は、送る前に確認します。", 13f))
+        b.addView(text("今は使っていない設定です。", 13f))
+        b.addView(Switch(act).apply { text = "自動で GitHub へ送る"; textSize = 16f; isChecked = store.autoSync; minHeight = dp(48); setOnCheckedChangeListener { _, v -> store.autoSync = v } })
+        b.addView(text("「GitHubへ同期」で一度送ったあと、取り込みや自動記録で増えた分を、数分から十数分おきに裏で送ります。新しく増えた相手も入ります。送らない人は「GitHubへ同期」でチェックを外してください。", 13f))
         b.addView(Button(act).apply { isAllCaps = false; text = if (SyncFlow.ready(act)) "同期の鍵（登録済み）" else "同期の鍵を登録"; setOnClickListener { SyncFlow(act) { refresh() }.key() } })
         val k = json("ktw/embed.json")
         val signer = act.packageManager.getPackageInfo(act.packageName, PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES.toLong())).signingInfo!!.apkContentsSigners[0]

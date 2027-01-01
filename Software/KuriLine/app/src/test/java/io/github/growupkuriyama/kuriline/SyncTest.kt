@@ -69,5 +69,10 @@ class SyncTest {
         val b = f["conversations/c-abcd1234/messages/2026-12.jsonl"]!!.lines().filter { it.isNotEmpty() }.map { JSONObject(it) }; assertEquals("self", b[0].getString("by")); assertTrue(b[0].getBoolean("is_self")); assertTrue(b[1].isNull("by")); assertFalse("花子" in f.toString())
         assertFalse("花子" in f["conversations/c-abcd1234/conversation.json"]!!); assertTrue("架空 花子" in Export.files(conv(Share.BOTH, real = true), tokyo)["conversations/c-abcd1234/conversation.json"]!!); JSONObject(Export.index(listOf(conv(Share.BOTH)))); JSONObject(f["conversations/c-abcd1234/conversation.json"]!!)
     }
+    @Test fun `仮の記録だけに印を付け、原文の行は変えない`() {
+        val c = conv(Share.BOTH); val a = Export.files(c, tokyo); val b = Export.files(c.copy(lines = c.lines + Line("a1", "2026-12-02", "09:00", "y", Kind.TEXT, "仮の話", true)), tokyo); val m = "conversations/c-abcd1234/messages/2026-12.jsonl"
+        assertTrue(b[m]!!.startsWith(a[m]!!)); assertFalse("source" in a[m]!!); assertEquals("auto", JSONObject(b[m]!!.trim().lines().last()).getString("source"))
+        assertEquals(1, JSONObject(b["conversations/c-abcd1234/conversation.json"]!!).getInt("provisional")); assertFalse("provisional" in a["conversations/c-abcd1234/conversation.json"]!!)
+    }
     @Test fun `期間の前は出さない`() = assertEquals(1, Export.chosen(conv(Share.MINE, from = "2026-12-01")).size)
 }
