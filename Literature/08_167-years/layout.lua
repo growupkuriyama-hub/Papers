@@ -121,6 +121,7 @@ local function scene(i,x,y,w,h,offset)
 end
 -- Source rectangles in pixels, measured independently of output dimensions.
 local sheets={
+ aiFriends={1,1,{{0,0,1,1}}},
  morning={1254,1254,{{0,0,1254,1254}}},
  backdrops={1254,1254,{{14,14,614,614},{639,14,1240,614},{14,639,614,1240},{639,639,1240,1240}}},
 
@@ -343,7 +344,8 @@ local function narration(s,x,y,w,h,z)
  vertical(s,x+w-z-5,y+6,z,h-10)
 end
 local function shot(i,x,y,w,h)
- panel("finale",i,x,y,w,h)
+ if i==2 then panel("aiFriends",1,x,y,w,h)
+ else panel("finale",i,x,y,w,h) end
  frame(x,y,w,h)
 end
 shot(1,200,34,151,143)
