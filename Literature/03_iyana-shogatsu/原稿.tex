@@ -1,4 +1,5 @@
 % !TeX program = lualatex
+\synctex=1
 % KuriTexEhon / A5。座標は紙面の左上から右・下へ mm。
 \documentclass{article}
 \usepackage[a5paper,margin=10mm]{geometry}
@@ -10,21 +11,31 @@
 % 上端を揃え、縦書きは右上、横書きは左上を起点にする。
 \newcommand{\atXY}[3]{\put(#1,-#2){\raisebox{-\height}{#3}}}
 \newcommand{\Y}[4]{\atXY{#1}{#2}{\parbox{#3mm}{\bodyfont\parindent=0pt\parskip=0pt #4\par}}}
-\newcommand{\T}[4]{%
-  \put(#1,-#2){\makebox[0pt][r]{\raisebox{-\height}{\hbox{\vbox{\tate
+% 第4引数の波括弧を直接 vbox に使い、段落ごとの入力行を残す。
+\newsavebox{\ehontext}
+\newcommand{\T}[3]{%
+  \begingroup
+  \def\ehonplace{\put(#1,-#2){\makebox[0pt][r]{\raisebox{-\height}{\hbox{\box\ehontext}}}}\endgroup\ignorespaces}%
+  \def\ehonstart{\aftergroup\ehonplace\tate
     \bodyfont\hsize=#3mm\linewidth=\hsize\parindent=1em\parskip=0pt
-    \emergencystretch=1em #4\par}}}}}}
+    \emergencystretch=1em}%
+  \afterassignment\ehonstart\setbox\ehontext=\vbox}
 \newcommand{\art}[4]{\atXY{#1}{#2}{\includegraphics[width=#3mm]{#4}}}
 \newcommand{\lineat}[3]{\atXY{#1}{#2}{\color{soft}\rule{#3mm}{.3pt}}}
 \font\folioHand={file:PatrickHand-Regular.ttf} at 10pt
-\newcommand{\sheet}[2]{%
-  \AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1mm}%
-    #2%
-    % Leonald Kuriyama
+% SyncTeX 用に、ページを引数にせず、原稿を読みながら配置する。
+\newsavebox{\ehonbox}
+\newenvironment{ehonpage}[1]{%
+  \def\ehonnumber{#1}%
+  \setbox\ehonbox=\hbox\bgroup
+    \setlength{\unitlength}{1mm}\ignorespaces
+}{%
     \art{63.63}{0.9}{24}{leonald.png}%
     \kuriMark%
-    \Y{12}{200}{124}{\centering\color{black!73}\folioHand\number\numexpr#1\relax}%
-  }}\null\clearpage}
+    \Y{12}{200}{124}{\centering\color{black!73}\folioHand\number\numexpr\ehonnumber\relax}%
+  \egroup
+  \AddToShipoutPictureFG*{\AtPageUpperLeft{\box\ehonbox}}%
+  \null\clearpage}
 \usepackage{tikz}
 % 栗山さんの筆描きの栗。署名の L とほぼ同じ高さ。黒い面と白抜きで筆圧を残す。
 \newcommand{\kuriMark}{%
@@ -81,7 +92,7 @@
 \tikzset{kuriVoice/.style={draw=black,fill=white,line cap=round,line join=round,line width=.87pt}}
 \begin{document}
 % 01
-\sheet{01}{
+\begin{ehonpage}{01}
 % 題字　いや〜な正月
 \art{123}{10.5}{13}{title.png}
 % と、クリスマス　右上 (140,35.4) を基準にした筆描き
@@ -168,9 +179,9 @@
 「ニンテンドウ６４」は文字は全部ひらがなとカタカナだけで、漢字はでてこない。\par
 しかし、プレイステーションのソフトはだいたい中学生向けで、デフォでフリガナ無しの漢字しか出てこないので、「{\Large ■　■}」みたいな感じで漢字は全部絵かマークみたいに認識したのを強く覚えている。\par
 }
-}
+\end{ehonpage}
 % 02
-\sheet{02}{
+\begin{ehonpage}{02}
 \art{12}{8.5}{21.5}{cloud7.png}
 \art{8.6}{41}{27.6}{ff7-ink.png}
 \Y{17.4}{49.46}{18.3}{\raggedleft\gtfamily\fontsize{4.6}{5.1}\selectfont ファイナルファンタジーⅦ}
@@ -219,9 +230,9 @@
 これがもうメチャクチャだった。いまでいう閲覧制限もなにも当時はなし。授業の５分休みにゲームの攻略法も、エッチなサイトも見放題。でも当時の学校の先生はそもそもインターネットがなんなのか全く理解していなくて、\par
 教頭先生が僕らがＰＣでなにかしているところを見ても、
 }
-}
+\end{ehonpage}
 % 03
-\sheet{03}{
+\begin{ehonpage}{03}
 \art{50}{10}{87}{school.jpg}
 % 教頭先生。穏やかに丸く、声の先を教室に入れる。
 \ink{\draw[kuriVoice]
@@ -287,7 +298,7 @@
 僕は「まやりく」というハンドルネームで、そこの掲示板で一年間を通じて絶対王者だった。みうらじゅんは「毎回まやりく以外を選ぼうとおもうんだけど、なんかえらんじゃうんだよなあ」とべた褒めしていた。\par
 僕以外にも漫画的にかなり絵がうまい人は、確かにいた。が、僕は「漫画のまね」みたいなのが「全く」できなくて（漫画の「目」とか「手」）とかを練習したが、全く無理だった）逆に、普段友達を笑わせたり先生を怒らせるために学校で描いていたイラストのタッチで、そのまま出したようなのがみうらじゅんにウケたようだった。\par
 }
-}
+\end{ehonpage}
 % 本人の記憶をもとに復元。テレビ顔の上のパラボラから夢を届ける虹。
 % paint.jpg 左側のピクセル座標を共用。ペイントの階段状の線を残す。
 \definecolor{dreamA}{HTML}{FF2829}
@@ -318,7 +329,7 @@
   \draw[fill=white] (375,162) circle[radius=12];
   \end{scope}}
 % 04
-\sheet{04}{
+\begin{ehonpage}{04}
 \T{138}{10}{52}{\fontsize{9.8}{11.9}\selectfont
 なんと、年末に、僕のうちにＮＨＫの取材記者がきて、僕が全国放送されてしまったのだ。これは親戚中大騒ぎになってしまった。\par
 
@@ -382,7 +393,7 @@
 \begin{scope}[shift={(117.85,186.28)},x=.02118mm,y=-.02118mm]
 \dreamDish{.46pt}
 \end{scope}\end{scope}}
-}
+\end{ehonpage}
 % 初稿の非表示メモ
 % [fig1 みうらじゅん、20年前の顔、白黒風]
 % [fig2 「NHK金曜書き込みテレビ」のロゴ、および番組の概説キャプション]
