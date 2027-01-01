@@ -108,6 +108,9 @@ class LineTest {
         assertEquals(listOf("13:46"), Provisional.of(listOf(au(d, "13:46", true, "新年のあいさつ"), au(d, "16:58", true, "新年のあいさつ")), o, "me").items.map { it.time })
         assertEquals(listOf("13:46", "15:00"), Provisional.of(listOf(au(d, "13:46", true, "新年のあいさつ"), au(d, "15:00", true, "新年のあいさつ")), o, "me").items.map { it.time })
     }
+    @Test fun `送る PDF の名前を安全にする`() {
+        assertEquals("論文＃1.pdf", ShareOut.clean("論文＃1.pdf")); assertEquals("_.._x.pdf", ShareOut.clean("/../x")); assertEquals("KuriTexWork.pdf", ShareOut.clean(" .pdf")); ShareOut.clean("a".repeat(99)).let { assertEquals(it, ShareOut.clean(it)) }
+    }
     @Test fun `トーク画面でなければ読まない`() {
         assertNull(ScreenText.parse(listOf(n("検索", 0, 100, 900, 160, "", "EditText", true), n("花子", 100, 300, 400, 340), n("21:00", 900, 300, 1000, 340)), today, 2400))
         assertNull(ScreenText.day("3.14", today)); assertNull(ScreenText.day("1/2", today)); assertEquals("2025-12-31", ScreenText.day("2025/12/31(水)", today).toString()); assertEquals("2026-01-05", ScreenText.day("1月5日(月)", today).toString())

@@ -23,7 +23,7 @@
 | 部分 | 場所 |
 |---|---|
 | 二つのタブと下の帯 | `MainActivity.kt` |
-| 左タブ（同梱した KuriTexWork） | `WebPane.kt`、画面は `../KuriTexWork/android` を `EMBED=1` でビルド |
+| 左タブ（同梱した KuriTexWork） | `WebPane.kt`、PDF の共有は `ShareOut.kt`、画面は `../KuriTexWork/android` を `EMBED=1` でビルド |
 | 右タブ | `LinePane.kt` |
 | 更新 | `update/`（選ぶ `Release.kt`、取得 `Net.kt`、進行 `GrowUp.kt`） |
 | 登録内容と設定 | `data/Store.kt` |

@@ -40,7 +40,9 @@
 
 > growupkuriyama-hub/Papers の Software/KuriLine を改良してください。内容は「○○」。README_JA.md と docs/SPEC_JA.md に従い、次の版を配布するところまで進めてください。
 
-KuriTexWork の画面（`../KuriTexWork/android`）を直したときも、KuriLine の次の版を出すと左タブに届きます。`../KuriTexWork/config/contents.json` に作品を足すだけなら、KuriLine の版上げは不要です。通信できるときに起動すると、一覧が新しくなります。
+KuriTexWork の画面（`../KuriTexWork/android`）を直して main に入れると、`kuriline-follow.yml` が KuriLine の全試験を通し、次の版（番号の最後を1つ上げる）を自動で配布する。試験に落ちたら配布せず、毎朝やり直す。`../KuriTexWork/config/contents.json` に作品を足すだけなら、KuriLine の版上げは不要で、「全刷新」で届く。
+
+共有など端末の機能を新しく使うときは、WebView にない機能を `embed-share.js` と `ShareOut.kt` のように KuriLine 側へ足す必要がある。
 
 ## 手元でのビルド
 

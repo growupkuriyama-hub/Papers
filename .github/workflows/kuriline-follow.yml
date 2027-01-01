@@ -1,0 +1,56 @@
+name: KuriLine を最新の KuriTexWork に合わせる
+# main の KuriTexWork（モバイル版）が変わったら、KuriLine の全試験を通し、次の版を作って配布する。
+# 試験に落ちたら何も配布せず、翌朝やり直す。作品一覧（config/contents.json）だけの変更は、アプリの「全刷新」で届くので対象にしない
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 19 * * *' # 毎日 4:23（日本時間）
+  push:
+    branches: [main]
+    paths:
+      - 'Software/KuriTexWork/android/src/**'
+      - 'Software/KuriTexWork/android/static/**'
+      - 'Software/KuriTexWork/android/build.mjs'
+      - 'Software/KuriTexWork/android/package*.json'
+      - 'Software/KuriTexWork/android/release.json'
+      - 'Software/KuriTexWork/src/common/**'
+permissions:
+  contents: read
+concurrency:
+  group: kuriline-follow
+  cancel-in-progress: false
+jobs:
+  look:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      behind: ${{ steps.look.outputs.behind }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: Software/KuriLine
+      - id: look
+        run: Software/KuriLine/tools/follow.sh look >> "$GITHUB_OUTPUT"
+  test:
+    needs: look
+    if: needs.look.outputs.behind == 'true'
+    uses: ./.github/workflows/kuriline-ci.yml
+  release:
+    needs: [look, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            Software/KuriLine
+            Software/KuriTexWork/android
+      - name: 次の版を作って、配布を始める
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: Software/KuriLine/tools/follow.sh release
