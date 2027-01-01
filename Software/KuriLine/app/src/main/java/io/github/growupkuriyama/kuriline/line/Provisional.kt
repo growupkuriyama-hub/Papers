@@ -18,7 +18,7 @@ object Provisional {
         val have = olds.groupingBy { Triple(it.day + it.time, it.person == me && me != null, it.body) }.eachCount(); val at = olds.groupBy { it.day }; val byTime = olds.groupBy { it.time }
         val screen = autos.filter { it.source == "S" }; val dated = screen.filter { it.day != null }
         val out = ArrayList<Prov>()
-        fun put(day: String, a: Auto, n: Int) { val k = day + a.time; if (k >= first && k < last) return; for (i in have[Triple(k, a.self, a.body)] ?: 0 until n) out += Prov(day, a.time, a.self, a.sender, a.body, i) }
+        fun put(day: String, a: Auto, n: Int) { val k = day + a.time; if (k >= first && k < last) return; for (i in (have[Triple(k, a.self, a.body)] ?: 0) until n) out += Prov(day, a.time, a.self, a.sender, a.body, i) }
 
         val shown = dated.groupBy { listOf(it.day, it.time, it.self, it.body) }.values.map { v -> v.first().copy(sender = v.firstNotNullOfOrNull { it.sender }, n = v.maxOf { it.n }) }
         shown.forEach { put(it.day!!, it, it.n) }
