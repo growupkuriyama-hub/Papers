@@ -18,10 +18,11 @@ import java.io.IOException
 
 /**
  * 左タブ。APK に同梱した KuriTexWork を表示する。
- * ページから端末の機能を呼ぶ入口（addJavascriptInterface）は作らない。LINE や更新の情報も渡さない。
+ * ページから端末の機能を呼ぶ入口（addJavascriptInterface）は作らない。LINE や更新の情報も渡さない。例外は、PDF 1件を共有画面に渡す口だけ（ShareOut）。
  */
 class WebPane(private val act: Activity, private val onReading: (Boolean) -> Unit) : FrameLayout(act) {
     private var web: WebView? = null
+    private val share = ShareOut(act)
     private var files: ValueCallback<Array<Uri>>? = null
     /** 開いている作品の id。一覧なら空 */
     var work = ""; private set
@@ -53,7 +54,7 @@ class WebPane(private val act: Activity, private val onReading: (Boolean) -> Uni
         if (w.canGoBack()) w.goBack() else w.evaluateJavascript("location.hash=''", null)
         return true
     }
-    fun destroy() { web?.destroy(); web = null }
+    fun destroy() { share.close(); web?.destroy(); web = null }
 
     fun picked(result: Int, data: Intent?) { files?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data)); files = null }
 
@@ -74,6 +75,7 @@ class WebPane(private val act: Activity, private val onReading: (Boolean) -> Uni
             work = (Uri.parse(url).fragment ?: "").takeIf { WORK.matches(it) } ?: ""
             onReading(work.isNotEmpty())
         }
+        override fun onPageFinished(view: WebView, url: String) { if (view === web && url.startsWith(HOME)) share.attach(view) }
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             if (view === web) post { build(work) } // メモリー不足などで画面だけが落ちたとき。同じ作品を開き直す
             return true

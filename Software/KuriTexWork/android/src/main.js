@@ -1,4 +1,5 @@
 // KuriTexWork Android 版（PDF の閲覧とコメント）の画面全体の制御
+import "./embed-share.js";
 import { Pane } from "./pdfview.js";
 import { Notes } from "../../src/common/notes.js";
 import * as store2 from "./notes-store.js";
@@ -176,9 +177,9 @@ $("refresh").onclick = async () => {
   finally { busy = false; $("refresh").disabled = false; }
 };
 // 「PDFを送る」: 表示中の PDF を Android の共有画面へ渡す。送り先は本人がそこで選び、アプリからは何も送信しない
-// KuriLine の画面（WebView）には共有機能がないので、出さない
+// KuriLine の画面（WebView）では、embed-share.js が同じ働きをする
 const fileName = t => (t.normalize("NFC").replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").replace(/#/g, "＃").replace(/%/g, "％").replace(/^[.\s]+/, "").slice(0, 60).trim() || "KuriTexWork") + ".pdf";
-$("send").hidden = EMBED || !navigator.canShare?.({ files: [new File(["%PDF-"], "a.pdf", { type: "application/pdf" })] });
+$("send").hidden = !navigator.canShare?.({ files: [new File(["%PDF-"], "a.pdf", { type: "application/pdf" })] });
 $("send").onclick = async () => {
   const w = open, r = w && await saved(w.id); if (!r) return void toast("PDF を取得してから、もう一度押してください");
   const f = new File([await r.arrayBuffer()], fileName(w.title), { type: "application/pdf" });

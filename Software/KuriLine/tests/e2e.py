@@ -199,7 +199,11 @@ if PDF:
 else:
     assert w.js(POS)["page"] == 3 and w.js("caches.open('kuritexwork-pdf').then(c => c.keys()).then(k => k.length)") == 1; ok("更新後も、保存した PDF と読んだ位置のデータが残る")
 sh("svc wifi enable; svc data enable"); time.sleep(5)
-if PDF: w.js("location.hash = ''"); w.until("!document.querySelector('#home').hidden")
+if PDF:
+    want = w.js("caches.open('kuritexwork-pdf').then(async c => { const b = await (await c.match((await c.keys())[0])).arrayBuffer(); return b.byteLength + ' ' + [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join(''); })")
+    adb("install", str(D / "fakeline.apk")); tap(r"^PDFを\s*送る$"); wait("にせの送り先"); shot("16-share"); tap("にせの送り先"); got = wait("^受け取り ")["text"]; assert ".pdf " in got and want in got, (want, got)
+    sh("input keyevent BACK"); time.sleep(2); sh("pm uninstall jp.naver.line.android"); launch(PKG); w = Page(PKG); w.until(READY); ok("「PDFを送る」で、選んだアプリに同じ PDF が届く")
+    w.js("location.hash = ''"); w.until("!document.querySelector('#home').hidden")
 tap(LEFT); wait("全刷新"); assert sum(n["text"].startswith("GrowUp🌱 バージョン更新") for n in nodes()) == 1; shot("20-left-new"); ok("左タブの「全刷新」が使え、GrowUp は二重にならない")
 import line_flow; line_flow.run(PKG, Hub, D)
 assert not crashes(PKG), crashes(PKG); ok("アプリの異常終了なし")

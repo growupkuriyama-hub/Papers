@@ -69,3 +69,5 @@ dependencies {
 }
 
 tasks.withType<Test>().configureEach { testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }
+
+tasks.withType<Test>().configureEach { testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.SHORT } }
