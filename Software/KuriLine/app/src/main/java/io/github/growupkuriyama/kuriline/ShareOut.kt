@@ -59,7 +59,7 @@ class ShareOut(private val act: Activity) {
 
     companion object {
         const val DIR = "share"; private const val MAX = 200L * 1024 * 1024; private const val DAY = 24 * 3600_000L
-        fun clean(name: String): String = name.replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").trimStart('.', ' ').removeSuffix(".pdf").take(60).trim().ifEmpty { "KuriTexWork" } + ".pdf"
+        fun clean(name: String): String = name.replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").removeSuffix(".pdf").trimStart('.', ' ').take(60).trim().ifEmpty { "KuriTexWork" } + ".pdf"
     }
 }
 
