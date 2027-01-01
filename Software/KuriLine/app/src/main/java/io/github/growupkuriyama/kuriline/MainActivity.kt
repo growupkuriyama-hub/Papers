@@ -39,7 +39,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(bar); setPadding(dp(8), dp(2), dp(8), dp(2))
             addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
                 addView(ImageView(context).apply { setImageResource(R.drawable.sticker); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(dp(30), dp(30)))
-                addView(TextView(context).apply { text = (if (BuildConfig.TRIAL) "試験 " else "") + "v" + BuildConfig.VERSION_NAME; textSize = 10f; maxLines = 1; setTextColor(if (BuildConfig.TRIAL) 0xFFC00000.toInt() else 0xFF555555.toInt()) }) })
+                addView(TextView(context).apply { text = (if (BuildConfig.TRIAL) "試験 " else "") + "v" + BuildConfig.VERSION_NAME; textSize = 10f; maxLines = 1; setTextColor(if (BuildConfig.TRIAL) 0xFFC00000.toInt() else 0xFF555555.toInt()) }, LinearLayout.LayoutParams(-2, -2)) })
             tabs.forEachIndexed { n, t -> addView(t, LinearLayout.LayoutParams(0, dp(52), if (n == 1) .8f else 1.1f)) }
         }
         val growButton = Button(this).apply { text = "GrowUp🌱 バージョン更新"; isAllCaps = false; textSize = 15f; setOnClickListener { grow.start() } }
