@@ -10,3 +10,4 @@
 7. [おいしくない料理を作る人の特徴](07_oishikunai-ryouri/)　エッセー
 8. [やくざみたいな才能](08_yakuza-mitaina-sainou/)　挿絵入りエッセー
 9. [退屈でない自慢話](09_taikutsu-denai-jimanbanashi/)　挿絵入りエッセー
+10. [Get Back](10_get-back/)　挿絵入りエッセー
