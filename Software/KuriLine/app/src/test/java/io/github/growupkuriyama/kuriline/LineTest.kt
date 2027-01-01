@@ -96,6 +96,18 @@ class LineTest {
         val k = m("11:00", "はい"); c.add(scr(listOf(k.copy(day = d)))); assertEquals(listOf(k), c.add(scr(listOf(k)))) // 短い文ではつながない
         assertEquals(listOf(z), c.add(scr(listOf(z), talk = "太郎")))
     }
+    @Test fun `書き換え途中の画面の、時刻の混ざりを記録しない`() {
+        val now = "2027-01-01" to "13:46"; val old = Seen("2026-12-30", "16:58", false, null, "前の発言"); val bad = Seen("2027-01-01", "12:10", true, null, "新年のあいさつ"); val good = bad.copy(time = "13:46")
+        fun scr(vararg x: Seen) = Screen("花子", x.toList(), 0, x.toList().groupBy { it.day }.values.toList())
+        val s = Steady(); assertTrue(s.add(scr(old), 0, now).seen.isEmpty()); assertTrue(s.pending); assertEquals(listOf(old), s.add(scr(old, bad), 750, now).seen)
+        assertEquals(listOf(old), s.add(scr(old, good), 1100, now).seen); assertTrue(s.pending); assertEquals(listOf(old, good), s.add(scr(old, good), 1850, now).seen); assertFalse(s.pending)
+        val f = Steady(); val late = bad.copy(time = "16:58"); f.add(scr(late), 0, now); assertTrue(f.add(scr(late), 9000, now).seen.isEmpty()) // まだ来ていない時刻
+    }
+    @Test fun `前の版で混ざった写しを除き、本当の2回の発言は残す`() {
+        val d = "2027-01-01"; val o = listOf(old("2026-12-30", "16:58", "you", "承知しました"))
+        assertEquals(listOf("13:46"), Provisional.of(listOf(au(d, "13:46", true, "新年のあいさつ"), au(d, "16:58", true, "新年のあいさつ")), o, "me").items.map { it.time })
+        assertEquals(listOf("13:46", "15:00"), Provisional.of(listOf(au(d, "13:46", true, "新年のあいさつ"), au(d, "15:00", true, "新年のあいさつ")), o, "me").items.map { it.time })
+    }
     @Test fun `トーク画面でなければ読まない`() {
         assertNull(ScreenText.parse(listOf(n("検索", 0, 100, 900, 160, "", "EditText", true), n("花子", 100, 300, 400, 340), n("21:00", 900, 300, 1000, 340)), today, 2400))
         assertNull(ScreenText.day("3.14", today)); assertNull(ScreenText.day("1/2", today)); assertEquals("2025-12-31", ScreenText.day("2025/12/31(水)", today).toString()); assertEquals("2026-01-05", ScreenText.day("1月5日(月)", today).toString())

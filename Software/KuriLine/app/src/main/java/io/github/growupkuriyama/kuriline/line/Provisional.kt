@@ -20,7 +20,11 @@ object Provisional {
         val out = ArrayList<Prov>()
         fun put(day: String, a: Auto, n: Int) { val k = day + a.time; if (k >= first && k < last) return; for (i in (have[Triple(k, a.self, a.body)] ?: 0) until n) out += Prov(day, a.time, a.self, a.sender, a.body, i) }
 
-        val shown = dated.groupBy { listOf(it.day, it.time, it.self, it.body) }.values.map { v -> v.first().copy(sender = v.firstNotNullOfOrNull { it.sender }, n = v.maxOf { it.n }) }
+        // 前の版で、書き換え途中の画面から、別の日の発言の時刻が付いてしまった写しを除く
+        val times = olds.map { Triple(it.time, it.day, it.body) } + dated.map { Triple(it.time, it.day!!, it.body) }; val when1 = times.groupBy { it.first }
+        fun clash(a: Auto) = when1[a.time].orEmpty().any { it.second != a.day && it.third != a.body }
+        fun ghost(a: Auto) = a.body.length >= 6 && clash(a) && dated.any { it.day == a.day && it.self == a.self && it.body == a.body && it.time != a.time && !clash(it) }
+        val shown = dated.filter { !ghost(it) }.groupBy { listOf(it.day, it.time, it.self, it.body) }.values.map { v -> v.first().copy(sender = v.firstNotNullOfOrNull { it.sender }, n = v.maxOf { it.n }) }
         shown.forEach { put(it.day!!, it, it.n) }
 
         val told = autos.filter { it.source == "N" && it.day != null && !noise.matches(it.body) }

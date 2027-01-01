@@ -64,6 +64,26 @@ object ScreenText {
 }
 
 /**
+ * LINE が画面を書き換えている途中に読むと、新しい発言に、前の発言の時刻が付いて見えることがある（2027-01-01 に実機で確認）。
+ * 少し間をおいて、もう一度同じ組み合わせで見えた発言だけを通す。まだ来ていない時刻の発言も通さない。
+ */
+class Steady(private val wait: Long = 700) {
+    private var first = HashMap<Seen, Long>(); private var talk = ""
+    /** 確かめ待ちの発言がまだあるか */
+    var pending = false; private set
+    /** [ms] は経過時間、[now] は「2027-01-01」「15:12」のような今の日付と時刻 */
+    fun add(s: Screen, ms: Long, now: Pair<String, String>): Screen {
+        if (s.talk != talk) { first.clear(); talk = s.talk }
+        val seen = HashMap<Seen, Long>(); s.seen.forEach { val k = it.copy(day = null); seen[k] = first[k] ?: ms }; first = seen
+        fun ok(x: Seen) = ms - seen.getValue(x.copy(day = null)) >= wait
+        fun real(x: Seen) = x.day == null || x.day + x.time <= now.first + now.second
+        pending = s.seen.any { !ok(it) }
+        val parts = s.parts.map { p -> p.filter { ok(it) && real(it) } }.filter { it.isNotEmpty() }
+        return s.copy(seen = parts.flatten(), parts = parts)
+    }
+}
+
+/**
  * 日付の区切りが画面に出ていない発言の日付を、前後の画面とのつながりから決める。
  * 同じ区切りの中に並んで見えた発言は同じ日なので、つなげておき、どれかの日付が分かれば全部に付ける。
  */

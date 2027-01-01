@@ -19,6 +19,7 @@ import io.github.growupkuriyama.kuriline.data.Store
 import io.github.growupkuriyama.kuriline.line.DayChain
 import io.github.growupkuriyama.kuriline.line.Node
 import io.github.growupkuriyama.kuriline.line.ScreenText
+import io.github.growupkuriyama.kuriline.line.Steady
 import io.github.growupkuriyama.kuriline.sync.SyncJob
 import java.time.Instant
 import java.time.LocalDate
@@ -76,7 +77,7 @@ class LineNotes : NotificationListenerService() {
 /** B. LINE の画面に見えている文字を読む。読むだけで、押す・入力するなどの操作は一切しない */
 class LineScreen : AccessibilityService() {
     companion object { var live: LineScreen? = null; private set }
-    private val h = Handler(Looper.getMainLooper()); private var away = 0; private var last = 0; private var told = false; private val chain = DayChain()
+    private val h = Handler(Looper.getMainLooper()); private var away = 0; private var last = 0; private var told = false; private val chain = DayChain(); private val steady = Steady()
     private val look = Runnable { read() }
     /** LINE が前にいなくなったら、記録を終える */
     private val watch = object : Runnable {
@@ -107,9 +108,11 @@ class LineScreen : AccessibilityService() {
         }
         walk(root, 0)
         val m = resources.displayMetrics; root.getBoundsInScreen(box); val height = maxOf(box.bottom, m.heightPixels); val today = LocalDate.now()
-        val s = ScreenText.parse(ns, today, height)
-        if (s == null) { if (p.report.isEmpty() || p.report.startsWith("トーク画面と判断できず")) p.report = "トーク画面と判断できず（部品 ${ns.size}）\n" + ScreenText.shape(ns, today, m.widthPixels, height); return }
-        val key = s.seen.hashCode(); if (key == last) return; last = key
+        val raw = ScreenText.parse(ns, today, height)
+        if (raw == null) { if (p.report.isEmpty() || p.report.startsWith("トーク画面と判断できず")) p.report = "トーク画面と判断できず（部品 ${ns.size}）\n" + ScreenText.shape(ns, today, m.widthPixels, height); return }
+        val now = LocalDateTime.now(); val s = steady.add(raw, SystemClock.uptimeMillis(), now.toLocalDate().toString() to "%02d:%02d".format(now.hour, now.minute))
+        if (steady.pending && !h.hasCallbacks(look)) h.postDelayed(look, 750) // もう一度見て、同じなら記録する
+        val key = s.seen.hashCode(); if (key == last || s.seen.isEmpty()) return; last = key
         val got = chain.add(s)
         p.report = "発言と判断: ${s.seen.size}（自分 ${s.seen.count { it.self }}、日付不明 ${got.count { it.day == null }}）、判断できず: ${s.unsure}\n" + ScreenText.shape(ns, today, m.widthPixels, height)
         if (!told) { told = true; Toast.makeText(this, "KuriLine: このトークを記録しています", Toast.LENGTH_SHORT).show() }
