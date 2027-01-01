@@ -163,7 +163,7 @@ else:  # Android 14 のエミュレータは WebView が古く、PDF.js が動�
 tap(RIGHT); tap("LINEを開く"); wait("LINE が見つかりません"); tap("^閉じる$"); ok("LINE がないときの案内")
 off = [n["text"] for n in nodes() if "対応予定" in n["text"]]; assert len(off) == 3 and not any(n["on"] for n in nodes() if "対応予定" in n["text"]); ok("未実装のボタンは押せない")
 tap("同期対象管理"); tap("^追加$"); wait("同期対象を追加"); tap("相手やトークの名前", cls="EditText"); sh("input text Kakuu%sTaro"); tap("^登録$"); wait("Kakuu Taro"); wait("端末のみ"); shot("05-targets"); tap("^閉じる$")
-tap("設定$"); n = tap("未読のトーク"); assert n["checked"]; assert not wait("未読のトーク")["checked"]; wait("KuriTexWork: v"); shot("06-settings"); tap("^閉じる$"); ok("架空の対象者と設定を保存")
+tap(" 設定$"); n = tap("未読のトーク"); assert n["checked"]; assert not wait("未読のトーク")["checked"]; wait("KuriTexWork: v"); shot("06-settings"); tap("^閉じる$"); ok("架空の対象者と設定を保存")
 
 # ---- 更新してはいけない場合 ----
 grow("others", "まだ配布されている版がありません", False); assert any("page=2" in a for a in asked); ok("他作品・下書き・プレリリース・配布物不足を選ばない（2ページ目まで確認）")
@@ -189,7 +189,7 @@ assert version(PKG) == NEW; time.sleep(3); launch(PKG)
 wait("更新できました"); wait(f"v0.1.0 から v{NEW}"); wait("同じであることを確認"); shot("12-updated"); tap("^閉じる$"); ok("上書き更新と、結果の表示")
 
 # ---- 更新後 ----
-wait(f"試験 v{NEW}"); RIGHT = "^KuriLine設定$"; tap("^KuriLine$"); wait("LINE が見つかりません"); tap("^閉じる$"); wait("全刷新"); ok("「KuriLine」は画面を替えずに、すぐ LINE を開こうとする"); tap(RIGHT); wait(f"KuriLine v{NEW}"); wait("登録したトーク: 1 件"); absent("^📋"); shot("13-right-after"); tap("設定$"); assert not wait("未読のトーク")["checked"]; tap("^閉じる$"); ok("右: 新版の表示、対象者と設定が残る")
+wait(f"試験 v{NEW}"); RIGHT = "^KuriLine設定$"; tap("^KuriLine$"); wait("LINE が見つかりません"); tap("^閉じる$"); wait("全刷新"); ok("「KuriLine」は画面を替えずに、すぐ LINE を開こうとする"); tap(RIGHT); wait(f"KuriLine v{NEW}"); wait("登録したトーク: 1 件"); absent("^📋"); shot("13-right-after"); tap(" 設定$"); assert not wait("未読のトーク")["checked"]; tap("^閉じる$"); ok("右: 新版の表示、対象者と設定が残る")
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("右から押して最新版")
 tap(LEFT); w = Page(PKG); w.until("(document.querySelector('#shell')?.textContent || '').includes('v" + NEW + "')"); shot("14-left-after"); ok("左: 新版の表示")
 tap(GROW); wait("すでに最新版です"); tap("^閉じる$"); ok("左から押して最新版")
