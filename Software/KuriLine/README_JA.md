@@ -1,6 +1,6 @@
 # KuriLine for Android
 
-栗山さん専用の Android アプリです。左タブで KuriTexWork モバイル版を使い、右タブで LINE の会話を取り込み、探し、選んだ分だけを非公開の GitHub に同期します。
+栗山さん専用の Android アプリです。「KuriTexWork」タブで KuriTexWork モバイル版を使い、「KuriLine」タブですぐ LINE を開き、「KuriLine設定」タブで LINE の会話を取り込み、探し、選んだ分だけを非公開の GitHub に同期します。
 
 | 読みたいこと | 文書 |
 |---|---|

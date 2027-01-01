@@ -14,7 +14,7 @@ import io.github.growupkuriyama.kuriline.update.hex
 import org.json.JSONObject
 import java.security.MessageDigest
 
-/** 右タブ。公式LINEの起動と、同期の管理 */
+/** 「KuriLine設定」のタブ。履歴、同期、自動記録の管理。公式LINEの起動は、真ん中の「KuriLine」タブから呼ばれる */
 class LinePane(private val act: Activity, private val store: Store) : ScrollView(act) {
     private val box = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(24)) }
     private val status = text("", 14f)
@@ -24,7 +24,6 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
         val notes = json("ktw/kuriline.json").getJSONArray("notes")
         box.addView(text("KuriLine v${BuildConfig.VERSION_NAME}　${notes.optString(0)}", 13f).apply { setBackgroundColor(0xFFEEF6EA.toInt()); setTextColor(0xFF234D17.toInt()); setPadding(dp(10), dp(6), dp(10), dp(6)) })
         box.addView(status.apply { setPadding(0, dp(12), 0, dp(8)) })
-        button("💚 LINEを開く", "") { openLine() }
         button("👤 履歴を取り込む（1人ずつ）", "") { guide() }
         button("📚 トーク履歴", "") { act.startActivity(Intent(act, HistoryActivity::class.java)) }
         button("☁️ GitHubへ同期", "") { SyncFlow(act) { refresh() }.start() }
@@ -44,7 +43,7 @@ class LinePane(private val act: Activity, private val store: Store) : ScrollView
             .setPositiveButton("LINEを開く") { _, _ -> openLine() }.setNeutralButton("保存したファイルから") { _, _ -> act.startActivity(Intent(act, ImportActivity::class.java).setAction(ImportActivity.PICK)) }.setNegativeButton("閉じる", null).show()
     }
 
-    private fun openLine() {
+    fun openLine() {
         val i = act.packageManager.getLaunchIntentForPackage("jp.naver.line.android")
         if (i != null) { AutoPrefs(act).let { if (it.on(it.screen) && it.allowed(it.screen)) it.session = true }; act.startActivity(i) } else tell("LINE が見つかりません", "公式LINEアプリがこの端末に入っていないか、無効になっています。Google Play で入れてから、もう一度押してください。")
     }

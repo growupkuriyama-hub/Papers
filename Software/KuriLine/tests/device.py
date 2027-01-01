@@ -73,6 +73,11 @@ def version(pkg):
     return m and m.group(1)
 
 
+def settings():
+    """「KuriLine設定」のタブへ。v0.5.0 までは「KuriLine」という名前だった"""
+    tap("^KuriLine設定$" if any(n["text"] == "KuriLine設定" for n in nodes()) else "^KuriLine$")
+
+
 def launch(pkg):
     for n in range(4):  # エミュレータのホームが応答遅延で再起動すると、前に出てくることがある。アプリの異常終了とは crashes() で区別する
         sh(f"am start -W -n {pkg}/io.github.growupkuriyama.kuriline.MainActivity"); time.sleep(6)
