@@ -6,6 +6,7 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
+import android.os.SystemClock
 import io.github.growupkuriyama.kuriline.BuildConfig
 import io.github.growupkuriyama.kuriline.data.Store
 import java.io.IOException
@@ -56,22 +57,27 @@ object Sender {
 /** 自動の同期を、電波のあるときに裏で行う */
 class SyncJob : JobService() {
     override fun onStartJob(p: JobParameters): Boolean {
-        running = true
-        io.execute { val again = Sender.quiet(applicationContext); running = false; jobFinished(p, again); if (!again && more) { more = false; later(applicationContext) } }
+        synchronized(lock) { running = true; more = false; due = 0 }
+        io.execute {
+            val again = Sender.quiet(applicationContext)
+            synchronized(lock) { running = false; jobFinished(p, again); if (!again && more) later(applicationContext) }
+        }
         return true
     }
     override fun onStopJob(p: JobParameters) = true
 
     companion object {
         private const val ID = 7
-        private val io = Executors.newSingleThreadExecutor()
-        @Volatile private var running = false; @Volatile private var more = false
+        private val io = Executors.newSingleThreadExecutor(); private val lock = Any()
+        private var running = false; private var more = false
+        /** 予定した時刻。送り始めたら 0。終わりかけの送信を「まだ予定がある」と見誤ると、次の分が残るので、自分で覚える */
+        private var due = 0L
         /** まとめて送るため、少し待つ。もう待っているものがあれば、早いほうに合わせる */
-        fun later(c: Context, seconds: Long = 600) {
-            if (running) { more = true; return } // 送っている最中に予定し直すと、その送信が止まる
-            val js = c.getSystemService(JobScheduler::class.java); val ms = if (BuildConfig.TRIAL) 3000 else seconds * 1000
-            js.getPendingJob(ID)?.let { if (it.minLatencyMillis <= ms) return }
-            js.schedule(JobInfo.Builder(ID, ComponentName(c, SyncJob::class.java)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setMinimumLatency(ms).build())
+        fun later(c: Context, seconds: Long = 600) = synchronized(lock) {
+            if (running) { more = true; return@synchronized } // 送っている最中に予定し直すと、その送信が止まる
+            val js = c.getSystemService(JobScheduler::class.java); val ms = if (BuildConfig.TRIAL) 3000 else seconds * 1000; val at = SystemClock.elapsedRealtime() + ms
+            if (due != 0L && due <= at && js.getPendingJob(ID) != null) return@synchronized
+            js.schedule(JobInfo.Builder(ID, ComponentName(c, SyncJob::class.java)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setMinimumLatency(ms).build()); due = at
         }
     }
 }
