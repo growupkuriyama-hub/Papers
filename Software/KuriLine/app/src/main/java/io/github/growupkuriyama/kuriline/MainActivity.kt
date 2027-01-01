@@ -78,7 +78,7 @@ class MainActivity : Activity() {
         foot.visibility = if (web.work.isEmpty() || right) View.VISIBLE else View.GONE
     }
 
-    override fun onResume() { super.onResume(); line.refresh(); if (Sender.ready(this) && Store.of(this).dirty) SyncJob.later(this, 5); grow.resume() }
+    override fun onResume() { super.onResume(); line.refresh(); if (Sender.ready(this)) SyncJob.later(this, 5); grow.resume() }
     override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putBoolean("right", right); out.putString("work", web.work) }
     override fun onDestroy() { grow.close(); web.destroy(); super.onDestroy() }
 
