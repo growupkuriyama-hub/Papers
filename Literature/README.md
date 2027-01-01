@@ -8,3 +8,4 @@
 5. [金子君_怒りのたかゆき](05_kanekokun/)
 6. [ケアレスミス禁止令](06_careless-mistake/)　挿絵入りエッセー
 7. [おいしくない料理を作る人の特徴](07_oishikunai-ryouri/)　エッセー
+8. [やくざみたいな才能](08_yakuza-mitaina-sainou/)　挿絵入りエッセー
