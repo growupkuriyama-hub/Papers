@@ -6,11 +6,12 @@ import java.time.LocalDate
 data class Node(val text: String, val id: String, val cls: String, val l: Int, val t: Int, val r: Int, val b: Int, val editable: Boolean = false)
 /** 画面から読めた発言。[day] は、画面に日付が出ていなければ null */
 data class Seen(val day: String?, val time: String, val self: Boolean, val sender: String?, val body: String)
-data class Screen(val talk: String, val seen: List<Seen>, val unsure: Int)
+/** [parts] は、日付の区切りごとに分けた [seen] */
+data class Screen(val talk: String, val seen: List<Seen>, val unsure: Int, val parts: List<List<Seen>> = listOf(seen))
 
 /**
  * LINE のトーク画面に見えている文字から、発言を読み取る。
- * 画面の部品名は公開されていないので、位置関係で判断する。時刻が吹き出しの左にあれば自分、右にあれば相手。
+ * 発言の部品名（2027-01-01 に実機の報告で確認）があればそれだけを読み、なければ位置関係で判断する。時刻が吹き出しの左にあれば自分、右にあれば相手。
  */
 object ScreenText {
     private val clock = Regex("""(午前|午後|AM|PM)? ?(\d{1,2}):(\d{2}) ?(AM|PM)?""")
@@ -38,10 +39,12 @@ object ScreenText {
         val inside = ns.filter { it.t >= title.b && it.b <= input.t + h / 50 }
         val times = inside.mapNotNull { n -> time(n.text)?.let { n to it } }; if (times.isEmpty()) return null
         val days = inside.mapNotNull { n -> day(n.text, today)?.let { n to it.toString() } }.sortedBy { it.first.t }
-        val names = inside.filter { "sender" in it.id || "user_name" in it.id }
+        // 返信の中に引用された発言。名前と本文が別の部品で付くが、新しい発言ではない
+        val quotes = inside.filter { it.id == "chat_ui_content_text" }
+        val names = inside.filter { n -> ("sender" in n.id || "user_name" in n.id) && quotes.none { q -> q.l < n.r && n.l < q.r && q.t >= n.t && q.t <= n.b + h * 3 / 100 } }
         val used = (times.map { it.first } + days.map { it.first } + names).toSet()
         var unsure = 0; val out = ArrayList<Pair<Int, Seen>>()
-        val words = inside.filter { it !in used && !read.matches(it.text.trim()) && "Button" !in it.cls && "Image" !in it.cls }
+        val words = inside.filter { it !in used && !read.matches(it.text.trim()) && "Button" !in it.cls && "Image" !in it.cls }.let { w -> if (inside.any { it.id.startsWith("chat_ui_") }) w.filter { it.id == "chat_ui_message_text" } else w }
         for (m in words) {
             if (words.any { o -> o !== m && o.text == m.text && o.l >= m.l && o.t >= m.t && o.r <= m.r && o.b <= m.b && (o.l != m.l || o.t != m.t || o.r != m.r || o.b != m.b) }) continue // 同じ文字を持つ外側の入れ物
             val near = times.filter { (t, _) -> t.t >= m.t - h / 100 && t.b <= m.b + h * 3 / 100 && (t.r <= m.l + 4 || t.l >= m.r - 4) }.minByOrNull { (t, _) -> kotlin.math.abs(t.b - m.b) + if (t.r <= m.l + 4) m.l - t.r else t.l - m.r }
@@ -49,7 +52,8 @@ object ScreenText {
             val self = near.first.r <= m.l + 4
             out += m.t to Seen(days.lastOrNull { it.first.b <= m.t }?.second, near.second, self, if (self) null else names.filter { it.b <= m.t + 4 && it.b > m.t - h / 10 }.maxByOrNull { it.b }?.text, m.text)
         }
-        return Screen(title.text.replace(Regex(""" ?[(（]\d+[)）]$"""), "").trim(), out.sortedBy { it.first }.map { it.second }, unsure)
+        val sorted = out.sortedBy { it.first }
+        return Screen(title.text.replace(Regex(""" ?[(（]\d+[)）]$"""), "").trim(), sorted.map { it.second }, unsure, sorted.groupBy { (t, _) -> days.count { it.first.b <= t } }.values.map { p -> p.map { it.second } })
     }
 
     /** 開発者に見せる「画面の作り」。文字そのものは入れず、部品名、位置、長さの目安だけにする */
@@ -57,6 +61,31 @@ object ScreenText {
         val kind = when { n.editable -> "入力欄"; time(n.text) != null -> "時刻"; read.matches(n.text.trim()) -> "既読"; day(n.text, today) != null -> "日付"; else -> "文字" + when (n.text.length) { in 0..5 -> "1-5"; in 6..20 -> "6-20"; else -> "21-" } }
         "${kind} ${n.id.ifEmpty { "-" }} ${n.cls.substringAfterLast('.')} 横${(n.l * 10 / w.coerceAtLeast(1))}-${(n.r * 10 / w.coerceAtLeast(1))} 縦${n.t * 10 / h.coerceAtLeast(1)}"
     }.groupingBy { it }.eachCount().entries.take(80).joinToString("\n") { "${it.key} ×${it.value}" }
+}
+
+/**
+ * 日付の区切りが画面に出ていない発言の日付を、前後の画面とのつながりから決める。
+ * 同じ区切りの中に並んで見えた発言は同じ日なので、つなげておき、どれかの日付が分かれば全部に付ける。
+ */
+class DayChain {
+    private class Group(var day: String?, val items: LinkedHashSet<Seen> = LinkedHashSet())
+    private val at = HashMap<Seen, Group>(); private var talk = ""
+    /** その画面の発言に日付を付けて返す。前に見た発言の日付が新しく分かれば、それも加える */
+    fun add(s: Screen): List<Seen> {
+        if (s.talk != talk || at.size > 5000) { at.clear(); talk = s.talk }
+        val out = ArrayList<Seen>()
+        for (part in s.parts) {
+            val day = part.firstNotNullOfOrNull { it.day }; val keys = part.map { it.copy(day = null) }
+            // 短い文は別の日の同じ時刻にもありうるので、つなぎには使わない
+            val olds = keys.filter { it.body.length >= 6 }.mapNotNull { at[it] }.distinct()
+            val known = (olds.mapNotNull { it.day } + listOfNotNull(day)).distinct()
+            if (known.size > 1) { out += part; continue } // 食い違うときは、つながない
+            val g = Group(known.firstOrNull())
+            for (o in olds) { if (o.day == null && g.day != null) o.items.forEach { if (it !in keys) out += it.copy(day = g.day) }; g.items += o.items }
+            g.items += keys; g.items.forEach { at[it] = g }; out += keys.map { it.copy(day = g.day) }
+        }
+        return out
+    }
 }
 
 /** 自動でためた1件。[n] は、同じ分に同じ文がいくつ同時に見えたか */
