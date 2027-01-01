@@ -1,0 +1,281 @@
+%%======================================================================
+%%  lltjp-geometry.sty
+%%  日本語縦書き用・A5サイズ冊子向けページ設定テンプレート
+%%  （ltjtbook + LuaLaTeX-ja 対応）
+%%======================================================================
+
+%%-------------------------------
+%% 基本パッケージ
+%%-------------------------------
+\usepackage{ifluatex}  % LuaTeX 判定
+\usepackage{filehook}  % クラス読み込み時のフックを有効に
+
+%%-------------------------------
+%% ページレイアウト設定
+%%-------------------------------
+%  A5サイズ：148mm × 210mm
+%  必ず twoside オプションを使用。
+%   左＝小口側の余白
+%   右＝ノド側の余白
+%   top + height + bottom = 210mm
+%   left + width + right = 148mm
+%
+\usepackage[
+  top=17mm,
+  bottom=17mm,
+  left=17mm,
+  width=111mm,
+  right=20mm,
+  headsep=5mm,
+  footskip=9mm
+]{geometry}
+
+%%-------------------------------
+%% 行間・段組設定
+%%-------------------------------
+\renewcommand{\baselinestretch}{1}  % 行間
+\setlength{\columnsep}{10mm}        % 段間10mm
+
+%%-------------------------------
+%% 日本語フォント設定（必要に応じて有効化）
+%%-------------------------------
+% \usepackage{luatexja-fontspec}
+% \setmainfont{M+ 1m-light}
+% \setmainjfont[BoldFont=Ume Gothic]{M+ 1m-light}
+\usepackage{luatexja-otf}
+
+%%-------------------------------
+%% 日本語特有の拡張
+%%-------------------------------
+\usepackage{pxrubrica} % ルビ（例：\ruby{山﨑}{やま|さき}）
+\usepackage{lltjext}   % 縦中横（\rensuji など）
+
+%%-------------------------------
+%% 表・装飾関連
+%%-------------------------------
+\usepackage{longtable, booktabs} % 表
+\usepackage[usetype1]{uline--}   % 下線・波線
+\usepackage{breakfbox}           % 囲み文字など
+
+%%-------------------------------
+%% 脚注番号の形式変更
+%%-------------------------------
+\renewcommand\thefootnote{（\arabic{footnote}）} % （1）形式
+% \renewcommand\thefootnote{\arabic{footnote}）} % 1）形式（差し替え可）
+
+%%-------------------------------
+%% リンクとしおり
+%%-------------------------------
+\usepackage[hidelinks,unicode=true]{hyperref}
+
+%%-------------------------------
+%% 画像・インデント
+%%-------------------------------
+\usepackage{graphicx}
+\usepackage{indentfirst}  % 章の最初の段落もインデント
+
+%%-------------------------------
+%% 見出しデザイン（titlesec）
+%%-------------------------------
+\usepackage{titlesec}
+
+%%-------------------------------
+%% タイトルページ定義
+%%-------------------------------
+\makeatletter
+\if@titlepage
+  \renewcommand{\maketitle}{%
+    \begin{titlepage}%
+      \let\footnotesize\small
+      \let\footnoterule\relax
+      \let\thanks\p@thanks
+      \let\footnote\thanks
+      \vbox to\textheight\bgroup\tate\hsize\textwidth
+      \null\vfil
+      \vskip 80\p@ % 右余白
+      \begin{center}%
+        %----------------------------------
+        % タイトルと著者名を表示
+        {\LARGE \@title}\hspace{4em}{\large \@author \par}%
+        % タイトルのみ表示したい場合は上行をコメントアウトし、
+        % 次を有効化：
+        % {\LARGE \@title}%
+        %----------------------------------
+      \end{center}\par
+      \vfil{\centering\@thanks}\vfil\null
+      \egroup
+    \end{titlepage}%
+  }
+\fi
+\makeatother
+
+%%-------------------------------
+%% ヘッダー・フッター設定（fancyhdr）
+%%-------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+% 柱（ヘッダー）
+\fancyhead[ol]{\footnotesize\leftmark} %奇数ページ左上に「偶数ページ用の柱＝章」
+\fancyhead[er]{\footnotesize\rightmark} % 偶数ページ右
+
+% ノンブル（ページ番号）
+\fancyfoot[ol]{\footnotesize\thepage}
+\fancyfoot[er]{\footnotesize\thepage}
+
+\renewcommand{\headrulewidth}{0pt} % ヘッダー下線なし
+\renewcommand{\footrulewidth}{0pt} % フッター上線なし
+
+%%-------------------------------
+%% 1頁目を空白ページにしない設定
+%%-------------------------------
+\makeatletter
+\def\cleardoublepage{\clearpage
+  \if@twoside
+    \ifodd\c@page\else
+      \hbox{}\thispagestyle{footnombre}\newpage
+      \if@twocolumn\hbox{}\newpage\fi
+    \fi
+  \fi}
+\makeatother
+
+%%-------------------------------
+%% footnombreスタイル：白紙ページ用
+%%-------------------------------
+\makeatletter
+\def\ps@footnombre{%
+  \let\@mkboth\@gobbletwo
+  \let\ps@jpl@in\ps@footnombre
+  \def\@evenfoot{\hfil\footnotesize\thepage}
+  \def\@oddfoot{\footnotesize\thepage\hfil}
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty}
+\let\ps@jpl@in\ps@footnombre
+\makeatother
+
+%%======================================================================
+%% 目次ページ設定
+%%======================================================================
+
+% 目次のヘッダー削除
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \if@twocolumn\@restonecoltrue\onecolumn
+  \else\@restonecolfalse\fi
+  \chapter*{\contentsname\@mkboth{}{}}
+  \@starttoc{toc}%
+  \if@restonecol\twocolumn\fi
+}
+\makeatother
+
+% hyperrefでページ番号が寝る問題の修正
+\makeatletter
+\def\contentsline#1#2#3#4{%
+  \csname l@#1\endcsname{\hyper@linkstart{link}{#4}{#2}\hyper@linkend}{\rensuji{#3}}}
+\makeatother
+
+% 節以下の点線を三点リーダーに変更
+\makeatletter
+\def\@dottedtocline#1#2#3#4#5{%
+  \vskip\toclineskip \@plus.2\p@%
+  {\setlength{\parfillskip}{0em}%
+   \parindent #2\relax
+   \interlinepenalty\@M
+   \leavevmode
+   \@lnumwidth #3\relax
+   \advance\leftskip \@lnumwidth \hbox{}\hskip -\leftskip
+   {#4}\nobreak
+   \leaders\hbox to 3pt{\hfil\raise3pt\hbox{.}\hfil}%
+   \hfill \nobreak\hbox to\@pnumwidth{%
+     \hss\reset@font\rmfamily\small\normalcolor #5}\par}}
+\makeatother
+
+% 章と節の表示形式
+\makeatletter
+\renewcommand*{\l@chapter}[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \addvspace{0.0em \@plus\p@}%
+    \begingroup
+      \setlength{\parindent}{0em}
+      \leavevmode\bfseries
+      \setlength\@lnumwidth{0em}
+      \advance\leftskip\@lnumwidth\hskip-\leftskip
+      #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par
+    \endgroup
+  \fi}
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{0em}}
+\makeatother
+
+%%======================================================================
+%% 見出し・脚注・キャプション
+%%======================================================================
+
+% 脚注のインデント
+\renewcommand\thefootnote{\rensuji{\arabic{footnote}}}
+\makeatletter
+\long\def\@makefntext#1{\parindent 1em\noindent
+  \@hangfrom{\hbox to 1.8em{\hss{\@makefnmark}}}#1}
+\makeatother
+
+% 見出し番号形式
+\renewcommand{\thechapter}{\rensuji{\arabic{chapter}}} % 章＝アラビア数字
+\renewcommand{\thesection}{\Kanji{section}}            % 節＝漢数字
+
+% 見出しの余白・フォントサイズ
+\titleformat{\chapter}
+  {\vspace{-33.2mm}\normalfont\fontsize{12}{16}\bfseries}{}{3.5em}{}
+
+\titleformat{\section}
+  {\vspace{-20mm}\normalfont\fontsize{10}{15}\bfseries}{\thesection}{1em}{}
+
+% 「第」や「章」をつけない
+\renewcommand{\prepartname}{}
+\renewcommand{\postpartname}{}
+\renewcommand{\prechaptername}{}
+\renewcommand{\postchaptername}{}
+
+%%-------------------------------
+%% 図キャプションまわり
+%%-------------------------------
+\renewcommand{\figurename}{} % 「図」を非表示
+
+\makeatletter
+\renewcommand{\thefigure}{}
+\abovecaptionskip=-8pt
+\setlength\belowcaptionskip{0\p@}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{#1 #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    #1 #2\par
+  \else
+    \global\@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\makeatother
+
+%%-------------------------------
+%% ダッシュ（―）を自動連結
+%%-------------------------------
+\usepackage{newunicodechar}
+\makeatletter
+\chardef\my@J@horizbar="2015
+\newunicodechar{―}{\x@my@dash}
+\def\x@my@dash{\@ifnextchar―{%
+  \my@J@horizbar\kern-.5\zw\my@J@horizbar\kern-.5\zw}{%
+  \my@J@horizbar}}
+\makeatother
+
+%%-------------------------------
+%% の字下げ調整
+%%-------------------------------
+\usepackage[force]{bxjaprnind}
+\useparheadparenindent
+\parheadparenindentamount{-0.5}
+
+%%======================================================================
+%% End of file
+%%======================================================================
