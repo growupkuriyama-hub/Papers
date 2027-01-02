@@ -122,16 +122,16 @@ func (w *Work) readTex() (text, hash string, err error) {
 		return "", "", err
 	}
 	defer r.Close()
-	b, err := readIn(r, w.Tex)
+	b, err := readIn(r, w.src())
 	if err != nil {
 		var ae *AppError
 		if errors.As(err, &ae) {
 			return "", "", err
 		}
-		return "", "", &AppError{Code: "io", Msg: "原稿を読み込めません: " + w.Tex, Detail: err.Error()}
+		return "", "", &AppError{Code: "io", Msg: "原稿を読み込めません: " + w.src(), Detail: err.Error()}
 	}
 	if !utf8.Valid(b) {
-		return "", "", fail("encoding", "原稿 %s が UTF-8 ではありません。壊さないよう、読み込みを中止しました。", w.Tex)
+		return "", "", fail("encoding", "原稿 %s が UTF-8 ではありません。壊さないよう、読み込みを中止しました。", w.src())
 	}
 	return string(b), hashOf(b), nil
 }
@@ -147,7 +147,7 @@ func (w *Work) saveTex(text, base string, force bool) (string, error) {
 		return "", err
 	}
 	defer r.Close()
-	old, err := readIn(r, w.Tex)
+	old, err := readIn(r, w.src())
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return "", &AppError{Code: "io", Msg: "原稿を確認できないため保存しませんでした。", Detail: err.Error()}
 	}
@@ -164,7 +164,7 @@ func (w *Work) saveTex(text, base string, force bool) (string, error) {
 		}
 		w.backup(old, force)
 	}
-	if err := writeIn(r, w.Tex, b); err != nil {
+	if err := writeIn(r, w.src(), b); err != nil {
 		return "", &AppError{Code: "io", Msg: "原稿を保存できませんでした。編集内容は画面と自動バックアップに残っています。", Detail: err.Error()}
 	}
 	w.dropDraft()
@@ -179,7 +179,13 @@ type draft struct {
 	Time string `json:"time"`
 }
 
-func (w *Work) draftFile() string { return w.home.path("data", "drafts", w.ID+".json") }
+func (w *Work) draftFile() string {
+	name := w.ID
+	if w.src() != w.Tex {
+		name += "@" + strings.ReplaceAll(w.src(), "/", "@") // id に「@」は使えないので、ほかの作品と衝突しない
+	}
+	return w.home.path("data", "drafts", name+".json")
+}
 
 func (w *Work) writeDraft(text, base string) error {
 	b, _ := json.Marshal(draft{text, base, time.Now().Format("2006-01-02 15:04:05")})
@@ -232,7 +238,10 @@ func (w *Work) backup(old []byte, always bool) {
 		return
 	}
 	dir := w.dataDir("backups")
-	ext := path.Ext(w.Tex)
+	if w.src() != w.Tex { // 分割ファイルは、ファイルごとに世代を数える
+		dir = filepath.Join(dir, "分割", filepath.FromSlash(strings.TrimSuffix(w.src(), ".tex")))
+	}
+	ext := path.Ext(w.src())
 	var names []string
 	list, _ := os.ReadDir(dir) // 名前順（＝時刻順）
 	for _, e := range list {
@@ -245,7 +254,7 @@ func (w *Work) backup(old []byte, always bool) {
 			return
 		}
 	}
-	base := strings.TrimSuffix(path.Base(w.Tex), ext)
+	base := strings.TrimSuffix(path.Base(w.src()), ext)
 	name := filepath.Join(dir, time.Now().Format("20060102-150405.000")+"_"+base+ext)
 	if writeFile(name, old) != nil {
 		return

@@ -29,6 +29,7 @@ func on[T any](f func(s *server, id int64, a T) (any, []byte, error)) handler {
 type none struct{}
 type workArg struct {
 	Work string `json:"work"`
+	File string `json:"file"` // 分割ファイル。空なら主原稿
 }
 
 func init() {
@@ -66,7 +67,7 @@ func init() {
 			return map[string]bool{"ok": true}, nil, w.fetchInitial(s.ctx, func(t string) { s.progress(id, t) })
 		}),
 		"read": on(func(s *server, _ int64, a workArg) (any, []byte, error) {
-			w, err := s.home.work(a.Work)
+			w, err := a.open(s.home)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -74,10 +75,10 @@ func init() {
 			if err != nil {
 				return nil, nil, err
 			}
-			return map[string]any{"text": text, "hash": hash, "draft": w.readDraft()}, nil, nil
+			return map[string]any{"text": text, "hash": hash, "draft": w.readDraft(), "files": w.sources()}, nil, nil
 		}),
 		"hash": on(func(s *server, _ int64, a workArg) (any, []byte, error) {
-			w, err := s.home.work(a.Work)
+			w, err := a.open(s.home)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -90,7 +91,7 @@ func init() {
 			Base  string `json:"base"`
 			Force bool   `json:"force"`
 		}) (any, []byte, error) {
-			w, err := s.home.work(a.Work)
+			w, err := a.open(s.home)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -102,14 +103,14 @@ func init() {
 			Text string `json:"text"`
 			Base string `json:"base"`
 		}) (any, []byte, error) {
-			w, err := s.home.work(a.Work)
+			w, err := a.open(s.home)
 			if err != nil {
 				return nil, nil, err
 			}
 			return true, nil, w.writeDraft(a.Text, a.Base)
 		}),
 		"dropDraft": on(func(s *server, _ int64, a workArg) (any, []byte, error) {
-			w, err := s.home.work(a.Work)
+			w, err := a.open(s.home)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -189,6 +190,7 @@ func init() {
 			if m == nil {
 				return map[string]any{"gen": ""}, nil, nil
 			}
+			m.Fresh = w.fresh(m)
 			if m.Gen == a.Have {
 				return m, nil, nil
 			}
@@ -207,7 +209,10 @@ func init() {
 			if err != nil {
 				return nil, nil, err
 			}
-			line, boxes := st.view(w.Tex, a.Line)
+			if w, err = w.withFile(a.File); err != nil {
+				return nil, nil, err
+			}
+			line, boxes := st.view(w.src(), a.Line)
 			return map[string]any{"line": line, "boxes": boxes}, nil, nil
 		}),
 		"syncEdit": on(func(s *server, _ int64, a struct {

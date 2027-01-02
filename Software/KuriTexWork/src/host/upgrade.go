@@ -70,7 +70,7 @@ func (h *Home) openUpgrade(ctx context.Context) (*upgradeSource, error) {
 	if err != nil {
 		c = &Config{} // 作品設定に誤りがあっても、版の更新はできるようにする
 	}
-	w := &Work{Content{ID: "_upgrade", Repository: upgradeRepo, Branch: upgradeBranch, Directory: upgradeDir}, h, c}
+	w := &Work{Content: Content{ID: "_upgrade", Repository: upgradeRepo, Branch: upgradeBranch, Directory: upgradeDir}, home: h, conf: c}
 	fresh := false
 	if _, err := os.Stat(filepath.Join(w.repoDir(), "HEAD")); err != nil {
 		fresh = true

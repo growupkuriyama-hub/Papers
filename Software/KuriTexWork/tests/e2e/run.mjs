@@ -165,8 +165,11 @@ await test("14 拡大・縮小・回転時の SyncTeX", async () => {
 });
 await test("14b 数式上のクリックと、組版後に編集した場合の追従", async () => {
   let m, P = 20;
+  for (;;) { m = null;
   for (; P < 70 && !m; P++) { await toPage(a, P); m = await a.evaluate(P => { const v = document.getElementById("pdf").getBoundingClientRect(); for (const s of document.querySelectorAll('.pdf-scroll:not(.waiting) .page[data-page-number="' + P + '"] .textLayer span')) { const r = s.getBoundingClientRect(); if (/^[A-Z=→]$/.test(s.textContent.trim()) && r.top > v.top + 40 && r.bottom < v.bottom - 40) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; } }, P); }
-  P--; ok(m, "数式が見つからない"); await a.keyboard.down("Control"); await a.mouse.click(m.x, m.y); await a.keyboard.up("Control"); await until(a, /原稿/); await a.waitForTimeout(300);
+  P--; ok(m, "数式が見つからない"); await a.evaluate(() => { document.getElementById("st-msg").textContent = ""; }); await a.keyboard.down("Control"); await a.mouse.click(m.x, m.y); await a.keyboard.up("Control"); await until(a, /移動しました/); await a.waitForTimeout(300);
+  if (await a.$eval("#tb-file", e => e.hidden || e.value === "main.tex")) break; // 図の中の数式は、図のファイルが開く
+  await a.selectOption("#tb-file", "main.tex"); await a.waitForFunction(() => /全\d{4}行/.test(document.getElementById("st-pos").textContent)); P++; }
   const n0 = await line(a); ok(/[\\$]/.test(src.split("\n").slice(n0 - 2, n0 + 1).join("")), `数式のない行 ${n0}`);
   await goto(a, 5); await a.keyboard.press("Home"); await a.keyboard.insertText("%a\n%b\n%c\n"); await a.waitForTimeout(200);
   ok(/変更前/.test(await a.textContent("#st-sync")), "世代の違いを表示していない");

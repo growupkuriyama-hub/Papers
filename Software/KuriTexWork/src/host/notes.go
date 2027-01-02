@@ -138,7 +138,7 @@ func (h *Home) noteFile(rel string) string {
 
 // notesWork は、gitsync.go の部品をコメント用リポジトリに向けて使うための仮の作品。id は「_」で始まるので、作品とは重ならない。
 func (h *Home) notesWork(conf *Config) *Work {
-	return &Work{Content{ID: "_notes", Title: "コメント", Repository: notesRepo, Branch: "main", Directory: notesDir, Tex: "_.tex", Pdf: "_.pdf"}, h, conf}
+	return &Work{Content: Content{ID: "_notes", Title: "コメント", Repository: notesRepo, Branch: "main", Directory: notesDir, Tex: "_.tex", Pdf: "_.pdf"}, home: h, conf: conf}
 }
 
 func (h *Home) notesList(work string) ([]json.RawMessage, error) {

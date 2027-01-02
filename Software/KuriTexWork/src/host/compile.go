@@ -54,10 +54,12 @@ type compileResult struct {
 }
 
 type previewMeta struct {
-	Gen     string `json:"gen"`
-	TexHash string `json:"texHash"`
-	Engine  string `json:"engine"`
-	Time    string `json:"time"`
+	Gen     string            `json:"gen"`
+	TexHash string            `json:"texHash"`
+	Engine  string            `json:"engine"`
+	Time    string            `json:"time"`
+	Hashes  map[string]string `json:"hashes,omitempty"` // 組版した時点の各原稿
+	Fresh   bool              `json:"fresh,omitempty"`  // 今の原稿から作ったものか（応答のときだけ入れる）
 }
 
 const (
@@ -183,6 +185,7 @@ func (w *Work) compile(ctx context.Context, engID string, progress func(string))
 	if err != nil {
 		return nil, err
 	}
+	hashes := w.inputHashes()
 	res := &compileResult{Engine: engID, Errors: []texError{}}
 	start := time.Now()
 	var saved map[string][]byte
@@ -211,7 +214,7 @@ func (w *Work) compile(ctx context.Context, engID string, progress func(string))
 	if err != nil {
 		return nil, err
 	}
-	meta := previewMeta{Gen: time.Now().Format("20060102150405") + "-" + randHex()[:6], TexHash: texHash, Engine: engID, Time: time.Now().Format("2006-01-02 15:04:05")}
+	meta := previewMeta{Gen: time.Now().Format("20060102150405") + "-" + randHex()[:6], TexHash: texHash, Hashes: hashes, Engine: engID, Time: time.Now().Format("2006-01-02 15:04:05")}
 	if !res.OK {
 		res.HasPDF = w.hasPDF()
 		b, _ := json.Marshal(meta)

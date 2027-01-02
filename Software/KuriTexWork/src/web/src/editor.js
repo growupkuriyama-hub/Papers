@@ -119,6 +119,13 @@ export class TexEditor {
 
   track(doc = this.doc) { const t = new Tracker(doc); this.#trackers.add(t); return t; }
   untrack(t) { this.#trackers.delete(t); }
+  /** 別のファイルを開く前に使っていた tracker を、開き直した原稿で引き継ぐ。was: 離れたときの原稿 */
+  adopt(t, was) {
+    const a = was.toString(), b = this.doc.toString();
+    if (a !== b) t.changes = t.changes.compose(ChangeSet.of(diff(a, b, { scanLimit: 2000, timeout: 300 }).map(c => ({ from: c.fromA, to: c.toA, insert: this.doc.slice(c.fromB, c.toB) })), a.length));
+    this.#trackers.add(t);
+    return t;
+  }
 
   /** tracker の時点の原稿が text に変わったものとして取り込む。その後の編集は保たれる */
   absorb(tracker, text) {

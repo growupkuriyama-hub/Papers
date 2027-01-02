@@ -741,8 +741,8 @@ func (w *Work) apply(ctx context.Context, g *git, cs []change) error {
 			c.data = m
 		}
 		if cur != nil {
-			if c.rel == w.Tex {
-				w.backup(cur, true)
+			if t, err := w.withFile(c.rel); err == nil { // .tex は、ふだんの保存と同じ世代の控えへ
+				t.backup(cur, true)
 			} else if c.data == nil {
 				writeFile(filepath.Join(w.dataDir("backups"), "removed", time.Now().Format("20060102-150405"), filepath.FromSlash(c.rel)), cur)
 			}

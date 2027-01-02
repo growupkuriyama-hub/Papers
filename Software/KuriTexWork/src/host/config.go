@@ -177,6 +177,7 @@ type Work struct {
 	Content
 	home *Home
 	conf *Config
+	file string // 主原稿以外を読み書きするときの相対パス（withFile）
 }
 
 func (h *Home) work(id string) (*Work, error) {
@@ -186,7 +187,7 @@ func (h *Home) work(id string) (*Work, error) {
 	}
 	for _, x := range c.Contents {
 		if x.ID == id {
-			return &Work{x, h, c}, nil
+			return &Work{Content: x, home: h, conf: c}, nil
 		}
 	}
 	for _, p := range c.Problems {

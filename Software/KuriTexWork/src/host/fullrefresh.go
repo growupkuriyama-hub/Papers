@@ -248,7 +248,7 @@ func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullRes
 		byRepo[strings.ToLower("growupkuriyama-hub/"+name)] = gs[i]
 	}
 	for i, c := range conf.Contents {
-		w := &Work{c, h, conf}
+		w := &Work{Content: c, home: h, conf: conf}
 		if !w.ready() { // まだ開いていない作品は、最初に開くときに最新版を取得する
 			continue
 		}
