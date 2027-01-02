@@ -343,6 +343,9 @@ type updateResult struct {
 	TexChanged bool           `json:"texChanged"`
 }
 
+// 全刷新だけが使う makePlan の選択。統合せず、GitHub にあるファイルはすべて GitHub の内容にする
+const overwriteAll = "overwrite"
+
 type pending struct {
 	Remote string `json:"remote"`
 	Folder string `json:"folder"`
@@ -406,7 +409,7 @@ func (w *Work) makePlan(ctx context.Context, g *git, base, remote string, choice
 			need[p] = e
 		}
 	}
-	if choice == "" {
+	if choice == "" || choice == overwriteAll {
 		if err := fetchBlobs(ctx, g, uniqueSHAs(need)); err != nil {
 			return nil, err
 		}
@@ -483,6 +486,12 @@ func (w *Work) makePlan(ctx context.Context, g *git, base, remote string, choice
 		case !inL:
 			// ローカルで消えたファイルは GitHub から復元する。GitHub 側は削除しない
 			if inR {
+				if err := take(); err != nil {
+					return nil, err
+				}
+			}
+		case choice == overwriteAll:
+			if inB || inR { // PC だけにある新規ファイルは残す
 				if err := take(); err != nil {
 					return nil, err
 				}

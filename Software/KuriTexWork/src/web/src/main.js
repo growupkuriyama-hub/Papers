@@ -447,16 +447,34 @@ async function update(upload = false) {
     updating = false; $("tb-update").disabled = $("tb-upload").disabled = !writable;
   }
 }
-// ---------- 全刷新（PC の Papers と Research-Library を GitHub の main に戻す。works/ には触れない） ----------
+// ---------- 全刷新（PC の Papers・Research-Library と、取得済みの全作品の原稿を GitHub の最新版にする） ----------
 async function fullRefresh() {
   if (compiling || updating) return say("組版または更新が終わってから押してください");
   updating = true; fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
   try {
-    say("GitHub に接続しています", true);
-    const clones = await host.call("fullRefresh", {}, t => say(t, true));
-    if (clones.every(c => c.latest)) return void say("Papers と Research-Library は、すでに GitHub の最新版です", true);
-    const sum = f => clones.reduce((n, c) => n + f(c), 0), lost = [["未コミットの変更", c => c.dirty.length], ["未送信のコミット", c => c.unpushed], ["未登録ファイル", c => c.overwrite.length]].map(([n, f]) => [n, sum(f)]).filter(x => x[1]);
-    say("全刷新が完了しました" + (lost.length ? `（上書き: ${lost.map(x => x.join(" ") + "件").join("、")}）` : ""), true);
+    const r = await serial(async () => {
+      const mine = ready && writable;
+      if (mine && !await saveNow({ silent: true })) return; // 画面の編集も、上書き前の控えに入れる
+      const at = mine && editor.track(savedDoc); // 通信中に打った文字は残す
+      if (at) at.changes = editorDiff(savedDoc);
+      try {
+        say("GitHub に接続しています", true);
+        const r = await host.call("fullRefresh", {}, t => say(t, true));
+        if (r.works.some(w => w.id === info?.id && !w.error)) { if (mine) await takeFile(at); else if (ready) await reloadReadOnly(); }
+        return r;
+      } finally { if (at) editor.untrack(at); }
+    });
+    if (!r) return;
+    const clones = r.clones, bad = r.works.filter(w => w.error), good = r.works.filter(w => !w.error), over = good.filter(w => w.lost);
+    if (over.length) notice(`GitHub に送っていない変更を上書きしました: ${names(over.map(w => w.title))}。上書き前の内容は、控えの「全刷新」フォルダーにあります。`,
+      ...over.slice(0, 3).map(w => [`控えを開く（${w.title}）`, () => host.call("openFolder", { work: w.id, kind: "backup" }).catch(errorDialog)]), ["閉じる"]);
+    if (bad.length) {
+      say(`全刷新: ${bad.length}作品の原稿を最新版にできませんでした`, true);
+      return void await ask({ title: "全刷新", body: "次の作品の原稿は、最新版にできませんでした（ほかは完了しています）。", detail: bad.map(w => `${w.title}: ${w.error}`).join("\n"), buttons: [["閉じる", null]] });
+    }
+    if (clones.every(c => c.latest) && !good.length) return void say("Papers・Research-Library と原稿は、すでに GitHub の最新版です", true);
+    const sum = f => clones.reduce((n, c) => n + f(c), 0), lost = [["未コミットの変更", c => c.dirty.length], ["未送信のコミット", c => c.unpushed], ["未登録ファイル", c => c.overwrite.length]].map(([n, f]) => [n, sum(f)]).concat([["未送信の原稿", good.reduce((n, w) => n + w.lost, 0)]]).filter(x => x[1]);
+    say(`全刷新が完了しました。原稿の更新: ${good.length}作品` + (lost.length ? `（上書き: ${lost.map(x => x.join(" ") + "件").join("、")}）` : ""), true);
   } catch (e) { say(""); await errorDialog(e); } finally {
     updating = false; fullButton.disabled = false; $("tb-update").disabled = $("tb-upload").disabled = !(ready && writable);
   }
@@ -803,7 +821,7 @@ new Menubar($("menubar"), [
   ["全刷新", null, fullRefresh, icons.blank],
 ], () => ready && editor.focus());
 const fullButton = $("menubar").lastElementChild;
-fullButton.title = "PC の Papers と Research-Library を GitHub の最新版で上書きします（確認なしで、すぐ動きます）";
+fullButton.title = "PC の Papers・Research-Library と、KuriTexWork の全作品の原稿を GitHub の最新版で上書きします（確認なしで、すぐ動きます）";
 
 function help() {
   return ask({ title: "操作の一覧", buttons: [["閉じる", null]], body: [
@@ -817,7 +835,7 @@ function help() {
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
     "PDFの文字を選ぶ　「💬 コメント」でその場所にメモ（スマホ版と同期。原稿は変えません）",
     "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
-    "「全刷新」でPCの Papers と Research-Library を GitHub の最新版で上書き",
+    "「全刷新」でPCの Papers・Research-Library と全作品の原稿を GitHub の最新版で上書き",
   ].join("\n") });
 }
 async function revert() {

@@ -1,12 +1,16 @@
 package main
 
-// 全刷新。%USERPROFILE%\Documents\GitHub にある Papers と Research-Library を、GitHub の main と同じ状態に戻す。
-// 次の PowerShell と同じ操作で、対象のフォルダー・リポジトリ・ブランチは固定（引数では変えられない）。
+// 全刷新。次の2つを、まとめて GitHub の最新版にする。
+//   1. %USERPROFILE%\Documents\GitHub にある Papers と Research-Library
+//   2. KuriTexWork の原稿（works/ に取得済みの全作品。1.9.0）
+//
+// 1 は次の PowerShell と同じ操作で、対象のフォルダー・リポジトリ・ブランチは固定（引数では変えられない）。
 //
 //	git fetch origin
 //	git reset --hard origin/main
 //
-// PowerShell と同じく確認は取らず、失われたものの件数を結果で知らせる。送信はしない。works/ には触れない。
+// PowerShell と同じく確認は取らず、失われたものの件数を結果で知らせる。送信はしない。
+// 2 は統合せずに上書きする。GitHub に送っていない変更は、上書きの前に data/backups/<id>/全刷新/ へ控える。
 
 import (
 	"context"
@@ -15,6 +19,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 )
 
 const cloneTarget = "refs/remotes/origin/main"
@@ -109,7 +114,88 @@ func inspectClone(ctx context.Context, g *git, dir, name string) (cloneState, er
 	return c, nil
 }
 
-func (h *Home) fullRefresh(ctx context.Context, progress func(string)) ([]cloneState, error) {
+// 原稿を最新版にした結果。変更も失敗も無かった作品は含めない
+type workState struct {
+	ID    string `json:"id"`
+	Title string `json:"title"`
+	Lost  int    `json:"lost"`  // 上書きした未送信のファイル数（控えあり）
+	Error string `json:"error"` // 空でなければ、この作品は変更していない
+}
+
+type fullResult struct {
+	Clones []cloneState `json:"clones"`
+	Works  []workState  `json:"works"`
+}
+
+// unchangedRemote は、作品フォルダーが前回の同期から GitHub で変わっていないことを、取得済みの clone で確かめる。
+// 変わっていない作品では通信を省く。分からなければ false。
+func (w *Work) unchangedRemote(ctx context.Context, g *git, clones map[string]*git) bool {
+	c := clones[strings.ToLower(w.Repository)]
+	if c == nil || w.Branch != "main" {
+		return false
+	}
+	now, err1 := c.out(ctx, "rev-parse", "--verify", "--quiet", cloneTarget+":"+w.Directory)
+	old, err2 := g.out(ctx, "rev-parse", "--verify", "--quiet", baseRef+":"+w.Directory)
+	return err1 == nil && err2 == nil && now != "" && now == old
+}
+
+// overwrite は、作品を GitHub の内容にする。送信はしない。
+func (w *Work) overwrite(ctx context.Context, clones map[string]*git) (changed bool, lost int, err error) {
+	unlock, err := w.lock("sync", 5*time.Second)
+	if err != nil {
+		return false, 0, err
+	}
+	defer unlock()
+	g, err := w.openRepo(ctx)
+	if err != nil {
+		return false, 0, err
+	}
+	remote := baseRef
+	if !w.unchangedRemote(ctx, g, clones) {
+		if err := w.fetch(ctx, g); err != nil {
+			return false, 0, err
+		}
+		remote = w.remoteRef()
+	}
+	if remote, err = g.out(ctx, "rev-parse", remote); err != nil {
+		return false, 0, explainGit(err, "最新状態の確認")
+	}
+	rt, err := w.tree(ctx, g, remote)
+	if err != nil {
+		return false, 0, err
+	}
+	if _, ok := rt[w.Tex]; !ok {
+		return false, 0, fail("notfound", "GitHub に原稿が見つかりません: %s/%s", w.Directory, w.Tex)
+	}
+	bt, err := w.tree(ctx, g, baseRef)
+	if err != nil {
+		return false, 0, err
+	}
+	pl, err := w.makePlan(ctx, g, baseRef, remote, overwriteAll)
+	if err != nil {
+		return false, 0, err
+	}
+	dir := filepath.Join(w.dataDir("backups"), "全刷新", time.Now().Format("20060102-150405.000"))
+	for _, c := range pl.local {
+		if c.old == nil || blobSHA(c.old) == bt[c.rel].sha {
+			continue // GitHub にある（あった）内容なので、失われない
+		}
+		if err := writeFile(filepath.Join(dir, filepath.FromSlash(c.rel)), c.old); err != nil {
+			return false, 0, &AppError{Code: "io", Msg: "未送信の変更を控えられないため、上書きしませんでした。", Detail: err.Error()}
+		}
+		lost++
+	}
+	if err := w.apply(ctx, g, pl.local); err != nil {
+		return false, 0, err
+	}
+	if _, err := g.out(ctx, "update-ref", baseRef, remote); err != nil {
+		return false, 0, explainGit(err, "同期情報の記録")
+	}
+	os.Remove(w.pendingFile()) // 競合は GitHub の内容で決着した
+	return len(pl.local) > 0, lost, nil
+}
+
+func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullResult, error) {
 	conf, err := h.loadConfig()
 	if err != nil {
 		return nil, err
@@ -151,5 +237,26 @@ func (h *Home) fullRefresh(ctx context.Context, progress func(string)) ([]cloneS
 		}
 		done += name + " は完了しています。"
 	}
-	return clones, nil
+	res := &fullResult{Clones: clones, Works: []workState{}}
+	byRepo := map[string]*git{}
+	for i, name := range cloneNames {
+		byRepo[strings.ToLower("growupkuriyama-hub/"+name)] = gs[i]
+	}
+	for i, c := range conf.Contents {
+		w := &Work{c, h, conf}
+		if !w.ready() { // まだ開いていない作品は、最初に開くときに最新版を取得する
+			continue
+		}
+		progress(fmt.Sprintf("原稿を最新版にしています（%d/%d）%s", i+1, len(conf.Contents), w.Title))
+		// 1作品の失敗で、ほかの作品を止めない
+		changed, lost, err := w.overwrite(ctx, byRepo)
+		s := workState{ID: w.ID, Title: w.Title, Lost: lost}
+		if err != nil {
+			s.Error = err.Error()
+		}
+		if changed || err != nil {
+			res.Works = append(res.Works, s)
+		}
+	}
+	return res, nil
 }

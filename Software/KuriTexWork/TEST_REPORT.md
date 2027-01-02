@@ -108,3 +108,7 @@ install.bat、再インストール時の設定保持、TeX Live の自動検出
 ## 1.8.8（MiKTeX の日本語フォント）
 
 実機の記録（`Could not locate a virtual/physical font for TFM "uprml-h"`）を、対応表 `kanjix.map` を読まない dvipdfmx で再現し、修正後の成功を確認（`src/host/miktex_test.go`）。同じ状態で「デデキントの切断キャンプ」の実原稿を変換し、169ページ、原ノ味明朝・原ノ味角ゴシックの埋め込みを確認。**実機 Windows の MiKTeX での PDF 変換とフォントの自動導入は未確認**。
+
+## 1.9.0（全刷新で原稿も最新版に）
+
+代用リポジトリで確認（`src/host/fullrefresh_test.go` の `TestFullRefreshWorks`、`tests/e2e/fullrefresh.mjs`）。双方の変更・PC だけの変更・GitHub だけの変更・GitHub での削除・PC だけの新規ファイル・未取得の作品・原稿が GitHub から消えた作品、未送信だった内容の控え、送信しないこと、差分がなければ何もしないこと、その後の「Up決定🔥」を確認。実ブラウザで、開いている原稿の置き換えと、未保存の編集が控えに残ることを確認。`tests/e2e/upgrade.mjs` は合格。日本語 TeX が必要な単体試験は、この回の環境では従来どおり不合格。**実機 Windows と、実物の GitHub での動作は未確認**。

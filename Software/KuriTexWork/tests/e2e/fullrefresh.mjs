@@ -16,11 +16,15 @@ const file = path.join(pc, "Papers/a.tex"), read = () => fs.readFileSync(file, "
 const until = re => a.waitForFunction(s => new RegExp(s).test(document.getElementById("st-msg").textContent), re, { timeout: 20000 });
 ok(await a.$eval("#menubar", m => m.lastElementChild.textContent === "全刷新" && !!m.lastElementChild.querySelector("svg") && m.lastElementChild.previousElementSibling.textContent === "ヘルプ"), "メニューの右端（ヘルプの右）に白紙アイコン付きで表示");
 await a.click(B); await until("すでに GitHub の最新版"); ok(!await a.$("dialog[open]"), "最新ならそう知らせる");
-push("v2"); fs.writeFileSync(file, "手元の変更");
+f.otherEdit("\\begin{document}", "\\begin{document}%GitHubの変更"); push("v2"); fs.writeFileSync(file, "手元の変更");
 await a.click("#editor .cm-line >> nth=0"); await a.keyboard.press("End"); await a.keyboard.insertText("%編集中");
-await a.click(B); await until("全刷新が完了しました（上書き: 未コミットの変更 1件）"); ok(!await a.$("dialog[open]"), "確認画面を出さずに完了し、上書きした件数を表示"); await a.screenshot({ path: "/tmp/fullrefresh.png" });
+await a.click(B); await until("全刷新が完了しました。原稿の更新: 1作品（上書き: 未コミットの変更 1件、未送信の原稿 1件）"); ok(!await a.$("dialog[open]"), "確認画面を出さずに完了し、上書きした件数を表示"); await a.screenshot({ path: "/tmp/fullrefresh.png" });
 ok(read() === "v2" && sh(path.join(pc, "Papers"), "git", "rev-parse", "HEAD") === sh(gh, "git", "rev-parse", "main"), "GitHub の最新版になった");
-ok((await a.textContent("#editor")).includes("%編集中") && !await a.isDisabled("#tb-update") && !await a.isDisabled(B), "編集中の原稿はそのまま、ボタンは再び使える");
+const ed = () => a.textContent("#editor"), tex = () => fs.readFileSync(f.tex, "utf8"), remote = () => f.show("Translations/01_kanazawa-formal-grammar/main.tex");
+ok((await ed()).includes("%GitHubの変更") && !(await ed()).includes("%編集中") && tex().trim() === remote() && !remote().includes("%編集中"), "開いている原稿も GitHub の最新版になり、送信はしない");
+const bk = path.join(f.home, "data/backups/kanazawa/全刷新"); ok(fs.readFileSync(path.join(bk, fs.readdirSync(bk)[0], "main.tex"), "utf8").includes("%編集中") && /控えを開く/.test(await a.textContent("#notice")), "未保存・未送信だった編集は控えに残り、画面に知らせる");
+await a.click("#notice >> text=閉じる");
+ok(!await a.isDisabled("#tb-update") && !await a.isDisabled(B), "ボタンは再び使える");
 await a.click("#menubar >> text=ヘルプ"); await a.waitForSelector(".menu"); await a.keyboard.press("ArrowRight"); await a.waitForTimeout(200); ok(await a.$eval("#menubar", m => m.firstElementChild.classList.contains("open")), "矢印キーでのメニュー移動は従来どおり");
 fs.renameSync(path.join(pc, "Papers"), path.join(pc, "x")); await a.keyboard.press("Escape"); await a.click(B); await a.waitForSelector("dialog[open]"); ok(/見つかりません/.test(await a.textContent("dialog")), "フォルダーがなければ場所を示して中止");
 ok(!errors.length, "画面の例外なし " + errors.join()); await c.close();

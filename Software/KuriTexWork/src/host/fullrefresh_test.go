@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -16,7 +17,6 @@ func cloneFixture(t *testing.T) (h *Home, pc, other string) {
 		must(t, os.MkdirAll(d, 0o755))
 	}
 	put(t, h.path("config", "contents.json"), `{"contents":[]}`)
-	put(t, h.path("works", "kanazawa", "main.tex"), "works")
 	put(t, filepath.Join(base, "gitconfig"), "[user]\n name=T\n email=t@example.com\n[init]\n defaultBranch=main\n[url \"file://"+filepath.ToSlash(filepath.Join(base, "gh"))+"/\"]\n insteadOf=https://github.com/\n")
 	t.Setenv("GIT_CONFIG_GLOBAL", filepath.Join(base, "gitconfig"))
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
@@ -50,8 +50,9 @@ func slurp(t *testing.T, p ...string) string {
 
 func TestFullRefresh(t *testing.T) {
 	h, pc, other := cloneFixture(t)
-	plan, err := h.fullRefresh(bg, quiet)
+	res, err := h.fullRefresh(bg, quiet)
 	must(t, err)
+	plan := res.Clones
 	if !plan[0].Latest || !plan[1].Latest {
 		t.Fatalf("最新のはず: %+v", plan)
 	}
@@ -65,8 +66,9 @@ func TestFullRefresh(t *testing.T) {
 	put(t, filepath.Join(R, "b.tex"), "local\n")
 	sh(t, R, "git", "commit", "-qam", "local")
 
-	plan, err = h.fullRefresh(bg, quiet)
+	res, err = h.fullRefresh(bg, quiet)
 	must(t, err)
+	plan = res.Clones
 	p, r := plan[0], plan[1]
 	if p.Incoming != 1 || p.Branch != "main" || strings.Join(p.Dirty, ",") != "原稿.tex" || strings.Join(p.Overwrite, ",") != "new.tex" || p.Unpushed != 0 || p.Latest {
 		t.Fatalf("Papers: %+v", p)
@@ -77,7 +79,7 @@ func TestFullRefresh(t *testing.T) {
 	if slurp(t, P, "原稿.tex") != "v2\n" || slurp(t, P, "new.tex") != "github\n" || slurp(t, P, "b.tex") != "b1\n" || slurp(t, R, "b.tex") != "b1\n" {
 		t.Fatal("最新版になっていない")
 	}
-	if slurp(t, P, "memo.txt") != "メモ\n" || slurp(t, h.path("works", "kanazawa", "main.tex")) != "works" {
+	if slurp(t, P, "memo.txt") != "メモ\n" {
 		t.Fatal("対象外のファイルに触れた")
 	}
 	for _, n := range cloneNames {
@@ -85,10 +87,91 @@ func TestFullRefresh(t *testing.T) {
 			t.Fatal(n + " が GitHub と違う")
 		}
 	}
-	plan, err = h.fullRefresh(bg, quiet)
+	res, err = h.fullRefresh(bg, quiet)
 	must(t, err)
+	plan = res.Clones
 	if !plan[0].Latest || !plan[1].Latest {
 		t.Fatalf("最新のはず: %+v", plan)
+	}
+}
+
+// 原稿（works/）も、差分のある作品だけ GitHub の内容になる
+func TestFullRefreshWorks(t *testing.T) {
+	h, _, other := cloneFixture(t)
+	P, R := filepath.Join(other, "Papers"), filepath.Join(other, "Research-Library")
+	otherCommit(t, P, map[string]string{"a/main.tex": "a1\n\nx\n", "a/fig.txt": "f1\n", "a/old.txt": "o\n", "b/main.tex": "b1\n", "c/main.tex": "c1\n"})
+	otherCommit(t, R, map[string]string{"d/main.tex": "d1\n", "e/main.tex": "e1\n"})
+	put(t, h.path("config", "contents.json"), `{"contents":[
+{"id":"a","title":"A","repository":"growupkuriyama-hub/Papers","directory":"a"},{"id":"b","title":"B","repository":"growupkuriyama-hub/Papers","directory":"b"},
+{"id":"c","title":"C","repository":"growupkuriyama-hub/Papers","directory":"c"},{"id":"d","title":"D","repository":"growupkuriyama-hub/Research-Library","directory":"d"},
+{"id":"e","title":"E","repository":"growupkuriyama-hub/Research-Library","directory":"e"}]}`)
+	for _, id := range []string{"a", "b", "d", "e"} { // c は未取得のまま
+		w, err := h.work(id)
+		must(t, err)
+		must(t, w.fetchInitial(bg, quiet))
+	}
+	W := func(p ...string) string { return h.path(append([]string{"works"}, p...)...) }
+	run := func() string {
+		t.Helper()
+		r, err := h.fullRefresh(bg, quiet)
+		must(t, err)
+		s := ""
+		for _, w := range r.Works {
+			s += fmt.Sprintf("%s%d%v ", w.ID, w.Lost, w.Error != "")
+		}
+		return s
+	}
+	if s := run(); s != "" {
+		t.Fatal("差分なしのはず: " + s)
+	}
+	// a: 双方が変更（離れた行なので、リフレッシュなら統合される）＋図版の変更＋GitHub での削除＋PC だけの新規。b: PC だけ変更。d: GitHub だけ変更。e: GitHub で原稿が消えた
+	must(t, os.Remove(filepath.Join(P, "a", "old.txt")))
+	otherCommit(t, P, map[string]string{"a/main.tex": "a2\n\nx\n"})
+	must(t, os.Remove(filepath.Join(R, "e", "main.tex")))
+	otherCommit(t, R, map[string]string{"d/main.tex": "d2\n", "e/other.tex": "x"})
+	put(t, W("a", "main.tex"), "a1\n\nmine\n")
+	put(t, W("a", "fig.txt"), "myfig\n")
+	put(t, W("a", "new.tex"), "new\n")
+	put(t, W("b", "main.tex"), "mine\n")
+	heads := sh(t, P, "git", "ls-remote", "origin") + sh(t, R, "git", "ls-remote", "origin")
+	if s := run(); s != "a2false b1false d0false e0true " {
+		t.Fatal(s)
+	}
+	for p, want := range map[string]string{W("a", "main.tex"): "a2\n\nx\n", W("a", "fig.txt"): "f1\n", W("a", "new.tex"): "new\n", W("b", "main.tex"): "b1\n", W("d", "main.tex"): "d2\n", W("e", "main.tex"): "e1\n"} {
+		if got := slurp(t, p); got != want {
+			t.Errorf("%s: %q", p, got)
+		}
+	}
+	if _, err := os.Stat(W("a", "old.txt")); err == nil {
+		t.Error("GitHub で消えたファイルが残った")
+	}
+	if _, err := os.Stat(W("c")); err == nil {
+		t.Error("未取得の作品を取得した")
+	}
+	saved := ""
+	for _, p := range []string{"a/全刷新/*/main.tex", "a/全刷新/*/fig.txt", "b/全刷新/*/main.tex"} {
+		m, _ := filepath.Glob(h.path("data", "backups", filepath.FromSlash(p)))
+		if len(m) != 1 {
+			t.Fatal(p, m)
+		}
+		saved += slurp(t, m[0])
+	}
+	if saved != "a1\n\nmine\nmyfig\nmine\n" {
+		t.Errorf("控え: %q", saved)
+	}
+	if heads != sh(t, P, "git", "ls-remote", "origin")+sh(t, R, "git", "ls-remote", "origin") {
+		t.Error("GitHub に送信した")
+	}
+	if s := run(); s != "e0true " {
+		t.Fatal("2回目: " + s)
+	}
+	// 同期情報が最新になっているので、次の「Up決定🔥」は自分の変更だけを送る
+	w, _ := h.work("b")
+	put(t, W("b", "main.tex"), "next\n")
+	r, err := w.update(bg, quiet)
+	must(t, err)
+	if r.Status != "pushed" || len(r.Pushed) != 1 {
+		t.Fatalf("%+v", r)
 	}
 }
 
