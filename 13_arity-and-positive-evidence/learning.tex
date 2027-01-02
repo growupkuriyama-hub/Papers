@@ -178,68 +178,57 @@ tuples \(\disteq{L}{s}\)-equivalent to them (Definition~\ref{def:sub}(b)). The s
 Theorem~\ref{th:completion} bounds the length of these tuples
 (Corollary~\ref{cor:internal}).
 
-\paragraph{The typed refinement \(G^{\M}\).}
-We extend the refinement of~\cite[Section~5.1]{KuriyamaTCS1} to tuples, and at the
-same time delete empty components and join adjacent ones. Take a yield
-\(\uu u\ne(\eps,\ldots,\eps)\) of \(A\) used in a derivation of a sentence, and write the
-sentence as \(v_0u_1v_1\cdots u_dv_d\), \(d=d_A\), by Lemma~\ref{lem:geometry}(a). Put
-\[
- \uu t=\widehat s(\uu u),\qquad J=\{j:1\le j<d,\ v_j=\eps\}.
-\]
-Let \(V^{\M}\) be the set of the symbols \(A^{\uu t,J}\) that arise in this way. Each
-\(A\) gives at most \(2^{f-1}(|\M|+1)^f\) of them. Cut the sequence
-\(u_1,\ldots,u_d\) after each \(j\notin J\), \(1\le j<d\), concatenate the words in each
-segment and omit the empty results. Write \(\operatorname{tr}_J(\uu u)\) for the
-resulting tuple. For instance,
-\(\operatorname{tr}_{\{1\}}(\mathrm a,\eps,\mathrm b)=(\mathrm a,\mathrm b)\) and
-\(\operatorname{tr}_{\{1,2\}}(\mathrm a,\eps,\mathrm b)=(\mathrm{ab})\). Its components
-are nonempty, and between two consecutive ones there is a nonempty \(v_j\). So the rest
-of the sentence is a context accepting \(\operatorname{tr}_J(\uu u)\). This combines the
-removal of empty components~\cite[Lemma~2.2]{Seki} with the merging of adjacent
-ones~\cite[Lemma~1]{Y11}.
-
-Let \(A\to\sigma(B_1,\ldots,B_m)\) be the rule that produced \(\uu u\) in the derivation,
-and let \(C_1^{\uu t_1,J_1},\ldots,C_k^{\uu t_k,J_k}\), with each \(C_i\) among
-\(B_1,\ldots,B_m\), be the symbols, in order, of the children whose yield is not
-\((\eps,\ldots,\eps)\). Concatenate the components of \(\sigma\) according to \(J\),
-omit the variables and components with empty value, merge the variables that
-\(\operatorname{tr}\) turns into one component of a child, and renumber the
-variables. The result \(\rho\) is a good template. It writes the same letters as
-\(\sigma\) and depends only on \(\sigma\), \(J\) and the types of the yields of all
-children. Let \(P^{\M}\) be the set of the rules
-\(A^{\uu t,J}\to\rho(C_1^{\uu t_1,J_1},\ldots,C_k^{\uu t_k,J_k})\) obtained in this way, and
-let \(G^{\M}\) be the grammar with these nonterminals and rules, in which all symbols
-\(S_0^{t,\varnothing}\) are start symbols.
-
-If all rules of \(G\) are good, then always \(J=\varnothing\) and
-\(\operatorname{tr}_J(\uu u)=\uu u\), so \(G^{\M}\) only adds types to \(G\). For CFGs
-it is the grammar \(\widetilde G\) of~\cite{KuriyamaTCS1}, where \(A^t\) is written
-\(A_t\), without the added start symbol and the symbols for the empty word. We write \(A^{\uu t}\) for \(A^{\uu t,J}\) unless \(J\) is needed.
-
-The yields of \(A^{\uu t,J}\in V^{\M}\) in \(G^{\M}\) are
+\paragraph{Good rules.}
+We first bring \(G\) into a form with good rules and then add types. Two known
+constructions suffice. To remove empty components, Seki et
+al.~\cite[Lemma~2.2]{Seki} record in the nonterminal the set of components that are
+empty. To avoid adjacent variables of the same child,
+Yoshinaka~\cite[Lemma~1]{Y11} records in the nonterminal which consecutive components
+are to be joined. We apply both, but do not split the rules further. The result is an
+MCFG \(G'\) whose nonterminals are written \(A_\delta\), with \(A\in V\). Here
+\(\delta\) consists of a set \(Y\subsetneq\{1,\ldots,d_A\}\) and a way to join
+consecutive components among the remaining ones. Let \(\delta(\uu u)\) be the tuple
+obtained from \(\uu u\) by omitting the components in \(Y\) and joining the others
+accordingly. For instance, \(\delta(\mathrm a,\eps,\mathrm b)\) can be
+\((\mathrm a,\mathrm b)\) or \((\mathrm{ab})\). By the proofs cited,
 \begin{equation}\tag{\(*\)}\label{eq:refined}
- \{\operatorname{tr}_J(\uu u):\uu u\in\Lang_G(A),\ \widehat s(\uu u)=\uu t\}.
+ \Lang_{G'}(A_\delta)=\{\delta(\uu u):\uu u\in\Lang_G(A),\ u_j=\eps
+ \text{ exactly for } j\in Y\}.
 \end{equation}
-To see this, let \(\uu u\) belong to the right side. By Lemma~\ref{lem:geometry}(a) it
-can replace the yield that gave rise to \(A^{\uu t,J}\). This changes neither
-\(\uu t\) nor the words \(v_j\), and hence not \(J\). The symbols and rules arising in the
-derivation of \(\uu u\) then derive \(\operatorname{tr}_J(\uu u)\) in \(G^{\M}\).
-Conversely, a derivation from \(A^{\uu t,J}\) becomes a derivation in \(G\), by
-induction, if we give the omitted children their yields \((\eps,\ldots,\eps)\) back. In
-particular the following hold.
+The start symbol is \(S_0\) with \(Y=\varnothing\), so \(G'\) generates
+\(L\setminus\{\eps\}\). We trim \(G'\), which does not change the yields of the
+remaining nonterminals. Each rule of \(G'\) is good. It arises from a rule of \(G\) by
+deleting and joining variables and components, so it writes the same letters and its
+rank is no larger. For fixed \(f\) each \(A\) gives boundedly many symbols
+\(A_\delta\). If all rules of \(G\) are good, then \(G'=G\).
+
+\paragraph{The typed refinement \(G^{\M}\).}
+Now add types to \(G'\) as in~\cite[Section~5.1]{KuriyamaTCS1}. Form symbols
+\(A^{\uu t}\) from the nonterminals \(A\) of \(G'\) and \(\uu t\in\M^{d_A}\), and from
+each rule \(A\to\rho(B_1,\ldots,B_k)\) of \(G'\) and types \(\uu t_1,\ldots,\uu t_k\)
+the rule
+\[
+ A^{\uu t}\to\rho\bigl(B_1^{\uu t_1},\ldots,B_k^{\uu t_k}\bigr),\qquad
+ \uu t=s(\rho[\uu u_1,\ldots,\uu u_k])\quad(s(\uu u_i)=\uu t_i).
+\]
+All symbols \(S_0^t\) are start symbols, and we keep only the symbols and rules that
+occur in derivations of sentences. Call the resulting grammar \(G^{\M}\), with
+nonterminals \(V^{\M}\) and rules \(P^{\M}\). For CFGs it is the grammar
+\(\widetilde G\) of~\cite{KuriyamaTCS1}, where \(A^t\) is written \(A_t\), without the
+added start symbol and the symbols for the empty word. The following hold.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \(G^{\M}\) generates \(L\setminus\{\eps\}\). The rules in
 \(P^{\M}\) are good, have rank at most \(r_G\) and write at most \(\taurule\)
 letters.
-\item All yields of a symbol \(A^{\uu t}\in V^{\M}\) have the same type, since the
-same segments are omitted, and they are accepted by one common context, since they can
-replace each other in a sentence. So they are \(\disteq{L}{s}\)-equivalent by
+\item All yields of a symbol \(A^{\uu t}\in V^{\M}\) have type \(\uu t\). By
+Lemma~\ref{lem:geometry}(a) they can replace each other in a sentence, so they are
+accepted by one common context. So they are \(\disteq{L}{s}\)-equivalent by
 Definition~\ref{def:sub}(c).
 \end{enumerate}
 
-\paragraph{Removal of empty components and thickness.}
-Passing to a grammar with good rules only can increase the rule thickness
-exponentially, even at rank two. For example, the following grammar \(G\) generates
+\paragraph{The thickness of \(G'\).}
+The rule thickness of \(G'\) can be exponentially larger than that of \(G\), even at
+rank two. For example, the following grammar \(G\) generates
 \(\{w\#\mathrm b^{|w|_{\lceil}}:w\in W_n\}\), where \(W_n\) is the language of
 Section~\ref{sec:intro-price} and \(|w|_{\lceil}\) is the number of occurrences of
 \(\lceil\) in \(w\). The nonterminals \(A_0,\ldots,A_n\) have fan-out two.
@@ -258,8 +247,8 @@ Each rule is used in a sentence of length \(O(n)\). But the second component of
 a yield of \(A_n\) is empty only if \(w=w_n^*\). So eliminating empty components
 requires a new nonterminal \(A_n'\) that derives only \(w_n^*\) and a rule
 \(S_0\to(x_{1,1}\#)(A_n')\) that is used only for \(w_n^*\#\), a sentence of
-exponential length. The grammar \(G^{\M}\) contains such a rule as well. Therefore we
-bound the lengths below by the size and the thickness of \(G\), not of \(G^{\M}\).
+exponential length. Therefore we bound the lengths below by the size and the
+thickness of \(G\), not of \(G'\). This is possible by \eqref{eq:refined}.
 
 \paragraph{Why equivalent tuples?}
 The shortest yields \(\omega(A^{\uu t})\) can be exponentially long. Generate
@@ -350,19 +339,19 @@ Assume \(\holes\ge2\) or \(\TC{s}\). There is a polynomial
 uniform in the rank of \(G\).
 \end{corollary}
 \begin{proof}
-\emph{Step 1: the representative.} It suffices to find one element of \([A^{\uu t,J}]\) of
-polynomial length. Let \(A^{\uu t,J}\in V^{\M}\) and \(d=d_A\), and take
-\(\uu u\in\Lang_G(A)\) with \(\widehat s(\uu u)=\uu t\). Then
-\(\uu y=\operatorname{tr}_J(\uu u)\) is a yield of \(A^{\uu t,J}\).
+\emph{Step 1: the representative.} It suffices to find one element of \([A^{\uu t}]\) of
+polynomial length. Let \(\uu y\) be a yield of \(A^{\uu t}\in V^{\M}\). The nonterminal
+\(A\) of \(G'\) has the form \(C_\delta\) with \(C\in V\). By \eqref{eq:refined} we have
+\(\uu y=\delta(\uu u)\) for some \(\uu u\in\Lang_G(C)\). Put \(d=d_C\).
 Write each nonempty component as \(u_j=u_j^\circ a_j\) with a letter
 \(a_j\), and let \(\uu u^\circ\) consist of the nonempty words among the
 \(u_j^\circ\). If there are none, then \(|\uu y|\le f\), and
-\(\uu y\in[A^{\uu t,J}]\) will do. Otherwise in any word \(w_0u_1w_1\cdots u_dw_d\) with
+\(\uu y\in[A^{\uu t}]\) will do. Otherwise in any word \(w_0u_1w_1\cdots u_dw_d\) with
 \(w_0,\ldots,w_d\in\Sigma^*\) turn the components of \(\uu u^\circ\) into holes.
 The letter \(a_j\) follows the hole of \(u_j^\circ\), so all inner gaps are nonempty.
 We obtain a context, even if some of the words \(w_j\) are empty.
 
-Let \(v_0,\ldots,v_d\) be the short words of Lemma~\ref{lem:geometry}(c), and let
+Let \(v_0,\ldots,v_d\) be the short words of Lemma~\ref{lem:geometry}(c) for \(C\), and let
 \(E'\) be the context obtained from \(v_0u_1v_1\cdots u_dv_d\in L\). The partial word
 \(E'\odot\slot{s(\uu u^\circ)}\) has size \(O_f(|V|\taurule)\), and the word
 \(v_0u_1v_1\cdots u_dv_d\) of \(L\) fits it. By Theorem~\ref{th:completion} some word
@@ -376,17 +365,17 @@ by those of \(\uu z^\circ\) and keeping the letters \(a_j\). By this equivalence
  w_0u_1w_1\cdots u_dw_d\in L\quad\Longleftrightarrow\quad
  w_0z_1w_1\cdots z_dw_d\in L\qquad(w_0,\ldots,w_d\in\Sigma^*).
 \]
-Put \(\uu x=\operatorname{tr}_J(\uu z)\). For every context \(E\) the word
-\(E\odot\uu y\) can be written as on the left with \(w_j=\eps\) for \(j\in J\), and
-\(E\odot\uu x\) is then the word on the right. The types agree as well, so
-\(\uu x\disteq{L}{s}\uu y\), that is, \(\uu x\in[A^{\uu t,J}]\). Its length is polynomial.
+Put \(\uu x=\delta(\uu z)\). For every context \(E\) the word
+\(E\odot\uu y\) can be written as on the left, with \(w_j=\eps\) where \(\delta\) omits
+or joins components, and \(E\odot\uu x\) is then the word on the right. The types agree as well, so
+\(\uu x\disteq{L}{s}\uu y\), that is, \(\uu x\in[A^{\uu t}]\). Its length is polynomial.
 
-\emph{Step 2: the context.} Let \(E\) be a context accepting \(\omegaeq(A^{\uu t,J})\). In \(E\odot\omegaeq(A^{\uu t,J})\) keep the letters of \(\omegaeq(A^{\uu t,J})\) and replace
+\emph{Step 2: the context.} Let \(E\) be a context accepting \(\omegaeq(A^{\uu t})\). In \(E\odot\omegaeq(A^{\uu t})\) keep the letters of \(\omegaeq(A^{\uu t})\) and replace
 each nonempty word of \(E\) by a typed hole of its type. This partial word has size at
-most \(|\omegaeq(A^{\uu t,J})|+f+1\), and \(E\odot\omegaeq(A^{\uu t,J})\in L\) fits it. By
+most \(|\omegaeq(A^{\uu t})|+f+1\), and \(E\odot\omegaeq(A^{\uu t})\in L\) fits it. By
 Theorem~\ref{th:completion} a word of \(L\) of polynomial length fits it. The words in
 its slots are nonempty, so they form a context of polynomial length that accepts
-\(\omegaeq(A^{\uu t,J})\).
+\(\omegaeq(A^{\uu t})\).
 \end{proof}
 The moved letter in Step~1 is needed because equivalence of pairs says nothing
 directly about contexts whose inner gap is empty.
