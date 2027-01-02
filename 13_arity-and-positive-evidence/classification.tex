@@ -372,8 +372,7 @@ The
  \taurule=\max\Bigl(1,\ \max_{\pi\in P}\min_{w\in \Wuse{\pi}}|w|\Bigr).
 \]
 \end{definition}
-Since \(\minlen(\pi)\) is the least total yield length of a derivation tree
-with \(\pi\) at its root, \(\minlen(\pi)\le\min_{w\in\Wuse{\pi}}|w|\).
+So \(\minlen(\pi)\) is the least total length of a tuple produced by \(\pi\).
 The lower bound \(1\) in \(\taurule\) matters only if \(\Lang(G)=\{\eps\}\), and then
 \(\tauNT=0\). Every other grammar has a rule writing a letter, and the sentences using
 that rule are nonempty.
@@ -389,15 +388,15 @@ exponentially (Section~\ref{sec:samples}). We therefore allow presentations with
 empty components and measure the evidence by the size and the thickness of the
 given presentation.
 
-\subsection{Trees and thickness}\label{sec:geometry}
+\subsection{Bounds on the thickness}\label{sec:geometry}
 
 \begin{lemma}[Surrounding words and thickness]\label{lem:geometry}
 Let \(G\) be a trim MCFG.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item Choose a node with head \(A\) in a sentence tree, and put \(d=d_A\). If we
-leave the yield at this node as variables \((x_1,\ldots,x_d)\), then the tree yields
-\(v_0x_1v_1\cdots x_dv_d\) for some \(v_0,\ldots,v_d\in\Sigma^*\). So the sentence is
-\(v_0u_1v_1\cdots u_dv_d\), where \(\uu u\) is the yield at the node, and
+\item Choose a yield \(\uu u\) of \(A\) used in a derivation of a sentence, and put
+\(d=d_A\). If we keep variables \((x_1,\ldots,x_d)\) in its place, then the
+derivation gives \(v_0x_1v_1\cdots x_dv_d\) for some \(v_0,\ldots,v_d\in\Sigma^*\).
+So the sentence is \(v_0u_1v_1\cdots u_dv_d\), and
 \(v_0u'_1v_1\cdots u'_dv_d\in\Lang(G)\) for every \(\uu u'\in\Lang_G(A)\).
 \item Every rule \(\pi\) of \(A\) satisfies \(\minlen(A)\le\minlen(\pi)\) and
 \(a_\pi\le\mu(\pi)\le\taurule\). Moreover \(\tauNT\le\taurule\le|G|(1+\tauNT)\).
@@ -408,26 +407,27 @@ total length at most \(|V|\taurule\) such that
 \end{lemma}
 \begin{proof}
 (a) In every rule the variables of a child occur once each and in order. So
-\(x_1,\ldots,x_d\) still occur once each and in order after each rule above the node.
+\(x_1,\ldots,x_d\) still occur once each and in order after each later rule.
 
-(b) By definition \(a_\pi\le\minlen(\pi)\). The least total length of a tuple
-produced by \(\pi\) is \(\minlen(\pi)\). Such a tuple is a yield of \(A\), and by (a)
-every sentence using \(\pi\) contains the components of one, so
-\(\minlen(A)\le\minlen(\pi)\le\taurule\). Every nonterminal has a rule, so
-\(\tauNT\le\taurule\). For the last inequality take a shortest sequence of rules
-\(\pi_0,\ldots,\pi_m=\pi\) such that \(\pi_0\) has head \(S_0\) and the head of
-\(\pi_l\) is a child of \(\pi_{l-1}\). Their heads are distinct. Using this
-sequence as a path and giving all remaining children shortest yields, we obtain
-a sentence that uses \(\pi\) and has length at most \(\sum_l\minlen(\pi_l)\).
-Let \(k_{\pi'}\) be the number of children in \(\pi'\). This sum is at most
-\(\sum_{\pi'\in P}\minlen(\pi')\le\sum_{\pi'\in P}a_{\pi'}+\tauNT\sum_{\pi'\in P}k_{\pi'}\le|G|+|G|\tauNT=|G|(1+\tauNT)\).
-(Note that \(\minlen(\pi)\le\tauNT\) need not hold.)
+(b), (c) A tuple produced by \(\pi\) is a yield of \(A\), and by (a) its components
+occur in every sentence that uses it. This and the definitions give all of (b)
+except the last inequality.
 
-(c) Take a shortest path of rules from \(S_0\) to \(A\) as in (b), now ending at a
-rule with \(A\) as a child, and give all children off the path shortest yields. For
-\(A=S_0\) the path is empty. Let \(v_0,\ldots,v_{d_A}\) be the words around \(A\) from (a).
-The heads on the path are distinct, so there are at most \(|V|\) rules, and
-each contributes at most \(\taurule\) letters by (b).
+Let \(\pi_1,\ldots,\pi_m\) be a shortest sequence of rules leading from \(S_0\) to
+\(A\): the head of \(\pi_1\) is \(S_0\), the head of \(\pi_{l+1}\) is a child of
+\(\pi_l\), and \(A\) is a child of \(\pi_m\) (\(m=0\) if \(A=S_0\)). The heads are
+distinct and different from \(A\). Apply these rules with shortest yields for all
+other children. The words around \(A\) then have total length at most
+\(\sum_l\minlen(\pi_l)\le|V|\taurule\), which proves (c).
+
+Insert at \(A\) a shortest tuple produced by a rule \(\pi\) of \(A\). Since
+\(\pi_1,\ldots,\pi_m,\pi\) are distinct, we obtain a sentence using \(\pi\) of length
+at most
+\[
+ \sum_{\pi'\in P}\minlen(\pi')\le\sum_{\pi'\in P}(a_{\pi'}+k_{\pi'}\tauNT)
+ \le|G|(1+\tauNT),
+\]
+where \(k_{\pi'}\) is the rank of \(\pi'\).
 \end{proof}
 
 \subsection{Transient idempotents}\label{sec:transient}
