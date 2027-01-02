@@ -904,7 +904,7 @@ new Menubar($("menubar"), [
     ["補助ファイルを削除する", "", async () => { try { await host.call("clean", { work: info.id }); say("補助ファイルを削除しました"); } catch (e) { errorDialog(e); } }, W() && !compiling],
   ]],
   ["コンテンツ", () => taggedMenu("content")],
-  ["塾", () => taggedMenu("juku")],
+  ["塾教材🐤", () => taggedMenu("juku")],
   ["数学教育👑", () => taggedMenu("matheducation")],
   ["文芸作品🌸", () => taggedMenu("literature")],
   ["TexEhon💎", () => taggedMenu("ehon")],

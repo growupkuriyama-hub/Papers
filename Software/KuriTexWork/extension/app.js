@@ -67509,7 +67509,7 @@ new Menubar($("menubar"), [
     }, W() && !compiling]
   ]],
   ["コンテンツ", () => taggedMenu("content")],
-  ["塾", () => taggedMenu("juku")],
+  ["塾教材🐤", () => taggedMenu("juku")],
   ["数学教育👑", () => taggedMenu("matheducation")],
   ["文芸作品🌸", () => taggedMenu("literature")],
   ["TexEhon💎", () => taggedMenu("ehon")],

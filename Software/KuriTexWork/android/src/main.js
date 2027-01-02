@@ -61,7 +61,7 @@ const day = t => new Date(+t).toLocaleString("ja-JP", { month: "numeric", day: "
 
 // 最初の画面の分類。PC 版のメニューと同じ名前と順番。開閉はこの端末に覚える
 const GROUPS = [["content", "コンテンツ"], ["matheducation", "数学教育👑"], ["literature","文芸作品🌸"],["ehon", "TexEhon💎"], ["manga", "TexManga✍"], ["reading", "論文精読📖"], ["original", "原典精読🌈"]];
-if (EMBED) GROUPS.splice(1, 0, ["juku", "塾"]);
+if (EMBED) GROUPS.splice(1, 0, ["juku", "塾教材🐤"]);
 const groupOf = w => EMBED && w.id?.startsWith("juku-") ? "juku" : GROUPS.some(g => g[0] === w.tag) ? w.tag : "content";
 async function home() {
   const opened = store.get("groups") || {}, total = {}, rows = await Promise.all(works.map(async w => {
