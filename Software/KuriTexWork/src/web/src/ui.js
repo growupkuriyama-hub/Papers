@@ -10,7 +10,16 @@ export function el(tag, props = {}, ...kids) {
     items() が返す項目: null=区切り、[表示, キー, 処理, 有効, チェック]、または {label, href, run, checked}（リンク） */
 export class Menubar {
   constructor(bar, menus, onClose) {
-    this.bar = bar; this.menus = menus; this.onClose = onClose; this.open = -1;
+    this.bar = bar; this.onClose = onClose; this.open = -1;
+    this.setMenus(menus);
+    document.addEventListener("pointerdown", e => { if (this.open >= 0 && !e.target.closest(".menu, #menubar")) this.close(); }, true);
+    window.addEventListener("blur", () => this.close(false));
+    window.addEventListener("keydown", e => this.key(e), true);
+  }
+  setMenus(menus) {
+    this.close(false);
+    this.bar.replaceChildren();
+    this.menus = menus;
     this.count = menus.filter(m => m[1]).length;
     menus.forEach(([label, items, run, icon], i) => {
       if (items) return;
@@ -18,15 +27,12 @@ export class Menubar {
       b.setAttribute("role", "menuitem"); b.insertAdjacentHTML("beforeend", icon);
       menus[i].button = b;
     });
-    menus.forEach(([label], i) => bar.append(menus[i].button || el("button", {
+    menus.forEach(([label], i) => this.bar.append(menus[i].button || el("button", {
       textContent: label, role: "menuitem",
       onpointerdown: e => { if (e.button) return; e.preventDefault(); this.open === i ? this.close() : this.show(i); },
       onpointerenter: () => { if (this.open >= 0 && this.open !== i) this.show(i); },
       onclick: e => { if (e.detail === 0) this.show(i); },
     })));
-    document.addEventListener("pointerdown", e => { if (this.open >= 0 && !e.target.closest(".menu, #menubar")) this.close(); }, true);
-    window.addEventListener("blur", () => this.close(false));
-    window.addEventListener("keydown", e => this.key(e), true);
   }
   async show(i) {
     this.close(false);

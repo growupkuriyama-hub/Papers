@@ -1,0 +1,119 @@
+name: KuriTexWork 1.10.3 Windows release
+on:
+  push:
+    branches: ["kuritexwork/release-1.10.3-catalog"]
+    paths: [".github/workflows/kuritexwork-release-1.10.3.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kuritexwork-release-1.10.3
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          sparse-checkout: Software/KuriTexWork
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: Software/KuriTexWork/src/host/go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare and test release
+        run: |
+          set -euo pipefail
+          root=Software/KuriTexWork
+          git rev-parse HEAD^:"$root" > "$RUNNER_TEMP/ktw-base"
+          cd "$root"
+          node --test src/common/catalog-groups.test.mjs
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const prev = '1.10.2', next = '1.10.3';
+          const edit = (p, old, replacement) => {
+            const s = readFileSync(p, 'utf8');
+            if (!s.includes(old)) throw new Error(p + ': old value missing');
+            writeFileSync(p, s.replace(old, replacement));
+          };
+          edit('src/host/main.go', 'version       = "' + prev + '"', 'version       = "' + next + '"');
+          for (const p of ['extension/manifest.json','src/web/static/manifest.json'])
+            edit(p, '"version": "' + prev + '"', '"version": "' + next + '"');
+          edit('CHANGELOG_JA.md','# 変更履歴\n','# 変更履歴\n\n## 1.10.3（2027-01-02）\n\n- 作品分類の名前・順番をPC版とKuriLineで共通の設定から取得するようにしました。\n');
+          const cfg=JSON.parse(readFileSync('config/contents.json','utf8'));
+          if (!cfg.groups.some(g=>g[0]==='juku' && g[1]==='塾教材🐤')) throw Error('juku group missing');
+          for (const id of ['juku-nichiju-2026-english-a','juku-nichiju-2026-math-b'])
+            if (!cfg.contents.some(c=>c.id===id)) throw Error('missing: '+id);
+          JS
+          cd src/web
+          npm ci
+          node --input-type=module <<'JS'
+          import { build } from 'esbuild';
+          await build({entryPoints:{app:'src/main.js'},outdir:'../../extension',bundle:true,format:'esm',target:'chrome128',minify:false,charset:'utf8',legalComments:'none'});
+          JS
+          cd ../..
+          cp config/contents.json extension/contents.json
+          cd android
+          npm ci
+          node build.mjs
+          cd ..
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          for (const p of ['extension/contents.json','android/site/contents.json'])
+            if (readFileSync('config/contents.json','utf8') !== readFileSync(p,'utf8')) throw Error('catalog mismatch '+p);
+          for (const p of ['extension/app.js','android/site/app.js'])
+            if (!readFileSync(p,'utf8').includes('塾教材🐤')) throw Error('menu missing '+p);
+          JS
+          cd src/host
+          go vet .
+          go test -run '^(TestConfigValidation|TestOfficialContents|TestUpgradeContentsOnly|TestProtocol)$' .
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o ../../native-host/bin/kuritexwork-host.exe .
+          actual="$(../../native-host/bin/kuritexwork-host.exe --version | tr -d '\r')"
+          test "$actual" = "KuriTexWork host 1.10.3"
+          cd ../..
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          const r=JSON.parse(readFileSync('release.json','utf8'));
+          if(r.version!=='1.10.2') throw Error('wrong base version');
+          r.version='1.10.3';
+          r.notes=['作品分類の名前・順番をPC版とKuriLineで共通の設定から取得するようにしました。'];
+          for(const p of Object.keys(r.files)) r.files[p]=createHash('sha256').update(readFileSync(p)).digest('hex');
+          writeFileSync('release.json', JSON.stringify(r,null,2)+'\n');
+          if(JSON.parse(readFileSync('extension/manifest.json','utf8')).version!==r.version) throw Error('manifest mismatch');
+          for(const [p,h] of Object.entries(r.files)){
+            if(createHash('sha256').update(readFileSync(p)).digest('hex')!==h) throw Error('hash mismatch '+p);
+          }
+          console.log('Release:',r.version,'verified files:',Object.keys(r.files).length);
+          JS
+      - name: Publish verified release to main
+        run: |
+          set -euo pipefail
+          root=Software/KuriTexWork
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- "$root"
+          git commit -m "Build KuriTexWork 1.10.3 and mobile catalog updater"
+          built="$(git rev-parse HEAD)"
+          for n in 1 2 3; do
+            git fetch --depth=1 origin main
+            test "$(git rev-parse FETCH_HEAD:"$root")" = "$(cat "$RUNNER_TEMP/ktw-base")" || { echo "KuriTexWork changed on main; refusing to overwrite"; exit 1; }
+            git checkout --detach FETCH_HEAD
+            git checkout "$built" -- "$root"
+            git commit -m "KuriTexWork 1.10.3: share catalog categories with KuriLine"
+            if git push origin HEAD:main; then
+              gh workflow run kuriline-follow.yml --ref main
+              exit 0
+            fi
+          done
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -332,6 +332,7 @@ async function run(_event, firstAidAttempt) {
     if (savePending) { savePending = false; save(); }
   }
 }
+import { groupsFromCatalog, groupForWork } from "../../common/catalog-groups.js";
 import { ChangeSet } from "@codemirror/state";
 function editorDiff(from) { // 保存の応答を待つ間に入力があった場合の対応づけ
   const a = from.toString(), b = editor.doc.toString();
@@ -563,6 +564,7 @@ async function upgrade() {
       if (!await ask({ title: "作品一覧の更新があります", body: list(v.works) + `KuriTexWork 本体は最新です（${v.current}）。`, buttons: [["やめる", null], ["更新する", true]] })) return;
       await host.call("upgradeContents", { contents: v.contents });
       await loadContents();
+      await refreshMenuGroups();
       return void say("作品一覧を更新しました。「コンテンツ」から開けます", true);
     }
     if (!v.newer) return void await ask({ title: "GrowUp🌱", body: `最新の版です（${v.current}）。`, buttons: [["閉じる", null]] });
@@ -851,7 +853,7 @@ async function taggedMenu(tag) {
       if (tag === "content") throw e;
       entries = catalog;
     }
-    return entries.filter(c => (c.id?.startsWith("juku-") ? "juku" : c.tag || "content") === tag).map(c => {
+    return entries.filter(c => groupForWork(c, menuGroups) === tag).map(c => {
       if (c.pending) return [c.title, "", () => {}, false];
       return { label: c.title, href: "editor.html?id=" + encodeURIComponent(c.id),
         run: () => openContent(c.id), checked: c.id === info?.id };
@@ -860,7 +862,15 @@ async function taggedMenu(tag) {
     return [["設定ファイルを読めません", "", () => errorDialog(e), true]];
   }
 }
-new Menubar($("menubar"), [
+async function readMenuGroups() {
+  try {
+    const r = await fetch(chrome.runtime.getURL("contents.json"), { cache: "no-store" });
+    if (!r.ok) throw new Error("contents.json: " + r.status);
+    return groupsFromCatalog(await r.json());
+  } catch { return groupsFromCatalog({}); }
+}
+let menuGroups = await readMenuGroups();
+const menusFor = groups => [
   ["ファイル", () => [
     ["保存", "Ctrl+S", () => save(), W()],
     ["保存した内容に戻す", "", revert, W() && dirty],
@@ -903,14 +913,7 @@ new Menubar($("menubar"), [
     ["診断設定", "", () => globalThis.KTWDiagnostics.settings(), true],
     ["補助ファイルを削除する", "", async () => { try { await host.call("clean", { work: info.id }); say("補助ファイルを削除しました"); } catch (e) { errorDialog(e); } }, W() && !compiling],
   ]],
-  ["コンテンツ", () => taggedMenu("content")],
-  ["塾教材🐤", () => taggedMenu("juku")],
-  ["数学教育👑", () => taggedMenu("matheducation")],
-  ["文芸作品🌸", () => taggedMenu("literature")],
-  ["TexEhon💎", () => taggedMenu("ehon")],
-  ["TexManga✍", () => taggedMenu("manga")],
-  ["論文精読📖", () => taggedMenu("reading")],
-  ["原典精読🌈", () => taggedMenu("original")],
+  ...groups.map(([tag, label]) => [label, () => taggedMenu(tag)]),
   ["ウィンドウ", () => [
     ["原稿とPDF", "", () => setLayout("both"), !!info, ui.layout === "both"],
     ["原稿のみ", "", () => setLayout("tex"), !!info, ui.layout === "tex"],
@@ -928,9 +931,21 @@ new Menubar($("menubar"), [
     ["KuriTexWorkについて", "", () => ask({ title: "KuriTexWork " + VERSION, body: "Chrome のタブで使う、TeXworks 風の LaTeX 執筆環境です。\nTeXworks 本体は含まず、画面と操作を独自に再実装しています。\n\n使用部品: CodeMirror 6（MIT）、PDF.js（Apache License 2.0）\nTeXworks は TeXworks 開発チームの著作物です。", buttons: [["閉じる", null]] }), true],
   ]],
   ["全刷新", null, fullRefresh, icons.blank],
-], () => ready && editor.focus());
-const fullButton = $("menubar").lastElementChild;
-fullButton.title = "PC の Papers・Research-Library と、KuriTexWork の全作品の原稿を GitHub の最新版で上書きします（確認なしで、すぐ動きます）";
+];
+const menuBar = new Menubar($("menubar"), menusFor(menuGroups), () => ready && editor.focus());
+let fullButton;
+function setFullButton() {
+  fullButton = $("menubar").lastElementChild;
+  fullButton.title = "PC の Papers・Research-Library と、KuriTexWork の全作品の原稿を GitHub の最新版で上書きします（確認なしで、すぐ動きます）";
+}
+setFullButton();
+async function refreshMenuGroups() {
+  const next = await readMenuGroups();
+  if (JSON.stringify(next) === JSON.stringify(menuGroups)) return;
+  menuGroups = next;
+  menuBar.setMenus(menusFor(menuGroups));
+  setFullButton();
+}
 
 function help() {
   return ask({ title: "操作の一覧", buttons: [["閉じる", null]], body: [
