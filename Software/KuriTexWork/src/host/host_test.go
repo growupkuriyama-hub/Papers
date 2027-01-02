@@ -928,26 +928,28 @@ func TestUpgradeContentsOnly(t *testing.T) {
 	}
 }
 
-func TestRefreshNeverPushes(t *testing.T) {
+// リフレッシュは統合せず GitHub の内容にする。送信はせず、未送信の変更は控える
+func TestRefreshOverwrites(t *testing.T) {
 	f := newFixture(t)
 	must(t, f.w.fetchInitial(bg, quiet))
 	f.edit("Paragraph 50 ", "LOCAL50 ")
-	for i := 0; i < 3; i++ {
-		if i == 1 {
-			f.otherEdit("Paragraph 10 ", "REMOTE10 ")
-		}
-		before := f.show(testDir + "/main.tex")
-		r, err := f.w.syncFiles(bg, quiet, false)
+	f.otherEdit("Paragraph 10 ", "REMOTE10 ")
+	want := f.show(testDir + "/main.tex")
+	for i, n := range []int{1, 0} {
+		pulled, lost, err := f.w.overwrite(bg, nil)
 		must(t, err)
 		text, _, _ := f.w.readTex()
-		if r.Status != "pending" || len(r.Pushed) != 0 || f.show(testDir+"/main.tex") != before || !strings.Contains(text, "LOCAL50") || (i > 0 && !strings.Contains(text, "REMOTE10")) {
-			t.Fatalf("refresh %d: %+v", i, r)
+		if len(pulled) != n || lost != n || text != want || f.show(testDir+"/main.tex") != want {
+			t.Fatalf("%d: %v %d", i, pulled, lost)
 		}
+	}
+	m, _ := filepath.Glob(filepath.Join(f.w.dataDir("backups"), overwrittenDir, "*", "main.tex"))
+	if len(m) != 1 || !strings.Contains(slurp(t, m[0]), "LOCAL50") {
+		t.Fatal(m)
 	}
 	r, err := f.w.update(bg, quiet)
 	must(t, err)
-	got := f.show(testDir + "/main.tex")
-	if r.Status != "pushed" || !strings.Contains(got, "LOCAL50") || !strings.Contains(got, "REMOTE10") {
+	if r.Status != "uptodate" {
 		t.Fatalf("upload: %+v", r)
 	}
 }

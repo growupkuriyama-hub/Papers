@@ -10,7 +10,7 @@ package main
 //	git reset --hard origin/main
 //
 // PowerShell と同じく確認は取らず、失われたものの件数を結果で知らせる。送信はしない。
-// 2 は統合せずに上書きする。GitHub に送っていない変更は、上書きの前に data/backups/<id>/全刷新/ へ控える。
+// 2 は統合せずに上書きする。GitHub に送っていない変更は、上書きの前に data/backups/<id>/上書き前/ へ控える。
 
 import (
 	"context"
@@ -127,6 +127,9 @@ type fullResult struct {
 	Works  []workState  `json:"works"`
 }
 
+// 上書きした未送信の内容の控え（data/backups/<id>/ の下）
+const overwrittenDir = "上書き前"
+
 // unchangedRemote は、作品フォルダーが前回の同期から GitHub で変わっていないことを、取得済みの clone で確かめる。
 // 変わっていない作品では通信を省く。分からなければ false。
 func (w *Work) unchangedRemote(ctx context.Context, g *git, clones map[string]*git) bool {
@@ -139,60 +142,62 @@ func (w *Work) unchangedRemote(ctx context.Context, g *git, clones map[string]*g
 	return err1 == nil && err2 == nil && now != "" && now == old
 }
 
-// overwrite は、作品を GitHub の内容にする。送信はしない。
-func (w *Work) overwrite(ctx context.Context, clones map[string]*git) (changed bool, lost int, err error) {
+// overwrite は、作品を GitHub の内容にする（リフレッシュと全刷新）。送信はしない。
+// pulled は書き換えたファイル、lost はそのうち未送信の変更を控えた数。
+func (w *Work) overwrite(ctx context.Context, clones map[string]*git) (pulled []string, lost int, err error) {
 	unlock, err := w.lock("sync", 5*time.Second)
 	if err != nil {
-		return false, 0, err
+		return nil, 0, err
 	}
 	defer unlock()
 	g, err := w.openRepo(ctx)
 	if err != nil {
-		return false, 0, err
+		return nil, 0, err
 	}
 	remote := baseRef
 	if !w.unchangedRemote(ctx, g, clones) {
 		if err := w.fetch(ctx, g); err != nil {
-			return false, 0, err
+			return nil, 0, err
 		}
 		remote = w.remoteRef()
 	}
 	if remote, err = g.out(ctx, "rev-parse", remote); err != nil {
-		return false, 0, explainGit(err, "最新状態の確認")
+		return nil, 0, explainGit(err, "最新状態の確認")
 	}
 	rt, err := w.tree(ctx, g, remote)
 	if err != nil {
-		return false, 0, err
+		return nil, 0, err
 	}
 	if _, ok := rt[w.Tex]; !ok {
-		return false, 0, fail("notfound", "GitHub に原稿が見つかりません: %s/%s", w.Directory, w.Tex)
+		return nil, 0, fail("notfound", "GitHub に原稿が見つかりません: %s/%s", w.Directory, w.Tex)
 	}
 	bt, err := w.tree(ctx, g, baseRef)
 	if err != nil {
-		return false, 0, err
+		return nil, 0, err
 	}
 	pl, err := w.makePlan(ctx, g, baseRef, remote, overwriteAll)
 	if err != nil {
-		return false, 0, err
+		return nil, 0, err
 	}
-	dir := filepath.Join(w.dataDir("backups"), "全刷新", time.Now().Format("20060102-150405.000"))
+	dir := filepath.Join(w.dataDir("backups"), overwrittenDir, time.Now().Format("20060102-150405.000"))
 	for _, c := range pl.local {
+		pulled = append(pulled, c.rel)
 		if c.old == nil || blobSHA(c.old) == bt[c.rel].sha {
 			continue // GitHub にある（あった）内容なので、失われない
 		}
 		if err := writeFile(filepath.Join(dir, filepath.FromSlash(c.rel)), c.old); err != nil {
-			return false, 0, &AppError{Code: "io", Msg: "未送信の変更を控えられないため、上書きしませんでした。", Detail: err.Error()}
+			return nil, 0, &AppError{Code: "io", Msg: "未送信の変更を控えられないため、上書きしませんでした。", Detail: err.Error()}
 		}
 		lost++
 	}
 	if err := w.apply(ctx, g, pl.local); err != nil {
-		return false, 0, err
+		return nil, 0, err
 	}
 	if _, err := g.out(ctx, "update-ref", baseRef, remote); err != nil {
-		return false, 0, explainGit(err, "同期情報の記録")
+		return nil, 0, explainGit(err, "同期情報の記録")
 	}
 	os.Remove(w.pendingFile()) // 競合は GitHub の内容で決着した
-	return len(pl.local) > 0, lost, nil
+	return pulled, lost, nil
 }
 
 func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullResult, error) {
@@ -249,12 +254,12 @@ func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullRes
 		}
 		progress(fmt.Sprintf("原稿を最新版にしています（%d/%d）%s", i+1, len(conf.Contents), w.Title))
 		// 1作品の失敗で、ほかの作品を止めない
-		changed, lost, err := w.overwrite(ctx, byRepo)
+		pulled, lost, err := w.overwrite(ctx, byRepo)
 		s := workState{ID: w.ID, Title: w.Title, Lost: lost}
 		if err != nil {
 			s.Error = err.Error()
 		}
-		if changed || err != nil {
+		if len(pulled) > 0 || err != nil {
 			res.Works = append(res.Works, s)
 		}
 	}

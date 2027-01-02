@@ -112,3 +112,7 @@ install.bat、再インストール時の設定保持、TeX Live の自動検出
 ## 1.9.0（全刷新で原稿も最新版に）
 
 代用リポジトリで確認（`src/host/fullrefresh_test.go` の `TestFullRefreshWorks`、`tests/e2e/fullrefresh.mjs`）。双方の変更・PC だけの変更・GitHub だけの変更・GitHub での削除・PC だけの新規ファイル・未取得の作品・原稿が GitHub から消えた作品、未送信だった内容の控え、送信しないこと、差分がなければ何もしないこと、その後の「Up決定🔥」を確認。実ブラウザで、開いている原稿の置き換えと、未保存の編集が控えに残ることを確認。`tests/e2e/upgrade.mjs` は合格。日本語 TeX が必要な単体試験は、この回の環境では従来どおり不合格。**実機 Windows と、実物の GitHub での動作は未確認**。
+
+## 1.9.1（リフレッシュの上書き、PDF の自動更新）
+
+代用リポジトリと実ブラウザ（Linux、pdfLaTeX）で確認（`tests/e2e/fullrefresh.mjs`、`TestRefreshOverwrites`）。リフレッシュが未送信の変更も上書きして控えを残すこと、送信しないこと、リフレッシュと全刷新の後に PDF の中身が新しくなること、ほかの作品は開いたときに新しくなること、変更がなければ組版しないこと。`tests/e2e/upgrade.mjs` は合格。日本語 TeX が必要な試験は、この回の環境では従来どおり不合格か未実施。**実機 Windows と、実物の GitHub での動作は未確認**。

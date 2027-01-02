@@ -5124,13 +5124,13 @@ var PluginInstance = class {
         }
       }
     } else if (this.mustUpdate) {
-      let update2 = this.mustUpdate;
+      let update = this.mustUpdate;
       this.mustUpdate = null;
       if (this.value.update) {
         try {
-          this.value.update(update2);
+          this.value.update(update);
         } catch (e) {
-          logException(update2.state, e, "CodeMirror plugin crashed");
+          logException(update.state, e, "CodeMirror plugin crashed");
           if (this.value.destroy)
             try {
               this.value.destroy();
@@ -5176,10 +5176,10 @@ function getIsolatedRanges(view, line) {
       let from = fromDoc - line.from, to = toDoc - line.from;
       let level = result;
       for (let i2 = active.length - 1; i2 >= 0; i2--, open--) {
-        let direction = active[i2].spec.bidiIsolate, update2;
-        if (open > 0 && level.length && (update2 = level[level.length - 1]).to == from && update2.direction == direction) {
-          update2.to = to;
-          level = update2.inner;
+        let direction = active[i2].spec.bidiIsolate, update;
+        if (open > 0 && level.length && (update = level[level.length - 1]).to == from && update.direction == direction) {
+          update.to = to;
+          level = update.inner;
         } else {
           let add2 = { from, to, direction, inner: [] };
           level.push(add2);
@@ -6681,40 +6681,40 @@ var DocView = class {
     this.updateInner([new ChangedRange(0, 0, 0, view.state.doc.length)], null);
   }
   // Update the document view to a given state.
-  update(update2) {
+  update(update) {
     var _a2;
-    let changedRanges = update2.changedRanges;
+    let changedRanges = update.changedRanges;
     if (this.minWidth > 0 && changedRanges.length) {
       if (!changedRanges.every(({ fromA, toA }) => toA < this.minWidthFrom || fromA > this.minWidthTo)) {
         this.minWidth = this.minWidthFrom = this.minWidthTo = 0;
       } else {
-        this.minWidthFrom = update2.changes.mapPos(this.minWidthFrom, 1);
-        this.minWidthTo = update2.changes.mapPos(this.minWidthTo, 1);
+        this.minWidthFrom = update.changes.mapPos(this.minWidthFrom, 1);
+        this.minWidthTo = update.changes.mapPos(this.minWidthTo, 1);
       }
     }
-    this.updateEditContextFormatting(update2);
+    this.updateEditContextFormatting(update);
     let readCompositionAt = -1;
     if (this.view.inputState.composing >= 0 && !this.view.observer.editContext) {
       if ((_a2 = this.domChanged) === null || _a2 === void 0 ? void 0 : _a2.newSel)
         readCompositionAt = this.domChanged.newSel.head;
-      else if (!touchesComposition(update2.changes, this.hasComposition) && !update2.selectionSet)
-        readCompositionAt = update2.state.selection.main.head;
+      else if (!touchesComposition(update.changes, this.hasComposition) && !update.selectionSet)
+        readCompositionAt = update.state.selection.main.head;
     }
-    let composition = readCompositionAt > -1 ? findCompositionRange(this.view, update2.changes, readCompositionAt) : null;
+    let composition = readCompositionAt > -1 ? findCompositionRange(this.view, update.changes, readCompositionAt) : null;
     this.domChanged = null;
     if (this.hasComposition) {
       let { from, to } = this.hasComposition;
-      changedRanges = new ChangedRange(from, to, update2.changes.mapPos(from, -1), update2.changes.mapPos(to, 1)).addToSet(changedRanges.slice());
+      changedRanges = new ChangedRange(from, to, update.changes.mapPos(from, -1), update.changes.mapPos(to, 1)).addToSet(changedRanges.slice());
     }
     this.hasComposition = composition ? { from: composition.range.fromB, to: composition.range.toB } : null;
-    if ((browser.ie || browser.chrome) && !composition && update2 && update2.state.doc.lines != update2.startState.doc.lines)
+    if ((browser.ie || browser.chrome) && !composition && update && update.state.doc.lines != update.startState.doc.lines)
       this.forceSelection = true;
     let prevDeco = this.decorations, prevWrappers = this.blockWrappers;
     this.updateDeco();
-    let decoDiff = findChangedDeco(prevDeco, this.decorations, update2.changes);
+    let decoDiff = findChangedDeco(prevDeco, this.decorations, update.changes);
     if (decoDiff.length)
       changedRanges = ChangedRange.extendWithRanges(changedRanges, decoDiff);
-    let blockDiff = findChangedWrappers(prevWrappers, this.blockWrappers, update2.changes);
+    let blockDiff = findChangedWrappers(prevWrappers, this.blockWrappers, update.changes);
     if (blockDiff.length)
       changedRanges = ChangedRange.extendWithRanges(changedRanges, blockDiff);
     if (composition && !changedRanges.some((r) => r.fromA <= composition.range.fromA && r.toA >= composition.range.toA))
@@ -6723,7 +6723,7 @@ var DocView = class {
       return false;
     } else {
       this.updateInner(changedRanges, composition);
-      if (update2.transactions.length)
+      if (update.transactions.length)
         this.lastUpdate = Date.now();
       return true;
     }
@@ -6762,9 +6762,9 @@ var DocView = class {
     }
     observer.updateGaps(gaps);
   }
-  updateEditContextFormatting(update2) {
-    this.editContextFormatting = this.editContextFormatting.map(update2.changes);
-    for (let tr of update2.transactions)
+  updateEditContextFormatting(update) {
+    this.editContextFormatting = this.editContextFormatting.map(update.changes);
+    for (let tr of update.transactions)
       for (let effect of tr.effects)
         if (effect.is(setEditContextFormatting)) {
           this.editContextFormatting = effect.value;
@@ -8250,13 +8250,13 @@ var InputState = class {
       this.mouseSelection.destroy();
     this.mouseSelection = mouseSelection;
   }
-  update(update2) {
-    this.view.observer.update(update2);
+  update(update) {
+    this.view.observer.update(update);
     if (this.mouseSelection)
-      this.mouseSelection.update(update2);
-    if (this.draggedContent && update2.docChanged)
-      this.draggedContent = this.draggedContent.map(update2.changes);
-    if (update2.transactions.length)
+      this.mouseSelection.update(update);
+    if (this.draggedContent && update.docChanged)
+      this.draggedContent = this.draggedContent.map(update.changes);
+    if (update.transactions.length)
       this.lastKeyCode = this.lastSelectionTime = 0;
   }
   destroy() {
@@ -8428,10 +8428,10 @@ var MouseSelection = class {
       });
     this.mustSelect = false;
   }
-  update(update2) {
-    if (update2.transactions.some((tr) => tr.isUserEvent("input.type")))
+  update(update) {
+    if (update.transactions.some((tr) => tr.isUserEvent("input.type")))
       this.destroy();
-    else if (this.style.update(update2))
+    else if (this.style.update(update))
       setTimeout(() => this.select(this.lastEvent), 20);
   }
 };
@@ -8621,10 +8621,10 @@ function basicMouseSelection(view, event) {
   let start2 = view.posAndSideAtCoords({ x: event.clientX, y: event.clientY }, false), type = getClickType(event);
   let startSel = view.state.selection;
   return {
-    update(update2) {
-      if (update2.docChanged) {
-        start2.pos = update2.changes.mapPos(start2.pos);
-        startSel = startSel.map(update2.changes);
+    update(update) {
+      if (update.docChanged) {
+        start2.pos = update.changes.mapPos(start2.pos);
+        startSel = startSel.map(update.changes);
       }
     },
     get(event2, extend, multiple) {
@@ -9792,39 +9792,39 @@ var ViewState = class {
       this.viewportLines.push(scaleBlock(block, this.scaler));
     });
   }
-  update(update2, scrollTarget = null) {
-    this.state = update2.state;
+  update(update, scrollTarget = null) {
+    this.state = update.state;
     let prevDeco = this.stateDeco;
     this.stateDeco = staticDeco(this.state);
-    let contentChanges = update2.changedRanges;
-    let heightChanges = ChangedRange.extendWithRanges(contentChanges, heightRelevantDecoChanges(prevDeco, this.stateDeco, update2 ? update2.changes : ChangeSet.empty(this.state.doc.length)));
+    let contentChanges = update.changedRanges;
+    let heightChanges = ChangedRange.extendWithRanges(contentChanges, heightRelevantDecoChanges(prevDeco, this.stateDeco, update ? update.changes : ChangeSet.empty(this.state.doc.length)));
     let prevHeight = this.heightMap.height;
     let scrollAnchor = this.scrolledToBottom ? null : this.scrollAnchorAt(this.scrollOffset);
     clearHeightChangeFlag();
-    this.heightMap = this.heightMap.applyChanges(this.stateDeco, update2.startState.doc, this.heightOracle.setDoc(this.state.doc), heightChanges);
+    this.heightMap = this.heightMap.applyChanges(this.stateDeco, update.startState.doc, this.heightOracle.setDoc(this.state.doc), heightChanges);
     if (this.heightMap.height != prevHeight || heightChangeFlag)
-      update2.flags |= 2;
+      update.flags |= 2;
     if (scrollAnchor) {
-      this.scrollAnchorPos = update2.changes.mapPos(scrollAnchor.from, -1);
+      this.scrollAnchorPos = update.changes.mapPos(scrollAnchor.from, -1);
       this.scrollAnchorHeight = scrollAnchor.top;
     } else {
       this.scrollAnchorPos = -1;
       this.scrollAnchorHeight = prevHeight;
     }
-    let viewport = heightChanges.length ? this.mapViewport(this.viewport, update2.changes) : this.viewport;
+    let viewport = heightChanges.length ? this.mapViewport(this.viewport, update.changes) : this.viewport;
     if (scrollTarget && (scrollTarget.range.head < viewport.from || scrollTarget.range.head > viewport.to) || !this.viewportIsAppropriate(viewport))
       viewport = this.getViewport(0, scrollTarget);
     let viewportChange = viewport.from != this.viewport.from || viewport.to != this.viewport.to;
     this.viewport = viewport;
-    update2.flags |= this.updateForViewport();
-    if (viewportChange || !update2.changes.empty || update2.flags & 2)
+    update.flags |= this.updateForViewport();
+    if (viewportChange || !update.changes.empty || update.flags & 2)
       this.updateViewportLines();
     if (this.lineGaps.length || this.viewport.to - this.viewport.from > 2e3 << 1)
-      this.updateLineGaps(this.ensureLineGaps(this.mapLineGaps(this.lineGaps, update2.changes)));
-    update2.flags |= this.computeVisibleRanges(update2.changes);
+      this.updateLineGaps(this.ensureLineGaps(this.mapLineGaps(this.lineGaps, update.changes)));
+    update.flags |= this.computeVisibleRanges(update.changes);
     if (scrollTarget)
       this.scrollTarget = scrollTarget;
-    if (!this.mustEnforceCursorAssoc && (update2.selectionSet || update2.focusChanged) && update2.view.lineWrapping && update2.state.selection.main.empty && update2.state.selection.main.assoc && !update2.state.facet(nativeSelectionHidden))
+    if (!this.mustEnforceCursorAssoc && (update.selectionSet || update.focusChanged) && update.view.lineWrapping && update.state.selection.main.empty && update.state.selection.main.assoc && !update.state.facet(nativeSelectionHidden))
       this.mustEnforceCursorAssoc = true;
   }
   measure() {
@@ -9832,9 +9832,9 @@ var ViewState = class {
     let oracle = this.heightOracle;
     let whiteSpace = style.whiteSpace;
     this.defaultTextDirection = style.direction == "rtl" ? Direction.RTL : Direction.LTR;
-    let refresh = this.heightOracle.mustRefreshForWrapping(whiteSpace) || this.mustMeasureContent === "refresh";
+    let refresh2 = this.heightOracle.mustRefreshForWrapping(whiteSpace) || this.mustMeasureContent === "refresh";
     let domRect = dom.getBoundingClientRect();
-    let measureContent = refresh || this.mustMeasureContent || this.contentDOMHeight != domRect.height;
+    let measureContent = refresh2 || this.mustMeasureContent || this.contentDOMHeight != domRect.height;
     this.contentDOMHeight = domRect.height;
     this.mustMeasureContent = false;
     let result = 0, bias = 0;
@@ -9844,7 +9844,7 @@ var ViewState = class {
         this.scaleX = scaleX;
         this.scaleY = scaleY;
         result |= 16;
-        refresh = measureContent = true;
+        refresh2 = measureContent = true;
       }
     }
     let paddingTop = (parseInt(style.paddingTop) || 0) * this.scaleY;
@@ -9892,11 +9892,11 @@ var ViewState = class {
     if (measureContent) {
       let lineHeights = view.docView.measureVisibleLineHeights(this.viewport);
       if (oracle.mustRefreshForHeights(lineHeights))
-        refresh = true;
-      if (refresh || oracle.lineWrapping && Math.abs(contentWidth - oldContentWidth) > oracle.charWidth) {
+        refresh2 = true;
+      if (refresh2 || oracle.lineWrapping && Math.abs(contentWidth - oldContentWidth) > oracle.charWidth) {
         let { lineHeight, charWidth, textHeight } = view.docView.measureTextSize();
-        refresh = lineHeight > 0 && oracle.refresh(whiteSpace, lineHeight, charWidth, textHeight, Math.max(5, contentWidth / charWidth), lineHeights);
-        if (refresh) {
+        refresh2 = lineHeight > 0 && oracle.refresh(whiteSpace, lineHeight, charWidth, textHeight, Math.max(5, contentWidth / charWidth), lineHeights);
+        if (refresh2) {
           view.docView.minWidth = 0;
           result |= 16;
         }
@@ -9908,7 +9908,7 @@ var ViewState = class {
       clearHeightChangeFlag();
       for (let vp of this.viewports) {
         let heights = vp.from == this.viewport.from ? lineHeights : view.docView.measureVisibleLineHeights(vp);
-        this.heightMap = (refresh ? HeightMap.empty().applyChanges(this.stateDeco, Text.empty, this.heightOracle, [new ChangedRange(0, 0, 0, view.state.doc.length)]) : this.heightMap).updateHeight(oracle, 0, refresh, new MeasuredHeights(vp.from, heights));
+        this.heightMap = (refresh2 ? HeightMap.empty().applyChanges(this.stateDeco, Text.empty, this.heightOracle, [new ChangedRange(0, 0, 0, view.state.doc.length)]) : this.heightMap).updateHeight(oracle, 0, refresh2, new MeasuredHeights(vp.from, heights));
       }
       if (heightChangeFlag)
         result |= 2;
@@ -9923,7 +9923,7 @@ var ViewState = class {
     if (result & 2 || viewportChange)
       this.updateViewportLines();
     if (this.lineGaps.length || this.viewport.to - this.viewport.from > 2e3 << 1)
-      this.updateLineGaps(this.ensureLineGaps(refresh ? [] : this.lineGaps, view));
+      this.updateLineGaps(this.ensureLineGaps(refresh2 ? [] : this.lineGaps, view));
     result |= this.computeVisibleRanges();
     if (this.mustEnforceCursorAssoc && this.view.hasFocus) {
       this.mustEnforceCursorAssoc = false;
@@ -11025,11 +11025,11 @@ var DOMObserver = class {
       win.removeEventListener("beforeprint", this.onPrint);
     win.document.removeEventListener("selectionchange", this.onSelectionChange);
   }
-  update(update2) {
+  update(update) {
     if (this.editContext) {
-      this.editContext.update(update2);
-      if (update2.startState.facet(editable) != update2.state.facet(editable))
-        update2.view.contentDOM.editContext = update2.state.facet(editable) ? this.editContext.editContext : null;
+      this.editContext.update(update);
+      if (update.startState.facet(editable) != update.state.facet(editable))
+        update.view.contentDOM.editContext = update.state.facet(editable) ? this.editContext.editContext : null;
     }
   }
   destroy() {
@@ -11184,9 +11184,9 @@ var EditContextManager = class {
         this.editContext.updateSelectionBounds(sel.getRangeAt(0).getBoundingClientRect());
     } };
   }
-  applyEdits(update2) {
+  applyEdits(update) {
     let off = 0, abort = false, pending = this.pendingContextChange;
-    update2.changes.iterChanges((fromA, toA, _fromB, _toB, insert2) => {
+    update.changes.iterChanges((fromA, toA, _fromB, _toB, insert2) => {
       if (abort)
         return;
       let dLen = insert2.length - (toA - fromA);
@@ -11198,7 +11198,7 @@ var EditContextManager = class {
           return;
         } else {
           pending = null;
-          this.revertPending(update2.state);
+          this.revertPending(update.state);
         }
       }
       fromA += off;
@@ -11217,22 +11217,22 @@ var EditContextManager = class {
       off += dLen;
     });
     if (pending && !abort)
-      this.revertPending(update2.state);
+      this.revertPending(update.state);
     return !abort;
   }
-  update(update2) {
-    let reverted = this.pendingContextChange, startSel = update2.startState.selection.main;
-    if (this.composing && (this.composing.drifted || !update2.changes.touchesRange(startSel.from, startSel.to) && update2.transactions.some((tr) => !tr.isUserEvent("input.type") && tr.changes.touchesRange(this.from, this.to)))) {
+  update(update) {
+    let reverted = this.pendingContextChange, startSel = update.startState.selection.main;
+    if (this.composing && (this.composing.drifted || !update.changes.touchesRange(startSel.from, startSel.to) && update.transactions.some((tr) => !tr.isUserEvent("input.type") && tr.changes.touchesRange(this.from, this.to)))) {
       this.composing.drifted = true;
-      this.composing.editorBase = update2.changes.mapPos(this.composing.editorBase);
-    } else if (!this.applyEdits(update2) || !this.rangeIsValid(update2.state)) {
+      this.composing.editorBase = update.changes.mapPos(this.composing.editorBase);
+    } else if (!this.applyEdits(update) || !this.rangeIsValid(update.state)) {
       this.pendingContextChange = null;
-      this.reset(update2.state);
-    } else if (update2.docChanged || update2.selectionSet || reverted) {
-      this.setSelection(update2.state);
+      this.reset(update.state);
+    } else if (update.docChanged || update.selectionSet || reverted) {
+      this.setSelection(update.state);
     }
-    if (update2.geometryChanged || update2.docChanged || update2.selectionSet)
-      update2.view.requestMeasure(this.measureReq);
+    if (update.geometryChanged || update.docChanged || update.selectionSet)
+      update.view.requestMeasure(this.measureReq);
   }
   resetRange(state) {
     let { head } = state.selection.main;
@@ -11415,7 +11415,7 @@ var EditorView = class _EditorView {
   update(transactions) {
     if (this.updateState != 0)
       throw new Error("Calls to EditorView.update are not allowed while an update is in progress");
-    let redrawn = false, attrsChanged = false, update2;
+    let redrawn = false, attrsChanged = false, update;
     let state = this.state;
     for (let tr of transactions) {
       if (tr.startState != state)
@@ -11450,8 +11450,8 @@ var EditorView = class _EditorView {
       domChange = null;
     if (state.facet(EditorState.phrases) != this.state.facet(EditorState.phrases))
       return this.setState(state);
-    update2 = ViewUpdate.create(this, state, transactions);
-    update2.flags |= focusFlag;
+    update = ViewUpdate.create(this, state, transactions);
+    update.flags |= focusFlag;
     let scrollTarget = this.viewState.scrollTarget;
     try {
       this.updateState = 2;
@@ -11467,13 +11467,13 @@ var EditorView = class _EditorView {
           if (e.is(scrollIntoView))
             scrollTarget = e.value.clip(this.state);
       }
-      this.viewState.update(update2, scrollTarget);
-      this.bidiCache = CachedOrder.update(this.bidiCache, update2.changes);
-      if (!update2.empty) {
-        this.updatePlugins(update2);
-        this.inputState.update(update2);
+      this.viewState.update(update, scrollTarget);
+      this.bidiCache = CachedOrder.update(this.bidiCache, update.changes);
+      if (!update.empty) {
+        this.updatePlugins(update);
+        this.inputState.update(update);
       }
-      redrawn = this.docView.update(update2);
+      redrawn = this.docView.update(update);
       if (this.state.facet(styleModule) != this.styleModules)
         this.mountStyles();
       attrsChanged = this.updateAttrs();
@@ -11482,16 +11482,16 @@ var EditorView = class _EditorView {
     } finally {
       this.updateState = 0;
     }
-    if (update2.startState.facet(theme) != update2.state.facet(theme))
+    if (update.startState.facet(theme) != update.state.facet(theme))
       this.viewState.setMustMeasure();
     if (redrawn || attrsChanged || scrollTarget || this.viewState.mustEnforceCursorAssoc || this.viewState.mustMeasureContent)
       this.requestMeasure();
     if (redrawn)
       this.docViewUpdate();
-    if (!update2.empty)
+    if (!update.empty)
       for (let listener of this.state.facet(updateListener)) {
         try {
-          listener(update2);
+          listener(update);
         } catch (e) {
           logException(this.state, e, "update listener");
         }
@@ -11547,8 +11547,8 @@ var EditorView = class _EditorView {
       this.focus();
     this.requestMeasure();
   }
-  updatePlugins(update2) {
-    let prevSpecs = update2.startState.facet(viewPlugin), specs = update2.state.facet(viewPlugin);
+  updatePlugins(update) {
+    let prevSpecs = update.startState.facet(viewPlugin), specs = update.state.facet(viewPlugin);
     if (prevSpecs != specs) {
       let newPlugins = [];
       for (let spec of specs) {
@@ -11557,18 +11557,18 @@ var EditorView = class _EditorView {
           newPlugins.push(new PluginInstance(spec));
         } else {
           let plugin = this.plugins[found];
-          plugin.mustUpdate = update2;
+          plugin.mustUpdate = update;
           newPlugins.push(plugin);
         }
       }
       for (let plugin of this.plugins)
-        if (plugin.mustUpdate != update2)
+        if (plugin.mustUpdate != update)
           plugin.destroy(this);
       this.plugins = newPlugins;
       this.pluginMap.clear();
     } else {
       for (let p of this.plugins)
-        p.mustUpdate = update2;
+        p.mustUpdate = update;
     }
     for (let i2 = 0; i2 < this.plugins.length; i2++)
       this.plugins[i2].update(this);
@@ -11641,18 +11641,18 @@ var EditorView = class _EditorView {
             return BadMeasure;
           }
         });
-        let update2 = ViewUpdate.create(this, this.state, []), redrawn = false;
-        update2.flags |= changed2;
+        let update = ViewUpdate.create(this, this.state, []), redrawn = false;
+        update.flags |= changed2;
         if (!updated)
-          updated = update2;
+          updated = update;
         else
           updated.flags |= changed2;
         this.updateState = 2;
-        if (!update2.empty) {
-          this.updatePlugins(update2);
-          this.inputState.update(update2);
+        if (!update.empty) {
+          this.updatePlugins(update);
+          this.inputState.update(update);
           this.updateAttrs();
-          redrawn = this.docView.update(update2);
+          redrawn = this.docView.update(update);
           if (redrawn)
             this.docViewUpdate();
         }
@@ -11668,7 +11668,7 @@ var EditorView = class _EditorView {
           }
         if (redrawn)
           this.docView.updateSelection(true);
-        if (!update2.viewportChanged && this.measureRequests.length == 0) {
+        if (!update.viewportChanged && this.measureRequests.length == 0) {
           if (this.viewState.editorHeight) {
             if (this.viewState.scrollTarget) {
               this.docView.scrollIntoView(this.viewState.scrollTarget);
@@ -12584,19 +12584,19 @@ var MatchDecorator = class {
   the set of decorations produced by _this_ `MatchDecorator` for
   the view state before the update.
   */
-  updateDeco(update2, deco) {
+  updateDeco(update, deco) {
     let changeFrom = 1e9, changeTo = -1;
-    if (update2.docChanged)
-      update2.changes.iterChanges((_f, _t, from, to) => {
-        if (to >= update2.view.viewport.from && from <= update2.view.viewport.to) {
+    if (update.docChanged)
+      update.changes.iterChanges((_f, _t, from, to) => {
+        if (to >= update.view.viewport.from && from <= update.view.viewport.to) {
           changeFrom = Math.min(from, changeFrom);
           changeTo = Math.max(to, changeTo);
         }
       });
-    if (update2.viewportMoved || changeTo - changeFrom > 1e3)
-      return this.createDeco(update2.view);
+    if (update.viewportMoved || changeTo - changeFrom > 1e3)
+      return this.createDeco(update.view);
     if (changeTo > -1)
-      return this.updateRange(update2.view, deco.map(update2.changes), changeFrom, changeTo);
+      return this.updateRange(update.view, deco.map(update.changes), changeFrom, changeTo);
     return deco;
   }
   updateRange(view, deco, updateFrom, updateTo) {
@@ -12711,13 +12711,13 @@ function specialCharPlugin() {
         boundary: conf.replaceTabs ? void 0 : /[^]/
       });
     }
-    update(update2) {
-      let conf = update2.state.facet(specialCharConfig);
-      if (update2.startState.facet(specialCharConfig) != conf) {
+    update(update) {
+      let conf = update.state.facet(specialCharConfig);
+      if (update.startState.facet(specialCharConfig) != conf) {
         this.decorator = this.makeDecorator(conf);
-        this.decorations = this.decorator.createDeco(update2.view);
+        this.decorations = this.decorator.createDeco(update.view);
       } else {
-        this.decorations = this.decorator.updateDeco(update2, this.decorations);
+        this.decorations = this.decorator.updateDeco(update, this.decorations);
       }
     }
   }, {
@@ -12785,9 +12785,9 @@ var activeLineHighlighter = /* @__PURE__ */ ViewPlugin.fromClass(class {
   constructor(view) {
     this.decorations = this.getDeco(view);
   }
-  update(update2) {
-    if (update2.docChanged || update2.selectionSet)
-      this.decorations = this.getDeco(update2.view);
+  update(update) {
+    if (update.docChanged || update.selectionSet)
+      this.decorations = this.getDeco(update.view);
   }
   getDeco(view) {
     let lastLineStart = -1, deco = [];
@@ -12896,31 +12896,31 @@ var panelPlugin = /* @__PURE__ */ ViewPlugin.fromClass(class {
         p.mount();
     }
   }
-  update(update2) {
-    let conf = update2.state.facet(panelConfig);
+  update(update) {
+    let conf = update.state.facet(panelConfig);
     if (this.top.container != conf.topContainer) {
       this.top.sync([]);
-      this.top = new PanelGroup(update2.view, true, conf.topContainer);
+      this.top = new PanelGroup(update.view, true, conf.topContainer);
     }
     if (this.bottom.container != conf.bottomContainer) {
       this.bottom.sync([]);
-      this.bottom = new PanelGroup(update2.view, false, conf.bottomContainer);
+      this.bottom = new PanelGroup(update.view, false, conf.bottomContainer);
     }
     this.top.syncClasses();
     this.bottom.syncClasses();
-    let input = update2.state.facet(showPanel);
+    let input = update.state.facet(showPanel);
     if (input != this.input) {
       let specs = input.filter((x) => x);
       let panels = [], top2 = [], bottom = [], mount = [];
       for (let spec of specs) {
         let known = this.specs.indexOf(spec), panel;
         if (known < 0) {
-          panel = spec(update2.view);
+          panel = spec(update.view);
           mount.push(panel);
         } else {
           panel = this.panels[known];
           if (panel.update)
-            panel.update(update2);
+            panel.update(update);
         }
         panels.push(panel);
         (panel.top ? top2 : bottom).push(panel);
@@ -12937,7 +12937,7 @@ var panelPlugin = /* @__PURE__ */ ViewPlugin.fromClass(class {
     } else {
       for (let p of this.panels)
         if (p.update)
-          p.update(update2);
+          p.update(update);
     }
   }
   destroy() {
@@ -13205,13 +13205,13 @@ var gutterView = /* @__PURE__ */ ViewPlugin.fromClass(class {
     }
     return this.domAfter;
   }
-  update(update2) {
-    if (this.updateGutters(update2)) {
-      let vpA = this.prevViewport, vpB = update2.view.viewport;
+  update(update) {
+    if (this.updateGutters(update)) {
+      let vpA = this.prevViewport, vpB = update.view.viewport;
       let vpOverlap = Math.min(vpA.to, vpB.to) - Math.max(vpA.from, vpB.from);
       this.syncGutters(vpOverlap < (vpB.to - vpB.from) * 0.8);
     }
-    if (update2.geometryChanged) {
+    if (update.geometryChanged) {
       let min = this.view.contentHeight / this.view.scaleY + "px";
       this.dom.style.minHeight = min;
       if (this.domAfter)
@@ -13223,7 +13223,7 @@ var gutterView = /* @__PURE__ */ ViewPlugin.fromClass(class {
       if (this.domAfter)
         this.domAfter.style.position = this.fixed ? "sticky" : "";
     }
-    this.prevViewport = update2.view.viewport;
+    this.prevViewport = update.view.viewport;
   }
   syncGutters(detach) {
     let after2 = this.dom.nextSibling;
@@ -13268,12 +13268,12 @@ var gutterView = /* @__PURE__ */ ViewPlugin.fromClass(class {
         this.view.scrollDOM.appendChild(this.domAfter);
     }
   }
-  updateGutters(update2) {
-    let prev = update2.startState.facet(activeGutters), cur = update2.state.facet(activeGutters);
-    let change = update2.docChanged || update2.heightChanged || update2.viewportChanged || !RangeSet.eq(update2.startState.facet(gutterLineClass), update2.state.facet(gutterLineClass), update2.view.viewport.from, update2.view.viewport.to);
+  updateGutters(update) {
+    let prev = update.startState.facet(activeGutters), cur = update.state.facet(activeGutters);
+    let change = update.docChanged || update.heightChanged || update.viewportChanged || !RangeSet.eq(update.startState.facet(gutterLineClass), update.state.facet(gutterLineClass), update.view.viewport.from, update.view.viewport.to);
     if (prev == cur) {
       for (let gutter2 of this.gutters)
-        if (gutter2.update(update2))
+        if (gutter2.update(update))
           change = true;
     } else {
       change = true;
@@ -13283,7 +13283,7 @@ var gutterView = /* @__PURE__ */ ViewPlugin.fromClass(class {
         if (known < 0) {
           gutters2.push(new SingleGutterView(this.view, conf));
         } else {
-          this.gutters[known].update(update2);
+          this.gutters[known].update(update);
           gutters2.push(this.gutters[known]);
         }
       }
@@ -13412,16 +13412,16 @@ var SingleGutterView = class {
       this.spacer.dom.style.cssText += "visibility: hidden; pointer-events: none";
     }
   }
-  update(update2) {
+  update(update) {
     let prevMarkers = this.markers;
-    this.markers = asArray2(this.config.markers(update2.view));
+    this.markers = asArray2(this.config.markers(update.view));
     if (this.spacer && this.config.updateSpacer) {
-      let updated = this.config.updateSpacer(this.spacer.markers[0], update2);
+      let updated = this.config.updateSpacer(this.spacer.markers[0], update);
       if (updated != this.spacer.markers[0])
-        this.spacer.update(update2.view, 0, 0, [updated]);
+        this.spacer.update(update.view, 0, 0, [updated]);
     }
-    let vp = update2.view.viewport;
-    return !RangeSet.eq(this.markers, prevMarkers, vp.from, vp.to) || (this.config.lineMarkerChange ? this.config.lineMarkerChange(update2) : false);
+    let vp = update.view.viewport;
+    return !RangeSet.eq(this.markers, prevMarkers, vp.from, vp.to) || (this.config.lineMarkerChange ? this.config.lineMarkerChange(update) : false);
   }
   destroy() {
     for (let elt of this.elements)
@@ -13549,12 +13549,12 @@ var lineNumberGutter = /* @__PURE__ */ activeGutters.compute([lineNumberConfig],
     }
     return null;
   },
-  lineMarkerChange: (update2) => update2.startState.facet(lineNumberConfig) != update2.state.facet(lineNumberConfig),
+  lineMarkerChange: (update) => update.startState.facet(lineNumberConfig) != update.state.facet(lineNumberConfig),
   initialSpacer(view) {
     return new NumberMarker(formatNumber(view, maxLineNumber(view.state.doc.lines)));
   },
-  updateSpacer(spacer, update2) {
-    let max = formatNumber(update2.view, maxLineNumber(update2.view.state.doc.lines));
+  updateSpacer(spacer, update) {
+    let max = formatNumber(update.view, maxLineNumber(update.view.state.doc.lines));
     return max == spacer.number ? spacer : new NumberMarker(max);
   },
   domEventHandlers: state.facet(lineNumberConfig).domEventHandlers,
@@ -16235,11 +16235,11 @@ var parseWorker = /* @__PURE__ */ ViewPlugin.fromClass(class ParseWorker {
     this.work = this.work.bind(this);
     this.scheduleWork();
   }
-  update(update2) {
+  update(update) {
     let cx = this.view.state.field(Language.state).context;
-    if (cx.updateViewport(update2.view.viewport) || this.view.viewport.to > cx.treeLen)
+    if (cx.updateViewport(update.view.viewport) || this.view.viewport.to > cx.treeLen)
       this.scheduleWork();
-    if (update2.docChanged || update2.selectionSet) {
+    if (update.docChanged || update.selectionSet) {
       if (this.view.hasFocus)
         this.chunkBudget += 50;
       this.scheduleWork();
@@ -16729,13 +16729,13 @@ var bracketMatcher = /* @__PURE__ */ ViewPlugin.fromClass(class {
     this.paused = false;
     this.decorations = bracketDeco(view.state);
   }
-  update(update2) {
-    if (update2.docChanged || update2.selectionSet || this.paused) {
-      if (update2.view.composing) {
-        this.decorations = this.decorations.map(update2.changes);
+  update(update) {
+    if (update.docChanged || update.selectionSet || this.paused) {
+      if (update.view.composing) {
+        this.decorations = this.decorations.map(update.changes);
         this.paused = true;
       } else {
-        this.decorations = bracketDeco(update2.state);
+        this.decorations = bracketDeco(update.state);
         this.paused = false;
       }
     }
@@ -17964,9 +17964,9 @@ var matchHighlighter = /* @__PURE__ */ ViewPlugin.fromClass(class {
   constructor(view) {
     this.decorations = this.getDeco(view);
   }
-  update(update2) {
-    if (update2.selectionSet || update2.docChanged || update2.viewportChanged)
-      this.decorations = this.getDeco(update2.view);
+  update(update) {
+    if (update.selectionSet || update.docChanged || update.viewportChanged)
+      this.decorations = this.getDeco(update.view);
   }
   getDeco(view) {
     let conf = view.state.facet(highlightConfig);
@@ -18319,9 +18319,9 @@ var searchHighlighter = /* @__PURE__ */ ViewPlugin.fromClass(class {
     this.view = view;
     this.decorations = this.highlight(view.state.field(searchState));
   }
-  update(update2) {
-    let state = update2.state.field(searchState);
-    if (state != update2.startState.field(searchState) || update2.docChanged || update2.selectionSet || update2.viewportChanged)
+  update(update) {
+    let state = update.state.field(searchState);
+    if (state != update.startState.field(searchState) || update.docChanged || update.selectionSet || update.viewportChanged)
       this.decorations = this.highlight(state);
   }
   highlight({ query, panel }) {
@@ -18620,8 +18620,8 @@ var SearchPanel = class {
       replaceNext(this.view);
     }
   }
-  update(update2) {
-    for (let tr of update2.transactions)
+  update(update) {
+    for (let tr of update.transactions)
       for (let effect of tr.effects) {
         if (effect.is(setSearchQuery) && !effect.value.eq(this.query))
           this.setQuery(effect.value);
@@ -66601,6 +66601,7 @@ async function checkOutside() {
       report(e, "check");
     }
   });
+  await renewIfStale();
 }
 function ktwBreaks(doc2, errors) {
   const changes = /* @__PURE__ */ new Map();
@@ -66702,6 +66703,7 @@ async function run(_event, firstAidAttempt) {
     if (compiled) editor.untrack(compiled);
     compiled = source;
     if (firstAidAttempt) firstAidAttempt.verified = true;
+    await chrome.storage.local.remove(stalePdf(info2.id));
     await loadPdf();
     channel?.postMessage({ type: "compiled" });
     say(`組版が完了しました（${(r.ms / 1e3).toFixed(1)}秒${r.passes > 1 ? `・${r.passes}回処理` : ""}）`);
@@ -66846,24 +66848,17 @@ async function syncError(e) {
   }
   report(e);
 }
-async function update(upload = false) {
+async function upload() {
   if (!ready || updating) return;
   if (!writable) return say("閲覧専用のタブでは更新できません");
   if (compiling) return say("組版が終わってからお試しください");
   updating = true;
   $("tb-update").disabled = $("tb-upload").disabled = true;
   try {
-    const next = await serial(async () => {
-      if (!await saveNow({ silent: true })) return;
-      const at = editor.track(savedDoc);
-      at.changes = editorDiff(savedDoc);
-      try {
-        const r = await host.call(upload === true ? "upload" : "refresh", { work: info2.id }, (p) => say(p, true));
-        if (r.texChanged) await takeFile(at);
-        return r;
-      } finally {
-        editor.untrack(at);
-      }
+    const next = await withFile(async (take) => {
+      const r = await host.call("upload", { work: info2.id }, (p) => say(p, true));
+      if (r.texChanged) await take();
+      return r;
     });
     if (!next) return;
     if (next.status === "conflict") {
@@ -66872,7 +66867,6 @@ async function update(upload = false) {
       return;
     }
     say({
-      pending: (next.pulled.length ? "GitHub の変更を取り込みました。" : "新しい変更はありません。") + "PC の変更は未送信です。送信するには「Up決定🔥」を押してください。",
       uptodate: "GitHub と同じ内容です（変更はありません）",
       pushed: `GitHub に反映しました（${names(next.pushed)}）`,
       pulled: `GitHub の変更を取り込みました（${names(next.pulled)}）`,
@@ -66886,43 +66880,104 @@ async function update(upload = false) {
     $("tb-update").disabled = $("tb-upload").disabled = !writable;
   }
 }
+function withFile(f) {
+  return serial(async () => {
+    if (!await saveNow({ silent: true })) return;
+    const at = editor.track(savedDoc);
+    at.changes = editorDiff(savedDoc);
+    try {
+      return await f(() => takeFile(at));
+    } finally {
+      editor.untrack(at);
+    }
+  });
+}
+async function refresh() {
+  if (!ready || updating) return;
+  if (!writable) return say("閲覧専用のタブでは更新できません");
+  if (compiling) return say("組版が終わってからお試しください");
+  updating = true;
+  fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
+  let r;
+  try {
+    r = await withFile(async (take) => {
+      const r2 = await host.call("refresh", { work: info2.id }, (p) => say(p, true));
+      if (r2.pulled.length) await take();
+      return r2;
+    });
+  } catch (e) {
+    say("");
+    await errorDialog(e);
+  } finally {
+    updating = false;
+    fullButton.disabled = false;
+    $("tb-update").disabled = $("tb-upload").disabled = !writable;
+  }
+  if (!r) return;
+  if (r.lost) overwritten([info2]);
+  await renewPdf(r.pulled.length > 0, r.pulled.length ? `GitHub の最新版にしました（${names(r.pulled)}）` : "GitHub と同じ内容です（変更はありません）");
+}
+function overwritten(works) {
+  notice(
+    `GitHub に送っていない変更を上書きしました: ${names(works.map((w) => w.title))}。上書き前の内容は、控えの「上書き前」フォルダーにあります。`,
+    ...works.slice(0, 3).map((w) => [`控えを開く（${w.title}）`, () => host.call("openFolder", { work: w.id, kind: "backup" }).catch(errorDialog)]),
+    ["閉じる"]
+  );
+}
+async function renewPdf(changed2, text) {
+  say(text, true);
+  try {
+    if (!changed2) {
+      const m = await host.call("pdf", { work: info2.id, have: pdf.gen });
+      if (m.gen && m.texHash === base2) return;
+    }
+  } catch (e) {
+    return report(e, "pdf");
+  }
+  const done = {};
+  await run(null, done);
+  if (done.verified) say(text + "。PDF も新しくしました", true);
+}
+var stalePdf = (id) => "stalePdf:" + id;
+async function renewIfStale() {
+  if (!ready || !writable || compiling || updating) return;
+  const k = stalePdf(info2.id);
+  if (!(await chrome.storage.local.get(k))[k] || compiling || updating) return;
+  await chrome.storage.local.remove(k);
+  await renewPdf(true, "全刷新で原稿が新しくなっています");
+}
 async function fullRefresh() {
   if (compiling || updating) return say("組版または更新が終わってから押してください");
   updating = true;
   fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
+  const mine = ready && writable;
+  let r, text = "";
   try {
-    const r = await serial(async () => {
-      const mine = ready && writable;
-      if (mine && !await saveNow({ silent: true })) return;
-      const at = mine && editor.track(savedDoc);
-      if (at) at.changes = editorDiff(savedDoc);
-      try {
-        say("GitHub に接続しています", true);
-        const r2 = await host.call("fullRefresh", {}, (t2) => say(t2, true));
-        if (r2.works.some((w) => w.id === info2?.id && !w.error)) {
-          if (mine) await takeFile(at);
-          else if (ready) await reloadReadOnly();
-        }
-        return r2;
-      } finally {
-        if (at) editor.untrack(at);
+    const f = async (take) => {
+      say("GitHub に接続しています", true);
+      const r2 = await host.call("fullRefresh", {}, (t2) => say(t2, true));
+      if (r2.works.some((w) => w.id === info2?.id && !w.error)) {
+        if (take) await take();
+        else if (ready) await reloadReadOnly();
       }
-    });
+      return r2;
+    };
+    r = await (mine ? withFile(f) : serial(() => f()));
     if (!r) return;
     const clones = r.clones, bad = r.works.filter((w) => w.error), good = r.works.filter((w) => !w.error), over = good.filter((w) => w.lost);
-    if (over.length) notice(
-      `GitHub に送っていない変更を上書きしました: ${names(over.map((w) => w.title))}。上書き前の内容は、控えの「全刷新」フォルダーにあります。`,
-      ...over.slice(0, 3).map((w) => [`控えを開く（${w.title}）`, () => host.call("openFolder", { work: w.id, kind: "backup" }).catch(errorDialog)]),
-      ["閉じる"]
-    );
+    const others = good.filter((w) => !(mine && w.id === info2.id));
+    if (others.length) await chrome.storage.local.set(Object.fromEntries(others.map((w) => [stalePdf(w.id), true])));
+    if (over.length) overwritten(over);
+    const sum = (f2) => clones.reduce((n, c) => n + f2(c), 0), lost = [["未コミットの変更", (c) => c.dirty.length], ["未送信のコミット", (c) => c.unpushed], ["未登録ファイル", (c) => c.overwrite.length]].map(([n, f2]) => [n, sum(f2)]).concat([["未送信の原稿", good.reduce((n, w) => n + w.lost, 0)]]).filter((x) => x[1]);
+    text = clones.every((c) => c.latest) && !good.length ? "Papers・Research-Library と原稿は、すでに GitHub の最新版です" : `全刷新が完了しました。原稿の更新: ${good.length}作品` + (lost.length ? `（上書き: ${lost.map((x) => x.join(" ") + "件").join("、")}）` : "");
     if (bad.length) {
-      say(`全刷新: ${bad.length}作品の原稿を最新版にできませんでした`, true);
-      return void await ask({ title: "全刷新", body: "次の作品の原稿は、最新版にできませんでした（ほかは完了しています）。", detail: bad.map((w) => `${w.title}: ${w.error}`).join("\n"), buttons: [["閉じる", null]] });
+      text = `全刷新: ${bad.length}作品の原稿を最新版にできませんでした`;
+      say(text, true);
+      await ask({ title: "全刷新", body: "次の作品の原稿は、最新版にできませんでした（ほかは完了しています）。", detail: bad.map((w) => `${w.title}: ${w.error}`).join("\n"), buttons: [["閉じる", null]] });
     }
-    if (clones.every((c) => c.latest) && !good.length) return void say("Papers・Research-Library と原稿は、すでに GitHub の最新版です", true);
-    const sum = (f) => clones.reduce((n, c) => n + f(c), 0), lost = [["未コミットの変更", (c) => c.dirty.length], ["未送信のコミット", (c) => c.unpushed], ["未登録ファイル", (c) => c.overwrite.length]].map(([n, f]) => [n, sum(f)]).concat([["未送信の原稿", good.reduce((n, w) => n + w.lost, 0)]]).filter((x) => x[1]);
-    say(`全刷新が完了しました。原稿の更新: ${good.length}作品` + (lost.length ? `（上書き: ${lost.map((x) => x.join(" ") + "件").join("、")}）` : ""), true);
+    say(text, true);
   } catch (e) {
+    r = null;
     say("");
     await errorDialog(e);
   } finally {
@@ -66930,6 +66985,8 @@ async function fullRefresh() {
     fullButton.disabled = false;
     $("tb-update").disabled = $("tb-upload").disabled = !(ready && writable);
   }
+  const me = r?.works.find((w) => w.id === info2?.id);
+  if (r && mine && !me?.error) await renewPdf(!!me, text);
 }
 var upgradeChannel = new BroadcastChannel("ktw-upgrade");
 upgradeChannel.onmessage = async ({ data }) => {
@@ -67227,6 +67284,7 @@ async function openWork() {
     }
     notes.open(info2.id).catch(report);
     await afterUpgrade();
+    renewIfStale().catch(report);
   } catch (e) {
     placeholder(e.message, el("div", { className: "detail" }, e.detail || ""), el("button", { onclick: () => {
       placeholder();
@@ -67290,8 +67348,8 @@ new Menubar($("menubar"), [
     ["保存した内容に戻す", "", revert, W() && dirty],
     ["PDFを別名で保存", "", exportPdf, !!pdf.gen],
     null,
-    ["リフレッシュ✨", "", () => update(false), W()],
-    ["Up決定🔥", "", () => update(true), W()],
+    ["リフレッシュ✨", "", refresh, W()],
+    ["Up決定🔥", "", upload, W()],
     null,
     ["作品のフォルダーを開く", "", folder("work"), ready],
     ["自動バックアップを開く", "", folder("backup"), !!info2],
@@ -67414,7 +67472,7 @@ function help() {
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
     "PDFの文字を選ぶ　「💬 コメント」でその場所にメモ（スマホ版と同期。原稿は変えません）",
-    "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
+    "「リフレッシュ✨」で GitHub の最新版に上書きして PDF も更新、「Up決定🔥」で GitHub に送信",
     "「全刷新」でPCの Papers・Research-Library と全作品の原稿を GitHub の最新版で上書き"
   ].join("\n") });
 }
@@ -67460,8 +67518,8 @@ $("tb-save").onclick = () => {
 $("tb-undo").onclick = () => editor.undo();
 $("tb-redo").onclick = () => editor.redo();
 $("tb-find").onclick = () => ready && editor.find();
-$("tb-update").onclick = () => update(false);
-$("tb-upload").onclick = () => update(true);
+$("tb-update").onclick = refresh;
+$("tb-upload").onclick = upload;
 $("tb-upgrade").onclick = upgrade;
 $("tb-notes").onclick = () => ready && notes.toggle();
 $("pdf-in").onclick = () => pdf.zoom(1.1);

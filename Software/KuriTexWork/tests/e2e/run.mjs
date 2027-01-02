@@ -192,7 +192,7 @@ await test("10d 検索・置換・正規表現", async () => {
   await a.click(".cm-search button[name=replaceAll]"); await a.keyboard.press("Escape"); await a.focus("#editor .cm-content"); await a.keyboard.press("Control+s"); await a.waitForTimeout(500); ok(disk().includes("%置換テ済"), "置換されない");
 });
 await test("16 GitHub同期（送信・取り込み）", async () => {
-  const h = f.head(); await a.click("#tb-update"); await until(a, /未送信/, 30000); ok(h === f.head(), "取り込みで送信された"); await a.click("#tb-upload"); await until(a, /反映しました/, 30000);
+  const h = f.head(); await a.click("#tb-upload"); await until(a, /反映しました/, 30000);
   ok(sh(f.remote, "git", "rev-parse", "main^") === h, "履歴"); const d = sh(f.remote, "git", "diff", "--name-only", "main^", "main"); ok(d === DIR + "/main.tex", "変更: " + d); ok(f.show(DIR + "/main.tex") === disk().trim(), "内容");
   await a.click("#tb-upload"); await until(a, /同じ内容/, 30000);
   f.otherEdit("\\newtheorem{lemma}[theorem]{補題}", "\\newtheorem{lemma}[theorem]{補題}%GitHub側"); await endType(a, 1500, "%こちら側"); await a.click("#tb-upload"); await until(a, /取り込み、こちらの変更も/, 30000);

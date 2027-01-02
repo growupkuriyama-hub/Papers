@@ -231,6 +231,7 @@ async function checkOutside() {
       replaceWith(r.text, r.hash);
     } catch (e) { report(e, "check"); }
   });
+  await renewIfStale();
 }
 
 // ---------- 組版 ----------
@@ -314,6 +315,7 @@ async function run(_event, firstAidAttempt) {
     if (compiled) editor.untrack(compiled);
     compiled = source;
     if (firstAidAttempt) firstAidAttempt.verified = true;
+    await chrome.storage.local.remove(stalePdf(info.id));
     await loadPdf();
     channel?.postMessage({ type: "compiled" });
     say(`組版が完了しました（${(r.ms / 1000).toFixed(1)}秒${r.passes > 1 ? `・${r.passes}回処理` : ""}）`);
@@ -418,26 +420,20 @@ async function syncError(e) {
 }
 
 // ---------- GitHub との同期（送信は「Up決定🔥」だけ） ----------
-async function update(upload = false) {
+async function upload() {
   if (!ready || updating) return;
   if (!writable) return say("閲覧専用のタブでは更新できません");
   if (compiling) return say("組版が終わってからお試しください");
   updating = true; $("tb-update").disabled = $("tb-upload").disabled = true;
   try {
-    const next = await serial(async () => {
-      if (!await saveNow({ silent: true })) return;
-      const at = editor.track(savedDoc); // 通信中の編集を保つため、保存時点からの変更を追跡
-      at.changes = editorDiff(savedDoc);
-      try {
-        const r = await host.call(upload === true ? "upload" : "refresh", { work: info.id }, p => say(p, true));
-        if (r.texChanged) await takeFile(at);
-        return r;
-      } finally { editor.untrack(at); }
+    const next = await withFile(async take => {
+      const r = await host.call("upload", { work: info.id }, p => say(p, true));
+      if (r.texChanged) await take();
+      return r;
     });
     if (!next) return;
     if (next.status === "conflict") { say("競合があります。原稿も GitHub も変更していません", true); await conflict(next); return; }
     say({
-      pending: (next.pulled.length ? "GitHub の変更を取り込みました。" : "新しい変更はありません。") + "PC の変更は未送信です。送信するには「Up決定🔥」を押してください。",
       uptodate: "GitHub と同じ内容です（変更はありません）",
       pushed: `GitHub に反映しました（${names(next.pushed)}）`,
       pulled: `GitHub の変更を取り込みました（${names(next.pulled)}）`,
@@ -447,37 +443,91 @@ async function update(upload = false) {
     updating = false; $("tb-update").disabled = $("tb-upload").disabled = !writable;
   }
 }
+/** 画面の編集を保存してから f を行う。f に渡す take は、書き換わった原稿を画面へ入れる（通信中に打った文字は残す） */
+function withFile(f) {
+  return serial(async () => {
+    if (!await saveNow({ silent: true })) return;
+    const at = editor.track(savedDoc);
+    at.changes = editorDiff(savedDoc);
+    try { return await f(() => takeFile(at)); } finally { editor.untrack(at); }
+  });
+}
+// ---------- リフレッシュ（開いている作品を GitHub の内容で上書きし、PDF も作り直す） ----------
+async function refresh() {
+  if (!ready || updating) return;
+  if (!writable) return say("閲覧専用のタブでは更新できません");
+  if (compiling) return say("組版が終わってからお試しください");
+  updating = true; fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
+  let r;
+  try {
+    r = await withFile(async take => {
+      const r = await host.call("refresh", { work: info.id }, p => say(p, true));
+      if (r.pulled.length) await take();
+      return r;
+    });
+  } catch (e) { say(""); await errorDialog(e); } finally {
+    updating = false; fullButton.disabled = false; $("tb-update").disabled = $("tb-upload").disabled = !writable;
+  }
+  if (!r) return;
+  if (r.lost) overwritten([info]);
+  await renewPdf(r.pulled.length > 0, r.pulled.length ? `GitHub の最新版にしました（${names(r.pulled)}）` : "GitHub と同じ内容です（変更はありません）");
+}
+function overwritten(works) {
+  notice(`GitHub に送っていない変更を上書きしました: ${names(works.map(w => w.title))}。上書き前の内容は、控えの「上書き前」フォルダーにあります。`,
+    ...works.slice(0, 3).map(w => [`控えを開く（${w.title}）`, () => host.call("openFolder", { work: w.id, kind: "backup" }).catch(errorDialog)]), ["閉じる"]);
+}
+/** 原稿や図版が変わったか、表示中の PDF が今の原稿のものでなければ、組版して PDF を新しくする */
+async function renewPdf(changed, text) {
+  say(text, true);
+  try {
+    if (!changed) { const m = await host.call("pdf", { work: info.id, have: pdf.gen }); if (m.gen && m.texHash === base) return; }
+  } catch (e) { return report(e, "pdf"); }
+  const done = {};
+  await run(null, done);
+  if (done.verified) say(text + "。PDF も新しくしました", true);
+}
+// 全刷新で原稿が変わったほかの作品は、次に開いたとき（開いていれば、そのタブに戻ったとき）に組版する
+const stalePdf = id => "stalePdf:" + id;
+async function renewIfStale() {
+  if (!ready || !writable || compiling || updating) return;
+  const k = stalePdf(info.id);
+  if (!(await chrome.storage.local.get(k))[k] || compiling || updating) return;
+  await chrome.storage.local.remove(k);
+  await renewPdf(true, "全刷新で原稿が新しくなっています");
+}
 // ---------- 全刷新（PC の Papers・Research-Library と、取得済みの全作品の原稿を GitHub の最新版にする） ----------
 async function fullRefresh() {
   if (compiling || updating) return say("組版または更新が終わってから押してください");
   updating = true; fullButton.disabled = $("tb-update").disabled = $("tb-upload").disabled = true;
+  const mine = ready && writable;
+  let r, text = "";
   try {
-    const r = await serial(async () => {
-      const mine = ready && writable;
-      if (mine && !await saveNow({ silent: true })) return; // 画面の編集も、上書き前の控えに入れる
-      const at = mine && editor.track(savedDoc); // 通信中に打った文字は残す
-      if (at) at.changes = editorDiff(savedDoc);
-      try {
-        say("GitHub に接続しています", true);
-        const r = await host.call("fullRefresh", {}, t => say(t, true));
-        if (r.works.some(w => w.id === info?.id && !w.error)) { if (mine) await takeFile(at); else if (ready) await reloadReadOnly(); }
-        return r;
-      } finally { if (at) editor.untrack(at); }
-    });
+    const f = async take => {
+      say("GitHub に接続しています", true);
+      const r = await host.call("fullRefresh", {}, t => say(t, true));
+      if (r.works.some(w => w.id === info?.id && !w.error)) { if (take) await take(); else if (ready) await reloadReadOnly(); }
+      return r;
+    };
+    r = await (mine ? withFile(f) : serial(() => f()));
     if (!r) return;
     const clones = r.clones, bad = r.works.filter(w => w.error), good = r.works.filter(w => !w.error), over = good.filter(w => w.lost);
-    if (over.length) notice(`GitHub に送っていない変更を上書きしました: ${names(over.map(w => w.title))}。上書き前の内容は、控えの「全刷新」フォルダーにあります。`,
-      ...over.slice(0, 3).map(w => [`控えを開く（${w.title}）`, () => host.call("openFolder", { work: w.id, kind: "backup" }).catch(errorDialog)]), ["閉じる"]);
-    if (bad.length) {
-      say(`全刷新: ${bad.length}作品の原稿を最新版にできませんでした`, true);
-      return void await ask({ title: "全刷新", body: "次の作品の原稿は、最新版にできませんでした（ほかは完了しています）。", detail: bad.map(w => `${w.title}: ${w.error}`).join("\n"), buttons: [["閉じる", null]] });
-    }
-    if (clones.every(c => c.latest) && !good.length) return void say("Papers・Research-Library と原稿は、すでに GitHub の最新版です", true);
+    const others = good.filter(w => !(mine && w.id === info.id));
+    if (others.length) await chrome.storage.local.set(Object.fromEntries(others.map(w => [stalePdf(w.id), true])));
+    if (over.length) overwritten(over);
     const sum = f => clones.reduce((n, c) => n + f(c), 0), lost = [["未コミットの変更", c => c.dirty.length], ["未送信のコミット", c => c.unpushed], ["未登録ファイル", c => c.overwrite.length]].map(([n, f]) => [n, sum(f)]).concat([["未送信の原稿", good.reduce((n, w) => n + w.lost, 0)]]).filter(x => x[1]);
-    say(`全刷新が完了しました。原稿の更新: ${good.length}作品` + (lost.length ? `（上書き: ${lost.map(x => x.join(" ") + "件").join("、")}）` : ""), true);
-  } catch (e) { say(""); await errorDialog(e); } finally {
+    text = clones.every(c => c.latest) && !good.length ? "Papers・Research-Library と原稿は、すでに GitHub の最新版です"
+      : `全刷新が完了しました。原稿の更新: ${good.length}作品` + (lost.length ? `（上書き: ${lost.map(x => x.join(" ") + "件").join("、")}）` : "");
+    if (bad.length) {
+      text = `全刷新: ${bad.length}作品の原稿を最新版にできませんでした`;
+      say(text, true);
+      await ask({ title: "全刷新", body: "次の作品の原稿は、最新版にできませんでした（ほかは完了しています）。", detail: bad.map(w => `${w.title}: ${w.error}`).join("\n"), buttons: [["閉じる", null]] });
+    }
+    say(text, true);
+  } catch (e) { r = null; say(""); await errorDialog(e); } finally {
     updating = false; fullButton.disabled = false; $("tb-update").disabled = $("tb-upload").disabled = !(ready && writable);
   }
+  const me = r?.works.find(w => w.id === info?.id);
+  if (r && mine && !me?.error) await renewPdf(!!me, text);
 }
 // ---------- KuriTexWork 自体のバージョン更新（押したときだけ） ----------
 const upgradeChannel = new BroadcastChannel("ktw-upgrade");
@@ -699,6 +749,7 @@ async function openWork() {
     if (ui.notes) { $("tb-notes").classList.add("on"); notes.toggle(true, true); }
     notes.open(info.id).catch(report);
     await afterUpgrade();
+    renewIfStale().catch(report);
   } catch (e) {
     placeholder(e.message, el("div", { className: "detail" }, e.detail || ""), el("button", { onclick: () => { placeholder(); openWork(); } }, "再試行"));
   }
@@ -756,7 +807,7 @@ new Menubar($("menubar"), [
     ["保存", "Ctrl+S", () => save(), W()],
     ["保存した内容に戻す", "", revert, W() && dirty],
     ["PDFを別名で保存", "", exportPdf, !!pdf.gen], null,
-    ["リフレッシュ✨", "", () => update(false), W()], ["Up決定🔥", "", () => update(true), W()], null,
+    ["リフレッシュ✨", "", refresh, W()], ["Up決定🔥", "", upload, W()], null,
     ["作品のフォルダーを開く", "", folder("work"), ready],
     ["自動バックアップを開く", "", folder("backup"), !!info],
     ["競合の控えを開く", "", folder("conflict"), !!info],
@@ -834,7 +885,7 @@ function help() {
     "Alt+G　　　　 行を指定して移動",
     "Ctrl+ホイール　原稿側は文字の大きさ、PDF側は表示倍率",
     "PDFの文字を選ぶ　「💬 コメント」でその場所にメモ（スマホ版と同期。原稿は変えません）",
-    "「リフレッシュ✨」で取り込み、コマンド「Up決定🔥」で GitHub に送信",
+    "「リフレッシュ✨」で GitHub の最新版に上書きして PDF も更新、「Up決定🔥」で GitHub に送信",
     "「全刷新」でPCの Papers・Research-Library と全作品の原稿を GitHub の最新版で上書き",
   ].join("\n") });
 }
@@ -863,8 +914,8 @@ $("tb-save").onclick = () => { save(); editor.focus(); };
 $("tb-undo").onclick = () => editor.undo();
 $("tb-redo").onclick = () => editor.redo();
 $("tb-find").onclick = () => ready && editor.find();
-$("tb-update").onclick = () => update(false);
-$("tb-upload").onclick = () => update(true);
+$("tb-update").onclick = refresh;
+$("tb-upload").onclick = upload;
 $("tb-upgrade").onclick = upgrade;
 $("tb-notes").onclick = () => ready && notes.toggle();
 $("pdf-in").onclick = () => pdf.zoom(1.1);

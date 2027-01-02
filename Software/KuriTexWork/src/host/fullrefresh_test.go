@@ -124,7 +124,7 @@ func TestFullRefreshWorks(t *testing.T) {
 	if s := run(); s != "" {
 		t.Fatal("差分なしのはず: " + s)
 	}
-	// a: 双方が変更（離れた行なので、リフレッシュなら統合される）＋図版の変更＋GitHub での削除＋PC だけの新規。b: PC だけ変更。d: GitHub だけ変更。e: GitHub で原稿が消えた
+	// a: 双方が変更（離れた行なので、Up決定なら統合される）＋図版の変更＋GitHub での削除＋PC だけの新規。b: PC だけ変更。d: GitHub だけ変更。e: GitHub で原稿が消えた
 	must(t, os.Remove(filepath.Join(P, "a", "old.txt")))
 	otherCommit(t, P, map[string]string{"a/main.tex": "a2\n\nx\n"})
 	must(t, os.Remove(filepath.Join(R, "e", "main.tex")))
@@ -149,7 +149,7 @@ func TestFullRefreshWorks(t *testing.T) {
 		t.Error("未取得の作品を取得した")
 	}
 	saved := ""
-	for _, p := range []string{"a/全刷新/*/main.tex", "a/全刷新/*/fig.txt", "b/全刷新/*/main.tex"} {
+	for _, p := range []string{"a/上書き前/*/main.tex", "a/上書き前/*/fig.txt", "b/上書き前/*/main.tex"} {
 		m, _ := filepath.Glob(h.path("data", "backups", filepath.FromSlash(p)))
 		if len(m) != 1 {
 			t.Fatal(p, m)

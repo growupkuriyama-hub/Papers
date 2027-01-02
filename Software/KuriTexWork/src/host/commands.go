@@ -229,8 +229,9 @@ func init() {
 			if err != nil {
 				return nil, nil, err
 			}
-			r, err := w.syncFiles(s.ctx, func(t string) { s.progress(id, t) }, false)
-			return r, nil, err
+			s.progress(id, "GitHub の最新版を取得しています")
+			pulled, lost, err := w.overwrite(s.ctx, nil)
+			return map[string]any{"pulled": append([]string{}, pulled...), "lost": lost}, nil, err
 		}),
 		"upload": on(func(s *server, id int64, a workArg) (any, []byte, error) {
 			w, err := s.home.work(a.Work)

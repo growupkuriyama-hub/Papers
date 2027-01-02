@@ -343,7 +343,7 @@ type updateResult struct {
 	TexChanged bool           `json:"texChanged"`
 }
 
-// 全刷新だけが使う makePlan の選択。統合せず、GitHub にあるファイルはすべて GitHub の内容にする
+// リフレッシュと全刷新が使う makePlan の選択。統合せず、GitHub にあるファイルはすべて GitHub の内容にする
 const overwriteAll = "overwrite"
 
 type pending struct {
@@ -562,10 +562,6 @@ func (w *Work) openRepo(ctx context.Context) (*git, error) {
 }
 
 func (w *Work) update(ctx context.Context, progress func(string)) (*updateResult, error) {
-	return w.syncFiles(ctx, progress, true)
-}
-
-func (w *Work) syncFiles(ctx context.Context, progress func(string), upload bool) (*updateResult, error) {
 	unlock, err := w.lock("sync", 200*time.Millisecond)
 	if err != nil {
 		return nil, fail("busy", "この作品は別のタブで更新中です。")
@@ -594,16 +590,11 @@ func (w *Work) syncFiles(ctx context.Context, progress func(string), upload bool
 			}
 			return &updateResult{Status: "conflict", Pushed: []string{}, Pulled: []string{}, Conflicts: pl.conflicts}, nil
 		}
-		// 取り込み時の比較基準はリモートのまま。未送信分は次回も差分になる。
-		pendingLocal := !upload && len(pl.push) > 0
-		if !upload {
-			pl.push = nil
-		}
 		if err := w.guard(pl); err != nil {
 			return nil, err
 		}
 		tip := remote
-		if upload && len(pl.push) > 0 {
+		if len(pl.push) > 0 {
 			progress("GitHub へ送信しています")
 			tip, err = w.commit(ctx, g, remote, pl)
 			if err != nil {
@@ -634,8 +625,6 @@ func (w *Work) syncFiles(ctx context.Context, progress func(string), upload bool
 			return nil, explainGit(err, "同期情報の記録")
 		}
 		switch {
-		case pendingLocal:
-			res.Status = "pending"
 		case len(res.Pushed) > 0 && len(res.Pulled) > 0:
 			res.Status = "merged"
 		case len(res.Pushed) > 0:
