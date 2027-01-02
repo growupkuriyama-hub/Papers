@@ -82,19 +82,44 @@ async function home() {
     h.append(c); ul.append(...list); d.append(h, ul); return [d];
   }));
 }
+// git がファイルの中身に付ける番号。GitHub の一覧と比べれば、PDF を受け取らずに同じ中身か分かる
+async function blobSha(buf) {
+  const h = new TextEncoder().encode(`blob ${buf.byteLength}\0`), b = new Uint8Array(h.length + buf.byteLength); b.set(h); b.set(new Uint8Array(buf), h.length);
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-1", b))].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const filePath = w => [w.directory, w.pdf].join("/").split("/").filter(Boolean).join("/"), repoKey = w => w.repository + "@" + w.branch;
+// リポジトリごとに1回の通信で、全ファイルの番号を受け取る。受け取れないリポジトリは含めない（1件ずつの確認に戻る）
+async function remoteShas(list) {
+  const out = new Map();
+  await Promise.all([...new Map(list.map(w => [repoKey(w), w])).values()].map(async w => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${w.repository}/git/trees/${encodeURIComponent(w.branch)}?recursive=1`, { cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(20000), headers: { Accept: "application/vnd.github+json", ...(keyOf() ? { Authorization: "Bearer " + keyOf() } : {}) } });
+      if (r.ok) out.set(repoKey(w), new Map((await r.json()).tree.map(f => [f.path, f.sha])));
+    } catch { }
+  }));
+  return out;
+}
+async function unchanged(w, shas) { // 保存済みの PDF が GitHub と同じ中身なら true
+  const want = shas.get(repoKey(w))?.get(filePath(w)), old = want && await saved(w.id);
+  if (!old || old.headers.get("x-from") !== "github") return false;
+  const have = old.headers.get("x-sha"); if (have) return have === want;
+  const buf = await old.arrayBuffer(); if (await blobSha(buf) !== want) return false; // 1.6.1 までに保存した PDF には番号がない。端末内で計算し、次からのために残す
+  await keep(w.id, buf, "github", old.headers.get("x-etag") || "", old.headers.get("x-time")); return true;
+}
 async function keep(id, buf, from, etag = "", time = Date.now()) {
   if (!new TextDecoder("latin1").decode(buf.slice(0, 1024)).includes("%PDF-")) throw new Error("PDF ではないファイルでした");
-  await (await caches.open(PDFS)).put(pdfKey(id), new Response(buf, { headers: { "Content-Type": "application/pdf", "x-time": String(time), "x-from": from, "x-etag": etag } }));
+  await (await caches.open(PDFS)).put(pdfKey(id), new Response(buf, { headers: { "Content-Type": "application/pdf", "x-time": String(time), "x-from": from, "x-etag": etag, "x-sha": await blobSha(buf) } }));
   navigator.storage?.persist?.();
 }
 // 戻り値: "new"（取り込んだ）・"same"（変更なし）・"private"（公開されていない）
 async function pull(w) {
-  const old = await saved(w.id), path = [w.repository, w.branch, w.directory, w.pdf].join("/").split("/").filter(Boolean).map(encodeURIComponent).join("/");
-  const r = await fetch("https://raw.githubusercontent.com/" + path, { cache: "no-cache", credentials: "omit" });
-  const hidden = r.status === 404 && w.repository.startsWith(OWNER + "/");
-  if (r.status === 404 && !(hidden && keyOf())) return "private";
-  if (!r.ok && !hidden) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
-  const was = old?.headers.get("x-from") === "github" ? old.headers.get("x-etag") || "" : "";
+  const old = await saved(w.id), was = old?.headers.get("x-from") === "github" ? old.headers.get("x-etag") || "" : "";
+  const known = was && keyOf(); // 前に鍵で取得した作品。公開の場所を先に探さない
+  const path = [w.repository, w.branch, w.directory, w.pdf].join("/").split("/").filter(Boolean).map(encodeURIComponent).join("/");
+  const r = known ? null : await fetch("https://raw.githubusercontent.com/" + path, { cache: "no-cache", credentials: "omit" });
+  const hidden = known || r.status === 404 && w.repository.startsWith(OWNER + "/");
+  if (!known && r.status === 404 && !(hidden && keyOf())) return "private";
+  if (!hidden && !r.ok) throw new Error("GitHub から取得できませんでした（" + r.status + "）");
   const p = hidden ? await pullPrivate(w, was) : r; if (p.status === 304) return "same"; // 変わっていなければ PDF は届かない
   const etag = p.headers.get("etag") || "", buf = await p.arrayBuffer();
   if (old && old.headers.get("x-from") === "github") {
@@ -204,15 +229,15 @@ async function renewAll() { // 戻り値: 鍵を登録し直して、もう一�
   const r = await fetch(LIST, { cache: "no-cache", credentials: "omit" }); if (!r.ok) throw new Error("作品一覧を取得できませんでした（" + r.status + "）");
   const j = await r.json(), next = check(j);
   if (changedList(next)) { await cacheList(j, next); await home(); }
-  const queue = [...works], all = queue.length, fresh = [], hidden = [], failed = []; let done = 0, stop = null;
+  const shas = await remoteShas(works), queue = [...works], all = queue.length, fresh = [], hidden = [], failed = []; let done = 0, stop = null;
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let w; !stop && (w = queue.shift());) {
-      try { const s = await pull(w); if (s === "new") fresh.push(w); else if (s === "private") hidden.push(w); }
+      try { const s = await unchanged(w, shas) ? "same" : await pull(w); if (s === "new") fresh.push(w); else if (s === "private") hidden.push(w); }
       catch (e) { if (e.bad || e instanceof TypeError) stop ||= e; else failed.push(`・${w.title}`); }
       if (!stop) toast(`全刷新 ${++done} / ${all}`);
     }
   }));
-  $("toast").hidden = true; await home();
+  $("toast").hidden = true; if (fresh.length) await home();
   if (open && fresh.some(w => w.id === open.id)) { flush(); await render(open); }
   if (stop?.bad) return await askKey(stop.message) === "saved";
   if (stop) throw new Error(`${reason(stop)}\n${done} / ${all} 件まで確認しました。残りは前のままです。`);
