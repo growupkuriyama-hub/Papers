@@ -1,5 +1,6 @@
 // KuriTexWork Android 版（PDF の閲覧とコメント）の画面全体の制御
 import "./embed-share.js";
+import { groupsFromCatalog, groupForWork, sameCatalog } from "../../src/common/catalog-groups.js";
 import { Pane } from "./pdfview.js";
 import { Notes } from "../../src/common/notes.js";
 import * as store2 from "./notes-store.js";
@@ -7,7 +8,7 @@ import { BASE, META, current, install, latest, newer } from "./shared.js";
 const $ = id => document.getElementById(id), LIST = "https://raw.githubusercontent.com/growupkuriyama-hub/Papers/main/Software/KuriTexWork/config/contents.json";
 const PDFS = "kuritexwork-pdf", listKey = BASE + "__contents", pdfKey = id => BASE + "__pdf/" + encodeURIComponent(id);
 const store = { get(k) { try { return JSON.parse(localStorage.getItem("ktw-" + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("ktw-" + k, JSON.stringify(v)); } catch { } } };
-let works = [], open = null, busy = false, toastTimer;
+let works = [], groups = groupsFromCatalog({}, EMBED), open = null, busy = false, toastTimer;
 
 const toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").hidden = true, 3500); };
 const reason = e => e instanceof TypeError ? "通信できませんでした。電波の状態をご確認ください。" : e.message;
@@ -49,7 +50,13 @@ function check(j) { // 作品一覧の検査。誤りがあれば取り込まな
     if (!/^[a-z0-9_-]+$/.test(c.id) || ids.has(c.id) || !c.title || !/^[\w.-]+\/[\w.-]+$/.test(c.repository) || !c.branch || !c.pdf || path.split("/").includes("..")) throw new Error("作品一覧に誤りがあります: " + (c.title || c.id));
     ids.add(c.id);
   }
-  return j.contents;
+  return { works: j.contents, groups: groupsFromCatalog(j, EMBED) };
+}
+const changedList = next => !sameCatalog({ works, groups }, next);
+function adoptList(next) { works = next.works; groups = next.groups; }
+async function cacheList(j, next) {
+  await (await caches.open(META)).put(listKey, Response.json(j));
+  adoptList(next);
 }
 async function loadList() {
   const saved = await (await caches.open(META)).match(listKey);
@@ -59,17 +66,15 @@ async function loadList() {
 const saved = async id => (await caches.open(PDFS)).match(pdfKey(id));
 const day = t => new Date(+t).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
 
-// 最初の画面の分類。PC 版のメニューと同じ名前と順番。開閉はこの端末に覚える
-const GROUPS = [["content", "コンテンツ"], ["matheducation", "数学教育👑"], ["literature","文芸作品🌸"],["ehon", "TexEhon💎"], ["manga", "TexManga✍"], ["reading", "論文精読📖"], ["original", "原典精読🌈"]];
-if (EMBED) GROUPS.splice(1, 0, ["juku", "塾教材🐤"]);
-const groupOf = w => EMBED && w.id?.startsWith("juku-") ? "juku" : GROUPS.some(g => g[0] === w.tag) ? w.tag : "content";
+// 分類名と順番は作品一覧とともに更新。開閉状態は安定した分類 ID で保存する。
+const groupOf = w => groupForWork(w, groups);
 async function home() {
   const opened = store.get("groups") || {}, total = {}, rows = await Promise.all(works.map(async w => {
     const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small"), r = await saved(w.id), n = await store2.count(w.id).catch(() => 0);
     b.textContent = w.title; s.textContent = r ? `${r.headers.get("x-from") === "file" ? "端末から取り込み" : "取得"} ${day(r.headers.get("x-time"))}` : "未取得"; if (n) s.textContent += `　💬${n}`; total[groupOf(w)] = (total[groupOf(w)] || 0) + n;
     b.append(s); b.onclick = () => { location.hash = w.id; }; li.append(b); return li;
   }));
-  $("works").replaceChildren(...GROUPS.flatMap(([tag, name]) => {
+  $("works").replaceChildren(...groups.flatMap(([tag, name]) => {
     const list = rows.filter((_, i) => groupOf(works[i]) === tag); if (!list.length) return [];
     const d = document.createElement("details"), h = document.createElement("summary"), c = document.createElement("small"), ul = document.createElement("ul");
     d.dataset.tag = tag; d.open = opened[tag] ?? tag === "content"; h.textContent = name; c.textContent = `${total[tag] ? `💬${total[tag]}　` : ""}${list.length}件`;
@@ -198,7 +203,7 @@ async function renewAll() { // 戻り値: 鍵を登録し直して、もう一�
   toast("作品一覧を確認しています…");
   const r = await fetch(LIST, { cache: "no-cache", credentials: "omit" }); if (!r.ok) throw new Error("作品一覧を取得できませんでした（" + r.status + "）");
   const j = await r.json(), next = check(j);
-  if (JSON.stringify(next) !== JSON.stringify(works)) { await (await caches.open(META)).put(listKey, Response.json(j)); works = next; }
+  if (changedList(next)) { await cacheList(j, next); await home(); }
   const queue = [...works], all = queue.length, fresh = [], hidden = [], failed = []; let done = 0, stop = null;
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let w; !stop && (w = queue.shift());) {
@@ -229,17 +234,17 @@ $("grow").onclick = async () => {
     toast("新しい版を確認しています…");
     const cur = (await current())?.version || VERSION, v = await latest(), up = newer(v.version, cur);
     const r = await fetch(LIST, { cache: "no-cache", credentials: "omit" }); if (!r.ok) throw new Error("作品一覧を取得できませんでした（" + r.status + "）");
-    const j = await r.json(), next = check(j), changed = JSON.stringify(next) !== JSON.stringify(works);
+    const j = await r.json(), next = check(j), changed = changedList(next);
     $("toast").hidden = true;
     if (!up && !changed) { await ask(`最新版です（${cur}）。`, [["閉じる", 0]]); return; }
     const notes = [];
     if (up) notes.push(`新しい版 ${v.version} があります（今の版 ${cur}）。`, ...(v.notes || []).map(n => "・" + n));
-    if (changed) { const add = next.filter(n => !works.some(w => w.id === n.id)); notes.push(add.length ? "追加される作品: " + add.map(a => a.title).join("、") : "作品一覧が変更されています。"); }
+    if (changed) { const add = next.works.filter(n => !works.some(w => w.id === n.id)); notes.push(add.length ? "追加される作品: " + add.map(a => a.title).join("、") : "作品一覧が変更されています。"); }
     if (!await ask(notes.join("\n") + "\n\n保存済みの PDF と読んだ位置はそのまま残ります。", [["更新する", 1], ["あとで", 0]])) return;
     if (up) await install(v, (a, b) => toast(`取得と検証 ${a} / ${b}`));
     if (changed) await (await caches.open(META)).put(listKey, Response.json(j));
     if (up) { store.set("updated", v.version); location.reload(); return; }
-    works = next; await home(); toast("作品一覧を更新しました");
+    adoptList(next); await home(); toast("作品一覧・分類を更新しました");
   } catch (e) { $("toast").hidden = true; await ask(reason(e) + "\n今の版のまま、何も変えていません。", [["閉じる", 0]]); }
   finally { lock(false); }
 };
@@ -252,7 +257,7 @@ $("q").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { search(fals
 $("next").onclick = () => search(false); $("prev").onclick = () => search(true);
 
 $("ver").textContent = VERSION;
-works = await loadList();
+adoptList(await loadList());
 await route();
 if (store.get("updated") === VERSION) { store.set("updated", null); toast(`${VERSION} に更新しました`); }
 if (EMBED) await embedded(); else navigator.serviceWorker?.register("sw.js").catch(() => { });
@@ -263,9 +268,9 @@ async function embedded() {
   const renew = async () => {
     try {
       const r = await fetch(LIST, { cache: "no-cache", credentials: "omit" }); if (!r.ok) return;
-      const j = await r.json(), next = check(j); if (JSON.stringify(next) === JSON.stringify(works)) return;
-      await (await caches.open(META)).put(listKey, Response.json(j)); works = next;
-      if (!open) { await home(); toast("作品一覧を新しくしました"); }
+      const j = await r.json(), next = check(j); if (!changedList(next)) return;
+      await cacheList(j, next);
+      if (!open) { await home(); toast("作品一覧・分類を新しくしました"); }
     } catch { } // 通信できないときは、保存済みの一覧のまま使う
   };
   addEventListener("online", renew); await renew();

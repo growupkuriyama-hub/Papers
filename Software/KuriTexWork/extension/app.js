@@ -65463,9 +65463,19 @@ function el(tag, props = {}, ...kids) {
 var Menubar = class {
   constructor(bar, menus, onClose) {
     this.bar = bar;
-    this.menus = menus;
     this.onClose = onClose;
     this.open = -1;
+    this.setMenus(menus);
+    document.addEventListener("pointerdown", (e) => {
+      if (this.open >= 0 && !e.target.closest(".menu, #menubar")) this.close();
+    }, true);
+    window.addEventListener("blur", () => this.close(false));
+    window.addEventListener("keydown", (e) => this.key(e), true);
+  }
+  setMenus(menus) {
+    this.close(false);
+    this.bar.replaceChildren();
+    this.menus = menus;
     this.count = menus.filter((m) => m[1]).length;
     menus.forEach(([label, items, run2, icon], i2) => {
       if (items) return;
@@ -65477,7 +65487,7 @@ var Menubar = class {
       b.insertAdjacentHTML("beforeend", icon);
       menus[i2].button = b;
     });
-    menus.forEach(([label], i2) => bar.append(menus[i2].button || el("button", {
+    menus.forEach(([label], i2) => this.bar.append(menus[i2].button || el("button", {
       textContent: label,
       role: "menuitem",
       onpointerdown: (e) => {
@@ -65492,11 +65502,6 @@ var Menubar = class {
         if (e.detail === 0) this.show(i2);
       }
     })));
-    document.addEventListener("pointerdown", (e) => {
-      if (this.open >= 0 && !e.target.closest(".menu, #menubar")) this.close();
-    }, true);
-    window.addEventListener("blur", () => this.close(false));
-    window.addEventListener("keydown", (e) => this.key(e), true);
   }
   async show(i2) {
     this.close(false);
@@ -66292,6 +66297,23 @@ function lines(at) {
   return out;
 }
 
+// ../common/catalog-groups.js
+var DEFAULT_GROUPS = [["content", "コンテンツ"], ["juku", "塾教材🐤"], ["matheducation", "数学教育👑"], ["literature", "文芸作品🌸"], ["ehon", "TexEhon💎"], ["manga", "TexManga✍"], ["reading", "論文精読📖"], ["original", "原典精読🌈"]];
+function groupsFromCatalog(catalog, includeJuku = true) {
+  const groups = catalog?.groups === void 0 ? DEFAULT_GROUPS : catalog.groups;
+  const ids = /* @__PURE__ */ new Set();
+  if (!Array.isArray(groups) || !groups.every((g) => {
+    if (!Array.isArray(g) || g.length !== 2 || typeof g[0] !== "string" || !/^[a-z][a-z0-9_-]*$/.test(g[0]) || ids.has(g[0]) || typeof g[1] !== "string" || !g[1].trim()) return false;
+    ids.add(g[0]);
+    return true;
+  }) || !ids.has("content")) throw new Error("作品分類の設定が正しくありません");
+  return groups.filter((g) => includeJuku || g[0] !== "juku").map((g) => [...g]);
+}
+function groupForWork(work2, groups) {
+  const tag = groups.some((g) => g[0] === "juku") && work2.id?.startsWith("juku-") ? "juku" : work2.tag;
+  return groups.some((g) => g[0] === tag) ? tag : "content";
+}
+
 // src/main.js
 var VERSION = chrome.runtime.getManifest().version;
 var host = new Host();
@@ -67037,6 +67059,7 @@ async function upgrade() {
       if (!await ask({ title: "作品一覧の更新があります", body: list(v.works) + `KuriTexWork 本体は最新です（${v.current}）。`, buttons: [["やめる", null], ["更新する", true]] })) return;
       await host.call("upgradeContents", { contents: v.contents });
       await loadContents();
+      await refreshMenuGroups();
       return void say("作品一覧を更新しました。「コンテンツ」から開けます", true);
     }
     if (!v.newer) return void await ask({ title: "GrowUp🌱", body: `最新の版です（${v.current}）。`, buttons: [["閉じる", null]] });
@@ -67417,7 +67440,7 @@ async function taggedMenu(tag) {
       if (tag === "content") throw e;
       entries = catalog;
     }
-    return entries.filter((c) => (c.id?.startsWith("juku-") ? "juku" : c.tag || "content") === tag).map((c) => {
+    return entries.filter((c) => groupForWork(c, menuGroups) === tag).map((c) => {
       if (c.pending) return [c.title, "", () => {
       }, false];
       return {
@@ -67431,7 +67454,17 @@ async function taggedMenu(tag) {
     return [["設定ファイルを読めません", "", () => errorDialog(e), true]];
   }
 }
-new Menubar($("menubar"), [
+async function readMenuGroups() {
+  try {
+    const r = await fetch(chrome.runtime.getURL("contents.json"), { cache: "no-store" });
+    if (!r.ok) throw new Error("contents.json: " + r.status);
+    return groupsFromCatalog(await r.json());
+  } catch {
+    return groupsFromCatalog({});
+  }
+}
+var menuGroups = await readMenuGroups();
+var menusFor = (groups) => [
   ["ファイル", () => [
     ["保存", "Ctrl+S", () => save(), W()],
     ["保存した内容に戻す", "", revert, W() && dirty],
@@ -67508,14 +67541,7 @@ new Menubar($("menubar"), [
       }
     }, W() && !compiling]
   ]],
-  ["コンテンツ", () => taggedMenu("content")],
-  ["塾教材🐤", () => taggedMenu("juku")],
-  ["数学教育👑", () => taggedMenu("matheducation")],
-  ["文芸作品🌸", () => taggedMenu("literature")],
-  ["TexEhon💎", () => taggedMenu("ehon")],
-  ["TexManga✍", () => taggedMenu("manga")],
-  ["論文精読📖", () => taggedMenu("reading")],
-  ["原典精読🌈", () => taggedMenu("original")],
+  ...groups.map(([tag, label]) => [label, () => taggedMenu(tag)]),
   ["ウィンドウ", () => [
     ["原稿とPDF", "", () => setLayout("both"), !!info2, ui.layout === "both"],
     ["原稿のみ", "", () => setLayout("tex"), !!info2, ui.layout === "tex"],
@@ -67547,9 +67573,21 @@ new Menubar($("menubar"), [
     ["KuriTexWorkについて", "", () => ask({ title: "KuriTexWork " + VERSION, body: "Chrome のタブで使う、TeXworks 風の LaTeX 執筆環境です。\nTeXworks 本体は含まず、画面と操作を独自に再実装しています。\n\n使用部品: CodeMirror 6（MIT）、PDF.js（Apache License 2.0）\nTeXworks は TeXworks 開発チームの著作物です。", buttons: [["閉じる", null]] }), true]
   ]],
   ["全刷新", null, fullRefresh, icons.blank]
-], () => ready && editor.focus());
-var fullButton = $("menubar").lastElementChild;
-fullButton.title = "PC の Papers・Research-Library と、KuriTexWork の全作品の原稿を GitHub の最新版で上書きします（確認なしで、すぐ動きます）";
+];
+var menuBar = new Menubar($("menubar"), menusFor(menuGroups), () => ready && editor.focus());
+var fullButton;
+function setFullButton() {
+  fullButton = $("menubar").lastElementChild;
+  fullButton.title = "PC の Papers・Research-Library と、KuriTexWork の全作品の原稿を GitHub の最新版で上書きします（確認なしで、すぐ動きます）";
+}
+setFullButton();
+async function refreshMenuGroups() {
+  const next = await readMenuGroups();
+  if (JSON.stringify(next) === JSON.stringify(menuGroups)) return;
+  menuGroups = next;
+  menuBar.setMenus(menusFor(menuGroups));
+  setFullButton();
+}
 function help() {
   return ask({ title: "操作の一覧", buttons: [["閉じる", null]], body: [
     "Ctrl+Enter　　タイプセット／中止（Ctrl+T は Chrome の新規タブのため）",

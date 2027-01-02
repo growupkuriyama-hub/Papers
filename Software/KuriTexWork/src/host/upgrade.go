@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"time"
@@ -167,10 +168,16 @@ func (h *Home) upgradeCheck(ctx context.Context) (*upgradeInfo, error) {
 		return nil, err
 	}
 	var old []Content
+	var oldGroups [][]string
 	if c, err := readConfig(h.path("extension", "contents.json")); err == nil {
 		old = c.Contents
+		oldGroups = c.Groups
 	}
-	if info.Works = diffContents(old, next.Contents); len(info.Works) > 0 {
+	info.Works = diffContents(old, next.Contents)
+	if !reflect.DeepEqual(oldGroups, next.Groups) {
+		info.Works = append(info.Works, "作品分類の名前・順番の変更")
+	}
+	if len(info.Works) > 0 {
 		info.Contents = hashOf(b)
 	}
 	return info, nil

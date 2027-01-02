@@ -26,10 +26,12 @@ type Content struct {
 	Tex        string `json:"tex"`
 	Pdf        string `json:"pdf"`
 	Engine     string `json:"engine"`
+	Tag        string `json:"tag,omitempty"`
 }
 
 type Config struct {
-	Contents []Content `json:"contents"`
+	Contents []Content  `json:"contents"`
+	Groups   [][]string `json:"groups,omitempty"`
 	Tools    struct {
 		TexBin string `json:"texBin"`
 		Git    string `json:"git"`
@@ -38,6 +40,7 @@ type Config struct {
 }
 
 var (
+	reGroup  = regexp.MustCompile(`^[a-z][a-z0-9_-]*$`)
 	reID     = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,63}$`)
 	reRepo   = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$`)
 	reBranch = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._/-]*$`)
@@ -119,6 +122,19 @@ func parseConfig(b []byte, file string) (*Config, error) {
 			line = bytes.Count(b[:min(int(te.Offset), len(b))], []byte("\n")) + 1
 		}
 		return nil, &AppError{Code: "config", Msg: fmt.Sprintf("コンテンツ設定ファイルの書式が正しくありません（%d行目付近）。", line), Detail: file + "\n" + err.Error()}
+	}
+	if c.Groups != nil {
+		ids := map[string]bool{}
+		for _, g := range c.Groups {
+			if len(g) != 2 || !reGroup.MatchString(g[0]) || ids[g[0]] || strings.TrimSpace(g[1]) == "" {
+				c.Problems = append(c.Problems, "作品分類の設定が正しくありません")
+				break
+			}
+			ids[g[0]] = true
+		}
+		if !ids["content"] {
+			c.Problems = append(c.Problems, "作品分類に content がありません")
+		}
 	}
 	seen := map[string]bool{}
 	good := []Content{}
