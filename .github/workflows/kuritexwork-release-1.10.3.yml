@@ -1,4 +1,4 @@
-name: KuriTexWork 1.10.3 Windows release
+name: KuriTexWork 1.10.4 Windows release
 on:
   push:
     branches: ["kuritexwork/release-1.10.3-catalog"]
@@ -8,7 +8,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: kuritexwork-release-1.10.3
+  group: kuritexwork-release-1.10.4
   cancel-in-progress: false
 jobs:
   release:
@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 2
+          fetch-depth: 10
           sparse-checkout: Software/KuriTexWork
       - uses: actions/setup-go@v6
         with:
@@ -33,12 +33,12 @@ jobs:
         run: |
           set -euo pipefail
           root=Software/KuriTexWork
-          git rev-parse HEAD^:"$root" > "$RUNNER_TEMP/ktw-base"
+          git rev-parse cac7217ad5996d5e9adc9e4d959e40f899e59073:"$root" > "$RUNNER_TEMP/ktw-base"
           cd "$root"
           node --test src/common/catalog-groups.test.mjs
           node --input-type=module <<'JS'
           import { readFileSync, writeFileSync } from 'node:fs';
-          const prev = '1.10.2', next = '1.10.3';
+          const prev = '1.10.3', next = '1.10.4';
           const edit = (p, old, replacement) => {
             const s = readFileSync(p, 'utf8');
             if (!s.includes(old)) throw new Error(p + ': old value missing');
@@ -47,7 +47,7 @@ jobs:
           edit('src/host/main.go', 'version       = "' + prev + '"', 'version       = "' + next + '"');
           for (const p of ['extension/manifest.json','src/web/static/manifest.json'])
             edit(p, '"version": "' + prev + '"', '"version": "' + next + '"');
-          edit('CHANGELOG_JA.md','# 変更履歴\n','# 変更履歴\n\n## 1.10.3（2027-01-02）\n\n- 作品分類の名前・順番をPC版とKuriLineで共通の設定から取得するようにしました。\n');
+          edit('CHANGELOG_JA.md','# 変更履歴\n','# 変更履歴\n\n## 1.10.4（2027-01-02）\n\n- 作品分類の名前・順番をPC版とKuriLineで共通の設定から取得するようにしました。\n');
           const cfg=JSON.parse(readFileSync('config/contents.json','utf8'));
           if (!cfg.groups.some(g=>g[0]==='juku' && g[1]==='塾教材🐤')) throw Error('juku group missing');
           for (const id of ['juku-nichiju-2026-english-a','juku-nichiju-2026-math-b'])
@@ -77,14 +77,14 @@ jobs:
           go test -run '^(TestConfigValidation|TestOfficialContents|TestUpgradeContentsOnly|TestProtocol)$' .
           CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o ../../native-host/bin/kuritexwork-host.exe .
           actual="$(../../native-host/bin/kuritexwork-host.exe --version | tr -d '\r')"
-          test "$actual" = "KuriTexWork host 1.10.3"
+          test "$actual" = "KuriTexWork host 1.10.4"
           cd ../..
           node --input-type=module <<'JS'
           import { readFileSync, writeFileSync } from 'node:fs';
           import { createHash } from 'node:crypto';
           const r=JSON.parse(readFileSync('release.json','utf8'));
-          if(r.version!=='1.10.2') throw Error('wrong base version');
-          r.version='1.10.3';
+          if(r.version!=='1.10.3') throw Error('wrong base version');
+          r.version='1.10.4';
           r.notes=['作品分類の名前・順番をPC版とKuriLineで共通の設定から取得するようにしました。'];
           for(const p of Object.keys(r.files)) r.files[p]=createHash('sha256').update(readFileSync(p)).digest('hex');
           writeFileSync('release.json', JSON.stringify(r,null,2)+'\n');
@@ -101,14 +101,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u -- "$root"
-          git commit -m "Build KuriTexWork 1.10.3 and mobile catalog updater"
+          git commit -m "Build KuriTexWork 1.10.4 and mobile catalog updater"
           built="$(git rev-parse HEAD)"
           for n in 1 2 3; do
             git fetch --depth=1 origin main
             test "$(git rev-parse FETCH_HEAD:"$root")" = "$(cat "$RUNNER_TEMP/ktw-base")" || { echo "KuriTexWork changed on main; refusing to overwrite"; exit 1; }
             git checkout --detach FETCH_HEAD
             git checkout "$built" -- "$root"
-            git commit -m "KuriTexWork 1.10.3: share catalog categories with KuriLine"
+            git commit -m "KuriTexWork 1.10.4: share catalog categories with KuriLine"
             if git push origin HEAD:main; then
               gh workflow run kuriline-follow.yml --ref main
               exit 0
