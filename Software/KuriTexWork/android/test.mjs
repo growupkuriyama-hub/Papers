@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 const { chromium, devices } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
 const shots = process.argv[2], repo = "../../../", types = { html: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json", png: "image/png", wasm: "application/wasm", webmanifest: "application/manifest+json" };
@@ -16,20 +17,28 @@ const srv = createServer((q, s) => {
 }).listen(0);
 const url = `http://localhost:${srv.address().port}/KuriTexWork/`;
 const br = await chromium.launch(), ctx = await br.newContext({ ...devices["Pixel 7"], locale: "ja-JP" }), errors = [];
-let list = readFileSync("../config/contents.json"), swap = null, down = false;
+let list = readFileSync("../config/contents.json"), swap = null, down = false, raws = 0, trees = 0, noTree = false;
+const PRIV = process.env.PRIVATE_PDF || repo + "misc/grammar-derivative/main.pdf", gitSha = f => { const b = readFileSync(f); return createHash("sha1").update(`blob ${b.length}\0`).update(b).digest("hex"); };
 await ctx.route("https://raw.githubusercontent.com/**", r => {
   if (down) return r.abort();
   const p = decodeURIComponent(new URL(r.request().url()).pathname).split("/").slice(4).join("/"), h = { "access-control-allow-origin": "*" };
+  if (!p.endsWith("config/contents.json")) raws++;
   if (p.endsWith("config/contents.json")) return r.fulfill({ body: list, headers: h });
   if (r.request().url().includes("Research-Library") || !existsSync(repo + p)) return r.fulfill({ status: 404, headers: h });
   return r.fulfill({ body: readFileSync(repo + (swap || p)), headers: h });
 });
-const KEY = "github_pat_" + "A".repeat(40), sent = []; let keyState = 200, cached = 0;
+const KEY = "github_pat_" + "A".repeat(40), sent = []; let keyState = 200, cached = 0, apis = 0;
 ctx.on("request", q => { const a = q.headers().authorization; if (a) sent.push(new URL(q.url()).host); });
 await ctx.route("https://api.github.com/**", async r => {
   const h = { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,accept,if-none-match", "access-control-expose-headers": "ETag" }, q = r.request();
   if (q.method() === "OPTIONS") return r.fulfill({ status: 204, headers: h });
-  const good = (await q.allHeaders()).authorization === "Bearer " + KEY;
+  if (q.url().includes("/git/trees/")) {
+    const a = (await q.allHeaders()).authorization, priv = q.url().includes("Research-Library"); trees++;
+    if (noTree || down || (a && (a !== "Bearer " + KEY || keyState !== 200)) || (priv && !a)) return r.fulfill({ status: 404, headers: h });
+    const ws = JSON.parse(list).contents.filter(w => w.repository.endsWith("Research-Library") === priv), path = w => [w.directory, w.pdf].join("/").split("/").filter(Boolean).join("/");
+    return r.fulfill({ json: { truncated: false, tree: ws.filter(w => priv || existsSync(repo + path(w))).map(w => ({ path: path(w), sha: gitSha(priv ? PRIV : repo + (swap || path(w))) })) }, headers: h });
+  }
+  apis++; const good = (await q.allHeaders()).authorization === "Bearer " + KEY;
   if (good && keyState === 200 && (await q.allHeaders())['if-none-match'] === '"v1"') { cached++; return r.fulfill({ status: 304, headers: h }); }
   h.etag = '"v1"';
   return r.fulfill(good && keyState === 200 ? { body: readFileSync(process.env.PRIVATE_PDF || repo + "misc/grammar-derivative/main.pdf"), headers: h } : { status: good ? keyState : 401, headers: h });
@@ -50,7 +59,7 @@ const heads = () => pg.$$eval("#works details", a => a.map(d => [d.dataset.tag, 
 assert.deepEqual(await heads(), tags.map(t => [t, t === "content", all.filter(w => (w.tag || "content") === t).length])); ok("分類ごとに並び、最初はコンテンツだけ開く");
 for (const t of tags.slice(1)) await pg.click(`#works details[data-tag=${t}] summary`); await pg.click("#works details[data-tag=content] summary"); await pg.waitForTimeout(200); await pg.reload(); await pg.waitForSelector("#works details"); assert.deepEqual((await heads()).map(h => h[1]), tags.map(t => t !== "content")); ok("開閉を覚える");
 await pg.click("#works details[data-tag=content] summary"); await shot("1-home-open");
-for (const w of all.filter(w => existsSync(`${repo}${w.directory}/${w.pdf}`))) { await pg.locator("#works button", { hasText: w.title }).click(); await painted(); await pg.waitForTimeout(500); await shot("pdf-" + w.id); await pg.click("#back"); await pg.waitForSelector("#home:not([hidden])"); ok("表示 " + w.title); }
+for (const w of all.filter(w => existsSync(`${repo}${w.directory}/${w.pdf}`))) { await pg.locator("#works button", { has: pg.locator("small") }).nth(await pg.$$eval("#works button", (a, t) => a.findIndex(b => b.firstChild.textContent === t), w.title)).click(); await pg.waitForSelector(".page canvas", { timeout: 30000 }); await pg.waitForTimeout(500); await shot("pdf-" + w.id); await pg.click("#back"); await pg.waitForSelector("#home:not([hidden])"); ok("表示 " + w.title); } // 文字のない漫画もあるので、描けたかだけを見る
 const T = "TCS#1日本語版", openT = async () => { await pg.locator("#works button", { hasText: T }).click(); await painted(); };
 const footers = async (h, sel) => { const st = await pg.addStyleTag({ content: `section{height:${h}}` }); const v = await pg.evaluate(s => document.querySelector(s).getBoundingClientRect().bottom <= innerHeight, sel); await st.evaluate(e => e.remove()); return v; }, tall = readFileSync("static/app.css", "utf8").match(/section\{height:([^;]+);/)[1].replace("100dvh", "calc(100dvh + 56px)");
 assert.equal(await footers("calc(100dvh + 56px)", "#home footer"), false); assert.ok(await footers(tall, "#home footer"));
@@ -89,7 +98,10 @@ await pg.click("#refresh"); await pg.locator("#toast", { hasText: "すでに最�
 assert.deepEqual([...new Set(sent)], ["api.github.com"]); ok("鍵の送り先は api.github.com だけ"); await pg.click("#back");
 const names = () => pg.evaluate(async () => (await (await caches.open("kuritexwork-pdf")).keys()).length);
 swap = "13_arity-and-positive-evidence/japanese/main_JP.pdf"; await pg.click("#renew"); await pg.locator("#toast", { hasText: /\d+件の PDF を新しく/ }).waitFor({ timeout: 60000 }); await shot("10-renew"); assert.equal(await names(), all.length); ok("全刷新: 未取得も含めて全作品");
-swap = null; await pg.click("#renew"); await pg.locator("#toast", { hasText: /\d+件の PDF を新しく/ }).waitFor({ timeout: 60000 }); const c0 = cached; await pg.click("#renew"); await pg.locator("#toast", { hasText: "すべて最新です" }).waitFor({ timeout: 60000 }); assert.equal(cached - c0, all.filter(w => w.repository.endsWith("Research-Library")).length); ok("全刷新: 変更なしなら非公開の PDF は取り直さない");
+swap = null; await pg.click("#renew"); await pg.locator("#toast", { hasText: /\d+件の PDF を新しく/ }).waitFor({ timeout: 60000 }); const all0 = [raws, apis, trees]; await pg.click("#renew"); await pg.locator("#toast", { hasText: "すべて最新です" }).waitFor({ timeout: 60000 }); assert.deepEqual([raws, apis, trees], [all0[0], all0[1], all0[2] + 2]); ok("全刷新: 変更なしなら一覧の照合だけで、PDF は1件も受け取らない");
+await pg.evaluate(async () => { const c = await caches.open("kuritexwork-pdf"); for (const k of await c.keys()) { const r = await c.match(k), h = new Headers(r.headers); h.delete("x-sha"); await c.put(k, new Response(await r.arrayBuffer(), { headers: h })); } });
+const all1 = [raws, apis]; await pg.click("#renew"); await pg.locator("#toast", { hasText: "すべて最新です" }).waitFor({ timeout: 60000 }); assert.deepEqual([raws, apis], all1); ok("全刷新: 1.6.1 までに保存した PDF も受け取り直さない");
+noTree = true; const c0 = cached, r0 = raws, priv = all.filter(w => w.repository.endsWith("Research-Library")).length; await pg.click("#renew"); await pg.locator("#toast", { hasText: "すべて最新です" }).waitFor({ timeout: 60000 }); assert.deepEqual([cached - c0, raws - r0], [priv, all.length - priv]); noTree = false; ok("全刷新: 一覧を照合できないときは、1件ずつ確認する");
 keyState = 404; await pg.click("#renew"); await pg.locator("#msg", { hasText: "前のままです" }).waitFor(); await dlg("閉じる"); keyState = 401; await pg.click("#renew"); await pg.locator("#kerr", { hasText: "期限" }).waitFor(); await pg.click("#kcancel"); keyState = 200; assert.equal(await names(), all.length); ok("全刷新: 失敗しても前の PDF が残る");
 await pg.evaluate(() => { window.__k = localStorage.getItem("ktw-key"); localStorage.removeItem("ktw-key"); }); await pg.click("#renew"); await pg.locator("#msg", { hasText: "鍵が必要" }).waitFor(); await dlg("閉じる"); await pg.evaluate(() => localStorage.setItem("ktw-key", window.__k)); ok("全刷新: 鍵がなければ公開の作品だけ");
 await openT(); await pg.waitForFunction(() => document.querySelector("#page").textContent.startsWith("7 /")); await pg.click("#back"); ok("全刷新の後も読んだ位置へ戻る");
