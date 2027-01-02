@@ -2,7 +2,7 @@
 % !TeX program = xelatex
 \section{正例からの文法の復元}\label{sec:learn}
 
-型付け \(s\) とファンアウトの上限 \(f\) を固定し、\(\holes\ge f\) とする。\cite[第4.2節]{KuriyamaTCS1} と同じく、作用素 \(\Op\) から\emph{保守的な}学習者 \(\Lrn_{\Op}\) を作る。\(K=\varnothing\) と空言語の文法 \(H\) から始め、語 \(w\) を読むたびに \(K:=K\cup\{w\}\) とし、\(w\notin\Lang(H)\) なら \(H:=\Op(K)\) として、\(H\) を出力する。\(\Lang(H)\) は \(\Promise{\holes}{s}\) に属さなくてよい。使う作用素を表~\ref{tab:operators} に示す。CFG では、学習者 \(\Lrn_{\Rec{s}}\) は~\cite{KuriyamaTCS1} の学習者そのものである。
+\linktarget{op:learner}型付け \(s\) とファンアウトの上限 \(f\) を固定し、\(\holes\ge f\) とする。\cite[第4.2節]{KuriyamaTCS1} と同じく、作用素 \(\Op\) から\emph{保守的な}学習者 \(\Lrn_{\Op}\) を作る。\(K=\varnothing\) と空言語の文法 \(H\) から始め、語 \(w\) を読むたびに \(K:=K\cup\{w\}\) とし、\(w\notin\Lang(H)\) なら \(H:=\Op(K)\) として、\(H\) を出力する。\(\Lang(H)\) は \(\Promise{\holes}{s}\) に属さなくてよい。使う作用素を表~\ref{tab:operators} に示す。CFG では、学習者 \(\Lrn_{\Rec{s}}\) は~\cite{KuriyamaTCS1} の学習者そのものである。
 
 吉仲~\cite[第4.2節]{Y11} と同様に、各規則を左辺の短い文脈の中で示す。ただし各子には、その産出の型ごとの代表が要る。その長さは定理~\ref{th:completion} で抑えられる。学習者は \(G\) も代表も知らない。
 
@@ -36,7 +36,16 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式 & 命題~\ref{pr
 \end{definition}
 関係 \(\approx_{K,s}\) は反射的かつ対称だが、推移的とは限らない。(D) の組 \(\uu y_i\) は観測される。\(\uu z\) の観測文脈で \(\rho\) の他の変数を埋めれば \(\uu y_i\) の文脈が得られ、\(\rho\) が良いのでその内側の隙間は空でないからである。例えば \(\mathrm{ab\#cd}\in K\) なら、\((\mathrm a,\mathrm c)\) は \(\hole\mathrm b\#\hole\mathrm d\) で観測される。各子は \(\uu z\) の文字を一つ以上消費するので、上限がなくても文法は有限である。
 
-ファンアウト一では、\(\Rec{s}\) は \(\MRec_{1,s}\) の (D) を一文字の規則 \(\NT{a}\to a\) と分割 \(\NT{yz}\to\NT{y}\NT{z}\) に限ったものである。これは、規則 \(\widehat S\to\eps\) も含めて、\cite[第4.1節]{KuriyamaTCS1} の文法 \(\Rec{s}(K)\) そのものである。\(\MRec_{1,s}(K)\) より小さいが、言語は変わらない。
+\linktarget{op:rec}ファンアウト一では、\cite[第4.1節]{KuriyamaTCS1} の文法 \(\Rec{s}(K)\) は、開始記号 \(\widehat S\) と、観測される各語 \(x\) についての非終端記号 \(\NT{x}\) をもち、規則は次のとおりである。
+\[
+\begin{array}{l@{\qquad}l}
+\widehat S\to\NT{w} & (w\in K\cap\Sigma^+)\\
+\NT{x}\to\NT{z} & (x\approx_{K,s}z)\\
+\NT{a}\to a & \text{（観測される文字 \(a\in\Sigma\)）}\\
+\NT{yz}\to\NT{y}\NT{z} & \text{（\(y,z\in\Sigma^+\)、\(yz\) は観測される）}
+\end{array}
+\]
+\(\eps\in K\) なら \(\widehat S\to\eps\) も入れる。最後の二行は、\(\MRec_{1,s}\) の (D) を一文字の規則と二分割に限ったものである。したがって \(\Rec{s}(K)\) は \(\MRec_{1,s}(K)\) より小さいが、言語は変わらない。
 
 \begin{lemma}[ファンアウト一では二分割で十分である]\label{lem:splits}
 データに代入条件を課さなくても、任意の有限な \(K\subseteq\Sigma^*\) と \(c\ge2\) について
