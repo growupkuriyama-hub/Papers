@@ -67,7 +67,7 @@ PDF の文字を選ぶと出る「💬 コメント」で、その場所にメ�
 **2つのフォルダー**: `C:\Users\（ユーザー名）\Documents\GitHub` の `Papers` と `Research-Library` で、次の操作をまとめて行います。
 
 ```
-git fetch origin
+git fetch --no-tags origin main
 git reset --hard origin/main
 ```
 

@@ -99,7 +99,7 @@ VS Code 風の UI、常時表示のファイルツリー・サイドバー・タ
 
 ## 11. 全刷新（1.6.0）
 
-- 対象は `%USERPROFILE%\Documents\GitHub` の `Papers` と `Research-Library` に固定。`git fetch origin` と `git reset --hard origin/main` に相当する。引数で対象を変えられるようにしない（2章の7）
+- 対象は `%USERPROFILE%\Documents\GitHub` の `Papers` と `Research-Library` に固定。`git fetch --no-tags origin main`（1.10.1 から `main` だけ。作業用ブランチの分は受け取らない）と `git reset --hard origin/main` に相当する。引数で対象を変えられるようにしない（2章の7）
 - 確認画面は出さない（1.6.1、本人の指定。PowerShell と同じ）。上書きした未コミットの変更・未送信のコミット・未登録ファイルの件数を、終了後にステータスバーへ出す
 - 両方の確認と取得が済むまで何も書き換えない。接続先が growupkuriyama-hub の該当リポジトリでない場合は中止する
 - 無関係な未登録ファイルは残る（`git clean` はしない）

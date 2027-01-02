@@ -59,6 +59,7 @@ func TestFullRefresh(t *testing.T) {
 	P, R := filepath.Join(pc, "Papers"), filepath.Join(pc, "Research-Library")
 	otherCommit(t, filepath.Join(other, "Papers"), map[string]string{"原稿.tex": "v2\n", "new.tex": "github\n"})
 	// Papers: 未コミットの変更、未登録の同名ファイル、無関係な未登録ファイル。Research-Library: 別ブランチの未送信コミット
+	sh(t, filepath.Join(other, "Papers"), "git", "push", "-q", "origin", "HEAD:refs/heads/ai/work", "HEAD:refs/tags/t1")
 	put(t, filepath.Join(P, "原稿.tex"), "手元\n")
 	put(t, filepath.Join(P, "new.tex"), "手元の新規\n")
 	put(t, filepath.Join(P, "memo.txt"), "メモ\n")
@@ -69,6 +70,9 @@ func TestFullRefresh(t *testing.T) {
 	res, err = h.fullRefresh(bg, quiet)
 	must(t, err)
 	plan = res.Clones
+	if s := sh(t, P, "git", "for-each-ref", "--format=%(refname)"); strings.Contains(s, "ai/work") || strings.Contains(s, "tags/") {
+		t.Fatal("main 以外を取得した: " + s)
+	}
 	p, r := plan[0], plan[1]
 	if p.Incoming != 1 || p.Branch != "main" || strings.Join(p.Dirty, ",") != "原稿.tex" || strings.Join(p.Overwrite, ",") != "new.tex" || p.Unpushed != 0 || p.Latest {
 		t.Fatalf("Papers: %+v", p)

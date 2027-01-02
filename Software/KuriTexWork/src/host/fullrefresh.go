@@ -6,7 +6,7 @@ package main
 //
 // 1 は次の PowerShell と同じ操作で、対象のフォルダー・リポジトリ・ブランチは固定（引数では変えられない）。
 //
-//	git fetch origin
+//	git fetch --no-tags origin main
 //	git reset --hard origin/main
 //
 // PowerShell と同じく確認は取らず、失われたものの件数を結果で知らせる。送信はしない。
@@ -220,7 +220,8 @@ func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullRes
 	}
 	for i, name := range cloneNames {
 		progress(name + " の最新版を GitHub から取得しています")
-		if _, err := exec1(ctx, gs[i], nil, nil, "fetch", "--quiet", "origin"); err != nil {
+		// 使うのは main だけ。作業用のブランチやタグの分は受け取らない
+		if _, err := exec1(ctx, gs[i], nil, nil, "fetch", "--quiet", "--no-tags", "origin", "+refs/heads/main:"+cloneTarget); err != nil {
 			return nil, explainGit(err, name+" の取得")
 		}
 	}
