@@ -127,3 +127,7 @@ install.bat、再インストール時の設定保持、TeX Live の自動検出
 ## 1.10.1（全刷新の取得を main だけに）
 
 `TestFullRefresh` に、GitHub に別のブランチとタグを置いても受け取らないことを追加。`tests/e2e/fullrefresh.mjs`・`upgrade.mjs` は合格。実機 Windows と、実物の GitHub での通信量の差は未測定。
+
+## 1.10.3（全刷新の高速化）
+
+`TestFullRefreshSpeed`（代用リポジトリ、50作品）で git の起動回数を計測。変更なし: 468回→14回。2作品が変更: 476回→38回。git の起動1回に0.08秒かかると仮定した所要時間は、38.5秒→0.7秒と39.1秒→1.8秒（通信時間は含まない）。変更のある作品を GitHub から取り直さないこと、clone を消した後も「Up決定🔥」で送信できることも確認。上書き・控え・送信しないことは従来の試験（`TestFullRefreshWorks` ほか）で確認。**実機 Windows と、実物の GitHub での所要時間は未測定**。

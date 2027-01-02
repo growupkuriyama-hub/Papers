@@ -19,6 +19,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -71,19 +72,21 @@ func splitZ(b []byte) []string { // 空でも null ではなく [] を返す
 func inspectClone(ctx context.Context, g *git, dir, name string) (cloneState, error) {
 	c := cloneState{Name: name}
 	wrap := func(err error) (cloneState, error) { return c, explainGit(err, name+" の状態の確認") }
-	head, err := g.out(ctx, "rev-parse", "HEAD")
+	heads, err := g.out(ctx, "rev-parse", "HEAD", cloneTarget)
 	if err != nil {
 		return wrap(err)
 	}
-	target, err := g.out(ctx, "rev-parse", cloneTarget)
-	if err != nil {
-		return wrap(err)
-	}
+	head, target, _ := strings.Cut(heads, "\n")
+	target = strings.TrimSpace(target)
+	same := strings.TrimSpace(head) == target
 	c.Branch, _ = g.out(ctx, "symbolic-ref", "--quiet", "--short", "HEAD")
 	for _, x := range []struct {
 		n    *int
 		args []string
 	}{{&c.Incoming, []string{"HEAD.." + cloneTarget}}, {&c.Unpushed, []string{"HEAD", "--not", "--remotes=origin"}}} {
+		if same { // 取り込むものも未送信のものもない
+			break
+		}
 		s, err := g.out(ctx, append([]string{"rev-list", "--count"}, x.args...)...)
 		if err != nil {
 			return wrap(err)
@@ -99,18 +102,21 @@ func inspectClone(ctx context.Context, g *git, dir, name string) (cloneState, er
 	for _, f := range c.Dirty {
 		dirty[f] = true
 	}
+	c.Overwrite = []string{}
+	if same {
+		c.Latest = len(c.Dirty) == 0
+		return c, nil
+	}
 	// reset --hard は、未登録のファイルでも同名のものは黙って上書きする
 	b, err = exec1(ctx, g, nil, nil, "diff", "--name-only", "--no-renames", "--diff-filter=A", "-z", "HEAD", cloneTarget, "--")
 	if err != nil {
 		return wrap(err)
 	}
-	c.Overwrite = []string{}
 	for _, f := range splitZ(b) {
 		if _, err := os.Lstat(filepath.Join(dir, name, filepath.FromSlash(f))); err == nil && !dirty[f] {
 			c.Overwrite = append(c.Overwrite, f)
 		}
 	}
-	c.Latest = head == target && len(c.Dirty) == 0
 	return c, nil
 }
 
@@ -130,33 +136,126 @@ type fullResult struct {
 // 上書きした未送信の内容の控え（data/backups/<id>/ の下）
 const overwrittenDir = "上書き前"
 
-// unchangedRemote は、作品フォルダーが前回の同期から GitHub で変わっていないことを、取得済みの clone で確かめる。
-// 変わっていない作品では通信を省く。分からなければ false。
-func (w *Work) unchangedRemote(ctx context.Context, g *git, clones map[string]*git) bool {
-	c := clones[strings.ToLower(w.Repository)]
-	if c == nil || w.Branch != "main" {
+// cloneSource は、最新版を取得し終えた clone。作品の最新版の確認と取り込みに使い、作品ごとの通信を省く。
+type cloneSource struct {
+	g     *git
+	path  string
+	files map[string]map[string]entry // 作品の id → main にあるファイル
+	same  map[string]bool             // 作品の id → 前回の同期から GitHub で変わっていない
+}
+
+// baseCommit は前回の同期のコミット。git を起動せずにファイルから読み、分からなければ空。
+func (w *Work) baseCommit() string {
+	b, _ := os.ReadFile(filepath.Join(w.repoDir(), filepath.FromSlash(baseRef)))
+	s := strings.TrimSpace(string(b))
+	if !reSHA.MatchString(s) {
+		return ""
+	}
+	return s
+}
+
+var reSHA = regexp.MustCompile(`^[0-9a-f]{40}$`)
+
+// survey は、全作品の最新版のファイル一覧と、前回の同期からの変化の有無を、git 2回で調べる。
+// 調べられなかった作品は same が false になり、overwrite が1つずつ確かめる。
+func (s *cloneSource) survey(ctx context.Context, ws []*Work) {
+	s.files, s.same = map[string]map[string]entry{}, map[string]bool{}
+	if len(ws) == 0 {
+		return
+	}
+	args, seen := []string{"ls-tree", "-r", "-z", "--full-tree", cloneTarget, "--"}, map[string]bool{}
+	var ask strings.Builder
+	for _, w := range ws {
+		if !seen[w.Directory] {
+			seen[w.Directory] = true
+			args = append(args, w.Directory+"/")
+		}
+		base := w.baseCommit()
+		if base == "" {
+			base = strings.Repeat("0", 40) // 「missing」と返る
+		}
+		ask.WriteString(cloneTarget + ":" + w.Directory + "\n" + base + ":" + w.Directory + "\n")
+	}
+	list, err := exec1(ctx, s.g, nil, nil, args...)
+	if err != nil {
+		return
+	}
+	b, err := exec1(ctx, s.g, nil, []byte(ask.String()), "cat-file", "--batch-check=%(objecttype) %(objectname)")
+	l := strings.Split(strings.TrimSpace(string(b)), "\n")
+	if err != nil || len(l) != 2*len(ws) {
+		return
+	}
+	for i, w := range ws {
+		s.files[w.ID] = w.parseTree(list)
+		now, old := strings.TrimSpace(l[2*i]), strings.TrimSpace(l[2*i+1])
+		s.same[w.ID] = now == old && strings.HasPrefix(now, "tree ")
+	}
+}
+
+// intact は、手元のファイルがすべて GitHub の最新版と同じことを、git を起動せずに確かめる。分からなければ false。
+func (w *Work) intact(src *cloneSource) bool {
+	if src == nil || !src.same[w.ID] {
 		return false
 	}
-	now, err1 := c.out(ctx, "rev-parse", "--verify", "--quiet", cloneTarget+":"+w.Directory)
-	old, err2 := g.out(ctx, "rev-parse", "--verify", "--quiet", baseRef+":"+w.Directory)
-	return err1 == nil && err2 == nil && now != "" && now == old
+	files := src.files[w.ID]
+	if _, ok := files[w.Tex]; !ok {
+		return false
+	}
+	conf, err := os.ReadFile(filepath.Join(w.repoDir(), "config"))
+	if err != nil || !strings.Contains(strings.ReplaceAll(string(conf), "\r", "")+"\n", "url = "+w.remoteURL()+"\n") {
+		return false
+	}
+	r, err := w.root()
+	if err != nil {
+		return false
+	}
+	defer r.Close()
+	for rel, e := range files {
+		if b, err := readIn(r, rel); err != nil || blobSHA(b) != e.sha {
+			return false
+		}
+	}
+	return true
+}
+
+// fetchFrom は、最新版を GitHub の代わりに PC の clone から取り込む。以後の読み出しにも使う git を返す。できなければ nil。
+func (w *Work) fetchFrom(ctx context.Context, g *git, src *cloneSource) *git {
+	lg := *g
+	lg.extra = append(append([]string{}, g.extra...),
+		"-c", "url."+filepath.ToSlash(src.path)+".insteadOf="+w.remoteURL(),
+		"-c", "remote.origin.uploadpack=git -c uploadpack.allowFilter=true upload-pack")
+	if w.fetchRef(ctx, &lg, cloneTarget) != nil {
+		return nil
+	}
+	return &lg
 }
 
 // overwrite は、作品を GitHub の内容にする（リフレッシュと全刷新）。送信はしない。
+// src は取得済みの clone（なければ nil で、GitHub から直接取得する）。
 // pulled は書き換えたファイル、lost はそのうち未送信の変更を控えた数。
-func (w *Work) overwrite(ctx context.Context, clones map[string]*git) (pulled []string, lost int, err error) {
+func (w *Work) overwrite(ctx context.Context, src *cloneSource) (pulled []string, lost int, err error) {
 	unlock, err := w.lock("sync", 5*time.Second)
 	if err != nil {
 		return nil, 0, err
 	}
 	defer unlock()
+	if w.intact(src) {
+		os.Remove(w.pendingFile())
+		return nil, 0, nil
+	}
 	g, err := w.openRepo(ctx)
 	if err != nil {
 		return nil, 0, err
 	}
 	remote := baseRef
-	if !w.unchangedRemote(ctx, g, clones) {
-		if err := w.fetch(ctx, g); err != nil {
+	if src == nil || !src.same[w.ID] {
+		var lg *git
+		if src != nil {
+			lg = w.fetchFrom(ctx, g, src)
+		}
+		if lg != nil {
+			g = lg
+		} else if err := w.fetch(ctx, g); err != nil {
 			return nil, 0, err
 		}
 		remote = w.remoteRef()
@@ -200,6 +299,22 @@ func (w *Work) overwrite(ctx context.Context, clones map[string]*git) (pulled []
 	return pulled, lost, nil
 }
 
+// both は2つの clone の処理を同時に行い、両方が終わってから最初の失敗を返す。
+func both(f func(i int) error) error {
+	errs := make([]error, len(cloneNames))
+	var wg sync.WaitGroup
+	for i := range cloneNames {
+		wg.Go(func() { errs[i] = f(i) })
+	}
+	wg.Wait()
+	for _, err := range errs {
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullResult, error) {
 	conf, err := h.loadConfig()
 	if err != nil {
@@ -218,23 +333,27 @@ func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullRes
 		}
 		gs = append(gs, g)
 	}
-	for i, name := range cloneNames {
-		progress(name + " の最新版を GitHub から取得しています")
+	progress(strings.Join(cloneNames, " と ") + " の最新版を GitHub から取得しています")
+	if err := both(func(i int) error {
 		// 使うのは main だけ。作業用のブランチやタグの分は受け取らない
 		if _, err := exec1(ctx, gs[i], nil, nil, "fetch", "--quiet", "--no-tags", "origin", "+refs/heads/main:"+cloneTarget); err != nil {
-			return nil, explainGit(err, name+" の取得")
+			return explainGit(err, cloneNames[i]+" の取得")
 		}
+		return nil
+	}); err != nil {
+		return nil, err
 	}
 	ctx = context.WithoutCancel(ctx) // 途中でタブを閉じても、書き換えを半端に止めない
-	var clones []cloneState
+	clones := make([]cloneState, len(cloneNames))
+	if err := both(func(i int) (err error) {
+		clones[i], err = inspectClone(ctx, gs[i], dir, cloneNames[i])
+		return err
+	}); err != nil {
+		return nil, err
+	}
 	done := ""
 	for i, name := range cloneNames {
-		c, err := inspectClone(ctx, gs[i], dir, name)
-		if err != nil {
-			return nil, err
-		}
-		clones = append(clones, c)
-		if c.Latest {
+		if clones[i].Latest {
 			continue
 		}
 		progress(name + " を最新版にしています")
@@ -244,24 +363,63 @@ func (h *Home) fullRefresh(ctx context.Context, progress func(string)) (*fullRes
 		done += name + " は完了しています。"
 	}
 	res := &fullResult{Clones: clones, Works: []workState{}}
-	byRepo := map[string]*git{}
+	srcs := make([]*cloneSource, len(cloneNames))
 	for i, name := range cloneNames {
-		byRepo[strings.ToLower("growupkuriyama-hub/"+name)] = gs[i]
+		srcs[i] = &cloneSource{g: gs[i], path: filepath.Join(dir, name)}
 	}
-	for i, c := range conf.Contents {
+	// まだ開いていない作品は、最初に開くときに最新版を取得する
+	var ws []*Work
+	var from []*cloneSource
+	group := make([][]*Work, len(cloneNames))
+	for _, c := range conf.Contents {
 		w := &Work{Content: c, home: h, conf: conf}
-		if !w.ready() { // まだ開いていない作品は、最初に開くときに最新版を取得する
+		if !w.ready() {
 			continue
 		}
-		progress(fmt.Sprintf("原稿を最新版にしています（%d/%d）%s", i+1, len(conf.Contents), w.Title))
-		// 1作品の失敗で、ほかの作品を止めない
-		pulled, lost, err := w.overwrite(ctx, byRepo)
-		s := workState{ID: w.ID, Title: w.Title, Lost: lost}
-		if err != nil {
-			s.Error = err.Error()
+		var src *cloneSource
+		for i, name := range cloneNames {
+			if w.Branch == "main" && strings.EqualFold(w.Repository, "growupkuriyama-hub/"+name) {
+				src = srcs[i]
+				group[i] = append(group[i], w)
+			}
 		}
-		if len(pulled) > 0 || err != nil {
-			res.Works = append(res.Works, s)
+		ws, from = append(ws, w), append(from, src)
+	}
+	progress(fmt.Sprintf("原稿を最新版にしています（%d作品）", len(ws)))
+	both(func(i int) error { srcs[i].survey(ctx, group[i]); return nil })
+	// 1作品の失敗で、ほかの作品を止めない
+	states, touched := make([]workState, len(ws)), make([]bool, len(ws))
+	one := func(i int) {
+		w := ws[i]
+		defer func() { // 並列の処理中の異常で、補助プログラムごと止めない
+			if p := recover(); p != nil {
+				states[i], touched[i] = workState{ID: w.ID, Title: w.Title, Error: fmt.Sprint("内部エラー: ", p)}, true
+			}
+		}()
+		pulled, lost, err := w.overwrite(ctx, from[i])
+		states[i] = workState{ID: w.ID, Title: w.Title, Lost: lost}
+		if err != nil {
+			states[i].Error = err.Error()
+		}
+		touched[i] = len(pulled) > 0 || err != nil
+	}
+	var wg sync.WaitGroup
+	slots := make(chan struct{}, 4)
+	for i := range ws {
+		if from[i] != nil {
+			wg.Go(func() { slots <- struct{}{}; defer func() { <-slots }(); one(i) })
+		}
+	}
+	wg.Wait()
+	for i, w := range ws { // ほかのリポジトリの作品は通信とサインインがあり得るので、1つずつ
+		if from[i] == nil {
+			progress("原稿を最新版にしています: " + w.Title)
+			one(i)
+		}
+	}
+	for i := range ws {
+		if touched[i] {
+			res.Works = append(res.Works, states[i])
 		}
 	}
 	return res, nil

@@ -26,6 +26,7 @@ import (
 	"runtime"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -44,6 +45,8 @@ const baseRef = "refs/ktw/base"
 
 func (w *Work) git(dir string) (*git, error) { return w.home.newGit(w.conf, dir) }
 
+var noHelper sync.Map // git の場所 → credential.helper が未設定か
+
 func (h *Home) newGit(conf *Config, dir string) (*git, error) {
 	bin := findGit(conf)
 	if bin == "" {
@@ -55,7 +58,14 @@ func (h *Home) newGit(conf *Config, dir string) (*git, error) {
 		"-c", "commit.gpgSign=false", "-c", "core.quotePath=false",
 	}}
 	if runtime.GOOS == "windows" {
-		if out, _ := exec1(context.Background(), &git{bin: bin}, nil, nil, "config", "--get-all", "credential.helper"); len(bytes.TrimSpace(out)) == 0 {
+		// 調べるのは1回だけ（Windows では git の起動が遅く、作品ごとに調べると積み重なる）
+		none, ok := noHelper.Load(bin)
+		if !ok {
+			out, _ := exec1(context.Background(), &git{bin: bin}, nil, nil, "config", "--get-all", "credential.helper")
+			none = len(bytes.TrimSpace(out)) == 0
+			noHelper.Store(bin, none)
+		}
+		if none.(bool) {
 			g.extra = append(g.extra, "-c", "credential.helper=manager")
 		}
 	}
@@ -133,8 +143,12 @@ func explainGit(err error, what string) error {
 }
 
 func (w *Work) fetch(ctx context.Context, g *git) error {
+	return w.fetchRef(ctx, g, "refs/heads/"+w.Branch)
+}
+
+func (w *Work) fetchRef(ctx context.Context, g *git, ref string) error {
 	_, err := exec1(ctx, g, nil, nil, "fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none",
-		"--recurse-submodules=no", "origin", "+refs/heads/"+w.Branch+":"+w.remoteRef())
+		"--recurse-submodules=no", "origin", "+"+ref+":"+w.remoteRef())
 	if err != nil {
 		return explainGit(err, "GitHub からの取得")
 	}
@@ -203,6 +217,11 @@ func (w *Work) tree(ctx context.Context, g *git, ref string) (map[string]entry, 
 	if err != nil {
 		return nil, explainGit(err, "ファイル一覧の取得")
 	}
+	return w.parseTree(b), nil
+}
+
+// parseTree は ls-tree -r -z の出力から、この作品のファイルを取り出す。
+func (w *Work) parseTree(b []byte) map[string]entry {
 	m := map[string]entry{}
 	for _, rec := range strings.Split(string(b), "\x00") {
 		meta, full, ok := strings.Cut(rec, "\t")
@@ -216,7 +235,7 @@ func (w *Work) tree(ctx context.Context, g *git, ref string) (map[string]entry, 
 		}
 		m[rel] = entry{f[0], f[2]}
 	}
-	return m, nil
+	return m
 }
 
 func blobSHA(b []byte) string {
@@ -409,8 +428,12 @@ func (w *Work) makePlan(ctx context.Context, g *git, base, remote string, choice
 			need[p] = e
 		}
 	}
+	got := map[string][]byte{} // まとめて読み出した内容
 	if choice == "" || choice == overwriteAll {
 		if err := fetchBlobs(ctx, g, uniqueSHAs(need)); err != nil {
+			return nil, err
+		}
+		if got, err = readBlobs(ctx, g, uniqueSHAs(need)); err != nil {
 			return nil, err
 		}
 	}
@@ -453,6 +476,9 @@ func (w *Work) makePlan(ctx context.Context, g *git, base, remote string, choice
 
 	pl := &plan{push: map[string][]byte{}, mode: map[string]string{}, sides: map[string][3][]byte{}}
 	blob := func(e entry) ([]byte, error) {
+		if b, ok := got[e.sha]; ok {
+			return b, nil
+		}
 		m, err := readBlobs(ctx, g, []string{e.sha})
 		if err != nil {
 			return nil, err
