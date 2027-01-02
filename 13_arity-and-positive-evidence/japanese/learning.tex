@@ -2,7 +2,19 @@
 % !TeX program = xelatex
 \section{正例からの文法の復元}\label{sec:learn}
 
-\linktarget{op:learner}型付け \(s\) とファンアウトの上限 \(f\) を固定し、\(\holes\ge f\) とする。\cite[第4.2節]{KuriyamaTCS1} と同じく、作用素 \(\Op\) から\emph{保守的な}学習者 \(\Lrn_{\Op}\) を作る。\(K=\varnothing\) と空言語の文法 \(H\) から始め、語 \(w\) を読むたびに \(K:=K\cup\{w\}\) とし、\(w\notin\Lang(H)\) なら \(H:=\Op(K)\) として、\(H\) を出力する。\(\Lang(H)\) は \(\Promise{\holes}{s}\) に属さなくてよい。使う作用素を表~\ref{tab:operators} に示す。CFG では、学習者 \(\Lrn_{\Rec{s}}\) は~\cite{KuriyamaTCS1} の学習者そのものである。
+型付け \(s\) とファンアウトの上限 \(f\) を固定し、\(\holes\ge f\) とする。
+
+\linktarget{op:learner}\cite[Algorithm~2]{CE}、\cite[Algorithm~1]{Y08}、\cite[第4.2節]{KuriyamaTCS1} と同じく、作用素 \(\Op\) から\emph{保守的な}学習者 \(\Lrn_{\Op}\) を作る。これは、今の文法が新しい語を生成しないときだけ文法を計算し直す。空言語の文法を \(H_0\) とし、
+\[
+ H_n=
+ \begin{cases}
+ H_{n-1}, & w_n\in\Lang(H_{n-1}),\\
+ \Op(\{w_1,\ldots,w_n\}), & w_n\notin\Lang(H_{n-1}),
+ \end{cases}
+ \qquad
+ \Lrn_{\Op}(w_1,\ldots,w_n)=H_n
+\]
+と定める。\(\Lang(H_n)\) は \(\Promise{\holes}{s}\) に属さなくてよい。使う作用素を表~\ref{tab:operators} に示す。CFG では、学習者 \(\Lrn_{\Rec{s}}\) は~\cite{KuriyamaTCS1} の学習者そのものである。
 
 吉仲~\cite[第4.2節]{Y11} と同様に、各規則を左辺の短い文脈の中で示す。ただし各子には、その産出の型ごとの代表が要る。その長さは定理~\ref{th:completion} で抑えられる。学習者は \(G\) も代表も知らない。
 
@@ -253,7 +265,7 @@ CFG、任意ランク & \(\Rec{s}(K)\) & \(O(|G|)\) & 多項式 & 命題~\ref{pr
 計算可能な作用素 \(\Op\) が、\(K\subseteq L'\in\Promise{\holes}{s}\) なら \(K\subseteq \Lang(\Op(K))\subseteq L'\) を満たすとする。\(\Smp\) を対象 \(L\in\Promise{\holes}{s}\) の特徴標本とする。このとき \(\Lrn_{\Op}\) は \(L\) を同定する。テキストに \(\Smp\) が揃った後、その文法が変わるのは高々一回である。
 \end{lemma}
 \begin{proof}
-各語を読んだ後に \(K\subseteq\Lang(H)\subseteq L\) が成り立つ。再計算したときは仮定から従い、再計算を起こさない語はすでに \(\Lang(H)\) に属するからである。\(\Smp\) が揃った後に再計算が起これば、\(\Smp\subseteq K\subseteq L\) なので \(\Lang(H)=L\) となり、以後どの語も \(H\) を変えない。起こらなければ、\(H\) は変わらずテキストのすべての語を生成するので、\(\Lang(H)=L\) である。
+\(L\) のテキストを \(w_1,w_2,\ldots\) とし、\(K_n=\{w_1,\ldots,w_n\}\) とおく。すべての \(n\) で \(K_n\subseteq\Lang(H_n)\subseteq L\) が成り立つ。再計算したときは仮定から従い、再計算を起こさない語はすでに \(\Lang(H_{n-1})\) に属するからである。\(\Smp\subseteq K_n\) となる \(n\) で再計算が起これば、\(\Lang(H_n)=L\) となり、以後どの語も文法を変えない。起こらなければ、それ以後の文法は変わらずテキストのすべての語を生成するので、その言語は \(L\) である。
 \end{proof}
 
 \subsection{上界の証明}\label{sec:proof-main}

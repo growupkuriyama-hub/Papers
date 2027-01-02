@@ -2,12 +2,22 @@
 % !TeX program = pdflatex
 \section{Reconstruction from positive examples}\label{sec:learn}
 
-\linktarget{op:learner}Fix the typing \(s\) and the fan-out bound \(f\), and let \(\holes\ge f\). As
-in~\cite[Section~4.2]{KuriyamaTCS1}, an operator \(\Op\) gives a
-\emph{conservative} learner \(\Lrn_{\Op}\). It starts with \(K=\varnothing\) and a
-grammar \(H\) for the empty language. On each word \(w\) it puts
-\(K:=K\cup\{w\}\), then \(H:=\Op(K)\) if \(w\notin\Lang(H)\), and outputs \(H\).
-The language \(\Lang(H)\) need not lie in \(\Promise{\holes}{s}\).
+Fix the typing \(s\) and the fan-out bound \(f\), and let \(\holes\ge f\).
+
+\linktarget{op:learner}As in~\cite[Algorithm~2]{CE}, \cite[Algorithm~1]{Y08} and~\cite[Section~4.2]{KuriyamaTCS1},
+an operator \(\Op\) gives a \emph{conservative} learner \(\Lrn_{\Op}\), which
+recomputes its grammar only when the current one fails to generate the new word. Let
+\(H_0\) be a grammar for the empty language, and put
+\[
+ H_n=
+ \begin{cases}
+ H_{n-1}, & w_n\in\Lang(H_{n-1}),\\
+ \Op(\{w_1,\ldots,w_n\}), & w_n\notin\Lang(H_{n-1}),
+ \end{cases}
+ \qquad
+ \Lrn_{\Op}(w_1,\ldots,w_n)=H_n.
+\]
+The languages \(\Lang(H_n)\) need not lie in \(\Promise{\holes}{s}\).
 Table~\ref{tab:operators} lists the operators we use. For CFGs the learner
 \(\Lrn_{\Rec{s}}\) is exactly that of~\cite{KuriyamaTCS1}.
 
@@ -533,12 +543,13 @@ sample for a target \(L\in\Promise{\holes}{s}\). Then \(\Lrn_{\Op}\) identifies
 \(L\). Once \(\Smp\) has appeared in the text, its grammar changes at most once more.
 \end{lemma}
 \begin{proof}
-After every word we have \(K\subseteq\Lang(H)\subseteq L\): a
-recomputation gives this by hypothesis, and a word that causes none lies in
-\(\Lang(H)\) already. If a recomputation occurs after \(\Smp\) has appeared, then
-\(\Smp\subseteq K\subseteq L\), so \(\Lang(H)=L\) and no later word changes
-\(H\). If none occurs, \(H\) is fixed and generates every word of the text, so
-\(\Lang(H)=L\).
+Let \(w_1,w_2,\ldots\) be a text for \(L\) and \(K_n=\{w_1,\ldots,w_n\}\). Then
+\(K_n\subseteq\Lang(H_n)\subseteq L\) for all \(n\): a recomputation gives this by
+hypothesis, and a word that causes none lies in \(\Lang(H_{n-1})\) already. If a
+recomputation occurs at some \(n\) with \(\Smp\subseteq K_n\), then
+\(\Lang(H_n)=L\), and no later word changes the grammar. If none occurs, the grammar
+is fixed from then on and generates every word of the text, so its language is
+\(L\).
 \end{proof}
 
 \subsection{Proof of the upper bounds}\label{sec:proof-main}
